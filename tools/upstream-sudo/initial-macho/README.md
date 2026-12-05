@@ -1,10 +1,12 @@
 # Source-bound initial Mach-O bootstrap
 
 This is a bounded first-launch investigation for the selected Composefs startup
-path. It builds the production core and executes the existing
+path. It builds the production core and executes the owned
 [`policy/command.c`](../policy/command.c) caller through the original selected
 startup child. The target is one successful signed Mach-O invocation, with
-unsigned and modified copies refused by the existing signing gate.
+unsigned and modified copies refused by the existing signing gate. The current
+candidate adds a public Mach shared-memory exercise to that signed invocation;
+its guest execution remains unqualified until a new hosted receipt passes.
 
 The first hosted attempt failed during the core build before guest execution.
 The missing scoped-wake implementations in its kernel-async fixture are now
@@ -15,11 +17,31 @@ mDNSResponder link. That component selection and its explicit installation
 metadata are now corrected. The third hosted attempt completed all six core
 preparation commands, then failed because the final source/compiler inventory
 exceeded its 64 MiB serialized-file bound. The complete inventory now uses a
-bounded lossless text envelope; the full hosted initial-execution gate remains
-pending.
-Local contract controls do **not** qualify a Mach-O launch. A successful hosted
-receipt must separately bind the built core, native Server fixture, selected
+bounded lossless text envelope. The fourth hosted attempt passes the original
+initial-execution gate and frozen-source recovery; the later shared-memory
+workload still requires a new hosted result.
+Local contract controls do **not** qualify a Mach-O launch. The successful
+hosted receipt separately binds the built core, native Server fixture, selected
 startup observations, actual policy output, signing state and final cleanup.
+
+## Verified first launch and next guest gate
+
+[Run 47496640057](https://github.com/burdettadam/darling/actions/runs/47496640057),
+attempt 1, job `145601140469`, executed root
+`f2b48a1d4b0671596078fe61cd7609ce27e4ca30`. The signed policy caller reports
+guest root and exits successfully. Unsigned and tampered images are refused
+with their expected signing states and no policy output. All three selected
+startup cases retain native credential confinement, source/selector identity,
+Process/Thread retirement, GC and required cleanup. The
+[preserved evidence](local-evidence/native-attempt-4/README.md) includes the
+unchanged verification receipt, SHA-256
+`3ecb6369de8d70caf271c49bbdedd93912cbdd42465945125a6f7b20d1a5c836`.
+
+That run used the original `caller` command. The current `caller-memory`
+extension and receive-provider correction require a separate hosted result;
+their local controls do not widen this historical qualification. Public
+managed file operations, managed exec, fork/exec inheritance, launchd,
+production activation and unchanged sudo remain unqualified.
 
 ## Recovered first attempt and build correction
 
@@ -125,6 +147,61 @@ unsigned/invalid Server state, exact refusal text and absence of policy output
 are also required. No production signal behavior is changed.
 
 ## Production core and separate runtime payload
+
+### Public Mach memory exercise
+
+Only this build defines `DARLING_POLICY_MACH_VM=1`, enabling the extra
+`caller-memory` command mode. Existing `caller`, `allowed` and `denied` modes
+retain their original behavior and output. The signed caller prints its normal
+guest identity, creates a one-page named memory entry, and maps two shared views
+through `mach_vm_map`. It checks zero fill, a full page of written data, reverse
+writes through the second view, and the requested alignment. It then deallocates
+both mappings and the named-entry send right before printing one bounded result:
+
+```
+MACH_VM_SHARED_MAP zero_fill=1 shared_writes=1 aligned=1 mappings_released=1 port_released=1
+```
+
+The first view requests two-page alignment. In the current production Server,
+`mach_vm_map_external` reserves extra anonymous space, maps the one-page named
+entry into an aligned page, and invokes at least one `munmap` to trim unused
+reservation space. Its
+`task_allocate_pages`, `task_map_file` and `task_free_pages` hooks call the actual
+Process/Thread S2C implementation. This exercises anonymous `mmap`, `mmap` with a
+received native descriptor, and `munmap` in the real XNU guest provider. The
+non-null memory object makes the public `mach_vm_map` wrapper use its MIG path.
+No fixture RPC provider or guest file is involved.
+
+Self-task `vm_allocate`, `vm_protect` and `vm_deallocate` can use native fast paths
+in Darling. Their success alone would not demonstrate S2C. In particular, the
+two final public deallocations establish command cleanup; the aligned mapping's
+reservation trimming exercises S2C `munmap`. The Server currently ignores the
+trim operation's return value, so the guest marker does not independently prove
+that trimming succeeded or that received descriptors were closed exactly once.
+Those descriptor-ownership checks remain separate host-provider controls.
+This profile does **not** qualify
+S2C `mprotect`, malformed-message handling in a guest, public managed file
+operations, fork/exec inheritance, or unchanged sudo.
+
+Execution receipt format 2 retains both guest lines. Validation requires the
+exact memory result after the identity line and before the native observer's
+result. Missing, repeated or altered markers fail; unsigned and tampered images
+must produce neither guest line. The core inventory binds the command source,
+compiler define and mode; recovery checks them against the executed snapshot.
+Historical receipt format 1 remains interpreted by its own frozen source.
+Local compilation and receipt controls prepare this exercise and do not count
+as guest execution.
+
+The exercise follows Apple's public
+[`mach_make_memory_entry_64`](https://developer.apple.com/documentation/kernel/1585405-mach_make_memory_entry_64),
+[`mach_vm_map`](https://developer.apple.com/documentation/kernel/1402481-mach_vm_map),
+and [named-entry overview](https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/KernelProgramming/vm/vm.html),
+plus the checked-in public Mach headers for `MAP_MEM_NAMED_CREATE`. The
+[GNU Mach mapping reference](https://www.gnu.org/software/hurd/gnumach-doc/mach.pdf#page=52)
+describes alignment and shared-object mapping. No restricted implementation or
+Apple binary was used.
+
+### Core packaging
 
 `build.py` uses the existing root CMake graph with `COMPONENTS=core`, x86_64,
 Mach-O enabled, ad-hoc signing enabled, Release, and test credential-token
@@ -241,7 +318,8 @@ decoded inventory exceeds the old 64 MiB limit. Final review added a base64
 padding regression and bounded duplicate-key diagnostics; the two affected
 tests pass against the final source. The exact tested/final source hashes and
 adjustment patch are preserved. These controls validate the codec and its
-binding/copy paths, while the hosted build and guest gate remain required.
+binding/copy paths. The fourth attempt above supplies the completed source
+build and first-launch gate; the new memory workload retains its separate gate.
 
 ## Qualification limit and provenance
 

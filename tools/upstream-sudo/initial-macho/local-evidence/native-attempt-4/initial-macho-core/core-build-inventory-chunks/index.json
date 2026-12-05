@@ -1,0 +1,48 @@
+{
+  "chunk_bytes": 65536,
+  "chunk_count": 615,
+  "encoding": "ascii-json",
+  "file": {
+    "bytes": 40263681,
+    "sha256": "ddb6023b29289ca395a8e9f1592a6b9b8e573b1c18033b08a2d73a26adcfd2c9"
+  },
+  "format": 1,
+  "kind": "darling-initial-macho-paged-ascii-json-chunks",
+  "pages": [
+    {
+      "bytes": 22363,
+      "chunk_count": 128,
+      "file": "index-0000.json",
+      "first_chunk": 0,
+      "sha256": "4173f3b34a18aed6505e16d7f411d5d1103dc31b85b4a76e3983e8eb6d197281"
+    },
+    {
+      "bytes": 22490,
+      "chunk_count": 128,
+      "file": "index-0001.json",
+      "first_chunk": 128,
+      "sha256": "46aa005f69b93ccfda1743388506a285d5349f3cc6f83b06134576106488dc1d"
+    },
+    {
+      "bytes": 22515,
+      "chunk_count": 128,
+      "file": "index-0002.json",
+      "first_chunk": 256,
+      "sha256": "7ef1e536a78e5805b99f858bf89da691c3e7a57b80ce3c6abf5fbe6ee01feb56"
+    },
+    {
+      "bytes": 22515,
+      "chunk_count": 128,
+      "file": "index-0003.json",
+      "first_chunk": 384,
+      "sha256": "9b4ad2d3cd042e00c477c33fe5c7b00b58b97dc01408a6eae62e9163ea4ccb03"
+    },
+    {
+      "bytes": 18140,
+      "chunk_count": 103,
+      "file": "index-0004.json",
+      "first_chunk": 512,
+      "sha256": "fea7bfd1190fb9ebaea1e40239ebcb5780737d071b2cc56166dd970e32e1d579"
+    }
+  ]
+}

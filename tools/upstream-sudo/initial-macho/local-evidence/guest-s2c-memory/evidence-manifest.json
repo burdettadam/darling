@@ -1,0 +1,46 @@
+{
+  "copied_logs_match_original_receipt": true,
+  "format": 1,
+  "kind": "guest-s2c-memory-local-evidence",
+  "original_bytes": 6582,
+  "original_files": {
+    "guest-compile.log": {
+      "bytes": 44,
+      "sha256": "384cd44ea4b453f5b96d97f3ff62ca5b6f1f10adbe63a039adc400ac0e1b3c27"
+    },
+    "preparation.json": {
+      "bytes": 6221,
+      "sha256": "02c1fe99196aeeff7900656eecb8e6a7dd4f2cfa6650db738d1f41229cb6c387"
+    },
+    "receipt-after.log": {
+      "bytes": 105,
+      "sha256": "83166b089fbcb82fac63f22522fa6ae99bb5e46368cd35d756277fd463dd6346"
+    },
+    "receipt-baseline.log": {
+      "bytes": 103,
+      "sha256": "888a0c0ed615e57d32cf72be501b0c355f33b8613c81dfdaa99db33d7959487e"
+    },
+    "receipt-recovery-final.log": {
+      "bytes": 109,
+      "sha256": "108b556859bf0ed04fcbdf4205de873baf2cfef1ab6e788a9588191d7c4ac682"
+    }
+  },
+  "qualification": "LOCAL_PREPARATION_ONLY",
+  "source_commit": "d735ad2555070092da1439ac9d5812e1267d1ef2",
+  "source_file_hashes_match_commit": true,
+  "source_parent": "f2b48a1d4b0671596078fe61cd7609ce27e4ca30",
+  "unpackaged_host_build_outputs": {
+    "policy-after": {
+      "bytes": 16400,
+      "sha256": "8b3fbe500bbe6446ceee7e02d8dbe14bbb5c094985e8a438a9c501661ab3cc64"
+    },
+    "policy-baseline": {
+      "bytes": 16400,
+      "sha256": "9cbcf646f5fa726665e4b48b9c9e789c5381d97ca7f0fb5d4cb5b0d4c7936c3f"
+    },
+    "policy-final": {
+      "bytes": 16400,
+      "sha256": "8b3fbe500bbe6446ceee7e02d8dbe14bbb5c094985e8a438a9c501661ab3cc64"
+    }
+  }
+}

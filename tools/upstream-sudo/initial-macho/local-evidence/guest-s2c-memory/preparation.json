@@ -1,0 +1,200 @@
+{
+  "base": "f2b48a1d4b0671596078fe61cd7609ce27e4ca30",
+  "controls": {
+    "arguments": [
+      "python3",
+      "-I",
+      "-B",
+      "tools/upstream-sudo/initial-macho/tests.py",
+      "ExecutionReceiptControls",
+      "RecoveryControls"
+    ],
+    "log": {
+      "bytes": 109,
+      "path": "/workspace/scratch/87177b1489fe/guest-s2c-memory-controls/receipt-recovery-final.log",
+      "sha256": "108b556859bf0ed04fcbdf4205de873baf2cfef1ab6e788a9588191d7c4ac682"
+    },
+    "returncode": 0,
+    "stderr": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.049s\n\nOK\n",
+    "stdout": ""
+  },
+  "existing_modes": [
+    {
+      "arguments": [
+        "caller"
+      ],
+      "baseline": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "POLICY_COMMAND tag=caller ruid=1000 euid=1000 rgid=1000 egid=1000\n"
+      },
+      "candidate": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "POLICY_COMMAND tag=caller ruid=1000 euid=1000 rgid=1000 egid=1000\n"
+      },
+      "equivalent": true
+    },
+    {
+      "arguments": [
+        "allowed"
+      ],
+      "baseline": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "POLICY_COMMAND tag=allowed ruid=1000 euid=1000 rgid=1000 egid=1000\n"
+      },
+      "candidate": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "POLICY_COMMAND tag=allowed ruid=1000 euid=1000 rgid=1000 egid=1000\n"
+      },
+      "equivalent": true
+    },
+    {
+      "arguments": [
+        "denied"
+      ],
+      "baseline": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "POLICY_COMMAND tag=denied ruid=1000 euid=1000 rgid=1000 egid=1000\n"
+      },
+      "candidate": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "POLICY_COMMAND tag=denied ruid=1000 euid=1000 rgid=1000 egid=1000\n"
+      },
+      "equivalent": true
+    },
+    {
+      "arguments": [
+        "caller-memory"
+      ],
+      "baseline": {
+        "returncode": 2,
+        "stderr": "FAIL: invalid policy command arguments\n",
+        "stdout": ""
+      },
+      "candidate": {
+        "returncode": 2,
+        "stderr": "FAIL: invalid policy command arguments\n",
+        "stdout": ""
+      },
+      "equivalent": true
+    },
+    {
+      "arguments": [
+        "unknown"
+      ],
+      "baseline": {
+        "returncode": 2,
+        "stderr": "FAIL: invalid policy command arguments\n",
+        "stdout": ""
+      },
+      "candidate": {
+        "returncode": 2,
+        "stderr": "FAIL: invalid policy command arguments\n",
+        "stdout": ""
+      },
+      "equivalent": true
+    },
+    {
+      "arguments": [],
+      "baseline": {
+        "returncode": 2,
+        "stderr": "FAIL: invalid policy command arguments\n",
+        "stdout": ""
+      },
+      "candidate": {
+        "returncode": 2,
+        "stderr": "FAIL: invalid policy command arguments\n",
+        "stdout": ""
+      },
+      "equivalent": true
+    },
+    {
+      "arguments": [
+        "caller",
+        "extra"
+      ],
+      "baseline": {
+        "returncode": 2,
+        "stderr": "FAIL: invalid policy command arguments\n",
+        "stdout": ""
+      },
+      "candidate": {
+        "returncode": 2,
+        "stderr": "FAIL: invalid policy command arguments\n",
+        "stdout": ""
+      },
+      "equivalent": true
+    }
+  ],
+  "format": 1,
+  "guest_runtime_qualified": false,
+  "kind": "initial-macho-memory-preparation",
+  "mach_o_syntax_attempt": {
+    "log": {
+      "bytes": 44,
+      "path": "/workspace/scratch/87177b1489fe/guest-s2c-memory-controls/guest-compile.log",
+      "sha256": "384cd44ea4b453f5b96d97f3ff62ca5b6f1f10adbe63a039adc400ac0e1b3c27"
+    },
+    "reason": "clang unavailable in local environment",
+    "returncode": 127
+  },
+  "macho_compile_qualified": false,
+  "portable_policy_compile": {
+    "arguments": [
+      "cc",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "tools/upstream-sudo/policy/command.c",
+      "-o",
+      "/workspace/scratch/87177b1489fe/guest-s2c-memory-controls/policy-final"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "scope": "Local preparation only. No Mach-O guest executed; no public file routing or S2C mprotect qualification.",
+  "source_files": {
+    "tools/upstream-sudo/initial-macho/README.md": {
+      "bytes": 18801,
+      "path": "/workspace/scratch/87177b1489fe/root-s2c-probe/tools/upstream-sudo/initial-macho/README.md",
+      "sha256": "621b06b2c8b9cdb983c8520d6feabd18677be4e07962914cc756df02bdcfbe59"
+    },
+    "tools/upstream-sudo/initial-macho/build.py": {
+      "bytes": 22482,
+      "path": "/workspace/scratch/87177b1489fe/root-s2c-probe/tools/upstream-sudo/initial-macho/build.py",
+      "sha256": "cff47e26a94a841ae2db750a759651025cd234da029d5fa85c59587d8e71fcb3"
+    },
+    "tools/upstream-sudo/initial-macho/fixture.py": {
+      "bytes": 18805,
+      "path": "/workspace/scratch/87177b1489fe/root-s2c-probe/tools/upstream-sudo/initial-macho/fixture.py",
+      "sha256": "5177ee8380dfcb695ddd5afbd59fe316adf18d260ef3b8bd85a6de030cecb61d"
+    },
+    "tools/upstream-sudo/initial-macho/initial_macho_test.cpp": {
+      "bytes": 24210,
+      "path": "/workspace/scratch/87177b1489fe/root-s2c-probe/tools/upstream-sudo/initial-macho/initial_macho_test.cpp",
+      "sha256": "b344329d9ca13dd1ee202cef4949d423cb3e3ea7cc4df7e166bba363cfc68bdc"
+    },
+    "tools/upstream-sudo/initial-macho/recover.py": {
+      "bytes": 21632,
+      "path": "/workspace/scratch/87177b1489fe/root-s2c-probe/tools/upstream-sudo/initial-macho/recover.py",
+      "sha256": "1325220e9d9931906c507f185e019d6b42bbb649e455679f7cd699dae7a026ca"
+    },
+    "tools/upstream-sudo/initial-macho/tests.py": {
+      "bytes": 22511,
+      "path": "/workspace/scratch/87177b1489fe/root-s2c-probe/tools/upstream-sudo/initial-macho/tests.py",
+      "sha256": "b33381aa4235890ad5220b086919892c3ef3b70ecf35c042b90a24e37a04ec93"
+    },
+    "tools/upstream-sudo/policy/command.c": {
+      "bytes": 4308,
+      "path": "/workspace/scratch/87177b1489fe/root-s2c-probe/tools/upstream-sudo/policy/command.c",
+      "sha256": "a1f2e91098979ddcd5108610e6d69347ea5d828c512025099dfd77782f0cd928"
+    }
+  }
+}

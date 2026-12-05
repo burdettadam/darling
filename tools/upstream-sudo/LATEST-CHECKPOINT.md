@@ -1,6 +1,6 @@
 # Latest sudo development checkpoint
 
-Updated 4 December 2026. Read this first, then verify the live fork heads.
+Updated 5 December 2026. Read this first, then verify the live fork heads.
 **Unchanged upstream sudo remains NOT_QUALIFIED.**
 
 Current work preference: group related implementation, focused local tests and
@@ -9,6 +9,40 @@ transfers, keep payloads outside conversation, and avoid broad historical log or
 acceptance-ledger validation as a routine gate.
 
 ## Current continuation
+
+**The source-bound initial Mach-O bootstrap now passes its hosted guest gate
+and frozen-source recovery.**
+[Run 47496640057](https://github.com/burdettadam/darling/actions/runs/47496640057),
+attempt 1, job `145601140469`, executed root
+`f2b48a1d4b0671596078fe61cd7609ce27e4ca30`, tree
+`f8e24072cebc4ad06337a9136d24305176290f96`. The signed owned policy caller
+executes and reports guest root; unsigned and tampered copies are refused under
+observed signing enforcement without producing policy output. All three cases
+retain native UID/GID 1001, the selected-owner boundary, Process/Thread
+retirement, GC and required namespace/prefix cleanup.
+
+The [preserved fourth-attempt evidence](initial-macho/local-evidence/native-attempt-4/README.md)
+includes the unchanged verification receipt, SHA-256
+`3ecb6369de8d70caf271c49bbdedd93912cbdd42465945125a6f7b20d1a5c836`.
+The repaired core inventory records 361,865 source files and 8,647 compiled
+project inputs. Its complete 130,023,331-byte decoded inventory fits in a
+40,263,681-byte envelope; the 64 MiB transport bound remains unchanged.
+Separate native source recovery verifies 9,451 tracked entries and 846 compiled
+project inputs. Core inventory records are bound observations, not an
+independent local rebuild or rehash of every core blob.
+
+**Next: qualify the public Mach shared-memory exercise and corrected guest
+receive provider, then complete the public read-only guest profile.** The
+current candidate adds an opt-in `caller-memory` mode; this successful run used
+the earlier `caller` mode and supplies no evidence for that new workload.
+The next candidate selects published Server
+`64388d5dbba57438e75cb25397245da0fefca998` and XNU
+`2c536a0321dc5a6cbb997212bccdaee1666d585c` for the shared received-descriptor
+validator and corrected S2C provider. Those sources are distinct from the
+executed first-launch revisions recorded below.
+Public managed file routing, managed exec, fork/exec inheritance, launchd,
+general app installation, production activation and unchanged sudo remain
+unqualified. The verified native descriptor branch stays pinned to `a7bcbc42`.
 
 The [explicit final-symlink milestone](FINAL-SYMLINK-POLICY-2026-12-04.md)
 **passes its actual native Server/VM gate and frozen-source recovery**.
@@ -40,7 +74,7 @@ The [unchanged failure evidence](initial-macho/local-evidence/native-attempt-2/R
 is preserved; no guest ran. The current root corrects the wrapper and native
 directory's component ownership, with all 18 installation metadata controls
 passing after the baseline regression was reproduced. The full core/guest
-rerun remains required.
+rerun subsequently passes as the fourth attempt above.
 
 The current source also implements
 [explicit final-symlink policy](FINAL-SYMLINK-POLICY-2026-12-04.md) through the
@@ -51,12 +85,12 @@ memory-copy EPERM failures as baseline; the native run above passes all of those
 checks. The continuation report records the qualified private cases and the
 remaining public guest boundaries.
 
-Current component sources are Server
+The executed native and first-launch component sources are Server
 `9c15691198741caf00cbc71effa090d8e668f9b2` (tree
 `e62c3049853ccc553d0ba1487d8146678cb24b26`) and XNU
 `6e9166f393ecc50cb5a8957bc740ff90e9055b86` (tree
-`5f813db0552af33c68bf24025c6b7daae44d4bc9`). The root gitlinks select these exact
-published fork commits. [Focused evidence](local-evidence/final-symlink-policy-2026-12-04/README.md)
+`5f813db0552af33c68bf24025c6b7daae44d4bc9`). Their executed root gitlinks select
+these exact published fork commits. [Focused evidence](local-evidence/final-symlink-policy-2026-12-04/README.md)
 preserves the local results separately from the genuine native receipt.
 
 The corrected core and initial Mach-O gate runs separately from this same
@@ -69,8 +103,8 @@ was skipped. The [original third attempt](initial-macho/local-evidence/native-at
 is preserved. The current source adds a bounded lossless inventory envelope,
 retaining all original source/compiler/output records and the 64 MiB transport
 limit. The [initial profile](initial-macho/README.md) documents its decoded
-bound and strict shared reader. Hosted initial guest execution remains the
-next gate; the native descriptor result does not substitute for it.
+bound and strict shared reader. The fourth attempt above completes that
+separate initial guest gate; the native descriptor result is not its substitute.
 
 The [counted positional delivery and owned ordinary-pipe milestone](COUNTED-DELIVERY-PIPE-PROVENANCE-2026-12-04.md)
 **passes its actual native Server/VM gate and frozen-source recovery**.
@@ -104,7 +138,7 @@ binds unchanged original receipts and verified lossless native/build inventories
 Publication reuses the already recovered evidence; no completed native run or
 log download needs repeating.
 
-**Next: complete the initial Mach-O bootstrap, then the public guest profile.**
+**Initial bootstrap history; the fourth attempt above now passes.**
 The [source-bound first-launch profile](initial-macho/README.md) was published
 in the same root candidate and executed separately in
 [run 47488141176](https://github.com/burdettadam/darling/actions/runs/47488141176).
@@ -113,15 +147,17 @@ omitted production scoped-wake methods. No Mach-O guest ran. The
 [original failure](initial-macho/local-evidence/native-attempt-1/README.md) is
 preserved. Server `79cd8ba14bc11d181373a4c2c13a68074908a17c` repairs the
 extraction; the existing 16 async checks and actual CMake target/CTest pass.
-The actual signed/unsigned/tampered initial-launch cases remain the next gate.
+The actual signed/unsigned/tampered initial-launch cases now pass in the fourth
+attempt; the new public memory workload remains a separate guest gate.
 
 XNU `2c7ac55e4b9cf98e49ddcf375f988784413fb727` also corrects the public
 read/pread byte-count width: the baseline dispatched 17 bytes from a request
 for 4,294,967,313; the corrected wrapper retains the original full count. The
 [34-check host control](local-evidence/read-count-width-2026-12-04/README.md)
 passes through the actual generic C dispatcher, preserves cancellation/errno
-routes and covers BPF hook forwarding. The real Mach-O emulation build and
-guest execution remain for the initial profile. No public managed route is
+routes and covers BPF hook forwarding. The production Mach-O emulation build
+now completes; public read/pread ABI behavior retains its separate guest gate.
+No public managed route is
 activated by this width correction.
 The successful counted-delivery profile does not establish this separate gate.
 

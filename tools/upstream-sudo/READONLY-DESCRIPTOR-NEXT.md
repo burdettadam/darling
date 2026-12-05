@@ -76,7 +76,7 @@ are complete. The current state is:
    foreign FIFO endpoints remain terminal refusals; general authenticated
    imports and public `sys_pipe` routing remain open. Records are deliberately
    retained until image/Process retirement under the shared 256-slot bound.
-3. **Source-bound initial Mach-O bootstrap: implemented, runtime pending.**
+3. **Source-bound initial Mach-O bootstrap: guest-qualified.**
    The [first hosted attempt](initial-macho/local-evidence/native-attempt-1/README.md)
    failed during core fixture linkage; its scoped-wake extraction is corrected
    and locally verified. The second attempt built that target and reached the
@@ -85,12 +85,16 @@ are complete. The current state is:
    passing. The third attempt completes all six core build, install, caller,
    signing and packaging commands, then fails publishing a source inventory
    larger than 64 MiB. The current bounded lossless inventory envelope retains
-   that entire inventory with strict shared decoding; hosted guest execution
-   still remains. Rerun the same production
+   that entire inventory with strict shared decoding. The
+   [fourth attempt](initial-macho/local-evidence/native-attempt-4/README.md),
+   run `47496640057` at root `f2b48a1d4b0671596078fe61cd7609ce27e4ca30`,
+   passes signed entry and unsigned/tampered refusal through actual guest
+   execution, with frozen-source recovery and required cleanup. It builds the
+   same production
    `COMPONENTS=core`, Mach-O-enabled, x86-64 graph: matching `mldr`, dyld,
-   libSystem/libsystem_kernel, linker and signer. Build and sign the existing
-   `tools/upstream-sudo/policy/command.c` and run its `caller` mode as the first
-   small public-credential probe. Reuse `darling-clang` and the matching-runtime
+   libSystem/libsystem_kernel, linker and signer. Its signed
+   `tools/upstream-sudo/policy/command.c` runs the original `caller` mode as the
+   first public-credential probe. Continue using `darling-clang` and the matching-runtime
    build/signing recipes, not the native-only Server CMake graph. The original
    retained startup child must native-exec the exact loader before its first
    check-in, preserving native credential drop, pidfd identity and confinement.
@@ -99,7 +103,11 @@ are complete. The current state is:
    enforcement through existing `SystemConfig` before Process construction,
    then verify signed entry and invalid-image refusal. Default policy is off,
    so a signed binary alone does not qualify enforcement. Keep the bootstrap
-   runtime separate from private selected backing roots.
+   runtime separate from private selected backing roots. The current
+   `caller-memory` extension exercises public named-entry shared mapping and
+   the actual guest S2C provider; that new workload remains runtime-pending.
+   It does not activate public managed file routing or qualify exact-once
+   descriptor cleanup, fork/exec, or the paused acknowledgment path.
 
 After these streams and the remaining metadata/open/path contracts below are
 ready, **execute one coherent public guest profile**. Through public APIs, open a
@@ -130,7 +138,7 @@ exec admission deliberately refuse selected Composefs image replacement.
 | `src/external/darlingserver/src/call.cpp` | Selected Composefs checkout returns `EOPNOTSUPP` before mutating the exec listener. |
 | `src/external/darlingserver/src/process.cpp` | `Process::noteExecCheckout` refuses a selected startup filesystem before publishing an exec attempt. |
 | `src/external/darlingserver/src/process-startup-filesystem.cpp` | First attachment belongs to the retained original native child; fork children and already-replaced images cannot obtain a fresh selected root/table through check-in. |
-| `src/startup/mldr/mldr.c` | Initial registration and managed exec are distinct. The existing exec-image carrier is rejected without its exec transition; a distinct sealed first-launch descriptor now supplies the initial image while dyld uses the bound runtime path. The initial-image contract retains regular-file/signing checks and remains pending hosted execution. |
+| `src/startup/mldr/mldr.c` | Initial registration and managed exec are distinct. The existing exec-image carrier is rejected without its exec transition; a distinct sealed first-launch descriptor supplies the initial image while dyld uses the bound runtime path. The initial-image regular-file/signing contract passes the fourth hosted attempt; later memory and managed-exec profiles retain their separate gates. |
 | `src/external/darlingserver/src/system-config.cpp` and `src/external/darlingserver/src/process.cpp` | Signing defaults to off; the initial Process snapshots current policy and permits its initial image registration. Apply enforcement before constructing that Process. |
 | `cmake/darling_parse_components.cmake`, `src/CMakeLists.txt` and `tools/upstream-sudo/darling-clang` | Existing core runtime selection and source-SDK/matching-library cross-build route; the native Server fixture does not build this Mach-O closure. |
 
