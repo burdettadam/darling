@@ -1,0 +1,139 @@
+{
+  "format_version": 1,
+  "date": "2026-12-05",
+  "scope": "Prepared sequential-read cursor accounting; explicit fixture counts, not guest memory delivery",
+  "root_publisher_commit": "25bc23f0a95330a2d5b1ebe5edf61e2bafee4fc8",
+  "root_publisher_files_sha256": {
+    "tests/image-generation.py": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4",
+    "tools/install/publish-image-generation.py": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9",
+    "cmake/guest-metadata-payloads.py": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d"
+  },
+  "server_baseline_commit": "64388d5dbba57438e75cb25397245da0fefca998",
+  "server_files_sha256": {
+    "internal-include/darlingserver/filesystem-open-description.hpp": "101c85b45dc6425fa9085d61fc2c3c1490e1bf56566cb4562d07fccf4130506a",
+    "src/filesystem-open-description.cpp": "3dd992c4b9a423c94f3dc46a5040b2a381955031d44aab9f6cac558e4c59b89e",
+    "src/process-readonly-filesystem.cpp": "8a85df663e063926d0042c870056c3993a4951515f20aef1ae6255443dc4cccb",
+    "tests/host/open_file_description_test.cpp": "f6f437e445603847e2f56cf2f7a424a52a6d4d421380dce99801e672e3ee5b39",
+    "tests/host/process-filesystem-stubs/darlingserver/process.hpp": "cbc84140959813edaf12333706973c730b426b9aa643dc041f02ea67ebf9540d"
+  },
+  "attempts": [
+    {
+      "log": "open-description-baseline.log",
+      "suite": "open_file_description",
+      "revision": "baseline",
+      "command": [
+        "timeout",
+        "-s",
+        "KILL",
+        "90",
+        "sh",
+        "tests/run-open-file-description.sh"
+      ],
+      "cwd": "/workspace/scratch/d4481a4cc653/darling/src/external/darlingserver",
+      "environment": {},
+      "exit_code": 0,
+      "passed": 218,
+      "total": 218,
+      "bytes": 17765,
+      "sha256": "2117d532b1785983acdbd5d55a26b35f894566fd6fb0362ce143b808276d0f02"
+    },
+    {
+      "log": "process-filesystem-baseline-attempt-1.log",
+      "suite": "process_filesystem",
+      "revision": "baseline",
+      "command": [
+        "timeout",
+        "-s",
+        "KILL",
+        "120",
+        "sh",
+        "tests/run-process-filesystem.sh"
+      ],
+      "cwd": "/workspace/scratch/d4481a4cc653/sequential-server-baseline",
+      "environment": {},
+      "exit_code": 1,
+      "passed": null,
+      "total": null,
+      "bytes": 281,
+      "sha256": "61ff8842bc70851d579e4b7a1dca7fd1046b3b9289fc61dcfae7474b600ae3e1"
+    },
+    {
+      "log": "process-filesystem-baseline-attempt-2.log",
+      "suite": "process_filesystem",
+      "revision": "baseline",
+      "command": [
+        "timeout",
+        "-s",
+        "KILL",
+        "120",
+        "sh",
+        "tests/run-process-filesystem.sh"
+      ],
+      "cwd": "/workspace/scratch/d4481a4cc653/sequential-server-baseline",
+      "environment": {
+        "DSERVER_IMAGE_PUBLISHER_ROOT": "/workspace/scratch/d4481a4cc653/darling"
+      },
+      "exit_code": 0,
+      "passed": 394,
+      "total": 394,
+      "bytes": 31813,
+      "sha256": "2e496d34602690ec0832b624d4953626c854143c1a7093f5f41aa1e401a1dcf1"
+    },
+    {
+      "log": "open-description-candidate-attempt-1.log",
+      "suite": "open_file_description",
+      "revision": "candidate",
+      "command": [
+        "timeout",
+        "-s",
+        "KILL",
+        "180",
+        "sh",
+        "tests/run-open-file-description.sh"
+      ],
+      "cwd": "/workspace/scratch/d4481a4cc653/darling/src/external/darlingserver",
+      "environment": {
+        "DSERVER_IMAGE_PUBLISHER_ROOT": "/workspace/scratch/d4481a4cc653/darling"
+      },
+      "exit_code": 0,
+      "passed": 282,
+      "total": 282,
+      "bytes": 22745,
+      "sha256": "20183c142dcbeeca9799ea2d67f0277578be97468579303ebc04a8bf32b15981"
+    },
+    {
+      "log": "process-filesystem-candidate-attempt-1.log",
+      "suite": "process_filesystem",
+      "revision": "candidate",
+      "command": [
+        "timeout",
+        "-s",
+        "KILL",
+        "180",
+        "sh",
+        "tests/run-process-filesystem.sh"
+      ],
+      "cwd": "/workspace/scratch/d4481a4cc653/darling/src/external/darlingserver",
+      "environment": {
+        "DSERVER_IMAGE_PUBLISHER_ROOT": "/workspace/scratch/d4481a4cc653/darling"
+      },
+      "exit_code": 0,
+      "passed": 394,
+      "total": 394,
+      "bytes": 31813,
+      "sha256": "2e496d34602690ec0832b624d4953626c854143c1a7093f5f41aa1e401a1dcf1"
+    }
+  ],
+  "hosted_status": "pending",
+  "notes": [
+    "The first isolated Process baseline stops because the actual root image publisher path was not supplied. Its output is preserved unchanged; attempt 2 supplies that existing path.",
+    "All source reads use actual native pread. Acceptance counts are trusted fixture inputs.",
+    "Existing Process/Thread test seams do not qualify real Server or guest behavior.",
+    "No new RPC, guest-memory operation, public wrapper routing or held acknowledgment change."
+  ],
+  "server_local_commit": "ada9ff0a39f10b19bee62c54114b049143f22bfe",
+  "server_published_commit": "04d080d0b3844bab07d86b6eb70f68fc33d05cdf",
+  "server_tree": "748a81d15721cf1db882bfd8e8d63cef1e4ed7b9",
+  "server_branch": "work/sudo-sequential-read-accounting",
+  "independent_review": "No correctness blocker; original assertions preserved; 64 added description checks; source and controls remain preparation-only."
+}

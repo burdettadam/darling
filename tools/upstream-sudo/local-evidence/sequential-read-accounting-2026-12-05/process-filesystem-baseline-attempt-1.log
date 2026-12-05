@@ -1,0 +1,1 @@
+BLOCKED: Process filesystem controls require the actual Darling image publisher; set --publisher-root or DSERVER_IMAGE_PUBLISHER_ROOT to a complete Darling source tree. Missing: tests/image-generation.py, tools/install/publish-image-generation.py, cmake/guest-metadata-payloads.py

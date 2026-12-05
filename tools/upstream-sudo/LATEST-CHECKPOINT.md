@@ -59,6 +59,16 @@ checks and 131 adapter checks, zero failures**. The test branch
 `test/sudo-guest-pathname-native` retains that exact source. This is native helper
 coverage; the earlier Mach-O result does not qualify these new guest paths.
 
+Prepared sequential-read accounting in Server
+`04d080d0b3844bab07d86b6eb70f68fc33d05cdf` separates source bytes from accepted
+cursor progress within the existing description lock. Existing trusted reads
+accept the full result. The [implementation and evidence](SEQUENTIAL-READ-ACCOUNTING-2026-12-05.md)
+record partial/zero acceptance, abandonment, state/refusal and alias controls.
+Local suites pass 282/282 description and 394/394 Process controls; hosted
+execution is pending at this source checkpoint.
+This is a prerequisite: no new guest-memory operation or RPC is active. Native
+target/image lifetime and irrevocable completion remain required before delivery.
+
 Remaining gates, in dependency order:
 
 1. Finish guest path routing/metadata policy and sequential delivery that commits

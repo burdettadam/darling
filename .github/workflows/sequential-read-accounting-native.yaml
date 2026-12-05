@@ -1,0 +1,81 @@
+name: Sequential read accounting native controls
+
+on:
+  push:
+    branches: [test/sudo-sequential-read-accounting-native]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sequential-read-accounting-native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sequential_read_accounting_native:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-sequential-read-accounting-native'
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Materialize selected Server source
+        id: sources
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          git config submodule.src/external/darlingserver.url https://github.com/burdettadam/darlingserver.git
+          git submodule update --init --depth 1 -- src/external/darlingserver
+          expected="$(git rev-parse HEAD:src/external/darlingserver)"
+          actual="$(git -C src/external/darlingserver rev-parse HEAD)"
+          [[ "$actual" == "$expected" ]]
+          printf 'Selected src/external/darlingserver at %s\n' "$actual"
+          git -C src/external/darlingserver diff --exit-code HEAD
+          git diff --exit-code HEAD
+      - name: Prepare native compiler dependencies
+        id: dependencies
+        run: |
+          set -euo pipefail
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends gcc g++ python3 libssl-dev
+          cc --version
+          c++ --version
+          python3 --version
+      - name: Run actual shared-description accounting controls
+        id: description
+        env:
+          DSERVER_IMAGE_PUBLISHER_ROOT: ${{ github.workspace }}
+          TMPDIR: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          timeout -s KILL 180 sh src/external/darlingserver/tests/run-open-file-description.sh
+      - name: Run existing Process publication controls
+        id: process
+        if: ${{ !cancelled() && steps.sources.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        env:
+          DSERVER_IMAGE_PUBLISHER_ROOT: ${{ github.workspace }}
+          TMPDIR: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          timeout -s KILL 180 sh src/external/darlingserver/tests/run-process-filesystem.sh
+      - name: Record bounded native outcome
+        if: always()
+        env:
+          SOURCE_OUTCOME: ${{ steps.sources.outcome }}
+          DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          DESCRIPTION_OUTCOME: ${{ steps.description.outcome }}
+          PROCESS_OUTCOME: ${{ steps.process.outcome }}
+        run: |
+          set -euo pipefail
+          {
+            printf '# Sequential read accounting native controls\n\nSource: %s\n\n' "$GITHUB_SHA"
+            printf 'Run: %s:%s\n\nSource selection: %s\n\nDependencies: %s\n\nDescriptions: %s\n\nProcess publication: %s\n\n' \
+              "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$SOURCE_OUTCOME" "$DEPENDENCIES_OUTCOME" "$DESCRIPTION_OUTCOME" "$PROCESS_OUTCOME"
+            printf 'These controls compile selected production Server filesystem components and use actual native file reads, shared descriptions and the root image publisher. Partial delivery counts are supplied explicitly by the fixture; Process/Thread infrastructure uses existing test seams. This is cursor-accounting evidence, not actual guest-memory delivery or full Server/guest qualification. Public routing, cancellation, exec/inheritance and sudo remain unqualified. No cache or artifact upload is used.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          [[ "$SOURCE_OUTCOME" == success && "$DEPENDENCIES_OUTCOME" == success && "$DESCRIPTION_OUTCOME" == success && "$PROCESS_OUTCOME" == success ]]
+          git diff --exit-code HEAD
+          [[ "$(git -C src/external/darlingserver rev-parse HEAD)" == "$(git rev-parse HEAD:src/external/darlingserver)" ]]
+          git -C src/external/darlingserver diff --exit-code HEAD
