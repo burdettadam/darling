@@ -4,14 +4,15 @@
 [shared read-only description milestone](COMPOSEFS-READONLY-OPERATIONS-2026-12-04.md).
 It adds a common counted native memory primitive, a dormant positional-delivery
 adapter operation and positive routing for ordinary pipes created by the Server.
-**The combined native CI result is pending. Public guest ABI qualification is
-false, production selection remains disabled, and unchanged upstream sudo
-remains NOT_QUALIFIED.**
+**The combined native Server/VM gate and frozen-source recovery pass. Public
+guest ABI qualification remains false, production selection remains disabled,
+and unchanged upstream sudo remains NOT_QUALIFIED.**
 
 ## Published source and evidence scope
 
 | Component | Published fork commit | Tree |
 | --- | --- | --- |
+| Executed darling root | `a3e3b41f7c14ff997f0fe85ac79b6857bcb5f501` | `aa64b72d610ce637693cff5711a01668f788bd29` |
 | darlingserver | `2d88fecd0fd10c513c7aee87ca193a47142a2b00` | `29a0251372a39045a329d565cc7fe1ec032bd154` |
 | XNU | `8b96664ca27ff25d5fb7c14fa6d0f6c1d6174f19` | `f3f3477945c2e800597fdee2d933124c9d478ef2` |
 
@@ -21,10 +22,24 @@ results and meaningful failed attempts. All 17 recorded Server-owned files and
 13 recorded XNU files match their published object bytes. The copied historical
 manifests retain their original prepublication base revisions and wording.
 
-This report contains no new native-run qualification. The earlier successful
-Server run cannot establish behavior introduced by these commits. The combined
-root candidate, actual execution receipt and frozen-source recovery result must
-be recorded after the pending native gate.
+The [native result](local-evidence/counted-delivery-pipe-provenance-2026-12-04/native-attempt-1/README.md)
+records [run 47488139366](https://github.com/burdettadam/darling/actions/runs/47488139366),
+attempt 1, job `145574459558`, on the exact combined source above. Its actual
+Server fixture passes **356 assertions** and **39 positive transport
+observations**, with all **16** earlier startup cases, **7** component joins and
+**32** same-UID sibling denials retained. The genuine **30-check memory** and
+**102-check adapter** suites, **23-check ordinary-pipe** suite and previously
+blocked **32 build controls** all pass in the hosted Linux environment.
+
+Frozen-source recovery validates **9,238 tracked source entries** and **843
+compiled project inputs**, including the actual memory/adapter/pipe closure.
+The [verification receipt](local-evidence/counted-delivery-pipe-provenance-2026-12-04/native-attempt-1/verification.json)
+has SHA-256
+`ea0e740626370937e6ff83b0e301e4e3a27414d67bf6ebf4038c9768cd3e9ea6`.
+Original runtime receipts and lossless inventory chunks are preserved without
+rerunning the native job or downloading its saved log again. This is native
+fixture qualification; the guest receive/S2C provider and public Darwin APIs
+remain outside its scope.
 
 ## Common counted memory primitive
 
@@ -137,17 +152,18 @@ UndefinedBehaviorSanitizer pass, with descriptor-count and exact-owner cleanup
 checks enabled. No LeakSanitizer qualification is claimed. The final XNU
 memory/adapter revision has no sanitizer execution claim.
 
-The memory failures remain open qualification failures in this environment.
+The local memory failures remain recorded failures in that environment.
 An independent native syscall probe, outside the helper, also returned
 `-1/EPERM` for self readv and writev and left its destinations unchanged; the
 process reported an active seccomp filter. That corroborates the local
 restriction but does not qualify successful transfer, partial delivery or
 fault behavior. No fallback, skipped case or substituted successful copy was
-added. Likewise, the five CMake-dependent failures remain visible rather than
-being presented as a passing 32-test build suite.
+added. Likewise, the five local CMake-dependent failures remain visible. The
+separate hosted run above passes the actual memory/adapter and all 32 build
+controls; it does not rewrite those earlier outcomes.
 
-The native CI additions should execute these focused commands in the intended
-Linux environment, alongside existing gates:
+The focused commands for the native memory, adapter and related ownership
+controls are:
 
 ```sh
 sh "$server_root/tests/run-native-pipe.sh"
@@ -159,30 +175,34 @@ sh "$xnu_root/darling/tests/readonly-descriptor/run-host.sh" "$server_root" cc
 
 ## Boundaries preserved and next gates
 
-The public read/pread declarations and wrappers, their existing cancellation
+At the executed revisions above, the public read/pread declarations and wrappers,
+their existing cancellation
 points, native syscall routes and the paused push-acknowledgment implementation
 are unchanged. Original before/after hashes are retained. Public `sys_pipe`
 routing is not activated. The private adapter's 4,096-byte limit does not define
 a public short-read rule, and a counted positional copy does not settle shared
 sequential cursor commit, partial delivery, cancellation or restart ordering.
 
-The next finite gates are:
+The native execution and recovery gate is complete for the source above. The
+next finite gates are:
 
-1. **Complete the native execution and recovery gate.** Require the genuine
-   30-check memory suite and 102-check adapter suite to pass, rerun the missing
-   CMake controls, execute the combined actual Server observations, and verify
-   the committed source/compiled/generated/runtime evidence. Preserve this
-   checkpoint's failed local attempts when adding the native result.
-2. **Establish the source-bound initial Mach-O bootstrap separately.** Bind the
+1. **Establish the source-bound initial Mach-O bootstrap separately.** Bind the
    matching loader, dyld, libSystem and signing/runtime closure and execute the
-   bounded initial credential probe. This report does not qualify that parallel
-   work or remove the selected-image exec guards.
-3. **Finish one coherent public read-only guest profile before activation.**
-   Resolve count/result ABI widths, guest metadata and supported descriptor
+   bounded initial credential probe. The first separate
+   [run 47488141176](https://github.com/burdettadam/darling/actions/runs/47488141176)
+   failed during the core build: the kernel-async test fixture lacks the new
+   `Server::postThreadWake` definition. No Mach-O guest executed. The
+   [fixture repair](initial-macho/local-evidence/kernel-async-repair/README.md)
+   and original failure are now preserved; actual bootstrap execution remains
+   the separate gate.
+   This report does not remove the selected-image exec guards.
+2. **Finish one coherent public read-only guest profile before activation.**
+   The [count-width correction](local-evidence/read-count-width-2026-12-04/README.md)
+   passes focused host controls. Qualify the actual guest ABI, metadata and supported descriptor
    operations, native/internal pipe routing, authenticated imports and bounded
    retention, cancellation/restart, and sequential delivery ordering. Execute
    the profile through public APIs and the actual guest provider.
-4. **Retain installation and sudo as later outcome gates.** Writable namespace
+3. **Retain installation and sudo as later outcome gates.** Writable namespace
    and metadata behavior, broader guest compatibility, authenticated descriptor
    inheritance and executable-image transitions remain necessary. These native
    primitives alone do not install general applications or run unchanged sudo.

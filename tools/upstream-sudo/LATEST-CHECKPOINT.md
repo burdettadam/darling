@@ -10,6 +10,77 @@ acceptance-ledger validation as a routine gate.
 
 ## Current continuation
 
+The [counted positional delivery and owned ordinary-pipe milestone](COUNTED-DELIVERY-PIPE-PROVENANCE-2026-12-04.md)
+**passes its actual native Server/VM gate and frozen-source recovery**.
+[Run 47488139366](https://github.com/burdettadam/darling/actions/runs/47488139366),
+attempt 1, job `145574459558`, executes root
+`a3e3b41f7c14ff997f0fe85ac79b6857bcb5f501`, tree
+`aa64b72d610ce637693cff5711a01668f788bd29`, selecting Server
+`2d88fecd0fd10c513c7aee87ca193a47142a2b00`, tree
+`29a0251372a39045a329d565cc7fe1ec032bd154`, and XNU
+`8b96664ca27ff25d5fb7c14fa6d0f6c1d6174f19`, tree
+`f3f3477945c2e800597fdee2d933124c9d478ef2`.
+
+The genuine **30-check counted-memory**, **102-check adapter** and **23-check
+ordinary-pipe** suites pass with zero failures. The actual native Server fixture
+passes **356 assertions** and **39 positive transport observations**, including
+partial positional delivery without cursor movement and positive pipe
+provenance/retirement. All **16** startup cases, **7** component joins and **32**
+sibling denials pass, with the required lifetime, GC and cleanup boundaries.
+CI additionally passes **36 VM, 48 startup, 14 Server, 32 build, 11 dependency
+and 19 source-FD tests**, **71 coordinator** and **18 startup-filesystem
+assertions**, without skips. Earlier local EPERM, sanitizer-environment and
+missing-CMake failures remain preserved with their original outcomes.
+
+Frozen-source recovery verifies **9,238 tracked source entries** and **843
+compiled project inputs**. The
+[verification receipt](local-evidence/counted-delivery-pipe-provenance-2026-12-04/native-attempt-1/verification.json)
+has SHA-256
+`ea0e740626370937e6ff83b0e301e4e3a27414d67bf6ebf4038c9768cd3e9ea6`.
+The [native evidence index](local-evidence/counted-delivery-pipe-provenance-2026-12-04/native-attempt-1/README.md)
+binds unchanged original receipts and verified lossless native/build inventories.
+Publication reuses the already recovered evidence; no completed native run or
+log download needs repeating.
+
+**Next: complete the initial Mach-O bootstrap, then the public guest profile.**
+The [source-bound first-launch profile](initial-macho/README.md) was published
+in the same root candidate and executed separately in
+[run 47488141176](https://github.com/burdettadam/darling/actions/runs/47488141176).
+Its core build failed linking `dserver_kernel_async_test` because that fixture
+omitted production scoped-wake methods. No Mach-O guest ran. The
+[original failure](initial-macho/local-evidence/native-attempt-1/README.md) is
+preserved. Server `79cd8ba14bc11d181373a4c2c13a68074908a17c` repairs the
+extraction; the existing 16 async checks and actual CMake target/CTest pass.
+The actual signed/unsigned/tampered initial-launch cases remain the next gate.
+
+XNU `2c7ac55e4b9cf98e49ddcf375f988784413fb727` also corrects the public
+read/pread byte-count width: the baseline dispatched 17 bytes from a request
+for 4,294,967,313; the corrected wrapper retains the original full count. The
+[34-check host control](local-evidence/read-count-width-2026-12-04/README.md)
+passes through the actual generic C dispatcher, preserves cancellation/errno
+routes and covers BPF hook forwarding. The real Mach-O emulation build and
+guest execution remain for the initial profile. No public managed route is
+activated by this width correction.
+The successful counted-delivery profile does not establish this separate gate.
+
+Public Darwin read/pread/pipe routing, the actual guest receive/S2C provider,
+complete metadata/open policy, sequential delivery and cancellation ordering,
+authenticated descriptor imports, and fork/exec inheritance remain open.
+Production selection stays disabled, the selected exec guard and paused
+acknowledgment boundary remain in place, and the full guest ledger remains
+**9 passed / 10 failed / 5 not run**. General app installation, launchd, managed
+Mach-O execution and unchanged sudo remain unqualified.
+
+The completed source journals are `publish-counted-memory-xnu`,
+`publish-counted-pipe-server` and `publish-counted-initial-root-complete` under
+`/workspace/scratch/0f3db3f6377a`. The incomplete earlier
+`publish-counted-initial-root` staging journal was superseded by the completed
+root publication; do not replay it. Both native test branches were dispatched
+from the executed root above. Verify their live heads before advancing them;
+results-only commits must not replace historical executed-source identities.
+
+### Previous verified read-only operations and adapter
+
 The [shared read-only operations and dormant Darwin adapter](COMPOSEFS-READONLY-OPERATIONS-2026-12-04.md)
 **pass their actual native Server/VM gate and frozen-source recovery**.
 The new operations share the existing server-owned cursor and flags. The actual
@@ -42,10 +113,11 @@ The run passed on its first attempt; its full log was fetched once. The
 [evidence index](local-evidence/readonly-description-operations-2026-12-04/README.md)
 preserves local successes/failures and lossless native inventories.
 
-**Next: public guest boundaries and initial Mach-O startup.** The
-[next milestone](READONLY-DESCRIPTOR-NEXT.md) describes parallel counted
+At that checkpoint, the [next milestone](READONLY-DESCRIPTOR-NEXT.md) described parallel counted
 guest-memory delivery, ordinary-pipe provenance, complete metadata/open policy
-and a source-bound initial loader/runtime fixture. The existing selected exec
+and a source-bound initial loader/runtime fixture. Counted delivery and pipe
+provenance are now verified above; the remaining public and initial-launch
+boundaries retain their separate gates. The existing selected exec
 guard, paused acknowledgment path and descriptor ownership boundaries remain.
 Production selection stays disabled; the full guest ledger remains
 **9 passed / 10 failed / 5 not run**. Public Darwin file operations, fork/exec
@@ -563,8 +635,8 @@ The earlier main-merge build scope below remains historical to that checkpoint.
 | Repository | Branch | Current source |
 | --- | --- | --- |
 | `burdettadam/darling` | `work/sudo-metadata-exec-batch` | This checkpoint's published root tree; verify the live branch head. |
-| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `aeda684071f268654ea6877ef01f32ea3acfc3e0` |
-| `burdettadam/darling-xnu` | `work/sudo-owner-denial` | `55a8753bc9a8580f121e6eab9ba9a444f536e9c6` |
+| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `79cd8ba14bc11d181373a4c2c13a68074908a17c` |
+| `burdettadam/darling-xnu` | `work/sudo-owner-denial` | `2c7ac55e4b9cf98e49ddcf375f988784413fb727` |
 | `burdettadam/darling-Libinfo` | `fix/cold-account-initialization` | `0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8` |
 | `burdettadam/darling-openssl_certificates` | `work/producer-guest-metadata` | `41a7d1cb2d296c5cff9d3ae8872f27872cb31313` |
 | `burdettadam/darling-liblzma` | `work/producer-guest-metadata` | `5571a7bf2915eb43165e84d53cd298041dc6b7a1` |

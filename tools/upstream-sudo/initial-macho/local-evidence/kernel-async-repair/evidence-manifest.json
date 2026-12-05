@@ -1,0 +1,30 @@
+{
+  "kernel-async-before.log": {
+    "bytes": 3838,
+    "sha256": "44d6a8dffa804d5c3bce033c4849ac4e8320a845c5fb059e6de1e3ec8fb7399a"
+  },
+  "kernel-async-after.log": {
+    "bytes": 4636,
+    "sha256": "4a01bb29a268356050e077d007de967dba56aff8a33004a7d1810de2a2f39b1d"
+  },
+  "cmake-configure.log": {
+    "bytes": 800,
+    "sha256": "449584e0bf54a7b180abfa0f6a0af226e85bebdee1ad2cd296e4d0ae3caa43c9"
+  },
+  "cmake-build.log": {
+    "bytes": 1467,
+    "sha256": "4e5fda905789b47ebb4e38574fad48d291fbce84b53cf3a4094c0e68d7badda6"
+  },
+  "cmake-configure-after.log": {
+    "bytes": 155,
+    "sha256": "d884fcec92bcd125020afae69277c35ccd214c4f67d33e06487f62eb1c5a1f1d"
+  },
+  "cmake-build-after.log": {
+    "bytes": 3899,
+    "sha256": "ebea235ae54a7e1c658857c3144ac616b627c652578c6530d2681ba4823f6873"
+  },
+  "cmake-ctest.log": {
+    "bytes": 375,
+    "sha256": "b218ed9a196ef006b7a3940e23e2ad9763ceca3e39d52b330329a98b45febd1e"
+  }
+}

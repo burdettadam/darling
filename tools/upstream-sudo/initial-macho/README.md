@@ -6,10 +6,30 @@ path. It builds the production core and executes the existing
 startup child. The target is one successful signed Mach-O invocation, with
 unsigned and modified copies refused by the existing signing gate.
 
-The source implementation and local controls are ready for hosted execution.
+The first hosted attempt failed during the core build before guest execution.
+The missing scoped-wake implementations in its kernel-async fixture are now
+included from the production Server source. The focused test and actual CMake
+target pass; the full hosted initial-execution gate remains pending.
 Local contract controls do **not** qualify a Mach-O launch. A successful hosted
 receipt must separately bind the built core, native Server fixture, selected
 startup observations, actual policy output, signing state and final cleanup.
+
+## Recovered first attempt and build correction
+
+[Run 47488141176](https://github.com/burdettadam/darling/actions/runs/47488141176)
+at root `a3e3b41f7c14ff997f0fe85ac79b6857bcb5f501` failed linking
+`dserver_kernel_async_test`. Its fixture extracts the production
+`Thread::runBlocking()` but omitted the two production scheduler methods that
+the scoped wake path calls. Server
+`79cd8ba14bc11d181373a4c2c13a68074908a17c` includes those method bodies through
+the existing extractor. No runtime implementation or test selection changes.
+
+The [original hosted failure](local-evidence/native-attempt-1/README.md) is
+preserved with source/workflow bindings. The
+[local correction evidence](local-evidence/kernel-async-repair/README.md)
+reproduces that link failure before the change, passes all 16 existing async
+checks after it, and builds the actual CMake target with its CTest passing.
+These controls qualify the fixture repair, not Mach-O guest execution.
 
 ## Ownership and signing boundary
 

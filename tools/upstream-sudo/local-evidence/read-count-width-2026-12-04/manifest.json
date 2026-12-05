@@ -1,0 +1,19 @@
+{
+  "files": {
+    "baseline.log": {
+      "bytes": 62,
+      "sha256": "ba2d80141ba47c275ee1e14852912e36e7e0f14d058c6ce8cd830eae7961a481"
+    },
+    "corrected.log": {
+      "bytes": 70,
+      "sha256": "beb99bfdc955e4fb131aa6ead11217f4e38c474931f40ba1c3e5fac11d346513"
+    },
+    "final.log": {
+      "bytes": 34,
+      "sha256": "0e791e50bc9cf0dd60f8c78e4f6bb635d4da0729fd870213d4f200e35d84c71a"
+    }
+  },
+  "format": 1,
+  "source_commit": "2c7ac55e4b9cf98e49ddcf375f988784413fb727",
+  "source_parent": "8b96664ca27ff25d5fb7c14fa6d0f6c1d6174f19"
+}

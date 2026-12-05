@@ -1,18 +1,29 @@
-# Counted delivery and ordinary-pipe provenance: local evidence
+# Counted delivery and ordinary-pipe provenance: evidence
 
-Checkpoint: 4 December 2026, America/Denver. **Native CI is pending. Public
-Darwin descriptor and guest-memory ABI qualification remain false. Unchanged
-upstream sudo remains NOT_QUALIFIED.**
+Checkpoint: 4 December 2026, America/Denver. **The native Server/VM gate and
+frozen-source recovery pass. Public Darwin descriptor and guest-memory ABI
+qualification remain false. Unchanged upstream sudo remains NOT_QUALIFIED.**
 
 The [checkpoint report](../../COUNTED-DELIVERY-PIPE-PROVENANCE-2026-12-04.md)
 describes the implementation, evidence limits and next gates. This directory
-preserves the focused local attempts before the combined native execution.
+preserves the focused local attempts and the separate successful native result.
+
+[Native attempt 1](native-attempt-1/README.md), run `47488139366`, executes root
+`a3e3b41f7c14ff997f0fe85ac79b6857bcb5f501` and passes **356 actual Server
+assertions**, all **39 positive transport observations**, **30 memory checks**,
+**102 adapter checks**, **23 ordinary-pipe checks** and all **32 build
+controls**. All sixteen earlier startup cases and seven joins remain passing.
+The native directory contains the original verified receipts, source/runtime
+bindings and lossless inventories; this result does not change any earlier
+local failure or claim public guest execution.
 
 ## Exact preservation and source binding
 
 [manifest.json](manifest.json) records each copied file's original path, byte
 length and SHA-256. Every copied file was compared byte for byte with its source.
-[SHA256SUMS](SHA256SUMS) covers this evidence directory, excluding itself.
+[SHA256SUMS](SHA256SUMS) covers this evidence directory, excluding itself. The
+new [native publication manifest](native-attempt-1/publication.json) separately
+binds its copied original receipts and lossless chunks.
 No failure output, timestamp, base revision or historical metadata was rewritten.
 
 The original manifests describe work captured before publication. Their recorded
@@ -23,9 +34,10 @@ bytes now match these published fork objects:
 | Server | `2d88fecd0fd10c513c7aee87ca193a47142a2b00` | `29a0251372a39045a329d565cc7fe1ec032bd154` | 17 |
 | XNU | `8b96664ca27ff25d5fb7c14fa6d0f6c1d6174f19` | `f3f3477945c2e800597fdee2d933124c9d478ef2` | 13 |
 
-These are file-content checks against the committed objects. They are not a
-claim that a new combined native build has executed or that historical root
-integration logs identify a frozen root candidate.
+Those local manifest comparisons are file-content checks against the committed
+objects. They do not give the historical local integration logs a frozen root
+identity. The separate native attempt binds its own executed root and source
+composition explicitly.
 
 ## Preserved groups
 
@@ -34,6 +46,7 @@ integration logs identify a frozen root candidate.
 | [pipe-provenance-next](pipe-provenance-next/manifest.json) | Native O_PATH probe source/log, component and Process checks, transport checks, sanitizer attempts, owned-source and prior-131-ABI hashes. |
 | [guest-memory-next-evidence-2026-12-04](guest-memory-next-evidence-2026-12-04/README.md) | Original memory and adapter attempts, exact command/exit metadata, independent native EPERM probe, source manifest and unchanged public-boundary hashes. |
 | [counted-pipe-integration-evidence](counted-pipe-integration-evidence/build-controls-attempt-1.log) | Root build, recovery and Server receipt controls, including five missing-CMake failures. |
+| [native-attempt-1](native-attempt-1/README.md) | Successful actual Server/VM run and frozen-source recovery, unchanged source/runtime receipts and verified lossless inventory chunks. |
 
 The native probe's executable and reproducible baseline generator outputs were
 not copied. The small original O_PATH probe source is retained. No environment
@@ -66,21 +79,24 @@ UndefinedBehaviorSanitizer execution, not LeakSanitizer. Descriptor-count and
 exact-owner cleanup checks remain enabled. The final XNU memory/adapter revision
 has no sanitizer execution claim.
 
-The memory failures remain failures. A separate raw native self-copy probe also
+The local memory failures remain failures. A separate raw native self-copy probe also
 returned `-1/EPERM` for both `process_vm_readv` and `process_vm_writev`, with
 unchanged destinations and a reported seccomp filter. The evidence supports an
-environment restriction; it does not qualify full, short or faulting transfers.
+environment restriction; that local probe does not qualify full, short or faulting transfers.
 No successful-copy substitute, accepted EPERM result or skipped case was added.
+The separate hosted native run now passes the genuine transfer and build
+controls. It adds a successful source-bound result without normalizing the
+earlier outcomes.
 
 ## Native and public gates
 
-The pending native run must build and execute the exact production common memory
-module and dormant XNU adapter with the generated RPC provider and actual Server.
-It must establish real full/short/fault delivery, unchanged positional cursor,
-owned-pipe routes, ordinary endpoint behavior and Process retirement, then pass
-source-bound receipt recovery. It must also run the previously blocked memory
-and CMake-dependent controls in the intended environment.
+The completed native run builds and executes the exact production common memory
+module and dormant XNU adapter with the generated native RPC provider and actual
+Server. Its verified result establishes full/short/fault delivery, an unchanged
+positional cursor, owned-pipe routes, ordinary endpoint behavior and Process
+retirement. The previously blocked memory and CMake-dependent controls pass in
+the intended hosted environment.
 
-A successful native run still would not qualify the XNU guest receive/S2C
+This native run does not qualify the XNU guest receive/S2C
 provider, public read/pread/pipe wrappers, cancellation, Mach-O execution,
 fork/exec descriptor inheritance, general installation or unchanged sudo.

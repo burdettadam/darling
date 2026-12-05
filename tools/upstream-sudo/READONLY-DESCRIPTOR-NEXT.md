@@ -11,7 +11,8 @@ The source now implements **shared sequential read, seek, recorded description
 status, file-status flags and explicit descriptor classification**, alongside
 the earlier status/open/read-at transport. All native aliases retain one
 server-owned open description and cursor. The matching private protocol remains
-version 1 and advertises the implemented capability mask 255.
+version 1 and advertises capability mask 511, including Server-created ordinary
+pipes.
 
 The dormant XNU adapter captures a native `F_DUPFD_CLOEXEC` alias before
 negotiation and classification, then retains that same object for managed
@@ -22,11 +23,13 @@ ordinary receives retain their existing behavior. The existing paused
 acknowledgment implementation is unchanged.
 
 The adapter publishes the recorded metadata tuple and converts only its stated
-read-access/append status subset. It uses trusted internal memory and negative
-Linux errno. It does not supply a public Darwin stat structure, public guest
-memory handling or syscall cancellation semantics. No public wrapper calls it.
-Every unknown FIFO object is conservatively refused, including read and
-read/write endpoints; ordinary pipe routing remains a public-activation gate.
+read-access/append status subset. Its trusted-memory operations use negative Linux errno; the additional
+private positional guest-delivery operation uses the common counted copyout.
+It does not supply a public Darwin stat structure, sequential guest delivery
+or syscall cancellation semantics. No public wrapper calls it. Every unknown
+FIFO is conservatively refused, including read and read/write endpoints.
+Server-owned ordinary-pipe provenance now permits explicit native
+classification; public pipe routing and general imports remain open.
 
 The source-only checkpoint was followed by successful native
 [run 47480654679, attempt 1](https://github.com/burdettadam/darling/actions/runs/47480654679)
@@ -46,33 +49,30 @@ provider; it does not execute Mach-O code or the XNU guest provider. See the
 
 ## Next development streams
 
-The native gate above is complete. The following bounded source work can proceed
-in parallel while public routing remains dormant:
+The earlier native gate above and the subsequent
+[counted-delivery/ordinary-pipe native gate](COUNTED-DELIVERY-PIPE-PROVENANCE-2026-12-04.md)
+are complete. The current state is:
 
-1. **Counted guest memory delivery, then positional reads.** First implement a
-   shared lower-level copy primitive around native `process_vm_readv` /
-   `process_vm_writev` that preserves the actual byte count. Existing
-   `sq_copyin` / `sq_copyout` in XNU emulation
-   `src/xnu_syscall/mach/impl/mach_sq.c` and
-   Server `Process::_readOrWriteMemory` in `src/process.cpp` report only complete
-   transfer success. Preserve those callers' complete-object contract; a failed
-   copy can already have changed a destination prefix, as the Server
-   `tests/host/process_memory_test.cpp` demonstrates. Qualify bounded positional
-   delivery first, with zero-length, inaccessible-page and positive-short-copy
-   controls. Audit the current `int len` read/pread declarations, dispatch and
-   result widths before claiming public count support. Sequential cursor commit,
-   partial delivery, cancellation and restart ordering remain a separate design
-   and acceptance gate; a later copy cannot undo an already committed cursor.
-2. **Positive ordinary-pipe provenance.** The proposed next slice is a
-   Process-owned record of ordinary pipes created by the Server, permitting
-   native classification only through that owned provenance. This is
-   **unimplemented and requires native controls**. An identity-only pin must
-   establish that tracking cannot retain a reader/writer in a way that delays
-   EOF or suppresses `EPIPE`, including alias close, descriptor reuse and Process
-   retirement. Unknown FIFO objects and imported `SCM_RIGHTS` FIFO endpoints
-   remain terminal refusals; matching an untrusted FIFO or receiving a
-   classification error never permits native fallback.
-3. **Source-bound initial Mach-O bootstrap.** Build the existing production
+1. **Counted positional guest delivery: native-qualified.** The common
+   `darling_copyin_counted` / `darling_copyout_counted` primitive preserves
+   native transfer counts. Existing complete-object callers retain their
+   Boolean contract. The private positional adapter handles zero length,
+   inaccessible pages and positive short copies without changing the shared
+   cursor. The public read/pread count-width correction passes its focused
+   C-dispatch control; guest execution and public managed routing remain open.
+   Sequential cursor commit, partial delivery, cancellation and restart
+   ordering require their own coherent design and acceptance gate.
+2. **Positive ordinary-pipe provenance: native-qualified.** Server-created
+   pipes use a Process-owned record with an identity-only `O_PATH` pin. Native
+   controls establish that the pin does not delay EOF or suppress `EPIPE`.
+   Alias close, replacement and Process retirement are covered. Unknown and
+   foreign FIFO endpoints remain terminal refusals; general authenticated
+   imports and public `sys_pipe` routing remain open. Records are deliberately
+   retained until image/Process retirement under the shared 256-slot bound.
+3. **Source-bound initial Mach-O bootstrap: implemented, runtime pending.**
+   The [first hosted attempt](initial-macho/local-evidence/native-attempt-1/README.md)
+   failed during core fixture linkage; its scoped-wake extraction is corrected
+   and locally verified. Complete the existing production
    `COMPONENTS=core`, Mach-O-enabled, x86-64 graph: matching `mldr`, dyld,
    libSystem/libsystem_kernel, linker and signer. Build and sign the existing
    `tools/upstream-sudo/policy/command.c` and run its `caller` mode as the first
@@ -116,7 +116,7 @@ exec admission deliberately refuse selected Composefs image replacement.
 | `src/external/darlingserver/src/call.cpp` | Selected Composefs checkout returns `EOPNOTSUPP` before mutating the exec listener. |
 | `src/external/darlingserver/src/process.cpp` | `Process::noteExecCheckout` refuses a selected startup filesystem before publishing an exec attempt. |
 | `src/external/darlingserver/src/process-startup-filesystem.cpp` | First attachment belongs to the retained original native child; fork children and already-replaced images cannot obtain a fresh selected root/table through check-in. |
-| `src/startup/mldr/mldr.c` | Initial registration and managed exec are distinct. The existing exec-image carrier is rejected without its exec transition; initial images and dyld still use pathnames. An independently owned initial-image contract must retain the existing regular-file/signing checks. |
+| `src/startup/mldr/mldr.c` | Initial registration and managed exec are distinct. The existing exec-image carrier is rejected without its exec transition; a distinct sealed first-launch descriptor now supplies the initial image while dyld uses the bound runtime path. The initial-image contract retains regular-file/signing checks and remains pending hosted execution. |
 | `src/external/darlingserver/src/system-config.cpp` and `src/external/darlingserver/src/process.cpp` | Signing defaults to off; the initial Process snapshots current policy and permits its initial image registration. Apply enforcement before constructing that Process. |
 | `cmake/darling_parse_components.cmake`, `src/CMakeLists.txt` and `tools/upstream-sudo/darling-clang` | Existing core runtime selection and source-SDK/matching-library cross-build route; the native Server fixture does not build this Mach-O closure. |
 
@@ -206,8 +206,10 @@ limits to newly received leases and retain per-alias descriptor flags.
 
 - Establish counted, fault-safe guest input/output-memory handling and qualify
   positional delivery before public sequential reads. Preserve the wrappers'
-  `CANCELATION_POINT` / `LINUX_SYSCALL_C` split and audit their current `int len`
-  ABI before supporting counts beyond one private RPC. Specify cursor commit,
+  `CANCELATION_POINT` / `LINUX_SYSCALL_C` split. The `read`/`pread` wrappers now
+  retain `size_t` counts and native `long` results; the focused C dispatcher
+  control passes, while the actual guest ABI gate remains pending. This width
+  correction supplies no public chunking or sequential-delivery policy. Specify cursor commit,
   delivered bytes and caller-visible interruption together, including lost
   replies or failed output copies. Do not automatically retry a possibly
   committed operation or use trusted-buffer `memcpy` as guest copyout.
