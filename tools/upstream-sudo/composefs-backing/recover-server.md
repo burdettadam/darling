@@ -19,7 +19,7 @@ python3 -I -B tools/upstream-sudo/composefs-backing/recover-server.py \
   --expected-vm-tests 27 \
   --expected-startup-tests 48 \
   --expected-server-tests 11 \
-  --expected-build-tests 16 \
+  --expected-build-tests 24 \
   --expected-coordinator-checks 71 \
   --expected-startup-filesystem-checks 18
 ```
@@ -89,6 +89,13 @@ repository trees. Recovery verifies the frozen builder's exact declared closure
 contract and enumerates those trees from the selected commits. The bootstrap,
 XNU and libpthread commits must match the exact root gitlinks; all five recorded
 tree IDs must match their Git objects.
+
+Git source names permit a literal `@`, as required by the six tracked
+`osfmk/console/art/ProgressBar*@2x.png` filenames in the pinned XNU tree.
+This allowance applies only when enumerating Git source objects. Generated
+and frozen validator paths retain their existing grammar. All relative names
+remain bounded and reject absolute paths, empty components, `.` and `..`,
+whitespace, control characters and backslashes.
 
 Every declared regular file is checked against its Git blob's byte count and
 SHA-256. Every declared symlink is checked against the tracked target string and
@@ -166,8 +173,9 @@ python3 -I -B tools/upstream-sudo/composefs-backing/test-server-recovery.py
 
 These controls use temporary Git repositories and deliberately invented JSON.
 They test exact commit/tree/gitlink/blob and symlink binding; coherent source
-substitutions; omitted conservative inputs; compiler and generated-input escape
-refusal; binary and runtime identity; immutable original log-group extraction;
+substitutions; the pinned XNU image names with synthetic contents; unchanged
+path and generated-input refusals; omitted conservative inputs; compiler and
+generated-input escape refusal; binary and runtime identity; immutable original log-group extraction;
 all seven unchanged guest outputs through the actual historical extractor;
 independent policy/GC joins; failure preservation; duplicate JSON keys; and the
 six Python/two C++ CI summaries. They run no compiler, native fixture or guest,

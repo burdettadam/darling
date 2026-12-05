@@ -197,44 +197,134 @@ def compile_equivalence(checkout, build):
             'fixture_sources': len(fixture), 'compile_commands': {'bytes': len(raw), 'sha256': digest(raw)}}
 
 
+def make_dependencies(raw):
+    """Read the literal Make rules emitted by native compilers and linkers.
+
+    Targets (including empty -MP/linker rules) are not prerequisites. This is
+    deliberately not a Make evaluator: variables, recipes, order-only rules and
+    unsupported syntax are refused rather than dropped or executed.
+    """
+    raw = raw.replace('\r\n', '\n')
+    require(not re.search(r'[\x00-\x08\x0b-\x1f\x7f]', raw), 'unsupported Make dependency control character')
+    if not raw.endswith('\n'):
+        raw += '\n'
+    dependencies, words, word = [], [], []
+    targets = None
+    rules = 0
+
+    def finish_word():
+        if word:
+            words.append(''.join(word))
+            word.clear()
+
+    index = 0
+    while index < len(raw):
+        character = raw[index]
+        if character == '\\':
+            end = index
+            while end < len(raw) and raw[end] == '\\':
+                end += 1
+            count = end - index
+            following = raw[end] if end < len(raw) else ''
+            if following in (' ', '\t', '#', ':', '\n'):
+                word.extend('\\' * (count // 2))
+                if count % 2:
+                    if following == '\n':
+                        finish_word()
+                    else:
+                        word.append(following)
+                    index = end + 1
+                    continue
+            else:
+                # Backslashes before ordinary filename characters are literal
+                # in Make; shell tokenization would incorrectly remove them.
+                word.extend('\\' * count)
+            index = end
+            continue
+        if character == '$':
+            require(raw[index:index + 2] == '$$', 'Make dependency variables are unsupported')
+            word.append('$')
+            index += 2
+            continue
+        require(character not in (';', '|', '='), 'unsupported Make dependency recipe or rule operator')
+        if character == '#':
+            index = raw.index('\n', index)
+            continue
+        if character in (' ', '\t'):
+            require(character != '\t' or targets is not None or words or word,
+                    'Make dependency recipes are unsupported')
+            finish_word()
+        elif character == ':':
+            finish_word()
+            require(targets is None and words, 'invalid or unsupported Make dependency rule separator')
+            targets, words = words, []
+        elif character == '\n':
+            finish_word()
+            if targets is not None or words:
+                require(targets, 'Make dependency rule has no target separator')
+                dependencies.extend(words)
+                rules += 1
+            targets, words = None, []
+        else:
+            word.append(character)
+        index += 1
+    require(targets is None and not words and not word, 'unterminated Make dependency continuation')
+    require(rules > 0, 'Make dependency file contains no rules')
+    return dependencies
+
+
+def dependency_directory(depfile, build):
+    """CMake invokes a target's compiler/linker from its binary directory."""
+    parts = depfile.relative_to(build).parts
+    owners = [index for index in range(len(parts) - 1)
+              if parts[index] == 'CMakeFiles' and parts[index + 1].endswith('.dir')]
+    require(len(owners) <= 1, 'ambiguous CMake dependency working directory')
+    if owners:
+        return build.joinpath(*parts[:owners[0]])
+    require(depfile.parent == build, 'unknown dependency working directory')
+    return build
+
+
 def dependency_inventory(checkout, build, sources):
     dependencies, generated, system = {}, {}, {}
     depfiles = sorted(build.rglob('*.d'))
     require(depfiles, 'native compiler dependency files are absent')
     for depfile in depfiles:
-        raw = depfile.read_text(encoding='utf-8').replace('\\\n', ' ')
-        if ': ' not in raw:
-            continue
-        # This adapter refuses whitespace/colon in checkout/build paths. The
-        # remaining Make escaping of system headers is handled by shlex.
-        for name in shlex.split(raw.split(': ', 1)[1]):
-            path = Path(name)
-            if not path.is_absolute():
-                path = build / path
-            require(path.exists(), 'missing compiler dependency: ' + str(path))
-            if path.is_relative_to(checkout):
-                # Bootstrap's actual public headers traverse tracked SDK
-                # symlinks. Bind the entire maps above and verify the real
-                # compiler input resolves to a separately hashed source file.
+        try:
+            depfile_metadata = regular(depfile, MAX_INVENTORY)
+            directory = dependency_directory(depfile, build)
+            for name in make_dependencies(depfile.read_text(encoding='utf-8')):
+                path = Path(name)
+                if not path.is_absolute():
+                    path = directory / path
+                require(path.exists(), 'missing compiler/linker dependency: ' + str(path))
                 resolved = path.resolve(strict=True)
-                require(resolved.is_relative_to(checkout), 'project compiler dependency escapes checkout')
-                key = str(resolved.relative_to(checkout))
-                require(key in sources['files'] and sources['files'][key]['kind'] == 'file',
-                        'compiler input outside bound source closure: ' + key)
-                dependencies[key] = sources['files'][key]
-            elif path.is_relative_to(build):
-                # Production includes use lexical ../ components (for example
-                # duct-tape/../include/rpc.h). Record the exact canonical input,
-                # so the downstream bounded-path verifier need not accept '..'.
-                resolved = path.resolve(strict=True)
-                require(resolved.is_relative_to(build), 'generated compiler dependency escapes build')
-                generated[str(resolved.relative_to(build))] = regular(resolved)
-            else:
-                resolved = path.resolve(strict=True)
-                # Clang commonly spells libstdc++ headers through gcc/../../..
-                # paths. Both live verification and offline recovery consume
-                # canonical absolute keys for the actual system header bytes.
-                system[str(resolved)] = {'resolved_path': str(resolved), **regular(resolved)}
+                if path.is_relative_to(checkout):
+                    # The original SDK links must still resolve to pinned files.
+                    require(resolved.is_relative_to(checkout), 'project compiler dependency escapes checkout')
+                    key = str(resolved.relative_to(checkout))
+                    require(key in sources['files'] and sources['files'][key]['kind'] == 'file',
+                            'compiler input outside bound source closure: ' + key)
+                    dependencies[key] = sources['files'][key]
+                elif path.is_relative_to(build):
+                    # Linker records also consume real objects/static archives.
+                    require(resolved.is_relative_to(build), 'generated compiler dependency escapes build')
+                    key = str(resolved.relative_to(build))
+                    require(len(key) <= 4096 and re.fullmatch('[A-Za-z0-9_./+-]+', key),
+                            'unsupported generated dependency path: ' + key)
+                    generated[key] = regular(resolved)
+                else:
+                    key = str(resolved)
+                    require(len(key) <= 4096 and not re.search(r'\s|:|[\x00-\x1f]', key),
+                            'unsupported system dependency path: ' + key)
+                    system[key] = {'resolved_path': key, **regular(resolved)}
+            key = str(depfile.relative_to(build))
+            require(len(key) <= 4096 and re.fullmatch('[A-Za-z0-9_./+-]+', key),
+                    'unsupported dependency record path: ' + key)
+            require(depfile_metadata == regular(depfile, MAX_INVENTORY), 'dependency file changed during parsing')
+            generated[key] = depfile_metadata
+        except (OSError, RuntimeError, ValueError) as error:
+            raise RuntimeError('dependency file ' + str(depfile) + ': ' + str(error)) from error
     for pattern in ('CMakeCache.txt', 'compile_commands.json', 'server-startup-targets.json',
                     '**/link.txt', '**/flags.make', '**/build.make', '**/DependInfo.cmake',
                     'build-mig', 'src/startup/rtsig.h', 'src/include/darling-config.h',

@@ -53,6 +53,48 @@ passes **16 controls**, including real CMake/G++ scope models for both threading
 settings and rejection of the previous target-only configuration. This remains
 build-adapter validation, not native Server execution.
 
+## Third CI attempt
+
+[Run 47465188900](https://github.com/burdettadam/darling/actions/runs/47465188900),
+workflow attempt 1, job `145500110309`, executed root
+`a011a8be3233fed8adafe04d31753118573a9448`, tree
+`fabb27bfd3f53618f19d7c81a2e0d25f8f3201e6`. All six Python suites passed with
+zero skips: 27 VM, 48 startup, 11 Server, 16 build, 11 dependency and 19 source-FD
+tests. Coordinator and owner checks again passed 71 and 18 assertions.
+
+Both `darlingserver` and `server-startup-test` built. The pre-build command gate
+verified 38 shared translation units with identical settings and 39 sources
+per target. Post-build inventory then refused `/lib/x86_64-linux-gnu/Scrt1.o:`:
+the old parser treated an empty linker Make rule as a dependency filename.
+A [local GNU-ld reproduction](local/server-gnu-link-depfile-observation.json) also confirmed that relative linker prerequisites
+must use the target's invocation directory, not the top-level build directory.
+
+The [failure record](attempt-3/failure.json), [host report](attempt-3/report.json),
+[workflow metadata](attempt-3/workflow.json),
+[runtime-library manifest](attempt-3/server-startup/runtime.json) and
+[complete decoded log](attempt-3/job.log) preserve the outcome. The final binary
+hashes and build receipt were not emitted; no VM or native Server executed.
+The correction must retain all real compiler/linker prerequisites while parsing
+empty rules and target-relative filenames correctly.
+
+The corrected [dependency controls](local/server-startup-build-controls-depfiles.json)
+pass **24 tests**. Real GCC/GNU-ld output verifies nested target working
+directories, empty rules and actual object/library prerequisites. Dependency
+records and consumed object/archive bytes are now included in the existing
+generated-input map; no linker input is dropped to pass the gate.
+
+Read-only review also found six valid XNU `@2x` artwork filenames that the
+offline Git-source path grammar rejected. The scoped correction permits `@`
+only for Git source enumeration, preserving every generated/frozen path and
+traversal guard. [Seventeen recovery controls](local/server-recovery-xnu-names.json)
+pass with exact synthetic Git-blob binding and refusal cases. The
+[exact-tree scan](local/native-source-path-grammar.json) covers all 9,208 source
+entries, and the [blob-bound check](local/native-source-blob-bounds.json) confirms
+the existing size limits. The documented recovery command's build count was
+updated from 16 to 24 after these controls; all executed Python files still
+match their recorded validation hashes. These are preparation checks, with
+actual native execution still pending.
+
 ## Real-tree build inventory review
 
 After the exact header repositories were materialized, the first local full

@@ -77,9 +77,13 @@ def hexadecimal(value, length, label):
             label + ' digest differs')
 
 
-def relative_path(value, label):
+def relative_path(value, label, *, git_source=False):
+    # The complete pinned XNU tree includes tracked @2x image names. Only Git
+    # source enumeration needs this extension; generated and frozen paths keep
+    # their existing grammar and all paths retain the same component checks.
+    pattern = '[A-Za-z0-9_./+@-]+' if git_source else '[A-Za-z0-9_./+-]+'
     require(isinstance(value, str) and 0 < len(value) <= 4096 and
-            re.fullmatch('[A-Za-z0-9_./+-]+', value) and
+            re.fullmatch(pattern, value) and
             not value.startswith('/') and all(part not in ('', '.', '..') for part in value.split('/')),
             label + ' path is unsafe')
     return value
@@ -185,7 +189,7 @@ def tree_files(checkout, commit, roots=()):
             continue
         header, name = record.split(b'\t', 1)
         mode, kind, object_id = header.decode('ascii').split()
-        name = relative_path(name.decode('utf-8'), 'Git source')
+        name = relative_path(name.decode('utf-8'), 'Git source', git_source=True)
         require(kind == 'blob' and mode in ('100644', '100755', '120000'),
                 'undeclared nested Git dependency or source mode: ' + name)
         hexadecimal(object_id, 40, 'Git source object')

@@ -1,0 +1,22 @@
+test_actual_extractor_keeps_all_seven_guest_outputs_unchanged (__main__.ServerRecovery.test_actual_extractor_keeps_all_seven_guest_outputs_unchanged) ... ok
+test_binary_identity_and_runtime_payload_are_separately_bound (__main__.ServerRecovery.test_binary_identity_and_runtime_payload_are_separately_bound) ... ok
+test_build_cannot_claim_execution_and_receipt_hashes_cannot_be_stale (__main__.ServerRecovery.test_build_cannot_claim_execution_and_receipt_hashes_cannot_be_stale) ... ok
+test_coherent_source_substitution_still_fails_against_exact_git_blob (__main__.ServerRecovery.test_coherent_source_substitution_still_fails_against_exact_git_blob) ... ok
+test_compiled_inputs_cannot_escape_or_omit_actual_process_source (__main__.ServerRecovery.test_compiled_inputs_cannot_escape_or_omit_actual_process_source) ... ok
+test_complete_git_and_build_model_has_explicit_nonexecution_scope (__main__.ServerRecovery.test_complete_git_and_build_model_has_explicit_nonexecution_scope) ... ok
+test_completed_subproof_cannot_replace_independent_policy_or_gc_image (__main__.ServerRecovery.test_completed_subproof_cannot_replace_independent_policy_or_gc_image) ... ok
+test_dependency_gitlinks_and_repository_trees_are_independent_authority (__main__.ServerRecovery.test_dependency_gitlinks_and_repository_trees_are_independent_authority) ... ok
+test_duplicate_json_members_and_old_input_format_are_refused (__main__.ServerRecovery.test_duplicate_json_members_and_old_input_format_are_refused) ... ok
+test_failed_server_proof_stays_failed_and_qualification_cannot_expand (__main__.ServerRecovery.test_failed_server_proof_stays_failed_and_qualification_cannot_expand) ... ok
+test_generated_inventory_requires_rpc_and_safe_relative_names (__main__.ServerRecovery.test_generated_inventory_requires_rpc_and_safe_relative_names) ... ok
+test_git_name_extension_preserves_path_and_generated_input_refusals (__main__.ServerRecovery.test_git_name_extension_preserves_path_and_generated_input_refusals) ... ok
+test_host_group_parser_preserves_original_bytes_and_refuses_substitution_paths (__main__.ServerRecovery.test_host_group_parser_preserves_original_bytes_and_refuses_substitution_paths) ... ok
+test_omitted_unused_source_extra_source_and_changed_symlink_are_refused (__main__.ServerRecovery.test_omitted_unused_source_extra_source_and_changed_symlink_are_refused) ... ok
+test_pinned_xnu_image_names_retain_exact_git_blob_binding (__main__.ServerRecovery.test_pinned_xnu_image_names_retain_exact_git_blob_binding) ... ok
+test_recovery_reads_the_selected_commit_not_changed_working_sources (__main__.ServerRecovery.test_recovery_reads_the_selected_commit_not_changed_working_sources) ... ok
+test_six_ci_suites_and_both_cpp_assertion_groups_are_counted_separately (__main__.ServerRecovery.test_six_ci_suites_and_both_cpp_assertion_groups_are_counted_separately) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.761s
+
+OK

@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shlex
 import shutil
 import subprocess
@@ -111,7 +112,7 @@ class SourceClosure(unittest.TestCase):
         write(directory / 'include/rpc.h', '// actual generated-input fixture\n')
         directory = self.dependencies(directory / 'duct-tape/../include/rpc.h')
         result = build.dependency_inventory(self.root, directory, build.source_inventory(self.root))
-        self.assertEqual(list(result['generated_inputs']), ['include/rpc.h'])
+        self.assertEqual(set(result['generated_inputs']), {'include/rpc.h', 'actual.o.d'})
         self.assertEqual(result['generated_inputs']['include/rpc.h'], build.regular(directory / 'include/rpc.h'))
 
     def test_system_parent_components_are_canonical(self):
@@ -145,6 +146,109 @@ class SourceClosure(unittest.TestCase):
         os.rename(repository / '.git', Path(self.temporary.name) / 'retired-git')
         with self.assertRaises(RuntimeError):
             build.source_inventory(self.root)
+
+    def test_real_compiler_and_linker_records_use_target_directory(self):
+        directory = self.dependencies()
+        cwd = directory / 'src/external/darlingserver'
+        object_name = 'CMakeFiles/dependency-model.dir/model.c.o'
+        dep_name = object_name + '.d'
+        link_name = 'CMakeFiles/dependency-model.dir/link.d'
+        (cwd / object_name).parent.mkdir(parents=True)
+        write(directory / 'model.h', '/* generated header in dependency model */\n')
+        source = directory / 'model.c'
+        write(source, '#include "model.h"\nint main(void) { return 0; }\n')
+        compiler = shutil.which('gcc')
+        self.assertIsNotNone(compiler, 'GCC is required for the emitted-dependency model')
+        for command in ([compiler, '-MD', '-MP', '-MF', dep_name, '-c', str(source), '-o', object_name],
+                        [compiler, object_name, '-Wl,--dependency-file=' + link_name, '-o', 'dependency-model']):
+            result = subprocess.run(command, cwd=cwd, env=build.ENVIRONMENT,
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stdout.decode())
+        link_raw = (cwd / link_name).read_text()
+        prerequisites = build.make_dependencies(link_raw)
+        self.assertIn(object_name, prerequisites)
+        self.assertIn('\n' + object_name + ':', link_raw)
+        result = build.dependency_inventory(self.root, directory, build.source_inventory(self.root))
+        for name in (object_name, dep_name, link_name):
+            key = str((cwd / name).relative_to(directory))
+            self.assertEqual(result['generated_inputs'][key], build.regular(cwd / name))
+        self.assertTrue(any(Path(name).name in ('Scrt1.o', 'crt1.o') for name in result['system_inputs']))
+        self.assertTrue(any(Path(name).name == 'libgcc.a' for name in result['system_inputs']))
+        self.assertTrue(all('..' not in Path(name).parts and not name.endswith(':')
+                            for name in result['system_inputs']))
+
+    def test_later_rule_missing_input_keeps_depfile_context(self):
+        directory = self.dependencies()
+        cwd = directory / 'nested'
+        depfile = cwd / 'CMakeFiles/example.dir/link.d'
+        write(cwd / 'present.o', 'dependency model bytes\n')
+        write(depfile, 'program: present.o\npresent.o:\nother: absent.a\n')
+        with self.assertRaisesRegex(RuntimeError, re.escape(str(depfile)) + '.*missing compiler/linker dependency'):
+            build.dependency_inventory(self.root, directory, build.source_inventory(self.root))
+
+    def test_unrecoverable_dependency_names_are_explicitly_refused(self):
+        directory = self.dependencies()
+        for target in (directory / 'space name.h', Path(self.temporary.name) / 'system/space name.h'):
+            with self.subTest(path=str(target)):
+                write(target, '// literal prerequisite must not be silently split\n')
+                depfile = directory / 'unsupported.d'
+                write(depfile, 'target: ' + str(target).replace(' ', '\\ ') + '\n')
+                with self.assertRaisesRegex(RuntimeError, re.escape(str(depfile)) + '.*unsupported .* dependency path'):
+                    build.dependency_inventory(self.root, directory, build.source_inventory(self.root))
+
+
+class MakeDependencyRules(unittest.TestCase):
+    def test_all_rules_continuations_and_empty_phony_targets(self):
+        raw = 'one.o two.o: first.h \\\n second.h first.h\nfirst.h:\nthird.o: third.h \\\n fourth.h\nthird.h:\n'
+        self.assertEqual(build.make_dependencies(raw), ['first.h', 'second.h', 'first.h', 'third.h', 'fourth.h'])
+        self.assertEqual(build.make_dependencies('empty:# emitted comment\n'), [])
+
+    def test_make_literal_escaping_is_not_shell_quoting(self):
+        raw = r'''object: a\ b hash\#name dollar$$name quote'name double"quote back\slash slash\\\ space colon\:name'''
+        self.assertEqual(build.make_dependencies(raw), [
+            'a b', 'hash#name', 'dollar$name', "quote'name", 'double"quote',
+            'back\\slash', 'slash\\ space', 'colon:name'])
+
+    def test_unsupported_or_malformed_make_syntax_refused(self):
+        for raw in ('', 'no-rule\n', 'out: $(HEADERS)\n', 'out: ${HEADERS}\n',
+                    'out: input | order-only\n', 'out: input ; recipe\n',
+                    'out: input\n\trecipe\n', 'out:: input\n', 'out: first:second\n',
+                    'out: bad\x00name\n', 'out: input \\', 'VARIABLE = value\n'):
+            with self.subTest(raw=repr(raw)):
+                with self.assertRaises(RuntimeError):
+                    build.make_dependencies(raw)
+
+    def test_cmake_working_directory_is_explicit_or_refused(self):
+        directory = Path('/build-model')
+        for name, expected in (
+                ('root.d', directory),
+                ('CMakeFiles/root.dir/link.d', directory),
+                ('src/server/CMakeFiles/server.dir/link.d', directory / 'src/server'),
+                ('src/server/CMakeFiles/server.dir/src/source.cpp.o.d', directory / 'src/server')):
+            self.assertEqual(build.dependency_directory(directory / name, directory), expected)
+        for name in ('CMakeFiles/CMakeConfigureLog.d', 'unknown/nested.d',
+                     'CMakeFiles/one.dir/CMakeFiles/two.dir/input.d'):
+            with self.subTest(path=name):
+                with self.assertRaisesRegex(RuntimeError, 'working directory'):
+                    build.dependency_directory(directory / name, directory)
+
+    def test_real_compiler_escaped_names_and_phony_rules(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            names = ['normal.h', 'space name.h', 'hash#name.h', 'dollar$name.h',
+                     "quote'name.h", 'back\\slash.h']
+            for name in names:
+                write(directory / name, '/* emitted-dependency model */\n')
+            write(directory / 'model.c', ''.join('#include "' + name + '"\n' for name in names))
+            compiler = shutil.which('gcc')
+            self.assertIsNotNone(compiler, 'GCC is required for the emitted-dependency model')
+            result = subprocess.run([compiler, '-MD', '-MP', '-MF', 'compiler.d', '-c', 'model.c', '-o', 'model.o'],
+                                    cwd=directory, env=build.ENVIRONMENT, stdout=subprocess.PIPE,
+                                    stderr=subprocess.STDOUT, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stdout.decode())
+            prerequisites = build.make_dependencies((directory / 'compiler.d').read_text())
+            self.assertTrue(set(names).issubset(prerequisites))
+            self.assertTrue(all((directory / name).is_file() for name in prerequisites))
 
 
 class CompileCommands(unittest.TestCase):

@@ -1,0 +1,40 @@
+{
+  "kind": "pinned-native-source-blob-bounds-audit",
+  "repositories": {
+    ".": {
+      "commit": "a011a8be3233fed8adafe04d31753118573a9448",
+      "largest_blob_bytes": 840486,
+      "total_blob_bytes": 5335604,
+      "unique_blobs": 525,
+      "within_256MiB_file_and_512MiB_repository_limits": true
+    },
+    "src/external/bootstrap_cmds": {
+      "commit": "85ad4719da80171d0850e983430a214f073fb523",
+      "largest_blob_bytes": 113520,
+      "total_blob_bytes": 615009,
+      "unique_blobs": 46,
+      "within_256MiB_file_and_512MiB_repository_limits": true
+    },
+    "src/external/darlingserver": {
+      "commit": "6cea720693d667e5ec55ab7be7a8c2b06beb0db1",
+      "largest_blob_bytes": 2638930,
+      "total_blob_bytes": 33329865,
+      "unique_blobs": 2558,
+      "within_256MiB_file_and_512MiB_repository_limits": true
+    },
+    "src/external/libpthread": {
+      "commit": "a19a89daeb2dcc26bf98287830bbae15cf5d1277",
+      "largest_blob_bytes": 115769,
+      "total_blob_bytes": 1121196,
+      "unique_blobs": 206,
+      "within_256MiB_file_and_512MiB_repository_limits": true
+    },
+    "src/external/xnu": {
+      "commit": "70339e50e7926448f75f7591e5b5723b8c06b8e5",
+      "largest_blob_bytes": 2638930,
+      "total_blob_bytes": 66143203,
+      "unique_blobs": 5774,
+      "within_256MiB_file_and_512MiB_repository_limits": true
+    }
+  }
+}

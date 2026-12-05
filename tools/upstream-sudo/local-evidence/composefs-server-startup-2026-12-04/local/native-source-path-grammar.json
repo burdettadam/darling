@@ -1,0 +1,89 @@
+{
+  "kind": "pinned-native-source-path-grammar-audit",
+  "repositories": {
+    ".": {
+      "commit": "a011a8be3233fed8adafe04d31753118573a9448",
+      "files": 525,
+      "modes": {
+        "100644": 103,
+        "120000": 422
+      },
+      "new_grammar_refused": [],
+      "old_grammar_refused": [],
+      "tree": "fabb27bfd3f53618f19d7c81a2e0d25f8f3201e6",
+      "tree_listing": {
+        "bytes": 72049,
+        "sha256": "422b066ef6607f248451e1d8fb87b17c6102eaaaff2c69a0231018779b407bba"
+      }
+    },
+    "src/external/bootstrap_cmds": {
+      "commit": "85ad4719da80171d0850e983430a214f073fb523",
+      "files": 46,
+      "modes": {
+        "100644": 38,
+        "120000": 8
+      },
+      "new_grammar_refused": [],
+      "old_grammar_refused": [],
+      "tree": "e95ff2ef7518882974cccb45ae2427c4514e683e",
+      "tree_listing": {
+        "bytes": 3503,
+        "sha256": "bf8b92ea05cf04160ed01eec375ec874a981414ec0f51016af795d538f591e40"
+      }
+    },
+    "src/external/darlingserver": {
+      "commit": "6cea720693d667e5ec55ab7be7a8c2b06beb0db1",
+      "files": 2565,
+      "modes": {
+        "100644": 2504,
+        "100755": 58,
+        "120000": 3
+      },
+      "new_grammar_refused": [],
+      "old_grammar_refused": [],
+      "tree": "a8b77f1362f13c749ff49525288369cd84f871d1",
+      "tree_listing": {
+        "bytes": 234470,
+        "sha256": "07be74b142af6775324d61c8bf28c1f1781d3d49df217e291c6f68cc809b057a"
+      }
+    },
+    "src/external/libpthread": {
+      "commit": "a19a89daeb2dcc26bf98287830bbae15cf5d1277",
+      "files": 206,
+      "modes": {
+        "100644": 204,
+        "100755": 2
+      },
+      "new_grammar_refused": [],
+      "old_grammar_refused": [],
+      "tree": "d7b78b545e764dbee1291e39d10ec3916a23a90a",
+      "tree_listing": {
+        "bytes": 16408,
+        "sha256": "7d3dadd59e17b8e7c547a0594ee4329ef30b7b138e25295c6af44841cb882b88"
+      }
+    },
+    "src/external/xnu": {
+      "commit": "70339e50e7926448f75f7591e5b5723b8c06b8e5",
+      "files": 5866,
+      "modes": {
+        "100644": 5747,
+        "100755": 108,
+        "120000": 11
+      },
+      "new_grammar_refused": [],
+      "old_grammar_refused": [
+        "osfmk/console/art/ProgressBarEmptyLeftEndcap@2x.png",
+        "osfmk/console/art/ProgressBarEmptyMiddle@2x.png",
+        "osfmk/console/art/ProgressBarEmptyRightEndcap@2x.png",
+        "osfmk/console/art/ProgressBarFullLeftEndcap@2x.png",
+        "osfmk/console/art/ProgressBarFullMiddle@2x.png",
+        "osfmk/console/art/ProgressBarFullRightEndcap@2x.png"
+      ],
+      "tree": "1c30adf84330cf4dbd77559471f52abcb43aa319",
+      "tree_listing": {
+        "bytes": 516513,
+        "sha256": "f7d7661dfe7f94dd662da13d5341270404e5b6658f8ace1f3f2f2c1886dd48e6"
+      }
+    }
+  }
+}

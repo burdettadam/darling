@@ -22,6 +22,12 @@ SPEC = importlib.util.spec_from_file_location('native_server_recovery_control', 
 recovery = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(recovery)
 
+# Filenames observed in pinned XNU 70339e50e7926448f75f7591e5b5723b8c06b8e5.
+# Temporary repositories use synthetic bytes, not the original image contents.
+XNU_ART_PATHS = tuple('osfmk/console/art/ProgressBar' + state + position + '@2x.png'
+                     for state in ('Empty', 'Full')
+                     for position in ('LeftEndcap', 'Middle', 'RightEndcap'))
+
 
 def reference(raw):
     return {'bytes': len(raw), 'sha256': recovery.sha(raw)}
@@ -56,6 +62,9 @@ class GitSources:
                 self.file(relative, 'migcom.tproj/mig.c', b'offline bootstrap input\n')
             else:
                 self.file(relative, 'include/native-header.h', ('offline header: ' + relative + '\n').encode())
+                if relative == 'src/external/xnu':
+                    for name in XNU_ART_PATHS:
+                        self.file(relative, name, ('offline image-name control: ' + name + '\n').encode())
             self.commit(relative)
         for name in recovery.SOURCE_ROOTS:
             self.git(root, 'add', '--', name)
@@ -190,6 +199,47 @@ class ServerRecovery(unittest.TestCase):
         self.assertTrue(proof['validated'])
         self.assertFalse(proof['binary_reproduced'])
         self.assertFalse(proof['generated_bytes_preserved'])
+
+    def test_pinned_xnu_image_names_retain_exact_git_blob_binding(self):
+        entries = recovery.tree_files(self.fixture.root / 'src/external/xnu',
+                                      self.fixture.commits['src/external/xnu'])
+        self.assertTrue(set(XNU_ART_PATHS).issubset(entries))
+        self.assertTrue(all(entries[name][0] == '100644' for name in XNU_ART_PATHS))
+        contract, _ = self.package()
+        self.assertTrue(recovery.build_evidence(self.args, contract, self.builder)['validated'])
+        name = 'src/external/xnu/' + XNU_ART_PATHS[0]
+        for alteration in ('omit', 'substitute', 'symlink'):
+            with self.subTest(alteration=alteration):
+                inventory = self.model()
+                if alteration == 'omit':
+                    del inventory['sources']['files'][name]
+                elif alteration == 'substitute':
+                    inventory['sources']['files'][name] = {'kind': 'file', **reference(b'foreign image bytes')}
+                else:
+                    inventory['sources']['files'][name] = {'kind': 'symlink', 'target': 'different.png',
+                                                          'sha256': recovery.sha(b'different.png')}
+                contract, _ = self.package(inventory)
+                with self.assertRaisesRegex(ValueError, 'Git source content or kind differs'):
+                    recovery.build_evidence(self.args, contract, self.builder)
+
+    def test_git_name_extension_preserves_path_and_generated_input_refusals(self):
+        for value in ('', None, '/asset@2x.png', '../asset@2x.png', 'dir/../asset@2x.png',
+                      'dir/./asset@2x.png', 'dir//asset@2x.png', 'dir/asset@2x.png/',
+                      'dir/asset@2x.png/..', 'dir/asset @2x.png', 'dir/asset:@2x.png',
+                      'dir/asset\\@2x.png', 'dir/asset\n@2x.png', 'dir/asset\x00@2x.png',
+                      'dir/asset$@2x.png', 'dir/asset;@2x.png', 'a' * 4097):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError, 'path is unsafe'):
+                    recovery.relative_path(value, 'Git source', git_source=True)
+        for name in XNU_ART_PATHS:
+            with self.subTest(frozen_name=name):
+                with self.assertRaisesRegex(ValueError, 'path is unsafe'):
+                    recovery.relative_path(name, 'frozen source')
+        inventory = self.model()
+        inventory['generated_inputs']['CMakeFiles/native.dir/asset@2x.o'] = reference(b'generated model')
+        contract, _ = self.package(inventory)
+        with self.assertRaisesRegex(ValueError, 'generated native input path is unsafe'):
+            recovery.build_evidence(self.args, contract, self.builder)
 
     def test_coherent_source_substitution_still_fails_against_exact_git_blob(self):
         inventory = self.model()

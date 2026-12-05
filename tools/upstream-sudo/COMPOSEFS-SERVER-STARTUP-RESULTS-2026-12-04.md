@@ -85,25 +85,34 @@ retire, the selected image and unique objects must be collected while the other
 generation and shared objects remain. Every lock observation is bound to the
 independently selected image digest.
 
-## Second candidate and evidence
+## Third candidate and evidence
 
 | Input | Exact revision |
 | --- | --- |
-| Root candidate | `1f767d92f792d30324a44c1cec70c79886b68338` |
-| Root tree | `46ffe1906884ddfb4ef799a72453d75aa589f3ee` |
+| Root candidate | `a011a8be3233fed8adafe04d31753118573a9448` |
+| Root tree | `fabb27bfd3f53618f19d7c81a2e0d25f8f3201e6` |
 | Server | `6cea720693d667e5ec55ab7be7a8c2b06beb0db1` |
 | Server tree | `a8b77f1362f13c749ff49525288369cd84f871d1` |
 | Native MIG/bootstrap | `85ad4719da80171d0850e983430a214f073fb523` |
 | XNU header source | `70339e50e7926448f75f7591e5b5723b8c06b8e5` |
 | pthread header source | `a19a89daeb2dcc26bf98287830bbae15cf5d1277` |
 
-The second coordinated run is
-[47463646466](https://github.com/burdettadam/darling/actions/runs/47463646466),
-workflow attempt 1, job `145494981245`. It failed before VM execution: the
-production target built, but fixture compilation exposed missing inherited
-CMake directory definitions. Its complete failed evidence is preserved. A new
-effective-compiler-settings gate and 16 focused controls address that mismatch;
-the next candidate still requires actual native execution and recovery.
+The third coordinated run is
+[47465188900](https://github.com/burdettadam/darling/actions/runs/47465188900),
+workflow attempt 1, job `145500110309`. Both native executables built. The new
+compiler gate verified identical settings for all 38 shared translation units;
+each target had 39 source files. The runtime-library manifest was emitted.
+Post-build dependency inventory then failed when it treated an empty linker
+Make rule as a filename. The full failure evidence is preserved, including the
+runtime manifest. Final binary/build receipts were not emitted and the VM did
+not start. Native execution and frozen-source recovery remain pending.
+
+The second run, `47463646466`, had built only the production target: its fixture
+compilation exposed missing inherited CMake directory definitions. The effective
+compiler-settings gate and 16 focused controls corrected that mismatch. All
+six CI suites passed with zero skips in the third run: 27 VM, 48 startup,
+11 Server, 16 build, 11 dependency and 19 source-FD tests, plus 71 coordinator
+and 18 startup-filesystem assertions.
 
 The format-4 contract keeps the six earlier component joins and adds a distinct
 `server_startup_joined` outcome through the host, guest, native supervisor and
@@ -127,7 +136,7 @@ recovered build observations remain hash-bound evidence with that explicit limit
 ## Checks and preserved failures
 
 The [evidence index](local-evidence/composefs-server-startup-2026-12-04/README.md)
-preserves the local checks and both CI failures. Local owner, Process and
+preserves the local checks and all three CI failures. Local owner, Process and
 exec/check-in tests are distinct from the actual Server runtime gate. Their logs
 are retained without attributing working-tree checks to an exact final commit
 when no before-run source snapshot was taken.

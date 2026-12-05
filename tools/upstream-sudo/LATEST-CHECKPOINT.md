@@ -46,6 +46,18 @@ including real CMake/G++ models, pass. The next source candidate still requires
 the native execution and frozen-source recovery described in the
 [Server continuation report](COMPOSEFS-SERVER-STARTUP-RESULTS-2026-12-04.md).
 
+The third attempt, run `47465188900`, passed those gates and compiled both
+native executables. All 38 shared Server translation units had identical
+compiler settings; each target contained 39 source files. Post-build inventory
+then refused a linker depfile's empty Make rule as a nonexistent filename.
+The runtime-library manifest and full failed log are preserved, but the final
+binary/build receipts were not emitted and the VM did not start. The next
+correction parses the actual dependency rules and their target working
+directories while retaining all real compiler and linker inputs.
+The corrected adapter passes 24 focused controls. Seventeen recovery controls
+also pass after admitting the six legitimate XNU `@2x` names solely in tracked
+Git source enumeration; generated and frozen path guards are unchanged.
+
 ### Last verified selector checkpoint
 
 Trusted installation selection and the real parent startup call site are now

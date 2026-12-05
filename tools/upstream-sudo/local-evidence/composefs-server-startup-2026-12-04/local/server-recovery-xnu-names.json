@@ -1,0 +1,79 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/test-server-recovery.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/4008a53b65c5/darling",
+  "elapsed_seconds": 0.866,
+  "exit_code": 0,
+  "kind": "source-bound-server-recovery-path-controls",
+  "log": {
+    "bytes": 2950,
+    "path": "/workspace/scratch/5ab327458473/recovery/server-recovery-xnu-names.log",
+    "sha256": "2c0003382d30334806d13054f4d48ccbaeaa18988b5cb0c1c986882e936c52cc"
+  },
+  "path_audit": {
+    "bytes": 2754,
+    "path": "/workspace/scratch/5ab327458473/recovery/native-source-path-grammar.json",
+    "sha256": "f2770a2169163dda6a50d49505d7be254ceb35eefa1a825edd388aa7d9276c28"
+  },
+  "root_commit": "a011a8be3233fed8adafe04d31753118573a9448",
+  "scope": "offline temporary Git and synthetic JSON controls; no native build or runtime execution",
+  "source_set_sha256": "d638ef5e72d5fed9fe4f77c7cf9d24aaa8df0a15d9ce5b6c18fca79beae5424b",
+  "sources_after": {
+    "tools/upstream-sudo/composefs-backing/recover-selection.py": {
+      "bytes": 23456,
+      "sha256": "abadffa99ffc55f5bac2671e71d65975390dcd76098421d4f3609cf3909b63b3"
+    },
+    "tools/upstream-sudo/composefs-backing/recover-server.md": {
+      "bytes": 9850,
+      "sha256": "ea3cf87892c6945532a6ff8a86fc92e9c259091370ffb55d2d227b6e480618fc"
+    },
+    "tools/upstream-sudo/composefs-backing/recover-server.py": {
+      "bytes": 43996,
+      "sha256": "e8e79dd9431e337c8c2e3b1c08c724bd114c2a61ae5e3cf5b193b150195e487f"
+    },
+    "tools/upstream-sudo/composefs-backing/test-server-recovery.py": {
+      "bytes": 26830,
+      "sha256": "a3c2044bb7a435d6d1df72ac89d45e23762622008e0cb161836b653b8ae5e1c4"
+    },
+    "tools/upstream-sudo/local-evidence/composefs-coordinator-2026-12-04/recovery-tools/recover-composefs-attempt3.py": {
+      "bytes": 5818,
+      "sha256": "4800e4aa9bb92876e40e31df2ab26a4ea8e06b740751a883faae0dfae633d0af"
+    },
+    "tools/upstream-sudo/local-evidence/composefs-coordinator-2026-12-04/recovery-tools/verify-composefs-coordinator.py": {
+      "bytes": 30819,
+      "sha256": "d88578ffc9cb07af1397049160955382bcd0f6202c9fe916d3631de31201f39d"
+    }
+  },
+  "sources_before": {
+    "tools/upstream-sudo/composefs-backing/recover-selection.py": {
+      "bytes": 23456,
+      "sha256": "abadffa99ffc55f5bac2671e71d65975390dcd76098421d4f3609cf3909b63b3"
+    },
+    "tools/upstream-sudo/composefs-backing/recover-server.md": {
+      "bytes": 9850,
+      "sha256": "ea3cf87892c6945532a6ff8a86fc92e9c259091370ffb55d2d227b6e480618fc"
+    },
+    "tools/upstream-sudo/composefs-backing/recover-server.py": {
+      "bytes": 43996,
+      "sha256": "e8e79dd9431e337c8c2e3b1c08c724bd114c2a61ae5e3cf5b193b150195e487f"
+    },
+    "tools/upstream-sudo/composefs-backing/test-server-recovery.py": {
+      "bytes": 26830,
+      "sha256": "a3c2044bb7a435d6d1df72ac89d45e23762622008e0cb161836b653b8ae5e1c4"
+    },
+    "tools/upstream-sudo/local-evidence/composefs-coordinator-2026-12-04/recovery-tools/recover-composefs-attempt3.py": {
+      "bytes": 5818,
+      "sha256": "4800e4aa9bb92876e40e31df2ab26a4ea8e06b740751a883faae0dfae633d0af"
+    },
+    "tools/upstream-sudo/local-evidence/composefs-coordinator-2026-12-04/recovery-tools/verify-composefs-coordinator.py": {
+      "bytes": 30819,
+      "sha256": "d88578ffc9cb07af1397049160955382bcd0f6202c9fe916d3631de31201f39d"
+    }
+  },
+  "sources_stable": true
+}

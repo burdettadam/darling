@@ -1,0 +1,104 @@
+{
+  "binary_hashes_preserved": false,
+  "ci_checks": {
+    "build": {
+      "command": "python3 -I -B tools/upstream-sudo/server-startup/test-build.py",
+      "elapsed_seconds": 2.972,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 16
+    },
+    "coordinator": {
+      "assertions": 71,
+      "command": "timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-composefs-coordinator.sh",
+      "failed": 0,
+      "passed": 71,
+      "scope": "Ordinary fixed-exec/child mechanics with a test-only static executable and model capture refusal."
+    },
+    "dependency": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-dependency-contract.py",
+      "elapsed_seconds": 0.12,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 11
+    },
+    "server": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py",
+      "elapsed_seconds": 0.021,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 11
+    },
+    "source-fd": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-source-fd-contract.py",
+      "elapsed_seconds": 0.337,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 19
+    },
+    "startup": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py",
+      "elapsed_seconds": 2.086,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 48
+    },
+    "startup-filesystem": {
+      "assertions": 18,
+      "command": "timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-filesystem.sh",
+      "failed": 0,
+      "passed": 18,
+      "scope": "Ordinary owner/legacy/refusal controls; no successful protected capture is fabricated."
+    },
+    "vm": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py",
+      "elapsed_seconds": 5.537,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 27
+    }
+  },
+  "compiler_equivalence": {
+    "compile_commands": {
+      "bytes": 1111726,
+      "sha256": "6dc3fdca995e6b775f3cdf7af308a137d33e7f1a6b9b69adf75adfc95e575fb2"
+    },
+    "fixture_sources": 39,
+    "production_sources": 39,
+    "shared_sources": 38
+  },
+  "darwin_guest_qualified": false,
+  "executed_root": "a011a8be3233fed8adafe04d31753118573a9448",
+  "failure": "Make-style linker phony rules were treated as dependency filenames; /lib/x86_64-linux-gnu/Scrt1.o: was rejected as missing.",
+  "failure_stage": "post-build dependency inventory",
+  "fixture_target_built_in_log": true,
+  "format": 1,
+  "host_report": {
+    "bytes": 1089,
+    "sha256": "3a5ac0517f0b5b1c16d738cd0ad4a813961c4abb9abeb0f2a66224c6d86f1793"
+  },
+  "job_id": 145500110309,
+  "job_log": {
+    "bytes": 194038,
+    "sha256": "217b9e4b4829fe1fa75170e4e3a8bb81f353d3905cc3b04a06e11bcc25c4ed22"
+  },
+  "launchd_qualified": false,
+  "native_server_executed": false,
+  "next_correction": "Parse actual Make dependency rules and their working directories without losing real compiler or linker prerequisites.",
+  "production_server_target_built_in_log": true,
+  "public_guest_syscalls": false,
+  "root_tree": "fabb27bfd3f53618f19d7c81a2e0d25f8f3201e6",
+  "run_id": 47465188900,
+  "runtime_manifest": {
+    "bytes": 1719,
+    "sha256": "b50383114108488a50c1d80c177f22114106259f2d37a8d00fb137ec72c7888c"
+  },
+  "server_gitlink": "6cea720693d667e5ec55ab7be7a8c2b06beb0db1",
+  "status": "failed-before-vm",
+  "sudo_qualified": false,
+  "vm_started": false,
+  "workflow_metadata": {
+    "bytes": 2514,
+    "sha256": "81523b7be71fd3692504c5680a0246cdd8fd439e2785693de70e174d9f3c3a2e"
+  }
+}
