@@ -1,0 +1,115 @@
+{
+  "executed_root": "1b4c9af3c257840072ab0eaf3c92b25ddd612860",
+  "format": 1,
+  "full_job_log": {
+    "bytes": 46822039,
+    "sha256": "ec1810d0403c05d3442ab01e5c84916cd632901cd56d2e6c20b710f2f03544b9"
+  },
+  "lossless_files": {
+    "guest/native.json": {
+      "bytes": 255443,
+      "encoding": "gzip+base64",
+      "path": "guest/native.json.gz.b64",
+      "sha256": "f4c20ce84ca1e0fc671b5cd4fc45e1b9b7a1ecbfcc29121d9b004d9b9202bf06"
+    }
+  },
+  "original_files": {
+    "build-report.json": {
+      "bytes": 2505,
+      "sha256": "2ba3a4ae2abee83075d434b24870b28ee44877f9fd7aa0a9ab27b0df5cdafc51"
+    },
+    "guest-input.json": {
+      "bytes": 31417,
+      "sha256": "8a341ef6c7dc9f0a007c16a6557276fdab0bf7a64018092ae563ae1d802943a6"
+    },
+    "guest/guest-report.json": {
+      "bytes": 25926,
+      "sha256": "9ce1a758c42ef5800418be592e727d1dba2410ec59fdcea3e5469df1ffffaeaf"
+    },
+    "guest/native.json": {
+      "bytes": 255443,
+      "sha256": "f4c20ce84ca1e0fc671b5cd4fc45e1b9b7a1ecbfcc29121d9b004d9b9202bf06"
+    },
+    "guest/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guest/tools-before.json": {
+      "bytes": 2620,
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0"
+    },
+    "initial-macho-core/core-build-inventory.json": {
+      "bytes": 40264381,
+      "sha256": "240322f19bfdfcdf20283ab6eecf4111da710a25b051e252b3a0a9a0826e9016"
+    },
+    "initial-macho-core/core-build-receipt.json": {
+      "bytes": 1947,
+      "sha256": "0e0dc9bbc74df223734071eb669b80707ec937af46cdb45abd92601a2eda28ca"
+    },
+    "initial-macho-core/native-runtime.json": {
+      "bytes": 617,
+      "sha256": "eddec8e212279f1b979b19e699585a9993b6bf91158ea1bfc50291260cb736ef"
+    },
+    "initial-macho-core/runtime-manifest.json": {
+      "bytes": 16538,
+      "sha256": "ef6e9ef2cb8049e622187f3435b479d43fec182dbe2376db117ccbc0ad3c0587"
+    },
+    "probe-runtime.json": {
+      "bytes": 97,
+      "sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3"
+    },
+    "report.json": {
+      "bytes": 26469,
+      "sha256": "2e2018f1a95215d516d291bf025a63d9c38beaf33b020c43c677e70a9a086583"
+    },
+    "server-startup/build-inventory.json": {
+      "bytes": 2014128,
+      "sha256": "64be8fb3979f211b75d9d1a834f316bd8161550c14526456e96064c0a6a368a8"
+    },
+    "server-startup/build-receipt.json": {
+      "bytes": 1238,
+      "sha256": "2c7754e2ca6e65e1a5d9ad1758a4e7a1fc25488ef669ef92ee195ae2c3e27388"
+    },
+    "server-startup/initial-macho-receipt.json": {
+      "bytes": 741,
+      "sha256": "e874bd587c9c5066c11c3b86695b7ee104970531a19d84b8b503672f93a17342"
+    },
+    "server-startup/runtime.json": {
+      "bytes": 1719,
+      "sha256": "0671d314e1fade60cada929dd41f9651bd43c1d29d0f2b1402d30daf2a1a4e86"
+    },
+    "sources-before.json": {
+      "bytes": 24160,
+      "sha256": "724e4cc661c73dcc596cacf8f2d0c5d7cca13121cbab363ec0f64bf01dfe04d9"
+    },
+    "tools-before.json": {
+      "bytes": 6479,
+      "sha256": "d74db78cd0cbbde8ff0f85d5baf12c3bdf380291b0aa760d1f005b38c1128274"
+    },
+    "verification.json": {
+      "bytes": 17341,
+      "sha256": "b8f5f70ec4f1497f6f155566202e98673f454347eb8b85289e28f0bad69db7dc"
+    },
+    "workflow.json": {
+      "bytes": 2716,
+      "sha256": "1d3a8bcf480702c490af5340aaf5250cd4d7991cc020b12f64d1295111cecf28"
+    }
+  },
+  "recovery_archive": {
+    "bytes": 31639938,
+    "name": "Darling_Initial_MachO_Evidence_2026-12-05.zip",
+    "sha256": "7dae8fd13ee67bdfdfdad7b403be8b4cf457449030723b79fa1644b7969f0d39"
+  },
+  "retained_original_files": [
+    "verification.json",
+    "workflow.json",
+    "guest-input.json",
+    "report.json",
+    "guest/guest-report.json",
+    "initial-macho-core/core-build-receipt.json",
+    "server-startup/build-receipt.json",
+    "server-startup/initial-macho-receipt.json"
+  ],
+  "retention": "Bounded receipts are committed. All original evidence groups, including the complete core inventory, remain in the original job log and separate recovery archive.",
+  "workflow_run": 47501638776
+}

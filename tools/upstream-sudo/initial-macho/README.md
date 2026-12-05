@@ -1,10 +1,42 @@
 # Source-bound initial Mach-O bootstrap
 
 This is a bounded first-launch investigation for the selected Composefs startup
-path. It builds the production core and executes the existing
+path. It builds the production core and executes the
 [`policy/command.c`](../policy/command.c) caller through the original selected
-startup child. The target is one successful signed Mach-O invocation, with
-unsigned and modified copies refused by the existing signing gate.
+startup child. Its optional `caller-memory` mode checks guest identity and
+named-entry shared memory. The signed Mach-O invocation succeeds; unsigned and
+modified copies are refused by the existing signing gate.
+
+## Verified initial execution and shared memory
+
+[Run 47501638776](https://github.com/burdettadam/darling/actions/runs/47501638776),
+attempt 1, job `145616771581`, passes the actual hosted gate and offline recovery
+against the executed source. Its root is
+`1b4c9af3c257840072ab0eaf3c92b25ddd612860`, selecting Server
+`64388d5dbba57438e75cb25397245da0fefca998` and XNU
+`2c536a0321dc5a6cbb997212bccdaee1666d585c`.
+The [verification receipt](local-evidence/native-attempt-5/verification.json)
+has SHA-256
+`b8f5f70ec4f1497f6f155566202e98673f454347eb8b85289e28f0bad69db7dc`.
+
+All three signed/unsigned/tampered cases complete. The signed guest reports
+the expected identity and verifies zero-filled shared views, requested
+alignment, writes visible through both views, and successful mapping and port
+release. Neither refused image emits those guest results. Recovery checks the
+native Server source and compiled inputs, the actual guest output, signing
+state, selected startup, lifetime and cleanup using the frozen validators.
+This qualifies the bounded initial Mach-O execution only. Public guest file
+routing, managed exec, fork/exec inheritance, launchd, sudo and production
+selection remain unqualified.
+
+The separate core source/compiler/output inventory is bound by its recorded
+hashes; recovery does not independently rehash every core dependency blob or
+reproduce or preserve the built binaries. The full, roughly 40 MB core
+inventory remains in the original GitHub job log and separate recovery archive.
+The committed evidence contains the bounded verification receipt, not all raw
+inventories. Local controls remain separate from this hosted execution result.
+
+## Earlier build failures
 
 The first hosted attempt failed during the core build before guest execution.
 The missing scoped-wake implementations in its kernel-async fixture are now
@@ -15,8 +47,7 @@ mDNSResponder link. That component selection and its explicit installation
 metadata are now corrected. The third hosted attempt completed all six core
 preparation commands, then failed because the final source/compiler inventory
 exceeded its 64 MiB serialized-file bound. The complete inventory now uses a
-bounded lossless text envelope; the full hosted initial-execution gate remains
-pending.
+bounded lossless text envelope, used by the verified hosted execution above.
 Local contract controls do **not** qualify a Mach-O launch. A successful hosted
 receipt must separately bind the built core, native Server fixture, selected
 startup observations, actual policy output, signing state and final cleanup.
@@ -153,11 +184,33 @@ for host `ldd` inventory. `contract.runtime_loader` verifies it against the boun
 core receipt before the existing VM runtime packer reads it. It is not staged as
 the guest executable. The final runtime manifest binds the packaged ELF bytes.
 
-The policy caller is compiled from its existing C source with the same SDK,
-DarlingCLT linker and syslibroot recipe used by the sudo integration build.
+The policy caller is compiled from its C source with the same SDK, DarlingCLT
+linker and syslibroot recipe used by the sudo integration build. This profile
+adds `-DDARLING_POLICY_MACH_VM=1` and invokes `caller-memory`; the existing
+`caller`, `allowed` and `denied` modes retain their identity-only behavior.
+The core inventory and recovery bind that source, define and execution mode.
 `adhoc-sign` signs a copy. The tampered control changes one byte in that owned
 image's `__TEXT,__text` section after signing; it does not inspect or alter an
 Apple binary. The unsigned control has no signature load command.
+
+## Guest shared-memory source trace
+
+The caller creates a one-page named entry with `mach_make_memory_entry_64`, then
+uses `mach_vm_map` to map two shared views of it. Named-entry mapping exercises
+the Server path; self-task anonymous allocation alone can use Darling's native
+fast path. The Server's `Process::mapFile` delegates to `Thread::mapFile`, whose
+existing S2C request is consumed by the actual guest
+`dserver_rpc_receive_message_with_flags` provider. The two-page alignment request
+also exercises the existing reservation trimming through S2C `munmap`.
+
+The provider shares the generated client's descriptor collector. Before a
+memory operation it validates the complete typed message, truncation flags and
+exact received-rights count. It releases owned rights before another receive
+or a send failure. The caller checks both views and their cleanup through
+public Mach APIs; the signed case must emit its identity line followed by the
+exact `MACH_VM_SHARED_MAP` result. The two refused images must emit neither.
+These observations cover this first-launch shared-memory path, not public
+Darwin file routing or concurrent fork/exec descriptor inheritance.
 
 ## Native and VM integration
 
@@ -175,8 +228,9 @@ helpers are reused. `copy_payload` pins source directories without following
 symlinks, checks ownership, validates bounded bytes before writing, and verifies
 the copied manifest. No global monkey-patching or second VM pipeline is used.
 
-The first-launch result keeps actual policy output and native signing/status
-observations inline. Larger startup, selector, command and GC observations are
+The first-launch format-2 result keeps actual policy and shared-memory output
+and native signing/status observations inline. Larger startup, selector,
+command and GC observations are
 validated by the existing observer functions and reduced to bounded summaries
 and hashes. Those hashes identify observations; recovery does not pretend they
 contain the full original observations. The three-case result is capped at
@@ -241,7 +295,8 @@ decoded inventory exceeds the old 64 MiB limit. Final review added a base64
 padding regression and bounded duplicate-key diagnostics; the two affected
 tests pass against the final source. The exact tested/final source hashes and
 adjustment patch are preserved. These controls validate the codec and its
-binding/copy paths, while the hosted build and guest gate remain required.
+binding/copy paths; the separately recovered hosted result above establishes
+the initial guest gate for its exact source.
 
 ## Qualification limit and provenance
 
