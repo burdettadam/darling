@@ -73,8 +73,10 @@ and linker. It collects prerequisites from every rule, preserves repeated
 inputs until inventory deduplication, and treats empty `-MP`/linker rules as
 targets with no prerequisites. It decodes Make escapes rather than shell quotes.
 Relative inputs resolve from the target's CMake binary directory, identified by
-its `CMakeFiles/<target>.dir` records; nested records with no demonstrated working
-directory are refused. The inventory hashes the dependency records themselves,
+its `CMakeFiles/<target>.dir` records. Absolute prerequisites need no working
+directory lookup, including native MIG's custom-command records outside target
+`.dir` folders. A relative input in a nested record with no demonstrated working
+directory is still refused. The inventory hashes the dependency records themselves,
 actual generated objects/static archives, and canonical system CRT/library/script
 inputs. It does not discard linker records or strip colons from filenames.
 Recipes, variable expansion, order-only rules, unsupported syntax and path names
@@ -83,7 +85,7 @@ refusal naming the offending dependency file. The existing 256 MiB input-file
 and 16 MiB inventory limits still apply; each dependency record is bounded at
 16 MiB before parsing.
 
-The twenty-four `test-build.py` controls check source and dependency refusals, including
+The twenty-seven `test-build.py` controls check source and dependency refusals, including
 dirty sources, moved gitlinks, untracked consumed headers, project symlinks that
 escape the checkout, missing component repositories, and canonical generated
 and system paths containing lexical parent components. A header-only Makefile repository
@@ -99,6 +101,9 @@ checks also compile and link a tiny independent GCC/GNU-ld fixture to inspect
 real dependency records, including phony rules, repeated library inputs and
 relative object paths from a nested target directory. Literal filename escaping,
 later-rule missing inputs and unsupported records have focused controls. These
+checks also run a real CMake/GCC custom command with the native MIG `-M -MT -MF`
+pattern, requiring all absolute prerequisites to be retained outside target
+`.dir` folders and refusing missing absolute or unowned relative inputs. These
 checks are build-control evidence, not native Server or Darwin runtime evidence.
 
 ## Fixture and outer supervisor

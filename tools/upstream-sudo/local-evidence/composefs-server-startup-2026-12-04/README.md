@@ -95,6 +95,43 @@ updated from 16 to 24 after these controls; all executed Python files still
 match their recorded validation hashes. These are preparation checks, with
 actual native execution still pending.
 
+## Fourth CI attempt
+
+[Run 47466736424](https://github.com/burdettadam/darling/actions/runs/47466736424),
+workflow attempt 1, job `145505293758`, executed root
+`5cb64d81630a136e3b977768013c412c3e43cc2a`, tree
+`51bf71f31ba67daa0c5bb09913705e65a789a93b`. All six Python suites passed with
+zero skips: 27 VM, 48 startup, 11 Server, 24 build, 11 dependency and 19 source-FD
+tests, followed by 71 coordinator and 18 owner assertions. Both executables
+built with 38 shared translation units and 39 sources per target.
+
+The dependency inventory then reached native MIG's `UNDReplyUser.c.d`, emitted
+by an explicit custom command outside `CMakeFiles/<target>.dir`, and refused
+an unknown working directory. `cmake/mig.cmake` specifies absolute preprocessor
+source/include/output/depfile paths. Absolute prerequisites do not require a
+working directory; the correction will retain that requirement for relative
+prerequisites. The [failure record](attempt-4/failure.json),
+[host report](attempt-4/report.json), [workflow metadata](attempt-4/workflow.json),
+[runtime manifest](attempt-4/server-startup/runtime.json) and
+[complete decoded log](attempt-4/job.log) remain preserved. The VM did not start.
+
+The final [custom-command controls](local/server-startup-build-controls-custom-deps.json)
+pass **27 tests**, with unchanged adapter sources. A real CMake/GCC `-M/-MT/-MF`
+model writes its dependency record outside a target directory. Absolute source,
+header and record hashes remain bound. Missing absolute inputs still fail, and
+unknown relative inputs fail even when matching files exist at plausible guessed
+locations. Working-directory lookup now occurs only for relative prerequisites.
+The runtime and evidence schemas remain unchanged.
+
+During this run, the separate [actual source closure observation](local/source-closure-ci4-5cb64d8.json)
+used the real builder and recovery functions to match all **9,208** source
+files/symlinks to exact Git objects, then re-read the inventory unchanged. Its
+1,548,276-byte source-only inventory has SHA-256
+`aef51252ddcbff1b68154f3e2c983d76997d1aaeba562d9396b294534892d188`.
+The [procedure](local/source-closure-ci4-5cb64d8.py) and
+[stage log](local/source-closure-ci4-5cb64d8.log) are retained. This is source
+verification only, not a native build receipt or execution result.
+
 ## Real-tree build inventory review
 
 After the exact header repositories were materialized, the first local full

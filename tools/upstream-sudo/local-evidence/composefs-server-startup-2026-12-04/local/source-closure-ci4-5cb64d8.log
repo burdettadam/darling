@@ -1,0 +1,4 @@
+Calling actual builder.source_inventory(checkout).
+Calling actual recovery.source_closure with the observed source-only binding.
+Re-reading the actual source inventory after exact Git blob verification.
+PASS: all 9208 actual source files/symlink targets match the five exact Git trees.

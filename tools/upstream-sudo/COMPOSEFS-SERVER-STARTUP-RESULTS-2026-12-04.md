@@ -85,19 +85,29 @@ retire, the selected image and unique objects must be collected while the other
 generation and shared objects remain. Every lock observation is bound to the
 independently selected image digest.
 
-## Third candidate and evidence
+## Fourth candidate and evidence
 
 | Input | Exact revision |
 | --- | --- |
-| Root candidate | `a011a8be3233fed8adafe04d31753118573a9448` |
-| Root tree | `fabb27bfd3f53618f19d7c81a2e0d25f8f3201e6` |
+| Root candidate | `5cb64d81630a136e3b977768013c412c3e43cc2a` |
+| Root tree | `51bf71f31ba67daa0c5bb09913705e65a789a93b` |
 | Server | `6cea720693d667e5ec55ab7be7a8c2b06beb0db1` |
 | Server tree | `a8b77f1362f13c749ff49525288369cd84f871d1` |
 | Native MIG/bootstrap | `85ad4719da80171d0850e983430a214f073fb523` |
 | XNU header source | `70339e50e7926448f75f7591e5b5723b8c06b8e5` |
 | pthread header source | `a19a89daeb2dcc26bf98287830bbae15cf5d1277` |
 
-The third coordinated run is
+The fourth coordinated run is
+[47466736424](https://github.com/burdettadam/darling/actions/runs/47466736424),
+workflow attempt 1, job `145505293758`. It again built both executables and
+passed all preliminary gates, including 24 build controls. Inventory reached
+a MIG custom-command depfile outside the usual target directories and refused
+an unknown working directory. Its absolute prerequisites need no directory
+inference. The next correction retains that requirement only for relative
+inputs. The runtime manifest and complete failed evidence are preserved;
+final build receipts and VM/Server execution remain pending.
+
+The third coordinated run was
 [47465188900](https://github.com/burdettadam/darling/actions/runs/47465188900),
 workflow attempt 1, job `145500110309`. Both native executables built. The new
 compiler gate verified identical settings for all 38 shared translation units;
@@ -136,7 +146,7 @@ recovered build observations remain hash-bound evidence with that explicit limit
 ## Checks and preserved failures
 
 The [evidence index](local-evidence/composefs-server-startup-2026-12-04/README.md)
-preserves the local checks and all three CI failures. Local owner, Process and
+preserves the local checks and all four CI failures. Local owner, Process and
 exec/check-in tests are distinct from the actual Server runtime gate. Their logs
 are retained without attributing working-tree checks to an exact final commit
 when no before-run source snapshot was taken.

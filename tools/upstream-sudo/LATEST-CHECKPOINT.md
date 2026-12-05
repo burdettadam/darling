@@ -58,6 +58,19 @@ The corrected adapter passes 24 focused controls. Seventeen recovery controls
 also pass after admitting the six legitimate XNU `@2x` names solely in tracked
 Git source enumeration; generated and frozen path guards are unchanged.
 
+The fourth attempt, run `47466736424`, again built both executables and passed
+all preliminary gates, including 24 build controls. Inventory reached a native
+MIG custom-command depfile outside a `CMakeFiles/<target>.dir` directory and
+refused its unknown working directory before examining its prerequisites.
+Absolute inputs need no working-directory inference; only relative inputs do.
+The next fix makes that distinction and retains the unknown-relative refusal.
+The complete failure is preserved. A separate source-only pass matched all
+9,208 actual files/symlinks against the exact candidate's Git objects with
+unchanged before/after source bytes; no VM or Server execution is inferred.
+The custom-command correction now passes 27 focused build controls, including
+real CMake/GCC dependency generation with absolute paths and explicit refusals
+for missing absolute inputs and unowned relative inputs.
+
 ### Last verified selector checkpoint
 
 Trusted installation selection and the real parent startup call site are now

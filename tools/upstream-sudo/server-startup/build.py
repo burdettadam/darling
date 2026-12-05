@@ -292,11 +292,13 @@ def dependency_inventory(checkout, build, sources):
     for depfile in depfiles:
         try:
             depfile_metadata = regular(depfile, MAX_INVENTORY)
-            directory = dependency_directory(depfile, build)
             for name in make_dependencies(depfile.read_text(encoding='utf-8')):
                 path = Path(name)
                 if not path.is_absolute():
-                    path = directory / path
+                    # Native MIG custom commands emit absolute prerequisites
+                    # outside target .dir folders. They need no guessed cwd;
+                    # resolve one only when a relative input actually needs it.
+                    path = dependency_directory(depfile, build) / path
                 require(path.exists(), 'missing compiler/linker dependency: ' + str(path))
                 resolved = path.resolve(strict=True)
                 if path.is_relative_to(checkout):

@@ -196,6 +196,68 @@ class SourceClosure(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, re.escape(str(depfile)) + '.*unsupported .* dependency path'):
                     build.dependency_inventory(self.root, directory, build.source_inventory(self.root))
 
+    def custom_dependency(self):
+        """Real CMake/GCC preprocessing with the native MIG depfile layout."""
+        directory = self.dependencies()
+        source = directory / 'custom-input/model.defs'
+        write(source, '#include "message.h"\n')
+        header = self.root / 'src/external/xnu/osfmk/mach/message.h'
+        generated = directory / 'custom-output/UserNotification/UNDReplyUser.c'
+        depfile = generated.with_suffix('.c.d')
+        cmake = shutil.which(os.environ.get('CMAKE', 'cmake'))
+        compiler = shutil.which('gcc')
+        self.assertIsNotNone(cmake, 'CMake is required for the custom dependency model')
+        self.assertIsNotNone(compiler, 'GCC is required for the custom dependency model')
+        cmake_source = directory / 'custom-command-source'
+        write(cmake_source / 'CMakeLists.txt', '''cmake_minimum_required(VERSION 3.20)
+project(absolute_depfile_model NONE)
+add_custom_command(OUTPUT "''' + str(generated) + '''"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "''' + str(generated.parent) + '''"
+    COMMAND "''' + compiler + '''" -x c -M -MT "''' + str(generated) + '''" -MF "''' + str(depfile) + '''"
+        -D__MACH30__ -I "''' + str(header.parent) + '''" "''' + str(source) + '''"
+    COMMAND "${CMAKE_COMMAND}" -E touch "''' + str(generated) + '''"
+    DEPENDS "''' + str(source) + '''" "''' + str(header) + '''"
+    DEPFILE "''' + str(depfile) + '''"
+    VERBATIM)
+add_custom_target(native_mig_dependency_model ALL DEPENDS "''' + str(generated) + '''")
+''')
+        configured = directory / 'custom-command-build'
+        for command in ([cmake, '-S', str(cmake_source), '-B', str(configured), '-G', 'Unix Makefiles'],
+                        [cmake, '--build', str(configured), '--target', 'native_mig_dependency_model']):
+            result = subprocess.run(command, env=build.ENVIRONMENT, stdout=subprocess.PIPE,
+                                    stderr=subprocess.STDOUT, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stdout.decode())
+        return directory, depfile, source, header
+
+    def test_real_custom_command_absolute_prerequisites_need_no_directory(self):
+        directory, depfile, source, header = self.custom_dependency()
+        prerequisites = build.make_dependencies(depfile.read_text())
+        self.assertTrue(prerequisites and all(Path(name).is_absolute() for name in prerequisites))
+        self.assertIn(str(source), prerequisites)
+        self.assertIn(str(header), prerequisites)
+        self.assertNotIn('CMakeFiles', depfile.parts)
+        result = build.dependency_inventory(self.root, directory, build.source_inventory(self.root))
+        self.assertEqual(result['generated_inputs'][str(depfile.relative_to(directory))], build.regular(depfile))
+        self.assertEqual(result['generated_inputs'][str(source.relative_to(directory))], build.regular(source))
+        self.assertIn(str(header.relative_to(self.root)), result['compiled_project_inputs'])
+
+    def test_custom_command_missing_absolute_prerequisite_refused(self):
+        directory, depfile, source, _ = self.custom_dependency()
+        source.unlink()
+        with self.assertRaisesRegex(RuntimeError, re.escape(str(depfile)) + '.*missing compiler/linker dependency'):
+            build.dependency_inventory(self.root, directory, build.source_inventory(self.root))
+
+    def test_custom_command_relative_prerequisite_still_refused(self):
+        directory, depfile, _, _ = self.custom_dependency()
+        # Neither a file beside the record nor one at the build root authorizes
+        # guessing the custom command's working directory for a relative input.
+        for parent in (directory, depfile.parent):
+            write(parent / 'unknown-relative.h', '// plausible but unproven working directory\n')
+        with depfile.open('a') as output:
+            output.write('additional: unknown-relative.h\n')
+        with self.assertRaisesRegex(RuntimeError, re.escape(str(depfile)) + '.*unknown dependency working directory'):
+            build.dependency_inventory(self.root, directory, build.source_inventory(self.root))
+
 
 class MakeDependencyRules(unittest.TestCase):
     def test_all_rules_continuations_and_empty_phony_targets(self):
