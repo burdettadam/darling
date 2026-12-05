@@ -42,6 +42,8 @@ CONFIGURATION = ('-G', 'Unix Makefiles', '-DCMAKE_INSTALL_PREFIX=/usr', '-DCOMPO
 RUNTIME_COMPONENTS = ('usr/lib', contract.MLDR)
 INTERPRETER = '/opt/composefs-runtime/ld-linux-x86-64.so.2'
 LIBRARY_PATH = '/opt/composefs-runtime'
+POLICY_CALLER_MODE = 'caller-memory'
+POLICY_CALLER_DEFINES = ('-DDARLING_POLICY_MACH_VM=1',)
 
 
 def tool_inventory():
@@ -293,6 +295,7 @@ def main():
                              'BUILD_DIR': str(probe), 'HOST_CLANG': '/usr/bin/clang'}
         unsigned = output / 'images/unsigned'
         commands.run('policy-caller', [checkout / 'tools/upstream-sudo/darling-clang', '-Wall', '-Wextra', '-Werror',
+            *POLICY_CALLER_DEFINES,
             checkout / 'tools/upstream-sudo/policy/command.c', '-Wl,-syslibroot,' + str(stage / 'usr/libexec/darling'),
             '-o', unsigned], environment=probe_environment, timeout=120)
         raw = contract.read_regular(unsigned)
@@ -341,6 +344,7 @@ def main():
                              'needed': needed, 'runtime_inspection_stage': 'built'},
             'policy_caller': {'source': 'tools/upstream-sudo/policy/command.c',
                 'source_file': {key: sources['files']['tools/upstream-sudo/policy/command.c'][key] for key in ('bytes', 'sha256')},
+                'mode': POLICY_CALLER_MODE, 'defines': list(POLICY_CALLER_DEFINES),
                 'signed_text_offset': text[0], 'tampered_byte_xor': 1}, **compiled}
         # This stays in build-result.json even if packing or writing refuses a
         # bound. Counts and exact sizes diagnose the limit without dumping inputs.

@@ -166,6 +166,16 @@ def core_evidence(args, invocation, frozen):
     commands = inventory['commands']
     require([row.get('stage') for row in commands] == ['configure', 'build', 'install', 'policy-caller', 'sign-policy-caller', 'package-mldr'] and
         all(row.get('status') == 'completed' and row.get('returncode') == 0 for row in commands), 'actual core build stages incomplete')
+    if hasattr(builder, 'POLICY_CALLER_MODE'):
+        caller = inventory['policy_caller']
+        source = 'tools/upstream-sudo/policy/command.c'
+        arguments = commands[3]['arguments']
+        defines = list(builder.POLICY_CALLER_DEFINES)
+        require(caller.get('source') == source and caller.get('mode') == builder.POLICY_CALLER_MODE and
+            caller.get('defines') == defines and caller.get('source_file') == c.reference((frozen / source).read_bytes()) and
+            arguments[1:4] == ['-Wall', '-Wextra', '-Werror'] and arguments[4:4 + len(defines)] == defines and
+            len(arguments) == 8 + len(defines) and arguments[4 + len(defines)].endswith('/' + source),
+            'guest memory caller is not bound to the executed source and build mode')
     stages = core['mldr_stages']
     require(stages == inventory['mldr_stages'] and stages['built'] == stages['installed'] and
         stages['packaged'] == binding['mldr'] and stages['packaged'] != stages['built'], 'native loader stages differ')

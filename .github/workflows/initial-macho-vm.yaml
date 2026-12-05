@@ -56,6 +56,7 @@ jobs:
           python3 -I -B tests/installed-library-metadata.py
           python3 -I -B tools/upstream-sudo/initial-macho/tests.py
           sh src/external/xnu/darling/tests/read-count/run-host.sh cc
+          sh src/external/xnu/darling/tests/rpc-receive-s2c/run-host.sh "$GITHUB_WORKSPACE/src/external/darlingserver"
           cc -std=c11 -Wall -Wextra -Werror -Isrc/startup/mldr \
             tests/mldr/initial_image.c src/startup/mldr/initial_image.c -o "$RUNNER_TEMP/initial-image-controls"
           "$RUNNER_TEMP/initial-image-controls"

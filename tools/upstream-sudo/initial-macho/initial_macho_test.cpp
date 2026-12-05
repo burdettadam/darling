@@ -221,7 +221,7 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
         // runtime. Direct exec preserves /proc/self/exe for mldr's unchanged
         // layout retry path. argv[1] is diagnostic: the sealed FD supplies it.
         execl(argv[14], argv[14],
-            "/initial-policy-caller", "caller", static_cast<char*>(nullptr));
+            "/initial-policy-caller", "caller-memory", static_cast<char*>(nullptr));
         throw std::runtime_error("native exec of source-bound mldr failed");
     } catch (const std::exception& error) {
         fprintf(stderr, "FAIL initial Mach-O child: %s (errno=%d)\n", error.what(), errno); _exit(1);
