@@ -1,0 +1,633 @@
+                                               ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_small.c:2415:63: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2415 |                 _simple_sprintf(b, "Allocations in use=%d \t Bytes in use=%ly (%d%%) \t",
+      |                                                                           ~~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_small.c:2417:5: warning: data argument not used by format string [-Wformat-extra-args]
+ 2415 |                 _simple_sprintf(b, "Allocations in use=%d \t Bytes in use=%ly (%d%%) \t",
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2416 |                                 in_use, BYTES_USED_FOR_SMALL_REGION(mapped_region),
+ 2417 |                                 (int)(100.0F * BYTES_USED_FOR_SMALL_REGION(mapped_region))/SMALL_REGION_SIZE);
+      |                                 ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_small.c:2419:36: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2419 |                         _simple_sprintf(b, "Untouched=%ly ", bytes_at_end + bytes_at_start);
+      |                                                       ~~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_small.c:2422:44: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2422 |                         _simple_sprintf(b, "Advised MADV_FREE=%ly", pgTot);
+      |                                                               ~~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_small.c:2424:59: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2424 |                         _simple_sprintf(b, "Fragments subject to reclamation=%ly", pgTot);
+      |                                                                              ~~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_small.c:2435:27: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2435 |                                         _simple_sprintf(b, "%y[%d] ", SMALL_BYTES_FOR_MSIZE(ci),
+      |                                                             ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_small.c:2436:8: warning: data argument not used by format string [-Wformat-extra-args]
+ 2435 |                                         _simple_sprintf(b, "%y[%d] ", SMALL_BYTES_FOR_MSIZE(ci),
+      |                                                            ~~~~~~~~~
+ 2436 |                                                         counts[ci]);
+      |                                                         ^
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/elfcalls_wrapper.c.o
+[ 16%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/linux-syscall.S.o
+1 warning generated.
+[ 16%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/pthread_tsd.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/name_equivalence.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_tsd.c:54:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/vchroot_userspace.c.o
+1 warning generated.
+[ 16%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/pthread_cancelable.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_cancelable.c:53:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+13 warnings generated.
+1 warning generated.
+[ 16%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/magazine_tiny.c.o
+[ 16%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/qos.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/qos.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/magazine_tiny.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+/home/runner/work/darling/darling/src/external/libpthread/src/qos.c:183:5: warning: incompatible pointer to integer conversion assigning to 'pthread_priority_t' (aka 'unsigned long') from 'void *' [-Wint-conversion]
+  183 |         pp = _pthread_getspecific_direct(_PTHREAD_TSD_SLOT_PTHREAD_QOS_CLASS);
+      |            ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/qos.c:259:6: warning: incompatible integer to pointer conversion passing 'pthread_priority_t' (aka 'unsigned long') to parameter of type 'void *' [-Wint-conversion]
+  259 |                                         priority);
+      |                                         ^~~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread/tsd_private.h:315:56: note: passing argument to parameter 'val' here
+  315 | _pthread_setspecific_direct(unsigned long slot, void * val)
+      |                                                        ^
+/home/runner/work/darling/darling/src/external/libpthread/src/qos.c:306:20: warning: incompatible pointer to integer conversion initializing 'mach_vm_address_t' (aka 'unsigned long long') with an expression of type 'void *' [-Wint-conversion]
+  306 |         mach_vm_address_t vm_addr = malloc(sizeof(struct pthread_override_s));
+      |                           ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/qos.c:441:84: warning: incompatible pointer to integer conversion passing 'mach_port_t *' (aka 'unsigned int *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+  441 |                 int res = __bsdthread_ctl(BSDTHREAD_CTL_QOS_OVERRIDE_DISPATCH, thread, priority, ulock_addr);
+      |                                                                                                  ^~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/imports_internal.h:64:90: note: passing argument to parameter 'arg3' here
+   64 | extern uint32_t __bsdthread_ctl(uintptr_t cmd, uintptr_t arg1, uintptr_t arg2, uintptr_t arg3);
+      |                                                                                          ^
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/magazine_tiny.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/other/mach/lkm.c.o
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_tiny.c:2591:29: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2591 |                                         _simple_sprintf(b, "%s%y[%d]; ",
+      |                                                               ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_tiny.c:2594:8: warning: data argument not used by format string [-Wformat-extra-args]
+ 2591 |                                         _simple_sprintf(b, "%s%y[%d]; ",
+      |                                                            ~~~~~~~~~~~~
+ 2592 |                                                         (slot == NUM_TINY_SLOTS) ? ">=" : "",
+ 2593 |                                                         (slot + 1) * TINY_QUANTUM,
+ 2594 |                                                         free_list_count(task, reader, printer, mapped_rack,
+      |                                                         ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_tiny.c:2678:44: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2678 |                 _simple_sprintf(b, "Tiny region [%p-%p, %y] \t", (void *)start, TINY_REGION_HEAP_END(region), (int)TINY_REGION_SIZE);
+      |                                                         ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_tiny.c:2678:97: warning: data argument not used by format string [-Wformat-extra-args]
+ 2678 |                 _simple_sprintf(b, "Tiny region [%p-%p, %y] \t", (void *)start, TINY_REGION_HEAP_END(region), (int)TINY_REGION_SIZE);
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~                                               ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_tiny.c:2684:63: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2684 |                 _simple_sprintf(b, "Allocations in use=%d \t Bytes in use=%ly (%d%%) \t",
+      |                                                                           ~~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_tiny.c:2686:5: warning: data argument not used by format string [-Wformat-extra-args]
+ 2684 |                 _simple_sprintf(b, "Allocations in use=%d \t Bytes in use=%ly (%d%%) \t",
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2685 |                                 in_use, BYTES_USED_FOR_TINY_REGION(mapped_region),
+ 2686 |                                 (int)(100.0F * BYTES_USED_FOR_TINY_REGION(mapped_region))/TINY_REGION_SIZE);
+      |                                 ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_tiny.c:2688:36: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2688 |                         _simple_sprintf(b, "Untouched=%ly ", bytes_at_end + bytes_at_start);
+      |                                                       ~~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_tiny.c:2691:44: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2691 |                         _simple_sprintf(b, "Advised MADV_FREE=%ly", pgTot);
+      |                                                               ~~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_tiny.c:2693:59: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2693 |                         _simple_sprintf(b, "Fragments subject to reclamation=%ly", pgTot);
+      |                                                                              ~~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_tiny.c:2704:27: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2704 |                                         _simple_sprintf(b, "%y[%d] ", TINY_BYTES_FOR_MSIZE(ci), counts[ci]);
+      |                                                             ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_tiny.c:2704:62: warning: data argument not used by format string [-Wformat-extra-args]
+ 2704 |                                         _simple_sprintf(b, "%y[%d] ", TINY_BYTES_FOR_MSIZE(ci), counts[ci]);
+      |                                                            ~~~~~~~~~                            ^
+5 warnings generated.
+[ 16%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/resolver/resolver.c.o
+[ 16%] Building ASM object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/pthread_asm.S.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/restartable.c.o
+[ 16%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/variants/pthread_cancelable_cancel.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/variants/pthread_cancelable_cancel.c:30:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/variants/../pthread_cancelable.c:53:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/variants/../internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[ 16%] Built target system_pthread_obj
+[ 16%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/malloc.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/objc_bp_assist.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/other/signal/mach_excUser.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/malloc.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/malloc.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/malloc.c:1216:82: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 1216 |                         malloc_report(ASL_LEVEL_INFO, "Large expanded cache threshold defaulted to %lly\n", magazine_large_expanded_cache_threshold);
+      |                                                                                                    ~~~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/malloc.c:1221:76: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 1221 |                         malloc_report(ASL_LEVEL_INFO, "Large expanded cache threshold set to %lly\n", magazine_large_expanded_cache_threshold);
+      |                                                                                              ~~~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/malloc.c:1274:79: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 1274 |                         malloc_report(ASL_LEVEL_INFO, "Medium activation threshold defaulted to %lly\n", magazine_medium_active_threshold);
+      |                                                                                                 ~~~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/malloc.c:1279:73: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 1279 |                         malloc_report(ASL_LEVEL_INFO, "Medium activation threshold set to %lly\n", magazine_medium_active_threshold);
+      |                                                                                           ~~~^
+[ 16%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/xtrace-hooks.S.o
+/home/runner/work/darling/darling/src/external/libmalloc/src/malloc.c:2024:9: warning: 'malloc_type_zone_malloc_with_options' is only available on macOS 26.0 or newer [-Wunguarded-availability-new]
+ 2024 |         return malloc_type_zone_malloc_with_options(zone, alignment, size, type_id, opts);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libmalloc/src/malloc.c:2004:1: note: 'malloc_type_zone_malloc_with_options' has been marked as being introduced in macOS 26.0 here, but the deployment target is macOS 11.0.0
+ 2004 | malloc_type_zone_malloc_with_options(malloc_zone_t *zone, size_t alignment, size_t size,
+      | ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/malloc.c:2024:9: note: enclose 'malloc_type_zone_malloc_with_options' in a __builtin_available check to silence this warning
+ 2024 |         return malloc_type_zone_malloc_with_options(zone, alignment, size, type_id, opts);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                                       
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/bsd_syscall_table.c.o
+13 warnings generated.
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/init.c.o
+[ 16%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/bsd_syscall.S.o
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/force_libplatform_to_build.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/bpf/bpf_device.c.o
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/atomics/init.c.o
+/home/runner/work/darling/darling/src/external/libplatform/src/atomics/init.c:73:21: warning: incompatible integer to pointer conversion assigning to 'void *' from 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+   73 |                 commpage_pfz_base = base;
+      |                                   ^ ~~~~
+1 warning generated.
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/atomics/common/MKGetTimeBaseInfo.c.o
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/cachecontrol/generic/cache.c.o
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/os/alloc_once.c.o
+[ 16%] Linking C static library libmldr_dserver_rpc.a
+[ 16%] Built target mldr_dserver_rpc
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/bpf/bpf_program.c.o
+In file included from /home/runner/work/darling/darling/src/external/libplatform/src/os/alloc_once.c:29:
+In file included from /home/runner/work/darling/darling/src/external/libplatform/internal/os/internal.h:43:
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/os/atomic.c.o
+7 warnings generated.
+[ 16%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/nano_malloc.c.o
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/os/lock.c.o
+In file included from /home/runner/work/darling/darling/src/external/libplatform/src/os/atomic.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libplatform/internal/os/internal.h:43:
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[ 16%] Building ASM object src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/setjmp/x86_64/_setjmp.S.o
+In file included from /home/runner/work/darling/darling/src/external/libplatform/src/os/lock.c:23:
+In file included from /home/runner/work/darling/darling/src/external/libplatform/internal/os/internal.h:43:
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+/home/runner/work/darling/darling/src/external/libplatform/src/os/lock.c:352:9: warning: cast to smaller integer type 'os_lock_owner_t' (aka 'unsigned int') from 'void *' [-Wvoid-pointer-to-int-cast]
+  352 |         self = (os_lock_owner_t)_os_tsd_get_direct(__TSD_MACH_THREAD_SELF);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/stat/guest_mount.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/nano_malloc.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 16%] Building ASM object src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/setjmp/x86_64/setjmp.S.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/nano_malloc.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/nano_malloc.c:1565:6: warning: data argument not used by format string [-Wformat-extra-args]
+ 1564 |                                         "Free list walk in count_free exceeded object count.\n",
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1565 |                                         (void *)&(pMeta->slot_LIFO), NULL);
+      |                                         ^
+[ 16%] Building ASM object src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/setjmp/x86_64/_sigtramp.S.o
+2 warnings generated.
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/stat/mount_options.c.o
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/os/semaphore.c.o
+[ 16%] Building ASM object src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/ucontext/x86_64/_ctx_start.S.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/ioctl/termios.c.o
+In file included from /home/runner/work/darling/darling/src/external/libplatform/src/os/semaphore.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libplatform/internal/os/internal.h:43:
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/os/wait_on_address.c.o
+[ 16%] Building ASM object src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/ucontext/x86_64/getcontext.S.o
+[ 16%] Building ASM object src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/ucontext/x86_64/_setcontext.S.o
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/setjmp/generic/setjmperr.c.o
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/setjmp/generic/sigaction.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/ioctl/filio.c.o
+[ 16%] Building ASM object src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/cachecontrol/x86_64/cache.S.o
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/setjmp/generic/sigtramp.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/ioctl/socket.c.o
+[ 16%] Building ASM object src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/atomics/x86_64/pfz.S.o
+3 warnings generated.
+[ 16%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/pguard_malloc.c.o
+In file included from /home/runner/work/darling/darling/src/external/libplatform/src/setjmp/generic/sigtramp.c:35:
+In file included from /home/runner/work/darling/darling/src/external/libplatform/internal/os/internal.h:43:
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+1 warning generated.
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/simple/asl.c.o
+[ 16%] Building ASM object src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/atomics/x86_64/OSAtomic.S.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/common_at.c.o
+[ 16%] Building ASM object src/external/libplatform/CMakeFiles/platform_x86_64.dir/src/string/x86_64/bzero.S.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/pguard_malloc.c:33:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 16%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/simple/getenv.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/pguard_malloc.c:33:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/pguard_malloc.c:141:21: warning: cast to smaller integer type 'uint32_t' (aka 'unsigned int') from 'void *' [-Wvoid-pointer-to-int-cast]
+  141 |         uint32_t counter = (uint32_t)_os_tsd_get_direct(__TSD_MALLOC_PGUARD_SAMPLE_COUNTER);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 16%] Built target platform_x86_64
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/readline.c.o
+[ 17%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/purgeable_malloc.c.o
+/home/runner/work/darling/darling/src/external/libmalloc/src/pguard_malloc.c:1240:37: warning: data argument not used by format string [-Wformat-extra-args]
+ 1240 |         malloc_report(ASL_LEVEL_ERR, "\n", label);
+      |                                      ~~~~  ^
+[ 17%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/simple/string_io.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/fdpath.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/fstore_passthrough.c.o
+In file included from /home/runner/work/darling/darling/src/external/libplatform/src/simple/string_io.c:30:
+In file included from /home/runner/work/darling/darling/src/external/libplatform/internal/os/internal.h:43:
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/src/external/libplatform/private/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/purgeable_malloc.c:25:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/nofile_limit.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/purgeable_malloc.c:25:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/ownership.c.o
+4 warnings generated.
+2 warnings generated.
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_close.c.o
+[ 17%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/magazine_medium.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/file_metadata.c.o
+1 warning generated.
+[ 17%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/bzero.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_conv.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/readonly_descriptor.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/posix_ipc_name.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_debug.c.o
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:2649:29: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2649 |                                         _simple_sprintf(b, "%s%y[%lld]; ", (slot == free_slots - 1) ?
+      |                                                               ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:2651:8: warning: data argument not used by format string [-Wformat-extra-args]
+ 2649 |                                         _simple_sprintf(b, "%s%y[%lld]; ", (slot == free_slots - 1) ?
+      |                                                            ~~~~~~~~~~~~~~
+ 2650 |                                                         ">=" : "", (slot + 1) * MEDIUM_QUANTUM,
+ 2651 |                                                         medium_free_list_count(task, reader, printer,
+      |                                                         ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:2740:49: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2740 |                 _simple_sprintf(b, "Medium region %p [%p-%p, %y] \t", region,
+      |                                                              ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:2742:5: warning: data argument not used by format string [-Wformat-extra-args]
+ 2740 |                 _simple_sprintf(b, "Medium region %p [%p-%p, %y] \t", region,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2741 |                                 (void *)start, MEDIUM_REGION_HEAP_END(region),
+ 2742 |                                 (int)MEDIUM_REGION_SIZE);
+      |                                 ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:2748:63: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2748 |                 _simple_sprintf(b, "Allocations in use=%d \t Bytes in use=%ly (%d%%) \t",
+      |                                                                           ~~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:2750:5: warning: data argument not used by format string [-Wformat-extra-args]
+ 2748 |                 _simple_sprintf(b, "Allocations in use=%d \t Bytes in use=%ly (%d%%) \t",
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2749 |                                 in_use, BYTES_USED_FOR_MEDIUM_REGION(region),
+ 2750 |                                 (int)(100.0F * BYTES_USED_FOR_MEDIUM_REGION(mapped_region))/MEDIUM_REGION_SIZE);
+      |                                 ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:2752:36: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2752 |                         _simple_sprintf(b, "Untouched=%ly ", bytes_at_end + bytes_at_start);
+      |                                                       ~~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:2754:33: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2754 |                 _simple_sprintf(b, "Advised=%ly ", advTot);
+      |                                             ~~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:2760:31: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2760 |                 _simple_sprintf(b, "Dirty=%ly ", MEDIUM_REGION_PAYLOAD_BYTES - 
+      |                                           ~~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:2767:27: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2767 |                                         _simple_sprintf(b, "%y[%d] ", MEDIUM_BYTES_FOR_MSIZE(ci),
+      |                                                             ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:2768:8: warning: data argument not used by format string [-Wformat-extra-args]
+ 2767 |                                         _simple_sprintf(b, "%y[%d] ", MEDIUM_BYTES_FOR_MSIZE(ci),
+      |                                                            ~~~~~~~~~
+ 2768 |                                                         counts[ci]);
+      |                                                         ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:2809:32: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2809 |                         "Medium region %p  [%p-%p, %y, %y]\n", (void *)region,
+      |                                                    ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:2809:36: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2809 |                         "Medium region %p  [%p-%p, %y, %y]\n", (void *)region,
+      |                                                        ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_medium.c:2811:36: warning: data argument not used by format string [-Wformat-extra-args]
+ 2809 |                         "Medium region %p  [%p-%p, %y, %y]\n", (void *)region,
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2810 |                         MEDIUM_REGION_HEAP_BASE(region),
+ 2811 |                         MEDIUM_REGION_HEAP_END(region), (int)MEDIUM_REGION_SIZE,
+      |                                                         ^
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/host_platform.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_delete.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/platform_identity.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_hw.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_get.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_open.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_kern.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_overflow.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_machdep.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_page.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_put.c.o
+16 warnings generated.
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_net.c.o
+[ 17%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/magazine_rack.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_search.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/magazine_rack.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_seq.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/magazine_rack.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+2 warnings generated.
+[ 17%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/malloc_common.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_split.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_proc.c.o
+[ 17%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/ffsll.c.o
+[ 17%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/flsll.c.o
+[ 17%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/memccpy.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/malloc_common.c:23:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/malloc_common.c:23:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 17%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/memchr.c.o
+2 warnings generated.
+[ 17%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/malloc_printf.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/btree/FreeBSD/bt_utils.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_security.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_sysctl.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/db/FreeBSD/db.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/malloc_printf.c:23:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/malloc_printf.c:23:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/mpool/FreeBSD/mpool.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_unspec.c.o
+2 warnings generated.
+[ 17%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/msl_lite_support.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/hash/FreeBSD/hash_bigkey.c.o
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c:65:6: warning: call to undeclared function 'strcmp'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   65 |         if (strcmp(end, "kB") != 0)
+      |             ^
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/msl_lite_support.c:32:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c:191:5: warning: call to undeclared function 'memcpy'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  191 |     memcpy(old, &usage, sizeof(usage));
+      |     ^
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c:251:2: warning: call to undeclared function 'memcpy'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  251 |         memcpy(old, &result, sizeof(result));
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/msl_lite_support.c:32:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+2 warnings generated.
+[ 17%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/nano_malloc_common.c.o
+3 warnings generated.
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/network/duct.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/hash/FreeBSD/hash_buf.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/nano_malloc_common.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/network/nosigpipe.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/nano_malloc_common.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/hash/FreeBSD/hash.c.o
+[ 17%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/memcmp.c.o
+2 warnings generated.
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/helper/network/sockopt_extra.c.o
+[ 17%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/nanov2_malloc.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/audit/audit_addr.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/nanov2_malloc.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/audit/auditon.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/nanov2_malloc.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/hash/FreeBSD/hash_func.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/audit/audit.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/hash/FreeBSD/hash_log2.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/audit/audit_session_join.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/audit/audit_session_port.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/hash/FreeBSD/hash_page.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/audit/audit_session_self.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_create.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_ctl.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_register.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/hash/FreeBSD/ndbm.c.o
+[ 17%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/memmove.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_terminate.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_close.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/bsdthread/disable_threadsignal.c.o
+2 warnings generated.
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_canceled.c.o
+[ 17%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/vm.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_delete.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_get.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_chdir.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/vm.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/vm.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_open.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_fchdir.c.o
+2 warnings generated.
+[ 17%] Built target system_malloc_obj
+[ 17%] Building C object src/external/libc/compat-43/CMakeFiles/libc-compat.dir/setregid.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_put.c.o
+[ 17%] Building C object src/external/libc/compat-43/CMakeFiles/libc-compat.dir/setreuid.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_kill.c.o
+[ 17%] Building C object src/external/libc/compat-43/CMakeFiles/libc-compat.dir/sigaltstk.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_markcancel.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_search.c.o
+[ 17%] Building C object src/external/libc/compat-43/CMakeFiles/libc-compat.dir/sigcompat.c.o
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/bsdthread/workq_kernreturn.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_seq.c.o
+[ 17%] Building C object src/external/libc/compat-43/CMakeFiles/libc-compat.dir/FreeBSD/creat.c.o
+[ 17%] Building C object src/external/libc/compat-43/CMakeFiles/libc-compat.dir/FreeBSD/gethostid.c.o
+[ 17%] Building C object src/external/libc/db/CMakeFiles/libc-db.dir/recno/FreeBSD/rec_utils.c.o
+In file included from /home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/bsdthread/workq_kernreturn.c:21:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/xnu_syscall/mach/impl/mach_traps.h:8:42: warning: redefinition of typedef 'voucher_mach_msg_state_t' is a C11 feature [-Wtypedef-redefinition]
+    8 | typedef struct voucher_mach_msg_state_s *voucher_mach_msg_state_t;
+      |                                          ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/mach.h:158:42: note: previous definition is here
+  158 | typedef struct voucher_mach_msg_state_s *voucher_mach_msg_state_t;
+      |                                          ^
+[ 17%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/memset_pattern.c.o
+[ 17%] Building C object src/external/libc/compat-43/CMakeFiles/libc-compat.dir/FreeBSD/getwd.c.o
+[ 17%] Built target libc-db
+[ 17%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/xnu_syscall/bsd/impl/bsdthread/workq_open.c.o
+[ 17%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/arm64/static.c.o
+[ 17%] Building C object src/external/libc/compat-43/CMakeFiles/libc-compat.dir/FreeBSD/killpg.c.o
+1 warning generated.
+[ 17%] Building C object src/external/libc/compat-43/CMakeFiles/libc-compat_cancelable.dir/sigcompat.c.o
+[ 17%] Building C object src/external/libplatform/CMakeFiles/platform_obj.dir/src/string/generic/strchr.c.o
+[ 17%] Building C object src/

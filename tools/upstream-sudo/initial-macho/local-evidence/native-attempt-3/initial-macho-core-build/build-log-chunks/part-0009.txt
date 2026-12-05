@@ -1,0 +1,609 @@
+m_duct_obj.dir/commpage.c.o
+[ 41%] Building C object src/duct/src/CMakeFiles/system_duct_obj.dir/libnotify.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/benchmark.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 41%] Building C object src/duct/src/CMakeFiles/system_duct_obj.dir/numcpus.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/benchmark.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 41%] Building C object src/duct/src/CMakeFiles/system_duct_obj.dir/CRGetCrashLogMessage.c.o
+[ 41%] Building C object src/duct/src/CMakeFiles/system_duct_obj.dir/acl.c.o
+[ 41%] Building C object src/duct/src/CMakeFiles/system_duct_obj.dir/sa_dst_compare.c.o
+4 warnings generated.
+[ 41%] Building C object src/duct/src/CMakeFiles/system_duct_obj.dir/os_log.c.o
+[ 41%] Building CXX object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/block.cpp.o
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/memmove.c.o
+[ 41%] Built target system_duct_obj
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/ksyn/ksyn_kern.c.o
+[ 41%] Generating aslcommon/asl_ipcUser.c, aslcommon/asl_ipc.h, aslcommon/asl_ipcServer.c, aslcommon/asl_ipcServer.h, aslcommon/asl_ipcXtraceMig.c
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/block.cpp:31:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+"/home/runner/work/darling/darling/src/external/syslog/aslcommon/asl_ipc.defs", line 59: warning: SimpleRoutine _asl_server_message specifies a SendTime/WaitTime which may leak resources, adopt "ConsumeOnSendError Timeout"
+[ 41%] Built target syslog_generate_mig_headers
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/memset_pattern.c.o
+[ 41%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/data.c.o
+[ 41%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/ksyn/ksyn_jmp.S.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/data.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_mutexdrop.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/data.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_mutexwait.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/data.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_rw_rdlock.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_rw_unlock.c.o
+1 warning generated.
+[ 41%] Building C object src/external/syslog/CMakeFiles/asl_ipc_user.dir/aslcommon/asl_ipcUser.c.o
+4 warnings generated.
+[ 41%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/data.m.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/psynch_rw_wrlock.c.o
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/arm64/static.c.o
+[ 41%] Built target asl_ipc_user
+[ 41%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/event/event.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/ulock_wait.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/data.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strchr.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/psynch/ulock_wake.c.o
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strcmp.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/event/event.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/data.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/select/poll.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/data.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strcpy.c.o
+[ 41%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/select/pselect.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/event/event.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 41%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strlcat.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/event/event.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+4 warnings generated.
+[ 42%] Building C object src/external/syslog/aslcommon/CMakeFiles/aslcommon.dir/asl_common.c.o
+[ 42%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strlcpy.c.o
+[ 42%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strlen.c.o
+[ 42%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/select/select.c.o
+[ 42%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strncmp.c.o
+4 warnings generated.
+[ 42%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/event/event_epoll.c.o
+[ 42%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strncpy.c.o
+[ 42%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strnlen.c.o
+[ 42%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/kill.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/event/event_epoll.c:22:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 42%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/string/generic/strstr.c.o
+[ 42%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigaction.c.o
+[ 42%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/ucontext/generic/getmcontext.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/event/event_epoll.c:22:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/event/event_epoll.c:22:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 42%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigaltstack.c.o
+[ 42%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/ucontext/generic/makecontext.c.o
+[ 42%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigpending.c.o
+4 warnings generated.
+[ 42%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigprocmask.c.o
+[ 42%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/ucontext/generic/setcontext.c.o
+[ 42%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/event/event_kevent.c.o
+[ 42%] Building C object src/external/libplatform/CMakeFiles/platform_static_x86_64.dir/src/ucontext/generic/swapcontext.c.o
+[ 42%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigreturn.c.o
+[ 42%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigsuspend.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/event/event_kevent.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 42%] Linking C static library libplatform_static_x86_64.a
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(force_libplatform_to_build.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(MKGetTimeBaseInfo.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(atomic.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(static.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(force_libplatform_to_build.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(MKGetTimeBaseInfo.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(atomic.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(static.c.o) has no symbols
+[ 42%] Built target platform_static_x86_64
+[ 42%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/signal/sigwait.c.o
+[ 42%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/event/event_windows.c.o
+[ 42%] Building C object src/external/syslog/aslcommon/CMakeFiles/aslcommon.dir/asl_memory.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/event/event_kevent.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 42%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/fstat.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/event/event_kevent.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/event/event_windows.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 42%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/fstat64_extended.c.o
+[ 42%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/fstatat.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/event/event_windows.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 42%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/fstatfs.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/event/event_windows.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 42%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/getfsstat.c.o
+[ 42%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/lstat.c.o
+4 warnings generated.
+[ 42%] Building C object src/external/libclosure/CMakeFiles/system_blocks_obj.dir/data.c.o
+4 warnings generated.
+[ 42%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/eventlink.c.o
+[ 42%] Building C object src/external/libclosure/CMakeFiles/system_blocks_obj.dir/data.m.o
+In file included from /home/runner/work/darling/darling/src/external/libclosure/data.m:24:
+/home/runner/work/darling/darling/src/external/libclosure/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/src/external/libclosure/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/lstat64_extended.c.o
+2 warnings generated.
+[ 43%] Building CXX object src/external/libclosure/CMakeFiles/system_blocks_obj.dir/runtime.cpp.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/mkdir.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/eventlink.c:8:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 43%] Built target aslcommon
+[ 43%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/event/workqueue.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/mkdirat.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/eventlink.c:8:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/event/workqueue.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/eventlink.c:8:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/mkfifo.c.o
+[ 43%] Built target system_blocks_obj
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/mkfifoat.c.o
+[ 43%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/init.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/mount_table.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/event/workqueue.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/event/workqueue.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/init.c:26:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+4 warnings generated.
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/rmdir.c.o
+[ 43%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/maptable.mm.o
+4 warnings generated.
+[ 43%] Linking C static library libsystem_trace_static.a
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/init.c:26:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 43%] Built target system_trace_static
+[ 43%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/introspection.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/init.c:26:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/stat.c.o
+[ 43%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/arch.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/stat64_extended.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/stat/statfs.c.o
+4 warnings generated.
+[ 43%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/io.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/synch/semwait_signal.c.o
+[ 43%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/get_end.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/sysv_sem/semctl.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/io.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 43%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/getsecbyname.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/sysv_sem/semget.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/sysv_sem/semop.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/io.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/futimes.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/io.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 43%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/getsegbyname.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/getitimer.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/gettimeofday.c.o
+[ 43%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/hppa_swap.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/ntp_adjtime.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/ntp_gettime.c.o
+[ 43%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/i386_swap.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/setitimer.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/time/utimes.c.o
+4 warnings generated.
+[ 43%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/mach.c.o
+[ 43%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/i860_swap.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/mach.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/access.c.o
+[ 43%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/m68k_swap.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/mach.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chdir.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/mach.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 43%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/m88k_swap.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chflags.c.o
+/home/runner/work/darling/darling/src/external/libdispatch/src/mach.c:2133:27: warning: cast to smaller integer type 'mach_port_t' (aka 'unsigned int') from 'void *' [-Wvoid-pointer-to-int-cast]
+ 2133 |                 mach_port_t dmsr_send = (mach_port_t)dou._dc->dc_other;
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chmod.c.o
+[ 43%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/ppc_swap.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chmod_extended.c.o
+[ 43%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/slot_name.c.o
+5 warnings generated.
+[ 43%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/object.c.o
+[ 43%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/sparc_swap.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chown.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/object.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 43%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/hashtable2.mm.o
+[ 43%] Building C object src/external/cctools/libmacho/CMakeFiles/macho_obj.dir/swap.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/chroot.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/object.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/close.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/object.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/dup.c.o
+[ 43%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/dup2.c.o
+4 warnings generated.
+[ 44%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/object.m.o
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/exit.c.o
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/faccessat.c.o
+[ 44%] Built target macho_obj
+[ 44%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/once.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/object.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchdir.c.o
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchflags.c.o
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchmod.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/once.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/object.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchmodat.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/object.m:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchmod_extended.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/once.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchown.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/once.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fchownat.c.o
+4 warnings generated.
+[ 44%] Building CXX object src/external/objc4/runtime/CMakeFiles/objc_obj.dir/NSObject.mm.o
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fdatasync.c.o
+4 warnings generated.
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/flock.c.o
+[ 44%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/queue.c.o
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/fsync.c.o
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/ftruncate.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/queue.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getdtablesize.c.o
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getegid.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/queue.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/geteuid.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/queue.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getgid.c.o
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getgroups.c.o
+/home/runner/work/darling/darling/src/external/libdispatch/src/queue.c:782:39: warning: cast to smaller integer type 'dispatch_invoke_flags_t' from 'void *' [-Wvoid-pointer-to-enum-cast]
+  782 |         dispatch_invoke_flags_t ctxt_flags = (dispatch_invoke_flags_t)dc->dc_ctxt;
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getpgid.c.o
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getpgrp.c.o
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getpid.c.o
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getppid.c.o
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getsid.c.o
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/gettid.c.o
+[ 44%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/getuid.c.o
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/initgroups.c.o
+[ 45%] Generating jobUser.c, job.h, jobServer.c, jobServer.h, jobXtraceMig.c
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/issetugid.c.o
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/lchown.c.o
+[ 45%] Generating helperUser.c, helper.h, helperServer.c, helperServer.h, helperXtraceMig.c
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/link.c.o
+[ 45%] Building C object src/launchd/liblaunch/CMakeFiles/launch_obj.dir/libbootstrap.c.o
+5 warnings generated.
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/linkat.c.o
+[ 45%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/semaphore.c.o
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/lseek.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/semaphore.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:238:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/home/runner/work/darling/darling/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/mknod.c.o
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/mknodat.c.o
+[ 45%] Building C object src/launchd/liblaunch/CMakeFiles/launch_obj.dir/liblaunch.c.o
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/pipe.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/semaphore.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:318:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/aio/aio.c.o
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/semaphore.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libdispatch/src/internal.h:817:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+In file included from /home/runner/work/darling/darling/src/external/objc4/runtime/NSObject.mm:27:
+/home/runner/work/darling/darling/src/external/objc4/runtime/objc-weak.h:101:16: warning: first argument in call to 'memcpy' is a pointer to non-trivially copyable type 'weak_entry_t' [-Wnontrivial-memcall]
+  101 |         memcpy(this, &other, sizeof(other));
+      |                ^
+/home/runner/work/darling/darling/src/external/objc4/runtime/objc-weak.h:101:16: note: explicitly cast the pointer to silence this warning
+  101 |         memcpy(this, &other, sizeof(other));
+      |                ^
+      |                (void*)
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/pread.c.o
+4 warnings generated.
+[ 45%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/shims.c.o
+In file included from /home/runner/work/darling/darling/src/external/objc4/runtime/NSObject.mm:24:
+In file included from /home/runner/work/darling/darling/src/external/objc4/runtime/objc-private.h:265:
+In file included from /home/runner/work/darling/darling/src/external/objc4/runtime/objc-internal.h:50:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/objc/NSObject.h:53:12: warning: class 'NSObject' defined without specifying a base class [-Wobjc-root-class]
+   53 | @interface NSObject <NSObject> {
+      |            ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/objc/NSObject.h:53:20: note: add a super class to fix this problem
+   53 | @interface NSObject <NSObject> {
+      |                    ^
+      |                     : NSObject 
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/preadv.c.o
+[ 45%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/unistd/pwrite.c.o
+In file included from /home/runner/work/darling/darling/src/external/

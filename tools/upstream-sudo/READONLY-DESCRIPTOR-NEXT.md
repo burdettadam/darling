@@ -82,7 +82,11 @@ are complete. The current state is:
    and locally verified. The second attempt built that target and reached the
    core mDNSResponder link, exposing a missing core D-Bus wrapper. Its component
    selection and installation metadata are corrected with 18 focused tests
-   passing; hosted execution still remains. Complete the existing production
+   passing. The third attempt completes all six core build, install, caller,
+   signing and packaging commands, then fails publishing a source inventory
+   larger than 64 MiB. The current bounded lossless inventory envelope retains
+   that entire inventory with strict shared decoding; hosted guest execution
+   still remains. Rerun the same production
    `COMPONENTS=core`, Mach-O-enabled, x86-64 graph: matching `mldr`, dyld,
    libSystem/libsystem_kernel, linker and signer. Build and sign the existing
    `tools/upstream-sudo/policy/command.c` and run its `caller` mode as the first

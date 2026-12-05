@@ -62,9 +62,15 @@ preserves the local results separately from the genuine native receipt.
 The corrected core and initial Mach-O gate runs separately from this same
 executed root in
 [run 47493627306](https://github.com/burdettadam/darling/actions/runs/47493627306).
-Its pre-build controls pass; core compilation and guest execution remain
-pending at this checkpoint. The native descriptor result does not substitute
-for that gate.
+All six core preparation commands passed: configure, compile, install,
+policy-caller compilation, signing and loader packaging. It then failed while
+serializing `core-build-inventory.json` beyond its 64 MiB bound; the guest step
+was skipped. The [original third attempt](initial-macho/local-evidence/native-attempt-3/README.md)
+is preserved. The current source adds a bounded lossless inventory envelope,
+retaining all original source/compiler/output records and the 64 MiB transport
+limit. The [initial profile](initial-macho/README.md) documents its decoded
+bound and strict shared reader. Hosted initial guest execution remains the
+next gate; the native descriptor result does not substitute for it.
 
 The [counted positional delivery and owned ordinary-pipe milestone](COUNTED-DELIVERY-PIPE-PROVENANCE-2026-12-04.md)
 **passes its actual native Server/VM gate and frozen-source recovery**.

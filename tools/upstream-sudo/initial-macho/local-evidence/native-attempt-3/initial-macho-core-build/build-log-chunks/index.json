@@ -1,0 +1,138 @@
+{
+  "chunk_bytes": 65536,
+  "chunks": [
+    {
+      "bytes": 65536,
+      "file": "part-0000.txt",
+      "offset": 0,
+      "sha256": "58308ad8bf30b1e31da6a9470177b56e50d799ba63cb12202869dbd538dd108a"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0001.txt",
+      "offset": 65536,
+      "sha256": "8d819d82de7bddb88312cc81f8b286b976bafa5aab272976f49e1188709f009e"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0002.txt",
+      "offset": 131072,
+      "sha256": "39a1e88591958edfc70ac520784261558c8188d0d3e39d36352eaff787d981bf"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0003.txt",
+      "offset": 196608,
+      "sha256": "628ce3b22350638cba90a4cd0668233cda83fa5c3f2d122fc1a1dceb92183645"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0004.txt",
+      "offset": 262144,
+      "sha256": "9e622f0efd01792b295224132afc83358535318d12b6752f0d880635a6a07ae1"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0005.txt",
+      "offset": 327680,
+      "sha256": "87d78d6d596fcae5293f30969ee9f6ea915a4f29c6ba7e12f873a0f24ff95c68"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0006.txt",
+      "offset": 393216,
+      "sha256": "32d2fadb32a2c7b3988647b6db35773ba9c453b1a21f2c34701d37eec6974df6"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0007.txt",
+      "offset": 458752,
+      "sha256": "27341c30a1f7163dd4d6918bb38c2804bd3114bf08701d4383c03351dfce1fbe"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0008.txt",
+      "offset": 524288,
+      "sha256": "66deb9acdecce7301b2f35a48df459afbf153db9bf1871520790517773291567"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0009.txt",
+      "offset": 589824,
+      "sha256": "84aec4d4193cf820205bf9fe9bdc061552279af9b0f7da4bc1439c18ab2c2829"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0010.txt",
+      "offset": 655360,
+      "sha256": "504a6b752b3ece4456e8f32d7fc8e430873a0d205e9f07b3b5c66717eb3f707d"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0011.txt",
+      "offset": 720896,
+      "sha256": "62e3ed21b78afc7dd0b7c2d220f7970845dba6d776c4b585e769f6c2c4a990dd"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0012.txt",
+      "offset": 786432,
+      "sha256": "e9c8cb5a176dc9b47d286a8f9a12f129353541a5243a3c11f12a0092ee9b4df9"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0013.txt",
+      "offset": 851968,
+      "sha256": "d5f14675d71292332f8ea406a24f566993f0f76cf854b01928297fb7b3cdeb66"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0014.txt",
+      "offset": 917504,
+      "sha256": "72f5493b2da55b5755247475c46258bed2b87bab3d5db82d5fa636b54686e8de"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0015.txt",
+      "offset": 983040,
+      "sha256": "a867b8568b97b9ba8f0bf34af0f761ae9dea71ab7543b6c85cd8092eb6a8583e"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0016.txt",
+      "offset": 1048576,
+      "sha256": "879b5a674a7b0f5f23398c3bca881b9c665233d2a95e488b863fb50c820b1680"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0017.txt",
+      "offset": 1114112,
+      "sha256": "1dc8b54c8e54cbb9cf01dc4929331e0d9092f2f47436d754422cb5972b09a61d"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0018.txt",
+      "offset": 1179648,
+      "sha256": "6b858318b7741a6c25008afaeaf2e78438e88555805109c6f8aea5ae45f73396"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0019.txt",
+      "offset": 1245184,
+      "sha256": "66a2f40495800cfe21cfb70f67fce645d45f4447e7855b1d69fcc4538ade446f"
+    },
+    {
+      "bytes": 51741,
+      "file": "part-0020.txt",
+      "offset": 1310720,
+      "sha256": "5a1a95e3f17d1d993e9591e87b07c8540cdd1ff0e45f8ad8901a1387b3ac0f5f"
+    }
+  ],
+  "encoding": "ascii-log",
+  "file": {
+    "bytes": 1362461,
+    "sha256": "1242a258d8f0f86e4cef97271ba4aa6fe49f7889289a545e30f51294184b2e37"
+  },
+  "format": 1,
+  "kind": "darling-initial-macho-ascii-log-chunks"
+}

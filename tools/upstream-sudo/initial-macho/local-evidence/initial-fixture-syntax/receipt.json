@@ -1,0 +1,100 @@
+{
+  "after": {
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/darling-config.h": "c12abb8637472e0df205b152cfdcaa59f8612dbf826e203ce655056d9b092747",
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/include/darlingserver/rpc.h": "2ddec9c06088a9b539041260f7b4197c93b290dcc15d33295ee3d151ada33de4",
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/internal-include/darlingserver/rpc.internal.h": "6c3cdbb2a2fffe3b2b2b4b6010ff62ef67533555fc30202a02ba7ffed9e680d6",
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/rtsig.h": "7081f10cdbbc84d86f11885def7ee9b05674d820f606a9f69c08261502dc22e9",
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/src/rpc.c": "74d2c503f3bc944a12fc74d1c2d20f2dfa94dc8750554cfb328714afc72d55bd",
+    "/workspace/scratch/ad610829ee8d/root-open-policy/src/startup/mldr/initial_image.h": "df4b2e516297806f4844e24cf88fc7beae297136464eca6e30af8967222bd30e",
+    "/workspace/scratch/ad610829ee8d/root-open-policy/tools/upstream-sudo/initial-macho/initial_macho_test.cpp": "c34aca3b5c9e78c781dfbd78585e01a936e0acd7c29dcb14d8d35611b28acb5c",
+    "/workspace/scratch/ad610829ee8d/root-open-policy/tools/upstream-sudo/server-startup/CMakeLists.txt": "f17ffeb7f701d351ef7a154c2a1b7a96df0dea11e448fe77ffd4328080539421",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/internal-include/darlingserver/process.hpp": "edf77f1473433023e2eecc9b7d6029adcafe17040d411fa5636c2e690c6b1a54",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/internal-include/darlingserver/server.hpp": "84f8171bbfab6866f018de1542a491c34bd64a82cf9438ee0d9b00d77437351c",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/internal-include/darlingserver/startup-composefs-coordinator.hpp": "d16724c67eb86b1bdcc8d04d50ee4e9df33b5b6770f57437beef1484457f952d",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/internal-include/darlingserver/startup-filesystem.hpp": "c7bb3f2ffdbe4568e80a13289415144f9facf54508d287dfffdd901a53678d03",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/internal-include/darlingserver/thread.hpp": "9cb630b7df30860b60a87bdabeda0349a39f68debadb06e8fde8d2c142a35728",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/scripts/generate-rpc-wrappers.py": "d53eb37a16217dc8433930321b6a175c78b4f8447b29c3dd50b64c658b8b216b"
+  },
+  "before": {
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/darling-config.h": "c12abb8637472e0df205b152cfdcaa59f8612dbf826e203ce655056d9b092747",
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/include/darlingserver/rpc.h": "2ddec9c06088a9b539041260f7b4197c93b290dcc15d33295ee3d151ada33de4",
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/internal-include/darlingserver/rpc.internal.h": "6c3cdbb2a2fffe3b2b2b4b6010ff62ef67533555fc30202a02ba7ffed9e680d6",
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/rtsig.h": "7081f10cdbbc84d86f11885def7ee9b05674d820f606a9f69c08261502dc22e9",
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/src/rpc.c": "74d2c503f3bc944a12fc74d1c2d20f2dfa94dc8750554cfb328714afc72d55bd",
+    "/workspace/scratch/ad610829ee8d/root-open-policy/src/startup/mldr/initial_image.h": "df4b2e516297806f4844e24cf88fc7beae297136464eca6e30af8967222bd30e",
+    "/workspace/scratch/ad610829ee8d/root-open-policy/tools/upstream-sudo/initial-macho/initial_macho_test.cpp": "c34aca3b5c9e78c781dfbd78585e01a936e0acd7c29dcb14d8d35611b28acb5c",
+    "/workspace/scratch/ad610829ee8d/root-open-policy/tools/upstream-sudo/server-startup/CMakeLists.txt": "f17ffeb7f701d351ef7a154c2a1b7a96df0dea11e448fe77ffd4328080539421",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/internal-include/darlingserver/process.hpp": "edf77f1473433023e2eecc9b7d6029adcafe17040d411fa5636c2e690c6b1a54",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/internal-include/darlingserver/server.hpp": "84f8171bbfab6866f018de1542a491c34bd64a82cf9438ee0d9b00d77437351c",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/internal-include/darlingserver/startup-composefs-coordinator.hpp": "d16724c67eb86b1bdcc8d04d50ee4e9df33b5b6770f57437beef1484457f952d",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/internal-include/darlingserver/startup-filesystem.hpp": "c7bb3f2ffdbe4568e80a13289415144f9facf54508d287dfffdd901a53678d03",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/internal-include/darlingserver/thread.hpp": "9cb630b7df30860b60a87bdabeda0349a39f68debadb06e8fde8d2c142a35728",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/scripts/generate-rpc-wrappers.py": "d53eb37a16217dc8433930321b6a175c78b4f8447b29c3dd50b64c658b8b216b"
+  },
+  "command": [
+    "/usr/bin/g++",
+    "-DDARLING",
+    "-DDARLING_GUEST_METADATA_PATH=\"/usr/local/share/darling/guest-metadata\"",
+    "-std=c++17",
+    "-fsyntax-only",
+    "-Wno-attributes",
+    "-pthread",
+    "-DDSERVER_SINGLE_THREADED=1",
+    "-DDSERVER_ASAN=0",
+    "-DDSERVER_UBSAN=0",
+    "-DDSERVER_EXTENDED_DEBUG=0",
+    "-I",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/include",
+    "-I",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/internal-include",
+    "-I",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/duct-tape/include",
+    "-I",
+    "/workspace/scratch/4008a53b65c5/darling/src/libsimple/include",
+    "-I",
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/include",
+    "-I",
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/internal-include",
+    "-I",
+    "/workspace/scratch/ad610829ee8d/open-policy-native-syntax",
+    "-idirafter",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/duct-tape/xnu/osfmk",
+    "-idirafter",
+    "/workspace/scratch/ad610829ee8d/server-open-policy/duct-tape/xnu/bsd",
+    "-I",
+    "/workspace/scratch/ad610829ee8d/root-open-policy/src/startup/mldr",
+    "/workspace/scratch/ad610829ee8d/root-open-policy/tools/upstream-sudo/initial-macho/initial_macho_test.cpp"
+  ],
+  "commits": {
+    "root": "a0ccaec393f898e2b6f1b9b92049d58de32af237",
+    "server": "9c15691198741caf00cbc71effa090d8e668f9b2",
+    "xnu": "6e9166f393ecc50cb5a8957bc740ff90e9055b86"
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "configuration_limits": {
+    "compiler_matches_required_clang": false,
+    "config_prefix": "/usr/local",
+    "hosted_native_cmake_prefix": "/usr",
+    "statement": "Retained prior g++ production-TU syntax recipe. Its generated config uses /usr/local; hosted qualification CMake uses /usr. This receipt does not reproduce that configured build or validate the separately linked initial_image.c object."
+  },
+  "cwd": "/workspace/scratch/ad610829ee8d/server-open-policy",
+  "elapsed_seconds": 2.122,
+  "exit_code": 0,
+  "format": 1,
+  "inputs_unchanged": true,
+  "kind": "g++-initial-macho-fixture-syntax-only",
+  "output": {
+    "bytes": 0,
+    "path": "/workspace/scratch/ad610829ee8d/initial-macho-native-syntax/syntax-initial_macho_test.cpp.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "prior_recipe": {
+    "path": "/workspace/scratch/ad610829ee8d/open-policy-native-syntax/receipt.json",
+    "sha256": "4ac7e1d9d28216239bb8a7ea825d0126e9bbd825424a345749b02af8243118ea"
+  },
+  "scope": "Single optional initial Mach-O fixture entry translation unit; actual production Server headers, current generated RPC, reused verified configuration and rtsig headers. g++ syntax only; no stubs, link, runtime execution or exact Clang build reproduction.",
+  "target_recipe": {
+    "entry_delta": "Replace server startup entry with initial Mach-O entry; remove startup-only readonly adapter include; add source-only mldr include directory. No extra C++ defines or options.",
+    "path": "/workspace/scratch/ad610829ee8d/root-open-policy/tools/upstream-sudo/server-startup/CMakeLists.txt"
+  }
+}

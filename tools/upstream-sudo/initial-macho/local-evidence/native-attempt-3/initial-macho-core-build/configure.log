@@ -1,0 +1,61 @@
+-- The C compiler identification is Clang 21.1.8
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The ASM compiler identification is Clang with GNU-like command-line
+-- Found assembler: /usr/bin/clang
+-- Performing Test HAS_NO_OBJC_CONSTANT_LITERALS
+-- Performing Test HAS_NO_OBJC_CONSTANT_LITERALS - Failed
+-- The ASM-ATT compiler identification is GNU
+-- Found assembler: /usr/bin/as
+Including component: core
+Python 2 not available; bytecode compilation is disabled
+-- Found dsymutil: /usr/bin/dsymutil
+-- Found Setcap: /usr/sbin/setcap
+-- Swift toolchain: disabled by SWIFT_TOOLCHAIN=OFF; the Swift SDK overlays will not be built
+-- Performing Test DARLING_COMPILER_TARGETS_ANDROID
+-- Performing Test DARLING_COMPILER_TARGETS_ANDROID - Failed
+-- Found PkgConfig: /usr/bin/pkg-config (found version "2.5.1")
+-- Checking for module 'libbsd'
+--   Found libbsd, version 0.12.2
+-- Compiler include path detected as /usr/lib/llvm-21/lib/clang/21/include/
+-- Found BISON: /usr/bin/bison (found version "3.8.2")
+-- Found FLEX: /usr/bin/flex (found version "2.6.4")
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.5.5") found components: Crypto
+-- Checking for module 'dbus-1'
+--   Found dbus-1, version 1.16.2
+-- Performing Test DSERVER_BIONIC
+-- Performing Test DSERVER_BIONIC - Failed
+-- Looking for bcmp
+-- Looking for bcmp - found
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found suitable version "3.5.5", minimum required is "3") found components: Crypto
+-- Found LibXml2: /usr/lib/x86_64-linux-gnu/libxml2.so (found version "2.15.2")
+-- PipeWire backends: disabled (untested and known to be broken; -DENABLE_PIPEWIRE=ON builds them)
+-- Checking for module 'dbus-1'
+--   Found dbus-1, version 1.16.2
+-- Found Python3: /usr/bin/python3.14 (found version "3.14.4") found components: Interpreter
+-- Found Python3: /usr/bin/python3.14 (found suitable version "3.14.4", minimum required is "3.7") found components: Interpreter
+-- Configuring done (8.7s)
+CMake Warning (author) at cmake/darling_framework.cmake:343 (install):
+  An install rule installs or depends on file
+
+    /home/runner/work/_temp/initial-macho-core-build/build/src/external/corefoundation/CoreFoundation
+
+  which is generated but is not the unique output of a build target, so
+  "install_prep/" targets cannot build it with this generator.  Produce the
+  file with a custom command attached to a single target, or name the target
+  that produces it with BUILD_DEPENDS, to prepare it.
+Call Stack (most recent call first):
+  src/external/corefoundation/CMakeLists.txt:196 (add_separated_framework)
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+-- Generating done (2.7s)
+-- Build files have been written to: /home/runner/work/_temp/initial-macho-core-build/build

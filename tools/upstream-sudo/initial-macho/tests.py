@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Bounded payload/receipt controls; synthetic bytes never qualify execution."""
+import base64
 import copy
+import gzip
+import hashlib
 import importlib.util
 import json
 import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 
@@ -40,10 +44,11 @@ class PayloadControls(unittest.TestCase):
         (self.core / 'images').mkdir()
         for index, name in enumerate(c.CASES):
             (self.core / 'images' / name).write_bytes(bytes([index]) * 64)
-        self.core_inventory = {'mldr_stages': self.stages, 'elf_packaging': {
+        self.core_inventory = {'format': 1, 'kind': c.CORE_INVENTORY_KIND,
+            'mldr_stages': self.stages, 'elf_packaging': {
             'runtime_inspection_stage': 'built', 'interpreter': '/opt/composefs-runtime/ld-linux-x86-64.so.2',
             'rpath': '/opt/composefs-runtime'}}
-        self.write(self.core, 'core-build-inventory.json', self.core_inventory)
+        (self.core / 'core-build-inventory.json').write_bytes(c.pack_core_inventory(self.core_inventory))
         self.write(self.core, 'runtime-manifest.json', c.tree_manifest(runtime))
         runtime_receipt = {'format': 1, 'libraries': {}, 'ldd_output_sha256': {'mldr': 'a' * 64}}
         self.write(self.core, 'native-runtime.json', runtime_receipt)
@@ -87,6 +92,18 @@ class PayloadControls(unittest.TestCase):
         self.assertEqual(c.copy_payload(self.binding, source, destination), c.verify_payload(self.binding, source))
         self.assertTrue((destination / 'runtime/usr/lib/libSystem.dylib').is_symlink())
         self.assertEqual((destination / 'binding.json').stat().st_mode & 0o777, 0o444)
+        self.assertEqual((destination / 'core-build-inventory.json').read_bytes(),
+                         (self.core / 'core-build-inventory.json').read_bytes())
+        self.assertEqual(c.read_core_inventory(destination / 'core-build-inventory.json'), self.core_inventory)
+
+    def test_historical_plain_inventory_keeps_exact_original_binding(self):
+        raw = c.encoded(self.core_inventory)
+        (self.core / 'core-build-inventory.json').write_bytes(raw)
+        self.core_receipt['core_inventory'] = c.reference(raw)
+        self.write(self.core, 'core-build-receipt.json', self.core_receipt)
+        self.binding = c.make_binding(self.core, self.native)
+        self.assertEqual(self.binding['core_inventory'], c.reference(raw))
+        self.assertEqual((self.stage() / 'core-build-inventory.json').read_bytes(), raw)
 
     def test_binding_does_not_accept_boolean_format(self):
         value = copy.deepcopy(self.binding); value['format'] = True
@@ -145,6 +162,142 @@ class PayloadControls(unittest.TestCase):
         value = copy.deepcopy(self.core_receipt); value['mldr_stages']['packaged'] = value['mldr_stages']['built']
         self.write(self.core, 'core-build-receipt.json', value)
         with self.assertRaises(ValueError): c.make_binding(self.core, self.native)
+
+
+class CoreInventoryControls(unittest.TestCase):
+    @staticmethod
+    def value():
+        return {'format': 1, 'kind': c.CORE_INVENTORY_KIND,
+                'sources': {'repositories': {'.': {'commit': 'a' * 40, 'tree': 'b' * 40}},
+                            'files': {'one.c': {'repository': '.', 'path': 'one.c', 'mode': '100644',
+                                'blob': 'c' * 40, 'kind': 'file', 'bytes': 17, 'sha256': 'd' * 64}}},
+                'compiled_project_inputs': {'one.c': {'bytes': 17, 'sha256': 'd' * 64}}}
+
+    @staticmethod
+    def envelope(decoded, compressed=None):
+        return {'format': 1, 'kind': c.CORE_ENVELOPE_KIND, 'encoding': 'gzip+base64',
+                'decoded': c.reference(decoded),
+                'data': base64.b64encode(gzip.compress(decoded, mtime=0) if compressed is None else compressed).decode('ascii')}
+
+    def test_deterministic_lossless_envelope_and_legacy_inventory(self):
+        value = self.value(); sizes = {'section_counts': {'source_files': 1}}
+        raw = c.pack_core_inventory(value, sizes)
+        self.assertEqual(c.pack_core_inventory(value), raw)
+        self.assertEqual(c.decode_core_inventory(raw), value)
+        self.assertEqual(c.decode_core_inventory(c.encoded(value)), value)
+        self.assertEqual(json.loads(raw)['decoded'], c.reference(c.encoded(value)))
+        self.assertEqual(sizes['encoded_bytes'], len(raw))
+        self.assertEqual(sizes['decoded_bytes'], len(c.encoded(value)))
+        self.assertEqual(sizes['section_counts'], {'source_files': 1})
+
+    def test_inventory_above_original_64_mib_roundtrips_every_source_row(self):
+        repository = 'src/external/synthetic-library-source'
+        files = {}
+        for index in range(180000):
+            path = f'public-source/implementation/portable-library-file-{index:06d}.c'
+            name = repository + '/' + path
+            files[name] = {'repository': repository, 'path': path, 'mode': '100644', 'kind': 'file',
+                           'blob': hashlib.sha1(name.encode()).hexdigest(), 'bytes': index,
+                           'sha256': hashlib.sha256(name.encode()).hexdigest()}
+        value = {'format': 1, 'kind': c.CORE_INVENTORY_KIND, 'sources': {'files': files}}
+        sizes = {}; raw = c.pack_core_inventory(value, sizes)
+        self.assertGreater(sizes['decoded_bytes'], 64 * 1024**2)
+        self.assertLessEqual(len(raw), c.MAX_INVENTORY)
+        self.assertEqual(c.decode_core_inventory(raw), value)
+
+    def test_decode_rejects_noncanonical_duplicate_and_wrong_version_json(self):
+        value = self.value(); raw = c.encoded(value); envelope = self.envelope(raw)
+        invalid = [raw + b' ', b'{"format":1,"format":1,"kind":"' + c.CORE_INVENTORY_KIND.encode() + b'"}\n',
+                   c.encoded({**value, 'format': True}), c.encoded({**value, 'kind': 'unknown'}),
+                   c.encoded({**envelope, 'format': True}), c.encoded({**envelope, 'extra': 1}),
+                   c.encoded({**envelope, 'encoding': 'gzip'})]
+        invalid += [c.encoded(self.envelope(decoded)) for decoded in
+                    (raw + b' ', b'{"format":1,"format":1,"kind":"' + c.CORE_INVENTORY_KIND.encode() + b'"}\n',
+                     c.encoded({**value, 'format': True}), c.encoded({**value, 'kind': 'unknown'}))]
+        for candidate in invalid:
+            with self.subTest(candidate=candidate[:90]), self.assertRaises(ValueError):
+                c.decode_core_inventory(candidate)
+
+    def test_decode_rejects_gzip_truncation_trailing_and_multiple_streams(self):
+        raw = c.encoded(self.value()); compressed = gzip.compress(raw, mtime=0)
+        damaged = bytearray(compressed); damaged[-1] ^= 1
+        for candidate in (compressed[:-1], compressed + b'junk', compressed + gzip.compress(b'{}', mtime=0),
+                          bytes(damaged), b'not gzip'):
+            with self.subTest(length=len(candidate)), self.assertRaises(ValueError):
+                c.decode_core_inventory(c.encoded(self.envelope(raw, candidate)))
+
+    def test_nonfinite_json_is_rejected_in_plain_and_compressed_inventory(self):
+        raw = c.encoded(self.value())
+        for constant in ('NaN', 'Infinity', '-Infinity'):
+            invalid = raw.replace(b'"bytes":17', ('"bytes":' + constant).encode(), 1)
+            for candidate in (invalid, c.encoded(self.envelope(invalid))):
+                with self.subTest(constant=constant), self.assertRaises(ValueError):
+                    c.decode_core_inventory(candidate)
+        for value in (float('nan'), float('inf'), float('-inf')):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                c.pack_core_inventory({**self.value(), 'invalid': value})
+
+    def test_decode_rejects_declared_size_hash_and_base64_changes(self):
+        raw = c.encoded(self.value()); envelope = self.envelope(raw)
+        invalid = []
+        for size in (0, True, len(raw) - 1, len(raw) + 1, c.MAX_CORE_INVENTORY_JSON + 1):
+            invalid.append({**envelope, 'decoded': {**envelope['decoded'], 'bytes': size}})
+        invalid.append({**envelope, 'decoded': {**envelope['decoded'], 'sha256': 'f' * 64}})
+        for data in (envelope['data'] + '\n', '!', '\u00e9', 'YR=='):
+            invalid.append({**envelope, 'data': data})
+        for candidate in invalid:
+            with self.subTest(decoded=candidate['decoded'], suffix=candidate['data'][-8:]), self.assertRaises(ValueError):
+                c.decode_core_inventory(c.encoded(candidate))
+
+    def test_noncanonical_base64_pad_bits_preserve_gzip_but_are_refused(self):
+        value = {**self.value(), 'padding': ''}
+        raw = c.encoded(value); compressed = gzip.compress(raw, compresslevel=0, mtime=0)
+        if len(compressed) % 3 == 0:
+            value['padding'] = 'x'
+            raw = c.encoded(value); compressed = gzip.compress(raw, compresslevel=0, mtime=0)
+        envelope = self.envelope(raw, compressed)
+        self.assertEqual(c.decode_core_inventory(c.encoded(envelope)), value)
+        data = envelope['data']; self.assertTrue(data.endswith('='))
+        alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+        index = len(data.rstrip('=')) - 1
+        changed = alphabet[alphabet.index(data[index]) | 1]
+        mutated = data[:index] + changed + data[index + 1:]
+        self.assertNotEqual(mutated, data)
+        self.assertEqual(base64.b64decode(mutated, validate=True), compressed)
+        with self.assertRaisesRegex(ValueError, 'base64 is not canonical'):
+            c.decode_core_inventory(c.encoded({**envelope, 'data': mutated}))
+
+    def test_encoder_bounds_preserve_observed_sizing_diagnostics(self):
+        for field, observed in (('MAX_CORE_INVENTORY_JSON', 'decoded_bytes'),
+                                ('MAX_CORE_INVENTORY_GZIP', 'compressed_bytes'),
+                                ('MAX_INVENTORY', 'encoded_bytes')):
+            sizes = {'section_counts': {'source_files': 1}}
+            with self.subTest(field=field), mock.patch.object(c, field, 1), self.assertRaises(ValueError):
+                c.pack_core_inventory(self.value(), sizes)
+            self.assertGreater(sizes[observed], 1)
+            self.assertEqual(sizes['section_counts'], {'source_files': 1})
+
+    def test_decoder_bounds_and_hard_output_limit(self):
+        value = self.value(); raw = c.pack_core_inventory(value)
+        for field in ('MAX_INVENTORY', 'MAX_CORE_INVENTORY_GZIP', 'MAX_CORE_INVENTORY_JSON'):
+            with self.subTest(field=field), mock.patch.object(c, field, 1), self.assertRaises(ValueError):
+                c.decode_core_inventory(raw)
+        # The decoder must pass the declared bound to zlib itself; checking a
+        # fully expanded result afterward would permit an allocation bomb.
+        real = c.zlib.decompressobj
+        limits = []
+        class ObservedDecoder:
+            def __init__(self, *args, **kwargs):
+                self.decoder = real(*args, **kwargs)
+            def decompress(self, data, limit):
+                limits.append(limit)
+                return self.decoder.decompress(data, limit)
+            def __getattr__(self, name):
+                return getattr(self.decoder, name)
+        envelope = json.loads(raw); envelope['decoded']['bytes'] = 17
+        with mock.patch.object(c.zlib, 'decompressobj', ObservedDecoder), self.assertRaises(ValueError):
+            c.decode_core_inventory(c.encoded(envelope))
+        self.assertEqual(limits, [18])
 
 
 class ExecutionReceiptControls(unittest.TestCase):

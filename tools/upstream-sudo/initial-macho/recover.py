@@ -120,10 +120,13 @@ def core_evidence(args, invocation, frozen):
     for name, key in zip(CORE, ('core_receipt', 'core_inventory', 'runtime_manifest', 'native_runtime')):
         require(c.reference((args.evidence / name).read_bytes()) == binding[key], 'core evidence bytes differ: ' + key)
     core = helper.read_json(args.evidence / CORE[0], c.MAX_RECEIPT)
-    inventory = helper.read_json(args.evidence / CORE[1], c.MAX_INVENTORY)
+    api = load('initial_frozen_core_contract', frozen / c.MODULE / 'contract.py')
+    # Decode with the executed contract. Older pinned evidence is plain JSON;
+    # new evidence binds the exact envelope while retaining the same inner map.
+    inventory = (api.read_core_inventory(args.evidence / CORE[1]) if hasattr(api, 'read_core_inventory')
+                 else helper.read_json(args.evidence / CORE[1], api.MAX_INVENTORY))
     manifest = helper.read_json(args.evidence / CORE[2], c.MAX_INVENTORY)
     runtime = helper.read_json(args.evidence / CORE[3], c.MAX_RECEIPT)
-    api = load('initial_frozen_core_contract', frozen / c.MODULE / 'contract.py')
     builder = load('initial_frozen_core_builder', frozen / c.MODULE / 'build.py')
     require(core.get('format') == inventory.get('format') == 1 and
         core.get('kind') == 'darling-initial-macho-core-build' and core.get('status') == 'completed' and

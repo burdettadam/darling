@@ -1,0 +1,703 @@
+m/bsm_audit.c.o
+[ 82%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_class.c.o
+[ 82%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_control.c.o
+[ 82%] Linking C executable vtool
+[ 82%] Built target vtool_cctools_misc
+[ 82%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_domain.c.o
+[ 82%] Linking C executable libtool
+[ 82%] Built target libtool_cctools_misc
+[ 82%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_event.c.o
+[ 82%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/define_key.c.o
+[ 82%] Linking CXX shared library libc++.1.dylib
+ld: warning: OS dylibs should not add rpaths (linker option: -rpath) (Xcode build setting: LD_RUNPATH_SEARCH_PATHS)
+ld: warning: static initializer found in 'CMakeFiles/cxx_obj.dir/src/iostream.cpp.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 82%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/key_defined.c.o
+[ 82%] Linking CXX executable dyld
+ld: warning: prefered load addresses (-seg1addr) are disabled with chained fixups
+[ 82%] Built target cxx
+[ 82%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/keybound.c.o
+[ 82%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_flags.c.o
+ld: warning: duplicate symbol '___stdoutp' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libc/liblibc_static.a(findfp.c.o)
+ld: warning: duplicate symbol '___stderrp' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libc/liblibc_static.a(findfp.c.o)
+ld: warning: duplicate symbol '_uuid_unparse_upper' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libc/liblibc_static.a(unparse.c.o)
+ld: warning: duplicate symbol '_memset' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libplatform/libplatform_static.a(bzero.c.o)
+ld: warning: duplicate symbol '__NSConcreteGlobalBlock' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libclosure/libsystem_blocks_static.a(data.c.o)
+ld: warning: duplicate symbol '__NSConcreteStackBlock' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libclosure/libsystem_blocks_static.a(data.c.o)
+ld: warning: duplicate symbol '__Block_object_assign' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libclosure/libsystem_blocks_static.a(runtime.cpp.o)
+ld: warning: duplicate symbol '__Block_object_dispose' in:
+    CMakeFiles/system_loader.dir/src/glue.c.o
+    ../libclosure/libsystem_blocks_static.a(runtime.cpp.o)
+[ 82%] Built target system_loader
+[ 82%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/keyok.c.o
+[ 82%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_io.c.o
+[ 83%] Building C object src/launchd/support/CMakeFiles/launchproxy.dir/launchproxy.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/legacy_coding.c.o
+[ 83%] Building C object src/external/libnotify/CMakeFiles/notifyutil.dir/notifyutil/notifyutil.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_addch.c.o
+[ 83%] Linking C executable launchproxy
+[ 83%] Built target launchproxy
+[ 83%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_mask.c.o
+[ 83%] Linking C executable notifyutil
+[ 83%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_notify.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_addstr.c.o
+[ 83%] Built target notifyutil
+[ 83%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_socket_type.c.o
+[ 83%] Building C object src/external/syslog/util.tproj/CMakeFiles/syslog.dir/syslog.c.o
+[ 83%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/adler32.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_beep.c.o
+[ 83%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/compress.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_bkgd.c.o
+/home/runner/work/darling/darling/src/external/syslog/util.tproj/syslog.c:2006:54: warning: incompatible function pointer types passing 'int (const void **, const void **)' to parameter of type 'int (* _Nonnull)(const void *, const void *)' [-Wincompatible-function-pointer-types]
+ 2006 |                                 qsort(res->msg, res->count, sizeof(asl_msg_t *), sort_compare);
+      |                                                                                  ^~~~~~~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/stdlib.h:177:22: note: passing argument to parameter '__compar' here
+  177 |             int (* _Nonnull __compar)(const void *, const void *));
+      |                             ^
+[ 83%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/crc32.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_box.c.o
+[ 83%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/deflate.c.o
+[ 83%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_token.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_chgat.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_clear.c.o
+1 warning generated.
+[ 83%] Linking C executable syslog
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_clearok.c.o
+[ 83%] Built target syslog
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_clrbot.c.o
+[ 83%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/infback.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_clreol.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_color.c.o
+[ 83%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_user.c.o
+/home/runner/work/darling/darling/src/external/ncurses/ncurses/ncurses/base/lib_color.c:93:9: warning: 'TYPE_CALLOC' macro redefined [-Wmacro-redefined]
+   93 | #define TYPE_CALLOC(type,elts) typeCalloc(type, (unsigned)(elts))
+      |         ^
+/home/runner/work/darling/darling/src/external/ncurses/ncurses/ncurses/curses.priv.h:1644:9: note: previous definition is here
+ 1644 | #define TYPE_CALLOC(type, size, name) \
+      |         ^
+[ 83%] Building C object src/external/coretls/CMakeFiles/coretls.dir/dummy.c.o
+[ 83%] Linking C shared library libcoretls.dylib
+ld: warning: OS dylibs should not add rpaths (linker option: -rpath) (Xcode build setting: LD_RUNPATH_SEARCH_PATHS)
+[ 83%] Built target coretls
+[ 83%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/inffast.c.o
+[ 83%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_wrappers.c.o
+1 warning generated.
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_colorset.c.o
+[ 83%] Generating dbus.c
+[ 83%] Building C object src/native/CMakeFiles/dbus.dir/dbus.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_delch.c.o
+[ 83%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/inflate.c.o
+/home/runner/work/_temp/initial-macho-core-build/build/src/native/dbus.c:6401:2: warning: "wrapgen: 'dbus_message_append_args' from libdbus-1.so.3 is variadic. A guest caller passes arguments in a different layout than the host expects and the call will crash. Call it through a hand-written shim that does not forward the variadic tail, or avoid it." [-W#warnings]
+ 6401 | #warning "wrapgen: 'dbus_message_append_args' from libdbus-1.so.3 is variadic. A guest caller passes arguments in a different layout than the host expects and the call will crash. Call it through a hand-written shim that does not forward the variadic tail, or avoid it."
+      |  ^
+/home/runner/work/_temp/initial-macho-core-build/build/src/native/dbus.c:6522:2: warning: "wrapgen: 'dbus_message_get_args' from libdbus-1.so.3 is variadic. A guest caller passes arguments in a different layout than the host expects and the call will crash. Call it through a hand-written shim that does not forward the variadic tail, or avoid it." [-W#warnings]
+ 6522 | #warning "wrapgen: 'dbus_message_get_args' from libdbus-1.so.3 is variadic. A guest caller passes arguments in a different layout than the host expects and the call will crash. Call it through a hand-written shim that does not forward the variadic tail, or avoid it."
+      |  ^
+[ 83%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_errno.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_delwin.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_dft_fgbg.c.o
+[ 83%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/openbsm/libbsm/bsm_fcntl.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_echo.c.o
+[ 83%] Building C object src/external/bsm/CMakeFiles/bsm.0.dir/stub.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_endwin.c.o
+/home/runner/work/darling/darling/src/external/bsm/stub.c:59:16: warning: cast to 'FILE *' (aka 'struct __sFILE *') from smaller integer type 'int' [-Wint-to-pointer-cast]
+   59 |         ash->ash_fp = (FILE *)flags;
+      |                       ^~~~~~~~~~~~~
+1 warning generated.
+[ 83%] Linking C shared library libbsm.0.dylib
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_erase.c.o
+ld: warning: OS dylibs should not add rpaths (linker option: -rpath) (Xcode build setting: LD_RUNPATH_SEARCH_PATHS)
+[ 83%] Built target bsm.0
+[ 83%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/inftrees.c.o
+[ 83%] Building C object src/external/objc4/runtime/CMakeFiles/objc-trampolines.dir/dummy.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_flash.c.o
+[ 83%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc-trampolines.dir/objc-blocktramps-arm.S.o
+[ 83%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/trees.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_freeall.c.o
+[ 83%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc-trampolines.dir/objc-blocktramps-i386.S.o
+[ 83%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc-trampolines.dir/objc-blocktramps-x86_64.S.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_getch.c.o
+[ 83%] Building ASM object src/external/objc4/runtime/CMakeFiles/objc-trampolines.dir/objc-blocktramps-arm64.S.o
+[ 83%] Linking C shared library libobjc-trampolines.dylib
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_getstr.c.o
+2 warnings generated.
+[ 83%] Built target objc-trampolines
+[ 83%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/uncompr.c.o
+[ 83%] Linking C shared library libdbus.dylib
+ld: warning: OS dylibs should not add rpaths (linker option: -rpath) (Xcode build setting: LD_RUNPATH_SEARCH_PATHS)
+ld: warning: static initializer found in 'CMakeFiles/dbus.dir/dbus.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 83%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/allocator-inst.cc.o
+[ 83%] Built target dbus
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_hline.c.o
+[ 83%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/zutil.c.o
+[ 83%] Generating helperUser.c, helper.h, helperServer.c, helperServer.h, helperXtraceMig.c
+[ 83%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/gzclose.c.o
+[ 83%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/atomicity.cc.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_immedok.c.o
+[ 83%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/gzlib.c.o
+[ 83%] Generating jobUser.c, job.h, jobServer.c, jobServer.h, jobXtraceMig.c
+[ 83%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/basic_file.cc.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_inchstr.c.o
+[ 83%] Generating mach_excUser.c, mach_exc.h, mach_excServer.c, mach_excServer.h, mach_excXtraceMig.c
+[ 83%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/gzread.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_initscr.c.o
+[ 83%] Building C object src/launchd/src/CMakeFiles/launchd.dir/core.c.o
+[ 83%] Building C object src/external/zlib/CMakeFiles/z.dir/zlib/gzwrite.c.o
+[ 83%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_insch.c.o
+[ 83%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/bitmap_allocator.cc.o
+[ 84%] Linking C shared library libz.1.dylib
+[ 84%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_insdel.c.o
+[ 84%] Built target z
+[ 84%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/c++locale.cc.o
+[ 84%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_insnstr.c.o
+[ 84%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_instr.c.o
+[ 84%] Linking CXX shared library libobjc.A.dylib
+[ 84%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_isendwin.c.o
+[ 84%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/codecvt.cc.o
+ld: warning: OS dylibs should not add rpaths (linker option: -rpath) (Xcode build setting: LD_RUNPATH_SEARCH_PATHS)
+[ 84%] Built target objc
+[ 84%] Building C object src/launchd/src/CMakeFiles/launchd.dir/ipc.c.o
+[ 84%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_leaveok.c.o
+[ 84%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_mouse.c.o
+[ 84%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/codecvt_members.cc.o
+[ 84%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_move.c.o
+[ 84%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_mvwin.c.o
+[ 84%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_newterm.c.o
+[ 84%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/collate_members.cc.o
+[ 84%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_newwin.c.o
+[ 85%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_nl.c.o
+[ 85%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/stubdata/stubdata.cpp.o
+[ 85%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/compatibility.cc.o
+[ 85%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_overlay.c.o
+[ 85%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_pad.c.o
+[ 85%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_printw.c.o
+[ 85%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/compatibility-ldbl.cc.o
+[ 85%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_redrawln.c.o
+[ 85%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/appendable.cpp.o
+[ 85%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_refresh.c.o
+[ 85%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/bmpset.cpp.o
+[ 85%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_restart.c.o
+[ 85%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/complex_io.cc.o
+[ 85%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_scanw.c.o
+[ 86%] Building C object src/launchd/src/CMakeFiles/launchd.dir/kill2.c.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_screen.c.o
+[ 86%] Building C object src/launchd/src/CMakeFiles/launchd.dir/ktrace.c.o
+[ 86%] Building C object src/launchd/src/CMakeFiles/launchd.dir/launchd.c.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_scroll.c.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_scrollok.c.o
+[ 86%] Building C object src/launchd/src/CMakeFiles/launchd.dir/log.c.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_scrreg.c.o
+[ 86%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/concept-inst.cc.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_set_term.c.o
+[ 86%] Building C object src/launchd/src/CMakeFiles/launchd.dir/runtime.c.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slk.c.o
+[ 86%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/brkeng.cpp.o
+[ 86%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ctype.cc.o
+[ 86%] Building C object src/launchd/src/CMakeFiles/launchd.dir/jobServer.c.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkatr_set.c.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkatrof.c.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkatron.c.o
+[ 86%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ctype_members.cc.o
+[ 86%] Building C object src/launchd/src/CMakeFiles/launchd.dir/helperUser.c.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkatrset.c.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkattr.c.o
+[ 86%] Building C object src/launchd/src/CMakeFiles/launchd.dir/internalServer.c.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkclear.c.o
+[ 86%] Building C object src/launchd/src/CMakeFiles/launchd.dir/internalUser.c.o
+[ 86%] Building C object src/launchd/src/CMakeFiles/launchd.dir/notifyServer.c.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkcolor.c.o
+[ 86%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/debug.cc.o
+[ 86%] Building C object src/launchd/src/CMakeFiles/launchd.dir/job_forwardUser.c.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkinit.c.o
+[ 86%] Building C object src/launchd/src/CMakeFiles/launchd.dir/job_replyUser.c.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slklab.c.o
+[ 86%] Building C object src/launchd/src/CMakeFiles/launchd.dir/mach_excServer.c.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkrefr.c.o
+[ 86%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/debug_list.cc.o
+[ 86%] Linking C executable launchd
+[ 86%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/brkiter.cpp.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slkset.c.o
+[ 86%] Built target launchd
+[ 86%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/bytesinkutil.cpp.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_slktouch.c.o
+[ 86%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/del_op.cc.o
+[ 86%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/del_opnt.cc.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_touch.c.o
+[ 86%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/del_opv.cc.o
+[ 86%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/del_opvnt.cc.o
+[ 86%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_ungetch.c.o
+[ 87%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/eh_exception.cc.o
+[ 87%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/eh_terminate.cc.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_vline.c.o
+[ 87%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ext-inst.cc.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_wattroff.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_wattron.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_winch.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/lib_window.c.o
+[ 87%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/fstream-inst.cc.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/nc_abi.c.o
+[ 87%] Generating notify_ipcUser.c, notify_ipc.h, notify_ipcServer.c, notify_ipcServer.h, notify_ipcXtraceMig.c
+[ 87%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/bytestream.cpp.o
+[ 87%] Generating notifyUser.c, notify.h, notifyServer.c, notifyServer.h, notifyXtraceMig.c
+[ 87%] Building C object src/external/libnotify/notifyd/CMakeFiles/notifyd.dir/notifyd.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/nc_panel.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/resizeterm.c.o
+[ 87%] Building C object src/external/libnotify/notifyd/CMakeFiles/notifyd.dir/notify_proc.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/safe_sprintf.c.o
+[ 87%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/functexcept.cc.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/tries.c.o
+[ 87%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/bytestriebuilder.cpp.o
+[ 87%] Building C object src/external/libnotify/notifyd/CMakeFiles/notifyd.dir/pathwatch.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/use_window.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/version.c.o
+[ 87%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/globals_io.cc.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/base/wresize.c.o
+[ 87%] Building C object src/external/libnotify/notifyd/CMakeFiles/notifyd.dir/service.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/access.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/add_tries.c.o
+[ 87%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ios.cc.o
+[ 87%] Building C object src/external/libnotify/notifyd/CMakeFiles/notifyd.dir/notify_ipcServer.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/alloc_entry.c.o
+[ 87%] Building C object src/external/libnotify/notifyd/CMakeFiles/notifyd.dir/notifyServer.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/alloc_ttype.c.o
+[ 87%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ios_failure.cc.o
+[ 87%] Linking C executable notifyd
+[ 87%] Built target notifyd
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/captoinfo.c.o
+[ 87%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/bytestrieiterator.cpp.o
+[ 87%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ios_init.cc.o
+[ 87%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/asl_action.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/comp_error.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/comp_expand.c.o
+[ 87%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ios_locale.cc.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/comp_hash.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/comp_parse.c.o
+[ 87%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/bsd_in.c.o
+[ 87%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ios-inst.cc.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/comp_scan.c.o
+[ 87%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/bsd_out.c.o
+[ 87%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/bytestrie.cpp.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/db_iterator.c.o
+[ 87%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/iostream-inst.cc.o
+[ 87%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/daemon.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/doalloc.c.o
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/entries.c.o
+In file included from /home/runner/work/darling/darling/src/external/syslog/syslogd.tproj/daemon.c:46:
+/home/runner/work/darling/darling/src/external/syslog/syslogd.tproj/daemon.h:191:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+  191 | void launchd_callback();
+      |      ^
+/home/runner/work/darling/darling/src/external/syslog/syslogd.tproj/daemon.c:1328:1: note: conflicting prototype is here
+ 1328 | launchd_callback(struct timeval *when, pid_t from_pid, pid_t about_pid, uid_t sender_uid, gid_t sender_gid, int priority, const char *from_name, const char *about_name, const char *session_name, const char *msg)
+      | ^
+[ 87%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/free_ttype.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/getenv_num.c.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/istream.cc.o
+1 warning generated.
+[ 88%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/dbserver.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/home_terminfo.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/init_keytry.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_acs.c.o
+[ 88%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/klog_in.c.o
+[ 88%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/caniter.cpp.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_baudrate.c.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/istream-inst.cc.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_cur_term.c.o
+[ 88%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/remote.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_data.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_has_cap.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_kernel.c.o
+[ 88%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/syslogd.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_longname.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_napms.c.o
+[ 88%] Building C object src/external/syslog/syslogd.tproj/CMakeFiles/syslogd.dir/udp_in.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_options.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_print.c.o
+[ 88%] Linking C executable syslogd
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/limits.cc.o
+[ 88%] Built target syslogd
+[ 88%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/cmemory.cpp.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_raw.c.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/list.cc.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_setup.c.o
+[ 88%] Building C object src/external/syslog/aslmanager.tproj/CMakeFiles/aslmanager.dir/aslmanager.c.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/locale.cc.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_termcap.c.o
+[ 88%] Building C object src/external/syslog/aslmanager.tproj/CMakeFiles/aslmanager.dir/daemon.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_termname.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_tgoto.c.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/locale_facets.cc.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_ti.c.o
+[ 88%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/cstring.cpp.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_tparm.c.o
+[ 88%] Linking C executable aslmanager
+[ 88%] Built target aslmanager
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_tputs.c.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/locale_init.cc.o
+[ 88%] Building C object src/external/mDNSResponder/darling/daemon/CMakeFiles/mDNSResponder.dir/main.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/lib_ttyflags.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/name_match.c.o
+[ 88%] Building C object src/external/mDNSResponder/darling/daemon/CMakeFiles/mDNSResponder.dir/ipc.c.o
+[ 88%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/cstr.cpp.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/obsolete.c.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/locale-inst.cc.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/parse_entry.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/read_entry.c.o
+[ 88%] Building C object src/external/mDNSResponder/darling/daemon/CMakeFiles/mDNSResponder.dir/avahi.c.o
+/home/runner/work/darling/darling/src/external/ncurses/ncurses/ncurses/tinfo/read_entry.c:46:9: warning: 'TYPE_CALLOC' macro redefined [-Wmacro-redefined]
+   46 | #define TYPE_CALLOC(type,elts) typeCalloc(type, (unsigned)(elts))
+      |         ^
+/home/runner/work/darling/darling/src/external/ncurses/ncurses/ncurses/curses.priv.h:1644:9: note: previous definition is here
+ 1644 | #define TYPE_CALLOC(type, size, name) \
+      |         ^
+1 warning generated.
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/read_termcap.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/setbuf.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/strings.c.o
+[ 88%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/cwchar.cpp.o
+[ 88%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/dictbe.cpp.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/trim_sgr0.c.o
+[ 88%] Building C object src/external/mDNSResponder/darling/daemon/CMakeFiles/mDNSResponder.dir/local.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/use_screen.c.o
+[ 88%] Building C object src/external/mDNSResponder/darling/daemon/CMakeFiles/mDNSResponder.dir/unicast.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tinfo/write_entry.c.o
+[ 88%] Building C object src/external/mDNSResponder/darling/daemon/CMakeFiles/mDNSResponder.dir/__/__/mDNSShared/dnssd_ipc.c.o
+[ 88%] Linking C executable mDNSResponder
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/trace/lib_trace.c.o
+[ 88%] Built target mDNSResponder
+[ 88%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/dictionarydata.cpp.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/trace/visbuf.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tty/hardscroll.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tty/hashmap.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tty/lib_mvcur.c.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/localename.cc.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tty/lib_tstp.c.o
+[ 88%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/dtintrv.cpp.o
+[ 88%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/edits.cpp.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tty/lib_twait.c.o
+[ 88%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/main.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tty/lib_vidattr.c.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/messages_members.cc.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/tty/tty_update.c.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/misc-inst.cc.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/charable.c.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/monetary_members.cc.o
+[ 88%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/ofile_print.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_add_wch.c.o
+[ 88%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/emojiprops.cpp.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_box_set.c.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/mt_allocator.cc.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_cchar.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_erasewchar.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_get_wch.c.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/new_handler.cc.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/new_op.cc.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_get_wstr.c.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/new_opnt.cc.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/new_opv.cc.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_hline_set.c.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/new_opvnt.cc.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/numeric_members.cc.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_in_wch.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_in_wchnstr.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_ins_wch.c.o
+[ 88%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/errorcode.cpp.o
+[ 88%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/filteredbrk.cpp.o
+[ 88%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ostream-inst.cc.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_inwstr.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_key_name.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_pecho_wchar.c.o
+[ 88%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_slk_wset.c.o
+[ 88%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/m68k_disasm.c.o
+[ 89%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_unget_wch.c.o
+[ 89%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_vid_attr.c.o
+[ 89%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/pool_allocator.cc.o
+[ 89%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_vline_set.c.o
+[ 89%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_wacs.c.o
+[ 89%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/sstream-inst.cc.o
+[ 89%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/widechar/lib_wunctrl.c.o
+[ 89%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/codes.c.o
+[ 89%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/comp_captab.c.o
+[ 89%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/filterednormalizer2.cpp.o
+[ 89%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/i860_disasm.c.o
+[ 89%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/expanded.c.o
+[ 89%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/m88k_disasm.c.o
+[ 89%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/fallback.c.o
+[ 89%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/lib_gen.c.o
+[ 89%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/stdexcept.cc.o
+[ 89%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/i386_disasm.c.o
+[ 89%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/streambuf.cc.o
+[ 89%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/lib_keyname.c.o
+[ 89%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/streambuf-inst.cc.o
+[ 89%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/names.c.o
+[ 89%] Building C object src/external/ncurses/ncurses/ncurses/CMakeFiles/ncurses.dir/__/__/gen/unctrl.c.o
+[ 89%] Linking C shared library libncurses.5.4.dylib
+[ 89%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/fixedstring.cpp.o
+ld: warning: OS dylibs should not add rpaths (linker option: -rpath) (Xcode build setting: LD_RUNPATH_SEARCH_PATHS)
+[ 89%] Built target ncurses
+[ 89%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/characterproperties.cpp.o
+[ 89%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/string-inst.cc.o
+[ 89%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/ppc_disasm.c.o
+[ 89%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/strstream.cc.o
+[ 89%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/chared.c.o
+[ 89%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/hppa_disasm.c.o
+[ 89%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/chartype.c.o
+[ 89%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/sparc_disasm.c.o
+[ 89%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/time_members.cc.o
+[ 90%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/chariter.cpp.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/common.c.o
+/home/runner/work/darling/darling/src/external/cctools/otool/sparc_disasm.c:808:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  808 | compare_opcodes (a, b)
+      | ^
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/el.c.o
+1 warning generated.
+[ 90%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/arm_disasm.c.o
+[ 90%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/tinfo.cc.o
+[ 90%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/tree.cc.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/eln.c.o
+[ 90%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/valarray-inst.cc.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/emacs.c.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/filecomplete.c.o
+[ 90%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/charstr.cpp.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/hist.c.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/history.c.o
+[ 90%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/wlocale-inst.cc.o
+[ 90%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/print_objc.c.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/keymacro.c.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/map.c.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/parse.c.o
+[ 90%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/print_objc2_32bit.c.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/prompt.c.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/read.c.o
+[ 90%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/icudataver.cpp.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/readline.c.o
+[ 90%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/print_objc2_64bit.c.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/refresh.c.o
+[ 90%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/print_bitcode.c.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/search.c.o
+[ 90%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/icuplug.cpp.o
+[ 90%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/loadednormalizer2impl.cpp.o
+[ 90%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/coff_print.c.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/sig.c.o
+[ 90%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/arm64_disasm.c.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/terminal.c.o
+[ 90%] Building C object src/external/cctools/otool/CMakeFiles/otool.dir/dyld_bind_info.c.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/tokenizer.c.o
+[ 90%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/wstring-inst.cc.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/tty.c.o
+[ 90%] Linking C executable otool
+[ 90%] Built target otool
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/unvis.c.o
+[ 90%] Building C object src/external/ncurses/CMakeFiles/clear.dir/ncurses/progs/clear.c.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/vi.c.o
+[ 90%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/localebuilder.cpp.o
+[ 90%] Linking C executable clear
+[ 90%] Built target clear
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/vis.c.o
+[ 90%] Linking CXX shared library libstdc++.6.dylib
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/src/wcsdup.c.o
+ld: warning: OS dylibs should not add rpaths (linker option: -rpath) (Xcode build setting: LD_RUNPATH_SEARCH_PATHS)
+ld: warning: static initializer found in 'CMakeFiles/stdcxx.dir/src/bitmap_allocator.cc.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/stdcxx.dir/src/locale-inst.cc.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/stdcxx.dir/src/mt_allocator.cc.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/stdcxx.dir/src/wlocale-inst.cc.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 90%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/localematcher.cpp.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/local/fcns.c.o
+[ 90%] Built target stdcxx
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/local/help.c.o
+[ 90%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/localeprioritylist.cpp.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/local/historyn.c.o
+[ 90%] Building C object src/external/libedit/CMakeFiles/edit.dir/local/tokenizern.c.o
+[ 90%] Linking C shared library libedit.3.dylib
+[ 90%] Built target edit
+[ 90%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/localsvc.cpp.o
+[ 90%] Building C object src/external/ncurses/CMakeFiles/infocmp.dir/ncurses/progs/infocmp.c.o
+[ 90%] Building C object src/external/ncurses/CMakeFiles/tic.dir/ncurses/progs/tic.c.o
+[ 90%] Building C object src/external/ncurses/CMakeFiles/toe.dir/ncurses/progs/toe.c.o
+[ 90%] Linking C executable infocmp
+[ 90%] Built target infocmp
+[ 90%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/locavailable.cpp.o
+[ 90%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/locbased.cpp.o
+[ 90%] Linking C executable toe
+[ 90%] Built target toe
+[ 90%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/locdispnames.cpp.o
+[ 90%] Linking C executable tic
+[ 90%] Built target tic
+[ 90%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/locdistance.cpp.o
+[ 90%] Building C object src/external/ncurses/CMakeFiles/tput.dir/ncurses/progs/tput.c.o
+[ 90%] Building C object src/external/ncurses/CMakeFiles/tset.dir/ncurses/progs/tset.c.o
+[ 90%] Linking C executable tput
+[ 90%] Built target tput
+[ 90%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/locdspnm.cpp.o
+[ 90%] Linking C executable tset
+[ 90%] Built target tset
+[ 90%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_attribs.c.o
+[ 90%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/locid.cpp.o
+[ 90%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_driver.c.o
+[ 90%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_cursor.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_above.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_format.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_below.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_global.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_bottom.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_delete.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_hook.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_hidden.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_cur.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_hide.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_nam.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_new.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_move.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_opt.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_new.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_top.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_replace.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_arg.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_use.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_attr.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_show.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_val.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_current.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_top.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_item_vis.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_def.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_update.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_items.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_user.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_dup.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_new.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/p_win.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_ftchoice.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_opts.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/panel/CMakeFiles/panel.dir/panel.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_ftlink.c.o
+[ 91%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/loclikely.cpp.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_pad.c.o
+[ 91%] Linking C shared library libpanel.5.4.dylib
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_info.c.o
+ld: warning: OS dylibs should not add rpaths (linker option: -rpath) (Xcode build setting: LD_RUNPATH_SEARCH_PATHS)
+[ 91%] Built target panel
+[ 91%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/loclikelysubtags.cpp.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_pattern.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_just.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_post.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_link.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_max.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_req_name.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_move.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_scale.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_newftyp.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_spacing.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_opts.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_sub.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_pad.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_userptr.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_page.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/menu/CMakeFiles/menu.dir/m_win.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_stat.c.o
+[ 91%] Linking C shared library libmenu.5.4.dylib
+ld: warning: OS dylibs should not add rpaths (linker option: -rpath) (Xcode build setting: LD_RUNPATH_SEARCH_PATHS)
+[ 91%] Built target menu
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_type.c.o
+[ 91%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/locmap.cpp.o
+[ 91%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/locresdata.cpp.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fld_user.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_cursor.c.o
+[ 91%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/locutil.cpp.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_data.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_def.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_driver.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_hook.c.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_opts.c.o
+[ 91%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/lsr.cpp.o
+[ 91%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/lstmbe.cpp.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_page.c.o
+[ 91%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/messagepattern.cpp.o
+[ 91%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_post.c.o
+[ 92%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_req_name.c.o
+[ 92%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_scale.c.o
+[ 92%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_sub.c.o
+[ 92%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_user.c.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/mlbe.cpp.o
+[ 92%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/frm_win.c.o
+[ 92%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_alnum.c.o
+[ 92%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_alpha.c.o
+[ 92%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_enum.c.o
+[ 92%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_generic.c.o
+[ 92%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_int.c.o
+[ 92%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_ipv4.c.o
+[ 92%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_num.c.o
+[ 92%] Building C object src/external/ncurses/ncurses/form/CMakeFiles/form.dir/fty_regex.c.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/normalizer2impl.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/normalizer2.cpp.o
+[ 92%] Linking C shared library libform.5.4.dylib
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/normlzr.cpp.o
+ld: warning: OS dylibs should not add rpaths (linker option: -rpath) (Xcode build setting: LD_RUNPATH_SEARCH_PATHS)
+[ 92%] Built target form
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/parsepos.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/patternprops.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/pluralmap.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/propname.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/propsvec.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/punycode.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/putil.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/rbbi_cache.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/rbbidata.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/rbbinode.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/rbbi.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/rbbirb.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/rbbiscan.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/rbbisetb.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/rbbistbl.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/rbbitblb.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/resbund_cnv.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/resbund.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/resource.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/restrace.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ruleiter.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/servlkf.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/servlk.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/servls.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/servnotf.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/serv.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/servrbf.cpp.o
+[ 92%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/servslkf.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/sharedobject.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/schriter.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/simpleformatter.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/static_unicode_sets.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/stringpiece.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/stringtriebuilder.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/uarrsort.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ubidiln.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ubidi.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ubidi_props.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ubiditransform.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ubidiwrt.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ubrk.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ucasemap.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ucasemap_titlecase_brkiter.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ucase.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ucat.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ucln_cmn.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ucmndata.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ucnv_bld.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ucnvbocu.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ucnv_cb.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ucnv_cnv.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ucnv_ct.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ucnvdisp.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/ucnv_err.cpp.o
+[ 93%] Building CXX object src/external/icu/darling/CMakeFiles/icucore.dir/__/icu/icu4c/source/common/u

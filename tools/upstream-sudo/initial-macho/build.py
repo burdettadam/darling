@@ -233,12 +233,16 @@ def package_runtime(stage, output):
     return runtime, omitted
 
 
-def write(path, value, maximum=contract.MAX_INVENTORY):
-    raw = encoded(value)
-    require(len(raw) <= maximum, 'initial build receipt exceeds bound: ' + path.name)
+def write_raw(path, raw, maximum=contract.MAX_INVENTORY):
+    require(len(raw) <= maximum,
+            f'initial build receipt exceeds bound: {path.name}: {len(raw)} > {maximum}')
     with path.open('xb') as stream:
         stream.write(raw)
     return reference(raw)
+
+
+def write(path, value, maximum=contract.MAX_INVENTORY):
+    return write_raw(path, encoded(value), maximum)
 
 
 def main():
@@ -259,6 +263,11 @@ def main():
     started = time.monotonic()
     try:
         sources = source_inventory(checkout)
+        repositories = sources['repositories']
+        report.update(root_commit=repositories['.']['commit'],
+            server_commit=repositories['src/external/darlingserver']['commit'],
+            xnu_commit=repositories['src/external/xnu']['commit'],
+            source_files=len(sources['files']), source_repositories=len(repositories), source_bytes=sources['bytes'])
         tools = tool_inventory()
         require(tools['clang']['path'] == '/usr/bin/clang' and tools['clang++']['path'] == '/usr/bin/clang++',
                 'core build requires the explicit system Clang toolchain')
@@ -324,10 +333,6 @@ def main():
         require(sources == source_inventory(checkout), 'core source changed during compilation or signing')
         compiled = compiled_inventory(checkout, build, sources)
         require(tools == tool_inventory(), 'native build tools changed during core build')
-        repositories = sources['repositories']
-        report.update(root_commit=repositories['.']['commit'],
-            server_commit=repositories['src/external/darlingserver']['commit'],
-            xnu_commit=repositories['src/external/xnu']['commit'])
         inventory = {'format': 1, 'kind': 'darling-initial-macho-core-inputs', 'sources': sources,
             'tools': tools, 'configuration': list(CONFIGURATION), 'commands': commands.rows,
             'runtime_components': list(RUNTIME_COMPONENTS), 'omitted_link_inputs': omitted,
@@ -337,7 +342,13 @@ def main():
             'policy_caller': {'source': 'tools/upstream-sudo/policy/command.c',
                 'source_file': {key: sources['files']['tools/upstream-sudo/policy/command.c'][key] for key in ('bytes', 'sha256')},
                 'signed_text_offset': text[0], 'tampered_byte_xor': 1}, **compiled}
-        report.update(core_inventory=write(output / 'core-build-inventory.json', inventory),
+        # This stays in build-result.json even if packing or writing refuses a
+        # bound. Counts and exact sizes diagnose the limit without dumping inputs.
+        sizing = {'section_counts': {'source_repositories': len(repositories), 'source_files': len(sources['files']),
+                  **{name: len(rows) for name, rows in compiled.items()}}}
+        report['core_inventory_sizing'] = sizing
+        inventory_raw = contract.pack_core_inventory(inventory, sizing)
+        report.update(core_inventory=write_raw(output / 'core-build-inventory.json', inventory_raw),
             runtime_manifest=write(output / 'runtime-manifest.json', runtime_manifest),
             native_runtime=write(output / 'native-runtime.json', runtime),
             mldr=native.regular(output / 'runtime' / contract.MLDR),

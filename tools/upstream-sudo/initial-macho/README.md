@@ -12,7 +12,10 @@ included from the production Server source. The focused test and actual CMake
 target pass. The second hosted attempt passed that target, mldr and
 system_kernel, then exposed a missing core D-Bus wrapper producer at the
 mDNSResponder link. That component selection and its explicit installation
-metadata are now corrected; the full hosted initial-execution gate remains
+metadata are now corrected. The third hosted attempt completed all six core
+preparation commands, then failed because the final source/compiler inventory
+exceeded its 64 MiB serialized-file bound. The complete inventory now uses a
+bounded lossless text envelope; the full hosted initial-execution gate remains
 pending.
 Local contract controls do **not** qualify a Mach-O launch. A successful hosted
 receipt must separately bind the built core, native Server fixture, selected
@@ -46,6 +49,49 @@ existing optional wrapper and shared native library directory core-owned.
 The strengthened baseline regression fails as expected; all 18 installed
 library metadata tests pass after the correction. Their native fixture does
 not replace the full core build or guest gate.
+
+[Run 47493627306](https://github.com/burdettadam/darling/actions/runs/47493627306)
+at root `a7bcbc42cdd1ec2a6c9fdee29c39be570b5f7b7c` completed configure,
+compile, install, policy-caller compilation, signing and loader packaging with
+exit status 0. The failure came afterward while serializing
+`core-build-inventory.json`. Its
+[original evidence](local-evidence/native-attempt-3/README.md) preserves the
+successful command results, full build/install output and final size refusal.
+The inventory was not written, so its exact oversized byte count is unknown;
+the evidence establishes only that it exceeded 67,108,864 bytes. No guest ran.
+
+## Bounded lossless core inventory
+
+`core-build-inventory.json` carries a canonical JSON envelope with kind
+`darling-initial-macho-core-inventory-envelope`, format 1 and encoding
+`gzip+base64`. The original canonical inner inventory is retained unchanged,
+including every recorded source member, Git blob identity, materialized byte
+hash, compiler input, tool, command and output binding. The envelope records
+the decoded byte count and SHA-256. The enclosing build receipt and payload
+binding continue to hash the exact transported envelope bytes.
+
+The file's existing **64 MiB** transport limit stays in place. Compressed gzip
+bytes have a separate **48 MiB** limit; decoded canonical JSON has an explicit
+**256 MiB** limit. The shared decoder enforces the declared decoded size during
+decompression, checks its hash, and requires one complete gzip stream without
+unused or unconsumed input. It rejects truncated streams, concatenated
+members, trailing bytes, noncanonical base64, duplicate JSON members and
+unsupported envelope fields or versions. Historical plain canonical format-1
+inventories remain readable under their original bound.
+
+The builder and binding/recovery readers share this codec. Copying, VM
+staging and log transport retain their existing exact-byte bindings. Recovery
+uses the decoder from the executed source snapshot. Size diagnostics and
+section counts are recorded in `build-result.json` even when a packing limit
+refuses, so a later failure identifies its actual sizes without dumping an
+unbounded inventory. These representation changes do not remove source
+records or qualify guest execution.
+
+The implementation uses Python's standard
+[gzip-compatible zlib stream interface](https://docs.python.org/3/library/zlib.html)
+and [base64 codec](https://docs.python.org/3/library/base64.html). Its
+decompression limit uses `Decompress.decompress(max_length=...)`; the decoder
+does not use an unbounded decompression flush.
 
 ## Ownership and signing boundary
 
@@ -183,11 +229,19 @@ python3 -I -B tools/upstream-sudo/initial-macho/recover.py \
   --evidence /absolute/fresh-evidence
 ```
 
-Local host controls are preserved under `local-evidence/`: 33 descriptor/helper
+Original host controls are preserved under `local-evidence/`: 33 descriptor/helper
 checks, 61 existing loader-transition checks, 32 loader-image checks and 22
 Python payload/receipt tests. The separate optional VM contract suite reports
 36 tests, with its existing local root-owned-runtime skip. These counts are
 host evidence, not a successful native guest run.
+
+The [inventory-envelope controls](local-evidence/inventory-envelope/README.md)
+record a complete 31-test pass, including 180,000 distinct source rows whose
+decoded inventory exceeds the old 64 MiB limit. Final review added a base64
+padding regression and bounded duplicate-key diagnostics; the two affected
+tests pass against the final source. The exact tested/final source hashes and
+adjustment patch are preserved. These controls validate the codec and its
+binding/copy paths, while the hosted build and guest gate remain required.
 
 ## Qualification limit and provenance
 

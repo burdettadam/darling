@@ -1,0 +1,13 @@
+{
+  "files": {
+    "receipt.json": {
+      "bytes": 7846,
+      "sha256": "ef4a4ce3eba7157583812c9c5a7e1a5c6da54001c3fe10ff5b390baa9f852b6b"
+    },
+    "syntax-initial_macho_test.cpp.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "format": 1
+}

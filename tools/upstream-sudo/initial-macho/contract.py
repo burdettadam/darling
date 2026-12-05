@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Typed, bounded payload binding for the initial Mach-O bootstrap fixture."""
+import base64
+import gzip
 import hashlib
 import json
 import os
@@ -7,6 +9,7 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import stat
+import zlib
 
 HERE = Path(__file__).resolve().parent
 MODULE = 'tools/upstream-sudo/initial-macho'
@@ -16,7 +19,11 @@ CASES = ('signed', 'unsigned', 'tampered')
 MAX_FILE = 64 * 1024**2
 MAX_RUNTIME = 512 * 1024**2
 MAX_INVENTORY = 64 * 1024**2
+MAX_CORE_INVENTORY_JSON = 256 * 1024**2
+MAX_CORE_INVENTORY_GZIP = 48 * 1024**2
 MAX_RECEIPT = 256 * 1024
+CORE_INVENTORY_KIND = 'darling-initial-macho-core-inputs'
+CORE_ENVELOPE_KIND = 'darling-initial-macho-core-inventory-envelope'
 META = {'core_receipt': ('core-build-receipt.json', MAX_RECEIPT),
         'core_inventory': ('core-build-inventory.json', MAX_INVENTORY),
         'runtime_manifest': ('runtime-manifest.json', MAX_INVENTORY),
@@ -33,7 +40,7 @@ def require(value, message):
 
 
 def encoded(value):
-    return (json.dumps(value, sort_keys=True, separators=(',', ':')) + '\n').encode()
+    return (json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode()
 
 
 def reference(raw):
@@ -68,6 +75,86 @@ def validate_reference(value, maximum=MAX_FILE):
             type(value['bytes']) is int and 0 <= value['bytes'] <= maximum and
             isinstance(value['sha256'], str) and re.fullmatch('[0-9a-f]{64}', value['sha256']),
             'invalid initial Mach-O artifact reference')
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, 'duplicate core inventory JSON member')
+        result[key] = value
+    return result
+
+
+def canonical_object(raw):
+    value = json.loads(raw, object_pairs_hook=unique_object,
+                       parse_constant=lambda name: require(False, 'non-finite core inventory JSON constant: ' + name))
+    require(isinstance(value, dict) and encoded(value) == raw,
+            'core inventory JSON is not canonical')
+    return value
+
+
+def validate_core_inventory_kind(value):
+    require(isinstance(value, dict) and type(value.get('format')) is int and value['format'] == 1 and
+            value.get('kind') == CORE_INVENTORY_KIND, 'invalid decoded core inventory kind or version')
+
+
+def pack_core_inventory(value, diagnostics=None):
+    """Preserve every canonical inventory byte inside bounded textual evidence."""
+    validate_core_inventory_kind(value)
+    sizes = {} if diagnostics is None else diagnostics
+    sizes.update(encoded_bytes=None, compressed_bytes=None, decoded_bytes=None,
+                 encoded_maximum=MAX_INVENTORY, compressed_maximum=MAX_CORE_INVENTORY_GZIP,
+                 decoded_maximum=MAX_CORE_INVENTORY_JSON)
+    raw = encoded(value)
+    original = reference(raw)
+    sizes.update(decoded_bytes=original['bytes'], decoded_sha256=original['sha256'])
+    require(len(raw) <= MAX_CORE_INVENTORY_JSON,
+            f'decoded core inventory exceeds bound: {len(raw)} > {MAX_CORE_INVENTORY_JSON}')
+    compressed = gzip.compress(raw, mtime=0)
+    sizes['compressed_bytes'] = len(compressed)
+    require(len(compressed) <= MAX_CORE_INVENTORY_GZIP,
+            f'compressed core inventory exceeds bound: {len(compressed)} > {MAX_CORE_INVENTORY_GZIP}')
+    envelope = encoded({'format': 1, 'kind': CORE_ENVELOPE_KIND, 'encoding': 'gzip+base64',
+                        'decoded': original, 'data': base64.b64encode(compressed).decode('ascii')})
+    sizes['encoded_bytes'] = len(envelope)
+    require(len(envelope) <= MAX_INVENTORY,
+            f'encoded core inventory exceeds bound: {len(envelope)} > {MAX_INVENTORY}')
+    return envelope
+
+
+def decode_core_inventory(raw):
+    require(isinstance(raw, bytes) and len(raw) <= MAX_INVENTORY, 'encoded core inventory exceeds bound')
+    envelope = canonical_object(raw)
+    # Historical format-1 evidence remains readable with its original bound.
+    if envelope.get('kind') == CORE_INVENTORY_KIND:
+        validate_core_inventory_kind(envelope)
+        return envelope
+    require(set(envelope) == {'format', 'kind', 'encoding', 'decoded', 'data'} and
+            type(envelope['format']) is int and envelope['format'] == 1 and
+            envelope['kind'] == CORE_ENVELOPE_KIND and envelope['encoding'] == 'gzip+base64' and
+            isinstance(envelope['data'], str), 'invalid core inventory envelope')
+    expected = envelope['decoded']
+    validate_reference(expected, MAX_CORE_INVENTORY_JSON)
+    require(expected['bytes'] > 0, 'empty decoded core inventory')
+    compressed = base64.b64decode(envelope['data'], validate=True)
+    require(len(compressed) <= MAX_CORE_INVENTORY_GZIP and
+            base64.b64encode(compressed).decode('ascii') == envelope['data'],
+            'core inventory compressed bytes exceed bound or base64 is not canonical')
+    try:
+        decoder = zlib.decompressobj(wbits=31)
+        decoded = decoder.decompress(compressed, expected['bytes'] + 1)
+    except zlib.error as error:
+        raise ValueError('invalid core inventory gzip stream') from error
+    require(len(decoded) == expected['bytes'] and decoder.eof and not decoder.unconsumed_tail and
+            not decoder.unused_data, 'core inventory gzip is incomplete, oversized or has trailing bytes')
+    require(reference(decoded) == expected, 'decoded core inventory bytes differ')
+    value = canonical_object(decoded)
+    validate_core_inventory_kind(value)
+    return value
+
+
+def read_core_inventory(path):
+    return decode_core_inventory(read_regular(path, MAX_INVENTORY))
 
 
 def source_names():
@@ -254,7 +341,7 @@ def make_binding(core_dir, native_dir):
             stages['packaged'] != stages['built'], 'core loader packaging stages differ')
     for row in stages.values():
         validate_reference(row)
-    core_inventory = json.loads(read_regular(core_dir / 'core-build-inventory.json', MAX_INVENTORY))
+    core_inventory = read_core_inventory(core_dir / 'core-build-inventory.json')
     require(core_inventory.get('mldr_stages') == stages and
             core_inventory.get('elf_packaging', {}).get('runtime_inspection_stage') == 'built' and
             core_inventory.get('elf_packaging', {}).get('interpreter') == '/opt/composefs-runtime/ld-linux-x86-64.so.2' and
