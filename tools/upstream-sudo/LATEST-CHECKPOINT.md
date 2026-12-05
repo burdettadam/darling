@@ -9,10 +9,16 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 
 | Component | Selected commit |
 | --- | --- |
-| Server | `64dd31278ead816afef83c889e5c1e6f25672b08` |
+| Server | `a11f30a2c02ccb5746e94988071a1d699af54f6d` |
 | XNU | `b0d3a1ddac51b385d4db54188b3d3bf49b6c8029` |
-| Latest native executed root | `54ba9490a9b8792a69d078032711cbe63e81d02f` |
+| Latest native executed root | `037fca281e0a5d4005c112d94c557bd2a02831e2` |
 
+- [Read-only guest device identity](READONLY-GUEST-DEVICE-2026-12-05.md):
+  [run 47582815916](https://github.com/burdettadam/darling/actions/runs/47582815916) passes 286 description,
+  394 Process, 138 authority, 83 records, 2 account and 30 path-bound controls.
+  One explicit pre-reference device assignment joins canonical file ordinals
+  across native development path/descriptor/root status. No namespace allocator,
+  selected startup assignment, public stat/volume routing or guest qualification.
 - [Recorded stat projection](RECORDED-STAT-PROJECTION-2026-12-05.md):
   [run 47580915932](https://github.com/burdettadam/darling/actions/runs/47580915932) passes
   **24 projection, 39 memory and 172 adapter controls**. Explicit policy values

@@ -47,10 +47,26 @@ remain unchanged. No upstream PR or paid infrastructure is used.
 
 ## Validation
 
-Pending focused hosted native validation: actual authority records, aliases,
+Completed focused hosted native validation: actual authority records, aliases,
 assignment lifetime, exact resume, foreign/refused outputs, and the existing
 typed published-generation fixture joining Process path status, descriptor
 status and volume-root status. Existing shared-description, Process, records,
 account and path-bound suites run against the exact candidate.
 The typed published-generation fixture is native development evidence,
 not a mounted Composefs or Mach-O guest profile.
+
+## Verified native result
+
+[Run 47582815916](https://github.com/burdettadam/darling/actions/runs/47582815916), attempt 1,
+job `145870956247`, passed at root `037fca281e0a5d4005c112d94c557bd2a02831e2`, tree `261cff2ae1332eae102a6f106d6c00681bb8694a`.
+The exact selected Server source and clean source worktrees were verified.
+The native suites passed 286/286 descriptions (four added checks across the
+two typed generation profiles), 394/394 Process, 138/138 authority (six added),
+83/83 records, 2/2 account, 30/30 path bounds and the 1/1 independent resume
+child result. The typed installed-generation checks agree on one device across
+path, descriptor and root, and refuse reassignment. Hard-link aliases, explicit
+resume assignment, mutable rejection and the first-reference freeze passed.
+[Verification receipt](local-evidence/readonly-guest-device-2026-12-05/hosted-attempt-1/verification.json)
+and [decoded job log](local-evidence/readonly-guest-device-2026-12-05/hosted-attempt-1/job.log)
+preserve the observed results. XNU was not compiled by this workflow.
+No production device assignment or public metadata/guest qualification occurred.

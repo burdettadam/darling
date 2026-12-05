@@ -122,6 +122,13 @@ are complete. The current state is:
    document the explicit-field contract; no complete guest metadata policy
    or public stat ABI is qualified.
 
+9. **Shared read-only device identity: native controls passed.**
+   One explicitly assigned device on the existing authority and canonical
+   file ordinal join typed generation path, descriptor and root reporting.
+   [Native results](READONLY-GUEST-DEVICE-2026-12-05.md). Startup namespace
+   assignment/collision avoidance, timestamp policy and public metadata
+   projection remain unqualified.
+
 After these streams and the remaining metadata/open/path contracts below are
 ready, **execute one coherent public guest profile**. Through public APIs, open a
 declared regular file, inspect its guest metadata, read sequentially and

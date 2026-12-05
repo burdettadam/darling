@@ -1,0 +1,1318 @@
+﻿2026-12-05T23:30:49.1416939Z Current runner version: '2.338.2'
+2026-12-05T23:30:49.1442778Z ##[group]Runner Image Provisioner
+2026-12-05T23:30:49.1443693Z Hosted Compute Agent
+2026-12-05T23:30:49.1444244Z Version: 20261111.635
+2026-12-05T23:30:49.1444914Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T23:30:49.1445673Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T23:30:49.1446337Z Worker ID: {efca97c9-446f-4363-81f9-8feaea206810}
+2026-12-05T23:30:49.1447457Z Region: northcentralus
+2026-12-05T23:30:49.1448021Z Cloud: Azure
+2026-12-05T23:30:49.1448532Z ##[endgroup]
+2026-12-05T23:30:49.1450026Z ##[group]Operating System
+2026-12-05T23:30:49.1450682Z Ubuntu
+2026-12-05T23:30:49.1451217Z 26.04.1
+2026-12-05T23:30:49.1451940Z LTS
+2026-12-05T23:30:49.1452533Z ##[endgroup]
+2026-12-05T23:30:49.1453131Z ##[group]Runner Image
+2026-12-05T23:30:49.1453768Z Image: ubuntu-26.04
+2026-12-05T23:30:49.1454346Z Version: 20261129.15.1
+2026-12-05T23:30:49.1455585Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-05T23:30:49.1457148Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-05T23:30:49.1458077Z ##[endgroup]
+2026-12-05T23:30:49.1459220Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T23:30:49.1461660Z Contents: read
+2026-12-05T23:30:49.1462629Z Metadata: read
+2026-12-05T23:30:49.1463217Z ##[endgroup]
+2026-12-05T23:30:49.1465289Z Secret source: Actions
+2026-12-05T23:30:49.1466222Z Cache mode: write
+2026-12-05T23:30:49.1467223Z Prepare workflow directory
+2026-12-05T23:30:49.1842626Z Prepare all required actions
+2026-12-05T23:30:49.1943929Z Getting action download info
+2026-12-05T23:30:49.4034838Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T23:30:49.5754063Z Complete job name: sequential_read_accounting_native
+2026-12-05T23:30:49.6581659Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T23:30:49.6583294Z with:
+2026-12-05T23:30:49.6583827Z   persist-credentials: false
+2026-12-05T23:30:49.6584459Z   repository: burdettadam/darling
+2026-12-05T23:30:49.6588399Z   token: ***
+2026-12-05T23:30:49.6588914Z   ssh-strict: true
+2026-12-05T23:30:49.6589467Z   ssh-user: git
+2026-12-05T23:30:49.6589955Z   clean: true
+2026-12-05T23:30:49.6590481Z   sparse-checkout-cone-mode: true
+2026-12-05T23:30:49.6591082Z   fetch-depth: 1
+2026-12-05T23:30:49.6591635Z   fetch-tags: false
+2026-12-05T23:30:49.6592324Z   show-progress: true
+2026-12-05T23:30:49.6592844Z   lfs: false
+2026-12-05T23:30:49.6593332Z   submodules: false
+2026-12-05T23:30:49.6593891Z   set-safe-directory: true
+2026-12-05T23:30:49.6594466Z   allow-unsafe-pr-checkout: false
+2026-12-05T23:30:49.6595272Z ##[endgroup]
+2026-12-05T23:30:49.9342599Z Syncing repository: burdettadam/darling
+2026-12-05T23:30:49.9347076Z ##[group]Getting Git version info
+2026-12-05T23:30:49.9349004Z Working directory is '/home/runner/work/darling/darling'
+2026-12-05T23:30:49.9352016Z [command]/usr/bin/git version
+2026-12-05T23:30:49.9354413Z git version 2.56.1
+2026-12-05T23:30:49.9360323Z ##[endgroup]
+2026-12-05T23:30:49.9369833Z Temporarily overriding HOME='/home/runner/work/_temp/d5ed49fd-3daa-4609-a727-db0e5f2b5359' before making global git config changes
+2026-12-05T23:30:49.9374410Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T23:30:49.9377924Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/darling/darling
+2026-12-05T23:30:49.9414438Z Deleting the contents of '/home/runner/work/darling/darling'
+2026-12-05T23:30:49.9417907Z ##[group]Initializing the repository
+2026-12-05T23:30:49.9422928Z [command]/usr/bin/git init /home/runner/work/darling/darling
+2026-12-05T23:30:49.9526798Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T23:30:49.9530497Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T23:30:49.9533820Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T23:30:49.9536906Z hint: call:
+2026-12-05T23:30:49.9538368Z hint:
+2026-12-05T23:30:49.9540068Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T23:30:49.9542292Z hint:
+2026-12-05T23:30:49.9544285Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T23:30:49.9547412Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T23:30:49.9550078Z hint:
+2026-12-05T23:30:49.9551165Z hint: 	git branch -m <name>
+2026-12-05T23:30:49.9553485Z hint:
+2026-12-05T23:30:49.9555904Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T23:30:49.9559937Z Initialized empty Git repository in /home/runner/work/darling/darling/.git/
+2026-12-05T23:30:49.9566118Z [command]/usr/bin/git remote add origin https://github.com/burdettadam/darling
+2026-12-05T23:30:49.9607604Z ##[endgroup]
+2026-12-05T23:30:49.9610333Z ##[group]Disabling automatic garbage collection
+2026-12-05T23:30:49.9612962Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T23:30:49.9643547Z ##[endgroup]
+2026-12-05T23:30:49.9646266Z ##[group]Setting up auth
+2026-12-05T23:30:49.9649114Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T23:30:49.9679005Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T23:30:50.0169328Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T23:30:50.0203561Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T23:30:50.0477846Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T23:30:50.0510597Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T23:30:50.0731673Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T23:30:50.0771601Z ##[endgroup]
+2026-12-05T23:30:50.0774209Z ##[group]Fetching the repository
+2026-12-05T23:30:50.0782456Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +037fca281e0a5d4005c112d94c557bd2a02831e2:refs/remotes/origin/test/sudo-readonly-device-native
+2026-12-05T23:30:52.8969566Z From https://github.com/burdettadam/darling
+2026-12-05T23:30:52.8971914Z  * [new ref]           037fca281e0a5d4005c112d94c557bd2a02831e2 -> origin/test/sudo-readonly-device-native
+2026-12-05T23:30:52.8975226Z ##[endgroup]
+2026-12-05T23:30:52.8976640Z ##[group]Determining the checkout info
+2026-12-05T23:30:52.8977810Z ##[endgroup]
+2026-12-05T23:30:52.8981309Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T23:30:52.9038315Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T23:30:52.9070598Z ##[group]Checking out the ref
+2026-12-05T23:30:52.9075505Z [command]/usr/bin/git checkout --progress --force -B test/sudo-readonly-device-native refs/remotes/origin/test/sudo-readonly-device-native
+2026-12-05T23:30:53.9721284Z Updating files:  93% (34884/37448)
+2026-12-05T23:30:53.9894132Z Updating files:  94% (35202/37448)
+2026-12-05T23:30:54.0031166Z Updating files:  95% (35576/37448)
+2026-12-05T23:30:54.0255192Z Updating files:  96% (35951/37448)
+2026-12-05T23:30:54.0491616Z Updating files:  97% (36325/37448)
+2026-12-05T23:30:54.0604261Z Updating files:  98% (36700/37448)
+2026-12-05T23:30:54.0770747Z Updating files:  99% (37074/37448)
+2026-12-05T23:30:54.0771421Z Updating files: 100% (37448/37448)
+2026-12-05T23:30:54.0772242Z Updating files: 100% (37448/37448), done.
+2026-12-05T23:30:54.1142650Z Switched to a new branch 'test/sudo-readonly-device-native'
+2026-12-05T23:30:54.1147802Z branch 'test/sudo-readonly-device-native' set up to track 'origin/test/sudo-readonly-device-native'.
+2026-12-05T23:30:54.1177553Z ##[endgroup]
+2026-12-05T23:30:54.1227549Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T23:30:54.1250948Z 037fca281e0a5d4005c112d94c557bd2a02831e2
+2026-12-05T23:30:54.1259575Z ##[group]Removing auth
+2026-12-05T23:30:54.1263512Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T23:30:54.1290630Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T23:30:54.1586437Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T23:30:54.1606873Z http.https://github.com/.extraheader
+2026-12-05T23:30:54.1612162Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T23:30:54.1642591Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T23:30:54.1931998Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T23:30:54.1957079Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T23:30:54.2236320Z ##[endgroup]
+2026-12-05T23:30:54.2445394Z ##[group]Run set -euo pipefail
+2026-12-05T23:30:54.2445987Z [36;1mset -euo pipefail[0m
+2026-12-05T23:30:54.2446427Z [36;1m[[ "$RUNNER_ENVIRONMENT" == github-hosted ]][0m
+2026-12-05T23:30:54.2447057Z [36;1mgit config submodule.src/external/darlingserver.url https://github.com/burdettadam/darlingserver.git[0m
+2026-12-05T23:30:54.2447762Z [36;1mgit submodule update --init --depth 1 -- src/external/darlingserver[0m
+2026-12-05T23:30:54.2448314Z [36;1mexpected="$(git rev-parse HEAD:src/external/darlingserver)"[0m
+2026-12-05T23:30:54.2448879Z [36;1mactual="$(git -C src/external/darlingserver rev-parse HEAD)"[0m
+2026-12-05T23:30:54.2449332Z [36;1m[[ "$actual" == "$expected" ]][0m
+2026-12-05T23:30:54.2449747Z [36;1mprintf 'Selected src/external/darlingserver at %s\n' "$actual"[0m
+2026-12-05T23:30:54.2450274Z [36;1mgit -C src/external/darlingserver diff --exit-code HEAD[0m
+2026-12-05T23:30:54.2450689Z [36;1mgit diff --exit-code HEAD[0m
+2026-12-05T23:30:54.2478020Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:30:54.2478471Z ##[endgroup]
+2026-12-05T23:30:54.2871951Z Cloning into '/home/runner/work/darling/darling/src/external/darlingserver'...
+2026-12-05T23:30:55.8532146Z From https://github.com/burdettadam/darlingserver
+2026-12-05T23:30:55.8532971Z  * branch            a11f30a2c02ccb5746e94988071a1d699af54f6d -> FETCH_HEAD
+2026-12-05T23:30:56.0455931Z Submodule path 'src/external/darlingserver': checked out 'a11f30a2c02ccb5746e94988071a1d699af54f6d'
+2026-12-05T23:30:56.0502406Z Selected src/external/darlingserver at a11f30a2c02ccb5746e94988071a1d699af54f6d
+2026-12-05T23:30:56.2282098Z ##[group]Run set -euo pipefail
+2026-12-05T23:30:56.2282678Z [36;1mset -euo pipefail[0m
+2026-12-05T23:30:56.2283022Z [36;1msudo -n apt-get update[0m
+2026-12-05T23:30:56.2283532Z [36;1msudo -n apt-get install -y --no-install-recommends gcc g++ python3 libssl-dev[0m
+2026-12-05T23:30:56.2284083Z [36;1mcc --version[0m
+2026-12-05T23:30:56.2284378Z [36;1mc++ --version[0m
+2026-12-05T23:30:56.2284719Z [36;1mpython3 --version[0m
+2026-12-05T23:30:56.2309187Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:30:56.2309574Z ##[endgroup]
+2026-12-05T23:30:56.3019151Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-05T23:30:56.3438136Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-05T23:30:56.3496856Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-05T23:30:56.3549298Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-05T23:30:56.3579302Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-05T23:30:56.3773137Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-05T23:30:56.3803056Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [961 kB]
+2026-12-05T23:30:56.3973619Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [213 kB]
+2026-12-05T23:30:56.4033729Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [440 kB]
+2026-12-05T23:30:56.4039130Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [142 kB]
+2026-12-05T23:30:56.4104525Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [690 kB]
+2026-12-05T23:30:56.4155167Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [142 kB]
+2026-12-05T23:30:56.4167435Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [29.7 kB]
+2026-12-05T23:30:56.4174325Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+2026-12-05T23:30:56.4190245Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [780 kB]
+2026-12-05T23:30:56.4197710Z Get:23 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [184 kB]
+2026-12-05T23:30:56.4236329Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [170 kB]
+2026-12-05T23:30:56.4271700Z Get:24 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [199 kB]
+2026-12-05T23:30:56.4696401Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [250 kB]
+2026-12-05T23:30:56.4720904Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [83.9 kB]
+2026-12-05T23:30:56.4737371Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [647 kB]
+2026-12-05T23:30:56.4775882Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+2026-12-05T23:30:56.4790744Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-05T23:30:56.4813644Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-05T23:30:59.9442589Z Fetched 5518 kB in 1s (10.9 MB/s)
+2026-12-05T23:31:00.6876873Z Reading package lists...
+2026-12-05T23:31:00.7207642Z Reading package lists...
+2026-12-05T23:31:00.8805144Z Building dependency tree...
+2026-12-05T23:31:00.8814179Z Reading state information...
+2026-12-05T23:31:00.9184769Z gcc is already the newest version (4:15.2.0-5ubuntu1).
+2026-12-05T23:31:00.9185752Z g++ is already the newest version (4:15.2.0-5ubuntu1).
+2026-12-05T23:31:00.9186874Z python3 is already the newest version (3.14.3-0ubuntu2).
+2026-12-05T23:31:00.9695705Z Solving dependencies...
+2026-12-05T23:31:01.0902196Z The following packages will be upgraded:
+2026-12-05T23:31:01.0903158Z   libssl-dev libssl3t64 openssl openssl-provider-legacy
+2026-12-05T23:31:01.1084475Z 4 upgraded, 0 newly installed, 0 to remove and 59 not upgraded.
+2026-12-05T23:31:01.1085196Z Need to get 6603 kB of archives.
+2026-12-05T23:31:01.1085949Z After this operation, 5120 B of additional disk space will be used.
+2026-12-05T23:31:01.1086732Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-05T23:31:01.1400666Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libssl-dev amd64 3.5.5-1ubuntu3.8 [2945 kB]
+2026-12-05T23:31:01.1749118Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 openssl-provider-legacy amd64 3.5.5-1ubuntu3.8 [40.4 kB]
+2026-12-05T23:31:01.1771013Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libssl3t64 amd64 3.5.5-1ubuntu3.8 [2374 kB]
+2026-12-05T23:31:01.2048080Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 openssl amd64 3.5.5-1ubuntu3.8 [1243 kB]
+2026-12-05T23:31:01.5449858Z Fetched 6603 kB in 0s (53.8 MB/s)
+2026-12-05T23:31:01.5888557Z (Reading database ... 
+2026-12-05T23:31:01.5889241Z (Reading database ... 5%
+2026-12-05T23:31:01.5889950Z (Reading database ... 10%
+2026-12-05T23:31:01.5890616Z (Reading database ... 15%
+2026-12-05T23:31:01.5891229Z (Reading database ... 20%
+2026-12-05T23:31:01.5891886Z (Reading database ... 25%
+2026-12-05T23:31:01.5892962Z (Reading database ... 30%
+2026-12-05T23:31:01.5893907Z (Reading database ... 35%
+2026-12-05T23:31:01.5894322Z (Reading database ... 40%
+2026-12-05T23:31:01.5894657Z (Reading database ... 45%
+2026-12-05T23:31:01.5895026Z (Reading database ... 50%
+2026-12-05T23:31:01.6182726Z (Reading database ... 55%
+2026-12-05T23:31:01.6727068Z (Reading database ... 60%
+2026-12-05T23:31:01.7069447Z (Reading database ... 65%
+2026-12-05T23:31:01.7408826Z (Reading database ... 70%
+2026-12-05T23:31:01.7892276Z (Reading database ... 75%
+2026-12-05T23:31:01.9203645Z (Reading database ... 80%
+2026-12-05T23:31:02.0812318Z (Reading database ... 85%
+2026-12-05T23:31:02.2397959Z (Reading database ... 90%
+2026-12-05T23:31:02.4426846Z (Reading database ... 95%
+2026-12-05T23:31:02.4427525Z (Reading database ... 100%
+2026-12-05T23:31:02.4428226Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-05T23:31:02.4475439Z Preparing to unpack .../libssl-dev_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-05T23:31:02.4523732Z Unpacking libssl-dev:amd64 (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-05T23:31:02.6460231Z Preparing to unpack .../openssl-provider-legacy_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-05T23:31:02.6496187Z Unpacking openssl-provider-legacy (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-05T23:31:02.6898226Z Setting up openssl-provider-legacy (3.5.5-1ubuntu3.8) ...
+2026-12-05T23:31:02.7221101Z (Reading database ... 
+2026-12-05T23:31:02.7221961Z (Reading database ... 5%
+2026-12-05T23:31:02.7222485Z (Reading database ... 10%
+2026-12-05T23:31:02.7222983Z (Reading database ... 15%
+2026-12-05T23:31:02.7223496Z (Reading database ... 20%
+2026-12-05T23:31:02.7224033Z (Reading database ... 25%
+2026-12-05T23:31:02.7224608Z (Reading database ... 30%
+2026-12-05T23:31:02.7225080Z (Reading database ... 35%
+2026-12-05T23:31:02.7225554Z (Reading database ... 40%
+2026-12-05T23:31:02.7226026Z (Reading database ... 45%
+2026-12-05T23:31:02.7226508Z (Reading database ... 50%
+2026-12-05T23:31:02.7264960Z (Reading database ... 55%
+2026-12-05T23:31:02.7313189Z (Reading database ... 60%
+2026-12-05T23:31:02.7330539Z (Reading database ... 65%
+2026-12-05T23:31:02.7347661Z (Reading database ... 70%
+2026-12-05T23:31:02.7467957Z (Reading database ... 75%
+2026-12-05T23:31:02.7491507Z (Reading database ... 80%
+2026-12-05T23:31:02.7667395Z (Reading database ... 85%
+2026-12-05T23:31:02.7695505Z (Reading database ... 90%
+2026-12-05T23:31:02.7979313Z (Reading database ... 95%
+2026-12-05T23:31:02.7979945Z (Reading database ... 100%
+2026-12-05T23:31:02.7981173Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-05T23:31:02.8032429Z Preparing to unpack .../libssl3t64_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-05T23:31:02.8376226Z Unpacking libssl3t64:amd64 (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-05T23:31:02.9858624Z Setting up libssl3t64:amd64 (3.5.5-1ubuntu3.8) ...
+2026-12-05T23:31:03.0337632Z (Reading database ... 
+2026-12-05T23:31:03.0338330Z (Reading database ... 5%
+2026-12-05T23:31:03.0338707Z (Reading database ... 10%
+2026-12-05T23:31:03.0339043Z (Reading database ... 15%
+2026-12-05T23:31:03.0339370Z (Reading database ... 20%
+2026-12-05T23:31:03.0339724Z (Reading database ... 25%
+2026-12-05T23:31:03.0340049Z (Reading database ... 30%
+2026-12-05T23:31:03.0340344Z (Reading database ... 35%
+2026-12-05T23:31:03.0340640Z (Reading database ... 40%
+2026-12-05T23:31:03.0340946Z (Reading database ... 45%
+2026-12-05T23:31:03.0341281Z (Reading database ... 50%
+2026-12-05T23:31:03.0401179Z (Reading database ... 55%
+2026-12-05T23:31:03.0453808Z (Reading database ... 60%
+2026-12-05T23:31:03.0472811Z (Reading database ... 65%
+2026-12-05T23:31:03.0490749Z (Reading database ... 70%
+2026-12-05T23:31:03.0620899Z (Reading database ... 75%
+2026-12-05T23:31:03.0649167Z (Reading database ... 80%
+2026-12-05T23:31:03.0843972Z (Reading database ... 85%
+2026-12-05T23:31:03.0875287Z (Reading database ... 90%
+2026-12-05T23:31:03.1200368Z (Reading database ... 95%
+2026-12-05T23:31:03.1200925Z (Reading database ... 100%
+2026-12-05T23:31:03.1201857Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-05T23:31:03.1250365Z Preparing to unpack .../openssl_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-05T23:31:03.1367844Z Unpacking openssl (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-05T23:31:03.4174958Z Setting up libssl-dev:amd64 (3.5.5-1ubuntu3.8) ...
+2026-12-05T23:31:03.4270610Z Setting up openssl (3.5.5-1ubuntu3.8) ...
+2026-12-05T23:31:03.4578068Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-05T23:31:03.4680222Z Not building database; man-db/auto-update is not 'true'.
+2026-12-05T23:31:03.4697425Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-05T23:31:03.9394952Z 
+2026-12-05T23:31:03.9395770Z Running kernel seems to be up-to-date.
+2026-12-05T23:31:03.9396258Z 
+2026-12-05T23:31:03.9396387Z Restarting services...
+2026-12-05T23:31:04.0046675Z  /etc/needrestart/restart.d/systemd-manager
+2026-12-05T23:31:04.7074511Z  /etc/needrestart/restart.d/systemd-user
+2026-12-05T23:31:04.7345352Z  systemctl restart packagekit.service php8.5-fpm.service ssh.service systemd-journald.service systemd-networkd.service systemd-resolved.service systemd-udevd.service udisks2.service
+2026-12-05T23:31:04.9743294Z 
+2026-12-05T23:31:04.9744029Z Service restarts being deferred:
+2026-12-05T23:31:04.9744902Z  systemctl restart hosted-compute-agent.service
+2026-12-05T23:31:04.9745591Z  systemctl restart networkd-dispatcher.service
+2026-12-05T23:31:04.9746392Z  systemctl restart systemd-logind.service
+2026-12-05T23:31:04.9747048Z  systemctl restart walinuxagent.service
+2026-12-05T23:31:04.9747312Z 
+2026-12-05T23:31:04.9747476Z No containers need to be restarted.
+2026-12-05T23:31:04.9747721Z 
+2026-12-05T23:31:04.9747904Z User sessions running outdated binaries:
+2026-12-05T23:31:04.9748306Z  runner @ user manager: (sd-pam)[1376]
+2026-12-05T23:31:04.9998587Z 
+2026-12-05T23:31:04.9999862Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-05T23:31:05.9410805Z cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+2026-12-05T23:31:05.9412155Z Copyright (C) 2025 Free Software Foundation, Inc.
+2026-12-05T23:31:05.9413078Z This is free software; see the source for copying conditions.  There is NO
+2026-12-05T23:31:05.9414248Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-12-05T23:31:05.9414669Z 
+2026-12-05T23:31:06.0048879Z c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+2026-12-05T23:31:06.0049375Z Copyright (C) 2025 Free Software Foundation, Inc.
+2026-12-05T23:31:06.0050435Z This is free software; see the source for copying conditions.  There is NO
+2026-12-05T23:31:06.0051092Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-12-05T23:31:06.0051385Z 
+2026-12-05T23:31:06.0061204Z Python 3.14.4
+2026-12-05T23:31:06.0118883Z ##[group]Run set -euo pipefail
+2026-12-05T23:31:06.0119285Z [36;1mset -euo pipefail[0m
+2026-12-05T23:31:06.0119806Z [36;1mtimeout -s KILL 180 sh src/external/darlingserver/tests/run-open-file-description.sh[0m
+2026-12-05T23:31:06.0142598Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:31:06.0143038Z env:
+2026-12-05T23:31:06.0143499Z   DSERVER_IMAGE_PUBLISHER_ROOT: /home/runner/work/darling/darling
+2026-12-05T23:31:06.0143970Z   TMPDIR: /home/runner/work/_temp
+2026-12-05T23:31:06.0144357Z ##[endgroup]
+2026-12-05T23:31:33.3546234Z PASS: native path prerequisite: .
+2026-12-05T23:31:33.3547030Z PASS: native path prerequisite: regular
+2026-12-05T23:31:33.3547535Z PASS: native path prerequisite: link
+2026-12-05T23:31:33.3548261Z PASS: unavailable authority reports a complete no-operation counted outcome
+2026-12-05T23:31:33.3568825Z PASS: new regular open starts at zero with its admitted immutable access
+2026-12-05T23:31:33.3569764Z PASS: duplicate sequential reads consume one shared cursor
+2026-12-05T23:31:33.3570261Z PASS: a separate hardlink open owns an independent description cursor
+2026-12-05T23:31:33.3570925Z PASS: positional read leaves the shared cursor unchanged
+2026-12-05T23:31:33.3586215Z PASS: counted positional write reports real bytes without moving the cursor
+2026-12-05T23:31:33.3598490Z PASS: sequential write advances every duplicate by its actual transfer
+2026-12-05T23:31:33.3599354Z PASS: begin current and end seeks update the shared cursor with signed deltas
+2026-12-05T23:31:33.3600109Z PASS: append status is shared by duplicates but separate across independent opens
+2026-12-05T23:31:33.3601021Z PASS: unsupported status bits refuse without changing flags or immutable access
+2026-12-05T23:31:33.3601560Z PASS: duplicate starts with its own clear close-on-exec flag
+2026-12-05T23:31:33.3602372Z PASS: entry flag changes do not change a sibling descriptor flag
+2026-12-05T23:31:33.3612505Z PASS: append selects actual EOF and advances only its shared description
+2026-12-05T23:31:33.3613326Z PASS: zero-length append performs no write and preserves the previous cursor
+2026-12-05T23:31:33.3635079Z PASS: counted and legacy positional writes ignore virtual append without setting native O_APPEND
+2026-12-05T23:31:33.3635990Z PASS: EOF returns zero bytes without moving the cursor
+2026-12-05T23:31:33.3636618Z PASS: zero-size sequential read preserves the cursor
+2026-12-05T23:31:33.3637243Z PASS: directory anchors do not acquire regular-file cursor or data operations
+2026-12-05T23:31:33.3637739Z PASS: directory anchors still retain their own entry flag
+2026-12-05T23:31:33.3638342Z PASS: closed handle flag operations refuse without publishing output
+2026-12-05T23:31:33.3654158Z PASS: seek accepts the largest represented nonnegative offset
+2026-12-05T23:31:33.3654987Z PASS: out-of-range transfer refuses before native I/O while authority stays active
+2026-12-05T23:31:33.3655916Z PASS: overflow negative and unknown-origin seeks preserve cursor and result
+2026-12-05T23:31:33.3668373Z PASS: append ignores a large prior cursor and validates the selected EOF range
+2026-12-05T23:31:33.3669056Z PASS: seeking past EOF alone does not enlarge native data
+2026-12-05T23:31:33.3680456Z PASS: write after a distant seek creates the expected zero-filled gap
+2026-12-05T23:31:33.3681288Z PASS: short EOF read advances by returned bytes including the sparse gap
+2026-12-05T23:31:33.3682197Z PASS: read and write access remain the admitted grant and failed I/O preserves offsets
+2026-12-05T23:31:33.3682702Z PASS: a write-only regular grant can seek
+2026-12-05T23:31:33.3712931Z PASS: a real shortened native pwrite returns partial progress without writing its remainder
+2026-12-05T23:31:33.3713758Z PASS: a committed partial write increments one revision and applies existing set-ID clearing
+2026-12-05T23:31:33.3725621Z PASS: a real partial positional write reports progress while preserving the cursor
+2026-12-05T23:31:33.3736981Z PASS: legacy all-or-error write still completes its buffer and leaves cursor unchanged
+2026-12-05T23:31:33.3739835Z PASS: a real shortened native pread advances by the returned count
+2026-12-05T23:31:33.3749188Z PASS: no-progress EINTR control retries then preserves the first real positive short result
+2026-12-05T23:31:33.3750116Z PASS: empty write performs no native mutation revision or cursor change
+2026-12-05T23:31:33.3750657Z PASS: record preparation allocation refusal preserves active authority data and cursor
+2026-12-05T23:31:33.3769145Z PASS: acceptance without a prepared read refuses without changing the cursor
+2026-12-05T23:31:33.3769991Z PASS: real source pread stages bytes while the prepared cursor stays unchanged
+2026-12-05T23:31:33.3770715Z PASS: a second preparation refuses before native I/O and preserves its output
+2026-12-05T23:31:33.3772035Z PASS: pending read refuses seek and flag mixing without changing staged state
+2026-12-05T23:31:33.3772717Z PASS: an injected count beyond available source bytes leaves the pending read recoverable
+2026-12-05T23:31:33.3773492Z PASS: a valid injected prefix stages its exact count once and refuses double acceptance
+2026-12-05T23:31:33.3774478Z PASS: an accepted read still excludes further reads seek and flag mutations
+2026-12-05T23:31:33.3775166Z PASS: committed injected partial progress updates the alias cursor while an independent open stays unchanged
+2026-12-05T23:31:33.3775991Z PASS: alias source begins at the first unaccepted byte of the previous read
+2026-12-05T23:31:33.3776530Z PASS: full accepted source count advances the shared cursor by exactly three bytes
+2026-12-05T23:31:33.3777154Z PASS: zero accepted progress preserves the cursor despite a nonempty real source read
+2026-12-05T23:31:33.3777729Z PASS: abandoning prepared source bytes preserves the shared cursor
+2026-12-05T23:31:33.3778426Z PASS: abandoning an accepted but uncommitted count preserves the shared cursor
+2026-12-05T23:31:33.3778950Z PASS: committing without acceptance preserves the shared cursor
+2026-12-05T23:31:33.3779484Z PASS: real shortened pread bounds acceptance by available bytes rather than requested size
+2026-12-05T23:31:33.3780107Z PASS: short source advances the shared cursor only by its accepted native prefix
+2026-12-05T23:31:33.3780651Z PASS: zero requested bytes supply no acceptable positive count
+2026-12-05T23:31:33.3781123Z PASS: accepted zero-length source preserves the shared cursor
+2026-12-05T23:31:33.3781585Z PASS: native EOF supplies no acceptable positive count
+2026-12-05T23:31:33.3782222Z PASS: accepted EOF preserves the shared cursor
+2026-12-05T23:31:33.3782732Z PASS: injected source errno publishes no bytes count or cursor change
+2026-12-05T23:31:33.3783448Z PASS: source refusal leaves the operation available for a later real preparation
+2026-12-05T23:31:33.3784018Z PASS: a later successful source preparation commits only its accepted count
+2026-12-05T23:31:33.3784552Z PASS: staged seek excludes later read preparation before native I/O
+2026-12-05T23:31:33.3785064Z PASS: existing seek and flag combinations still commit without a staged read
+2026-12-05T23:31:33.3785742Z PASS: staged flags exclude later read preparation before native I/O
+2026-12-05T23:31:33.3786390Z PASS: existing seek and flag combinations still commit without a staged read
+2026-12-05T23:31:33.3786954Z PASS: invalid nonread mutations preserve their output and leave no staged mutation
+2026-12-05T23:31:33.3787637Z PASS: read preparation remains usable after refused seek and flag values
+2026-12-05T23:31:33.3792024Z PASS: pending source read retains the shared alias lock while an independent description remains available
+2026-12-05T23:31:33.3793047Z PASS: a concurrent alias starts after the exact injected partial count is committed
+2026-12-05T23:31:33.3795620Z PASS: concurrent injected prefixes consume every real source byte once through the shared cursor
+2026-12-05T23:31:33.3817577Z PASS: content revision exhaustion refuses before native progress and does not wrap
+2026-12-05T23:31:33.3818315Z PASS: empty transfer does not consume an exhausted content revision
+2026-12-05T23:31:33.3835570Z PASS: counted failure preserves native progress and exact publication acknowledgement: before-native
+2026-12-05T23:31:33.3836364Z PASS: failure cursor follows reported bytes and never claims native rollback: before-native
+2026-12-05T23:31:33.3836971Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: before-native
+2026-12-05T23:31:33.3837508Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.3844581Z PASS: counted failure preserves native progress and exact publication acknowledgement: native-sync
+2026-12-05T23:31:33.3845441Z PASS: failure cursor follows reported bytes and never claims native rollback: native-sync
+2026-12-05T23:31:33.3846170Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: native-sync
+2026-12-05T23:31:33.3846835Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.3860971Z PASS: counted failure preserves native progress and exact publication acknowledgement: after-native
+2026-12-05T23:31:33.3862316Z PASS: failure cursor follows reported bytes and never claims native rollback: after-native
+2026-12-05T23:31:33.3863000Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: after-native
+2026-12-05T23:31:33.3863579Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.3875679Z PASS: counted failure preserves native progress and exact publication acknowledgement: record-write
+2026-12-05T23:31:33.3876546Z PASS: failure cursor follows reported bytes and never claims native rollback: record-write
+2026-12-05T23:31:33.3877204Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-write
+2026-12-05T23:31:33.3877823Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.3892011Z PASS: counted failure preserves native progress and exact publication acknowledgement: record-written
+2026-12-05T23:31:33.3892961Z PASS: failure cursor follows reported bytes and never claims native rollback: record-written
+2026-12-05T23:31:33.3893590Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-written
+2026-12-05T23:31:33.3894150Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.3904430Z PASS: counted failure preserves native progress and exact publication acknowledgement: record-sync
+2026-12-05T23:31:33.3905252Z PASS: failure cursor follows reported bytes and never claims native rollback: record-sync
+2026-12-05T23:31:33.3905874Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-sync
+2026-12-05T23:31:33.3906420Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.3922848Z PASS: counted failure preserves native progress and exact publication acknowledgement: record-rename
+2026-12-05T23:31:33.3923686Z PASS: failure cursor follows reported bytes and never claims native rollback: record-rename
+2026-12-05T23:31:33.3924312Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-rename
+2026-12-05T23:31:33.3924848Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.3941897Z PASS: counted failure preserves native progress and exact publication acknowledgement: record-renamed
+2026-12-05T23:31:33.3942749Z PASS: failure cursor follows reported bytes and never claims native rollback: record-renamed
+2026-12-05T23:31:33.3943386Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-renamed
+2026-12-05T23:31:33.3943958Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.3962766Z PASS: counted failure preserves native progress and exact publication acknowledgement: store-sync
+2026-12-05T23:31:33.3963679Z PASS: failure cursor follows reported bytes and never claims native rollback: store-sync
+2026-12-05T23:31:33.3964358Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: store-sync
+2026-12-05T23:31:33.3965085Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.3973193Z PASS: injected no-progress append errno preserves prior cursor and existing poison policy
+2026-12-05T23:31:33.3981521Z PASS: injected zero append result preserves prior cursor and existing poison policy
+2026-12-05T23:31:33.3996236Z PASS: actual record allocation failure after native write keeps bytes cursor and unconfirmed publication evidence
+2026-12-05T23:31:33.4016739Z PASS: short positional write ignores append and preserves progress after unconfirmed record rename
+2026-12-05T23:31:33.4017486Z PASS: poisoned partial positional write leaves both duplicate cursors unchanged
+2026-12-05T23:31:33.4037863Z PASS: short append preserves real EOF progress after unconfirmed record rename
+2026-12-05T23:31:33.4038765Z PASS: poisoned partial append updates both duplicate cursors to selected EOF plus count
+2026-12-05T23:31:33.4060251Z PASS: counted write retains the existing virtual-root set-ID exception
+2026-12-05T23:31:33.4072037Z PASS: counted write uses the current actual task identity instead of caching the open-time writer
+2026-12-05T23:31:33.4077095Z PASS: bounded counted transfer refuses excess size before mutation or cursor change
+2026-12-05T23:31:33.4077933Z PASS: unrepresentable explicit offset refuses without changing a valid shared cursor
+2026-12-05T23:31:33.4078496Z PASS: unknown internal counted-write placement refuses before native access
+2026-12-05T23:31:33.4101441Z PASS: concurrent duplicate reads consume every expected byte exactly once through a shared cursor
+2026-12-05T23:31:33.4452380Z PASS: independent alias appenders select nonoverlapping EOF ranges and preserve complete records
+2026-12-05T23:31:33.4453369Z PASS: each independent appender remembers its own last resulting offset
+2026-12-05T23:31:33.4478708Z PASS: managed truncate waits for an admitted append and does not clamp its completed description cursor
+2026-12-05T23:31:33.4497802Z PASS: description object allocation is prepared before creation mutation
+2026-12-05T23:31:33.4498474Z PASS: description control-block allocation is prepared before creation mutation
+2026-12-05T23:31:33.4522833Z PASS: successful exclusive creation publishes a usable prepared description
+2026-12-05T23:31:33.4523720Z PASS: exhausted Process table refuses before description allocation and native create
+2026-12-05T23:31:33.4524524Z PASS: close invalidates new lookup while an admitted description operation retains its session
+2026-12-05T23:31:33.4525505Z PASS: an admitted sequential read completes after Thread death and last-entry close
+2026-12-05T23:31:33.4526351Z PASS: stale attachment handle refuses before any counted authority operation
+2026-12-05T23:31:33.4527230Z PASS: all new Process operations reject a retained dead Thread despite unchanged map ownership
+2026-12-05T23:31:33.4538924Z PASS: late Thread death refuses description publication without claiming committed creation was rolled back
+2026-12-05T23:31:33.4539732Z PASS: pending exec still refuses development data and seek admission
+2026-12-05T23:31:33.4566547Z PASS: typed installed generation joins path, open descriptor and volume root through one device identity
+2026-12-05T23:31:33.4567396Z PASS: attached path and descriptor identity cannot be reassigned
+2026-12-05T23:31:33.4567936Z PASS: typed readonly generation supplies actual bytes through a regular description
+2026-12-05T23:31:33.4568561Z PASS: typed readonly description can seek against the actual installed file size
+2026-12-05T23:31:33.4569144Z PASS: readonly publication supplies no writable grant or creation path
+2026-12-05T23:31:33.4579243Z PASS: description operations preserve typed input and keep production activation unavailable
+2026-12-05T23:31:33.4589557Z PASS: new regular open starts at zero with its admitted immutable access
+2026-12-05T23:31:33.4590260Z PASS: duplicate sequential reads consume one shared cursor
+2026-12-05T23:31:33.4590805Z PASS: a separate hardlink open owns an independent description cursor
+2026-12-05T23:31:33.4594105Z PASS: positional read leaves the shared cursor unchanged
+2026-12-05T23:31:33.4603534Z PASS: counted positional write reports real bytes without moving the cursor
+2026-12-05T23:31:33.4614064Z PASS: sequential write advances every duplicate by its actual transfer
+2026-12-05T23:31:33.4614667Z PASS: begin current and end seeks update the shared cursor with signed deltas
+2026-12-05T23:31:33.4615339Z PASS: append status is shared by duplicates but separate across independent opens
+2026-12-05T23:31:33.4616060Z PASS: unsupported status bits refuse without changing flags or immutable access
+2026-12-05T23:31:33.4616747Z PASS: duplicate starts with its own clear close-on-exec flag
+2026-12-05T23:31:33.4617350Z PASS: entry flag changes do not change a sibling descriptor flag
+2026-12-05T23:31:33.4628309Z PASS: append selects actual EOF and advances only its shared description
+2026-12-05T23:31:33.4629252Z PASS: zero-length append performs no write and preserves the previous cursor
+2026-12-05T23:31:33.4652832Z PASS: counted and legacy positional writes ignore virtual append without setting native O_APPEND
+2026-12-05T23:31:33.4653577Z PASS: EOF returns zero bytes without moving the cursor
+2026-12-05T23:31:33.4654029Z PASS: zero-size sequential read preserves the cursor
+2026-12-05T23:31:33.4654761Z PASS: directory anchors do not acquire regular-file cursor or data operations
+2026-12-05T23:31:33.4655370Z PASS: directory anchors still retain their own entry flag
+2026-12-05T23:31:33.4655877Z PASS: closed handle flag operations refuse without publishing output
+2026-12-05T23:31:33.4673823Z PASS: seek accepts the largest represented nonnegative offset
+2026-12-05T23:31:33.4674540Z PASS: out-of-range transfer refuses before native I/O while authority stays active
+2026-12-05T23:31:33.4675205Z PASS: overflow negative and unknown-origin seeks preserve cursor and result
+2026-12-05T23:31:33.4685287Z PASS: append ignores a large prior cursor and validates the selected EOF range
+2026-12-05T23:31:33.4685916Z PASS: seeking past EOF alone does not enlarge native data
+2026-12-05T23:31:33.4697867Z PASS: write after a distant seek creates the expected zero-filled gap
+2026-12-05T23:31:33.4698574Z PASS: short EOF read advances by returned bytes including the sparse gap
+2026-12-05T23:31:33.4699106Z PASS: read and write access remain the admitted grant and failed I/O preserves offsets
+2026-12-05T23:31:33.4699770Z PASS: a write-only regular grant can seek
+2026-12-05T23:31:33.4726535Z PASS: a real shortened native pwrite returns partial progress without writing its remainder
+2026-12-05T23:31:33.4727400Z PASS: a committed partial write increments one revision and applies existing set-ID clearing
+2026-12-05T23:31:33.4736764Z PASS: a real partial positional write reports progress while preserving the cursor
+2026-12-05T23:31:33.4747032Z PASS: legacy all-or-error write still completes its buffer and leaves cursor unchanged
+2026-12-05T23:31:33.4747730Z PASS: a real shortened native pread advances by the returned count
+2026-12-05T23:31:33.4758643Z PASS: no-progress EINTR control retries then preserves the first real positive short result
+2026-12-05T23:31:33.4759537Z PASS: empty write performs no native mutation revision or cursor change
+2026-12-05T23:31:33.4760312Z PASS: record preparation allocation refusal preserves active authority data and cursor
+2026-12-05T23:31:33.4775646Z PASS: acceptance without a prepared read refuses without changing the cursor
+2026-12-05T23:31:33.4776481Z PASS: real source pread stages bytes while the prepared cursor stays unchanged
+2026-12-05T23:31:33.4777151Z PASS: a second preparation refuses before native I/O and preserves its output
+2026-12-05T23:31:33.4777915Z PASS: pending read refuses seek and flag mixing without changing staged state
+2026-12-05T23:31:33.4778496Z PASS: an injected count beyond available source bytes leaves the pending read recoverable
+2026-12-05T23:31:33.4779104Z PASS: a valid injected prefix stages its exact count once and refuses double acceptance
+2026-12-05T23:31:33.4780339Z PASS: an accepted read still excludes further reads seek and flag mutations
+2026-12-05T23:31:33.4781006Z PASS: committed injected partial progress updates the alias cursor while an independent open stays unchanged
+2026-12-05T23:31:33.4782009Z PASS: alias source begins at the first unaccepted byte of the previous read
+2026-12-05T23:31:33.4782595Z PASS: full accepted source count advances the shared cursor by exactly three bytes
+2026-12-05T23:31:33.4783162Z PASS: zero accepted progress preserves the cursor despite a nonempty real source read
+2026-12-05T23:31:33.4783912Z PASS: abandoning prepared source bytes preserves the shared cursor
+2026-12-05T23:31:33.4784790Z PASS: abandoning an accepted but uncommitted count preserves the shared cursor
+2026-12-05T23:31:33.4785724Z PASS: committing without acceptance preserves the shared cursor
+2026-12-05T23:31:33.4786758Z PASS: real shortened pread bounds acceptance by available bytes rather than requested size
+2026-12-05T23:31:33.4787623Z PASS: short source advances the shared cursor only by its accepted native prefix
+2026-12-05T23:31:33.4788229Z PASS: zero requested bytes supply no acceptable positive count
+2026-12-05T23:31:33.4788705Z PASS: accepted zero-length source preserves the shared cursor
+2026-12-05T23:31:33.4789163Z PASS: native EOF supplies no acceptable positive count
+2026-12-05T23:31:33.4789787Z PASS: accepted EOF preserves the shared cursor
+2026-12-05T23:31:33.4790258Z PASS: injected source errno publishes no bytes count or cursor change
+2026-12-05T23:31:33.4791131Z PASS: source refusal leaves the operation available for a later real preparation
+2026-12-05T23:31:33.4791700Z PASS: a later successful source preparation commits only its accepted count
+2026-12-05T23:31:33.4792602Z PASS: staged seek excludes later read preparation before native I/O
+2026-12-05T23:31:33.4793151Z PASS: existing seek and flag combinations still commit without a staged read
+2026-12-05T23:31:33.4793670Z PASS: staged flags exclude later read preparation before native I/O
+2026-12-05T23:31:33.4794312Z PASS: existing seek and flag combinations still commit without a staged read
+2026-12-05T23:31:33.4795203Z PASS: invalid nonread mutations preserve their output and leave no staged mutation
+2026-12-05T23:31:33.4796014Z PASS: read preparation remains usable after refused seek and flag values
+2026-12-05T23:31:33.4797114Z PASS: pending source read retains the shared alias lock while an independent description remains available
+2026-12-05T23:31:33.4798079Z PASS: a concurrent alias starts after the exact injected partial count is committed
+2026-12-05T23:31:33.4800472Z PASS: concurrent injected prefixes consume every real source byte once through the shared cursor
+2026-12-05T23:31:33.4819324Z PASS: content revision exhaustion refuses before native progress and does not wrap
+2026-12-05T23:31:33.4820075Z PASS: empty transfer does not consume an exhausted content revision
+2026-12-05T23:31:33.4837644Z PASS: counted failure preserves native progress and exact publication acknowledgement: before-native
+2026-12-05T23:31:33.4838517Z PASS: failure cursor follows reported bytes and never claims native rollback: before-native
+2026-12-05T23:31:33.4839229Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: before-native
+2026-12-05T23:31:33.4839824Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.4848087Z PASS: counted failure preserves native progress and exact publication acknowledgement: native-sync
+2026-12-05T23:31:33.4848928Z PASS: failure cursor follows reported bytes and never claims native rollback: native-sync
+2026-12-05T23:31:33.4849575Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: native-sync
+2026-12-05T23:31:33.4850194Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.4861993Z PASS: counted failure preserves native progress and exact publication acknowledgement: after-native
+2026-12-05T23:31:33.4862813Z PASS: failure cursor follows reported bytes and never claims native rollback: after-native
+2026-12-05T23:31:33.4863663Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: after-native
+2026-12-05T23:31:33.4864210Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.4875078Z PASS: counted failure preserves native progress and exact publication acknowledgement: record-write
+2026-12-05T23:31:33.4875894Z PASS: failure cursor follows reported bytes and never claims native rollback: record-write
+2026-12-05T23:31:33.4876530Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-write
+2026-12-05T23:31:33.4877099Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.4888248Z PASS: counted failure preserves native progress and exact publication acknowledgement: record-written
+2026-12-05T23:31:33.4889238Z PASS: failure cursor follows reported bytes and never claims native rollback: record-written
+2026-12-05T23:31:33.4889914Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-written
+2026-12-05T23:31:33.4890500Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.4902976Z PASS: counted failure preserves native progress and exact publication acknowledgement: record-sync
+2026-12-05T23:31:33.4903770Z PASS: failure cursor follows reported bytes and never claims native rollback: record-sync
+2026-12-05T23:31:33.4904435Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-sync
+2026-12-05T23:31:33.4904992Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.4920267Z PASS: counted failure preserves native progress and exact publication acknowledgement: record-rename
+2026-12-05T23:31:33.4921071Z PASS: failure cursor follows reported bytes and never claims native rollback: record-rename
+2026-12-05T23:31:33.4921687Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-rename
+2026-12-05T23:31:33.4922491Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.4939762Z PASS: counted failure preserves native progress and exact publication acknowledgement: record-renamed
+2026-12-05T23:31:33.4940627Z PASS: failure cursor follows reported bytes and never claims native rollback: record-renamed
+2026-12-05T23:31:33.4941260Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-renamed
+2026-12-05T23:31:33.4942029Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.4960491Z PASS: counted failure preserves native progress and exact publication acknowledgement: store-sync
+2026-12-05T23:31:33.4961402Z PASS: failure cursor follows reported bytes and never claims native rollback: store-sync
+2026-12-05T23:31:33.4962672Z PASS: poison withdraws later data and seek without hiding diagnostic cursor: store-sync
+2026-12-05T23:31:33.4963269Z PASS: failed mutation cannot be acknowledged as clean authority close
+2026-12-05T23:31:33.4970515Z PASS: injected no-progress append errno preserves prior cursor and existing poison policy
+2026-12-05T23:31:33.4980260Z PASS: injected zero append result preserves prior cursor and existing poison policy
+2026-12-05T23:31:33.4994579Z PASS: actual record allocation failure after native write keeps bytes cursor and unconfirmed publication evidence
+2026-12-05T23:31:33.5014191Z PASS: short positional write ignores append and preserves progress after unconfirmed record rename
+2026-12-05T23:31:33.5015012Z PASS: poisoned partial positional write leaves both duplicate cursors unchanged
+2026-12-05T23:31:33.5033040Z PASS: short append preserves real EOF progress after unconfirmed record rename
+2026-12-05T23:31:33.5033917Z PASS: poisoned partial append updates both duplicate cursors to selected EOF plus count
+2026-12-05T23:31:33.5055486Z PASS: counted write retains the existing virtual-root set-ID exception
+2026-12-05T23:31:33.5068466Z PASS: counted write uses the current actual task identity instead of caching the open-time writer
+2026-12-05T23:31:33.5073441Z PASS: bounded counted transfer refuses excess size before mutation or cursor change
+2026-12-05T23:31:33.5074213Z PASS: unrepresentable explicit offset refuses without changing a valid shared cursor
+2026-12-05T23:31:33.5074858Z PASS: unknown internal counted-write placement refuses before native access
+2026-12-05T23:31:33.5096008Z PASS: concurrent duplicate reads consume every expected byte exactly once through a shared cursor
+2026-12-05T23:31:33.5374963Z PASS: independent alias appenders select nonoverlapping EOF ranges and preserve complete records
+2026-12-05T23:31:33.5375694Z PASS: each independent appender remembers its own last resulting offset
+2026-12-05T23:31:33.5402308Z PASS: managed truncate waits for an admitted append and does not clamp its completed description cursor
+2026-12-05T23:31:33.5420851Z PASS: description object allocation is prepared before creation mutation
+2026-12-05T23:31:33.5421471Z PASS: description control-block allocation is prepared before creation mutation
+2026-12-05T23:31:33.5449316Z PASS: successful exclusive creation publishes a usable prepared description
+2026-12-05T23:31:33.5450184Z PASS: exhausted Process table refuses before description allocation and native create
+2026-12-05T23:31:33.5451339Z PASS: close invalidates new lookup while an admitted description operation retains its session
+2026-12-05T23:31:33.5452256Z PASS: an admitted sequential read completes after Thread death and last-entry close
+2026-12-05T23:31:33.5452825Z PASS: stale attachment handle refuses before any counted authority operation
+2026-12-05T23:31:33.5453632Z PASS: all new Process operations reject a retained dead Thread despite unchanged map ownership
+2026-12-05T23:31:33.5464842Z PASS: late Thread death refuses description publication without claiming committed creation was rolled back
+2026-12-05T23:31:33.5465467Z PASS: pending exec still refuses development data and seek admission
+2026-12-05T23:31:33.5491328Z PASS: typed installed generation joins path, open descriptor and volume root through one device identity
+2026-12-05T23:31:33.5492292Z PASS: attached path and descriptor identity cannot be reassigned
+2026-12-05T23:31:33.5492905Z PASS: typed readonly generation supplies actual bytes through a regular description
+2026-12-05T23:31:33.5493475Z PASS: typed readonly description can seek against the actual installed file size
+2026-12-05T23:31:33.5493985Z PASS: readonly publication supplies no writable grant or creation path
+2026-12-05T23:31:33.5504238Z PASS: description operations preserve typed input and keep production activation unavailable
+2026-12-05T23:31:33.5505096Z PASS: no description operation allocates under the task credential lock
+2026-12-05T23:31:33.5505681Z PASS: real identity and data operations run outside Process Thread and task locks
+2026-12-05T23:31:33.5506267Z PASS: native descriptor and task retirement remains outside native admission locks
+2026-12-05T23:31:33.5506915Z PASS: task credential waits retain no native admission lock
+2026-12-05T23:31:33.5507589Z PASS: managed append never changes retained native FD O_APPEND state
+2026-12-05T23:31:33.5508133Z PASS: all description and fixture descriptors return to the initial native count
+2026-12-05T23:31:33.5508658Z open_file_description: 286/286 controls passed
+2026-12-05T23:31:33.6130214Z ##[group]Run set -euo pipefail
+2026-12-05T23:31:33.6130661Z [36;1mset -euo pipefail[0m
+2026-12-05T23:31:33.6131174Z [36;1mtimeout -s KILL 180 sh src/external/darlingserver/tests/run-process-filesystem.sh[0m
+2026-12-05T23:31:33.6153832Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:31:33.6154171Z env:
+2026-12-05T23:31:33.6154652Z   DSERVER_IMAGE_PUBLISHER_ROOT: /home/runner/work/darling/darling
+2026-12-05T23:31:33.6155101Z   TMPDIR: /home/runner/work/_temp
+2026-12-05T23:31:33.6155517Z ##[endgroup]
+2026-12-05T23:32:01.8464799Z PASS: native path prerequisite: .
+2026-12-05T23:32:01.8466420Z PASS: native path prerequisite: regular
+2026-12-05T23:32:01.8467355Z PASS: native path prerequisite: link
+2026-12-05T23:32:01.8487218Z PASS: unattached Process cannot gain selected transport from a real writer or pathname
+2026-12-05T23:32:01.8488281Z PASS: unattached readonly transport preserves all output owners and values
+2026-12-05T23:32:01.8489468Z PASS: readonly path shape is bounded absolute text before any native resolution
+2026-12-05T23:32:01.8490176Z PASS: readonly open rejects unsupported final-symlink policy before admission and preserves outputs
+2026-12-05T23:32:01.8490824Z PASS: readonly positional read refuses excessive size and signed offset overflow
+2026-12-05T23:32:01.8492216Z PASS: closed native descriptor regular descriptor and pipe reader supply no writer identity
+2026-12-05T23:32:01.8492930Z PASS: a valid development authority cannot manufacture the closed startup identity
+2026-12-05T23:32:01.8493423Z PASS: readonly status requires the actual registered Thread
+2026-12-05T23:32:01.8494223Z PASS: an unregistered Thread cannot name an attached Process transport
+2026-12-05T23:32:01.8494834Z PASS: pending exec refuses transport before any startup-origin decision
+2026-12-05T23:32:01.8495463Z PASS: native Process death refuses transport even before delayed registry cleanup
+2026-12-05T23:32:01.8496070Z PASS: all transport refusals preserve outputs without constructing a Server monitor
+2026-12-05T23:32:01.8498367Z PASS: ordinary non-FIFO files have an explicit native disposition without selected attachment
+2026-12-05T23:32:01.8499417Z PASS: unknown FIFO endpoints and closed descriptors never become native fallback by refusal
+2026-12-05T23:32:01.8500364Z PASS: a known lease in an unselected context remains a terminal admission refusal
+2026-12-05T23:32:01.8501225Z PASS: reopened read and read-write endpoints of a managed pipe never become native fallback
+2026-12-05T23:32:01.8502023Z PASS: native classification still requires the actual registered live Thread
+2026-12-05T23:32:01.8502626Z PASS: native classification does not override pending image admission
+2026-12-05T23:32:01.8503472Z PASS: native Process retirement refuses classification for both descriptor routes
+2026-12-05T23:32:01.8508687Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.8509846Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.8510912Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.8511667Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.8512737Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.8513435Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.8514156Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.8514915Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.8515616Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.8517834Z PASS: retirement-only pipe creates neither startup authority nor a development-handle alias
+2026-12-05T23:32:01.8518805Z PASS: a surviving writer keeps the single Process lease entry occupied
+2026-12-05T23:32:01.8519713Z PASS: actual hangup retirement releases the bounded entry without reusing its serial
+2026-12-05T23:32:01.8520559Z PASS: retirement control retains a deliberately non-CLOEXEC entry
+2026-12-05T23:32:01.8521172Z PASS: actual exact exec completion retires the transport entry independently of descriptor flags
+2026-12-05T23:32:01.8522020Z PASS: completed image retirement closes the reader despite a retained foreign writer
+2026-12-05T23:32:01.8535707Z PASS: native pipe creation requires a selected attachment and preserves both endpoint outputs
+2026-12-05T23:32:01.8536544Z PASS: Process pipe creation rejects overlapping ownership destinations
+2026-12-05T23:32:01.8537147Z PASS: development attachment alone cannot activate server-created ordinary pipe routing
+2026-12-05T23:32:01.8537707Z PASS: native pipe creation requires its exact live Thread
+2026-12-05T23:32:01.8538213Z PASS: a pending image replacement prevents new ordinary pipe publication
+2026-12-05T23:32:01.8538772Z PASS: native Process lifetime termination prevents pipe creation before registry cleanup
+2026-12-05T23:32:01.8542298Z PASS: a final publication refusal retires both prepared endpoints and pin while preserving both caller owners
+2026-12-05T23:32:01.8543346Z PASS: a final publication refusal retires both prepared endpoints and pin while preserving both caller owners
+2026-12-05T23:32:01.8544212Z PASS: a final publication refusal retires both prepared endpoints and pin while preserving both caller owners
+2026-12-05T23:32:01.8544899Z PASS: a final publication refusal retires both prepared endpoints and pin while preserving both caller owners
+2026-12-05T23:32:01.8545708Z PASS: a retirement-only positive origin cannot manufacture selected startup admission
+2026-12-05T23:32:01.8546366Z PASS: native provenance is neither a guessed development handle nor a mutable descriptor-table flag
+2026-12-05T23:32:01.8547006Z PASS: native pipe provenance cannot acquire an unauthenticated fork inheritance route
+2026-12-05T23:32:01.8547757Z PASS: native endpoint possession does not import another Process's positive provenance
+2026-12-05T23:32:01.8548523Z PASS: a native pipe consumes one of the existing bounded Process slots
+2026-12-05T23:32:01.8549231Z PASS: ordinary EOF does not imply or trigger provenance retirement
+2026-12-05T23:32:01.8549771Z PASS: final endpoint close retains the explicitly bounded identity slot
+2026-12-05T23:32:01.8550354Z PASS: retirement control deliberately leaves its entry close-on-exec flag clear
+2026-12-05T23:32:01.8551022Z PASS: exact image retirement releases native provenance independently of endpoint descriptor flags
+2026-12-05T23:32:01.8552050Z PASS: retired native provenance frees capacity without reusing its serial
+2026-12-05T23:32:01.8552643Z PASS: Process death withdraws ordinary pipe routing before table disposal
+2026-12-05T23:32:01.8553414Z PASS: Process disposal releases its identity pin without owning the surviving endpoint references
+2026-12-05T23:32:01.8553987Z PASS: native pipe I/O survives provenance owner retirement
+2026-12-05T23:32:01.8554468Z PASS: ordinary Process has no managed attachment and preserves output
+2026-12-05T23:32:01.8554999Z PASS: explicit caller-owned context attaches without consulting native identity
+2026-12-05T23:32:01.8555479Z PASS: an existing attachment is not silently replaced
+2026-12-05T23:32:01.8556016Z PASS: process cwd uses the actual retained directory and search rules
+2026-12-05T23:32:01.8556719Z PASS: another registered thread observes shared process cwd and actual bytes
+2026-12-05T23:32:01.8557258Z PASS: authored guest metadata stays distinct from ordinary native owner and mode
+2026-12-05T23:32:01.8562086Z PASS: explicit-offset write changes real data through the existing authority
+2026-12-05T23:32:01.8562782Z PASS: nonroot data mutation uses shared revision and set-ID clearing
+2026-12-05T23:32:01.8563514Z PASS: duplicate retains grant with a distinct handle and clear descriptor flag
+2026-12-05T23:32:01.8564262Z PASS: in-flight selection prevents attachment retirement
+2026-12-05T23:32:01.8564996Z PASS: fresh lookup of a closed handle fails without changing output
+2026-12-05T23:32:01.8565798Z PASS: closing one entry preserves captured operation and duplicated grant
+2026-12-05T23:32:01.8566700Z PASS: failed chdir preserves previous cwd for denied and nondirectory targets
+2026-12-05T23:32:01.8567448Z PASS: prior cwd remains usable after refusals
+2026-12-05T23:32:01.8568086Z PASS: relative managed dirfd selects its retained directory
+2026-12-05T23:32:01.8568768Z PASS: absolute open ignores an invalid relative handle
+2026-12-05T23:32:01.8569225Z PASS: relative selection rejects wrong-kind and unknown managed handles
+2026-12-05T23:32:01.8579866Z PASS: absolute chdir and create also ignore invalid relative handles
+2026-12-05T23:32:01.8591953Z PASS: process cwd follows its object through managed rename
+2026-12-05T23:32:01.8592587Z PASS: managed directory handle also survives rename
+2026-12-05T23:32:01.8593342Z PASS: explicit registered-thread cwd override selects its own retained object
+2026-12-05T23:32:01.8593853Z PASS: thread override leaves process cwd for other threads intact
+2026-12-05T23:32:01.8594301Z PASS: clearing an override resumes process cwd
+2026-12-05T23:32:01.8594742Z PASS: guest mask changes process state and reports prior mask
+2026-12-05T23:32:01.8608027Z PASS: exclusive creation consumes current task credentials and process mask
+2026-12-05T23:32:01.8609081Z PASS: creation uses explicit guest UID, parent GID and masked permissions
+2026-12-05T23:32:01.8609581Z PASS: exclusive duplicate-name refusal preserves the prior handle
+2026-12-05T23:32:01.8610125Z PASS: only nine permission bits belong to the guest creation mask
+2026-12-05T23:32:01.8610572Z PASS: attached retained context prevents authority close
+2026-12-05T23:32:01.8618208Z PASS: filesystem snapshots release task ownership without credential publication
+2026-12-05T23:32:01.8628678Z PASS: Process pathname status preserves explicit follow and retain policies
+2026-12-05T23:32:01.8629508Z PASS: Process readlink returns the literal retained target
+2026-12-05T23:32:01.8630123Z PASS: pathname refusals preserve caller output and existing resolver errors
+2026-12-05T23:32:01.8630684Z PASS: access uses current real IDs while the admitted data grant used effective IDs
+2026-12-05T23:32:01.8631234Z PASS: absolute pathname reads ignore invalid and foreign directory arguments
+2026-12-05T23:32:01.8632073Z PASS: relative pathname selection refuses stale foreign and non-directory anchors
+2026-12-05T23:32:01.8656798Z PASS: namespace-only creation works while all Process handle slots are occupied
+2026-12-05T23:32:01.8657620Z PASS: mkdir receives current guest ownership and creation mask
+2026-12-05T23:32:01.8658194Z PASS: symlink preserves literal contents and the authority's unmasked link mode
+2026-12-05T23:32:01.8674226Z PASS: pathname and retained chmod use the shared authority and explicit symlink policy
+2026-12-05T23:32:01.8684043Z PASS: pathname chown uses the selected supplementary group set
+2026-12-05T23:32:01.8684807Z PASS: chown through a pathname updates the open object and clears set-ID bits
+2026-12-05T23:32:01.8693856Z PASS: metadata calls reselect current groups and retained chown shares that policy
+2026-12-05T23:32:01.8694771Z PASS: retained grants do not substitute old task ownership for current metadata credentials
+2026-12-05T23:32:01.8695334Z PASS: retained-symlink chown leaves its literal target intact
+2026-12-05T23:32:01.8705319Z PASS: link uses both retained directory anchors and preserves the object identity
+2026-12-05T23:32:01.8715637Z PASS: rename moves the selected name between independently retained directories
+2026-12-05T23:32:01.8735239Z PASS: each absolute operand independently ignores its own directory argument
+2026-12-05T23:32:01.8735925Z PASS: invalid second anchors refuse both name operations before modifying the source
+2026-12-05T23:32:01.8755029Z PASS: remove forwards the explicit directory intent and removes a link without following it
+2026-12-05T23:32:01.8755741Z PASS: pathname consumers reuse the exact calling thread's selected cwd
+2026-12-05T23:32:01.8786021Z PASS: one admission retains both anchors and credentials across close and later exec checkout
+2026-12-05T23:32:01.8786926Z PASS: fresh pathname operations refuse the active replacement after an admitted mutation finishes
+2026-12-05T23:32:01.8787622Z PASS: fresh pathname traversal observes replacement credentials rather than the completed snapshot
+2026-12-05T23:32:01.8797398Z PASS: paired admission and refusals balance both task lifetimes
+2026-12-05T23:32:01.8818777Z PASS: pathname truncate follows explicit path selection and changes real bytes
+2026-12-05T23:32:01.8819700Z PASS: pathname truncate shares content revision and nonroot set-ID clearing
+2026-12-05T23:32:01.8820620Z PASS: pathname truncate preserves shared and independent offsets and status flags
+2026-12-05T23:32:01.8821389Z PASS: retained truncate requires a current writable data grant before changing bytes
+2026-12-05T23:32:01.8838217Z PASS: pathname truncate rechecks permission while a retained writable grant can extend with zero bytes
+2026-12-05T23:32:01.8839272Z PASS: retained truncate also leaves every open description's cursor unchanged
+2026-12-05T23:32:01.8840042Z PASS: retained truncate preserves the authority's size bound
+2026-12-05T23:32:01.8858432Z PASS: explicit development capacities reject zero and over-limit values
+2026-12-05T23:32:01.8859560Z PASS: duplicate refuses exhausted table before changing output
+2026-12-05T23:32:01.8860402Z PASS: create reserves a table slot before native namespace mutation
+2026-12-05T23:32:01.8860986Z PASS: foreign process handle and unrelated registered-thread owner both refuse
+2026-12-05T23:32:01.8861516Z PASS: thread override capacity has an explicit independent bound
+2026-12-05T23:32:01.8862178Z PASS: expired thread override slot can be reused by an exact new identity
+2026-12-05T23:32:01.8862889Z PASS: new attachment never revives an older opaque handle
+2026-12-05T23:32:01.8863612Z PASS: opaque serial exhaustion fails without wraparound
+2026-12-05T23:32:01.8864145Z PASS: attachment identity exhaustion also refuses instead of reusing names
+2026-12-05T23:32:01.8880671Z PASS: task wait retries current IDs groups and mask as one coherent selection
+2026-12-05T23:32:01.8881646Z PASS: the same retried snapshot retains the changed cwd with its selected credentials
+2026-12-05T23:32:01.8882616Z PASS: retried context selects current retained cwd
+2026-12-05T23:32:01.8883563Z PASS: contended selection rechecks the handle table after an intervening close
+2026-12-05T23:32:01.8884505Z PASS: blocked selector rechecks death exec registered-thread identity or missing task
+2026-12-05T23:32:01.8885480Z PASS: blocked selector rechecks death exec registered-thread identity or missing task
+2026-12-05T23:32:01.8886394Z PASS: blocked selector rechecks death exec registered-thread identity or missing task
+2026-12-05T23:32:01.8887098Z PASS: blocked selector rechecks death exec registered-thread identity or missing task
+2026-12-05T23:32:01.8887678Z PASS: blocked selector rechecks death exec registered-thread identity or missing task
+2026-12-05T23:32:01.8888350Z PASS: observed native lifetime closure refuses before delayed Process death notification
+2026-12-05T23:32:01.8897315Z PASS: all contended and refused selections balance task retains
+2026-12-05T23:32:01.8906537Z PASS: open completion refuses a replaced registered Thread and preserves output
+2026-12-05T23:32:01.8907279Z PASS: failed completion releases its preallocated reservation
+2026-12-05T23:32:01.8908032Z PASS: even a canceled intervening checkout invalidates a delayed handle publication
+2026-12-05T23:32:01.8908676Z PASS: actual credential-vector allocation failure happens after unlock and preserves output
+2026-12-05T23:32:01.8909315Z PASS: actual open preparation allocation failure retires a reserved slot without table publication
+2026-12-05T23:32:01.8912225Z PASS: pre-native allocation refusal leaves the authority active and creates no name
+2026-12-05T23:32:01.8913335Z PASS: real record-publication failure keeps existing uncertain-mutation outcome
+2026-12-05T23:32:01.8913937Z PASS: authority poisoning withdraws fresh and already-captured managed reads
+2026-12-05T23:32:01.8923350Z PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+2026-12-05T23:32:01.8924375Z PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+2026-12-05T23:32:01.8925396Z PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+2026-12-05T23:32:01.8926095Z PASS: Thread death during resolver work refuses delayed cwd or handle publication
+2026-12-05T23:32:01.8926653Z PASS: refused delayed cwd publication preserves previous process cwd
+2026-12-05T23:32:01.8927274Z PASS: Thread death during resolver work refuses delayed cwd or handle publication
+2026-12-05T23:32:01.8927823Z PASS: refused delayed cwd publication preserves previous process cwd
+2026-12-05T23:32:01.8946691Z PASS: prepared fork captures managed state with current task IDs and groups
+2026-12-05T23:32:01.8947416Z PASS: consumed reservation cannot report installation before its managed table is installed
+2026-12-05T23:32:01.8947965Z PASS: an unbound child cannot take or consume the captured managed table
+2026-12-05T23:32:01.8948628Z PASS: the bound child installs the captured table once without resampling its parent
+2026-12-05T23:32:01.8949481Z PASS: inherited handles preserve serial correspondence and reject parent or foreign attachment tokens
+2026-12-05T23:32:01.8950626Z PASS: captured descriptor flags and grants survive later parent flag changes and close
+2026-12-05T23:32:01.8951427Z PASS: forked entries share their existing open-description cursor across parent and child
+2026-12-05T23:32:01.8952428Z PASS: forked entries share open-description status flags without sharing descriptor flags
+2026-12-05T23:32:01.8965086Z PASS: child uses the prepared cwd and umask with captured credentials after its parent changes
+2026-12-05T23:32:01.8965783Z PASS: installation and reservation completion are exact-once and remain recorded for the issuer
+2026-12-05T23:32:01.8966599Z PASS: prepared fork task ownership retires through the existing outside-lock cleanup path
+2026-12-05T23:32:01.8985081Z PASS: development fork preparation explicitly refuses unspecified thread-cwd inheritance
+2026-12-05T23:32:01.8986234Z PASS: filesystem snapshot allocation failure retains neither a partial output nor an extra task reference
+2026-12-05T23:32:01.8987284Z PASS: a reserved unpublished handle prevents an incomplete fork snapshot
+2026-12-05T23:32:01.8987865Z PASS: task credential contention refuses coherently without waiting inside the Process lock
+2026-12-05T23:32:01.8988440Z PASS: managed fork preparation refuses an unresolved exec checkout
+2026-12-05T23:32:01.8989635Z PASS: allocation occupation death or epoch exhaustion cancels installation without output changes or replay
+2026-12-05T23:32:01.8990522Z PASS: allocation occupation death or epoch exhaustion cancels installation without output changes or replay
+2026-12-05T23:32:01.8991289Z PASS: allocation occupation death or epoch exhaustion cancels installation without output changes or replay
+2026-12-05T23:32:01.8992174Z PASS: allocation occupation death or epoch exhaustion cancels installation without output changes or replay
+2026-12-05T23:32:01.8992838Z PASS: losing an unfinished completion cancels the prepared filesystem ownership
+2026-12-05T23:32:01.8993593Z PASS: closing the last reservation writer abandons its unconsumed managed snapshot
+2026-12-05T23:32:01.9043012Z PASS: returning exec failure preserves the existing CLOEXEC entry
+2026-12-05T23:32:01.9044012Z PASS: acknowledged exec cancellation preserves managed descriptors and cwd selection
+2026-12-05T23:32:01.9044788Z PASS: an unfinished replacement cannot consume close-on-exec state
+2026-12-05T23:32:01.9045622Z PASS: foreign and stale exec completions leave the prepared descriptor table intact
+2026-12-05T23:32:01.9046242Z PASS: retirement storage failure preserves the active attempt and descriptor table for retry
+2026-12-05T23:32:01.9046879Z PASS: the exact successful exec consumes both data and directory close-on-exec entries
+2026-12-05T23:32:01.9047668Z PASS: an operation admitted before successful exec retains its own object grant
+2026-12-05T23:32:01.9048217Z PASS: successful exec preserves non-CLOEXEC open descriptions and their cursor
+2026-12-05T23:32:01.9048868Z PASS: exec retires old thread cwd overrides while retaining process cwd and monotonic handle identity
+2026-12-05T23:32:01.9049627Z PASS: successful exec preserves umask and a replay cannot repeat completion
+2026-12-05T23:32:01.9050261Z PASS: successful exec prevents delayed predecessor handle publication and releases its reserved slot
+2026-12-05T23:32:01.9071863Z PASS: actual published generation supplies data through Process-owned authority
+2026-12-05T23:32:01.9072723Z PASS: typed read-only generation refuses Process write-open and creation with unchanged output
+2026-12-05T23:32:01.9073753Z PASS: typed read-only generation refuses all new pathname and retained metadata mutations
+2026-12-05T23:32:01.9074602Z PASS: typed read-only generation refuses every new namespace mutation
+2026-12-05T23:32:01.9075139Z PASS: Process development join cannot activate a production guest filesystem
+2026-12-05T23:32:01.9086849Z PASS: typed generation input remains unchanged
+2026-12-05T23:32:01.9096846Z PASS: unattached Process cannot gain selected transport from a real writer or pathname
+2026-12-05T23:32:01.9097853Z PASS: unattached readonly transport preserves all output owners and values
+2026-12-05T23:32:01.9098435Z PASS: readonly path shape is bounded absolute text before any native resolution
+2026-12-05T23:32:01.9099113Z PASS: readonly open rejects unsupported final-symlink policy before admission and preserves outputs
+2026-12-05T23:32:01.9099802Z PASS: readonly positional read refuses excessive size and signed offset overflow
+2026-12-05T23:32:01.9100405Z PASS: closed native descriptor regular descriptor and pipe reader supply no writer identity
+2026-12-05T23:32:01.9101027Z PASS: a valid development authority cannot manufacture the closed startup identity
+2026-12-05T23:32:01.9101902Z PASS: readonly status requires the actual registered Thread
+2026-12-05T23:32:01.9102436Z PASS: an unregistered Thread cannot name an attached Process transport
+2026-12-05T23:32:01.9102984Z PASS: pending exec refuses transport before any startup-origin decision
+2026-12-05T23:32:01.9103650Z PASS: native Process death refuses transport even before delayed registry cleanup
+2026-12-05T23:32:01.9104256Z PASS: all transport refusals preserve outputs without constructing a Server monitor
+2026-12-05T23:32:01.9106256Z PASS: ordinary non-FIFO files have an explicit native disposition without selected attachment
+2026-12-05T23:32:01.9107008Z PASS: unknown FIFO endpoints and closed descriptors never become native fallback by refusal
+2026-12-05T23:32:01.9109373Z PASS: a known lease in an unselected context remains a terminal admission refusal
+2026-12-05T23:32:01.9110088Z PASS: reopened read and read-write endpoints of a managed pipe never become native fallback
+2026-12-05T23:32:01.9110783Z PASS: native classification still requires the actual registered live Thread
+2026-12-05T23:32:01.9111568Z PASS: native classification does not override pending image admission
+2026-12-05T23:32:01.9112309Z PASS: native Process retirement refuses classification for both descriptor routes
+2026-12-05T23:32:01.9117187Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.9118172Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.9118856Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.9119667Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.9120372Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.9121071Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.9121908Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.9122934Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.9123649Z PASS: staged read seek and flags preserve shared state and outputs after epoch Thread or Process revocation
+2026-12-05T23:32:01.9128568Z PASS: retirement-only pipe creates neither startup authority nor a development-handle alias
+2026-12-05T23:32:01.9129368Z PASS: a surviving writer keeps the single Process lease entry occupied
+2026-12-05T23:32:01.9129904Z PASS: actual hangup retirement releases the bounded entry without reusing its serial
+2026-12-05T23:32:01.9130439Z PASS: retirement control retains a deliberately non-CLOEXEC entry
+2026-12-05T23:32:01.9131082Z PASS: actual exact exec completion retires the transport entry independently of descriptor flags
+2026-12-05T23:32:01.9132087Z PASS: completed image retirement closes the reader despite a retained foreign writer
+2026-12-05T23:32:01.9147014Z PASS: native pipe creation requires a selected attachment and preserves both endpoint outputs
+2026-12-05T23:32:01.9147930Z PASS: Process pipe creation rejects overlapping ownership destinations
+2026-12-05T23:32:01.9148982Z PASS: development attachment alone cannot activate server-created ordinary pipe routing
+2026-12-05T23:32:01.9149865Z PASS: native pipe creation requires its exact live Thread
+2026-12-05T23:32:01.9150455Z PASS: a pending image replacement prevents new ordinary pipe publication
+2026-12-05T23:32:01.9151067Z PASS: native Process lifetime termination prevents pipe creation before registry cleanup
+2026-12-05T23:32:01.9151893Z PASS: a final publication refusal retires both prepared endpoints and pin while preserving both caller owners
+2026-12-05T23:32:01.9152656Z PASS: a final publication refusal retires both prepared endpoints and pin while preserving both caller owners
+2026-12-05T23:32:01.9153500Z PASS: a final publication refusal retires both prepared endpoints and pin while preserving both caller owners
+2026-12-05T23:32:01.9154445Z PASS: a final publication refusal retires both prepared endpoints and pin while preserving both caller owners
+2026-12-05T23:32:01.9155476Z PASS: a retirement-only positive origin cannot manufacture selected startup admission
+2026-12-05T23:32:01.9156227Z PASS: native provenance is neither a guessed development handle nor a mutable descriptor-table flag
+2026-12-05T23:32:01.9157218Z PASS: native pipe provenance cannot acquire an unauthenticated fork inheritance route
+2026-12-05T23:32:01.9157855Z PASS: native endpoint possession does not import another Process's positive provenance
+2026-12-05T23:32:01.9158497Z PASS: a native pipe consumes one of the existing bounded Process slots
+2026-12-05T23:32:01.9159153Z PASS: ordinary EOF does not imply or trigger provenance retirement
+2026-12-05T23:32:01.9159665Z PASS: final endpoint close retains the explicitly bounded identity slot
+2026-12-05T23:32:01.9160268Z PASS: retirement control deliberately leaves its entry close-on-exec flag clear
+2026-12-05T23:32:01.9160964Z PASS: exact image retirement releases native provenance independently of endpoint descriptor flags
+2026-12-05T23:32:01.9161871Z PASS: retired native provenance frees capacity without reusing its serial
+2026-12-05T23:32:01.9162704Z PASS: Process death withdraws ordinary pipe routing before table disposal
+2026-12-05T23:32:01.9163525Z PASS: Process disposal releases its identity pin without owning the surviving endpoint references
+2026-12-05T23:32:01.9164123Z PASS: native pipe I/O survives provenance owner retirement
+2026-12-05T23:32:01.9164809Z PASS: ordinary Process has no managed attachment and preserves output
+2026-12-05T23:32:01.9165370Z PASS: explicit caller-owned context attaches without consulting native identity
+2026-12-05T23:32:01.9165885Z PASS: an existing attachment is not silently replaced
+2026-12-05T23:32:01.9166333Z PASS: process cwd uses the actual retained directory and search rules
+2026-12-05T23:32:01.9167116Z PASS: another registered thread observes shared process cwd and actual bytes
+2026-12-05T23:32:01.9167716Z PASS: authored guest metadata stays distinct from ordinary native owner and mode
+2026-12-05T23:32:01.9176553Z PASS: explicit-offset write changes real data through the existing authority
+2026-12-05T23:32:01.9177402Z PASS: nonroot data mutation uses shared revision and set-ID clearing
+2026-12-05T23:32:01.9178196Z PASS: duplicate retains grant with a distinct handle and clear descriptor flag
+2026-12-05T23:32:01.9178702Z PASS: in-flight selection prevents attachment retirement
+2026-12-05T23:32:01.9179180Z PASS: fresh lookup of a closed handle fails without changing output
+2026-12-05T23:32:01.9179681Z PASS: closing one entry preserves captured operation and duplicated grant
+2026-12-05T23:32:01.9180344Z PASS: failed chdir preserves previous cwd for denied and nondirectory targets
+2026-12-05T23:32:01.9180852Z PASS: prior cwd remains usable after refusals
+2026-12-05T23:32:01.9181284Z PASS: relative managed dirfd selects its retained directory
+2026-12-05T23:32:01.9181880Z PASS: absolute open ignores an invalid relative handle
+2026-12-05T23:32:01.9182821Z PASS: relative selection rejects wrong-kind and unknown managed handles
+2026-12-05T23:32:01.9192028Z PASS: absolute chdir and create also ignore invalid relative handles
+2026-12-05T23:32:01.9203856Z PASS: process cwd follows its object through managed rename
+2026-12-05T23:32:01.9204534Z PASS: managed directory handle also survives rename
+2026-12-05T23:32:01.9205317Z PASS: explicit registered-thread cwd override selects its own retained object
+2026-12-05T23:32:01.9205833Z PASS: thread override leaves process cwd for other threads intact
+2026-12-05T23:32:01.9206286Z PASS: clearing an override resumes process cwd
+2026-12-05T23:32:01.9206734Z PASS: guest mask changes process state and reports prior mask
+2026-12-05T23:32:01.9219037Z PASS: exclusive creation consumes current task credentials and process mask
+2026-12-05T23:32:01.9219887Z PASS: creation uses explicit guest UID, parent GID and masked permissions
+2026-12-05T23:32:01.9220445Z PASS: exclusive duplicate-name refusal preserves the prior handle
+2026-12-05T23:32:01.9220954Z PASS: only nine permission bits belong to the guest creation mask
+2026-12-05T23:32:01.9222259Z PASS: attached retained context prevents authority close
+2026-12-05T23:32:01.9229365Z PASS: filesystem snapshots release task ownership without credential publication
+2026-12-05T23:32:01.9240519Z PASS: Process pathname status preserves explicit follow and retain policies
+2026-12-05T23:32:01.9241269Z PASS: Process readlink returns the literal retained target
+2026-12-05T23:32:01.9242244Z PASS: pathname refusals preserve caller output and existing resolver errors
+2026-12-05T23:32:01.9242818Z PASS: access uses current real IDs while the admitted data grant used effective IDs
+2026-12-05T23:32:01.9243393Z PASS: absolute pathname reads ignore invalid and foreign directory arguments
+2026-12-05T23:32:01.9244196Z PASS: relative pathname selection refuses stale foreign and non-directory anchors
+2026-12-05T23:32:01.9267208Z PASS: namespace-only creation works while all Process handle slots are occupied
+2026-12-05T23:32:01.9267914Z PASS: mkdir receives current guest ownership and creation mask
+2026-12-05T23:32:01.9268421Z PASS: symlink preserves literal contents and the authority's unmasked link mode
+2026-12-05T23:32:01.9288265Z PASS: pathname and retained chmod use the shared authority and explicit symlink policy
+2026-12-05T23:32:01.9296477Z PASS: pathname chown uses the selected supplementary group set
+2026-12-05T23:32:01.9297275Z PASS: chown through a pathname updates the open object and clears set-ID bits
+2026-12-05T23:32:01.9305337Z PASS: metadata calls reselect current groups and retained chown shares that policy
+2026-12-05T23:32:01.9306219Z PASS: retained grants do not substitute old task ownership for current metadata credentials
+2026-12-05T23:32:01.9306982Z PASS: retained-symlink chown leaves its literal target intact
+2026-12-05T23:32:01.9318196Z PASS: link uses both retained directory anchors and preserves the object identity
+2026-12-05T23:32:01.9328940Z PASS: rename moves the selected name between independently retained directories
+2026-12-05T23:32:01.9349366Z PASS: each absolute operand independently ignores its own directory argument
+2026-12-05T23:32:01.9350063Z PASS: invalid second anchors refuse both name operations before modifying the source
+2026-12-05T23:32:01.9370472Z PASS: remove forwards the explicit directory intent and removes a link without following it
+2026-12-05T23:32:01.9371109Z PASS: pathname consumers reuse the exact calling thread's selected cwd
+2026-12-05T23:32:01.9403675Z PASS: one admission retains both anchors and credentials across close and later exec checkout
+2026-12-05T23:32:01.9404459Z PASS: fresh pathname operations refuse the active replacement after an admitted mutation finishes
+2026-12-05T23:32:01.9405179Z PASS: fresh pathname traversal observes replacement credentials rather than the completed snapshot
+2026-12-05T23:32:01.9412485Z PASS: paired admission and refusals balance both task lifetimes
+2026-12-05T23:32:01.9433879Z PASS: pathname truncate follows explicit path selection and changes real bytes
+2026-12-05T23:32:01.9434609Z PASS: pathname truncate shares content revision and nonroot set-ID clearing
+2026-12-05T23:32:01.9435228Z PASS: pathname truncate preserves shared and independent offsets and status flags
+2026-12-05T23:32:01.9435837Z PASS: retained truncate requires a current writable data grant before changing bytes
+2026-12-05T23:32:01.9453193Z PASS: pathname truncate rechecks permission while a retained writable grant can extend with zero bytes
+2026-12-05T23:32:01.9453880Z PASS: retained truncate also leaves every open description's cursor unchanged
+2026-12-05T23:32:01.9454401Z PASS: retained truncate preserves the authority's size bound
+2026-12-05T23:32:01.9471849Z PASS: explicit development capacities reject zero and over-limit values
+2026-12-05T23:32:01.9472769Z PASS: duplicate refuses exhausted table before changing output
+2026-12-05T23:32:01.9473265Z PASS: create reserves a table slot before native namespace mutation
+2026-12-05T23:32:01.9473799Z PASS: foreign process handle and unrelated registered-thread owner both refuse
+2026-12-05T23:32:01.9474319Z PASS: thread override capacity has an explicit independent bound
+2026-12-05T23:32:01.9474829Z PASS: expired thread override slot can be reused by an exact new identity
+2026-12-05T23:32:01.9475335Z PASS: new attachment never revives an older opaque handle
+2026-12-05T23:32:01.9475743Z PASS: opaque serial exhaustion fails without wraparound
+2026-12-05T23:32:01.9476257Z PASS: attachment identity exhaustion also refuses instead of reusing names
+2026-12-05T23:32:01.9494451Z PASS: task wait retries current IDs groups and mask as one coherent selection
+2026-12-05T23:32:01.9495509Z PASS: the same retried snapshot retains the changed cwd with its selected credentials
+2026-12-05T23:32:01.9496364Z PASS: retried context selects current retained cwd
+2026-12-05T23:32:01.9497334Z PASS: contended selection rechecks the handle table after an intervening close
+2026-12-05T23:32:01.9498234Z PASS: blocked selector rechecks death exec registered-thread identity or missing task
+2026-12-05T23:32:01.9499070Z PASS: blocked selector rechecks death exec registered-thread identity or missing task
+2026-12-05T23:32:01.9499720Z PASS: blocked selector rechecks death exec registered-thread identity or missing task
+2026-12-05T23:32:01.9500281Z PASS: blocked selector rechecks death exec registered-thread identity or missing task
+2026-12-05T23:32:01.9501091Z PASS: blocked selector rechecks death exec registered-thread identity or missing task
+2026-12-05T23:32:01.9502235Z PASS: observed native lifetime closure refuses before delayed Process death notification
+2026-12-05T23:32:01.9510179Z PASS: all contended and refused selections balance task retains
+2026-12-05T23:32:01.9520543Z PASS: open completion refuses a replaced registered Thread and preserves output
+2026-12-05T23:32:01.9521278Z PASS: failed completion releases its preallocated reservation
+2026-12-05T23:32:01.9522322Z PASS: even a canceled intervening checkout invalidates a delayed handle publication
+2026-12-05T23:32:01.9522986Z PASS: actual credential-vector allocation failure happens after unlock and preserves output
+2026-12-05T23:32:01.9523658Z PASS: actual open preparation allocation failure retires a reserved slot without table publication
+2026-12-05T23:32:01.9524330Z PASS: pre-native allocation refusal leaves the authority active and creates no name
+2026-12-05T23:32:01.9527761Z PASS: real record-publication failure keeps existing uncertain-mutation outcome
+2026-12-05T23:32:01.9528387Z PASS: authority poisoning withdraws fresh and already-captured managed reads
+2026-12-05T23:32:01.9538177Z PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+2026-12-05T23:32:01.9539138Z PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+2026-12-05T23:32:01.9540408Z PASS: retained Thread death release or disposal refuses despite unchanged Process map owner
+2026-12-05T23:32:01.9541246Z PASS: Thread death during resolver work refuses delayed cwd or handle publication
+2026-12-05T23:32:01.9542103Z PASS: refused delayed cwd publication preserves previous process cwd
+2026-12-05T23:32:01.9542713Z PASS: Thread death during resolver work refuses delayed cwd or handle publication
+2026-12-05T23:32:01.9543348Z PASS: refused delayed cwd publication preserves previous process cwd
+2026-12-05T23:32:01.9563285Z PASS: prepared fork captures managed state with current task IDs and groups
+2026-12-05T23:32:01.9564124Z PASS: consumed reservation cannot report installation before its managed table is installed
+2026-12-05T23:32:01.9564707Z PASS: an unbound child cannot take or consume the captured managed table
+2026-12-05T23:32:01.9565319Z PASS: the bound child installs the captured table once without resampling its parent
+2026-12-05T23:32:01.9566233Z PASS: inherited handles preserve serial correspondence and reject parent or foreign attachment tokens
+2026-12-05T23:32:01.9567041Z PASS: captured descriptor flags and grants survive later parent flag changes and close
+2026-12-05T23:32:01.9567655Z PASS: forked entries share their existing open-description cursor across parent and child
+2026-12-05T23:32:01.9568426Z PASS: forked entries share open-description status flags without sharing descriptor flags
+2026-12-05T23:32:01.9577751Z PASS: child uses the prepared cwd and umask with captured credentials after its parent changes
+2026-12-05T23:32:01.9578449Z PASS: installation and reservation completion are exact-once and remain recorded for the issuer
+2026-12-05T23:32:01.9579131Z PASS: prepared fork task ownership retires through the existing outside-lock cleanup path
+2026-12-05T23:32:01.9597447Z PASS: development fork preparation explicitly refuses unspecified thread-cwd inheritance
+2026-12-05T23:32:01.9598340Z PASS: filesystem snapshot allocation failure retains neither a partial output nor an extra task reference
+2026-12-05T23:32:01.9599434Z PASS: a reserved unpublished handle prevents an incomplete fork snapshot
+2026-12-05T23:32:01.9600407Z PASS: task credential contention refuses coherently without waiting inside the Process lock
+2026-12-05T23:32:01.9601312Z PASS: managed fork preparation refuses an unresolved exec checkout
+2026-12-05T23:32:01.9602251Z PASS: allocation occupation death or epoch exhaustion cancels installation without output changes or replay
+2026-12-05T23:32:01.9603345Z PASS: allocation occupation death or epoch exhaustion cancels installation without output changes or replay
+2026-12-05T23:32:01.9604320Z PASS: allocation occupation death or epoch exhaustion cancels installation without output changes or replay
+2026-12-05T23:32:01.9605037Z PASS: allocation occupation death or epoch exhaustion cancels installation without output changes or replay
+2026-12-05T23:32:01.9605762Z PASS: losing an unfinished completion cancels the prepared filesystem ownership
+2026-12-05T23:32:01.9606664Z PASS: closing the last reservation writer abandons its unconsumed managed snapshot
+2026-12-05T23:32:01.9621195Z PASS: returning exec failure preserves the existing CLOEXEC entry
+2026-12-05T23:32:01.9622624Z PASS: acknowledged exec cancellation preserves managed descriptors and cwd selection
+2026-12-05T23:32:01.9623649Z PASS: an unfinished replacement cannot consume close-on-exec state
+2026-12-05T23:32:01.9624608Z PASS: foreign and stale exec completions leave the prepared descriptor table intact
+2026-12-05T23:32:01.9625225Z PASS: retirement storage failure preserves the active attempt and descriptor table for retry
+2026-12-05T23:32:01.9626124Z PASS: the exact successful exec consumes both data and directory close-on-exec entries
+2026-12-05T23:32:01.9626855Z PASS: an operation admitted before successful exec retains its own object grant
+2026-12-05T23:32:01.9627415Z PASS: successful exec preserves non-CLOEXEC open descriptions and their cursor
+2026-12-05T23:32:01.9628049Z PASS: exec retires old thread cwd overrides while retaining process cwd and monotonic handle identity
+2026-12-05T23:32:01.9629066Z PASS: successful exec preserves umask and a replay cannot repeat completion
+2026-12-05T23:32:01.9629670Z PASS: successful exec prevents delayed predecessor handle publication and releases its reserved slot
+2026-12-05T23:32:01.9649351Z PASS: actual published generation supplies data through Process-owned authority
+2026-12-05T23:32:01.9650440Z PASS: typed read-only generation refuses Process write-open and creation with unchanged output
+2026-12-05T23:32:01.9651608Z PASS: typed read-only generation refuses all new pathname and retained metadata mutations
+2026-12-05T23:32:01.9652738Z PASS: typed read-only generation refuses every new namespace mutation
+2026-12-05T23:32:01.9653550Z PASS: Process development join cannot activate a production guest filesystem
+2026-12-05T23:32:01.9663999Z PASS: typed generation input remains unchanged
+2026-12-05T23:32:01.9664638Z PASS: no C++ allocation runs with task credential lock held
+2026-12-05T23:32:01.9665430Z PASS: real native identity operations run outside Process and task locks
+2026-12-05T23:32:01.9666232Z PASS: native descriptor and task retirement happen after native locks release
+2026-12-05T23:32:01.9666926Z PASS: task waits occur without holding Process or task locks
+2026-12-05T23:32:01.9667626Z PASS: all managed and fixture native descriptors return to baseline
+2026-12-05T23:32:01.9668256Z process_filesystem: 394/394 controls passed
+2026-12-05T23:32:02.0533101Z ##[group]Run set -euo pipefail
+2026-12-05T23:32:02.0533545Z [36;1mset -euo pipefail[0m
+2026-12-05T23:32:02.0534046Z [36;1mtimeout -s KILL 180 sh src/external/darlingserver/tests/run-filesystem-authority.sh[0m
+2026-12-05T23:32:02.0555201Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:32:02.0555537Z env:
+2026-12-05T23:32:02.0555914Z   TMPDIR: /home/runner/work/_temp
+2026-12-05T23:32:02.0556252Z ##[endgroup]
+2026-12-05T23:32:26.6208306Z PASS: bounded canonical record graph encodes
+2026-12-05T23:32:26.6209083Z PASS: full opaque bytes and explicit metadata round-trip
+2026-12-05T23:32:26.6209944Z PASS: opaque key length is part of identity
+2026-12-05T23:32:26.6210485Z PASS: opaque handle type is part of identity
+2026-12-05T23:32:26.6211029Z PASS: immutable generation is part of identity
+2026-12-05T23:32:26.6211678Z PASS: volume domain is part of identity
+2026-12-05T23:32:26.6212348Z PASS: all opaque handle bytes are compared
+2026-12-05T23:32:26.6213038Z PASS: digest failure preserves output snapshot
+2026-12-05T23:32:26.6213555Z PASS: noncanonical clean flag refuses even with valid digest
+2026-12-05T23:32:26.6214063Z PASS: noncanonical immutable read-only flag refuses
+2026-12-05T23:32:26.6214452Z PASS: trailing record bytes refuse
+2026-12-05T23:32:26.6214807Z PASS: truncated record refuses
+2026-12-05T23:32:26.6215191Z PASS: all-ones owner is not a persistent credential
+2026-12-05T23:32:26.6215602Z PASS: all-ones group is not a persistent credential
+2026-12-05T23:32:26.6216022Z PASS: content revision zero refuses
+2026-12-05T23:32:26.6216407Z PASS: record mode outside public permission bits refuses
+2026-12-05T23:32:26.6216819Z PASS: logical count must match managed namespace edges
+2026-12-05T23:32:26.6217283Z PASS: duplicate parent/name edge refuses
+2026-12-05T23:32:26.6217662Z PASS: edge is one component, not a guest path
+2026-12-05T23:32:26.6218071Z PASS: oversized key refuses
+2026-12-05T23:32:26.6218408Z PASS: mixed-generation records refuse
+2026-12-05T23:32:26.6218754Z PASS: root cannot acquire an incoming alias
+2026-12-05T23:32:26.6219172Z PASS: orphan directory cannot own live descendants
+2026-12-05T23:32:26.6219594Z PASS: clean checkpoint cannot retain an unreachable object
+2026-12-05T23:32:26.6220075Z PASS: active checkpoint may retain open-unlinked objects
+2026-12-05T23:32:26.6220530Z PASS: encode refusal preserves caller bytes
+2026-12-05T23:32:26.6221000Z PASS: bound development record uses V3 with explicit profile and every manifest digest byte
+2026-12-05T23:32:26.6221619Z PASS: bound record round-trip preserves the whole graph and manifest binding
+2026-12-05T23:32:26.6222276Z PASS: V3 encoding is canonical after decode
+2026-12-05T23:32:26.6222784Z PASS: digest binding is covered by record integrity and failed decode preserves output
+2026-12-05T23:32:26.6223566Z PASS: V3 zero manifest binding refuses even with matching record checksum
+2026-12-05T23:32:26.6224036Z PASS: V3 cannot declare a writable published generation
+2026-12-05T23:32:26.6224469Z PASS: V3 unknown native capture profile refuses
+2026-12-05T23:32:26.6224923Z PASS: V3 unknown native capture profile refuses
+2026-12-05T23:32:26.6225309Z PASS: V3 unknown native capture profile refuses
+2026-12-05T23:32:26.6225786Z PASS: bound immutable generation records retain their original content revision
+2026-12-05T23:32:26.6226319Z PASS: bound publisher identifier is canonical lowercase hexadecimal ASCII
+2026-12-05T23:32:26.6226792Z PASS: V3 cannot omit its persisted binding
+2026-12-05T23:32:26.6227176Z PASS: V3 trailing bytes refuse
+2026-12-05T23:32:26.6227593Z PASS: unbound snapshots still use only their original V1 or V2 record format
+2026-12-05T23:32:26.6228203Z PASS: bound development record uses V3 with explicit profile and every manifest digest byte
+2026-12-05T23:32:26.6228813Z PASS: bound record round-trip preserves the whole graph and manifest binding
+2026-12-05T23:32:26.6229297Z PASS: V3 encoding is canonical after decode
+2026-12-05T23:32:26.6229910Z PASS: digest binding is covered by record integrity and failed decode preserves output
+2026-12-05T23:32:26.6230430Z PASS: V3 zero manifest binding refuses even with matching record checksum
+2026-12-05T23:32:26.6230931Z PASS: V3 cannot declare a writable published generation
+2026-12-05T23:32:26.6231329Z PASS: V3 unknown native capture profile refuses
+2026-12-05T23:32:26.6231708Z PASS: V3 unknown native capture profile refuses
+2026-12-05T23:32:26.6232269Z PASS: V3 unknown native capture profile refuses
+2026-12-05T23:32:26.6232749Z PASS: bound immutable generation records retain their original content revision
+2026-12-05T23:32:26.6233308Z PASS: bound publisher identifier is canonical lowercase hexadecimal ASCII
+2026-12-05T23:32:26.6233751Z PASS: V3 cannot omit its persisted binding
+2026-12-05T23:32:26.6234101Z PASS: V3 trailing bytes refuse
+2026-12-05T23:32:26.6234568Z PASS: unbound snapshots still use only their original V1 or V2 record format
+2026-12-05T23:32:26.6346742Z PASS: finite capacity includes the root and every maximum-width record and edge
+2026-12-05T23:32:26.7388331Z PASS: maximum complete graph encodes beyond the historical byte bound with exact measured size
+2026-12-05T23:32:26.8223718Z PASS: maximum-width complete graph decodes with all edges and its original manifest binding
+2026-12-05T23:32:26.9114859Z PASS: maximum graph encoding remains canonical
+2026-12-05T23:32:26.9115852Z PASS: one record beyond the finite object limit refuses without replacing output
+2026-12-05T23:32:26.9119880Z PASS: one edge beyond the finite namespace limit refuses without replacing output
+2026-12-05T23:32:26.9261050Z PASS: oversized record bytes refuse before decode and preserve the previous output
+2026-12-05T23:32:27.2349664Z PASS: actual private store publishes and reads the complete maximum-width record bytes
+2026-12-05T23:32:27.2544620Z OBSERVATION: maximum_records=16385 maximum_edges=16384 encoded_bytes=19890962 byte_limit=33554432
+2026-12-05T23:32:27.2545663Z PASS: second independent owner cannot lock the active record store
+2026-12-05T23:32:27.2558610Z PASS: record publication has bounded private regular-file backing
+2026-12-05T23:32:27.2559303Z PASS: actual record file reads complete snapshot
+2026-12-05T23:32:27.2569172Z PASS: atomic replacement exposes the new complete active snapshot
+2026-12-05T23:32:27.2570142Z PASS: record snapshot survives descriptor retirement
+2026-12-05T23:32:27.2570786Z PASS: record file with another native name refuses
+2026-12-05T23:32:27.2571470Z PASS: pending publication residue is not repaired implicitly
+2026-12-05T23:32:27.2572674Z PASS: record file name is never followed through a symlink
+2026-12-05T23:32:27.2584911Z PASS: corrupt persisted bytes refuse instead of becoming defaults
+2026-12-05T23:32:27.2595089Z PASS: publication boundary reports failure: write
+2026-12-05T23:32:27.2595816Z PASS: before-rename residue refuses implicit replay: write
+2026-12-05T23:32:27.2604097Z PASS: publication boundary reports failure: written
+2026-12-05T23:32:27.2604959Z PASS: before-rename residue refuses implicit replay: written
+2026-12-05T23:32:27.2613343Z PASS: publication boundary reports failure: file-sync
+2026-12-05T23:32:27.2614136Z PASS: before-rename residue refuses implicit replay: file-sync
+2026-12-05T23:32:27.2625474Z PASS: publication boundary reports failure: rename
+2026-12-05T23:32:27.2626151Z PASS: before-rename residue refuses implicit replay: rename
+2026-12-05T23:32:27.2669276Z PASS: publication boundary reports failure: renamed
+2026-12-05T23:32:27.2670008Z PASS: after-rename failure retains complete new bytes: renamed
+2026-12-05T23:32:27.2687790Z PASS: publication boundary reports failure: directory-sync
+2026-12-05T23:32:27.2688768Z PASS: after-rename failure retains complete new bytes: directory-sync
+2026-12-05T23:32:27.2691182Z filesystem records: 83/83 controls passed
+2026-12-05T23:32:27.2784317Z PASS: nested directory accounting survives opaque-key order opposite to topology
+2026-12-05T23:32:27.2785200Z PASS: actual accounting body agrees with independent graph validation
+2026-12-05T23:32:27.2785975Z filesystem account production-body control: 2/2 controls passed
+2026-12-05T23:32:27.2804328Z NATIVE_HANDLE: subject=. type=1 bytes=8 live_mount=28
+2026-12-05T23:32:27.2804898Z PASS: actual native handle available: .
+2026-12-05T23:32:27.2805594Z NATIVE_HANDLE: subject=regular type=1 bytes=8 live_mount=28
+2026-12-05T23:32:27.2806202Z PASS: actual native handle available: regular
+2026-12-05T23:32:27.2806866Z NATIVE_HANDLE: subject=symlink type=1 bytes=8 live_mount=28
+2026-12-05T23:32:27.2807461Z PASS: actual native handle available: symlink
+2026-12-05T23:32:27.2808003Z PASS: production activation remains unavailable
+2026-12-05T23:32:27.2808686Z PASS: undeclared native object cannot acquire inferred metadata
+2026-12-05T23:32:27.2809351Z PASS: root metadata is a required explicit declaration
+2026-12-05T23:32:27.2810059Z PASS: conflicting explicit metadata for native hard aliases refuses
+2026-12-05T23:32:27.2811576Z PASS: duplicate declaration cannot substitute for another object
+2026-12-05T23:32:27.2813436Z PASS: declaration kind must agree with retained native object
+2026-12-05T23:32:27.2815248Z PASS: seed owner sentinel cannot become persistent metadata
+2026-12-05T23:32:27.2816394Z PASS: staging directory cannot be inside managed data
+2026-12-05T23:32:27.2817670Z PASS: record store cannot be inside managed data
+2026-12-05T23:32:27.2819240Z PASS: ordinary store protection is required even for development
+2026-12-05T23:32:27.2820709Z PASS: staging residue blocks admission without cleanup guesses
+2026-12-05T23:32:27.2846076Z PASS: declared guest root/set-ID metadata stays separate from ordinary native owner and mode
+2026-12-05T23:32:27.2846925Z PASS: active component retains exclusive store ownership
+2026-12-05T23:32:27.2847491Z PASS: factory cannot replace an active component output
+2026-12-05T23:32:27.2848122Z PASS: orderly close requires every issued reference retired
+2026-12-05T23:32:27.2857215Z PASS: confirmed close reports its disposition
+2026-12-05T23:32:27.2868049Z PASS: owner class takes precedence over a more permissive matching group
+2026-12-05T23:32:27.2868763Z PASS: effective group permission opens actual bytes
+2026-12-05T23:32:27.2869199Z PASS: supplementary group participates in real-ID access
+2026-12-05T23:32:27.2869712Z PASS: access uses real IDs while regular open uses effective IDs
+2026-12-05T23:32:27.2870245Z PASS: public Darwin privileged X_OK policy does not require a recorded execute bit
+2026-12-05T23:32:27.2871110Z PASS: recorded permission cannot bypass native access denial
+2026-12-05T23:32:27.2871633Z PASS: symlink target interpretation is explicitly unavailable
+2026-12-05T23:32:27.2872226Z PASS: component API rejects path expressions
+2026-12-05T23:32:27.2878664Z PASS: development ancestor recheck is conservative and not public dirfd compatibility
+2026-12-05T23:32:27.2888402Z PASS: ordinary record owner cannot assign another UID or an unheld group
+2026-12-05T23:32:27.2889264Z PASS: optional unchanged is distinct from invalid all-ones IDs
+2026-12-05T23:32:27.2889702Z PASS: malformed credential snapshot refuses
+2026-12-05T23:32:27.2890160Z PASS: QUIRK: special creation bits refuse, including a nonmember parent group
+2026-12-05T23:32:27.2898574Z PASS: QUIRK: nonmember set-GID chmod refuses instead of granting group authority
+2026-12-05T23:32:27.2899318Z PASS: unqualified symlink chmod remains unavailable
+2026-12-05T23:32:27.2899897Z PASS: readlink returns actual retained literal bytes
+2026-12-05T23:32:27.2918657Z PASS: actual aliases share complete native key and one explicit record
+2026-12-05T23:32:27.2919201Z PASS: mutable records cannot bind a device or expose shifting rank as identity
+2026-12-05T23:32:27.2920009Z PASS: backing times and blocks come from the same real object across aliases without replacing declared mode
+2026-12-05T23:32:27.2920808Z PASS: backing observations describe the literal symlink and directory, not a followed target
+2026-12-05T23:32:27.2921563Z PASS: logical symlink count uses only managed edges despite actual native nlink divergence
+2026-12-05T23:32:27.2932198Z PASS: ordinary write changes actual aliases, revision and both recorded set-ID bits
+2026-12-05T23:32:27.2953835Z PASS: public Darwin root write exception preserves recorded set-ID bits
+2026-12-05T23:32:27.2965129Z PASS: truncate participates in content and privilege revision accounting
+2026-12-05T23:32:27.2981629Z PASS: ordinary ownership call clears set-ID without fabricating a data change
+2026-12-05T23:32:27.2998108Z PASS: root ownership policy changes shared record without native-owner remap
+2026-12-05T23:32:27.2998621Z PASS: nonroot regular-file sticky chmod refuses
+2026-12-05T23:32:27.3009568Z PASS: hardlinking a symlink adjusts managed accounting independently of hidden native alias
+2026-12-05T23:32:27.3019839Z PASS: rename preserves retained object and data reference
+2026-12-05T23:32:27.3020461Z PASS: rename between hard aliases is a successful no-op
+2026-12-05T23:32:27.3040100Z PASS: open-unlinked lifetime uses admitted retained object without handle re-encoding
+2026-12-05T23:32:27.3053381Z PASS: unlinked retained writes stay within revision accounting
+2026-12-05T23:32:27.3066268Z PASS: name reuse creates a distinct native object while the retired object remains readable
+2026-12-05T23:32:27.3067005Z PASS: backing observations follow retained identity across rename, unlink and name reuse
+2026-12-05T23:32:27.3067568Z PASS: copied internal reference retains the same open object
+2026-12-05T23:32:27.3084307Z PASS: orderly restart preserves complete symlink identity and logical accounting
+2026-12-05T23:32:27.3131159Z PASS: actual directory creation uses explicit parent GID, umask and logical subdirectory counts
+2026-12-05T23:32:27.3154951Z PASS: creation grant remains usable while recorded mode zero does not change native backing
+2026-12-05T23:32:27.3155743Z PASS: subsequent opens enforce recorded creation mode
+2026-12-05T23:32:27.3167994Z PASS: QUIRK: literal symlink creation has explicit fixed mode and never follows target
+2026-12-05T23:32:27.3168698Z PASS: unsupported symlink creation mode refuses explicitly
+2026-12-05T23:32:27.3202326Z PASS: atomic native replacement preserves separately retained old target
+2026-12-05T23:32:27.3203039Z PASS: directory cannot be renamed beneath itself
+2026-12-05T23:32:27.3203770Z PASS: nonempty rmdir and directory hard links refuse before mutation
+2026-12-05T23:32:27.3227634Z PASS: directory replacement changes both parents and retires old directory record
+2026-12-05T23:32:27.3267823Z PASS: sticky protection checks recorded directory and target owners
+2026-12-05T23:32:27.3277810Z PASS: sticky target owner can retire its own link
+2026-12-05T23:32:27.3298081Z PASS: invalid assignment and empty authority are refused
+2026-12-05T23:32:27.3298795Z PASS: hard aliases share one ordinal and complete key
+2026-12-05T23:32:27.3299312Z PASS: read-only ordinal is the nonzero rank in the complete canonical key set
+2026-12-05T23:32:27.3300253Z PASS: one explicitly bound device covers every object; alias file ID comes from the canonical ordinal
+2026-12-05T23:32:27.3300884Z PASS: shared authority assignment is idempotent and cannot be replaced
+2026-12-05T23:32:27.3301383Z PASS: refused mutation leaves read-only identity unchanged
+2026-12-05T23:32:27.3308700Z PASS: closed authority cannot assign a device
+2026-12-05T23:32:27.3319795Z PASS: resume does not persist the device or allow assignment with a live reference
+2026-12-05T23:32:27.3320621Z PASS: retiring references does not reopen the initial device-assignment boundary
+2026-12-05T23:32:27.3338218Z PASS: exact resumed set with explicitly reassigned device preserves the alias reporting identity
+2026-12-05T23:32:27.3355134Z PASS: immutable read-only configuration bounds access and data opening
+2026-12-05T23:32:27.3355961Z PASS: read-only component refuses every record/namespace mutation class
+2026-12-05T23:32:27.3363416Z PASS: references cannot cross component authority despite equal configured volume IDs
+2026-12-05T23:32:27.3372895Z PASS: restart cannot change immutable read-only mount-generation policy
+2026-12-05T23:32:27.3391032Z PASS: actual write failure withdraws authority: before-native
+2026-12-05T23:32:27.3392098Z PASS: poisoned instance refuses reads, mutations and clean close: before-native
+2026-12-05T23:32:27.3393022Z PASS: native side effect receipt is preserved without rollback claims: before-native
+2026-12-05T23:32:27.3393590Z PASS: active or partial checkpoint cannot resume after write failure: before-native
+2026-12-05T23:32:27.3401686Z PASS: actual write failure withdraws authority: native-sync
+2026-12-05T23:32:27.3402550Z PASS: poisoned instance refuses reads, mutations and clean close: native-sync
+2026-12-05T23:32:27.3403247Z PASS: native side effect receipt is preserved without rollback claims: native-sync
+2026-12-05T23:32:27.3404035Z PASS: active or partial checkpoint cannot resume after write failure: native-sync
+2026-12-05T23:32:27.3416200Z PASS: actual write failure withdraws authority: after-native
+2026-12-05T23:32:27.3416872Z PASS: poisoned instance refuses reads, mutations and clean close: after-native
+2026-12-05T23:32:27.3417647Z PASS: native side effect receipt is preserved without rollback claims: after-native
+2026-12-05T23:32:27.3418242Z PASS: active or partial checkpoint cannot resume after write failure: after-native
+2026-12-05T23:32:27.3430659Z PASS: actual write failure withdraws authority: record-write
+2026-12-05T23:32:27.3431398Z PASS: poisoned instance refuses reads, mutations and clean close: record-write
+2026-12-05T23:32:27.3432475Z PASS: native side effect receipt is preserved without rollback claims: record-write
+2026-12-05T23:32:27.3433026Z PASS: active or partial checkpoint cannot resume after write failure: record-write
+2026-12-05T23:32:27.3444840Z PASS: actual write failure withdraws authority: record-written
+2026-12-05T23:32:27.3445805Z PASS: poisoned instance refuses reads, mutations and clean close: record-written
+2026-12-05T23:32:27.3446663Z PASS: native side effect receipt is preserved without rollback claims: record-written
+2026-12-05T23:32:27.3447283Z PASS: active or partial checkpoint cannot resume after write failure: record-written
+2026-12-05T23:32:27.3459801Z PASS: actual write failure withdraws authority: record-sync
+2026-12-05T23:32:27.3460639Z PASS: poisoned instance refuses reads, mutations and clean close: record-sync
+2026-12-05T23:32:27.3461545Z PASS: native side effect receipt is preserved without rollback claims: record-sync
+2026-12-05T23:32:27.3462251Z PASS: active or partial checkpoint cannot resume after write failure: record-sync
+2026-12-05T23:32:27.3477063Z PASS: actual write failure withdraws authority: record-rename
+2026-12-05T23:32:27.3477875Z PASS: poisoned instance refuses reads, mutations and clean close: record-rename
+2026-12-05T23:32:27.3478771Z PASS: native side effect receipt is preserved without rollback claims: record-rename
+2026-12-05T23:32:27.3479688Z PASS: active or partial checkpoint cannot resume after write failure: record-rename
+2026-12-05T23:32:27.3496826Z PASS: actual write failure withdraws authority: record-renamed
+2026-12-05T23:32:27.3497622Z PASS: poisoned instance refuses reads, mutations and clean close: record-renamed
+2026-12-05T23:32:27.3498515Z PASS: native side effect receipt is preserved without rollback claims: record-renamed
+2026-12-05T23:32:27.3499109Z PASS: active or partial checkpoint cannot resume after write failure: record-renamed
+2026-12-05T23:32:27.3516484Z PASS: actual write failure withdraws authority: store-sync
+2026-12-05T23:32:27.3517200Z PASS: poisoned instance refuses reads, mutations and clean close: store-sync
+2026-12-05T23:32:27.3518168Z PASS: native side effect receipt is preserved without rollback claims: store-sync
+2026-12-05T23:32:27.3518740Z PASS: active or partial checkpoint cannot resume after write failure: store-sync
+2026-12-05T23:32:27.3526372Z PASS: failed creation withdraws component and preserves publication residue
+2026-12-05T23:32:27.3527064Z PASS: staged object remains owned and unpublished on early failure
+2026-12-05T23:32:27.3533990Z PASS: per-instance failure injection does not affect another component
+2026-12-05T23:32:27.3565893Z PASS: before-clean-rename failure reports unavailable checkpoint
+2026-12-05T23:32:27.3566636Z PASS: failed close withdraws all live authoritative operations
+2026-12-05T23:32:27.3567377Z PASS: failed pre-rename close cannot be reinterpreted as an orderly checkpoint
+2026-12-05T23:32:27.3592691Z PASS: after-clean-rename failure reports indeterminate acknowledgement, never confirmed close
+2026-12-05T23:32:27.3593393Z PASS: failed close withdraws all live authoritative operations
+2026-12-05T23:32:27.3602888Z PASS: explicit development resume may revalidate observed coherent clean checkpoint after lost acknowledgement
+2026-12-05T23:32:27.3603649Z PASS: previous successful data synchronization matches observed clean record
+2026-12-05T23:32:27.3636363Z PASS: after-clean-rename failure reports indeterminate acknowledgement, never confirmed close
+2026-12-05T23:32:27.3637212Z PASS: failed close withdraws all live authoritative operations
+2026-12-05T23:32:27.3645264Z PASS: explicit development resume may revalidate observed coherent clean checkpoint after lost acknowledgement
+2026-12-05T23:32:27.3646215Z PASS: previous successful data synchronization matches observed clean record
+2026-12-05T23:32:27.3739807Z PASS: fresh executable revalidates native keys and persistent data/metadata/edges
+2026-12-05T23:32:27.3749924Z filesystem independent resume: 1/1 controls passed
+2026-12-05T23:32:27.3752895Z PASS: orderly restart works without prior process memory or descriptors
+2026-12-05T23:32:27.3754442Z PASS: different generation cannot reuse persisted authority
+2026-12-05T23:32:27.3764803Z PASS: ordinary destruction never fabricates a clean shutdown
+2026-12-05T23:32:27.3773639Z PASS: observed out-of-band name replacement withdraws authority rather than relabeling new object
+2026-12-05T23:32:27.3774196Z PASS: mismatch also withdraws retained-record reads
+2026-12-05T23:32:27.3793317Z PASS: restart scans every native name instead of validating only recorded names
+2026-12-05T23:32:27.3811554Z PASS: same path and empty graph cannot substitute for persisted full root identity
+2026-12-05T23:32:27.3847021Z PASS: volume lock serializes actual writes with record revisions
+2026-12-05T23:32:27.3857064Z filesystem authority actual-native component: 138/138 controls passed
+2026-12-05T23:32:27.3886523Z PASS: record codec accepts exact 4096-byte graph paths
+2026-12-05T23:32:27.3887465Z PASS: independent record validation rejects a 4097-byte graph path
+2026-12-05T23:32:27.3888233Z PASS: encoding overlong graph refuses without replacing caller bytes
+2026-12-05T23:32:27.3889546Z PASS: decoding valid-digest overlong graph refuses without output mutation
+2026-12-05T23:32:27.4115966Z PASS: create rejects 4097-byte relative path before native staging
+2026-12-05T23:32:27.4116735Z PASS: overlong create leaves namespace, staging and persistent records unchanged
+2026-12-05T23:32:27.4117434Z PASS: overlong create keeps component usable and preserves caller output
+2026-12-05T23:32:27.4130519Z PASS: create: refusal permits confirmed orderly close
+2026-12-05T23:32:27.4144085Z PASS: create: complete graph resumes after valid refusal
+2026-12-05T23:32:27.4384311Z PASS: hardlink rejects 4097-byte relative alias before native linkat
+2026-12-05T23:32:27.4385071Z PASS: overlong hardlink leaves namespace, staging and records unchanged
+2026-12-05T23:32:27.4385715Z PASS: overlong hardlink preserves actual source identity, bytes and managed count
+2026-12-05T23:32:27.4399248Z PASS: existing data reference remains writable after path refusal
+2026-12-05T23:32:27.4414047Z PASS: link: refusal permits confirmed orderly close
+2026-12-05T23:32:27.4428352Z PASS: link: complete graph resumes after valid refusal
+2026-12-05T23:32:27.4712341Z PASS: rename rejects overlong descendants even when moved directory's own 4095-byte path fits
+2026-12-05T23:32:27.4713640Z PASS: refused subtree rename leaves both parents, staging and records unchanged
+2026-12-05T23:32:27.4714436Z PASS: subtree refusal retains usable original objects
+2026-12-05T23:32:27.4725920Z PASS: subtree rename: refusal permits confirmed orderly close
+2026-12-05T23:32:27.4740369Z PASS: subtree rename: complete graph resumes after valid refusal
+2026-12-05T23:32:27.5013473Z PASS: create accepts exactly 4096 relative-path bytes using component-native calls
+2026-12-05T23:32:27.5038889Z PASS: hardlink accepts exactly 4096 relative-path bytes
+2026-12-05T23:32:27.5051604Z PASS: rename accepts exactly 4096 relative-path bytes
+2026-12-05T23:32:27.5052680Z PASS: exact-limit aliases and retained data use real native identities
+2026-12-05T23:32:27.5066098Z PASS: exact limit: refusal permits confirmed orderly close
+2026-12-05T23:32:27.5080029Z PASS: exact limit: complete graph resumes after valid refusal
+2026-12-05T23:32:27.6355393Z PASS: directory depth65 refuses before staging and keeps component active
+2026-12-05T23:32:27.6356118Z PASS: over-depth refusal has no staging or record side effects
+2026-12-05T23:32:27.6380763Z PASS: directory depth: refusal permits confirmed orderly close
+2026-12-05T23:32:27.6413639Z PASS: directory depth: complete graph resumes after valid refusal
+2026-12-05T23:32:27.6438774Z filesystem accumulated path-bound control: 30/30 controls passed
+2026-12-05T23:32:27.6685508Z ##[group]Run set -euo pipefail
+2026-12-05T23:32:27.6685974Z [36;1mset -euo pipefail[0m
+2026-12-05T23:32:27.6686289Z [36;1m{[0m
+2026-12-05T23:32:27.6686737Z [36;1m  printf '# Sequential read accounting native controls\n\nSource: %s\n\n' "$GITHUB_SHA"[0m
+2026-12-05T23:32:27.6687934Z [36;1m  printf 'Run: %s:%s\n\nSource selection: %s\n\nDependencies: %s\n\nDescriptions: %s\n\nProcess publication: %s\n\n' \[0m
+2026-12-05T23:32:27.6688716Z [36;1m    "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$SOURCE_OUTCOME" "$DEPENDENCIES_OUTCOME" "$DESCRIPTION_OUTCOME" "$PROCESS_OUTCOME"[0m
+2026-12-05T23:32:27.6689382Z [36;1m  printf 'Backing-stat authority: %s\n\n' "$AUTHORITY_OUTCOME"[0m
+2026-12-05T23:32:27.6691239Z [36;1m  printf 'These controls compile selected production Server filesystem components and use actual native file reads, shared descriptions and the root image publisher. Partial delivery counts are supplied explicitly by the fixture; Process/Thread infrastructure uses existing test seams. This is cursor-accounting evidence, not actual guest-memory delivery or full Server/guest qualification. Public routing, cancellation, exec/inheritance and sudo remain unqualified. No cache or artifact upload is used.\n'[0m
+2026-12-05T23:32:27.6693240Z [36;1m} >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-05T23:32:27.6693853Z [36;1m[[ "$SOURCE_OUTCOME" == success && "$DEPENDENCIES_OUTCOME" == success && "$DESCRIPTION_OUTCOME" == success && "$PROCESS_OUTCOME" == success ]][0m
+2026-12-05T23:32:27.6694933Z [36;1mif [[ "$GITHUB_REF" == 'refs/heads/test/sudo-backing-stat-native' || "$GITHUB_REF" == 'refs/heads/test/sudo-readonly-object-ordinal-native' || "$GITHUB_REF" == 'refs/heads/test/sudo-readonly-device-native' ]]; then[0m
+2026-12-05T23:32:27.6695933Z [36;1m  [[ "$AUTHORITY_OUTCOME" == success ]][0m
+2026-12-05T23:32:27.6696314Z [36;1mfi[0m
+2026-12-05T23:32:27.6696642Z [36;1mgit diff --exit-code HEAD[0m
+2026-12-05T23:32:27.6697201Z [36;1m[[ "$(git -C src/external/darlingserver rev-parse HEAD)" == "$(git rev-parse HEAD:src/external/darlingserver)" ]][0m
+2026-12-05T23:32:27.6697823Z [36;1mgit -C src/external/darlingserver diff --exit-code HEAD[0m
+2026-12-05T23:32:27.6718367Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:32:27.6718736Z env:
+2026-12-05T23:32:27.6719022Z   SOURCE_OUTCOME: success
+2026-12-05T23:32:27.6719371Z   DEPENDENCIES_OUTCOME: success
+2026-12-05T23:32:27.6719739Z   DESCRIPTION_OUTCOME: success
+2026-12-05T23:32:27.6720046Z   PROCESS_OUTCOME: success
+2026-12-05T23:32:27.6720428Z   AUTHORITY_OUTCOME: success
+2026-12-05T23:32:27.6720743Z ##[endgroup]
+2026-12-05T23:32:27.8382783Z Post job cleanup.
+2026-12-05T23:32:27.9188832Z [command]/usr/bin/git version
+2026-12-05T23:32:27.9226444Z git version 2.56.1
+2026-12-05T23:32:27.9262194Z Temporarily overriding HOME='/home/runner/work/_temp/ff881baf-c393-466e-8c47-6f0a3599e7d0' before making global git config changes
+2026-12-05T23:32:27.9263594Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T23:32:27.9268442Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/darling/darling
+2026-12-05T23:32:27.9306972Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T23:32:27.9340121Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T23:32:27.9638830Z Entering 'src/external/darlingserver'
+2026-12-05T23:32:27.9783822Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T23:32:27.9859960Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T23:32:28.0078967Z Entering 'src/external/darlingserver'
+2026-12-05T23:32:28.0140180Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T23:32:28.0172546Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T23:32:28.0538786Z Entering 'src/external/darlingserver'
+2026-12-05T23:32:28.0562513Z file:/home/runner/work/darling/darling/.git/modules/src/external/darlingserver/config	remote.origin.url
+2026-12-05T23:32:28.0602146Z [command]/usr/bin/git config --file /home/runner/work/darling/darling/.git/modules/src/external/darlingserver/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T23:32:28.0768832Z Cleaning up orphan processes
+2026-12-05T23:32:28.1179317Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
