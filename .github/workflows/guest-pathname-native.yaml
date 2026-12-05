@@ -1,0 +1,73 @@
+name: Guest pathname native controls
+
+on:
+  push:
+    branches: [test/sudo-guest-pathname-native]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guest-pathname-native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guest_pathname_native:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-guest-pathname-native'
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Materialize selected Server and XNU sources
+        id: sources
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          git config submodule.src/external/darlingserver.url https://github.com/burdettadam/darlingserver.git
+          git config submodule.src/external/xnu.url https://github.com/burdettadam/darling-xnu.git
+          git submodule update --init --depth 1 --jobs 2 -- src/external/darlingserver src/external/xnu
+          for component in src/external/darlingserver src/external/xnu; do
+            expected="$(git rev-parse "HEAD:$component")"
+            actual="$(git -C "$component" rev-parse HEAD)"
+            [[ "$actual" == "$expected" ]]
+            printf 'Selected %s at %s\n' "$component" "$actual"
+            git -C "$component" diff --exit-code HEAD
+          done
+          git diff --exit-code HEAD
+          cc --version
+          python3 --version
+      - name: Run actual counted memory and pathname controls
+        id: memory
+        run: |
+          set -euo pipefail
+          timeout -s KILL 60 sh src/external/xnu/darling/tests/user-memory/run-host.sh cc
+      - name: Run actual readonly adapter pathname controls
+        id: adapter
+        if: ${{ !cancelled() && steps.sources.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          timeout -s KILL 60 sh src/external/xnu/darling/tests/readonly-descriptor/run-host.sh \
+            "$GITHUB_WORKSPACE/src/external/darlingserver" cc
+      - name: Record bounded native outcome
+        if: always()
+        env:
+          SOURCE_OUTCOME: ${{ steps.sources.outcome }}
+          MEMORY_OUTCOME: ${{ steps.memory.outcome }}
+          ADAPTER_OUTCOME: ${{ steps.adapter.outcome }}
+        run: |
+          set -euo pipefail
+          {
+            printf '# Guest pathname native controls\n\nSource: %s\n\n' "$GITHUB_SHA"
+            printf 'Run: %s:%s\n\nSource selection: %s\n\nCounted memory: %s\n\nReadonly adapter: %s\n\n' \
+              "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$SOURCE_OUTCOME" "$MEMORY_OUTCOME" "$ADAPTER_OUTCOME"
+            printf 'These controls compile and execute the selected production C modules on native Linux. They use actual memory transfers; adapter RPC replies are supplied by the existing host fixture. They do not execute a Mach-O guest or qualify public guest routing, managed exec, inheritance, launchd, sudo or production selection. No cache or artifact upload is used.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          [[ "$SOURCE_OUTCOME" == success && "$MEMORY_OUTCOME" == success && "$ADAPTER_OUTCOME" == success ]]
+          git diff --exit-code HEAD
+          for component in src/external/darlingserver src/external/xnu; do
+            [[ "$(git -C "$component" rev-parse HEAD)" == "$(git rev-parse "HEAD:$component")" ]]
+            git -C "$component" diff --exit-code HEAD
+          done

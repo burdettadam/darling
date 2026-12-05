@@ -1,0 +1,9 @@
+{
+  "command": [
+    "sh",
+    "darling/tests/user-memory/run-host.sh"
+  ],
+  "commit": "2c536a0321dc5a6cbb997212bccdaee1666d585c",
+  "returncode": 1,
+  "seconds": 0.328
+}

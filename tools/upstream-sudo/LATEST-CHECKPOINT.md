@@ -47,10 +47,13 @@ writing. The hosted test branch `test/sudo-initial-macho-linux73` retains the
 exact executed root above. A documentation or later implementation commit does
 not replace a historical tested-source identity.
 
-The next dormant prerequisite is fault-safe bounded guest pathname acquisition
-using the existing counted-copy mechanism and private open adapter. It must
-stop at a terminator before inaccessible memory and preserve existing path,
-final-symlink and descriptor-adoption policy. Public wrappers remain inactive.
+The dormant guest-pathname prerequisite is implemented in XNU
+`ccbd9d44206c66caae9cace748a7f132de9d311c` on `work/sudo-guest-pathname`.
+It copies at native page boundaries through the existing counted-copy helper,
+then reuses private open policy and descriptor adoption. Public wrappers remain
+inactive. [Source and local evidence](GUEST-PATHNAME-2026-12-05.md) preserve the
+local memory-copy EPERM failures. Its short hosted native gate is pending; this
+new source is not covered by the earlier initial Mach-O result.
 
 Remaining gates, in dependency order:
 
