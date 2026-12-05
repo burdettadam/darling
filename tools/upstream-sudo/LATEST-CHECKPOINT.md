@@ -84,6 +84,17 @@ public guest routing. Linux 7.3 lacks the proposed pidfd-targeted memory-copy
 interface; stable native target and image lifetime still gate sequential
 delivery. No public routing or held acknowledgment path changes.
 
+Backing-stat observations in Server `56bceac4c46a0218f8792f8ddc2ff2d6e184ac0a` on
+`work/sudo-backing-stat-observations` preserve native access/modification/change
+timestamps and block information from the existing verified-object fstat
+sample, separately from authoritative guest metadata and opaque identity.
+[Run 47571045959](https://github.com/burdettadam/darling/actions/runs/47571045959) at root
+`4c8941bdd83710922b1f5660b368e9c71c7419a4` passed 282 description, 394 Process, 127 authority, 83 records,
+2 account and 30 path-bound controls. The exact test source is retained on
+`test/sudo-backing-stat-native`; [details and evidence](BACKING-STAT-OBSERVATIONS-2026-12-05.md).
+Guest device/inode, timestamps, birth time, flags and ABI projection remain
+unqualified; no new RPC or public wrapper was activated.
+
 Remaining gates, in dependency order:
 
 1. Finish guest path routing/metadata policy and sequential delivery that commits

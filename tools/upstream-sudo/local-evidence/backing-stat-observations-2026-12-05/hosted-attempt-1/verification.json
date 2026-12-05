@@ -1,0 +1,53 @@
+{
+  "repository": "burdettadam/darling",
+  "workflow_run": 47571045959,
+  "attempt": 1,
+  "job_id": 145833697469,
+  "root_commit": "4c8941bdd83710922b1f5660b368e9c71c7419a4",
+  "root_tree": "c90f77c72fffccd4750b9d5bfff87641be31304e",
+  "server_commit": "56bceac4c46a0218f8792f8ddc2ff2d6e184ac0a",
+  "xnu_gitlink": "a9ff6f5b3cff55c3fa5a00c8c63e382f8d109432",
+  "xnu_materialized_in_workflow": false,
+  "conclusion": "success",
+  "source_selection_verified": true,
+  "tracked_sources_unchanged": true,
+  "counts": {
+    "description": [
+      282,
+      282
+    ],
+    "process": [
+      394,
+      394
+    ],
+    "records": [
+      83,
+      83
+    ],
+    "account": [
+      2,
+      2
+    ],
+    "independent_resume": [
+      1,
+      1
+    ],
+    "authority": [
+      127,
+      127
+    ],
+    "path_bound": [
+      30,
+      30
+    ]
+  },
+  "new_observations": [
+    "PASS: backing times and blocks come from the same real object across aliases without replacing declared mode",
+    "PASS: backing observations describe the literal symlink and directory, not a followed target",
+    "PASS: backing observations follow retained identity across rename, unlink and name reuse"
+  ],
+  "decoded_log_utf8_bytes": 130446,
+  "qualification_scope": "native backing observations and regression controls; not guest stat projection or actual guest execution",
+  "guest_stat_qualified": false,
+  "sudo_qualified": false
+}

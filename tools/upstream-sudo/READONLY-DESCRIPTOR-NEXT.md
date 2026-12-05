@@ -101,6 +101,13 @@ are complete. The current state is:
    39 memory and 157 adapter checks and the controlled limit-query seam.
    Actual guest RLIMIT and public open routing remain unqualified.
 
+6. **Backing stat observations: native controls passed.**
+   Existing authority status preserves backing timestamps and block information
+   from the verified object without inventing guest metadata or replacing the
+   authoritative object key. See [backing-stat results](BACKING-STAT-OBSERVATIONS-2026-12-05.md).
+   A consistent guest identity/timestamp policy, explicit missing-field handling
+   and checked stat ABI projection remain outstanding.
+
 After these streams and the remaining metadata/open/path contracts below are
 ready, **execute one coherent public guest profile**. Through public APIs, open a
 declared regular file, inspect its guest metadata, read sequentially and
