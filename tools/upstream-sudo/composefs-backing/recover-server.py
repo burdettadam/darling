@@ -43,6 +43,12 @@ REQUIRED_COMPILED = tuple(SERVER + '/' + name for name in (
     'src/process-filesystem.cpp', 'src/process-startup-filesystem.cpp',
     'src/startup-filesystem.cpp', 'tests/host/server_startup_test.cpp',
     'tests/host/server_startup_rpc_hooks.h'))
+REQUIRED_READONLY_COMPILED = tuple(SERVER + '/' + name for name in (
+    'src/process-readonly-filesystem.cpp', 'src/call.cpp', 'src/message.cpp',
+    'internal-include/darlingserver/message.hpp',
+    'internal-include/darlingserver/inert-pipe.hpp',
+    'internal-include/darlingserver/filesystem-descriptor-lease.hpp',
+    'include/darlingserver/readonly-filesystem-protocol.h'))
 REQUIRED_GENERATED = (
     'CMakeCache.txt', 'compile_commands.json', 'server-startup-targets.json', 'build-mig',
     'src/startup/rtsig.h', 'src/include/darling-config.h',
@@ -287,7 +293,7 @@ def source_closure(args, sources, binding, builder):
     return counts
 
 
-def build_evidence(args, contract, builder):
+def build_evidence(args, contract, builder, *, readonly_transport=False):
     """Bind observed build inputs/outputs; never claim a reproduced binary."""
     binding = contract['server_startup']
     binding_schema(binding, args.root_commit, args.server_commit)
@@ -331,6 +337,9 @@ def build_evidence(args, contract, builder):
             any(name.startswith(SERVER + '/duct-tape/') for name in compiled) and
             any(name.startswith(BOOTSTRAP + '/') for name in compiled),
             'actual Server, Process, Thread, fixture, RPC or native bootstrap compilation is absent')
+    if readonly_transport:
+        require(set(REQUIRED_READONLY_COMPILED).issubset(compiled),
+                'actual read-only descriptor transport compilation is absent')
     require(all(name in sources['files'] and row == sources['files'][name] and row.get('kind') == 'file'
                 for name, row in compiled.items()), 'compiled input escapes its Git source closure')
     generated = inventory['generated_inputs']
@@ -407,6 +416,7 @@ def build_evidence(args, contract, builder):
         total += row['bytes']
     require(total <= 128 * 1024**2, 'native runtime closure exceeds VM bound')
     return {'validated': True, 'source_counts': source_counts, 'source_files': len(sources['files']),
+            'readonly_transport_sources_checked': readonly_transport,
             'repositories': sources['repositories'], 'source_digest': binding['source_digest'],
             'compiled_project_inputs': len(compiled), 'generated_inputs': len(generated),
             'system_inputs': len(system), 'production_sources': receipt['production_sources'],
@@ -577,7 +587,8 @@ def verify(args):
     require(read('build-report.json') == contract['build'] == host['build'] == guest['build'], 'helper build binding differs')
     require(sha((args.evidence / 'probe-runtime.json').read_bytes()) == contract['probe_runtime_sha256'],
             'probe runtime manifest hash differs')
-    build = build_evidence(args, contract, builder)
+    readonly_transport = callable(getattr(server, 'validate_readonly_transport', None))
+    build = build_evidence(args, contract, builder, readonly_transport=readonly_transport)
     helper_hash = contract['mount_helper_sha256']
     for report in (host, guest):
         for key in ('nonce', 'root_commit', 'source_digest', 'probe_sha256', 'probe_runtime_sha256',
@@ -663,6 +674,7 @@ def verify(args):
         'actors': actors, 'same_uid_sibling_denials': denials, 'wrong_image_actor': namespace.get('wrong_image_actor'),
         'qualification_flags': flags, 'sudo_qualification': 'NOT_QUALIFIED',
         'scope': {'native_server_continuation_validated': continuation['validated'],
+                  'native_readonly_descriptor_transport_validated': readonly_transport and continuation['validated'],
                   'production_selection_enabled': False, 'launchd_executed': False, 'macho_guest_executed': False,
                   'actual_launchd_descendants_qualified': False, 'public_guest_syscalls_qualified': False,
                   'authenticated_guest_routing_qualified': False},

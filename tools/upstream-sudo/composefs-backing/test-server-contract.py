@@ -89,7 +89,10 @@ def model():
         'build': build_model(), 'initial': initial, 'ready': ready, 'owner': owner,
         'legacy_lower': lower,
         'observations': {**{key: True for key in api.OBSERVATIONS},
-                         **{key: False for key in api.FINAL_FALSE}, 'checks': 40, 'client_status': 0},
+                         **{key: False for key in api.FINAL_FALSE}, 'checks': 40, 'client_status': 0,
+                         'readonly_transport': {**api.READONLY_PROTOCOL,
+                             **{key: True for key in api.READONLY_OBSERVATIONS},
+                             **{key: False for key in api.READONLY_UNQUALIFIED}}},
         'fixture': {'path': root}, 'selector': selector_controls.model_selector('server-normal'),
         'independently_selected_digest': selected, 'installed_helper_sha256': 'f' * 64,
         'build_images': {'images': {'a': {'digest': selected}, 'b': {'digest': 'b' * 64}}},
@@ -109,6 +112,39 @@ def model():
 
 
 class ActualServerEvidence(unittest.TestCase):
+    def test_readonly_transport_cannot_be_missing_or_partially_observed(self):
+        for replacement in (None, {}, False):
+            value = model()
+            value['observations']['readonly_transport'] = replacement
+            with self.subTest(replacement=replacement), self.assertRaises(ValueError):
+                api.validate_result(value)
+        for key in api.READONLY_OBSERVATIONS:
+            for replacement in (None, False, 1):
+                value = model()
+                value['observations']['readonly_transport'][key] = replacement
+                with self.subTest(key=key, replacement=replacement), self.assertRaises(ValueError):
+                    api.validate_result(value)
+
+    def test_readonly_protocol_bounds_and_version_are_exact(self):
+        for key in api.READONLY_PROTOCOL:
+            for replacement in (None, True, api.READONLY_PROTOCOL[key] + 1):
+                value = model()
+                value['observations']['readonly_transport'][key] = replacement
+                with self.subTest(key=key, replacement=replacement), self.assertRaises(ValueError):
+                    api.validate_result(value)
+        value = model()
+        value['observations']['readonly_transport']['invented'] = True
+        with self.assertRaises(ValueError):
+            api.validate_result(value)
+
+    def test_native_transport_does_not_qualify_public_or_sequential_io(self):
+        for key in api.READONLY_UNQUALIFIED:
+            for replacement in (None, True, 0):
+                value = model()
+                value['observations']['readonly_transport'][key] = replacement
+                with self.subTest(key=key, replacement=replacement), self.assertRaises(ValueError):
+                    api.validate_result(value)
+
     def test_complete_synthetic_model_only_checks_the_verifier(self):
         value = model()
         api.validate_result(value, binding_model(value['build']))

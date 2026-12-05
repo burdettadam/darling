@@ -2,8 +2,9 @@
 """Bounded native Server/registered Process proof, composed into authority.py.
 
 The ELF fixture executes the actual Server constructor and loop with generated
-RPC wrappers. It observes filesystem behavior through the internal opaque-handle
-API on actual registered objects. It does not execute launchd, a Mach-O guest,
+RPC wrappers. It retains internal filesystem observations and exercises the
+authenticated read-only descriptor transport on actual registered objects.
+It does not execute launchd, a Mach-O guest,
 public Darwin filesystem syscalls, or the production main executable.
 """
 import errno
@@ -44,6 +45,15 @@ OBSERVATIONS = ('actual_server_constructor', 'actual_server_loop', 'actual_dtape
                 'native_backing_access_denied', 'internal_filesystem_observer', 'client_reaped',
                 'registries_retired', 'server_teardown_by_supervisor')
 FINAL_FALSE = ('production_startup', 'runtime_admitted', 'darwin_guest_qualified', 'launchd_qualified')
+READONLY_PROTOCOL = {'format': 1, 'protocol_version': 1, 'path_maximum': 4095,
+                     'read_limit': 4096, 'capabilities': 7}
+READONLY_OBSERVATIONS = ('generated_status_open_read_at', 'recorded_metadata', 'inert_writer_only',
+    'bounded_positional_bytes', 'failure_outputs_preserved', 'native_dup_close_lifetime',
+    'descriptor_reuse_refused', 'wrong_kernel_objects_refused', 'queued_writer_retained',
+    'last_close_reader_retired', 'foreign_process_refused', 'credential_drop_retained_read',
+    'repeat_checkin_retained_lease', 'saved_id_fresh_open', 'native_and_macho_exec_refused',
+    'exec_refusal_preserved_lease', 'process_death_revoked')
+READONLY_UNQUALIFIED = ('public_darwin_fd_abi', 'sequential_read_qualified', 'fork_exec_inheritance')
 
 
 def reference(raw):
@@ -90,6 +100,18 @@ def validate_build(value, binding=None):
                 'actual Server proof does not join the host build contract')
 
 
+def validate_readonly_transport(value):
+    require(isinstance(value, dict) and set(value) ==
+            set(READONLY_PROTOCOL) | set(READONLY_OBSERVATIONS) | set(READONLY_UNQUALIFIED),
+            'actual read-only descriptor transport record is absent or has unexpected fields')
+    require(all(type(value.get(key)) is int and value[key] == expected
+                for key, expected in READONLY_PROTOCOL.items()) and
+            all(value.get(key) is True for key in READONLY_OBSERVATIONS) and
+            all(value.get(key) is False for key in READONLY_UNQUALIFIED),
+            'actual read-only descriptor transport is incomplete or promotes unsupported scope')
+    return value
+
+
 def validate_final(value):
     require(isinstance(value, dict) and value.get('passed') is True, 'actual Server fixture did not pass')
     observations = value.get('observations')
@@ -98,6 +120,7 @@ def validate_final(value):
             all(observations.get(key) is False for key in FINAL_FALSE) and
             type(observations.get('client_status')) is int and observations['client_status'] == 0,
             'actual Server execution or explicit qualification boundary is incomplete')
+    validate_readonly_transport(observations.get('readonly_transport'))
     return observations
 
 

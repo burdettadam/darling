@@ -10,8 +10,12 @@ Server, Process, Thread, task, registry or RPC implementations.
 The scope is native production Server integration. The fixture does not execute
 the production launcher's `main`, launchd, Mach-O code, a Darwin open/read syscall,
 or unchanged sudo. Its filesystem observer invokes the existing internal opaque
-handle APIs on an actually registered Process and Thread. Those observations must
-not be promoted to public guest descriptor or Darwin runtime qualification.
+handle APIs on an actually registered Process and Thread. The native client also
+exercises the generated authenticated read-only descriptor transport, including
+real SCM_RIGHTS writer leases and native close/dup lifetime. Neither route is a
+public Darwin descriptor ABI or Darwin runtime qualification. The bounded
+transport contract and focused results are described in
+[the transport report](../COMPOSEFS-READONLY-TRANSPORT-2026-12-04.md).
 
 ## Build
 

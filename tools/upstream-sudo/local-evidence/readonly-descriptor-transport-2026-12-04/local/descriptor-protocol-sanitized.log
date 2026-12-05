@@ -1,0 +1,169 @@
+test_appended_calls_are_managed_atomic_and_pointer_free (__main__.GeneratorControls.test_appended_calls_are_managed_atomic_and_pointer_free) ... ok
+test_array_length_and_capacity_types_are_not_inferred (__main__.GeneratorControls.test_array_length_and_capacity_types_are_not_inferred) ... ok
+test_bounded_calls_cannot_escape_to_unmanaged_or_interrupted_dispatch (__main__.GeneratorControls.test_bounded_calls_cannot_escape_to_unmanaged_or_interrupted_dispatch) ... ok
+test_bounded_calls_cannot_serialize_remote_pointers_or_boolean_representations (__main__.GeneratorControls.test_bounded_calls_cannot_serialize_remote_pointers_or_boolean_representations) ... ok
+test_invalid_array_capacity_spellings_fail_closed (__main__.GeneratorControls.test_invalid_array_capacity_spellings_fail_closed) ... ok
+test_payloads_are_not_logged_and_basic_errors_own_reply_descriptors (__main__.GeneratorControls.test_payloads_are_not_logged_and_basic_errors_own_reply_descriptors) ... ok
+test_previous_schemas_and_call_numbers_unchanged (__main__.GeneratorControls.test_previous_schemas_and_call_numbers_unchanged) ... ok
+test_server_inbox_uses_the_generated_envelope_and_descriptor_bounds (__main__.GeneratorControls.test_server_inbox_uses_the_generated_envelope_and_descriptor_bounds) ... ok
+test_valid_array_schema_requires_explicit_request_capacity (__main__.GeneratorControls.test_valid_array_schema_requires_explicit_request_capacity) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.004s
+
+OK
+PASS: status publishes the version and bounded transport capabilities
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: every completed wrapper restores its atomic scope
+PASS: an operation refusal preserves all status output fields
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: every completed wrapper restores its atomic scope
+PASS: a status error carrying nonzero capability data is malformed and unpublished
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: every completed wrapper restores its atomic scope
+PASS: a successful open publishes one received inert writer and exact recorded metadata
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: an ignored output writer is closed rather than leaked
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: a canonical open error leaves the caller writer and metadata unchanged
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: read-at copies only its validated byte count and preserves the caller's surrounding storage
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: zero-byte read permits a null byte destination without changing the explicit offset
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: the full 4096-byte reply fits its declared caller capacity exactly
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: a canonical read refusal preserves its output count and bytes
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: read wrappers and the native peer retire all received duplicates
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: an oversized path length is rejected before copying its pointer
+PASS: a nonempty null path is rejected before sending
+PASS: an oversized read capacity is rejected before sending
+PASS: a nonzero read capacity requires a local byte destination
+PASS: a missing mandatory writer is rejected locally
+PASS: local shape failures perform no send or atomic transition and preserve caller outputs
+PASS: the generated server gate accepts a complete initialized inline path envelope
+PASS: the server gate rejects short, surplus and unexpected-descriptor open envelopes
+PASS: the server gate rejects a nonzero unused inline path byte
+PASS: the server gate rejects an oversized path count before iterating its array
+PASS: the server gate accepts one mandatory writer and the maximum bounded read
+PASS: the server gate refuses missing and surplus read descriptors
+PASS: a missing wire i==16==LeakSanitizer has encountered a fatal error.
+==16==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==16==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)

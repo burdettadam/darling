@@ -18,7 +18,7 @@ python3 -I -B tools/upstream-sudo/composefs-backing/recover-server.py \
   --evidence /absolute/evidence/server-attempt-1 \
   --expected-vm-tests 27 \
   --expected-startup-tests 48 \
-  --expected-server-tests 11 \
+  --expected-server-tests 14 \
   --expected-build-tests 27 \
   --expected-coordinator-checks 71 \
   --expected-startup-filesystem-checks 18
@@ -126,6 +126,15 @@ The builder records resolved project header inputs separately from the tracked
 SDK symlink map, so an unbound external header cannot become a project input.
 Recovery also requires the generated RPC files, MIG tool, generated configuration
 and signal header, compiler command inventory and native target/link metadata.
+
+For an executed frozen Server validator that declares read-only transport,
+recovery additionally requires its complete native transport observation record
+and the compiled Process implementation, dispatch, Message, inert-pipe, lease
+and protocol headers. Missing observations or source inputs refuse qualification.
+Older frozen validators retain their original startup-only scope; their receipts
+cannot acquire the new native transport qualification merely by being recovered
+with a newer driver. Public Darwin descriptor ABI and fork/exec inheritance stay
+outside this native qualification.
 
 The preserved receipt and compact binding must agree on source counts, full
 inventory hash, source digest, runtime manifest, actual production and fixture

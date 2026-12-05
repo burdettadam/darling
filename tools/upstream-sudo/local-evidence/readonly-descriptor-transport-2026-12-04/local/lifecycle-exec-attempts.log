@@ -1,0 +1,155 @@
+PASS: B check-in replaces once and retires the old image's cohort
+PASS: A's delayed failure cannot consume C's checkout
+PASS: C still completes its own replacement and emits its normal exec notification
+PASS: late managed EOF callbacks and worker check-in cannot repeat replacement
+PASS: simultaneous pending attempts have distinct identities
+PASS: cancellation removes only its own current attempt
+PASS: duplicate and unknown cancellation preserve the other attempt
+PASS: successful replacement retires every old-image attempt
+PASS: all retired cohort callbacks leave the new cohort untouched
+PASS: a fully cancelled cohort cannot trigger replacement
+PASS: replacement retires its cohort before unlocked old-task cleanup
+PASS: active replacement explicitly refuses a new checkout during unlocked cleanup
+PASS: a subsequent checkout survives old-image cleanup and delayed cancellation
+PASS: the preserved checkout can complete afterward
+PASS: old attempts are retired before unlocked worker-thread retirement
+PASS: active replacement refuses a new checkout during worker retirement
+PASS: later accounting survives callbacks from every replacement cleanup unlock
+PASS: initial main-thread registration does not replace a task
+PASS: worker registration cannot consume a pending managed exec
+PASS: fork-child registration wakes its parent without consuming either process's exec state
+PASS: startup filesystem refusal precedes consuming fork check-in and waking its parent
+PASS: the actual Checkin handler supplies its registered Thread to the Server-owned selection
+PASS: an expired Checkin caller never reaches startup filesystem selection
+PASS: the actual Checkin handler refuses a worker's fork announcement without consuming the transition
+PASS: ordinary worker registration leaves the child's main-thread transition available
+PASS: the actual main-thread Checkin handler completes the constructor-bound fork once
+PASS: repeated main-thread acknowledgement cannot wake a future fork waiter or emit another NOTE_FORK
+PASS: a completed transition does not turn worker fork announcements into valid replays
+PASS: a Process constructed through ordinary registration cannot invent a fork notification
+PASS: concurrent duplicate arrivals acknowledge one transition and publish only one parent notification
+PASS: an orphan completes its transition without notifying the recorded reaper
+PASS: a child whose parent is unavailable still consumes its own transition
+PASS: a duplicate after parent disappearance cannot manufacture a delayed parent notification
+PASS: pending managed exec takes precedence over a completed fork replay
+PASS: a registered replacement retires the old image's fork-check-in classification
+PASS: death takes precedence over every fork-check-in phase
+PASS: monitor construction failure rolls back only its new checkout
+PASS: monitor registration failure cannot leave a phantom managed checkout
+PASS: returning non-managed exec failure leaves managed accounting unchanged
+PASS: non-managed exec keeps the existing death path and retires pending attempts
+PASS: a dead Process cannot allocate a new attempt or modify its output
+PASS: cancellation after death is harmless
+PASS: attempt allocation failure preserves pending records, ID sequence and output
+PASS: the last representable identity is usable without wrap
+PASS: identity exhaustion fails explicitly without reusing a retired ID
+PASS: zero Process identity cannot select a pending replacement
+PASS: zero attempt cannot select a pending replacement
+PASS: another Process incarnation cannot select this pending replacement
+PASS: unknown attempt cannot select an unrelated pending replacement
+PASS: a worker check-in cannot select even the correct replacement tuple
+PASS: invalid architecture is rejected before task or registration mutation
+PASS: an unknown architecture value is rejected before task or registration mutation
+PASS: an unversioned main check-in cannot consume a pending exact attempt
+PASS: matching begin establishes the new task without committing credentials or NOTE_EXEC
+PASS: completion during unlocked task preparation is explicitly refused
+PASS: reads during active replacement preserve all copied IDs, taint and groups
+PASS: group publication cannot cross an active replacement even for an authorized adapter
+PASS: credential writers fail unchanged while replacement is active
+PASS: active replacement refuses a second checkout without publishing an identity
+PASS: duplicate begin cannot replace the prepared task again
+PASS: legacy main and fork check-ins cannot disturb an active replacement
+PASS: a late cancellation cannot erase an attempt already selected by the new image
+PASS: invalid completion tuples cannot commit credentials or emit NOTE_EXEC
+PASS: the matching completion commits exactly one ordinary exec effect and notification
+PASS: replayed completion cannot repeat the credential effect or notification
+PASS: ordinary group and credential paths resume after matching completion
+PASS: the actual Checkout handler replies with its Process and attempt identities
+PASS: the actual legacy Checkin handler propagates unmatched replacement refusal
+PASS: the actual ExecCheckin handler preserves Process-incarnation rejection
+PASS: the actual ExecCheckin handler establishes only the selected ordinary task
+PASS: the actual ExecComplete handler refuses a worker's completion
+PASS: the actual main-thread completion handler commits the selected attempt
+PASS: the actual completion handler propagates replay refusal
+PASS: selected Process refuses exec before allocation epoch publication or output mutation
+PASS: immutable selected Server refuses native and Mach-O checkout before listener mutation or ownership transfer
+PASS: immutable selected Server refuses native and Mach-O checkout before listener mutation or ownership transfer
+PASS: selected Server still accepts ordinary thread-exit checkout without an exec listener
+PASS: completion waits on a retained task outside the native Process lock
+PASS: a resumed completion reselects the active tuple instead of committing a retired task
+PASS: death during credential-lock contention prevents any delayed completion
+PASS: death during unlocked old-task cleanup cannot publish a ready replacement
+PASS: death during unlocked worker retirement cannot create a replacement task
+PASS: a null native staging allocation leaves committed state and completion unchanged
+PASS: each unpublished staged resource is disposed exactly once outside native locks
+PASS: a null native staging allocation leaves committed state and completion unchanged
+PASS: each unpublished staged resource is disposed exactly once outside native locks
+PASS: a null native staging allocation leaves committed state and completion unchanged
+PASS: each unpublished staged resource is disposed exactly once outside native locks
+PASS: a null native staging allocation leaves committed state and completion unchanged
+PASS: each unpublished staged resource is disposed exactly once outside native locks
+PASS: a null native staging allocation leaves committed state and completion unchanged
+PASS: each unpublished staged resource is disposed exactly once outside native locks
+PASS: a null native staging allocation leaves committed state and completion unchanged
+PASS: each unpublished staged resource is disposed exactly once outside native locks
+PASS: a null native staging allocation leaves committed state and completion unchanged
+PASS: each unpublished staged resource is disposed exactly once outside native locks
+PASS: disposing an unpublished native thread preserves the current Thread context
+PASS: disposing the retired native thread preserves the replacement context
+PASS: disposing the exact current native thread releases its final reference outside the Thread lock
+PASS: cancellation acknowledges absence of its attempt before or after the pipe monitor runs
+PASS: acknowledged returning failure preserves the current task, all IDs, groups and event state
+PASS: a duplicate acknowledgement and delayed pipe callback preserve a concurrent checkout
+PASS: the remaining checkout can still replace and complete normally
+PASS: acknowledging an older issued ID never rolls back an already completed image
+PASS: cancellation acknowledges absence of its attempt before or after the pipe monitor runs
+PASS: acknowledged returning failure preserves the current task, all IDs, groups and event state
+PASS: a duplicate acknowledgement and delayed pipe callback preserve a concurrent checkout
+PASS: the remaining checkout can still replace and complete normally
+PASS: acknowledging an older issued ID never rolls back an already completed image
+PASS: zero, foreign-incarnation and unissued cancellation tuples leave pending state intact
+PASS: zero, foreign-incarnation and unissued cancellation tuples leave pending state intact
+PASS: zero, foreign-incarnation and unissued cancellation tuples leave pending state intact
+PASS: zero, foreign-incarnation and unissued cancellation tuples leave pending state intact
+PASS: cancellation cannot undo the selected attempt while native replacement preparation runs unlocked
+PASS: an active ready replacement refuses cancellation without committing or restoring an image
+PASS: returning failure from an authenticated worker can retire its Process checkout
+PASS: the supplied identity cannot select another Process through the cancellation handler
+PASS: a missing caller cannot acknowledge cancellation
+PASS: a dead Process cannot issue a successful cancellation acknowledgement
+PASS: checkout pins the actual readable source independently of its borrowed descriptor
+PASS: reusing the caller FD for a different object cannot select or retarget the held source
+PASS: an independent hard-link FD selects the same held object after rename and unlink
+PASS: matching completion retires the actual source FD outside Process and Thread locks
+PASS: invalid, closed, writable, path-only and nonregular checkout sources fail without publication or FD leaks
+PASS: invalid, closed, writable, path-only and nonregular checkout sources fail without publication or FD leaks
+PASS: invalid, closed, writable, path-only and nonregular checkout sources fail without publication or FD leaks
+PASS: invalid, closed, writable, path-only and nonregular checkout sources fail without publication or FD leaks
+PASS: invalid, closed, writable, path-only and nonregular checkout sources fail without publication or FD leaks
+PASS: invalid, closed, writable, path-only and nonregular checkout sources fail without publication or FD leaks
+PASS: missing, invalid or mismatched check-in sources cannot select or partially publish a replacement
+PASS: missing, invalid or mismatched check-in sources cannot select or partially publish a replacement
+PASS: missing, invalid or mismatched check-in sources cannot select or partially publish a replacement
+PASS: missing, invalid or mismatched check-in sources cannot select or partially publish a replacement
+PASS: missing, invalid or mismatched check-in sources cannot select or partially publish a replacement
+PASS: missing, invalid or mismatched check-in sources cannot select or partially publish a replacement
+PASS: missing, invalid or mismatched check-in sources cannot select or partially publish a replacement
+PASS: an unbound script attempt cannot acquire a source object at check-in
+PASS: image-owner or pending-map allocation failure closes the unpublished pin and preserves the output
+PASS: image-owner or pending-map allocation failure closes the unpublished pin and preserves the output
+PASS: cancellation retires only its own real source reference outside native locks
+PASS: duplicate source cancellation preserves the other pending reference
+PASS: selecting one source retires its old-image peers outside native locks
+PASS: a delayed cancellation cannot retire the active selected source
+PASS: Process death retires the active source outside native locks
+PASS: Process death withdraws its managed filesystem attachment and retires it outside the Process lock
+PASS: the actual Checkout handler binds its received source descriptor to the replied attempt
+PASS: the actual ExecCheckin handler propagates received-object mismatch
+PASS: the actual ExecCheckin handler establishes only its descriptor-matched ordinary replacement
+PASS: an image-bearing teardown or nonmanaged checkout cannot kill the calling thread
+PASS: an image-bearing teardown or nonmanaged checkout cannot kill the calling thread
+PASS: the source reference closes outside native locks before cancellation acknowledgement is sent
+PASS: retiring the server source keeps the independently owned caller descriptor intact
+PASS: a later pipe callback cannot revive or close an already retired source again
+PASS: all connected image controls restore their native descriptor count
+exec attempt controls: 154 checks, 0 failures

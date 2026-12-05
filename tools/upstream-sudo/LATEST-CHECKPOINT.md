@@ -10,6 +10,18 @@ acceptance-ledger validation as a routine gate.
 
 ## Current continuation
 
+The [authenticated read-only descriptor transport](COMPOSEFS-READONLY-TRANSPORT-2026-12-04.md)
+is implemented and its focused local controls pass. The separate recovered
+worktree supplies bounded generated status/open/read-at RPCs, Process-owned
+inert pipe leases, native alias/final-close lifetime and independent Process/image
+retirement. Public Darwin wrappers remain inactive. The new exact-source native
+Server/VM gate is pending; the passing startup run below does not qualify this
+new transport. The completed prior results publication is root
+`141c9b3590078254785b5ddfbb571222066d6d21`; its tree equals the recovered local
+results candidate `957058ba4def1800778ca329969c9d3e3aeace60`.
+
+### Last verified native Server startup
+
 The selected filesystem ownership and **actual native Server continuation now
 pass**. `StartupFilesystem` establishes either legacy declarations or the captured
 private Composefs context before Server workers and sockets start. The original
@@ -53,7 +65,7 @@ with its independently recorded byte count and digest. Native binaries and
 generated source bytes were not recovered or rebuilt; their original observed
 hashes are preserved. No completed native run was rerun or replaced.
 
-**The next milestone is authenticated read-only descriptor transport.** It adds
+**The current milestone is authenticated read-only descriptor transport.** It adds
 bounded absolute-path open, recorded metadata and reads at a supplied offset.
 Each Process owns its existing file description through an inert pipe writer
 lease; real descriptor identity and authenticated Process/Thread state authorize

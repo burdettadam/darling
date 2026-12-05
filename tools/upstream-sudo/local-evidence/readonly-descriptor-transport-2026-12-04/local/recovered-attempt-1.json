@@ -1,0 +1,83 @@
+{
+  "after": {
+    "include/darlingserver/readonly-filesystem-protocol.h": {
+      "bytes": 2174,
+      "sha256": "b36973f7476ddbc4628dc7bba898b83dc524c1dad0a1d6d5a187442505ba3243"
+    },
+    "internal-include/darlingserver/call.hpp": {
+      "bytes": 3009,
+      "sha256": "a7d600f044d183c213bb85b98ff77c555feb37447cadde86b555b6ddea2cabb1"
+    },
+    "scripts/generate-rpc-wrappers.py": {
+      "bytes": 86190,
+      "sha256": "45b3893a92a7a5707afc63c01d3fec7ede1b5fe56af18d0a08bcd719636b3f64"
+    },
+    "src/call.cpp": {
+      "bytes": 76681,
+      "sha256": "c64bc7ed4d2513399f4f50bca979946f6a9933397fcc59a03bfe3685fd2cd6fe"
+    },
+    "tests/host/call_stubs.hpp": {
+      "bytes": 12963,
+      "sha256": "446865e6aa032c3087bf0df398002c450c8ab514b9e7cf1927788a1a42f8236e"
+    },
+    "tests/host/readonly-filesystem-generator-test.py": {
+      "bytes": 6205,
+      "sha256": "df7b3b8f17eb89c79194a91ce2f849bd84cd214f1f97af068d250b90defd3219"
+    },
+    "tests/host/readonly_filesystem_protocol_test.c": {
+      "bytes": 21851,
+      "sha256": "3b7993486d7f43c87bbcc4c0bec047b6942132b5c3668c40efc91a2adefc414d"
+    },
+    "tests/run-readonly-filesystem-protocol.sh": {
+      "bytes": 1264,
+      "sha256": "634daad50fb295475fe1e7d495b9f3350f0bdb3e0a2e48b311d2a1cf9f437470"
+    }
+  },
+  "before": {
+    "include/darlingserver/readonly-filesystem-protocol.h": {
+      "bytes": 2174,
+      "sha256": "b36973f7476ddbc4628dc7bba898b83dc524c1dad0a1d6d5a187442505ba3243"
+    },
+    "internal-include/darlingserver/call.hpp": {
+      "bytes": 3009,
+      "sha256": "a7d600f044d183c213bb85b98ff77c555feb37447cadde86b555b6ddea2cabb1"
+    },
+    "scripts/generate-rpc-wrappers.py": {
+      "bytes": 86190,
+      "sha256": "45b3893a92a7a5707afc63c01d3fec7ede1b5fe56af18d0a08bcd719636b3f64"
+    },
+    "src/call.cpp": {
+      "bytes": 76681,
+      "sha256": "c64bc7ed4d2513399f4f50bca979946f6a9933397fcc59a03bfe3685fd2cd6fe"
+    },
+    "tests/host/call_stubs.hpp": {
+      "bytes": 12963,
+      "sha256": "446865e6aa032c3087bf0df398002c450c8ab514b9e7cf1927788a1a42f8236e"
+    },
+    "tests/host/readonly-filesystem-generator-test.py": {
+      "bytes": 6205,
+      "sha256": "df7b3b8f17eb89c79194a91ce2f849bd84cd214f1f97af068d250b90defd3219"
+    },
+    "tests/host/readonly_filesystem_protocol_test.c": {
+      "bytes": 21851,
+      "sha256": "3b7993486d7f43c87bbcc4c0bec047b6942132b5c3668c40efc91a2adefc414d"
+    },
+    "tests/run-readonly-filesystem-protocol.sh": {
+      "bytes": 1264,
+      "sha256": "634daad50fb295475fe1e7d495b9f3350f0bdb3e0a2e48b311d2a1cf9f437470"
+    }
+  },
+  "command": [
+    "sh",
+    "tests/run-readonly-filesystem-protocol.sh"
+  ],
+  "cwd": "/workspace/scratch/5ab327458473/darlingserver-descriptor-transport",
+  "elapsed_seconds": 1.8148039349980536,
+  "log": {
+    "bytes": 14285,
+    "path": "/workspace/scratch/5ab327458473/recovery/readonly-filesystem-protocol/attempt-1.log",
+    "sha256": "cdf3c905b71effd060bbc7ebaf845db6b15f0e374e0e5d4c8d55ab4c8e98b0b3"
+  },
+  "returncode": 0,
+  "scope": "generated native transport controls; no Server runtime or guest qualification"
+}

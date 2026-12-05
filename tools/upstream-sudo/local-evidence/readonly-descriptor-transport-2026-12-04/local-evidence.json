@@ -1,0 +1,121 @@
+{
+  "files": [
+    {
+      "bytes": 22797,
+      "path": "local/descriptor-protocol-address-undefined.log",
+      "sha256": "324429cb43882bd7ab867ed1293e8222a8d42292775ec23fc6e833ab5f4d2910"
+    },
+    {
+      "bytes": 19592,
+      "path": "local/descriptor-protocol-baseline-sh.log",
+      "sha256": "373fde9326b845abe46ab1fb4ddd2a32d136f5f3139ecb7a78743407e37c1cac"
+    },
+    {
+      "bytes": 80,
+      "path": "local/descriptor-protocol-baseline.log",
+      "sha256": "9ed07d2472f2c26bda86a08a0ea13b92dc0701c77d39de27eeb91c950e98a0a5"
+    },
+    {
+      "bytes": 22797,
+      "path": "local/descriptor-protocol-final.log",
+      "sha256": "099b5e050ab45d2fe2aaab132ed9a064e9d872b46687936e0f0b8759532e146b"
+    },
+    {
+      "bytes": 14038,
+      "path": "local/descriptor-protocol-sanitized.log",
+      "sha256": "1f1eb98db991d577d7ddc315caad674611fa0208e0f6b5060cf43fbd65c10a78"
+    },
+    {
+      "bytes": 20870,
+      "path": "local/descriptor-protocol-union-storage.log",
+      "sha256": "49c604cc23512543285cac202c650f85686c0fab965ccda33f9a204e17c7b80f"
+    },
+    {
+      "bytes": 12863,
+      "path": "local/lifecycle-exec-attempts.log",
+      "sha256": "3c47d7884ead93455bc43bc75466b9f13749d198b791ea7c894d9bbf1be072b8"
+    },
+    {
+      "bytes": 4454,
+      "path": "local/lifecycle-fork-completion.log",
+      "sha256": "65b2b507a6bb54fff4dbc2c6bbba420cd50e5818ac434515191b5deb6b491592"
+    },
+    {
+      "bytes": 3512,
+      "path": "local/lifecycle-fork-reservation.log",
+      "sha256": "e3fb924ed240c57a70a492a2f2b03ed84409c2a2b87b1d3328a58baa7707b144"
+    },
+    {
+      "bytes": 1395,
+      "path": "local/lifecycle-inert-pipe.log",
+      "sha256": "f09e9883e95e3a65a925dcd1a29b58c095eaac71e662a615b1dfaca41e726cda"
+    },
+    {
+      "bytes": 2782,
+      "path": "local/lifecycle-monitor-registration.log",
+      "sha256": "d0ad9d5fd5780e03ed315d558cfef6e0e6a5f9379bab0ad781226260c8c11f88"
+    },
+    {
+      "bytes": 24559,
+      "path": "local/lifecycle-process-filesystem-qualified.log",
+      "sha256": "067fe179f6f6e58ee5afbf6b18de5672fa4e810e4f362a1d4faf399d1f7ee7d6"
+    },
+    {
+      "bytes": 281,
+      "path": "local/lifecycle-process-filesystem.log",
+      "sha256": "61ff8842bc70851d579e4b7a1dca7fd1046b3b9289fc61dcfae7474b600ae3e1"
+    },
+    {
+      "bytes": 3097,
+      "path": "local/recovered-attempt-1.json",
+      "sha256": "c6ba0717ae6763161540975885099d9a5d8ea7cce11ff8aee3cd6b116506364d"
+    },
+    {
+      "bytes": 14285,
+      "path": "local/recovered-attempt-1.log",
+      "sha256": "cdf3c905b71effd060bbc7ebaf845db6b15f0e374e0e5d4c8d55ab4c8e98b0b3"
+    },
+    {
+      "bytes": 7286,
+      "path": "local/recovered-attempt-2.json",
+      "sha256": "b29108c7aab430adf00157c9dd2c3ae9eb8486035a2a4130d44e5483d2144dd0"
+    },
+    {
+      "bytes": 20197,
+      "path": "local/recovered-attempt-2.log",
+      "sha256": "dff495c78454d79ededf86a68e9bd16e9068a4bb00e2adc38710f9a252a38f84"
+    },
+    {
+      "bytes": 753,
+      "path": "local/recovered-before.json",
+      "sha256": "f71a4a2314f420913b2704bb511406ed5d9093a54851ff07b14363f48e65c3cd"
+    }
+  ],
+  "format": 1,
+  "kind": "readonly-descriptor-focused-local-evidence",
+  "root_controls": {
+    "test-server-contract.py": {
+      "result": "OK",
+      "tests": 14
+    },
+    "test-server-recovery.py": {
+      "result": "OK",
+      "tests": 23
+    }
+  },
+  "sanitizers": {
+    "address": true,
+    "leak": false,
+    "leak_limit": "Executor ptrace environment refuses LeakSanitizer; original attempt preserved.",
+    "undefined_behavior": true
+  },
+  "scope": {
+    "host_component_tests": true,
+    "native_server_vm_qualified": false,
+    "public_darwin_fd_abi_qualified": false,
+    "sudo_qualified": false
+  },
+  "server_local_commit": "365a2bda3008b60965034038817602f5850913ac",
+  "server_published_commit": "09a4e608eaf30e23016674e04bf10a35e56ce273",
+  "server_tree": "a309224bb326b194194100aa2b4a188978009ae6"
+}

@@ -1,0 +1,190 @@
+{
+  "after": {
+    "include/darlingserver/readonly-filesystem-protocol.h": {
+      "bytes": 2174,
+      "sha256": "b36973f7476ddbc4628dc7bba898b83dc524c1dad0a1d6d5a187442505ba3243"
+    },
+    "internal-include/darlingserver/call.hpp": {
+      "bytes": 3009,
+      "sha256": "a7d600f044d183c213bb85b98ff77c555feb37447cadde86b555b6ddea2cabb1"
+    },
+    "internal-include/darlingserver/filesystem-descriptor-lease.hpp": {
+      "bytes": 1409,
+      "sha256": "2bef0eaa11048f0ff03573b1e0aa7f7abc669fde44257701d4fccae9d30588c7"
+    },
+    "internal-include/darlingserver/inert-pipe.hpp": {
+      "bytes": 2799,
+      "sha256": "914248b17d14ac052fd652559f32d997f4f17db9df9dbcc38356678f2db9f0ef"
+    },
+    "internal-include/darlingserver/logging.hpp": {
+      "bytes": 2533,
+      "sha256": "46e1f28b994d66225ecd085a1f64c9a99581178c7aad4eefc4bd3399fdb8787e"
+    },
+    "internal-include/darlingserver/message.hpp": {
+      "bytes": 7014,
+      "sha256": "2f1fdec749c314e63871eaba1bfd8b2a63419ede25ecceb8407719d4886383d3"
+    },
+    "internal-include/darlingserver/utility.hpp": {
+      "bytes": 452,
+      "sha256": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5"
+    },
+    "scripts/generate-rpc-wrappers.py": {
+      "bytes": 86190,
+      "sha256": "45b3893a92a7a5707afc63c01d3fec7ede1b5fe56af18d0a08bcd719636b3f64"
+    },
+    "src/call.cpp": {
+      "bytes": 77100,
+      "sha256": "b226f1bbe41462e81e07c213af86720bb55170e9bd23d8a86578226a83dd43fa"
+    },
+    "src/message.cpp": {
+      "bytes": 19982,
+      "sha256": "4c186d9630408f4d8be1c800cd762f0c787500446aa4c83088d0608d41fa444d"
+    },
+    "src/utility.cpp": {
+      "bytes": 625,
+      "sha256": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095"
+    },
+    "tests/host/call_stubs.hpp": {
+      "bytes": 12963,
+      "sha256": "446865e6aa032c3087bf0df398002c450c8ab514b9e7cf1927788a1a42f8236e"
+    },
+    "tests/host/extract-function.py": {
+      "bytes": 643,
+      "sha256": "993a6c6db277a93dab7750a9d1e112b73534e370286e29cf4e9a33d591c0283f"
+    },
+    "tests/host/extract-static.sh": {
+      "bytes": 435,
+      "sha256": "f6f1d0fff6836e9c5f63d63c112fe3f0b12a2c6bd2b1448f2cbf9c6a4fa5ec16"
+    },
+    "tests/host/log_stub.cpp": {
+      "bytes": 1142,
+      "sha256": "8ce6603a90a0752618eda7e0935c86dfc2f8fa251330098a1f7736300b3e2f45"
+    },
+    "tests/host/readonly-filesystem-generator-test.py": {
+      "bytes": 6205,
+      "sha256": "df7b3b8f17eb89c79194a91ce2f849bd84cd214f1f97af068d250b90defd3219"
+    },
+    "tests/host/readonly_filesystem_dispatch_test.cpp": {
+      "bytes": 16921,
+      "sha256": "01d81a9a4be5bab1814a0ec2387d4f04ffb394d4caf91a6bc57de999d75bdfce"
+    },
+    "tests/host/readonly_filesystem_protocol_test.c": {
+      "bytes": 21851,
+      "sha256": "3b7993486d7f43c87bbcc4c0bec047b6942132b5c3668c40efc91a2adefc414d"
+    },
+    "tests/host/readonly_filesystem_registration_test.cpp": {
+      "bytes": 3090,
+      "sha256": "1f236dac0178749b44649c91ba7bbeca62426724ed6880a0d42056471157dceb"
+    },
+    "tests/host/rpc_hooks.h": {
+      "bytes": 3422,
+      "sha256": "a85f2ad19926e7134fbd71a76204cf78ce5f725e70fbda8a93fb5a4b17bddc17"
+    },
+    "tests/run-readonly-filesystem-protocol.sh": {
+      "bytes": 3661,
+      "sha256": "1b0958fbf8d1b8abcd210a23eb756ef7fb3496f801653182a2161213be77de76"
+    }
+  },
+  "before": {
+    "include/darlingserver/readonly-filesystem-protocol.h": {
+      "bytes": 2174,
+      "sha256": "b36973f7476ddbc4628dc7bba898b83dc524c1dad0a1d6d5a187442505ba3243"
+    },
+    "internal-include/darlingserver/call.hpp": {
+      "bytes": 3009,
+      "sha256": "a7d600f044d183c213bb85b98ff77c555feb37447cadde86b555b6ddea2cabb1"
+    },
+    "internal-include/darlingserver/filesystem-descriptor-lease.hpp": {
+      "bytes": 1409,
+      "sha256": "2bef0eaa11048f0ff03573b1e0aa7f7abc669fde44257701d4fccae9d30588c7"
+    },
+    "internal-include/darlingserver/inert-pipe.hpp": {
+      "bytes": 2799,
+      "sha256": "914248b17d14ac052fd652559f32d997f4f17db9df9dbcc38356678f2db9f0ef"
+    },
+    "internal-include/darlingserver/logging.hpp": {
+      "bytes": 2533,
+      "sha256": "46e1f28b994d66225ecd085a1f64c9a99581178c7aad4eefc4bd3399fdb8787e"
+    },
+    "internal-include/darlingserver/message.hpp": {
+      "bytes": 7014,
+      "sha256": "2f1fdec749c314e63871eaba1bfd8b2a63419ede25ecceb8407719d4886383d3"
+    },
+    "internal-include/darlingserver/utility.hpp": {
+      "bytes": 452,
+      "sha256": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5"
+    },
+    "scripts/generate-rpc-wrappers.py": {
+      "bytes": 86190,
+      "sha256": "45b3893a92a7a5707afc63c01d3fec7ede1b5fe56af18d0a08bcd719636b3f64"
+    },
+    "src/call.cpp": {
+      "bytes": 76705,
+      "sha256": "7fa816252720e0fb0b424155f85bb1e32d134ae25322096369e39f9ff87a04a6"
+    },
+    "src/message.cpp": {
+      "bytes": 19982,
+      "sha256": "4c186d9630408f4d8be1c800cd762f0c787500446aa4c83088d0608d41fa444d"
+    },
+    "src/utility.cpp": {
+      "bytes": 625,
+      "sha256": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095"
+    },
+    "tests/host/call_stubs.hpp": {
+      "bytes": 12963,
+      "sha256": "446865e6aa032c3087bf0df398002c450c8ab514b9e7cf1927788a1a42f8236e"
+    },
+    "tests/host/extract-function.py": {
+      "bytes": 643,
+      "sha256": "993a6c6db277a93dab7750a9d1e112b73534e370286e29cf4e9a33d591c0283f"
+    },
+    "tests/host/extract-static.sh": {
+      "bytes": 435,
+      "sha256": "f6f1d0fff6836e9c5f63d63c112fe3f0b12a2c6bd2b1448f2cbf9c6a4fa5ec16"
+    },
+    "tests/host/log_stub.cpp": {
+      "bytes": 1142,
+      "sha256": "8ce6603a90a0752618eda7e0935c86dfc2f8fa251330098a1f7736300b3e2f45"
+    },
+    "tests/host/readonly-filesystem-generator-test.py": {
+      "bytes": 6205,
+      "sha256": "df7b3b8f17eb89c79194a91ce2f849bd84cd214f1f97af068d250b90defd3219"
+    },
+    "tests/host/readonly_filesystem_dispatch_test.cpp": {
+      "bytes": 16921,
+      "sha256": "01d81a9a4be5bab1814a0ec2387d4f04ffb394d4caf91a6bc57de999d75bdfce"
+    },
+    "tests/host/readonly_filesystem_protocol_test.c": {
+      "bytes": 21851,
+      "sha256": "3b7993486d7f43c87bbcc4c0bec047b6942132b5c3668c40efc91a2adefc414d"
+    },
+    "tests/host/readonly_filesystem_registration_test.cpp": {
+      "bytes": 3090,
+      "sha256": "1f236dac0178749b44649c91ba7bbeca62426724ed6880a0d42056471157dceb"
+    },
+    "tests/host/rpc_hooks.h": {
+      "bytes": 3422,
+      "sha256": "a85f2ad19926e7134fbd71a76204cf78ce5f725e70fbda8a93fb5a4b17bddc17"
+    },
+    "tests/run-readonly-filesystem-protocol.sh": {
+      "bytes": 3661,
+      "sha256": "1b0958fbf8d1b8abcd210a23eb756ef7fb3496f801653182a2161213be77de76"
+    }
+  },
+  "changed_inputs": [
+    "src/call.cpp"
+  ],
+  "command": [
+    "sh",
+    "tests/run-readonly-filesystem-protocol.sh"
+  ],
+  "cwd": "/workspace/scratch/5ab327458473/darlingserver-descriptor-transport",
+  "elapsed_seconds": 6.725986286997795,
+  "log": {
+    "bytes": 20197,
+    "path": "/workspace/scratch/5ab327458473/recovery/readonly-filesystem-protocol/attempt-2.log",
+    "sha256": "dff495c78454d79ededf86a68e9bd16e9068a4bb00e2adc38710f9a252a38f84"
+  },
+  "returncode": 1,
+  "scope": "generated transport and actual Message/FD/dispatch-method controls with explicit Process and Thread seams; no Server runtime or guest qualification"
+}

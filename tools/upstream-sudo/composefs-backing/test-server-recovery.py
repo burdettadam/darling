@@ -55,7 +55,7 @@ class GitSources:
             self.git(repository, 'init', '--quiet', '--initial-branch=offline-control')
             self.file(relative, 'CMakeLists.txt', ('offline repository: ' + relative + '\n').encode())
             if relative == recovery.SERVER:
-                for name in recovery.REQUIRED_COMPILED:
+                for name in (*recovery.REQUIRED_COMPILED, *recovery.REQUIRED_READONLY_COMPILED):
                     self.file(relative, name[len(relative) + 1:], ('offline input: ' + name + '\n').encode())
                 self.file(relative, 'duct-tape/src/task.c', b'offline duct-tape input\n')
             elif relative == recovery.BOOTSTRAP:
@@ -222,6 +222,28 @@ class ServerRecovery(unittest.TestCase):
         self.assertTrue(proof['validated'])
         self.assertFalse(proof['binary_reproduced'])
         self.assertFalse(proof['generated_bytes_preserved'])
+        self.assertFalse(proof['readonly_transport_sources_checked'])
+
+    def test_readonly_transport_requires_its_actual_compiled_source_closure(self):
+        inventory = self.model()
+        for name in recovery.REQUIRED_READONLY_COMPILED:
+            inventory['compiled_project_inputs'][name] = copy.deepcopy(inventory['sources']['files'][name])
+        contract, _ = self.package(inventory)
+        proof = recovery.build_evidence(self.args, contract, self.builder, readonly_transport=True)
+        self.assertTrue(proof['readonly_transport_sources_checked'])
+        self.assertFalse(proof['binary_reproduced'])
+        for name in recovery.REQUIRED_READONLY_COMPILED:
+            changed = copy.deepcopy(inventory)
+            del changed['compiled_project_inputs'][name]
+            contract, _ = self.package(changed)
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'transport compilation is absent'):
+                recovery.build_evidence(self.args, contract, self.builder, readonly_transport=True)
+
+    def test_legacy_server_build_cannot_be_promoted_to_readonly_transport(self):
+        contract, _ = self.package()
+        self.assertTrue(recovery.build_evidence(self.args, contract, self.builder)['validated'])
+        with self.assertRaisesRegex(ValueError, 'transport compilation is absent'):
+            recovery.build_evidence(self.args, contract, self.builder, readonly_transport=True)
 
     def test_pinned_xnu_image_names_retain_exact_git_blob_binding(self):
         entries = recovery.tree_files(self.fixture.root / 'src/external/xnu',
