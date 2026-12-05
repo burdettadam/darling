@@ -2,7 +2,7 @@ name: Guest pathname native controls
 
 on:
   push:
-    branches: [test/sudo-guest-pathname-native, test/sudo-managed-open-admission-native]
+    branches: [test/sudo-guest-pathname-native, test/sudo-managed-open-admission-native, test/sudo-positional-vector-native]
 
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   guest_pathname_native:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && (github.ref == 'refs/heads/test/sudo-guest-pathname-native' || github.ref == 'refs/heads/test/sudo-managed-open-admission-native')
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && (github.ref == 'refs/heads/test/sudo-guest-pathname-native' || (github.ref == 'refs/heads/test/sudo-managed-open-admission-native' || github.ref == 'refs/heads/test/sudo-positional-vector-native'))
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 10
