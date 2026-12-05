@@ -1,0 +1,67 @@
+[
+  {
+    "value": "",
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "value": "/opt/darling/private-composefs",
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "value": "/opt/darling test/private",
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "value": "relative",
+    "returncode": 1,
+    "stderr": "CMake Error at selection-checks/check-path.cmake:8 (message):\n  DARLING_COMPOSEFS_INSTALLATION_ROOT must be a canonical absolute native\n  path\n\n\n"
+  },
+  {
+    "value": "/",
+    "returncode": 1,
+    "stderr": "CMake Error at selection-checks/check-path.cmake:8 (message):\n  DARLING_COMPOSEFS_INSTALLATION_ROOT must be a canonical absolute native\n  path\n\n\n"
+  },
+  {
+    "value": "/opt/./thing",
+    "returncode": 1,
+    "stderr": "CMake Error at selection-checks/check-path.cmake:8 (message):\n  DARLING_COMPOSEFS_INSTALLATION_ROOT must be a canonical absolute native\n  path\n\n\n"
+  },
+  {
+    "value": "/opt/../thing",
+    "returncode": 1,
+    "stderr": "CMake Error at selection-checks/check-path.cmake:8 (message):\n  DARLING_COMPOSEFS_INSTALLATION_ROOT must be a canonical absolute native\n  path\n\n\n"
+  },
+  {
+    "value": "/opt//thing",
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "value": "/opt/thing/",
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "value": "/opt/a\"b",
+    "returncode": 1,
+    "stderr": "CMake Error at selection-checks/check-path.cmake:8 (message):\n  DARLING_COMPOSEFS_INSTALLATION_ROOT must be a canonical absolute native\n  path\n\n\n"
+  },
+  {
+    "value": "/opt/a\\b",
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "value": "/opt/a;b",
+    "returncode": 1,
+    "stderr": "CMake Error at selection-checks/check-path.cmake:8 (message):\n  DARLING_COMPOSEFS_INSTALLATION_ROOT must be a canonical absolute native\n  path\n\n\n"
+  },
+  {
+    "value": "/opt/a\nb",
+    "returncode": 1,
+    "stderr": "CMake Error at selection-checks/check-path.cmake:8 (message):\n  DARLING_COMPOSEFS_INSTALLATION_ROOT must be a canonical absolute native\n  path\n\n\n"
+  }
+]

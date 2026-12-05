@@ -1,0 +1,72 @@
+PASS: static process helper path supplied by test harness
+PASS: coordinator local controls use ordinary native IDs
+PASS: empty production selection does not mutate credentials, child or capture
+PASS: complete independent selection validates
+PASS: malformed installation path refuses before any input opens
+PASS: malformed installation path refuses before any input opens
+PASS: malformed installation path refuses before any input opens
+PASS: malformed installation path refuses before any input opens
+PASS: malformed installation path refuses before any input opens
+PASS: malformed installation path refuses before any input opens
+PASS: malformed installation path refuses before any input opens
+PASS: missing independent volume identity refuses before input opens
+PASS: unsorted native groups refuse
+PASS: duplicate native groups refuse
+PASS: ordinary process cannot manufacture a protected installation request or repair confinement
+PASS: strict helper receipt binds the complete independently selected digest
+PASS: trailing receipt output refuses
+PASS: helper error receipt preserves a native errno
+PASS: malformed errno receipt refuses
+PASS: malformed errno receipt refuses
+PASS: malformed errno receipt refuses
+PASS: malformed errno receipt refuses
+PASS: malformed errno receipt refuses
+PASS: actual static fixture passes bounded ELF and execution-property checks
+PASS: set-user-ID executable cannot clear helper parent-death ownership
+PASS: set-group-ID executable cannot clear helper parent-death ownership
+PASS: restore plain static fixture execution properties
+PASS: dynamic runtime dependency cannot enter fixed helper execution
+PASS: create single-link malformed ELF fixture
+PASS: executable malformed fixture mode
+PASS: bounded ELF rejects excessive program headers
+PASS: retire malformed ELF pathname after validation
+PASS: open ordinary directory process fixtures
+PASS: seed ambient executable configuration that must be scrubbed
+PASS: real fixed exec scrubs descriptors/environment and reaps bounded helper receipt outcome
+PASS: helper has been reaped before any capture can start
+PASS: real fixed exec scrubs descriptors/environment and reaps bounded helper receipt outcome
+PASS: helper has been reaped before any capture can start
+PASS: real fixed exec scrubs descriptors/environment and reaps bounded helper receipt outcome
+PASS: helper has been reaped before any capture can start
+PASS: real fixed exec scrubs descriptors/environment and reaps bounded helper receipt outcome
+PASS: helper has been reaped before any capture can start
+PASS: real fixed exec scrubs descriptors/environment and reaps bounded helper receipt outcome
+PASS: helper has been reaped before any capture can start
+PASS: actual helper deadline kills and reaps a stalled helper
+PASS: timeout leaves no waitable helper
+PASS: create real startup readiness socket
+PASS: fork real waiting startup child
+PASS: observe independent ordinary supplementary groups
+PASS: bind expected complete child supplementary groups
+PASS: observe expected native namespace identities
+PASS: actual waiting child binds final native IDs, groups, zero capabilities and namespaces
+PASS: different child UID refuses before a native parent drop could make retirement fail
+PASS: waiting child in a different mount namespace refuses
+PASS: network stream cannot replace fixed local startup readiness socket
+PASS: guard adopts only a live direct child
+PASS: occupied child guard refuses replacement
+PASS: fixed readiness byte transfers child ownership and retires its pidfd
+PASS: reap child after readiness ownership transfers
+PASS: waiting child receives exact fixed ready byte
+PASS: create real startup readiness socket
+PASS: fork real waiting startup child
+PASS: adopt child for unwind cleanup
+PASS: guard destructor kills and reaps an unreleased child
+PASS: create real startup readiness socket
+PASS: fork real waiting startup child
+PASS: adopt child for readiness failure
+PASS: make final startup readiness fail without a SIGPIPE
+PASS: failed readiness retires child instead of transferring ownership
+PASS: failed readiness leaves no unreaped child
+PASS: local mechanics cannot manufacture captured filesystem authority
+71 coordinator checks passed

@@ -41,8 +41,10 @@ SOURCE_FILES = tuple(name for name in source_api.SOURCE_FILES if name not in (
     'tests/host/erofs_authority_test.cpp', 'tests/build-erofs-authority.sh')) + (
     'tests/host/composefs_authority_test.cpp', 'tests/build-composefs-authority.sh',
     'src/startup-composefs-generation.cpp', 'src/startup-composefs-coordinator.cpp',
+    'src/startup-composefs-selection.cpp',
     'src/darlingserver.cpp', 'CMakeLists.txt', 'tests/run-startup-composefs-coordinator.sh',
-    'tests/host/startup_composefs_coordinator_test.cpp', 'tests/host/startup_composefs_helper_test.c')
+    'tests/host/startup_composefs_coordinator_test.cpp', 'tests/host/startup_composefs_helper_test.c',
+    'tests/run-startup-composefs-selection.sh', 'tests/host/startup_composefs_selection_test.cpp')
 SOURCE_DIRECTORIES = source_api.SOURCE_DIRECTORIES
 COLLIDING_GENERATION = 'c' * 32
 
@@ -234,6 +236,7 @@ def namespace_run(root, fixture, uid, gid):
               'private_proc_verified': False, 'private_proc_removed': False,
               'authority_joined': False, 'capture_drop_joined': False, 'startup_owner_joined': False,
               'source_fd_contract_joined': False, 'startup_coordinator_joined': False,
+              'installed_selector_joined': False,
               'commands': [], **backing.UNQUALIFIED}
     mounted, inherited, inherited_mount = [], None, None
     try:
@@ -347,6 +350,8 @@ def namespace_run(root, fixture, uid, gid):
         result.get('source_fd_contract', {}).get('source_fd_contract_joined') is True
     result['startup_coordinator_joined'] = result['source_fd_contract_joined'] and \
         result.get('startup', {}).get('startup_coordinator_joined') is True
+    result['installed_selector_joined'] = result['startup_coordinator_joined'] and \
+        result.get('startup', {}).get('installed_selector_joined') is True
     backing.compact_command_duplicates(result)
     require(len(encoded(result)) <= 250 * 1024, 'authority namespace receipt exceeds transport bound')
     return result
@@ -362,7 +367,7 @@ def run(args):
         'root_fixture_removed': False, 'all_children_reaped': False, 'outer_mounts_unchanged': False,
         'private_proc_verified': False, 'private_proc_removed': False, 'authority_joined': False,
         'capture_drop_joined': False, 'startup_owner_joined': False, 'source_fd_contract_joined': False,
-        'startup_coordinator_joined': False,
+        'startup_coordinator_joined': False, 'installed_selector_joined': False,
         **backing.UNQUALIFIED}
     root, pin = None, None
     try:
@@ -463,6 +468,8 @@ def run(args):
         result.get('authority', {}).get('source_fd_contract_joined') is True
     result['startup_coordinator_joined'] = result['source_fd_contract_joined'] and \
         result.get('authority', {}).get('startup_coordinator_joined') is True
+    result['installed_selector_joined'] = result['startup_coordinator_joined'] and \
+        result.get('authority', {}).get('installed_selector_joined') is True
     return result
 
 

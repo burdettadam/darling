@@ -10,6 +10,26 @@ acceptance-ledger validation as a routine gate.
 
 ## Current continuation
 
+Trusted installation selection and the real parent startup call site are now
+implemented. Read the [selection report](COMPOSEFS-SELECTION-RESULTS-2026-12-04.md)
+and [installer contract](../install/composefs-installation-selection.md).
+The fixed build-time installation root defaults to empty. When configured, the
+startup path requires the installer's protected `selection.json`, binds the
+policy/image/volume/static helper and compares its permitted native UID/GID with
+the independently captured launcher identity. Selection failure is terminal.
+The real parent adopts the waiting child and re-establishes non-dumpability
+before opening protected inputs and calling the existing coordinator.
+
+Focused local tests, the linked native consumer and both real main translation
+unit configurations pass. The next native profile extends all eleven preserved
+lifecycle cases with five actual selector refusals, uses the real native
+installer writer, and requires six component joins. Its execution and evidence
+recovery are pending publication of this exact source. Full Server/launchd
+construction, authenticated guest routing and unchanged sudo remain unqualified;
+the guest ledger remains **9 passed / 10 failed / 5 not run**.
+
+### Previous verified coordinator checkpoint
+
 The protected Composefs startup coordinator and dedicated static mount helper
 are implemented and pass their complete Linux 7.3 component profile. Read the
 [coordinator report](COMPOSEFS-COORDINATOR-RESULTS-2026-12-04.md) and
@@ -74,9 +94,10 @@ Do not replay them. The results journal is
 `/workspace/scratch/4008a53b65c5/publish-composefs-coordinator-results`; inspect
 its recorded state before any recovery publication.
 
-The next coherent implementation is trusted installation selection and the
+That checkpoint's next implementation was trusted installation selection and the
 complete real startup path, binding authored policy/image/volume identity to the
-protected installation and current launcher identity. Then connect an actual
+protected installation and current launcher identity. The selection continuation
+above advances that work. Complete the full startup join, then connect an actual
 guest open/read route through authenticated Process/Thread identity before
 Darwin set-ID exec and unchanged sudo acceptance. Native root ownership cannot
 substitute for installation authorization or authored guest policy. SQLite

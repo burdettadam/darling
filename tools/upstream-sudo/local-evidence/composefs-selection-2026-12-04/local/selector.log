@@ -1,0 +1,44 @@
+PASS: complete authored record retains policy, image, volume, helper and allowed launcher identity
+PASS: bounded JSON whitespace and final newline are accepted
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: unsupported, incomplete or ambiguous record refuses without changing output
+PASS: empty, trailing or NUL record refuses
+PASS: empty, trailing or NUL record refuses
+PASS: empty, trailing or NUL record refuses
+PASS: complete record including trailing whitespace obeys fixed byte limit
+PASS: local installed-selection refusals use ordinary native identity
+PASS: ordinary caller cannot read a protected selector or repair native confinement
+PASS: noncanonical caller supplementary groups refuse before installation access
+PASS: noncanonical caller supplementary groups refuse before installation access
+PASS: noncanonical caller supplementary groups refuse before installation access
+PASS: configured installation path must be absolute and canonical
+PASS: configured installation path must be absolute and canonical
+PASS: configured installation path must be absolute and canonical
+PASS: configured installation path must be absolute and canonical
+PASS: root cannot be selected as final native launcher identity
+PASS: create bounded native helper hash input
+PASS: held-descriptor hash matches published SHA-256 abc vector
+PASS: different helper bytes cannot satisfy authored helper identity
+PASS: local controls retire input and never manufacture captured authority
+43 installed selection checks passed

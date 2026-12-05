@@ -27,7 +27,7 @@ through the permanent native drop.
 The [startup continuation](COMPOSEFS-STARTUP-RESULTS-2026-12-04.md) implements a
 dormant typed owner and the parent-only validation before Server workers or
 sockets. The native component fixture provides the populated-handoff test;
-live production selection remains empty. That earlier fixture launched and reaped
+live production selection was empty at that checkpoint. That earlier fixture launched and reaped
 the fixed upstream helper and gated capture on independent source-FD observation
 while a launchd-like ordinary child waits in the existing instance mount
 namespace. Its five lifecycle cases pass the corrected source-bound native
@@ -55,11 +55,22 @@ component joins, with required cleanup and stable inputs. The same run verifies
 the dedicated helper's three source-FD refusals and 32 same-UID access denials.
 Both earlier build/fixture failures remain preserved. The fixture performs main's
 recursive slave operation but does not reproduce a live shared-master topology;
-full Server and Darwin guest startup are not established. The production request
-remains empty.
+full Server and Darwin guest startup are not established. Production selection
+was empty at that checkpoint.
 
-The remaining joins are trusted image selection and complete production startup,
-followed by
+The [trusted installation selection continuation](COMPOSEFS-SELECTION-RESULTS-2026-12-04.md)
+adds an installer-published record and the real parent call site. A fixed
+build-time installation root defaults to empty; a configured root requires
+successful protected selection with no legacy fallback. The record binds the
+authored generation and manifest, measured image, logical volume, exact static
+helper and permitted native launcher UID/GID. Runtime IDs and groups remain
+independently captured. The parent owns the waiting child and re-establishes
+non-dumpability before selection, then calls the existing coordinator. This
+configured component path does not activate guest authority or replace the
+legacy Server installation declarations with private-image declarations.
+
+The remaining joins are native qualification of this selection continuation and
+complete production startup, followed by
 an authenticated guest descriptor route and Darwin set-ID exec completion.
 **Unchanged upstream sudo remains NOT_QUALIFIED.** The last full guest ledger
 remains **9 passed / 10 failed / 5 not run**; the component work does not replace it.

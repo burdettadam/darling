@@ -72,9 +72,11 @@ AUTHORITY_SOURCE_NAMES = tuple(sorted(set(SOURCE_NAMES + (
     MODULE + '/test-vm-contract.py', MODULE + '/startup.py', MODULE + '/test-startup-contract.py',
     MODULE + '/source-fd.py', MODULE + '/test-source-fd-contract.py',
     MODULE + '/mount-helper-fd-exec.py',
+    'tools/install/select-composefs-installation.py',
 ))))
 AUTHORITY_OUTCOMES = ('authority_joined', 'capture_drop_joined', 'startup_owner_joined',
-                      'source_fd_contract_joined', 'startup_coordinator_joined')
+                      'source_fd_contract_joined', 'startup_coordinator_joined',
+                      'installed_selector_joined')
 
 
 def authority_controller():

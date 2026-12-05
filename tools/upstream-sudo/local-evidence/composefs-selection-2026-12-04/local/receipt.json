@@ -1,0 +1,132 @@
+{
+  "changed_root_test_inputs": {
+    "CMakeLists.txt": "0865f698ba17dfa17b52e1cf889fd204bd75da29cf37159c032fb90bbf7be2f7",
+    "tests/composefs-installation-selection.py": "228b030ad7e6354c5e4e6a79ce54d28855682e4941abb3f418149bf613eab77c",
+    "tools/install/select-composefs-installation.py": "2f929d911738addc609a50faffaa80d6ff5b6a7a4922c0cc03f4767c39f5dcd4",
+    "tools/upstream-sudo/composefs-backing/authority.py": "5f559429eff949e8f933e1c4c5b7f41e2a1edd0bf15b80452ecb1390f9cf6ee5",
+    "tools/upstream-sudo/composefs-backing/recover-selection.py": "abadffa99ffc55f5bac2671e71d65975390dcd76098421d4f3609cf3909b63b3",
+    "tools/upstream-sudo/composefs-backing/startup.py": "813fc439546dc3872e173fe9d0e6418968a899f6f7ff7d301913149f7b23bb62",
+    "tools/upstream-sudo/composefs-backing/test-selection-recovery.py": "2ee9235ac9c99405bbccdfb3b0112d33d46e86605ff89e7eb9f8147ad885ca02",
+    "tools/upstream-sudo/composefs-backing/test-startup-contract.py": "ab0550762671ca3f27c8a902ca6eee7a6911fb2c15359c87d72ff9c3df386e33",
+    "tools/upstream-sudo/composefs-backing/test-vm-contract.py": "d63746f20319532808625ed25ad7a0a81645dae36330cc97f45f451748877768",
+    "tools/upstream-sudo/composefs-backing/vm-run.py": "b517b6e2c032920bb247d4832fa02935e5ce74e81649dce5c43ece64c3e5027b"
+  },
+  "evidence_files": {
+    "authoring.log": {
+      "bytes": 115,
+      "sha256": "548c0d9e4c365097a75022908d1dc01b67b2b2621ce2f3fda3c5afa158a1b871"
+    },
+    "cmake-configure.log": {
+      "bytes": 789,
+      "sha256": "a2e7be958ec01ee1bb72c9399d56ec4a15430e96b883eb574e1f120dcc45d51b"
+    },
+    "cmake-path-checks.json": {
+      "bytes": 2031,
+      "sha256": "9a0d87269dbd42f4ed33d7b2316455a93ae9a2c22e3db3a1fd71e4c2cdd4e58a"
+    },
+    "consumer-build.json": {
+      "bytes": 360,
+      "sha256": "54937dba5a2a871276301371da76eb5f9724708f8465633de3111111c07dc01e"
+    },
+    "consumer-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "consumer-refusal.json": {
+      "bytes": 135,
+      "sha256": "d095d28a2a98c02e97d78fbcb18295dee8b8a32f4991d9534fd51b64188ac6d9"
+    },
+    "coordinator.log": {
+      "bytes": 4209,
+      "sha256": "29d285bec3a3968e73d4ce00fea6539800786a73fe5752ba3d3ec3f8c806fa74"
+    },
+    "main-syntax.json": {
+      "bytes": 3200,
+      "sha256": "d740625388ab469b36504eabea75dabe249ec540a474353ca639305e117fad85"
+    },
+    "receipt-size-model.json": {
+      "bytes": 1900,
+      "sha256": "5af1cbd306060b78a5a0ac582bbec245d5a84e3789d5925e5d1f7df67361e156"
+    },
+    "recovery-tests.json": {
+      "bytes": 254,
+      "sha256": "e4c455e441b4eeba081efde9f2dfa78f388de1635879b9bf1d05a827da4591b2"
+    },
+    "registration-CMakeLists.txt": {
+      "bytes": 262,
+      "sha256": "036be38aef5ecc2a7fdc3aede0eee386e78497cb7577863412fe1c6a57819ea8"
+    },
+    "selector.log": {
+      "bytes": 3269,
+      "sha256": "b71591e8faf9f37777db372c64adda5a0cf14e83aaa7207d81551020dbecfd19"
+    },
+    "startup-contract.log": {
+      "bytes": 146,
+      "sha256": "b58b2eb0109e732699d31a15c763113c170a25b03964d7727915f6ce73b460d1"
+    },
+    "vm-contract.log": {
+      "bytes": 134,
+      "sha256": "97ce07e6dc167f6e9cff1bf7faa57cc3052217d7740ce92ae75f9e19f5fc688c"
+    }
+  },
+  "format": 1,
+  "full_darling_build": false,
+  "guest_execution_qualified": false,
+  "kind": "darling-composefs-selection-local-checks",
+  "native_execution_performed": false,
+  "results": {
+    "authoring": {
+      "log": "authoring.log",
+      "passed": 16
+    },
+    "cmake": {
+      "configured": true,
+      "log": "cmake-configure.log",
+      "path_checks": "cmake-path-checks.json",
+      "selector_test_discovered": true
+    },
+    "coordinator": {
+      "log": "coordinator.log",
+      "passed": 71
+    },
+    "native_consumer": {
+      "build": "consumer-build.json",
+      "ordinary_refusal": "consumer-refusal.json"
+    },
+    "offline_recovery": {
+      "passed": 5,
+      "receipt": "recovery-tests.json"
+    },
+    "real_main_syntax": {
+      "receipt": "main-syntax.json",
+      "variants": [
+        "disabled",
+        "configured"
+      ]
+    },
+    "receipt_size": {
+      "modeled_only": true,
+      "receipt": "receipt-size-model.json"
+    },
+    "selector": {
+      "log": "selector.log",
+      "passed": 43
+    },
+    "startup_contract": {
+      "log": "startup-contract.log",
+      "passed": 47
+    },
+    "vm_contract": {
+      "log": "vm-contract.log",
+      "passed": 22,
+      "skip": "Existing local copied-runtime-loader prerequisite",
+      "skipped": 1,
+      "tests": 23
+    }
+  },
+  "root_base_commit": "4120b8bcb0916b464c7a166db1df5786744bcf38",
+  "runtime_admitted": false,
+  "server_commit": "6c4c5c77bbf338f95f161080e74333d34ebcc255",
+  "server_tree": "af77a0f244701139229e7011d611dc79a1225324",
+  "unchanged_sudo": "NOT_QUALIFIED"
+}

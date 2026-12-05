@@ -368,6 +368,9 @@ if (Python3_Interpreter_FOUND)
 	add_test(NAME image_generation_publisher
 		COMMAND ${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/image-generation.py)
 	set_tests_properties(image_generation_publisher PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	add_test(NAME composefs_installation_selection
+		COMMAND ${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/composefs-installation-selection.py)
+	set_tests_properties(composefs_installation_selection PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
 	add_test(NAME complete_image_envelope
 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
 			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/complete-image-envelope.py)

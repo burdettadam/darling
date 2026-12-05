@@ -1,0 +1,8 @@
+{
+  "suite": "tools/upstream-sudo/composefs-backing/test-selection-recovery.py",
+  "tests": 5,
+  "passed": true,
+  "elapsed_seconds": 0.081,
+  "execution": "delegated local check; final independent-policy binding included",
+  "native_execution": false
+}

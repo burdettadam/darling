@@ -240,6 +240,7 @@ class ContractTests(unittest.TestCase):
             self.assertFalse(result['startup_owner_joined'])
             self.assertFalse(result['source_fd_contract_joined'])
             self.assertFalse(result['startup_coordinator_joined'])
+            self.assertFalse(result['installed_selector_joined'])
             self.assertFalse(result['runtime_admitted'])
 
     def test_native_schema_remains_accepted(self):
@@ -304,6 +305,7 @@ class ContractTests(unittest.TestCase):
                                     ('authority_joined', 1), ('capture_drop_joined', 1),
                                     ('startup_owner_joined', False), ('startup_owner_joined', 1),
                                     ('startup_coordinator_joined', False), ('startup_coordinator_joined', 1),
+                                    ('installed_selector_joined', False), ('installed_selector_joined', 1),
                                     ('consumer_sha256', '0' * 64),
                                     ('authority_source_digest', '0' * 64), ('server_commit', '0' * 40)):
             evidence = receipt(authority)

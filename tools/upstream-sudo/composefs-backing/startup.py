@@ -13,6 +13,8 @@ operations use the already pinned upstream helper; no collector is implemented
 here and no namespace reference is silently held by the GC observer.
 """
 import ctypes
+from collections import Counter
+import copy
 import errno
 import fcntl
 import json
@@ -39,16 +41,146 @@ def load(name, path):
 
 
 backing = load('composefs_startup_backing', HERE / 'run.py')
+selector_author = load('composefs_startup_selector_author', HERE.parents[1] / 'install' / 'select-composefs-installation.py')
 native, shared = backing.native, backing.shared
 require, encoded = backing.require, backing.encoded
 FACTORY_ERRORS = {'unprotected-helper': -errno.EPERM, 'unprotected-ancestry': -errno.EPERM,
-                  'runtime-mismatch': -errno.ENOEXEC, 'selection-mismatch': -errno.EINVAL}
+                  'runtime-mismatch': -errno.ENOEXEC, 'selection-mismatch': -errno.EINVAL,
+                  'missing-selection': -errno.ENOENT, 'malformed-selection': -errno.EINVAL,
+                  'launcher-mismatch': -errno.EPERM, 'helper-hash-mismatch': -errno.ESTALE,
+                  'stale-selection': -errno.ESTALE}
 BLOCKED_HELPER_CASES = ('helper-timeout', 'helper-parent-kill')
 CASES = ('normal', 'helper-failure', 'capture-failure', 'parent-kill', 'namespace-pin',
          *FACTORY_ERRORS, *BLOCKED_HELPER_CASES)
 MAX_OUTPUT = 128 * 1024
 MAX_RESULT = 160 * 1024
+MAX_EXPANDED_DETAILS = 1024 * 1024
+MAX_DETAIL_DEPTH = 64
 ENVIRONMENT = {'PATH': '/usr/bin:/bin', 'LC_ALL': 'C', 'LANG': 'C'}
+VOLUME_ID = 'a7' + '00' * 14 + '31'
+
+
+# Only provenance detail is interned; qualification and lifecycle outcomes stay
+# inline. Each reference restores an identical JSON value, including measured
+# paths, with an independent digest. No source observation is discarded.
+DETAIL_FIELDS = ('build', 'external_objects', 'command', 'commands', 'instance', 'owner',
+                 'remove_ref', 'live_gc', 'retired_gc', 'namespace_only_gc', 'selector')
+
+
+def compact_details(value):
+    require('detail_table' not in value, 'startup detail table already exists')
+    counts, originals = Counter(), {}
+    def visit(item):
+        if isinstance(item, (dict, list, str)):
+            if isinstance(item, dict):
+                require('detail_ref' not in item, 'reserved startup detail reference in source data')
+            raw = encoded(item)
+            if len(raw) >= 32:
+                counts[raw] += 1
+                originals.setdefault(raw, item)
+        if isinstance(item, dict):
+            for child in item.values():
+                visit(child)
+        elif isinstance(item, list):
+            for child in item:
+                visit(child)
+    for row in value.get('cases', {}).values():
+        for field in DETAIL_FIELDS:
+            if field in row:
+                visit(row[field])
+    chosen = {raw for raw, count in counts.items() if (len(raw) - 24) * count > len(raw) + 110}
+    table, references = [], {}
+    def replace(item):
+        raw = encoded(item)
+        if raw in chosen:
+            if raw not in references:
+                references[raw] = len(table)
+                table.append({'sha256': backing.sha256(raw), 'value': originals[raw]})
+            return {'detail_ref': references[raw]}
+        if isinstance(item, dict):
+            return {key: replace(child) for key, child in item.items()}
+        if isinstance(item, list):
+            return [replace(child) for child in item]
+        return item
+    for row in value.get('cases', {}).values():
+        for field in DETAIL_FIELDS:
+            if field in row:
+                row[field] = replace(row[field])
+    value['detail_table'] = table
+    return value
+
+
+def expanded_details(value):
+    """Restore exact measured detail before validating or inspecting a receipt."""
+    require(isinstance(value, dict), 'startup lifecycle receipt is not an object')
+    table = value.get('detail_table', [])
+    require(isinstance(table, list) and len(table) <= 4096, 'startup detail table exceeds its bound')
+    sizes, depths, used = [], [], set()
+    def measure(item, depth=0, path=(), references=False):
+        require(depth <= MAX_DETAIL_DEPTH, 'startup detail nesting exceeds its bound')
+        allowed = references and len(path) >= 3 and path[0] == 'cases' and path[2] in DETAIL_FIELDS
+        if isinstance(item, dict) and 'detail_ref' in item:
+            index = item['detail_ref']
+            require(allowed and set(item) == {'detail_ref'} and type(index) is int and 0 <= index < len(sizes),
+                    'startup detail reference is malformed or outside provenance fields')
+            require(depth + depths[index] <= MAX_DETAIL_DEPTH, 'startup expanded detail nesting exceeds its bound')
+            used.add(index)
+            return sizes[index], depths[index]
+        if isinstance(item, dict):
+            require('detail_table' not in item and all(type(key) is str for key in item),
+                    'nested startup detail table or invalid JSON key')
+            size, subtree_depth = 2 + max(0, len(item) - 1), 0
+            children = ((key, child) for key, child in item.items())
+        elif isinstance(item, list):
+            size, subtree_depth = 2 + max(0, len(item) - 1), 0
+            children = enumerate(item)
+        else:
+            require(item is None or type(item) in (str, int, float, bool), 'startup detail is not JSON data')
+            size = len(encoded(item)) - 1
+            require(size + 1 <= MAX_EXPANDED_DETAILS, 'startup restored details exceed their allocation bound')
+            return size, 0
+        for key, child in children:
+            if isinstance(item, dict):
+                size += len(encoded(key))  # Quoted key plus colon, replacing encoded's final LF.
+            child_size, child_depth = measure(child, depth + 1, path + (key,), references)
+            size += child_size
+            subtree_depth = max(subtree_depth, child_depth + 1)
+            require(size + 1 <= MAX_EXPANDED_DETAILS, 'startup restored details exceed their allocation bound')
+        return size, subtree_depth
+    table_bytes = 2
+    for entry in table:
+        require(isinstance(entry, dict) and set(entry) == {'sha256', 'value'}, 'startup detail entry fields differ')
+        size, depth = measure(entry['value'])
+        entry_size, unused_depth = measure(entry)
+        table_bytes += entry_size + (1 if sizes else 0)
+        require(table_bytes <= MAX_RESULT, 'startup detail table exceeds its wire bound')
+        require(entry['sha256'] == backing.sha256(encoded(entry['value'])), 'startup detail content digest differs')
+        sizes.append(size)
+        depths.append(depth)
+    output = {key: child for key, child in value.items() if key != 'detail_table'}
+    # Complete the allocation and depth preflight before making any expanded
+    # copies. Count punctuation and keys once, and each reference's full value.
+    size, unused_depth = measure(output, references='detail_table' in value)
+    require(size + 1 <= MAX_EXPANDED_DETAILS and used == set(range(len(table))),
+            'startup restored details exceed their bound or contain unreferenced content')
+    if 'detail_table' not in value:
+        return value
+    require(len(encoded(value)) <= MAX_RESULT, 'startup compact details exceed their wire bound')
+    require(isinstance(output.get('cases'), dict) and all(isinstance(row, dict) for row in output['cases'].values()),
+            'startup detail case objects are absent')
+    def restore(item):
+        if isinstance(item, dict) and 'detail_ref' in item:
+            return copy.deepcopy(table[item['detail_ref']]['value'])
+        if isinstance(item, dict):
+            return {key: restore(child) for key, child in item.items()}
+        if isinstance(item, list):
+            return [restore(child) for child in item]
+        return item
+    output['cases'] = {name: {key: restore(child) if key in DETAIL_FIELDS else child for key, child in row.items()}
+                       for name, row in value.get('cases', {}).items()}
+    require(len(encoded(output)) == size + 1 <= MAX_EXPANDED_DETAILS,
+            'startup restored detail size differs from its preflight')
+    return output
 
 
 def _enter_instance():
@@ -327,6 +459,9 @@ def installation_refusal(value, name):
     require(name in FACTORY_ERRORS and isinstance(value, dict) and
             value.get('phase') == 'installation-refused' and type(value.get('error')) is int and
             value['error'] == FACTORY_ERRORS[name] and value.get('child_reaped') is True and
+            value.get('descriptors_retired') is True and value.get('selector_invoked') is True and
+            value.get('installed_selector_joined') is True and
+            value.get('selector_record_replaced') is (name == 'stale-selection') and
             value.get('capture_entered') is False and value.get('helper_started') is False and
             value.get('startup_coordinator_joined') is True,
             'protected installation refusal or child retirement differs')
@@ -400,6 +535,7 @@ def owner_observation(actor, value, initial, target, uid, gid, namespace):
             value.get('native_transition') is True and value.get('typed_handoff_completed') is True and
             value.get('startup_owner_consumed') is True and value.get('launchd_waiting') is True and
             value.get('startup_coordinator_joined') is True and value.get('strict_helper_policy_enforced') is True and
+            value.get('installed_selector_joined') is True and value.get('selector_invoked') is True and
             value.get('host_pid') == actor.pid and value.get('launchd_pid') == actor.launchd_pid and
             value.get('dumpable') == 0 and type(value.get('retained_descriptors')) is int and
             value['retained_descriptors'] == 1, 'startup coordinator did not complete its confined typed handoff')
@@ -440,6 +576,7 @@ def validate_owner_final(value, entry_count):
                 'startup_owner_consumed', 'native_transition_completed', 'descriptors_retired',
                 'explicit_guest_policy_enforced', 'shared_paths_and_descriptions', 'signal_mask_restored',
                 'launchd_access_denied', 'instance_mount_namespace_preserved', 'startup_coordinator_joined',
+                'installed_selector_joined', 'selector_invoked',
                 'real_startup_directories_preserved', 'coordinator_ready_guard_completed')),
             'startup owner did not demonstrate the complete selected handoff and retirement')
     return observations
@@ -479,7 +616,27 @@ def gc_observation(probe, repo, selected, parts, images, *, retained):
             'observer_outside_instance': True}
 
 
-def installation_fixture(case_root, fixture, probe, name):
+def selector_observation(path):
+    try:
+        state = path.lstat()
+    except FileNotFoundError:
+        return {'present': False, 'path': str(path)}
+    require(stat.S_ISREG(state.st_mode) and state.st_nlink == 1 and state.st_uid == state.st_gid == 0 and
+            stat.S_IMODE(state.st_mode) == 0o600 and 0 < state.st_size <= 4096,
+            'fixture selector native protection or bound differs')
+    raw = backing.read_regular(path, 4096)
+    require(len(raw) == state.st_size and shared.identity(path.lstat()) == shared.identity(state),
+            'fixture selector changed during observation')
+    try:
+        record = selector_author.contract.json_input(raw)
+    except (ValueError, UnicodeError):
+        record = None
+    return {'present': True, 'path': str(path), 'identity': list(shared.identity(state)),
+        'uid': state.st_uid, 'gid': state.st_gid, 'mode': stat.S_IMODE(state.st_mode), 'links': state.st_nlink,
+        'bytes': len(raw), 'sha256': backing.sha256(raw), 'record': record}
+
+
+def installation_fixture(case_root, fixture, probe, name, uid, gid):
     installed = case_root / 'installed'
     installed.mkdir(mode=0o700)
     code, target, generation = installed / 'code', installed / 'mount', installed / 'generation'
@@ -509,6 +666,33 @@ def installation_fixture(case_root, fixture, probe, name):
     image_path = backing.object_path(repo, image['object_path'])
     prefix = case_root / 'legacy-prefix'
     prefix.mkdir(mode=0o700)
+    choice = selector_author.authored(selected['generation_id'], selected['manifest_sha256'],
+        image['digest'], VOLUME_ID, backing.sha256(helper_bytes), uid, gid)
+    expected_choice = dict(choice)
+    publication = selector_author.publish_native(installed, choice)
+    require(publication.get('status') == 'selection-published-unadmitted' and
+            publication.get('selection_published') is True and publication.get('image_fsverity_measured') is True,
+            'actual native selector authoring did not publish the explicit protected choice')
+    record_path = installed / 'selection.json'
+    valid_raw = backing.read_regular(record_path, 4096)
+    require(selector_author.contract.json_input(valid_raw) == choice and
+            publication.get('selection_sha256') == backing.sha256(valid_raw),
+            'actual native selector publication readback differs')
+    if name == 'selection-mismatch':
+        choice['volume_id'] = '0' * 32
+    elif name == 'launcher-mismatch':
+        choice['launcher_uid'] = uid + 1
+    elif name == 'helper-hash-mismatch':
+        choice['helper_sha256'] = ('1' if choice['helper_sha256'][0] != '1' else '2') + choice['helper_sha256'][1:]
+    if name == 'missing-selection':
+        record_path.unlink()
+    elif name == 'malformed-selection':
+        record_path.write_bytes(b'{invalid-selection\n')
+    elif name in ('selection-mismatch', 'launcher-mismatch', 'helper-hash-mismatch'):
+        record_path.write_bytes(encoded(choice))
+    elif name == 'stale-selection':
+        shared.write_new(installed / 'selection.next', valid_raw, 0o600)
+    selector = {'publication': publication, 'expected': expected_choice, 'before': selector_observation(record_path)}
     if name == 'unprotected-helper':
         helper.chmod(0o777)
     elif name == 'unprotected-ancestry':
@@ -523,6 +707,7 @@ def installation_fixture(case_root, fixture, probe, name):
     return {'installed': installed, 'helper': helper, 'target': target, 'generation': generation,
         'repo': repo, 'built': built, 'parts': parts, 'image': image, 'image_path': image_path,
         'selection': selected, 'legacy_lower': fixture['generations']['a']['tree'], 'legacy_prefix': prefix,
+        'selector': selector,
         'metadata_original': metadata_original, 'metadata_restored': False,
         'helper_sha256': backing.sha256(helper_bytes)}
 
@@ -547,6 +732,7 @@ def _case(root, fixture, uid, gid, name, outer_namespace):
     result = {'name': name, 'status': 'failed', 'commands': [], 'all_children_reaped': False,
               'namespace_retired': False, 'root_fixture_removed': False,
               'startup_owner_joined': False, 'startup_coordinator_joined': False,
+              'installed_selector_joined': False,
               'production_startup': False, **backing.UNQUALIFIED}
     actor, namespace_pin, case_root, pin, repository_lock, inputs = None, None, None, None, None, None
     try:
@@ -565,7 +751,7 @@ def _case(root, fixture, uid, gid, name, outer_namespace):
             'uid': state.st_uid, 'gid': state.st_gid, 'mode': stat.S_IMODE(state.st_mode),
             'object_limit': native.OBJECT_LIMIT, 'total_byte_limit': native.TOTAL_LIMIT}
         probe = backing.Probe(fixture['probe'], fixture['runtime'], result['commands'])
-        inputs = installation_fixture(case_root, fixture, probe, name)
+        inputs = installation_fixture(case_root, fixture, probe, name, uid, gid)
         target, repo, built, parts = (inputs[key] for key in ('target', 'repo', 'built', 'parts'))
         selected = inputs['image']['digest']
         subject = 'b' if name == 'capture-failure' else 'a'
@@ -580,7 +766,7 @@ def _case(root, fixture, uid, gid, name, outer_namespace):
         selection = inputs['selection']
         result.update(build=built, external_objects=parts, installed_helper_sha256=inputs['helper_sha256'],
             independently_selected_digest=selected, collection_subject_digest=collection_digest,
-            collection_subject_generation=subject, preserved_generation=preserved)
+            collection_subject_generation=subject, preserved_generation=preserved, selector=inputs['selector'])
         command = [fixture['runtime']['loader'], '--library-path', fixture['runtime']['library_path'],
             str(fixture['consumer']), '--startup-owner', str(inputs['generation']), selection['generation_id'],
             selection['manifest_sha256'], str(inputs['image_path']), selected, str(target), str(uid), str(gid),
@@ -656,6 +842,8 @@ def _case(root, fixture, uid, gid, name, outer_namespace):
                 result['terminal'] = actor.finish(0)
         actor.close()
         actor = None
+        result['selector']['after'] = selector_observation(inputs['installed'] / 'selection.json')
+        validate_selector(result)
         result['all_children_reaped'] = True
         if repository_lock is not None:
             os.close(repository_lock)
@@ -677,9 +865,11 @@ def _case(root, fixture, uid, gid, name, outer_namespace):
         require(not list(target.iterdir()) and namespace_identity('self') == outer_namespace,
                 'startup mount escaped the instance namespace')
         result.update(namespace_retired=True, outside_mountpoint_empty=True, status='completed',
-                      startup_owner_joined=True, startup_coordinator_joined=True)
+                      startup_owner_joined=True, startup_coordinator_joined=True, installed_selector_joined=True)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         result.update(error=type(error).__name__ + ': ' + str(error))
+        if isinstance(error, selector_author.SelectionError):
+            result['selector_publication_failure'] = error.receipt
         if actor is not None:
             result['actor_diagnostics'] = actor.diagnostics()
     finally:
@@ -712,15 +902,81 @@ def _case(root, fixture, uid, gid, name, outer_namespace):
             if pin is not None:
                 os.close(pin)
     if result['status'] != 'completed' or result['root_fixture_removed'] is not True:
-        result['startup_owner_joined'] = result['startup_coordinator_joined'] = False
+        result['startup_owner_joined'] = result['startup_coordinator_joined'] = result['installed_selector_joined'] = False
     backing.compact_command_duplicates(result)
     return result
 
 
+def validate_selector(row):
+    """Join actual authoring, protected file readback and native selector outcome."""
+    name, selector = row['name'], row.get('selector')
+    require(isinstance(selector, dict), 'installed selector observations are absent')
+    expected, published = selector.get('expected'), selector.get('publication')
+    require(isinstance(expected, dict) and selector_author.validated_choice(expected) == expected,
+            'independent installed selection is not canonical')
+    require(expected['image_fsverity_sha256'] == row['independently_selected_digest'] and
+            expected['helper_sha256'] == row['installed_helper_sha256'] and expected['volume_id'] == VOLUME_ID and
+            expected['launcher_uid'] == expected['launcher_gid'] == 1001,
+            'installed selection does not bind measured helper/image and current launcher')
+    command = row.get('command')
+    require(isinstance(command, list) and command.count('--startup-owner') == 1,
+            'startup invocation evidence is absent')
+    at = command.index('--startup-owner')
+    require(len(command) - at in (12, 13) and command[at + 2] == expected['generation_id'] and
+            command[at + 3] == expected['manifest_sha256'] and command[at + 5] == expected['image_fsverity_sha256'] and
+            command[at + 7:at + 9] == [str(expected['launcher_uid']), str(expected['launcher_gid'])] and
+            command[at + 9] == str(Path(row['fixture']['path']) / 'installed'),
+            'installed selector does not bind the independently invoked generation and launcher')
+    require(isinstance(published, dict) and published.get('status') == 'selection-published-unadmitted' and
+            published.get('publication_attempted') is True and published.get('selection_published') is True and
+            published.get('native_root_protection_observed') is True and published.get('development_untrusted') is False and
+            published.get('image_fsverity_measured') is True and published.get('pending_cleanup') == 'published-retained' and
+            all(published.get(key) is False for key in selector_author.contract.FALSE_QUALIFICATIONS) and
+            published.get('trusted_selection_qualified') is False and
+            published.get('selection_sha256') == backing.sha256(encoded(expected)),
+            'actual native installer publication is incomplete or admits a guest')
+    before, after = selector.get('before'), selector.get('after')
+    path = str(Path(row['fixture']['path']) / 'installed' / 'selection.json')
+    require(isinstance(before, dict) and isinstance(after, dict) and
+            before.get('path') == after.get('path') == published.get('selection_path') == path,
+            'installed selector pathname differs from the fixed instance')
+    if name == 'missing-selection':
+        require(before == after == {'present': False, 'path': path}, 'missing selector was substituted or recreated')
+        return
+    require(before.get('present') is True and after.get('present') is True and
+            before.get('uid') == before.get('gid') == 0 and type(before.get('mode')) is int and
+            before['mode'] == 0o600 and type(before.get('links')) is int and before['links'] == 1 and
+            isinstance(before.get('identity'), list) and len(before['identity']) == 2 and
+            all(type(number) is int and number >= 0 for number in before['identity']),
+            'installed selector protection or identity differs')
+    observed = dict(expected)
+    if name == 'selection-mismatch':
+        observed['volume_id'] = '0' * 32
+    elif name == 'launcher-mismatch':
+        observed['launcher_uid'] += 1
+    elif name == 'helper-hash-mismatch':
+        original = observed['helper_sha256']
+        observed['helper_sha256'] = ('1' if original[0] != '1' else '2') + original[1:]
+    raw = b'{invalid-selection\n' if name == 'malformed-selection' else encoded(observed)
+    require(before.get('record') == (None if name == 'malformed-selection' else observed) and
+            type(before.get('bytes')) is int and before['bytes'] == len(raw) and
+            before.get('sha256') == backing.sha256(raw), 'installed selector bytes differ from the controlled authored choice')
+    if name == 'stale-selection':
+        require(after.get('identity') != before['identity'] and isinstance(after.get('identity'), list) and
+                len(after['identity']) == 2 and all(type(number) is int and number >= 0 for number in after['identity']) and
+                {key: item for key, item in after.items() if key != 'identity'} ==
+                {key: item for key, item in before.items() if key != 'identity'},
+                'stale selector case did not replace only the exact protected inode')
+    else:
+        require(after == before, 'installed selector changed while the native case ran')
+
+
 def validate_result(value):
+    value = expanded_details(value)
     require(isinstance(value, dict) and value.get('kind') == 'darling-composefs-startup-lifecycle' and
             value.get('status') == 'completed' and value.get('startup_owner_joined') is True and
             value.get('startup_coordinator_joined') is True and value.get('production_startup') is False and
+            value.get('installed_selector_joined') is True and
             all(value.get(key) is False for key in backing.UNQUALIFIED) and
             all(value.get(key) is True for key in ('all_children_reaped', 'outer_mounts_unchanged',
                 'same_existing_namespace_through_capture', 'upstream_gc_lifetime_verified')),
@@ -732,12 +988,13 @@ def validate_result(value):
     for name, row in cases.items():
         require(isinstance(row, dict) and row.get('name') == name and row.get('status') == 'completed' and
                 row.get('production_startup') is False and all(row.get(key) is False for key in backing.UNQUALIFIED) and
-                all(row.get(key) is True for key in ('startup_owner_joined', 'startup_coordinator_joined',
+                all(row.get(key) is True for key in ('startup_owner_joined', 'startup_coordinator_joined', 'installed_selector_joined',
                     'all_children_reaped', 'namespace_retired', 'outside_mountpoint_empty', 'root_fixture_removed')) and
                 row.get('retired_gc', {}).get('selected_unique_retained') is False and
                 row['retired_gc'].get('selected_image_retained') is False and
                 row['retired_gc'].get('remaining_generation_preserved') is True,
                 'startup lifecycle case or retired-GC proof is incomplete: ' + name)
+        validate_selector(row)
         subject = 'b' if name == 'capture-failure' else 'a'
         require(row.get('collection_subject_generation') == subject and
                 row.get('preserved_generation') == ('a' if subject == 'b' else 'b') and
@@ -788,6 +1045,7 @@ def validate_result(value):
         else:
             require(row.get('ready', {}).get('startup_coordinator_joined') is True and
                     row['ready'].get('strict_helper_policy_enforced') is True and
+                    row['ready'].get('installed_selector_joined') is True and row['ready'].get('selector_invoked') is True and
                     row.get('live_gc', {}).get('selected_unique_retained') is True and
                     row['live_gc'].get('selected_image_retained') is True and
                     all(row.get('owner', {}).get(key) is True for key in ('namespace_unchanged',
@@ -808,6 +1066,7 @@ def validate_result(value):
 def run_cases(root, fixture, uid, gid):
     result = {'kind': 'darling-composefs-startup-lifecycle', 'status': 'failed', 'cases': {},
               'startup_owner_joined': False, 'startup_coordinator_joined': False,
+              'installed_selector_joined': False,
               'all_children_reaped': False, 'outer_mounts_unchanged': False,
               'same_existing_namespace_through_capture': False, 'upstream_gc_lifetime_verified': False,
               'production_startup': False, **backing.UNQUALIFIED}
@@ -821,7 +1080,8 @@ def run_cases(root, fixture, uid, gid):
             row = _case(root, fixture, uid, gid, name, namespace)
             result['cases'][name] = row
             require(row.get('status') == 'completed' and row.get('startup_owner_joined') is True and
-                    row.get('startup_coordinator_joined') is True, 'startup lifecycle case failed: ' + name)
+                    row.get('startup_coordinator_joined') is True and row.get('installed_selector_joined') is True,
+                    'startup lifecycle case failed: ' + name)
         try:
             os.waitpid(-1, os.WNOHANG)
         except ChildProcessError:
@@ -830,12 +1090,13 @@ def run_cases(root, fixture, uid, gid):
             namespace == namespace_identity('self')
         require(result['all_children_reaped'] and result['outer_mounts_unchanged'],
                 'startup lifecycle cleanup did not preserve the outer supervisor')
-        result.update(status='completed', startup_owner_joined=True, startup_coordinator_joined=True,
+        result.update(status='completed', startup_owner_joined=True, startup_coordinator_joined=True, installed_selector_joined=True,
                       same_existing_namespace_through_capture=True, upstream_gc_lifetime_verified=True)
         validate_result(result)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
-        result.update(status='failed', startup_owner_joined=False, startup_coordinator_joined=False,
+        result.update(status='failed', startup_owner_joined=False, startup_coordinator_joined=False, installed_selector_joined=False,
                       error=type(error).__name__ + ': ' + str(error))
     result['elapsed_ms'] = round((time.monotonic() - started) * 1000, 3)
+    compact_details(result)
     require(len(encoded(result)) <= MAX_RESULT, 'startup lifecycle receipt exceeds its transport allowance')
     return result

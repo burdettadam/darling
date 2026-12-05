@@ -19,23 +19,56 @@ api = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(api)
 
 
+def model_selector(name, image='a' * 64, root=None):
+    expected = api.selector_author.authored('a' * 32, 'b' * 64, image, api.VOLUME_ID, 'f' * 64, 1001, 1001)
+    path = (root or '/root/darling-image-control-' + name) + '/installed/selection.json'
+    published = {'status': 'selection-published-unadmitted', 'publication_attempted': True,
+        'selection_published': True, 'native_root_protection_observed': True, 'development_untrusted': False,
+        'image_fsverity_measured': True, 'pending_cleanup': 'published-retained',
+        'selection_sha256': api.backing.sha256(api.encoded(expected)), 'selection_path': path,
+        'trusted_selection_qualified': False, **api.selector_author.contract.FALSE_QUALIFICATIONS}
+    record = dict(expected)
+    if name == 'selection-mismatch':
+        record['volume_id'] = '0' * 32
+    elif name == 'launcher-mismatch':
+        record['launcher_uid'] += 1
+    elif name == 'helper-hash-mismatch':
+        record['helper_sha256'] = '1' + record['helper_sha256'][1:]
+    raw = b'{invalid-selection\n' if name == 'malformed-selection' else api.encoded(record)
+    before = {'present': True, 'path': path, 'identity': [10, 20], 'uid': 0, 'gid': 0,
+        'mode': 0o600, 'links': 1, 'bytes': len(raw), 'sha256': api.backing.sha256(raw),
+        'record': None if name == 'malformed-selection' else record}
+    if name == 'missing-selection':
+        before = {'present': False, 'path': path}
+    after = copy.deepcopy(before)
+    if name == 'stale-selection':
+        after['identity'][1] += 1
+    return {'expected': expected, 'publication': published, 'before': before, 'after': after}
+
+
 def model():
     # Deliberately modeled receipt; acceptance tests cannot qualify native mounts.
     value = {'kind': 'darling-composefs-startup-lifecycle', 'status': 'completed',
-        'startup_owner_joined': True, 'startup_coordinator_joined': True,
+        'startup_owner_joined': True, 'startup_coordinator_joined': True, 'installed_selector_joined': True,
         'production_startup': False, 'entry_count': 12,
         'all_children_reaped': True, 'outer_mounts_unchanged': True,
         'same_existing_namespace_through_capture': True, 'upstream_gc_lifetime_verified': True,
         'cases': {}, **api.backing.UNQUALIFIED}
     for name in api.CASES:
         row = {'name': name, 'status': 'completed', 'startup_owner_joined': True,
-            'startup_coordinator_joined': True, 'all_children_reaped': True,
+            'startup_coordinator_joined': True, 'installed_selector_joined': True, 'all_children_reaped': True,
             'namespace_retired': True, 'outside_mountpoint_empty': True, 'root_fixture_removed': True,
             'production_startup': False, 'retired_gc': {'selected_unique_retained': False,
                 'selected_image_retained': False, 'remaining_generation_preserved': True}, **api.backing.UNQUALIFIED}
         subject = 'b' if name == 'capture-failure' else 'a'
         row.update(independently_selected_digest=subject * 64, collection_subject_digest=subject * 64,
             collection_subject_generation=subject, preserved_generation='a' if subject == 'b' else 'b')
+        row.update(selector=model_selector(name, subject * 64), installed_helper_sha256='f' * 64,
+                   fixture={'path': '/root/darling-image-control-' + name})
+        installed = row['fixture']['path'] + '/installed'
+        row['command'] = ['/modeled-consumer', '--startup-owner', installed + '/generation', 'a' * 32,
+            'b' * 64, installed + '/image', subject * 64, installed + '/mount', '1001', '1001',
+            installed, '/modeled-lower', '/modeled-prefix']
         row['terminal'] = {'returncode': 72 if name in api.FACTORY_ERRORS else
             71 if name in ('helper-failure', 'capture-failure', 'helper-timeout') else
             -signal.SIGKILL if name in ('parent-kill', 'helper-parent-kill') else 0,
@@ -44,7 +77,9 @@ def model():
             row.update(installation_refused=True, capture_entered=False, readiness_published=False,
                 helper_started=False, installation_refusal={'phase': 'installation-refused',
                     'error': api.FACTORY_ERRORS[name], 'child_reaped': True, 'capture_entered': False,
-                    'helper_started': False, 'startup_coordinator_joined': True})
+                    'helper_started': False, 'startup_coordinator_joined': True, 'installed_selector_joined': True,
+                    'selector_invoked': True, 'descriptors_retired': True,
+                    'selector_record_replaced': name == 'stale-selection'})
         elif name == 'helper-failure':
             row.update(helper_failure_refused=True, capture_entered=False, readiness_published=False,
                 helper_failure_uses_real_binary=True, repository_metadata_restored=True)
@@ -67,7 +102,8 @@ def model():
                 mounted_image_policy_mismatch=True)
         else:
             row.update(live_gc={'selected_unique_retained': True, 'selected_image_retained': True},
-                ready={'startup_coordinator_joined': True, 'strict_helper_policy_enforced': True},
+                ready={'startup_coordinator_joined': True, 'strict_helper_policy_enforced': True,
+                       'installed_selector_joined': True, 'selector_invoked': True},
                 owner={key: True for key in ('namespace_unchanged', 'no_data_descriptor_before_release',
                     'real_startup_directories_preserved', 'ready_child_guard_retained')})
             if name == 'parent-kill':
@@ -80,7 +116,7 @@ def model():
                         'explicit_guest_policy_enforced', 'shared_paths_and_descriptions',
                         'signal_mask_restored', 'launchd_access_denied', 'instance_mount_namespace_preserved',
                         'startup_coordinator_joined', 'real_startup_directories_preserved',
-                        'coordinator_ready_guard_completed')}}
+                        'coordinator_ready_guard_completed', 'installed_selector_joined', 'selector_invoked')}}
         if name == 'namespace-pin':
             row.update(namespace_only_gc={'selected_unique_retained': True, 'selected_image_retained': True},
                 namespace_pin_outlived_all_processes=True, namespace_pin_closed=True)
@@ -93,7 +129,7 @@ class EvidenceContract(unittest.TestCase):
         value = model()
         api.validate_result(value)
         self.assertEqual(set(value['cases']), set(api.CASES))
-        self.assertEqual(len(value['cases']), 11)
+        self.assertEqual(len(value['cases']), 16)
         self.assertFalse(value['production_startup'])
         self.assertTrue(all(value[key] is False for key in api.backing.UNQUALIFIED))
 
@@ -146,6 +182,7 @@ class EvidenceContract(unittest.TestCase):
     def test_ready_requires_strict_coordinator_and_preserved_namespace_owners(self):
         for name in ('normal', 'parent-kill', 'namespace-pin'):
             for section, key in (('ready', 'strict_helper_policy_enforced'), ('ready', 'startup_coordinator_joined'),
+                    ('ready', 'installed_selector_joined'), ('ready', 'selector_invoked'),
                     ('owner', 'namespace_unchanged'), ('owner', 'real_startup_directories_preserved'),
                     ('owner', 'ready_child_guard_retained')):
                 value = model()
@@ -209,7 +246,9 @@ class EvidenceContract(unittest.TestCase):
             api.installation_refusal(phase, name)
             for key, substitute in (('child_reaped', False), ('helper_started', True),
                     ('capture_entered', True), ('error', 0), ('error', False),
-                    ('startup_coordinator_joined', False)):
+                    ('startup_coordinator_joined', False), ('installed_selector_joined', False),
+                    ('descriptors_retired', False), ('selector_invoked', False),
+                    ('selector_record_replaced', name != 'stale-selection')):
                 with self.subTest(case=name, key=key), self.assertRaises(ValueError):
                     api.installation_refusal({**phase, key: substitute}, name)
 
@@ -242,6 +281,135 @@ class EvidenceContract(unittest.TestCase):
             value['cases'][name]['observer_repository_lock_retired'] = False
             with self.subTest(case=name, key='lock'), self.assertRaises(ValueError):
                 api.validate_result(value)
+
+
+class InstalledSelectorEvidence(unittest.TestCase):
+    def test_selector_join_requires_literal_true_at_both_levels(self):
+        for substitute in (False, 1, None):
+            for level in ('overall', 'case'):
+                value = model()
+                target = value if level == 'overall' else value['cases']['normal']
+                target['installed_selector_joined'] = substitute
+                with self.subTest(level=level, value=substitute), self.assertRaises(ValueError):
+                    api.validate_result(value)
+
+    def test_publication_requires_native_measurement_and_no_guest_qualification(self):
+        for key, substitute in (('publication_attempted', False), ('selection_published', False),
+                ('native_root_protection_observed', False), ('image_fsverity_measured', False),
+                ('development_untrusted', True), ('trusted_selection_qualified', True),
+                ('selection_sha256', '0' * 64), ('pending_cleanup', 'unknown')):
+            row = model()['cases']['normal']
+            row['selector']['publication'][key] = substitute
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api.validate_selector(row)
+
+    def test_record_bytes_and_protection_cannot_be_replaced_by_a_success_flag(self):
+        for key, substitute in (('sha256', '0' * 64), ('bytes', 0), ('uid', 1001),
+                ('mode', 0o666), ('links', 2), ('path', '/tmp/selection.json'), ('record', None)):
+            row = model()['cases']['normal']
+            row['selector']['before'][key] = substitute
+            row['selector']['after'][key] = substitute
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api.validate_selector(row)
+
+    def test_installed_choice_remains_bound_to_the_independent_actor_arguments(self):
+        for index, substitute in ((3, 'c' * 32), (4, 'c' * 64), (6, 'c' * 64),
+                (8, '1002'), (9, '1002'), (10, '/different-installation')):
+            row = model()['cases']['normal']
+            row['command'][index] = substitute
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                api.validate_selector(row)
+
+    def test_selector_refusals_require_the_controlled_file_observations(self):
+        for name in ('missing-selection', 'malformed-selection', 'launcher-mismatch',
+                     'helper-hash-mismatch', 'selection-mismatch', 'stale-selection'):
+            row = model()['cases'][name]
+            api.validate_selector(row)
+            del row['selector']['before']
+            with self.subTest(case=name), self.assertRaises(ValueError):
+                api.validate_selector(row)
+
+    def test_stale_refusal_requires_only_the_protected_inode_to_change(self):
+        for change in ('same-inode', 'different-bytes', 'different-mode'):
+            row = model()['cases']['stale-selection']
+            after = row['selector']['after']
+            if change == 'same-inode':
+                after['identity'] = row['selector']['before']['identity']
+            elif change == 'different-bytes':
+                after['sha256'] = '0' * 64
+            else:
+                after['mode'] = 0o666
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                api.validate_selector(row)
+
+
+class ExactDetailCompaction(unittest.TestCase):
+    def receipt(self):
+        original = model()
+        for row in original['cases'].values():
+            row['build'] = {'objects': [{'path': '/protected/' + 'd' * 96, 'size': 4096}] * 5}
+            row['external_objects'] = copy.deepcopy(row['build']['objects'])
+        return original, api.compact_details(copy.deepcopy(original))
+
+    def test_roundtrip_keeps_every_observation_and_validates_the_restored_receipt(self):
+        original, compact = self.receipt()
+        self.assertLess(len(api.encoded(compact)), len(api.encoded(original)))
+        self.assertEqual(api.expanded_details(compact), original)
+        api.validate_result(compact)
+        self.assertIs(compact['cases']['normal']['ready']['installed_selector_joined'], True)
+
+    def test_table_digest_and_reference_bounds_cannot_be_bypassed(self):
+        for change in ('digest', 'negative', 'boolean', 'past-end', 'orphan'):
+            unused, compact = self.receipt()
+            if change == 'digest':
+                compact['detail_table'][0]['sha256'] = '0' * 64
+            elif change == 'orphan':
+                compact['detail_table'].append(copy.deepcopy(compact['detail_table'][0]))
+            else:
+                index = {'negative': -1, 'boolean': True, 'past-end': len(compact['detail_table'])}[change]
+                compact['cases']['normal']['build'] = {'detail_ref': index}
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                api.expanded_details(compact)
+
+    def test_references_are_forbidden_outside_provenance_fields(self):
+        for key in ('ready', 'observations', 'installed_selector_joined'):
+            unused, compact = self.receipt()
+            compact['cases']['normal'][key] = {'detail_ref': 0}
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api.expanded_details(compact)
+
+    def test_nested_references_and_detail_tables_are_forbidden(self):
+        for nested in ({'detail_ref': 0}, {'detail_table': []}):
+            compact = {'cases': {'normal': {'owner': {'detail_ref': 0}}},
+                'detail_table': [{'sha256': api.backing.sha256(api.encoded(nested)), 'value': nested}]}
+            with self.subTest(nested=nested), self.assertRaises(ValueError):
+                api.expanded_details(compact)
+
+    def test_reference_amplification_is_refused_before_any_copy(self):
+        text = 'x' * 4096
+        compact = {'cases': {'normal': {'owner': [{'detail_ref': 0}] * 300}},
+            'detail_table': [{'sha256': api.backing.sha256(api.encoded(text)), 'value': text}]}
+        self.assertLess(len(api.encoded(compact)), api.MAX_RESULT)
+        with mock.patch.object(api.copy, 'deepcopy') as copy_value:
+            with self.assertRaisesRegex(ValueError, 'allocation bound'):
+                api.expanded_details(compact)
+            copy_value.assert_not_called()
+
+    def test_depth_limit_includes_the_references_placement(self):
+        nested = 0
+        for unused in range(api.MAX_DETAIL_DEPTH - 2):
+            nested = [nested]
+        compact = {'cases': {'normal': {'owner': {'detail_ref': 0}}},
+            'detail_table': [{'sha256': api.backing.sha256(api.encoded(nested)), 'value': nested}]}
+        with mock.patch.object(api.copy, 'deepcopy') as copy_value:
+            with self.assertRaisesRegex(ValueError, 'nesting'):
+                api.expanded_details(compact)
+            copy_value.assert_not_called()
+
+    def test_invalid_top_level_and_uncompacted_reference_are_value_errors(self):
+        for value in (None, [], True, {'cases': {'normal': {'owner': {'detail_ref': 0}}}}):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                api.expanded_details(value)
 
 
 class BoundedProtocol(unittest.TestCase):
@@ -371,6 +539,7 @@ class CaseFixtureCleanup(unittest.TestCase):
             Path=mock.Mock(side_effect=lambda value: self.root if str(value) == str(self.root) else Path(value)),
             Actor=self.actor_factory, instance_observation=mock.Mock(return_value={'namespace': self.namespace}),
             installation_fixture=mock.Mock(side_effect=self.installation),
+            selector_observation=mock.Mock(side_effect=lambda path: copy.deepcopy(self.selector['after'])),
             restore_installation=mock.Mock(), gc_observation=mock.Mock(return_value={}),
             namespace_identity=mock.Mock(return_value=self.outer)))
         self.probe_factory = mock.Mock(return_value=self.probe)
@@ -381,15 +550,17 @@ class CaseFixtureCleanup(unittest.TestCase):
         self.fixture = {'probe': '/modeled-probe', 'consumer': '/modeled-consumer',
             'runtime': {'loader': '/modeled-loader', 'library_path': '/modeled-runtime'},
             'generations': {'a': {'tree': '/modeled-a', 'selection': {'directory': '/modeled-generation',
-                'generation_id': 'a' * 64, 'manifest_sha256': 'b' * 64}}, 'b': {'tree': '/modeled-b'}}}
+                'generation_id': 'a' * 32, 'manifest_sha256': 'b' * 64}}, 'b': {'tree': '/modeled-b'}}}
 
-    def installation(self, root, fixture, probe, name):
+    def installation(self, root, fixture, probe, name, uid=1001, gid=1001):
         image = {'digest': 'a' * 64, 'object_path': '/modeled-image'}
+        self.selector = model_selector(name, image['digest'], str(root))
         return {'target': self.target, 'repo': Path('/modeled-repository'),
             'built': {'images': {'a': image, 'b': image}}, 'parts': {}, 'image': image,
             'selection': fixture['generations']['a']['selection'], 'image_path': Path('/modeled-image'),
             'generation': Path('/modeled-generation'), 'helper_sha256': 'f' * 64,
-            'installed': Path('/modeled-installation'), 'legacy_lower': Path('/modeled-lower'),
+            'installed': Path(str(root)) / 'installed', 'legacy_lower': Path('/modeled-lower'),
+            'selector': copy.deepcopy(self.selector),
             'legacy_prefix': Path('/modeled-prefix'), 'metadata_original': {'identity': [1, 2], 'sha256': 'c' * 64},
             'metadata_restored': True}
 
@@ -422,6 +593,8 @@ class CaseFixtureCleanup(unittest.TestCase):
                  'shared': [{'digest': '3' * 64}]}
         inputs.update(built={'images': {'a': image_a, 'b': image_b}}, parts=parts,
             image=image_b, image_path=Path('/modeled-image-b'), metadata_original=None)
+        self.selector = model_selector('capture-failure', image_b['digest'], str(self.root))
+        inputs['selector'] = copy.deepcopy(self.selector)
         api.installation_fixture.side_effect = None
         api.installation_fixture.return_value = inputs
         self.actor.finish.return_value = {**model()['cases']['capture-failure']['terminal'],
@@ -488,6 +661,18 @@ class CaseFixtureCleanup(unittest.TestCase):
         self.probe_factory.assert_not_called()
         self.actor_factory.assert_not_called()
         self.assertEqual(self.events, [('close', 90)])
+
+    def test_failed_native_publication_keeps_receipt_before_fixture_cleanup(self):
+        receipt = {'status': 'selection-refused', 'selection_published': False,
+                   'pending_cleanup': 'not-created'}
+        api.installation_fixture.side_effect = api.selector_author.SelectionError('publication refused', receipt)
+        result = self.case()
+        self.assertEqual(result['status'], 'failed')
+        self.assertEqual(result['selector_publication_failure'], receipt)
+        self.assertIs(result['installed_selector_joined'], False)
+        self.assertIs(result['root_fixture_removed'], True)
+        self.actor_factory.assert_not_called()
+        self.assertEqual(self.events, ['cleanup', ('close', 90)])
 
 
 class AuthoredObjectPartition(unittest.TestCase):
