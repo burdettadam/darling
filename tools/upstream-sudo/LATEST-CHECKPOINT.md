@@ -95,6 +95,16 @@ sample, separately from authoritative guest metadata and opaque identity.
 Guest device/inode, timestamps, birth time, flags and ABI projection remain
 unqualified; no new RPC or public wrapper was activated.
 
+Two parallel native prerequisites pass at joined root `0aa1c0df0068d47518d33ea496fd1e8c59604c2a`:
+Server `64dd31278ead816afef83c889e5c1e6f25672b08` derives exact read-only record-set ordinals
+([run 47580386272](https://github.com/burdettadam/darling/actions/runs/47580386272):
+132 authority, 282 description, 394 Process controls); XNU `ea33f12e284b11a80495b9bced918747c53e7d95`
+adds dormant counted positional vector delivery
+([run 47580388418](https://github.com/burdettadam/darling/actions/runs/47580388418):
+39 memory, 172 adapter controls). See [parallel results and evidence](PARALLEL-READONLY-PREREQUISITES-2026-12-05.md).
+Ordinals are not public inode numbers. Positional vectors do not establish
+sequential transfer, public preadv or cancellation semantics.
+
 Remaining gates, in dependency order:
 
 1. Finish guest path routing/metadata policy and sequential delivery that commits

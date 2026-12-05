@@ -1,0 +1,27 @@
+{
+  "workflow_run": 47580388418,
+  "attempt": 1,
+  "job_id": 145863252997,
+  "root_commit": "0aa1c0df0068d47518d33ea496fd1e8c59604c2a",
+  "root_tree": "3f1cae7c58ea3b08225bd9fa7f0d8c8be0c318af",
+  "server_commit": "64dd31278ead816afef83c889e5c1e6f25672b08",
+  "xnu_gitlink": "ea33f12e284b11a80495b9bced918747c53e7d95",
+  "xnu_materialized": true,
+  "counts": {
+    "memory": [
+      39,
+      39
+    ],
+    "adapter": [
+      172,
+      172
+    ]
+  },
+  "source_selection_verified": true,
+  "tracked_sources_unchanged": true,
+  "conclusion": "success",
+  "decoded_log_utf8_bytes": 20330,
+  "scope": "native production helper with existing RPC peer fixture; no Mach-O guest",
+  "public_guest_routing_qualified": false,
+  "sudo_qualified": false
+}

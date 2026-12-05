@@ -108,6 +108,13 @@ are complete. The current state is:
    A consistent guest identity/timestamp policy, explicit missing-field handling
    and checked stat ABI projection remain outstanding.
 
+7. **Read-only identity and positional vectors: native controls passed.**
+   Exact read-only record-set ordinals and bounded guest positional vectors
+   reuse the existing authority and counted-copy mechanisms.
+   [Parallel results](PARALLEL-READONLY-PREREQUISITES-2026-12-05.md) retain
+   both tested identities. Public device/inode projection, sequential/vector
+   cancellation and the actual guest remain independent gates.
+
 After these streams and the remaining metadata/open/path contracts below are
 ready, **execute one coherent public guest profile**. Through public APIs, open a
 declared regular file, inspect its guest metadata, read sequentially and

@@ -28,3 +28,26 @@ responses. No full Mach-O/VM build, no paid runners, caches or artifact uploads.
 Sequential delivery still requires reliable native target/image lifetime
 and irrevocable cursor completion; no numeric-PID fallback, held acknowledgment
 change, or public activation is introduced.
+
+## Verified parallel results
+
+Both workflows completed on the exact joined root `0aa1c0df0068d47518d33ea496fd1e8c59604c2a`,
+tree `3f1cae7c58ea3b08225bd9fa7f0d8c8be0c318af`, with unchanged selected source worktrees.
+
+- [Server run 47580386272](https://github.com/burdettadam/darling/actions/runs/47580386272):
+  132/132 authority controls (five added), 282/282 descriptions, 394/394
+  Process, 83/83 records, 2/2 account and 30/30 path bounds. An independent
+  resume child result was also successful. Real hard aliases and exact
+  read-only record-set resume preserve their ordinal; mutable records do
+  not publish one. The mounted Composefs profile was not executed.
+- [XNU run 47580388418](https://github.com/burdettadam/darling/actions/runs/47580388418):
+  39/39 memory and 172/172 adapter controls (15 added). Native memory
+  transfers exercise vector snapshot, short copy, refusal, zero count, EOF
+  and cursor preservation with the controlled RPC peer.
+
+Evidence is retained under
+[local-evidence/parallel-readonly-prerequisites-2026-12-05/](local-evidence/parallel-readonly-prerequisites-2026-12-05/).
+No public routing, complete guest stat, sequential delivery, managed exec,
+inheritance or unchanged sudo is qualified. The ordinal policy is deliberately
+limited to the exact canonical set; a managed device registry and durable
+cross-generation identity policy are not implied.

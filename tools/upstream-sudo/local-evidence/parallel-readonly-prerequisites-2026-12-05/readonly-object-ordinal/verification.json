@@ -1,0 +1,47 @@
+{
+  "workflow_run": 47580386272,
+  "attempt": 1,
+  "job_id": 145863246483,
+  "root_commit": "0aa1c0df0068d47518d33ea496fd1e8c59604c2a",
+  "root_tree": "3f1cae7c58ea3b08225bd9fa7f0d8c8be0c318af",
+  "server_commit": "64dd31278ead816afef83c889e5c1e6f25672b08",
+  "xnu_gitlink": "ea33f12e284b11a80495b9bced918747c53e7d95",
+  "xnu_materialized": false,
+  "counts": {
+    "description": [
+      282,
+      282
+    ],
+    "process": [
+      394,
+      394
+    ],
+    "records": [
+      83,
+      83
+    ],
+    "account": [
+      2,
+      2
+    ],
+    "authority": [
+      132,
+      132
+    ],
+    "path-bound": [
+      30,
+      30
+    ],
+    "independent-resume": [
+      1,
+      1
+    ]
+  },
+  "source_selection_verified": true,
+  "tracked_sources_unchanged": true,
+  "conclusion": "success",
+  "decoded_log_utf8_bytes": 129189,
+  "scope": "native development records; no mounted Composefs guest",
+  "public_guest_routing_qualified": false,
+  "sudo_qualified": false
+}
