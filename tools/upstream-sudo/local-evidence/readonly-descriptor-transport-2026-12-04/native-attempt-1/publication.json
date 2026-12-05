@@ -1,0 +1,290 @@
+{
+  "executed_root": "f697dbf42f4d578be3a970f35fb96356b5c6dabc",
+  "executed_server": "09a4e608eaf30e23016674e04bf10a35e56ce273",
+  "files": [
+    {
+      "bytes": 2505,
+      "path": "build-report.json",
+      "sha256": "3dc2ff30f3c580c1e35d63a62de8f3a97d6fcb620da9ef2c89d3d81d740d38d1"
+    },
+    {
+      "bytes": 24121,
+      "path": "guest/guest-report.json",
+      "sha256": "cb72cfcc0efff5fbc12118f7a5b8d0ca06d8f11be891313748f388a3504e7acc"
+    },
+    {
+      "bytes": 942,
+      "path": "guest/native-chunks/index.json",
+      "sha256": "8e8694a1e4a25ceb5c8d3d546e7377f01c8f2e211b6212ba549d5cdd2e529e4b"
+    },
+    {
+      "bytes": 65536,
+      "path": "guest/native-chunks/part-0000.txt",
+      "sha256": "67c0a438c13dcc19298a816417f4a44cd3d8e2c3a29e33492453f4bf76e08fa5"
+    },
+    {
+      "bytes": 65536,
+      "path": "guest/native-chunks/part-0001.txt",
+      "sha256": "d9bf472ea1d92723ab615545af677c940e1beba0d6cf9139a854807b69b224c8"
+    },
+    {
+      "bytes": 65536,
+      "path": "guest/native-chunks/part-0002.txt",
+      "sha256": "9324be78a4fcf4deed28a6bc629b8f467a8ed10a0ba6ee61949d7e972f88613d"
+    },
+    {
+      "bytes": 48303,
+      "path": "guest/native-chunks/part-0003.txt",
+      "sha256": "99ca7ea9eb4ae7a53bb84d6ced47abe4971d0a4e2d388f04fd6f913521bf89f8"
+    },
+    {
+      "bytes": 0,
+      "path": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2620,
+      "path": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0"
+    },
+    {
+      "bytes": 27067,
+      "path": "guest-input.json",
+      "sha256": "0042c3d22d32a4bd4b1aa96b917e481df3df2b1ea93c42b7757f9b44431a3117"
+    },
+    {
+      "bytes": 97,
+      "path": "probe-runtime.json",
+      "sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3"
+    },
+    {
+      "bytes": 1326,
+      "path": "recovery.log",
+      "sha256": "be5154620f37f98a0f76a70d653a6230e666c95f239968edd5321f7c0a19078b"
+    },
+    {
+      "bytes": 24789,
+      "path": "report.json",
+      "sha256": "0007806393dae159326e0a31d45bc5e997e2b3a0cd8d9820cd2b13cc85c250d9"
+    },
+    {
+      "bytes": 5455,
+      "path": "server-startup/build-inventory-chunks/index.json",
+      "sha256": "c6ac675b58df3c319578b46288df6e4bd38f249bda95139465d75c468398fb32"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0000.txt",
+      "sha256": "a7c51e9f819fb931a437ea119af5c306904b34b4d6348751aa956ae9d90e96a6"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0001.txt",
+      "sha256": "e9dd0f65db7e1a44f96983cc88ce56e7b9c5eea498a3593331fb3e7da6af2823"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0002.txt",
+      "sha256": "72711e0fa1c52c15e851e65dd4bd07832976b130142656854b4c1d4e7b3bfeec"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0003.txt",
+      "sha256": "16d0361037fc3d3ddf4a019501c602f94cbb566c1f351693c5f599da55cdcc98"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0004.txt",
+      "sha256": "b3edf904e8f2dec6b0054ad8e2961074be5a47326876081457e99254d4fd5f4a"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0005.txt",
+      "sha256": "82465245a377c7c32d527fa338f4618700cf4153e5b392d9ba06aca64f85df49"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0006.txt",
+      "sha256": "28dd175cf691b8d299383f18686557ac17cdf98c53f36b31df46347db78c5f4e"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0007.txt",
+      "sha256": "28244b8912e05c32777007e42360ae2778a06e28ca6d927a2e6cfdad640a4362"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0008.txt",
+      "sha256": "44046998588075c3a0c5cc4bdadc442226f93b1345399f4c59ee4ea0f27faf46"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0009.txt",
+      "sha256": "0a01684015d909ef7ae81deeaed2b8cd5130ad56779f84ec56c053be28274826"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0010.txt",
+      "sha256": "6b15667152748ccfe54aff1a0979bd509de0a4282e48bf13f8b0ba762068188d"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0011.txt",
+      "sha256": "f5b4c6a961e189247b2a5a5602ecf87897911e6686e421e60d42a65a844ffd40"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0012.txt",
+      "sha256": "98ca44b334f7c7c1475a492f7342eeeaa12cc66ef2b3f545971e5851ab978907"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0013.txt",
+      "sha256": "c69075f15d5dd8f6933eac4fc978c7c6204cb8475ae93b05d4082f683e4ad125"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0014.txt",
+      "sha256": "cf1b846ebc74d49caff7bafa20b0c1c9ed36772d41e63fae03b1952dc2ade440"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0015.txt",
+      "sha256": "919fdd89dfdf2736049b8403b1ff90961feffe45e1dac0f12d04afe84b687eaa"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0016.txt",
+      "sha256": "318a800c9e3c9eeab9efe8a850d6059e57e3f4d23b5faf1bb6cd87380dc32d28"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0017.txt",
+      "sha256": "c271532a1ec0c92ee58822039864714c7ba31baa1a950f3a1fd2a80adc8e1aa3"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0018.txt",
+      "sha256": "a72febe8c1c9b7718d222c24590afccac81dad8317f658aeb4f17833fb749b43"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0019.txt",
+      "sha256": "51e2f9163fb11abfa43b01732e5aa30b0658008514703799cd9506064893eff2"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0020.txt",
+      "sha256": "3a8b76a547322b105ad3e93e32d566dbc95bef5b793d3609e7a5db814b164b50"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0021.txt",
+      "sha256": "41d7975ec5b3b0d9b0beda124d2c48f57a96fb20c8844785ed088ce42b9e4cdc"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0022.txt",
+      "sha256": "3539352b79bbc2db306e2ca0b9ad2e439704924dc290186a9ff8e7ce2d7fb520"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0023.txt",
+      "sha256": "2a697bc0adc812a6c12c0d60831404a4db75f586435b6a9e17dda72547fdb4a6"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0024.txt",
+      "sha256": "d3a410b1d4c6da0703f1c0ceaf29f3ad1730d49fc31f16f2346f5e9c2925c400"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0025.txt",
+      "sha256": "a0ca498104d0d76cef00c2db77d377408cb1956f88eb1f44246090120101ba8e"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0026.txt",
+      "sha256": "b8c7b89e25ce1903179f4d957536017c105f1a656d2cbb3dcc14173ec6899419"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0027.txt",
+      "sha256": "e89a1d5ef2672d70fa44195896a0ef316178097f2add943a124f53bba1b1bd9e"
+    },
+    {
+      "bytes": 65536,
+      "path": "server-startup/build-inventory-chunks/part-0028.txt",
+      "sha256": "ad17dd4510c11fc1ae1aada851a57c1d42903f5b7f17c8d27116587a0d285190"
+    },
+    {
+      "bytes": 42365,
+      "path": "server-startup/build-inventory-chunks/part-0029.txt",
+      "sha256": "5f2f58497bc54916dcdec60ac2374a72a864fdfcf2b69feb347ef0fd3bcb2145"
+    },
+    {
+      "bytes": 1238,
+      "path": "server-startup/build-receipt.json",
+      "sha256": "de23e414a467f3dbf872dc0a35447911a13abcc490604797dee48915b45d5331"
+    },
+    {
+      "bytes": 1719,
+      "path": "server-startup/runtime.json",
+      "sha256": "d61732a4328d1a5eed408a7dfcbb8068c0dc6dd2cf03759fdad2013ebebdbc85"
+    },
+    {
+      "bytes": 21078,
+      "path": "sources-before.json",
+      "sha256": "983ffb8cfdeb03015ffd0665f5fd39bac1c00a10a71ac81468e69f472cad8e15"
+    },
+    {
+      "bytes": 6479,
+      "path": "tools-before.json",
+      "sha256": "9ca64c59632797ce9ebecb2a1eb9c9d067362c29b66cbfd694f20bcb5a762963"
+    },
+    {
+      "bytes": 181827,
+      "path": "verification.json",
+      "sha256": "7aa040e65104516ff22ef6f9e90be51354929de25de3931369989fedcebac43d"
+    },
+    {
+      "bytes": 2514,
+      "path": "workflow.json",
+      "sha256": "63ccb63c72987f06c0f4c7bfefb5d19a7c1f1c6020cc48f523f99537764094dd"
+    }
+  ],
+  "format": 1,
+  "job_log": {
+    "bytes": 3260775,
+    "fetched_once_after_completion": true,
+    "sha256": "68b52a7a4d470c3b7d608d17ddbe9ff1021260a194c2ccb2efbcb02dea2d75b2"
+  },
+  "kind": "readonly-native-evidence-publication",
+  "large_originals_preserved_in_recovery": true,
+  "original_evidence_unchanged": true,
+  "packed": [
+    {
+      "chunks": 30,
+      "directory": "server-startup/build-inventory-chunks",
+      "file": {
+        "bytes": 1942909,
+        "sha256": "5cff02f4ca957a873ef28e98fa513391f6df33e444d1e0f6ac3284a14ff2824c"
+      },
+      "independent_reference_matched": true,
+      "original": "server-startup/build-inventory.json",
+      "reassembled_bytes_equal": true
+    },
+    {
+      "chunks": 4,
+      "directory": "guest/native-chunks",
+      "file": {
+        "bytes": 244911,
+        "sha256": "c7db66e4eb38648663d03b03e16902ce48ec9d56a096023d10825544037aa5e6"
+      },
+      "independent_reference_matched": true,
+      "original": "guest/native.json",
+      "reassembled_bytes_equal": true
+    }
+  ],
+  "verification_sha256": "7aa040e65104516ff22ef6f9e90be51354929de25de3931369989fedcebac43d"
+}

@@ -2,9 +2,33 @@
 
 4 December 2026, America/Denver. This continues the verified native Server
 startup at root `af0820ee6b8c23e14b4151053bc3fafdf51e6c95` and server
-`6cea720693d667e5ec55ab7be7a8c2b06beb0db1`. The implementation and focused
-local controls are complete; the actual Server/VM execution gate is pending.
+`6cea720693d667e5ec55ab7be7a8c2b06beb0db1`. The implementation, focused local
+controls, actual Server/VM execution and frozen-source recovery all pass.
 **Unchanged upstream sudo remains NOT_QUALIFIED.**
+
+The published source candidate is root
+`f697dbf42f4d578be3a970f35fb96356b5c6dabc`, tree
+`c3eaee718e3b6470878280a0e6f66ecedd188b11`, selecting server
+`09a4e608eaf30e23016674e04bf10a35e56ce273`, tree
+`a309224bb326b194194100aa2b4a188978009ae6`.
+[Native run 47471975119](https://github.com/burdettadam/darling/actions/runs/47471975119),
+workflow attempt 1, job `145522447575`, passed the separate execution gate for
+this candidate. The production Server and fixture each built from 40 sources;
+all 39 shared translation units had identical effective compiler settings.
+The actual Server fixture passed **302 assertions**. All seventeen read-only
+transport observations, all sixteen earlier startup lifecycle cases and all
+seven component joins passed. Required cleanup, live/retired GC and all 32
+same-UID sibling access denials remain passing.
+
+Frozen-source recovery verifies **9,222 tracked source entries**, including
+832 actual compiled project inputs and the transport implementation/headers.
+The [verification receipt](local-evidence/readonly-descriptor-transport-2026-12-04/native-attempt-1/verification.json)
+has SHA-256 `7aa040e65104516ff22ef6f9e90be51354929de25de3931369989fedcebac43d`.
+It explicitly qualifies native read-only descriptor transport and native Server
+continuation while retaining every wider Darwin/production qualification as
+false. The [native evidence index](local-evidence/readonly-descriptor-transport-2026-12-04/native-attempt-1/README.md)
+preserves original receipts and independently verified lossless publication
+chunks. The completed job log was fetched once; no native rerun was needed.
 
 ## Implemented boundary
 
@@ -69,22 +93,28 @@ macro compilation failure, the queue fixture's incorrect `send` overload, the
 initial missing image-publisher test path and the sanitizer environment refusal.
 The corresponding corrections are verified by the focused runs above.
 
-## Native acceptance gate
+## Verified native acceptance
 
 The existing Linux 7.3 profile builds the production Server and the native ELF
 fixture from the same committed source and compiler settings. The fixture now
 uses actual generated status/open/read RPCs on the real authenticated listener.
-It must demonstrate metadata and byte results, alias and queued-reference
+It demonstrates metadata and byte results, alias and queued-reference
 lifetime, final-close and Process-death retirement, foreign Process refusal,
 credential-drop retained reads, saved-ID fresh open, and refusal of unsupported
-exec checkout. All sixteen earlier startup cases and seven joins remain required.
+exec checkout. All sixteen earlier startup cases and seven joins pass.
+
+CI controls pass with no skips: 27 VM, 48 startup, 14 Server, 27 build,
+11 dependency and 19 source-FD tests, plus 71 coordinator and 18 startup
+filesystem assertions. The observed native build finished in 92.01 seconds.
 
 The recovery verifier requires both the new native observations and the actual
 compiled transport sources/headers. Historical startup evidence cannot qualify
 the new transport. Only the frozen validator from the executed commit determines
 whether its transport observations are required.
 
-The next public-facing join is the Darwin descriptor wrapper route. It must
+The [next descriptor milestone](READONLY-DESCRIPTOR-NEXT.md) first completes
+shared sequential reads, seek, metadata/status, flags and explicit routing.
+The following public-facing join is the Darwin descriptor wrapper route. It must
 deliberately handle unsupported operations and preserve ownership without
 passing a private backing descriptor to the guest. Sequential reads, guest
 fork/exec descriptor inheritance, launchd/Mach-O execution, Darwin set-ID exec

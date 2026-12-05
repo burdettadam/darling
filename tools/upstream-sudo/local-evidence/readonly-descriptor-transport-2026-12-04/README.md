@@ -1,7 +1,7 @@
 # Read-only descriptor transport evidence
 
-This directory preserves focused implementation controls and, once observed,
-the separately qualified actual native Server/VM run. Local tests do not qualify
+This directory preserves focused implementation controls and the separately
+qualified actual native Server/VM run. Local tests do not qualify
 Darwin execution, public file wrappers, production selection or unchanged sudo.
 
 `local-evidence.json` binds each copied log by original byte length and SHA-256
@@ -52,7 +52,15 @@ python3 -I -B tools/upstream-sudo/composefs-backing/test-server-recovery.py
 
 ## Native gate
 
-Pending for this source. The prior successful Server startup run is historical
-evidence and does not qualify the new read-only transport. The native gate must
-use the production Server build, generated RPC client, authenticated real
-Process/Thread objects and the existing selected-image Linux 7.3 profile.
+[Native attempt 1](native-attempt-1/README.md) passes for executed root
+`f697dbf42f4d578be3a970f35fb96356b5c6dabc` and server
+`09a4e608eaf30e23016674e04bf10a35e56ce273`, on
+[run 47471975119](https://github.com/burdettadam/darling/actions/runs/47471975119).
+The actual Server fixture passes 302 assertions and all seventeen transport
+observations, alongside the sixteen earlier startup cases and seven joins.
+Frozen-source recovery explicitly qualifies this native descriptor transport.
+
+The prior successful Server startup run remains separate historical evidence.
+This new run uses the production Server build, generated RPC client,
+authenticated real Process/Thread objects and the selected-image Linux 7.3
+profile. It does not qualify public Darwin descriptor wrappers or unchanged sudo.

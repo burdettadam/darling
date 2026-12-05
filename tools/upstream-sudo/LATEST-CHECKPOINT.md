@@ -11,14 +11,48 @@ acceptance-ledger validation as a routine gate.
 ## Current continuation
 
 The [authenticated read-only descriptor transport](COMPOSEFS-READONLY-TRANSPORT-2026-12-04.md)
-is implemented and its focused local controls pass. The separate recovered
-worktree supplies bounded generated status/open/read-at RPCs, Process-owned
-inert pipe leases, native alias/final-close lifetime and independent Process/image
-retirement. Public Darwin wrappers remain inactive. The new exact-source native
-Server/VM gate is pending; the passing startup run below does not qualify this
-new transport. The completed prior results publication is root
-`141c9b3590078254785b5ddfbb571222066d6d21`; its tree equals the recovered local
-results candidate `957058ba4def1800778ca329969c9d3e3aeace60`.
+**passes its actual native Server/VM gate and frozen-source recovery**.
+It supplies bounded generated status/open/read-at RPCs, Process-owned inert pipe
+leases, native alias/final-close lifetime and independent Process retirement.
+The native fixture uses real generated RPCs and authenticated Process/Thread
+objects; public Darwin wrappers remain inactive.
+
+Executed root `f697dbf42f4d578be3a970f35fb96356b5c6dabc`, tree
+`c3eaee718e3b6470878280a0e6f66ecedd188b11`, selects server
+`09a4e608eaf30e23016674e04bf10a35e56ce273`, tree
+`a309224bb326b194194100aa2b4a188978009ae6`.
+[Run 47471975119](https://github.com/burdettadam/darling/actions/runs/47471975119)
+attempt 1, job `145522447575`, passes **302 actual Server assertions**, all
+seventeen transport observations, all sixteen earlier startup cases and all
+seven joins. Both native executables built with identical effective settings
+for 39 shared translation units. Live/retired GC, 32 sibling access denials and
+required cleanup all pass.
+
+CI passes with no skips: **27 VM, 48 startup, 14 Server, 27 build, 11 dependency,
+19 source-FD tests, 71 coordinator and 18 startup filesystem assertions**.
+Recovery checks all 9,222 tracked source entries and the actual compiled transport
+closure. The [verification receipt](local-evidence/readonly-descriptor-transport-2026-12-04/native-attempt-1/verification.json)
+has SHA-256 `7aa040e65104516ff22ef6f9e90be51354929de25de3931369989fedcebac43d`.
+The [evidence index](local-evidence/readonly-descriptor-transport-2026-12-04/README.md)
+preserves earlier focused failures and verified lossless native/build inventories.
+The job log was fetched once and the new native run passed without rerunning it.
+
+**Next: complete shared read-only file-description operations.** The
+[next milestone](READONLY-DESCRIPTOR-NEXT.md) specifies sequential read, seek,
+recorded metadata/status, file-status flags and explicit managed/native routing
+before the dormant Darwin adapter. Retain internal native IPC routing and the
+existing paused acknowledgment boundary. Sequential guest reads, the public
+Darwin FD ABI, fork/exec inheritance, launchd/Mach-O execution and unchanged sudo
+remain unqualified. Production selection remains disabled; the full guest ledger
+stays **9 passed / 10 failed / 5 not run**.
+
+The previously interrupted results publication completed at root
+`141c9b3590078254785b5ddfbb571222066d6d21`, with the exact tree of local recovered
+candidate `957058ba4def1800778ca329969c9d3e3aeace60`. Source publication journals
+`publish-readonly-server` and `publish-readonly-root` are under
+`/workspace/scratch/0f3db3f6377a`; do not replay completed steps. The native test
+branch remains on the exact executed root above. Subsequent results/roadmap
+commits do not replace the executed source.
 
 ### Last verified native Server startup
 
@@ -65,7 +99,8 @@ with its independently recorded byte count and digest. Native binaries and
 generated source bytes were not recovered or rebuilt; their original observed
 hashes are preserved. No completed native run was rerun or replaced.
 
-**The current milestone is authenticated read-only descriptor transport.** It adds
+At that startup checkpoint, the next milestone was authenticated read-only
+descriptor transport, now verified above. It adds
 bounded absolute-path open, recorded metadata and reads at a supplied offset.
 Each Process owns its existing file description through an inert pipe writer
 lease; real descriptor identity and authenticated Process/Thread state authorize
@@ -481,7 +516,7 @@ The earlier main-merge build scope below remains historical to that checkpoint.
 | Repository | Branch | Current source |
 | --- | --- | --- |
 | `burdettadam/darling` | `work/sudo-metadata-exec-batch` | This checkpoint's published root tree; verify the live branch head. |
-| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `dba11441cdbdeced260b75237bc22e10b6c6ecbc` |
+| `burdettadam/darlingserver` | `work/sudo-runtime-foundations` | `09a4e608eaf30e23016674e04bf10a35e56ce273` |
 | `burdettadam/darling-xnu` | `work/sudo-owner-denial` | `70339e50e7926448f75f7591e5b5723b8c06b8e5` |
 | `burdettadam/darling-Libinfo` | `fix/cold-account-initialization` | `0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8` |
 | `burdettadam/darling-openssl_certificates` | `work/producer-guest-metadata` | `41a7d1cb2d296c5cff9d3ae8872f27872cb31313` |
