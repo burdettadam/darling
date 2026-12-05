@@ -93,6 +93,14 @@ are complete. The current state is:
    explicit fixture counts from actual guest delivery and records the remaining
    native target/image lifetime, completion and cancellation requirements.
 
+5. **Managed-open flags and descriptor limit: focused native controls passed.**
+   The dormant selected-path helper admits only read-only CLOEXEC with optional
+   NOFOLLOW, reuses pathname capture and private lease adoption, and refuses a
+   guest-limit violation before publishing outputs. The
+   [admission report](MANAGED-OPEN-ADMISSION-2026-12-05.md) records the passing
+   39 memory and 157 adapter checks and the controlled limit-query seam.
+   Actual guest RLIMIT and public open routing remain unqualified.
+
 After these streams and the remaining metadata/open/path contracts below are
 ready, **execute one coherent public guest profile**. Through public APIs, open a
 declared regular file, inspect its guest metadata, read sequentially and

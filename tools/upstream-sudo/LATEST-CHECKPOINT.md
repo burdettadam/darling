@@ -71,6 +71,19 @@ executes root `13b3572c6ec4cc0e3b95765427f833978812ae43`; branch
 This is a prerequisite: no new guest-memory operation or RPC is active. Native
 target/image lifetime and irrevocable completion remain required before delivery.
 
+The dormant managed-open admission helper in XNU
+`a9ff6f5b3cff55c3fa5a00c8c63e382f8d109432` on `work/sudo-managed-open-admission` now accepts only
+read-only CLOEXEC opens (optional NOFOLLOW), reuses the private pathname/lease
+adapter and checks the existing guest descriptor limit before publishing an
+operand. [Run 47564610551](https://github.com/burdettadam/darling/actions/runs/47564610551)
+at root `1c06548ae843b747a5da862daf439f91b177ffdc` passes **39 memory and 157 adapter checks,
+zero failures**. The test branch `test/sudo-managed-open-admission-native`
+retains that exact source; [details and evidence](MANAGED-OPEN-ADMISSION-2026-12-05.md).
+This is a dormant native helper with a controlled limit-query seam, not
+public guest routing. Linux 7.3 lacks the proposed pidfd-targeted memory-copy
+interface; stable native target and image lifetime still gate sequential
+delivery. No public routing or held acknowledgment path changes.
+
 Remaining gates, in dependency order:
 
 1. Finish guest path routing/metadata policy and sequential delivery that commits
