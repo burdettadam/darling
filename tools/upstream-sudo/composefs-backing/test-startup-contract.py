@@ -109,7 +109,8 @@ def model():
                        'startup_filesystem_prepared': True, 'legacy_declarations_unused': True,
                        'launchd_pid': 41, 'child_guard_fds': [7], 'startup_process_fds': [8]},
                 owner={key: True for key in ('namespace_unchanged', 'no_data_descriptor_before_release',
-                    'real_startup_directories_preserved', 'ready_child_guard_retained', 'initial_process_lifetime_retained')})
+                    'real_startup_directories_preserved', 'ready_child_guard_retained', 'initial_process_lifetime_retained',
+                    'namespace_reservation_exclusive')})
             row['initial'] = {'launchd_pid': 41}
             row['owner']['pidfd_processes'] = {'7': 41, '8': 41}
             if name == 'parent-kill':
@@ -123,7 +124,8 @@ def model():
                         'signal_mask_restored', 'launchd_access_denied', 'instance_mount_namespace_preserved',
                         'startup_coordinator_joined', 'real_startup_directories_preserved',
                         'coordinator_ready_guard_completed', 'installed_selector_joined', 'selector_invoked',
-                        'startup_filesystem_prepared', 'legacy_declarations_unused', 'initial_process_lifetime_verified')}}
+                        'startup_filesystem_prepared', 'legacy_declarations_unused', 'initial_process_lifetime_verified',
+                        'namespace_reservation_exclusive')}}
         if name == 'namespace-pin':
             row.update(namespace_only_gc={'selected_unique_retained': True, 'selected_image_retained': True},
                 namespace_pin_outlived_all_processes=True, namespace_pin_closed=True)
@@ -192,7 +194,8 @@ class EvidenceContract(unittest.TestCase):
                     ('ready', 'installed_selector_joined'), ('ready', 'selector_invoked'),
                     ('ready', 'startup_filesystem_prepared'), ('ready', 'legacy_declarations_unused'),
                     ('owner', 'namespace_unchanged'), ('owner', 'real_startup_directories_preserved'),
-                    ('owner', 'ready_child_guard_retained'), ('owner', 'initial_process_lifetime_retained')):
+                    ('owner', 'ready_child_guard_retained'), ('owner', 'initial_process_lifetime_retained'),
+                    ('owner', 'namespace_reservation_exclusive')):
                 value = model()
                 value['cases'][name][section][key] = False
                 with self.subTest(case=name, section=section, key=key), self.assertRaises(ValueError):
