@@ -40,6 +40,12 @@ jobs:
           rustup toolchain install 1.100.1 --profile minimal
           test -c /dev/kvm
           sudo -n setfacl -m "u:$(id -u):rw" /dev/kvm
+      - name: Run protected selection publication, parser and owner handoff controls
+        run: |
+          set -euo pipefail
+          timeout -s KILL 90 python3 -I -B tests/composefs-installation-selection.py
+          timeout -s KILL 120 sh src/external/darlingserver/tests/run-startup-composefs-selection.sh
+          timeout -s KILL 90 sh src/external/darlingserver/tests/run-startup-composefs-generation.sh
       - name: Check VM contracts and the copied C++ runtime
         run: |
           set -euo pipefail
@@ -76,7 +82,7 @@ jobs:
           {
             printf '# Composefs authority on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
             printf 'Run: %s:%s\n\nOutcome: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$INVESTIGATION_OUTCOME"
-            printf 'These source-bound experiments run the protected startup coordinator, dedicated static mount helper and actual native Server constructor and event loop with authenticated native RPC. They bind the complete native build inventory, inject source-FD kernel refusals, join Composefs to Darling authority and exercise instance lifetime and upstream GC. They do not qualify Darwin guest execution, launchd, sudo, production backing, or any wider activation. The fixed VM has no guest network or host folder shares.\n'
+            printf 'These source-bound experiments authenticate the protected format-2 reporting selection, mount the selected image through the Composefs runtime, construct the actual native Server and retrieve selected-file backing-observation metadata through authenticated native RPC. They bind the complete native build inventory, inject source-FD kernel refusals, join Composefs to Darling authority and exercise instance lifetime and upstream GC. They do not qualify production startup, launchd, public Darwin guest syscalls, sudo, production backing, or any wider activation. The fixed VM has no guest network or host folder shares.\n'
           } >> "$GITHUB_STEP_SUMMARY"
           investigation_work="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           for name in report.json commands.json build-report.json guest-input.json prepare-report.json \
