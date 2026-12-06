@@ -310,36 +310,43 @@ class ExecutionReceiptControls(unittest.TestCase):
             'managed_exec_qualified': False}
 
     def test_observed_guest_generation_is_distinct_from_config_generation(self):
-        value = self.native(); self.assertIs(f.validate_native(value, 'signed', f.POLICY, f.MEMORY), value)
+        value = self.native(); self.assertIs(f.validate_native(value, 'signed', f.POLICY, f.MEMORY, f.STAT), value)
         value['signing_generation'] = 3
-        with self.assertRaises(ValueError): f.validate_native(value, 'signed', f.POLICY, f.MEMORY)
+        with self.assertRaises(ValueError): f.validate_native(value, 'signed', f.POLICY, f.MEMORY, f.STAT)
 
     def test_initial_pid1_refusal_requires_terminal_exit_and_no_policy_output(self):
         for name in ('unsigned', 'tampered'):
-            value = self.native(name); f.validate_native(value, name, None, None)
+            value = self.native(name); f.validate_native(value, name, None, None, None)
             value['child_status'] = 9
-            with self.assertRaises(ValueError): f.validate_native(value, name, None, None)
+            with self.assertRaises(ValueError): f.validate_native(value, name, None, None, None)
             value['child_status'] = 256
             for policy, memory in ((f.POLICY, None), (None, f.MEMORY), (f.POLICY, f.MEMORY)):
-                with self.assertRaises(ValueError): f.validate_native(value, name, policy, memory)
+                with self.assertRaises(ValueError): f.validate_native(value, name, policy, memory, None)
 
     def test_unsigned_cannot_be_reported_as_valid(self):
         value = self.native('unsigned'); value['signing_status'] = 3
-        with self.assertRaises(ValueError): f.validate_native(value, 'unsigned', None, None)
+        with self.assertRaises(ValueError): f.validate_native(value, 'unsigned', None, None, None)
 
     def test_public_activation_claim_refused(self):
         value = self.native(); value['managed_exec_qualified'] = True
-        with self.assertRaises(ValueError): f.validate_native(value, 'signed', f.POLICY, f.MEMORY)
+        with self.assertRaises(ValueError): f.validate_native(value, 'signed', f.POLICY, f.MEMORY, f.STAT)
 
     def test_zero_or_boolean_generation_refused(self):
         for generation in (0, True, -1, 2**64):
             value = self.native(); value.update(signing_initial_generation=generation, signing_generation=generation)
-            with self.assertRaises(ValueError): f.validate_native(value, 'signed', f.POLICY, f.MEMORY)
+            with self.assertRaises(ValueError): f.validate_native(value, 'signed', f.POLICY, f.MEMORY, f.STAT)
 
     def test_signed_guest_requires_exact_memory_result(self):
         for memory in (None, '', f.MEMORY.replace('shared_writes=1', 'shared_writes=0')):
             with self.subTest(memory=memory), self.assertRaises(ValueError):
-                f.validate_native(self.native(), 'signed', f.POLICY, memory)
+                f.validate_native(self.native(), 'signed', f.POLICY, memory, f.STAT)
+
+    def test_signed_stat_line_is_required_and_unsigned_cannot_emit_it(self):
+        for metadata in (None, '', f.STAT.replace('short_copy=1', 'short_copy=0')):
+            with self.subTest(metadata=metadata), self.assertRaises(ValueError):
+                f.validate_native(self.native(), 'signed', f.POLICY, f.MEMORY, metadata)
+        with self.assertRaises(ValueError):
+            f.validate_native(self.native('unsigned'), 'unsigned', None, None, f.STAT)
 
     def test_guest_output_is_ordered_unique_and_bounded_to_observed_lines(self):
         def receive(lines):
@@ -348,8 +355,10 @@ class ExecutionReceiptControls(unittest.TestCase):
             actor.records = []
             return actor.receive_execution()
         result = json.dumps(self.native())
-        self.assertEqual(receive([f.POLICY, f.MEMORY, result]), (self.native(), f.POLICY, f.MEMORY))
-        for lines in ([f.MEMORY, f.POLICY, result], [f.POLICY, f.MEMORY, f.MEMORY, result],
+        self.assertEqual(receive([f.POLICY, f.MEMORY, f.STAT, result]), (self.native(), f.POLICY, f.MEMORY, f.STAT))
+        for lines in ([f.POLICY, f.STAT, f.MEMORY, result],
+                      [f.POLICY, f.MEMORY, f.STAT, f.STAT, result],
+                      [f.MEMORY, f.POLICY, result], [f.POLICY, f.MEMORY, f.MEMORY, result],
                       [f.POLICY, f.MEMORY, result, f.MEMORY],
                       [f.POLICY, f.MEMORY.replace('zero_fill=1', 'zero_fill=0'), result]):
             with self.subTest(lines=lines), self.assertRaises(ValueError):

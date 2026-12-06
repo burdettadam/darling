@@ -1,8 +1,8 @@
-name: Initial Mach-O bootstrap on Linux 7.3
+name: Initial Mach-O private stat on Linux 7.3
 
 on:
   push:
-    branches: [test/sudo-initial-macho-linux73]
+    branches: [test/sudo-initial-macho-stat-linux73]
 
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   linux73_initial_macho:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-initial-macho-linux73'
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-initial-macho-stat-linux73'
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 180
@@ -55,6 +55,7 @@ jobs:
           set -euo pipefail
           python3 -I -B tests/installed-library-metadata.py
           python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+          timeout -s KILL 60 python3 src/external/xnu/darling/tests/recorded-stat/run-host.py cc
           sh src/external/xnu/darling/tests/read-count/run-host.sh cc
           sh src/external/xnu/darling/tests/rpc-receive-s2c/run-host.sh "$GITHUB_WORKSPACE/src/external/darlingserver"
           cc -std=c11 -Wall -Wextra -Werror -Isrc/startup/mldr \

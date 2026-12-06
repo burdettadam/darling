@@ -74,6 +74,75 @@ cleanup:
 }
 #endif
 
+#ifdef DARLING_POLICY_READONLY_STAT
+#include <dlfcn.h>
+#include <errno.h>
+#include <sys/stat.h>
+
+/* The isolated build exports a fixed-path test hook, not a public syscall.
+ * The ordinary Mach-O caller receives the real Darwin ABI structure. */
+static int readonly_stat_command(void)
+{
+    _Static_assert(sizeof(struct stat) == 144 && sizeof(((struct stat*)0)->st_ino) == 8,
+        "x86_64 wide Darwin public stat layout");
+    int (*probe)(void*) = (int (*)(void*))dlsym(RTLD_DEFAULT, "__darling_test_readonly_stat");
+    struct stat first, again;
+    if (!probe) {
+        fputs("FAIL private Mach-O stat probe symbol\n", stderr);
+        return 1;
+    }
+    memset(&first, 0x6d, sizeof(first));
+    memset(&again, 0x6d, sizeof(again));
+    int result = probe(&first);
+    if (result || first.st_dev != 301 || !first.st_ino || first.st_nlink != 1 ||
+        first.st_uid != 999 || first.st_gid != 888 || first.st_mode != S_IFREG ||
+        first.st_size != 42 || first.st_blksize != 4096 || first.st_blocks != 8 ||
+        first.st_rdev != 0 || first.st_flags != 0 || first.st_gen != 57 ||
+        first.st_birthtimespec.tv_sec != 0 || first.st_birthtimespec.tv_nsec != 0) {
+        fprintf(stderr, "FAIL private Mach-O stat metadata (result=%d)\n", result);
+        return 1;
+    }
+    if (probe(&again) || again.st_dev != first.st_dev || again.st_ino != first.st_ino ||
+        again.st_uid != first.st_uid || again.st_gid != first.st_gid ||
+        again.st_mode != first.st_mode || again.st_size != first.st_size) {
+        fputs("FAIL private Mach-O stat repeated identity\n", stderr);
+        return 1;
+    }
+    const mach_vm_size_t page = vm_page_size;
+    mach_vm_address_t region = 0;
+    if (page < sizeof(first) || mach_vm_allocate(mach_task_self(), &region, 2 * page,
+            VM_FLAGS_ANYWHERE) != KERN_SUCCESS) {
+        fputs("FAIL private Mach-O stat guard allocation\n", stderr);
+        return 1;
+    }
+    unsigned char* bytes = (unsigned char*)region;
+    memset(bytes, 0x6d, 2 * page);
+    const char* failure = NULL;
+    if (mach_vm_protect(mach_task_self(), region + page, page, FALSE, VM_PROT_NONE) != KERN_SUCCESS)
+        failure = "protect guard page";
+    else if (probe(bytes + page) != -EFAULT)
+        failure = "inaccessible output refusal";
+    else if (probe(bytes + page - 16) != -EFAULT ||
+        memcmp(bytes + page - 16, &first, 16) || bytes[page - 17] != 0x6d)
+        failure = "short output prefix";
+    if (mach_vm_protect(mach_task_self(), region + page, page, FALSE,
+            VM_PROT_READ | VM_PROT_WRITE) != KERN_SUCCESS) {
+        if (!failure) failure = "restore guard protection";
+    } else if (!failure) {
+        for (size_t i = 0; i < sizeof(first) - 16; ++i)
+            if (bytes[page + i] != 0x6d) { failure = "unwritten suffix"; break; }
+    }
+    if (mach_vm_deallocate(mach_task_self(), region, 2 * page) != KERN_SUCCESS && !failure)
+        failure = "release guard allocation";
+    if (failure) {
+        fprintf(stderr, "FAIL private Mach-O stat delivery: %s\n", failure);
+        return 1;
+    }
+    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1");
+    return fflush(stdout) == 0 ? 0 : 1;
+}
+#endif
+
 int main(int argc, char **argv)
 {
     int memory = 0;
@@ -92,8 +161,13 @@ int main(int argc, char **argv)
     if (fflush(stdout) != 0)
         return 1;
 #ifdef DARLING_POLICY_MACH_VM
-    if (memory)
-        return shared_memory_command();
+    if (memory) {
+        int result = shared_memory_command();
+#ifdef DARLING_POLICY_READONLY_STAT
+        if (!result) result = readonly_stat_command();
+#endif
+        return result;
+    }
 #endif
     return 0;
 }

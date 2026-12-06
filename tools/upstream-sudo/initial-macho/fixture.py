@@ -33,6 +33,7 @@ startup, backing, native, shared = server.startup, server.backing, server.native
 require, encoded, reference = contract.require, contract.encoded, contract.reference
 POLICY = 'POLICY_COMMAND tag=caller ruid=0 euid=0 rgid=0 egid=0'
 MEMORY = 'MACH_VM_SHARED_MAP zero_fill=1 shared_writes=1 aligned=1 mappings_released=1 port_released=1'
+STAT = 'MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1'
 NATIVE_TRUE = ('actual_server_loop', 'original_child_checkin', 'actual_process_thread',
                'guest_root_credentials', 'selected_owner_retained', 'client_reaped', 'registries_retired')
 CASE_TRUE = ('initial_descriptor_contract', 'independent_startup_observed', 'same_uid_sibling_refused',
@@ -50,7 +51,7 @@ class InitialActor(startup.Actor):
         its strict one-record-before-release rule. Only post-G output may have
         multiple lines in one pipe read. Refused images emit neither guest line.
         """
-        deadline, policy, memory = time.monotonic() + seconds, None, None
+        deadline, policy, memory, metadata = time.monotonic() + seconds, None, None, None
         while True:
             while b'\n' not in self.pending:
                 self._read(deadline)
@@ -66,13 +67,18 @@ class InitialActor(startup.Actor):
                         'unexpected, premature or repeated guest memory output')
                 memory = raw.decode('ascii')
                 continue
+            if raw.startswith(b'MACH_READONLY_STAT '):
+                require(policy == POLICY and memory == MEMORY and metadata is None and raw.decode('ascii') == STAT,
+                        'unexpected, premature or repeated guest stat output')
+                metadata = raw.decode('ascii')
+                continue
             value = json.loads(raw)
             require(isinstance(value, dict) and not self.pending, 'unexpected final initial-image output')
             self.last_record = bytes(raw); self.records.append(value)
-            return value, policy, memory
+            return value, policy, memory, metadata
 
 
-def validate_native(value, name, policy, memory):
+def validate_native(value, name, policy, memory, metadata):
     require(isinstance(value, dict) and set(value) == {'passed', 'case', 'checks', 'child_status',
         'signing_status', 'signing_policy', 'signing_initial_generation', 'signing_generation', *NATIVE_TRUE,
         'public_guest_file_syscalls_qualified', 'managed_exec_qualified'} and value['passed'] is True and
@@ -86,6 +92,7 @@ def validate_native(value, name, policy, memory):
         type(value['child_status']) is int and value['child_status'] == (0 if name == 'signed' else 1 << 8) and
         policy == (POLICY if name == 'signed' else None) and
         memory == (MEMORY if name == 'signed' else None) and
+        metadata == (STAT if name == 'signed' else None) and
         value['public_guest_file_syscalls_qualified'] is False and value['managed_exec_qualified'] is False,
         'initial image signature, termination, credentials, guest memory result or qualification differ')
     return value
@@ -104,6 +111,8 @@ def observation_summary(initial, instance, ready, owner):
         'child_descriptors': owner['client_descriptors']['descriptors'],
         'pidfd_processes': owner['pidfd_processes'], 'prefix': owner['prefix'],
         'root_fd': ready['root_fd'], 'native_dumpable': ready['dumpable'],
+        'namespace_reservation_fd': ready['namespace_reservation_fds'][0],
+        'namespace_reservation_exclusive': owner['namespace_reservation_exclusive'],
         'client_has_no_backing_descriptor': owner['client_has_no_backing_descriptor'],
         'legacy_prefix_has_no_private_payload': owner['legacy_prefix_has_no_private_payload'],
         'phases': {name: reference(encoded(value)) for name, value in
@@ -113,11 +122,13 @@ def observation_summary(initial, instance, ready, owner):
 def validate_external(value):
     require(isinstance(value, dict) and set(value) == {'host_pid', 'child_pid', 'server_credentials',
         'child_credentials', 'server_descriptors', 'child_descriptors', 'pidfd_processes', 'prefix',
-        'root_fd', 'native_dumpable', 'client_has_no_backing_descriptor', 'legacy_prefix_has_no_private_payload', 'phases'},
+        'root_fd', 'native_dumpable', 'namespace_reservation_fd', 'namespace_reservation_exclusive',
+        'client_has_no_backing_descriptor', 'legacy_prefix_has_no_private_payload', 'phases'},
         'initial independent startup summary differs')
     require(type(value['host_pid']) is int and type(value['child_pid']) is int and
         value['host_pid'] > 1 and value['child_pid'] > 1 and value['host_pid'] != value['child_pid'] and
-        value['native_dumpable'] == 0 and value['client_has_no_backing_descriptor'] is True and
+        value['native_dumpable'] == 0 and value['namespace_reservation_exclusive'] is True and
+        value['client_has_no_backing_descriptor'] is True and
         value['legacy_prefix_has_no_private_payload'] is True and
         value['prefix'] == {'uid': 1001, 'gid': 1001, 'mode': 0o700, 'socket_mode': 0o600},
         'independently observed original child or confinement differs')
@@ -127,11 +138,15 @@ def validate_external(value):
             row.get('groups') == [1001] and isinstance(row.get('capabilities'), dict) and row['capabilities'] and
             not any(row['capabilities'].values()) and row.get('no_new_privileges') == 1,
             'independent native credentials differ')
-    for key, count in (('server_descriptors', 13), ('child_descriptors', 4)):
+    for key, count in (('server_descriptors', 14), ('child_descriptors', 4)):
         row = value[key]
         require(isinstance(row, list) and len(row) == count and row == sorted(set(row)) and row[:3] == [0, 1, 2] and
             all(type(item) is int and item >= 0 for item in row), 'initial descriptor inventory differs')
     require(value['root_fd'] in value['server_descriptors'] and value['root_fd'] > 2 and
+        type(value['namespace_reservation_fd']) is int and value['namespace_reservation_fd'] > 2 and
+        value['namespace_reservation_fd'] in value['server_descriptors'] and
+        value['namespace_reservation_fd'] != value['root_fd'] and
+        str(value['namespace_reservation_fd']) not in value['pidfd_processes'] and
         isinstance(value['pidfd_processes'], dict) and len(value['pidfd_processes']) == 2 and
         all(re.fullmatch('[0-9]+', key) and int(key) in value['server_descriptors'] and pid == value['child_pid']
             for key, pid in value['pidfd_processes'].items()) and
@@ -180,9 +195,9 @@ def run_case(root, fixture, uid, gid, name):
         live = startup.gc_observation(probe, inputs['repo'], inputs['image']['digest'], inputs['parts'], inputs['built']['images'], retained=True)
         result['live_gc'] = reference(encoded(live)); result['live_generation_retained'] = True
         actor.release(b'G')
-        observed, policy, memory = actor.receive_execution()
-        result['native'] = validate_native(observed, name, policy, memory)
-        result.update(policy_output=policy, memory_output=memory)
+        observed, policy, memory, metadata = actor.receive_execution()
+        result['native'] = validate_native(observed, name, policy, memory, metadata)
+        result.update(policy_output=policy, memory_output=memory, stat_output=metadata)
         # The initial carrier is consumed by the real loader before any guest
         # code. Successful registration plus the bounded source/ownership gate
         # is required in every case, including the two refused images.
@@ -253,10 +268,10 @@ def validate_result(result, binding=None):
         'initial positive/negative execution cases differ')
     for row in result['cases']:
         require(isinstance(row, dict) and set(row) == {'name', 'status', 'image', *CASE_TRUE,
-            'command', 'commands', 'external', 'live_gc', 'native', 'policy_output', 'memory_output', 'terminal',
+            'command', 'commands', 'external', 'live_gc', 'native', 'policy_output', 'memory_output', 'stat_output', 'terminal',
             'selector', 'retired_gc', 'prefix_cleanup'} and row['status'] == 'completed' and
             all(row[key] is True for key in CASE_TRUE), 'initial execution case or cleanup incomplete')
-        validate_native(row['native'], row['name'], row['policy_output'], row['memory_output'])
+        validate_native(row['native'], row['name'], row['policy_output'], row['memory_output'], row['stat_output'])
         validate_external(row['external'])
         for key in ('image', 'command', 'commands', 'live_gc', 'selector', 'retired_gc', 'prefix_cleanup'):
             contract.validate_reference(row[key], contract.MAX_FILE)

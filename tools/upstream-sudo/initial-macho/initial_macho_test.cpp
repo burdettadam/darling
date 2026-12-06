@@ -85,12 +85,12 @@ std::string jsonNumbers(const std::vector<int>& values) {
     for (int value : values) { if (result.size() > 1) result += ','; result += std::to_string(value); }
     return result + ']';
 }
-bool isPidfd(int descriptor) {
+std::string descriptorTarget(int descriptor) {
     char target[128];
     auto path = "/proc/self/fd/" + std::to_string(descriptor);
     ssize_t length = readlink(path.c_str(), target, sizeof(target));
     require(length > 0 && length < static_cast<ssize_t>(sizeof(target)), "bounded descriptor target");
-    return std::string(target, static_cast<size_t>(length)) == "anon_inode:[pidfd]";
+    return std::string(target, static_cast<size_t>(length));
 }
 DeclarationGeneration digest(const char* text) {
     DeclarationGeneration result{};
@@ -353,12 +353,19 @@ int main(int argc, char** argv) {
         before = descriptors(); signal(SIGPIPE, SIG_IGN); Message::initializeServerCredentials();
         auto* server = new Server(argv[12], std::move(directories), {}, std::move(prepared), &childGuard);
         require(!prepared && server->startupFilesystem().source() == StartupFilesystem::Source::Composefs, "actual Server consumes selected startup owner");
-        std::vector<int> processFds, serverFds;
-        for (int fd : added(descriptors(), before)) (isPidfd(fd) ? processFds : serverFds).push_back(fd);
-        require(processFds.size() == 1 && serverFds.size() == 4, "exact actual Server startup closure");
-        printf("{\"ready\":true,\"phase\":\"server-ready\",\"host_pid\":%d,\"root_fd\":%d,\"root_fds\":%s,\"retained_descriptors\":1,\"dumpable\":0,\"native_transition\":true,\"startup_owner\":true,\"typed_handoff_completed\":true,\"startup_owner_consumed\":true,\"startup_coordinator_joined\":true,\"installed_selector_joined\":true,\"selector_invoked\":true,\"strict_helper_policy_enforced\":true,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"startup_directory_fds\":%s,\"child_guard_fds\":%s,\"startup_process_fds\":%s,\"server_fds\":%s,\"single_native_thread_before_owner\":true,\"source_mode\":\"composefs\",\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448}\n",
+        std::vector<int> processFds, namespaceFds, serverFds;
+        for (int fd : added(descriptors(), before)) {
+            const auto target = descriptorTarget(fd);
+            if (target == "anon_inode:[pidfd]") processFds.push_back(fd);
+            else if (target.rfind("mnt:[", 0) == 0) namespaceFds.push_back(fd);
+            else serverFds.push_back(fd);
+        }
+        require(processFds.size() == 1 && namespaceFds.size() == 1 && serverFds.size() == 4,
+            "exact actual Server startup closure including namespace reservation");
+        require(fcntl(namespaceFds[0], F_GETFD) & FD_CLOEXEC, "namespace reservation is close-on-exec");
+        printf("{\"ready\":true,\"phase\":\"server-ready\",\"host_pid\":%d,\"root_fd\":%d,\"root_fds\":%s,\"retained_descriptors\":1,\"dumpable\":0,\"native_transition\":true,\"startup_owner\":true,\"typed_handoff_completed\":true,\"startup_owner_consumed\":true,\"startup_coordinator_joined\":true,\"installed_selector_joined\":true,\"selector_invoked\":true,\"strict_helper_policy_enforced\":true,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"startup_directory_fds\":%s,\"child_guard_fds\":%s,\"startup_process_fds\":%s,\"namespace_reservation_fds\":%s,\"namespace_reservation_held\":true,\"server_fds\":%s,\"single_native_thread_before_owner\":true,\"source_mode\":\"composefs\",\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448}\n",
             serverPid, rootFds[0], jsonNumbers(rootFds).c_str(), childPid, childPid, pair[0], jsonNumbers(directoryFds).c_str(),
-            jsonNumbers(guardFds).c_str(), jsonNumbers(processFds).c_str(), jsonNumbers(serverFds).c_str(), uid, gid);
+            jsonNumbers(guardFds).c_str(), jsonNumbers(processFds).c_str(), jsonNumbers(namespaceFds).c_str(), jsonNumbers(serverFds).c_str(), uid, gid);
         fflush(stdout); expectByte(STDIN_FILENO, 'G');
         std::thread(observe, server, childPid, pair[0], caseName).detach();
         okay(childGuard.allowReady(), "release original child only after actual Server readiness");

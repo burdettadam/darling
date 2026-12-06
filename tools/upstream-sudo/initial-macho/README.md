@@ -314,3 +314,18 @@ contracts. It uses existing project-owned startup, loader, signing and policy
 caller code and ordinary CMake/ELF packaging mechanisms. No restricted Apple
 source, Apple binary inspection, application-specific behavior or external
 implementation code informed this change.
+
+## Isolated selected regular-stat investigation (candidate)
+
+The test-only branch `test/sudo-initial-macho-stat-linux73` selects XNU `88ea03905dee0eb81198a16c82c27bf8b213a17e`.
+The core builder explicitly opts into `DARLING_TEST_READONLY_STAT_PROBE`;
+normal builds and dyld's static emulation exclude the probe. It opens only the
+existing authored private/config fixture through the existing authenticated
+read-only adapter, invokes the production wide stat delivery helper, and
+retires the owned transport descriptor. The signed Mach-O caller resolves the
+probe, verifies the guest owner/mode/identity/size/flags/generation and missing
+birth time, and exercises an inaccessible result and actual partial guard-page
+copy. The observer requires its exact bounded stat line after the shared-memory
+line; unsigned and tampered images may emit neither. The original qualified
+bootstrap source and evidence are unchanged. This candidate has not run;
+public file syscall routing, managed exec and sudo remain unqualified.
