@@ -15,13 +15,18 @@ policy before publishing the authority or issuing PathContext references.
 A failed join preserves the generation owner and destination. No native
 identity or privileges change, and no backing descriptor is added.
 
-The device is explicitly authored, **not** allocated or reserved by this
-slice. No assertion of namespace-wide uniqueness, per-object flags or
-public metadata semantics is made. Public stat routing remains disabled.
-Positive protected Composefs startup and actual guest transport still
-require the separate native guest profile. The focused ordinary native
-workflow exercises the producer, strict parser, model owner transfer, and
-actual startup/legacy refusal and ownership controls. No upstream PRs,
+The device remains installer-authored; no allocator or persistent registry
+was introduced. Protected Composefs startup now validates it against currently
+visible native mount devices and holds an exclusive nsfs reservation for the
+mount namespace. This is one protected reporting authority per namespace, not
+a multi-volume allocator, and it does not prevent unrelated future native mount
+operations from introducing a collision. See
+[GUEST-DEVICE-NAMESPACE-RESERVATION-2026-12-06.md](GUEST-DEVICE-NAMESPACE-RESERVATION-2026-12-06.md).
+
+The positive protected format-2 transaction now reaches the actual immutable
+authority and authenticated regular-file stat provider in the native
+Composefs/Server VM. This is not Mach-O guest execution or public stat routing;
+the public stat ABI and volume/path operations remain dormant. No upstream PRs,
 paid infrastructure, caches, or artifact uploads.
 
 ## Verified focused native results
@@ -34,15 +39,26 @@ filesystem controls. Both selected tracked worktrees were verified
 unchanged. XNU was not materialized by this workflow.
 
 The [evidence directory](local-evidence/protected-stat-selection-2026-12-05/)
-retains the full decoded job log, run metadata and source-bound receipt.
-The ordinary publisher uses its non-admitted development kind. The selection
-suite exercises strict parsing and native-root refusal, not successful
-privileged admission. The typed owner suite uses an explicit model capture and
-authority; the actual startup suite covers legacy and refusal paths. A positive
-protected Composefs format-2 transaction, complete namespace collision
-avoidance, actual selected guest stat and unchanged sudo remain unqualified.
+retains the original focused run's decoded log, metadata and source-bound
+receipt. The ordinary publisher uses its non-admitted development kind. The
+selection suite exercises strict parsing and native-root refusal, not
+successful privileged admission. The typed owner suite uses an explicit model
+capture and authority; the original startup suite covers legacy and refusal
+paths.
 
-Next: run the real native protected selected-image profile with the new
-record and check consistent metadata through the authenticated provider.
-Before public activation, complete the guest device namespace policy;
-do not treat a numeric device choice as a reservation or a collision proof.
+## Protected selected-image integration
+
+[Run 47667281830](https://github.com/burdettadam/darling/actions/runs/47667281830)
+passed with the protected format-2 selection joined to the actual Composefs
+authority and native Server startup. The run passed all workflow steps, 15
+startup lifecycle cases and 371 actual Server assertions. The Server returned
+the selected regular file's metadata through the authenticated stat RPC:
+device 301, inode 11, UID/GID 999:888, mode 0000, size 42, blocks 8, flags 0
+and generation 57. Birth time remained explicitly unavailable. The native
+client is ELF; this does not qualify the Mach-O guest provider or public stat
+ABI.
+
+Namespace collision checking and reservation are now partially qualified,
+with the future-mount and multi-volume limits recorded in the linked namespace
+reservation report. Public stat/statfs/getattrlist, unchanged sudo and
+production activation remain unqualified.
