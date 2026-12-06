@@ -253,7 +253,7 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
             raise ValueError('actual Server did not retain exclusive mount-namespace ownership')
     finally:
         os.close(namespace_probe)
-    for descriptor in servers:
+    for descriptor in servers + namespace_fds:
         raw = Path('/proc', str(actor.pid), 'fdinfo', str(descriptor)).read_text()
         match = re.search(r'^flags:\s+([0-7]+)$', raw, re.M)
         require(match and int(match[1], 8) & os.O_CLOEXEC, 'actual Server descriptor is not close-on-exec')
