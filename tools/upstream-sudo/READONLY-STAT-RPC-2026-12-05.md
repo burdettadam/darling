@@ -40,3 +40,12 @@ dispatcher mask) and restores prior script modes. Production sources are
 unchanged from the initial candidate. Only the affected generated protocol
 suite is rerun; successful native regressions remain tied to their original
 executed root. The XNU candidate remains unchanged.
+
+The [first focused correction run 47590169820](https://github.com/burdettadam/darling/actions/runs/47590169820)
+passed all generated schema, protocol, dispatcher, and queue controls. Its
+legacy registration fixture did not compile because fortified libc marks
+an unchanged acknowledgment write with warn_unused_result. Full evidence is
+retained under [wire-correction-1](local-evidence/readonly-stat-rpc-2026-12-05/wire-correction-1/).
+Server `0ba642411f666eecd71aee726eb47a6e26b123e9` makes unused-result nonfatal **only** in the legacy
+extracted registration fixture; the diagnostic remains visible. The held
+acknowledgment implementation and all production files are unchanged.
