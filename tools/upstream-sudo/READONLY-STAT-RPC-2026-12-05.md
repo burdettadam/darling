@@ -17,12 +17,20 @@ descriptor crosses the interface, and no public routing is activated.
 Completed focused native Server and XNU validation with the corrections recorded below. Positive generated reply and
 dispatcher controls use the existing controlled transport/backend fixtures;
 actual Process controls exercise refusal without selected startup provenance.
-The previously verified typed-generation reporting tuple is a separate native
-result, not an end-to-end selected Mach-O stat operation.
+The earlier typed-generation reporting tuple remains separate historical
+native evidence. Run 47667281830 adds the actual protected selected-image
+Server/provider join, but its client is native ELF, not a Mach-O guest.
 
-Still required: protected startup reporting policy and collision-free device
-assignment, actual provider/selected-image acceptance, path/directory and
-volume/getattrlist reporting, public copyout and routing, sequential delivery
+Protected format-2 reporting policy and selected-image native provider
+acceptance are now joined in [run 47667281830](https://github.com/burdettadam/darling/actions/runs/47667281830).
+The actual Composefs/Server VM exercises the authenticated regular-file stat
+RPC on the selected image and preserves the absent birth-time availability
+mask. The device collision check and namespace reservation have explicit
+limits documented in
+[GUEST-DEVICE-NAMESPACE-RESERVATION-2026-12-06.md](GUEST-DEVICE-NAMESPACE-RESERVATION-2026-12-06.md).
+
+Still required: actual Mach-O guest provider execution, path/directory and
+volume/getattrlist metadata, public stat copyout/routing, sequential delivery
 lifetime/cancellation, managed exec/inheritance and unchanged sudo. Do not
 change held acknowledgment, production selector, or protected integration/PR
 branches. No paid infrastructure, caches, artifacts, or upstream PRs.
@@ -72,8 +80,9 @@ acknowledgment implementation and all production files are unchanged.
   candidate.
 
 [Evidence directory](local-evidence/readonly-stat-rpc-2026-12-05/) contains
-the failed and passing logs and source-bound receipts. No full selected-image
-guest operation was executed. Capability 1024 indicates implementation support,
-not startup policy assignment, and an unbound policy still refuses the call.
-The RPC transports a private tuple only; no public stat wrapper or held
-acknowledgment path changed. Unchanged upstream sudo remains NOT_QUALIFIED.
+the failed and passing logs and source-bound receipts. The later selected-image
+run verifies the private tuple against the actual protected authority and
+retained Server Process; it does not execute a Mach-O guest or public stat
+wrapper. Capability 1024 indicates implementation support, not public routing.
+The RPC transports a private tuple only; the held acknowledgment path remains
+unchanged. Unchanged upstream sudo remains NOT_QUALIFIED.
