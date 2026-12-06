@@ -8,6 +8,7 @@ It does not execute launchd, a Mach-O guest,
 public Darwin filesystem syscalls, or the production main executable.
 """
 import errno
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -182,7 +183,8 @@ def validate_ready(ready, initial, owner=None):
             all(ready.get(key) is True for key in ('ready', 'native_transition', 'startup_owner',
                 'typed_handoff_completed', 'startup_owner_consumed', 'startup_coordinator_joined',
                 'installed_selector_joined', 'selector_invoked', 'strict_helper_policy_enforced',
-                'launchd_waiting', 'single_native_thread_before_owner', 'prefix_writable_overlay')) and
+                'launchd_waiting', 'single_native_thread_before_owner', 'prefix_writable_overlay',
+                'namespace_reservation_held')) and
             ready.get('source_mode') == 'composefs' and type(ready.get('dumpable')) is int and
             ready['dumpable'] == 0 and type(ready.get('retained_descriptors')) is int and
             ready['retained_descriptors'] == 1 and
@@ -197,7 +199,8 @@ def validate_ready(ready, initial, owner=None):
                 initial.get('native_client_pid') and ready['host_pid'] != ready['native_client_pid'],
             'actual Server original native-client identity differs')
     sizes = {'root_fds': 1, 'protocol_fds': 1, 'startup_directory_fds': 2,
-             'child_guard_fds': 1, 'startup_process_fds': 1, 'server_fds': 4}
+             'child_guard_fds': 1, 'startup_process_fds': 1, 'namespace_reservation_fds': 1,
+             'server_fds': 4}
     inventory = [0, 1, 2]
     for key, size in sizes.items():
         row = ready.get(key)
@@ -213,6 +216,9 @@ def validate_ready(ready, initial, owner=None):
                 owner.get('descriptors', {}).get('descriptors') == sorted(inventory),
                 'actual Server independent descriptor or original-child observation differs')
         targets = owner['descriptors'].get('targets', {})
+        reservation_targets = [targets.get(str(fd), '') for fd in ready['namespace_reservation_fds']]
+        require(len(reservation_targets) == 1 and reservation_targets[0].startswith('mnt:['),
+                'actual Server did not retain its mount-namespace reservation descriptor')
         event_targets = [targets.get(str(fd), '') for fd in ready['server_fds']]
         require(sum(item.startswith('socket:[') for item in event_targets) == 1 and
                 all(event_targets.count(name) == 1 for name in
@@ -226,13 +232,27 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
             'actual Server record differs from pinned native processes')
     roots, controls = ready['root_fds'], ready['protocol_fds']
     legacy, pidfds = ready['startup_directory_fds'], ready['child_guard_fds'] + ready['startup_process_fds']
-    servers = ready['server_fds']
-    observed = startup.descriptor_observation(actor.pid, [0, 1, 2] + roots + controls + legacy + pidfds + servers,
+    namespace_fds, servers = ready['namespace_reservation_fds'], ready['server_fds']
+    observed = startup.descriptor_observation(actor.pid,
+        [0, 1, 2] + roots + controls + legacy + pidfds + namespace_fds + servers,
         socket_fds=controls, path_fds=roots + legacy, pid_fds=pidfds)
     require(observed['targets'][str(roots[0])] == str(inputs['target']) and
             observed['targets'][str(legacy[0])] == str(inputs['legacy_lower']) and
-            observed['targets'][str(legacy[1])] == str(prefix / 'mount'),
-            'actual Server private root or separate legacy directory identity differs')
+            observed['targets'][str(legacy[1])] == str(prefix / 'mount') and
+            observed['targets'][str(namespace_fds[0])].startswith('mnt:['),
+            'actual Server private root, legacy directory or namespace reservation identity differs')
+    namespace_probe = os.open(f'/proc/{actor.pid}/ns/mnt', os.O_RDONLY | os.O_CLOEXEC)
+    try:
+        try:
+            fcntl.flock(namespace_probe, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            require(error.errno in (errno.EAGAIN, errno.EWOULDBLOCK),
+                    'mount namespace reservation failed with an unexpected error')
+        else:
+            fcntl.flock(namespace_probe, fcntl.LOCK_UN)
+            raise ValueError('actual Server did not retain exclusive mount-namespace ownership')
+    finally:
+        os.close(namespace_probe)
     for descriptor in servers:
         raw = Path('/proc', str(actor.pid), 'fdinfo', str(descriptor)).read_text()
         match = re.search(r'^flags:\s+([0-7]+)$', raw, re.M)
@@ -269,7 +289,8 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
             [0, 1, 2, initial['child_control_fd']], socket_fds=[initial['child_control_fd']]),
         'namespace_unchanged': True, 'initial_process_lifetime_retained': True,
         'legacy_directories_separate_from_private_image': True, 'client_has_no_backing_descriptor': True,
-        'legacy_prefix_has_no_private_payload': True, 'legacy_lower_identity': list(shared.identity(lower_state)),
+        'legacy_prefix_has_no_private_payload': True, 'namespace_reservation_exclusive': True,
+        'legacy_lower_identity': list(shared.identity(lower_state)),
         'prefix': {'uid': prefix_state.st_uid, 'gid': prefix_state.st_gid,
                    'mode': stat.S_IMODE(prefix_state.st_mode), 'socket_mode': stat.S_IMODE(socket_state.st_mode)},
         'same_uid_sibling': native.sibling(uid, gid, inputs['target'], ready)}
@@ -361,7 +382,7 @@ def validate_result(value, binding=None):
     owner = value['owner']
     require(all(owner.get(key) is True for key in ('namespace_unchanged', 'initial_process_lifetime_retained',
                 'legacy_directories_separate_from_private_image', 'client_has_no_backing_descriptor',
-                'legacy_prefix_has_no_private_payload')) and
+                'legacy_prefix_has_no_private_payload', 'namespace_reservation_exclusive')) and
             owner.get('prefix') == {'uid': 1001, 'gid': 1001, 'mode': 0o700, 'socket_mode': 0o600},
             'actual Server independent ownership proof is incomplete')
     lower = value.get('legacy_lower', {})
