@@ -9,10 +9,21 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 
 | Component | Selected commit |
 | --- | --- |
-| Server | `fcd41f7a2ef888e2ded5378f82f7fceb2cfe02c4` |
-| XNU | `45ada55580f5c40162c4add9109e18d418dce6be` |
-| Latest native executed root | `1abdb804ec697ad1c06049f7c035c65e735cf68d` |
+| Server | `0ba642411f666eecd71aee726eb47a6e26b123e9` |
+| XNU | `c8a8e2ba315c7420d62d1ca58a2e7f717c877de6` |
+| Latest native executed root | `934e8913b06cbfbefce770bdc33d5ed5d3c640fc` |
 
+- [Authenticated regular-file stat RPC](READONLY-STAT-RPC-2026-12-05.md):
+  private capability 1024 and scalar tuple, authenticated lease selection and
+  publication recheck. [XNU run 47589847797](https://github.com/burdettadam/darling/actions/runs/47589847797)
+  passes 253 controls at initial root `d5c86bbbb236861631851cf1414d223cbe7cb1a0`.
+  Initial Server run 47589847808 passes 945 native controls but fails four
+  wire fixture expectations; correction run 47590169820 is blocked by an
+  unchanged legacy acknowledgment warning in the extracted registration
+  fixture. [Final wire run 47590304621](https://github.com/burdettadam/darling/actions/runs/47590304621)
+  passes 13 generator tests and 625 checks. Follow-up changes are test-only;
+  all failed receipts preserved. No actual selected guest/provider, startup
+  reporting policy, public stat routing or production activation.
 - [Explicit read-only stat policy](READONLY-STAT-POLICY-2026-12-05.md):
   [Server run 47588345453](https://github.com/burdettadam/darling/actions/runs/47588345453)
   passes 294 descriptions, 394 Process, 141 authority and retained regressions.
@@ -71,8 +82,10 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 1. Complete one coherent guest metadata/path/descriptor policy: device and
    inode domain shared by stat/statfs/getattrlist, guest timestamp/birth-time,
    allocation, flags/generation and explicit missing-field handling. Qualify
-   the public layout and relative/directory/device routing. Do not treat backing
-   observations or record ordinals as complete public metadata.
+   the public layout and relative/directory/device routing. Private regular-file
+   metadata RPC now exists; integrate protected startup policy/device assignment
+   and actual selected-image provider, then path/volume operations. Do not treat
+   backing observations or record ordinals as complete public metadata.
 2. Solve stable target/image lifetime and irrevocable sequential guest
    delivery, including partial copy, interruption and cancellation. Linux 7.3
    lacks the proposed pidfd-targeted copy interface; do not use a racy numeric

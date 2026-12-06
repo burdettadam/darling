@@ -14,7 +14,7 @@ Darwin projector retains its independent width checks. Unbound policy returns
 ENODATA; missing birth remains absent. No cursor or flags mutate, no backing
 descriptor crosses the interface, and no public routing is activated.
 
-Pending focused native Server and XNU validation. Positive generated reply and
+Completed focused native Server and XNU validation with the corrections recorded below. Positive generated reply and
 dispatcher controls use the existing controlled transport/backend fixtures;
 actual Process controls exercise refusal without selected startup provenance.
 The previously verified typed-generation reporting tuple is a separate native
@@ -49,3 +49,31 @@ retained under [wire-correction-1](local-evidence/readonly-stat-rpc-2026-12-05/w
 Server `0ba642411f666eecd71aee726eb47a6e26b123e9` makes unused-result nonfatal **only** in the legacy
 extracted registration fixture; the diagnostic remains visible. The held
 acknowledgment implementation and all production files are unchanged.
+
+## Final verified checkpoint
+
+- [Initial Server run 47589847808](https://github.com/burdettadam/darling/actions/runs/47589847808)
+  at root `d5c86bbbb236861631851cf1414d223cbe7cb1a0`, Server `fe5d626c9a07748803c6d7cc2602d70c005d875f`, passed 294 descriptions,
+  394 Process, 141 authority, 83 records, 2 account, 30 path-bound and 1
+  independent resume controls (945 passing native controls), then failed the
+  four wire fixture expectations described above. Its failed full job is
+  preserved; the passed suites are not represented as a fully successful job.
+- [XNU run 47589847797](https://github.com/burdettadam/darling/actions/runs/47589847797)
+  at the same initial root passed 39 memory, 190 adapter and 24 projection
+  controls (253). It compiles the shared stat contract and generated prototypes
+  and tests the dormant adapter with a controlled RPC peer.
+- [Final wire run 47590304621](https://github.com/burdettadam/darling/actions/runs/47590304621)
+  at root `934e8913b06cbfbefce770bdc33d5ed5d3c640fc`, Server `0ba642411f666eecd71aee726eb47a6e26b123e9`, passed 13 generator
+  tests and 625 checks (394 protocol, 7 no-CLOEXEC, 176 dispatch, 24 queue,
+  24 registration). The legacy registration fixture still reports the
+  unused-result warning, scoped to that fixture; it is not suppressed.
+  The Server changes after the initial tested commit are test-only.
+  XNU and all production Server contents remain unchanged from the initial
+  candidate.
+
+[Evidence directory](local-evidence/readonly-stat-rpc-2026-12-05/) contains
+the failed and passing logs and source-bound receipts. No full selected-image
+guest operation was executed. Capability 1024 indicates implementation support,
+not startup policy assignment, and an unbound policy still refuses the call.
+The RPC transports a private tuple only; no public stat wrapper or held
+acknowledgment path changed. Unchanged upstream sudo remains NOT_QUALIFIED.

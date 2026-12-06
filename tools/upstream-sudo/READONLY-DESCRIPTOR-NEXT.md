@@ -137,6 +137,14 @@ are complete. The current state is:
     assignment and validated descriptor/path metadata RPC remain necessary;
     public stat/statfs/getattrlist and actual guest execution are unqualified.
 
+11. **Private authenticated regular-file stat transport: native controls passed.**
+    Capability-negotiated scalar metadata joins the existing authenticated
+    lease, Server reporting projector and dormant XNU adapter. See
+    [source-bound results](READONLY-STAT-RPC-2026-12-05.md), including two
+    preserved fixture failures and final passing wire correction. Protected
+    startup policy and collision-free assignment, path/volume reporting,
+    actual guest provider and public syscall routing remain unqualified.
+
 After these streams and the remaining metadata/open/path contracts below are
 ready, **execute one coherent public guest profile**. Through public APIs, open a
 declared regular file, inspect its guest metadata, read sequentially and
