@@ -9,10 +9,18 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 
 | Component | Selected commit |
 | --- | --- |
-| Server | `0ba642411f666eecd71aee726eb47a6e26b123e9` |
+| Server | `a6a931ac067edfd62706b9a4e71578edbe7be962` |
 | XNU | `c8a8e2ba315c7420d62d1ca58a2e7f717c877de6` |
-| Latest native executed root | `934e8913b06cbfbefce770bdc33d5ed5d3c640fc` |
+| Latest native executed root | `5984edd1c672473adbe6bba8ca7b802241aa1574` |
 
+- [Protected startup reporting selection](PROTECTED-STAT-SELECTION-2026-12-05.md):
+  format 2 adds an explicit device, backing-observation policy, flags and
+  generation; format 1 remains unassigned. The protected coordinator carries
+  scalar policy to the immutable authority before first references.
+  [Run 47610642111](https://github.com/burdettadam/darling/actions/runs/47610642111) passes 18 installer,
+  59 parser, 25 model owner and 18 actual startup/legacy controls.
+  No positive protected format-2 Composefs profile, device namespace
+  collision proof, actual guest stat or public routing is qualified.
 - [Authenticated regular-file stat RPC](READONLY-STAT-RPC-2026-12-05.md):
   private capability 1024 and scalar tuple, authenticated lease selection and
   publication recheck. [XNU run 47589847797](https://github.com/burdettadam/darling/actions/runs/47589847797)
@@ -83,8 +91,9 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
    inode domain shared by stat/statfs/getattrlist, guest timestamp/birth-time,
    allocation, flags/generation and explicit missing-field handling. Qualify
    the public layout and relative/directory/device routing. Private regular-file
-   metadata RPC now exists; integrate protected startup policy/device assignment
-   and actual selected-image provider, then path/volume operations. Do not treat
+   metadata RPC and protected format-2 reporting selection now exist; qualify
+   the positive protected selected-image provider and collision-free device
+   namespace policy, then path/volume operations. Do not treat
    backing observations or record ordinals as complete public metadata.
 2. Solve stable target/image lifetime and irrevocable sequential guest
    delivery, including partial copy, interruption and cancellation. Linux 7.3

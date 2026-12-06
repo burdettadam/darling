@@ -145,6 +145,14 @@ are complete. The current state is:
     startup policy and collision-free assignment, path/volume reporting,
     actual guest provider and public syscall routing remain unqualified.
 
+12. **Protected startup reporting selection: focused native controls passed.**
+    Format 2 carries explicit reporting values from the protected installation
+    selector through the typed startup owner into the immutable authority
+    before its first reference. Format 1 remains unchanged and unassigned.
+    See [source-bound results](PROTECTED-STAT-SELECTION-2026-12-05.md).
+    Positive protected format-2 capture, collision-free device namespace
+    policy, actual guest metadata provider and public routing remain unqualified.
+
 After these streams and the remaining metadata/open/path contracts below are
 ready, **execute one coherent public guest profile**. Through public APIs, open a
 declared regular file, inspect its guest metadata, read sequentially and

@@ -1,0 +1,37 @@
+{
+  "workflow_run": 47610642111,
+  "attempt": 1,
+  "job_id": 145959289871,
+  "root_commit": "5984edd1c672473adbe6bba8ca7b802241aa1574",
+  "root_tree": "71990cae0db8364d0db25fe5bb2f1f34709fc5df",
+  "server_commit": "a6a931ac067edfd62706b9a4e71578edbe7be962",
+  "xnu_gitlink": "c8a8e2ba315c7420d62d1ca58a2e7f717c877de6",
+  "xnu_materialized": false,
+  "conclusion": "success",
+  "counts": {
+    "installer": [
+      18,
+      18
+    ],
+    "selection": [
+      59,
+      59
+    ],
+    "owner": [
+      25,
+      25
+    ],
+    "startup": [
+      18,
+      18
+    ]
+  },
+  "source_selection_verified": true,
+  "tracked_sources_unchanged": true,
+  "decoded_log_utf8_bytes": 40660,
+  "scope": "ordinary native installer/parser/refusal/legacy tests; startup owner capture/authority model; no positive protected Composefs or selected Mach-O guest",
+  "protected_composefs_profile_qualified": false,
+  "guest_device_namespace_unique": false,
+  "public_routing_qualified": false,
+  "sudo_qualified": false
+}
