@@ -404,7 +404,7 @@ def descriptor_observation(pid, expected, *, socket_fds=(), path_fds=(), pid_fds
             'startup namespace reservation is not an nsfs mount descriptor')
     flags = {}
     for number in (*path_fds, *pid_fds, *namespace_fds):
-        match = re.search(r'^flags:\s+([0-7]+), Path('/proc', str(pid), 'fdinfo', str(number)).read_text(), re.M)
+        match = re.search(r'^flags:\s+([0-7]+)$', Path('/proc', str(pid), 'fdinfo', str(number)).read_text(), re.M)
         require(match is not None, 'startup retained descriptor flags are absent')
         flags[str(number)] = int(match[1], 8)
         require(flags[str(number)] & os.O_CLOEXEC, 'startup reference is not close-on-exec')
