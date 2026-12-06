@@ -133,7 +133,7 @@ def validate_regular_stat(value):
             'regular stat is not bound to the explicit format-2 reporting selection')
     require(value['present'] in (31, 63) and value['device'] == 301 and
             0 < value['inode'] <= (1 << 64) - 1 and value['links'] == 1 and
-            value['size'] == len(b'explicitly declared private configuration\\n') and
+            value['size'] == 42 and
             0 <= value['blocks512'] <= (1 << 64) - 1 and
             0 < value['block_size'] <= (1 << 64) - 1 and
             value['uid'] == 999 and value['gid'] == 888 and value['permissions'] == 0 and

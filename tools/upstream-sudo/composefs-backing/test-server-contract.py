@@ -96,7 +96,7 @@ def model():
                              'regular_stat': {
                                  'selection_format': 2, 'source': 'backing-observation',
                                  'present': 31, 'device': 301, 'inode': 2, 'links': 1,
-                                 'size': len(b'explicitly declared private configuration\\n'),
+                                 'size': 42,
                                  'blocks512': 1, 'block_size': 4096, 'uid': 999, 'gid': 888,
                                  'permissions': 0, 'flags': 0, 'generation': 57,
                                  'access': {'seconds': 1, 'nanoseconds': 2},
