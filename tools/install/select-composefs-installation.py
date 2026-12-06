@@ -42,7 +42,8 @@ class SelectionError(ValueError):
 
 
 def authored(generation_id, manifest_sha256, image_fsverity_sha256, volume_id,
-             helper_sha256, launcher_uid, launcher_gid):
+             helper_sha256, launcher_uid, launcher_gid, *, guest_device=None,
+             guest_stat_source=None, guest_stat_flags=None, guest_stat_generation=None):
     """Validate explicit choices; native metadata supplies none of these values."""
     contract.require(isinstance(generation_id, str) and contract.ID.fullmatch(generation_id),
                      'generation_id must be 32 lowercase hexadecimal digits')
@@ -55,23 +56,42 @@ def authored(generation_id, manifest_sha256, image_fsverity_sha256, volume_id,
     for name, value in (('launcher_uid', launcher_uid), ('launcher_gid', launcher_gid)):
         contract.require(type(value) is int and 0 < value < 4294967295,
                          name + ' must be a nonzero native ID, excluding the sentinel')
-    return {'format': 1, 'kind': SELECTION_KIND, 'generation_id': generation_id,
-            'manifest_sha256': manifest_sha256, 'image_fsverity_sha256': image_fsverity_sha256,
-            'volume_id': volume_id, 'helper_sha256': helper_sha256,
-            'launcher_uid': launcher_uid, 'launcher_gid': launcher_gid, 'guest_activation': False}
+    selected = {'format': 1, 'kind': SELECTION_KIND, 'generation_id': generation_id,
+                'manifest_sha256': manifest_sha256, 'image_fsverity_sha256': image_fsverity_sha256,
+                'volume_id': volume_id, 'helper_sha256': helper_sha256,
+                'launcher_uid': launcher_uid, 'launcher_gid': launcher_gid, 'guest_activation': False}
+    reporting = (guest_device, guest_stat_source, guest_stat_flags, guest_stat_generation)
+    if any(value is not None for value in reporting):
+        contract.require(type(guest_device) is int and 0 < guest_device <= 2147483647,
+                         'guest_device must be an explicit positive signed 32-bit value')
+        contract.require(guest_stat_source == 'backing-observation',
+                         'guest_stat_source must explicitly select backing-observation')
+        for name, value in (('guest_stat_flags', guest_stat_flags), ('guest_stat_generation', guest_stat_generation)):
+            contract.require(type(value) is int and 0 <= value <= 4294967295,
+                             name + ' must be an explicit uint32 reporting value')
+        selected.update(format=2, guest_device=guest_device, guest_stat_source=guest_stat_source,
+                        guest_stat_flags=guest_stat_flags, guest_stat_generation=guest_stat_generation)
+    return selected
 
 
 def validated_choice(value):
-    contract.require(isinstance(value, dict) and set(value) == {
+    contract.require(isinstance(value, dict) and type(value.get('format')) is int and
+                     value['format'] in (1, 2), 'unsupported selection version')
+    required = {
         'format', 'kind', 'generation_id', 'manifest_sha256', 'image_fsverity_sha256',
-        'volume_id', 'helper_sha256', 'launcher_uid', 'launcher_gid', 'guest_activation'},
-        'selection fields differ from the explicit installation contract')
-    contract.require(type(value['format']) is int and value['format'] == 1 and
-                     value['kind'] == SELECTION_KIND and value['guest_activation'] is False,
-                     'unsupported selection version, kind or guest activation')
-    return authored(*(value[name] for name in (
+        'volume_id', 'helper_sha256', 'launcher_uid', 'launcher_gid', 'guest_activation'}
+    reporting = ('guest_device', 'guest_stat_source', 'guest_stat_flags', 'guest_stat_generation')
+    if value['format'] == 2:
+        required.update(reporting)
+    contract.require(set(value) == required, 'selection fields differ from the explicit installation contract')
+    contract.require(value['kind'] == SELECTION_KIND and value['guest_activation'] is False,
+                     'unsupported selection kind or guest activation')
+    selected = authored(*(value[name] for name in (
         'generation_id', 'manifest_sha256', 'image_fsverity_sha256', 'volume_id',
-        'helper_sha256', 'launcher_uid', 'launcher_gid')))
+        'helper_sha256', 'launcher_uid', 'launcher_gid')),
+        **({name: value[name] for name in reporting} if value['format'] == 2 else {}))
+    contract.require(selected['format'] == value['format'], 'format 2 requires a complete reporting policy')
+    return selected
 
 
 def measure_verity(descriptor):
@@ -296,11 +316,17 @@ def main():
         parser.add_argument('--' + name, required=True)
     for name in ('launcher-uid', 'launcher-gid'):
         parser.add_argument('--' + name, type=int, required=True)
+    parser.add_argument('--guest-device', type=int)
+    parser.add_argument('--guest-stat-source', choices=('backing-observation',))
+    parser.add_argument('--guest-stat-flags', type=int)
+    parser.add_argument('--guest-stat-generation', type=int)
     arguments = parser.parse_args()
     try:
         selected = authored(arguments.generation_id, arguments.manifest_sha256,
                             arguments.image_fsverity_sha256, arguments.volume_id,
-                            arguments.helper_sha256, arguments.launcher_uid, arguments.launcher_gid)
+                            arguments.helper_sha256, arguments.launcher_uid, arguments.launcher_gid,
+                            guest_device=arguments.guest_device, guest_stat_source=arguments.guest_stat_source,
+                            guest_stat_flags=arguments.guest_stat_flags, guest_stat_generation=arguments.guest_stat_generation)
         receipt = publish_native(arguments.installation, selected)
     except contract.Unavailable as error:
         receipt = {'status': 'blocked', 'reason': str(error), 'selection_published': False,

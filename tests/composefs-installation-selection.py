@@ -123,6 +123,37 @@ class SelectionPublication(unittest.TestCase):
                 self.assertFalse((self.root / 'selection.json').exists())
         self.choice = original
 
+    def test_format_two_publication_preserves_complete_reporting_selection(self):
+        self.choice = {**self.choice, 'format': 2, 'guest_device': 301,
+                       'guest_stat_source': 'backing-observation', 'guest_stat_flags': 0,
+                       'guest_stat_generation': 57}
+        receipt = self.publish()
+        self.assertEqual(receipt['status'], 'development-selection-published')
+        raw = (self.root / 'selection.json').read_bytes()
+        self.assertEqual(json.loads(raw), {**self.choice, 'kind': selection.DEVELOPMENT_KIND})
+        self.assertFalse(receipt['trusted_selection_qualified'])
+        self.assertFalse(receipt['runtime_admitted'])
+        self.assertEqual(receipt['selection_sha256'], contract.digest(raw))
+
+    def test_format_two_refuses_missing_or_invalid_reporting_values(self):
+        original = {**self.choice, 'format': 2, 'guest_device': 301,
+                    'guest_stat_source': 'backing-observation', 'guest_stat_flags': 0,
+                    'guest_stat_generation': 57}
+        for field, value in (
+                ('guest_device', 0), ('guest_device', -1), ('guest_device', 2147483648),
+                ('guest_device', True), ('guest_stat_source', 'invented'),
+                ('guest_stat_flags', -1), ('guest_stat_flags', 4294967296),
+                ('guest_stat_generation', True), ('guest_stat_generation', None),
+                ('format', 1), ('guest_activation', True)):
+            with self.subTest(field=field, value=value):
+                self.choice = {**original, field: value}
+                self.assertFalse(self.refused()['publication_attempted'])
+        for field in ('guest_device', 'guest_stat_source', 'guest_stat_flags', 'guest_stat_generation'):
+            self.choice = {name: value for name, value in original.items() if name != field}
+            self.assertFalse(self.refused()['publication_attempted'])
+        self.assertFalse((self.root / 'selection.json').exists())
+        self.choice = original
+
     def test_mismatched_explicit_manifest_or_helper_refuses_before_publication(self):
         original = self.choice.copy()
         for field, value in (('generation_id', 'b' * 32), ('manifest_sha256', 'b' * 64),

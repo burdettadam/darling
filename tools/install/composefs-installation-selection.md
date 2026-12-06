@@ -148,3 +148,17 @@ the static mount helper, native startup, Darwin guest execution or sudo.
 The small ioctl binding uses the public Linux `linux/fsverity.h` contract, with
 its constant, structure size and SHA-256 identifier checked against the installed
 UAPI header. No external implementation or restricted source was copied.
+
+## Optional format 2: explicit read-only stat reporting
+
+The four arguments `--guest-device`, `--guest-stat-source backing-observation`,
+`--guest-stat-flags`, and `--guest-stat-generation` must be supplied together.
+The device is a positive signed 32-bit integer; flags and generation are explicit
+uint32 values (zero is allowed). Format 1 has none of these fields and remains
+unassigned. Format 2 requires all four, rejects unknown or partial values, and
+keeps `guest_activation: false`. The publisher does not allocate a native device,
+assert namespace-wide uniqueness, infer a timestamp policy from the image, or
+restore native privileges. The protected startup coordinator carries the exact
+reporting selection to its immutable authority before issuing any reference.
+Public stat/statfs/getattrlist routing and collision-free device allocation remain
+separate gates; the private metadata policy is not permission or activation.
