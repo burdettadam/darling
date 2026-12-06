@@ -45,11 +45,13 @@ OBSERVATIONS = ('actual_server_constructor', 'actual_server_loop', 'actual_dtape
                 'native_backing_access_denied', 'internal_filesystem_observer', 'client_reaped',
                 'registries_retired', 'server_teardown_by_supervisor')
 FINAL_FALSE = ('production_startup', 'runtime_admitted', 'darwin_guest_qualified', 'launchd_qualified')
-READONLY_PROTOCOL = {'format': 3, 'protocol_version': 1, 'path_maximum': 4095,
-                     'read_limit': 4096, 'capabilities': 1023}
+READONLY_PROTOCOL = {'format': 4, 'protocol_version': 1, 'path_maximum': 4095,
+                     'read_limit': 4096, 'capabilities': 2047}
 READONLY_OPEN_POLICY_OBSERVATIONS = ('generated_explicit_open_policy',
     'final_symlink_refusal', 'prefix_symlink_traversal',
     'open_policy_failure_outputs_preserved', 'native_adapter_open_policy')
+READONLY_STAT_OBSERVATIONS = ('authenticated_regular_stat', 'protected_selection_reporting',
+    'backing_observation_stat_fields', 'stat_query_preserves_description')
 READONLY_ADAPTER_OBSERVATIONS = ('native_dormant_adapter_chain',
     'adapter_pinned_native_fallback', 'adapter_terminal_refusal')
 READONLY_MEMORY_OBSERVATIONS = ('native_counted_positional_delivery',
@@ -68,7 +70,8 @@ READONLY_OBSERVATIONS = ('generated_status_open_read_at', 'recorded_metadata', '
     'recorded_description_metadata', 'shared_status_flags', 'native_descriptor_classification',
     'unknown_fifo_terminal_refusal', 'classification_reuse_and_alias',
     'rejected_operations_preserve_state') + READONLY_ADAPTER_OBSERVATIONS + \
-    READONLY_MEMORY_OBSERVATIONS + NATIVE_PIPE_OBSERVATIONS + READONLY_OPEN_POLICY_OBSERVATIONS
+    READONLY_MEMORY_OBSERVATIONS + NATIVE_PIPE_OBSERVATIONS + READONLY_OPEN_POLICY_OBSERVATIONS + \
+    READONLY_STAT_OBSERVATIONS
 READONLY_UNQUALIFIED = ('public_darwin_fd_abi', 'public_sequential_read_qualified',
                        'public_guest_memory_delivery', 'public_native_pipe_abi', 'fork_exec_inheritance')
 
@@ -117,15 +120,48 @@ def validate_build(value, binding=None):
                 'actual Server proof does not join the host build contract')
 
 
+def validate_regular_stat(value):
+    fields = {'selection_format', 'source', 'present', 'device', 'inode', 'links', 'size',
+              'blocks512', 'block_size', 'uid', 'gid', 'permissions', 'flags', 'generation',
+              'access', 'modification', 'change', 'birth'}
+    require(isinstance(value, dict) and set(value) == fields,
+            'authenticated regular-stat record is absent or has unexpected fields')
+    integer_fields = ('selection_format', 'present', 'device', 'inode', 'links', 'size',
+                      'blocks512', 'block_size', 'uid', 'gid', 'permissions', 'flags', 'generation')
+    require(all(type(value.get(key)) is int for key in integer_fields) and
+            value['selection_format'] == 2 and value['source'] == 'backing-observation',
+            'regular stat is not bound to the explicit format-2 reporting selection')
+    require(value['present'] in (31, 63) and value['device'] == 301 and
+            0 < value['inode'] <= (1 << 64) - 1 and value['links'] == 1 and
+            value['size'] == len(b'explicitly declared private configuration\\n') and
+            0 <= value['blocks512'] <= (1 << 64) - 1 and
+            0 < value['block_size'] <= (1 << 64) - 1 and
+            value['uid'] == 999 and value['gid'] == 888 and value['permissions'] == 0 and
+            value['flags'] == 0 and value['generation'] == 57,
+            'regular-stat identity, ownership, mode, or backing observations differ')
+    for name in ('access', 'modification', 'change', 'birth'):
+        timestamp = value.get(name)
+        require(isinstance(timestamp, dict) and set(timestamp) == {'seconds', 'nanoseconds'} and
+                type(timestamp.get('seconds')) is int and -(1 << 63) <= timestamp['seconds'] < (1 << 63) and
+                type(timestamp.get('nanoseconds')) is int and 0 <= timestamp['nanoseconds'] < 1000000000,
+                'regular-stat timestamp is outside the transport bounds: ' + name)
+    if value['present'] == 31:
+        require(value['birth'] == {'seconds': 0, 'nanoseconds': 0},
+                'absent backing birth time was fabricated')
+    return value
+
+
 def validate_readonly_transport(value):
-    require(isinstance(value, dict) and set(value) ==
-            set(READONLY_PROTOCOL) | set(READONLY_OBSERVATIONS) | set(READONLY_UNQUALIFIED),
+    expected = (set(READONLY_PROTOCOL) | set(READONLY_OBSERVATIONS) |
+                set(READONLY_UNQUALIFIED) | {'regular_stat'})
+    require(isinstance(value, dict) and set(value) == expected,
             'actual read-only descriptor transport record is absent or has unexpected fields')
-    require(all(type(value.get(key)) is int and value[key] == expected
-                for key, expected in READONLY_PROTOCOL.items()) and
+    require(all(type(value.get(key)) is int and value[key] == expected_value
+                for key, expected_value in READONLY_PROTOCOL.items()) and
             all(value.get(key) is True for key in READONLY_OBSERVATIONS) and
             all(value.get(key) is False for key in READONLY_UNQUALIFIED),
             'actual read-only descriptor transport is incomplete or promotes unsupported scope')
+    validate_regular_stat(value.get('regular_stat'))
     return value
 
 

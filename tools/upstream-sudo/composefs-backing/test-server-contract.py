@@ -92,7 +92,17 @@ def model():
                          **{key: False for key in api.FINAL_FALSE}, 'checks': 40, 'client_status': 0,
                          'readonly_transport': {**api.READONLY_PROTOCOL,
                              **{key: True for key in api.READONLY_OBSERVATIONS},
-                             **{key: False for key in api.READONLY_UNQUALIFIED}}},
+                             **{key: False for key in api.READONLY_UNQUALIFIED},
+                             'regular_stat': {
+                                 'selection_format': 2, 'source': 'backing-observation',
+                                 'present': 31, 'device': 301, 'inode': 2, 'links': 1,
+                                 'size': len(b'explicitly declared private configuration\\n'),
+                                 'blocks512': 1, 'block_size': 4096, 'uid': 999, 'gid': 888,
+                                 'permissions': 0, 'flags': 0, 'generation': 57,
+                                 'access': {'seconds': 1, 'nanoseconds': 2},
+                                 'modification': {'seconds': 3, 'nanoseconds': 4},
+                                 'change': {'seconds': 5, 'nanoseconds': 6},
+                                 'birth': {'seconds': 0, 'nanoseconds': 0}}}},
         'fixture': {'path': root}, 'selector': selector_controls.model_selector('server-normal'),
         'independently_selected_digest': selected, 'installed_helper_sha256': 'f' * 64,
         'build_images': {'images': {'a': {'digest': selected}, 'b': {'digest': 'b' * 64}}},
@@ -134,6 +144,41 @@ class ActualServerEvidence(unittest.TestCase):
                     api.validate_result(value)
         value = model()
         value['observations']['readonly_transport']['invented'] = True
+        with self.assertRaises(ValueError):
+            api.validate_result(value)
+
+    def test_authenticated_regular_stat_is_bound_to_format2_selection(self):
+        mutations = (
+            ('selection_format', 1), ('source', 'native-stat'), ('present', 0),
+            ('device', 302), ('inode', 0), ('links', 2), ('size', 0),
+            ('blocks512', -1), ('block_size', 0), ('uid', 1001), ('gid', 1001),
+            ('permissions', 0o644), ('flags', 1), ('generation', 58))
+        for key, replacement in mutations:
+            value = model()
+            value['observations']['readonly_transport']['regular_stat'][key] = replacement
+            with self.subTest(key=key, replacement=replacement), self.assertRaises(ValueError):
+                api.validate_result(value)
+        for name in ('access', 'modification', 'change', 'birth'):
+            value = model()
+            value['observations']['readonly_transport']['regular_stat'][name]['nanoseconds'] = 1000000000
+            with self.subTest(timestamp=name), self.assertRaises(ValueError):
+                api.validate_result(value)
+        value = model()
+        value['observations']['readonly_transport']['regular_stat']['present'] = 63
+        api.validate_result(value)
+        value = model()
+        value['observations']['readonly_transport']['regular_stat']['birth']['seconds'] = 1
+        with self.assertRaises(ValueError):
+            api.validate_result(value)
+
+    def test_regular_stat_record_shape_is_exact(self):
+        for replacement in (None, {}, False):
+            value = model()
+            value['observations']['readonly_transport']['regular_stat'] = replacement
+            with self.subTest(replacement=replacement), self.assertRaises(ValueError):
+                api.validate_result(value)
+        value = model()
+        value['observations']['readonly_transport']['regular_stat']['unexpected'] = True
         with self.assertRaises(ValueError):
             api.validate_result(value)
 
