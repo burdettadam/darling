@@ -63,22 +63,25 @@ def model():
     ready = {key: True for key in ('ready', 'native_transition', 'startup_owner',
         'typed_handoff_completed', 'startup_owner_consumed', 'startup_coordinator_joined',
         'installed_selector_joined', 'selector_invoked', 'strict_helper_policy_enforced',
-        'launchd_waiting', 'single_native_thread_before_owner', 'prefix_writable_overlay')}
+        'launchd_waiting', 'single_native_thread_before_owner', 'prefix_writable_overlay',
+        'namespace_reservation_held')}
     ready.update(phase='server-ready', source_mode='composefs', dumpable=0, retained_descriptors=1,
         prefix_native_uid=1001, prefix_native_gid=1001, prefix_native_mode=0o700,
         host_pid=40, launchd_pid=41, native_client_pid=41, root_fd=3, root_fds=[3], protocol_fds=[4],
-        startup_directory_fds=[5, 6], child_guard_fds=[7], startup_process_fds=[8], server_fds=[9, 10, 11, 12])
+        startup_directory_fds=[5, 6], child_guard_fds=[7], startup_process_fds=[8],
+        namespace_reservation_fds=[13], server_fds=[9, 10, 11, 12])
     credentials = {'uids': [1001] * 4, 'gids': [1001] * 4, 'groups': [1001],
         'no_new_privileges': 1, 'capabilities': {'effective': 0, 'permitted': 0, 'inheritable': 0,
                                                'ambient': 0, 'bounding': 0}}
     owner = {key: True for key in ('namespace_unchanged', 'initial_process_lifetime_retained',
         'legacy_directories_separate_from_private_image', 'client_has_no_backing_descriptor',
-        'legacy_prefix_has_no_private_payload')}
+        'legacy_prefix_has_no_private_payload', 'namespace_reservation_exclusive')}
     owner.update(independent_credentials=copy.deepcopy(credentials), client_credentials=copy.deepcopy(credentials),
         prefix={'uid': 1001, 'gid': 1001, 'mode': 0o700, 'socket_mode': 0o600},
         pidfd_processes={'7': 41, '8': 41}, legacy_lower_identity=list(lower['identity']),
-        descriptors={'descriptors': list(range(13)), 'targets': {'5': lower['path'], '9': 'socket:[100]',
-            '10': 'anon_inode:[eventfd]', '11': 'anon_inode:[eventpoll]', '12': 'anon_inode:[timerfd]'}},
+        descriptors={'descriptors': list(range(14)), 'targets': {'5': lower['path'], '9': 'socket:[100]',
+            '10': 'anon_inode:[eventfd]', '11': 'anon_inode:[eventpoll]', '12': 'anon_inode:[timerfd]',
+            '13': 'mnt:[4026531840]'}},
         same_uid_sibling={'observations': {'denials': {name: errno.EACCES for name in
             ('direct_tree', 'direct_payload', 'broker_root_fd', 'broker_proc_root')}}})
     value = {'kind': 'darling-composefs-actual-native-server', 'name': 'server-normal', 'status': 'completed',
@@ -256,22 +259,33 @@ class ActualServerEvidence(unittest.TestCase):
 
     def test_descriptor_roles_cannot_alias_replace_or_hide_extra_handles(self):
         for role, replacement in (('root_fds', [5]), ('root_fd', 6), ('protocol_fds', [6]),
-                                  ('startup_directory_fds', [5, 7]), ('server_fds', [9, 10, 11, 3])):
+                                  ('startup_directory_fds', [5, 7]), ('namespace_reservation_fds', [12]),
+                                  ('server_fds', [9, 10, 11, 3])):
             value = model()
             value['ready'][role] = replacement
             with self.subTest(role=role), self.assertRaises(ValueError):
                 api.validate_result(value)
-        for change in ('extra', 'missing', 'socket', 'timer'):
+        for change in ('extra', 'missing', 'socket', 'timer', 'namespace'):
             value = model()
             descriptors = value['owner']['descriptors']
             if change == 'extra':
-                descriptors['descriptors'].append(13)
+                descriptors['descriptors'].append(14)
             elif change == 'missing':
                 descriptors['descriptors'].remove(3)
+            elif change == 'namespace':
+                descriptors['targets']['13'] = 'anon_inode:[eventfd]'
             else:
                 descriptors['targets']['9' if change == 'socket' else '12'] = 'anon_inode:[eventpoll]'
             with self.subTest(change=change), self.assertRaises(ValueError):
                 api.validate_result(value)
+        value = model()
+        value['ready']['namespace_reservation_held'] = False
+        with self.assertRaises(ValueError):
+            api.validate_result(value)
+        value = model()
+        value['owner']['namespace_reservation_exclusive'] = False
+        with self.assertRaises(ValueError):
+            api.validate_result(value)
 
     def test_empty_legacy_lower_cannot_reexpose_the_private_projection(self):
         for change in ('projected-path', 'nonempty', 'uid', 'gid', 'mode', 'identity',
