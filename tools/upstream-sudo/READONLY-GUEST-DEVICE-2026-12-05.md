@@ -31,11 +31,18 @@ Linux OverlayFS can report different native device/inode combinations within
 one overlay mount, depending on its layers and configuration. See
 [Linux OverlayFS documentation](https://docs.kernel.org/filesystems/overlayfs.html#overlay-objects).
 The selected managed volume therefore does not use per-object native st_dev
-as its reporting device. A future startup join must choose and reserve a
-device without collision with native-visible devices before creating the
-PathContext. This slice does not introduce a registry, change mount options
-or qualify a namespace allocator. It does not assign a default or hard-code
-a production device. Record keys remain the sole object authority.
+as its reporting device. Protected format-2 startup now consumes the
+installer-authored device, rejects a collision with currently visible native
+mount devices, and holds an exclusive nsfs reservation for the mount namespace
+before publishing the immutable authority. It does not introduce an allocator,
+persistent registry, default device or mount-option change. See
+[GUEST-DEVICE-NAMESPACE-RESERVATION-2026-12-06.md](GUEST-DEVICE-NAMESPACE-RESERVATION-2026-12-06.md).
+
+This reservation permits one protected reporting authority per mount
+namespace. It excludes another protected authority but does not stop unrelated
+native mount operations from later introducing a collision. Multiple managed
+volumes and future mount-change coordination remain open. Record keys remain
+the sole object authority.
 
 Guest timestamp, birth-time, allocation, flags and generation policy are
 still separate; the previous backing observations are not automatically
@@ -53,7 +60,10 @@ typed published-generation fixture joining Process path status, descriptor
 status and volume-root status. Existing shared-description, Process, records,
 account and path-bound suites run against the exact candidate.
 The typed published-generation fixture is native development evidence,
-not a mounted Composefs or Mach-O guest profile.
+not a mounted Composefs or Mach-O guest profile. The later protected startup
+and actual Server integration is recorded separately in
+[GUEST-DEVICE-NAMESPACE-RESERVATION-2026-12-06.md](GUEST-DEVICE-NAMESPACE-RESERVATION-2026-12-06.md)
+and [run 47667281830](https://github.com/burdettadam/darling/actions/runs/47667281830).
 
 ## Verified native result
 
@@ -69,4 +79,7 @@ resume assignment, mutable rejection and the first-reference freeze passed.
 [Verification receipt](local-evidence/readonly-guest-device-2026-12-05/hosted-attempt-1/verification.json)
 and [decoded job log](local-evidence/readonly-guest-device-2026-12-05/hosted-attempt-1/job.log)
 preserve the observed results. XNU was not compiled by this workflow.
-No production device assignment or public metadata/guest qualification occurred.
+No public stat/statfs/getattrlist routing, multi-volume device allocation or
+Mach-O guest qualification occurred. The native selected-image metadata RPC
+and protected namespace reservation are qualified only within the bounds of
+the later run documented above.
