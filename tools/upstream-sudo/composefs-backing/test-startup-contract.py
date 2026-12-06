@@ -20,7 +20,9 @@ spec.loader.exec_module(api)
 
 
 def model_selector(name, image='a' * 64, root=None):
-    expected = api.selector_author.authored('a' * 32, 'b' * 64, image, api.VOLUME_ID, 'f' * 64, 1001, 1001)
+    expected = api.selector_author.authored('a' * 32, 'b' * 64, image, api.VOLUME_ID, 'f' * 64, 1001, 1001,
+        guest_device=301, guest_stat_source='backing-observation',
+        guest_stat_flags=0, guest_stat_generation=57)
     path = (root or '/root/darling-image-control-' + name) + '/installed/selection.json'
     published = {'status': 'selection-published-unadmitted', 'publication_attempted': True,
         'selection_published': True, 'native_root_protection_observed': True, 'development_untrusted': False,
