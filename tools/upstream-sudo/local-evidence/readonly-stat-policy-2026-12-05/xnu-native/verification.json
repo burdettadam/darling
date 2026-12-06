@@ -1,0 +1,32 @@
+{
+  "workflow_run": 47588345510,
+  "attempt": 1,
+  "job_id": 145888583299,
+  "root_commit": "1abdb804ec697ad1c06049f7c035c65e735cf68d",
+  "root_tree": "aa0d9d20c93ce5be7b1752cfce1fe3eb7a8d8f4e",
+  "server_commit": "fcd41f7a2ef888e2ded5378f82f7fceb2cfe02c4",
+  "xnu_gitlink": "45ada55580f5c40162c4add9109e18d418dce6be",
+  "xnu_materialized": true,
+  "counts": {
+    "memory": [
+      39,
+      39
+    ],
+    "adapter": [
+      172,
+      172
+    ],
+    "projection": [
+      24,
+      24
+    ]
+  },
+  "source_selection_verified": true,
+  "tracked_sources_unchanged": true,
+  "conclusion": "success",
+  "decoded_log_utf8_bytes": 20497,
+  "scope": "production XNU converter against shared C header and selected public layouts; controlled RPC peer; no actual guest",
+  "public_guest_routing_qualified": false,
+  "guest_stat_qualified": false,
+  "sudo_qualified": false
+}

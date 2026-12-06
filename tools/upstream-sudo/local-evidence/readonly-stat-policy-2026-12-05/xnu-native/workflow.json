@@ -1,0 +1,92 @@
+{
+  "run": {
+    "id": 47588345510,
+    "head_sha": "1abdb804ec697ad1c06049f7c035c65e735cf68d",
+    "head_branch": "test/sudo-readonly-stat-policy-native",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "html_url": "https://github.com/burdettadam/darling/actions/runs/47588345510",
+    "created_at": "2026-12-06T00:32:59Z",
+    "updated_at": "2026-12-06T00:33:15Z"
+  },
+  "job": {
+    "id": 145888583299,
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-06T00:33:02Z",
+        "completed_at": "2026-12-06T00:33:03Z"
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-06T00:33:03Z",
+        "completed_at": "2026-12-06T00:33:07Z"
+      },
+      {
+        "name": "Materialize selected Server and XNU sources",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-06T00:33:07Z",
+        "completed_at": "2026-12-06T00:33:11Z"
+      },
+      {
+        "name": "Run actual counted memory and pathname controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-06T00:33:11Z",
+        "completed_at": "2026-12-06T00:33:12Z"
+      },
+      {
+        "name": "Run actual readonly adapter pathname controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-06T00:33:12Z",
+        "completed_at": "2026-12-06T00:33:12Z"
+      },
+      {
+        "name": "Run recorded stat projection controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-06T00:33:12Z",
+        "completed_at": "2026-12-06T00:33:13Z"
+      },
+      {
+        "name": "Record bounded native outcome",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-06T00:33:13Z",
+        "completed_at": "2026-12-06T00:33:13Z"
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-06T00:33:13Z",
+        "completed_at": "2026-12-06T00:33:13Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-06T00:33:13Z",
+        "completed_at": "2026-12-06T00:33:13Z"
+      }
+    ]
+  }
+}

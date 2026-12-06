@@ -37,7 +37,7 @@ layout/width source. No additional dependency or restricted implementation is us
 
 ## Validation
 
-Pending independent native Server and XNU workflows on the same selected root.
+Completed independent native Server and XNU workflows on the same selected root.
 Server controls exercise the actual typed published-generation path and open
 descriptor, policy freeze, explicit missing birth, the real held object's native
 birth availability and output preservation. XNU controls compile the converter
@@ -53,3 +53,24 @@ volume-wide, not per-object authored attributes. Public RPC transport and
 stat/statfs/getattrlist integration, other object types, actual guest ABI,
 sequential delivery and cancellation remain unqualified. No held acknowledgment
 path, managed exec or production activation is changed. Sudo remains NOT_QUALIFIED.
+
+## Verified native results
+
+Both workflows passed at exact root `1abdb804ec697ad1c06049f7c035c65e735cf68d`, tree `aa0d9d20c93ce5be7b1752cfce1fe3eb7a8d8f4e`.
+
+- [Server run 47588345453](https://github.com/burdettadam/darling/actions/runs/47588345453),
+  job `145888583341`: 294/294 shared descriptions, 394/394 Process,
+  141/141 authority, 83/83 records, 2/2 account, 30/30 path-bound and 1/1
+  independent resume. The actual installed-object path and descriptor produce
+  the shared tuple in both native handle profiles. The independent held-object
+  statx observation, missing birth, explicit policy and publication controls pass.
+- [XNU run 47588345510](https://github.com/burdettadam/darling/actions/runs/47588345510),
+  job `145888583299`: 39/39 memory, 172/172 dormant adapter and 24/24
+  recorded-stat projection controls. The matching shared Server declaration is
+  compiled by the converter fixture; no actual guest ABI is exercised.
+
+[Evidence directory](local-evidence/readonly-stat-policy-2026-12-05/) contains
+the full decoded job logs, workflow metadata and exact-source verification
+receipts. All tracked sources remained unchanged during the runs. This does
+not establish a serialized RPC, startup policy selection, namespace collision
+avoidance, per-object authored flags/generation, full guest stat or sudo.

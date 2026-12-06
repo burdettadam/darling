@@ -129,6 +129,14 @@ are complete. The current state is:
    assignment/collision avoidance, timestamp policy and public metadata
    projection remain unqualified.
 
+10. **Explicit read-only stat policy and common projection input: native controls passed.**
+    The bound authority uses explicit backing-observation reporting selection and
+    explicit flags/generation; optional statx birth time is never fabricated.
+    The Server and XNU share one C projection declaration.
+    [Native results](READONLY-STAT-POLICY-2026-12-05.md). A protected startup
+    assignment and validated descriptor/path metadata RPC remain necessary;
+    public stat/statfs/getattrlist and actual guest execution are unqualified.
+
 After these streams and the remaining metadata/open/path contracts below are
 ready, **execute one coherent public guest profile**. Through public APIs, open a
 declared regular file, inspect its guest metadata, read sequentially and

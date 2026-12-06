@@ -9,10 +9,18 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 
 | Component | Selected commit |
 | --- | --- |
-| Server | `a11f30a2c02ccb5746e94988071a1d699af54f6d` |
-| XNU | `b0d3a1ddac51b385d4db54188b3d3bf49b6c8029` |
-| Latest native executed root | `037fca281e0a5d4005c112d94c557bd2a02831e2` |
+| Server | `fcd41f7a2ef888e2ded5378f82f7fceb2cfe02c4` |
+| XNU | `45ada55580f5c40162c4add9109e18d418dce6be` |
+| Latest native executed root | `1abdb804ec697ad1c06049f7c035c65e735cf68d` |
 
+- [Explicit read-only stat policy](READONLY-STAT-POLICY-2026-12-05.md):
+  [Server run 47588345453](https://github.com/burdettadam/darling/actions/runs/47588345453)
+  passes 294 descriptions, 394 Process, 141 authority and retained regressions.
+  [XNU run 47588345510](https://github.com/burdettadam/darling/actions/runs/47588345510)
+  passes 39 memory, 172 adapter and 24 projection controls with the shared
+  C metadata tuple. Explicit reporting policy is frozen before first reference;
+  held-object statx preserves birth-time availability. No RPC, startup
+  allocation/policy selection, complete public metadata or guest activation.
 - [Read-only guest device identity](READONLY-GUEST-DEVICE-2026-12-05.md):
   [run 47582815916](https://github.com/burdettadam/darling/actions/runs/47582815916) passes 286 description,
   394 Process, 138 authority, 83 records, 2 account and 30 path-bound controls.
