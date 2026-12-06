@@ -390,7 +390,7 @@ def protocol_descriptors(value):
     return descriptors
 
 
-def descriptor_observation(pid, expected, *, socket_fds=(), path_fds=(), pid_fds=()):
+def descriptor_observation(pid, expected, *, socket_fds=(), path_fds=(), pid_fds=(), namespace_fds=()):
     base = Path('/proc', str(pid), 'fd')
     actual = sorted(int(name) for name in os.listdir(base))
     require(actual == sorted(expected), 'startup process retained unexpected descriptors')
@@ -399,16 +399,23 @@ def descriptor_observation(pid, expected, *, socket_fds=(), path_fds=(), pid_fds
             'startup launchd control is not a socket')
     require(all(targets[str(number)] == 'anon_inode:[pidfd]' for number in pid_fds),
             'startup child lifetime guard is not an exact pidfd')
+    require(all(re.fullmatch(r'mnt:\\[[0-9]+\\]', targets[str(number)]) is not None
+                for number in namespace_fds),
+            'startup namespace reservation is not an nsfs mount descriptor')
     flags = {}
-    for number in (*path_fds, *pid_fds):
-        match = re.search(r'^flags:\s+([0-7]+)$', Path('/proc', str(pid), 'fdinfo', str(number)).read_text(), re.M)
+    for number in (*path_fds, *pid_fds, *namespace_fds):
+        match = re.search(r'^flags:\\s+([0-7]+)$', Path('/proc', str(pid), 'fdinfo', str(number)).read_text(), re.M)
         require(match is not None, 'startup retained descriptor flags are absent')
         flags[str(number)] = int(match[1], 8)
         require(flags[str(number)] & os.O_CLOEXEC, 'startup reference is not close-on-exec')
         if number in path_fds:
             require(flags[str(number)] & os.O_PATH, 'startup directory is not an O_PATH reference')
+    for number in namespace_fds:
+        descriptor = os.stat(base / str(number))
+        current = os.stat('/proc/' + str(pid) + '/ns/mnt')
+        require((descriptor.st_dev, descriptor.st_ino) == (current.st_dev, current.st_ino),
+                'startup namespace reservation pins a different mount namespace')
     return {'descriptors': actual, 'targets': targets, 'flags': flags}
-
 
 def namespace_identity(pid):
     value = os.stat('/proc/' + str(pid) + '/ns/mnt')
@@ -554,8 +561,26 @@ def owner_observation(actor, value, initial, target, uid, gid, namespace):
     expected = [0, 1, 2] + controls + roots + legacy + guards + process_fds
     require(len(expected) == len(set(expected)) and controls == protocol_descriptors(initial) and
             legacy == legacy_descriptors(initial), 'startup reference ownership changed')
+    base = Path('/proc', str(actor.pid), 'fd')
+    actual = sorted(int(number) for number in os.listdir(base))
+    extra = sorted(set(actual) - set(expected))
+    require(len(extra) == 1, 'startup owner did not retain exactly one additional namespace reservation')
+    namespace_fds = extra
+    expected += namespace_fds
     observed = descriptor_observation(actor.pid, expected, socket_fds=controls,
-        path_fds=legacy + roots, pid_fds=guards + process_fds)
+        path_fds=legacy + roots, pid_fds=guards + process_fds, namespace_fds=namespace_fds)
+    namespace_probe = os.open('/proc/' + str(actor.pid) + '/ns/mnt', os.O_RDONLY | os.O_CLOEXEC)
+    try:
+        try:
+            fcntl.flock(namespace_probe, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            require(error.errno in (errno.EAGAIN, errno.EWOULDBLOCK),
+                    'mount namespace reservation failed with an unexpected error')
+        else:
+            fcntl.flock(namespace_probe, fcntl.LOCK_UN)
+            raise ValueError('startup owner did not retain exclusive mount-namespace ownership')
+    finally:
+        os.close(namespace_probe)
     pidfds = {}
     for descriptor in guards + process_fds:
         raw = Path('/proc', str(actor.pid), 'fdinfo', str(descriptor)).read_text()
@@ -572,6 +597,7 @@ def owner_observation(actor, value, initial, target, uid, gid, namespace):
             'launchd_descriptors': descriptor_observation(actor.launchd_pid,
                 [0, 1, 2, child_control], socket_fds=[child_control]),
             'no_data_descriptor_before_release': True, 'namespace_unchanged': True,
+            'namespace_reservation_exclusive': True, 'namespace_reservation_fds': namespace_fds,
             'real_startup_directories_preserved': True, 'ready_child_guard_retained': True,
             'initial_process_lifetime_retained': True, 'pidfd_processes': pidfds,
             'same_uid_sibling': native.sibling(uid, gid, target, value)}
@@ -591,7 +617,8 @@ def validate_owner_final(value, entry_count):
                 'launchd_access_denied', 'instance_mount_namespace_preserved', 'startup_coordinator_joined',
                 'installed_selector_joined', 'selector_invoked',
                 'startup_filesystem_prepared', 'legacy_declarations_unused', 'initial_process_lifetime_verified',
-                'real_startup_directories_preserved', 'coordinator_ready_guard_completed')),
+                'real_startup_directories_preserved', 'coordinator_ready_guard_completed',
+                'namespace_reservation_exclusive')),
             'startup owner did not demonstrate the complete selected handoff and retirement')
     return observations
 
@@ -1082,7 +1109,8 @@ def validate_result(value):
                     row['live_gc'].get('selected_image_retained') is True and
                     all(row.get('owner', {}).get(key) is True for key in ('namespace_unchanged',
                         'no_data_descriptor_before_release', 'real_startup_directories_preserved',
-                        'ready_child_guard_retained', 'initial_process_lifetime_retained')),
+                        'ready_child_guard_retained', 'initial_process_lifetime_retained',
+                        'namespace_reservation_exclusive')),
                     'startup live GC, strict helper or owned namespace handoff is incomplete')
             if name == 'parent-kill':
                 require(row.get('abrupt_parent_death_observed') is True, 'startup kill control was not observed')
