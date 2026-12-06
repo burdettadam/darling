@@ -26,3 +26,17 @@ volume/getattrlist reporting, public copyout and routing, sequential delivery
 lifetime/cancellation, managed exec/inheritance and unchanged sudo. Do not
 change held acknowledgment, production selector, or protected integration/PR
 branches. No paid infrastructure, caches, artifacts, or upstream PRs.
+
+## Initial validation and correction
+
+[Server run 47589847808](https://github.com/burdettadam/darling/actions/runs/47589847808) passed the
+existing native description, Process and authority regressions but the wire
+fixture failed four expectations. The three status assertions used the old
+1023 mask; the truncation assertion expected BAD_MESSAGE although the generated
+receiver returns COMM_ERROR for a short reply. The full failed decoded log and
+receipt are retained under [initial-server](local-evidence/readonly-stat-rpc-2026-12-05/initial-server/).
+Server `fc29c53268c02e11755b32c2b25292573508653d` corrects those fixture expectations (including the remaining
+dispatcher mask) and restores prior script modes. Production sources are
+unchanged from the initial candidate. Only the affected generated protocol
+suite is rerun; successful native regressions remain tied to their original
+executed root. The XNU candidate remains unchanged.
