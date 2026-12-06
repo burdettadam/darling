@@ -327,5 +327,10 @@ probe, verifies the guest owner/mode/identity/size/flags/generation and missing
 birth time, and exercises an inaccessible result and actual partial guard-page
 copy. The observer requires its exact bounded stat line after the shared-memory
 line; unsigned and tampered images may emit neither. The original qualified
-bootstrap source and evidence are unchanged. This candidate has not run;
+bootstrap source and evidence are unchanged. The first candidate run
+[47681238149](https://github.com/burdettadam/darling/actions/runs/47681238149)
+passed native controls and the complete source-built core, but VM admission
+was blocked by the unchanged historical branch/workflow profile. No VM or
+Mach-O guest ran. The follow-up binds the new exact branch and workflow in
+both the controller and recovery validator, preserving the other restrictions;
 public file syscall routing, managed exec and sudo remain unqualified.

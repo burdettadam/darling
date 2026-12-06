@@ -97,9 +97,9 @@ jobs:
         run: |
           set -euo pipefail
           {
-            printf '# Initial Mach-O bootstrap on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
+            printf '# Initial Mach-O private stat on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
             printf 'Run: %s:%s\n\nCore build: %s\n\nInitial execution: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$CORE_OUTCOME" "$INVESTIGATION_OUTCOME"
-            printf 'The source-built core and unchanged policy caller are joined to the original selected startup child. Signing enforcement precedes Process construction. Signed, unsigned and tampered owned images share the production loader. Only a completed validated run qualifies this bounded first execution. Public guest file routing, managed exec, fork inheritance, launchd, sudo and production selection remain unqualified. The fixed VM has no guest network or host directory shares. No cache or artifact upload is used.\n'
+            printf 'The source-built core and opt-in stat policy caller are joined to the original selected startup child. Signing enforcement precedes Process construction. Signed, unsigned and tampered owned images share the production loader. Only a completed validated run qualifies this bounded first execution. Public guest file routing, managed exec, fork inheritance, launchd, sudo and production selection remain unqualified. The fixed VM has no guest network or host directory shares. No cache or artifact upload is used.\n'
           } >> "$GITHUB_STEP_SUMMARY"
           for name in core-build-receipt.json core-build-inventory.json runtime-manifest.json native-runtime.json; do
             if [[ -f "$RUNNER_TEMP/initial-macho-core/$name" ]]; then
