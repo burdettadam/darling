@@ -2,7 +2,7 @@ name: Sequential read accounting native controls
 
 on:
   push:
-    branches: [test/sudo-sequential-read-accounting-native, test/sudo-backing-stat-native, test/sudo-readonly-object-ordinal-native, test/sudo-readonly-device-native, test/sudo-readonly-stat-policy-native]
+    branches: [test/sudo-sequential-read-accounting-native, test/sudo-backing-stat-native, test/sudo-readonly-object-ordinal-native, test/sudo-readonly-device-native, test/sudo-readonly-stat-policy-native, test/sudo-readonly-stat-rpc-native]
 
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   sequential_read_accounting_native:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && (github.ref == 'refs/heads/test/sudo-sequential-read-accounting-native' || (github.ref == 'refs/heads/test/sudo-backing-stat-native' || (github.ref == 'refs/heads/test/sudo-readonly-object-ordinal-native' || (github.ref == 'refs/heads/test/sudo-readonly-device-native' || github.ref == 'refs/heads/test/sudo-readonly-stat-policy-native'))))
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && (github.ref == 'refs/heads/test/sudo-sequential-read-accounting-native' || (github.ref == 'refs/heads/test/sudo-backing-stat-native' || (github.ref == 'refs/heads/test/sudo-readonly-object-ordinal-native' || (github.ref == 'refs/heads/test/sudo-readonly-device-native' || (github.ref == 'refs/heads/test/sudo-readonly-stat-policy-native' || github.ref == 'refs/heads/test/sudo-readonly-stat-rpc-native')))))
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 10
@@ -62,12 +62,18 @@ jobs:
           timeout -s KILL 180 sh src/external/darlingserver/tests/run-process-filesystem.sh
       - name: Run actual backing-stat authority controls
         id: authority
-        if: ${{ !cancelled() && steps.sources.outcome == 'success' && steps.dependencies.outcome == 'success' && (github.ref == 'refs/heads/test/sudo-backing-stat-native' || (github.ref == 'refs/heads/test/sudo-readonly-object-ordinal-native' || (github.ref == 'refs/heads/test/sudo-readonly-device-native' || github.ref == 'refs/heads/test/sudo-readonly-stat-policy-native'))) }}
+        if: ${{ !cancelled() && steps.sources.outcome == 'success' && steps.dependencies.outcome == 'success' && (github.ref == 'refs/heads/test/sudo-backing-stat-native' || (github.ref == 'refs/heads/test/sudo-readonly-object-ordinal-native' || (github.ref == 'refs/heads/test/sudo-readonly-device-native' || (github.ref == 'refs/heads/test/sudo-readonly-stat-policy-native' || github.ref == 'refs/heads/test/sudo-readonly-stat-rpc-native')))) }}
         env:
           TMPDIR: ${{ runner.temp }}
         run: |
           set -euo pipefail
           timeout -s KILL 180 sh src/external/darlingserver/tests/run-filesystem-authority.sh
+      - name: Run generated bounded RPC protocol and dispatch controls
+        id: protocol
+        if: ${{ !cancelled() && steps.sources.outcome == 'success' && steps.dependencies.outcome == 'success' && github.ref == 'refs/heads/test/sudo-readonly-stat-rpc-native' }}
+        run: |
+          set -euo pipefail
+          timeout -s KILL 180 sh src/external/darlingserver/tests/run-readonly-filesystem-protocol.sh
       - name: Record bounded native outcome
         if: always()
         env:
@@ -76,6 +82,7 @@ jobs:
           DESCRIPTION_OUTCOME: ${{ steps.description.outcome }}
           PROCESS_OUTCOME: ${{ steps.process.outcome }}
           AUTHORITY_OUTCOME: ${{ steps.authority.outcome }}
+          PROTOCOL_OUTCOME: ${{ steps.protocol.outcome }}
         run: |
           set -euo pipefail
           {
@@ -86,8 +93,11 @@ jobs:
             printf 'These controls compile selected production Server filesystem components and use actual native file reads, shared descriptions and the root image publisher. Partial delivery counts are supplied explicitly by the fixture; Process/Thread infrastructure uses existing test seams. This is cursor-accounting evidence, not actual guest-memory delivery or full Server/guest qualification. Public routing, cancellation, exec/inheritance and sudo remain unqualified. No cache or artifact upload is used.\n'
           } >> "$GITHUB_STEP_SUMMARY"
           [[ "$SOURCE_OUTCOME" == success && "$DEPENDENCIES_OUTCOME" == success && "$DESCRIPTION_OUTCOME" == success && "$PROCESS_OUTCOME" == success ]]
-          if [[ "$GITHUB_REF" == 'refs/heads/test/sudo-backing-stat-native' || "$GITHUB_REF" == 'refs/heads/test/sudo-readonly-object-ordinal-native' || "$GITHUB_REF" == 'refs/heads/test/sudo-readonly-device-native' || "$GITHUB_REF" == 'refs/heads/test/sudo-readonly-stat-policy-native' ]]; then
+          if [[ "$GITHUB_REF" == 'refs/heads/test/sudo-backing-stat-native' || "$GITHUB_REF" == 'refs/heads/test/sudo-readonly-object-ordinal-native' || "$GITHUB_REF" == 'refs/heads/test/sudo-readonly-device-native' || "$GITHUB_REF" == 'refs/heads/test/sudo-readonly-stat-policy-native' || "$GITHUB_REF" == 'refs/heads/test/sudo-readonly-stat-rpc-native' ]]; then
             [[ "$AUTHORITY_OUTCOME" == success ]]
+          fi
+          if [[ "$GITHUB_REF" == 'refs/heads/test/sudo-readonly-stat-rpc-native' ]]; then
+            [[ "$PROTOCOL_OUTCOME" == success ]]
           fi
           git diff --exit-code HEAD
           [[ "$(git -C src/external/darlingserver rev-parse HEAD)" == "$(git rev-parse HEAD:src/external/darlingserver)" ]]
