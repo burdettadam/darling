@@ -876,6 +876,22 @@ def verify_guest(work, contract, transport, observation):
                 'native output bytes differ from guest receipt')
     observation.update(native_launched=report.get('native_launched') is True,
                        native_status=native.get('status'), guest_status=report.get('status'))
+    if native.get('status') != 'completed':
+        authority_failure = native.get('authority')
+        authority_failure = authority_failure if isinstance(authority_failure, dict) else {}
+        startup_failure = authority_failure.get('startup')
+        startup_failure = startup_failure if isinstance(startup_failure, dict) else {}
+        server_failure = authority_failure.get('server_startup')
+        server_failure = server_failure if isinstance(server_failure, dict) else {}
+        report['native_failure'] = {
+            'status': native.get('status'),
+            'error': native.get('error'),
+            'authority_status': authority_failure.get('status'),
+            'authority_error': authority_failure.get('error'),
+            'startup_status': startup_failure.get('status'),
+            'startup_error': startup_failure.get('error'),
+            'server_startup_status': server_failure.get('status'),
+            'server_startup_error': server_failure.get('error')}
     verify_native(native, contract)
     if contract.get('mode') == 'authority':
         require(all(type(report.get(key)) is bool and report[key] is native[key]
