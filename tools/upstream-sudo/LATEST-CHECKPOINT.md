@@ -1,17 +1,19 @@
 # Latest sudo development checkpoint
 
-5 December 2026. **Unchanged upstream sudo remains NOT_QUALIFIED.**
-Resume from the live head of `work/sudo-metadata-exec-batch`; load only the
-detail needed for the current task. The [previous detailed checkpoint](CHECKPOINT-HISTORY-THROUGH-2026-12-05-PARALLEL.md)
+6 December 2026. **Unchanged upstream sudo remains NOT_QUALIFIED.**
+Resume from the live head of `work/sudo-protected-composefs-runtime`; load only
+the detail needed for the current task. The [previous detailed checkpoint](CHECKPOINT-HISTORY-THROUGH-2026-12-05-PARALLEL.md)
 and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 
 ## Latest verified sources
 
 | Component | Selected commit |
 | --- | --- |
-| Server | `a6a931ac067edfd62706b9a4e71578edbe7be962` |
-| XNU | `c8a8e2ba315c7420d62d1ca58a2e7f717c877de6` |
-| Latest native executed root | `5984edd1c672473adbe6bba8ca7b802241aa1574` |
+| Server | `de22a83a06fa0a8159acbbce9ce5a450889bd2ac` |
+| XNU (Composefs integration) | `c8a8e2ba315c7420d62d1ca58a2e7f717c877de6` |
+| Root (Composefs integration) | `36c47122b4a94293704b7c61cef22e33d96bd756` |
+| XNU (Darwin stat projection) | `5547aa3289646cbb85f012eac0c7dd64f10bace4` |
+| Root (Darwin stat projection) | `701264d0c13c987ca6df50d65d89ab38f22a3a5f` |
 
 - [Protected startup reporting selection](PROTECTED-STAT-SELECTION-2026-12-05.md):
   format 2 adds an explicit device, backing-observation policy, flags and
@@ -19,12 +21,20 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
   scalar policy to the immutable authority before first references.
   [Run 47610642111](https://github.com/burdettadam/darling/actions/runs/47610642111) passes 18 installer,
   59 parser, 25 model owner and 18 actual startup/legacy controls.
-  No positive protected format-2 Composefs profile, device namespace
-  collision proof, actual guest stat or public routing is qualified.
+  [Run 47667281830](https://github.com/burdettadam/darling/actions/runs/47667281830)
+  passes the positive protected format-2 Composefs/Server join, 15 startup
+  lifecycle cases and 371 actual Server assertions. The explicit guest device
+  is checked against current native mounts and protected by an nsfs reservation;
+  see [namespace reservation](GUEST-DEVICE-NAMESPACE-RESERVATION-2026-12-06.md).
+  Public stat routing, future native mount-change collision prevention and
+  multi-volume device allocation remain unqualified.
 - [Authenticated regular-file stat RPC](READONLY-STAT-RPC-2026-12-05.md):
   private capability 1024 and scalar tuple, authenticated lease selection and
   publication recheck. [XNU run 47589847797](https://github.com/burdettadam/darling/actions/runs/47589847797)
   passes 253 controls at initial root `d5c86bbbb236861631851cf1414d223cbe7cb1a0`.
+  Run 47667281830 adds the actual protected selected-image Server/provider
+  join; the native ELF client receives the explicit tuple through the
+  authenticated RPC. No Mach-O guest stat or public stat wrapper is executed.
   Initial Server run 47589847808 passes 945 native controls but fails four
   wire fixture expectations; correction run 47590169820 is blocked by an
   unchanged legacy acknowledgment warning in the extracted registration
@@ -44,13 +54,19 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
   [run 47582815916](https://github.com/burdettadam/darling/actions/runs/47582815916) passes 286 description,
   394 Process, 138 authority, 83 records, 2 account and 30 path-bound controls.
   One explicit pre-reference device assignment joins canonical file ordinals
-  across native development path/descriptor/root status. No namespace allocator,
-  selected startup assignment, public stat/volume routing or guest qualification.
+  across native development path/descriptor/root status. Protected startup now
+  validates the installer-authored device against current mountinfo and retains
+  an exclusive nsfs lock for one protected authority per namespace. No automatic
+  allocator, multi-volume support or future native mount-change exclusion exists.
+  Public stat/volume routing and Mach-O guest qualification remain open.
 - [Recorded stat projection](RECORDED-STAT-PROJECTION-2026-12-05.md):
   [run 47580915932](https://github.com/burdettadam/darling/actions/runs/47580915932) passes
-  **24 projection, 39 memory and 172 adapter controls**. Explicit policy values
-  are checked against the selected legacy/wide public declarations. No public
-  guest stat, actual SDK/guest execution or device/timestamp policy qualification.
+  **24 projection, 39 memory and 172 adapter controls**.
+  [Run 47668413698](https://github.com/burdettadam/darling/actions/runs/47668413698)
+  passes 25 projection, 39 memory and 190 adapter checks. The wide layout now
+  reports Darwin's documented zero birth time when the source marks it absent;
+  it does not substitute ctime. No Mach-O guest ABI or public stat wrapper is
+  qualified.
 - [Parallel read-only prerequisites](PARALLEL-READONLY-PREREQUISITES-2026-12-05.md):
   root `0aa1c0df0068d47518d33ea496fd1e8c59604c2a`;
   [Server run 47580386272](https://github.com/burdettadam/darling/actions/runs/47580386272)
@@ -89,12 +105,14 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 
 1. Complete one coherent guest metadata/path/descriptor policy: device and
    inode domain shared by stat/statfs/getattrlist, guest timestamp/birth-time,
-   allocation, flags/generation and explicit missing-field handling. Qualify
-   the public layout and relative/directory/device routing. Private regular-file
-   metadata RPC and protected format-2 reporting selection now exist; qualify
-   the positive protected selected-image provider and collision-free device
-   namespace policy, then path/volume operations. Do not treat
-   backing observations or record ordinals as complete public metadata.
+   allocation, flags/generation and explicit missing-field handling. The
+   protected selected-image regular-file stat RPC is native-qualified and the
+   XNU legacy/wide converter has focused host coverage. Still qualify the real
+   Mach-O guest provider, public stat copyout/wrappers, relative/directory/device
+   routing, and consistent statfs/getattrlist identity. Preserve the current
+   one-authority-per-namespace and future-mount collision limits until a
+   multi-volume mount-manager policy is implemented. Do not treat backing
+   observations or record ordinals as complete public metadata.
 2. Solve stable target/image lifetime and irrevocable sequential guest
    delivery, including partial copy, interruption and cancellation. Linux 7.3
    lacks the proposed pidfd-targeted copy interface; do not use a racy numeric
