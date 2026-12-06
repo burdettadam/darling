@@ -681,7 +681,9 @@ def installation_fixture(case_root, fixture, probe, name, uid, gid):
     prefix = case_root / 'legacy-prefix'
     prefix.mkdir(mode=0o700)
     choice = selector_author.authored(selected['generation_id'], selected['manifest_sha256'],
-        image['digest'], VOLUME_ID, backing.sha256(helper_bytes), uid, gid)
+        image['digest'], VOLUME_ID, backing.sha256(helper_bytes), uid, gid,
+        guest_device=301, guest_stat_source='backing-observation',
+        guest_stat_flags=0, guest_stat_generation=57)
     expected_choice = dict(choice)
     publication = selector_author.publish_native(installed, choice)
     require(publication.get('status') == 'selection-published-unadmitted' and
@@ -928,10 +930,13 @@ def validate_selector(row, *, invocation='--startup-owner'):
     expected, published = selector.get('expected'), selector.get('publication')
     require(isinstance(expected, dict) and selector_author.validated_choice(expected) == expected,
             'independent installed selection is not canonical')
-    require(expected['image_fsverity_sha256'] == row['independently_selected_digest'] and
+    require(expected['format'] == 2 and expected['guest_device'] == 301 and
+            expected['guest_stat_source'] == 'backing-observation' and
+            expected['guest_stat_flags'] == 0 and expected['guest_stat_generation'] == 57 and
+            expected['image_fsverity_sha256'] == row['independently_selected_digest'] and
             expected['helper_sha256'] == row['installed_helper_sha256'] and expected['volume_id'] == VOLUME_ID and
             expected['launcher_uid'] == expected['launcher_gid'] == 1001,
-            'installed selection does not bind measured helper/image and current launcher')
+            'installed selection does not bind protected stat policy, measured helper/image and current launcher')
     command = row.get('command')
     require(invocation in ('--startup-owner', '--installed') and
             isinstance(command, list) and command.count(invocation) == 1,
