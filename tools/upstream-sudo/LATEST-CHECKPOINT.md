@@ -14,6 +14,8 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 | Root (Composefs integration) | `36c47122b4a94293704b7c61cef22e33d96bd756` |
 | XNU (Darwin stat projection) | `5547aa3289646cbb85f012eac0c7dd64f10bace4` |
 | Root (Darwin stat projection) | `701264d0c13c987ca6df50d65d89ab38f22a3a5f` |
+| XNU (private stat delivery) | `61c7b2a60d11dd5430e0da333dc0befebc78bf93` |
+| Root (private stat delivery test) | `137356e8b67932643f75dfc18e8480ba6a03be7a` |
 
 - [Protected startup reporting selection](PROTECTED-STAT-SELECTION-2026-12-05.md):
   format 2 adds an explicit device, backing-observation policy, flags and
@@ -67,6 +69,14 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
   reports Darwin's documented zero birth time when the source marks it absent;
   it does not substitute ctime. No Mach-O guest ABI or public stat wrapper is
   qualified.
+- [Private regular-stat delivery](READONLY-STAT-DELIVERY-2026-12-06.md):
+  [run 47677146221](https://github.com/burdettadam/darling/actions/runs/47677146221)
+  passes 39 memory, 190 adapter and 32 projection/delivery checks. The new
+  dormant helper composes the existing authenticated metadata adapter, checked
+  Darwin conversion and one counted guest copyout. The focused delivery test
+  uses a controlled metadata source and real self-process memory copies. The
+  qualified Composefs Server run remains bound to its older exact source.
+  No public routing or actual Mach-O stat is qualified by this test.
 - [Parallel read-only prerequisites](PARALLEL-READONLY-PREREQUISITES-2026-12-05.md):
   root `0aa1c0df0068d47518d33ea496fd1e8c59604c2a`;
   [Server run 47580386272](https://github.com/burdettadam/darling/actions/runs/47580386272)
@@ -107,9 +117,10 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
    inode domain shared by stat/statfs/getattrlist, guest timestamp/birth-time,
    allocation, flags/generation and explicit missing-field handling. The
    protected selected-image regular-file stat RPC is native-qualified and the
-   XNU legacy/wide converter has focused host coverage. Still qualify the real
-   Mach-O guest provider, public stat copyout/wrappers, relative/directory/device
-   routing, and consistent statfs/getattrlist identity. Preserve the current
+   XNU legacy/wide converter and private full-object guest copyout now have
+   focused host coverage. Still qualify their composed authenticated source
+   with the actual Mach-O guest provider, public stat wrappers, relative/directory/
+   device routing, and consistent statfs/getattrlist identity. Preserve the current
    one-authority-per-namespace and future-mount collision limits until a
    multi-volume mount-manager policy is implemented. Do not treat backing
    observations or record ordinals as complete public metadata.
