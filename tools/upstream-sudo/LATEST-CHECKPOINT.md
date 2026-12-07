@@ -158,6 +158,17 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 - Broader guest acceptance ledger remains **9 passed / 10 failed / 5 not run**.
   Later narrow native checks do not replace it.
 
+## 7 December follow-up: completed isolated dispatch runs
+
+Both pending workflow runs completed successfully at the exact pinned sources:
+managed run 47824691076 (job 146647837677) and native pipe run 47827795201
+(job 146658493075). Source materialization, contract checks, source-bound
+core build, selected native startup/initial Mach-O execution and evidence
+steps all passed. This is workflow/step-level readback; full logs and
+archives were not reloaded or independently rehashed. Public stat routing,
+BPF aliases, generic native errno conversion and runtime promotion remain
+unqualified. Preserve the exact isolated candidates.
+
 ## Next gates
 
 1. Complete one coherent guest metadata/path/descriptor policy: device and
@@ -167,10 +178,8 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
    XNU legacy/wide converter and private full-object guest copyout have focused
    host coverage. The actual selected Mach-O guest provider has passed the
    bounded private wide stat profile. The retained-alias/legacy profile has passed. Dormant typed fstat
-   dispatch has passed native controls. The isolated dispatcher/actual Mach-O
-   fixture candidate is published and its hosted run is pending. A separate
-   native pipe fixture candidate is also published; validate both exact signed
-   observers and results before extending real native handling (including BPF
+   dispatch has passed native controls. Both isolated dispatcher/actual Mach-O and native pipe fixture workflows
+   have passed at their pinned source. Extend real native handling (including BPF
    descriptor aliases, older peers and startup selection) before public stat
    wrappers, relative/directory/device routing, and consistent
    statfs/getattrlist identity. Public syscall activation remains gated. Preserve the current
