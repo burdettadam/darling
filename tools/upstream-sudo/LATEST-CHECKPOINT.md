@@ -24,6 +24,8 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 | Root (fstat dispatch host profile) | `1543a42c67ce3570f74114270657e67bf9c64680` |
 | XNU (pending managed guest fstat profile) | `b9cca598a0564d0490b8593e573d65595f3edeef` |
 | Root (pending managed guest fstat profile) | `5ab16abc186f9bb6e464895509ecb54320d12ec9` |
+| XNU (pending native pipe guest fstat profile) | `62f6dadcc279c6ef8af88f6ed702fb03349bfbeb` |
+| Root (pending native pipe guest fstat profile) | `0c39e782b3de05e502a98e20ec7242db650346cc` |
 
 - [Protected startup reporting selection](PROTECTED-STAT-SELECTION-2026-12-05.md):
   format 2 adds an explicit device, backing-observation policy, flags and
@@ -121,6 +123,7 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
   Actual Mach-O dispatch and a real native callback are not yet qualified.
   No public activation. Preserve the exact earlier isolated VM profiles.
 - **Pending managed Mach-O fstat dispatch candidate:** root `5ab16abc186f9bb6e464895509ecb54320d12ec9`, XNU `b9cca598a0564d0490b8593e573d65595f3edeef`, branch `test/sudo-initial-macho-fstat-dispatch-linux73` on both forks. The XNU merge preserves the native-qualified dispatcher and host controls and joins the signed alias profile. The fixed-path probe now uses the typed dispatcher for legacy/wide managed delivery, rejects invalid fd capture, retains alias lifetime and uses the existing guard-page checks. No native callback is supplied. The observer requires exact `dispatch=1 invalid_fd=1` plus all prior success fields. [Run 47824691076](https://github.com/burdettadam/darling/actions/runs/47824691076) was in progress when recorded; no guest result claimed. Both branch heads and commit parents/trees read back. Preserve earlier profiles; do not promote or enable public routing before completed evidence. Real native callback, older peers and general guest routing remain open.
+- **Pending native Mach-O pipe fstat candidate:** root `0c39e782b3de05e502a98e20ec7242db650346cc`, XNU `62f6dadcc279c6ef8af88f6ed702fb03349bfbeb`, branch `test/sudo-initial-macho-native-fstat-linux73` on both forks. The separate signed profile builds on the pending managed candidate and invokes actual server-created pipe provenance and real native fstat callbacks restricted to the test FIFO type. Compare legacy/wide and reader/writer identity across original read-fd closure; require counted copyout failure, absent callback refusal and unregistered FIFO refusal. [Run 47827795201](https://github.com/burdettadam/darling/actions/runs/47827795201) in progress at publication; managed run 47824691076 also in progress, initial contract checks passed. No local compile or guest runtime result yet. Existing native converters are reused; generic native errno mapping remains unqualified. BPF's userspace per-fd table is not preserved by raw capture; require a race-safe BPF alias lifetime solution before generic native callback/public integration. Older peers and startup selection remain gated. No public changes or runtime promotion.
 - [Parallel read-only prerequisites](PARALLEL-READONLY-PREREQUISITES-2026-12-05.md):
   root `0aa1c0df0068d47518d33ea496fd1e8c59604c2a`;
   [Server run 47580386272](https://github.com/burdettadam/darling/actions/runs/47580386272)
@@ -165,8 +168,9 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
    host coverage. The actual selected Mach-O guest provider has passed the
    bounded private wide stat profile. The retained-alias/legacy profile has passed. Dormant typed fstat
    dispatch has passed native controls. The isolated dispatcher/actual Mach-O
-   fixture candidate is published and its hosted run is pending; validate the
-   exact signed observer and result before qualifying real native handling (including BPF
+   fixture candidate is published and its hosted run is pending. A separate
+   native pipe fixture candidate is also published; validate both exact signed
+   observers and results before extending real native handling (including BPF
    descriptor aliases, older peers and startup selection) before public stat
    wrappers, relative/directory/device routing, and consistent
    statfs/getattrlist identity. Public syscall activation remains gated. Preserve the current
