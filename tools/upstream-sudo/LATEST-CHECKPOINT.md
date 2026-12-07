@@ -18,6 +18,10 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 | Root (private stat delivery test) | `137356e8b67932643f75dfc18e8480ba6a03be7a` |
 | XNU (qualified test-only Mach-O wide stat probe) | `88ea03905dee0eb81198a16c82c27bf8b213a17e` |
 | Root (qualified test-only Mach-O wide stat profile) | `d11178244d36672cd393ee7f1d06dd0d5fb30a70` |
+| XNU (qualified test-only Mach-O alias profile) | `5eb4f9a79084e545c6f240879ff6f91aee0d34fe` |
+| Root (qualified test-only Mach-O alias profile) | `d7548aa305f7b0133c9902909c5664cec234e63c` |
+| XNU (dormant fstat dispatch, native qualified) | `a560a54ccd47cefac983e14aa2cf9b9bced66472` |
+| Root (fstat dispatch host profile) | `1543a42c67ce3570f74114270657e67bf9c64680` |
 
 - [Protected startup reporting selection](PROTECTED-STAT-SELECTION-2026-12-05.md):
   format 2 adds an explicit device, backing-observation policy, flags and
@@ -90,14 +94,30 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
   Mach-O qualification, not general guest execution or production admission.
   This is a workflow/log-level verification, not independently rehashed
   source recovery. No test-only probe is adopted into the consolidated runtime.
-- **Next isolated guest profile:** root `d7548aa305f7b0133c9902909c5664cec234e63c`,
+- **Completed isolated guest alias profile:** root `d7548aa305f7b0133c9902909c5664cec234e63c`,
   XNU `5eb4f9a79084e545c6f240879ff6f91aee0d34fe`, branch
   `test/sudo-initial-macho-stat-alias-linux73` on both forks. The test-only
   probe compares legacy/wide guest stat fields on one lease across actual
   alias retention and original descriptor closure. The observer requires both
   new exact success fields; earlier signing and guard-page checks remain.
   [Run 47762854140](https://github.com/burdettadam/darling/actions/runs/47762854140)
-  was in progress at publication; no new guest acceptance is asserted.
+  completed successfully, job 146441179927. The exact source-built core,
+  native startup/initial execution and evidence steps passed. The required
+  retained-alias legacy/wide stat observer profile is bounded to the test-only
+  signed fixture; no public syscall routing or general guest qualification.
+  Workflow/log-level verification only; the full evidence archive was not
+  independently reconstructed or rehashed.
+- **Dormant descriptor stat dispatch:** XNU branch
+  `work/sudo-fstat-descriptor-dispatch`, root `test/sudo-fstat-dispatch-native`,
+  exact commits above. Typed legacy/wide helpers capture/classify once, use
+  the retained operand for managed projection/copyout or the retained native
+  fd for an explicit callback, release on every acquired path, and never
+  fall back after failure. Missing native handling fails closed. Existing
+  public wrappers remain unchanged. [Run 47822428967](https://github.com/burdettadam/darling/actions/runs/47822428967),
+  job 146640087848, passed **39 memory, 190 adapter, 41 stat checks**, zero
+  failures; 9 new dispatch controls use controlled capture/native callbacks.
+  Actual Mach-O dispatch and a real native callback are not yet qualified.
+  No public activation. Preserve the exact earlier isolated VM profiles.
 - [Parallel read-only prerequisites](PARALLEL-READONLY-PREREQUISITES-2026-12-05.md):
   root `0aa1c0df0068d47518d33ea496fd1e8c59604c2a`;
   [Server run 47580386272](https://github.com/burdettadam/darling/actions/runs/47580386272)
@@ -140,8 +160,11 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
    protected selected-image regular-file stat RPC is native-qualified and the
    XNU legacy/wide converter and private full-object guest copyout have focused
    host coverage. The actual selected Mach-O guest provider has passed the
-   bounded private wide stat profile. Complete the retained-alias/legacy profile,
-   then public stat wrappers, relative/directory/device routing, and consistent
+   bounded private wide stat profile. The retained-alias/legacy profile has passed. Dormant typed fstat
+   dispatch has passed native controls. Next join the dispatcher to the
+   actual Mach-O fixture, then qualify real native handling (including BPF
+   descriptor aliases, older peers and startup selection) before public stat
+   wrappers, relative/directory/device routing, and consistent
    statfs/getattrlist identity. Public syscall activation remains gated. Preserve the current
    one-authority-per-namespace and future-mount collision limits until a
    multi-volume mount-manager policy is implemented. Do not treat backing
