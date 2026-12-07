@@ -192,6 +192,31 @@ unqualified. Preserve the exact isolated candidates.
   Validate the isolated workflow, then address actual BPF qualification and
   dispatch composition before public routing. Preserve older test branches.
 
+## Independent retained-stat operand adoption candidate (7 December)
+
+- XNU `work/sudo-classify-retained-stat-operand` at
+  `19579aafc7d742cd73ef097405e97f6f208450ca`; root
+  `test/sudo-classify-retained-stat-native` at
+  `a7a5af82711a5b9d7b2fb03e87b213ac11e2c22a`.
+  Both exact branch heads, parent commits and trees read back.
+  [Run 47847886457](https://github.com/burdettadam/darling/actions/runs/47847886457)
+  is in progress. Based on the completed native pipe profile, independent
+  of the still-running BPF capture candidate.
+- Private `darling_readonly_adopt_retained` consumes an already owned
+  CLOEXEC capture into the existing authenticated classifier, without a
+  second duplicate. Refuses flagless captures, older peers and failed
+  classification, with terminal errors and exactly one cleanup. Invalid
+  transfer arguments preserve caller ownership. Original acquire path
+  shares the classifier. No public routing or native fallback.
+- Focused native controls exercise exact fd transfer, descriptor replacement
+  during negotiation, occupied operand rejection, release, older peer,
+  flagless capture, classification failure and absent input. Native
+  runner preserves the memory, adapter and projection regression suites.
+  No local compilation or completed CI result claimed. Next: verify both
+  pending candidates before composing snapshot capture and authenticated
+  adoption into a private stat dispatcher; retain actual AF_PACKET and
+  concurrency qualification gates. No public activation.
+
 ## Next gates
 
 1. Complete one coherent guest metadata/path/descriptor policy: device and
