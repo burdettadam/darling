@@ -217,6 +217,16 @@ unqualified. Preserve the exact isolated candidates.
   adoption into a private stat dispatcher; retain actual AF_PACKET and
   concurrency qualification gates. No public activation.
 
+
+## 7 December follow-up: combined retained stat dispatch
+
+- Earlier isolated BPF capture [run 47846768304](https://github.com/burdettadam/darling/actions/runs/47846768304), job 146724497332, and retained operand adoption [run 47847886457](https://github.com/burdettadam/darling/actions/runs/47847886457), job 146728433087, completed successfully at their pinned sources. Workflow/step readback only; the BPF fixture is synthetic socket metadata, not actual AF_PACKET qualification.
+- XNU branch `work/sudo-captured-stat-dispatch` at `6f7cbbbbd5cd75a43cc61ef7f1c16d12400d7c0c` joins both candidates. The private legacy/wide dispatcher takes one cookie-aware CLOEXEC capture, adopts that exact alias into the authenticated classifier, and passes an immutable BPF snapshot to the explicit native callback. A BPF identity conflicting with the authenticated route fails closed; capture/adoption errors and absent callbacks are terminal. The test pipe callbacks explicitly refuse BPF. Public stat wrappers and routing remain unchanged. No separate descriptor-number BPF lookup is introduced.
+- Native root branch `test/sudo-captured-stat-native`, root `a53aa0afc7f68e2836fa55c69c9c126fb6c3a129`, pins the composed XNU. [Run 47912226887](https://github.com/burdettadam/darling/actions/runs/47912226887), job 146952507977, completed successfully: actual memory, readonly adapter and projection/dispatch controls all passed. Controlled dispatch tests cover BPF snapshot propagation in both ABIs, conflicting authority, missing callback, authentication refusal and unrecognized packet capture. Native controls do not execute a real AF_PACKET guest.
+- Isolated signed VM branch `test/sudo-initial-macho-captured-stat-linux73`, root `ccb6031a694eeca1e8e4323bed84ff798c4f7272`, same XNU. [Run 47912408307](https://github.com/burdettadam/darling/actions/runs/47912408307) in progress at publication. Retains previous managed/pipe dispatch and synthetic cookie probe observer; the synthetic probe is not joined to the real server classifier. Exact branch heads and root gitlink read back; no local full build or independently rehashed evidence.
+- Next: inspect the VM result, then establish actual authenticated BPF classification/provenance, race-safe registry alias lifetime and native BPF projection using the retained snapshot, without relaxing existing authority or changing public routing. Preserve exact prior profiles and failed evidence. No upstream PR, paid infrastructure, caches, artifact uploads or production changes.
+
+
 ## Next gates
 
 1. Complete one coherent guest metadata/path/descriptor policy: device and
