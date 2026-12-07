@@ -1,6 +1,6 @@
 # Latest sudo development checkpoint
 
-6 December 2026. **Unchanged upstream sudo remains NOT_QUALIFIED.**
+7 December 2026. **Unchanged upstream sudo remains NOT_QUALIFIED.**
 Resume from the live head of `work/sudo-protected-composefs-runtime`; load only
 the detail needed for the current task. The [previous detailed checkpoint](CHECKPOINT-HISTORY-THROUGH-2026-12-05-PARALLEL.md)
 and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
@@ -16,6 +16,8 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 | Root (Darwin stat projection) | `701264d0c13c987ca6df50d65d89ab38f22a3a5f` |
 | XNU (private stat delivery) | `61c7b2a60d11dd5430e0da333dc0befebc78bf93` |
 | Root (private stat delivery test) | `137356e8b67932643f75dfc18e8480ba6a03be7a` |
+| XNU (qualified test-only Mach-O wide stat probe) | `88ea03905dee0eb81198a16c82c27bf8b213a17e` |
+| Root (qualified test-only Mach-O wide stat profile) | `d11178244d36672cd393ee7f1d06dd0d5fb30a70` |
 
 - [Protected startup reporting selection](PROTECTED-STAT-SELECTION-2026-12-05.md):
   format 2 adds an explicit device, backing-observation policy, flags and
@@ -77,6 +79,25 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
   uses a controlled metadata source and real self-process memory copies. The
   qualified Composefs Server run remains bound to its older exact source.
   No public routing or actual Mach-O stat is qualified by this test.
+- **Actual private Mach-O wide stat profile:** [run 47696899442](https://github.com/burdettadam/darling/actions/runs/47696899442),
+  job 146231836619, completed successfully at the exact root and XNU test
+  commits above. Source-built core, selected startup execution, authenticated
+  regular-file stat and counted wide guest delivery were joined in the signed
+  fixed-path fixture, including stable identity, missing birth time and
+  inaccessible/partial output. The observer requires the exact stat line and
+  refuses guest output for unsigned/tampered images. The earlier failed run
+  47681238149 is retained. The completed receipt reports bounded initial
+  Mach-O qualification, not general guest execution or production admission.
+  This is a workflow/log-level verification, not independently rehashed
+  source recovery. No test-only probe is adopted into the consolidated runtime.
+- **Next isolated guest profile:** root `d7548aa305f7b0133c9902909c5664cec234e63c`,
+  XNU `5eb4f9a79084e545c6f240879ff6f91aee0d34fe`, branch
+  `test/sudo-initial-macho-stat-alias-linux73` on both forks. The test-only
+  probe compares legacy/wide guest stat fields on one lease across actual
+  alias retention and original descriptor closure. The observer requires both
+  new exact success fields; earlier signing and guard-page checks remain.
+  [Run 47762854140](https://github.com/burdettadam/darling/actions/runs/47762854140)
+  was in progress at publication; no new guest acceptance is asserted.
 - [Parallel read-only prerequisites](PARALLEL-READONLY-PREREQUISITES-2026-12-05.md):
   root `0aa1c0df0068d47518d33ea496fd1e8c59604c2a`;
   [Server run 47580386272](https://github.com/burdettadam/darling/actions/runs/47580386272)
@@ -117,10 +138,11 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
    inode domain shared by stat/statfs/getattrlist, guest timestamp/birth-time,
    allocation, flags/generation and explicit missing-field handling. The
    protected selected-image regular-file stat RPC is native-qualified and the
-   XNU legacy/wide converter and private full-object guest copyout now have
-   focused host coverage. Still qualify their composed authenticated source
-   with the actual Mach-O guest provider, public stat wrappers, relative/directory/
-   device routing, and consistent statfs/getattrlist identity. Preserve the current
+   XNU legacy/wide converter and private full-object guest copyout have focused
+   host coverage. The actual selected Mach-O guest provider has passed the
+   bounded private wide stat profile. Complete the retained-alias/legacy profile,
+   then public stat wrappers, relative/directory/device routing, and consistent
+   statfs/getattrlist identity. Public syscall activation remains gated. Preserve the current
    one-authority-per-namespace and future-mount collision limits until a
    multi-volume mount-manager policy is implemented. Do not treat backing
    observations or record ordinals as complete public metadata.
