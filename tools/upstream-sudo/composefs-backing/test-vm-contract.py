@@ -152,7 +152,7 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(api.workflow_profile(authority=True, server_startup=True),
                          (api.AUTHORITY_REF, api.AUTHORITY_WORKFLOW))
         self.assertEqual(api.workflow_profile(authority=True, server_startup=True, initial_macho=True),
-                         ('refs/heads/test/sudo-initial-macho-bpf-stat-capture-linux73', 'Initial Mach-O BPF stat capture on Linux 7.3'))
+                         ('refs/heads/test/sudo-initial-macho-captured-stat-linux73', 'Initial Mach-O captured stat dispatch on Linux 7.3'))
         for options in ({'server_startup': True}, {'initial_macho': True},
                         {'authority': True, 'initial_macho': True}):
             with self.subTest(options=options), self.assertRaises(ValueError):
