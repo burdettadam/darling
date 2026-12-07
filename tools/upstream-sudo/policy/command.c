@@ -138,7 +138,7 @@ static int readonly_stat_command(void)
         fprintf(stderr, "FAIL private Mach-O stat delivery: %s\n", failure);
         return 1;
     }
-    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1");
+    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1");
     return fflush(stdout) == 0 ? 0 : 1;
 }
 #endif

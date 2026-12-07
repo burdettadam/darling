@@ -334,3 +334,19 @@ was blocked by the unchanged historical branch/workflow profile. No VM or
 Mach-O guest ran. The follow-up binds the new exact branch and workflow in
 both the controller and recovery validator, preserving the other restrictions;
 public file syscall routing, managed exec and sudo remain unqualified.
+
+## Follow-up retained-alias and legacy stat investigation (candidate)
+
+The exact earlier private stat profile at root `d11178244d36672cd393ee7f1d06dd0d5fb30a70` and XNU
+`88ea03905dee0eb81198a16c82c27bf8b213a17e` completed successfully in
+[run 47696899442](https://github.com/burdettadam/darling/actions/runs/47696899442).
+That branch and its earlier failed attempt remain unchanged. The new isolated
+profile selects XNU `5eb4f9a79084e545c6f240879ff6f91aee0d34fe` and uses the existing opt-in probe.
+It obtains an independently retained, classified alias of the same lease,
+projects legacy stat, retires the first alias, compares wide stat identity and
+shared fields on the remaining alias, and uses the existing counted wide
+copyout for the actual guest output and guard-page cases. The observer requires
+both additional exact success fields and retains signing and ordered-output
+refusals. No public filesystem routing, new authority, managed exec, set-ID,
+installation, or sudo qualification is asserted before acceptance. This
+candidate has not run.
