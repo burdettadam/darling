@@ -169,6 +169,29 @@ archives were not reloaded or independently rehashed. Public stat routing,
 BPF aliases, generic native errno conversion and runtime promotion remain
 unqualified. Preserve the exact isolated candidates.
 
+## Isolated BPF stat capture candidate (7 December)
+
+- Root and XNU branch `test/sudo-initial-macho-bpf-stat-capture-linux73`;
+  root `4bb21ce1147fe319f49a8a76a335a76d8172d402`, XNU
+  `d57c067061ad9b6f33bdda7db1520152ed01a6b8`. Both parent/tree/head
+  readbacks and root XNU gitlink verified. [Run 47846768304](https://github.com/burdettadam/darling/actions/runs/47846768304) in progress.
+- The dormant helper captures a CLOEXEC duplicate under the existing BPF
+  table lock, uses Linux SO_DOMAIN and SO_COOKIE to match immutable
+  registered socket identity rather than the original numeric fd, snapshots
+  mode/rdev and refuses an unidentified packet socket. An already acquired
+  snapshot survives registry retirement; a fresh capture after retirement
+  fails closed. Public stat and descriptor hooks remain unchanged.
+- The signed test-only probe uses synthetic metadata on local sockets because
+  the selected native guest fixture has no capabilities. It exercises stale
+  numeric-slot replacement, retained cookie/metadata after original close,
+  ordinary socket and invalid-fd behavior, and fresh capture refusal. Exact
+  observer requires `bpf_cookie_capture=1` in addition to all prior checks.
+  No permission changes. This is a candidate, not real BPF qualification:
+  no local build, no concurrent stress result, no actual AF_PACKET guest,
+  no generic callback integration, no registry-wide dup/close lifetime fix.
+  Validate the isolated workflow, then address actual BPF qualification and
+  dispatch composition before public routing. Preserve older test branches.
+
 ## Next gates
 
 1. Complete one coherent guest metadata/path/descriptor policy: device and
