@@ -227,6 +227,15 @@ unqualified. Preserve the exact isolated candidates.
 - Next: inspect the VM result, then establish actual authenticated BPF classification/provenance, race-safe registry alias lifetime and native BPF projection using the retained snapshot, without relaxing existing authority or changing public routing. Preserve exact prior profiles and failed evidence. No upstream PR, paid infrastructure, caches, artifact uploads or production changes.
 
 
+
+## 7 December follow-up: selected native stat projection
+
+- XNU `work/sudo-native-stat-projection` at `757606975a3295df375f8fdca714cdaba1426f3c`, root `test/sudo-initial-macho-native-stat-projection-linux73` at `889ab39e85b4a6cef4b9d99b02bb4753f6304873`. The private native callback now uses one actual raw fstat on the retained fd, preserves Linux errors, reuses the existing native ABI converters and performs one counted copyout from zeroed storage. Only authenticated server-created FIFO and the captured BPF identity are selected. BPF metadata is applied after Linux-to-Darwin conversion because its rdev is already Darwin encoded. Unsupported native types, malformed snapshots and mismatched backing types fail closed. Existing public stat routing remains unchanged.
+- The signed synthetic BPF probe now consumes the same retained socket alias into the actual Server classifier after original descriptor replacement and registry retirement, then checks both ABI projections, exact device number, reserved/missing fields and terminal failure paths. It requires `bpf_authenticated_projection=1` in addition to all earlier observer fields. The server classifier currently authenticates the captured descriptor and process/thread generation; non-FIFO descriptors are classified native, so this is not independent server attestation of BPF device identity or actual AF_PACKET qualification.
+- [Run 47915227837](https://github.com/burdettadam/darling/actions/runs/47915227837) queued at publication; combined dispatcher [run 47912408307](https://github.com/burdettadam/darling/actions/runs/47912408307) still in progress. No local full compile or completed guest outcome asserted. Preserve both pinned profiles.
+- Next: verify both VM outcomes and qualify BPF alias transactions across dup, dup2, fcntl duplication, close, and fork with actual concurrency controls. Current post-dup numeric bookkeeping may race retirement or slot reuse; avoid treating a successful private snapshot test as a registry-wide fix. Do not grant CAP_NET_RAW or relax authority; genuine AF_PACKET qualification requires an isolated test that preserves the permission boundary. Keep public routing disabled until these gates pass.
+
+
 ## Next gates
 
 1. Complete one coherent guest metadata/path/descriptor policy: device and
