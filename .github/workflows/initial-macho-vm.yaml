@@ -1,8 +1,8 @@
-name: Initial Mach-O native fstat on Linux 7.3
+name: Initial Mach-O BPF stat capture on Linux 7.3
 
 on:
   push:
-    branches: [test/sudo-initial-macho-native-fstat-linux73]
+    branches: [test/sudo-initial-macho-bpf-stat-capture-linux73]
 
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   linux73_initial_macho:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-initial-macho-native-fstat-linux73'
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-initial-macho-bpf-stat-capture-linux73'
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 180
@@ -97,7 +97,7 @@ jobs:
         run: |
           set -euo pipefail
           {
-            printf '# Initial Mach-O native fstat on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
+            printf '# Initial Mach-O BPF stat capture on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
             printf 'Run: %s:%s\n\nCore build: %s\n\nInitial execution: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$CORE_OUTCOME" "$INVESTIGATION_OUTCOME"
             printf 'The source-built core and opt-in stat policy caller are joined to the original selected startup child. Signing enforcement precedes Process construction. Signed, unsigned and tampered owned images share the production loader. Only a completed validated run qualifies this bounded first execution. Public guest file routing, managed exec, fork inheritance, launchd, sudo and production selection remain unqualified. The fixed VM has no guest network or host directory shares. No cache or artifact upload is used.\n'
           } >> "$GITHUB_STEP_SUMMARY"
