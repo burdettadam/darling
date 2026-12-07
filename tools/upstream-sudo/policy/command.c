@@ -138,7 +138,12 @@ static int readonly_stat_command(void)
         fprintf(stderr, "FAIL private Mach-O stat delivery: %s\n", failure);
         return 1;
     }
-    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1");
+    int (*native_probe)(void) = (int (*)(void))dlsym(RTLD_DEFAULT, "__darling_test_native_fstat");
+    if (!native_probe || native_probe()) {
+        fputs("FAIL native pipe fstat dispatch\n", stderr);
+        return 1;
+    }
+    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1");
     return fflush(stdout) == 0 ? 0 : 1;
 }
 #endif
