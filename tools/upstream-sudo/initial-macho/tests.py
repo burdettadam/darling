@@ -344,7 +344,9 @@ class ExecutionReceiptControls(unittest.TestCase):
     def test_signed_stat_line_is_required_and_unsigned_cannot_emit_it(self):
         for metadata in (None, '', f.STAT.replace('short_copy=1', 'short_copy=0'),
                          f.STAT.replace('legacy_parity=1', 'legacy_parity=0'),
-                         f.STAT.replace('alias_survives_close=1', 'alias_survives_close=0')):
+                         f.STAT.replace('alias_survives_close=1', 'alias_survives_close=0'),
+                         f.STAT.replace('dispatch=1', 'dispatch=0'),
+                         f.STAT.replace('invalid_fd=1', 'invalid_fd=0')):
             with self.subTest(metadata=metadata), self.assertRaises(ValueError):
                 f.validate_native(self.native(), 'signed', f.POLICY, f.MEMORY, metadata)
         with self.assertRaises(ValueError):

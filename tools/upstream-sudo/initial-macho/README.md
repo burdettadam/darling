@@ -350,3 +350,7 @@ both additional exact success fields and retains signing and ordered-output
 refusals. No public filesystem routing, new authority, managed exec, set-ID,
 installation, or sudo qualification is asserted before acceptance. This
 candidate has not run.
+
+## Follow-up managed descriptor dispatch (candidate)
+
+Preserve the completed retained-alias profile at root `d7548aa305f7b0133c9902909c5664cec234e63c` (run [47762854140](https://github.com/burdettadam/darling/actions/runs/47762854140)) and the native dispatch profile (run [47822428967](https://github.com/burdettadam/darling/actions/runs/47822428967)). This isolated test profile joins both XNU histories at `b9cca598a0564d0490b8593e573d65595f3edeef`. It invokes the typed dormant dispatcher for managed legacy/wide stat, checks invalid descriptor capture, preserves retained alias closure, and exercises actual guest copyout including inaccessible and partial guard pages. No native callback is supplied; real native dispatch, public stat routing, managed exec, installation and sudo remain unqualified. The signed observer requires `dispatch=1 invalid_fd=1` as well as all earlier exact success fields. No successful run is claimed before the completed receipt.
