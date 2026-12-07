@@ -22,6 +22,8 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 | Root (qualified test-only Mach-O alias profile) | `d7548aa305f7b0133c9902909c5664cec234e63c` |
 | XNU (dormant fstat dispatch, native qualified) | `a560a54ccd47cefac983e14aa2cf9b9bced66472` |
 | Root (fstat dispatch host profile) | `1543a42c67ce3570f74114270657e67bf9c64680` |
+| XNU (pending managed guest fstat profile) | `b9cca598a0564d0490b8593e573d65595f3edeef` |
+| Root (pending managed guest fstat profile) | `5ab16abc186f9bb6e464895509ecb54320d12ec9` |
 
 - [Protected startup reporting selection](PROTECTED-STAT-SELECTION-2026-12-05.md):
   format 2 adds an explicit device, backing-observation policy, flags and
@@ -118,6 +120,7 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
   failures; 9 new dispatch controls use controlled capture/native callbacks.
   Actual Mach-O dispatch and a real native callback are not yet qualified.
   No public activation. Preserve the exact earlier isolated VM profiles.
+- **Pending managed Mach-O fstat dispatch candidate:** root `5ab16abc186f9bb6e464895509ecb54320d12ec9`, XNU `b9cca598a0564d0490b8593e573d65595f3edeef`, branch `test/sudo-initial-macho-fstat-dispatch-linux73` on both forks. The XNU merge preserves the native-qualified dispatcher and host controls and joins the signed alias profile. The fixed-path probe now uses the typed dispatcher for legacy/wide managed delivery, rejects invalid fd capture, retains alias lifetime and uses the existing guard-page checks. No native callback is supplied. The observer requires exact `dispatch=1 invalid_fd=1` plus all prior success fields. [Run 47824691076](https://github.com/burdettadam/darling/actions/runs/47824691076) was in progress when recorded; no guest result claimed. Both branch heads and commit parents/trees read back. Preserve earlier profiles; do not promote or enable public routing before completed evidence. Real native callback, older peers and general guest routing remain open.
 - [Parallel read-only prerequisites](PARALLEL-READONLY-PREREQUISITES-2026-12-05.md):
   root `0aa1c0df0068d47518d33ea496fd1e8c59604c2a`;
   [Server run 47580386272](https://github.com/burdettadam/darling/actions/runs/47580386272)
@@ -161,8 +164,9 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
    XNU legacy/wide converter and private full-object guest copyout have focused
    host coverage. The actual selected Mach-O guest provider has passed the
    bounded private wide stat profile. The retained-alias/legacy profile has passed. Dormant typed fstat
-   dispatch has passed native controls. Next join the dispatcher to the
-   actual Mach-O fixture, then qualify real native handling (including BPF
+   dispatch has passed native controls. The isolated dispatcher/actual Mach-O
+   fixture candidate is published and its hosted run is pending; validate the
+   exact signed observer and result before qualifying real native handling (including BPF
    descriptor aliases, older peers and startup selection) before public stat
    wrappers, relative/directory/device routing, and consistent
    statfs/getattrlist identity. Public syscall activation remains gated. Preserve the current
