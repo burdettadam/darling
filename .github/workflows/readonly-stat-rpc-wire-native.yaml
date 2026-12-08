@@ -1,19 +1,19 @@
-name: Readonly pathname stat wire qualification
+name: Typed pathname stat wire qualification
 
 on:
   push:
-    branches: [test/sudo-readonly-path-stat-wire]
+    branches: [test/sudo-typed-path-stat-wire]
 
 permissions:
   contents: read
 
 concurrency:
-  group: readonly-path-stat-wire-${{ github.ref }}
+  group: typed-path-stat-wire-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   wire:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-readonly-path-stat-wire'
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-typed-path-stat-wire'
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 6
