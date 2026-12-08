@@ -236,6 +236,15 @@ unqualified. Preserve the exact isolated candidates.
 - Next: verify both VM outcomes and qualify BPF alias transactions across dup, dup2, fcntl duplication, close, and fork with actual concurrency controls. Current post-dup numeric bookkeeping may race retirement or slot reuse; avoid treating a successful private snapshot test as a registry-wide fix. Do not grant CAP_NET_RAW or relax authority; genuine AF_PACKET qualification requires an isolated test that preserves the permission boundary. Keep public routing disabled until these gates pass.
 
 
+
+## 7 December follow-up: BPF alias transaction candidate
+
+- [Combined dispatcher run 47912408307](https://github.com/burdettadam/darling/actions/runs/47912408307), job 146953129516, and [selected native projection run 47915227837](https://github.com/burdettadam/darling/actions/runs/47915227837), job 146963142880, both completed successfully. Workflow/job readback only; no full log/archive rehash. Synthetic local-socket authentication/projection is not actual AF_PACKET qualification.
+- XNU `work/sudo-bpf-alias-transactions` at `7f29cd5f627f0809608a41b0d4e9f7f97da4771f`; root `test/sudo-initial-macho-bpf-alias-lifecycle-linux73` at `34bfa9f82ad4acfe00431bc5aac1249727f6b406`. Exact branch heads and root XNU gitlink read back. The isolated candidate pairs cooperating dup, dup2, F_DUPFD/F_DUPFD_CLOEXEC and public close with BPF registry transactions around the actual kernel mutation. Modern duplicate publication checks the actual destination socket cookie, replaces a target slot once and retains its reference. Full-table BPF replacement of an unrelated target refuses before mutation. Cookie-less legacy behavior and public stat routing remain unchanged; no upstream merge or production activation.
+- The signed fixture checks real cooperating duplicate/close wrappers, invalid/self duplication, replacement and last-alias retirement; a pthread writer/reader stress probe runs 512 shared-target replacements and alias churn against 512 private captures, checking the exact retained cookie and corresponding guest device identity. Required observer adds `bpf_alias_lifecycle=1 bpf_alias_race=1`. [Run 47987689214](https://github.com/burdettadam/darling/actions/runs/47987689214) in progress; no local compile or runtime qualification yet. Keep prior VM profiles intact.
+- Promotion blockers: the candidate uses a global registry lock around raw close/dup2 (potential blocking on ordinary backing objects), and signal reentrancy, nofile/other-hook lock ordering, raw internal bypasses, open publication and fork snapshot/reference recovery still need review or redesign. Fork is deliberately unchanged until the host-libc atfork lock ordering and child-state contract are established. Actual AF_PACKET and independent server BPF-device attestation remain unqualified. Do not enable public stat routing, change privilege policy, or promote the candidate on the basis of synthetic tests. Next: inspect the isolated workflow, address lock scope/reentrancy, then qualify fork and real device provenance separately.
+
+
 ## Next gates
 
 1. Complete one coherent guest metadata/path/descriptor policy: device and
