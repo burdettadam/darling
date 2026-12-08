@@ -359,7 +359,11 @@ class ExecutionReceiptControls(unittest.TestCase):
                          f.STAT.replace('bpf_alias_race=1', 'bpf_alias_race=0'),
                          f.STAT.replace(' bpf_alias_race=1', ''),
                          f.STAT.replace('bpf_capture_progress=1', 'bpf_capture_progress=0'),
-                         f.STAT.replace(' bpf_capture_progress=1', '')):
+                         f.STAT.replace(' bpf_capture_progress=1', ''),
+                         f.STAT.replace('bpf_fork_preflight=1', 'bpf_fork_preflight=0'),
+                         f.STAT.replace(' bpf_fork_preflight=1', ''),
+                         f.STAT.replace('bpf_capture_signal_mask=1', 'bpf_capture_signal_mask=0'),
+                         f.STAT.replace(' bpf_capture_signal_mask=1', '')):
             with self.subTest(metadata=metadata), self.assertRaises(ValueError):
                 f.validate_native(self.native(), 'signed', f.POLICY, f.MEMORY, metadata)
         with self.assertRaises(ValueError):

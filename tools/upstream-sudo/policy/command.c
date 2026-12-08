@@ -237,7 +237,12 @@ static int readonly_stat_command(void)
         fputs("FAIL BPF capture progress during unpublished replacement\n", stderr);
         return 1;
     }
-    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 bpf_cookie_capture=1 bpf_authenticated_projection=1 bpf_alias_lifecycle=1 bpf_alias_race=1 bpf_capture_progress=1");
+    int (*mask_probe)(void) = (int (*)(void))dlsym(RTLD_DEFAULT, "__darling_test_bpf_capture_mask");
+    if (!mask_probe || mask_probe()) {
+        fputs("FAIL private BPF capture signal mask restoration\n", stderr);
+        return 1;
+    }
+    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 bpf_cookie_capture=1 bpf_authenticated_projection=1 bpf_alias_lifecycle=1 bpf_alias_race=1 bpf_capture_progress=1 bpf_fork_preflight=1 bpf_capture_signal_mask=1");
     return fflush(stdout) == 0 ? 0 : 1;
 }
 #endif
