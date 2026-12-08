@@ -349,7 +349,9 @@ class ExecutionReceiptControls(unittest.TestCase):
                          f.STAT.replace('invalid_fd=1', 'invalid_fd=0'),
                          f.STAT.replace('native_pipe=1', 'native_pipe=0'),
                          f.STAT.replace('native_alias=1', 'native_alias=0'),
-                         f.STAT.replace('native_refusals=1', 'native_refusals=0')):
+                         f.STAT.replace('native_refusals=1', 'native_refusals=0'),
+                         f.STAT.replace('path_stat=1', 'path_stat=0'),
+                         f.STAT.replace(' path_stat=1', '')):
             with self.subTest(metadata=metadata), self.assertRaises(ValueError):
                 f.validate_native(self.native(), 'signed', f.POLICY, f.MEMORY, metadata)
         with self.assertRaises(ValueError):

@@ -47,7 +47,7 @@ OBSERVATIONS = ('actual_server_constructor', 'actual_server_loop', 'actual_dtape
                 'registries_retired', 'server_teardown_by_supervisor')
 FINAL_FALSE = ('production_startup', 'runtime_admitted', 'darwin_guest_qualified', 'launchd_qualified')
 READONLY_PROTOCOL = {'format': 4, 'protocol_version': 1, 'path_maximum': 4095,
-                     'read_limit': 4096, 'capabilities': 2047}
+                     'read_limit': 4096, 'capabilities': 4095}
 READONLY_OPEN_POLICY_OBSERVATIONS = ('generated_explicit_open_policy',
     'final_symlink_refusal', 'prefix_symlink_traversal',
     'open_policy_failure_outputs_preserved', 'native_adapter_open_policy')
