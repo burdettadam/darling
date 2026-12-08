@@ -79,12 +79,15 @@ cleanup:
 #include <errno.h>
 #include <pthread.h>
 #include <sched.h>
+#include <time.h>
 #include <sys/stat.h>
 
 struct bpf_race_worker {
     int (*probe)(int);
     int ready;
     int go;
+    int operation;
+    int done;
     int result;
 };
 
@@ -94,7 +97,8 @@ static void* bpf_race_writer(void* context)
     __atomic_store_n(&work->ready, 1, __ATOMIC_RELEASE);
     while (!__atomic_load_n(&work->go, __ATOMIC_ACQUIRE))
         sched_yield();
-    work->result = work->probe(1);
+    work->result = work->probe(work->operation);
+    __atomic_store_n(&work->done, 1, __ATOMIC_RELEASE);
     return NULL;
 }
 
@@ -102,7 +106,7 @@ static int bpf_alias_race_command(int (*probe)(int))
 {
     if (probe(0))
         return 1;
-    struct bpf_race_worker work = { .probe = probe };
+    struct bpf_race_worker work = { .probe = probe, .operation = 1 };
     pthread_t thread;
     if (pthread_create(&thread, NULL, bpf_race_writer, &work)) {
         probe(3);
@@ -118,6 +122,36 @@ static int bpf_alias_race_command(int (*probe)(int))
         _exit(1);
     int cleanup_result = probe(3);
     return read_result || work.result || cleanup_result;
+}
+
+/* Create the worker before holding the gate: pthread startup may need
+ * descriptor operations. After kernel replacement, require capture to
+ * complete while publication is intentionally withheld. Release the
+ * gate even on timeout and join before touching fixture storage. */
+static int bpf_capture_progress_command(int (*probe)(int))
+{
+    if (probe(0))
+        return 1;
+    struct bpf_race_worker work = { .probe = probe, .operation = 6 };
+    pthread_t thread;
+    if (pthread_create(&thread, NULL, bpf_race_writer, &work)) {
+        probe(3);
+        return 1;
+    }
+    while (!__atomic_load_n(&work.ready, __ATOMIC_ACQUIRE))
+        sched_yield();
+    int held = probe(4) == 0;
+    __atomic_store_n(&work.go, 1, __ATOMIC_RELEASE);
+    const struct timespec delay = { .tv_sec = 0, .tv_nsec = 10000000 };
+    for (int i = 0; held && i < 200 &&
+         !__atomic_load_n(&work.done, __ATOMIC_ACQUIRE); ++i)
+        nanosleep(&delay, NULL);
+    int progressed = __atomic_load_n(&work.done, __ATOMIC_ACQUIRE);
+    int published = held ? probe(5) : 1;
+    if (pthread_join(thread, NULL))
+        _exit(1);
+    int cleaned = probe(3);
+    return !held || !progressed || work.result || published || cleaned;
 }
 
 /* The isolated build exports a fixed-path test hook, not a public syscall.
@@ -199,7 +233,11 @@ static int readonly_stat_command(void)
         fputs("FAIL BPF shared-target alias race\n", stderr);
         return 1;
     }
-    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 bpf_cookie_capture=1 bpf_authenticated_projection=1 bpf_alias_lifecycle=1 bpf_alias_race=1");
+    if (bpf_capture_progress_command(race_probe)) {
+        fputs("FAIL BPF capture progress during unpublished replacement\n", stderr);
+        return 1;
+    }
+    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 bpf_cookie_capture=1 bpf_authenticated_projection=1 bpf_alias_lifecycle=1 bpf_alias_race=1 bpf_capture_progress=1");
     return fflush(stdout) == 0 ? 0 : 1;
 }
 #endif
