@@ -353,7 +353,11 @@ class ExecutionReceiptControls(unittest.TestCase):
                          f.STAT.replace('bpf_cookie_capture=1', 'bpf_cookie_capture=0'),
                          f.STAT.replace(' bpf_cookie_capture=1', ''),
                          f.STAT.replace('bpf_authenticated_projection=1', 'bpf_authenticated_projection=0'),
-                         f.STAT.replace(' bpf_authenticated_projection=1', '')):
+                         f.STAT.replace(' bpf_authenticated_projection=1', ''),
+                         f.STAT.replace('bpf_alias_lifecycle=1', 'bpf_alias_lifecycle=0'),
+                         f.STAT.replace(' bpf_alias_lifecycle=1', ''),
+                         f.STAT.replace('bpf_alias_race=1', 'bpf_alias_race=0'),
+                         f.STAT.replace(' bpf_alias_race=1', '')):
             with self.subTest(metadata=metadata), self.assertRaises(ValueError):
                 f.validate_native(self.native(), 'signed', f.POLICY, f.MEMORY, metadata)
         with self.assertRaises(ValueError):

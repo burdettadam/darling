@@ -77,7 +77,48 @@ cleanup:
 #ifdef DARLING_POLICY_READONLY_STAT
 #include <dlfcn.h>
 #include <errno.h>
+#include <pthread.h>
+#include <sched.h>
 #include <sys/stat.h>
+
+struct bpf_race_worker {
+    int (*probe)(int);
+    int ready;
+    int go;
+    int result;
+};
+
+static void* bpf_race_writer(void* context)
+{
+    struct bpf_race_worker* work = context;
+    __atomic_store_n(&work->ready, 1, __ATOMIC_RELEASE);
+    while (!__atomic_load_n(&work->go, __ATOMIC_ACQUIRE))
+        sched_yield();
+    work->result = work->probe(1);
+    return NULL;
+}
+
+static int bpf_alias_race_command(int (*probe)(int))
+{
+    if (probe(0))
+        return 1;
+    struct bpf_race_worker work = { .probe = probe };
+    pthread_t thread;
+    if (pthread_create(&thread, NULL, bpf_race_writer, &work)) {
+        probe(3);
+        return 1;
+    }
+    /* The writer must have started before the reader begins. Never leave
+     * a started thread using a freed stack or cleaned-up fixture. */
+    while (!__atomic_load_n(&work.ready, __ATOMIC_ACQUIRE))
+        sched_yield();
+    __atomic_store_n(&work.go, 1, __ATOMIC_RELEASE);
+    int read_result = probe(2);
+    if (pthread_join(thread, NULL))
+        _exit(1);
+    int cleanup_result = probe(3);
+    return read_result || work.result || cleanup_result;
+}
 
 /* The isolated build exports a fixed-path test hook, not a public syscall.
  * The ordinary Mach-O caller receives the real Darwin ABI structure. */
@@ -148,7 +189,17 @@ static int readonly_stat_command(void)
         fputs("FAIL private BPF socket identity capture\n", stderr);
         return 1;
     }
-    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 bpf_cookie_capture=1 bpf_authenticated_projection=1");
+    int (*alias_probe)(void) = (int (*)(void))dlsym(RTLD_DEFAULT, "__darling_test_bpf_alias_lifecycle");
+    if (!alias_probe || alias_probe()) {
+        fputs("FAIL BPF alias lifecycle\n", stderr);
+        return 1;
+    }
+    int (*race_probe)(int) = (int (*)(int))dlsym(RTLD_DEFAULT, "__darling_test_bpf_alias_race");
+    if (!race_probe || bpf_alias_race_command(race_probe)) {
+        fputs("FAIL BPF shared-target alias race\n", stderr);
+        return 1;
+    }
+    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 bpf_cookie_capture=1 bpf_authenticated_projection=1 bpf_alias_lifecycle=1 bpf_alias_race=1");
     return fflush(stdout) == 0 ? 0 : 1;
 }
 #endif
