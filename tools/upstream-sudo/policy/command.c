@@ -143,7 +143,23 @@ static int readonly_stat_command(void)
         fputs("FAIL native pipe fstat dispatch\n", stderr);
         return 1;
     }
-    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1");
+    int (*path_probe)(size_t, void*) = (int (*)(size_t, void*))dlsym(RTLD_DEFAULT, "__darling_test_readonly_path_stat");
+    struct stat pathname;
+    memset(&pathname, 0x6d, sizeof(pathname));
+    if (!path_probe || path_probe((size_t)page, &pathname) ||
+        pathname.st_dev != first.st_dev || pathname.st_ino != first.st_ino ||
+        pathname.st_uid != first.st_uid || pathname.st_gid != first.st_gid ||
+        pathname.st_mode != first.st_mode || pathname.st_size != first.st_size ||
+        path_probe((size_t)page, NULL) != -EFAULT) {
+        fputs("FAIL authenticated Mach-O pathname stat\n", stderr);
+        return 1;
+    }
+    int (*typed_probe)(size_t) = (int (*)(size_t))dlsym(RTLD_DEFAULT, "__darling_test_typed_path_stat");
+    if (!typed_probe || typed_probe((size_t)page)) {
+        fputs("FAIL authenticated Mach-O typed pathname stat\n", stderr);
+        return 1;
+    }
+    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 path_stat=1 typed_path_stat=1");
     return fflush(stdout) == 0 ? 0 : 1;
 }
 #endif
