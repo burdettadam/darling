@@ -1,19 +1,19 @@
-name: Readonly pathname stat native controls
+name: Typed pathname stat native controls
 
 on:
   push:
-    branches: [test/sudo-readonly-path-stat-native]
+    branches: [test/sudo-typed-path-stat-native]
 
 permissions:
   contents: read
 
 concurrency:
-  group: readonly-path-stat-native-${{ github.ref }}
+  group: typed-path-stat-native-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  readonly_path_stat_native:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-readonly-path-stat-native'
+  typed_path_stat_native:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-typed-path-stat-native'
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 10
@@ -67,7 +67,7 @@ jobs:
         run: |
           set -euo pipefail
           {
-            printf '# Readonly pathname stat native controls\n\nSource: %s\n\n' "$GITHUB_SHA"
+            printf '# Typed pathname stat native controls\n\nSource: %s\n\n' "$GITHUB_SHA"
             printf 'Run: %s:%s\n\nSource selection: %s\n\nCounted memory: %s\n\nReadonly adapter: %s\n\n' \
               "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$SOURCE_OUTCOME" "$MEMORY_OUTCOME" "$ADAPTER_OUTCOME"
             printf 'These controls compile and execute the selected production C modules on native Linux. They use actual memory transfers; adapter RPC replies are supplied by the existing host fixture. They do not execute a Mach-O guest or qualify public guest routing, managed exec, inheritance, launchd, sudo or production selection. No cache or artifact upload is used.\n'
