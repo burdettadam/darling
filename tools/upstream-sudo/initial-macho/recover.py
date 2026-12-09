@@ -200,8 +200,8 @@ def verify(args):
     raw = args.raw_log.read_bytes(); extracted = helper.read_json(args.work / 'extraction.json')
     workflow = helper.read_json(args.evidence / 'workflow.json')
     require(args.workflow.read_bytes() == (args.evidence / 'workflow.json').read_bytes() and
-        workflow.get('repository') == 'burdettadam/darling' and workflow.get('workflow') == 'Initial Mach-O typed pathname stat on Linux 7.3' and
-        workflow.get('head_branch') == 'test/sudo-initial-macho-typed-path-stat-linux73' and workflow.get('head_sha') == args.root_commit and
+        workflow.get('repository') == 'burdettadam/darling' and workflow.get('workflow') == 'Initial Mach-O pathname stat dispatch on Linux 7.3' and
+        workflow.get('head_branch') == 'test/sudo-initial-macho-stat-dispatch-linux73' and workflow.get('head_sha') == args.root_commit and
         workflow.get('server_commit') == args.server_commit and workflow.get('status') == 'completed', 'initial workflow metadata differs')
     for repository, commit, key in ((args.checkout, args.root_commit, 'head_tree'),
         (args.checkout / helper.SERVER, args.server_commit, 'server_tree')):

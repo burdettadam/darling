@@ -366,3 +366,39 @@ Server `d71bf8b3f0a833938b1f9c2b2667002ad5764d2c`, XNU `aff1d54f730cfa5965e94e76
 ## Typed pathname stat candidate
 
 Server `8bfdde42c3af01c09c3ddb1ea20f6f71f4f8726c`, XNU `df5a92c5997dcb1f53d28afdbeb50dfddffa9d50`. Append capability 4096 without changing earlier schemas. The actual selected Server and signed guest tests require directory metadata, literal symlink identity, final-follow target parity, and shared guest device identity. Both guest stat layouts reuse the recorded conversion; unsupported kinds and policies refuse. Exact signed observer adds `typed_path_stat=1`. All earlier pathname and descriptor checks remain. Public stat/lstat, path routing, directory descriptor APIs, writable ownership, sequential delivery, exec and sudo remain unqualified. Preserve the prior failed generator-mode run and the separately pinned corrected profile.
+
+## Authenticated pathname dispatch candidate
+
+The isolated `test/sudo-initial-macho-stat-dispatch-linux73` profile follows the
+completed typed-path profile at root
+`7c1f89518cb243c6e1fae1af35cacd27108c3cc7`. Its core builder explicitly enables
+`DARLING_TEST_PATH_STAT_DISPATCH` alongside the existing stat probe. The option
+is disabled in normal builds and does not select dyld's static emulation.
+The candidate adds capability 8192 (total 16383): one authenticated Server
+operation either reports the immutable native namespace or returns managed
+typed metadata. Selected managed failures remain terminal.
+
+The signed command keeps all previous metadata, alias, native-pipe, memory and
+signing checks. It additionally calls the exported libc `stat` and `lstat`
+entry points for a mode-zero regular file, directory and literal/followed
+symlink. These results must agree with the private selected metadata and
+share the guest device identity. Missing and unsupported relative paths must
+return their selected error without changing the result object. A test-only
+hook also exercises the actual legacy/wide syscall wrappers and output faults.
+The strict observer requires `path_stat_dispatch=1` after all these checks;
+a missing or false field refuses the result. Unsigned and tampered images
+remain prohibited from producing any stat success output.
+
+The workflow, VM admission and recovery validators all require this exact
+profile name and branch. A successful run qualifies only the bounded opt-in
+managed stat/lstat path. Legacy Native dispatch has separate native controls;
+this selected-image profile does not execute a Legacy Mach-O guest.
+It does not admit default public routing, managed open/read,
+relative or directory-descriptor anchors, ownership mutation, fork/exec,
+set-ID, installation or sudo. The existing broad public-file qualification
+field remains false. Preserve all earlier successful and failed profiles at
+their executed source revisions.
+
+This fixture extends project-owned test code and documented `stat`/`lstat`
+file-type and final-symlink semantics. It uses no external implementation
+code, restricted Apple material or application-specific behavior.

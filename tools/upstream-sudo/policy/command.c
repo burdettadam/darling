@@ -79,8 +79,9 @@ cleanup:
 #include <errno.h>
 #include <sys/stat.h>
 
-/* The isolated build exports a fixed-path test hook, not a public syscall.
- * The ordinary Mach-O caller receives the real Darwin ABI structure. */
+/* The isolated build exports fixed-path hooks for both stat layouts and
+ * separately opts public stat/lstat into authenticated pathname dispatch.
+ * The ordinary Mach-O caller also checks the exported libc entry points. */
 static int readonly_stat_command(void)
 {
     _Static_assert(sizeof(struct stat) == 144 && sizeof(((struct stat*)0)->st_ino) == 8,
@@ -122,6 +123,8 @@ static int readonly_stat_command(void)
         failure = "protect guard page";
     else if (probe(bytes + page) != -EFAULT)
         failure = "inaccessible output refusal";
+    else if (stat("/private/config", (struct stat*)(bytes + page)) != -1 || errno != EFAULT)
+        failure = "public inaccessible output refusal";
     else if (probe(bytes + page - 16) != -EFAULT ||
         memcmp(bytes + page - 16, &first, 16) || bytes[page - 17] != 0x6d)
         failure = "short output prefix";
@@ -159,7 +162,38 @@ static int readonly_stat_command(void)
         fputs("FAIL authenticated Mach-O typed pathname stat\n", stderr);
         return 1;
     }
-    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 path_stat=1 typed_path_stat=1");
+    int (*dispatch_probe)(size_t) = (int (*)(size_t))dlsym(RTLD_DEFAULT, "__darling_test_path_stat_dispatch");
+    if (!dispatch_probe || dispatch_probe((size_t)page)) {
+        fputs("FAIL authenticated Mach-O stat/lstat dispatch\n", stderr);
+        return 1;
+    }
+    struct stat regular, directory, literal, followed;
+    if (stat("/private/config", &regular) || stat("/private", &directory) ||
+        lstat("/config-link", &literal) || stat("/config-link", &followed) ||
+        regular.st_dev != first.st_dev || regular.st_ino != first.st_ino ||
+        regular.st_uid != first.st_uid || regular.st_gid != first.st_gid ||
+        regular.st_mode != first.st_mode || regular.st_size != first.st_size ||
+        !S_ISDIR(directory.st_mode) || directory.st_dev != regular.st_dev ||
+        !S_ISLNK(literal.st_mode) || literal.st_dev != regular.st_dev ||
+        literal.st_ino == regular.st_ino || !S_ISREG(followed.st_mode) ||
+        followed.st_dev != regular.st_dev || followed.st_ino != regular.st_ino) {
+        fputs("FAIL exported Mach-O stat/lstat metadata\n", stderr);
+        return 1;
+    }
+    memcpy(&again, &regular, sizeof(again));
+    errno = 0;
+    if (stat("/private/missing", &again) != -1 || errno != ENOENT ||
+        memcmp(&again, &regular, sizeof(again))) {
+        fputs("FAIL exported Mach-O stat missing-path refusal\n", stderr);
+        return 1;
+    }
+    errno = 0;
+    if (stat("private/config", &again) != -1 || errno != EOPNOTSUPP ||
+        memcmp(&again, &regular, sizeof(again))) {
+        fputs("FAIL exported Mach-O stat relative-path refusal\n", stderr);
+        return 1;
+    }
+    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 path_stat=1 typed_path_stat=1 path_stat_dispatch=1");
     return fflush(stdout) == 0 ? 0 : 1;
 }
 #endif
