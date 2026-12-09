@@ -11,8 +11,9 @@ from pathlib import Path
 import shutil
 import signal
 import tempfile
+from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 
 HERE = Path(__file__).resolve().parent
@@ -125,7 +126,19 @@ def model(*, counted_read=False):
             'remaining_generation_preserved': True, 'observer_outside_instance': True,
             'image_lock': lock, 'lock_observations': [copy.deepcopy(lock)]}
     if counted_read:
-        value['command'].append('--counted-read-fixture')
+        value['command'].extend(['--memory-owner-fd', '14', '--counted-read-fixture'])
+        initial['memory_owner_channel_fds'] = ready['memory_owner_channel_fds'] = [14]
+        owner['descriptors']['descriptors'].append(14)
+        owner['descriptors']['targets']['14'] = 'socket:[104]'
+        value['memory_owner_handoff'] = {'format': 1, 'scope': 'fixture-anonymous',
+            'supervisor_pid': 1, 'actor_pid': 40, 'child_pid': 41, 'channel_fd': 14, 'channel_inode': 104,
+            'request': {'format': 1, 'child_pid': 41, 'process_identity': 7, 'image_sequence': 0},
+            'request_credentials': {'pid': 40, 'uid': 1001, 'gid': 1001},
+            'outer_actor_pid': 540, 'outer_child_pid': 541, 'child_native_ids': [1001] * 4,
+            'memory_identity': [11, 105], 'memory_access': 'write-only',
+            **{key: True for key in ('original_child_pidfd_bound', 'held_image_unchanged',
+                'private_proc_readonly', 'one_response_sent', 'supervisor_memory_retired',
+                'supervisor_channel_retired', 'actor_channel_retired', 'actor_memory_retired')}}
         value['observations']['counted_read_delivery'] = {
             'format': 1, 'scope': 'fixture-anonymous',
             **{key: True for key in api.COUNTED_READ_OBSERVATIONS},
@@ -171,16 +184,107 @@ class ActualServerEvidence(unittest.TestCase):
                         patch.object(api.startup, 'Actor', side_effect=ValueError('test stopped at launch')) as launch, \
                         patch.object(api, 'cleanup_prefix', side_effect=lambda path, *args: shutil.rmtree(path)), \
                         patch.object(api.native, 'cleanup', side_effect=lambda path, *args: shutil.rmtree(path)):
-                    result = api.run_case(Path('/root/modeled-input'), fixture, 1001, 1001)
+                    result = api.run_case(Path('/root/modeled-input'), fixture, 1001, 1001,
+                                         memory_proc_root=99 if selected else None)
                 self.assertEqual(result['error'], 'ValueError: test stopped at launch')
                 launch.assert_called_once()
                 command = launch.call_args.args[0]
                 self.assertEqual(command, result['command'])
                 self.assertEqual(command.count('--counted-read-fixture'), int(selected))
-                self.assertEqual(len(command), 16 + int(selected))
+                self.assertEqual(len(command), 16 + 3 * int(selected))
+                channel = launch.call_args.kwargs['memory_owner_socket']
+                if selected:
+                    self.assertEqual(command[-3], '--memory-owner-fd')
+                    self.assertGreater(int(command[-2]), 2)
+                    self.assertEqual(channel.fileno(), -1)
+                else:
+                    self.assertIsNone(channel)
                 self.assertEqual(command[-1], '--counted-read-fixture' if selected else
                                  str(Path(result['prefix_fixture']['path']) / 'mount'))
                 self.assertFalse(result['server_startup_joined'])
+
+    def test_memory_owner_request_binds_the_actual_sender_and_retires_unexpected_fds(self):
+        actor = SimpleNamespace(pid=40, launchd_pid=41, pidfd=50, launchd_pidfd=51)
+        frame = api.MEMORY_OWNER_FRAME.pack(1, 41, 7, 0)
+        credentials = (api.socket.SOL_SOCKET, api.socket.SCM_CREDENTIALS,
+                       api.MEMORY_OWNER_CREDENTIALS.pack(40, 1001, 1001))
+        for case in ('valid', 'foreign-child', 'later-image', 'foreign-sender', 'missing-credentials',
+                     'truncated', 'unexpected-fd'):
+            owner = api.FixtureMemoryOwner.__new__(api.FixtureMemoryOwner)
+            owner.parent = Mock()
+            owner.uid = owner.gid = 1001
+            raw, control, flags = frame, [credentials], 0
+            transferred = None
+            if case == 'foreign-child':
+                raw = api.MEMORY_OWNER_FRAME.pack(1, 42, 7, 0)
+            elif case == 'later-image':
+                raw = api.MEMORY_OWNER_FRAME.pack(1, 41, 7, 1)
+            elif case == 'foreign-sender':
+                control = [(api.socket.SOL_SOCKET, api.socket.SCM_CREDENTIALS,
+                            api.MEMORY_OWNER_CREDENTIALS.pack(42, 1001, 1001))]
+            elif case == 'missing-credentials':
+                control = []
+            elif case == 'truncated':
+                flags = api.socket.MSG_CTRUNC
+            elif case == 'unexpected-fd':
+                transferred = api.os.open('/dev/null', api.os.O_RDONLY | api.os.O_CLOEXEC)
+                control.append((api.socket.SOL_SOCKET, api.socket.SCM_RIGHTS,
+                                api.array.array('i', [transferred]).tobytes()))
+            owner.parent.recvmsg.return_value = raw, control, flags, None
+            with self.subTest(case=case), patch.object(api.select, 'select', return_value=([owner.parent], [], [])):
+                if case == 'valid':
+                    self.assertEqual(owner._request(actor), (frame, {
+                        'format': 1, 'child_pid': 41, 'process_identity': 7, 'image_sequence': 0}))
+                else:
+                    with self.assertRaises(ValueError):
+                        owner._request(actor)
+            if transferred is not None:
+                with self.assertRaises(OSError):
+                    api.os.fstat(transferred)
+
+    def test_memory_owner_handoff_requires_original_target_and_complete_retirement(self):
+        for change in ('missing', 'child', 'sender', 'channel', 'channel-alias', 'readonly-proc',
+                       'supervisor-retention', 'actor-retention', 'scope', 'image-correlation'):
+            value = model(counted_read=True)
+            owner = value['memory_owner_handoff']
+            if change == 'missing':
+                del value['memory_owner_handoff']
+            elif change == 'child':
+                owner['child_pid'] = 42
+            elif change == 'sender':
+                owner['request_credentials']['pid'] = 42
+            elif change == 'channel':
+                owner['channel_inode'] += 1
+            elif change == 'channel-alias':
+                value['ready']['memory_owner_channel_fds'] = [4]
+            elif change == 'readonly-proc':
+                owner['private_proc_readonly'] = False
+            elif change == 'supervisor-retention':
+                owner['supervisor_memory_retired'] = False
+            elif change == 'actor-retention':
+                owner['actor_memory_retired'] = False
+            elif change == 'scope':
+                owner['scope'] = 'general'
+            else:
+                owner['request']['process_identity'] = 0
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                api.validate_result(value, counted_read=True)
+
+    def test_refused_memory_request_retires_its_one_shot_channel_without_capture(self):
+        owner = api.FixtureMemoryOwner(99, 1001, 1001)
+        try:
+            with patch.object(owner, '_request', side_effect=ValueError('controlled refusal')) as request, \
+                    patch.object(owner, '_pidfd_identity') as lookup:
+                with self.assertRaisesRegex(ValueError, 'controlled refusal'):
+                    owner.capture(SimpleNamespace(launchd_pidfd=50))
+                self.assertEqual(owner.parent.fileno(), -1)
+                self.assertIsNone(owner.proof)
+                with self.assertRaisesRegex(ValueError, 'one-shot'):
+                    owner.capture(SimpleNamespace(launchd_pidfd=50))
+                request.assert_called_once()
+                lookup.assert_not_called()
+        finally:
+            owner.close()
 
     def test_counted_read_requires_its_selected_invocation_and_complete_bounded_evidence(self):
         api.validate_result(model())

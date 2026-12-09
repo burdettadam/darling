@@ -7,14 +7,18 @@ authenticated read-only descriptor transport on actual registered objects.
 It does not execute launchd, a Mach-O guest,
 public Darwin filesystem syscalls, or the production main executable.
 """
+import array
 import errno
 import fcntl
 import json
 import os
 from pathlib import Path
 import re
+import select
 import signal
+import socket
 import stat
+import struct
 import subprocess
 import tempfile
 
@@ -78,9 +82,156 @@ READONLY_UNQUALIFIED = ('public_darwin_fd_abi', 'public_sequential_read_qualifie
                        'public_guest_memory_delivery', 'public_native_pipe_abi', 'fork_exec_inheritance')
 COUNTED_READ_OBSERVATIONS = ('actual_worker_delivery', 'exact_target_retained',
     'shared_cursor_counted', 'zero_request_preserved', 'source_eof_preserved',
-    'fault_before_delivery_preserved', 'short_delivery_counted')
+    'fault_before_delivery_preserved', 'short_delivery_counted',
+    'supervisor_owner_handoff', 'owner_channel_retired', 'retained_owner_retired')
 COUNTED_READ_UNQUALIFIED = ('runtime_qualified', 'public_sequential_read_qualified',
                            'general_mapping_qualified')
+MEMORY_OWNER_FRAME = struct.Struct('<IiQQ')
+MEMORY_OWNER_CREDENTIALS = struct.Struct('=iii')
+
+
+class FixtureMemoryOwner:
+    """One exact held-child capture by the existing trusted fixture supervisor.
+
+    The pre-private-proc reference stays in this supervisor. Only the resulting
+    write-only memory owner crosses the typed, one-shot channel. This helper is
+    not a general capture service or a production Process import interface.
+    """
+    def __init__(self, proc_root, uid, gid):
+        require(type(proc_root) is int and proc_root > 2 and uid == gid == 1001,
+                'fixture memory capture requires its existing supervisor context')
+        self.proc_root, self.uid, self.gid = proc_root, uid, gid
+        self.parent, self.child = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET | socket.SOCK_CLOEXEC)
+        for endpoint in (self.parent, self.child):
+            endpoint.setsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED, 1)
+        self.identity = self.child.fileno(), os.fstat(self.child.fileno()).st_ino
+        self.used = False
+        self.proof = None
+
+    @staticmethod
+    def _text(directory, name):
+        descriptor = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory)
+        with os.fdopen(descriptor, 'rb') as source:
+            raw = source.read(16385)
+        require(len(raw) <= 16384, 'fixture memory process observation exceeds its bound')
+        return raw.decode('ascii')
+
+    def _pidfd_identity(self, descriptor):
+        value = dict(line.split(':', 1) for line in self._text(
+            self.proc_root, 'self/fdinfo/' + str(descriptor)).splitlines() if ':' in line)
+        outer = int(value.get('Pid', '-1'))
+        namespace = [int(item) for item in value.get('NSpid', '').split()]
+        require(outer > 1 and len(namespace) >= 2 and namespace[0] == outer,
+                'fixture memory pidfd has no live outer-namespace identity')
+        return outer, namespace
+
+    def _request(self, actor):
+        ready = select.select([self.parent, actor.pidfd, actor.launchd_pidfd], [], [], 40)[0]
+        require(self.parent in ready and actor.pidfd not in ready and actor.launchd_pidfd not in ready,
+                'fixture memory request timed out or its original process retired')
+        frame, control, flags, unused = self.parent.recvmsg(MEMORY_OWNER_FRAME.size,
+            socket.CMSG_SPACE(MEMORY_OWNER_CREDENTIALS.size) + socket.CMSG_SPACE(4 * array.array('i').itemsize),
+            socket.MSG_CMSG_CLOEXEC)
+        credentials, unexpected = [], False
+        for level, kind, payload in control:
+            if level == socket.SOL_SOCKET and kind == socket.SCM_RIGHTS:
+                received = array.array('i')
+                received.frombytes(payload[:len(payload) - len(payload) % received.itemsize])
+                for descriptor in received:
+                    os.close(descriptor)
+                unexpected = True
+            elif level == socket.SOL_SOCKET and kind == socket.SCM_CREDENTIALS and len(payload) == MEMORY_OWNER_CREDENTIALS.size:
+                credentials.append(MEMORY_OWNER_CREDENTIALS.unpack(payload))
+            else:
+                unexpected = True
+        require(not unexpected and not flags & (socket.MSG_TRUNC | socket.MSG_CTRUNC) and
+                len(frame) == MEMORY_OWNER_FRAME.size and
+                credentials == [(actor.pid, self.uid, self.gid)],
+                'fixture memory request has invalid framing, descriptors or sender credentials')
+        version, child, identity, sequence = MEMORY_OWNER_FRAME.unpack(frame)
+        require(version == 1 and child == actor.launchd_pid and identity > 0 and sequence == 0,
+                'fixture memory request does not name the independently retained original child')
+        return frame, {'format': version, 'child_pid': child,
+                       'process_identity': identity, 'image_sequence': sequence}
+
+    def capture(self, actor):
+        require(not self.used and actor.launchd_pidfd is not None,
+                'fixture memory owner is one-shot and requires an observed original child')
+        self.used = True
+        memory = directory = None
+        try:
+            frame, request = self._request(actor)
+            private_readonly = bool(os.statvfs('/proc').f_flag & os.ST_RDONLY)
+            require(os.getpid() == 1 and private_readonly,
+                    'fixture memory capture left its selected readonly supervisor namespace')
+            require(not select.select([actor.pidfd, actor.launchd_pidfd], [], [], 0)[0],
+                    'fixture memory target retired before capture')
+            status = native.host_status(actor.launchd_pid)
+            require(int(status['PPid']) == actor.pid and
+                    status['NSpid'].split() == [str(actor.launchd_pid), '1'],
+                    'fixture memory target is not the held original actor child')
+            ordinary_credentials = startup.ordinary_credentials(actor.launchd_pid, self.uid, self.gid)
+            outer_child, child_namespaces = self._pidfd_identity(actor.launchd_pidfd)
+            outer_actor, actor_namespaces = self._pidfd_identity(actor.pidfd)
+            require(child_namespaces[1:] == [actor.launchd_pid, 1] and
+                    actor_namespaces[1:] == [actor.pid], 'fixture memory pidfd namespace translation differs')
+            directory = os.open(str(outer_child), native.DIRECTORY, dir_fd=self.proc_root)
+            before = dict(line.split(':', 1) for line in self._text(directory, 'status').splitlines() if ':' in line)
+            require(int(before['Pid']) == outer_child and int(before['PPid']) == outer_actor and
+                    [int(item) for item in before['NSpid'].split()] == child_namespaces,
+                    'fixture memory outer process directory differs from its exact pidfd')
+            image_before = os.stat('exe', dir_fd=directory)
+            memory = os.open('mem', os.O_WRONLY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory)
+            identity = os.fstat(memory)
+            require(stat.S_ISREG(identity.st_mode) and
+                    fcntl.fcntl(memory, fcntl.F_GETFL) & os.O_ACCMODE == os.O_WRONLY and
+                    fcntl.fcntl(memory, fcntl.F_GETFD) & fcntl.FD_CLOEXEC,
+                    'fixture memory capture did not produce the exact write-only owner')
+            image_after = os.stat('exe', dir_fd=directory)
+            require(shared.identity(image_before) == shared.identity(image_after) and
+                    not select.select([actor.pidfd, actor.launchd_pidfd], [], [], 0)[0] and
+                    int(native.host_status(actor.launchd_pid)['PPid']) == actor.pid,
+                    'fixture memory original child or held image changed during capture')
+            require(self.parent.sendmsg([frame], [(socket.SOL_SOCKET, socket.SCM_RIGHTS,
+                    array.array('i', [memory]).tobytes())]) == len(frame),
+                    'fixture memory owner response was not delivered in one complete message')
+            self.proof = {'format': 1, 'scope': 'fixture-anonymous', 'supervisor_pid': os.getpid(),
+                'actor_pid': actor.pid, 'child_pid': actor.launchd_pid,
+                'channel_fd': self.identity[0], 'channel_inode': self.identity[1],
+                'request': request, 'request_credentials': {'pid': actor.pid, 'uid': self.uid, 'gid': self.gid},
+                'outer_actor_pid': outer_actor, 'outer_child_pid': outer_child,
+                'child_native_ids': ordinary_credentials['uids'],
+                'memory_identity': list(shared.identity(identity)), 'memory_access': 'write-only',
+                'original_child_pidfd_bound': True, 'held_image_unchanged': True,
+                'private_proc_readonly': private_readonly,
+                'one_response_sent': True, 'supervisor_memory_retired': False,
+                'supervisor_channel_retired': False, 'actor_channel_retired': False,
+                'actor_memory_retired': False}
+            return self.proof
+        finally:
+            if memory is not None:
+                os.close(memory)
+            if directory is not None:
+                os.close(directory)
+            self.parent.close()
+            if self.proof is not None:
+                self.proof.update(supervisor_memory_retired=True, supervisor_channel_retired=True)
+
+    def observe_retirement(self, actor):
+        require(self.proof is not None, 'fixture memory owner has no completed handoff')
+        target = f'socket:[{self.identity[1]}]'
+        retained = self.proof['memory_identity']
+        for entry in (Path('/proc') / str(actor.pid) / 'fd').iterdir():
+            try:
+                require(os.readlink(entry) != target and list(shared.identity(entry.stat())) != retained,
+                        'actual Server retained its one-shot channel or completed memory owner')
+            except FileNotFoundError:
+                continue
+        self.proof.update(actor_channel_retired=True, actor_memory_retired=True)
+
+    def close(self):
+        self.parent.close()
+        self.child.close()
 
 
 def reference(raw):
@@ -212,7 +363,8 @@ def validate_final(value, *, counted_read=False):
     return observations
 
 
-def validate_ready(ready, initial, owner=None):
+def validate_ready(ready, initial, owner=None, *, counted_read=False):
+    require(type(counted_read) is bool, 'invalid counted-read owner selection')
     require(isinstance(ready, dict) and ready.get('phase') == 'server-ready' and
             all(ready.get(key) is True for key in ('ready', 'native_transition', 'startup_owner',
                 'typed_handoff_completed', 'startup_owner_consumed', 'startup_coordinator_joined',
@@ -235,6 +387,13 @@ def validate_ready(ready, initial, owner=None):
     sizes = {'root_fds': 1, 'protocol_fds': 1, 'startup_directory_fds': 2,
              'child_guard_fds': 1, 'startup_process_fds': 1, 'namespace_reservation_fds': 1,
              'server_fds': 4}
+    if counted_read:
+        sizes['memory_owner_channel_fds'] = 1
+        require(ready.get('memory_owner_channel_fds') == initial.get('memory_owner_channel_fds'),
+                'actual Server replaced its typed memory-owner channel')
+    else:
+        require('memory_owner_channel_fds' not in ready and 'memory_owner_channel_fds' not in initial,
+                'unrequested actual Server memory-owner channel')
     inventory = [0, 1, 2]
     for key, size in sizes.items():
         row = ready.get(key)
@@ -260,16 +419,17 @@ def validate_ready(ready, initial, owner=None):
                 'actual Server did not retain its exact listener/event/epoll/timer closure')
 
 
-def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace):
-    validate_ready(ready, initial)
+def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace, *, counted_read=False):
+    validate_ready(ready, initial, counted_read=counted_read)
     require(ready['host_pid'] == actor.pid and ready['native_client_pid'] == actor.launchd_pid,
             'actual Server record differs from pinned native processes')
     roots, controls = ready['root_fds'], ready['protocol_fds']
     legacy, pidfds = ready['startup_directory_fds'], ready['child_guard_fds'] + ready['startup_process_fds']
     namespace_fds, servers = ready['namespace_reservation_fds'], ready['server_fds']
+    channels = ready.get('memory_owner_channel_fds', [])
     observed = startup.descriptor_observation(actor.pid,
-        [0, 1, 2] + roots + controls + legacy + pidfds + namespace_fds + servers,
-        socket_fds=controls, path_fds=roots + legacy, pid_fds=pidfds)
+        [0, 1, 2] + roots + controls + legacy + pidfds + namespace_fds + servers + channels,
+        socket_fds=controls + channels, path_fds=roots + legacy, pid_fds=pidfds)
     require(observed['targets'][str(roots[0])] == str(inputs['target']) and
             observed['targets'][str(legacy[0])] == str(inputs['legacy_lower']) and
             observed['targets'][str(legacy[1])] == str(prefix / 'mount') and
@@ -287,7 +447,7 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
             raise ValueError('actual Server did not retain exclusive mount-namespace ownership')
     finally:
         os.close(namespace_probe)
-    for descriptor in servers + namespace_fds:
+    for descriptor in servers + namespace_fds + channels:
         raw = Path('/proc', str(actor.pid), 'fdinfo', str(descriptor)).read_text()
         match = re.search(r'^flags:\s+([0-7]+)$', raw, re.M)
         require(match and int(match[1], 8) & os.O_CLOEXEC, 'actual Server descriptor is not close-on-exec')
@@ -328,8 +488,45 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
         'prefix': {'uid': prefix_state.st_uid, 'gid': prefix_state.st_gid,
                    'mode': stat.S_IMODE(prefix_state.st_mode), 'socket_mode': stat.S_IMODE(socket_state.st_mode)},
         'same_uid_sibling': native.sibling(uid, gid, inputs['target'], ready)}
-    validate_ready(ready, initial, value)
+    validate_ready(ready, initial, value, counted_read=counted_read)
     return value
+
+
+def validate_memory_owner_handoff(value, result):
+    flags = ('original_child_pidfd_bound', 'held_image_unchanged', 'private_proc_readonly',
+             'one_response_sent', 'supervisor_memory_retired', 'supervisor_channel_retired',
+             'actor_channel_retired', 'actor_memory_retired')
+    names = {'format', 'scope', 'supervisor_pid', 'actor_pid', 'child_pid', 'channel_fd',
+             'channel_inode', 'request', 'request_credentials', 'outer_actor_pid', 'outer_child_pid',
+             'child_native_ids', 'memory_identity', 'memory_access'} | set(flags)
+    require(isinstance(value, dict) and set(value) == names and value.get('scope') == 'fixture-anonymous' and
+            type(value.get('format')) is int and value['format'] == 1 and
+            all(value.get(key) is True for key in flags) and value.get('memory_access') == 'write-only',
+            'actual Server typed memory-owner handoff is incomplete or expands its scope')
+    ready = result['ready']
+    require(type(value['supervisor_pid']) is int and value['supervisor_pid'] == 1 and
+            type(value['actor_pid']) is type(value['child_pid']) is int and
+            value['actor_pid'] == ready['host_pid'] and value['child_pid'] == ready['native_client_pid'] and
+            type(value['channel_fd']) is type(value['channel_inode']) is int and
+            value['channel_fd'] > 2 and value['channel_inode'] > 0 and
+            ready['memory_owner_channel_fds'] == [value['channel_fd']] and
+            result['owner']['descriptors']['targets'].get(str(value['channel_fd'])) ==
+                f"socket:[{value['channel_inode']}]" and
+            value['request_credentials'] == {'pid': value['actor_pid'], 'uid': 1001, 'gid': 1001} and
+            value['child_native_ids'] == [1001] * 4,
+            'actual Server memory-owner sender, channel or original child differs')
+    request = value['request']
+    require(isinstance(request, dict) and set(request) ==
+                {'format', 'child_pid', 'process_identity', 'image_sequence'} and
+            type(request.get('format')) is type(request.get('child_pid')) is int and
+            request['format'] == 1 and request['child_pid'] == value['child_pid'] and
+            type(request.get('process_identity')) is int and 0 < request['process_identity'] < 2**64 and
+            type(request.get('image_sequence')) is int and request['image_sequence'] == 0 and
+            all(type(value[key]) is int and value[key] > 1 for key in ('outer_actor_pid', 'outer_child_pid')) and
+            value['outer_actor_pid'] != value['outer_child_pid'] and
+            isinstance(value['memory_identity'], list) and len(value['memory_identity']) == 2 and
+            all(type(item) is int and item >= 0 for item in value['memory_identity']),
+            'actual Server memory-owner request or retained-object observation differs')
 
 
 def cleanup_prefix(path, pin, uid, gid):
@@ -417,7 +614,16 @@ def validate_result(value, binding=None, *, counted_read=False):
             command.count('--counted-read-fixture') == (1 if counted_read else 0) and
             (not counted_read or command[-1] == '--counted-read-fixture'),
             'counted-read fixture invocation differs from its selected profile')
-    validate_ready(value.get('ready'), value.get('initial'), value.get('owner', {}))
+    validate_ready(value.get('ready'), value.get('initial'), value.get('owner', {}), counted_read=counted_read)
+    if counted_read:
+        require(command.count('--memory-owner-fd') == 1 and
+                command[-3:] == ['--memory-owner-fd',
+                    str(value['ready']['memory_owner_channel_fds'][0]), '--counted-read-fixture'],
+                'actual Server memory-owner channel invocation differs')
+        validate_memory_owner_handoff(value.get('memory_owner_handoff'), value)
+    else:
+        require('--memory-owner-fd' not in command and 'memory_owner_handoff' not in value,
+                'unrequested actual Server memory-owner evidence')
     startup.validate_selector(value, invocation='--installed')
     owner = value['owner']
     require(all(owner.get(key) is True for key in ('namespace_unchanged', 'initial_process_lifetime_retained',
@@ -468,16 +674,18 @@ def validate_result(value, binding=None, *, counted_read=False):
     require(len(encoded(value)) <= MAX_RESULT, 'actual Server proof exceeds its bounded receipt')
 
 
-def run_case(root, fixture, uid, gid):
+def run_case(root, fixture, uid, gid, *, memory_proc_root=None):
     result = {'kind': 'darling-composefs-actual-native-server', 'name': 'server-normal', 'status': 'failed',
         'server_startup_joined': False, 'all_children_reaped': False, 'namespace_retired': False,
         'root_fixture_removed': False, 'prefix_fixture_removed': False, 'commands': [], **QUALIFICATIONS}
-    actor = case_root = pin = prefix = prefix_pin = inputs = None
+    actor = case_root = pin = prefix = prefix_pin = inputs = memory_owner = None
     try:
         require(uid == gid == 1001 and root.parent == Path('/root'), 'unexpected actual Server fixture context')
         supplied = fixture['server_startup']
         counted_read = supplied.get('counted_read_fixture', False)
         require(type(counted_read) is bool, 'invalid counted-read fixture selection')
+        require((memory_proc_root is not None) is counted_read,
+                'fixture memory owner must be explicitly selected with counted delivery')
         executable, receipt_path = Path(supplied['fixture']), Path(supplied['receipt'])
         binary = backing.read_regular(executable, MAX_BINARY)
         receipt_raw = backing.read_regular(receipt_path, MAX_RECEIPT)
@@ -519,20 +727,28 @@ def run_case(root, fixture, uid, gid):
             str(inputs['image_path']), image['digest'], str(inputs['target']), str(uid), str(gid),
             str(inputs['installed']), str(inputs['legacy_lower']), str(prefix / 'mount')]
         if counted_read:
-            command.append('--counted-read-fixture')
+            memory_owner = FixtureMemoryOwner(memory_proc_root, uid, gid)
+            command.extend(['--memory-owner-fd', str(memory_owner.identity[0]), '--counted-read-fixture'])
         result['command'] = command
-        actor = startup.Actor(command)
+        actor = startup.Actor(command, memory_owner_socket=memory_owner.child if memory_owner else None)
+        if memory_owner is not None:
+            memory_owner.child.close()
         result['initial'] = actor.receive()
-        result['instance'] = startup.instance_observation(actor, result['initial'], uid, gid, namespace)
+        result['instance'] = startup.instance_observation(actor, result['initial'], uid, gid, namespace,
+            memory_owner_channel=memory_owner.identity if memory_owner else None)
         actor.release(b'M')
         result['ready'] = actor.receive(seconds=35)
         result['owner'] = owner_observation(actor, result['ready'], result['initial'], inputs, prefix,
-                                            uid, gid, result['instance']['namespace'])
+                                            uid, gid, result['instance']['namespace'], counted_read=counted_read)
         result['remove_ref'] = probe.call('remove-ref', inputs['repo'], 'a')
         result['live_gc'] = startup.gc_observation(probe, inputs['repo'], image['digest'], inputs['parts'],
                                                   inputs['built']['images'], retained=True)
         actor.release(b'G')
+        if memory_owner is not None:
+            result['memory_owner_handoff'] = memory_owner.capture(actor)
         result['observations'] = validate_final(actor.receive(seconds=40), counted_read=counted_read)
+        if memory_owner is not None:
+            memory_owner.observe_retirement(actor)
         actor.kill_parent()
         result['terminal'] = actor.finish(-signal.SIGKILL)
         actor.close()
@@ -558,6 +774,8 @@ def run_case(root, fixture, uid, gid):
         if actor is not None:
             result['actor_diagnostics'] = actor.diagnostics()
     finally:
+        if memory_owner is not None:
+            memory_owner.close()
         try:
             if actor is not None:
                 actor.close()

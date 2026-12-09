@@ -322,7 +322,8 @@ def namespace_run(root, fixture, uid, gid):
         startup.validate_result(result['startup'])
         if 'server_startup' in fixture:
             server = load('composefs_authority_actual_server', HERE / 'server.py')
-            result['server_startup'] = server.run_case(root, fixture, uid, gid)
+            result['server_startup'] = server.run_case(root, fixture, uid, gid,
+                memory_proc_root=inherited if fixture['server_startup'].get('counted_read_fixture', False) else None)
             server.validate_result(result['server_startup'],
                 counted_read=fixture['server_startup'].get('counted_read_fixture', False))
         if 'initial_macho' in fixture:

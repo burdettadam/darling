@@ -456,6 +456,36 @@ class BoundedProtocol(unittest.TestCase):
         finally:
             actor.close()
 
+    def test_explicit_memory_owner_channel_does_not_admit_other_inherited_fds(self):
+        parent, channel = api.socket.socketpair(api.socket.AF_UNIX,
+            api.socket.SOCK_SEQPACKET | api.socket.SOCK_CLOEXEC)
+        channel.setsockopt(api.socket.SOL_SOCKET, api.socket.SO_PASSCRED, 1)
+        extra = os.open('/proc/self/ns/mnt', os.O_RDONLY)
+        os.set_inheritable(extra, True)
+        actor = None
+        try:
+            body = ("import json, os, socket\n"
+                f"channel=socket.socket(fileno={channel.fileno()})\n"
+                "other=False\n"
+                "try:\n"
+                f"    os.fstat({extra}); other=True\n"
+                "except OSError:\n"
+                "    pass\n"
+                "print(json.dumps({'type':channel.getsockopt(socket.SOL_SOCKET,socket.SO_TYPE),"
+                "'passcred':channel.getsockopt(socket.SOL_SOCKET,socket.SO_PASSCRED),"
+                "'other':other}), flush=True)\n")
+            actor = api.Actor([sys.executable, '-I', '-B', '-c', body],
+                              instance=False, memory_owner_socket=channel)
+            self.assertEqual(actor.receive(seconds=2), {
+                'type': api.socket.SOCK_SEQPACKET, 'passcred': 1, 'other': False})
+            self.assertTrue(actor.finish(0, seconds=2)['parent_reaped'])
+        finally:
+            if actor is not None:
+                actor.close()
+            parent.close()
+            channel.close()
+            os.close(extra)
+
     def test_terminal_stdout_is_not_silently_ignored(self):
         actor = self.launch("import os; os.write(1,b'not a terminal receipt')")
         try:

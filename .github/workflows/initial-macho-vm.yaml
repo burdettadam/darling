@@ -1,8 +1,8 @@
-name: File I/O foundation on Linux 7.3
+name: Counted delivery owner on Linux 7.3
 
 on:
   push:
-    branches: [test/sudo-file-io-linux73]
+    branches: [test/sudo-counted-delivery-owner-linux73]
 
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   linux73_initial_macho:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-file-io-linux73'
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-counted-delivery-owner-linux73'
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 180
@@ -110,9 +110,9 @@ jobs:
         run: |
           set -euo pipefail
           {
-            printf '# File I/O foundation on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
+            printf '# Counted delivery owner on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
             printf 'Run: %s:%s\n\nCore build: %s\n\nInitial execution: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$CORE_OUTCOME" "$INVESTIGATION_OUTCOME"
-            printf 'This run checks generated cwd-open and descriptor routing, counted sequential delivery through the actual native Server, and the established signed cwd/stat profile. New public-open wrappers remain disabled in the runtime build; native wrapper controls exercise their bounded contract separately. General public file I/O, managed exec and unchanged sudo remain unqualified. No cache or artifact upload is used.\n'
+            printf 'This run checks the explicit fixture memory-owner handoff, counted sequential delivery through the actual native Server, and the established signed cwd/stat profile. Public-open wrappers remain disabled in the runtime build; native wrapper controls exercise their bounded contract separately. General runtime memory ownership, public file I/O, managed exec and unchanged sudo remain unqualified. No cache or artifact upload is used.\n'
           } >> "$GITHUB_STEP_SUMMARY"
           for name in core-build-receipt.json core-build-inventory.json runtime-manifest.json native-runtime.json; do
             if [[ -f "$RUNNER_TEMP/initial-macho-core/$name" ]]; then

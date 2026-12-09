@@ -23,6 +23,7 @@ from pathlib import Path
 import re
 import selectors
 import signal
+import socket
 import stat
 import subprocess
 import tempfile
@@ -193,10 +194,19 @@ def _enter_instance():
 
 class Actor:
     """Bounded staged protocol with exact-process signalling and group cleanup."""
-    def __init__(self, command, *, instance=True):
+    def __init__(self, command, *, instance=True, memory_owner_socket=None):
+        inherited = ()
+        if memory_owner_socket is not None:
+            require(isinstance(memory_owner_socket, socket.socket) and
+                    memory_owner_socket.family == socket.AF_UNIX and
+                    memory_owner_socket.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) == socket.SOCK_SEQPACKET and
+                    memory_owner_socket.getsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED) == 1 and
+                    memory_owner_socket.fileno() > 2 and not os.get_inheritable(memory_owner_socket.fileno()),
+                    'fixture memory-owner channel is not the exact private typed socket')
+            inherited = (memory_owner_socket.fileno(),)
         self.process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.PIPE, env=ENVIRONMENT, cwd='/', close_fds=True, bufsize=0,
-            start_new_session=True, preexec_fn=_enter_instance if instance else None)
+            start_new_session=True, preexec_fn=_enter_instance if instance else None, pass_fds=inherited)
         self.pid = self.process.pid
         self.pidfd = None
         self.launchd_pid = None
@@ -430,7 +440,7 @@ def legacy_descriptors(value):
     return result
 
 
-def instance_observation(actor, initial, uid, gid, outer_namespace):
+def instance_observation(actor, initial, uid, gid, outer_namespace, *, memory_owner_channel=None):
     require(initial.get('phase') == 'instance' and type(initial.get('host_pid')) is int and
             initial['host_pid'] == actor.pid and initial.get('launchd_waiting') is True and
             initial.get('real_startup_directories') is True,
@@ -446,14 +456,25 @@ def instance_observation(actor, initial, uid, gid, outer_namespace):
             'startup instance or launchd mount namespace differs')
     controls, legacy = protocol_descriptors(initial), legacy_descriptors(initial)
     require(not set(controls) & set(legacy), 'startup control aliases a directory reference')
+    memory_channels = []
+    if memory_owner_channel is not None:
+        descriptor, inode = memory_owner_channel
+        require(type(descriptor) is type(inode) is int and descriptor > 2 and inode > 0 and
+                initial.get('memory_owner_channel_fds') == [descriptor] and
+                descriptor not in controls + legacy and
+                os.readlink(f'/proc/{actor.pid}/fd/{descriptor}') == f'socket:[{inode}]',
+                'startup memory-owner channel differs from its one retained endpoint')
+        memory_channels = [descriptor]
+    else:
+        require('memory_owner_channel_fds' not in initial, 'unrequested startup memory-owner channel')
     child_control = initial.get('child_control_fd')
     require(type(child_control) is int and child_control > 2, 'launchd control descriptor is absent')
     child_status = native.host_status(actor.launchd_pid)
     require(child_status['NSpid'].split() == [str(actor.launchd_pid), '1'],
             'launchd is not PID 1 in the newly cloned child PID namespace')
     return {'namespace': namespace, 'owner_credentials': owner_identity,
-            'owner_descriptors': descriptor_observation(actor.pid, [0, 1, 2] + controls + legacy,
-                socket_fds=controls, path_fds=legacy),
+            'owner_descriptors': descriptor_observation(actor.pid, [0, 1, 2] + controls + legacy + memory_channels,
+                socket_fds=controls + memory_channels, path_fds=legacy),
             'launchd_credentials': ordinary_credentials(actor.launchd_pid, uid, gid),
             'launchd_descriptors': descriptor_observation(actor.launchd_pid,
                 [0, 1, 2, child_control], socket_fds=[child_control]),
@@ -969,7 +990,12 @@ def validate_selector(row, *, invocation='--startup-owner'):
             isinstance(command, list) and command.count(invocation) == 1,
             'startup invocation evidence is absent')
     at = command.index(invocation)
-    require(len(command) - at in (12, 13) and command[at + 2] == expected['generation_id'] and
+    ready = row.get('ready')
+    channels = ready.get('memory_owner_channel_fds') if isinstance(ready, dict) else None
+    memory_owner_tail = invocation == '--installed' and row.get('kind') == 'darling-composefs-actual-native-server' and \
+        isinstance(channels, list) and len(channels) == 1 and type(channels[0]) is int and channels[0] > 2 and \
+        command[at + 12:] == ['--memory-owner-fd', str(channels[0]), '--counted-read-fixture']
+    require((len(command) - at in (12, 13) or memory_owner_tail) and command[at + 2] == expected['generation_id'] and
             command[at + 3] == expected['manifest_sha256'] and command[at + 5] == expected['image_fsverity_sha256'] and
             command[at + 7:at + 9] == [str(expected['launcher_uid']), str(expected['launcher_gid'])] and
             command[at + 9] == str(Path(row['fixture']['path']) / 'installed'),
