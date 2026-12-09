@@ -1,0 +1,92 @@
+{
+  "compile": {
+    "command": [
+      "cc",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "/workspace/scratch/fd40dd131be2/darling/tools/upstream-sudo/retained-memory/probe.c",
+      "-o",
+      "/tmp/retained-memory-3pe3hqce/probe"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "driver_sha256": "8c384c75b0c58ee1f9e9336f20acc01a02d9f6375c41b92102c3103c4ebba1f5",
+  "execution": {
+    "returncode": 2,
+    "stderr": "",
+    "stdout": "{\"schema\":1,\"runtime_qualified\":false,\"kernel_release\":\"6.18.64\",\"uids\":[1000,1000,1000],\"gids\":[1000,1000,1000],\"supplementary_groups\":0,\"result\":\"provider_limitation\",\"failure\":\"\",\"permission_controls\":false,\"image_binding\":true,\"same_address_after_exec\":true,\"post_exit_no_delivery\":true,\"transfers\":{\"whole\":{\"count\":16,\"errno\":0},\"zero\":{\"count\":0,\"errno\":0},\"partial\":{\"count\":16,\"errno\":0},\"inaccessible\":{\"count\":8,\"errno\":0},\"readonly\":{\"count\":8,\"errno\":0},\"unmapped\":{\"count\":-1,\"errno\":5},\"old_image\":{\"count\":0,\"errno\":0},\"new_image\":{\"count\":16,\"errno\":0},\"dead_old\":{\"count\":0,\"errno\":0},\"dead_new\":{\"count\":0,\"errno\":0}}}\n"
+  },
+  "observation": {
+    "failure": "",
+    "gids": [
+      1000,
+      1000,
+      1000
+    ],
+    "image_binding": true,
+    "kernel_release": "6.18.64",
+    "permission_controls": false,
+    "post_exit_no_delivery": true,
+    "result": "provider_limitation",
+    "runtime_qualified": false,
+    "same_address_after_exec": true,
+    "schema": 1,
+    "supplementary_groups": 0,
+    "transfers": {
+      "dead_new": {
+        "count": 0,
+        "errno": 0
+      },
+      "dead_old": {
+        "count": 0,
+        "errno": 0
+      },
+      "inaccessible": {
+        "count": 8,
+        "errno": 0
+      },
+      "new_image": {
+        "count": 16,
+        "errno": 0
+      },
+      "old_image": {
+        "count": 0,
+        "errno": 0
+      },
+      "partial": {
+        "count": 16,
+        "errno": 0
+      },
+      "readonly": {
+        "count": 8,
+        "errno": 0
+      },
+      "unmapped": {
+        "count": -1,
+        "errno": 5
+      },
+      "whole": {
+        "count": 16,
+        "errno": 0
+      },
+      "zero": {
+        "count": 0,
+        "errno": 0
+      }
+    },
+    "uids": [
+      1000,
+      1000,
+      1000
+    ]
+  },
+  "runtime_qualified": false,
+  "schema": 1,
+  "scope": "owned-child ordinary anonymous memory only",
+  "source_sha256": "b1fb9a57852a1bbc35ab03e503a0e64fed89da9809f41576163b9446d7761890"
+}

@@ -25,9 +25,9 @@ def openssl_link(raw=b'-lssl -lcrypto -l:libjitterentropy.a -lz -lzstd -ldl -pth
             'stdout_sha256': api.sha256(raw), 'rustc_args': api.openssl_link_arguments(raw)}
 
 
-def contract(authority=False, *, server_startup=False, initial_macho=False):
+def contract(authority=False, *, server_startup=False, initial_macho=False, retained_memory=False):
     files = {name: '1' * 64 for name in api.source_names(authority,
-        server_startup=server_startup, initial_macho=initial_macho)}
+        server_startup=server_startup, initial_macho=initial_macho, retained_memory=retained_memory)}
     patch_contract, contract_sha = api.dependency.contract(HERE)
     files[api.MODULE + '/' + api.dependency.CONTRACT] = contract_sha
     files[api.MODULE + '/' + api.dependency.PATCH] = patch_contract['patch_sha256']
@@ -71,6 +71,13 @@ def contract(authority=False, *, server_startup=False, initial_macho=False):
                 'fixture_receipt', 'fixture', 'mldr')},
             'images': {name: {'bytes': 1024, 'sha256': digit * 64} for name, digit in
                        (('signed', '1'), ('unsigned', '2'), ('tampered', '3'))}})
+    if retained_memory:
+        value.update(format=6, retained_memory={
+            'format': 1, 'source_sha256': files[api.RETAINED_MEMORY_MODULE + '/probe.c'],
+            'binary': {'bytes': 1024, 'sha256': 'a' * 64},
+            'elf': {'class': 'ELF64', 'machine': 'x86-64', 'type': 'static-pie',
+                    'interpreter': False, 'needed': []},
+            'kernel_parameter': api.RETAINED_MEMORY_PARAMETER, 'runtime_qualified': False})
     return value
 
 
@@ -115,6 +122,81 @@ def server_payload(directory, value):
 
 
 class ContractTests(unittest.TestCase):
+    def test_retained_memory_is_an_explicit_bound_profile_with_unchanged_defaults(self):
+        ordinary = contract(True, server_startup=True, initial_macho=True)
+        value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
+        api.validate_contract(ordinary)
+        api.validate_contract(value)
+        self.assertEqual(ordinary['format'], 5)
+        self.assertEqual(value['format'], 6)
+        self.assertEqual(set(value['source_files']) - set(ordinary['source_files']), set(api.RETAINED_MEMORY_SOURCES))
+        before = api.vm_commandline(ordinary, 'b' * 64)
+        self.assertNotIn('proc_mem', before)
+        self.assertEqual(api.vm_commandline(value, 'b' * 64), before + ' proc_mem.force_override=never')
+        baseline = api.execution_timeouts(initial_macho=True)
+        extra = api.execution_timeouts(initial_macho=True, retained_memory=True)
+        self.assertEqual(extra, {key: seconds + (30 if key in ('qemu', 'watch') else 0)
+                                 for key, seconds in baseline.items()})
+        for changed in ('format', 'source', 'kernel_parameter', 'binary', 'runtime_qualified', 'initial'):
+            altered = copy.deepcopy(value)
+            if changed == 'format':
+                altered['format'] = 5
+            elif changed == 'source':
+                altered['retained_memory']['source_sha256'] = '0' * 64
+            elif changed == 'kernel_parameter':
+                altered['retained_memory']['kernel_parameter'] = 'proc_mem.force_override=always'
+            elif changed == 'binary':
+                altered['retained_memory']['binary']['bytes'] = 3 * 1024**2
+            elif changed == 'runtime_qualified':
+                altered['retained_memory']['runtime_qualified'] = True
+            else:
+                del altered['initial_macho']
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                api.validate_contract(altered)
+
+    def test_retained_memory_result_requires_actual_permission_counts_and_image_controls(self):
+        value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
+        observation = {'schema': 1, 'result': 'bounded_compatible', 'failure': '',
+            'kernel_release': api.RELEASE, 'uids': [1001] * 3, 'gids': [1001] * 3,
+            'supplementary_groups': 0, 'runtime_qualified': False,
+            **{key: True for key in ('permission_controls', 'image_binding',
+                'same_address_after_exec', 'post_exit_no_delivery')},
+            'transfers': {name: {'count': count, 'errno': 0} for name, count in
+                (('whole', 16), ('zero', 0), ('partial', 8), ('old_image', 0),
+                 ('new_image', 16), ('dead_old', 0), ('dead_new', 0))}}
+        observation['transfers'].update({name: {'count': -1, 'errno': 5}
+                                        for name in ('inaccessible', 'readonly', 'unmapped')})
+        input_sha = 'b' * 64
+        cmdline = api.vm_commandline(value, input_sha) + '\n'
+        proof = {'binding_sha256': api.sha256(api.encoded(value['retained_memory'])),
+            'kernel_parameter': api.RETAINED_MEMORY_PARAMETER, 'cmdline': cmdline,
+            'cmdline_sha256': api.sha256(cmdline.encode('ascii')),
+            'binary_before_sha256': 'a' * 64, 'binary_after_sha256': 'a' * 64,
+            'returncode': 0, 'process_reaped': True, 'stdout': api.encoded(observation).decode('ascii'),
+            'stderr': '', 'observation': observation, 'runtime_qualified': False, 'special_vma_qualified': False}
+        api.validate_retained_memory_result(proof, value, input_sha)
+        for changed in ('permission', 'partial', 'readonly', 'exec', 'exit', 'root', 'binary',
+                        'status', 'cmdline', 'override-alias', 'qualification', 'boolean-count'):
+            altered = copy.deepcopy(proof)
+            seen = altered['observation']
+            if changed == 'permission': seen['permission_controls'] = False
+            elif changed == 'partial': seen['transfers']['partial']['count'] = 16
+            elif changed == 'readonly': seen['transfers']['readonly'] = {'count': 8, 'errno': 0}
+            elif changed == 'exec': seen['same_address_after_exec'] = False
+            elif changed == 'exit': seen['post_exit_no_delivery'] = False
+            elif changed == 'root': seen['uids'] = [0] * 3
+            elif changed == 'binary': altered['binary_after_sha256'] = '0' * 64
+            elif changed == 'status': altered['returncode'] = 2
+            elif changed == 'qualification': altered['special_vma_qualified'] = True
+            elif changed == 'boolean-count': seen['transfers']['zero']['count'] = False
+            else:
+                altered['cmdline'] = (cmdline.replace('=never', '=always') if changed == 'cmdline' else
+                                      cmdline.strip() + ' proc-mem.force-override=always\n')
+                altered['cmdline_sha256'] = api.sha256(altered['cmdline'].encode('ascii'))
+            altered['stdout'] = api.encoded(seen).decode('ascii')
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                api.validate_retained_memory_result(altered, value, input_sha)
+
     def test_initial_macho_has_a_distinct_fifth_format_and_source_membership(self):
         value = contract(True, server_startup=True, initial_macho=True)
         api.validate_contract(value)
@@ -152,7 +234,7 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(api.workflow_profile(authority=True, server_startup=True),
                          (api.AUTHORITY_REF, api.AUTHORITY_WORKFLOW))
         self.assertEqual(api.workflow_profile(authority=True, server_startup=True, initial_macho=True),
-                         ('refs/heads/test/sudo-initial-macho-stat-dispatch-linux73', 'Initial Mach-O pathname stat dispatch on Linux 7.3'))
+                         ('refs/heads/test/sudo-initial-macho-cwd-linux73', 'Initial Mach-O authenticated cwd on Linux 7.3'))
         for options in ({'server_startup': True}, {'initial_macho': True},
                         {'authority': True, 'initial_macho': True}):
             with self.subTest(options=options), self.assertRaises(ValueError):

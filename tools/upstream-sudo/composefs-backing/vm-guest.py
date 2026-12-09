@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import platform
 import shutil
+import signal
 import subprocess
 import sys
 
@@ -50,7 +51,8 @@ def write_result(name, value):
 def sources(value):
     result = {name: sha256(read_owned_file(CHECKOUT / name, api.MAX_SOURCE))
               for name in api.source_names(value.get('mode') == 'authority',
-                  server_startup='server_startup' in value, initial_macho='initial_macho' in value)}
+                  server_startup='server_startup' in value, initial_macho='initial_macho' in value,
+                  retained_memory='retained_memory' in value)}
     if value.get('mode') == 'authority':
         authority = api.authority_controller()
         bound = value['authority']
@@ -77,6 +79,9 @@ def runtime(value):
     if 'initial_macho' in value:
         api.initial_macho_runtime_matches(value['initial_macho'], INITIAL_MACHO_PAYLOAD,
                                           value['runtime_files'], read_owned_file)
+    if 'retained_memory' in value:
+        api.retained_memory_payload(value['retained_memory'], Path('/opt') / api.RETAINED_MEMORY_BINARY,
+                                    read_owned_file)
     raw = read_owned_file(RUNTIME_MANIFEST, api.MAX_INPUT)
     require(sha256(raw) == value['probe_runtime_sha256'] and json.loads(raw) == api.RUNTIME_MANIFEST,
             'protected loader manifest differs')
@@ -92,6 +97,43 @@ def kernel(contract):
     value = shared.kernel_inventory(contract)
     value['composefs_features'] = api.kernel_features(read_owned_file(Path(value['config_path']), api.MAX_SOURCE))
     return value
+
+
+def retained_memory_probe(value, input_sha):
+    """Native owned-child probe inside this disposable VM, as the ordinary actor."""
+    binding = value['retained_memory']
+    program = Path('/opt') / api.RETAINED_MEMORY_BINARY
+    before = sha256(api.retained_memory_payload(binding, program, read_owned_file))
+    cmdline = Path('/proc/cmdline').read_text(encoding='ascii')
+    require(len(cmdline) <= 4096 and cmdline.split() == api.vm_commandline(value, input_sha).split(),
+            'retained-memory VM boot command differs')
+    process = subprocess.Popen(['/usr/bin/timeout', '-s', 'KILL', '20', str(program)],
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        env=shared.controller.ENVIRONMENT, close_fds=True, start_new_session=True,
+        user=value['actor_uid'], group=value['actor_gid'], extra_groups=[])
+    try:
+        stdout, stderr = process.communicate(timeout=25)
+        returncode = process.returncode
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        stdout, stderr = process.communicate(timeout=5)
+        returncode = 124
+    require(len(stdout) <= 16384 and len(stderr) <= 16384, 'retained-memory output exceeds bounds')
+    out, err = stdout.decode('utf-8'), stderr.decode('utf-8')
+    try:
+        observation = json.loads(out)
+    except json.JSONDecodeError:
+        observation = {'parse_error': 'native probe did not emit one JSON observation'}
+    return {'binding_sha256': sha256(encoded(binding)), 'kernel_parameter': api.RETAINED_MEMORY_PARAMETER,
+            'cmdline': cmdline, 'cmdline_sha256': sha256(cmdline.encode('ascii')),
+            'binary_before_sha256': before,
+            'binary_after_sha256': sha256(api.retained_memory_payload(binding, program, read_owned_file)),
+            'returncode': returncode, 'process_reaped': True,
+            'stdout': out, 'stderr': err, 'observation': observation,
+            'runtime_qualified': False, 'special_vma_qualified': False}
 
 
 def tools(*, startup=False):
@@ -135,7 +177,8 @@ def run():
         value = json.loads(raw)
         api.validate_contract(value)
         authority_mode = value.get('mode') == 'authority'
-        timeouts = api.execution_timeouts(initial_macho='initial_macho' in value)
+        timeouts = api.execution_timeouts(initial_macho='initial_macho' in value,
+                                          retained_memory='retained_memory' in value)
         words = Path('/proc/cmdline').read_text().split()
         require(shared.boot_marker(words, 'darling.composefs_vm') == value['nonce'] and
                 shared.boot_marker(words, 'darling.composefs_input_sha256') == sha256(raw),
@@ -154,6 +197,8 @@ def run():
         if 'initial_macho' in value:
             report.update(initial_macho=value['initial_macho'], initial_macho_stable=False,
                           initial_macho_joined=False, macho_initial_execution_qualified=False)
+        if 'retained_memory' in value:
+            report.update(retained_memory=value['retained_memory'], retained_memory_anonymous_qualified=False)
         OUTPUT.mkdir(mode=0o700)
         output_ready = True
         report['root_filesystem'] = shared.root_filesystem()
@@ -195,6 +240,8 @@ def run():
         report.update(native_exit_code=status, native_process_reaped=True,
             native_stdout_sha256=sha256(read_owned_file(OUTPUT / 'native.json', api.MAX_SOURCE)),
             native_stderr_sha256=sha256(read_owned_file(OUTPUT / 'native.stderr', api.MAX_SOURCE)))
+        if 'retained_memory' in value:
+            report['retained_memory_probe'] = retained_memory_probe(value, report['input_sha256'])
         after, tools_after, kernel_after, runtime_after = sources(value), tools(startup=authority_mode), kernel(value['kernel']), runtime(value)
         write_result('sources-after.json', after)
         write_result('tools-after.json', tools_after)
@@ -227,6 +274,9 @@ def run():
         if 'initial_macho' in value:
             report.update({key: native[key] for key in
                            ('initial_macho_joined', 'macho_initial_execution_qualified')})
+        if 'retained_memory' in value:
+            api.validate_retained_memory_result(report['retained_memory_probe'], value, report['input_sha256'])
+            report['retained_memory_anonymous_qualified'] = True
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         report.update(status='failed' if report['native_launched'] else 'blocked',
                       error=type(error).__name__ + ': ' + str(error))

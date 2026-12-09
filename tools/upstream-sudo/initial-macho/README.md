@@ -402,3 +402,24 @@ their executed source revisions.
 This fixture extends project-owned test code and documented `stat`/`lstat`
 file-type and final-symlink semantics. It uses no external implementation
 code, restricted Apple material or application-specific behavior.
+
+## Authenticated cwd candidate
+
+The `test/sudo-initial-macho-cwd-linux73` profile builds on the qualified
+pathname dispatcher at root `ed09a18670996e77ee57934cb3e6caee02bfbee0`. It adds
+`DARLING_TEST_CWD_DISPATCH`, still disabled by default and excluded from dyld.
+The signed caller now requires `cwd_path_stat=1`: real libc chdir and relative
+stat/lstat must share retained Server cwd, failed changes must preserve it,
+and Thread cwd/reset are independently exercised by both syscall layouts.
+The previous absolute-only RPC remains unchanged and independently tested.
+
+Other managed native pathname consumers refuse before using Linux cwd. The
+caller explicitly checks unsupported public getcwd/open refusal. This profile
+does not qualify managed file data, directory descriptors, later exec, set-ID
+entry, production activation or sudo. It does not execute a Legacy guest.
+
+The same workflow requests the independent `--retained-memory-probe` VM profile.
+That profile binds the no-override boot parameter and a source-built owned-child
+probe. Its result concerns ordinary anonymous-memory counts, protections and
+image lifetime only; public read delivery and special mappings remain
+unqualified. A native provider result cannot replace the signed cwd result.

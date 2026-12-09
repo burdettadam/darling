@@ -77,6 +77,7 @@ cleanup:
 #ifdef DARLING_POLICY_READONLY_STAT
 #include <dlfcn.h>
 #include <errno.h>
+#include <fcntl.h>
 #include <sys/stat.h>
 
 /* The isolated build exports fixed-path hooks for both stat layouts and
@@ -187,13 +188,50 @@ static int readonly_stat_command(void)
         fputs("FAIL exported Mach-O stat missing-path refusal\n", stderr);
         return 1;
     }
-    errno = 0;
-    if (stat("private/config", &again) != -1 || errno != EOPNOTSUPP ||
-        memcmp(&again, &regular, sizeof(again))) {
-        fputs("FAIL exported Mach-O stat relative-path refusal\n", stderr);
+    int (*cwd_probe)(size_t) = (int (*)(size_t))dlsym(RTLD_DEFAULT, "__darling_test_cwd_path_stat");
+    if (!cwd_probe || cwd_probe((size_t)page)) {
+        fputs("FAIL authenticated Mach-O cwd/stat contract\n", stderr);
         return 1;
     }
-    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 path_stat=1 typed_path_stat=1 path_stat_dispatch=1");
+    if (chdir("/private") || stat("config", &again) ||
+        again.st_dev != regular.st_dev || again.st_ino != regular.st_ino ||
+        lstat("../config-link", &again) || again.st_ino != literal.st_ino ||
+        stat("../config-link", &again) || again.st_ino != regular.st_ino) {
+        fputs("FAIL exported Mach-O cwd-relative metadata\n", stderr);
+        return 1;
+    }
+    errno = 0;
+    if (chdir("config") != -1 || errno != ENOTDIR) {
+        fputs("FAIL exported Mach-O non-directory chdir\n", stderr);
+        return 1;
+    }
+    errno = 0;
+    if (chdir("missing") != -1 || errno != ENOENT || stat("config", &again) ||
+        again.st_dev != regular.st_dev || again.st_ino != regular.st_ino) {
+        fputs("FAIL exported Mach-O failed chdir preserves cwd\n", stderr);
+        return 1;
+    }
+    /* Directory descriptors and public file data are not admitted by this
+     * profile. They must refuse rather than inspect the stale native cwd. */
+    char native_cwd[256];
+    errno = 0;
+    if (getcwd(native_cwd, sizeof(native_cwd)) != NULL || errno != EOPNOTSUPP) {
+        fputs("FAIL exported Mach-O unsupported getcwd refusal\n", stderr);
+        return 1;
+    }
+    errno = 0;
+    int native_file = open("config", O_RDONLY);
+    if (native_file >= 0) close(native_file);
+    if (native_file != -1 || errno != EOPNOTSUPP) {
+        fputs("FAIL exported Mach-O unsupported open refusal\n", stderr);
+        return 1;
+    }
+    if (chdir("..") || stat("private/config", &again) ||
+        again.st_dev != regular.st_dev || again.st_ino != regular.st_ino || chdir("/")) {
+        fputs("FAIL exported Mach-O relative parent chdir\n", stderr);
+        return 1;
+    }
+    puts("MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 path_stat=1 typed_path_stat=1 path_stat_dispatch=1 cwd_path_stat=1");
     return fflush(stdout) == 0 ? 0 : 1;
 }
 #endif

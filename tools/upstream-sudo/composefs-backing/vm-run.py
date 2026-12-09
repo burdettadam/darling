@@ -24,8 +24,8 @@ REF = 'refs/heads/test/sudo-composefs-linux73'
 WORKFLOW = 'Composefs investigation on Linux 7.3'
 AUTHORITY_REF = 'refs/heads/test/sudo-composefs-authority-linux73'
 AUTHORITY_WORKFLOW = 'Composefs authority on Linux 7.3'
-INITIAL_MACHO_REF = 'refs/heads/test/sudo-initial-macho-stat-dispatch-linux73'
-INITIAL_MACHO_WORKFLOW = 'Initial Mach-O pathname stat dispatch on Linux 7.3'
+INITIAL_MACHO_REF = 'refs/heads/test/sudo-initial-macho-cwd-linux73'
+INITIAL_MACHO_WORKFLOW = 'Initial Mach-O authenticated cwd on Linux 7.3'
 SERVER = 'src/external/darlingserver'
 RUST_VERSION = '1.100.1'
 UPSTREAM_REV = '9e20e108876790b34500e24607a76ff2e5377fc5'
@@ -52,6 +52,11 @@ OPENSSL_LINK_COMMAND = ['/usr/bin/pkg-config', '--static', '--libs', 'openssl']
 OPENSSL_LINK_LIBRARIES = frozenset(('ssl', 'crypto', 'jitterentropy', 'z', 'zstd', 'dl', 'pthread'))
 OPENSSL_LINK_DIRECTORIES = ('/usr/lib/x86_64-linux-gnu', '/usr/lib')
 GUEST_OUTPUT = '/var/lib/composefs-results'
+RETAINED_MEMORY_MODULE = 'tools/upstream-sudo/retained-memory'
+RETAINED_MEMORY_BINARY = 'retained-memory-probe'
+RETAINED_MEMORY_PARAMETER = 'proc_mem.force_override=never'
+RETAINED_MEMORY_SOURCES = tuple(RETAINED_MEMORY_MODULE + '/' + name for name in
+                                ('probe.c', 'run.py', 'README.md'))
 
 
 def load(name, path):
@@ -115,7 +120,7 @@ def workflow_profile(*, authority=False, server_startup=False, initial_macho=Fal
     return (AUTHORITY_REF, AUTHORITY_WORKFLOW) if authority else (REF, WORKFLOW)
 
 
-def execution_timeouts(*, initial_macho=False):
+def execution_timeouts(*, initial_macho=False, retained_memory=False):
     """Fixed investigation ceilings; ordinary/default profiles keep their limits.
 
     Each of the three initial cases reserves actor phases 20+35+45+15,
@@ -125,27 +130,34 @@ def execution_timeouts(*, initial_macho=False):
     failure-path ceilings, not a change to production runtime timing.
     """
     require(type(initial_macho) is bool, 'invalid initial Mach-O timeout profile')
+    require(type(retained_memory) is bool and (not retained_memory or initial_macho),
+            'invalid retained-memory timeout profile')
     additional = 3 * (20 + 35 + 45 + 15 + 6 * 20 + 5) if initial_macho else 0
-    return {name: seconds + additional for name, seconds in
+    return {name: seconds + additional + (30 if retained_memory and name in ('qemu', 'watch') else 0)
+            for name, seconds in
             (('namespace', 95), ('native', 180), ('controller', 190), ('qemu', 360), ('watch', 370))}
 
 
-def source_names(authority=False, *, server_startup=False, initial_macho=False):
+def source_names(authority=False, *, server_startup=False, initial_macho=False, retained_memory=False):
     require(not server_startup or authority, 'Server startup requires authority mode')
     require(not initial_macho or (authority and server_startup),
             'Initial Mach-O requires authority and Server startup')
+    require(not retained_memory or initial_macho, 'Retained memory profile requires initial Mach-O')
     if initial_macho:
-        return tuple(sorted(set(SERVER_STARTUP_SOURCE_NAMES + initial_macho_api().source_names())))
+        return tuple(sorted(set(SERVER_STARTUP_SOURCE_NAMES + initial_macho_api().source_names() +
+                                (RETAINED_MEMORY_SOURCES if retained_memory else ()))))
     if server_startup:
         return SERVER_STARTUP_SOURCE_NAMES
     return AUTHORITY_SOURCE_NAMES if authority else SOURCE_NAMES
 
 
-def source_inventory(checkout, *, committed=True, authority=False, server_startup=False, initial_macho=False):
+def source_inventory(checkout, *, committed=True, authority=False, server_startup=False,
+                     initial_macho=False, retained_memory=False):
     require(checkout.is_absolute() and checkout.resolve(strict=True) == checkout and
             HERE == checkout / MODULE, 'Composefs source checkout is not canonical')
     result = {}
-    for name in source_names(authority, server_startup=server_startup, initial_macho=initial_macho):
+    for name in source_names(authority, server_startup=server_startup, initial_macho=initial_macho,
+                            retained_memory=retained_memory):
         raw = read_file(checkout / name, MAX_SOURCE)
         if committed:
             expected = subprocess.check_output(['/usr/bin/git', '-C', str(checkout),
@@ -166,17 +178,20 @@ def validate_contract(value):
     authority = isinstance(value, dict) and value.get('mode') == 'authority'
     server_startup = isinstance(value, dict) and 'server_startup' in value
     initial_macho = isinstance(value, dict) and 'initial_macho' in value
+    retained_memory = isinstance(value, dict) and 'retained_memory' in value
     fields = {'format', 'kind', 'nonce', 'root_commit', 'actor_uid', 'actor_gid', 'source_files',
               'source_digest', 'probe_sha256', 'probe_runtime_sha256', 'payload_sha256',
               'kernel', 'runtime_files', 'build'}
     require(isinstance(value, dict) and set(value) == fields |
             ({'mode', 'authority', 'mount_helper_sha256'} if authority else set()) |
             ({'server_startup'} if server_startup else set()) |
-            ({'initial_macho'} if initial_macho else set()) and
+            ({'initial_macho'} if initial_macho else set()) |
+            ({'retained_memory'} if retained_memory else set()) and
             (not server_startup or authority) and
             (not initial_macho or (authority and server_startup)) and
+            (not retained_memory or initial_macho) and
             (not initial_macho or type(value['format']) is int) and
-            value['format'] == (5 if initial_macho else 4 if server_startup else 3 if authority else 1) and
+            value['format'] == (6 if retained_memory else 5 if initial_macho else 4 if server_startup else 3 if authority else 1) and
             value['kind'] == 'darling-composefs-vm-input' and
             value['actor_uid'] == value['actor_gid'] == 1001, 'Composefs invocation schema differs')
     for key, size in (('nonce', 32), ('root_commit', 40), ('source_digest', 64), ('probe_sha256', 64),
@@ -184,7 +199,8 @@ def validate_contract(value):
         require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{' + str(size) + '}', value[key]),
                 'invalid invocation field: ' + key)
     require(isinstance(value['source_files'], dict) and set(value['source_files']) ==
-            set(source_names(authority, server_startup=server_startup, initial_macho=initial_macho)) and
+            set(source_names(authority, server_startup=server_startup, initial_macho=initial_macho,
+                             retained_memory=retained_memory)) and
             all(isinstance(item, str) and re.fullmatch('[0-9a-f]{64}', item)
                 for item in value['source_files'].values()) and
             sha256(encoded(value['source_files'])) == value['source_digest'], 'source map differs')
@@ -244,6 +260,77 @@ def validate_contract(value):
         require(value['initial_macho']['root_commit'] == value['root_commit'] and
                 value['initial_macho']['server_commit'] == value['server_startup']['server_commit'],
                 'Initial Mach-O build does not match the selected root/server commits')
+    if retained_memory:
+        validate_retained_memory_binding(value['retained_memory'], value['source_files'])
+
+
+def validate_retained_memory_binding(value, sources):
+    require(isinstance(value, dict) and set(value) == {'format', 'source_sha256', 'binary',
+                'elf', 'kernel_parameter', 'runtime_qualified'} and type(value['format']) is int and
+            value['format'] == 1 and value['source_sha256'] == sources.get(RETAINED_MEMORY_MODULE + '/probe.c') and
+            isinstance(value['source_sha256'], str) and re.fullmatch('[0-9a-f]{64}', value['source_sha256']) and
+            bounded_reference(value['binary'], 2 * 1024**2) and
+            value['elf'] == {'class': 'ELF64', 'machine': 'x86-64', 'type': 'static-pie',
+                             'interpreter': False, 'needed': []} and
+            value['kernel_parameter'] == RETAINED_MEMORY_PARAMETER and
+            value['runtime_qualified'] is False, 'retained-memory binding differs')
+
+
+def retained_memory_payload(binding, path, reader=read_file):
+    raw = reader(path, 2 * 1024**2)
+    require({'bytes': len(raw), 'sha256': sha256(raw)} == binding['binary'] and
+            static_helper_elf(raw) == binding['elf'], 'retained-memory executable differs')
+    return raw
+
+
+def vm_commandline(contract, input_sha):
+    text = ('root=/dev/vda rootfstype=ext4 rw console=ttyS0 panic=1 '
+            'rd.shell=0 rd.emergency=poweroff rd.retry=30 rd.timeout=60 '
+            'init=/opt/darling-checkout/' + MODULE + '/vm-init.sh darling.composefs_vm=' + contract['nonce'] +
+            ' darling.composefs_input_sha256=' + input_sha)
+    return text + (' ' + RETAINED_MEMORY_PARAMETER if 'retained_memory' in contract else '')
+
+
+def validate_retained_memory_result(value, contract, input_sha):
+    binding = contract['retained_memory']
+    require(isinstance(value, dict) and set(value) == {'binding_sha256', 'kernel_parameter',
+                'cmdline', 'cmdline_sha256', 'binary_before_sha256', 'binary_after_sha256',
+                'returncode', 'process_reaped', 'stdout', 'stderr', 'observation',
+                'runtime_qualified', 'special_vma_qualified'} and
+            value['binding_sha256'] == sha256(encoded(binding)) and
+            value['kernel_parameter'] == RETAINED_MEMORY_PARAMETER and
+            isinstance(value['cmdline'], str) and len(value['cmdline']) <= 4096 and
+            value['cmdline_sha256'] == sha256(value['cmdline'].encode('ascii')) and
+            value['cmdline'].split() == vm_commandline(contract, input_sha).split() and
+            value['binary_before_sha256'] == value['binary_after_sha256'] == binding['binary']['sha256'] and
+            type(value['returncode']) is int and value['returncode'] == 0 and
+            value['process_reaped'] is True and value['runtime_qualified'] is False and
+            value['special_vma_qualified'] is False and value['stderr'] == '' and
+            isinstance(value['stdout'], str) and len(value['stdout']) <= 16384 and
+            json.loads(value['stdout']) == value['observation'], 'retained-memory execution binding differs')
+    options = [word for word in value['cmdline'].split()
+               if word.split('=', 1)[0].replace('-', '_') == 'proc_mem.force_override']
+    require(options == [RETAINED_MEMORY_PARAMETER], 'retained-memory no-force boot selection differs')
+    observation = value['observation']
+    require(isinstance(observation, dict) and type(observation.get('schema')) is int and observation['schema'] == 1 and
+            observation.get('result') == 'bounded_compatible' and observation.get('failure') == '' and
+            observation.get('kernel_release') == contract['kernel']['release'] and
+            observation.get('uids') == [contract['actor_uid']] * 3 and
+            observation.get('gids') == [contract['actor_gid']] * 3 and
+            observation.get('supplementary_groups') == 0 and
+            observation.get('runtime_qualified') is False and all(observation.get(key) is True for key in
+                ('permission_controls', 'image_binding', 'same_address_after_exec', 'post_exit_no_delivery')),
+            'retained-memory anonymous controls did not pass')
+    transfers = observation.get('transfers')
+    expected = {'whole': 16, 'zero': 0, 'partial': 8, 'old_image': 0,
+                'new_image': 16, 'dead_old': 0, 'dead_new': 0}
+    require(isinstance(transfers, dict) and set(transfers) == set(expected) | {'inaccessible', 'readonly', 'unmapped'} and
+            all(isinstance(item, dict) and set(item) == {'count', 'errno'} and
+                type(item['count']) is int and type(item['errno']) is int for item in transfers.values()) and
+            all(transfers[name] == {'count': count, 'errno': 0} for name, count in expected.items()) and
+            all(transfers[name] in ({'count': -1, 'errno': 5}, {'count': -1, 'errno': 14})
+                for name in ('inaccessible', 'readonly', 'unmapped')),
+            'retained-memory native counts or memory-fault observations differ')
 
 
 def bounded_reference(value, maximum):
@@ -756,6 +843,14 @@ def verify_preparation(work, report, contract):
     else:
         require('initial_macho' not in report and 'initial_macho_staged' not in report,
                 'unrequested initial Mach-O preparation')
+    if 'retained_memory' in contract:
+        require(report.get('retained_memory') == contract['retained_memory'] and
+                report.get('retained_memory_staged') is True and
+                'retained_memory_anonymous_qualified' not in report,
+                'retained-memory preparation binding or staging differs')
+    else:
+        require(all(key not in report for key in ('retained_memory', 'retained_memory_staged',
+                    'retained_memory_anonymous_qualified')), 'unrequested retained-memory preparation')
     # The shared validator owns artifact bounds, ownership, hashes and kernel
     # binding. Its two old source digest fields both bind our one complete map.
     adapted = dict(contract, vm_source_digest=contract['source_digest'])
@@ -870,6 +965,17 @@ def verify_guest(work, contract, transport, observation):
         require(all(key not in report for key in ('initial_macho', 'initial_macho_joined',
                     'initial_macho_stable', 'macho_initial_execution_qualified')),
                 'unrequested guest initial Mach-O evidence')
+    if 'retained_memory' in contract:
+        require(report.get('retained_memory') == contract['retained_memory'],
+                'guest retained-memory binding differs')
+        validate_retained_memory_result(report.get('retained_memory_probe'), contract, report['input_sha256'])
+        require(report.get('retained_memory_anonymous_qualified') is True,
+                'guest retained-memory profile did not complete')
+        observation.update(retained_memory_probe=report['retained_memory_probe'],
+                           retained_memory_anonymous_qualified=True)
+    else:
+        require(all(key not in report for key in ('retained_memory', 'retained_memory_probe',
+                    'retained_memory_anonymous_qualified')), 'unrequested retained-memory guest evidence')
     for channel in ('stdout', 'stderr'):
         name = 'native.json' if channel == 'stdout' else 'native.stderr'
         require(report.get('native_' + channel + '_sha256') == transport['files'][name]['sha256'],
@@ -931,9 +1037,11 @@ def run(args):
         server_mode = args.server_startup
         initial_core = getattr(args, 'initial_macho_build', None)
         initial_mode = initial_core is not None
+        retained_mode = getattr(args, 'retained_memory_probe', False)
+        require(not retained_mode or initial_mode, '--retained-memory-probe requires --initial-macho-build')
         expected_ref, expected_workflow = workflow_profile(authority=authority_mode,
             server_startup=server_mode, initial_macho=initial_mode)
-        timeouts = execution_timeouts(initial_macho=initial_mode)
+        timeouts = execution_timeouts(initial_macho=initial_mode, retained_memory=retained_mode)
         if authority_mode:
             report.update({key: False for key in AUTHORITY_OUTCOMES})
         if server_mode:
@@ -965,7 +1073,7 @@ def run(args):
             require(initial_core.is_absolute() and initial_core.resolve(strict=True) == initial_core and
                     initial_core.is_dir(), 'initial Mach-O build directory must be canonical')
         before = source_inventory(checkout, authority=authority_mode,
-                                  server_startup=server_mode, initial_macho=initial_mode)
+                                  server_startup=server_mode, initial_macho=initial_mode, retained_memory=retained_mode)
         tools_before = tool_inventory(args.cargo, args.rustc, authority=authority_mode)
         mounts_before = shared.mount_snapshot()
         authority_api = authority_controller() if authority_mode else None
@@ -1019,8 +1127,20 @@ def run(args):
             initial_macho_runtime_matches(initial_binding, work / INITIAL_MACHO_PAYLOAD, runtime)
         runtime_sources_stable(runtime)
         require(source_inventory(checkout, authority=authority_mode,
-                                 server_startup=server_mode, initial_macho=initial_mode) == before,
+                                 server_startup=server_mode, initial_macho=initial_mode,
+                                 retained_memory=retained_mode) == before,
                 'source changed during build')
+        retained_binding = None
+        if retained_mode:
+            retained_binary = work / RETAINED_MEMORY_BINARY
+            commands.run('compile source-bound retained-memory native fixture on host',
+                [tools_before['gcc']['path'], '-std=c11', '-Wall', '-Wextra', '-Werror', '-O2',
+                 '-static-pie', str(checkout / RETAINED_MEMORY_MODULE / 'probe.c'), '-o', str(retained_binary)], 45)
+            retained_raw = read_file(retained_binary, 2 * 1024**2)
+            retained_binding = {'format': 1, 'source_sha256': before[RETAINED_MEMORY_MODULE + '/probe.c'],
+                'binary': {'bytes': len(retained_raw), 'sha256': sha256(retained_raw)},
+                'elf': static_helper_elf(retained_raw), 'kernel_parameter': RETAINED_MEMORY_PARAMETER,
+                'runtime_qualified': False}
         pins = json.loads(read_file(EROFS / 'vm-kernel.json'))
         report['upstream_inputs'] = shared.download_inputs(work, commands, pins)
         extracted = work / 'kernel-extract'
@@ -1057,6 +1177,9 @@ def run(args):
             contract.update(format=5, initial_macho=initial_binding)
             report.update(initial_macho=initial_binding, initial_macho_build_stable=False,
                           initial_macho_stable=False)
+        if retained_mode:
+            contract.update(format=6, retained_memory=retained_binding)
+            report.update(retained_memory=retained_binding, retained_memory_anonymous_qualified=False)
         validate_contract(contract)
         write_json(work / 'guest-input.json', contract)
         input_sha = file_digest(work / 'guest-input.json')
@@ -1075,10 +1198,7 @@ def run(args):
         report['preparation_cleanup_observed'] = True
         commands.run('create disposable VM overlay', ['/usr/bin/qemu-img', 'create', '-f', 'qcow2',
             '-F', 'raw', '-b', str(work / 'base.raw'), str(work / 'run.qcow2')], 30)
-        commandline = ('root=/dev/vda rootfstype=ext4 rw console=ttyS0 panic=1 '
-            'rd.shell=0 rd.emergency=poweroff rd.retry=30 rd.timeout=60 '
-            'init=/opt/darling-checkout/' + MODULE + '/vm-init.sh darling.composefs_vm=' + contract['nonce'] +
-            ' darling.composefs_input_sha256=' + input_sha)
+        commandline = vm_commandline(contract, input_sha)
         serial = work / 'serial.log'
         report['vm_launched'] = True
         boot, _, _ = commands.run('boot isolated Composefs Linux 7.3 investigation',
@@ -1114,8 +1234,10 @@ def run(args):
                     'initial Mach-O source build changed during VM execution')
             initial_macho_runtime_matches(initial_binding, work / INITIAL_MACHO_PAYLOAD, runtime)
             report.update(initial_macho_build_stable=True, initial_macho_stable=True)
+        if retained_mode:
+            retained_memory_payload(retained_binding, work / RETAINED_MEMORY_BINARY)
         after = source_inventory(checkout, authority=authority_mode,
-                                 server_startup=server_mode, initial_macho=initial_mode)
+                                 server_startup=server_mode, initial_macho=initial_mode, retained_memory=retained_mode)
         tools_after = tool_inventory(args.cargo, args.rustc, authority=authority_mode)
         authority_after = authority_api.source_identity(checkout) if authority_mode else None
         if authority_mode:
@@ -1161,4 +1283,6 @@ if __name__ == '__main__':
                         help='also exercise the actual native Server startup; requires --authority')
     parser.add_argument('--initial-macho-build', type=Path,
                         help='bind a core runtime build to initial Mach-O cases; requires --authority --server-startup')
+    parser.add_argument('--retained-memory-probe', action='store_true',
+                        help='also test source-bound anonymous memory with explicit no-force boot policy')
     raise SystemExit(run(parser.parse_args()))

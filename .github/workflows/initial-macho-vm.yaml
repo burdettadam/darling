@@ -1,8 +1,8 @@
-name: Initial Mach-O pathname stat dispatch on Linux 7.3
+name: Initial Mach-O authenticated cwd on Linux 7.3
 
 on:
   push:
-    branches: [test/sudo-initial-macho-stat-dispatch-linux73]
+    branches: [test/sudo-initial-macho-cwd-linux73]
 
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   linux73_initial_macho:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-initial-macho-stat-dispatch-linux73'
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-initial-macho-cwd-linux73'
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 180
@@ -55,7 +55,15 @@ jobs:
           set -euo pipefail
           python3 -I -B tests/installed-library-metadata.py
           python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+          timeout -s KILL 180 sh src/external/darlingserver/tests/run-readonly-filesystem-protocol.sh
+          DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" timeout -s KILL 180 \
+            sh src/external/darlingserver/tests/run-process-filesystem.sh
+          timeout -s KILL 60 sh src/external/xnu/darling/tests/readonly-descriptor/run-host.sh \
+            "$GITHUB_WORKSPACE/src/external/darlingserver" cc
+          timeout -s KILL 60 python3 src/external/xnu/darling/tests/readonly-cwd/run-host.py \
+            "$GITHUB_WORKSPACE/src/external/darlingserver"
           timeout -s KILL 60 python3 src/external/xnu/darling/tests/recorded-stat/run-host.py cc
+          timeout -s KILL 60 sh src/external/xnu/darling/tests/vchroot/run-host.sh cc
           sh src/external/xnu/darling/tests/read-count/run-host.sh cc
           sh src/external/xnu/darling/tests/rpc-receive-s2c/run-host.sh "$GITHUB_WORKSPACE/src/external/darlingserver"
           cc -std=c11 -Wall -Wextra -Werror -Isrc/startup/mldr \
@@ -87,6 +95,7 @@ jobs:
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
           timeout -s KILL 3000 python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
             --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
+            --retained-memory-probe \
             --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
             --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
       - name: Preserve source build and initial execution evidence
@@ -97,9 +106,9 @@ jobs:
         run: |
           set -euo pipefail
           {
-            printf '# Initial Mach-O pathname stat dispatch on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
+            printf '# Initial Mach-O authenticated cwd on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
             printf 'Run: %s:%s\n\nCore build: %s\n\nInitial execution: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$CORE_OUTCOME" "$INVESTIGATION_OUTCOME"
-            printf 'The isolated core enables authenticated stat/lstat dispatch and checks exported libc entry points plus both syscall layouts. Signing enforcement precedes Process construction. Signed, unsigned and tampered owned images share the production loader. Only a completed validated run qualifies this bounded opt-in profile. Default public routing, managed exec, fork inheritance, launchd, sudo and production selection remain unqualified. The fixed VM has no guest network or host directory shares. No cache or artifact upload is used.\n'
+            printf 'The isolated core enables authenticated cwd and relative stat/lstat and checks exported libc entry points plus both syscall layouts. Unsupported managed native pathname operations refuse before consulting a stale native cwd. Signing enforcement precedes Process construction. Signed, unsigned and tampered owned images share the production loader. Only a completed validated run qualifies this bounded opt-in profile. Default public routing, public getcwd/open/read, managed exec, fork inheritance, launchd, sudo and production selection remain unqualified. The fixed VM has no guest network or host directory shares. No cache or artifact upload is used.\n'
           } >> "$GITHUB_STEP_SUMMARY"
           for name in core-build-receipt.json core-build-inventory.json runtime-manifest.json native-runtime.json; do
             if [[ -f "$RUNNER_TEMP/initial-macho-core/$name" ]]; then
