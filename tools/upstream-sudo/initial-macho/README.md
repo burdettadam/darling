@@ -21,8 +21,9 @@ aliases share the description and offset. Scalar, positional and vector reads
 deliver into the original registered guest image. A public read holds one
 description operation across bounded source chunks and all captured vectors.
 Only actual delivered bytes advance a sequential cursor; positional reads
-leave it unchanged. Vector metadata is captured once, with up to 1,024 vectors
-and a total bounded by the guest's `ssize_t`.
+leave it unchanged. Vector metadata is captured once, with 1 through 1,024
+vectors and a total bounded by the guest's `ssize_t`. Zero vectors return
+`EINVAL`; one valid zero-length vector permits a zero-byte request.
 
 The native startup owns one initial-image capture channel. It is consumed at
 the first Process attachment after the original child executes the bound
@@ -35,7 +36,8 @@ observations.
 
 The signed caller preserves the prior policy, shared-memory, pathname/cwd and
 pipe-stream checks. It then verifies regular metadata, ordinary and CLOEXEC
-opens, shared aliases, positional reads, zero counts, EOF, and actual partial
+opens, shared aliases, positional reads, zero-byte requests, invalid zero-vector
+counts, EOF, and actual partial
 delivery. Destinations include stack, heap, anonymous and shared named-entry
 mappings. Read-only, inaccessible and unmapped destinations and inaccessible
 vector metadata have explicit checks. An additional authored immutable file
@@ -60,7 +62,11 @@ Provenance: behavior is derived from the public
 [readv](https://pubs.opengroup.org/onlinepubs/9699919799/functions/readv.html),
 [dup](https://pubs.opengroup.org/onlinepubs/9699919799/functions/dup.html) and
 [fcntl](https://pubs.opengroup.org/onlinepubs/9699919799/functions/fcntl.html)
-contracts and the project's existing source. The host memory provider follows
+contracts and the project's existing source. The vector count lower bound
+follows Apple's archived
+[read manual](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/read.2.html);
+the target public header supplies the current 1,024-vector upper bound.
+The host memory provider follows
 the Linux kernel's documented
 [nonforcing memory policy](https://docs.kernel.org/admin-guide/kernel-parameters.html).
 The fixture pattern

@@ -426,8 +426,13 @@ static int regular_file_command(void)
         positional_offset == 11 && lseek(cloexec, 0, SEEK_CUR) == 0,
         "positional read preserves shared and independently opened offsets");
     zero_count = read(file, NULL, 0);
+    struct iovec empty_vector = {NULL, 0};
     FILE_REQUIRE(zero_count == 0 && pread(file, NULL, 0, 0) == 0 &&
-        readv(file, NULL, 0) == 0 && lseek(file, 0, SEEK_CUR) == 11, "zero reads preserve offset");
+        readv(file, &empty_vector, 1) == 0 && lseek(file, 0, SEEK_CUR) == 11,
+        "zero byte reads preserve offset with a valid vector count");
+    errno = 0;
+    FILE_REQUIRE(readv(file, NULL, 0) == -1 && errno == EINVAL &&
+        lseek(file, 0, SEEK_CUR) == 11, "zero vector count is outside the public readv contract");
     errno = 0;
     FILE_REQUIRE(pread(file, buffer, 1, -1) == -1 && errno == EINVAL &&
         lseek(file, 0, SEEK_CUR) == 11, "negative positional offset refusal");
