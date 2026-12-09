@@ -1,0 +1,20 @@
+{
+  "run_id": 48194183745,
+  "job_id": 147929508974,
+  "url": "https://github.com/burdettadam/darling/actions/runs/48194183745",
+  "head_sha": "0d40f265f60a5cce8397a5bf577be9414cde91a3",
+  "status": "completed",
+  "conclusion": "failure",
+  "guest_execution": "skipped",
+  "failed_step": "Build source-bound mldr dyld libSystem and owned policy caller",
+  "cause": "CMake process-filesystem test target omitted startup component dependencies already added to shell runner.",
+  "excerpt": [
+    "2026-12-09T00:21:56.9681711Z Initial Mach-O core build failed: build failed; original output: /home/runner/work/_temp/initial-macho-core-build/build.log",
+    "2026-12-09T00:21:57.1507037Z process_filesystem_test.cpp:(.text+0x1506): undefined reference to `DarlingServer::StartupFilesystem::StartupFilesystem(DarlingServer::Filesystem::StartupDirectories, DarlingServer::StartupProtectedGeneration&&, DarlingServer::StartupComposefsGeneration&&, char const*, DarlingServer::StartupComposefsChild const*)'",
+    "2026-12-09T00:21:57.1507503Z /usr/bin/x86_64-linux-gnu-ld.bfd: process_filesystem_test.cpp:(.text+0x1b00): undefined reference to `DarlingServer::StartupFilesystem::StartupFilesystem(DarlingServer::StartupFilesystem&&)'",
+    "2026-12-09T00:21:57.1508765Z process-readonly-filesystem.cpp:(.text+0x5b8): undefined reference to `DarlingServer::StartupFilesystem::status() const'",
+    "2026-12-09T00:21:57.1508948Z clang++: error: linker command failed with exit code 1 (use -v to see invocation)",
+    "2026-12-09T00:21:57.1509388Z gmake[2]: *** [src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/build.make:418: src/external/darlingserver/tests/dserver_process_filesystem_test] Error 1",
+    "2026-12-09T00:21:57.1509696Z gmake[1]: *** [CMakeFiles/Makefile2:7138: src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/all] Error 2"
+  ]
+}
