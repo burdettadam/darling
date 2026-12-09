@@ -1,6 +1,6 @@
 // First Mach-O launch by the original selected-startup child. This fixture uses
-// the production Server and mldr. It does not enable a public filesystem route,
-// forge an exec transition, or hand any selected backing descriptor to a guest.
+// the production Server and mldr. The optional stream profile adds only
+// startup-owned pipes, without enabling general file operations or later exec.
 #include <darlingserver/server.hpp>
 #include <darlingserver/process.hpp>
 #include <darlingserver/thread.hpp>
@@ -48,6 +48,8 @@ using namespace DarlingServer::Filesystem;
 namespace {
 std::atomic<unsigned> checks{0};
 constexpr const char* payload = "/opt/initial-macho";
+constexpr const char* streamInput = "Darling startup input\n";
+constexpr const char* streamError = "MACH_STARTUP_STDERR\n";
 void require(bool value, const char* label) {
     if (!value) throw std::runtime_error(label);
     ++checks;
@@ -110,6 +112,80 @@ void expectByte(int descriptor, char expected, int timeout = 45000) {
     char value = 0;
     require(read(descriptor, &value, 1) == 1 && value == expected, "exact startup phase");
 }
+void writeAll(int descriptor, const char* bytes, size_t length) {
+    while (length) {
+        const ssize_t count = write(descriptor, bytes, length);
+        if (count < 0 && errno == EINTR) continue;
+        require(count > 0, "complete bounded stream write");
+        bytes += count; length -= static_cast<size_t>(count);
+    }
+}
+std::string streamDigest(const std::string& bytes) {
+    unsigned char digest[SHA256_DIGEST_LENGTH];
+    require(SHA256(reinterpret_cast<const unsigned char*>(bytes.data()), bytes.size(), digest),
+        "hash observed stream bytes");
+    constexpr char digits[] = "0123456789abcdef";
+    std::string result;
+    for (unsigned char value : digest) { result += digits[value >> 4]; result += digits[value & 15]; }
+    return result;
+}
+std::vector<int> pipeInventory(const std::vector<int>& created, const StartupPipePeers& peers) {
+    require(created.size() == 6, "three stream peers and three identity pins");
+    std::vector<int> result{peers.input.fd(), peers.output.fd(), peers.error.fd()};
+    for (int peer : {peers.input.fd(), peers.output.fd(), peers.error.fd()}) {
+        struct stat endpoint{};
+        require(peer > 2 && fstat(peer, &endpoint) == 0 && S_ISFIFO(endpoint.st_mode), "native stream peer");
+        int matched = -1;
+        for (int descriptor : created) {
+            const int flags = fcntl(descriptor, F_GETFL);
+            if (flags < 0 || !(flags & O_PATH)) continue;
+            struct stat identity{};
+            require(fstat(descriptor, &identity) == 0, "observe retained pipe identity");
+            if (identity.st_dev == endpoint.st_dev && identity.st_ino == endpoint.st_ino) {
+                require(matched < 0, "exactly one pin per startup stream"); matched = descriptor;
+            }
+        }
+        require(matched > 2, "startup pipe retains an identity-only pin"); result.push_back(matched);
+    }
+    auto ordered = result; std::sort(ordered.begin(), ordered.end());
+    require(ordered == created && std::adjacent_find(ordered.begin(), ordered.end()) == ordered.end(),
+        "complete disjoint startup stream inventory");
+    return result;
+}
+struct StreamCapture {
+    StartupPipePeers peers;
+    std::string output, error;
+    bool outputEof = false, errorEof = false;
+
+    explicit StreamCapture(StartupPipePeers&& owned) : peers(std::move(owned)) {}
+    void drain(FD& descriptor, std::string& bytes, bool& eof, int forward) {
+        if (eof) return;
+        char buffer[1024];
+        while (true) {
+            const ssize_t count = read(descriptor.fd(), buffer, sizeof(buffer));
+            if (count < 0 && errno == EINTR) continue;
+            if (count < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) return;
+            require(count >= 0, "read owned startup stream peer");
+            if (!count) { eof = true; descriptor = FD(); return; }
+            require(bytes.size() + static_cast<size_t>(count) <= 16 * 1024, "bounded guest stream output");
+            bytes.append(buffer, static_cast<size_t>(count));
+            writeAll(forward, buffer, static_cast<size_t>(count));
+        }
+    }
+    void drain() {
+        drain(peers.output, output, outputEof, STDOUT_FILENO);
+        drain(peers.error, error, errorEof, STDERR_FILENO);
+    }
+    std::string receipt(bool signedCase) const {
+        require(outputEof && errorEof && peers.input.fd() < 0, "all startup channel endpoints have retired");
+        require(signedCase ? error == streamError : output.empty(), "case-specific guest stream output");
+        return ",\"startup_streams\":{\"stdin_payload_sent\":true,\"stdin_peer_closed\":true,"
+            "\"stdout_eof\":true,\"stderr_eof\":true,\"stdout_bytes\":" + std::to_string(output.size()) +
+            ",\"stderr_bytes\":" + std::to_string(error.size()) + ",\"stdout_sha256\":\"" + streamDigest(output) +
+            "\",\"stderr_sha256\":\"" + streamDigest(error) + "\",\"guest_contract_completed\":" +
+            (signedCase ? "true}" : "false}");
+    }
+};
 void ordinaryIdentity(uid_t uid, gid_t gid, bool dumpable) {
     uid_t real, effective, saved;
     gid_t groupReal, groupEffective, groupSaved, supplementary;
@@ -188,7 +264,7 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
     return readonly;
 }
 
-[[noreturn]] void child(int control, char** argv, uid_t uid, gid_t gid) {
+[[noreturn]] void child(int control, char** argv, uid_t uid, gid_t gid, bool pipeStreams) {
     try {
         require(getpid() == 1 && getppid() == 0, "original child is PID namespace init");
         require(prctl(PR_CAP_AMBIENT, PR_CAP_AMBIENT_CLEAR_ALL, 0, 0, 0) == 0 && prctl(PR_SET_KEEPCAPS, 0) == 0 &&
@@ -201,6 +277,10 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
         require(descriptors() == std::vector<int>({0, 1, 2, control}), "original child has only startup control descriptor");
         const char ready = 'R';
         require(send(control, &ready, 1, MSG_NOSIGNAL) == 1, "announce waiting original child");
+        if (pipeStreams) {
+            okay(StartupComposefsChild::receivePipeStreams(control), "install explicit owned startup streams");
+            require(descriptors() == std::vector<int>({0, 1, 2, control}), "stream installation closes temporary aliases");
+        }
         expectByte(control, '.');
         // Only the selected coordinator can release this phase. No executable
         // or runtime FD alters the independently observed startup descriptor set.
@@ -221,15 +301,17 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
         // runtime. Direct exec preserves /proc/self/exe for mldr's unchanged
         // layout retry path. argv[1] is diagnostic: the sealed FD supplies it.
         execl(argv[14], argv[14],
-            "/initial-policy-caller", "caller-memory", static_cast<char*>(nullptr));
+            "/initial-policy-caller", pipeStreams ? "caller-streams" : "caller-memory", static_cast<char*>(nullptr));
         throw std::runtime_error("native exec of source-bound mldr failed");
     } catch (const std::exception& error) {
         fprintf(stderr, "FAIL initial Mach-O child: %s (errno=%d)\n", error.what(), errno); _exit(1);
     }
 }
 
-void observe(Server* server, pid_t childPid, int control, std::string caseName) {
+void observe(Server* server, pid_t childPid, int control, std::string caseName,
+        bool pipeStreams, StartupPipePeers peers) {
     try {
+        StreamCapture streams(std::move(peers));
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(35);
         std::shared_ptr<Process> process;
         std::shared_ptr<Thread> thread;
@@ -257,11 +339,20 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName) 
                     credentialsObserved = true;
                 }
             }
+            if (pipeStreams) streams.drain();
             pid_t ended = waitpid(childPid, &status, WNOHANG);
             if (ended == childPid) break;
             require((ended == 0 || (ended < 0 && errno == EINTR)) && std::chrono::steady_clock::now() < deadline,
                 "bounded original Mach-O child execution and reap");
             std::this_thread::yield();
+        }
+        if (pipeStreams) {
+            const auto streamDeadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+            while (!streams.outputEof || !streams.errorEof) {
+                streams.drain();
+                require(std::chrono::steady_clock::now() < streamDeadline, "final stream closure exposes EOF");
+                std::this_thread::yield();
+            }
         }
         close(control);
         require(process && thread && credentialsObserved && process->id() == childPid && process->nsid() == 1 &&
@@ -290,10 +381,11 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName) 
             require(std::chrono::steady_clock::now() < retirement, "actual Process and Thread retirement is bounded");
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }
-        printf("{\"passed\":true,\"case\":\"%s\",\"checks\":%u,\"child_status\":%d,\"signing_status\":%u,\"signing_policy\":%u,\"signing_initial_generation\":%llu,\"signing_generation\":%llu,\"actual_server_loop\":true,\"original_child_checkin\":true,\"actual_process_thread\":true,\"guest_root_credentials\":true,\"selected_owner_retained\":true,\"client_reaped\":true,\"registries_retired\":true,\"public_guest_file_syscalls_qualified\":false,\"managed_exec_qualified\":false}\n",
+        const auto streamReceipt = pipeStreams ? streams.receipt(signedCase) : std::string();
+        printf("{\"passed\":true,\"case\":\"%s\",\"checks\":%u,\"child_status\":%d,\"signing_status\":%u,\"signing_policy\":%u,\"signing_initial_generation\":%llu,\"signing_generation\":%llu,\"actual_server_loop\":true,\"original_child_checkin\":true,\"actual_process_thread\":true,\"guest_root_credentials\":true,\"selected_owner_retained\":true,\"client_reaped\":true,\"registries_retired\":true,\"public_guest_file_syscalls_qualified\":false,\"managed_exec_qualified\":false%s}\n",
             caseName.c_str(), checks.load(), status, signing.status, signing.code_signing_policy,
             static_cast<unsigned long long>(initialSigningGeneration),
-            static_cast<unsigned long long>(signing.generation));
+            static_cast<unsigned long long>(signing.generation), streamReceipt.c_str());
         fflush(stdout);
     } catch (const std::exception& error) {
         fprintf(stderr, "FAIL initial Mach-O observer: %s (errno=%d)\n", error.what(), errno); _exit(1);
@@ -303,7 +395,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName) 
 
 int main(int argc, char** argv) {
     try {
-        require(argc == 19 && !strcmp(argv[1], "--installed") && !strcmp(argv[13], "--initial-macho"), "fixed initial fixture arguments");
+        const bool pipeStreams = argc == 20 && !strcmp(argv[19], "--startup-pipe-streams");
+        require((argc == 19 || pipeStreams) && !strcmp(argv[1], "--installed") && !strcmp(argv[13], "--initial-macho"), "fixed initial fixture arguments");
         for (int index : {2, 5, 7, 10, 11, 12, 14, 15, 16}) require(argv[index][0] == '/', "absolute fixture input");
         const std::string caseName(argv[18]);
         require((caseName == "signed" || caseName == "unsigned" || caseName == "tampered") &&
@@ -324,7 +417,7 @@ int main(int argc, char** argv) {
         int pair[2]; require(socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, pair) == 0, "original child control socket");
         pid_t childPid = syscall(SYS_clone, CLONE_NEWPID | SIGCHLD, nullptr, nullptr, nullptr, 0);
         require(childPid >= 0, "clone original selected startup child");
-        if (!childPid) { close(pair[0]); directories.reset(); child(pair[1], argv, uid, gid); }
+        if (!childPid) { close(pair[0]); directories.reset(); child(pair[1], argv, uid, gid, pipeStreams); }
         close(pair[1]); expectByte(pair[0], 'R');
         printf("{\"phase\":\"instance\",\"host_pid\":%d,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"child_control_fd\":%d,\"startup_directory_fds\":%s,\"real_startup_directories\":true,\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448}\n",
             serverPid, childPid, childPid, pair[0], pair[1], jsonNumbers(directoryFds).c_str(), uid, gid);
@@ -346,6 +439,13 @@ int main(int argc, char** argv) {
         auto rootFds = added(descriptors(), before);
         require(rootFds.size() == 1 && fcntl(rootFds[0], F_GETFD) & FD_CLOEXEC && numbers("/proc/self/task").size() == 1,
             "single thread and exact retained selected backing root");
+        StartupPipePeers pipePeers;
+        std::vector<int> pipeFds;
+        if (pipeStreams) {
+            before = descriptors();
+            okay(childGuard.preparePipeStreams(pipePeers), "handoff startup-owned streams before first check-in");
+            pipeFds = pipeInventory(added(descriptors(), before), pipePeers);
+        }
         dserver_system_config_t config{}; config.version = DSERVER_SYSTEM_CONFIG_VERSION; config.size = sizeof(config);
         config.present = DSERVER_SYSTEM_CONFIG_HAS_CODE_SIGNING_POLICY; config.code_signing_policy = dserver_code_signing_policy_enforce;
         bool first = false; okay(SystemConfig::sharedInstance().apply(config, first), "install signing enforcement before Process construction");
@@ -363,11 +463,20 @@ int main(int argc, char** argv) {
         require(processFds.size() == 1 && namespaceFds.size() == 1 && serverFds.size() == 4,
             "exact actual Server startup closure including namespace reservation");
         require(fcntl(namespaceFds[0], F_GETFD) & FD_CLOEXEC, "namespace reservation is close-on-exec");
-        printf("{\"ready\":true,\"phase\":\"server-ready\",\"host_pid\":%d,\"root_fd\":%d,\"root_fds\":%s,\"retained_descriptors\":1,\"dumpable\":0,\"native_transition\":true,\"startup_owner\":true,\"typed_handoff_completed\":true,\"startup_owner_consumed\":true,\"startup_coordinator_joined\":true,\"installed_selector_joined\":true,\"selector_invoked\":true,\"strict_helper_policy_enforced\":true,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"startup_directory_fds\":%s,\"child_guard_fds\":%s,\"startup_process_fds\":%s,\"namespace_reservation_fds\":%s,\"namespace_reservation_held\":true,\"server_fds\":%s,\"single_native_thread_before_owner\":true,\"source_mode\":\"composefs\",\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448}\n",
+        const auto pipeReceipt = pipeStreams ? ",\"startup_pipe_fds\":" + jsonNumbers(pipeFds) : std::string();
+        printf("{\"ready\":true,\"phase\":\"server-ready\",\"host_pid\":%d,\"root_fd\":%d,\"root_fds\":%s,\"retained_descriptors\":1,\"dumpable\":0,\"native_transition\":true,\"startup_owner\":true,\"typed_handoff_completed\":true,\"startup_owner_consumed\":true,\"startup_coordinator_joined\":true,\"installed_selector_joined\":true,\"selector_invoked\":true,\"strict_helper_policy_enforced\":true,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"startup_directory_fds\":%s,\"child_guard_fds\":%s,\"startup_process_fds\":%s,\"namespace_reservation_fds\":%s,\"namespace_reservation_held\":true,\"server_fds\":%s,\"single_native_thread_before_owner\":true,\"source_mode\":\"composefs\",\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448%s}\n",
             serverPid, rootFds[0], jsonNumbers(rootFds).c_str(), childPid, childPid, pair[0], jsonNumbers(directoryFds).c_str(),
-            jsonNumbers(guardFds).c_str(), jsonNumbers(processFds).c_str(), jsonNumbers(namespaceFds).c_str(), jsonNumbers(serverFds).c_str(), uid, gid);
+            jsonNumbers(guardFds).c_str(), jsonNumbers(processFds).c_str(), jsonNumbers(namespaceFds).c_str(), jsonNumbers(serverFds).c_str(), uid, gid, pipeReceipt.c_str());
         fflush(stdout); expectByte(STDIN_FILENO, 'G');
-        std::thread(observe, server, childPid, pair[0], caseName).detach();
+        if (pipeStreams) {
+            writeAll(pipePeers.input.fd(), streamInput, strlen(streamInput));
+            pipePeers.input = FD();
+            for (int descriptor : {pipePeers.output.fd(), pipePeers.error.fd()}) {
+                const int flags = fcntl(descriptor, F_GETFL);
+                require(flags >= 0 && fcntl(descriptor, F_SETFL, flags | O_NONBLOCK) == 0, "nonblocking supervisor stream collection");
+            }
+        }
+        std::thread(observe, server, childPid, pair[0], caseName, pipeStreams, std::move(pipePeers)).detach();
         okay(childGuard.allowReady(), "release original child only after actual Server readiness");
         server->start(); throw std::runtime_error("actual Server loop returned");
     } catch (const std::exception& error) {

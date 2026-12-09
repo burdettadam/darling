@@ -1,8 +1,8 @@
-name: Counted delivery owner on Linux 7.3
+name: Initial owned-pipe streams on Linux 7.3
 
 on:
   push:
-    branches: [test/sudo-counted-delivery-owner-linux73]
+    branches: [test/sudo-startup-streams-linux73]
 
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   linux73_initial_macho:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-counted-delivery-owner-linux73'
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-startup-streams-linux73'
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 180
@@ -89,7 +89,7 @@ jobs:
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
           timeout -s KILL 8100 python3 -I -B tools/upstream-sudo/initial-macho/build.py \
             --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
-            --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 </dev/null
+            --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 --startup-pipe-streams </dev/null
       - name: Run selected native startup and initial Mach-O execution
         id: investigate
         run: |
@@ -110,9 +110,9 @@ jobs:
         run: |
           set -euo pipefail
           {
-            printf '# Counted delivery owner on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
+            printf '# Initial owned-pipe streams on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
             printf 'Run: %s:%s\n\nCore build: %s\n\nInitial execution: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$CORE_OUTCOME" "$INVESTIGATION_OUTCOME"
-            printf 'This run checks the explicit fixture memory-owner handoff, counted sequential delivery through the actual native Server, and the established signed cwd/stat profile. Public-open wrappers remain disabled in the runtime build; native wrapper controls exercise their bounded contract separately. General runtime memory ownership, public file I/O, managed exec and unchanged sudo remain unqualified. No cache or artifact upload is used.\n'
+            printf 'This run checks initial Server-owned stdin/stdout/stderr pipes through the actual guest, their byte and EOF observations, and the established counted-delivery and signed cwd/stat profiles. The owned-pipe option is enabled only for this bound test build. General stream import, public regular-file I/O, managed exec and unchanged sudo remain unqualified. No cache or artifact upload is used.\n'
           } >> "$GITHUB_STEP_SUMMARY"
           for name in core-build-receipt.json core-build-inventory.json runtime-manifest.json native-runtime.json; do
             if [[ -f "$RUNNER_TEMP/initial-macho-core/$name" ]]; then
@@ -128,6 +128,79 @@ jobs:
             printf '\n::endgroup::\n'
           done
           investigation_work="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 - "$investigation_work" <<'PY_SUMMARY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import sys
+
+          def read_record(path):
+              if path.stat().st_size > 8 * 1024 * 1024:
+                  raise ValueError('summary input exceeds bound')
+              return json.loads(path.read_bytes())
+
+          def status(value):
+              return value if value in ('completed', 'failed', 'blocked') else 'unavailable'
+
+          def flag(value):
+              return 'yes' if value is True else 'no' if value is False else '?'
+
+          def count(value):
+              return str(value) if type(value) is int and 0 <= value <= 16384 else '?'
+
+          def digest(value):
+              return value if isinstance(value, str) and re.fullmatch('[0-9a-f]{64}', value) else '?'
+
+          lines = ['\n## Initial owned-pipe functional receipt\n']
+          try:
+              work = Path(sys.argv[1])
+              invocation = read_record(work / 'guest-input.json')
+              native = read_record(work / 'guest/native.json')
+              initial = native.get('authority', {}).get('initial_macho', {})
+              binding = invocation.get('initial_macho', {})
+              raw = (json.dumps(binding, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode()
+              sha = hashlib.sha256(raw).hexdigest()
+              source = os.environ['GITHUB_SHA']
+              bound = (invocation.get('root_commit') == binding.get('root_commit') == source and
+                       native.get('initial_macho_binding_sha256') == sha and
+                       initial.get('binding') == {'bytes': len(raw), 'sha256': sha})
+              qualified = (bound and binding.get('startup_pipe_streams') is True and
+                           native.get('status') == initial.get('status') == 'completed' and
+                           initial.get('startup_pipe_streams_qualified') is True)
+              lines += [f'Source: `{source}`; binding matches: **{flag(bound)}**.\n',
+                        f"Native: **{status(native.get('status'))}**; initial: **{status(initial.get('status'))}**; "
+                        f"initial owned pipes qualified: **{flag(qualified)}**.\n",
+                        '| Case | Result | Guest contract | Input sent/closed | EOF out/err | Bytes out/err |',
+                        '|---|---|---|---|---|---|']
+              rows = initial.get('cases', [])
+              rows = rows if isinstance(rows, list) else []
+              hashes = []
+              for name in ('signed', 'unsigned', 'tampered'):
+                  matches = [row for row in rows if isinstance(row, dict) and row.get('name') == name]
+                  row = matches[0] if len(matches) == 1 else {}
+                  streams = row.get('native', {}).get('startup_streams', {})
+                  lines.append(f"| {name} | {status(row.get('status'))} | {flag(streams.get('guest_contract_completed'))} | "
+                               f"{flag(streams.get('stdin_payload_sent'))}/{flag(streams.get('stdin_peer_closed'))} | "
+                               f"{flag(streams.get('stdout_eof'))}/{flag(streams.get('stderr_eof'))} | "
+                               f"{count(streams.get('stdout_bytes'))}/{count(streams.get('stderr_bytes'))} |")
+                  hashes.append(f"{name}: out `{digest(streams.get('stdout_sha256'))}`; "
+                                f"err `{digest(streams.get('stderr_sha256'))}`.")
+              lines += ['\nObserved stream SHA-256:\n', *hashes,
+                        '\nScope: initial owned pipes only. This summary does not replace the full receipts.']
+          except (OSError, ValueError, KeyError, TypeError, AttributeError):
+              lines = ['\n## Initial owned-pipe functional receipt\n',
+                       'Unavailable: complete bound execution receipts were not readable. No qualification is inferred.']
+          summary = '\n'.join(lines) + '\n'
+          if len(summary.encode()) > 2048:
+              summary = '\n## Initial owned-pipe functional receipt\nSummary unavailable: bounded display limit exceeded.\n'
+          try:
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as output:
+                  output.write(summary)
+          except (OSError, KeyError):
+              print('Compact functional summary unavailable; full evidence preservation continues.')
+          PY_SUMMARY
           for name in report.json commands.json build-report.json guest-input.json prepare-report.json \
             probe-runtime.json sources-before.json sources-after.json tools-before.json tools-after.json \
             server-startup/build-inventory.json server-startup/build-receipt.json server-startup/runtime.json \

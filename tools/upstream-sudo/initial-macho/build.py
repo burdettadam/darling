@@ -49,6 +49,14 @@ POLICY_CALLER_MODE = 'caller-memory'
 POLICY_CALLER_DEFINES = ('-DDARLING_POLICY_MACH_VM=1', '-DDARLING_POLICY_READONLY_STAT=1')
 
 
+def build_profile(startup_pipe_streams=False):
+    require(type(startup_pipe_streams) is bool, 'invalid initial startup-stream selection')
+    if startup_pipe_streams:
+        return (CONFIGURATION + ('-DDARLING_TEST_STARTUP_PIPE_STREAMS=ON',),
+                'caller-streams', POLICY_CALLER_DEFINES + ('-DDARLING_POLICY_STARTUP_PIPE_STREAMS=1',))
+    return CONFIGURATION, POLICY_CALLER_MODE, POLICY_CALLER_DEFINES
+
+
 def tool_inventory():
     result = native.tool_inventory()
     path = shutil.which('patchelf', path=ENVIRONMENT['PATH'])
@@ -256,7 +264,10 @@ def main():
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=4)
+    parser.add_argument('--startup-pipe-streams', action='store_true',
+                        help='build the separately bound initial owned-pipe guest profile')
     args = parser.parse_args()
+    configuration, caller_mode, caller_defines = build_profile(args.startup_pipe_streams)
     checkout, work, output = (value.resolve() for value in (args.checkout, args.work, args.output))
     require(os.geteuid() != 0 and 1 <= args.jobs <= 8 and not work.exists() and not output.exists() and
             not work.is_relative_to(checkout) and not output.is_relative_to(checkout) and work != output and
@@ -265,6 +276,8 @@ def main():
     commands = Commands(work)
     report = {'format': 1, 'kind': 'darling-initial-macho-core-build', 'status': 'failed',
               'stubs': False, 'macho_guest_executed': False}
+    if args.startup_pipe_streams:
+        report['startup_pipe_streams'] = True
     started = time.monotonic()
     try:
         sources = source_inventory(checkout)
@@ -277,7 +290,7 @@ def main():
         require(tools['clang']['path'] == '/usr/bin/clang' and tools['clang++']['path'] == '/usr/bin/clang++',
                 'core build requires the explicit system Clang toolchain')
         build, stage = work / 'build', work / 'stage'
-        commands.run('configure', ['cmake', '-S', checkout, '-B', build, *CONFIGURATION], timeout=900)
+        commands.run('configure', ['cmake', '-S', checkout, '-B', build, *configuration], timeout=900)
         commands.run('build', ['cmake', '--build', build, '--parallel', args.jobs], timeout=7200)
         install_environment = {**ENVIRONMENT, 'DESTDIR': str(stage)}
         commands.run('install', ['cmake', '--install', build], environment=install_environment, timeout=900)
@@ -298,7 +311,7 @@ def main():
                              'BUILD_DIR': str(probe), 'HOST_CLANG': '/usr/bin/clang'}
         unsigned = output / 'images/unsigned'
         commands.run('policy-caller', [checkout / 'tools/upstream-sudo/darling-clang', '-Wall', '-Wextra', '-Werror',
-            *POLICY_CALLER_DEFINES,
+            *caller_defines,
             checkout / 'tools/upstream-sudo/policy/command.c', '-Wl,-syslibroot,' + str(stage / 'usr/libexec/darling'),
             '-o', unsigned], environment=probe_environment, timeout=120)
         raw = contract.read_regular(unsigned)
@@ -340,15 +353,17 @@ def main():
         compiled = compiled_inventory(checkout, build, sources)
         require(tools == tool_inventory(), 'native build tools changed during core build')
         inventory = {'format': 1, 'kind': 'darling-initial-macho-core-inputs', 'sources': sources,
-            'tools': tools, 'configuration': list(CONFIGURATION), 'commands': commands.rows,
+            'tools': tools, 'configuration': list(configuration), 'commands': commands.rows,
             'runtime_components': list(RUNTIME_COMPONENTS), 'omitted_link_inputs': omitted,
             'mldr_stages': mldr_stages,
             'elf_packaging': {'arguments': packaging_command, 'interpreter': INTERPRETER, 'rpath': LIBRARY_PATH,
                              'needed': needed, 'runtime_inspection_stage': 'built'},
             'policy_caller': {'source': 'tools/upstream-sudo/policy/command.c',
                 'source_file': {key: sources['files']['tools/upstream-sudo/policy/command.c'][key] for key in ('bytes', 'sha256')},
-                'mode': POLICY_CALLER_MODE, 'defines': list(POLICY_CALLER_DEFINES),
+                'mode': caller_mode, 'defines': list(caller_defines),
                 'signed_text_offset': text[0], 'tampered_byte_xor': 1}, **compiled}
+        if args.startup_pipe_streams:
+            inventory['startup_pipe_streams'] = True
         # This stays in build-result.json even if packing or writing refuses a
         # bound. Counts and exact sizes diagnose the limit without dumping inputs.
         sizing = {'section_counts': {'source_repositories': len(repositories), 'source_files': len(sources['files']),

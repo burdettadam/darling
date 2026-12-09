@@ -268,7 +268,11 @@ def validate_manifest(value):
 def validate_binding(value):
     fields = {'format', 'root_commit', 'server_commit', 'xnu_commit', 'core_receipt', 'core_inventory',
               'runtime_manifest', 'native_runtime', 'fixture_receipt', 'fixture', 'mldr', 'images'}
-    require(isinstance(value, dict) and set(value) == fields and type(value['format']) is int and value['format'] == 1,
+    require(isinstance(value, dict), 'invalid initial Mach-O binding schema')
+    streams = 'startup_pipe_streams' in value
+    require(set(value) == fields | ({'startup_pipe_streams'} if streams else set()) and
+            type(value['format']) is int and value['format'] == (2 if streams else 1) and
+            (not streams or value['startup_pipe_streams'] is True),
             'invalid initial Mach-O binding schema')
     for key in ('root_commit', 'server_commit', 'xnu_commit'):
         require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{40}', value[key]),
@@ -323,6 +327,9 @@ def make_binding(core_dir, native_dir):
     value = {key: core[key] for key in ('root_commit', 'server_commit', 'xnu_commit')}
     value.update(format=1, core_receipt=reference(core_raw), fixture_receipt=reference(native_raw),
                  fixture=native['fixture']['packaged'], mldr=core['mldr'], images=core['images'])
+    if 'startup_pipe_streams' in core:
+        require(core['startup_pipe_streams'] is True, 'invalid core startup-stream selection')
+        value.update(format=2, startup_pipe_streams=True)
     for key in ('core_inventory', 'runtime_manifest', 'native_runtime'):
         value[key] = core[key]
     validate_binding(value)
@@ -347,8 +354,33 @@ def make_binding(core_dir, native_dir):
             core_inventory.get('elf_packaging', {}).get('interpreter') == '/opt/composefs-runtime/ld-linux-x86-64.so.2' and
             core_inventory.get('elf_packaging', {}).get('rpath') == '/opt/composefs-runtime',
             'core loader packaging does not join its compiler inventory')
+    validate_core_profile(value, core, core_inventory)
     runtime_loader(value, core_dir)
     return value
+
+
+def validate_core_profile(binding, core, inventory):
+    streams = binding.get('startup_pipe_streams', False)
+    if streams:
+        require(core.get('startup_pipe_streams') is True and inventory.get('startup_pipe_streams') is True,
+                'initial startup-stream profile does not join its core build')
+        configuration = inventory.get('configuration')
+        caller = inventory.get('policy_caller', {})
+        defines = caller.get('defines')
+        require(isinstance(configuration, list) and all(isinstance(item, str) for item in configuration) and
+                [item for item in configuration if item.startswith('-DDARLING_TEST_STARTUP_PIPE_STREAMS=')] ==
+                    ['-DDARLING_TEST_STARTUP_PIPE_STREAMS=ON'] and
+                caller.get('mode') == 'caller-streams' and isinstance(defines, list) and
+                all(isinstance(item, str) for item in defines) and
+                [item for item in defines if item.startswith('-DDARLING_POLICY_STARTUP_PIPE_STREAMS=')] ==
+                    ['-DDARLING_POLICY_STARTUP_PIPE_STREAMS=1'],
+                'initial startup-stream guest and runtime configuration differ')
+    else:
+        require('startup_pipe_streams' not in core and 'startup_pipe_streams' not in inventory and
+                inventory.get('policy_caller', {}).get('mode') != 'caller-streams' and
+                '-DDARLING_TEST_STARTUP_PIPE_STREAMS=ON' not in inventory.get('configuration', []) and
+                '-DDARLING_POLICY_STARTUP_PIPE_STREAMS=1' not in inventory.get('policy_caller', {}).get('defines', []),
+                'unrequested initial startup-stream build')
 
 
 def runtime_loader(binding, core_dir):
@@ -424,6 +456,8 @@ def verify_payload(binding, directory):
         protected(directory / 'images' / name, 0o444, 'file')
         require(reference(read_regular(directory / 'images' / name)) == binding['images'][name],
                 'staged initial image differs: ' + name)
+    validate_core_profile(binding, json.loads(read_regular(directory / 'core-build-receipt.json', MAX_RECEIPT)),
+                          read_core_inventory(directory / 'core-build-inventory.json'))
     manifest = validate_manifest(json.loads(read_regular(directory / 'runtime-manifest.json', MAX_INVENTORY)))
     require(tree_manifest(directory / 'runtime') == manifest and
             reference(read_regular(directory / 'runtime' / MLDR)) == binding['mldr'],

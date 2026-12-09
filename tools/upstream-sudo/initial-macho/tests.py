@@ -105,6 +105,60 @@ class PayloadControls(unittest.TestCase):
         self.assertEqual(self.binding['core_inventory'], c.reference(raw))
         self.assertEqual((self.stage() / 'core-build-inventory.json').read_bytes(), raw)
 
+    def streams_binding(self):
+        builder = load('initial_streams_builder_controls', HERE / 'build.py')
+        configuration, mode, defines = builder.build_profile(True)
+        self.core_inventory.update(startup_pipe_streams=True, configuration=list(configuration),
+                                   policy_caller={'mode': mode, 'defines': list(defines)})
+        raw = c.pack_core_inventory(self.core_inventory)
+        (self.core / 'core-build-inventory.json').write_bytes(raw)
+        self.core_receipt.update(startup_pipe_streams=True, core_inventory=c.reference(raw))
+        self.write(self.core, 'core-build-receipt.json', self.core_receipt)
+        self.binding = c.make_binding(self.core, self.native)
+        return self.binding
+
+    def test_startup_streams_profile_is_bound_through_build_and_staging(self):
+        original = copy.deepcopy(self.binding)
+        builder = load('initial_streams_build_controls', HERE / 'build.py')
+        self.assertEqual(builder.build_profile(),
+                         (builder.CONFIGURATION, builder.POLICY_CALLER_MODE, builder.POLICY_CALLER_DEFINES))
+        self.assertNotIn('-DDARLING_TEST_STARTUP_PIPE_STREAMS=ON', builder.build_profile()[0])
+        self.streams_binding()
+        self.assertEqual(self.binding['format'], 2)
+        self.assertIs(self.binding['startup_pipe_streams'], True)
+        self.assertNotEqual(self.binding['core_receipt'], original['core_receipt'])
+        c.verify_payload(self.binding, self.stage())
+        c.validate_binding(original)
+        for field, replacement in (('format', 1), ('startup_pipe_streams', False),
+                                   ('startup_pipe_streams', 1)):
+            changed = copy.deepcopy(self.binding); changed[field] = replacement
+            with self.subTest(field=field, replacement=replacement), self.assertRaises(ValueError):
+                c.validate_binding(changed)
+
+    def test_stream_profile_requires_matching_guest_runtime_and_core_receipt(self):
+        self.streams_binding()
+        for key, replacement in (('startup_pipe_streams', False),
+                                  ('configuration', ['-DDARLING_TEST_STARTUP_PIPE_STREAMS=OFF']),
+                                  ('policy_caller', {'mode': 'caller-memory', 'defines': []})):
+            inventory = copy.deepcopy(self.core_inventory); inventory[key] = replacement
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                c.validate_core_profile(self.binding, self.core_receipt, inventory)
+        core = copy.deepcopy(self.core_receipt); del core['startup_pipe_streams']
+        with self.assertRaises(ValueError):
+            c.validate_core_profile(self.binding, core, self.core_inventory)
+        historical = copy.deepcopy(self.binding)
+        del historical['startup_pipe_streams']; historical['format'] = 1
+        with self.assertRaises(ValueError):
+            c.validate_core_profile(historical, self.core_receipt, self.core_inventory)
+
+    def test_stream_build_cannot_accept_historical_execution_result(self):
+        self.streams_binding()
+        result = {'format': 2, 'status': 'completed', 'binding': c.reference(c.encoded(self.binding)),
+                  'case_count': 3, 'cases': [], 'initial_macho_joined': True,
+                  'macho_initial_execution_qualified': True, **{key: False for key in c.FALSE_SCOPES}}
+        with self.assertRaisesRegex(ValueError, 'startup-stream profile'):
+            f.validate_result(result, self.binding)
+
     def test_binding_does_not_accept_boolean_format(self):
         value = copy.deepcopy(self.binding); value['format'] = True
         with self.assertRaises(ValueError): c.validate_binding(value)
@@ -378,6 +432,75 @@ class ExecutionReceiptControls(unittest.TestCase):
                       [f.POLICY, f.MEMORY.replace('zero_fill=1', 'zero_fill=0'), result]):
             with self.subTest(lines=lines), self.assertRaises(ValueError):
                 receive(lines)
+
+
+class StartupStreamReceiptControls(unittest.TestCase):
+    @staticmethod
+    def native(name='signed'):
+        value = ExecutionReceiptControls.native(name)
+        stdout = ((f.POLICY + '\n' + f.MEMORY + '\n' + f.STAT + '\n' + f.STREAMS + '\n').encode()
+                  if name == 'signed' else b'')
+        stderr = f.STREAM_STDERR if name == 'signed' else b'signature refusal\n'
+        value['startup_streams'] = {
+            'stdin_payload_sent': True, 'stdin_peer_closed': True, 'stdout_eof': True, 'stderr_eof': True,
+            'stdout_bytes': len(stdout), 'stdout_sha256': c.reference(stdout)['sha256'],
+            'stderr_bytes': len(stderr), 'stderr_sha256': c.reference(stderr)['sha256'],
+            'guest_contract_completed': name == 'signed'}
+        return value
+
+    def test_stream_acceptance_requires_guest_bytes_and_both_channel_eofs(self):
+        value = self.native()
+        f.validate_native(value, 'signed', f.POLICY, f.MEMORY, f.STAT,
+                          startup_streams=True, stream_output=f.STREAMS)
+        for key, changed in (('stdout_eof', False), ('stderr_eof', False),
+                              ('stdin_peer_closed', False), ('stdout_bytes', 0),
+                              ('stderr_sha256', '0' * 64), ('guest_contract_completed', False)):
+            broken = copy.deepcopy(value); broken['startup_streams'][key] = changed
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                f.validate_native(broken, 'signed', f.POLICY, f.MEMORY, f.STAT,
+                                  startup_streams=True, stream_output=f.STREAMS)
+        with self.assertRaises(ValueError):
+            f.validate_native(value, 'signed', f.POLICY, f.MEMORY, f.STAT)
+        with self.assertRaises(ValueError):
+            f.validate_native(ExecutionReceiptControls.native(), 'signed', f.POLICY, f.MEMORY, f.STAT,
+                              startup_streams=True, stream_output=f.STREAMS)
+        for name in ('unsigned', 'tampered'):
+            f.validate_native(self.native(name), name, None, None, None, startup_streams=True)
+            with self.assertRaises(ValueError):
+                f.validate_native(self.native(name), name, None, None, None,
+                                  startup_streams=True, stream_output=f.STREAMS)
+
+    def test_stream_line_is_explicit_ordered_and_cannot_replace_stat(self):
+        def receive(lines, selected=True):
+            actor = object.__new__(f.InitialActor)
+            actor.pending = bytearray(('\n'.join(lines) + '\n').encode())
+            actor.records = []
+            return actor.receive_execution(startup_streams=selected)
+        final = json.dumps(self.native())
+        lines = [f.POLICY, f.MEMORY, f.STAT, f.STREAMS, final]
+        self.assertEqual(receive(lines), (self.native(), f.POLICY, f.MEMORY, f.STAT, f.STREAMS))
+        for changed in ([f.POLICY, f.MEMORY, f.STREAMS, f.STAT, final],
+                        [f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.STREAMS, final]):
+            with self.assertRaises(ValueError): receive(changed)
+        with self.assertRaises(ValueError): receive(lines, selected=False)
+
+    def test_channel_inventory_requires_distinct_pipes_and_loader_endpoint_directions(self):
+        descriptors = list(range(14, 20))
+        channels = [{'slot': slot, 'peer_fd': descriptors[slot], 'identity_fd': descriptors[slot + 3],
+                     'device': 1, 'inode': slot + 1,
+                     'peer_flags': os.O_CLOEXEC | (os.O_WRONLY if slot == 0 else os.O_RDONLY),
+                     'child_flags': os.O_RDONLY if slot == 0 else os.O_WRONLY,
+                     'identity_flags': os.O_PATH | os.O_CLOEXEC} for slot in range(3)]
+        value = {'format': 1, 'scope': 'initial-owned-pipe', 'channels': channels}
+        validate = lambda candidate: f.server.validate_startup_pipe_inventory(
+            candidate, descriptors, list(range(20)), [0, 1, 2, 23])
+        validate(value)
+        for key, changed in (('peer_fd', 17), ('identity_fd', 14), ('inode', 2),
+                              ('peer_flags', os.O_RDONLY | os.O_CLOEXEC),
+                              ('child_flags', os.O_RDONLY | os.O_CLOEXEC),
+                              ('identity_flags', os.O_RDONLY | os.O_CLOEXEC)):
+            broken = copy.deepcopy(value); broken['channels'][0][key] = changed
+            with self.subTest(key=key), self.assertRaises(ValueError): validate(broken)
 
 
 class RecoveryControls(unittest.TestCase):

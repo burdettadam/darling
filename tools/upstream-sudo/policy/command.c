@@ -236,11 +236,121 @@ static int readonly_stat_command(void)
 }
 #endif
 
+#ifdef DARLING_POLICY_STARTUP_PIPE_STREAMS
+#include <errno.h>
+#include <fcntl.h>
+#include <sys/stat.h>
+
+/* POSIX pipe, dup and fcntl contracts: aliases share status flags and the
+ * underlying pipe, while FD_CLOEXEC belongs to the descriptor slot.
+ * https://pubs.opengroup.org/onlinepubs/9699919799/functions/dup.html
+ * https://pubs.opengroup.org/onlinepubs/9699919799/functions/fcntl.html */
+static int startup_stream_command(void)
+{
+    static const char expected[] = "Darling startup input\n";
+    static const char error_marker[] = "MACH_STARTUP_STDERR\n";
+    struct stat streams[3], alias_state;
+    char input[sizeof(expected)];
+    size_t used = 0;
+    int alias = -1, cloexec = -1, replacement = -1;
+    int output_open = 1, output_flags = -1;
+    const char *failure = NULL;
+
+#define STREAM_REQUIRE(condition, label) \
+    do { if (!(condition)) { failure = label; goto cleanup; } } while (0)
+
+    for (int descriptor = 0; descriptor < 3; ++descriptor) {
+        STREAM_REQUIRE(fstat(descriptor, &streams[descriptor]) == 0 &&
+            S_ISFIFO(streams[descriptor].st_mode), "public standard stream metadata");
+        int flags = fcntl(descriptor, F_GETFL);
+        STREAM_REQUIRE(flags >= 0 && (flags & O_ACCMODE) == (descriptor ? O_WRONLY : O_RDONLY),
+            "standard stream access direction");
+        STREAM_REQUIRE(fcntl(descriptor, F_GETFD) == 0, "startup slots survive initial exec");
+        for (int previous = 0; previous < descriptor; ++previous)
+            STREAM_REQUIRE(streams[previous].st_dev != streams[descriptor].st_dev ||
+                streams[previous].st_ino != streams[descriptor].st_ino, "three independent startup channels");
+    }
+    while (used < sizeof(input)) {
+        ssize_t count = read(STDIN_FILENO, input + used, sizeof(input) - used);
+        if (count < 0 && errno == EINTR) continue;
+        STREAM_REQUIRE(count >= 0, "read startup input");
+        if (!count) break;
+        used += (size_t)count;
+    }
+    STREAM_REQUIRE(used == sizeof(expected) - 1 && !memcmp(input, expected, used), "exact stdin payload and EOF");
+    STREAM_REQUIRE(read(STDIN_FILENO, input, sizeof(input)) == 0, "stdin EOF persists");
+    errno = 0;
+    STREAM_REQUIRE(read(STDOUT_FILENO, input, 1) == -1 && errno == EBADF, "write endpoint refuses reads");
+    errno = 0;
+    STREAM_REQUIRE(write(STDIN_FILENO, expected, 1) == -1 && errno == EBADF, "read endpoint refuses writes");
+
+    alias = dup(STDOUT_FILENO);
+    STREAM_REQUIRE(alias >= 3 && fcntl(alias, F_GETFD) == 0 && fstat(alias, &alias_state) == 0 &&
+        alias_state.st_dev == streams[1].st_dev && alias_state.st_ino == streams[1].st_ino,
+        "ordinary alias preserves pipe identity and clears CLOEXEC");
+    cloexec = fcntl(alias, F_DUPFD_CLOEXEC, 16);
+    STREAM_REQUIRE(cloexec >= 16 && fcntl(cloexec, F_GETFD) == FD_CLOEXEC && fcntl(alias, F_GETFD) == 0,
+        "CLOEXEC is per descriptor slot");
+    STREAM_REQUIRE(fcntl(cloexec, F_SETFD, 0) == 0 && fcntl(cloexec, F_GETFD) == 0 &&
+        fcntl(cloexec, F_SETFD, FD_CLOEXEC) == 0, "explicit slot flag changes");
+    STREAM_REQUIRE(dup2(cloexec, cloexec) == cloexec && fcntl(cloexec, F_GETFD) == FD_CLOEXEC,
+        "same-slot dup2 preserves flags");
+    replacement = dup(STDERR_FILENO);
+    STREAM_REQUIRE(replacement >= 3 && fcntl(replacement, F_SETFD, FD_CLOEXEC) == 0 &&
+        dup2(alias, replacement) == replacement && fcntl(replacement, F_GETFD) == 0 &&
+        fstat(replacement, &alias_state) == 0 && alias_state.st_dev == streams[1].st_dev &&
+        alias_state.st_ino == streams[1].st_ino, "dup2 replaces an admitted slot and clears CLOEXEC");
+    STREAM_REQUIRE(close(replacement) == 0, "close replaced slot"); replacement = -1;
+    STREAM_REQUIRE(close(cloexec) == 0, "close independent CLOEXEC alias"); cloexec = -1;
+
+    output_flags = fcntl(STDOUT_FILENO, F_GETFL);
+    STREAM_REQUIRE(output_flags >= 0 && !(output_flags & O_NONBLOCK) &&
+        fcntl(alias, F_SETFL, output_flags | O_NONBLOCK) == 0 &&
+        (fcntl(STDOUT_FILENO, F_GETFL) & O_NONBLOCK), "aliases share nonblocking status");
+    STREAM_REQUIRE(fcntl(STDOUT_FILENO, F_SETFL, output_flags) == 0 &&
+        !(fcntl(alias, F_GETFL) & O_NONBLOCK), "shared status restoration");
+    errno = 0;
+    STREAM_REQUIRE(lseek(alias, 0, SEEK_SET) == -1 && errno == ESPIPE, "pipe is not seekable");
+    STREAM_REQUIRE(close(STDOUT_FILENO) == 0, "close original output slot"); output_open = 0;
+    STREAM_REQUIRE(fstat(alias, &alias_state) == 0 && alias_state.st_ino == streams[1].st_ino &&
+        dup2(alias, STDOUT_FILENO) == STDOUT_FILENO, "owned pipe alias survives original close");
+    output_open = 1;
+    STREAM_REQUIRE(close(alias) == 0, "close final temporary output alias"); alias = -1;
+    STREAM_REQUIRE(close(STDIN_FILENO) == 0, "close input endpoint");
+    errno = 0;
+    STREAM_REQUIRE(read(STDIN_FILENO, input, 1) == -1 && errno == EBADF, "closed input stays invalid");
+    used = 0;
+    while (used < sizeof(error_marker) - 1) {
+        ssize_t count = write(STDERR_FILENO, error_marker + used, sizeof(error_marker) - 1 - used);
+        if (count < 0 && errno == EINTR) continue;
+        STREAM_REQUIRE(count > 0, "distinct stderr delivery"); used += (size_t)count;
+    }
+
+cleanup:
+    if (!output_open && alias >= 0) (void)dup2(alias, STDOUT_FILENO);
+    if (output_flags >= 0) (void)fcntl(STDOUT_FILENO, F_SETFL, output_flags);
+    if (replacement >= 0) close(replacement);
+    if (cloexec >= 0) close(cloexec);
+    if (alias >= 0) close(alias);
+    if (failure) {
+        fprintf(stderr, "FAIL public startup streams: %s (errno=%d)\n", failure, errno);
+        return 1;
+    }
+    puts("MACH_STARTUP_STREAMS stdin_payload=1 stdin_eof=1 metadata=1 direction=1 alias=1 dup2=1 cloexec=1 nonblock=1 close=1 stderr=1");
+    return fflush(stdout) == 0 ? 0 : 1;
+#undef STREAM_REQUIRE
+}
+#endif
+
 int main(int argc, char **argv)
 {
     int memory = 0;
 #ifdef DARLING_POLICY_MACH_VM
     memory = argc == 2 && strcmp(argv[1], "caller-memory") == 0;
+#endif
+#ifdef DARLING_POLICY_STARTUP_PIPE_STREAMS
+    const int streams = argc == 2 && strcmp(argv[1], "caller-streams") == 0;
+    memory = memory || streams;
 #endif
     const char *tag = memory ? "caller" : (argc == 2 ? argv[1] : "");
     if (argc != 2 || (strcmp(tag, "caller") != 0 &&
@@ -258,6 +368,9 @@ int main(int argc, char **argv)
         int result = shared_memory_command();
 #ifdef DARLING_POLICY_READONLY_STAT
         if (!result) result = readonly_stat_command();
+#endif
+#ifdef DARLING_POLICY_STARTUP_PIPE_STREAMS
+        if (!result && streams) result = startup_stream_command();
 #endif
         return result;
     }

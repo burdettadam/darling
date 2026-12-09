@@ -97,7 +97,7 @@ def model(*, counted_read=False):
         'legacy_lower': lower,
         'observations': {**{key: True for key in api.OBSERVATIONS},
                          **{key: False for key in api.FINAL_FALSE}, 'checks': 40, 'client_status': 0,
-                         'readonly_transport': {**api.READONLY_PROTOCOL,
+                         'readonly_transport': {**api.READONLY_PROTOCOL, 'typed_owned_pipe_classification': True,
                              **{key: True for key in api.READONLY_OBSERVATIONS},
                              **{key: False for key in api.READONLY_UNQUALIFIED},
                              'regular_stat': {
@@ -394,6 +394,19 @@ class ActualServerEvidence(unittest.TestCase):
         value['observations']['readonly_transport']['regular_stat']['unexpected'] = True
         with self.assertRaises(ValueError):
             api.validate_result(value)
+
+    def test_owned_pipe_capability_uses_a_new_exact_receipt_version(self):
+        current = model()['observations']['readonly_transport']
+        self.assertEqual((current['format'], current['capabilities']), (5, 131071))
+        api.validate_readonly_transport(current)
+        historical = {**current, **api.HISTORICAL_READONLY_PROTOCOL}
+        del historical['typed_owned_pipe_classification']
+        api.validate_readonly_transport(historical)
+        for candidate in ({**current, 'capabilities': 65535}, {**historical, 'capabilities': 131071},
+                          {**current, 'typed_owned_pipe_classification': False},
+                          {**historical, 'typed_owned_pipe_classification': True},
+                          {key: row for key, row in current.items() if key != 'typed_owned_pipe_classification'}):
+            with self.assertRaises(ValueError): api.validate_readonly_transport(candidate)
 
     def test_native_transport_does_not_qualify_public_guest_io(self):
         for key in api.READONLY_UNQUALIFIED:

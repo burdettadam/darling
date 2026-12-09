@@ -50,8 +50,9 @@ OBSERVATIONS = ('actual_server_constructor', 'actual_server_loop', 'actual_dtape
                 'native_backing_access_denied', 'internal_filesystem_observer', 'client_reaped',
                 'registries_retired', 'server_teardown_by_supervisor')
 FINAL_FALSE = ('production_startup', 'runtime_admitted', 'darwin_guest_qualified', 'launchd_qualified')
-READONLY_PROTOCOL = {'format': 4, 'protocol_version': 1, 'path_maximum': 4095,
-                     'read_limit': 4096, 'capabilities': 65535}
+READONLY_PROTOCOL = {'format': 5, 'protocol_version': 1, 'path_maximum': 4095,
+                     'read_limit': 4096, 'capabilities': 131071}
+HISTORICAL_READONLY_PROTOCOL = {**READONLY_PROTOCOL, 'format': 4, 'capabilities': 65535}
 READONLY_OPEN_POLICY_OBSERVATIONS = ('generated_explicit_open_policy',
     'final_symlink_refusal', 'prefix_symlink_traversal',
     'open_policy_failure_outputs_preserved', 'native_adapter_open_policy')
@@ -310,12 +311,16 @@ def validate_regular_stat(value):
 
 
 def validate_readonly_transport(value):
-    expected = (set(READONLY_PROTOCOL) | set(READONLY_OBSERVATIONS) |
+    historical = isinstance(value, dict) and value.get('format') == 4
+    typed = set() if historical else {'typed_owned_pipe_classification'}
+    expected = (set(READONLY_PROTOCOL) | set(READONLY_OBSERVATIONS) | typed |
                 set(READONLY_UNQUALIFIED) | {'regular_stat'})
     require(isinstance(value, dict) and set(value) == expected,
             'actual read-only descriptor transport record is absent or has unexpected fields')
+    protocol = HISTORICAL_READONLY_PROTOCOL if historical else READONLY_PROTOCOL
     require(all(type(value.get(key)) is int and value[key] == expected_value
-                for key, expected_value in READONLY_PROTOCOL.items()) and
+                for key, expected_value in protocol.items()) and
+            all(value.get(key) is True for key in typed) and
             all(value.get(key) is True for key in READONLY_OBSERVATIONS) and
             all(value.get(key) is False for key in READONLY_UNQUALIFIED),
             'actual read-only descriptor transport is incomplete or promotes unsupported scope')
@@ -363,8 +368,9 @@ def validate_final(value, *, counted_read=False):
     return observations
 
 
-def validate_ready(ready, initial, owner=None, *, counted_read=False):
-    require(type(counted_read) is bool, 'invalid counted-read owner selection')
+def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_streams=False):
+    require(type(counted_read) is bool and type(startup_streams) is bool and
+            not (counted_read and startup_streams), 'invalid actual Server owner selection')
     require(isinstance(ready, dict) and ready.get('phase') == 'server-ready' and
             all(ready.get(key) is True for key in ('ready', 'native_transition', 'startup_owner',
                 'typed_handoff_completed', 'startup_owner_consumed', 'startup_coordinator_joined',
@@ -394,6 +400,11 @@ def validate_ready(ready, initial, owner=None, *, counted_read=False):
     else:
         require('memory_owner_channel_fds' not in ready and 'memory_owner_channel_fds' not in initial,
                 'unrequested actual Server memory-owner channel')
+    if startup_streams:
+        sizes['startup_pipe_fds'] = 6
+    else:
+        require('startup_pipe_fds' not in ready, 'unrequested startup stream owners')
+    require('startup_pipe_fds' not in initial, 'startup streams were created before the native transition')
     inventory = [0, 1, 2]
     for key, size in sizes.items():
         row = ready.get(key)
@@ -417,19 +428,24 @@ def validate_ready(ready, initial, owner=None, *, counted_read=False):
                 all(event_targets.count(name) == 1 for name in
                     ('anon_inode:[eventfd]', 'anon_inode:[eventpoll]', 'anon_inode:[timerfd]')),
                 'actual Server did not retain its exact listener/event/epoll/timer closure')
+        if startup_streams:
+            validate_startup_pipe_inventory(owner.get('startup_pipe_inventory'), ready['startup_pipe_fds'],
+                                            owner['descriptors']['descriptors'],
+                                            owner.get('client_descriptors', {}).get('descriptors', []))
 
 
-def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace, *, counted_read=False):
-    validate_ready(ready, initial, counted_read=counted_read)
+def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace, *, counted_read=False, startup_streams=False):
+    validate_ready(ready, initial, counted_read=counted_read, startup_streams=startup_streams)
     require(ready['host_pid'] == actor.pid and ready['native_client_pid'] == actor.launchd_pid,
             'actual Server record differs from pinned native processes')
     roots, controls = ready['root_fds'], ready['protocol_fds']
     legacy, pidfds = ready['startup_directory_fds'], ready['child_guard_fds'] + ready['startup_process_fds']
     namespace_fds, servers = ready['namespace_reservation_fds'], ready['server_fds']
     channels = ready.get('memory_owner_channel_fds', [])
+    pipes = ready.get('startup_pipe_fds', [])
     observed = startup.descriptor_observation(actor.pid,
-        [0, 1, 2] + roots + controls + legacy + pidfds + namespace_fds + servers + channels,
-        socket_fds=controls + channels, path_fds=roots + legacy, pid_fds=pidfds)
+        [0, 1, 2] + roots + controls + legacy + pidfds + namespace_fds + servers + channels + pipes,
+        socket_fds=controls + channels, path_fds=roots + legacy + pipes[3:], pid_fds=pidfds)
     require(observed['targets'][str(roots[0])] == str(inputs['target']) and
             observed['targets'][str(legacy[0])] == str(inputs['legacy_lower']) and
             observed['targets'][str(legacy[1])] == str(prefix / 'mount') and
@@ -488,7 +504,60 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
         'prefix': {'uid': prefix_state.st_uid, 'gid': prefix_state.st_gid,
                    'mode': stat.S_IMODE(prefix_state.st_mode), 'socket_mode': stat.S_IMODE(socket_state.st_mode)},
         'same_uid_sibling': native.sibling(uid, gid, inputs['target'], ready)}
-    validate_ready(ready, initial, value, counted_read=counted_read)
+    if startup_streams:
+        value['startup_pipe_inventory'] = startup_pipe_observation(actor.pid, actor.launchd_pid, pipes)
+    validate_ready(ready, initial, value, counted_read=counted_read, startup_streams=startup_streams)
+    return value
+
+
+def validate_startup_pipe_inventory(value, descriptors, server_fds, child_fds):
+    require(isinstance(descriptors, list) and len(descriptors) == len(set(descriptors)) == 6 and
+            all(type(fd) is int and fd > 2 and fd in server_fds for fd in descriptors) and
+            all(fd in child_fds for fd in (0, 1, 2)), 'startup pipe descriptor inventory differs')
+    require(isinstance(value, dict) and set(value) == {'format', 'scope', 'channels'} and
+            type(value['format']) is int and value['format'] == 1 and
+            value['scope'] == 'initial-owned-pipe' and isinstance(value['channels'], list) and
+            len(value['channels']) == 3, 'independent startup pipe inventory is absent')
+    identities = []
+    for slot, row in enumerate(value['channels']):
+        fields = {'slot', 'peer_fd', 'identity_fd', 'device', 'inode', 'peer_flags', 'child_flags', 'identity_flags'}
+        require(isinstance(row, dict) and set(row) == fields and
+                all(type(row[key]) is int for key in fields) and row['slot'] == slot and
+                row['peer_fd'] == descriptors[slot] and row['identity_fd'] == descriptors[slot + 3] and
+                row['device'] >= 0 and row['inode'] > 0 and
+                all(0 <= row[key] < 2**32 for key in ('peer_flags', 'child_flags', 'identity_flags')),
+                'startup pipe identity or slot association differs')
+        require(row['identity_flags'] & os.O_PATH and row['identity_flags'] & os.O_CLOEXEC and
+                not row['peer_flags'] & os.O_PATH and row['peer_flags'] & os.O_CLOEXEC and
+                not row['child_flags'] & (os.O_PATH | os.O_CLOEXEC) and
+                row['peer_flags'] & os.O_ACCMODE == (os.O_WRONLY if slot == 0 else os.O_RDONLY) and
+                row['child_flags'] & os.O_ACCMODE == (os.O_RDONLY if slot == 0 else os.O_WRONLY),
+                'startup pipe direction, identity retention or loader inheritance differs')
+        identities.append((row['device'], row['inode']))
+    require(len(set(identities)) == 3, 'startup stream channels alias one another')
+    return value
+
+
+def startup_pipe_observation(server_pid, child_pid, descriptors):
+    channels = []
+    for slot in range(3):
+        peer, pin = descriptors[slot], descriptors[slot + 3]
+        identities, flags = [], []
+        for pid, fd in ((server_pid, peer), (server_pid, pin), (child_pid, slot)):
+            path = Path('/proc', str(pid), 'fd', str(fd))
+            state = path.stat()
+            require(stat.S_ISFIFO(state.st_mode) and os.readlink(path).startswith('pipe:['),
+                    'startup stream endpoint is not the authored anonymous pipe')
+            match = re.search(r'^flags:\s+([0-7]+)$', Path('/proc', str(pid), 'fdinfo', str(fd)).read_text(), re.M)
+            require(match is not None, 'startup pipe endpoint flags are absent')
+            identities.append((state.st_dev, state.st_ino)); flags.append(int(match[1], 8))
+        require(identities[0] == identities[1] == identities[2],
+                'child standard stream does not match its retained channel owner')
+        channels.append({'slot': slot, 'peer_fd': peer, 'identity_fd': pin,
+                         'device': identities[0][0], 'inode': identities[0][1],
+                         'peer_flags': flags[0], 'identity_flags': flags[1], 'child_flags': flags[2]})
+    value = {'format': 1, 'scope': 'initial-owned-pipe', 'channels': channels}
+    validate_startup_pipe_inventory(value, descriptors, descriptors, [0, 1, 2])
     return value
 
 
