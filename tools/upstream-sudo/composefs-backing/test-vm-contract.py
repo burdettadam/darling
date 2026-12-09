@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import struct
 import subprocess
@@ -335,11 +336,23 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(api.workflow_profile(authority=True, server_startup=True),
                          (api.AUTHORITY_REF, api.AUTHORITY_WORKFLOW))
         self.assertEqual(api.workflow_profile(authority=True, server_startup=True, initial_macho=True),
-                         ('refs/heads/test/sudo-regular-file-read-linux73', 'Initial regular-file reads on Linux 7.3'))
+                         ('refs/heads/test/sudo-directory-descriptions-linux73', 'Initial directory descriptions on Linux 7.3'))
         for options in ({'server_startup': True}, {'initial_macho': True},
                         {'authority': True, 'initial_macho': True}):
             with self.subTest(options=options), self.assertRaises(ValueError):
                 api.workflow_profile(**options)
+
+    def test_initial_macho_profile_matches_the_committed_workflow(self):
+        # Catch stale milestone identity before the expensive source build.
+        workflow = (HERE.parents[2] / '.github/workflows/initial-macho-vm.yaml').read_text()
+        name = re.search(r'^name: (.+)$', workflow, re.MULTILINE)
+        branch = re.search(r'^    branches: \[([^\]\n]+)\]$', workflow, re.MULTILINE)
+        self.assertIsNotNone(name)
+        self.assertIsNotNone(branch)
+        profile = api.workflow_profile(authority=True, server_startup=True, initial_macho=True)
+        self.assertEqual(profile, ('refs/heads/' + branch.group(1), name.group(1)))
+        self.assertIn("github.ref == '" + profile[0] + "'", workflow)
+        self.assertIn('    environment: ci-approval\n', workflow)
 
     def test_initial_macho_timeout_budget_preserves_historical_ceilings(self):
         ordinary = {'namespace': 95, 'native': 180, 'controller': 190, 'qemu': 360, 'watch': 370}
