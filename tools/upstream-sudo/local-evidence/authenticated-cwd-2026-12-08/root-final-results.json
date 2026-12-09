@@ -1,0 +1,22 @@
+{
+  "source": "fa2220a57a7bc8ae16bf6675b46d88bf7045f4cc",
+  "published": "00df35806b30ee33a40b2af2f53514d7c31a4d5a",
+  "tree": "e04fcbed8ae9a1bf75ab3f522beeb709a42fa9c4",
+  "tests": [
+    {
+      "command": "python3 -I -B tools/upstream-sudo/initial-macho/tests.py",
+      "exit_code": 0,
+      "output": "...................................\n----------------------------------------------------------------------\nRan 35 tests in 5.566s\n\nOK\n"
+    },
+    {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py",
+      "exit_code": 0,
+      "output": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.054s\n\nOK\n"
+    },
+    {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py",
+      "exit_code": 0,
+      "output": ".....................................s\n----------------------------------------------------------------------\nRan 38 tests in 1.239s\n\nOK (skipped=1)\n"
+    }
+  ]
+}

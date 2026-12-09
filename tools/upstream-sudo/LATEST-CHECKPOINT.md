@@ -5,7 +5,46 @@ Resume from the live head of `work/sudo-protected-composefs-runtime`; load only
 the detail needed for the current task. The [previous detailed checkpoint](CHECKPOINT-HISTORY-THROUGH-2026-12-05-PARALLEL.md)
 and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 
-## Current milestone: authenticated pathname stat dispatch
+## Current milestone: authenticated cwd and relative metadata
+
+| Component/profile | Exact published commit | State |
+| --- | --- | --- |
+| Server `work/sudo-authenticated-cwd` | `4715771701a1733352579eafa8fbed6c3e106269` | Native checks and actual source build passed |
+| XNU `work/sudo-authenticated-cwd` | `5ec1c6944fdec08aded8c55622ca8a06e988820e` | Default/dyld/managed controls and actual source build passed |
+| Root `test/sudo-initial-macho-cwd-linux73` | `82d2551bf1bb1bab6f0853674f50f99340c22664` | [Run 48213779726](https://github.com/burdettadam/darling/actions/runs/48213779726), job 147996322063: success |
+
+- The new cwd and relative stat/lstat profile reuses existing Process and Thread
+  directory contexts. It adds two operations while retaining all 137 previous
+  wire schemas. Capability 16384 identifies the new operations. Managed and
+  Legacy capability masks are 32767 and 24576 respectively.
+- `DARLING_TEST_CWD_DISPATCH` defaults OFF and excludes dyld. The signed caller
+  covers public libc chdir/relative stat/lstat and both syscall layouts. Public
+  getcwd, directory descriptors and general open/read remain separate work.
+  [Component scope](AUTHENTICATED-CWD-2026-12-08.md).
+- Local Server controls passed: generator 14, wire 462, no-CLOEXEC 7, dispatch
+  218, queue 24, registration 24 and Process 436. XNU cwd default 7, dyld 7,
+  managed 20 and native path controls 335 passed. Root component suites ran 35, 16 and
+  38 tests respectively, with one existing skip in the VM suite.
+- Hosted native checks, the full source-bound core build and the opt-in
+  cwd/relative metadata guest profile passed in the corrected run. The first
+  combined runtime run stopped at a source-manifest handoff before the cwd test.
+  The failure is preserved in [its receipt](local-evidence/authenticated-cwd-2026-12-08/first-runtime-failure.json).
+  Root `82d2551` propagates the optional profile through the handoff and both source
+  inventories. Its focused suites ran 147 tests: 146 passed and one existing
+  test was skipped. Independent review found no material issue. The corrected
+  signed guest receipt records `cwd_path_stat=1`; all selected build and runtime
+  stages completed. [Final functional receipt](local-evidence/authenticated-cwd-2026-12-08/corrected-workflow.json).
+- The separate native data-delivery fixture also completed in the corrected
+  combined run. Its bounded result is distinct from public read support.
+  [Next file-data work](READ-DELIVERY-DESIGN-2026-12-08.md)
+  and [next managed-exec work](MANAGED-EXEC-NEXT-2026-12-08.md) are documented.
+- Unchanged sudo was not rerun; its acceptance ledger remains **9 passed / 10 failed
+  / 5 not run**. This component run does not replace that ledger. Public runtime
+  activation and the sudo switch remain unqualified.
+- Preserve the existing integration and upstream PR branches. Continue on the
+  user's forks; public notes describe functionality, scope and validation.
+
+## Previous milestone: authenticated pathname stat dispatch
 
 | Component/profile | Exact published commit | State |
 | --- | --- | --- |

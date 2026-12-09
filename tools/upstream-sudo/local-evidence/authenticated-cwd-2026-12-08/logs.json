@@ -1,0 +1,70 @@
+{
+  "server-process-initial.log": {
+    "bytes": 34945,
+    "sha256": "305eb4ab7508dd683e76b1714c582b0a3267e0c750b74c30525dafb634dfc696"
+  },
+  "server-wire-corrected.log": {
+    "bytes": 61265,
+    "sha256": "db1e6263f0654a12d632cce13ce1e262c58b23bb3cf77ad58bb75b3657690bbf"
+  },
+  "server-wire-final.log": {
+    "bytes": 39091,
+    "sha256": "722994d5af3b779c100ad3c6ebab2ccd74c8cb50952e3999962200ec9212b4a6"
+  },
+  "server-wire-initial.log": {
+    "bytes": 39091,
+    "sha256": "6f4c73fba1e30c5fae65b4c809b08d90c91f597ebc49ea388d0ececab43c3b7b"
+  },
+  "xnu-adapter-first.log": {
+    "bytes": 3592,
+    "sha256": "6d6aadaceee5048ee45ef324628430e0c51129b4c6bd8ff4258e87f4b7db2417"
+  },
+  "xnu-cwd-final.log": {
+    "bytes": 2443,
+    "sha256": "962e57793cfc0b01d2fb57b3e8f56626636854cc832ece92e5aeab34e95f66d6"
+  },
+  "xnu-cwd-first.log": {
+    "bytes": 4119,
+    "sha256": "d2f5d28ab8db9e09c595daf448bda74684a2966387c04f2f61cbe8b80f9462f7"
+  },
+  "xnu-cwd-second.log": {
+    "bytes": 2443,
+    "sha256": "c90fa9c164d5d77ef870e2c8f01a009f14fcce040f87ce99650379d5a99bac06"
+  },
+  "xnu-recorded-stat-candidate.log": {
+    "bytes": 3076,
+    "sha256": "0c319486959e53228804a332d69f7409847ca68f65d835d8ad8119ee03a5d2c5"
+  },
+  "xnu-recorded-stat-final.log": {
+    "bytes": 3076,
+    "sha256": "d453efe16005f9537828fa363a00b03f336f8a617d0042616d3dc7ac6a466c4e"
+  },
+  "xnu-vchroot-regressions.log": {
+    "bytes": 26383,
+    "sha256": "f58296cec619c3a0ee0ec44366307b0d1b140db4a4d0b06a744b6a534cfbf9c2"
+  },
+  "root-initial-baseline.log": {
+    "bytes": 134,
+    "sha256": "80869daa5fb90ba88a4c26dfe242795672ad25beb052d2017f0ae35c076e2ff7"
+  },
+  "root-initial-candidate.log": {
+    "bytes": 134,
+    "sha256": "37edf348b0495821876fb64ac4192fcbb3331af9f92a9299ec224affe5299b52"
+  },
+  "root-server-observer-baseline.log": {
+    "bytes": 115,
+    "sha256": "aba24d1b23207c3c26c36f71b7d94f5c61345f281a93b71724b84cd0cb9b3f1e"
+  },
+  "root-server-observer-candidate.log": {
+    "bytes": 115,
+    "sha256": "6d60851b1d5e843a5f847e5fa6e86d9ef66dd8d4caf0825719cdacca4b98cada"
+  },
+  "root-vm-baseline.log": {
+    "bytes": 147,
+    "sha256": "f3b6281b669c782fde893a69c7e97e530eb1a8f4f0ea28b150ce7524fe89f474"
+  },
+  "root-vm-candidate.log": {
+    "bytes": 147,
+    "sha256": "8bf95992801c7d9410b2c43606ff0ada44107abb044479b92cd2b85a65847e48"
+  }
+}

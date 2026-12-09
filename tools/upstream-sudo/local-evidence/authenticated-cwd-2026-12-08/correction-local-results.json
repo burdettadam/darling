@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "local_commit": "16608de28714825ee95b3456c31bd4c791303c5e",
+  "published_commit": "82d2551bf1bb1bab6f0853674f50f99340c22664",
+  "parent": "00df35806b30ee33a40b2af2f53514d7c31a4d5a",
+  "tree": "ac85f188490484927ce7cb2bbfa8a6e3923f6cfd",
+  "change": "Propagate the optional source profile from the VM guest command through the native controller and both source inventories.",
+  "checks": [
+    {
+      "suite": "VM contracts",
+      "tests": 39,
+      "skipped": 1,
+      "status": "passed"
+    },
+    {
+      "suite": "Fixture",
+      "tests": 9,
+      "status": "passed"
+    },
+    {
+      "suite": "Startup contracts",
+      "tests": 48,
+      "status": "passed"
+    },
+    {
+      "suite": "Server contracts",
+      "tests": 16,
+      "status": "passed"
+    },
+    {
+      "suite": "Initial Mach-O",
+      "tests": 35,
+      "status": "passed"
+    }
+  ],
+  "total_tests": 147,
+  "skipped": 1,
+  "independent_review": "no material issue",
+  "hosted_run": 48213779726,
+  "hosted_result": "success",
+  "passed": 146,
+  "hosted_receipt": "corrected-workflow.json"
+}

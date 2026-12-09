@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "profile": "authenticated-cwd-and-relative-metadata",
+  "date": "2026-12-08",
+  "sources": {
+    "server": {
+      "local": "c4535729bf291ea925c41adf992e53168d8ac842",
+      "published": "4715771701a1733352579eafa8fbed6c3e106269",
+      "tree": "a25ac77dad906332978527bcc03a763ebf91df1c"
+    },
+    "xnu": {
+      "local": "d990694e6cb0a994ffb29cc3017033f49185b2b4",
+      "published": "5ec1c6944fdec08aded8c55622ca8a06e988820e",
+      "tree": "1d416f8baa19c4cb8f81b946680fcf479070394c"
+    },
+    "root": {
+      "local": "fa2220a57a7bc8ae16bf6675b46d88bf7045f4cc",
+      "tree": "e04fcbed8ae9a1bf75ab3f522beeb709a42fa9c4",
+      "published": "00df35806b30ee33a40b2af2f53514d7c31a4d5a"
+    }
+  },
+  "local_results": {
+    "server": {
+      "generator": 14,
+      "wire": 462,
+      "no_cloexec": 7,
+      "dispatch": 218,
+      "queue": 24,
+      "registration": 24,
+      "process_filesystem": 436,
+      "status": "passed"
+    },
+    "xnu": {
+      "cwd_default": {
+        "passed": 7,
+        "total": 7
+      },
+      "cwd_dyld": {
+        "passed": 7,
+        "total": 7
+      },
+      "cwd_managed": {
+        "passed": 20,
+        "total": 20
+      },
+      "native_vchroot": {
+        "passed": 335,
+        "total": 335
+      },
+      "adapter": {
+        "checks": 207,
+        "failed": 41,
+        "baseline_checks": 195,
+        "baseline_failed": 41
+      },
+      "recorded_stat": {
+        "checks": 62,
+        "failed": 34
+      }
+    },
+    "root": {
+      "initial_image": {
+        "tests": 35,
+        "status": "passed"
+      },
+      "server_observer": {
+        "tests": 16,
+        "status": "passed"
+      },
+      "vm_contract": {
+        "tests": 38,
+        "skipped": 1,
+        "status": "passed",
+        "skip": "existing host-runtime-ownership condition"
+      }
+    },
+    "syntax": "default/dyld controls, new and old Mach-O hooks, generated public ABI and cwd stat helper passed",
+    "full_link": "not_run_locally: CMake/Clang unavailable; hosted run supplies this gate"
+  },
+  "qualification": {
+    "production_public_routing": false,
+    "public_open_read": false,
+    "public_getcwd": false,
+    "managed_exec": false,
+    "unchanged_sudo": false
+  },
+  "complete_sudo_ledger": {
+    "passed": 9,
+    "failed": 10,
+    "not_run": 5,
+    "rerun": false
+  },
+  "local_environment_note": "Original platform-dependent local outcomes are preserved; the hosted counterparts subsequently passed.",
+  "native_experiment": "The bounded native fixture completed in both attempts; the corrected combined run and cwd guest result are recorded in corrected-workflow.json."
+}
