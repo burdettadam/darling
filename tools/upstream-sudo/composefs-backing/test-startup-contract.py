@@ -385,6 +385,24 @@ class ExactDetailCompaction(unittest.TestCase):
         api.validate_result(compact)
         self.assertIs(compact['cases']['normal']['ready']['installed_selector_joined'], True)
 
+    def test_shared_object_metadata_fits_the_existing_transport_allowance(self):
+        # Authored metadata only: each case observes two image object lists and
+        # their shared partition. Repeated parent lists must not prevent their
+        # common descendants from sharing space in the existing flat format.
+        original = model()
+        for index, row in enumerate(original['cases'].values()):
+            objects = [{'digest': f'{item:064x}',
+                'path': f'/protected/instance-{index}/objects/{item:064x}', 'size': 131089}
+                for item in range(16)]
+            row['build'] = {'images': {'a': {'objects': copy.deepcopy(objects)},
+                                       'b': {'objects': copy.deepcopy(objects)}}}
+            row['external_objects'] = {'shared': copy.deepcopy(objects)}
+        compact = api.compact_details(copy.deepcopy(original))
+        self.assertLessEqual(len(api.encoded(compact)), api.MAX_RESULT)
+        self.assertEqual(api.expanded_details(compact), original)
+        self.assertEqual(api.compact_details(copy.deepcopy(original)), compact)
+        api.validate_result(compact)
+
     def test_table_digest_and_reference_bounds_cannot_be_bypassed(self):
         for change in ('digest', 'negative', 'boolean', 'past-end', 'orphan'):
             unused, compact = self.receipt()

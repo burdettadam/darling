@@ -90,24 +90,40 @@ def compact_details(value):
             if field in row:
                 visit(row[field])
     chosen = {raw for raw, count in counts.items() if (len(raw) - 24) * count > len(raw) + 110}
-    table, references = [], {}
-    def replace(item):
-        raw = encoded(item)
-        if raw in chosen:
-            if raw not in references:
-                references[raw] = len(table)
-                table.append({'sha256': backing.sha256(raw), 'value': originals[raw]})
-            return {'detail_ref': references[raw]}
-        if isinstance(item, dict):
-            return {key: replace(child) for key, child in item.items()}
-        if isinstance(item, list):
-            return [replace(child) for child in item]
-        return item
-    for row in value.get('cases', {}).values():
-        for field in DETAIL_FIELDS:
-            if field in row:
-                row[field] = replace(row[field])
-    value['detail_table'] = table
+    def pack(selection):
+        table, references = [], {}
+        def replace(item):
+            raw = encoded(item)
+            if raw in selection:
+                if raw not in references:
+                    references[raw] = len(table)
+                    table.append({'sha256': backing.sha256(raw), 'value': originals[raw]})
+                return {'detail_ref': references[raw]}
+            if isinstance(item, dict):
+                return {key: replace(child) for key, child in item.items()}
+            if isinstance(item, list):
+                return [replace(child) for child in item]
+            return item
+        cases = {name: dict(row) for name, row in value.get('cases', {}).items()}
+        for row in cases.values():
+            for field in DETAIL_FIELDS:
+                if field in row:
+                    row[field] = replace(row[field])
+        return {**value, 'cases': cases, 'detail_table': table}, references
+
+    best, references = pack(chosen)
+    best_size = len(encoded(best))
+    # Flat table entries retain their children verbatim. A repeated parent can
+    # therefore duplicate children already shared elsewhere. Try each initially
+    # used choice once, largest first, and keep only a strictly smaller complete
+    # encoding. Table values and the decoder's allocation bounds stay unchanged.
+    for raw in sorted(references, key=lambda item: (-len(item), item)):
+        candidate, unused = pack(chosen - {raw})
+        candidate_size = len(encoded(candidate))
+        if candidate_size < best_size:
+            chosen.remove(raw)
+            best, best_size = candidate, candidate_size
+    value.update(best)
     return value
 
 
@@ -1189,5 +1205,7 @@ def run_cases(root, fixture, uid, gid):
                       error=type(error).__name__ + ': ' + str(error))
     result['elapsed_ms'] = round((time.monotonic() - started) * 1000, 3)
     compact_details(result)
-    require(len(encoded(result)) <= MAX_RESULT, 'startup lifecycle receipt exceeds its transport allowance')
+    result_bytes = len(encoded(result))
+    require(result_bytes <= MAX_RESULT,
+            f'startup lifecycle receipt exceeds its transport allowance: {result_bytes} > {MAX_RESULT} bytes')
     return result
