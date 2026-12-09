@@ -229,6 +229,13 @@ jobs:
                       assertion = re.search(r'^FAIL [^\n]*', stderr, re.M) if isinstance(stderr, str) else None
                       if assertion:
                           lines.append(f'Guest diagnostic: `{detail(assertion.group())}`.\n')
+                      error = row.get('error')
+                      if isinstance(error, str) and error.startswith('JSONDecodeError:'):
+                          rejected = mapping(mapping(row.get('actor_diagnostics')).get('last_record'))
+                          text = detail(rejected.get('text'))
+                          if not text:
+                              text = '[blank line]' if rejected.get('bytes') == 0 else '[unavailable]'
+                          lines.append(f'Rejected stdout: `{text}`.\n')
                       break
               if initial:
                   show_owner = binding.get('regular_file_read') is True

@@ -295,6 +295,44 @@ class PayloadControls(unittest.TestCase):
     def test_completed_directory_summary_preserves_both_markers_without_truncation(self):
         self.check_completed_summary(directories=True)
 
+    def test_failed_directory_summary_exposes_rejected_stdout_without_qualification(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True)
+        work = self.root / 'failed-summary-model'; (work / 'guest').mkdir(parents=True)
+        result = DirectoryReceiptControls.result(self.binding)
+        result.update(status='failed', startup_pipe_streams_qualified=False,
+                      regular_file_read_qualified=False, directory_descriptions_qualified=False)
+        signed = result['cases'][0]
+        signed.update(status='failed', native=None, file_output=None, directory_output=None,
+                      error='JSONDecodeError: Expecting value: line 1 column 1 (char 0)')
+        binding_sha = c.reference(c.encoded(self.binding))['sha256']
+        self.write(work, 'guest-input.json', {'root_commit': self.binding['root_commit'], 'initial_macho': self.binding})
+        workflow = (HERE.parents[2] / '.github/workflows/initial-macho-vm.yaml').read_text()
+        script = textwrap.dedent(workflow.split("<<'PY_SUMMARY'\n", 1)[1].split('\n          PY_SUMMARY', 1)[0])
+        summary = work / 'step-summary.md'
+        diagnostic = '*** 1:1: dserver_rpc_explicit_readonly_filesystem_open_at: BAD SEND STATUS: -9 ***'
+        for raw, expected in (('', '[blank line]'), (diagnostic, diagnostic),
+                              ('\x1b[31m`|<>\n' + 'x' * 500, "'/() " + 'x' * 175)):
+            with self.subTest(bytes=len(raw)):
+                signed['actor_diagnostics'] = {'stderr': {'text': f.STREAM_STDERR.decode()},
+                    'last_record': {**c.reference(raw.encode()), 'text': raw}}
+                self.write(work / 'guest', 'native.json', {'status': 'failed',
+                    'initial_macho_binding_sha256': binding_sha, 'authority': {
+                        'startup': {'status': 'completed'}, 'server_startup': {'status': 'completed'},
+                        'initial_macho': result}})
+                if summary.exists(): summary.unlink()
+                observed = subprocess.run([sys.executable, '-c', script, str(work)], check=True,
+                    env={**os.environ, 'GITHUB_SHA': self.binding['root_commit'], 'GITHUB_STEP_SUMMARY': str(summary)},
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                text = summary.read_text()
+                self.assertLessEqual(len(text.encode()), 2048)
+                self.assertNotIn('truncated', text)
+                self.assertIn(f'Rejected stdout: `{expected}`.', text)
+                self.assertIn('initial pipes=no; initial file reads=no; initial directories=no', text)
+                self.assertIn('| signed | failed/? |', text)
+                for name in ('unsigned', 'tampered'):
+                    self.assertIn(f'| {name} | completed/yes |', text)
+                self.assertIn(text.encode(), observed.stdout)
+
     def check_completed_summary(self, *, directories=False):
         self.streams_binding(regular_file_read=True, directory_descriptions=directories)
         work = self.root / 'summary-model'; (work / 'guest').mkdir(parents=True)
@@ -604,6 +642,30 @@ class ExecutionReceiptControls(unittest.TestCase):
                       [f.POLICY, f.MEMORY.replace('zero_fill=1', 'zero_fill=0'), result]):
             with self.subTest(lines=lines), self.assertRaises(ValueError):
                 receive(lines)
+
+    def test_rejected_execution_line_remains_in_bounded_diagnostics(self):
+        prefix = ('\n'.join((f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES)) + '\n').encode()
+        for raw in (b'', b'unexpected native output',
+                    b'*** 1:1: dserver_rpc_explicit_readonly_filesystem_open_at: BAD SEND STATUS: -9 ***',
+                    b'x' * 9000,
+                    f.DIRECTORIES.replace('getcwd=1', 'getcwd=0').encode()):
+            with self.subTest(bytes=len(raw)):
+                actor = object.__new__(f.InitialActor)
+                actor.pending = bytearray(prefix + raw + b'\n')
+                actor.records = [{'phase': 'instance'}, {'phase': 'server-ready'}]
+                actor.last_record = b'{"phase":"server-ready"}'
+                actor.error = bytearray(f.STREAM_STDERR)
+                actor.output_bytes = len(actor.pending) + len(actor.error)
+                error = ValueError if raw.startswith(b'MACH_DIRECTORY_DESCRIPTIONS ') else json.JSONDecodeError
+                with self.assertRaises(error):
+                    actor.receive_execution(startup_streams=True, regular_file_read=True,
+                                            directory_descriptions=True)
+                self.assertEqual(actor.last_record, raw)
+                self.assertEqual(actor.records, [{'phase': 'instance'}, {'phase': 'server-ready'}])
+                self.assertEqual(actor.pending, b'')
+                diagnostic = actor.diagnostics()['last_record']
+                self.assertEqual(diagnostic, {**c.reference(raw),
+                    'text': raw[:8192].decode('utf-8'), 'truncated': len(raw) > 8192})
 
 
 class StartupStreamReceiptControls(unittest.TestCase):

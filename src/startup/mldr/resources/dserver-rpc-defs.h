@@ -78,6 +78,8 @@ static long int dserver_rpc_hooks_receive_message(int socket, dserver_rpc_hooks_
 
 #define dserver_rpc_hooks_get_bad_message_status() (-EBADMSG)
 
+#define dserver_rpc_hooks_get_bad_descriptor_status() (-EBADF)
+
 #define dserver_rpc_hooks_get_communication_error_status() (-ECOMM)
 
 #define dserver_rpc_hooks_get_broken_pipe_status() (-EPIPE)

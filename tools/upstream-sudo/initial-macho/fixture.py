@@ -71,6 +71,9 @@ class InitialActor(startup.Actor):
                 self._read(deadline)
             raw, remainder = self.pending.split(b'\n', 1)
             self.pending = bytearray(remainder)
+            # Keep rejected markers and malformed final JSON recoverable in
+            # Actor.diagnostics, which bounds the retained line's displayed text.
+            self.last_record = bytes(raw)
             if raw.startswith(b'POLICY_COMMAND '):
                 require(policy is None and memory is None and raw.decode('ascii') == POLICY,
                         'unexpected or repeated initial policy output')
@@ -104,7 +107,7 @@ class InitialActor(startup.Actor):
                 continue
             value = json.loads(raw)
             require(isinstance(value, dict) and not self.pending, 'unexpected final initial-image output')
-            self.last_record = bytes(raw); self.records.append(value)
+            self.records.append(value)
             if directory_descriptions:
                 return value, policy, memory, metadata, streams, files, directories
             if regular_file_read:
