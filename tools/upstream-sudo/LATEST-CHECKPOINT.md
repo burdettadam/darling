@@ -9,10 +9,10 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 
 | Component/profile | Exact published commit | State |
 | --- | --- | --- |
-| Server `work/sudo-path-stat-dispatch` | `bfecf64e2ca28835b4eb42dd98c5d1c2a04c927c` | Runtime code native-qualified at `7d12dd2`; CMake-only correction in signed retry |
-| XNU `work/sudo-path-stat-dispatch` | `093f3472d3d014996546f008c1a2c5a218e7a4be` | GitHub native adapter, memory and both stat layouts passed |
+| Server `work/sudo-path-stat-dispatch` | `bfecf64e2ca28835b4eb42dd98c5d1c2a04c927c` | Native implementation controls and corrected full signed build passed |
+| XNU `work/sudo-path-stat-dispatch` | `093f3472d3d014996546f008c1a2c5a218e7a4be` | Native controls and selected signed guest stat/lstat passed |
 | Root `test/sudo-path-stat-dispatch-native` | `0dac15dffa4a2607be7de20ad75af28a9866dc7f` | [Run 48193771131](https://github.com/burdettadam/darling/actions/runs/48193771131), job 147928073124: success |
-| Root `test/sudo-initial-macho-stat-dispatch-linux73` | `ed09a18670996e77ee57934cb3e6caee02bfbee0` | [Run 48195772265](https://github.com/burdettadam/darling/actions/runs/48195772265), job 147935034929: in progress |
+| Root `test/sudo-initial-macho-stat-dispatch-linux73` | `ed09a18670996e77ee57934cb3e6caee02bfbee0` | [Run 48195772265](https://github.com/burdettadam/darling/actions/runs/48195772265), job 147935034929: success |
 
 - Recovered prior typed wire/native/signed profiles all completed successfully:
   runs 48092822841, 48093174581 and 48093376819. The corrected regular-path
@@ -38,8 +38,9 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
   self memory-copy syscalls return EPERM. These failures are preserved in
   [local evidence](local-evidence/path-stat-dispatch-2026-12-08/README.md).
   The complete GitHub native profile subsequently passed those runtime suites.
-  Local CMake/Clang/bison/flex are unavailable; actual Server/core compilation
-  and signed guest execution are the running signed profile's remaining gates.
+  Local CMake/Clang/bison/flex are unavailable; the corrected GitHub profile
+  compiled the actual Server and source-bound core and passed signed guest
+  execution. [Final signed receipt](local-evidence/path-stat-dispatch-2026-12-08/signed-workflow.json).
 - The initial signed [run 48194183745](https://github.com/burdettadam/darling/actions/runs/48194183745)
   at root `0d40f265f60a5cce8397a5bf577be9414cde91a3` passed prerequisite
   controls but failed full build before guest execution: the CMake Process
@@ -47,9 +48,11 @@ and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
   Server `bfecf64` adds those dependencies in two CMake lines only; XNU and
   runtime implementation files are unchanged. The failed build is preserved
   in [its receipt](local-evidence/path-stat-dispatch-2026-12-08/signed-first-failure.json).
-  Root `ed09a18` pins that correction for run 48195772265. No test was removed.
-- Next: observe the exact signed run before claiming selected guest success.
-  Then establish coherent authenticated cwd state before relative stat/lstat;
+  Root `ed09a18` pins that correction; run 48195772265 passed every stage,
+  including actual selected native startup and initial Mach-O execution.
+  No test was removed. This qualifies the isolated Managed public stat/lstat
+  profile; production public routing remains OFF by default.
+- Next: establish coherent authenticated cwd state before relative stat/lstat;
   native signed Legacy dispatch needs its own guest witness. Public open/read
   remains blocked on complete descriptor routing, target/image lifetime and
   irrevocable sequential delivery. No general activation or sudo replacement

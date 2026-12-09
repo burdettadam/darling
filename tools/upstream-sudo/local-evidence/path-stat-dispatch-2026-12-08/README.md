@@ -30,3 +30,9 @@ Commands (executed from the respective component checkout):
 
 The exact pinned GitHub workflow outcomes are tracked in `LATEST-CHECKPOINT.md`.
 No tests were deleted or changed to accept the local EPERM failures.
+
+The complete GitHub native profile subsequently passed. Corrected signed run
+48195772265 also passed full source build and actual selected guest execution.
+See `native-workflow.json`, `signed-first-failure.json`, and
+`signed-workflow.json` for exact source and outcome bindings. The only Server
+change after native qualification was the two-line CMake dependency correction.

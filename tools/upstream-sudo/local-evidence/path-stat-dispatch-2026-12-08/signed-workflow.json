@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "run": {
+    "id": 48195772265,
+    "head_sha": "ed09a18670996e77ee57934cb3e6caee02bfbee0",
+    "head_branch": "test/sudo-initial-macho-stat-dispatch-linux73",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "url": "https://github.com/burdettadam/darling/actions/runs/48195772265",
+    "created_at": "2026-12-09T00:24:44Z",
+    "updated_at": "2026-12-09T00:45:18Z"
+  },
+  "expected_components": {
+    "server": "bfecf64e2ca28835b4eb42dd98c5d1c2a04c927c",
+    "xnu": "093f3472d3d014996546f008c1a2c5a218e7a4be"
+  },
+  "jobs": [
+    {
+      "id": 147935034929,
+      "name": "linux73_initial_macho",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare production core dependencies and fixed VM tools",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize exact recursive core source and LFS inputs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check initial image contracts and selected native controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build source-bound mldr dyld libSystem and owned policy caller",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run selected native startup and initial Mach-O execution",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve source build and initial execution evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "preserved_failed_run": 48194183745,
+  "qualification_scope": "Isolated selected Managed startup with actual public stat/lstat and both Darwin syscall layouts; no production activation or unchanged sudo acceptance.",
+  "remaining_legacy_gate": "An actual signed Legacy Native-dispatch guest witness remains separate.",
+  "logs": "Original GitHub job logs and receipts retained by the linked run; no independent broad log rehash."
+}
