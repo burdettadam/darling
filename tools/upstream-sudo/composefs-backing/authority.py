@@ -323,7 +323,8 @@ def namespace_run(root, fixture, uid, gid):
         if 'server_startup' in fixture:
             server = load('composefs_authority_actual_server', HERE / 'server.py')
             result['server_startup'] = server.run_case(root, fixture, uid, gid)
-            server.validate_result(result['server_startup'])
+            server.validate_result(result['server_startup'],
+                counted_read=fixture['server_startup'].get('counted_read_fixture', False))
         if 'initial_macho' in fixture:
             initial = backing.vm.initial_macho_fixture()
             result['initial_macho'] = initial.run_cases(root, fixture, uid, gid)
@@ -487,6 +488,8 @@ def run(args):
             fixture['server_startup'] = {'fixture': str(args.server_startup_test),
                 'fixture_sha256': args.server_startup_sha256, 'receipt': str(args.server_startup_receipt),
                 'receipt_sha256': args.server_startup_receipt_sha256}
+            if retained_enabled:
+                fixture['server_startup']['counted_read_fixture'] = True
         if initial_enabled:
             fixture['initial_macho'] = initial_binding
         result['publications'] = {label: row['publication'] for label, row in fixture['generations'].items()}

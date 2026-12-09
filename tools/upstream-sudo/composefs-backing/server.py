@@ -47,7 +47,7 @@ OBSERVATIONS = ('actual_server_constructor', 'actual_server_loop', 'actual_dtape
                 'registries_retired', 'server_teardown_by_supervisor')
 FINAL_FALSE = ('production_startup', 'runtime_admitted', 'darwin_guest_qualified', 'launchd_qualified')
 READONLY_PROTOCOL = {'format': 4, 'protocol_version': 1, 'path_maximum': 4095,
-                     'read_limit': 4096, 'capabilities': 32767}
+                     'read_limit': 4096, 'capabilities': 65535}
 READONLY_OPEN_POLICY_OBSERVATIONS = ('generated_explicit_open_policy',
     'final_symlink_refusal', 'prefix_symlink_traversal',
     'open_policy_failure_outputs_preserved', 'native_adapter_open_policy')
@@ -76,6 +76,11 @@ READONLY_OBSERVATIONS = ('generated_status_open_read_at', 'recorded_metadata', '
     READONLY_STAT_OBSERVATIONS
 READONLY_UNQUALIFIED = ('public_darwin_fd_abi', 'public_sequential_read_qualified',
                        'public_guest_memory_delivery', 'public_native_pipe_abi', 'fork_exec_inheritance')
+COUNTED_READ_OBSERVATIONS = ('actual_worker_delivery', 'exact_target_retained',
+    'shared_cursor_counted', 'zero_request_preserved', 'source_eof_preserved',
+    'fault_before_delivery_preserved', 'short_delivery_counted')
+COUNTED_READ_UNQUALIFIED = ('runtime_qualified', 'public_sequential_read_qualified',
+                           'general_mapping_qualified')
 
 
 def reference(raw):
@@ -167,7 +172,29 @@ def validate_readonly_transport(value):
     return value
 
 
-def validate_final(value):
+def validate_counted_read_delivery(value, source_size):
+    counts = {'full_requested': 6, 'full_delivered': 6, 'full_offset': 6,
+              'short_requested': 16, 'short_delivered': 8, 'short_offset': 14,
+              'zero_delivered': 0, 'zero_offset': 14, 'fault_errno': errno.EFAULT,
+              'fault_offset': 14, 'eof_delivered': 0, 'eof_offset': source_size,
+              'source_size': source_size}
+    expected = {'format', 'scope'} | set(COUNTED_READ_OBSERVATIONS) | \
+        set(COUNTED_READ_UNQUALIFIED) | set(counts)
+    require(isinstance(value, dict) and set(value) == expected and
+            type(value.get('format')) is int and value['format'] == 1 and
+            value.get('scope') == 'fixture-anonymous' and
+            all(value.get(key) is True for key in COUNTED_READ_OBSERVATIONS) and
+            all(value.get(key) is False for key in COUNTED_READ_UNQUALIFIED),
+            'bounded counted-read evidence is incomplete or expands its scope')
+    require(type(source_size) is int and source_size > 14 and
+            all(type(value.get(key)) is int and value[key] == expected_value
+                for key, expected_value in counts.items()),
+            'counted-read delivery, shared cursor, or selected-source extent differs')
+    return value
+
+
+def validate_final(value, *, counted_read=False):
+    require(type(counted_read) is bool, 'invalid counted-read fixture selection')
     require(isinstance(value, dict) and value.get('passed') is True, 'actual Server fixture did not pass')
     observations = value.get('observations')
     require(isinstance(observations, dict) and type(observations.get('checks')) is int and
@@ -176,6 +203,12 @@ def validate_final(value):
             type(observations.get('client_status')) is int and observations['client_status'] == 0,
             'actual Server execution or explicit qualification boundary is incomplete')
     validate_readonly_transport(observations.get('readonly_transport'))
+    if counted_read:
+        validate_counted_read_delivery(observations.get('counted_read_delivery'),
+            observations['readonly_transport']['regular_stat']['size'])
+    else:
+        require('counted_read_delivery' not in observations,
+                'unrequested counted-read fixture evidence')
     return observations
 
 
@@ -367,7 +400,8 @@ def cleanup_prefix(path, pin, uid, gid):
             'exact_root_retired': True, 'server_diagnostic': diagnostic}
 
 
-def validate_result(value, binding=None):
+def validate_result(value, binding=None, *, counted_read=False):
+    require(type(counted_read) is bool, 'invalid counted-read fixture selection')
     require(isinstance(value, dict) and value.get('kind') == 'darling-composefs-actual-native-server' and
             value.get('status') == 'completed' and value.get('server_startup_joined') is True and
             all(value.get(key) is False for key in QUALIFICATIONS) and
@@ -377,7 +411,12 @@ def validate_result(value, binding=None):
                 'legacy_lower_unchanged')),
             'actual Server proof is incomplete or expands guest qualification')
     validate_build(value.get('build'), binding)
-    validate_final({'passed': True, 'observations': value.get('observations')})
+    validate_final({'passed': True, 'observations': value.get('observations')}, counted_read=counted_read)
+    command = value.get('command', [])
+    require(isinstance(command, list) and
+            command.count('--counted-read-fixture') == (1 if counted_read else 0) and
+            (not counted_read or command[-1] == '--counted-read-fixture'),
+            'counted-read fixture invocation differs from its selected profile')
     validate_ready(value.get('ready'), value.get('initial'), value.get('owner', {}))
     startup.validate_selector(value, invocation='--installed')
     owner = value['owner']
@@ -437,6 +476,8 @@ def run_case(root, fixture, uid, gid):
     try:
         require(uid == gid == 1001 and root.parent == Path('/root'), 'unexpected actual Server fixture context')
         supplied = fixture['server_startup']
+        counted_read = supplied.get('counted_read_fixture', False)
+        require(type(counted_read) is bool, 'invalid counted-read fixture selection')
         executable, receipt_path = Path(supplied['fixture']), Path(supplied['receipt'])
         binary = backing.read_regular(executable, MAX_BINARY)
         receipt_raw = backing.read_regular(receipt_path, MAX_RECEIPT)
@@ -477,6 +518,8 @@ def run_case(root, fixture, uid, gid):
             '--installed', str(inputs['generation']), selection['generation_id'], selection['manifest_sha256'],
             str(inputs['image_path']), image['digest'], str(inputs['target']), str(uid), str(gid),
             str(inputs['installed']), str(inputs['legacy_lower']), str(prefix / 'mount')]
+        if counted_read:
+            command.append('--counted-read-fixture')
         result['command'] = command
         actor = startup.Actor(command)
         result['initial'] = actor.receive()
@@ -489,7 +532,7 @@ def run_case(root, fixture, uid, gid):
         result['live_gc'] = startup.gc_observation(probe, inputs['repo'], image['digest'], inputs['parts'],
                                                   inputs['built']['images'], retained=True)
         actor.release(b'G')
-        result['observations'] = validate_final(actor.receive(seconds=40))
+        result['observations'] = validate_final(actor.receive(seconds=40), counted_read=counted_read)
         actor.kill_parent()
         result['terminal'] = actor.finish(-signal.SIGKILL)
         actor.close()
@@ -540,7 +583,7 @@ def run_case(root, fixture, uid, gid):
     backing.compact_command_duplicates(result)
     if result['server_startup_joined']:
         try:
-            validate_result(result)
+            validate_result(result, counted_read=counted_read)
         except (ValueError, KeyError, TypeError) as error:
             # Return every measured phase even when the final evidence join
             # refuses; the enclosing authority report owns failure transport.

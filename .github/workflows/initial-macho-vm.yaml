@@ -1,8 +1,8 @@
-name: Initial Mach-O authenticated cwd on Linux 7.3
+name: File I/O foundation on Linux 7.3
 
 on:
   push:
-    branches: [test/sudo-initial-macho-cwd-linux73]
+    branches: [test/sudo-file-io-linux73]
 
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   linux73_initial_macho:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-initial-macho-cwd-linux73'
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-file-io-linux73'
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 180
@@ -57,6 +57,8 @@ jobs:
           python3 -I -B tools/upstream-sudo/initial-macho/tests.py
           timeout -s KILL 180 sh src/external/darlingserver/tests/run-readonly-filesystem-protocol.sh
           DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" timeout -s KILL 180 \
+            sh src/external/darlingserver/tests/run-open-file-description.sh
+          DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" timeout -s KILL 180 \
             sh src/external/darlingserver/tests/run-process-filesystem.sh
           timeout -s KILL 60 sh src/external/xnu/darling/tests/readonly-descriptor/run-host.sh \
             "$GITHUB_WORKSPACE/src/external/darlingserver" cc
@@ -64,6 +66,8 @@ jobs:
             "$GITHUB_WORKSPACE/src/external/darlingserver"
           timeout -s KILL 60 python3 src/external/xnu/darling/tests/recorded-stat/run-host.py cc
           timeout -s KILL 60 sh src/external/xnu/darling/tests/vchroot/run-host.sh cc
+          timeout -s KILL 60 python3 src/external/xnu/darling/tests/readonly-open/run-host.py \
+            "$GITHUB_WORKSPACE/src/external/darlingserver"
           sh src/external/xnu/darling/tests/read-count/run-host.sh cc
           sh src/external/xnu/darling/tests/rpc-receive-s2c/run-host.sh "$GITHUB_WORKSPACE/src/external/darlingserver"
           cc -std=c11 -Wall -Wextra -Werror -Isrc/startup/mldr \
@@ -106,9 +110,9 @@ jobs:
         run: |
           set -euo pipefail
           {
-            printf '# Initial Mach-O authenticated cwd on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
+            printf '# File I/O foundation on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
             printf 'Run: %s:%s\n\nCore build: %s\n\nInitial execution: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$CORE_OUTCOME" "$INVESTIGATION_OUTCOME"
-            printf 'The isolated core enables authenticated cwd and relative stat/lstat and checks exported libc entry points plus both syscall layouts. Unsupported managed native pathname operations refuse before consulting a stale native cwd. Signing enforcement precedes Process construction. Signed, unsigned and tampered owned images share the production loader. Only a completed validated run qualifies this bounded opt-in profile. Default public routing, public getcwd/open/read, managed exec, fork inheritance, launchd, sudo and production selection remain unqualified. The fixed VM has no guest network or host directory shares. No cache or artifact upload is used.\n'
+            printf 'This run checks generated cwd-open and descriptor routing, counted sequential delivery through the actual native Server, and the established signed cwd/stat profile. New public-open wrappers remain disabled in the runtime build; native wrapper controls exercise their bounded contract separately. General public file I/O, managed exec and unchanged sudo remain unqualified. No cache or artifact upload is used.\n'
           } >> "$GITHUB_STEP_SUMMARY"
           for name in core-build-receipt.json core-build-inventory.json runtime-manifest.json native-runtime.json; do
             if [[ -f "$RUNNER_TEMP/initial-macho-core/$name" ]]; then

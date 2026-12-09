@@ -8,8 +8,11 @@ import copy
 import errno
 import importlib.util
 from pathlib import Path
+import shutil
 import signal
+import tempfile
 import unittest
+from unittest.mock import patch
 
 
 HERE = Path(__file__).resolve().parent
@@ -51,7 +54,7 @@ def binding_model(build):
     return copy.deepcopy(binding)
 
 
-def model():
+def model(*, counted_read=False):
     """A deliberately invented record, never a replacement for a VM receipt."""
     selected = 'a' * 64
     root = '/root/darling-image-control-server-normal'
@@ -121,10 +124,113 @@ def model():
         value[name] = {'selected_unique_retained': retained, 'selected_image_retained': retained,
             'remaining_generation_preserved': True, 'observer_outside_instance': True,
             'image_lock': lock, 'lock_observations': [copy.deepcopy(lock)]}
+    if counted_read:
+        value['command'].append('--counted-read-fixture')
+        value['observations']['counted_read_delivery'] = {
+            'format': 1, 'scope': 'fixture-anonymous',
+            **{key: True for key in api.COUNTED_READ_OBSERVATIONS},
+            **{key: False for key in api.COUNTED_READ_UNQUALIFIED},
+            'full_requested': 6, 'full_delivered': 6, 'full_offset': 6,
+            'short_requested': 16, 'short_delivered': 8, 'short_offset': 14,
+            'zero_delivered': 0, 'zero_offset': 14,
+            'fault_errno': errno.EFAULT, 'fault_offset': 14,
+            'eof_delivered': 0, 'eof_offset': 42, 'source_size': 42}
     return value
 
 
 class ActualServerEvidence(unittest.TestCase):
+    def test_selected_counted_mode_reaches_the_actual_server_launch(self):
+        # Execute the real command-construction path and stop at Actor before
+        # launching anything. Installation preparation and ownership changes
+        # are modeled; no native identity or mount operation is performed.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            binary = b'\x7fELF-inert-counted-control'
+            build = build_model()['receipt']
+            build['binaries']['server-startup-test']['packaged'] = api.reference(binary)
+            executable, receipt = root / 'fixture', root / 'build.json'
+            executable.write_bytes(binary)
+            receipt.write_bytes(api.encoded(build))
+            make_directory = tempfile.mkdtemp
+            inputs = {'image': {'digest': 'a' * 64},
+                'selection': {'generation_id': 'b' * 32, 'manifest_sha256': 'c' * 64},
+                'built': {}, 'parts': {}, 'selector': {}, 'helper_sha256': 'd' * 64,
+                **{name: root / name for name in ('generation', 'image_path', 'target', 'installed')}}
+            for selected in (False, True):
+                supplied = {'fixture': str(executable), 'fixture_sha256': api.sha256(binary),
+                    'receipt': str(receipt), 'receipt_sha256': api.sha256(receipt.read_bytes())}
+                if selected:
+                    supplied['counted_read_fixture'] = True
+                fixture = {'server_startup': supplied, 'probe': root / 'unused-probe',
+                    'runtime': {'loader': '/modeled-loader', 'library_path': '/modeled-runtime'}}
+                with self.subTest(selected=selected), \
+                        patch.object(api.tempfile, 'mkdtemp',
+                            side_effect=lambda **kwargs: make_directory(prefix=kwargs['prefix'], dir=directory)), \
+                        patch.object(api.os, 'fchown'), \
+                        patch.object(api.startup, 'installation_fixture', return_value=copy.deepcopy(inputs)), \
+                        patch.object(api.startup, 'Actor', side_effect=ValueError('test stopped at launch')) as launch, \
+                        patch.object(api, 'cleanup_prefix', side_effect=lambda path, *args: shutil.rmtree(path)), \
+                        patch.object(api.native, 'cleanup', side_effect=lambda path, *args: shutil.rmtree(path)):
+                    result = api.run_case(Path('/root/modeled-input'), fixture, 1001, 1001)
+                self.assertEqual(result['error'], 'ValueError: test stopped at launch')
+                launch.assert_called_once()
+                command = launch.call_args.args[0]
+                self.assertEqual(command, result['command'])
+                self.assertEqual(command.count('--counted-read-fixture'), int(selected))
+                self.assertEqual(len(command), 16 + int(selected))
+                self.assertEqual(command[-1], '--counted-read-fixture' if selected else
+                                 str(Path(result['prefix_fixture']['path']) / 'mount'))
+                self.assertFalse(result['server_startup_joined'])
+
+    def test_counted_read_requires_its_selected_invocation_and_complete_bounded_evidence(self):
+        api.validate_result(model())
+        api.validate_result(model(counted_read=True), counted_read=True)
+        for selected, supplied in ((False, True), (True, False)):
+            with self.subTest(selected=selected, supplied=supplied), self.assertRaises(ValueError):
+                api.validate_result(model(counted_read=supplied), counted_read=selected)
+        for change in ('omitted-flag', 'duplicate-flag', 'misplaced-flag', 'missing-evidence'):
+            value = model(counted_read=True)
+            if change == 'omitted-flag':
+                value['command'].pop()
+            elif change == 'duplicate-flag':
+                value['command'].append('--counted-read-fixture')
+            elif change == 'misplaced-flag':
+                value['command'].insert(0, value['command'].pop())
+            else:
+                del value['observations']['counted_read_delivery']
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                api.validate_result(value, counted_read=True)
+
+    def test_counted_read_counts_cursor_and_source_extent_must_agree(self):
+        proof = model(counted_read=True)['observations']['counted_read_delivery']
+        for key, number in proof.items():
+            if type(number) is not int:
+                continue
+            for replacement in (None, True, number + 1):
+                value = model(counted_read=True)
+                value['observations']['counted_read_delivery'][key] = replacement
+                with self.subTest(key=key, replacement=replacement), self.assertRaises(ValueError):
+                    api.validate_result(value, counted_read=True)
+        value = model(counted_read=True)
+        value['observations']['readonly_transport']['regular_stat']['size'] += 1
+        with self.assertRaises(ValueError):
+            api.validate_result(value, counted_read=True)
+
+    def test_counted_read_cannot_promote_general_scope_or_skip_controls(self):
+        for fields, replacements in ((api.COUNTED_READ_OBSERVATIONS, (None, False, 1)),
+                                    (api.COUNTED_READ_UNQUALIFIED, (None, True, 0))):
+            for key in fields:
+                for replacement in replacements:
+                    value = model(counted_read=True)
+                    value['observations']['counted_read_delivery'][key] = replacement
+                    with self.subTest(key=key, replacement=replacement), self.assertRaises(ValueError):
+                        api.validate_result(value, counted_read=True)
+        for key, replacement in (('scope', 'general'), ('extra', True)):
+            value = model(counted_read=True)
+            value['observations']['counted_read_delivery'][key] = replacement
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api.validate_result(value, counted_read=True)
+
     def test_readonly_transport_cannot_be_missing_or_partially_observed(self):
         for replacement in (None, {}, False):
             value = model()

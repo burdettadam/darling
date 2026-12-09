@@ -24,8 +24,8 @@ REF = 'refs/heads/test/sudo-composefs-linux73'
 WORKFLOW = 'Composefs investigation on Linux 7.3'
 AUTHORITY_REF = 'refs/heads/test/sudo-composefs-authority-linux73'
 AUTHORITY_WORKFLOW = 'Composefs authority on Linux 7.3'
-INITIAL_MACHO_REF = 'refs/heads/test/sudo-initial-macho-cwd-linux73'
-INITIAL_MACHO_WORKFLOW = 'Initial Mach-O authenticated cwd on Linux 7.3'
+INITIAL_MACHO_REF = 'refs/heads/test/sudo-file-io-linux73'
+INITIAL_MACHO_WORKFLOW = 'File I/O foundation on Linux 7.3'
 SERVER = 'src/external/darlingserver'
 RUST_VERSION = '1.100.1'
 UPSTREAM_REV = '9e20e108876790b34500e24607a76ff2e5377fc5'
@@ -903,7 +903,8 @@ def verify_native(value, contract):
                     'native Server startup outcome is absent or disagrees with completion')
             if value['status'] == 'completed':
                 load('composefs_native_server_result', HERE / 'server.py').validate_result(
-                    value.get('authority', {}).get('server_startup'), contract['server_startup'])
+                    value.get('authority', {}).get('server_startup'), contract['server_startup'],
+                    counted_read='retained_memory' in contract)
         else:
             require('server_startup_joined' not in value and
                     'server_startup' not in value.get('authority', {}),
@@ -971,11 +972,19 @@ def verify_guest(work, contract, transport, observation):
         validate_retained_memory_result(report.get('retained_memory_probe'), contract, report['input_sha256'])
         require(report.get('retained_memory_anonymous_qualified') is True,
                 'guest retained-memory profile did not complete')
+        require(report.get('counted_read_fixture_joined') is True and
+                report.get('counted_read_delivery') ==
+                    native.get('authority', {}).get('server_startup', {}).get('observations', {}).get('counted_read_delivery') and
+                isinstance(report.get('counted_read_delivery'), dict),
+                'guest counted-read result is absent or differs from native Server execution')
         observation.update(retained_memory_probe=report['retained_memory_probe'],
-                           retained_memory_anonymous_qualified=True)
+                           retained_memory_anonymous_qualified=True,
+                           counted_read_delivery=report['counted_read_delivery'],
+                           counted_read_fixture_joined=True)
     else:
         require(all(key not in report for key in ('retained_memory', 'retained_memory_probe',
-                    'retained_memory_anonymous_qualified')), 'unrequested retained-memory guest evidence')
+                    'retained_memory_anonymous_qualified', 'counted_read_delivery',
+                    'counted_read_fixture_joined')), 'unrequested retained-memory guest evidence')
     for channel in ('stdout', 'stderr'):
         name = 'native.json' if channel == 'stdout' else 'native.stderr'
         require(report.get('native_' + channel + '_sha256') == transport['files'][name]['sha256'],

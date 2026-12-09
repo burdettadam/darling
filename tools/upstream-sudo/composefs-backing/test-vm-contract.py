@@ -288,7 +288,7 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(api.workflow_profile(authority=True, server_startup=True),
                          (api.AUTHORITY_REF, api.AUTHORITY_WORKFLOW))
         self.assertEqual(api.workflow_profile(authority=True, server_startup=True, initial_macho=True),
-                         ('refs/heads/test/sudo-initial-macho-cwd-linux73', 'Initial Mach-O authenticated cwd on Linux 7.3'))
+                         ('refs/heads/test/sudo-file-io-linux73', 'File I/O foundation on Linux 7.3'))
         for options in ({'server_startup': True}, {'initial_macho': True},
                         {'authority': True, 'initial_macho': True}):
             with self.subTest(options=options), self.assertRaises(ValueError):
@@ -342,7 +342,8 @@ class ContractTests(unittest.TestCase):
         server, initial = Mock(), Mock()
         with patch.object(api, 'load', return_value=server), patch.object(api, 'initial_macho_fixture', return_value=initial):
             api.verify_native(native, value)
-        server.validate_result.assert_called_once_with(native['authority']['server_startup'], value['server_startup'])
+        server.validate_result.assert_called_once_with(native['authority']['server_startup'], value['server_startup'],
+                                                     counted_read=False)
         initial.validate_result.assert_called_once_with(proof, value['initial_macho'])
         for field in ('initial_macho_joined', 'macho_initial_execution_qualified'):
             for changed in (None, False, 0, 1):
@@ -620,7 +621,34 @@ class ContractTests(unittest.TestCase):
         with patch.object(api, 'load', return_value=verifier):
             api.verify_native(dict(native, server_startup_joined=True,
                                    authority={'server_startup': proof}), value)
-        verifier.validate_result.assert_called_once_with(proof, value['server_startup'])
+        verifier.validate_result.assert_called_once_with(proof, value['server_startup'], counted_read=False)
+
+    def test_retained_memory_profile_requires_the_bound_counted_server_result(self):
+        server_controls = api.load('composefs_counted_server_contract', HERE / 'test-server-contract.py')
+        value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
+        proof = server_controls.model(counted_read=True)
+        value['server_startup'] = server_controls.binding_model(proof['build'])
+        native = dict(receipt(value), server_startup_joined=True,
+            initial_macho_joined=True, macho_initial_execution_qualified=True,
+            initial_macho_binding_sha256=api.sha256(api.encoded(value['initial_macho'])),
+            authority={'server_startup': proof, 'initial_macho': {'modeled': True},
+                       'initial_macho_joined': True, 'macho_initial_execution_qualified': True})
+        # The real Server verifier must join the source-bound profile to its
+        # actual invocation and counted result. Only the unrelated initial
+        # Mach-O fixture validation is stubbed in this offline control.
+        with patch.object(api, 'initial_macho_fixture', return_value=Mock()):
+            api.verify_native(native, value)
+            for change in ('default-server', 'missing-counts', 'changed-cursor'):
+                changed = copy.deepcopy(native)
+                server = changed['authority']['server_startup']
+                if change == 'default-server':
+                    changed['authority']['server_startup'] = server_controls.model()
+                elif change == 'missing-counts':
+                    del server['observations']['counted_read_delivery']
+                else:
+                    server['observations']['counted_read_delivery']['short_offset'] = 22
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    api.verify_native(changed, value)
 
     def test_openssl_static_closure_preserves_named_archive_order_and_repeats(self):
         # Ubuntu 26.04 libcrypto.pc uses GNU's named static archive form; the

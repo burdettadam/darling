@@ -285,6 +285,9 @@ def run():
         if 'retained_memory' in value:
             api.validate_retained_memory_result(report['retained_memory_probe'], value, report['input_sha256'])
             report['retained_memory_anonymous_qualified'] = True
+            if native['status'] == 'completed':
+                report['counted_read_delivery'] = native['authority']['server_startup']['observations']['counted_read_delivery']
+                report['counted_read_fixture_joined'] = True
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         report.update(status='failed' if report['native_launched'] else 'blocked',
                       error=type(error).__name__ + ': ' + str(error))
