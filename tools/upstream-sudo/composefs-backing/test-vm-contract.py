@@ -10,6 +10,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
@@ -122,6 +123,59 @@ def server_payload(directory, value):
 
 
 class ContractTests(unittest.TestCase):
+    def test_guest_authority_handoff_preserves_the_selected_source_profile(self):
+        guest = api.load('composefs_guest_source_handoff_test', HERE / 'vm-guest.py')
+        controller = api.authority_controller()
+        checkout = HERE.parents[2]
+        read_text = Path.read_text
+
+        def identity_map(path, *args, **kwargs):
+            if str(path) in ('/proc/self/uid_map', '/proc/self/gid_map'):
+                return '0 0 4294967295\n'
+            return read_text(path, *args, **kwargs)
+
+        for startup, initial, retained, omit_flag in ((False, False, False, False),
+                (True, False, False, False), (True, True, False, False),
+                (True, True, True, False), (True, True, True, True)):
+            with self.subTest(startup=startup, initial=initial, retained=retained, omit_flag=omit_flag):
+                value = contract(True, server_startup=startup, initial_macho=initial, retained_memory=retained)
+                files = api.source_inventory(checkout, committed=False, authority=True,
+                    server_startup=startup, initial_macho=initial, retained_memory=retained)
+                value.update(source_files=files, source_digest=api.sha256(api.encoded(files)))
+                value['build']['lockfile_sha256'] = files[api.MODULE + '/probe/Cargo.lock']
+                if retained:
+                    value['retained_memory']['source_sha256'] = files[api.RETAINED_MEMORY_MODULE + '/probe.c']
+                api.validate_contract(value)
+                with patch.object(guest, 'CHECKOUT', checkout):
+                    command = guest.native_command(value, api.execution_timeouts(
+                        initial_macho=initial, retained_memory=retained))
+                self.assertEqual('--retained-memory-probe' in command, retained)
+                if omit_flag:
+                    command.remove('--retained-memory-probe')
+                args = controller.parse_arguments(command[command.index('--checkout'):])
+                # Exercise the actual controller source check, with only its
+                # VM entry observations supplied by the unit fixture. Stop at
+                # the first payload read, before runtime preparation or launch.
+                with patch.object(controller, 'sys', SimpleNamespace(
+                            flags=SimpleNamespace(isolated=True), dont_write_bytecode=True)), \
+                        patch.object(controller, 'platform', SimpleNamespace(machine=lambda: 'x86_64')), \
+                        patch.object(controller.shared, 'credentials', return_value={'uids': [0] * 4, 'gids': [0] * 4}), \
+                        patch.object(Path, 'read_text', identity_map), \
+                        patch.object(controller, 'os', SimpleNamespace(stat=lambda path: SimpleNamespace(st_ino=1))), \
+                        patch.object(controller.resource, 'setrlimit'), \
+                        patch.object(controller, 'source_files', return_value=value['authority']['source_files']), \
+                        patch.object(controller, 'read_regular', side_effect=ValueError('test reached payload input')) as payload:
+                    observed = controller.run(args)
+                expected = 'authority source binding differs' if omit_flag else 'test reached payload input'
+                self.assertEqual(observed['error'], 'ValueError: ' + expected)
+                self.assertEqual(observed['status'], 'blocked')
+                if omit_flag:
+                    payload.assert_not_called()
+                else:
+                    payload.assert_called_once_with(args.payload, 1024**2)
+                self.assertFalse(observed['authority_joined'])
+                self.assertFalse(observed['runtime_admitted'])
+
     def test_retained_memory_is_an_explicit_bound_profile_with_unchanged_defaults(self):
         ordinary = contract(True, server_startup=True, initial_macho=True)
         value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)

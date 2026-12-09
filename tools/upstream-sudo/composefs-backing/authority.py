@@ -387,6 +387,9 @@ def run(args):
     initial_options = [getattr(args, name, None) for name in
         ('initial_macho_binding', 'initial_macho_binding_sha256')]
     initial_enabled = any(value is not None for value in initial_options)
+    retained_enabled = getattr(args, 'retained_memory_probe', False)
+    source_options = {'committed': False, 'authority': True, 'server_startup': server_enabled,
+                      'initial_macho': initial_enabled, 'retained_memory': retained_enabled}
     result = {'kind': 'darling-composefs-authority-native', 'status': 'blocked', 'nonce': args.nonce,
         'source_digest': args.source_digest, 'authority_source_digest': args.authority_source_digest,
         'server_commit': args.server_commit, 'consumer_sha256': args.consumer_sha256,
@@ -411,6 +414,8 @@ def run(args):
                 'actual Server startup requires the complete binary/receipt invocation')
         require(not initial_enabled or (server_enabled and all(value is not None for value in initial_options)),
                 'initial Mach-O requires Server startup and a complete binding invocation')
+        require(type(retained_enabled) is bool and (not retained_enabled or initial_enabled),
+                'retained-memory source profile requires initial Mach-O')
         if server_enabled:
             require(all(isinstance(value, str) and re.fullmatch('[0-9a-f]{64}', value) for value in
                 (args.server_startup_sha256, args.server_startup_receipt_sha256)),
@@ -433,8 +438,7 @@ def run(args):
         require(os.stat('/proc/self/ns/user').st_ino == os.stat('/proc/1/ns/user').st_ino,
                 'authority user namespace differs from PID 1')
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-        before = backing.vm.source_inventory(args.checkout, committed=False, authority=True,
-                                            server_startup=server_enabled, initial_macho=initial_enabled)
+        before = backing.vm.source_inventory(args.checkout, **source_options)
         authority_before = source_files(args.checkout)
         require(sha256(encoded(before)) == args.source_digest and
                 sha256(encoded(authority_before)) == args.authority_source_digest, 'authority source binding differs')
@@ -500,8 +504,7 @@ def run(args):
                     row['selection']['manifest_sha256'], 'selected policy changed: ' + label)
             if 'tree' in row:
                 require(native.inventory(row['tree']) == row['projection'], 'native projection changed: ' + label)
-        require(backing.vm.source_inventory(args.checkout, committed=False, authority=True,
-                                           server_startup=server_enabled, initial_macho=initial_enabled) == before and
+        require(backing.vm.source_inventory(args.checkout, **source_options) == before and
                 source_files(args.checkout) == authority_before and
                 sha256(read_regular(args.consumer, MAX_CONSUMER)) == args.consumer_sha256 and
                 sha256(read_regular(args.mount_helper, backing.MAX_PROBE)) == args.mount_helper_sha256 and
@@ -557,7 +560,7 @@ def run(args):
     return result
 
 
-def main():
+def parse_arguments(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('checkout', 'payload', 'consumer', 'probe', 'probe-runtime', 'mount-helper'):
         parser.add_argument('--' + name, type=Path, required=True)
@@ -572,7 +575,13 @@ def main():
         parser.add_argument('--' + name)
     parser.add_argument('--initial-macho-binding', type=Path)
     parser.add_argument('--initial-macho-binding-sha256')
-    result = run(parser.parse_args())
+    parser.add_argument('--retained-memory-probe', action='store_true',
+                        help='include the optional VM probe sources in the bound source profile')
+    return parser.parse_args(argv)
+
+
+def main():
+    result = run(parse_arguments())
     sys.stdout.buffer.write(encoded(result))
     return 0 if result['status'] == 'completed' else 2
 

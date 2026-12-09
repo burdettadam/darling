@@ -156,6 +156,33 @@ def tools(*, startup=False):
     return result
 
 
+def native_command(value, timeouts):
+    authority_mode = value.get('mode') == 'authority'
+    command = ['/usr/bin/timeout', '-s', 'KILL', str(timeouts['native']), '/usr/bin/python3', '-I', '-B',
+        str(HERE / ('authority.py' if authority_mode else 'run.py')), '--checkout', str(CHECKOUT), '--probe', str(PROBE),
+        '--probe-sha256', value['probe_sha256'], '--probe-runtime', str(RUNTIME_MANIFEST),
+        '--probe-runtime-sha256', value['probe_runtime_sha256'], '--source-digest', value['source_digest'],
+        '--nonce', value['nonce'], '--actor-uid', str(value['actor_uid']), '--actor-gid', str(value['actor_gid']),
+        '--payload', str(PAYLOAD), '--payload-sha256', value['payload_sha256']]
+    if authority_mode:
+        bound = value['authority']
+        command += ['--consumer', str(CONSUMER), '--consumer-sha256', bound['consumer_sha256'],
+                    '--mount-helper', str(MOUNT_HELPER), '--mount-helper-sha256', value['mount_helper_sha256'],
+                    '--authority-source-digest', bound['source_digest'], '--server-commit', bound['server_commit']]
+    if 'server_startup' in value:
+        bound = value['server_startup']
+        command += ['--server-startup-test', str(SERVER_PAYLOAD / 'server-startup-test'),
+                    '--server-startup-sha256', bound['binaries']['server-startup-test']['sha256'],
+                    '--server-startup-receipt', str(SERVER_PAYLOAD / 'build-receipt.json'),
+                    '--server-startup-receipt-sha256', bound['build_receipt']['sha256']]
+    if 'initial_macho' in value:
+        command += ['--initial-macho-binding', str(INITIAL_MACHO_PAYLOAD / 'binding.json'),
+                    '--initial-macho-binding-sha256', sha256(encoded(value['initial_macho']))]
+    if 'retained_memory' in value:
+        command.append('--retained-memory-probe')
+    return command
+
+
 def run():
     report = {'format': 1, 'kind': 'darling-composefs-linux-vm-result', 'status': 'blocked',
               'native_launched': False, 'native_process_reaped': False, 'source_stable': False,
@@ -210,26 +237,7 @@ def run():
         write_result('sources-before.json', before)
         write_result('tools-before.json', tools_before)
         report['kernel'] = kernel_before
-        command = ['/usr/bin/timeout', '-s', 'KILL', str(timeouts['native']), '/usr/bin/python3', '-I', '-B',
-            str(HERE / ('authority.py' if authority_mode else 'run.py')), '--checkout', str(CHECKOUT), '--probe', str(PROBE),
-            '--probe-sha256', value['probe_sha256'], '--probe-runtime', str(RUNTIME_MANIFEST),
-            '--probe-runtime-sha256', value['probe_runtime_sha256'], '--source-digest', value['source_digest'],
-            '--nonce', value['nonce'], '--actor-uid', str(value['actor_uid']), '--actor-gid', str(value['actor_gid']),
-            '--payload', str(PAYLOAD), '--payload-sha256', value['payload_sha256']]
-        if authority_mode:
-            bound = value['authority']
-            command += ['--consumer', str(CONSUMER), '--consumer-sha256', bound['consumer_sha256'],
-                        '--mount-helper', str(MOUNT_HELPER), '--mount-helper-sha256', value['mount_helper_sha256'],
-                        '--authority-source-digest', bound['source_digest'], '--server-commit', bound['server_commit']]
-        if 'server_startup' in value:
-            bound = value['server_startup']
-            command += ['--server-startup-test', str(SERVER_PAYLOAD / 'server-startup-test'),
-                        '--server-startup-sha256', bound['binaries']['server-startup-test']['sha256'],
-                        '--server-startup-receipt', str(SERVER_PAYLOAD / 'build-receipt.json'),
-                        '--server-startup-receipt-sha256', bound['build_receipt']['sha256']]
-        if 'initial_macho' in value:
-            command += ['--initial-macho-binding', str(INITIAL_MACHO_PAYLOAD / 'binding.json'),
-                        '--initial-macho-binding-sha256', sha256(encoded(value['initial_macho']))]
+        command = native_command(value, timeouts)
         report.update(command=command, native_launched=True)
         inherited_umask = os.umask(0o077)
         try:
