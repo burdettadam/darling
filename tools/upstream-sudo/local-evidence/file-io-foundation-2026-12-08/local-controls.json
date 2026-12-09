@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "profile": "file-io-foundation-local-controls",
+  "date": "2026-12-08",
+  "sources": {
+    "root": "0942914968f021da05d20182f6dc21c4bbb0ba21",
+    "server": "77c975b8c1e412d17db07835888e8ccec5d2ad54",
+    "xnu": "ac8017f043b409427d4bd22de30f3636985452fd"
+  },
+  "server": {
+    "controls": {
+      "generator": 15,
+      "wire": 462,
+      "no_cloexec": 7,
+      "dispatch": 227,
+      "queue": 24,
+      "registration": 24,
+      "process": 446,
+      "open_description": 342
+    },
+    "failures": 0,
+    "prior_wire_schemas_unchanged": 139,
+    "logs": {
+      "composed-protocol.log": {
+        "bytes": 62114,
+        "sha256": "09a95daa2aaf130f08c10b86593f007ac0b6bd8073eb5441f9fe62658c1836dc"
+      },
+      "composed-process.log": {
+        "bytes": 35705,
+        "sha256": "0ed3ac059d88010e6f5f7d45bf87192a6367cc4e4a53af743e7e0f936ba3d145"
+      },
+      "composed-open-description.log": {
+        "bytes": 27715,
+        "sha256": "9498ad68a29e82cfd79083b9646b56109fe9c532e4695536afd65bf686a3af36"
+      }
+    }
+  },
+  "xnu": {
+    "wrappers": {
+      "default": {
+        "checks": 17,
+        "failed": 0
+      },
+      "dyld": {
+        "checks": 17,
+        "failed": 0
+      },
+      "candidate": {
+        "checks": 39,
+        "failed": 0
+      }
+    },
+    "descriptor_adapter": {
+      "checks": 222,
+      "failed": 41,
+      "same_failed_labels_and_order_as_baseline": true
+    },
+    "recorded_stat": {
+      "checks": 62,
+      "failed": 34,
+      "same_failed_labels_and_order_as_baseline": true
+    },
+    "logs": {
+      "wrappers-native-parity-first.log": {
+        "bytes": 8138,
+        "sha256": "fad3f686125f2b50383d03fa2b9759b6e564e75f8904200d93522b7522231d7e"
+      },
+      "descriptor-native-parity.log": {
+        "bytes": 3592,
+        "sha256": "2699cd63d9e19964b98cf5293d6068330800481c82c7b82b3db6facd3f4c0ffb"
+      },
+      "stat-native-parity.log": {
+        "bytes": 3078,
+        "sha256": "ecc90b9925e5b8cbad96eeff7268b2b6f2cdad4bbd5ae5416d4477982a08e156"
+      }
+    }
+  },
+  "root": {
+    "component_tests": {
+      "run": 152,
+      "passed": 151,
+      "skipped": 1,
+      "failed": 0
+    },
+    "identity_followup": {
+      "run": 40,
+      "passed": 39,
+      "skipped": 1,
+      "failed": 0
+    }
+  },
+  "qualification": {
+    "local_component_controls_only": true,
+    "actual_guest_execution": false,
+    "general_public_file_io": false,
+    "managed_exec": false,
+    "production_activation": false,
+    "unchanged_sudo_rerun": false
+  }
+}

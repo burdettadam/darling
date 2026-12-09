@@ -5,7 +5,81 @@ Resume from the live head of `work/sudo-protected-composefs-runtime`; load only
 the detail needed for the current task. The [previous detailed checkpoint](CHECKPOINT-HISTORY-THROUGH-2026-12-05-PARALLEL.md)
 and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 
-## Current milestone: authenticated cwd and relative metadata
+## Current milestone: counted read foundation and dormant file operations
+
+| Component/profile | Exact published commit | State |
+| --- | --- | --- |
+| Server `work/sudo-file-io-foundation` | `77c975b8c1e412d17db07835888e8ccec5d2ad54` | Combined native component controls passed |
+| XNU `work/sudo-public-file-open` | `76621b59879579216af99ec412a9e3035f8f28af` | Focused wrapper controls and host-layout correction passed; option defaults OFF |
+| Root `test/sudo-file-io-linux73` | `d56f1771183a5c09f12b9b5eb026f3f9b5a81504` | [Run 48226987222](https://github.com/burdettadam/darling/actions/runs/48226987222), job 148041059730: native controls and full builds passed; actual Server execution failed |
+| Root `work/sudo-file-io-reporting` | `25b23df405fbf7c55f964a67f4ffc8e376a916f5` | Reporting correction: 40 tests passed, one existing skip; saved failed-receipt replay passed |
+
+- The existing Server worker joins counted delivery to the prepared sequential
+  read transaction. Its controlled fixture checks full and short completion,
+  shared position, zero-length requests, source EOF and failed delivery. This
+  does not activate public read. [Implementation scope](FILE-IO-FOUNDATION-2026-12-08.md).
+- Cwd-aware open and namespace-aware descriptor classification append two
+  operations while retaining all 139 previous wire schemas. Capability 32768
+  identifies the addition; complete and Legacy masks are 65535 and 57344.
+- The XNU candidate covers bounded read-only open, both fstat layouts, flags,
+  position and supported aliases. Explicit Native namespace callbacks retain
+  ordinary native behavior. General Managed-to-Native and inherited descriptor
+  handling remain unqualified. `DARLING_TEST_PUBLIC_FILE_OPEN` stays OFF in the
+  runtime build; the established signed cwd/stat profile remains enabled.
+- Combined local Server controls passed: generator 15, wire 462, no-CLOEXEC 7,
+  dispatch 227, queue 24, registration 24, Process 446 and descriptions 342.
+  Final XNU wrapper controls passed 17 default, 17 dyld and 39 candidate cases.
+  The local adapter's 41 failures across 222 checks and recorded-stat's 34
+  failures across 62 checks match their unchanged baselines exactly. Root
+  component suites ran 152 tests: 151 passed and one existing skip. The focused
+  CI-identity follow-up passed 39 of 40 with the same existing skip.
+- The first hosted run passed the Server, descriptor-adapter, cwd and recorded
+  stat checks, then stopped when the new host wrapper fixture's scalar typedefs
+  conflicted with the current host headers. Its full log and metadata are
+  retained; [compact failed receipt](local-evidence/file-io-foundation-2026-12-08/first-workflow-failure.json).
+  XNU `76621b5` corrects four host-harness files using canonical Linux types;
+  both include-order/layout controls and all 17/17/39 wrapper controls pass.
+  Product source, existing assertions and runtime gates are unchanged.
+  [Correction receipt](local-evidence/file-io-foundation-2026-12-08/host-layout-correction.json).
+  In the corrected run, all hosted native controls, the full core build and the
+  actual native fixture source build passed. The actual Server fixture then
+  failed during memory-target setup before counted delivery; the signed guest
+  case did not run. The positive delivery profile remains unqualified.
+  [Preserved runtime failure](local-evidence/file-io-foundation-2026-12-08/second-workflow-failure.json).
+- The independent retained-memory experiment completed separately. Its result
+  does not qualify the failed actual-Server delivery path. The previous cwd
+  success below remains a separate, earlier result.
+- Root `25b23df` preserves the native failure in the host report before inspecting
+  completion-only fields. Its focused seven-scenario regression, affected VM
+  suite and replay of the saved failed run passed. The original receipts remain
+  unchanged and the runtime result remains failed. Independent source review
+  found no material issue. This reporting-only correction had no new hosted run;
+  the strict positive completion requirements remain unchanged.
+  [Correction receipt](local-evidence/file-io-foundation-2026-12-08/reporting-correction.json).
+- Next: complete the runtime memory owner and demonstrate actual Server counted
+  delivery. Then complete startup descriptor handling, connect public read, and
+  verify required directory and execution behavior.
+  See [file-data work](READ-DELIVERY-DESIGN-2026-12-08.md) and
+  [managed exec](MANAGED-EXEC-NEXT-2026-12-08.md).
+- Unchanged sudo was not rerun. Its complete acceptance ledger remains
+  **9 passed / 10 failed / 5 not run**; the replacement remains NOT_QUALIFIED.
+  The existing integration and upstream PR branches remain preserved.
+
+### Remaining work before replacement
+
+| Work area | Required result |
+| --- | --- |
+| Runtime delivery | Complete the memory-owner integration and pass actual Server full/short delivery and shared-position controls. |
+| File I/O and descriptors | Complete startup streams, ordinary public file and directory operations, descriptor inheritance and required writable runtime state; verify actual guest consumers. |
+| Managed execution | Complete ordinary guest execution and its image, cwd, descriptor and completion behavior through the existing lifecycle. |
+| Unchanged sudo acceptance | Pass the existing end-to-end command, interaction, installation and lifecycle matrix from the intended ordinary guest entry path. |
+
+These are substantial implementation and integration areas, not a count of
+remaining commits. Passing a component fixture does not rescore the full sudo
+ledger. The current evidence does not support a reliable percentage or delivery
+date for replacement.
+
+## Previous milestone: authenticated cwd and relative metadata
 
 | Component/profile | Exact published commit | State |
 | --- | --- | --- |

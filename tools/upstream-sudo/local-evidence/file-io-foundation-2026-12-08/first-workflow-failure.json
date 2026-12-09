@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "profile": "file-io-foundation",
+  "run": {
+    "id": 48225103659,
+    "head_sha": "0942914968f021da05d20182f6dc21c4bbb0ba21",
+    "head_branch": "test/sudo-file-io-linux73",
+    "status": "completed",
+    "conclusion": "failure",
+    "event": "push",
+    "html_url": "https://github.com/burdettadam/darling/actions/runs/48225103659"
+  },
+  "jobs": [
+    {
+      "id": 148034753842,
+      "name": "linux73_initial_macho",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 48225103659,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Prepare production core dependencies and fixed VM tools",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Materialize exact recursive core source and LFS inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Check initial image contracts and selected native controls",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 5
+        },
+        {
+          "name": "Build source-bound mldr dyld libSystem and owned policy caller",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Run selected native startup and initial Mach-O execution",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Preserve source build and initial execution evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "root": "0942914968f021da05d20182f6dc21c4bbb0ba21",
+    "server": "77c975b8c1e412d17db07835888e8ccec5d2ad54",
+    "xnu": "ac8017f043b409427d4bd22de30f3636985452fd"
+  },
+  "outcome": {
+    "stage": "native-wrapper-fixture-compilation",
+    "cause": "The host fixture defines kernel scalar types that conflict with the current Linux host headers.",
+    "core_build": "not_run",
+    "guest_execution": "not_run",
+    "test_assertions_removed": false
+  },
+  "retained_log": {
+    "bytes": 612370,
+    "sha256": "af68a22a37ee9d90dfdd3964e49d431fb2425564f7645c8ef0a5d62b55e27af0"
+  },
+  "qualification": {
+    "general_public_file_io": false,
+    "managed_exec": false,
+    "production_activation": false,
+    "unchanged_sudo_rerun": false,
+    "sudo": "NOT_QUALIFIED"
+  }
+}

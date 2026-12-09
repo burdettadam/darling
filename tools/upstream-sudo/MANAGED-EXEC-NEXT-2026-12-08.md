@@ -26,9 +26,11 @@ initial guest-root launch does not establish that result.
 | Root | `src/startup/mldr/mldr.c` and `initial_image.c`: loader handoff. |
 | Root | `tools/upstream-sudo/policy`: existing direct-policy acceptance cases. |
 
-The inspected Server and XNU trees are published at
-`4715771701a1733352579eafa8fbed6c3e106269` and
-`5ec1c6944fdec08aded8c55622ca8a06e988820e` respectively.
+The current file-I/O foundation Server and XNU trees are published at
+`77c975b8c1e412d17db07835888e8ccec5d2ad54` and
+`76621b59879579216af99ec412a9e3035f8f28af` respectively. The dormant open slice
+does not yet cover the ordinary read, non-CLOEXEC descriptor and spawn file-action
+behavior used by the existing execution path.
 
 ## Acceptance order
 

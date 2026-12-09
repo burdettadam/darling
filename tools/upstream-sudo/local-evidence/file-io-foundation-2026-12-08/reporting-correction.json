@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "date": "2026-12-08",
+  "profile": "file-io-reporting-correction",
+  "published_root": "25b23df405fbf7c55f964a67f4ffc8e376a916f5",
+  "branch": "work/sudo-file-io-reporting",
+  "parent": "d56f1771183a5c09f12b9b5eb026f3f9b5a81504",
+  "tree": "2d09e250e992a3d94f4d573b98681756de17dc0e",
+  "scope": {
+    "files_changed": 2,
+    "behavior": "Preserve the original native failure in the host observation before checking completion-only results.",
+    "runtime_implementation_changed": false,
+    "completion_requirements_preserved": true
+  },
+  "validation": {
+    "vm_suite": {
+      "run": 41,
+      "passed": 40,
+      "skipped": 1,
+      "failed": 0
+    },
+    "focused_scenarios": 7,
+    "independent_source_review": "passed",
+    "independent_test_rerun": false,
+    "saved_failure_replay": {
+      "run_id": 48226987222,
+      "result": "passed",
+      "native_status": "failed",
+      "original_guest_receipts_unchanged": true,
+      "counted_completion_promoted": false,
+      "new_runtime_execution": false
+    }
+  },
+  "qualification": {
+    "actual_server_counted_delivery": false,
+    "general_public_file_io": false,
+    "managed_exec": false,
+    "production_activation": false,
+    "unchanged_sudo_rerun": false,
+    "sudo": "NOT_QUALIFIED"
+  }
+}

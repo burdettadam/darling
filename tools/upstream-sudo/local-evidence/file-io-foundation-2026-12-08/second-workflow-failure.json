@@ -1,0 +1,111 @@
+{
+  "archive": {
+    "bytes": 62939421,
+    "job_log": {
+      "bytes": 47034714,
+      "sha256": "97d42a84502065e8ca1c5efc12b5bb7d134d31fc20117360a33eb15bc9bcf67f"
+    },
+    "sha256": "f8beec03370f9acf2975459f50f54e7db3c3b4ade9101b58c2f371e7cbbbe09c"
+  },
+  "binding_checks": {
+    "archive_groups_matched_original_receipts": true,
+    "core_receipt_joined": true,
+    "guest_input_sha256": "4c85eb82c7abb59d132083de7c23848750722a34cf262215731522f1445ca7b1",
+    "input_and_source_pins_joined": true,
+    "native_transport_hash_joined": true,
+    "source_digest": "a94bca39e315626b3813f3ac3d0d778c2e3c726ada8fac6cd51603ef52d56726"
+  },
+  "format": 1,
+  "outcome": {
+    "cause": "The native Server fixture could not complete its memory-target setup.",
+    "core_build": "completed",
+    "counted_delivery": "not_completed",
+    "host_diagnostic_ordering": "A later completion check hid the native fixture failure.",
+    "initial_macho_execution": "not_run",
+    "native_controls": "completed",
+    "native_server_fixture": "failed",
+    "stage": "native-server-fixture",
+    "standalone_memory_controls": "completed_separately",
+    "status": "failed"
+  },
+  "profile": "file-io-foundation",
+  "qualification": {
+    "general_public_file_io": false,
+    "managed_exec": false,
+    "production_activation": false,
+    "sudo": "NOT_QUALIFIED",
+    "unchanged_sudo_rerun": false
+  },
+  "receipts": {
+    "guest-input.json": {
+      "bytes": 32754,
+      "sha256": "4c85eb82c7abb59d132083de7c23848750722a34cf262215731522f1445ca7b1"
+    },
+    "guest/guest-report.json": {
+      "bytes": 29327,
+      "sha256": "1a6c97c0394b5ebe9a2c4199ba380367d7b210f64127b974e756282721efa806"
+    },
+    "guest/native.json": {
+      "bytes": 244595,
+      "sha256": "58b5b05913992731c46fe2b2787579264fc553473c6053a604ff2f89ebd847c9"
+    },
+    "guest/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initial-macho-core/core-build-receipt.json": {
+      "bytes": 1947,
+      "sha256": "2ce4fa360efa5de2ec5a1ad9ec37e12e46df9207463b5d310d71cd31b0480f96"
+    },
+    "report.json": {
+      "bytes": 27171,
+      "sha256": "bb7272da5707e28034f8d6505efecf96ee457f991f22c6e97c3b08390f38f211"
+    },
+    "server-startup/build-receipt.json": {
+      "bytes": 1239,
+      "sha256": "9e5ca8cc7c908ff3e32149edb2b60f93c39715f2fecadb4002f13f3c1a71c3ca"
+    },
+    "server-startup/initial-macho-receipt.json": {
+      "bytes": 741,
+      "sha256": "8ac1c45c5bd344b3a2104b0dcdc701f7ad12f8de8da8bdb4d5932655dc73ff19"
+    }
+  },
+  "sources": {
+    "root": "d56f1771183a5c09f12b9b5eb026f3f9b5a81504",
+    "server": "77c975b8c1e412d17db07835888e8ccec5d2ad54",
+    "xnu": "76621b59879579216af99ec412a9e3035f8f28af"
+  },
+  "step_logs": {
+    "core_build": {
+      "bytes": 2730,
+      "member": "linux73_initial_macho/6_Build source-bound mldr dyld libSystem and owned policy caller.txt",
+      "sha256": "13f83dee2c787ad7a4cec99417805d45eb343d089b08b14c9b0493e768226f69"
+    },
+    "guest_execution": {
+      "bytes": 33302,
+      "member": "linux73_initial_macho/7_Run selected native startup and initial Mach-O execution.txt",
+      "sha256": "7954cac511e66f47566571cd2389b586bb1c0641bd71f87d1a8379de7663591a"
+    },
+    "native_controls": {
+      "bytes": 218992,
+      "member": "linux73_initial_macho/5_Check initial image contracts and selected native controls.txt",
+      "sha256": "51cfb03f2680466b9360f1988839fe18b71c2c0ef98fc4ee408fd5464df82b6d"
+    }
+  },
+  "workflow": {
+    "branch": "test/sudo-file-io-linux73",
+    "conclusion": "failure",
+    "job_id": 148041059730,
+    "job_id_source": "Live GitHub run/jobs API metadata retained with the failed run.",
+    "job_id_verified_from_api": true,
+    "run_id": 48226987222,
+    "run_id_joined_from_host_receipt": true,
+    "status": "completed",
+    "url": "https://github.com/burdettadam/darling/actions/runs/48226987222"
+  },
+  "workflow_api": {
+    "bytes": 2582,
+    "file": "failed-run-48226987222/workflow-api.json",
+    "sha256": "29ab964126d6bddd90595c37123210aea3628f45cdc9b74a172f1b6a39ebb817"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "kind": "host-fixture-layout-correction",
+  "sources": {
+    "root": "d56f1771183a5c09f12b9b5eb026f3f9b5a81504",
+    "server": "77c975b8c1e412d17db07835888e8ccec5d2ad54",
+    "xnu": "76621b59879579216af99ec412a9e3035f8f28af"
+  },
+  "supersedes_failed_run": 48225103659,
+  "changed_files": [
+    "darling/tests/readonly-open/include-order.c",
+    "darling/tests/readonly-open/run-host.py",
+    "darling/tests/recorded-stat/layout.py",
+    "darling/tests/recorded-stat/run-host.py"
+  ],
+  "product_source_changed": false,
+  "existing_assertions_removed": false,
+  "runtime_gate_changed": false,
+  "validation": {
+    "original_header_failure_reproduced": {
+      "uapi_before": true,
+      "uapi_after": true
+    },
+    "corrected_uapi_include_orders": {
+      "before": "passed",
+      "after": "passed"
+    },
+    "raw_stat_layout_matches_host_uapi": true,
+    "wrappers": {
+      "default": {
+        "passed": 17,
+        "failed": 0
+      },
+      "dyld": {
+        "passed": 17,
+        "failed": 0
+      },
+      "candidate": {
+        "passed": 39,
+        "failed": 0
+      }
+    },
+    "recorded_stat": {
+      "checks": 62,
+      "failed": 34,
+      "ordered_failure_labels_equal_unchanged_baseline": true
+    },
+    "independent_review": "passed"
+  },
+  "logs": {
+    "include-order-original.log": {
+      "bytes": 3886,
+      "sha256": "d6a2b6e505831b9203c82368350566a95638a9ff7ce9cdd3cc3640357f934b83"
+    },
+    "wrappers-host-layout-fix.log": {
+      "bytes": 8369,
+      "sha256": "79fe11ef7e2b69f96669e7fee5882bf6498f085985208ac54859369fc8ca0511"
+    },
+    "stat-host-layout-fix.log": {
+      "bytes": 3084,
+      "sha256": "0ab71f85518bdd47a9e8af5f656c193a0c958066e4c28cd67e1a426ecbd62ee4"
+    },
+    "layout-independent-review.log": {
+      "bytes": 386,
+      "sha256": "c219818fd833e813d85fbf5fe03dd0b70a9d346e51fdd5b014994dd37be71e73"
+    }
+  },
+  "qualification": {
+    "general_public_file_io": false,
+    "managed_exec": false,
+    "production_activation": false,
+    "unchanged_sudo_rerun": false
+  }
+}
