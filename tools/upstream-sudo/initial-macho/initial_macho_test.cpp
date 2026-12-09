@@ -267,7 +267,8 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
     return readonly;
 }
 
-[[noreturn]] void child(int control, char** argv, uid_t uid, gid_t gid, bool pipeStreams, bool regularRead) {
+[[noreturn]] void child(int control, char** argv, uid_t uid, gid_t gid, bool pipeStreams,
+        bool regularRead, bool directoryDescriptions) {
     try {
         require(getpid() == 1 && getppid() == 0, "original child is PID namespace init");
         require(prctl(PR_CAP_AMBIENT, PR_CAP_AMBIENT_CLEAR_ALL, 0, 0, 0) == 0 && prctl(PR_SET_KEEPCAPS, 0) == 0 &&
@@ -304,7 +305,8 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
         // runtime. Direct exec preserves /proc/self/exe for mldr's unchanged
         // layout retry path. argv[1] is diagnostic: the sealed FD supplies it.
         execl(argv[14], argv[14],
-            "/initial-policy-caller", regularRead ? "caller-files" : pipeStreams ? "caller-streams" : "caller-memory",
+            "/initial-policy-caller", directoryDescriptions ? "caller-directories" :
+                regularRead ? "caller-files" : pipeStreams ? "caller-streams" : "caller-memory",
             static_cast<char*>(nullptr));
         throw std::runtime_error("native exec of source-bound mldr failed");
     } catch (const std::exception& error) {
@@ -429,7 +431,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
 
 int main(int argc, char** argv) {
     try {
-        const bool regularRead = argc == 21 && !strcmp(argv[20], "--regular-file-read");
+        const bool directoryDescriptions = argc == 22 && !strcmp(argv[21], "--directory-descriptions");
+        const bool regularRead = (argc == 21 || directoryDescriptions) && !strcmp(argv[20], "--regular-file-read");
         const bool pipeStreams = (argc == 20 || regularRead) && !strcmp(argv[19], "--startup-pipe-streams");
         require((argc == 19 || pipeStreams) && !strcmp(argv[1], "--installed") && !strcmp(argv[13], "--initial-macho"), "fixed initial fixture arguments");
         for (int index : {2, 5, 7, 10, 11, 12, 14, 15, 16}) require(argv[index][0] == '/', "absolute fixture input");
@@ -473,7 +476,7 @@ int main(int argc, char** argv) {
         require(childPid >= 0, "clone original selected startup child");
         if (!childPid) {
             close(pair[0]); directories.reset(); memoryChannel = FD();
-            child(pair[1], argv, uid, gid, pipeStreams, regularRead);
+            child(pair[1], argv, uid, gid, pipeStreams, regularRead, directoryDescriptions);
         }
         close(pair[1]); expectByte(pair[0], 'R');
         const auto memoryChannelReceipt = regularRead ?

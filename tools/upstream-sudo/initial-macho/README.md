@@ -7,6 +7,45 @@ startup child. Its optional `caller-memory` mode checks guest identity and
 named-entry shared memory. The signed Mach-O invocation succeeds; unsigned and
 modified copies are refused by the existing signing gate.
 
+## Initial directory-description profile
+
+`build.py --startup-pipe-streams --regular-file-read --directory-descriptions`
+selects `caller-directories` with binding format 4 and three-case result format 5.
+It adds the default-OFF `DARLING_TEST_PUBLIC_DIRECTORY` switch to the existing
+file/stream profile. Earlier profiles retain their exact bindings, result schemas
+and guest output markers.
+
+Directory handles use the existing retained-object table and lease lifetime.
+Their shared status flags have no fabricated regular-file cursor. Relative
+`openat` and `fstatat` capture a directory handle; absolute paths do not consult
+the caller's directory descriptor. `fchdir` publishes the captured directory
+through the same process/thread cwd machinery. A bounded `F_GETPATH` result is
+reconstructed from the authority's recorded root and parent/name graph, and the
+existing libc `getcwd` verifies it against descriptor and pathname metadata.
+
+The guest preserves all preceding file, stream, cwd/stat and memory checks,
+then requires directory metadata, aliases and slot flags; shared nonblocking
+status; relative and absolute operations; process/thread cwd; and a direct
+directory pathname matching a **nested** exported `getcwd` result. Short
+`getcwd` storage, refused descriptor kinds, symlink policy and cleanup have
+explicit controls. The guest uses its existing root identity; effective versus
+real credential admission and search-denial transitions are separate Server
+component controls. No new installed fixture content is required.
+
+Only the exact-source hosted result can qualify this profile. Enumeration,
+writable namespace changes, arbitrary descriptor imports, later process
+transitions, full public file I/O and unchanged sudo remain separate gates.
+The native owner and channel observations remain mandatory for all three image
+cases, and refused images cannot emit directory success output.
+
+Provenance: the existing public source and Apple's documented
+[fcntl](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fcntl.2.html),
+[fchdir](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fchdir.2.html),
+and [getcwd](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/getcwd.3.html)
+interfaces. `F_GETPATH` expects storage of at least `MAXPATHLEN`; it has no
+length argument. `getcwd` retains the existing libc implementation and its
+own size/error behavior. The target headers supply the ABI constants.
+
 ## Initial regular-file read profile
 
 `build.py --startup-pipe-streams --regular-file-read` selects the separate

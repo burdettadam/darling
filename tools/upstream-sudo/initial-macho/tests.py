@@ -109,14 +109,18 @@ class PayloadControls(unittest.TestCase):
         self.assertEqual(self.binding['core_inventory'], c.reference(raw))
         self.assertEqual((self.stage() / 'core-build-inventory.json').read_bytes(), raw)
 
-    def streams_binding(self, *, regular_file_read=False):
+    def streams_binding(self, *, regular_file_read=False, directory_descriptions=False):
         builder = load('initial_streams_builder_controls', HERE / 'build.py')
-        configuration, mode, defines = builder.build_profile(True, regular_file_read=regular_file_read)
+        configuration, mode, defines = builder.build_profile(True, regular_file_read=regular_file_read,
+                                                            directory_descriptions=directory_descriptions)
         self.core_inventory.update(startup_pipe_streams=True, configuration=list(configuration),
                                    policy_caller={'mode': mode, 'defines': list(defines)})
         if regular_file_read:
             self.core_inventory['regular_file_read'] = True
             self.core_receipt['regular_file_read'] = True
+        if directory_descriptions:
+            self.core_inventory['directory_descriptions'] = True
+            self.core_receipt['directory_descriptions'] = True
         raw = c.pack_core_inventory(self.core_inventory)
         (self.core / 'core-build-inventory.json').write_bytes(raw)
         self.core_receipt.update(startup_pipe_streams=True, core_inventory=c.reference(raw))
@@ -228,10 +232,73 @@ class PayloadControls(unittest.TestCase):
                 altered['public_guest_file_syscalls_qualified'] = True
             with self.subTest(change=change), self.assertRaises(ValueError): f.validate_result(altered, binding)
 
+    def test_directory_profile_cannot_be_implied_or_mixed_with_old_bindings(self):
+        builder = load('initial_directories_build_controls', HERE / 'build.py')
+        for streams, files, directories in ((True, False, True), (False, True, True), (True, True, 1)):
+            with self.subTest(selection=(streams, files, directories)), self.assertRaises(ValueError):
+                builder.build_profile(streams, regular_file_read=files, directory_descriptions=directories)
+        old_configuration, old_mode, old_defines = builder.build_profile(True, regular_file_read=True)
+        self.assertNotIn('-DDARLING_TEST_PUBLIC_DIRECTORY=ON', old_configuration)
+        self.assertEqual(old_mode, 'caller-files')
+        self.assertNotIn('-DDARLING_POLICY_PUBLIC_DIRECTORY=1', old_defines)
+        self.streams_binding(regular_file_read=True, directory_descriptions=True)
+        self.assertEqual(self.binding['format'], 4)
+        c.verify_payload(self.binding, self.stage())
+        for field, replacement in (('format', 3), ('directory_descriptions', False),
+                                   ('directory_descriptions', 1), ('regular_file_read', False)):
+            changed = copy.deepcopy(self.binding); changed[field] = replacement
+            with self.subTest(field=field, replacement=replacement), self.assertRaises(ValueError):
+                c.validate_binding(changed)
+        for change in ('missing-flag', 'duplicate-flag', 'old-caller', 'missing-define', 'missing-core'):
+            core, inventory = copy.deepcopy(self.core_receipt), copy.deepcopy(self.core_inventory)
+            if change == 'missing-flag':
+                inventory['configuration'].remove('-DDARLING_TEST_PUBLIC_DIRECTORY=ON')
+            elif change == 'duplicate-flag':
+                inventory['configuration'].append('-DDARLING_TEST_PUBLIC_DIRECTORY=ON')
+            elif change == 'old-caller':
+                inventory['policy_caller']['mode'] = 'caller-files'
+            elif change == 'missing-define':
+                inventory['policy_caller']['defines'].remove('-DDARLING_POLICY_PUBLIC_DIRECTORY=1')
+            else:
+                del core['directory_descriptions']
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                c.validate_core_profile(self.binding, core, inventory)
+        old = copy.deepcopy(self.binding); old['format'] = 3; del old['directory_descriptions']
+        c.validate_binding(old)
+        with self.assertRaises(ValueError): c.validate_core_profile(old, self.core_receipt, self.core_inventory)
+
+    def test_directory_result_requires_new_profile_marker_and_all_case_joins(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True)
+        result = DirectoryReceiptControls.result(self.binding)
+        f.validate_result(result, self.binding)
+        self.assertLessEqual(len(c.encoded(result)), f.MAX_RESULT)
+        with self.assertRaises(ValueError): f.validate_result(result)
+        for change in ('old-format', 'missing-qualification', 'missing-marker', 'old-output-hash',
+                       'negative-marker', 'missing-case-field', 'old-binding', 'widened'):
+            altered, binding = copy.deepcopy(result), copy.deepcopy(self.binding)
+            if change == 'old-format': altered['format'] = 4
+            elif change == 'missing-qualification': del altered['directory_descriptions_qualified']
+            elif change == 'missing-marker': altered['cases'][0]['directory_output'] = None
+            elif change == 'old-output-hash':
+                altered['cases'][0]['native']['startup_streams'] = RegularFileReceiptControls.native()['startup_streams']
+            elif change == 'negative-marker': altered['cases'][1]['directory_output'] = f.DIRECTORIES
+            elif change == 'missing-case-field': del altered['cases'][2]['directory_output']
+            elif change == 'old-binding':
+                binding['format'] = 3; del binding['directory_descriptions']
+                altered['binding'] = c.reference(c.encoded(binding))
+            else: altered['public_guest_file_syscalls_qualified'] = True
+            with self.subTest(change=change), self.assertRaises(ValueError): f.validate_result(altered, binding)
+
     def test_completed_file_summary_preserves_every_case_without_truncation(self):
-        self.streams_binding(regular_file_read=True)
+        self.check_completed_summary()
+
+    def test_completed_directory_summary_preserves_both_markers_without_truncation(self):
+        self.check_completed_summary(directories=True)
+
+    def check_completed_summary(self, *, directories=False):
+        self.streams_binding(regular_file_read=True, directory_descriptions=directories)
         work = self.root / 'summary-model'; (work / 'guest').mkdir(parents=True)
-        result = RegularFileReceiptControls.result(self.binding)
+        result = (DirectoryReceiptControls if directories else RegularFileReceiptControls).result(self.binding)
         binding_sha = c.reference(c.encoded(self.binding))['sha256']
         self.write(work, 'guest-input.json', {'root_commit': self.binding['root_commit'], 'initial_macho': self.binding})
         self.write(work / 'guest', 'native.json', {'status': 'completed', 'initial_macho_binding_sha256': binding_sha,
@@ -252,6 +319,9 @@ class PayloadControls(unittest.TestCase):
         self.assertIn('inputs/receipt bound: yes/yes', text)
         self.assertIn('initial file reads=yes', text)
         self.assertIn(f.FILES, text)
+        if directories:
+            self.assertIn('initial directories=yes', text)
+            self.assertIn(f.DIRECTORIES, text)
         self.assertIn('Owner pub/retired', text)
         for row in result['cases']:
             stream = row['native']['startup_streams']
@@ -747,6 +817,52 @@ class RegularFileReceiptControls(unittest.TestCase):
                 f.validate_external(altered, startup_streams=True, regular_file_read=True)
         del value['server_descriptors'][-1]
         with self.assertRaises(ValueError): f.validate_external(value, startup_streams=True, regular_file_read=True)
+
+
+class DirectoryReceiptControls(unittest.TestCase):
+    """Only modeled receipt joins; actual directory qualification stays hosted."""
+    @staticmethod
+    def native(name='signed'):
+        value = RegularFileReceiptControls.native(name)
+        if name == 'signed':
+            stdout = ('\n'.join((f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES, f.DIRECTORIES)) + '\n').encode()
+            value['startup_streams'].update(stdout_bytes=len(stdout), stdout_sha256=c.reference(stdout)['sha256'])
+        return value
+
+    @classmethod
+    def result(cls, binding):
+        value = RegularFileReceiptControls.result(binding)
+        value.update(format=5, directory_descriptions_qualified=True)
+        for row in value['cases']:
+            row['native'] = cls.native(row['name'])
+            row['directory_output'] = f.DIRECTORIES if row['name'] == 'signed' else None
+        return value
+
+    def test_directory_marker_is_ordered_explicit_and_cannot_replace_file_results(self):
+        def receive(lines, selected=True):
+            actor = object.__new__(f.InitialActor)
+            actor.pending = bytearray(('\n'.join(lines) + '\n').encode()); actor.records = []
+            return actor.receive_execution(startup_streams=True, regular_file_read=True,
+                                           directory_descriptions=selected)
+        final = json.dumps(self.native())
+        lines = [f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES, f.DIRECTORIES, final]
+        self.assertEqual(receive(lines),
+            (self.native(), f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES, f.DIRECTORIES))
+        for changed in (lines[:4] + [f.DIRECTORIES, f.FILES, final],
+                        lines[:-1] + [f.DIRECTORIES, final],
+                        lines[:-2] + [f.DIRECTORIES.replace('getcwd=1', 'getcwd=0'), final]):
+            with self.assertRaises(ValueError): receive(changed)
+        with self.assertRaises(ValueError): receive(lines, selected=False)
+        for name in c.CASES:
+            yes = name == 'signed'
+            options = {'startup_streams': True, 'stream_output': f.STREAMS if yes else None,
+                'regular_file_read': True, 'file_output': f.FILES if yes else None,
+                'directory_descriptions': True, 'directory_output': f.DIRECTORIES if yes else None}
+            outputs = (f.POLICY, f.MEMORY, f.STAT) if yes else (None,) * 3
+            f.validate_native(self.native(name), name, *outputs, **options)
+            with self.assertRaises(ValueError):
+                f.validate_native(self.native(name), name, *outputs,
+                    **{**options, 'directory_output': None if yes else f.DIRECTORIES})
 
 
 class RecoveryControls(unittest.TestCase):

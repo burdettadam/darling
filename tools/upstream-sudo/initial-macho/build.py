@@ -49,9 +49,14 @@ POLICY_CALLER_MODE = 'caller-memory'
 POLICY_CALLER_DEFINES = ('-DDARLING_POLICY_MACH_VM=1', '-DDARLING_POLICY_READONLY_STAT=1')
 
 
-def build_profile(startup_pipe_streams=False, *, regular_file_read=False):
+def build_profile(startup_pipe_streams=False, *, regular_file_read=False, directory_descriptions=False):
     require(type(startup_pipe_streams) is bool and type(regular_file_read) is bool and
-            (not regular_file_read or startup_pipe_streams), 'invalid initial file/stream selection')
+            type(directory_descriptions) is bool and (not regular_file_read or startup_pipe_streams) and
+            (not directory_descriptions or regular_file_read), 'invalid initial directory/file/stream selection')
+    if directory_descriptions:
+        configuration, _, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read)
+        return (configuration + ('-DDARLING_TEST_PUBLIC_DIRECTORY=ON',), 'caller-directories',
+                defines + ('-DDARLING_POLICY_PUBLIC_DIRECTORY=1',))
     if regular_file_read:
         return (CONFIGURATION + ('-DDARLING_TEST_STARTUP_PIPE_STREAMS=ON',
                 '-DDARLING_TEST_PUBLIC_FILE_OPEN=ON', '-DDARLING_TEST_PUBLIC_FILE_READ=ON'),
@@ -274,9 +279,11 @@ def main():
                         help='build the separately bound initial owned-pipe guest profile')
     parser.add_argument('--regular-file-read', action='store_true',
                         help='compose initial selected regular-file reads with the owned-pipe profile')
+    parser.add_argument('--directory-descriptions', action='store_true',
+                        help='compose retained directory operations with the regular-file profile')
     args = parser.parse_args()
     configuration, caller_mode, caller_defines = build_profile(args.startup_pipe_streams,
-                                                             regular_file_read=args.regular_file_read)
+        regular_file_read=args.regular_file_read, directory_descriptions=args.directory_descriptions)
     checkout, work, output = (value.resolve() for value in (args.checkout, args.work, args.output))
     require(os.geteuid() != 0 and 1 <= args.jobs <= 8 and not work.exists() and not output.exists() and
             not work.is_relative_to(checkout) and not output.is_relative_to(checkout) and work != output and
@@ -289,6 +296,8 @@ def main():
         report['startup_pipe_streams'] = True
     if args.regular_file_read:
         report['regular_file_read'] = True
+    if args.directory_descriptions:
+        report['directory_descriptions'] = True
     started = time.monotonic()
     try:
         sources = source_inventory(checkout)
@@ -377,6 +386,8 @@ def main():
             inventory['startup_pipe_streams'] = True
         if args.regular_file_read:
             inventory['regular_file_read'] = True
+        if args.directory_descriptions:
+            inventory['directory_descriptions'] = True
         # This stays in build-result.json even if packing or writing refuses a
         # bound. Counts and exact sizes diagnose the limit without dumping inputs.
         sizing = {'section_counts': {'source_repositories': len(repositories), 'source_files': len(sources['files']),

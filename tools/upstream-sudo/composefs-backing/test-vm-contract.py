@@ -143,6 +143,19 @@ def server_payload(directory, value):
 
 
 class ContractTests(unittest.TestCase):
+    def test_directory_profile_retains_the_file_and_memory_bindings(self):
+        value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
+        value['initial_macho'].update(format=4, startup_pipe_streams=True, regular_file_read=True,
+                                      directory_descriptions=True)
+        api.validate_contract(value)
+        self.assertEqual(api.vm_commandline(value, 'f' * 64).split().count(api.RETAINED_MEMORY_PARAMETER), 1)
+        old = contract(True, server_startup=True, initial_macho=True)
+        old['initial_macho'].update(value['initial_macho'])
+        with self.assertRaisesRegex(ValueError, 'counted-memory controls'): api.validate_contract(old)
+        malformed = copy.deepcopy(value)
+        del malformed['initial_macho']['regular_file_read']
+        with self.assertRaises(ValueError): api.validate_contract(malformed)
+
     def test_regular_file_profile_retains_bound_no_force_memory_controls(self):
         value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
         value['initial_macho'].update(format=3, startup_pipe_streams=True, regular_file_read=True)

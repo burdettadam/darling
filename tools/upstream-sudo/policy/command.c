@@ -4,6 +4,17 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+#if defined(DARLING_POLICY_PUBLIC_DIRECTORY) && \
+    (!defined(DARLING_POLICY_PUBLIC_FILE_READ) || \
+     !defined(DARLING_POLICY_STARTUP_PIPE_STREAMS) || \
+     !defined(DARLING_POLICY_READONLY_STAT) || !defined(DARLING_POLICY_MACH_VM))
+#error "Directory acceptance requires the composed file, stream, stat and Mach VM profiles"
+#endif
+
+#ifdef DARLING_POLICY_PUBLIC_DIRECTORY
+#include <sys/param.h>
+#endif
+
 #ifdef DARLING_POLICY_PUBLIC_FILE_READ
 #include <errno.h>
 #include <fcntl.h>
@@ -238,13 +249,21 @@ static int readonly_stat_command(void)
         fputs("FAIL exported Mach-O failed chdir preserves cwd\n", stderr);
         return 1;
     }
-    /* Directory descriptions remain outside these selected profiles. */
     char native_cwd[256];
     errno = 0;
+#ifdef DARLING_POLICY_PUBLIC_DIRECTORY
+    if (getcwd(native_cwd, sizeof(native_cwd)) != native_cwd ||
+        strcmp(native_cwd, "/private")) {
+        fputs("FAIL exported Mach-O nested getcwd\n", stderr);
+        return 1;
+    }
+#else
+    /* Directory descriptions remain outside the earlier selected profiles. */
     if (getcwd(native_cwd, sizeof(native_cwd)) != NULL || errno != EOPNOTSUPP) {
         fputs("FAIL exported Mach-O unsupported getcwd refusal\n", stderr);
         return 1;
     }
+#endif
     errno = 0;
     int native_file = open("config", O_RDONLY);
 #ifdef DARLING_POLICY_PUBLIC_FILE_READ
@@ -552,6 +571,248 @@ cleanup:
 }
 #endif
 
+#ifdef DARLING_POLICY_PUBLIC_DIRECTORY
+static int same_selected_stat(const struct stat *left, const struct stat *right)
+{
+    return left->st_dev == right->st_dev && left->st_ino == right->st_ino &&
+        left->st_mode == right->st_mode && left->st_uid == right->st_uid &&
+        left->st_gid == right->st_gid && left->st_nlink == right->st_nlink &&
+        left->st_size == right->st_size;
+}
+
+static int selected_cwd_is(const char *expected)
+{
+    char path[MAXPATHLEN];
+    return getcwd(path, sizeof(path)) == path && !strcmp(path, expected);
+}
+
+static int directory_nonblock_is(int descriptor, int enabled)
+{
+    const int flags = fcntl(descriptor, F_GETFL);
+    return flags >= 0 && (flags & O_ACCMODE) == O_RDONLY &&
+        !!(flags & O_NONBLOCK) == enabled;
+}
+
+/* Public contracts: Apple's getcwd(3), fchdir(2), fcntl(2), and the POSIX
+ * descriptor-relative open/stat interfaces. F_GETPATH always receives a full
+ * MAXPATHLEN buffer; short-buffer checks belong to getcwd's size argument.
+ * This root guest proves traversal, not a non-root permission-denial case. */
+static int directory_command(void)
+{
+    int root = -1, directory = -1, data = -1, file = -1;
+    int alias = -1, duplicate = -1, cloexec = -1, replacement = -1;
+    int scratch = -1, close_probe = -1;
+    int failure_errno = 0;
+    const char *failure = NULL;
+    char path[MAXPATHLEN], short_path[16], untouched[16], contents[sizeof(file_contents)];
+    struct stat directory_stat, data_stat, regular_stat, result, literal;
+    /* These pinned libsyscall stubs export Mach-O ___pthread_{f,}chdir,
+     * with the ordinary dlsym names below and cerror_nocancel handling. */
+    int (*thread_fchdir)(int) = (int (*)(int))dlsym(RTLD_DEFAULT, "__pthread_fchdir");
+    int (*thread_chdir)(const char*) = (int (*)(const char*))dlsym(RTLD_DEFAULT, "__pthread_chdir");
+
+#define DIR_REQUIRE(condition, label) \
+    do { if (!(condition)) { failure = label; failure_errno = errno; goto cleanup; } } while (0)
+
+    DIR_REQUIRE(thread_fchdir && thread_chdir && thread_fchdir(-1) == 0,
+        "existing exported thread cwd entry points");
+    root = open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    directory = open("/private", O_RDONLY);
+    data = open("/data", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    DIR_REQUIRE(root >= 0 && directory >= 0 && data >= 0,
+        "ordinary and O_DIRECTORY directory opens");
+    DIR_REQUIRE(fcntl(directory, F_GETFD) == 0 &&
+        fcntl(root, F_GETFD) == FD_CLOEXEC && fcntl(data, F_GETFD) == FD_CLOEXEC,
+        "directory open close-on-exec flags");
+    DIR_REQUIRE(fstat(directory, &directory_stat) == 0 && S_ISDIR(directory_stat.st_mode) &&
+        directory_stat.st_dev != 0 && directory_stat.st_ino != 0 &&
+        stat("/private", &result) == 0 && same_selected_stat(&directory_stat, &result) &&
+        fstat(data, &data_stat) == 0 && S_ISDIR(data_stat.st_mode),
+        "directory descriptor and pathname metadata agree");
+    memset(path, 0x6d, sizeof(path));
+    DIR_REQUIRE(fcntl(directory, F_GETPATH, path) == 0 && !strcmp(path, "/private") &&
+        stat(path, &result) == 0 && same_selected_stat(&directory_stat, &result),
+        "direct F_GETPATH identifies the same retained directory");
+    errno = 0;
+    DIR_REQUIRE(fcntl(directory, F_GETPATH, NULL) == -1 && errno == EFAULT,
+        "F_GETPATH rejects an invalid destination");
+
+    alias = dup(directory);
+    duplicate = fcntl(directory, F_DUPFD, 16);
+    cloexec = fcntl(directory, F_DUPFD_CLOEXEC, 32);
+    replacement = open("/data", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    DIR_REQUIRE(alias >= 0 && duplicate >= 16 && cloexec >= 32 && replacement >= 0 &&
+        fcntl(alias, F_GETFD) == 0 && fcntl(duplicate, F_GETFD) == 0 &&
+        fcntl(cloexec, F_GETFD) == FD_CLOEXEC &&
+        fcntl(alias, F_SETFD, FD_CLOEXEC) == 0 && fcntl(directory, F_GETFD) == 0 &&
+        dup2(alias, alias) == alias && fcntl(alias, F_GETFD) == FD_CLOEXEC &&
+        dup2(alias, replacement) == replacement && fcntl(replacement, F_GETFD) == 0 &&
+        fstat(replacement, &result) == 0 && same_selected_stat(&directory_stat, &result),
+        "directory aliases share identity and preserve per-slot close-on-exec");
+    const int status = fcntl(directory, F_GETFL);
+    DIR_REQUIRE(status >= 0 && (status & O_ACCMODE) == O_RDONLY &&
+        !(status & O_NONBLOCK) && fcntl(alias, F_SETFL, status | O_NONBLOCK) == 0 &&
+        directory_nonblock_is(directory, 1) && directory_nonblock_is(duplicate, 1) &&
+        directory_nonblock_is(cloexec, 1) &&
+        fcntl(replacement, F_SETFL, status & ~O_NONBLOCK) == 0 &&
+        directory_nonblock_is(alias, 0),
+        "directory aliases share mutable nonblocking status");
+
+    DIR_REQUIRE(fchdir(directory) == 0 && selected_cwd_is("/private"),
+        "exported fchdir and nested getcwd");
+    memset(short_path, 0x6d, sizeof(short_path));
+    memcpy(untouched, short_path, sizeof(untouched));
+    errno = 0;
+    DIR_REQUIRE(getcwd(short_path, 0) == NULL && errno == EINVAL &&
+        !memcmp(short_path, untouched, sizeof(short_path)), "zero-sized getcwd preserves output");
+    errno = 0;
+    DIR_REQUIRE(getcwd(short_path, strlen("/private")) == NULL && errno == ERANGE &&
+        !memcmp(short_path, untouched, sizeof(short_path)), "short getcwd preserves output");
+    DIR_REQUIRE(getcwd(short_path, sizeof("/private")) == short_path &&
+        !strcmp(short_path, "/private") &&
+        !memcmp(short_path + sizeof("/private"), untouched + sizeof("/private"),
+            sizeof(short_path) - sizeof("/private")), "exact getcwd size and untouched suffix");
+
+    file = openat(alias, "config", O_RDONLY | O_CLOEXEC);
+    DIR_REQUIRE(file >= 0 && stat("/private/config", &regular_stat) == 0 &&
+        fstat(file, &result) == 0 && same_selected_stat(&regular_stat, &result) &&
+        read(file, contents, sizeof(contents)) == (ssize_t)(sizeof(file_contents) - 1) &&
+        !memcmp(contents, file_contents, sizeof(file_contents) - 1),
+        "relative openat retains the expected regular file and bytes");
+    DIR_REQUIRE(fstatat(alias, "config", &result, 0) == 0 &&
+        same_selected_stat(&regular_stat, &result) &&
+        fstatat(AT_FDCWD, "config", &result, 0) == 0 &&
+        same_selected_stat(&regular_stat, &result) &&
+        fstatat(alias, "../private-link/config", &result, 0) == 0 &&
+        same_selected_stat(&regular_stat, &result), "relative fstatat and symlink traversal");
+    DIR_REQUIRE(lstat("/config-link", &literal) == 0 &&
+        fstatat(alias, "../config-link", &result, AT_SYMLINK_NOFOLLOW) == 0 &&
+        S_ISLNK(result.st_mode) && same_selected_stat(&literal, &result) &&
+        fstatat(alias, "../config-link", &result, 0) == 0 &&
+        same_selected_stat(&regular_stat, &result), "fstatat final symlink follow policy");
+    scratch = openat(alias, "../private-link/../private", O_RDONLY | O_DIRECTORY | O_NONBLOCK | O_CLOEXEC);
+    DIR_REQUIRE(scratch >= 0 && directory_nonblock_is(scratch, 1) &&
+        fstat(scratch, &result) == 0 && same_selected_stat(&directory_stat, &result) &&
+        fcntl(scratch, F_GETPATH, path) == 0 && !strcmp(path, "/private"),
+        "dotdot and symlink traversal report the object path, not the input spelling");
+    DIR_REQUIRE(close(scratch) == 0, "close traversed directory"); scratch = -1;
+    scratch = openat(alias, "../private-link/config", O_RDONLY | O_NOFOLLOW);
+    DIR_REQUIRE(scratch >= 0 && fstat(scratch, &result) == 0 &&
+        same_selected_stat(&regular_stat, &result), "NOFOLLOW permits a non-final directory symlink");
+    DIR_REQUIRE(close(scratch) == 0, "close traversed regular file"); scratch = -1;
+    errno = 0;
+    DIR_REQUIRE((scratch = openat(alias, "../private-link", O_RDONLY | O_NOFOLLOW)) == -1 &&
+        errno == ELOOP, "NOFOLLOW refuses the final directory symlink");
+    errno = 0;
+    DIR_REQUIRE((scratch = openat(alias, "config", O_RDONLY | O_DIRECTORY)) == -1 &&
+        errno == ENOTDIR, "O_DIRECTORY refuses a regular file");
+    errno = 0;
+    DIR_REQUIRE((scratch = openat(alias, "config/child", O_RDONLY)) == -1 && errno == ENOTDIR,
+        "relative traversal refuses a non-directory component");
+    errno = 0;
+    DIR_REQUIRE((scratch = openat(alias, "missing", O_RDONLY)) == -1 && errno == ENOENT,
+        "relative traversal reports a missing component");
+    errno = 0;
+    DIR_REQUIRE((scratch = openat(alias, "", O_RDONLY)) == -1 && errno == ENOENT,
+        "relative openat refuses an empty name");
+    errno = 0;
+    DIR_REQUIRE(fstatat(alias, "", &result, 0) == -1 && errno == ENOENT,
+        "relative fstatat refuses an empty name");
+
+    close_probe = fcntl(alias, F_DUPFD_CLOEXEC, 64);
+    DIR_REQUIRE(close_probe >= 64, "create a real descriptor for closed-slot controls");
+    const int closed = close_probe;
+    DIR_REQUIRE(close(close_probe) == 0, "retire the closed-slot control"); close_probe = -1;
+    const int invalid_anchors[] = {-1, closed};
+    for (size_t index = 0; index < sizeof(invalid_anchors) / sizeof(invalid_anchors[0]); ++index) {
+        errno = 0;
+        DIR_REQUIRE((scratch = openat(invalid_anchors[index], "config", O_RDONLY)) == -1 &&
+            errno == EBADF, "relative openat refuses invalid and closed directory slots");
+        errno = 0;
+        DIR_REQUIRE(fstatat(invalid_anchors[index], "config", &result, 0) == -1 && errno == EBADF,
+            "relative fstatat refuses invalid and closed directory slots");
+        errno = 0;
+        DIR_REQUIRE(fchdir(invalid_anchors[index]) == -1 && errno == EBADF && selected_cwd_is("/private"),
+            "invalid and closed fchdir preserve cwd");
+    }
+    const int nondirectories[] = {file, STDOUT_FILENO};
+    for (size_t index = 0; index < sizeof(nondirectories) / sizeof(nondirectories[0]); ++index) {
+        errno = 0;
+        DIR_REQUIRE((scratch = openat(nondirectories[index], "config", O_RDONLY)) == -1 &&
+            errno == ENOTDIR, "relative openat refuses regular-file and pipe anchors");
+        errno = 0;
+        DIR_REQUIRE(fstatat(nondirectories[index], "config", &result, 0) == -1 && errno == ENOTDIR,
+            "relative fstatat refuses regular-file and pipe anchors");
+        errno = 0;
+        DIR_REQUIRE(fchdir(nondirectories[index]) == -1 && errno == ENOTDIR && selected_cwd_is("/private"),
+            "regular-file and pipe fchdir preserve cwd");
+    }
+    const int ignored_anchors[] = {-1, closed, file, STDOUT_FILENO};
+    for (size_t index = 0; index < sizeof(ignored_anchors) / sizeof(ignored_anchors[0]); ++index) {
+        scratch = openat(ignored_anchors[index], "/private/config", O_RDONLY | O_CLOEXEC);
+        DIR_REQUIRE(scratch >= 0 && fstat(scratch, &result) == 0 &&
+            same_selected_stat(&regular_stat, &result) &&
+            fstatat(ignored_anchors[index], "/private/config", &result, 0) == 0 &&
+            same_selected_stat(&regular_stat, &result), "absolute at-paths ignore the directory descriptor");
+        DIR_REQUIRE(close(scratch) == 0, "close absolute openat result"); scratch = -1;
+    }
+    DIR_REQUIRE(selected_cwd_is("/private"), "at-path operations preserve process cwd");
+
+    DIR_REQUIRE(close(directory) == 0, "close original directory slot"); directory = -1;
+    DIR_REQUIRE(close(duplicate) == 0, "close F_DUPFD directory slot"); duplicate = -1;
+    DIR_REQUIRE(close(cloexec) == 0, "close F_DUPFD_CLOEXEC directory slot"); cloexec = -1;
+    DIR_REQUIRE(fstat(alias, &result) == 0 && same_selected_stat(&directory_stat, &result) &&
+        fcntl(alias, F_GETPATH, path) == 0 && !strcmp(path, "/private") && fchdir(alias) == 0,
+        "remaining directory alias survives original and sibling closes");
+    DIR_REQUIRE(thread_fchdir(alias) == 0 && fchdir(data) == 0 && selected_cwd_is("/private") &&
+        fstatat(AT_FDCWD, "config", &result, 0) == 0 && same_selected_stat(&regular_stat, &result),
+        "thread directory override survives a process cwd change");
+    errno = 0;
+    DIR_REQUIRE(thread_fchdir(file) == -1 && errno == ENOTDIR && selected_cwd_is("/private"),
+        "non-directory thread fchdir preserves override");
+    errno = 0;
+    DIR_REQUIRE(thread_fchdir(closed) == -1 && errno == EBADF && selected_cwd_is("/private"),
+        "closed thread fchdir preserves override");
+    errno = 0;
+    DIR_REQUIRE(thread_chdir("config") == -1 && errno == ENOTDIR && selected_cwd_is("/private"),
+        "failed relative thread chdir preserves override");
+    DIR_REQUIRE(thread_chdir("..") == 0 && selected_cwd_is("/") &&
+        fstatat(AT_FDCWD, "private/config", &result, 0) == 0 && same_selected_stat(&regular_stat, &result) &&
+        thread_fchdir(alias) == 0 && selected_cwd_is("/private"),
+        "relative thread chdir and descriptor-based restoration");
+    DIR_REQUIRE(close(alias) == 0, "close final dup directory slot"); alias = -1;
+    DIR_REQUIRE(close(replacement) == 0, "close final dup2 directory slot"); replacement = -1;
+    DIR_REQUIRE(selected_cwd_is("/private") && stat("config", &result) == 0 &&
+        same_selected_stat(&regular_stat, &result), "thread cwd retains the directory after all its slots close");
+    DIR_REQUIRE(thread_fchdir(-1) == 0 && selected_cwd_is("/data") &&
+        stat(".", &result) == 0 && same_selected_stat(&data_stat, &result),
+        "clearing thread cwd restores the independently changed process cwd");
+
+cleanup:
+    if (thread_fchdir && thread_fchdir(-1) && !failure) {
+        failure = "clear thread cwd during cleanup"; failure_errno = errno;
+    }
+    if ((chdir("/") || !selected_cwd_is("/")) && !failure) {
+        failure = "restore process cwd during cleanup"; failure_errno = errno;
+    }
+    {
+        const int remaining[] = {root, directory, data, file, alias, duplicate, cloexec,
+            replacement, scratch, close_probe};
+        for (size_t index = 0; index < sizeof(remaining) / sizeof(remaining[0]); ++index)
+            if (remaining[index] >= 0 && close(remaining[index]) && !failure) {
+                failure = "close remaining directory-profile slots"; failure_errno = errno;
+            }
+    }
+    if (failure) {
+        fprintf(stderr, "FAIL public directory descriptions: %s (errno=%d)\n", failure, failure_errno);
+        return 1;
+    }
+    puts("MACH_DIRECTORY_DESCRIPTIONS open=1 metadata=1 getpath=1 getcwd=1 short=1 openat=1 fstatat=1 fchdir=1 thread_cwd=1 aliases=1 cloexec=1 nonblock=1 absolute=1 nofollow=1 traversal=1 refusals=1 cleanup=1");
+    return fflush(stdout) == 0 ? 0 : 1;
+#undef DIR_REQUIRE
+}
+#endif
+
 int main(int argc, char **argv)
 {
     int memory = 0;
@@ -561,7 +822,11 @@ int main(int argc, char **argv)
 #ifdef DARLING_POLICY_STARTUP_PIPE_STREAMS
     int streams = argc == 2 && strcmp(argv[1], "caller-streams") == 0;
 #ifdef DARLING_POLICY_PUBLIC_FILE_READ
-    const int files = argc == 2 && strcmp(argv[1], "caller-files") == 0;
+    int files = argc == 2 && strcmp(argv[1], "caller-files") == 0;
+#ifdef DARLING_POLICY_PUBLIC_DIRECTORY
+    const int directories = argc == 2 && strcmp(argv[1], "caller-directories") == 0;
+    files = files || directories;
+#endif
     streams = streams || files;
 #endif
     memory = memory || streams;
@@ -588,6 +853,9 @@ int main(int argc, char **argv)
 #endif
 #ifdef DARLING_POLICY_PUBLIC_FILE_READ
         if (!result && files) result = regular_file_command();
+#endif
+#ifdef DARLING_POLICY_PUBLIC_DIRECTORY
+        if (!result && directories) result = directory_command();
 #endif
         return result;
     }
