@@ -152,6 +152,93 @@ def model(*, counted_read=False):
 
 
 class ActualServerEvidence(unittest.TestCase):
+    def test_initial_loader_observation_hashes_the_retained_regular_descriptor(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'loader'
+            original = b'\x7fELF' + bytes(range(251)) * 5000
+            path.write_bytes(original)
+            descriptor = api.os.open(path, api.os.O_RDONLY | api.os.O_CLOEXEC)
+            try:
+                api.os.lseek(descriptor, 17, api.os.SEEK_SET)
+                self.assertEqual(api.InitialImageMemoryOwner.descriptor_reference(descriptor), api.reference(original))
+                self.assertEqual(api.os.lseek(descriptor, 0, api.os.SEEK_CUR), 17)
+                # A pathname replacement does not silently replace the source
+                # already pinned before the actor was launched.
+                path.unlink(); path.write_bytes(b'different image')
+                self.assertEqual(api.InitialImageMemoryOwner.descriptor_reference(descriptor), api.reference(original))
+                with patch.object(api, 'MAX_BINARY', len(original) - 1), self.assertRaises(ValueError):
+                    api.InitialImageMemoryOwner.descriptor_reference(descriptor)
+            finally:
+                api.os.close(descriptor)
+
+    def test_initial_image_capture_requires_one_explicit_no_force_boot_selection(self):
+        validate = api.InitialImageMemoryOwner.validate_boot_configuration
+        validate('console=ttyS0 proc_mem.force_override=never quiet\n')
+        for value in ('', 'proc_mem.force_override=always', 'proc_mem.force_override=neverx',
+                      'proc_mem.force_override=never proc_mem.force_override=never',
+                      'proc_mem.force_override=never proc_mem.force_override=ptrace',
+                      'proc_mem.force_override=never proc-mem.force-override=always', False):
+            with self.subTest(value=value), self.assertRaises(ValueError): validate(value)
+
+    def test_initial_owner_channel_retirement_requires_actual_peer_eof(self):
+        # These are ordinary local sockets and an unread pipe. No process
+        # memory or native image is opened by this transport-only control.
+        for payload in (None, b'extra reply', b''):
+            owner = api.InitialImageMemoryOwner.__new__(api.InitialImageMemoryOwner)
+            api.FixtureMemoryOwner.__init__(owner, 99, 1001, 1001)
+            owner.source_fd = None
+            read_end, write_end = api.os.pipe2(api.os.O_CLOEXEC | api.os.O_NONBLOCK)
+            try:
+                if payload is not None:
+                    owner.child.send(payload)
+                owner.child.close()
+                actor = SimpleNamespace(pidfd=read_end)
+                if payload is None:
+                    owner._observe_channel_retirement(actor)
+                else:
+                    with self.subTest(payload=payload), self.assertRaises(ValueError):
+                        owner._observe_channel_retirement(actor)
+            finally:
+                owner.close(); api.os.close(read_end); api.os.close(write_end)
+
+    def test_refused_initial_capture_retires_source_and_channel_before_memory_access(self):
+        owner = api.InitialImageMemoryOwner.__new__(api.InitialImageMemoryOwner)
+        api.FixtureMemoryOwner.__init__(owner, 99, 1001, 1001)
+        owner.source_fd = api.os.open('/dev/null', api.os.O_RDONLY | api.os.O_CLOEXEC)
+        source = owner.source_fd
+        try:
+            with patch.object(owner, '_request', side_effect=ValueError('controlled refusal')) as request, \
+                    patch.object(owner, '_pidfd_identity') as lookup:
+                with self.assertRaisesRegex(ValueError, 'controlled refusal'):
+                    owner.capture(SimpleNamespace(launchd_pidfd=50))
+                self.assertEqual(owner.parent.fileno(), -1)
+                self.assertIsNone(owner.source_fd)
+                self.assertIsNone(owner.proof)
+                with self.assertRaises(OSError): api.os.fstat(source)
+                with self.assertRaises(ValueError): owner.capture(SimpleNamespace(launchd_pidfd=50))
+                request.assert_called_once(); lookup.assert_not_called()
+        finally:
+            owner.close()
+
+    def test_initial_channel_carrier_is_selected_without_changing_existing_actor_environment(self):
+        owner = api.FixtureMemoryOwner(99, 1001, 1001)
+        try:
+            for initial in (False, True):
+                with patch.object(api.startup.subprocess, 'Popen', side_effect=ValueError('stopped before launch')) as launch:
+                    with self.assertRaisesRegex(ValueError, 'stopped before launch'):
+                        api.startup.Actor(['unused'], memory_owner_socket=owner.child,
+                                          initial_image_memory=initial)
+                arguments = launch.call_args.kwargs
+                self.assertEqual(arguments['pass_fds'], (owner.child.fileno(),))
+                environment = dict(api.startup.ENVIRONMENT)
+                if initial:
+                    environment['DARLING_INITIAL_MEMORY_OWNER_FD'] = str(owner.child.fileno())
+                self.assertEqual(arguments['env'], environment)
+            self.assertNotIn('DARLING_INITIAL_MEMORY_OWNER_FD', api.startup.ENVIRONMENT)
+            with self.assertRaises(ValueError): api.startup.Actor(['unused'], initial_image_memory=True)
+        finally:
+            owner.close()
+
     def test_selected_counted_mode_reaches_the_actual_server_launch(self):
         # Execute the real command-construction path and stop at Actor before
         # launching anything. Installation preparation and ownership changes

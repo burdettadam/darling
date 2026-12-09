@@ -24,8 +24,8 @@ REF = 'refs/heads/test/sudo-composefs-linux73'
 WORKFLOW = 'Composefs investigation on Linux 7.3'
 AUTHORITY_REF = 'refs/heads/test/sudo-composefs-authority-linux73'
 AUTHORITY_WORKFLOW = 'Composefs authority on Linux 7.3'
-INITIAL_MACHO_REF = 'refs/heads/test/sudo-startup-streams-linux73'
-INITIAL_MACHO_WORKFLOW = 'Initial owned-pipe streams on Linux 7.3'
+INITIAL_MACHO_REF = 'refs/heads/test/sudo-regular-file-read-linux73'
+INITIAL_MACHO_WORKFLOW = 'Initial regular-file reads on Linux 7.3'
 SERVER = 'src/external/darlingserver'
 RUST_VERSION = '1.100.1'
 UPSTREAM_REV = '9e20e108876790b34500e24607a76ff2e5377fc5'
@@ -260,6 +260,8 @@ def validate_contract(value):
         require(value['initial_macho']['root_commit'] == value['root_commit'] and
                 value['initial_macho']['server_commit'] == value['server_startup']['server_commit'],
                 'Initial Mach-O build does not match the selected root/server commits')
+        require(not value['initial_macho'].get('regular_file_read', False) or retained_memory,
+                'Initial regular-file delivery requires the bound no-force and counted-memory controls')
     if retained_memory:
         validate_retained_memory_binding(value['retained_memory'], value['source_files'])
 

@@ -35,6 +35,10 @@ POLICY = 'POLICY_COMMAND tag=caller ruid=0 euid=0 rgid=0 egid=0'
 MEMORY = 'MACH_VM_SHARED_MAP zero_fill=1 shared_writes=1 aligned=1 mappings_released=1 port_released=1'
 STREAMS = 'MACH_STARTUP_STREAMS stdin_payload=1 stdin_eof=1 metadata=1 direction=1 alias=1 dup2=1 cloexec=1 nonblock=1 close=1 stderr=1'
 STREAM_STDERR = b'MACH_STARTUP_STDERR\n'
+FILES = ('MACH_REGULAR_FILE_READ bytes=42 first=6 alias=5 offset=11 positional=4 positional_offset=11 '
+         'zero=0 partial=8 partial_offset=19 vector_partial=4 vector_offset=23 large=131089 vectors=1024 '
+         'vector_bytes=131072 tail=17 eof=1 fault=1 metadata_fault=1 readonly_fault=1 unmapped_fault=1 '
+         'aliases=1 cloexec=1 shared_mapping=1 writes_refused=1')
 STAT = 'MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 path_stat=1 typed_path_stat=1 path_stat_dispatch=1 cwd_path_stat=1'
 NATIVE_TRUE = ('actual_server_loop', 'original_child_checkin', 'actual_process_thread',
                'guest_root_credentials', 'selected_owner_retained', 'client_reaped', 'registries_retired')
@@ -46,16 +50,17 @@ MAX_RESULT = 24 * 1024
 
 
 class InitialActor(startup.Actor):
-    def receive_execution(self, *, seconds=45, startup_streams=False):
+    def receive_execution(self, *, seconds=45, startup_streams=False, regular_file_read=False):
         """Consume the signed guest's identity and memory result, then its observer.
 
         The existing instance and readiness phases still use Actor.receive and
         its strict one-record-before-release rule. Only post-G output may have
         multiple lines in one pipe read. Refused images emit neither guest line.
         """
-        require(type(startup_streams) is bool, 'invalid startup stream output selection')
+        require(type(startup_streams) is bool and type(regular_file_read) is bool and
+                (not regular_file_read or startup_streams), 'invalid startup stream/file output selection')
         deadline, policy, memory, metadata = time.monotonic() + seconds, None, None, None
-        streams = None
+        streams = files = None
         while True:
             while b'\n' not in self.pending:
                 self._read(deadline)
@@ -81,18 +86,28 @@ class InitialActor(startup.Actor):
                         'unexpected, premature or repeated startup stream output')
                 streams = raw.decode('ascii')
                 continue
+            if raw.startswith(b'MACH_REGULAR_FILE_READ '):
+                require(regular_file_read and streams == STREAMS and files is None and raw.decode('ascii') == FILES,
+                        'unexpected, premature or repeated regular-file output')
+                files = raw.decode('ascii')
+                continue
             value = json.loads(raw)
             require(isinstance(value, dict) and not self.pending, 'unexpected final initial-image output')
             self.last_record = bytes(raw); self.records.append(value)
+            if regular_file_read:
+                return value, policy, memory, metadata, streams, files
             return (value, policy, memory, metadata, streams) if startup_streams else (value, policy, memory, metadata)
 
 
-def validate_native(value, name, policy, memory, metadata, *, startup_streams=False, stream_output=None):
-    require(type(startup_streams) is bool, 'invalid initial startup-stream selection')
+def validate_native(value, name, policy, memory, metadata, *, startup_streams=False, stream_output=None,
+                    regular_file_read=False, file_output=None):
+    require(type(startup_streams) is bool and type(regular_file_read) is bool and
+            (not regular_file_read or startup_streams), 'invalid initial startup-stream/file selection')
     require(isinstance(value, dict) and set(value) == {'passed', 'case', 'checks', 'child_status',
         'signing_status', 'signing_policy', 'signing_initial_generation', 'signing_generation', *NATIVE_TRUE,
         'public_guest_file_syscalls_qualified', 'managed_exec_qualified'} |
-        ({'startup_streams'} if startup_streams else set()) and value['passed'] is True and
+        ({'startup_streams'} if startup_streams else set()) |
+        ({'initial_image_memory'} if regular_file_read else set()) and value['passed'] is True and
         value['case'] == name and type(value['checks']) is int and value['checks'] > 0 and
         all(value[key] is True for key in NATIVE_TRUE), 'actual initial Mach-O execution is incomplete')
     expected_status = {'signed': 3, 'unsigned': 1, 'tampered': 2}[name]
@@ -107,20 +122,27 @@ def validate_native(value, name, policy, memory, metadata, *, startup_streams=Fa
         value['public_guest_file_syscalls_qualified'] is False and value['managed_exec_qualified'] is False,
         'initial image signature, termination, credentials, guest memory result or qualification differ')
     if startup_streams:
-        validate_native_streams(value.get('startup_streams'), name, stream_output)
+        validate_native_streams(value.get('startup_streams'), name, stream_output, regular_file_read=regular_file_read)
     else:
         require(stream_output is None, 'unrequested initial startup stream output')
+    if regular_file_read:
+        validate_native_initial_memory(value.get('initial_image_memory'))
+        require(file_output == (FILES if name == 'signed' else None),
+                'initial regular-file execution is absent or a refused image emitted a guest result')
+    else:
+        require(file_output is None, 'unrequested initial regular-file output')
     return value
 
 
-def validate_native_streams(value, name, stream_output):
+def validate_native_streams(value, name, stream_output, *, regular_file_read=False):
     flags = ('stdin_payload_sent', 'stdin_peer_closed', 'stdout_eof', 'stderr_eof')
     require(isinstance(value, dict) and set(value) == set(flags) |
             {'stdout_bytes', 'stderr_bytes', 'stdout_sha256', 'stderr_sha256', 'guest_contract_completed'} and
             all(value[key] is True for key in flags) and
             value['guest_contract_completed'] is (name == 'signed'),
             'startup stream handoff, guest execution or endpoint retirement is incomplete')
-    stdout = ((POLICY + '\n' + MEMORY + '\n' + STAT + '\n' + STREAMS + '\n').encode('ascii')
+    stdout = ((POLICY + '\n' + MEMORY + '\n' + STAT + '\n' + STREAMS + '\n' +
+               (FILES + '\n' if regular_file_read else '')).encode('ascii')
               if name == 'signed' else b'')
     for channel in ('stdout', 'stderr'):
         contract.validate_reference({'bytes': value[channel + '_bytes'], 'sha256': value[channel + '_sha256']},
@@ -136,11 +158,24 @@ def validate_native_streams(value, name, stream_output):
     return value
 
 
-def observation_summary(initial, instance, ready, owner, *, startup_streams=False):
+def validate_native_initial_memory(value):
+    fields = ('format', 'native_process', 'process_identity', 'image_sequence',
+              'memory_descriptor', 'memory_device', 'memory_inode')
+    require(isinstance(value, dict) and set(value) == set(fields) | {'published_owner_observed', 'owner_retired'} and
+            all(type(value[key]) is int for key in fields) and value['format'] == 1 and
+            value['native_process'] > 1 and 0 < value['process_identity'] < 2**64 and value['image_sequence'] == 0 and
+            value['memory_descriptor'] > 2 and 0 <= value['memory_device'] < 2**64 and
+            0 < value['memory_inode'] < 2**64 and value['published_owner_observed'] is True and
+            value['owner_retired'] is True, 'actual initial image memory owner was not observed and retired')
+    return value
+
+
+def observation_summary(initial, instance, ready, owner, *, startup_streams=False, regular_file_read=False):
     # The complete existing observer checks have already run. Keep the actual
     # identities and FD inventories inline, with a reference for every larger
     # source observation. These references are diagnostic, never authorities.
-    server.validate_ready(ready, initial, owner, startup_streams=startup_streams)
+    server.validate_ready(ready, initial, owner, startup_streams=startup_streams,
+                          initial_image_memory=regular_file_read)
     sibling = owner['same_uid_sibling']
     require(sibling.get('reaped') is True, 'same-UID sibling did not retire')
     result = {'host_pid': ready['host_pid'], 'child_pid': ready['native_client_pid'],
@@ -158,16 +193,24 @@ def observation_summary(initial, instance, ready, owner, *, startup_streams=Fals
     if startup_streams:
         result.update(startup_pipe_fds=ready['startup_pipe_fds'],
                       startup_pipe_inventory=owner['startup_pipe_inventory'])
+    if regular_file_read:
+        channels = ready['memory_owner_channel_fds']
+        target = owner['descriptors']['targets'][str(channels[0])]
+        require(re.fullmatch(r'socket:\[[0-9]+\]', target) is not None,
+                'initial memory owner is not the independently observed channel')
+        result.update(memory_owner_channel_fds=channels, memory_owner_channel_inode=int(target[8:-1]))
     return result
 
 
-def validate_external(value, *, startup_streams=False):
-    require(type(startup_streams) is bool, 'invalid independent startup stream selection')
+def validate_external(value, *, startup_streams=False, regular_file_read=False):
+    require(type(startup_streams) is bool and type(regular_file_read) is bool and
+            (not regular_file_read or startup_streams), 'invalid independent startup stream/file selection')
     require(isinstance(value, dict) and set(value) == {'host_pid', 'child_pid', 'server_credentials',
         'child_credentials', 'server_descriptors', 'child_descriptors', 'pidfd_processes', 'prefix',
         'root_fd', 'native_dumpable', 'namespace_reservation_fd', 'namespace_reservation_exclusive',
         'client_has_no_backing_descriptor', 'legacy_prefix_has_no_private_payload', 'phases'} |
-        ({'startup_pipe_fds', 'startup_pipe_inventory'} if startup_streams else set()),
+        ({'startup_pipe_fds', 'startup_pipe_inventory'} if startup_streams else set()) |
+        ({'memory_owner_channel_fds', 'memory_owner_channel_inode'} if regular_file_read else set()),
         'initial independent startup summary differs')
     require(type(value['host_pid']) is int and type(value['child_pid']) is int and
         value['host_pid'] > 1 and value['child_pid'] > 1 and value['host_pid'] != value['child_pid'] and
@@ -182,7 +225,8 @@ def validate_external(value, *, startup_streams=False):
             row.get('groups') == [1001] and isinstance(row.get('capabilities'), dict) and row['capabilities'] and
             not any(row['capabilities'].values()) and row.get('no_new_privileges') == 1,
             'independent native credentials differ')
-    for key, count in (('server_descriptors', 20 if startup_streams else 14), ('child_descriptors', 4)):
+    for key, count in (('server_descriptors', 21 if regular_file_read else 20 if startup_streams else 14),
+                       ('child_descriptors', 4)):
         row = value[key]
         require(isinstance(row, list) and len(row) == count and row == sorted(set(row)) and row[:3] == [0, 1, 2] and
             all(type(item) is int and item >= 0 for item in row), 'initial descriptor inventory differs')
@@ -198,19 +242,31 @@ def validate_external(value, *, startup_streams=False):
     if startup_streams:
         server.validate_startup_pipe_inventory(value['startup_pipe_inventory'], value['startup_pipe_fds'],
                                                value['server_descriptors'], value['child_descriptors'])
+    if regular_file_read:
+        channels = value['memory_owner_channel_fds']
+        require(isinstance(channels, list) and len(channels) == 1 and type(channels[0]) is int and
+                channels[0] > 2 and channels[0] in value['server_descriptors'] and
+                channels[0] not in value['startup_pipe_fds'] and
+                channels[0] not in (value['root_fd'], value['namespace_reservation_fd']) and
+                str(channels[0]) not in value['pidfd_processes'] and
+                type(value['memory_owner_channel_inode']) is int and value['memory_owner_channel_inode'] > 0,
+                'initial image memory channel observation is absent or aliases a startup stream')
     for row in value['phases'].values():
         contract.validate_reference(row, 128 * 1024)
 
 
-def run_case(root, fixture, uid, gid, name):
+def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None):
     binding = fixture['initial_macho']
     streams = binding.get('startup_pipe_streams', False)
+    files = binding.get('regular_file_read', False)
     result = {'name': name, 'status': 'failed', 'image': binding['images'][name],
               **{key: False for key in CASE_TRUE}}
-    actor = case_root = pin = prefix = prefix_pin = None
+    actor = case_root = pin = prefix = prefix_pin = memory_owner = None
     commands = []
     try:
         require(uid == gid == 1001 and root.parent == Path('/root'), 'unexpected initial Mach-O fixture context')
+        require((memory_proc_root is not None) is files,
+                'initial image memory owner must be explicitly selected with regular-file delivery')
         contract.verify_payload(binding, contract.PAYLOAD)
         case_root = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))
         pin = os.open(case_root, native.DIRECTORY)
@@ -232,28 +288,46 @@ def run_case(root, fixture, uid, gid, name):
             str(contract.PAYLOAD / 'images' / name), binding['images'][name]['sha256'], name]
         if streams:
             command.append('--startup-pipe-streams')
+        if files:
+            command.append('--regular-file-read')
+            memory_owner = server.InitialImageMemoryOwner(memory_proc_root, uid, gid,
+                contract.PAYLOAD / 'runtime' / contract.MLDR, binding['mldr'])
         result['command'] = reference(encoded(command))
-        actor = InitialActor(command)
+        actor = InitialActor(command, memory_owner_socket=memory_owner.child if memory_owner else None,
+                             initial_image_memory=files)
+        if memory_owner is not None:
+            memory_owner.child.close()
         initial = actor.receive()
-        instance = startup.instance_observation(actor, initial, uid, gid, namespace)
+        instance = startup.instance_observation(actor, initial, uid, gid, namespace,
+            memory_owner_channel=memory_owner.identity if memory_owner else None)
         actor.release(b'M'); ready = actor.receive(seconds=35)
         owner = server.owner_observation(actor, ready, initial, inputs, prefix, uid, gid, instance['namespace'],
-                                         startup_streams=streams)
-        result['external'] = observation_summary(initial, instance, ready, owner, startup_streams=streams)
-        validate_external(result['external'], startup_streams=streams)
+                                         startup_streams=streams, initial_image_memory=files)
+        result['external'] = observation_summary(initial, instance, ready, owner, startup_streams=streams,
+                                                 regular_file_read=files)
+        validate_external(result['external'], startup_streams=streams, regular_file_read=files)
         result.update(independent_startup_observed=True, same_uid_sibling_refused=True)
         probe.call('remove-ref', inputs['repo'], 'a')
         live = startup.gc_observation(probe, inputs['repo'], inputs['image']['digest'], inputs['parts'], inputs['built']['images'], retained=True)
         result['live_gc'] = reference(encoded(live)); result['live_generation_retained'] = True
         actor.release(b'G')
-        output = actor.receive_execution(startup_streams=streams)
+        if memory_owner is not None:
+            result['initial_image_memory_handoff'] = memory_owner.capture(actor)
+        output = actor.receive_execution(startup_streams=streams, regular_file_read=files)
         observed, policy, memory, metadata = output[:4]
         stream_output = output[4] if streams else None
+        file_output = output[5] if files else None
         result['native'] = validate_native(observed, name, policy, memory, metadata,
-                                          startup_streams=streams, stream_output=stream_output)
+                                          startup_streams=streams, stream_output=stream_output,
+                                          regular_file_read=files, file_output=file_output)
         result.update(policy_output=policy, memory_output=memory, stat_output=metadata)
         if streams:
             result['stream_output'] = stream_output
+        if files:
+            result['file_output'] = file_output
+            memory_owner.observe_retirement(actor)
+            server.validate_initial_image_memory_handoff(result['initial_image_memory_handoff'],
+                result['external'], result['native']['initial_image_memory'], binding)
         # The initial carrier is consumed by the real loader before any guest
         # code. Successful registration plus the bounded source/ownership gate
         # is required in every case, including the two refused images.
@@ -295,6 +369,8 @@ def run_case(root, fixture, uid, gid, name):
         if actor is not None:
             result['actor_diagnostics'] = actor.diagnostics()
     finally:
+        if memory_owner is not None:
+            memory_owner.close()
         try:
             if actor is not None:
                 actor.close(); result['all_children_reaped'] = True
@@ -316,11 +392,14 @@ def run_case(root, fixture, uid, gid, name):
 
 def validate_result(result, binding=None):
     streams = isinstance(result, dict) and 'startup_pipe_streams_qualified' in result
+    files = isinstance(result, dict) and 'regular_file_read_qualified' in result
     require(isinstance(result, dict) and set(result) == {'format', 'status', 'binding', 'case_count', 'cases',
         'initial_macho_joined', 'macho_initial_execution_qualified', *contract.FALSE_SCOPES} |
-        ({'startup_pipe_streams_qualified'} if streams else set()) and
+        ({'startup_pipe_streams_qualified'} if streams else set()) |
+        ({'regular_file_read_qualified'} if files else set()) and
         (not streams or result['startup_pipe_streams_qualified'] is True) and
-        type(result['format']) is int and result['format'] == (3 if streams else 2) and result['status'] == 'completed' and
+        (not files or (streams and binding is not None and result['regular_file_read_qualified'] is True)) and
+        type(result['format']) is int and result['format'] == (4 if files else 3 if streams else 2) and result['status'] == 'completed' and
         type(result['case_count']) is int and result['case_count'] == 3 and
         result['initial_macho_joined'] is True and result['macho_initial_execution_qualified'] is True and
         all(result[key] is False for key in contract.FALSE_SCOPES), 'initial Mach-O qualification is incomplete or widened')
@@ -328,18 +407,24 @@ def validate_result(result, binding=None):
     if binding is not None:
         contract.validate_binding(binding)
         require(result['binding'] == reference(encoded(binding)) and
-                streams is binding.get('startup_pipe_streams', False),
+                streams is binding.get('startup_pipe_streams', False) and
+                files is binding.get('regular_file_read', False),
                 'initial execution does not join bound payload or startup-stream profile')
     require(isinstance(result['cases'], list) and [row.get('name') for row in result['cases']] == list(contract.CASES),
         'initial positive/negative execution cases differ')
     for row in result['cases']:
         require(isinstance(row, dict) and set(row) == {'name', 'status', 'image', *CASE_TRUE,
             'command', 'commands', 'external', 'live_gc', 'native', 'policy_output', 'memory_output', 'stat_output', 'terminal',
-            'selector', 'retired_gc', 'prefix_cleanup'} | ({'stream_output'} if streams else set()) and row['status'] == 'completed' and
+            'selector', 'retired_gc', 'prefix_cleanup'} | ({'stream_output'} if streams else set()) |
+            ({'file_output', 'initial_image_memory_handoff'} if files else set()) and row['status'] == 'completed' and
             all(row[key] is True for key in CASE_TRUE), 'initial execution case or cleanup incomplete')
         validate_native(row['native'], row['name'], row['policy_output'], row['memory_output'], row['stat_output'],
-                        startup_streams=streams, stream_output=row.get('stream_output'))
-        validate_external(row['external'], startup_streams=streams)
+                        startup_streams=streams, stream_output=row.get('stream_output'),
+                        regular_file_read=files, file_output=row.get('file_output'))
+        validate_external(row['external'], startup_streams=streams, regular_file_read=files)
+        if files:
+            server.validate_initial_image_memory_handoff(row['initial_image_memory_handoff'], row['external'],
+                                                         row['native']['initial_image_memory'], binding)
         for key in ('image', 'command', 'commands', 'live_gc', 'selector', 'retired_gc', 'prefix_cleanup'):
             contract.validate_reference(row[key], contract.MAX_FILE)
         terminal = row['terminal']
@@ -358,16 +443,19 @@ def validate_result(result, binding=None):
     return result
 
 
-def run_cases(root, fixture, uid, gid):
+def run_cases(root, fixture, uid, gid, *, memory_proc_root=None):
     binding = contract.validate_binding(fixture['initial_macho'])
-    rows = [run_case(Path(root), fixture, uid, gid, name) for name in contract.CASES]
+    rows = [run_case(Path(root), fixture, uid, gid, name, memory_proc_root=memory_proc_root) for name in contract.CASES]
     passed = all(row['status'] == 'completed' and all(row[key] is True for key in CASE_TRUE) for row in rows)
     streams = binding.get('startup_pipe_streams', False)
-    result = {'format': 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
+    files = binding.get('regular_file_read', False)
+    result = {'format': 4 if files else 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
         'case_count': len(rows), 'cases': rows, 'initial_macho_joined': passed,
         'macho_initial_execution_qualified': passed, **{key: False for key in contract.FALSE_SCOPES}}
     if streams:
         result['startup_pipe_streams_qualified'] = passed
+    if files:
+        result['regular_file_read_qualified'] = passed
     if passed:
         validate_result(result, binding)
     return result

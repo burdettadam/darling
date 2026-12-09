@@ -153,7 +153,7 @@ def selected_policy(generation, destination):
             'original_manifest_sha256': sha256(original), 'test_only_policy_copy': True}
 
 
-def prepare(root, checkout, payload, commands):
+def prepare(root, checkout, payload, commands, *, regular_file_read=False):
     code = root / 'code'
     code.mkdir(mode=0o700)
     for name in shared.spec.PROGRAMS:
@@ -166,7 +166,8 @@ def prepare(root, checkout, payload, commands):
         base = root / label
         base.mkdir(mode=0o700)
         source_generation = 'b' if label == 'b' else 'a'
-        policy, contents, expected = backing.fixture_module.authored(payload, source_generation, authority=True)
+        policy, contents, expected = backing.fixture_module.authored(payload, source_generation, authority=True,
+                                                                    regular_file_read=regular_file_read)
         if label == 'policy-only':
             for entry in policy['entries']:
                 if entry['path'] == 'private/config':
@@ -328,7 +329,8 @@ def namespace_run(root, fixture, uid, gid):
                 counted_read=fixture['server_startup'].get('counted_read_fixture', False))
         if 'initial_macho' in fixture:
             initial = backing.vm.initial_macho_fixture()
-            result['initial_macho'] = initial.run_cases(root, fixture, uid, gid)
+            result['initial_macho'] = initial.run_cases(root, fixture, uid, gid,
+                memory_proc_root=inherited if fixture['initial_macho'].get('regular_file_read', False) else None)
             initial.validate_result(result['initial_macho'], fixture['initial_macho'])
         result.update(authority_joined=True, status='completed')
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
@@ -477,7 +479,8 @@ def run(args):
         root = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))
         pin = os.open(root, native.DIRECTORY)
         commands = []
-        fixture = prepare(root, args.checkout, payload, commands)
+        fixture = prepare(root, args.checkout, payload, commands,
+                          regular_file_read=initial_enabled and initial_binding.get('regular_file_read', False))
         fixture.update(runtime=runtime, probe=root / 'code/composefs-probe',
                        mount_helper=root / 'code/darling-composefs-mount',
                        mount_helper_sha256=args.mount_helper_sha256,

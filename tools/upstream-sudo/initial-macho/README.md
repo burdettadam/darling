@@ -7,6 +7,65 @@ startup child. Its optional `caller-memory` mode checks guest identity and
 named-entry shared memory. The signed Mach-O invocation succeeds; unsigned and
 modified copies are refused by the existing signing gate.
 
+## Initial regular-file read profile
+
+`build.py --startup-pipe-streams --regular-file-read` selects the separate
+`caller-files` profile. Its binding is format 3 and its three-case result is
+format 4; the earlier bindings and results keep their exact historical schemas.
+The profile enables `DARLING_TEST_PUBLIC_FILE_READ` together with public open,
+cwd and the initial owned pipes. Those production build switches default OFF.
+
+The public calls reuse the existing selected file descriptions and cursor.
+Plain `O_RDONLY` and `O_CLOEXEC` preserve the requested descriptor flags;
+aliases share the description and offset. Scalar, positional and vector reads
+deliver into the original registered guest image. A public read holds one
+description operation across bounded source chunks and all captured vectors.
+Only actual delivered bytes advance a sequential cursor; positional reads
+leave it unchanged. Vector metadata is captured once, with up to 1,024 vectors
+and a total bounded by the guest's `ssize_t`.
+
+The native startup owns one initial-image capture channel. It is consumed at
+the first Process attachment after the original child executes the bound
+loader. The supervisor independently checks that loader and the held child;
+the Process publishes a retained memory owner for its exact image sequence.
+The channel is retired and the guest never inherits it. A later selected
+fork/exec remains outside this profile. The existing anonymous-memory native
+fixture retains its separate scope and does not substitute for these guest
+observations.
+
+The signed caller preserves the prior policy, shared-memory, pathname/cwd and
+pipe-stream checks. It then verifies regular metadata, ordinary and CLOEXEC
+opens, shared aliases, positional reads, zero counts, EOF, and actual partial
+delivery. Destinations include stack, heap, anonymous and shared named-entry
+mappings. Read-only, inaccessible and unmapped destinations and inaccessible
+vector metadata have explicit checks. An additional authored immutable file
+contains 131,089 bytes; it is read once as a scalar operation and again through
+1,024 vectors plus the final 17-byte tail. The existing 42-byte private config
+and all earlier fixture files retain their contents.
+
+The result joins exact ordered guest output with independent native owner and
+supervisor observations, including image identity, channel closure and owner
+retirement. Unsigned and modified initial images must still fail the original
+signing gate without any guest read-success marker. A successful component
+test or build alone cannot set `regular_file_read_qualified`; the hosted
+source-bound result must pass its strict validator. Complete public file I/O,
+directory descriptions, writable files, general process inheritance, sudo and
+production activation retain their separate unqualified gates.
+Accepted reads retain their operation and destination ownership until the
+worker completes. This initial gate does not establish signal or cancellation
+interruption parity for an already blocked public read.
+
+Provenance: behavior is derived from the public
+[read and pread](https://pubs.opengroup.org/onlinepubs/9699919799/functions/read.html),
+[readv](https://pubs.opengroup.org/onlinepubs/9699919799/functions/readv.html),
+[dup](https://pubs.opengroup.org/onlinepubs/9699919799/functions/dup.html) and
+[fcntl](https://pubs.opengroup.org/onlinepubs/9699919799/functions/fcntl.html)
+contracts and the project's existing source. The host memory provider follows
+the Linux kernel's documented
+[nonforcing memory policy](https://docs.kernel.org/admin-guide/kernel-parameters.html).
+The fixture pattern
+and controls are authored here; no restricted implementation material is used.
+
 ## Verified initial execution and shared memory
 
 [Run 47501638776](https://github.com/burdettadam/darling/actions/runs/47501638776),

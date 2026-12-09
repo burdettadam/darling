@@ -133,7 +133,8 @@ if(DARLING_INITIAL_MACHO_FIXTURE)
     # is shared with the native launch fixture; no native RPC client is linked.
     add_library(initial_macho_source STATIC "${mldr_source}/initial_image.c")
     set_target_properties(initial_macho_source PROPERTIES C_STANDARD 11 C_EXTENSIONS ON)
-    set_property(SOURCE "${initial_entry}" APPEND PROPERTY INCLUDE_DIRECTORIES "${mldr_source}")
+    set_property(SOURCE "${initial_entry}" APPEND PROPERTY INCLUDE_DIRECTORIES
+        "${mldr_source}" "${server_source}/tests/host")
     target_link_libraries(initial-macho-test PRIVATE initial_macho_source)
     set(initial_fixture_json ",\"initial_fixture\":\"$<TARGET_FILE:initial-macho-test>\"")
 endif()

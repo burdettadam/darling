@@ -1,6 +1,7 @@
 // First Mach-O launch by the original selected-startup child. This fixture uses
 // the production Server and mldr. The optional stream profile adds only
-// startup-owned pipes, without enabling general file operations or later exec.
+// startup-owned pipes. The separate regular-read profile retains the initial
+// image's memory owner and joins selected regular-file reads to those streams.
 #include <darlingserver/server.hpp>
 #include <darlingserver/process.hpp>
 #include <darlingserver/thread.hpp>
@@ -8,6 +9,8 @@
 #include <darlingserver/startup-composefs-coordinator.hpp>
 #include <darlingserver/startup-filesystem.hpp>
 #include <darlingserver/system-config.hpp>
+#include <darlingserver/retained-image-memory.hpp>
+#include "retained-image-memory-fixture.hpp"
 #include "initial_image.h"
 #include <algorithm>
 #include <atomic>
@@ -264,7 +267,7 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
     return readonly;
 }
 
-[[noreturn]] void child(int control, char** argv, uid_t uid, gid_t gid, bool pipeStreams) {
+[[noreturn]] void child(int control, char** argv, uid_t uid, gid_t gid, bool pipeStreams, bool regularRead) {
     try {
         require(getpid() == 1 && getppid() == 0, "original child is PID namespace init");
         require(prctl(PR_CAP_AMBIENT, PR_CAP_AMBIENT_CLEAR_ALL, 0, 0, 0) == 0 && prctl(PR_SET_KEEPCAPS, 0) == 0 &&
@@ -301,7 +304,8 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
         // runtime. Direct exec preserves /proc/self/exe for mldr's unchanged
         // layout retry path. argv[1] is diagnostic: the sealed FD supplies it.
         execl(argv[14], argv[14],
-            "/initial-policy-caller", pipeStreams ? "caller-streams" : "caller-memory", static_cast<char*>(nullptr));
+            "/initial-policy-caller", regularRead ? "caller-files" : pipeStreams ? "caller-streams" : "caller-memory",
+            static_cast<char*>(nullptr));
         throw std::runtime_error("native exec of source-bound mldr failed");
     } catch (const std::exception& error) {
         fprintf(stderr, "FAIL initial Mach-O child: %s (errno=%d)\n", error.what(), errno); _exit(1);
@@ -309,7 +313,7 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
 }
 
 void observe(Server* server, pid_t childPid, int control, std::string caseName,
-        bool pipeStreams, StartupPipePeers peers) {
+        bool pipeStreams, bool regularRead, StartupPipePeers peers) {
     try {
         StreamCapture streams(std::move(peers));
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(35);
@@ -317,6 +321,9 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         std::shared_ptr<Thread> thread;
         uint64_t initialSigningGeneration = 0;
         bool credentialsObserved = false;
+        bool memoryObserved = false;
+        RetainedImageMemoryFixture::InitialOwnerObservation memory{};
+        std::weak_ptr<const RetainedImageMemory> memoryLifetime;
         int status = 0;
         while (true) {
             if (!process) {
@@ -330,6 +337,18 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 }
             }
             if (!thread) { auto found = threadRegistry().lookupEntryByID(childPid); if (found) thread = *found; }
+            if (regularRead && process && !memoryObserved) {
+                const int result = RetainedImageMemoryFixture::observeInitialOwner(*process, memory, memoryLifetime);
+                require(result == 0 || result == -ENOENT || result == -ESRCH,
+                    "bounded observation of the published initial image owner");
+                if (!result) {
+                    require(memory.binding.format == 1 && memory.binding.nativeProcess == childPid &&
+                        memory.binding.processIdentity == process->eternalID() && !memory.binding.imageSequence &&
+                        memory.memoryDescriptor > 2 && memory.memoryInode,
+                        "actual memory owner matches original Process and initial image sequence");
+                    memoryObserved = true;
+                }
+            }
             if (process && !credentialsObserved) {
                 dserver_process_info_t info{};
                 if (process->credentialSnapshot(info) == 0) {
@@ -358,6 +377,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         require(process && thread && credentialsObserved && process->id() == childPid && process->nsid() == 1 &&
             thread->id() == childPid && thread->nsid() == 1 && thread->process() == process,
             "original child registered real authenticated Process and Thread");
+        require(!regularRead || memoryObserved, "initial memory owner was observed before child retirement");
         const auto signing = process->codeSigningState();
         require(signing.code_signing_policy == dserver_code_signing_policy_enforce &&
             signing.generation == initialSigningGeneration && initialSigningGeneration > 0,
@@ -381,11 +401,25 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
             require(std::chrono::steady_clock::now() < retirement, "actual Process and Thread retirement is bounded");
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }
+        if (regularRead) {
+            while (!memoryLifetime.expired()) {
+                require(std::chrono::steady_clock::now() < retirement, "initial image memory owner retires after accepted work");
+                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            }
+        }
         const auto streamReceipt = pipeStreams ? streams.receipt(signedCase) : std::string();
-        printf("{\"passed\":true,\"case\":\"%s\",\"checks\":%u,\"child_status\":%d,\"signing_status\":%u,\"signing_policy\":%u,\"signing_initial_generation\":%llu,\"signing_generation\":%llu,\"actual_server_loop\":true,\"original_child_checkin\":true,\"actual_process_thread\":true,\"guest_root_credentials\":true,\"selected_owner_retained\":true,\"client_reaped\":true,\"registries_retired\":true,\"public_guest_file_syscalls_qualified\":false,\"managed_exec_qualified\":false%s}\n",
+        const auto memoryReceipt = regularRead ?
+            ",\"initial_image_memory\":{\"format\":1,\"native_process\":" + std::to_string(memory.binding.nativeProcess) +
+            ",\"process_identity\":" + std::to_string(memory.binding.processIdentity) +
+            ",\"image_sequence\":" + std::to_string(memory.binding.imageSequence) +
+            ",\"memory_descriptor\":" + std::to_string(memory.memoryDescriptor) +
+            ",\"memory_device\":" + std::to_string(memory.memoryDevice) +
+            ",\"memory_inode\":" + std::to_string(memory.memoryInode) +
+            ",\"published_owner_observed\":true,\"owner_retired\":true}" : std::string();
+        printf("{\"passed\":true,\"case\":\"%s\",\"checks\":%u,\"child_status\":%d,\"signing_status\":%u,\"signing_policy\":%u,\"signing_initial_generation\":%llu,\"signing_generation\":%llu,\"actual_server_loop\":true,\"original_child_checkin\":true,\"actual_process_thread\":true,\"guest_root_credentials\":true,\"selected_owner_retained\":true,\"client_reaped\":true,\"registries_retired\":true,\"public_guest_file_syscalls_qualified\":false,\"managed_exec_qualified\":false%s%s}\n",
             caseName.c_str(), checks.load(), status, signing.status, signing.code_signing_policy,
             static_cast<unsigned long long>(initialSigningGeneration),
-            static_cast<unsigned long long>(signing.generation), streamReceipt.c_str());
+            static_cast<unsigned long long>(signing.generation), streamReceipt.c_str(), memoryReceipt.c_str());
         fflush(stdout);
     } catch (const std::exception& error) {
         fprintf(stderr, "FAIL initial Mach-O observer: %s (errno=%d)\n", error.what(), errno); _exit(1);
@@ -395,7 +429,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
 
 int main(int argc, char** argv) {
     try {
-        const bool pipeStreams = argc == 20 && !strcmp(argv[19], "--startup-pipe-streams");
+        const bool regularRead = argc == 21 && !strcmp(argv[20], "--regular-file-read");
+        const bool pipeStreams = (argc == 20 || regularRead) && !strcmp(argv[19], "--startup-pipe-streams");
         require((argc == 19 || pipeStreams) && !strcmp(argv[1], "--installed") && !strcmp(argv[13], "--initial-macho"), "fixed initial fixture arguments");
         for (int index : {2, 5, 7, 10, 11, 12, 14, 15, 16}) require(argv[index][0] == '/', "absolute fixture input");
         const std::string caseName(argv[18]);
@@ -410,17 +445,41 @@ int main(int argc, char** argv) {
         const auto manifest = digest(argv[4]), image = digest(argv[6]); (void)digest(argv[17]);
         require(strlen(argv[3]) == 32, "exact generation identifier");
         const pid_t supervisor = getppid(), serverPid = getpid();
+        const ucred memorySupervisor{supervisor, 0, 0};
+        FD memoryChannel;
+        const char* memoryCarrier = getenv("DARLING_INITIAL_MEMORY_OWNER_FD");
+        if (regularRead) {
+            require(memoryCarrier && *memoryCarrier, "explicit initial memory owner channel");
+            char* end = nullptr; errno = 0;
+            const long descriptor = strtol(memoryCarrier, &end, 10);
+            require(!errno && end && !*end && descriptor > 2 && descriptor <= INT32_MAX &&
+                std::to_string(descriptor) == memoryCarrier, "canonical initial memory owner descriptor");
+            memoryChannel = FD(static_cast<int>(descriptor));
+            okay(InitialImageMemoryCapture::prepareChannel(memoryChannel.fd(), memorySupervisor),
+                "prepare exact one-shot supervisor channel before clone");
+            require(unsetenv("DARLING_INITIAL_MEMORY_OWNER_FD") == 0, "consume native-only channel carrier");
+        } else {
+            require(!memoryCarrier, "historical initial profiles have no memory owner channel");
+        }
+        const int memoryChannelDescriptor = memoryChannel.fd();
+        auto initialDescriptors = std::vector<int>{0, 1, 2};
+        if (regularRead) initialDescriptors.push_back(memoryChannelDescriptor);
         require(setgroups(1, &gid) == 0 && prctl(PR_SET_PDEATHSIG, SIGKILL) == 0 && getppid() == supervisor &&
-            prctl(PR_SET_DUMPABLE, 0) == 0 && descriptors() == std::vector<int>({0, 1, 2}), "single-threaded confined startup");
+            prctl(PR_SET_DUMPABLE, 0) == 0 && descriptors() == initialDescriptors, "single-threaded confined startup");
         auto directories = prefixDirectories(argv[11], argv[12], uid, gid);
         const std::vector<int> directoryFds{directories.installedLower()->descriptor(), directories.assembledPrefix()->descriptor()};
         int pair[2]; require(socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, pair) == 0, "original child control socket");
         pid_t childPid = syscall(SYS_clone, CLONE_NEWPID | SIGCHLD, nullptr, nullptr, nullptr, 0);
         require(childPid >= 0, "clone original selected startup child");
-        if (!childPid) { close(pair[0]); directories.reset(); child(pair[1], argv, uid, gid, pipeStreams); }
+        if (!childPid) {
+            close(pair[0]); directories.reset(); memoryChannel = FD();
+            child(pair[1], argv, uid, gid, pipeStreams, regularRead);
+        }
         close(pair[1]); expectByte(pair[0], 'R');
-        printf("{\"phase\":\"instance\",\"host_pid\":%d,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"child_control_fd\":%d,\"startup_directory_fds\":%s,\"real_startup_directories\":true,\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448}\n",
-            serverPid, childPid, childPid, pair[0], pair[1], jsonNumbers(directoryFds).c_str(), uid, gid);
+        const auto memoryChannelReceipt = regularRead ?
+            ",\"memory_owner_channel_fds\":[" + std::to_string(memoryChannelDescriptor) + ']' : std::string();
+        printf("{\"phase\":\"instance\",\"host_pid\":%d,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"child_control_fd\":%d,\"startup_directory_fds\":%s,\"real_startup_directories\":true,\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448%s}\n",
+            serverPid, childPid, childPid, pair[0], pair[1], jsonNumbers(directoryFds).c_str(), uid, gid, memoryChannelReceipt.c_str());
         fflush(stdout); expectByte(STDIN_FILENO, 'M');
         auto before = descriptors();
         StartupComposefsChild childGuard;
@@ -446,6 +505,9 @@ int main(int argc, char** argv) {
             okay(childGuard.preparePipeStreams(pipePeers), "handoff startup-owned streams before first check-in");
             pipeFds = pipeInventory(added(descriptors(), before), pipePeers);
         }
+        if (regularRead)
+            okay(childGuard.prepareImageMemory(std::move(memoryChannel), memorySupervisor),
+                "adopt original child's one-shot initial image memory owner");
         dserver_system_config_t config{}; config.version = DSERVER_SYSTEM_CONFIG_VERSION; config.size = sizeof(config);
         config.present = DSERVER_SYSTEM_CONFIG_HAS_CODE_SIGNING_POLICY; config.code_signing_policy = dserver_code_signing_policy_enforce;
         bool first = false; okay(SystemConfig::sharedInstance().apply(config, first), "install signing enforcement before Process construction");
@@ -464,9 +526,9 @@ int main(int argc, char** argv) {
             "exact actual Server startup closure including namespace reservation");
         require(fcntl(namespaceFds[0], F_GETFD) & FD_CLOEXEC, "namespace reservation is close-on-exec");
         const auto pipeReceipt = pipeStreams ? ",\"startup_pipe_fds\":" + jsonNumbers(pipeFds) : std::string();
-        printf("{\"ready\":true,\"phase\":\"server-ready\",\"host_pid\":%d,\"root_fd\":%d,\"root_fds\":%s,\"retained_descriptors\":1,\"dumpable\":0,\"native_transition\":true,\"startup_owner\":true,\"typed_handoff_completed\":true,\"startup_owner_consumed\":true,\"startup_coordinator_joined\":true,\"installed_selector_joined\":true,\"selector_invoked\":true,\"strict_helper_policy_enforced\":true,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"startup_directory_fds\":%s,\"child_guard_fds\":%s,\"startup_process_fds\":%s,\"namespace_reservation_fds\":%s,\"namespace_reservation_held\":true,\"server_fds\":%s,\"single_native_thread_before_owner\":true,\"source_mode\":\"composefs\",\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448%s}\n",
+        printf("{\"ready\":true,\"phase\":\"server-ready\",\"host_pid\":%d,\"root_fd\":%d,\"root_fds\":%s,\"retained_descriptors\":1,\"dumpable\":0,\"native_transition\":true,\"startup_owner\":true,\"typed_handoff_completed\":true,\"startup_owner_consumed\":true,\"startup_coordinator_joined\":true,\"installed_selector_joined\":true,\"selector_invoked\":true,\"strict_helper_policy_enforced\":true,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"startup_directory_fds\":%s,\"child_guard_fds\":%s,\"startup_process_fds\":%s,\"namespace_reservation_fds\":%s,\"namespace_reservation_held\":true,\"server_fds\":%s,\"single_native_thread_before_owner\":true,\"source_mode\":\"composefs\",\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448%s%s}\n",
             serverPid, rootFds[0], jsonNumbers(rootFds).c_str(), childPid, childPid, pair[0], jsonNumbers(directoryFds).c_str(),
-            jsonNumbers(guardFds).c_str(), jsonNumbers(processFds).c_str(), jsonNumbers(namespaceFds).c_str(), jsonNumbers(serverFds).c_str(), uid, gid, pipeReceipt.c_str());
+            jsonNumbers(guardFds).c_str(), jsonNumbers(processFds).c_str(), jsonNumbers(namespaceFds).c_str(), jsonNumbers(serverFds).c_str(), uid, gid, pipeReceipt.c_str(), memoryChannelReceipt.c_str());
         fflush(stdout); expectByte(STDIN_FILENO, 'G');
         if (pipeStreams) {
             writeAll(pipePeers.input.fd(), streamInput, strlen(streamInput));
@@ -476,7 +538,7 @@ int main(int argc, char** argv) {
                 require(flags >= 0 && fcntl(descriptor, F_SETFL, flags | O_NONBLOCK) == 0, "nonblocking supervisor stream collection");
             }
         }
-        std::thread(observe, server, childPid, pair[0], caseName, pipeStreams, std::move(pipePeers)).detach();
+        std::thread(observe, server, childPid, pair[0], caseName, pipeStreams, regularRead, std::move(pipePeers)).detach();
         okay(childGuard.allowReady(), "release original child only after actual Server readiness");
         server->start(); throw std::runtime_error("actual Server loop returned");
     } catch (const std::exception& error) {

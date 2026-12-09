@@ -194,8 +194,11 @@ def _enter_instance():
 
 class Actor:
     """Bounded staged protocol with exact-process signalling and group cleanup."""
-    def __init__(self, command, *, instance=True, memory_owner_socket=None):
+    def __init__(self, command, *, instance=True, memory_owner_socket=None, initial_image_memory=False):
+        require(type(initial_image_memory) is bool and (not initial_image_memory or memory_owner_socket is not None),
+                'initial image memory requires its exact typed channel')
         inherited = ()
+        environment = ENVIRONMENT
         if memory_owner_socket is not None:
             require(isinstance(memory_owner_socket, socket.socket) and
                     memory_owner_socket.family == socket.AF_UNIX and
@@ -204,8 +207,10 @@ class Actor:
                     memory_owner_socket.fileno() > 2 and not os.get_inheritable(memory_owner_socket.fileno()),
                     'fixture memory-owner channel is not the exact private typed socket')
             inherited = (memory_owner_socket.fileno(),)
+            if initial_image_memory:
+                environment = {**ENVIRONMENT, 'DARLING_INITIAL_MEMORY_OWNER_FD': str(memory_owner_socket.fileno())}
         self.process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE, env=ENVIRONMENT, cwd='/', close_fds=True, bufsize=0,
+            stderr=subprocess.PIPE, env=environment, cwd='/', close_fds=True, bufsize=0,
             start_new_session=True, preexec_fn=_enter_instance if instance else None, pass_fds=inherited)
         self.pid = self.process.pid
         self.pidfd = None

@@ -20,6 +20,8 @@ ROOT_POLICY = {'uid': 0, 'gid': 0, 'mode': '0755'}
 A_ONLY = 'data/a-only'
 B_ONLY = 'data/b-only'
 SHARED = 'data/partial'
+READ_WITNESS = 'data/read-witness'
+READ_WITNESS_SIZE = 128 * 1024 + 17
 ALIASES = [['bin/task', 'bin/task-alias']]
 
 
@@ -40,8 +42,10 @@ def sha256(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def authored(payload, generation, *, authority=False):
+def authored(payload, generation, *, authority=False, regular_file_read=False):
     require(generation in ('a', 'b'), 'unknown authored generation')
+    require(type(regular_file_read) is bool and (not regular_file_read or authority),
+            'regular-file witness requires its selected authority profile')
     catalogs, contents, expected = erofs.authored_inputs(payload, shared.spec, authority=authority)
     # Incompressible deterministic inputs keep the comparison about shared
     # content. Plain EROFS and the CAS both receive these exact bytes.
@@ -52,6 +56,9 @@ def authored(payload, generation, *, authority=False):
         3 * 1024**2 + 4096 if generation == 'a' else 128 * 1024)
     contents[special] = hashlib.shake_256(('darling-composefs-' + generation + '-only-v1').encode('ascii')).digest(size)
     catalogs['core'].append(shared.spec.entry(special, uid=124, gid=457, mode='0644'))
+    if regular_file_read:
+        contents[READ_WITNESS] = bytes((index * 17 + 3) % 251 for index in range(READ_WITNESS_SIZE))
+        catalogs['core'].append(shared.spec.entry(READ_WITNESS, uid=124, gid=457, mode='0644'))
     if generation == 'b':
         # Equal readable native bytes can carry a different authored guest
         # owner. No mount metadata is consulted to derive this declaration.
@@ -61,7 +68,7 @@ def authored(payload, generation, *, authority=False):
                     entry.update(uid=1000, gid=889)
         expected['private/config'].update(guest_uid=1000, guest_gid=889)
     entries = sorted((entry for group in catalogs.values() for entry in group), key=lambda item: item['path'])
-    for name in (SHARED, special):
+    for name in (SHARED, special) + ((READ_WITNESS,) if regular_file_read else ()):
         raw = contents[name]
         expected[name] = {'type': 'file', 'guest_uid': 124, 'guest_gid': 457, 'guest_mode': '0644',
                           'native_mode': '0444', 'size': len(raw), 'sha256': sha256(raw),

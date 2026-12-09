@@ -10,6 +10,7 @@ public Darwin filesystem syscalls, or the production main executable.
 import array
 import errno
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -235,6 +236,164 @@ class FixtureMemoryOwner:
         self.child.close()
 
 
+class InitialImageMemoryOwner(FixtureMemoryOwner):
+    """One source-bound post-exec initial image held at first native check-in."""
+    def __init__(self, proc_root, uid, gid, source, expected):
+        super().__init__(proc_root, uid, gid)
+        self.source_fd = None
+        try:
+            self.source_fd = os.open(source, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW)
+            state = os.fstat(self.source_fd)
+            require(stat.S_ISREG(state.st_mode) and state.st_uid == state.st_gid == 0 and
+                    state.st_mode & 0o111 and not state.st_mode & 0o7022 and
+                    self.descriptor_reference(self.source_fd) == expected,
+                    'initial memory source is not the independently bound root-owned loader')
+            self.source_identity = list(shared.identity(state))
+            self.source_reference = dict(expected)
+            self.source_mode = stat.S_IMODE(state.st_mode)
+        except BaseException:
+            self.close()
+            raise
+
+    @staticmethod
+    def descriptor_reference(descriptor):
+        state = os.fstat(descriptor)
+        require(stat.S_ISREG(state.st_mode) and 0 < state.st_size <= MAX_BINARY,
+                'initial executable source exceeds its regular-file bound')
+        digest, offset = hashlib.sha256(), 0
+        while offset < state.st_size:
+            block = os.pread(descriptor, min(1024 * 1024, state.st_size - offset), offset)
+            require(block, 'initial executable source shortened')
+            digest.update(block)
+            offset += len(block)
+        after = os.fstat(descriptor)
+        require(shared.identity(state) == shared.identity(after) and state.st_size == after.st_size and
+                state.st_mtime_ns == after.st_mtime_ns and not os.pread(descriptor, 1, offset),
+                'initial executable source changed during observation')
+        return {'bytes': offset, 'sha256': digest.hexdigest()}
+
+    @staticmethod
+    def validate_boot_configuration(raw):
+        require(isinstance(raw, str) and len(raw) <= 16384 and
+                [item for item in raw.split() if item.split('=', 1)[0].replace('-', '_') ==
+                    'proc_mem.force_override'] ==
+                    ['proc_mem.force_override=never'],
+                'initial image memory requires the explicit no-force VM configuration')
+
+    def _observe_channel_retirement(self, actor):
+        # A refused child image may exit after reply; the live Server must
+        # close this endpoint even when its old numeric FD has been reused.
+        ready = select.select([self.parent, actor.pidfd], [], [], 10)[0]
+        require(self.parent in ready and actor.pidfd not in ready,
+                'initial image owner channel did not retire before its Server')
+        frame, control, flags, unused = self.parent.recvmsg(1,
+            socket.CMSG_SPACE(4 * array.array('i').itemsize) + socket.CMSG_SPACE(MEMORY_OWNER_CREDENTIALS.size),
+            socket.MSG_CMSG_CLOEXEC)
+        for level, kind, payload in control:
+            if level == socket.SOL_SOCKET and kind == socket.SCM_RIGHTS:
+                received = array.array('i')
+                received.frombytes(payload[:len(payload) - len(payload) % received.itemsize])
+                for descriptor in received:
+                    os.close(descriptor)
+        require(frame == b'' and not control and not flags & (socket.MSG_TRUNC | socket.MSG_CTRUNC),
+                'initial image owner channel did not end with exact EOF')
+
+    def capture(self, actor):
+        require(not self.used and actor.launchd_pidfd is not None and self.source_fd is not None,
+                'initial image memory requires its retained source and original child')
+        self.used = True
+        memory = directory = executable = None
+        try:
+            frame, request = self._request(actor)
+            self.validate_boot_configuration(Path('/proc/cmdline').read_text())
+            private_readonly = bool(os.statvfs('/proc').f_flag & os.ST_RDONLY)
+            require(os.getpid() == 1 and private_readonly,
+                    'initial memory capture left its selected readonly supervisor namespace')
+            require(not select.select([actor.pidfd, actor.launchd_pidfd], [], [], 0)[0],
+                    'initial memory target retired before capture')
+            status = native.host_status(actor.launchd_pid)
+            require(int(status['PPid']) == actor.pid and
+                    status['NSpid'].split() == [str(actor.launchd_pid), '1'],
+                    'initial memory target is not the held original actor child')
+            ordinary_credentials = startup.ordinary_credentials(actor.launchd_pid, self.uid, self.gid)
+            outer_child, child_namespaces = self._pidfd_identity(actor.launchd_pidfd)
+            outer_actor, actor_namespaces = self._pidfd_identity(actor.pidfd)
+            require(child_namespaces[1:] == [actor.launchd_pid, 1] and actor_namespaces[1:] == [actor.pid],
+                    'initial memory pidfd namespace translation differs')
+            directory = os.open(str(outer_child), native.DIRECTORY, dir_fd=self.proc_root)
+            before = dict(line.split(':', 1) for line in self._text(directory, 'status').splitlines() if ':' in line)
+            require(int(before['Pid']) == outer_child and int(before['PPid']) == outer_actor and
+                    [int(item) for item in before['NSpid'].split()] == child_namespaces,
+                    'initial memory outer process directory differs from its exact pidfd')
+            executable = os.open('exe', os.O_RDONLY | os.O_CLOEXEC, dir_fd=directory)
+            image_before = os.fstat(executable)
+            require(list(shared.identity(image_before)) == self.source_identity and
+                    list(shared.identity(os.fstat(self.source_fd))) == self.source_identity and
+                    self.descriptor_reference(executable) == self.source_reference ==
+                        self.descriptor_reference(self.source_fd),
+                    'initial child has not executed the independently retained source-bound mldr')
+            memory = os.open('mem', os.O_WRONLY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory)
+            identity = os.fstat(memory)
+            require(stat.S_ISREG(identity.st_mode) and
+                    fcntl.fcntl(memory, fcntl.F_GETFL) & os.O_ACCMODE == os.O_WRONLY and
+                    fcntl.fcntl(memory, fcntl.F_GETFD) & fcntl.FD_CLOEXEC,
+                    'initial memory capture did not produce the exact write-only owner')
+            require(shared.identity(image_before) == shared.identity(os.stat('exe', dir_fd=directory)) and
+                    not select.select([actor.pidfd, actor.launchd_pidfd], [], [], 0)[0] and
+                    int(native.host_status(actor.launchd_pid)['PPid']) == actor.pid,
+                    'initial original child or held image changed during capture')
+            require(self.parent.sendmsg([frame], [(socket.SOL_SOCKET, socket.SCM_RIGHTS,
+                    array.array('i', [memory]).tobytes())]) == len(frame),
+                    'initial memory owner response was not delivered in one complete message')
+            self._observe_channel_retirement(actor)
+            self.proof = self._capture_proof(actor, request, outer_actor, outer_child,
+                                             ordinary_credentials, identity, private_readonly)
+            return self.proof
+        finally:
+            for descriptor in (memory, directory, executable, self.source_fd):
+                if descriptor is not None:
+                    os.close(descriptor)
+            self.source_fd = None
+            self.parent.close()
+            if self.proof is not None:
+                self.proof.update(supervisor_memory_retired=True, supervisor_source_retired=True,
+                                  supervisor_channel_retired=True)
+
+    def _capture_proof(self, actor, request, outer_actor, outer_child, credentials, memory, private_readonly):
+        return {'format': 1, 'scope': 'initial-selected-image', 'supervisor_pid': os.getpid(),
+            'actor_pid': actor.pid, 'child_pid': actor.launchd_pid,
+            'channel_fd': self.identity[0], 'channel_inode': self.identity[1],
+            'request': request, 'request_credentials': {'pid': actor.pid, 'uid': self.uid, 'gid': self.gid},
+            'outer_actor_pid': outer_actor, 'outer_child_pid': outer_child,
+            'child_native_ids': credentials['uids'],
+            'memory_identity': list(shared.identity(memory)), 'memory_access': 'write-only',
+            'source_identity': self.source_identity, 'source_executable': self.source_reference,
+            'source_uid': 0, 'source_gid': 0, 'source_mode': self.source_mode,
+            'source_retained_before_launch': True, 'post_exec_source_matched': True,
+            'force_override_never': True, 'original_child_pidfd_bound': True,
+            'held_image_unchanged': True, 'private_proc_readonly': private_readonly,
+            'one_response_sent': True, 'supervisor_memory_retired': False,
+            'supervisor_source_retired': False, 'supervisor_channel_retired': False,
+            'actor_channel_eof': True, 'actor_memory_retired': False}
+
+    def observe_retirement(self, actor):
+        require(self.proof is not None, 'initial memory owner has no completed handoff')
+        retained = self.proof['memory_identity']
+        for entry in (Path('/proc') / str(actor.pid) / 'fd').iterdir():
+            try:
+                require(list(shared.identity(entry.stat())) != retained,
+                        'actual Server retained the completed initial image memory owner')
+            except FileNotFoundError:
+                continue
+        self.proof['actor_memory_retired'] = True
+
+    def close(self):
+        super().close()
+        if self.source_fd is not None:
+            os.close(self.source_fd)
+            self.source_fd = None
+
+
 def reference(raw):
     return {'bytes': len(raw), 'sha256': sha256(raw)}
 
@@ -368,9 +527,10 @@ def validate_final(value, *, counted_read=False):
     return observations
 
 
-def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_streams=False):
-    require(type(counted_read) is bool and type(startup_streams) is bool and
-            not (counted_read and startup_streams), 'invalid actual Server owner selection')
+def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_streams=False, initial_image_memory=False):
+    require(type(counted_read) is bool and type(startup_streams) is bool and type(initial_image_memory) is bool and
+            not (counted_read and startup_streams) and (not initial_image_memory or startup_streams),
+            'invalid actual Server owner selection')
     require(isinstance(ready, dict) and ready.get('phase') == 'server-ready' and
             all(ready.get(key) is True for key in ('ready', 'native_transition', 'startup_owner',
                 'typed_handoff_completed', 'startup_owner_consumed', 'startup_coordinator_joined',
@@ -393,7 +553,7 @@ def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_st
     sizes = {'root_fds': 1, 'protocol_fds': 1, 'startup_directory_fds': 2,
              'child_guard_fds': 1, 'startup_process_fds': 1, 'namespace_reservation_fds': 1,
              'server_fds': 4}
-    if counted_read:
+    if counted_read or initial_image_memory:
         sizes['memory_owner_channel_fds'] = 1
         require(ready.get('memory_owner_channel_fds') == initial.get('memory_owner_channel_fds'),
                 'actual Server replaced its typed memory-owner channel')
@@ -434,8 +594,10 @@ def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_st
                                             owner.get('client_descriptors', {}).get('descriptors', []))
 
 
-def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace, *, counted_read=False, startup_streams=False):
-    validate_ready(ready, initial, counted_read=counted_read, startup_streams=startup_streams)
+def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace, *, counted_read=False,
+                      startup_streams=False, initial_image_memory=False):
+    validate_ready(ready, initial, counted_read=counted_read, startup_streams=startup_streams,
+                   initial_image_memory=initial_image_memory)
     require(ready['host_pid'] == actor.pid and ready['native_client_pid'] == actor.launchd_pid,
             'actual Server record differs from pinned native processes')
     roots, controls = ready['root_fds'], ready['protocol_fds']
@@ -506,7 +668,8 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
         'same_uid_sibling': native.sibling(uid, gid, inputs['target'], ready)}
     if startup_streams:
         value['startup_pipe_inventory'] = startup_pipe_observation(actor.pid, actor.launchd_pid, pipes)
-    validate_ready(ready, initial, value, counted_read=counted_read, startup_streams=startup_streams)
+    validate_ready(ready, initial, value, counted_read=counted_read, startup_streams=startup_streams,
+                   initial_image_memory=initial_image_memory)
     return value
 
 
@@ -596,6 +759,58 @@ def validate_memory_owner_handoff(value, result):
             isinstance(value['memory_identity'], list) and len(value['memory_identity']) == 2 and
             all(type(item) is int and item >= 0 for item in value['memory_identity']),
             'actual Server memory-owner request or retained-object observation differs')
+
+
+def validate_initial_image_memory_handoff(value, external, owner, binding):
+    flags = ('source_retained_before_launch', 'post_exec_source_matched', 'force_override_never',
+             'original_child_pidfd_bound', 'held_image_unchanged', 'private_proc_readonly',
+             'one_response_sent', 'supervisor_memory_retired', 'supervisor_source_retired',
+             'supervisor_channel_retired', 'actor_channel_eof', 'actor_memory_retired')
+    fields = {'format', 'scope', 'supervisor_pid', 'actor_pid', 'child_pid', 'channel_fd', 'channel_inode',
+              'request', 'request_credentials', 'outer_actor_pid', 'outer_child_pid', 'child_native_ids',
+              'memory_identity', 'memory_access', 'source_identity', 'source_executable',
+              'source_uid', 'source_gid', 'source_mode'} | set(flags)
+    require(isinstance(value, dict) and set(value) == fields and type(value['format']) is int and
+            value['format'] == 1 and value['scope'] == 'initial-selected-image' and
+            all(value[key] is True for key in flags) and value['memory_access'] == 'write-only',
+            'initial image supervisor capture is incomplete or has a different scope')
+    require(type(value['supervisor_pid']) is int and value['supervisor_pid'] == 1 and
+            all(type(value[key]) is int and value[key] > 1 for key in
+                ('actor_pid', 'child_pid', 'outer_actor_pid', 'outer_child_pid')) and
+            value['actor_pid'] == external['host_pid'] and value['child_pid'] == external['child_pid'] and
+            value['outer_actor_pid'] != value['outer_child_pid'] and
+            type(value['channel_fd']) is int and type(value['channel_inode']) is int and
+            value['channel_fd'] > 2 and value['channel_inode'] > 0 and
+            external['memory_owner_channel_fds'] == [value['channel_fd']] and
+            external['memory_owner_channel_inode'] == value['channel_inode'] and
+            isinstance(value['request_credentials'], dict) and
+            all(type(item) is int for item in value['request_credentials'].values()) and
+            value['request_credentials'] == {'pid': value['actor_pid'], 'uid': 1001, 'gid': 1001} and
+            isinstance(value['child_native_ids'], list) and
+            all(type(item) is int for item in value['child_native_ids']) and
+            value['child_native_ids'] == [1001] * 4,
+            'initial image supervisor capture differs from the independently observed channel or child')
+    request = value['request']
+    require(isinstance(request, dict) and set(request) ==
+                {'format', 'child_pid', 'process_identity', 'image_sequence'} and
+            all(type(request[key]) is int for key in request) and request['format'] == 1 and
+            request['child_pid'] == owner['native_process'] == value['child_pid'] and
+            0 < request['process_identity'] < 2**64 and
+            request['process_identity'] == owner['process_identity'] and
+            request['image_sequence'] == owner['image_sequence'] == 0 and
+            isinstance(value['memory_identity'], list) and len(value['memory_identity']) == 2 and
+            all(type(item) is int and 0 <= item < 2**64 for item in value['memory_identity']) and
+            value['memory_identity'] == [owner['memory_device'], owner['memory_inode']],
+            'initial image published owner does not join its exact supervisor request or retained memory')
+    require(isinstance(value['source_identity'], list) and len(value['source_identity']) == 2 and
+            all(type(item) is int and 0 <= item < 2**64 for item in value['source_identity']) and
+            value['source_identity'][1] > 0 and
+            value['source_executable'] == binding['mldr'] and
+            type(value['source_uid']) is type(value['source_gid']) is int and
+            value['source_uid'] == value['source_gid'] == 0 and type(value['source_mode']) is int and
+            0 < value['source_mode'] < 0o10000 and value['source_mode'] & 0o111 and
+            not value['source_mode'] & 0o7022,
+            'initial image capture does not join the independently retained source-bound executable')
 
 
 def cleanup_prefix(path, pin, uid, gid):

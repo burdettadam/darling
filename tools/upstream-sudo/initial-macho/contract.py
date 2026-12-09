@@ -270,9 +270,12 @@ def validate_binding(value):
               'runtime_manifest', 'native_runtime', 'fixture_receipt', 'fixture', 'mldr', 'images'}
     require(isinstance(value, dict), 'invalid initial Mach-O binding schema')
     streams = 'startup_pipe_streams' in value
-    require(set(value) == fields | ({'startup_pipe_streams'} if streams else set()) and
-            type(value['format']) is int and value['format'] == (2 if streams else 1) and
-            (not streams or value['startup_pipe_streams'] is True),
+    files = 'regular_file_read' in value
+    require(set(value) == fields | ({'startup_pipe_streams'} if streams else set()) |
+                ({'regular_file_read'} if files else set()) and
+            type(value['format']) is int and value['format'] == (3 if files else 2 if streams else 1) and
+            (not streams or value['startup_pipe_streams'] is True) and
+            (not files or (streams and value['regular_file_read'] is True)),
             'invalid initial Mach-O binding schema')
     for key in ('root_commit', 'server_commit', 'xnu_commit'):
         require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{40}', value[key]),
@@ -330,6 +333,10 @@ def make_binding(core_dir, native_dir):
     if 'startup_pipe_streams' in core:
         require(core['startup_pipe_streams'] is True, 'invalid core startup-stream selection')
         value.update(format=2, startup_pipe_streams=True)
+    if 'regular_file_read' in core:
+        require(core['regular_file_read'] is True and value.get('startup_pipe_streams') is True,
+                'invalid core regular-file selection')
+        value.update(format=3, regular_file_read=True)
     for key in ('core_inventory', 'runtime_manifest', 'native_runtime'):
         value[key] = core[key]
     validate_binding(value)
@@ -361,26 +368,42 @@ def make_binding(core_dir, native_dir):
 
 def validate_core_profile(binding, core, inventory):
     streams = binding.get('startup_pipe_streams', False)
+    files = binding.get('regular_file_read', False)
+    configuration = inventory.get('configuration', [])
+    caller = inventory.get('policy_caller', {})
+    defines = caller.get('defines', [])
     if streams:
         require(core.get('startup_pipe_streams') is True and inventory.get('startup_pipe_streams') is True,
                 'initial startup-stream profile does not join its core build')
-        configuration = inventory.get('configuration')
-        caller = inventory.get('policy_caller', {})
-        defines = caller.get('defines')
         require(isinstance(configuration, list) and all(isinstance(item, str) for item in configuration) and
                 [item for item in configuration if item.startswith('-DDARLING_TEST_STARTUP_PIPE_STREAMS=')] ==
                     ['-DDARLING_TEST_STARTUP_PIPE_STREAMS=ON'] and
-                caller.get('mode') == 'caller-streams' and isinstance(defines, list) and
+                caller.get('mode') == ('caller-files' if files else 'caller-streams') and isinstance(defines, list) and
                 all(isinstance(item, str) for item in defines) and
                 [item for item in defines if item.startswith('-DDARLING_POLICY_STARTUP_PIPE_STREAMS=')] ==
                     ['-DDARLING_POLICY_STARTUP_PIPE_STREAMS=1'],
                 'initial startup-stream guest and runtime configuration differ')
     else:
         require('startup_pipe_streams' not in core and 'startup_pipe_streams' not in inventory and
-                inventory.get('policy_caller', {}).get('mode') != 'caller-streams' and
+                inventory.get('policy_caller', {}).get('mode') not in ('caller-streams', 'caller-files') and
                 '-DDARLING_TEST_STARTUP_PIPE_STREAMS=ON' not in inventory.get('configuration', []) and
                 '-DDARLING_POLICY_STARTUP_PIPE_STREAMS=1' not in inventory.get('policy_caller', {}).get('defines', []),
                 'unrequested initial startup-stream build')
+    if files:
+        require(streams and core.get('regular_file_read') is True and inventory.get('regular_file_read') is True and
+                all([item for item in configuration if item.startswith('-D' + option + '=')] ==
+                    ['-D' + option + '=ON'] for option in
+                    ('DARLING_TEST_PUBLIC_FILE_OPEN', 'DARLING_TEST_PUBLIC_FILE_READ')) and
+                [item for item in defines if item.startswith('-DDARLING_POLICY_PUBLIC_FILE_READ=')] ==
+                    ['-DDARLING_POLICY_PUBLIC_FILE_READ=1'],
+                'initial regular-file guest and runtime configuration differ')
+    else:
+        require('regular_file_read' not in core and 'regular_file_read' not in inventory and
+                caller.get('mode') != 'caller-files' and
+                all('-D' + option + '=ON' not in configuration for option in
+                    ('DARLING_TEST_PUBLIC_FILE_OPEN', 'DARLING_TEST_PUBLIC_FILE_READ')) and
+                '-DDARLING_POLICY_PUBLIC_FILE_READ=1' not in defines,
+                'unrequested initial regular-file build')
 
 
 def runtime_loader(binding, core_dir):

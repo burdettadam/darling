@@ -143,6 +143,35 @@ def server_payload(directory, value):
 
 
 class ContractTests(unittest.TestCase):
+    def test_regular_file_profile_retains_bound_no_force_memory_controls(self):
+        value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
+        value['initial_macho'].update(format=3, startup_pipe_streams=True, regular_file_read=True)
+        api.validate_contract(value)
+        self.assertEqual(api.vm_commandline(value, 'f' * 64).split().count(api.RETAINED_MEMORY_PARAMETER), 1)
+        old = contract(True, server_startup=True, initial_macho=True)
+        old['initial_macho'].update(format=3, startup_pipe_streams=True, regular_file_read=True)
+        with self.assertRaisesRegex(ValueError, 'counted-memory controls'): api.validate_contract(old)
+
+    def test_selected_large_file_witness_preserves_existing_authority_payloads(self):
+        authored = api.authority_controller().backing.fixture_module
+        for generation in ('a', 'b'):
+            policy, contents, expected = authored.authored(b'inert guest', generation, authority=True)
+            selected_policy, selected, selected_expected = authored.authored(
+                b'inert guest', generation, authority=True, regular_file_read=True)
+            name = authored.READ_WITNESS
+            self.assertNotIn(name, contents)
+            self.assertEqual({key: row for key, row in selected.items() if key != name}, contents)
+            self.assertEqual({key: row for key, row in selected_expected.items() if key != name}, expected)
+            original_policy = copy.deepcopy(selected_policy)
+            original_policy['entries'] = [row for row in original_policy['entries'] if row['path'] != name]
+            self.assertEqual(original_policy, policy)
+            raw = selected[name]
+            self.assertEqual(len(raw), 131089)
+            self.assertTrue(all(byte == (index * 17 + 3) % 251 for index, byte in enumerate(raw)))
+            self.assertEqual(len(contents['private/config']), 42)
+            self.assertEqual(len(contents[authored.SHARED]), 64 * 1024)
+        with self.assertRaises(ValueError): authored.authored(b'inert guest', 'a', regular_file_read=True)
+
     def test_guest_authority_handoff_preserves_the_selected_source_profile(self):
         guest = api.load('composefs_guest_source_handoff_test', HERE / 'vm-guest.py')
         controller = api.authority_controller()
@@ -293,7 +322,7 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(api.workflow_profile(authority=True, server_startup=True),
                          (api.AUTHORITY_REF, api.AUTHORITY_WORKFLOW))
         self.assertEqual(api.workflow_profile(authority=True, server_startup=True, initial_macho=True),
-                         ('refs/heads/test/sudo-startup-streams-linux73', 'Initial owned-pipe streams on Linux 7.3'))
+                         ('refs/heads/test/sudo-regular-file-read-linux73', 'Initial regular-file reads on Linux 7.3'))
         for options in ({'server_startup': True}, {'initial_macho': True},
                         {'authority': True, 'initial_macho': True}):
             with self.subTest(options=options), self.assertRaises(ValueError):

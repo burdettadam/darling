@@ -8,7 +8,11 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import signal
+import subprocess
+import sys
 import tempfile
+import textwrap
 import unittest
 from unittest import mock
 
@@ -105,11 +109,14 @@ class PayloadControls(unittest.TestCase):
         self.assertEqual(self.binding['core_inventory'], c.reference(raw))
         self.assertEqual((self.stage() / 'core-build-inventory.json').read_bytes(), raw)
 
-    def streams_binding(self):
+    def streams_binding(self, *, regular_file_read=False):
         builder = load('initial_streams_builder_controls', HERE / 'build.py')
-        configuration, mode, defines = builder.build_profile(True)
+        configuration, mode, defines = builder.build_profile(True, regular_file_read=regular_file_read)
         self.core_inventory.update(startup_pipe_streams=True, configuration=list(configuration),
                                    policy_caller={'mode': mode, 'defines': list(defines)})
+        if regular_file_read:
+            self.core_inventory['regular_file_read'] = True
+            self.core_receipt['regular_file_read'] = True
         raw = c.pack_core_inventory(self.core_inventory)
         (self.core / 'core-build-inventory.json').write_bytes(raw)
         self.core_receipt.update(startup_pipe_streams=True, core_inventory=c.reference(raw))
@@ -158,6 +165,101 @@ class PayloadControls(unittest.TestCase):
                   'macho_initial_execution_qualified': True, **{key: False for key in c.FALSE_SCOPES}}
         with self.assertRaisesRegex(ValueError, 'startup-stream profile'):
             f.validate_result(result, self.binding)
+
+    def test_file_profile_is_explicit_composed_and_bound_through_staging(self):
+        builder = load('initial_files_build_controls', HERE / 'build.py')
+        for streams, files in ((False, True), (True, 1), (1, True)):
+            with self.subTest(streams=streams, files=files), self.assertRaises(ValueError):
+                builder.build_profile(streams, regular_file_read=files)
+        for configuration, mode, defines in (builder.build_profile(), builder.build_profile(True)):
+            self.assertNotIn('-DDARLING_TEST_PUBLIC_FILE_READ=ON', configuration)
+            self.assertNotEqual(mode, 'caller-files')
+            self.assertNotIn('-DDARLING_POLICY_PUBLIC_FILE_READ=1', defines)
+        self.streams_binding(regular_file_read=True)
+        self.assertEqual(self.binding['format'], 3)
+        self.assertIs(self.binding['regular_file_read'], True)
+        c.verify_payload(self.binding, self.stage())
+        for field, replacement in (('format', 2), ('regular_file_read', False),
+                                   ('regular_file_read', 1), ('startup_pipe_streams', False)):
+            changed = copy.deepcopy(self.binding); changed[field] = replacement
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                c.validate_binding(changed)
+        changed = copy.deepcopy(self.binding); del changed['startup_pipe_streams']
+        with self.assertRaises(ValueError): c.validate_binding(changed)
+
+    def test_file_profile_requires_matching_composed_runtime_and_guest(self):
+        self.streams_binding(regular_file_read=True)
+        for option in ('DARLING_TEST_STARTUP_PIPE_STREAMS', 'DARLING_TEST_PUBLIC_FILE_OPEN',
+                       'DARLING_TEST_PUBLIC_FILE_READ'):
+            for replacement in ([], ['-D' + option + '=OFF'], ['-D' + option + '=ON'] * 2):
+                inventory = copy.deepcopy(self.core_inventory)
+                inventory['configuration'] = [item for item in inventory['configuration']
+                    if not item.startswith('-D' + option + '=')] + replacement
+                with self.subTest(option=option, replacement=replacement), self.assertRaises(ValueError):
+                    c.validate_core_profile(self.binding, self.core_receipt, inventory)
+        for key in ('regular_file_read', 'policy_caller'):
+            inventory = copy.deepcopy(self.core_inventory)
+            inventory[key] = False if key == 'regular_file_read' else {'mode': 'caller-streams', 'defines': []}
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                c.validate_core_profile(self.binding, self.core_receipt, inventory)
+        core = copy.deepcopy(self.core_receipt); del core['regular_file_read']
+        with self.assertRaises(ValueError): c.validate_core_profile(self.binding, core, self.core_inventory)
+        old = copy.deepcopy(self.binding); old['format'] = 2; del old['regular_file_read']
+        with self.assertRaises(ValueError): c.validate_core_profile(old, self.core_receipt, self.core_inventory)
+
+    def test_file_result_requires_new_bound_receipt_and_all_three_owned_images(self):
+        self.streams_binding(regular_file_read=True)
+        value = RegularFileReceiptControls.result(self.binding)
+        f.validate_result(value, self.binding)
+        self.assertLessEqual(len(c.encoded(value)), f.MAX_RESULT)
+        with self.assertRaises(ValueError): f.validate_result(value)
+        for change in ('old-format', 'missing-qualification', 'old-binding', 'negative-owner', 'widened'):
+            altered, binding = copy.deepcopy(value), copy.deepcopy(self.binding)
+            if change == 'old-format':
+                altered['format'] = 3
+            elif change == 'missing-qualification':
+                del altered['regular_file_read_qualified']
+            elif change == 'old-binding':
+                binding['format'] = 2; del binding['regular_file_read']
+                altered['binding'] = c.reference(c.encoded(binding))
+            elif change == 'negative-owner':
+                altered['cases'][1]['native']['initial_image_memory']['owner_retired'] = False
+            else:
+                altered['public_guest_file_syscalls_qualified'] = True
+            with self.subTest(change=change), self.assertRaises(ValueError): f.validate_result(altered, binding)
+
+    def test_completed_file_summary_preserves_every_case_without_truncation(self):
+        self.streams_binding(regular_file_read=True)
+        work = self.root / 'summary-model'; (work / 'guest').mkdir(parents=True)
+        result = RegularFileReceiptControls.result(self.binding)
+        binding_sha = c.reference(c.encoded(self.binding))['sha256']
+        self.write(work, 'guest-input.json', {'root_commit': self.binding['root_commit'], 'initial_macho': self.binding})
+        self.write(work / 'guest', 'native.json', {'status': 'completed', 'initial_macho_binding_sha256': binding_sha,
+            'authority': {'startup': {'status': 'completed'}, 'server_startup': {'status': 'completed'},
+                          'initial_macho': result}})
+        self.write(work, 'report.json', {'retained_memory_anonymous_qualified': True})
+        workflow = (HERE.parents[2] / '.github/workflows/initial-macho-vm.yaml').read_text()
+        script = textwrap.dedent(workflow.split("<<'PY_SUMMARY'\n", 1)[1].split('\n          PY_SUMMARY', 1)[0])
+        summary = work / 'step-summary.md'
+        observed = subprocess.run([sys.executable, '-c', script, str(work)], check=True,
+            env={**os.environ, 'GITHUB_SHA': self.binding['root_commit'], 'GITHUB_STEP_SUMMARY': str(summary)},
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        text = summary.read_text()
+        self.assertLessEqual(len(text.encode()), 2048)
+        self.assertNotIn('truncated', text)
+        self.assertIn(self.binding['root_commit'], text)
+        self.assertIn(binding_sha, text)
+        self.assertIn('inputs/receipt bound: yes/yes', text)
+        self.assertIn('initial file reads=yes', text)
+        self.assertIn(f.FILES, text)
+        self.assertIn('Owner pub/retired', text)
+        for row in result['cases']:
+            stream = row['native']['startup_streams']
+            self.assertIn(f"| {row['name']} | completed/yes |", text)
+            self.assertIn(f"{stream['stdout_bytes']}/{stream['stderr_bytes']} | yes/yes |", text)
+            self.assertIn(stream['stdout_sha256'], text)
+            self.assertIn(stream['stderr_sha256'], text)
+        self.assertIn(text.encode(), observed.stdout)
 
     def test_binding_does_not_accept_boolean_format(self):
         value = copy.deepcopy(self.binding); value['format'] = True
@@ -501,6 +603,150 @@ class StartupStreamReceiptControls(unittest.TestCase):
                               ('identity_flags', os.O_RDONLY | os.O_CLOEXEC)):
             broken = copy.deepcopy(value); broken['channels'][0][key] = changed
             with self.subTest(key=key), self.assertRaises(ValueError): validate(broken)
+
+
+class RegularFileReceiptControls(unittest.TestCase):
+    """Modeled acceptance records test joins only; no native or guest execution."""
+    @staticmethod
+    def native(name='signed'):
+        value = StartupStreamReceiptControls.native(name)
+        if name == 'signed':
+            stdout = ('\n'.join((f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES)) + '\n').encode()
+            value['startup_streams'].update(stdout_bytes=len(stdout), stdout_sha256=c.reference(stdout)['sha256'])
+        value['initial_image_memory'] = {'format': 1, 'native_process': 41, 'process_identity': 7,
+            'image_sequence': 0, 'memory_descriptor': 24, 'memory_device': 11, 'memory_inode': 105,
+            'published_owner_observed': True, 'owner_retired': True}
+        return value
+
+    @staticmethod
+    def external():
+        credentials = {'uids': [1001] * 4, 'gids': [1001] * 4, 'groups': [1001],
+            'no_new_privileges': 1, 'capabilities': {'effective': 0, 'permitted': 0, 'inheritable': 0,
+                                                   'ambient': 0, 'bounding': 0}}
+        descriptors = list(range(14, 20))
+        channels = [{'slot': slot, 'peer_fd': descriptors[slot], 'identity_fd': descriptors[slot + 3],
+                     'device': 1, 'inode': slot + 1,
+                     'peer_flags': os.O_CLOEXEC | (os.O_WRONLY if slot == 0 else os.O_RDONLY),
+                     'child_flags': os.O_RDONLY if slot == 0 else os.O_WRONLY,
+                     'identity_flags': os.O_PATH | os.O_CLOEXEC} for slot in range(3)]
+        return {'host_pid': 40, 'child_pid': 41, 'server_credentials': credentials,
+            'child_credentials': copy.deepcopy(credentials), 'server_descriptors': list(range(21)),
+            'child_descriptors': [0, 1, 2, 23], 'pidfd_processes': {'7': 41, '8': 41},
+            'prefix': {'uid': 1001, 'gid': 1001, 'mode': 0o700, 'socket_mode': 0o600},
+            'root_fd': 3, 'native_dumpable': 0, 'namespace_reservation_fd': 13,
+            'namespace_reservation_exclusive': True, 'client_has_no_backing_descriptor': True,
+            'legacy_prefix_has_no_private_payload': True,
+            'phases': {key: c.reference(b'modeled') for key in ('initial', 'instance', 'ready', 'owner')},
+            'startup_pipe_fds': descriptors,
+            'startup_pipe_inventory': {'format': 1, 'scope': 'initial-owned-pipe', 'channels': channels},
+            'memory_owner_channel_fds': [20], 'memory_owner_channel_inode': 104}
+
+    @staticmethod
+    def handoff(binding):
+        return {'format': 1, 'scope': 'initial-selected-image', 'supervisor_pid': 1,
+            'actor_pid': 40, 'child_pid': 41, 'channel_fd': 20, 'channel_inode': 104,
+            'request': {'format': 1, 'child_pid': 41, 'process_identity': 7, 'image_sequence': 0},
+            'request_credentials': {'pid': 40, 'uid': 1001, 'gid': 1001},
+            'outer_actor_pid': 540, 'outer_child_pid': 541, 'child_native_ids': [1001] * 4,
+            'memory_identity': [11, 105], 'memory_access': 'write-only',
+            'source_identity': [12, 106], 'source_executable': copy.deepcopy(binding['mldr']),
+            'source_uid': 0, 'source_gid': 0, 'source_mode': 0o555,
+            **{key: True for key in ('source_retained_before_launch', 'post_exec_source_matched',
+                'force_override_never', 'original_child_pidfd_bound', 'held_image_unchanged',
+                'private_proc_readonly', 'one_response_sent', 'supervisor_memory_retired',
+                'supervisor_source_retired', 'supervisor_channel_retired', 'actor_channel_eof',
+                'actor_memory_retired')}}
+
+    @classmethod
+    def result(cls, binding):
+        rows = []
+        for name in c.CASES:
+            observed = cls.native(name)
+            rows.append({'name': name, 'status': 'completed', 'image': binding['images'][name],
+                **{key: True for key in f.CASE_TRUE},
+                **{key: c.reference(b'modeled') for key in
+                    ('command', 'commands', 'live_gc', 'selector', 'retired_gc', 'prefix_cleanup')},
+                'external': cls.external(), 'native': observed,
+                **{key: value if name == 'signed' else None for key, value in (
+                    ('policy_output', f.POLICY), ('memory_output', f.MEMORY), ('stat_output', f.STAT),
+                    ('stream_output', f.STREAMS), ('file_output', f.FILES))},
+                'initial_image_memory_handoff': cls.handoff(binding),
+                'terminal': {'returncode': -signal.SIGKILL, 'child_reaped': True, 'parent_reaped': True,
+                    'stderr': {'bytes': observed['startup_streams']['stderr_bytes'],
+                               'sha256': observed['startup_streams']['stderr_sha256']}}})
+        return {'format': 4, 'status': 'completed', 'binding': c.reference(c.encoded(binding)),
+            'case_count': 3, 'cases': rows, 'initial_macho_joined': True,
+            'macho_initial_execution_qualified': True, 'startup_pipe_streams_qualified': True,
+            'regular_file_read_qualified': True, **{key: False for key in c.FALSE_SCOPES}}
+
+    def test_file_marker_is_required_after_all_existing_guest_contracts(self):
+        def receive(lines, selected=True):
+            actor = object.__new__(f.InitialActor)
+            actor.pending = bytearray(('\n'.join(lines) + '\n').encode()); actor.records = []
+            return actor.receive_execution(startup_streams=True, regular_file_read=selected)
+        final = json.dumps(self.native())
+        lines = [f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES, final]
+        self.assertEqual(receive(lines), (self.native(), f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES))
+        for changed in ([f.POLICY, f.MEMORY, f.STAT, f.FILES, f.STREAMS, final],
+                        lines[:-1] + [f.FILES, final],
+                        lines[:-2] + [f.FILES.replace('vector_bytes=131072', 'vector_bytes=131071'), final]):
+            with self.assertRaises(ValueError): receive(changed)
+        with self.assertRaises(ValueError): receive(lines, selected=False)
+
+    def test_file_execution_requires_exact_counts_and_owner_observation_for_each_image(self):
+        for name in c.CASES:
+            outputs = (f.POLICY, f.MEMORY, f.STAT) if name == 'signed' else (None,) * 3
+            options = {'startup_streams': True, 'stream_output': f.STREAMS if name == 'signed' else None,
+                       'regular_file_read': True, 'file_output': f.FILES if name == 'signed' else None}
+            f.validate_native(self.native(name), name, *outputs, **options)
+            for key, replacement in (('process_identity', 0), ('image_sequence', 1),
+                                     ('memory_descriptor', 2), ('published_owner_observed', False),
+                                     ('owner_retired', False), ('memory_inode', True)):
+                changed = self.native(name); changed['initial_image_memory'][key] = replacement
+                with self.subTest(name=name, key=key), self.assertRaises(ValueError):
+                    f.validate_native(changed, name, *outputs, **options)
+            with self.assertRaises(ValueError):
+                f.validate_native(self.native(name), name, *outputs,
+                                  **{**options, 'file_output': None if name == 'signed' else f.FILES})
+        for token in ('first=6', 'alias=5', 'offset=11', 'partial=8', 'vector_partial=4', 'large=131089',
+                      'vectors=1024', 'tail=17', 'eof=1', 'shared_mapping=1', 'writes_refused=1'):
+            with self.subTest(token=token), self.assertRaises(ValueError):
+                f.validate_native(self.native(), 'signed', f.POLICY, f.MEMORY, f.STAT,
+                    startup_streams=True, stream_output=f.STREAMS, regular_file_read=True,
+                    file_output=f.FILES.replace(token, token.split('=')[0] + '=0', 1))
+        changed = self.native()
+        changed['startup_streams'] = StartupStreamReceiptControls.native()['startup_streams']
+        with self.assertRaises(ValueError):
+            f.validate_native(changed, 'signed', f.POLICY, f.MEMORY, f.STAT,
+                startup_streams=True, stream_output=f.STREAMS, regular_file_read=True, file_output=f.FILES)
+
+    def test_owner_handoff_requires_the_independent_source_and_exact_published_image(self):
+        binding = {'mldr': c.reference(b'modeled-source')}
+        external, observed = self.external(), self.native()['initial_image_memory']
+        proof = self.handoff(binding)
+        validate = lambda candidate: f.server.validate_initial_image_memory_handoff(candidate, external, observed, binding)
+        validate(proof)
+        for key, replacement in (('scope', 'fixture-anonymous'), ('source_executable', c.reference(b'other')),
+                ('source_identity', [1, 0]), ('source_mode', 0o5777), ('source_uid', 1001),
+                ('source_retained_before_launch', False), ('post_exec_source_matched', False),
+                ('force_override_never', False), ('actor_channel_eof', False),
+                ('supervisor_source_retired', False), ('actor_memory_retired', False),
+                ('channel_inode', 105), ('memory_identity', [11, 106]), ('memory_identity', [11.0, 105])):
+            altered = copy.deepcopy(proof); altered[key] = replacement
+            with self.subTest(key=key, replacement=replacement), self.assertRaises(ValueError): validate(altered)
+        for key, replacement in (('process_identity', 8), ('image_sequence', 1), ('child_pid', 42)):
+            altered = copy.deepcopy(proof); altered['request'][key] = replacement
+            with self.subTest(key=key), self.assertRaises(ValueError): validate(altered)
+
+    def test_initial_memory_channel_is_an_extra_distinct_observed_role(self):
+        value = self.external()
+        f.validate_external(value, startup_streams=True, regular_file_read=True)
+        for descriptor in (2, 3, 7, 13, 14, 17, 99):
+            altered = copy.deepcopy(value); altered['memory_owner_channel_fds'] = [descriptor]
+            with self.subTest(descriptor=descriptor), self.assertRaises(ValueError):
+                f.validate_external(altered, startup_streams=True, regular_file_read=True)
+        del value['server_descriptors'][-1]
+        with self.assertRaises(ValueError): f.validate_external(value, startup_streams=True, regular_file_read=True)
 
 
 class RecoveryControls(unittest.TestCase):

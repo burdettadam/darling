@@ -4,6 +4,17 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+#ifdef DARLING_POLICY_PUBLIC_FILE_READ
+#include <errno.h>
+#include <fcntl.h>
+#include <limits.h>
+#include <stdlib.h>
+#include <sys/uio.h>
+
+static const char file_contents[] = "explicitly declared private configuration\n";
+static int shared_file_read;
+#endif
+
 #ifdef DARLING_POLICY_MACH_VM
 #include <mach/mach.h>
 #include <mach/mach_vm.h>
@@ -19,6 +30,9 @@ static int shared_memory_command(void)
     memory_object_size_t size = page;
     mach_port_t entry = MACH_PORT_NULL;
     int first_mapped = 0, second_mapped = 0;
+#ifdef DARLING_POLICY_PUBLIC_FILE_READ
+    int file = -1;
+#endif
     const char *failure = NULL;
     const vm_prot_t access = VM_PROT_READ | VM_PROT_WRITE;
 
@@ -57,7 +71,20 @@ static int shared_memory_command(void)
     right[page - 1] = 0x5a;
     VM_REQUIRE(left[0] == 0xa5 && left[page - 1] == 0x5a, "shared reverse writes");
 
+#ifdef DARLING_POLICY_PUBLIC_FILE_READ
+    file = open("/private/config", O_RDONLY);
+    VM_REQUIRE(file >= 0 && read(file, (void*)first, sizeof(file_contents) - 1) ==
+        (ssize_t)(sizeof(file_contents) - 1), "file data into shared named mapping");
+    VM_REQUIRE(!memcmp((const void*)second, file_contents, sizeof(file_contents) - 1),
+        "file delivery is visible in the second shared view");
+    VM_REQUIRE(close(file) == 0, "close shared mapping source"); file = -1;
+    shared_file_read = 1;
+#endif
+
 cleanup:
+#ifdef DARLING_POLICY_PUBLIC_FILE_READ
+    if (file >= 0) close(file);
+#endif
     if (second_mapped && mach_vm_deallocate(mach_task_self(), second, page) != KERN_SUCCESS && !failure)
         failure = "release second mapping";
     if (first_mapped && mach_vm_deallocate(mach_task_self(), first, page) != KERN_SUCCESS && !failure)
@@ -211,8 +238,7 @@ static int readonly_stat_command(void)
         fputs("FAIL exported Mach-O failed chdir preserves cwd\n", stderr);
         return 1;
     }
-    /* Directory descriptors and public file data are not admitted by this
-     * profile. They must refuse rather than inspect the stale native cwd. */
+    /* Directory descriptions remain outside these selected profiles. */
     char native_cwd[256];
     errno = 0;
     if (getcwd(native_cwd, sizeof(native_cwd)) != NULL || errno != EOPNOTSUPP) {
@@ -221,11 +247,18 @@ static int readonly_stat_command(void)
     }
     errno = 0;
     int native_file = open("config", O_RDONLY);
+#ifdef DARLING_POLICY_PUBLIC_FILE_READ
+    if (native_file < 0 || close(native_file)) {
+        fputs("FAIL exported Mach-O cwd-relative regular open\n", stderr);
+        return 1;
+    }
+#else
     if (native_file >= 0) close(native_file);
     if (native_file != -1 || errno != EOPNOTSUPP) {
         fputs("FAIL exported Mach-O unsupported open refusal\n", stderr);
         return 1;
     }
+#endif
     if (chdir("..") || stat("private/config", &again) ||
         again.st_dev != regular.st_dev || again.st_ino != regular.st_ino || chdir("/")) {
         fputs("FAIL exported Mach-O relative parent chdir\n", stderr);
@@ -342,6 +375,178 @@ cleanup:
 }
 #endif
 
+#ifdef DARLING_POLICY_PUBLIC_FILE_READ
+/* Public read/pread/readv contracts: successful reads advance the shared
+ * description by the delivered count; positional reads leave it unchanged.
+ * The pattern is authored by this fixture, independently of file delivery.
+ * https://pubs.opengroup.org/onlinepubs/9699919799/functions/read.html
+ * https://pubs.opengroup.org/onlinepubs/9699919799/functions/readv.html */
+static int regular_file_command(void)
+{
+    enum { large_size = 131089, vector_count = 1024, vector_width = 128 };
+    const mach_vm_size_t page = vm_page_size;
+    mach_vm_address_t region = 0, unmapped = 0;
+    int file = -1, alias = -1, cloexec = -1, duplicate = -1, replacement = -1, large = -1;
+    unsigned char *heap = NULL, *guard = NULL;
+    struct iovec *vectors = NULL;
+    struct stat state, alias_state;
+    char buffer[64], suffix[8];
+    const char *failure = NULL;
+    ssize_t first_count = -1, alias_count = -1, positional_count = -1, zero_count = -1;
+    ssize_t partial_count = -1, vector_partial = -1, large_count = -1, vector_bytes = -1, tail_count = -1;
+    off_t shared_offset = -1, positional_offset = -1, partial_offset = -1, vector_offset = -1;
+
+#define FILE_REQUIRE(condition, label) \
+    do { if (!(condition)) { failure = label; goto cleanup; } } while (0)
+
+    FILE_REQUIRE(shared_file_read, "shared named mapping received file bytes");
+    file = open("/private/config", O_RDONLY);
+    cloexec = open("/config-link", O_RDONLY | O_CLOEXEC);
+    FILE_REQUIRE(file >= 0 && cloexec >= 0 && fcntl(file, F_GETFD) == 0 &&
+        fcntl(cloexec, F_GETFD) == FD_CLOEXEC, "plain and CLOEXEC open preserve requested slot flags");
+    FILE_REQUIRE(fstat(file, &state) == 0 && fstat(cloexec, &alias_state) == 0 &&
+        S_ISREG(state.st_mode) && state.st_size == sizeof(file_contents) - 1 &&
+        state.st_dev == 301 && state.st_uid == 999 && state.st_gid == 888 &&
+        state.st_dev == alias_state.st_dev && state.st_ino == alias_state.st_ino &&
+        (fcntl(file, F_GETFL) & O_ACCMODE) == O_RDONLY, "regular descriptor metadata and access");
+    errno = 0;
+    duplicate = open("/config-link", O_RDONLY | O_NOFOLLOW);
+    FILE_REQUIRE(duplicate == -1 && errno == ELOOP, "NOFOLLOW refuses final symlink");
+    first_count = read(file, buffer, 6);
+    FILE_REQUIRE(first_count == 6 && !memcmp(buffer, file_contents, 6), "first stack-buffer read");
+    alias = dup(file);
+    FILE_REQUIRE(alias >= 0 && fcntl(alias, F_GETFD) == 0, "ordinary regular-file alias");
+    alias_count = read(alias, buffer, 5);
+    shared_offset = lseek(file, 0, SEEK_CUR);
+    FILE_REQUIRE(alias_count == 5 && !memcmp(buffer, file_contents + 6, 5) &&
+        shared_offset == 11 && lseek(alias, 0, SEEK_CUR) == 11, "aliases share exact delivered offset");
+    positional_count = pread(alias, buffer, 4, 2);
+    positional_offset = lseek(file, 0, SEEK_CUR);
+    FILE_REQUIRE(positional_count == 4 && !memcmp(buffer, file_contents + 2, 4) &&
+        positional_offset == 11 && lseek(cloexec, 0, SEEK_CUR) == 0,
+        "positional read preserves shared and independently opened offsets");
+    zero_count = read(file, NULL, 0);
+    FILE_REQUIRE(zero_count == 0 && pread(file, NULL, 0, 0) == 0 &&
+        readv(file, NULL, 0) == 0 && lseek(file, 0, SEEK_CUR) == 11, "zero reads preserve offset");
+    errno = 0;
+    FILE_REQUIRE(pread(file, buffer, 1, -1) == -1 && errno == EINVAL &&
+        lseek(file, 0, SEEK_CUR) == 11, "negative positional offset refusal");
+
+    FILE_REQUIRE(page >= 4096 && mach_vm_allocate(mach_task_self(), &region, 2 * page,
+        VM_FLAGS_ANYWHERE) == KERN_SUCCESS, "allocate anonymous destination and guard");
+    guard = (unsigned char*)region;
+    memset(guard, 0x6d, 2 * page);
+    FILE_REQUIRE(mach_vm_protect(mach_task_self(), region + page, page, FALSE, VM_PROT_NONE) == KERN_SUCCESS,
+        "protect destination suffix");
+    partial_count = read(file, guard + page - 8, 16);
+    partial_offset = lseek(alias, 0, SEEK_CUR);
+    FILE_REQUIRE(partial_count == 8 && partial_offset == 19 &&
+        !memcmp(guard + page - 8, file_contents + 11, 8) && guard[page - 9] == 0x6d,
+        "partial anonymous delivery advances by its writable prefix");
+    errno = 0;
+    FILE_REQUIRE(read(file, guard + page, 1) == -1 && errno == EFAULT &&
+        lseek(file, 0, SEEK_CUR) == 19, "first destination fault leaves offset unchanged");
+    FILE_REQUIRE(mach_vm_protect(mach_task_self(), region, page, FALSE, VM_PROT_READ) == KERN_SUCCESS,
+        "read-only destination");
+    errno = 0;
+    FILE_REQUIRE(read(file, guard, 1) == -1 && errno == EFAULT &&
+        lseek(file, 0, SEEK_CUR) == 19 && guard[0] == 0x6d, "read-only destination is not overwritten");
+    FILE_REQUIRE(mach_vm_protect(mach_task_self(), region, page, FALSE,
+        VM_PROT_READ | VM_PROT_WRITE) == KERN_SUCCESS, "restore anonymous destination");
+    memset(buffer, 0x6d, sizeof(buffer)); memset(suffix, 0x6d, sizeof(suffix));
+    struct iovec partial_vectors[3] = {{buffer, 4}, {guard + page, 4}, {suffix, sizeof(suffix)}};
+    vector_partial = readv(file, partial_vectors, 3);
+    vector_offset = lseek(alias, 0, SEEK_CUR);
+    FILE_REQUIRE(vector_partial == 4 && vector_offset == 23 &&
+        !memcmp(buffer, file_contents + 19, 4) && suffix[0] == 0x6d && suffix[7] == 0x6d,
+        "vector fault returns one committed prefix and leaves later vectors untouched");
+    errno = 0;
+    FILE_REQUIRE(readv(file, (const struct iovec*)(guard + page), 1) == -1 && errno == EFAULT &&
+        lseek(file, 0, SEEK_CUR) == 23, "vector metadata fault precedes data delivery");
+    struct iovec overflow_vectors[2] = {{buffer, (size_t)LONG_MAX}, {buffer, 1}};
+    errno = 0;
+    FILE_REQUIRE(readv(file, overflow_vectors, 2) == -1 && errno == EINVAL &&
+        lseek(file, 0, SEEK_CUR) == 23, "vector total fits ssize_t");
+    FILE_REQUIRE(mach_vm_allocate(mach_task_self(), &unmapped, page, VM_FLAGS_ANYWHERE) == KERN_SUCCESS &&
+        mach_vm_deallocate(mach_task_self(), unmapped, page) == KERN_SUCCESS, "retire an anonymous destination");
+    errno = 0;
+    FILE_REQUIRE(read(file, (void*)unmapped, 1) == -1 && errno == EFAULT &&
+        lseek(file, 0, SEEK_CUR) == 23, "unmapped destination fault preserves offset");
+    FILE_REQUIRE(lseek(file, 0, SEEK_END) == sizeof(file_contents) - 1 &&
+        read(file, guard + page, 1) == 0, "EOF does not touch destination memory");
+    FILE_REQUIRE(pread(cloexec, buffer, sizeof(buffer), sizeof(file_contents) - 3) == 2 &&
+        !memcmp(buffer, file_contents + sizeof(file_contents) - 3, 2) &&
+        lseek(cloexec, 0, SEEK_CUR) == 0, "short positional EOF preserves independent cursor");
+
+    duplicate = fcntl(alias, F_DUPFD_CLOEXEC, 16);
+    FILE_REQUIRE(duplicate >= 16 && fcntl(duplicate, F_GETFD) == FD_CLOEXEC &&
+        fcntl(alias, F_GETFD) == 0 && dup2(duplicate, duplicate) == duplicate &&
+        fcntl(duplicate, F_GETFD) == FD_CLOEXEC, "regular alias CLOEXEC and same-slot dup2");
+    FILE_REQUIRE(fcntl(duplicate, F_SETFD, 0) == 0 && fcntl(duplicate, F_GETFD) == 0 &&
+        fcntl(duplicate, F_SETFD, FD_CLOEXEC) == 0, "regular descriptor slot flags are mutable");
+    replacement = fcntl(STDERR_FILENO, F_DUPFD, 3);
+    FILE_REQUIRE(replacement >= 3 && dup2(alias, replacement) == replacement &&
+        fcntl(replacement, F_GETFD) == 0 && fstat(replacement, &alias_state) == 0 &&
+        alias_state.st_dev == state.st_dev && alias_state.st_ino == state.st_ino,
+        "regular alias replaces an admitted pipe slot");
+    errno = 0;
+    FILE_REQUIRE(write(file, buffer, 1) == -1 && errno == EBADF, "read-only description refuses write");
+    FILE_REQUIRE(close(file) == 0, "close original regular slot"); file = -1;
+    FILE_REQUIRE(lseek(alias, 0, SEEK_SET) == 0 && read(alias, buffer, 1) == 1 &&
+        buffer[0] == file_contents[0] && lseek(replacement, 0, SEEK_CUR) == 1,
+        "regular aliases survive original close and share seek");
+
+    large = open("/data/read-witness", O_RDONLY);
+    heap = malloc(large_size + 2);
+    vectors = calloc(vector_count, sizeof(*vectors));
+    FILE_REQUIRE(large >= 0 && heap && vectors, "bounded large-file fixture buffers");
+    memset(heap, 0x6d, large_size + 2);
+    large_count = read(large, heap + 1, large_size);
+    FILE_REQUIRE(large_count == large_size && heap[0] == 0x6d && heap[large_size + 1] == 0x6d &&
+        lseek(large, 0, SEEK_CUR) == large_size, "multi-chunk scalar delivery and exact count");
+    for (size_t index = 0; index < large_size; ++index)
+        FILE_REQUIRE(heap[index + 1] == (unsigned char)((index * 17 + 3) % 251), "large scalar bytes");
+    FILE_REQUIRE(lseek(large, 0, SEEK_SET) == 0, "rewind large-file cursor");
+    memset(heap + 1, 0x6d, large_size);
+    for (size_t index = 0; index < vector_count; ++index) {
+        vectors[index].iov_base = heap + 1 + index * vector_width;
+        vectors[index].iov_len = vector_width;
+    }
+    errno = 0;
+    FILE_REQUIRE(readv(large, vectors, vector_count + 1) == -1 && errno == EINVAL &&
+        lseek(large, 0, SEEK_CUR) == 0, "public vector count bound");
+    vector_bytes = readv(large, vectors, vector_count);
+    FILE_REQUIRE(vector_bytes == vector_count * vector_width &&
+        lseek(large, 0, SEEK_CUR) == vector_count * vector_width, "one call accepts all 1024 vectors");
+    tail_count = read(large, heap + 1 + vector_bytes, large_size - vector_bytes);
+    FILE_REQUIRE(tail_count == 17 && read(large, buffer, sizeof(buffer)) == 0 &&
+        lseek(large, 0, SEEK_CUR) == large_size, "vector read preserves exact remaining tail and EOF");
+    for (size_t index = 0; index < large_size; ++index)
+        FILE_REQUIRE(heap[index + 1] == (unsigned char)((index * 17 + 3) % 251), "large vector and tail bytes");
+
+cleanup:
+    {
+        const int remaining[] = {file, alias, cloexec, duplicate, replacement, large};
+        for (size_t index = 0; index < sizeof(remaining) / sizeof(remaining[0]); ++index)
+            if (remaining[index] >= 0 && close(remaining[index]) && !failure)
+                failure = "close remaining regular-file aliases";
+    }
+    free(vectors); free(heap);
+    if (region && mach_vm_deallocate(mach_task_self(), region, 2 * page) != KERN_SUCCESS && !failure)
+        failure = "release anonymous read destinations";
+    if (failure) {
+        fprintf(stderr, "FAIL public regular-file reads: %s (errno=%d)\n", failure, errno);
+        return 1;
+    }
+    printf("MACH_REGULAR_FILE_READ bytes=42 first=%ld alias=%ld offset=%lld positional=%ld positional_offset=%lld zero=%ld partial=%ld partial_offset=%lld vector_partial=%ld vector_offset=%lld large=%ld vectors=1024 vector_bytes=%ld tail=%ld eof=1 fault=1 metadata_fault=1 readonly_fault=1 unmapped_fault=1 aliases=1 cloexec=1 shared_mapping=1 writes_refused=1\n",
+        (long)first_count, (long)alias_count, (long long)shared_offset, (long)positional_count,
+        (long long)positional_offset, (long)zero_count, (long)partial_count, (long long)partial_offset,
+        (long)vector_partial, (long long)vector_offset, (long)large_count, (long)vector_bytes, (long)tail_count);
+    return fflush(stdout) == 0 ? 0 : 1;
+#undef FILE_REQUIRE
+}
+#endif
+
 int main(int argc, char **argv)
 {
     int memory = 0;
@@ -349,7 +554,11 @@ int main(int argc, char **argv)
     memory = argc == 2 && strcmp(argv[1], "caller-memory") == 0;
 #endif
 #ifdef DARLING_POLICY_STARTUP_PIPE_STREAMS
-    const int streams = argc == 2 && strcmp(argv[1], "caller-streams") == 0;
+    int streams = argc == 2 && strcmp(argv[1], "caller-streams") == 0;
+#ifdef DARLING_POLICY_PUBLIC_FILE_READ
+    const int files = argc == 2 && strcmp(argv[1], "caller-files") == 0;
+    streams = streams || files;
+#endif
     memory = memory || streams;
 #endif
     const char *tag = memory ? "caller" : (argc == 2 ? argv[1] : "");
@@ -371,6 +580,9 @@ int main(int argc, char **argv)
 #endif
 #ifdef DARLING_POLICY_STARTUP_PIPE_STREAMS
         if (!result && streams) result = startup_stream_command();
+#endif
+#ifdef DARLING_POLICY_PUBLIC_FILE_READ
+        if (!result && files) result = regular_file_command();
 #endif
         return result;
     }
