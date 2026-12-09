@@ -966,25 +966,6 @@ def verify_guest(work, contract, transport, observation):
         require(all(key not in report for key in ('initial_macho', 'initial_macho_joined',
                     'initial_macho_stable', 'macho_initial_execution_qualified')),
                 'unrequested guest initial Mach-O evidence')
-    if 'retained_memory' in contract:
-        require(report.get('retained_memory') == contract['retained_memory'],
-                'guest retained-memory binding differs')
-        validate_retained_memory_result(report.get('retained_memory_probe'), contract, report['input_sha256'])
-        require(report.get('retained_memory_anonymous_qualified') is True,
-                'guest retained-memory profile did not complete')
-        require(report.get('counted_read_fixture_joined') is True and
-                report.get('counted_read_delivery') ==
-                    native.get('authority', {}).get('server_startup', {}).get('observations', {}).get('counted_read_delivery') and
-                isinstance(report.get('counted_read_delivery'), dict),
-                'guest counted-read result is absent or differs from native Server execution')
-        observation.update(retained_memory_probe=report['retained_memory_probe'],
-                           retained_memory_anonymous_qualified=True,
-                           counted_read_delivery=report['counted_read_delivery'],
-                           counted_read_fixture_joined=True)
-    else:
-        require(all(key not in report for key in ('retained_memory', 'retained_memory_probe',
-                    'retained_memory_anonymous_qualified', 'counted_read_delivery',
-                    'counted_read_fixture_joined')), 'unrequested retained-memory guest evidence')
     for channel in ('stdout', 'stderr'):
         name = 'native.json' if channel == 'stdout' else 'native.stderr'
         require(report.get('native_' + channel + '_sha256') == transport['files'][name]['sha256'],
@@ -998,7 +979,7 @@ def verify_guest(work, contract, transport, observation):
         startup_failure = startup_failure if isinstance(startup_failure, dict) else {}
         server_failure = authority_failure.get('server_startup')
         server_failure = server_failure if isinstance(server_failure, dict) else {}
-        report['native_failure'] = {
+        observation['native_failure'] = {
             'status': native.get('status'),
             'error': native.get('error'),
             'authority_status': authority_failure.get('status'),
@@ -1008,6 +989,29 @@ def verify_guest(work, contract, transport, observation):
             'server_startup_status': server_failure.get('status'),
             'server_startup_error': server_failure.get('error')}
     verify_native(native, contract)
+    if 'retained_memory' in contract:
+        require(report.get('retained_memory') == contract['retained_memory'],
+                'guest retained-memory binding differs')
+        validate_retained_memory_result(report.get('retained_memory_probe'), contract, report['input_sha256'])
+        require(report.get('retained_memory_anonymous_qualified') is True,
+                'guest retained-memory profile did not complete')
+        if native['status'] == 'completed':
+            require(report.get('counted_read_fixture_joined') is True and
+                    report.get('counted_read_delivery') ==
+                        native.get('authority', {}).get('server_startup', {}).get('observations', {}).get('counted_read_delivery') and
+                    isinstance(report.get('counted_read_delivery'), dict),
+                    'guest counted-read result is absent or differs from native Server execution')
+            observation.update(counted_read_delivery=report['counted_read_delivery'],
+                               counted_read_fixture_joined=True)
+        else:
+            require(all(key not in report for key in ('counted_read_delivery', 'counted_read_fixture_joined')),
+                    'incomplete native run supplied guest counted-read completion')
+        observation.update(retained_memory_probe=report['retained_memory_probe'],
+                           retained_memory_anonymous_qualified=True)
+    else:
+        require(all(key not in report for key in ('retained_memory', 'retained_memory_probe',
+                    'retained_memory_anonymous_qualified', 'counted_read_delivery',
+                    'counted_read_fixture_joined')), 'unrequested retained-memory guest evidence')
     if contract.get('mode') == 'authority':
         require(all(type(report.get(key)) is bool and report[key] is native[key]
                     for key in AUTHORITY_OUTCOMES),

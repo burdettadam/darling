@@ -100,6 +100,26 @@ def receipt(value):
     return result
 
 
+def retained_memory_result(value, input_sha):
+    observation = {'schema': 1, 'result': 'bounded_compatible', 'failure': '',
+        'kernel_release': api.RELEASE, 'uids': [1001] * 3, 'gids': [1001] * 3,
+        'supplementary_groups': 0, 'runtime_qualified': False,
+        **{key: True for key in ('permission_controls', 'image_binding',
+            'same_address_after_exec', 'post_exit_no_delivery')},
+        'transfers': {name: {'count': count, 'errno': 0} for name, count in
+            (('whole', 16), ('zero', 0), ('partial', 8), ('old_image', 0),
+             ('new_image', 16), ('dead_old', 0), ('dead_new', 0))}}
+    observation['transfers'].update({name: {'count': -1, 'errno': 5}
+                                    for name in ('inaccessible', 'readonly', 'unmapped')})
+    cmdline = api.vm_commandline(value, input_sha) + '\n'
+    return {'binding_sha256': api.sha256(api.encoded(value['retained_memory'])),
+        'kernel_parameter': api.RETAINED_MEMORY_PARAMETER, 'cmdline': cmdline,
+        'cmdline_sha256': api.sha256(cmdline.encode('ascii')),
+        'binary_before_sha256': 'a' * 64, 'binary_after_sha256': 'a' * 64,
+        'returncode': 0, 'process_reaped': True, 'stdout': api.encoded(observation).decode('ascii'),
+        'stderr': '', 'observation': observation, 'runtime_qualified': False, 'special_vma_qualified': False}
+
+
 def server_payload(directory, value):
     """Inert bytes for packaging controls, never executed as a native proof."""
     binding = value['server_startup']
@@ -210,24 +230,9 @@ class ContractTests(unittest.TestCase):
 
     def test_retained_memory_result_requires_actual_permission_counts_and_image_controls(self):
         value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
-        observation = {'schema': 1, 'result': 'bounded_compatible', 'failure': '',
-            'kernel_release': api.RELEASE, 'uids': [1001] * 3, 'gids': [1001] * 3,
-            'supplementary_groups': 0, 'runtime_qualified': False,
-            **{key: True for key in ('permission_controls', 'image_binding',
-                'same_address_after_exec', 'post_exit_no_delivery')},
-            'transfers': {name: {'count': count, 'errno': 0} for name, count in
-                (('whole', 16), ('zero', 0), ('partial', 8), ('old_image', 0),
-                 ('new_image', 16), ('dead_old', 0), ('dead_new', 0))}}
-        observation['transfers'].update({name: {'count': -1, 'errno': 5}
-                                        for name in ('inaccessible', 'readonly', 'unmapped')})
         input_sha = 'b' * 64
-        cmdline = api.vm_commandline(value, input_sha) + '\n'
-        proof = {'binding_sha256': api.sha256(api.encoded(value['retained_memory'])),
-            'kernel_parameter': api.RETAINED_MEMORY_PARAMETER, 'cmdline': cmdline,
-            'cmdline_sha256': api.sha256(cmdline.encode('ascii')),
-            'binary_before_sha256': 'a' * 64, 'binary_after_sha256': 'a' * 64,
-            'returncode': 0, 'process_reaped': True, 'stdout': api.encoded(observation).decode('ascii'),
-            'stderr': '', 'observation': observation, 'runtime_qualified': False, 'special_vma_qualified': False}
+        proof = retained_memory_result(value, input_sha)
+        cmdline = proof['cmdline']
         api.validate_retained_memory_result(proof, value, input_sha)
         for changed in ('permission', 'partial', 'readonly', 'exec', 'exit', 'root', 'binary',
                         'status', 'cmdline', 'override-alias', 'qualification', 'boolean-count'):
@@ -649,6 +654,96 @@ class ContractTests(unittest.TestCase):
                     server['observations']['counted_read_delivery']['short_offset'] = 22
                 with self.subTest(change=change), self.assertRaises(ValueError):
                     api.verify_native(changed, value)
+
+    def test_guest_preserves_native_failure_without_promoting_counted_completion(self):
+        server_controls = api.load('composefs_guest_failure_server_contract', HERE / 'test-server-contract.py')
+        value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
+        proof = server_controls.model(counted_read=True)
+        value['server_startup'] = server_controls.binding_model(proof['build'])
+        counted = proof['observations']['counted_read_delivery']
+        for case in ('failed', 'blocked', 'failed-after-server', 'failed-with-join',
+                     'completed-without-join', 'completed-with-changed-counts', 'completed'):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                work = Path(temporary)
+                (work / 'guest').mkdir()
+                (work / 'guest-input.json').write_bytes(api.encoded(value))
+                complete = case.startswith('completed')
+                status = 'completed' if complete else ('blocked' if case == 'blocked' else 'failed')
+                native = dict(receipt(value), status=status, server_startup_joined=complete,
+                    initial_macho_joined=complete, macho_initial_execution_qualified=complete,
+                    initial_macho_binding_sha256=api.sha256(api.encoded(value['initial_macho'])),
+                    **{key: complete for key in api.AUTHORITY_OUTCOMES},
+                    authority={'status': status, 'startup': {'status': 'completed'},
+                        'server_startup': {'status': status, 'error': 'controlled Server fixture failure'}})
+                if complete or case == 'failed-after-server':
+                    native['authority']['server_startup'] = copy.deepcopy(proof)
+                if complete:
+                    native['authority'].update(initial_macho={'modeled': True},
+                        initial_macho_joined=True, macho_initial_execution_qualified=True)
+                else:
+                    native['error'] = 'controlled native failure'
+                    native['authority']['error'] = 'controlled authority failure'
+                report = {key: copy.deepcopy(value[key]) for key in ('nonce', 'root_commit',
+                    'source_digest', 'actor_uid', 'actor_gid', 'probe_sha256', 'probe_runtime_sha256',
+                    'payload_sha256', 'runtime_files', 'build', 'mode', 'authority',
+                    'mount_helper_sha256', 'server_startup', 'initial_macho', 'retained_memory')}
+                report.update(format=1, kind='darling-composefs-linux-vm-result', status=status,
+                    input_sha256=api.file_digest(work / 'guest-input.json'), native_status=status,
+                    native_exit_code=0 if complete else 2, server_startup_joined=complete,
+                    initial_macho_joined=complete, macho_initial_execution_qualified=complete,
+                    kernel={**value['kernel'], 'observed_uname': {'release': api.RELEASE}},
+                    **api.UNQUALIFIED, **{key: complete for key in api.AUTHORITY_OUTCOMES})
+                report.update({key: True for key in ('native_launched', 'native_process_reaped',
+                    'source_stable', 'tools_stable', 'kernel_artifacts_stable', 'runtime_stable',
+                    'mount_helper_stable', 'authority_source_stable', 'consumer_stable',
+                    'server_startup_stable', 'initial_macho_stable', 'retained_memory_anonymous_qualified')})
+                report['retained_memory_probe'] = retained_memory_result(value, report['input_sha256'])
+                if case in ('failed-with-join', 'completed-with-changed-counts', 'completed'):
+                    report.update(counted_read_fixture_joined=True, counted_read_delivery=copy.deepcopy(counted))
+                if case == 'completed-with-changed-counts':
+                    report['counted_read_delivery']['short_offset'] = 22
+                sources = api.encoded(api.source_receipt(value['source_files'], value['authority']))
+                files = {'native.json': api.encoded(native), 'native.stderr': b'',
+                    'sources-before.json': sources, 'sources-after.json': sources,
+                    'tools-before.json': b'[]\n', 'tools-after.json': b'[]\n'}
+                report.update(native_stdout_sha256=api.sha256(files['native.json']),
+                              native_stderr_sha256=api.sha256(files['native.stderr']))
+                files['guest-report.json'] = api.encoded(report)
+                self.assertEqual(set(files), set(api.shared.GUEST_FILES))
+                for name, raw in files.items():
+                    (work / 'guest' / name).write_bytes(raw)
+                transport = {'files': {name: {'status': 'extracted', 'sha256': api.sha256(raw)}
+                                       for name, raw in files.items()}}
+                observation = {'native_launched': False, **api.UNQUALIFIED}
+                # Exercise actual guest/native/Server validators. Only the
+                # unrelated initial-image fixture is modeled in this control.
+                with patch.object(api, 'initial_macho_fixture', return_value=Mock()):
+                    if case in ('failed-with-join', 'completed-without-join', 'completed-with-changed-counts'):
+                        expected = ('incomplete native run supplied guest counted-read completion'
+                                    if case == 'failed-with-join' else 'guest counted-read result is absent or differs')
+                        with self.assertRaisesRegex(ValueError, expected):
+                            api.verify_guest(work, value, transport, observation)
+                    else:
+                        returned_guest, returned_native = api.verify_guest(work, value, transport, observation)
+                        self.assertEqual(returned_guest, report)
+                        self.assertEqual(returned_native, native)
+                        self.assertEqual(returned_native['status'], status)
+                self.assertTrue(observation['native_launched'])
+                self.assertEqual(observation['native_status'], status)
+                self.assertTrue(all(observation[key] is False for key in api.UNQUALIFIED))
+                if not complete:
+                    self.assertEqual(observation['native_failure']['status'], status)
+                    self.assertEqual(observation['native_failure']['error'], native['error'])
+                    self.assertEqual(observation['native_failure']['server_startup_error'],
+                                     native['authority']['server_startup'].get('error'))
+                if case == 'completed':
+                    self.assertIs(observation['counted_read_fixture_joined'], True)
+                    self.assertEqual(observation['counted_read_delivery'], counted)
+                else:
+                    self.assertNotIn('counted_read_fixture_joined', observation)
+                    self.assertNotIn('counted_read_delivery', observation)
+                for name, raw in files.items():
+                    self.assertEqual((work / 'guest' / name).read_bytes(), raw)
 
     def test_openssl_static_closure_preserves_named_archive_order_and_repeats(self):
         # Ubuntu 26.04 libcrypto.pc uses GNU's named static archive form; the
