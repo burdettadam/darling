@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "server": {
+    "local_commit": "82eaf3281384aaa30c86731eae34372877ed482c",
+    "published_commit": "7d12dd233798249c68d1462de50b37ff5ed87fc0",
+    "tree": "2b99f487509ac1838becbcd09aa0ea3ca622d24d"
+  },
+  "xnu": {
+    "local_commit": "dc3c9f3250ece1d0ce52481a81f2c8b0a8bf6483",
+    "published_commit": "093f3472d3d014996546f008c1a2c5a218e7a4be",
+    "tree": "5005f34fe5432365941669b383e9e29a4e16e52e"
+  },
+  "local_results": {
+    "server_generator": {
+      "passed": 13,
+      "previous_schemas_unchanged": 136
+    },
+    "server_protocol": {
+      "passed": 438
+    },
+    "server_no_cloexec": {
+      "passed": 7
+    },
+    "server_dispatch": {
+      "passed": 199
+    },
+    "server_queue": {
+      "passed": 24
+    },
+    "server_registration": {
+      "passed": 24
+    },
+    "server_process": {
+      "passed": 414
+    },
+    "server_open_description": {
+      "passed": 296
+    },
+    "xnu_vchroot": {
+      "passed": 335
+    },
+    "xnu_default_public_wrappers": "passed",
+    "xnu_dyld_public_wrappers": "passed",
+    "xnu_probe_syntax": "passed_after_fixture_macro_correction",
+    "xnu_adapter_baseline": {
+      "checks": 188,
+      "failures": 41
+    },
+    "xnu_adapter_candidate": {
+      "checks": 195,
+      "failures": 41,
+      "failed_labels_identical_to_baseline": true
+    },
+    "xnu_recorded_stat_candidate": {
+      "checks": 62,
+      "failures": 34
+    },
+    "xnu_runtime_limitation": "Local self process_vm_readv/process_vm_writev return EPERM; affected runtime suites did not pass. No failure was converted to success.",
+    "native_target_build_limitation": "Local cmake, clang, clang++, bison and flex unavailable. Actual native Server build and signed Mach-O qualification delegated to existing GitHub-hosted workflow.",
+    "root_initial_fixture": {
+      "passed": 35
+    },
+    "root_vm_contract": {
+      "tests": 36,
+      "skipped": 1
+    },
+    "root_server_observer": {
+      "passed": 16
+    }
+  },
+  "logs": {
+    "server-dispatch-process.log": {
+      "bytes": 33211,
+      "sha256": "341ea1f29eaca102e24ea9f04fac643ec4e5852598689da24edcf73cdeeef2bb"
+    },
+    "server-dispatch-wire.log": {
+      "bytes": 57976,
+      "sha256": "b18303b7f0551ca0b1cf202fefca57cf8e58506d4b1ae260da5daf5851e19257"
+    },
+    "server-dispatch-description.log": {
+      "bytes": 23977,
+      "sha256": "3ac97bde7b714f1c428b9618c8edbf92db2f0bd5a64abf63e5514af0afb2f428"
+    },
+    "server-dispatch-schema.log": {
+      "bytes": 2159,
+      "sha256": "9a4dc7e54af2fc386c7b2a78e4e4c18a3cd359102af36092fd883cc2c52168f1"
+    },
+    "candidate-recorded.log": {
+      "bytes": 3076,
+      "sha256": "9cface1693a65e09e619c340c98cfc99e34c2b52abe35be626081d2db8380374"
+    },
+    "candidate-adapter.log": {
+      "bytes": 3592,
+      "sha256": "f516e47b72a3cd6aa21d056714c31a2f9f876bb163b055f33d9dc63480bfb3a7"
+    },
+    "baseline-adapter.log": {
+      "bytes": 3592,
+      "sha256": "20783c1f937e9cbceba40792138889e09a96ff0de811e964b4e0420a1101e434"
+    },
+    "candidate-probe-syntax-failed.log": {
+      "bytes": 3594,
+      "sha256": "e79161bd4d344ed20b1b942f8e7b81f474ce92dc7b91e2603197ab65a5c11b5c"
+    }
+  }
+}

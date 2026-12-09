@@ -1,11 +1,56 @@
 # Latest sudo development checkpoint
 
-7 December 2026. **Unchanged upstream sudo remains NOT_QUALIFIED.**
+8 December 2026. **Unchanged upstream sudo remains NOT_QUALIFIED.**
 Resume from the live head of `work/sudo-protected-composefs-runtime`; load only
 the detail needed for the current task. The [previous detailed checkpoint](CHECKPOINT-HISTORY-THROUGH-2026-12-05-PARALLEL.md)
 and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
 
-## Latest verified sources
+## Current milestone: authenticated pathname stat dispatch
+
+| Component/profile | Exact published commit | State |
+| --- | --- | --- |
+| Server `work/sudo-path-stat-dispatch` | `7d12dd233798249c68d1462de50b37ff5ed87fc0` | Focused local and GitHub native controls passed |
+| XNU `work/sudo-path-stat-dispatch` | `093f3472d3d014996546f008c1a2c5a218e7a4be` | GitHub native adapter, memory and both stat layouts passed |
+| Root `test/sudo-path-stat-dispatch-native` | `0dac15dffa4a2607be7de20ad75af28a9866dc7f` | [Run 48193771131](https://github.com/burdettadam/darling/actions/runs/48193771131), job 147928073124: success |
+| Root `test/sudo-initial-macho-stat-dispatch-linux73` | `0d40f265f60a5cce8397a5bf577be9414cde91a3` | [Run 48194183745](https://github.com/burdettadam/darling/actions/runs/48194183745), job 147929508974: in progress |
+
+- Recovered prior typed wire/native/signed profiles all completed successfully:
+  runs 48092822841, 48093174581 and 48093376819. The corrected regular-path
+  signed run 48092190381 also passed. Original failed evidence is retained.
+- [Architecture and scope](PATH-STAT-DISPATCH.md): an appended combined RPC
+  returns a positively authenticated Native/Managed route. Immutable Legacy
+  startup must pass confinement and Process/Thread admission; selected
+  Composefs metadata uses the retained context, credentials and publication
+  recheck. Missing, stale, conflicting and refused selections remain terminal.
+- Capability 8192 is negotiated through the existing status wire shape before
+  the new call: Legacy advertises only 8192, selected Managed advertises 16383.
+  All 136 prior wire schemas remain unchanged. Regular-only pathname stat again
+  rejects nonregular kinds before checking missing reporting policy.
+- Both public stat layouts capture the original pathname once. Native callbacks
+  consume that snapshot and keep BSD errors; managed projection uses counted
+  copyout. `DARLING_TEST_PATH_STAT_DISPATCH` defaults OFF, requires the isolated
+  probe profile, and excludes dyld. Production public routing remains gated.
+- Local Server suites passed: generator 13, wire 438, no-CLOEXEC 7, dispatch 199,
+  queue 24, registration 24, Process 414 and descriptions 296. XNU native
+  vchroot/error precedence passed 335; default/dyld wrapper controls passed.
+  The local adapter had the same 41 failing memory controls as its baseline
+  (188 versus 195 checks); local recorded-stat had 34/62 failing checks because
+  self memory-copy syscalls return EPERM. These failures are preserved in
+  [local evidence](local-evidence/path-stat-dispatch-2026-12-08/README.md).
+  The complete GitHub native profile subsequently passed those runtime suites.
+  Local CMake/Clang/bison/flex are unavailable; actual Server/core compilation
+  and signed guest execution are the running signed profile's remaining gates.
+- Next: observe the exact signed run before claiming selected guest success.
+  Then establish coherent authenticated cwd state before relative stat/lstat;
+  native signed Legacy dispatch needs its own guest witness. Public open/read
+  remains blocked on complete descriptor routing, target/image lifetime and
+  irrevocable sequential delivery. No general activation or sudo replacement
+  claim: the complete sudo ledger remains **9 passed / 10 failed / 5 not run**.
+
+## Earlier profile index
+
+This index and the dated entries below preserve historical profiles. Their
+original pending labels do not override the current milestone state above.
 
 | Component | Selected commit |
 | --- | --- |

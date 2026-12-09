@@ -1,0 +1,34 @@
+In file included from /workspace/scratch/fd40dd131be2/darling-xnu/darling/tests/recorded-stat/macho-probe.c:8:
+/workspace/scratch/fd40dd131be2/darling-xnu/darling/tests/recorded-stat/macho-probe.c: In function ‘native_pipe_stat’:
+/tmp/darling-recorded-stat-redigm1c/include/sys/stat.h:14:40: error: ‘S_IFFIFO’ undeclared (first use in this function); did you mean ‘S_ISFIFO’?
+   14 | #define S_ISFIFO(m) (((m) & S_IFMT) == S_IFFIFO)
+      |                                        ^~~~~~~~
+/workspace/scratch/fd40dd131be2/darling-xnu/darling/tests/recorded-stat/macho-probe.c:97:43: note: in expansion of macro ‘S_ISFIFO’
+   97 |         if (sys_fstat(fd, &candidate) || !S_ISFIFO(candidate.st_mode))
+      |                                           ^~~~~~~~
+/tmp/darling-recorded-stat-redigm1c/include/sys/stat.h:14:40: note: each undeclared identifier is reported only once for each function it appears in
+   14 | #define S_ISFIFO(m) (((m) & S_IFMT) == S_IFFIFO)
+      |                                        ^~~~~~~~
+/workspace/scratch/fd40dd131be2/darling-xnu/darling/tests/recorded-stat/macho-probe.c:97:43: note: in expansion of macro ‘S_ISFIFO’
+   97 |         if (sys_fstat(fd, &candidate) || !S_ISFIFO(candidate.st_mode))
+      |                                           ^~~~~~~~
+/workspace/scratch/fd40dd131be2/darling-xnu/darling/tests/recorded-stat/macho-probe.c: In function ‘native_pipe_stat64’:
+/tmp/darling-recorded-stat-redigm1c/include/sys/stat.h:14:40: error: ‘S_IFFIFO’ undeclared (first use in this function); did you mean ‘S_ISFIFO’?
+   14 | #define S_ISFIFO(m) (((m) & S_IFMT) == S_IFFIFO)
+      |                                        ^~~~~~~~
+/workspace/scratch/fd40dd131be2/darling-xnu/darling/tests/recorded-stat/macho-probe.c:107:45: note: in expansion of macro ‘S_ISFIFO’
+  107 |         if (sys_fstat64(fd, &candidate) || !S_ISFIFO(candidate.st_mode))
+      |                                             ^~~~~~~~
+/workspace/scratch/fd40dd131be2/darling-xnu/darling/tests/recorded-stat/macho-probe.c: In function ‘__darling_test_native_fstat’:
+/tmp/darling-recorded-stat-redigm1c/include/sys/stat.h:14:40: error: ‘S_IFFIFO’ undeclared (first use in this function); did you mean ‘S_ISFIFO’?
+   14 | #define S_ISFIFO(m) (((m) & S_IFMT) == S_IFFIFO)
+      |                                        ^~~~~~~~
+/workspace/scratch/fd40dd131be2/darling-xnu/darling/tests/recorded-stat/macho-probe.c:154:14: note: in expansion of macro ‘S_ISFIFO’
+  154 |         if (!S_ISFIFO(legacy.st_mode) || !S_ISFIFO(wide.st_mode) ||
+      |              ^~~~~~~~
+Traceback (most recent call last):
+  File "/workspace/scratch/fd40dd131be2/darling-xnu/darling/tests/recorded-stat/run-host.py", line 92, in <module>
+    subprocess.run([compiler] + flags + ["-I" + str(work / "generated"),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['cc', '-std=gnu11', '-Wall', '-Wextra', '-Werror', '-O1', '-I/tmp/darling-recorded-stat-redigm1c/override', '-I/tmp/darling-recorded-stat-redigm1c/include', '-I/workspace/scratch/fd40dd131be2/darlingserver/include', '-I/workspace/scratch/fd40dd131be2/darling-xnu/darling/tests/ownership-inputs/include', '-I/tmp/darling-recorded-stat-redigm1c/generated', '-DDARLING_TEST_PATH_STAT_DISPATCH=1', '-fsyntax-only', '/workspace/scratch/fd40dd131be2/darling-xnu/darling/tests/recorded-stat/macho-probe.c']' returned non-zero exit status 1.

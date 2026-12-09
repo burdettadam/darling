@@ -1,0 +1,717 @@
+test_all_prior_131_schemas_and_layouts_are_unchanged (__main__.GeneratorControls.test_all_prior_131_schemas_and_layouts_are_unchanged) ... ok
+test_appended_calls_are_managed_atomic_and_pointer_free (__main__.GeneratorControls.test_appended_calls_are_managed_atomic_and_pointer_free) ... ok
+test_array_length_and_capacity_types_are_not_inferred (__main__.GeneratorControls.test_array_length_and_capacity_types_are_not_inferred) ... ok
+test_atomic_descriptor_receive_is_scoped_to_bounded_descriptor_outputs (__main__.GeneratorControls.test_atomic_descriptor_receive_is_scoped_to_bounded_descriptor_outputs) ... ok
+test_bounded_calls_cannot_escape_to_unmanaged_or_interrupted_dispatch (__main__.GeneratorControls.test_bounded_calls_cannot_escape_to_unmanaged_or_interrupted_dispatch) ... ok
+test_bounded_calls_cannot_serialize_remote_pointers_or_boolean_representations (__main__.GeneratorControls.test_bounded_calls_cannot_serialize_remote_pointers_or_boolean_representations) ... ok
+test_initial_readonly_transport_remains_wire_compatible (__main__.GeneratorControls.test_initial_readonly_transport_remains_wire_compatible) ... ok
+test_invalid_array_capacity_spellings_fail_closed (__main__.GeneratorControls.test_invalid_array_capacity_spellings_fail_closed) ... ok
+test_native_pipe_reply_owns_both_descriptors_before_allocation (__main__.GeneratorControls.test_native_pipe_reply_owns_both_descriptors_before_allocation) ... ok
+test_payloads_are_not_logged_and_basic_errors_own_reply_descriptors (__main__.GeneratorControls.test_payloads_are_not_logged_and_basic_errors_own_reply_descriptors) ... ok
+test_previous_schemas_and_call_numbers_unchanged (__main__.GeneratorControls.test_previous_schemas_and_call_numbers_unchanged) ... ok
+test_server_inbox_uses_the_generated_envelope_and_descriptor_bounds (__main__.GeneratorControls.test_server_inbox_uses_the_generated_envelope_and_descriptor_bounds) ... ok
+test_valid_array_schema_requires_explicit_request_capacity (__main__.GeneratorControls.test_valid_array_schema_requires_explicit_request_capacity) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.035s
+
+OK
+PASS: status publishes the version and bounded transport capabilities
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: every completed wrapper restores its atomic scope
+PASS: an operation refusal preserves all status output fields
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: every completed wrapper restores its atomic scope
+PASS: a status error carrying nonzero capability data is malformed and unpublished
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: every completed wrapper restores its atomic scope
+PASS: a successful open publishes one atomically CLOEXEC inert writer and exact recorded metadata
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: an ignored output writer is closed rather than leaked
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: a canonical open error leaves the caller writer and metadata unchanged
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed open shape, padding, status or rights closes every received FD without publishing outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: open carries only its bounded inline path and no native descriptor
+PASS: every completed wrapper restores its atomic scope
+PASS: each policy open adopts one atomically CLOEXEC writer and the validated recorded tuple
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: policy open carries a bounded path and explicit final-component policy without descriptor import
+PASS: every completed wrapper restores its atomic scope
+PASS: each policy open adopts one atomically CLOEXEC writer and the validated recorded tuple
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: policy open carries a bounded path and explicit final-component policy without descriptor import
+PASS: every completed wrapper restores its atomic scope
+PASS: a final-link refusal preserves every caller output and owns no received descriptor
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: policy open carries a bounded path and explicit final-component policy without descriptor import
+PASS: every completed wrapper restores its atomic scope
+PASS: a malformed policy reply closes its received writer without publishing metadata or ownership
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: policy open carries a bounded path and explicit final-component policy without descriptor import
+PASS: every completed wrapper restores its atomic scope
+PASS: read-at copies only its validated byte count and preserves the caller's surrounding storage
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: zero-byte read permits a null byte destination without changing the explicit offset
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: the full 4096-byte reply fits its declared caller capacity exactly
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: a canonical read refusal preserves its output count and bytes
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: read wrappers and the native peer retire all received duplicates
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: malformed read length, tail, status, envelope or ancillary rights cannot modify any caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: read transfers the actual borrowed writer and preserves its explicit offset and count
+PASS: the generated client retains ownership of its borrowed input writer
+PASS: every completed wrapper restores its atomic scope
+PASS: malformed read cleanup closes received rights and keeps the caller's borrowed writer
+PASS: an oversized path length is rejected before copying its pointer
+PASS: a nonempty null path is rejected before sending
+PASS: an oversized read capacity is rejected before sending
+PASS: a nonzero read capacity requires a local byte destination
+PASS: a missing mandatory writer is rejected locally
+PASS: sequential read applies the same local bounded-output contract
+PASS: every captured-descriptor operation rejects a missing local operand before send
+PASS: local shape failures perform no send or atomic transition and preserve caller outputs
+PASS: the generated server gate accepts a complete initialized inline path envelope
+PASS: the server gate rejects short, surplus and unexpected-descriptor open envelopes
+PASS: the server gate rejects a nonzero unused inline path byte
+PASS: the server gate rejects an oversized path count before iterating its array
+PASS: the server gate accepts one mandatory writer and the maximum bounded read
+PASS: the server gate refuses missing and surplus read descriptors
+PASS: a missing wire index cannot claim a supplied ancillary descriptor
+PASS: a nonexistent wire index is rejected before extraction
+PASS: the read request bound is checked before Process registration
+PASS: noncanonical alignment padding in a read request is refused
+PASS: bounded request validation safely decodes an unaligned byte envelope
+PASS: sequential read has its own exact initialized envelope
+PASS: sequential read count is bounded before Process selection
+PASS: seek framing preserves signed values and requires exactly one captured descriptor
+PASS: seek alignment padding must remain canonical
+PASS: the interrupted-reply hook borrows the entire bounded inline read envelope
+PASS: the existing interrupt wrapper can forward one complete validated maximum read reply
+PASS: sequential-read replies validate shape and operation status before publishing the count
+PASS: sequential-read delivery touches only fully validated returned bytes
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: sequential read carries a bounded count without a client-owned cursor
+PASS: every completed wrapper restores its atomic scope
+PASS: sequential reply errors retire all unexpected received descriptors
+PASS: sequential-read replies validate shape and operation status before publishing the count
+PASS: sequential-read delivery touches only fully validated returned bytes
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: sequential read carries a bounded count without a client-owned cursor
+PASS: every completed wrapper restores its atomic scope
+PASS: sequential reply errors retire all unexpected received descriptors
+PASS: sequential-read replies validate shape and operation status before publishing the count
+PASS: sequential-read delivery touches only fully validated returned bytes
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: sequential read carries a bounded count without a client-owned cursor
+PASS: every completed wrapper restores its atomic scope
+PASS: sequential reply errors retire all unexpected received descriptors
+PASS: sequential-read replies validate shape and operation status before publishing the count
+PASS: sequential-read delivery touches only fully validated returned bytes
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: sequential read carries a bounded count without a client-owned cursor
+PASS: every completed wrapper restores its atomic scope
+PASS: sequential reply errors retire all unexpected received descriptors
+PASS: sequential-read replies validate shape and operation status before publishing the count
+PASS: sequential-read delivery touches only fully validated returned bytes
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: sequential read carries a bounded count without a client-owned cursor
+PASS: every completed wrapper restores its atomic scope
+PASS: sequential reply errors retire all unexpected received descriptors
+PASS: sequential-read replies validate shape and operation status before publishing the count
+PASS: sequential-read delivery touches only fully validated returned bytes
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: sequential read carries a bounded count without a client-owned cursor
+PASS: every completed wrapper restores its atomic scope
+PASS: sequential reply errors retire all unexpected received descriptors
+PASS: sequential-read replies validate shape and operation status before publishing the count
+PASS: sequential-read delivery touches only fully validated returned bytes
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: sequential read carries a bounded count without a client-owned cursor
+PASS: every completed wrapper restores its atomic scope
+PASS: sequential reply errors retire all unexpected received descriptors
+PASS: sequential-read replies validate shape and operation status before publishing the count
+PASS: sequential-read delivery touches only fully validated returned bytes
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: sequential read carries a bounded count without a client-owned cursor
+PASS: every completed wrapper restores its atomic scope
+PASS: sequential reply errors retire all unexpected received descriptors
+PASS: sequential-read replies validate shape and operation status before publishing the count
+PASS: sequential-read delivery touches only fully validated returned bytes
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: sequential read carries a bounded count without a client-owned cursor
+PASS: every completed wrapper restores its atomic scope
+PASS: sequential reply errors retire all unexpected received descriptors
+PASS: native routing is an explicit successful result; a classification error leaves the route unpublished
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: every completed wrapper restores its atomic scope
+PASS: native routing is an explicit successful result; a classification error leaves the route unpublished
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: every completed wrapper restores its atomic scope
+PASS: native routing is an explicit successful result; a classification error leaves the route unpublished
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: every completed wrapper restores its atomic scope
+PASS: a classification refusal cannot carry a contradictory successful route
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: every completed wrapper restores its atomic scope
+PASS: seek returns the server's committed shared offset without client arithmetic
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: seek preserves its signed displacement and explicit origin
+PASS: every completed wrapper restores its atomic scope
+PASS: a seek operation refusal preserves the previous caller offset
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: seek preserves its signed displacement and explicit origin
+PASS: every completed wrapper restores its atomic scope
+PASS: a malformed seek error cannot publish an uncommitted offset
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: seek preserves its signed displacement and explicit origin
+PASS: every completed wrapper restores its atomic scope
+PASS: description status publishes the recorded tuple, shared cursor and private access/flag values together
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: every completed wrapper restores its atomic scope
+PASS: a description refusal preserves the entire prior caller tuple
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: every completed wrapper restores its atomic scope
+PASS: nonzero description data in an error is rejected before output publication
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: every completed wrapper restores its atomic scope
+PASS: set-flags confirms one server operation without reporting per-descriptor CLOEXEC
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: set-flags carries its private status mask unchanged
+PASS: every completed wrapper restores its atomic scope
+PASS: unimplemented shared flag masks retain their terminal operation error
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: set-flags carries its private status mask unchanged
+PASS: every completed wrapper restores its atomic scope
+PASS: generated stat RPC preserves the complete explicit scalar tuple
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: every completed wrapper restores its atomic scope
+PASS: unbound stat policy returns no metadata and preserves caller outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: every completed wrapper restores its atomic scope
+PASS: nonzero error tuple is rejected before publication
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: every completed wrapper restores its atomic scope
+PASS: truncated stat reply cannot publish partial metadata
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: every completed wrapper restores its atomic scope
+PASS: stat reply never carries descriptor rights
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: the next-slice request borrows the same captured object without closing the input alias
+PASS: every completed wrapper restores its atomic scope
+PASS: path stat publishes the same scalar tuple without opening a lease
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: path stat carries bounded inline text and no descriptor rights
+PASS: every completed wrapper restores its atomic scope
+PASS: path traversal refusal preserves all caller outputs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: path stat carries bounded inline text and no descriptor rights
+PASS: every completed wrapper restores its atomic scope
+PASS: unexpected rights never become a successful path stat
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: path stat carries bounded inline text and no descriptor rights
+PASS: every completed wrapper restores its atomic scope
+PASS: typed path stat preserves explicit kind and common fields
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: typed stat carries inline path and policy without descriptor rights
+PASS: every completed wrapper restores its atomic scope
+PASS: typed path stat preserves explicit kind and common fields
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: typed stat carries inline path and policy without descriptor rights
+PASS: every completed wrapper restores its atomic scope
+PASS: typed path stat preserves explicit kind and common fields
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: typed stat carries inline path and policy without descriptor rights
+PASS: every completed wrapper restores its atomic scope
+PASS: typed path stat failure preserves caller output
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: typed stat carries inline path and policy without descriptor rights
+PASS: every completed wrapper restores its atomic scope
+PASS: positive native dispatch transports an explicit route and empty metadata
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: namespace dispatch carries one inline path and policy without rights
+PASS: every completed wrapper restores its atomic scope
+PASS: managed route and typed metadata publish together
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: namespace dispatch carries one inline path and policy without rights
+PASS: every completed wrapper restores its atomic scope
+PASS: managed missing path cannot publish a fallback route or replacement metadata
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: namespace dispatch carries one inline path and policy without rights
+PASS: every completed wrapper restores its atomic scope
+PASS: unexpected descriptor rights preserve both route and metadata
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: namespace dispatch carries one inline path and policy without rights
+PASS: every completed wrapper restores its atomic scope
+PASS: pipe creation publishes both validated atomically CLOEXEC endpoint owners together
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: ignored pipe endpoint outputs close their received owners
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: ignored pipe endpoint outputs close their received owners
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: ignored pipe endpoint outputs close their received owners
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: capacity refusal publishes neither endpoint and preserves both existing output values
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: overlapping descriptor outputs are refused locally without losing an owner
+PASS: overlapping descriptor output refusal sends no request
+PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: missing extra duplicate-index malformed or refused rights preserve both pipe outputs and close all received FDs
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: a failed pipe request send preserves both outputs and is not retried
+PASS: an uncertain pipe reply preserves caller ownership without resending creation
+PASS: generated request has exact identity fields, envelope, indices and initialized padding
+PASS: native pipe creation carries no descriptor import or claimed pipe identity
+PASS: every completed wrapper restores its atomic scope
+PASS: lost-reply handling issues exactly one native pipe creation request
+PASS: all bounded generated transport controls restore their original descriptor count
+readonly filesystem protocol controls: 438 checks, 0 failures
+PASS: a provider without atomic CLOEXEC receive refuses open and preserves every output
+PASS: a missing atomic receive provider refuses before reading any pathname bytes
+PASS: unsupported open performs no send, descriptor transfer or atomic transition
+PASS: policy open without atomic receive refuses before reading the path or transferring ownership
+PASS: a provider without atomic CLOEXEC receive refuses pipe creation and preserves both outputs
+PASS: unsupported pipe creation performs no send or descriptor transfer
+PASS: all bounded generated transport controls restore their original descriptor count
+readonly filesystem protocol controls: 7 checks, 0 failures
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: the actual handler passes the selected Thread and inline path and serializes the recorded tuple
+PASS: the actual generated reply owns exactly the inert writer returned by Process
+PASS: discarding the actual unsent Message closes its transferred writer once
+PASS: the actual open handler returns a canonical operation refusal
+PASS: an open error clears all recorded fields and wire padding
+PASS: even a backend that supplies a writer on failure cannot leak it into the reply
+PASS: the actual open handler returns a canonical operation refusal
+PASS: an open error clears all recorded fields and wire padding
+PASS: even a backend that supplies a writer on failure cannot leak it into the reply
+PASS: the actual open handler returns a canonical operation refusal
+PASS: an open error clears all recorded fields and wire padding
+PASS: even a backend that supplies a writer on failure cannot leak it into the reply
+PASS: the actual open handler returns a canonical operation refusal
+PASS: an open error clears all recorded fields and wire padding
+PASS: even a backend that supplies a writer on failure cannot leak it into the reply
+PASS: the actual open handler converts backend exceptions into canonical errors
+PASS: an open error clears all recorded fields and wire padding
+PASS: exception paths retain exactly one owner of a created inert writer
+PASS: the actual open handler converts backend exceptions into canonical errors
+PASS: an open error clears all recorded fields and wire padding
+PASS: exception paths retain exactly one owner of a created inert writer
+PASS: the actual open handler converts backend exceptions into canonical errors
+PASS: an open error clears all recorded fields and wire padding
+PASS: exception paths retain exactly one owner of a created inert writer
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: the policy handler maps each wire value to the existing resolver policy and preserves owned metadata
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: the policy handler maps each wire value to the existing resolver policy and preserves owned metadata
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: invalid final-symlink policy returns a canonical empty refusal
+PASS: an open error clears all recorded fields and wire padding
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: invalid final-symlink policy returns a canonical empty refusal
+PASS: an open error clears all recorded fields and wire padding
+PASS: invalid final-symlink policy never reaches the Process or creates a writer
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: the final-symlink refusal passes through without retry or fallback
+PASS: an open error clears all recorded fields and wire padding
+PASS: a refused policy open closes any backend writer exactly once
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: empty paths are refused
+PASS: an open error clears all recorded fields and wire padding
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: relative paths are refused
+PASS: an open error clears all recorded fields and wire padding
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: embedded NUL paths are refused
+PASS: an open error clears all recorded fields and wire padding
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: a full-capacity path is an operation error rather than an unbounded copy
+PASS: an open error clears all recorded fields and wire padding
+PASS: invalid path shapes never reach the Process open operation
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: the actual read handler publishes only initialized returned bytes with a zero inline tail
+PASS: read dispatch keeps the received writer alive throughout the Process operation
+PASS: a backend overrun is refused before any bytes are serialized
+PASS: a read failure never exposes private bytes left in a backend output vector
+PASS: read exceptions preserve the canonical empty error body
+PASS: read exceptions preserve the canonical empty error body
+PASS: read exceptions preserve the canonical empty error body
+PASS: the generated Call destructor closes only its received writer duplicate once
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: a reply-bearing open can send a canonical pending-call refusal
+PASS: an open error clears all recorded fields and wire padding
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: a reply-bearing read can send a canonical pending-call refusal
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: a pending-call status refusal publishes no successful capability values
+PASS: the actual status handler publishes transport availability only after the Process operation succeeds
+PASS: a vanished managed Thread cannot perform an open
+PASS: an open error clears all recorded fields and wire padding
+PASS: a vanished managed Thread cannot perform a read
+PASS: a vanished managed Thread cannot advertise transport availability
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: reply-buffer, ancillary-allocation and delivery failures close the generated reply's owned writer exactly once
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: reply-buffer, ancillary-allocation and delivery failures close the generated reply's owned writer exactly once
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: reply-buffer, ancillary-allocation and delivery failures close the generated reply's owned writer exactly once
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: reply-buffer, ancillary-allocation and delivery failures close the generated reply's owned writer exactly once
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: reply-buffer, ancillary-allocation and delivery failures close the generated reply's owned writer exactly once
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: sequential dispatch selects the authenticated Process read once with no client offset
+PASS: the generated sequential Call retains its captured writer through result commit
+PASS: sequential admission refusal serializes no private backend bytes
+PASS: sequential backend overrun cannot escape the requested capacity
+PASS: a sequential backend exception receives the canonical empty failure envelope
+PASS: sequential Call destruction retires only the captured duplicate
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: an oversized sequential read is refused even if it reaches the handler
+PASS: oversized read never enters the Process operation
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: classification returns an explicit route from the authenticated Process for the captured object
+PASS: classification returns an explicit route from the authenticated Process for the captured object
+PASS: a foreign or unknown writer classification error stays terminal
+PASS: an unrecognized backend disposition cannot become successful native fallback
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: seek dispatch maps every private origin and signed displacement to one Process operation
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: seek dispatch maps every private origin and signed displacement to one Process operation
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: seek dispatch maps every private origin and signed displacement to one Process operation
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: an unknown seek origin returns an initialized error before the Process operation
+PASS: invalid seek origins cannot mutate the shared cursor
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: a refused seek cannot expose a backend offset left in its output slot
+PASS: a seek backend exception preserves its native operation status
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: description maps recorded metadata and the shared status to the private wire values
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: set-flags accepts only the implemented private shared flag subset
+PASS: status observes accepted flag changes without granting write access
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: set-flags accepts only the implemented private shared flag subset
+PASS: status observes accepted flag changes without granting write access
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: set-flags accepts only the implemented private shared flag subset
+PASS: status observes accepted flag changes without granting write access
+PASS: unknown shared flags never enter the Process mutation
+PASS: description refuses backend metadata or flags outside this negotiated slice
+PASS: description refuses backend metadata or flags outside this negotiated slice
+PASS: description refuses backend metadata or flags outside this negotiated slice
+PASS: a description refusal returns no stale metadata or shared status fields
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: stat dispatcher publishes explicit metadata and no native rights
+PASS: malformed backend stat output cannot become a successful wire tuple
+PASS: unbound policy error publishes no backend metadata
+PASS: stat backend exception retains terminal operation status
+PASS: stat dispatch does not retry backend operations
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: path stat dispatch passes exact bounded text and returns no lease
+PASS: path stat permission refusal publishes no metadata
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: relative path refuses before backend entry
+PASS: no path stat retries or malformed backend calls
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: typed stat retains final symlink and publishes recorded kind
+PASS: invalid backend kind refuses
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: open-only reject policy refuses
+PASS: invalid policy never enters backend
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: Legacy negotiation advertises only namespace dispatch without managed descriptor capabilities
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: selected path dispatch returns route and metadata together without descriptor rights
+PASS: selected refusal publishes neither a native route nor metadata
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: explicit native route preserves relative text and publishes no managed metadata
+PASS: unknown backend namespace cannot authorize native routing
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: path dispatch rejects unsupported policy before backend entry
+PASS: path dispatch performs no retries or invalid-policy lookup
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: lost sequential delivery preserves the single committed operation without replay or cursor rollback
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: lost seek delivery does not execute or undo the mutation a second time
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: lost flag delivery leaves exactly the committed server status change
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: pending or vanished-thread classification stays terminal
+PASS: pending or vanished-thread sequential read has an empty error body
+PASS: pending or vanished-thread seek publishes no offset
+PASS: pending or vanished-thread describe publishes no status
+PASS: pending or vanished-thread set-flags returns a terminal error
+PASS: pending or vanished-thread classification stays terminal
+PASS: pending or vanished-thread sequential read has an empty error body
+PASS: pending or vanished-thread seek publishes no offset
+PASS: pending or vanished-thread describe publishes no status
+PASS: pending or vanished-thread set-flags returns a terminal error
+PASS: no next-slice operation can enter the Process without its selected Thread
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: the real creation handler transfers both endpoint owners in canonical reader/writer order
+PASS: native creation uses the authenticated selected Process exactly once
+PASS: retiring the generated reply releases both transferred endpoint owners exactly once
+PASS: creation refusals close any prepared endpoints and publish only a canonical two-index error
+PASS: creation refusals close any prepared endpoints and publish only a canonical two-index error
+PASS: creation refusals close any prepared endpoints and publish only a canonical two-index error
+PASS: every backend exception retires both prepared pipe owners without publishing a partial result
+PASS: every backend exception retires both prepared pipe owners without publishing a partial result
+PASS: every backend exception retires both prepared pipe owners without publishing a partial result
+PASS: pending creation refusal carries neither endpoint
+PASS: vanished authenticated Thread cannot enter native pipe creation
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: buffer first-right second-right and delivery failures close both owners exactly once without replay
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: buffer first-right second-right and delivery failures close both owners exactly once without replay
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: buffer first-right second-right and delivery failures close both owners exactly once without replay
+PASS: the actual generated constructor transfers each declared request descriptor once
+PASS: buffer first-right second-right and delivery failures close both owners exactly once without replay
+PASS: all actual Message/generated dispatch controls restore their descriptor count
+readonly filesystem dispatch controls: 199 checks, 0 failures
+  log[message]: Dropping incoming message that did not fit the receive buffer (flags 1073741856)
+  log[message]: Dropping incoming message that did not fit the receive buffer (flags 1073741832)
+PASS: the generated maximum covers the complete open body plus its RPC header
+PASS: the production queue preserves every byte of a complete greater-than-4KiB open envelope
+PASS: the full inline request retains actual SCM credentials and validates without a data descriptor
+PASS: the production queue owns the exact received close-on-exec writer with actual sender credentials
+PASS: a queued request keeps its inert writer alive after the sender closes its alias
+PASS: retiring the actual queued Message closes the last received writer
+PASS: the production queue refuses truncated body and ancillary envelopes
+PASS: every refused native envelope releases all installed SCM_RIGHTS duplicates
+PASS: the production queue refuses truncated body and ancillary envelopes
+PASS: every refused native envelope releases all installed SCM_RIGHTS duplicates
+PASS: a complete but short bounded body is refused by the generated gate after queue receipt
+PASS: every refused native envelope releases all installed SCM_RIGHTS duplicates
+PASS: each next-slice queued envelope preserves exact framing, sender credentials and captured object ownership
+PASS: queued operations independently retain the object until the last Message releases it
+PASS: each next-slice queued envelope preserves exact framing, sender credentials and captured object ownership
+PASS: queued operations independently retain the object until the last Message releases it
+PASS: each next-slice queued envelope preserves exact framing, sender credentials and captured object ownership
+PASS: queued operations independently retain the object until the last Message releases it
+PASS: each next-slice queued envelope preserves exact framing, sender credentials and captured object ownership
+PASS: queued operations independently retain the object until the last Message releases it
+PASS: each next-slice queued envelope preserves exact framing, sender credentials and captured object ownership
+PASS: queued operations independently retain the object until the last Message releases it
+PASS: the full next-slice batch retires without a leftover message
+PASS: all production queue controls retire their sockets, slots and descriptor references
+readonly filesystem queue controls: 24 checks, 0 failures
+PASS: only an invalid bounded envelope triggers the new early refusal
+PASS: existing calls bypass the new descriptor-shape validator
+PASS: the actual dispatch gate runs before Process/Thread preparation or descriptor extraction
+PASS: a rejected bounded request leaves both registries unchanged
+PASS: a rejected bounded request preserves an existing reply address and pending-call state
+PASS: a request rejected before generated construction leaves its marker for Message cleanup
+PASS: only an invalid bounded envelope triggers the new early refusal
+PASS: existing calls bypass the new descriptor-shape validator
+PASS: a request rejected before generated construction leaves its marker for Message cleanup
+PASS: only an invalid bounded envelope triggers the new early refusal
+PASS: existing calls bypass the new descriptor-shape validator
+PASS: a request rejected before generated construction leaves its marker for Message cleanup
+PASS: only an invalid bounded envelope triggers the new early refusal
+PASS: existing calls bypass the new descriptor-shape validator
+PASS: the actual dispatch gate runs before Process/Thread preparation or descriptor extraction
+PASS: a rejected bounded request leaves both registries unchanged
+PASS: a rejected bounded request preserves an existing reply address and pending-call state
+PASS: a request rejected before generated construction leaves its marker for Message cleanup
+PASS: only an invalid bounded envelope triggers the new early refusal
+PASS: existing calls bypass the new descriptor-shape validator
+PASS: a request rejected before generated construction leaves its marker for Message cleanup
+PASS: only an invalid bounded envelope triggers the new early refusal
+PASS: existing calls bypass the new descriptor-shape validator
+PASS: a request rejected before generated construction leaves its marker for Message cleanup
+readonly filesystem registration controls: 24 checks, 0 failures

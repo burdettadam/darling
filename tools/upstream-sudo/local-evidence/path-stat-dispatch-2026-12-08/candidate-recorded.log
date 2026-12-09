@@ -1,0 +1,45 @@
+public stat wrapper variant: default
+public native stat wrappers: PASS
+public stat wrapper variant: dyld
+public native stat wrappers: PASS
+FAIL: both private guest layouts deliver one complete projected object
+FAIL: unavailable birth time reaches wide guest memory as documented zero
+FAIL: source refusal is terminal before any guest copy
+FAIL: projection refusal preserves guest output without native copy
+FAIL: inaccessible guest result is a native copyout fault
+FAIL: positive short copy returns EFAULT, retains prefix and never retries
+FAIL: managed dispatch retains one classified alias per ABI and releases it
+FAIL: managed refusal releases alias and never dispatches native
+FAIL: projection refusal releases alias without native dispatch or copy
+FAIL: guest copyout fault releases alias without fallback
+FAIL: failed acquisition owns no alias and performs no dispatch
+FAIL: explicit native route dispatches only the retained fd
+FAIL: native callback refusal releases alias without managed dispatch
+FAIL: unimplemented native route fails closed and releases alias
+FAIL: invalid classified route defensively refuses both dispatches
+FAIL: both path stat layouts reuse recorded projection
+FAIL: path stat uses counted fault-aware guest copyout
+FAIL: both typed layouts project directory mode with shared identity
+FAIL: typed symlink projects explicit type without special-device fabrication
+FAIL: public stat wrappers use authenticated managed metadata in both layouts
+FAIL: public lstat wrappers retain final link in both layouts
+FAIL: managed or transport refusal converts once, preserves output and never falls back
+FAIL: managed or transport refusal converts once, preserves output and never falls back
+FAIL: managed or transport refusal converts once, preserves output and never falls back
+FAIL: managed or transport refusal converts once, preserves output and never falls back
+FAIL: managed or transport refusal converts once, preserves output and never falls back
+FAIL: unknown route cannot reach native callback
+FAIL: empty and null input refuse before any namespace call
+FAIL: overlong input never reaches namespace or native route
+FAIL: both public ABI routes use counted output-fault delivery
+FAIL: inaccessible input and both output layouts remain fault-aware and terminal
+FAIL: native stat uses captured path after original memory changes and preserves BSD result
+FAIL: explicit native relative lstat keeps existing fstatat final-link flags in both layouts
+FAIL: unqualified selected relative anchor is terminal
+recorded stat projection and delivery: 62 checks, 34 failures
+Traceback (most recent call last):
+  File "/workspace/scratch/fd40dd131be2/darling-xnu/darling/tests/recorded-stat/run-host.py", line 113, in <module>
+    subprocess.run([str(binary)], check=True)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/tmp/darling-recorded-stat-3fafzvik/test']' returned non-zero exit status 1.

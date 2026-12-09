@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "run": {
+    "id": 48193771131,
+    "head_sha": "0dac15dffa4a2607be7de20ad75af28a9866dc7f",
+    "head_branch": "test/sudo-path-stat-dispatch-native",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "url": "https://github.com/burdettadam/darling/actions/runs/48193771131",
+    "created_at": "2026-12-09T00:11:39Z",
+    "updated_at": "2026-12-09T00:13:18Z"
+  },
+  "expected_components": {
+    "server": "7d12dd233798249c68d1462de50b37ff5ed87fc0",
+    "xnu": "093f3472d3d014996546f008c1a2c5a218e7a4be"
+  },
+  "jobs": [
+    {
+      "id": 147928073124,
+      "name": "path_stat_dispatch_native",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize selected Server and XNU sources",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare native compiler dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run generated protocol and authenticated dispatch controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actual Process selection and publication controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run startup ownership and legacy selection controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actual counted memory and pathname controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actual readonly adapter pathname controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run recorded stat projection controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record bounded native outcome",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}
