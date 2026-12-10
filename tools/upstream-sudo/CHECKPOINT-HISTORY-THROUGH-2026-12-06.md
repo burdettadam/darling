@@ -1,0 +1,160 @@
+# Latest sudo development checkpoint
+
+6 December 2026. **Unchanged upstream sudo remains NOT_QUALIFIED.**
+Resume from the live head of `work/sudo-protected-composefs-runtime`; load only
+the detail needed for the current task. The [previous detailed checkpoint](CHECKPOINT-HISTORY-THROUGH-2026-12-05-PARALLEL.md)
+and [earlier history](CHECKPOINT-HISTORY-THROUGH-2026-12-04.md) are preserved.
+
+## Latest verified sources
+
+| Component | Selected commit |
+| --- | --- |
+| Server | `de22a83a06fa0a8159acbbce9ce5a450889bd2ac` |
+| XNU (Composefs integration) | `c8a8e2ba315c7420d62d1ca58a2e7f717c877de6` |
+| Root (Composefs integration) | `36c47122b4a94293704b7c61cef22e33d96bd756` |
+| XNU (Darwin stat projection) | `5547aa3289646cbb85f012eac0c7dd64f10bace4` |
+| Root (Darwin stat projection) | `701264d0c13c987ca6df50d65d89ab38f22a3a5f` |
+| XNU (private stat delivery) | `61c7b2a60d11dd5430e0da333dc0befebc78bf93` |
+| Root (private stat delivery test) | `137356e8b67932643f75dfc18e8480ba6a03be7a` |
+
+- [Protected startup reporting selection](PROTECTED-STAT-SELECTION-2026-12-05.md):
+  format 2 adds an explicit device, backing-observation policy, flags and
+  generation; format 1 remains unassigned. The protected coordinator carries
+  scalar policy to the immutable authority before first references.
+  [Run 47610642111](https://github.com/burdettadam/darling/actions/runs/47610642111) passes 18 installer,
+  59 parser, 25 model owner and 18 actual startup/legacy controls.
+  [Run 47667281830](https://github.com/burdettadam/darling/actions/runs/47667281830)
+  passes the positive protected format-2 Composefs/Server join, 15 startup
+  lifecycle cases and 371 actual Server assertions. The explicit guest device
+  is checked against current native mounts and protected by an nsfs reservation;
+  see [namespace reservation](GUEST-DEVICE-NAMESPACE-RESERVATION-2026-12-06.md).
+  Public stat routing, future native mount-change collision prevention and
+  multi-volume device allocation remain unqualified.
+- [Authenticated regular-file stat RPC](READONLY-STAT-RPC-2026-12-05.md):
+  private capability 1024 and scalar tuple, authenticated lease selection and
+  publication recheck. [XNU run 47589847797](https://github.com/burdettadam/darling/actions/runs/47589847797)
+  passes 253 controls at initial root `d5c86bbbb236861631851cf1414d223cbe7cb1a0`.
+  Run 47667281830 adds the actual protected selected-image Server/provider
+  join; the native ELF client receives the explicit tuple through the
+  authenticated RPC. No Mach-O guest stat or public stat wrapper is executed.
+  Initial Server run 47589847808 passes 945 native controls but fails four
+  wire fixture expectations; correction run 47590169820 is blocked by an
+  unchanged legacy acknowledgment warning in the extracted registration
+  fixture. [Final wire run 47590304621](https://github.com/burdettadam/darling/actions/runs/47590304621)
+  passes 13 generator tests and 625 checks. Follow-up changes are test-only;
+  all failed receipts preserved. No actual selected guest/provider, startup
+  reporting policy, public stat routing or production activation.
+- [Explicit read-only stat policy](READONLY-STAT-POLICY-2026-12-05.md):
+  [Server run 47588345453](https://github.com/burdettadam/darling/actions/runs/47588345453)
+  passes 294 descriptions, 394 Process, 141 authority and retained regressions.
+  [XNU run 47588345510](https://github.com/burdettadam/darling/actions/runs/47588345510)
+  passes 39 memory, 172 adapter and 24 projection controls with the shared
+  C metadata tuple. Explicit reporting policy is frozen before first reference;
+  held-object statx preserves birth-time availability. No RPC, startup
+  allocation/policy selection, complete public metadata or guest activation.
+- [Read-only guest device identity](READONLY-GUEST-DEVICE-2026-12-05.md):
+  [run 47582815916](https://github.com/burdettadam/darling/actions/runs/47582815916) passes 286 description,
+  394 Process, 138 authority, 83 records, 2 account and 30 path-bound controls.
+  One explicit pre-reference device assignment joins canonical file ordinals
+  across native development path/descriptor/root status. Protected startup now
+  validates the installer-authored device against current mountinfo and retains
+  an exclusive nsfs lock for one protected authority per namespace. No automatic
+  allocator, multi-volume support or future native mount-change exclusion exists.
+  Public stat/volume routing and Mach-O guest qualification remain open.
+- [Recorded stat projection](RECORDED-STAT-PROJECTION-2026-12-05.md):
+  [run 47580915932](https://github.com/burdettadam/darling/actions/runs/47580915932) passes
+  **24 projection, 39 memory and 172 adapter controls**.
+  [Run 47668413698](https://github.com/burdettadam/darling/actions/runs/47668413698)
+  passes 25 projection, 39 memory and 190 adapter checks. The wide layout now
+  reports Darwin's documented zero birth time when the source marks it absent;
+  it does not substitute ctime. No Mach-O guest ABI or public stat wrapper is
+  qualified.
+- [Private regular-stat delivery](READONLY-STAT-DELIVERY-2026-12-06.md):
+  [run 47677146221](https://github.com/burdettadam/darling/actions/runs/47677146221)
+  passes 39 memory, 190 adapter and 32 projection/delivery checks. The new
+  dormant helper composes the existing authenticated metadata adapter, checked
+  Darwin conversion and one counted guest copyout. The focused delivery test
+  uses a controlled metadata source and real self-process memory copies. The
+  qualified Composefs Server run remains bound to its older exact source.
+  No public routing or actual Mach-O stat is qualified by this test.
+- [Parallel read-only prerequisites](PARALLEL-READONLY-PREREQUISITES-2026-12-05.md):
+  root `0aa1c0df0068d47518d33ea496fd1e8c59604c2a`;
+  [Server run 47580386272](https://github.com/burdettadam/darling/actions/runs/47580386272)
+  passes 132 authority, 282 description, 394 Process, 83 records, 2 account,
+  30 path-bound controls. Read-only ordinals are meaningful only within the exact
+  canonical key set/volume/generation; mutable records publish none.
+  [XNU run 47580388418](https://github.com/burdettadam/darling/actions/runs/47580388418)
+  passes 39 memory and 172 adapter controls. Bounded positional vectors preserve
+  the cursor, capture input before source RPC and stop on actual short/error copy.
+- [Backing stat observations](BACKING-STAT-OBSERVATIONS-2026-12-05.md):
+  native timestamps and blocks retained separately from guest metadata.
+- [Managed open](MANAGED-OPEN-ADMISSION-2026-12-05.md) and
+  [guest pathname](GUEST-PATHNAME-2026-12-05.md): dormant read-only CLOEXEC
+  admission, optional NOFOLLOW, counted pathname acquisition and existing
+  guest-limit query. Hosted results use controlled RPC/limit fixtures.
+- [Sequential read accounting](SEQUENTIAL-READ-ACCOUNTING-2026-12-05.md):
+  source bytes and accepted cursor progress separated under the description
+  lock. 282 description and 394 Process controls passed at their pinned source.
+  Still no actual sequential guest-memory delivery.
+
+## Earlier composed evidence
+
+- [Initial Mach-O run 47501638776](https://github.com/burdettadam/darling/actions/runs/47501638776)
+  at root `1b4c9af3c257840072ab0eaf3c92b25ddd612860`: signed initial launch,
+  shared memory and negative signing cases passed; evidence recovered without
+  rerunning. See [profile](initial-macho/README.md) and
+  [receipt](initial-macho/local-evidence/native-attempt-5/verification.json).
+  Source closure checked; full core dependencies not independently rehashed and
+  executables not reproduced.
+- [Native descriptor run 47493625695](https://github.com/burdettadam/darling/actions/runs/47493625695):
+  380 assertions, 44 positive transport observations at its original source.
+- Broader guest acceptance ledger remains **9 passed / 10 failed / 5 not run**.
+  Later narrow native checks do not replace it.
+
+## Next gates
+
+1. Complete one coherent guest metadata/path/descriptor policy: device and
+   inode domain shared by stat/statfs/getattrlist, guest timestamp/birth-time,
+   allocation, flags/generation and explicit missing-field handling. The
+   protected selected-image regular-file stat RPC is native-qualified and the
+   XNU legacy/wide converter and private full-object guest copyout now have
+   focused host coverage. Still qualify their composed authenticated source
+   with the actual Mach-O guest provider, public stat wrappers, relative/directory/
+   device routing, and consistent statfs/getattrlist identity. Preserve the current
+   one-authority-per-namespace and future-mount collision limits until a
+   multi-volume mount-manager policy is implemented. Do not treat backing
+   observations or record ordinals as complete public metadata.
+2. Solve stable target/image lifetime and irrevocable sequential guest
+   delivery, including partial copy, interruption and cancellation. Linux 7.3
+   lacks the proposed pidfd-targeted copy interface; do not use a racy numeric
+   PID or client-asserted receipt as a substitute. The existing push-reply
+   acknowledgment dependency remains held; public managed read routing inactive.
+3. Qualify public file operations with the actual guest provider and complete
+   authenticated descriptor import/fork/exec inheritance, trusted image
+   delivery and Darwin saved-ID/set-ID transitions.
+4. Run unchanged sudo/PAM/policy/PTY acceptance, then full installation,
+   launchd and application/developer-tool lifecycle gates.
+
+See [detailed descriptor roadmap](READONLY-DESCRIPTOR-NEXT.md). Production
+selection, public managed routing, managed exec, general installation and sudo
+remain unqualified.
+
+## Standing constraints and recovery
+
+- Keep work on public forks. Preserve `integration/sudo-replacement` at
+  `c5a461469684328fa5fb47a4b9c9c4e192cbf0ba` and PR #2831's branch at
+  `e90c7efd507719a14f83a31f6870991bb04a01ad`. Held acknowledgment, libkqueue
+  and native StackPool drafts remain excluded.
+- Installation supplies explicit guest ownership; separate Linux backing
+  ownership. Reuse libarchive, Composefs, shared authority and descriptor
+  mechanisms; SQLite remains the planned mutable-record backend.
+- Existing public GitHub hosted runners and `ci-approval` only. No paid
+  infrastructure, caches or artifact uploads. Preserve all failed tests;
+  distinguish native controls from actual guest qualification.
+- Keep exact executed source in test branches and full job logs/receipts in
+  linked evidence directories. Use [bounded publication](CHECKPOINT-PUBLICATION.md)
+  with parent/tree verification, non-forced leased updates and readback.
+- Full run-5 evidence is in the original job log and saved
+  `Darling_Initial_MachO_Evidence_2026-12-05.zip` recovery archive. The
+  publication index records exact hashes. Do not reload large logs/inventories
+  into chat or replay finished uploads. Return only bounded summaries.
