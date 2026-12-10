@@ -38,7 +38,7 @@ then passed. Narrow selected-loader and producer controls use controlled RPC
 and memory seams; they are not guest replacement evidence.
 
 The local native counted-memory suite retains its failed result because this
-execution environment denies positive self process-memory transfers. Both hosted
+execution environment denies positive self process-memory transfers. All three hosted
 attempts passed all 12 focused commands, including all 39 native counted-memory
 checks. Their complete provider logs and original failures are retained.
 
@@ -47,13 +47,27 @@ checks. Their complete provider logs and original failures are retained.
 | [48638341261](https://github.com/burdettadam/darling/actions/runs/48638341261) | `fbc6dcd66804ad0adee4d67f9a056f5cf700cf47` | Account test omitted the existing readable-object implementation. |
 | [48641289204](https://github.com/burdettadam/darling/actions/runs/48641289204) | `20b75f67655d7cf4bf69ad1a9a2a043d9326a54b` | Corrected account target built; isolated open-description and immutable-authority test linkage needed the fork-credential helper and an explicit fixture boundary for inherited leases. |
 
-Both initial Mach-O VM baselines were skipped because their core builds stopped.
-The account CMake and standalone build descriptions now include readable-object.
-The isolated filesystem fixtures link the real credential installer and explicitly
-refuse inherited-monitor operations they do not own; the full Process filesystem
-suite continues to exercise the real inheritance implementation. The corrected
-cohort requires a new full-core build and VM baseline. These focused checks do
-not execute selected replacement or establish a new sudo result.
+The first two VM baselines were skipped when their core builds stopped. The
+account target now links readable-object; isolated filesystem fixtures link the
+real credential installer and explicitly refuse monitor inheritance outside
+their scope. The full Process filesystem suite still exercises real inheritance.
+
+The [third hosted run](https://github.com/burdettadam/darling/actions/runs/48644171477)
+on root `50c7f6327b6cef6edef3285b7008dd51a04df862` completed the full production
+core in 599.048 seconds. VM boot, coordinator and actual Server startup completed.
+The signed guest reached directory enumeration, then its compound path-query
+credential/group assertion failed with reported errno 1. This did not identify
+which operation failed, and a later mismatch could retain a stale errno. The
+unsigned-image case passed. The tampered-case subobject crosses the provider's
+bounded native-report excerpt and has no separately recovered conclusion. QEMU
+and cleanup completed, while aggregate guest qualification failed.
+
+The current diagnostic cohort splits the same credential operations/readbacks
+into precise assertions and retains the already-bounded retired Server log on
+failed cases. Required behavior, native restrictions, retained memory descriptor
+mode and qualification gates are unchanged. No production credential or memory
+behavior is inferred from the generic failure. This diagnostic cohort requires
+its own hosted run; selected replacement and sudo qualification remain unchanged.
 
 The preparation increment prepared a selected immutable executable through the
 existing authority and shared sealing machinery, connected a bounded preparation

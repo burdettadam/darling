@@ -1583,10 +1583,25 @@ static int path_query_command(void)
         QUERY_REQUIRE(length > 0 && (size_t)length < sizeof(paths[index]), "bound authored permission paths");
     }
     credentials_started = 1;
-    QUERY_REQUIRE(setgroups(1, &group) == 0 && setregid(504, 505) == 0 && setreuid(501, 0) == 0 &&
-        seteuid(502) == 0 && getuid() == 501 && geteuid() == 502 && getgid() == 504 && getegid() == 505 &&
-        getgroups(4, observed_groups) == 1 && observed_groups[0] == group,
-        "observe distinct real/effective guest IDs and supplementary group");
+    errno = 0;
+    QUERY_REQUIRE(setgroups(1, &group) == 0, "install guest supplementary group");
+    errno = 0;
+    QUERY_REQUIRE(setregid(504, 505) == 0, "install distinct real/effective guest GIDs");
+    errno = 0;
+    QUERY_REQUIRE(setreuid(501, 0) == 0, "install guest real UID while retaining effective root");
+    errno = 0;
+    QUERY_REQUIRE(seteuid(502) == 0, "drop guest effective UID for permission checks");
+    errno = 0;
+    QUERY_REQUIRE(getuid() == 501, "observe guest real UID 501");
+    errno = 0;
+    QUERY_REQUIRE(geteuid() == 502, "observe guest effective UID 502");
+    errno = 0;
+    QUERY_REQUIRE(getgid() == 504, "observe guest real GID 504");
+    errno = 0;
+    QUERY_REQUIRE(getegid() == 505, "observe guest effective GID 505");
+    errno = 0;
+    QUERY_REQUIRE(getgroups(4, observed_groups) == 1, "copy guest supplementary group");
+    QUERY_REQUIRE(observed_groups[0] == group, "observe installed guest supplementary group");
     const int real_allowed[] = {1, 0, 1, 0, 1};
     const int effective_allowed[] = {0, 1, 0, 1, 1};
     for (unsigned index = 0; index < 5; ++index) {

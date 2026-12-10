@@ -390,6 +390,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
     result = {'name': name, 'status': 'failed', 'image': binding['images'][name],
               **{key: False for key in CASE_TRUE}}
     actor = case_root = pin = prefix = prefix_pin = memory_owner = replacement_owner = None
+    cleanup = None
     commands = []
     try:
         require(uid == gid == 1001 and root.parent == Path('/root'), 'unexpected initial Mach-O fixture context')
@@ -556,6 +557,10 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
             for descriptor in (pin, prefix_pin):
                 if descriptor is not None:
                     os.close(descriptor)
+        # Cleanup already bounds and verifies this exact retired Server log.
+        # Keep its excerpt for failed cases, including later cleanup failures.
+        if result['status'] == 'failed' and cleanup is not None and cleanup['server_diagnostic'] is not None:
+            result['server_diagnostic'] = cleanup['server_diagnostic']
         result['commands'] = reference(encoded(commands))
     return result
 
