@@ -132,10 +132,10 @@ def workflow_allowed(ref, workflow, *, authority=False, server_startup=False, in
         (ref, workflow) == (MANAGED_EXEC_REF, MANAGED_EXEC_WORKFLOW))
 
 
-def execution_timeouts(*, initial_macho=False, retained_memory=False):
+def execution_timeouts(*, initial_macho=False, retained_memory=False, ordinary_replacement=False):
     """Fixed investigation ceilings; ordinary/default profiles keep their limits.
 
-    Each of the three initial cases reserves actor phases 20+35+45+15,
+    Each initial case reserves actor phases 20+35+45+15,
     six bounded probe commands at 20 seconds, and the 5-second retirement
     retry window: 240 seconds. Add that to the existing namespace/native/VM
     budgets, retaining their cleanup and boot/shutdown headroom. These are
@@ -144,7 +144,9 @@ def execution_timeouts(*, initial_macho=False, retained_memory=False):
     require(type(initial_macho) is bool, 'invalid initial Mach-O timeout profile')
     require(type(retained_memory) is bool and (not retained_memory or initial_macho),
             'invalid retained-memory timeout profile')
-    additional = 3 * (20 + 35 + 45 + 15 + 6 * 20 + 5) if initial_macho else 0
+    require(type(ordinary_replacement) is bool and (not ordinary_replacement or initial_macho),
+            'invalid ordinary-replacement timeout profile')
+    additional = (3 + int(ordinary_replacement)) * (20 + 35 + 45 + 15 + 6 * 20 + 5) if initial_macho else 0
     return {name: seconds + additional + (30 if retained_memory and name in ('qemu', 'watch') else 0)
             for name, seconds in
             (('namespace', 95), ('native', 180), ('controller', 190), ('qemu', 360), ('watch', 370))}
@@ -1139,6 +1141,8 @@ def run(args):
         if initial_mode:
             initial_api = initial_macho_api()
             initial_binding = initial_api.make_binding(initial_core, work / SERVER_PAYLOAD)
+            timeouts = execution_timeouts(initial_macho=True, retained_memory=retained_mode,
+                ordinary_replacement=initial_binding.get('ordinary_replacement', False))
             require(initial_binding['root_commit'] == commit and
                     initial_binding['server_commit'] == server_binding['server_commit'],
                     'initial Mach-O build selected different source commits')

@@ -205,7 +205,8 @@ def run():
         api.validate_contract(value)
         authority_mode = value.get('mode') == 'authority'
         timeouts = api.execution_timeouts(initial_macho='initial_macho' in value,
-                                          retained_memory='retained_memory' in value)
+            retained_memory='retained_memory' in value,
+            ordinary_replacement=value.get('initial_macho', {}).get('ordinary_replacement', False))
         words = Path('/proc/cmdline').read_text().split()
         require(shared.boot_marker(words, 'darling.composefs_vm') == value['nonce'] and
                 shared.boot_marker(words, 'darling.composefs_input_sha256') == sha256(raw),

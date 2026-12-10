@@ -97,7 +97,7 @@ def path_query_inputs(catalogs, expected):
 
 
 def authored(payload, generation, *, authority=False, regular_file_read=False, directory_enumeration=False,
-             path_queries=False):
+             path_queries=False, replacement_image=None):
     require(generation in ('a', 'b'), 'unknown authored generation')
     require(type(regular_file_read) is bool and (not regular_file_read or authority),
             'regular-file witness requires its selected authority profile')
@@ -105,6 +105,9 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
             'directory enumeration requires the selected authority and regular-file profile')
     require(type(path_queries) is bool and (not path_queries or directory_enumeration),
             'path queries require the selected enumeration profile')
+    require(replacement_image is None or (path_queries and isinstance(replacement_image, bytes) and
+            32 < len(replacement_image) <= 64 * 1024**2),
+            'ordinary replacement requires a bounded image and the composed path-query profile')
     catalogs, contents, expected = erofs.authored_inputs(payload, shared.spec, authority=authority)
     # Incompressible deterministic inputs keep the comparison about shared
     # content. Plain EROFS and the CAS both receive these exact bytes.
@@ -122,6 +125,13 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
         enumeration_inputs(catalogs, contents, expected)
     if path_queries:
         path_query_inputs(catalogs, expected)
+    if replacement_image is not None:
+        name = 'bin/replacement'
+        catalogs['core'].append(shared.spec.entry(name, uid=501, gid=502, mode='0755'))
+        contents[name] = replacement_image
+        expected[name] = {'type': 'file', 'guest_uid': 501, 'guest_gid': 502, 'guest_mode': '0755',
+                         'native_mode': '0555', 'size': len(replacement_image),
+                         'sha256': sha256(replacement_image), 'sample_reads': erofs.samples(replacement_image)}
     if generation == 'b':
         # Equal readable native bytes can carry a different authored guest
         # owner. No mount metadata is consulted to derive this declaration.

@@ -154,7 +154,8 @@ def selected_policy(generation, destination):
             'original_manifest_sha256': sha256(original), 'test_only_policy_copy': True}
 
 
-def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumeration=False, path_queries=False):
+def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumeration=False, path_queries=False,
+                         replacement_image=None):
     """Budget outer cleanup from authored growth before any fixture is created."""
     limit = native.OBJECT_LIMIT
     for label, generation in GENERATIONS:
@@ -162,7 +163,7 @@ def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumerat
             regular_file_read=regular_file_read)
         selected, _, _ = backing.fixture_module.authored(payload, generation, authority=True,
             regular_file_read=regular_file_read, directory_enumeration=directory_enumeration,
-            path_queries=path_queries)
+            path_queries=path_queries, replacement_image=replacement_image)
         growth = len(selected['entries']) - len(baseline['entries'])
         require(growth >= 0, 'negative authored fixture growth')
         # Every generation has a stage and publication; a/b also project a
@@ -172,7 +173,7 @@ def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumerat
 
 
 def prepare(root, checkout, payload, commands, *, regular_file_read=False, directory_enumeration=False,
-            path_queries=False):
+            path_queries=False, replacement_image=None):
     code = root / 'code'
     code.mkdir(mode=0o700)
     for name in shared.spec.PROGRAMS:
@@ -186,7 +187,7 @@ def prepare(root, checkout, payload, commands, *, regular_file_read=False, direc
         base.mkdir(mode=0o700)
         policy, contents, expected = backing.fixture_module.authored(payload, source_generation, authority=True,
             regular_file_read=regular_file_read, directory_enumeration=directory_enumeration,
-            path_queries=path_queries)
+            path_queries=path_queries, replacement_image=replacement_image)
         if label == 'policy-only':
             for entry in policy['entries']:
                 if entry['path'] == 'private/config':
@@ -349,7 +350,8 @@ def namespace_run(root, fixture, uid, gid):
         if 'initial_macho' in fixture:
             initial = backing.vm.initial_macho_fixture()
             result['initial_macho'] = initial.run_cases(root, fixture, uid, gid,
-                memory_proc_root=inherited if fixture['initial_macho'].get('regular_file_read', False) else None)
+                memory_proc_root=inherited if fixture['initial_macho'].get('regular_file_read', False) else None,
+                ordinary_replacement=fixture['initial_macho'].get('ordinary_replacement', False))
             initial.validate_result(result['initial_macho'], fixture['initial_macho'])
         result.update(authority_joined=True, status='completed')
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
@@ -500,6 +502,12 @@ def run(args):
             'regular_file_read': initial_enabled and initial_binding.get('regular_file_read', False),
             'directory_enumeration': initial_enabled and initial_binding.get('directory_enumeration', False),
             'path_queries': initial_enabled and initial_binding.get('path_queries', False)}
+        if initial_enabled and initial_binding.get('ordinary_replacement', False):
+            initial_api = backing.vm.initial_macho_api()
+            replacement = initial_api.read_regular(Path(backing.vm.INITIAL_MACHO_DIRECTORY) / 'images/replacement')
+            require(initial_api.reference(replacement) == initial_binding['images']['replacement'],
+                    'ordinary replacement bytes differ from the bound core build')
+            fixture_options['replacement_image'] = replacement
         cleanup_limit = cleanup_object_limit(payload, **fixture_options)
         root = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))
         pin = os.open(root, native.DIRECTORY)
@@ -524,8 +532,12 @@ def run(args):
         result['selections'] = {label: {key: str(value) if isinstance(value, Path) else value
             for key, value in row['selection'].items()} for label, row in fixture['generations'].items()}
         result['commands'] = commands
-        isolation = {'observation_seconds': backing.vm.execution_timeouts(initial_macho=True)['namespace']} \
-            if initial_enabled else {}
+        isolation = {}
+        if initial_enabled:
+            ordinary_replacement = initial_binding.get('ordinary_replacement', False)
+            isolation = {'observation_seconds': backing.vm.execution_timeouts(initial_macho=True,
+                ordinary_replacement=ordinary_replacement)['namespace'],
+                'observation_limit_seconds': 1140 if ordinary_replacement else 900}
         result['authority'] = native.isolated(root, fixture, args.actor_uid, args.actor_gid,
                                              operation=namespace_run, **isolation)
         for label, row in fixture['generations'].items():

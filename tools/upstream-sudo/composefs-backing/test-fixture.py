@@ -13,6 +13,27 @@ spec.loader.exec_module(run)
 
 
 class AuthoredPolicy(unittest.TestCase):
+    def test_ordinary_replacement_adds_only_bound_bytes_and_authored_ordinary_metadata(self):
+        fixture = run.fixture_module
+        profile = dict(authority=True, regular_file_read=True, directory_enumeration=True, path_queries=True)
+        image = b'independent bounded signed-image fixture bytes'
+        for generation in ('a', 'b'):
+            baseline, original, expected = fixture.authored(b'inert-test-payload', generation, **profile)
+            policy, contents, actual = fixture.authored(b'inert-test-payload', generation,
+                **profile, replacement_image=image)
+            self.assertEqual({key: actual[key] for key in expected}, expected)
+            self.assertEqual({key: contents[key] for key in original}, original)
+            self.assertEqual(set(actual) - set(expected), {'bin/replacement'})
+            self.assertEqual(contents['bin/replacement'], image)
+            self.assertEqual([row for row in policy['entries'] if row['path'] == 'bin/replacement'],
+                             [fixture.shared.spec.entry('bin/replacement', uid=501, gid=502, mode='0755')])
+            self.assertEqual(policy['regular_aliases'], baseline['regular_aliases'])
+            self.assertEqual(actual['bin/replacement']['native_mode'], '0555')
+        for options in ({'replacement_image': image}, {**profile, 'path_queries': False, 'replacement_image': image},
+                        {**profile, 'replacement_image': b'short'}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                fixture.authored(b'inert-test-payload', 'a', **options)
+
     def test_path_queries_reuse_payloads_and_declare_distinct_credentials(self):
         fixture = run.fixture_module
         for generation in ('a', 'b'):

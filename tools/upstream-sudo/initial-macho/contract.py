@@ -16,6 +16,8 @@ MODULE = 'tools/upstream-sudo/initial-macho'
 PAYLOAD = Path('/opt/initial-macho')
 MLDR = 'usr/libexec/darling/mldr'
 CASES = ('signed', 'unsigned', 'tampered')
+REPLACEMENT_CASE = 'ordinary-replacement'
+REPLACEMENT_IMAGE = 'replacement'
 MAX_FILE = 64 * 1024**2
 MAX_RUNTIME = 512 * 1024**2
 MAX_INVENTORY = 64 * 1024**2
@@ -45,6 +47,16 @@ def encoded(value):
 
 def reference(raw):
     return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def image_names(binding):
+    return CASES + ((REPLACEMENT_IMAGE,) if binding.get('ordinary_replacement', False) else ())
+
+
+def replacement_target_profile():
+    return {'source': 'tools/upstream-sudo/policy/command.c', 'mode': 'replacement-post',
+            'defines': ['-DDARLING_POLICY_REPLACEMENT_TARGET=1'],
+            'guest_path': '/bin/replacement', 'guest_uid': 501, 'guest_gid': 502, 'guest_mode': '0755'}
 
 
 def read_regular(path, maximum=MAX_FILE):
@@ -274,16 +286,19 @@ def validate_binding(value):
     directories = 'directory_descriptions' in value
     enumeration = 'directory_enumeration' in value
     paths = 'path_queries' in value
+    replacement = 'ordinary_replacement' in value
     require(set(value) == fields | ({'startup_pipe_streams'} if streams else set()) |
                 ({'regular_file_read'} if files else set()) |
                 ({'directory_descriptions'} if directories else set()) |
-                ({'directory_enumeration'} if enumeration else set()) | ({'path_queries'} if paths else set()) and
-            type(value['format']) is int and value['format'] == (6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
+                ({'directory_enumeration'} if enumeration else set()) | ({'path_queries'} if paths else set()) |
+                ({'ordinary_replacement'} if replacement else set()) and
+            type(value['format']) is int and value['format'] == (7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
             (not streams or value['startup_pipe_streams'] is True) and
             (not files or (streams and value['regular_file_read'] is True)) and
             (not directories or (files and value['directory_descriptions'] is True)) and
             (not enumeration or (directories and value['directory_enumeration'] is True)) and
-            (not paths or (enumeration and value['path_queries'] is True)),
+            (not paths or (enumeration and value['path_queries'] is True)) and
+            (not replacement or (paths and value['ordinary_replacement'] is True)),
             'invalid initial Mach-O binding schema')
     for key in ('root_commit', 'server_commit', 'xnu_commit'):
         require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{40}', value[key]),
@@ -293,12 +308,12 @@ def validate_binding(value):
     for key in ('fixture', 'mldr'):
         validate_reference(value[key])
         require(value[key]['bytes'] > 0, 'empty executable binding')
-    require(isinstance(value['images'], dict) and set(value['images']) == set(CASES),
+    require(isinstance(value['images'], dict) and set(value['images']) == set(image_names(value)),
             'missing initial image cases')
     for row in value['images'].values():
         validate_reference(row)
         require(row['bytes'] > 32, 'empty Mach-O image case')
-    require(len({row['sha256'] for row in value['images'].values()}) == 3,
+    require(len({row['sha256'] for row in value['images'].values()}) == len(image_names(value)),
             'initial positive and negative images are not distinct')
     return value
 
@@ -357,13 +372,17 @@ def make_binding(core_dir, native_dir):
         require(core['path_queries'] is True and value.get('directory_enumeration') is True,
                 'invalid core path-query selection')
         value.update(format=6, path_queries=True)
+    if 'ordinary_replacement' in core:
+        require(core['ordinary_replacement'] is True and value.get('path_queries') is True,
+                'ordinary replacement requires the composed path-query build')
+        value.update(format=7, ordinary_replacement=True)
     for key in ('core_inventory', 'runtime_manifest', 'native_runtime'):
         value[key] = core[key]
     validate_binding(value)
     require(reference(read_regular(native_dir / 'initial-macho-test')) == value['fixture'],
             'native initial fixture bytes differ')
     require(reference(read_regular(core_dir / 'runtime' / MLDR)) == value['mldr'], 'built loader differs')
-    for name in CASES:
+    for name in image_names(value):
         require(reference(read_regular(core_dir / 'images' / name)) == value['images'][name],
                 'built initial image differs: ' + name)
     for key in ('core_inventory', 'runtime_manifest', 'native_runtime'):
@@ -392,6 +411,7 @@ def validate_core_profile(binding, core, inventory):
     directories = binding.get('directory_descriptions', False)
     enumeration = binding.get('directory_enumeration', False)
     paths = binding.get('path_queries', False)
+    replacement = binding.get('ordinary_replacement', False)
     configuration = inventory.get('configuration', [])
     caller = inventory.get('policy_caller', {})
     defines = caller.get('defines', [])
@@ -468,6 +488,20 @@ def validate_core_profile(binding, core, inventory):
                 '-DDARLING_TEST_PUBLIC_PATH_QUERIES=ON' not in configuration and
                 '-DDARLING_POLICY_PUBLIC_PATH_QUERIES=1' not in defines,
                 'unrequested initial path-query build')
+    if replacement:
+        require(paths and core.get('ordinary_replacement') is True and
+                inventory.get('ordinary_replacement') is True and
+                [item for item in defines if item.startswith('-DDARLING_POLICY_ORDINARY_REPLACEMENT=')] ==
+                    ['-DDARLING_POLICY_ORDINARY_REPLACEMENT=1'] and
+                not any(item.startswith('-DDARLING_POLICY_REPLACEMENT_TARGET=') for item in defines) and
+                inventory.get('replacement_target') == replacement_target_profile(),
+                'ordinary replacement target, caller or authored metadata differs')
+    else:
+        require('ordinary_replacement' not in core and 'ordinary_replacement' not in inventory and
+                'replacement_target' not in inventory and
+                not any(item.startswith(('-DDARLING_POLICY_ORDINARY_REPLACEMENT=',
+                                         '-DDARLING_POLICY_REPLACEMENT_TARGET=')) for item in defines),
+                'unrequested ordinary replacement build')
 
 
 def runtime_loader(binding, core_dir):
@@ -502,7 +536,7 @@ def stage_payload(binding, core_dir, native_dir, destination):
     require(tree_manifest(core_dir / 'runtime') == manifest, 'core runtime tree changed before staging')
     shutil.copytree(core_dir / 'runtime', destination / 'runtime', symlinks=True)
     (destination / 'images').mkdir(mode=0o755)
-    for name in CASES:
+    for name in image_names(binding):
         shutil.copyfile(core_dir / 'images' / name, destination / 'images' / name)
         (destination / 'images' / name).chmod(0o444)
     for key, (leaf, _) in META.items():
@@ -538,8 +572,8 @@ def verify_payload(binding, directory):
     protected(directory / 'initial-macho-test', 0o555, 'file')
     require(reference(read_regular(directory / 'initial-macho-test')) == binding['fixture'],
             'staged native initial fixture differs')
-    require(set(os.listdir(directory / 'images')) == set(CASES), 'unexpected initial image member')
-    for name in CASES:
+    require(set(os.listdir(directory / 'images')) == set(image_names(binding)), 'unexpected initial image member')
+    for name in image_names(binding):
         protected(directory / 'images' / name, 0o444, 'file')
         require(reference(read_regular(directory / 'images' / name)) == binding['images'][name],
                 'staged initial image differs: ' + name)

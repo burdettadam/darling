@@ -18,7 +18,7 @@ executable-authority cohort `b75e8a5f`.
 
 | Component | Commit |
 | --- | --- |
-| Server | `814755e7323361f9f98480845603ddc1d7dd56fa` |
+| Server | `24a347f9f87de5b502e6ca65b24349b227de03f1` |
 | XNU | `181f806ed80e40b83495a7ff011a9b6dd9eea93e` |
 | dyld | `ed99f0760749bc4eaadf92b3af58ee90db5ea0a9` |
 | Libc | `ce064518c001bd6ed28266b86ce5465cd3aeb83c` |
@@ -39,7 +39,7 @@ then passed. Narrow selected-loader and producer controls use controlled RPC
 and memory seams; they are not guest replacement evidence.
 
 The local native counted-memory suite retains its failed result because this
-execution environment denies positive self process-memory transfers. All four hosted
+execution environment denies positive self process-memory transfers. All five hosted
 attempts passed all 12 focused commands, including all 39 native counted-memory
 checks. Their complete provider logs and original failures are retained.
 
@@ -82,9 +82,34 @@ Original wrapper failures are preserved. Corrected forwarding passes 22 bounded
 host cases / 154 assertions, covering full-width operands, unchanged sentinels,
 exactly one private call and errno propagation; no native credentials were changed
 by those controls. Export mapping and supported architecture stubs received
-independent source review. The new cohort still requires full hosted linking and
-guest validation. No group-transport or retained-memory authority change was made.
-Selected replacement and sudo qualification remain unchanged.
+independent source review. No group-transport or retained-memory authority change
+was made.
+
+The [fifth hosted run](https://github.com/burdettadam/darling/actions/runs/48658158027)
+on root `4acd88bb83f3208e1c591d8e2e564424673a1b94`, with the component heads in
+the table above, **passed all stages**. The full production core completed in
+474.864 seconds, including the matching Libc wrappers, mldr and dyld. The fixed
+Linux `7.3.7-070307-generic` VM then completed the composed initial stat, stream,
+regular-file, directory, enumeration and path-query baseline. Complete host and
+guest reports agree on the exact root source, all five profile flags and the
+core receipt reference, and report `macho_initial_execution_qualified=true`.
+
+The complete signed-case receipt contains the full `MACH_PATH_QUERIES` success
+marker, including `credentials=1` and `groups=1`. Its memory owner retired,
+stdout/stderr reached EOF, children were reaped, and its namespace and fixtures
+were retired. The complete unsigned-case receipt passed its refusal control
+with zero guest stdout and the same cleanup observations. Aggregate validation
+also includes the tampered case, but that individual case crosses the provider's
+bounded native-report excerpt and was not independently reconstructed. Do not
+infer its missing per-case details from the truncated tail. QEMU exited 0 and
+was reaped; host mounts were unchanged.
+
+This fifth run completes hosted linkage and the **initial** path-query baseline
+for that exact cohort. It did not execute selected preparation, replacement
+capture, guest exec or selected fork. Selected replacement and unchanged sudo
+qualification remain unchanged, and production defaults remain OFF. Preserve
+the four failed runs and the fifth run's complete aggregate reports, intact
+signed/unsigned receipts and explicit truncation limits.
 
 The preparation increment prepared a selected immutable executable through the
 existing authority and shared sealing machinery, connected a bounded preparation
@@ -212,9 +237,10 @@ existing fixture, retaining earlier contracts and failed attempts. Host
 component results are separate from guest execution and sudo qualification.
 
 **The initial implementation checkpoint had source review only.** The current
-authorized host validation is recorded above. The selected preparation RPC,
-replacement capture and guest replacement have not run. No new guest runtime
-or sudo result is claimed.
+authorized host and initial-guest validation are recorded above. The selected
+preparation RPC, replacement capture and guest replacement have not run. The
+successful initial baseline does not advance selected replacement or the sudo
+ledger.
 
 Preparation supports a direct thin x86_64 Mach-O executable up to 64 MiB.
 It uses effective traversal and read/execute permissions and an admitted
@@ -232,8 +258,40 @@ controls. The original 160 RPC definitions are unchanged; preparation is RPC 161
 Changed metadata/generation and final Process preparation translation units
 passed syntax checks. The small startup image-binding change is source-reviewed
 only. The actual selected Composefs preparation RPC and guest replacement have
-not run. No CI/CD or unchanged sudo rerun occurred; local component checks do
-not promote the runtime ledger.
+not run. That earlier preparation increment had no CI/CD or unchanged sudo
+rerun; the later hosted initial-baseline result is recorded above. Local
+component checks do not promote the runtime ledger.
+
+## Opt-in ordinary replacement fixture
+
+The next source cohort adds `--ordinary-replacement` to the composed build
+profile. Its bound payload keeps the three initial-image cases and adds one
+separately built and signed target at `/bin/replacement`, with explicit guest
+ownership `501:502` and mode `0755`. The ordinary caller starts before any
+path-query credential mutation. The target checks its PID, arguments, captured
+environment and inherited standard streams.
+
+The existing streams provide before/after barriers. A read-only test-friend
+snapshot observes the same registered Process and main Thread, six IDs,
+supplementary groups, taint, signing and memory owner without changing them.
+The receipt joins exactly one independently captured format-2 memory owner to
+attempt/image sequence one, completed idle state and accepted signing; both
+owners, streams and fixture lifetimes must retire. Existing initial-only checks
+remain intact. No production API, RPC or replacement capture mechanism is added.
+
+Only this explicit four-case profile uses a 32 KiB result cap and one additional
+240-second case budget. The default three-case formats, 24 KiB cap and timeout
+ceilings remain, as does the global 250 KiB namespace cap. Shared namespace
+isolation accepts an explicit bounded observation limit without knowing the
+Mach-O profile. CI projects bounded individual case receipts before its raw
+report excerpt, preserving owner/stream cleanup and failed-case diagnostics.
+
+Independent source review, 46 focused Python controls, two host C syntax checks
+and the existing 567 Process filesystem controls passed. Actual hosted
+replacement has not yet run for this cohort. A successful future receipt can
+establish only `ordinary_replacement_qualified`; broad managed exec, restricted
+startup, native fork and sudo remain separate gates. The exact fifth source
+above remains the last verified initial baseline until the new run finishes.
 
 ## Capability map: reuse the implementation already present
 
@@ -241,16 +299,16 @@ not promote the runtime ledger.
 | --- | --- | --- |
 | Filesystem authority, resolver and development Process operations | Retained readlink/access arrived in Server `46ca29cc` and `c5f028e7`; Process pathname operations and tests in `b29c2f45`, all December 3. | These are shared foundations. Do not implement another pathname or permission engine. |
 | Public native access flags | XNU `e39b5e10`, December 2, already handles native effective-ID/no-follow access. | The native path remains distinct from selected retained-authority routing. |
-| Initial selected guest stat, streams, regular reads and directory descriptions | Later bounded guest milestones exercised these public routes; directory-description cohort root `860cf891`, Server `b4a3c840`, XNU `9af7c60a`. | Preserve exact-source receipts. These results do not establish later exec, fork or the full sudo gate. |
-| Directory enumeration/statfs | Public route and caller are implemented. Run `48456795760` passed its three guest cases, then failed outer fixture cleanup. Root `03ce02c0` fixes that bound with focused local checks. | The corrected complete runtime was not rerun; retain the failed run and separate local correction. |
-| Public readlink/readlinkat/access/faccessat | Root `e67b3f26`, Server `4688962b`, XNU `8136bf29` added the selected RPC/public connection, effective/no-follow access options and readlinkat count-width correction. Existing readlink bodies were reused. | Focused local component checks passed. The new guest caller has not run. Its expected marker is not a receipt. |
+| Initial selected guest stat, streams, regular reads and directory descriptions | Earlier bounded milestones exercised these public routes. Fifth run `48658158027`, root `4acd88bb83f3208e1c591d8e2e564424673a1b94` with the component table above, passed the complete composed initial baseline. | Preserve exact-source receipts. These results do not establish later exec, fork or the full sudo gate. |
+| Directory enumeration/statfs | Earlier run `48456795760` failed outer cleanup after its guest cases; root `03ce02c0` corrected that bound. The fifth exact cohort passed the composed initial baseline, with a complete signed enumeration/cleanup receipt and successful aggregate validation. | Retain the historical failed run. Fifth-run tampered per-case details remain subject to the explicit excerpt limit; later process transitions remain separate. |
+| Public readlink/readlinkat/access/faccessat | Root `e67b3f26`, Server `4688962b`, XNU `8136bf29` added the selected connection using existing lower layers. Fifth run `48658158027` executed the signed guest's full path-query marker, including credential/group, traversal, no-follow and cleanup checks. | Qualified for the exact fifth initial profile. General public file-I/O, later exec/fork and unchanged sudo remain separate gates. |
 | Exec transition lifecycle | Process checkout, begin/complete/cancel, attempt identity, XNU owned-image handoff and mldr pre-entry completion already exist. | Reuse them and the completed immutable-source preparation adapter. |
 | Native image identity | Server `76f5b59d` separates current-image identity from issued checkout IDs. Replacement selection advances image identity; pre-selection cancellation preserves it. | Admitted operations still check both their issued-attempt epoch and image sequence. |
 | Replacement memory ownership | Ownership cohort `e33129b3` adds an optional separately authenticated capture channel and connects exact-image capture/publication to replacement begin/complete. | Implemented and source-reviewed; no replacement capture or guest replacement has executed. |
 | Selected descriptor inheritance | Ownership cohort `e33129b3` preserves transport identities and shared descriptions, uses native per-alias CLOEXEC, retains process cwd/namespace, and clears thread overrides. | Implemented and source-reviewed; native pipe records keep the existing Process-lifetime capacity bound. |
-| Selected public exec | Public-exec cohort `ab72d0b0` connects the existing preparation adapter, bounded source admission, ordinary checkout and owned-image loader handoff in the opted-in candidate. | Source implementation only. Requires selected attachment, retained current memory, replacement channel and configured native loader; production defaults and unsupported forms remain gated. |
+| Selected public exec | Public-exec cohort `ab72d0b0` connects the existing preparation adapter, bounded source admission, ordinary checkout and owned-image loader handoff; the fifth full candidate build compiled this route. | Guest replacement remains unexecuted. Requires selected attachment, retained current memory, replacement channel and configured native loader; production defaults and unsupported forms remain gated. |
 | Executable authority and credential completion | This increment carries trusted guest executable metadata with the exact sealed source, plans the current credential transition and requires source-bound enforced signing at selected completion. | The selected public route remains ordinary-only. Trusted set-ID policy has no activated guest route; unchanged sudo remains unqualified. |
-| Selected loader startup | Protocol 4 binds and admits the same sealed guest environment and internal runtime root, using the existing exec lifecycle and an appended loader callback. | Published dyld is pinned with the matching root source. Only ordinary restoration is issued. Full linkage and guest behavior require the approved hosted run; no selected replacement has executed. |
+| Selected loader startup | Protocol 4 binds and admits the same sealed guest environment and internal runtime root, using the existing exec lifecycle and an appended loader callback. The fifth matching root/dyld cohort passed full linkage and the initial baseline. | Only ordinary restoration is issued. Replacement Bind/Admit and guest replacement still need the explicitly opted-in fixture; initial execution does not exercise that handoff. |
 | Dormant fork installation | Existing reservation completion installs captured credentials/groups/filesystem and child-owned lease monitors before child publication. | Selected public fork remains closed pending native-birth and child-memory ownership; no child execution evidence is claimed. |
 
 The duplication audit inspected all 50 current Server and 47 current XNU branch
@@ -261,8 +319,10 @@ new filesystem capabilities or expanded into another milestone.
 
 ## Remaining work
 
-1. Complete the approved hosted core build and initial-MachO regression for this
-   matched cohort, preserving exact sources and failed attempts.
+1. Complete the explicitly opted-in ordinary replacement fixture using the
+   existing preparation, replacement-memory channel and loader handoff. Preserve
+   default initial profiles and the exact fifth successful baseline; require its
+   own executed-handoff and cleanup receipts before qualifying replacement.
 2. Continue the standard-descriptor disposition and existing tracing/task-observer
    policy before activating restricted startup and the executable privilege policy.
    Reuse the typed source, atomic credential plan and ordinary startup contract.
@@ -272,8 +332,8 @@ new filesystem capabilities or expanded into another milestone.
 4. Actual selected preparation, replacement memory capture, guest exec,
    descriptor inheritance and unchanged sudo/plugins still need runtime
    qualification. The source connection and optional transport setup are not
-   executed-handoff evidence. The currently approved CI run must report its
-   actual scope and cannot promote unexecuted selected replacement paths.
+   executed-handoff evidence. The fifth hosted success qualifies its initial
+   baseline only and cannot promote unexecuted selected replacement paths.
 
 ## Current working rules
 

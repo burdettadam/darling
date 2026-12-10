@@ -109,7 +109,7 @@ jobs:
             --cc /usr/bin/clang
           exit "$failed"
 
-      - name: Build production core with the selected path-query code
+      - name: Build production core and ordinary replacement fixture
         id: core
         timeout-minutes: 140
         run: |
@@ -119,9 +119,9 @@ jobs:
             --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
             --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 \
             --startup-pipe-streams --regular-file-read --directory-descriptions \
-            --directory-enumeration --path-queries </dev/null
+            --directory-enumeration --path-queries --ordinary-replacement </dev/null
 
-      - name: Run the initial Mach-O path-query baseline in the fixed VM
+      - name: Run initial Mach-O and ordinary replacement cases in the fixed VM
         id: baseline
         timeout-minutes: 55
         run: |
@@ -146,6 +146,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 -I -B - <<'PY'
+          import hashlib
+          import json
           import os
           from pathlib import Path
           import uuid
@@ -160,12 +162,74 @@ jobs:
               if outcome not in ('success', 'failure', 'cancelled', 'skipped'):
                   outcome = 'unavailable'
               summary.append('| ' + name + ' | ' + outcome + ' |')
-          summary += ['', 'This compiles the candidate selected-exec path and runs the existing initial '
-                      'Mach-O path-query baseline. It does not qualify selected replacement, privileged '
-                      'startup, fork/exec inheritance, or unchanged sudo. Production selection remains off.',
+          summary += ['', 'This retains the initial Mach-O path-query baseline and adds one explicitly '
+                      'selected ordinary replacement case. A passing replacement receipt establishes only '
+                      'that bounded handoff. Restricted startup, selected native fork, broader exec '
+                      'coverage and unchanged sudo remain separate gates. Production selection remains off.',
                       '', 'No caches or artifact uploads are used. Bounded log excerpts follow in this step; '
                       'each focused control also has a bounded log group in its execution step.']
           Path(os.environ['GITHUB_STEP_SUMMARY']).write_text('\n'.join(summary) + '\n')
+
+          # Project small per-case receipts before the bounded raw report excerpt.
+          # Missing/invalid input is diagnostic only; original stage outcomes stand.
+          native_path = vm / 'guest/native.json'
+          if native_path.is_file() and not native_path.is_symlink():
+              token = uuid.uuid4().hex
+              print('::group::Initial Mach-O case summaries')
+              print('::stop-commands::' + token)
+              try:
+                  with native_path.open('rb') as stream:
+                      raw_native = stream.read(1024 * 1024 + 1)
+                  if len(raw_native) > 1024 * 1024:
+                      raise ValueError('native report exceeds diagnostic read bound')
+                  native_report = json.loads(raw_native)
+                  authority_report = native_report.get('authority')
+                  if not isinstance(authority_report, dict):
+                      raise ValueError('authority report is unavailable')
+                  initial_report = authority_report.get('initial_macho')
+                  if not isinstance(initial_report, dict):
+                      raise ValueError('initial report is unavailable')
+                  cases = initial_report.get('cases')
+                  if not isinstance(cases, list) or len(cases) > 8:
+                      raise ValueError('initial case list is missing or exceeds diagnostic bound')
+                  print(json.dumps({'native_report_bytes': len(raw_native),
+                                    'native_report_sha256': hashlib.sha256(raw_native).hexdigest(),
+                                    'case_count': len(cases)}, sort_keys=True))
+                  for case in cases:
+                      if not isinstance(case, dict):
+                          raise ValueError('initial case is not an object')
+                      fields = ('name', 'status', 'error', 'cleanup_error', 'all_children_reaped',
+                                'namespace_retired', 'prefix_fixture_removed', 'root_fixture_removed',
+                                'initial_descriptor_contract', 'payload_unchanged')
+                      item = {key: case[key] for key in fields if key in case}
+                      # Native scalars include checks, signing, retirement and scoped qualification.
+                      observed = case.get('native', {})
+                      if isinstance(observed, dict):
+                          item['native'] = {key: value for key, value in observed.items()
+                                            if type(value) in (bool, int, str, type(None))}
+                          for field in ('initial_image_memory', 'startup_streams', 'ordinary_replacement'):
+                              if isinstance(observed.get(field), dict):
+                                  item['native'][field] = observed[field]
+                      transport = case.get('replacement_image_memory_transport', {})
+                      if isinstance(transport, dict) and type(transport.get('capture_count')) is int:
+                          item['replacement_capture_count'] = transport['capture_count']
+                      diagnostics = case.get('actor_diagnostics', {})
+                      stderr = diagnostics.get('stderr') if isinstance(diagnostics, dict) else None
+                      for field, diagnostic in (('guest_stderr', stderr),
+                                                ('server_diagnostic', case.get('server_diagnostic'))):
+                          if isinstance(diagnostic, dict) and isinstance(diagnostic.get('text'), str):
+                              item[field] = {key: diagnostic[key] for key in ('bytes', 'sha256')
+                                             if key in diagnostic}
+                              item[field].update(text=diagnostic['text'][:2048],
+                                  truncated=diagnostic.get('truncated') is True or len(diagnostic['text']) > 2048)
+                      encoded = json.dumps(item, sort_keys=True)
+                      if len(encoded.encode()) > 8192:
+                          raise ValueError('projected case exceeds diagnostic print bound')
+                      print(encoded)
+              except (OSError, ValueError, TypeError, AttributeError) as error:
+                  print(json.dumps({'case_summary_unavailable': str(error)[:1024]}))
+              print('::' + token + '::')
+              print('::endgroup::')
 
           paths = [temporary / 'managed-exec-host/results.tsv', core / 'build-result.json',
                    temporary / 'initial-macho-core/core-build-receipt.json',

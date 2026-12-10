@@ -20,6 +20,17 @@
 #error "Path-query acceptance requires the selected enumeration profile"
 #endif
 
+#if defined(DARLING_POLICY_ORDINARY_REPLACEMENT) && !defined(DARLING_POLICY_PUBLIC_PATH_QUERIES)
+#error "Ordinary replacement acceptance requires the composed path-query build"
+#endif
+
+#if defined(DARLING_POLICY_ORDINARY_REPLACEMENT) || defined(DARLING_POLICY_REPLACEMENT_TARGET)
+#include <errno.h>
+#include <fcntl.h>
+#include <stdlib.h>
+#include <sys/stat.h>
+#endif
+
 #ifdef DARLING_POLICY_PUBLIC_PATH_QUERIES
 #include <grp.h>
 #endif
@@ -1669,8 +1680,89 @@ cleanup:
 }
 #endif
 
+#if defined(DARLING_POLICY_ORDINARY_REPLACEMENT) || defined(DARLING_POLICY_REPLACEMENT_TARGET)
+/* The optional ordinary case uses the existing standard-input pipe as a
+ * bounded observer barrier. It never runs the path-query credential changes. */
+static int replacement_read(void *buffer, size_t size)
+{
+    size_t used = 0;
+    while (used < size) {
+        ssize_t count = read(STDIN_FILENO, (char *)buffer + used, size - used);
+        if (count <= 0) return -1;
+        used += (size_t)count;
+    }
+    return 0;
+}
+
+static int replacement_identity(void)
+{
+    return getuid() == 0 && geteuid() == 0 && getgid() == 0 && getegid() == 0 && issetugid() == 0;
+}
+
+static int replacement_failure(const char *step)
+{
+    fprintf(stderr, "FAIL ordinary replacement: %s (errno=%d)\n", step, errno);
+    return 1;
+}
+#endif
+
+#ifdef DARLING_POLICY_ORDINARY_REPLACEMENT
+static int ordinary_replacement_command(void)
+{
+    static const char expected[] = "Darling startup input\n";
+    static const char error_marker[] = "MACH_STARTUP_STDERR\n";
+    char input[sizeof(expected) - 1], token, process[32];
+    char *const arguments[] = {"/bin/replacement", "replacement-post", process, NULL};
+    char *const environment[] = {"DARLING_REPLACEMENT_FIXTURE=ordinary-v1", NULL};
+    int length = snprintf(process, sizeof(process), "%ld", (long)getpid());
+    if (length <= 0 || (size_t)length >= sizeof(process) || !replacement_identity())
+        return replacement_failure("initial identity");
+    if (replacement_read(input, sizeof(input)) != 0 || memcmp(input, expected, sizeof(input)) != 0)
+        return replacement_failure("initial input");
+    if (write(STDERR_FILENO, error_marker, sizeof(error_marker) - 1) != (ssize_t)(sizeof(error_marker) - 1) ||
+            puts("MACH_ORDINARY_EXEC_PRE ids=1 taint_clear=1 input=1") < 0 || fflush(stdout) != 0)
+        return replacement_failure("pre-exec marker");
+    if (replacement_read(&token, 1) != 0 || token != 'E')
+        return replacement_failure("pre-exec release");
+    execve(arguments[0], arguments, environment);
+    return replacement_failure("execve");
+}
+#endif
+
+#ifdef DARLING_POLICY_REPLACEMENT_TARGET
+static int ordinary_replacement_post(int argc, char **argv)
+{
+    char process[32], token;
+    const char *environment = getenv("DARLING_REPLACEMENT_FIXTURE");
+    int length = snprintf(process, sizeof(process), "%ld", (long)getpid());
+    if (argc != 3 || strcmp(argv[0], "/bin/replacement") != 0 || strcmp(argv[1], "replacement-post") != 0 ||
+            length <= 0 || (size_t)length >= sizeof(process) || strcmp(argv[2], process) != 0 ||
+            !environment || strcmp(environment, "ordinary-v1") != 0 || !replacement_identity())
+        return replacement_failure("post-exec arguments, environment or identity");
+    for (int descriptor = 0; descriptor < 3; ++descriptor) {
+        struct stat state;
+        if (fstat(descriptor, &state) != 0 || !S_ISFIFO(state.st_mode) || fcntl(descriptor, F_GETFD) != 0)
+            return replacement_failure("inherited standard streams");
+    }
+    if (puts("MACH_ORDINARY_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 taint_clear=1") < 0 || fflush(stdout) != 0)
+        return replacement_failure("post-exec marker");
+    if (replacement_read(&token, 1) != 0 || token != 'X' || read(STDIN_FILENO, &token, 1) != 0)
+        return replacement_failure("post-exec release and EOF");
+    if (puts("MACH_ORDINARY_EXEC_DONE stdin_eof=1") < 0 || fflush(stdout) != 0)
+        return replacement_failure("completion marker");
+    return 0;
+}
+#endif
+
 int main(int argc, char **argv)
 {
+#ifdef DARLING_POLICY_REPLACEMENT_TARGET
+    return ordinary_replacement_post(argc, argv);
+#endif
+#ifdef DARLING_POLICY_ORDINARY_REPLACEMENT
+    if (argc == 2 && strcmp(argv[1], "caller-ordinary-replacement") == 0)
+        return ordinary_replacement_command();
+#endif
     int memory = 0;
 #ifdef DARLING_POLICY_MACH_VM
     memory = argc == 2 && strcmp(argv[1], "caller-memory") == 0;

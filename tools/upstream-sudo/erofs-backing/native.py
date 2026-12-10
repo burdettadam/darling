@@ -680,8 +680,9 @@ def namespace_run(root, fixture, uid, gid):
     return result
 
 
-def isolated(root, fixture, uid, gid, *, operation=None, observation_seconds=95):
-    require(type(observation_seconds) is int and 1 <= observation_seconds <= 900,
+def isolated(root, fixture, uid, gid, *, operation=None, observation_seconds=95, observation_limit_seconds=900):
+    require(type(observation_limit_seconds) is int and observation_limit_seconds in (900, 1140) and
+            type(observation_seconds) is int and 1 <= observation_seconds <= observation_limit_seconds,
             'invalid bounded namespace observation timeout')
     original_namespace = os.open('/proc/self/ns/pid', os.O_RDONLY | os.O_CLOEXEC)
     parent_lifetime = os.pidfd_open(os.getpid())

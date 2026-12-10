@@ -7,6 +7,31 @@ startup child. Its optional `caller-memory` mode checks guest identity and
 named-entry shared memory. The signed Mach-O invocation succeeds; unsigned and
 modified copies are refused by the existing signing gate.
 
+## Optional ordinary selected replacement
+
+Add `--ordinary-replacement` to the composed path-query build below to bind
+one additional signed thin x86_64 image, binding format 7 and four-case result
+format 8. The installation fixture publishes its exact bound bytes at
+`/bin/replacement` with authored guest ownership 501:502 and mode 0755.
+The original signed, unsigned and tampered cases remain mandatory.
+
+The separate `caller-ordinary-replacement` mode starts with zero guest IDs and
+clear taint; it does not run the path-query credential changes. It uses public
+`execve` and the existing prepared-source, startup Bind/Admit and replacement
+capture path. Its distinct target checks PID, argv, environment, credentials
+and inherited standard streams. Two barriers on the existing input pipe let
+the native observer retain exact pre-exec and completed-image observations.
+Acceptance joins one fresh supervisor capture to the same Process, attempt,
+image sequence, accepted enforced signing and six-ID/taint snapshots, then
+requires owner retirement and all existing fixture cleanup. Only this optional
+four-case receipt has a 32 KiB limit; the 24 KiB initial-only receipt and 250 KiB
+namespace transport limits are unchanged. Local contract controls provide no
+guest execution evidence. Restricted startup, selected fork, general managed
+exec and sudo qualification remain separate.
+The bound optional case adds one 240-second failure-path allowance through
+the existing host, guest and namespace timeout calculation. Initial-only and
+ordinary fixture ceilings are unchanged.
+
 ## Initial path-query profile
 
 `build.py --startup-pipe-streams --regular-file-read --directory-descriptions

@@ -110,12 +110,13 @@ class PayloadControls(unittest.TestCase):
         self.assertEqual((self.stage() / 'core-build-inventory.json').read_bytes(), raw)
 
     def streams_binding(self, *, regular_file_read=False, directory_descriptions=False, directory_enumeration=False,
-                        path_queries=False):
+                        path_queries=False, ordinary_replacement=False):
         builder = load('initial_streams_builder_controls', HERE / 'build.py')
         configuration, mode, defines = builder.build_profile(True, regular_file_read=regular_file_read,
                                                             directory_descriptions=directory_descriptions,
                                                             directory_enumeration=directory_enumeration,
-                                                            path_queries=path_queries)
+                                                            path_queries=path_queries,
+                                                            ordinary_replacement=ordinary_replacement)
         self.core_inventory.update(startup_pipe_streams=True, configuration=list(configuration),
                                    policy_caller={'mode': mode, 'defines': list(defines)})
         if regular_file_read:
@@ -130,12 +131,91 @@ class PayloadControls(unittest.TestCase):
         if path_queries:
             self.core_inventory['path_queries'] = True
             self.core_receipt['path_queries'] = True
+        if ordinary_replacement:
+            self.core_inventory.update(ordinary_replacement=True, replacement_target=c.replacement_target_profile())
+            self.core_receipt['ordinary_replacement'] = True
+            raw = b'\x03' * 64
+            (self.core / 'images' / c.REPLACEMENT_IMAGE).write_bytes(raw)
+            self.core_receipt['images'][c.REPLACEMENT_IMAGE] = c.reference(raw)
         raw = c.pack_core_inventory(self.core_inventory)
         (self.core / 'core-build-inventory.json').write_bytes(raw)
         self.core_receipt.update(startup_pipe_streams=True, core_inventory=c.reference(raw))
         self.write(self.core, 'core-build-receipt.json', self.core_receipt)
         self.binding = c.make_binding(self.core, self.native)
         return self.binding
+
+    def test_ordinary_replacement_build_binding_and_staging_are_explicit(self):
+        builder = load('initial_replacement_builder_controls', HERE / 'build.py')
+        options = {'regular_file_read': True, 'directory_descriptions': True,
+                   'directory_enumeration': True, 'path_queries': True}
+        baseline = builder.build_profile(True, **options)
+        self.assertEqual(builder.build_profile(True, **options, ordinary_replacement=True),
+                         (*baseline[:2], baseline[2] + ('-DDARLING_POLICY_ORDINARY_REPLACEMENT=1',)))
+        for changed in ({**options, 'path_queries': False, 'ordinary_replacement': True},
+                        {**options, 'ordinary_replacement': 1}):
+            with self.assertRaises(ValueError): builder.build_profile(True, **changed)
+        self.streams_binding(**options, ordinary_replacement=True)
+        self.assertEqual(self.binding['format'], 7)
+        staged = self.stage()
+        self.assertEqual(set((staged / 'images').iterdir()),
+                         {staged / 'images' / name for name in (*c.CASES, c.REPLACEMENT_IMAGE)})
+        c.copy_payload(self.binding, staged, self.root / 'copied')
+        for change in ('old-format', 'missing-target', 'same-target', 'false-selection'):
+            broken = copy.deepcopy(self.binding)
+            if change == 'old-format': broken['format'] = 6
+            elif change == 'missing-target': del broken['images'][c.REPLACEMENT_IMAGE]
+            elif change == 'same-target': broken['images'][c.REPLACEMENT_IMAGE] = broken['images']['signed']
+            else: broken['ordinary_replacement'] = False
+            with self.subTest(change=change), self.assertRaises(ValueError): c.validate_binding(broken)
+        for change in ('missing-define', 'missing-target', 'set-id-metadata', 'unrequested-target-define'):
+            inventory = copy.deepcopy(self.core_inventory)
+            if change == 'missing-define':
+                inventory['policy_caller']['defines'].remove('-DDARLING_POLICY_ORDINARY_REPLACEMENT=1')
+            elif change == 'missing-target': del inventory['replacement_target']
+            elif change == 'set-id-metadata': inventory['replacement_target']['guest_mode'] = '4755'
+            else: inventory['policy_caller']['defines'].append('-DDARLING_POLICY_REPLACEMENT_TARGET=1')
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                c.validate_core_profile(self.binding, self.core_receipt, inventory)
+
+    def test_ordinary_replacement_receipt_requires_exact_capture_and_default_cases(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True,
+                             directory_enumeration=True, path_queries=True, ordinary_replacement=True)
+        result = OrdinaryReplacementReceiptControls.result(self.binding)
+        f.validate_result(result, self.binding)
+        self.assertLessEqual(len(c.encoded(result)), f.MAX_REPLACEMENT_RESULT)
+        for change in ('missing-baseline', 'missing-capture', 'extra-capture', 'wrong-memory',
+                       'wrong-image', 'old-signing', 'wrong-credential', 'tainted', 'wrong-groups', 'pending'):
+            broken = copy.deepcopy(result)
+            row = broken['cases'][-1]
+            observed = row['native']['ordinary_replacement']
+            if change == 'missing-baseline': broken['cases'].pop(0)
+            elif change == 'missing-capture': row['replacement_image_memory_transport']['capture_count'] = 0
+            elif change == 'extra-capture': row['replacement_image_memory_transport']['capture_count'] = 2
+            elif change == 'wrong-memory': observed['replacement_image_memory']['memory_inode'] += 1
+            elif change == 'wrong-image': row['replacement_image'] = self.binding['images']['signed']
+            elif change == 'old-signing':
+                row['native']['signing_generation'] = observed['signing_generation'] = observed['signing_initial_generation']
+            elif change == 'wrong-credential': observed['replacement_credentials']['saved_gid'] = 502
+            elif change == 'tainted': observed['initial_credentials']['tainted'] = True
+            elif change == 'wrong-groups': observed['replacement_credentials']['supplementary_groups'] = [503]
+            else: observed['completed_idle'] = False
+            with self.subTest(change=change), self.assertRaises(ValueError): f.validate_result(broken, self.binding)
+
+    def test_ordinary_replacement_opt_in_calls_only_the_added_case_with_capture(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True,
+                             directory_enumeration=True, path_queries=True, ordinary_replacement=True)
+        expected = OrdinaryReplacementReceiptControls.result(self.binding)
+        with mock.patch.object(f, 'run_case', side_effect=copy.deepcopy(expected['cases'])) as run_case:
+            result = f.run_cases(self.root, {'initial_macho': self.binding}, 1001, 1001,
+                                 memory_proc_root=12, ordinary_replacement=True)
+        f.validate_result(result, self.binding)
+        self.assertEqual([call.args[4] for call in run_case.call_args_list],
+                         [*c.CASES, c.REPLACEMENT_CASE])
+        self.assertEqual([call.kwargs.get('replacement_memory', False) for call in run_case.call_args_list],
+                         [False, False, False, True])
+        with mock.patch.object(f, 'run_case') as run_case, self.assertRaises(ValueError):
+            f.run_cases(self.root, {'initial_macho': self.binding}, 1001, 1001, memory_proc_root=12)
+        run_case.assert_not_called()
 
     def test_startup_streams_profile_is_bound_through_build_and_staging(self):
         original = copy.deepcopy(self.binding)
@@ -1144,6 +1224,74 @@ class PathQueryReceiptControls(unittest.TestCase):
             with self.assertRaises(ValueError):
                 f.validate_native(self.native(name), name, *outputs,
                     **{**options, 'path_query_output': None if yes else f.PATH_QUERIES})
+
+
+class OrdinaryReplacementReceiptControls(unittest.TestCase):
+    """Modeled framing and joins only; no modeled record qualifies execution."""
+    @staticmethod
+    def native():
+        value = RegularFileReceiptControls.native()
+        value.update(case=c.REPLACEMENT_CASE, signing_generation=3)
+        stdout = ('\n'.join(f.REPLACEMENT_OUTPUT) + '\n').encode()
+        value['startup_streams'].update(stdout_bytes=len(stdout), stdout_sha256=c.reference(stdout)['sha256'])
+        credentials = {key: 0 for key in
+            ('real_uid', 'effective_uid', 'saved_uid', 'real_gid', 'effective_gid', 'saved_gid')}
+        credentials.update(tainted=False, supplementary_groups=[])
+        value['ordinary_replacement'] = {
+            'format': 1, 'scope': 'ordinary-selected-replacement', 'native_process': 41, 'process_identity': 7,
+            'attempt': 1, 'image_sequence': 1, 'last_exec_attempt': 1,
+            'signing_initial_generation': 2, 'signing_generation': 3, 'signing_status': 3, 'signing_policy': 2,
+            'initial_credentials': copy.deepcopy(credentials), 'replacement_credentials': copy.deepcopy(credentials),
+            'replacement_image_memory': {'format': 2, 'native_process': 41, 'process_identity': 7,
+                'image_sequence': 1, 'memory_descriptor': 25, 'memory_device': 11, 'memory_inode': 109},
+            **{key: True for key in ('accepted_image_observed', 'completed_idle', 'fresh_owner_observed',
+                'initial_owner_retired', 'replacement_owner_retired', 'pre_guest_marker', 'post_guest_marker', 'post_guest_done')},
+            **{key: False for key in ('restricted_startup_qualified', 'selected_fork_qualified', 'sudo_qualified')}}
+        return value
+
+    @classmethod
+    def result(cls, binding):
+        value = PathQueryReceiptControls.result(binding)
+        row = copy.deepcopy(value['cases'][0])
+        row.update(name=c.REPLACEMENT_CASE, native=cls.native(),
+                   replacement_image=binding['images'][c.REPLACEMENT_IMAGE],
+                   replacement_output=list(f.REPLACEMENT_OUTPUT))
+        for key in ('policy_output', 'memory_output', 'stat_output', 'stream_output', 'file_output',
+                    'directory_output', 'enumeration_output', 'path_query_output'):
+            row[key] = None
+        row['external'].update(server_descriptors=list(range(22)),
+            replacement_memory_owner_channel_fds=[21], replacement_memory_owner_channel_inode=108)
+        initial = row['initial_image_memory_handoff']
+        capture = {'format': 2, 'child_pid': 41, 'process_identity': 7, 'image_sequence': 1,
+            'outer_actor_pid': 540, 'outer_child_pid': 541, 'memory_identity': [11, 109],
+            'memory_access': 'write-only', 'child_native_ids': [1001] * 4,
+            **{key: True for key in ('private_proc_readonly', 'original_child_pidfd_bound',
+                'post_exec_source_matched', 'force_override_never', 'one_response_sent')}}
+        row['replacement_image_memory_transport'] = {
+            'format': 2, 'scope': 'replacement-selected-image', 'actor_pid': 40, 'child_pid': 41,
+            'process_identity': 7, 'channel_fd': 21, 'channel_inode': 108,
+            'source_identity': initial['source_identity'], 'source_executable': initial['source_executable'],
+            'capture_count': 1, 'last_capture': capture, 'runtime_qualified': False,
+            **{key: True for key in ('actor_channel_eof', 'supervisor_memory_retired',
+                                    'supervisor_source_retired', 'supervisor_channel_retired')}}
+        value['cases'].append(row)
+        value.update(format=8, case_count=4, ordinary_replacement_qualified=True)
+        return value
+
+    def test_replacement_markers_are_exact_ordered_and_separate_from_baseline(self):
+        def receive(lines):
+            actor = object.__new__(f.InitialActor)
+            actor.pending = bytearray(('\n'.join(lines) + '\n').encode()); actor.records = []
+            return actor.receive_replacement()
+        native = self.native()
+        final = json.dumps(native)
+        self.assertEqual(receive([*f.REPLACEMENT_OUTPUT, final]), (native, list(f.REPLACEMENT_OUTPUT)))
+        f.validate_native_replacement(native, list(f.REPLACEMENT_OUTPUT))
+        for lines in ([f.POLICY, *f.REPLACEMENT_OUTPUT, final],
+                      [f.REPLACEMENT_OUTPUT[1], f.REPLACEMENT_OUTPUT[0], f.REPLACEMENT_OUTPUT[2], final],
+                      [*f.REPLACEMENT_OUTPUT, f.REPLACEMENT_OUTPUT[2], final],
+                      [*f.REPLACEMENT_OUTPUT[:2], final]):
+            with self.subTest(lines=lines), self.assertRaises(ValueError): receive(lines)
 
 
 class RecoveryControls(unittest.TestCase):

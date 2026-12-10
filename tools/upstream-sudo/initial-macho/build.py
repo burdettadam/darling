@@ -50,13 +50,19 @@ POLICY_CALLER_DEFINES = ('-DDARLING_POLICY_MACH_VM=1', '-DDARLING_POLICY_READONL
 
 
 def build_profile(startup_pipe_streams=False, *, regular_file_read=False, directory_descriptions=False,
-                  directory_enumeration=False, path_queries=False):
+                  directory_enumeration=False, path_queries=False, ordinary_replacement=False):
     require(type(startup_pipe_streams) is bool and type(regular_file_read) is bool and
             type(directory_descriptions) is bool and type(directory_enumeration) is bool and type(path_queries) is bool and
             (not regular_file_read or startup_pipe_streams) and
             (not directory_descriptions or regular_file_read) and
             (not directory_enumeration or directory_descriptions) and
-            (not path_queries or directory_enumeration), 'invalid initial path/directory/file/stream selection')
+            (not path_queries or directory_enumeration) and type(ordinary_replacement) is bool and
+            (not ordinary_replacement or path_queries), 'invalid initial path/directory/file/stream selection')
+    if ordinary_replacement:
+        configuration, mode, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
+            directory_descriptions=directory_descriptions, directory_enumeration=directory_enumeration,
+            path_queries=path_queries)
+        return configuration, mode, defines + ('-DDARLING_POLICY_ORDINARY_REPLACEMENT=1',)
     if path_queries:
         configuration, _, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
             directory_descriptions=directory_descriptions, directory_enumeration=directory_enumeration)
@@ -299,10 +305,13 @@ def main():
                         help='compose libc enumeration and volume metadata with the directory profile')
     parser.add_argument('--path-queries', action='store_true',
                         help='compose literal-link and access queries with the enumeration profile')
+    parser.add_argument('--ordinary-replacement', action='store_true',
+                        help='add one source-bound ordinary replacement case to the composed path-query profile')
     args = parser.parse_args()
     configuration, caller_mode, caller_defines = build_profile(args.startup_pipe_streams,
         regular_file_read=args.regular_file_read, directory_descriptions=args.directory_descriptions,
-        directory_enumeration=args.directory_enumeration, path_queries=args.path_queries)
+        directory_enumeration=args.directory_enumeration, path_queries=args.path_queries,
+        ordinary_replacement=args.ordinary_replacement)
     checkout, work, output = (value.resolve() for value in (args.checkout, args.work, args.output))
     require(os.geteuid() != 0 and 1 <= args.jobs <= 8 and not work.exists() and not output.exists() and
             not work.is_relative_to(checkout) and not output.is_relative_to(checkout) and work != output and
@@ -321,6 +330,8 @@ def main():
         report['directory_enumeration'] = True
     if args.path_queries:
         report['path_queries'] = True
+    if args.ordinary_replacement:
+        report['ordinary_replacement'] = True
     started = time.monotonic()
     try:
         sources = source_inventory(checkout)
@@ -367,7 +378,20 @@ def main():
         tampered = bytearray(signed_raw); tampered[text[0]] ^= 1
         (output / 'images/tampered').write_bytes(tampered)
         require(macho_sections(tampered)[0] == signature, 'tampered control changed signature structure')
-        for name in contract.CASES:
+        if args.ordinary_replacement:
+            target = output / 'images' / contract.REPLACEMENT_IMAGE
+            target_profile = contract.replacement_target_profile()
+            commands.run('replacement-target', [checkout / 'tools/upstream-sudo/darling-clang',
+                '-Wall', '-Wextra', '-Werror', *target_profile['defines'],
+                checkout / target_profile['source'], '-Wl,-syslibroot,' + str(stage / 'usr/libexec/darling'),
+                '-o', target], environment=probe_environment, timeout=120)
+            require(macho_sections(contract.read_regular(target))[0] is None,
+                    'ordinary replacement target unexpectedly carries a signature before signing')
+            commands.run('sign-replacement-target', [build / 'src/buildtools/adhoc-sign', target], timeout=120)
+            target_raw = contract.read_regular(target)
+            require(macho_sections(target_raw)[0] is not None and reference(target_raw) != reference(signed_raw),
+                    'ordinary replacement target is unsigned or duplicates the initial caller')
+        for name in contract.image_names(report):
             (output / 'images' / name).chmod(0o444)
         runtime_path, omitted = package_runtime(stage, output)
         built_mldr = build / 'src/startup/mldr/mldr'
@@ -415,6 +439,8 @@ def main():
             inventory['directory_enumeration'] = True
         if args.path_queries:
             inventory['path_queries'] = True
+        if args.ordinary_replacement:
+            inventory.update(ordinary_replacement=True, replacement_target=target_profile)
         # This stays in build-result.json even if packing or writing refuses a
         # bound. Counts and exact sizes diagnose the limit without dumping inputs.
         sizing = {'section_counts': {'source_repositories': len(repositories), 'source_files': len(sources['files']),
@@ -426,7 +452,7 @@ def main():
             native_runtime=write(output / 'native-runtime.json', runtime),
             mldr=native.regular(output / 'runtime' / contract.MLDR),
             mldr_stages=mldr_stages,
-            images={name: native.regular(output / 'images' / name) for name in contract.CASES},
+            images={name: native.regular(output / 'images' / name) for name in contract.image_names(report)},
             source_files=len(sources['files']), compiled_project_inputs=len(compiled['compiled_project_inputs']),
             status='completed', elapsed_seconds=round(time.monotonic() - started, 3))
         write(output / 'core-build-receipt.json', report, contract.MAX_RECEIPT)

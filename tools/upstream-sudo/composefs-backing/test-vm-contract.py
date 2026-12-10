@@ -452,11 +452,22 @@ class ContractTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 api.execution_timeouts(initial_macho=invalid)
 
+    def test_ordinary_replacement_adds_exactly_one_bounded_case(self):
+        baseline = api.execution_timeouts(initial_macho=True)
+        selected = api.execution_timeouts(initial_macho=True, ordinary_replacement=True)
+        self.assertEqual(selected, {key: seconds + 240 for key, seconds in baseline.items()})
+        self.assertEqual(api.execution_timeouts(initial_macho=True, ordinary_replacement=False), baseline)
+        self.assertEqual(api.execution_timeouts(initial_macho=True, retained_memory=True, ordinary_replacement=True),
+                         {key: seconds + (30 if key in ('qemu', 'watch') else 0) for key, seconds in selected.items()})
+        for options in ({'ordinary_replacement': True}, {'initial_macho': True, 'ordinary_replacement': 1}):
+            with self.subTest(options=options), self.assertRaises(ValueError): api.execution_timeouts(**options)
+
     def test_namespace_timeout_is_validated_and_forwarded_without_global_changes(self):
         native = api.load('initial_namespace_timeout_control', HERE.parent / 'erofs-backing/native.py')
         # Exercise the real wrapper's wait forwarding with controlled namespace
         # primitives. This never opens or changes a real namespace.
-        for options, expected in (({}, 95), ({'observation_seconds': 815}, 815)):
+        for options, expected in (({}, 95), ({'observation_seconds': 815}, 815),
+                ({'observation_seconds': 1055, 'observation_limit_seconds': 1140}, 1055)):
             with self.subTest(options=options), \
                  patch.object(native.os, 'open', return_value=11), \
                  patch.object(native.os, 'pidfd_open', side_effect=[12, 15]), \
@@ -476,6 +487,13 @@ class ContractTests(unittest.TestCase):
                  patch.object(native.os, 'open', side_effect=AssertionError('must reject before native resources')), \
                  self.assertRaises(ValueError):
                 native.isolated(Path('/root/control'), {}, 1001, 1001, observation_seconds=invalid)
+        for options in ({'observation_seconds': 1141, 'observation_limit_seconds': 1140},
+                        {'observation_limit_seconds': 1141}, {'observation_limit_seconds': True},
+                        {'observation_limit_seconds': 0}):
+            with self.subTest(options=options), \
+                 patch.object(native.os, 'open', side_effect=AssertionError('must reject before native resources')), \
+                 self.assertRaises(ValueError):
+                native.isolated(Path('/root/control'), {}, 1001, 1001, **options)
 
     def test_initial_macho_completion_needs_its_own_validated_fixture_result(self):
         value = contract(True, server_startup=True, initial_macho=True)
