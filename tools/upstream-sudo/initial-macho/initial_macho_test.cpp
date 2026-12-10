@@ -468,8 +468,31 @@ int main(int argc, char** argv) {
             require(!memoryCarrier, "historical initial profiles have no memory owner channel");
         }
         const int memoryChannelDescriptor = memoryChannel.fd();
+        FD replacementMemoryChannel;
+        const char* replacementCarrier = getenv("DARLING_REPLACEMENT_MEMORY_OWNER_FD");
+        if (replacementCarrier) {
+            require(regularRead && *replacementCarrier, "replacement capture requires the initial memory owner");
+            char* end = nullptr; errno = 0;
+            const long descriptor = strtol(replacementCarrier, &end, 10);
+            require(!errno && end && !*end && descriptor > 2 && descriptor <= INT32_MAX &&
+                descriptor != memoryChannelDescriptor && std::to_string(descriptor) == replacementCarrier,
+                "canonical distinct replacement memory owner descriptor");
+            replacementMemoryChannel = FD(static_cast<int>(descriptor));
+            struct stat initialIdentity{}, replacementIdentity{};
+            require(fstat(memoryChannelDescriptor, &initialIdentity) == 0 &&
+                fstat(replacementMemoryChannel.fd(), &replacementIdentity) == 0 &&
+                (initialIdentity.st_dev != replacementIdentity.st_dev || initialIdentity.st_ino != replacementIdentity.st_ino),
+                "replacement capture uses a separate supervisor channel");
+            okay(InitialImageMemoryCapture::prepareChannel(replacementMemoryChannel.fd(), memorySupervisor),
+                "prepare exact replacement supervisor channel before clone");
+            require(unsetenv("DARLING_REPLACEMENT_MEMORY_OWNER_FD") == 0,
+                "consume native-only replacement channel carrier");
+        }
+        const int replacementMemoryChannelDescriptor = replacementMemoryChannel.fd();
         auto initialDescriptors = std::vector<int>{0, 1, 2};
         if (regularRead) initialDescriptors.push_back(memoryChannelDescriptor);
+        if (replacementMemoryChannelDescriptor >= 0) initialDescriptors.push_back(replacementMemoryChannelDescriptor);
+        std::sort(initialDescriptors.begin(), initialDescriptors.end());
         require(setgroups(1, &gid) == 0 && prctl(PR_SET_PDEATHSIG, SIGKILL) == 0 && getppid() == supervisor &&
             prctl(PR_SET_DUMPABLE, 0) == 0 && descriptors() == initialDescriptors, "single-threaded confined startup");
         auto directories = prefixDirectories(argv[11], argv[12], uid, gid);
@@ -478,12 +501,15 @@ int main(int argc, char** argv) {
         pid_t childPid = syscall(SYS_clone, CLONE_NEWPID | SIGCHLD, nullptr, nullptr, nullptr, 0);
         require(childPid >= 0, "clone original selected startup child");
         if (!childPid) {
-            close(pair[0]); directories.reset(); memoryChannel = FD();
+            close(pair[0]); directories.reset(); memoryChannel = FD(); replacementMemoryChannel = FD();
             child(pair[1], argv, uid, gid, pipeStreams, regularRead, directoryDescriptions, directoryEnumeration, pathQueries);
         }
         close(pair[1]); expectByte(pair[0], 'R');
-        const auto memoryChannelReceipt = regularRead ?
+        auto memoryChannelReceipt = regularRead ?
             ",\"memory_owner_channel_fds\":[" + std::to_string(memoryChannelDescriptor) + ']' : std::string();
+        if (replacementMemoryChannelDescriptor >= 0)
+            memoryChannelReceipt += ",\"replacement_memory_owner_channel_fds\":[" +
+                std::to_string(replacementMemoryChannelDescriptor) + ']';
         printf("{\"phase\":\"instance\",\"host_pid\":%d,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"child_control_fd\":%d,\"startup_directory_fds\":%s,\"real_startup_directories\":true,\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448%s}\n",
             serverPid, childPid, childPid, pair[0], pair[1], jsonNumbers(directoryFds).c_str(), uid, gid, memoryChannelReceipt.c_str());
         fflush(stdout); expectByte(STDIN_FILENO, 'M');
@@ -514,6 +540,9 @@ int main(int argc, char** argv) {
         if (regularRead)
             okay(childGuard.prepareImageMemory(std::move(memoryChannel), memorySupervisor),
                 "adopt original child's one-shot initial image memory owner");
+        if (replacementMemoryChannelDescriptor >= 0)
+            okay(childGuard.prepareReplacementImageMemory(std::move(replacementMemoryChannel), memorySupervisor),
+                "adopt original child's replacement image memory owner");
         dserver_system_config_t config{}; config.version = DSERVER_SYSTEM_CONFIG_VERSION; config.size = sizeof(config);
         config.present = DSERVER_SYSTEM_CONFIG_HAS_CODE_SIGNING_POLICY; config.code_signing_policy = dserver_code_signing_policy_enforce;
         bool first = false; okay(SystemConfig::sharedInstance().apply(config, first), "install signing enforcement before Process construction");

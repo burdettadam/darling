@@ -234,12 +234,13 @@ def validate_native_initial_memory(value):
     return value
 
 
-def observation_summary(initial, instance, ready, owner, *, startup_streams=False, regular_file_read=False):
+def observation_summary(initial, instance, ready, owner, *, startup_streams=False, regular_file_read=False,
+                        replacement_memory=False):
     # The complete existing observer checks have already run. Keep the actual
     # identities and FD inventories inline, with a reference for every larger
     # source observation. These references are diagnostic, never authorities.
     server.validate_ready(ready, initial, owner, startup_streams=startup_streams,
-                          initial_image_memory=regular_file_read)
+                          initial_image_memory=regular_file_read, replacement_memory=replacement_memory)
     sibling = owner['same_uid_sibling']
     require(sibling.get('reaped') is True, 'same-UID sibling did not retire')
     result = {'host_pid': ready['host_pid'], 'child_pid': ready['native_client_pid'],
@@ -257,24 +258,30 @@ def observation_summary(initial, instance, ready, owner, *, startup_streams=Fals
     if startup_streams:
         result.update(startup_pipe_fds=ready['startup_pipe_fds'],
                       startup_pipe_inventory=owner['startup_pipe_inventory'])
-    if regular_file_read:
-        channels = ready['memory_owner_channel_fds']
+    for enabled, field, inode_field in (
+            (regular_file_read, 'memory_owner_channel_fds', 'memory_owner_channel_inode'),
+            (replacement_memory, 'replacement_memory_owner_channel_fds', 'replacement_memory_owner_channel_inode')):
+        if not enabled:
+            continue
+        channels = ready[field]
         target = owner['descriptors']['targets'][str(channels[0])]
         require(re.fullmatch(r'socket:\[[0-9]+\]', target) is not None,
-                'initial memory owner is not the independently observed channel')
-        result.update(memory_owner_channel_fds=channels, memory_owner_channel_inode=int(target[8:-1]))
+                'memory owner is not the independently observed channel')
+        result[field], result[inode_field] = channels, int(target[8:-1])
     return result
 
 
-def validate_external(value, *, startup_streams=False, regular_file_read=False):
+def validate_external(value, *, startup_streams=False, regular_file_read=False, replacement_memory=False):
     require(type(startup_streams) is bool and type(regular_file_read) is bool and
-            (not regular_file_read or startup_streams), 'invalid independent startup stream/file selection')
+            type(replacement_memory) is bool and (not regular_file_read or startup_streams) and
+            (not replacement_memory or regular_file_read), 'invalid independent startup stream/file selection')
     require(isinstance(value, dict) and set(value) == {'host_pid', 'child_pid', 'server_credentials',
         'child_credentials', 'server_descriptors', 'child_descriptors', 'pidfd_processes', 'prefix',
         'root_fd', 'native_dumpable', 'namespace_reservation_fd', 'namespace_reservation_exclusive',
         'client_has_no_backing_descriptor', 'legacy_prefix_has_no_private_payload', 'phases'} |
         ({'startup_pipe_fds', 'startup_pipe_inventory'} if startup_streams else set()) |
-        ({'memory_owner_channel_fds', 'memory_owner_channel_inode'} if regular_file_read else set()),
+        ({'memory_owner_channel_fds', 'memory_owner_channel_inode'} if regular_file_read else set()) |
+        ({'replacement_memory_owner_channel_fds', 'replacement_memory_owner_channel_inode'} if replacement_memory else set()),
         'initial independent startup summary differs')
     require(type(value['host_pid']) is int and type(value['child_pid']) is int and
         value['host_pid'] > 1 and value['child_pid'] > 1 and value['host_pid'] != value['child_pid'] and
@@ -289,7 +296,7 @@ def validate_external(value, *, startup_streams=False, regular_file_read=False):
             row.get('groups') == [1001] and isinstance(row.get('capabilities'), dict) and row['capabilities'] and
             not any(row['capabilities'].values()) and row.get('no_new_privileges') == 1,
             'independent native credentials differ')
-    for key, count in (('server_descriptors', 21 if regular_file_read else 20 if startup_streams else 14),
+    for key, count in (('server_descriptors', (21 if regular_file_read else 20 if startup_streams else 14) + int(replacement_memory)),
                        ('child_descriptors', 4)):
         row = value[key]
         require(isinstance(row, list) and len(row) == count and row == sorted(set(row)) and row[:3] == [0, 1, 2] and
@@ -306,20 +313,74 @@ def validate_external(value, *, startup_streams=False, regular_file_read=False):
     if startup_streams:
         server.validate_startup_pipe_inventory(value['startup_pipe_inventory'], value['startup_pipe_fds'],
                                                value['server_descriptors'], value['child_descriptors'])
-    if regular_file_read:
-        channels = value['memory_owner_channel_fds']
+    for enabled, field, inode_field in (
+            (regular_file_read, 'memory_owner_channel_fds', 'memory_owner_channel_inode'),
+            (replacement_memory, 'replacement_memory_owner_channel_fds', 'replacement_memory_owner_channel_inode')):
+        if not enabled:
+            continue
+        channels = value[field]
         require(isinstance(channels, list) and len(channels) == 1 and type(channels[0]) is int and
                 channels[0] > 2 and channels[0] in value['server_descriptors'] and
                 channels[0] not in value['startup_pipe_fds'] and
                 channels[0] not in (value['root_fd'], value['namespace_reservation_fd']) and
                 str(channels[0]) not in value['pidfd_processes'] and
-                type(value['memory_owner_channel_inode']) is int and value['memory_owner_channel_inode'] > 0,
-                'initial image memory channel observation is absent or aliases a startup stream')
+                type(value[inode_field]) is int and value[inode_field] > 0,
+                'image memory channel observation is absent or aliases a startup stream')
+    if replacement_memory:
+        require(value['memory_owner_channel_fds'] != value['replacement_memory_owner_channel_fds'] and
+                value['memory_owner_channel_inode'] != value['replacement_memory_owner_channel_inode'],
+                'initial and replacement image memory channel observations alias')
     for row in value['phases'].values():
         contract.validate_reference(row, 128 * 1024)
 
 
-def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None):
+def validate_replacement_memory_transport(value, external, initial):
+    # This receipt binds only source and transport lifetime. Capture count may
+    # be zero, and a delivered owner never qualifies replacement execution.
+    fields = {'format', 'scope', 'actor_pid', 'child_pid', 'process_identity', 'channel_fd', 'channel_inode',
+              'source_identity', 'source_executable', 'capture_count', 'last_capture', 'actor_channel_eof',
+              'supervisor_memory_retired', 'supervisor_source_retired', 'supervisor_channel_retired', 'runtime_qualified'}
+    require(isinstance(value, dict) and set(value) == fields and type(value['format']) is int and
+            value['format'] == 2 and value['scope'] == 'replacement-selected-image' and
+            value['runtime_qualified'] is False and all(value[key] is True for key in
+                ('actor_channel_eof', 'supervisor_memory_retired', 'supervisor_source_retired', 'supervisor_channel_retired')) and
+            all(type(value[key]) is int for key in
+                ('actor_pid', 'child_pid', 'process_identity', 'channel_fd', 'channel_inode', 'capture_count')) and
+            0 <= value['capture_count'] < 2**64,
+            'replacement memory transport receipt is incomplete or claims runtime qualification')
+    require(value['actor_pid'] == external['host_pid'] == initial['actor_pid'] and
+            value['child_pid'] == external['child_pid'] == initial['child_pid'] and
+            value['process_identity'] == initial['request']['process_identity'] and
+            [value['channel_fd']] == external['replacement_memory_owner_channel_fds'] and
+            value['channel_inode'] == external['replacement_memory_owner_channel_inode'] and
+            value['source_identity'] == initial['source_identity'] and
+            value['source_executable'] == initial['source_executable'],
+            'replacement memory transport does not join its independent initial source or channel')
+    last = value['last_capture']
+    if value['capture_count'] == 0:
+        require(last is None, 'unused replacement transport reports a capture')
+        return value
+    flags = {'private_proc_readonly', 'original_child_pidfd_bound', 'post_exec_source_matched',
+             'force_override_never', 'one_response_sent'}
+    require(isinstance(last, dict) and set(last) == flags | {'format', 'child_pid', 'process_identity',
+            'image_sequence', 'outer_actor_pid', 'outer_child_pid', 'memory_identity', 'memory_access', 'child_native_ids'} and
+            all(last[key] is True for key in flags) and
+            all(type(last[key]) is int for key in
+                ('format', 'child_pid', 'process_identity', 'image_sequence', 'outer_actor_pid', 'outer_child_pid')) and
+            last['format'] == 2 and last['child_pid'] == value['child_pid'] and
+            last['process_identity'] == value['process_identity'] and
+            value['capture_count'] <= last['image_sequence'] < 2**64 and
+            last['outer_actor_pid'] > 1 and last['outer_child_pid'] > 1 and
+            last['outer_actor_pid'] != last['outer_child_pid'] and last['memory_access'] == 'write-only' and
+            isinstance(last['child_native_ids'], list) and
+            all(type(item) is int for item in last['child_native_ids']) and last['child_native_ids'] == [1001] * 4 and
+            isinstance(last['memory_identity'], list) and len(last['memory_identity']) == 2 and
+            all(type(item) is int and 0 <= item < 2**64 for item in last['memory_identity']) and last['memory_identity'][1] > 0,
+            'replacement memory capture does not match its source-bound transport')
+    return value
+
+
+def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacement_memory=False):
     binding = fixture['initial_macho']
     streams = binding.get('startup_pipe_streams', False)
     files = binding.get('regular_file_read', False)
@@ -328,12 +389,14 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None):
     paths = binding.get('path_queries', False)
     result = {'name': name, 'status': 'failed', 'image': binding['images'][name],
               **{key: False for key in CASE_TRUE}}
-    actor = case_root = pin = prefix = prefix_pin = memory_owner = None
+    actor = case_root = pin = prefix = prefix_pin = memory_owner = replacement_owner = None
     commands = []
     try:
         require(uid == gid == 1001 and root.parent == Path('/root'), 'unexpected initial Mach-O fixture context')
         require((memory_proc_root is not None) is files,
                 'initial image memory owner must be explicitly selected with regular-file delivery')
+        require(type(replacement_memory) is bool and (not replacement_memory or files),
+                'replacement memory provisioning requires regular-file delivery')
         contract.verify_payload(binding, contract.PAYLOAD)
         case_root = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))
         pin = os.open(case_root, native.DIRECTORY)
@@ -359,6 +422,9 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None):
             command.append('--regular-file-read')
             memory_owner = server.InitialImageMemoryOwner(memory_proc_root, uid, gid,
                 contract.PAYLOAD / 'runtime' / contract.MLDR, binding['mldr'])
+            if replacement_memory:
+                replacement_owner = server.ReplacementImageMemoryOwner(memory_proc_root, uid, gid,
+                    contract.PAYLOAD / 'runtime' / contract.MLDR, binding['mldr'])
         if directories:
             command.append('--directory-descriptions')
         if enumeration:
@@ -367,18 +433,24 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None):
             command.append('--path-queries')
         result['command'] = reference(encoded(command))
         actor = InitialActor(command, memory_owner_socket=memory_owner.child if memory_owner else None,
-                             initial_image_memory=files)
+                             initial_image_memory=files,
+                             replacement_memory_socket=replacement_owner.child if replacement_owner else None)
         if memory_owner is not None:
             memory_owner.child.close()
+        if replacement_owner is not None:
+            replacement_owner.child.close()
         initial = actor.receive()
         instance = startup.instance_observation(actor, initial, uid, gid, namespace,
-            memory_owner_channel=memory_owner.identity if memory_owner else None)
+            memory_owner_channel=memory_owner.identity if memory_owner else None,
+            replacement_memory_channel=replacement_owner.identity if replacement_owner else None)
         actor.release(b'M'); ready = actor.receive(seconds=35)
         owner = server.owner_observation(actor, ready, initial, inputs, prefix, uid, gid, instance['namespace'],
-                                         startup_streams=streams, initial_image_memory=files)
+                                         startup_streams=streams, initial_image_memory=files,
+                                         replacement_memory=replacement_memory)
         result['external'] = observation_summary(initial, instance, ready, owner, startup_streams=streams,
-                                                 regular_file_read=files)
-        validate_external(result['external'], startup_streams=streams, regular_file_read=files)
+                                                 regular_file_read=files, replacement_memory=replacement_memory)
+        validate_external(result['external'], startup_streams=streams, regular_file_read=files,
+                          replacement_memory=replacement_memory)
         result.update(independent_startup_observed=True, same_uid_sibling_refused=True)
         probe.call('remove-ref', inputs['repo'], 'a')
         live = startup.gc_observation(probe, inputs['repo'], inputs['image']['digest'], inputs['parts'], inputs['built']['images'], retained=True)
@@ -386,6 +458,9 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None):
         actor.release(b'G')
         if memory_owner is not None:
             result['initial_image_memory_handoff'] = memory_owner.capture(actor)
+            if replacement_owner is not None:
+                actor.serve_memory_replacements(replacement_owner, result['initial_image_memory_handoff'])
+                result['replacement_image_memory_transport'] = replacement_owner.proof
         output = actor.receive_execution(startup_streams=streams, regular_file_read=files,
                                          directory_descriptions=directories, directory_enumeration=enumeration,
                                          path_queries=paths)
@@ -420,6 +495,10 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None):
         # is required in every case, including the two refused images.
         result['initial_descriptor_contract'] = True
         actor.kill_parent(); terminal = actor.finish(-signal.SIGKILL); actor.close(); actor = None
+        if replacement_owner is not None:
+            replacement_owner.close()
+            validate_replacement_memory_transport(result['replacement_image_memory_transport'],
+                result['external'], result['initial_image_memory_handoff'])
         require(terminal['parent_reaped'] is True and terminal['launchd']['reaped'] is True and
             terminal['terminal_stdout_empty'] is True, 'initial native processes did not retire')
         stderr = terminal['stderr']
@@ -458,6 +537,10 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None):
     finally:
         if memory_owner is not None:
             memory_owner.close()
+        if replacement_owner is not None:
+            replacement_owner.close()
+            if replacement_owner.proof is not None:
+                result['replacement_image_memory_transport'] = replacement_owner.proof
         try:
             if actor is not None:
                 actor.close(); result['all_children_reaped'] = True
@@ -512,13 +595,16 @@ def validate_result(result, binding=None):
     require(isinstance(result['cases'], list) and [row.get('name') for row in result['cases']] == list(contract.CASES),
         'initial positive/negative execution cases differ')
     for row in result['cases']:
+        replacement_memory = isinstance(row, dict) and 'replacement_image_memory_transport' in row
+        require(not replacement_memory or files, 'replacement transport has no initial memory profile')
         require(isinstance(row, dict) and set(row) == {'name', 'status', 'image', *CASE_TRUE,
             'command', 'commands', 'external', 'live_gc', 'native', 'policy_output', 'memory_output', 'stat_output', 'terminal',
             'selector', 'retired_gc', 'prefix_cleanup'} | ({'stream_output'} if streams else set()) |
             ({'file_output', 'initial_image_memory_handoff'} if files else set()) |
             ({'directory_output'} if directories else set()) |
             ({'enumeration_output'} if enumeration else set()) |
-            ({'path_query_output'} if paths else set()) and row['status'] == 'completed' and
+            ({'path_query_output'} if paths else set()) |
+            ({'replacement_image_memory_transport'} if replacement_memory else set()) and row['status'] == 'completed' and
             all(row[key] is True for key in CASE_TRUE), 'initial execution case or cleanup incomplete')
         validate_native(row['native'], row['name'], row['policy_output'], row['memory_output'], row['stat_output'],
                         startup_streams=streams, stream_output=row.get('stream_output'),
@@ -526,10 +612,14 @@ def validate_result(result, binding=None):
                         directory_descriptions=directories, directory_output=row.get('directory_output'),
                         directory_enumeration=enumeration, enumeration_output=row.get('enumeration_output'),
                         path_queries=paths, path_query_output=row.get('path_query_output'))
-        validate_external(row['external'], startup_streams=streams, regular_file_read=files)
+        validate_external(row['external'], startup_streams=streams, regular_file_read=files,
+                          replacement_memory=replacement_memory)
         if files:
             server.validate_initial_image_memory_handoff(row['initial_image_memory_handoff'], row['external'],
                                                          row['native']['initial_image_memory'], binding)
+        if replacement_memory:
+            validate_replacement_memory_transport(row['replacement_image_memory_transport'], row['external'],
+                                                 row['initial_image_memory_handoff'])
         for key in ('image', 'command', 'commands', 'live_gc', 'selector', 'retired_gc', 'prefix_cleanup'):
             contract.validate_reference(row[key], contract.MAX_FILE)
         terminal = row['terminal']

@@ -210,9 +210,12 @@ def _enter_instance():
 
 class Actor:
     """Bounded staged protocol with exact-process signalling and group cleanup."""
-    def __init__(self, command, *, instance=True, memory_owner_socket=None, initial_image_memory=False):
+    def __init__(self, command, *, instance=True, memory_owner_socket=None, initial_image_memory=False,
+                 replacement_memory_socket=None):
         require(type(initial_image_memory) is bool and (not initial_image_memory or memory_owner_socket is not None),
                 'initial image memory requires its exact typed channel')
+        require(replacement_memory_socket is None or initial_image_memory,
+                'replacement image memory requires the initial image memory owner')
         inherited = ()
         environment = ENVIRONMENT
         if memory_owner_socket is not None:
@@ -225,6 +228,21 @@ class Actor:
             inherited = (memory_owner_socket.fileno(),)
             if initial_image_memory:
                 environment = {**ENVIRONMENT, 'DARLING_INITIAL_MEMORY_OWNER_FD': str(memory_owner_socket.fileno())}
+        if replacement_memory_socket is not None:
+            require(isinstance(replacement_memory_socket, socket.socket) and
+                    replacement_memory_socket.family == socket.AF_UNIX and
+                    replacement_memory_socket.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) == socket.SOCK_SEQPACKET and
+                    replacement_memory_socket.getsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED) == 1 and
+                    replacement_memory_socket.fileno() > 2 and not os.get_inheritable(replacement_memory_socket.fileno()),
+                    'fixture replacement-memory channel is not the exact private typed socket')
+            initial_identity = os.fstat(memory_owner_socket.fileno())
+            replacement_identity = os.fstat(replacement_memory_socket.fileno())
+            require((initial_identity.st_dev, initial_identity.st_ino) !=
+                    (replacement_identity.st_dev, replacement_identity.st_ino),
+                    'replacement memory requires a distinct channel from initial capture')
+            inherited += (replacement_memory_socket.fileno(),)
+            environment = {**environment,
+                'DARLING_REPLACEMENT_MEMORY_OWNER_FD': str(replacement_memory_socket.fileno())}
         self.process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.PIPE, env=environment, cwd='/', close_fds=True, bufsize=0,
             start_new_session=True, preexec_fn=_enter_instance if instance else None, pass_fds=inherited)
@@ -242,6 +260,8 @@ class Actor:
         self.records = []
         self.reaped = False
         self.launchd_reaped = False
+        self._replacement_memory_configured = replacement_memory_socket is not None
+        self._replacement_memory_owner = None
         try:
             self.pidfd = os.pidfd_open(self.pid)
             for name, stream in (('stdout', self.process.stdout), ('stderr', self.process.stderr)):
@@ -257,6 +277,10 @@ class Actor:
         events = self.selector.select(remaining)
         require(events, 'startup actor protocol deadline expired')
         for key, unused in events:
+            if key.data is self._replacement_memory_owner:
+                if not key.data.dispatch(self):
+                    self.selector.unregister(key.fd)
+                continue
             block = os.read(key.fileobj.fileno(), 4096)
             if not block:
                 self.selector.unregister(key.fileobj)
@@ -264,6 +288,13 @@ class Actor:
             self.output_bytes += len(block)
             require(self.output_bytes <= MAX_OUTPUT, 'startup actor output exceeds bound')
             (self.pending if key.data == 'stdout' else self.error).extend(block)
+
+    def serve_memory_replacements(self, owner, initial_proof):
+        require(self._replacement_memory_configured and self._replacement_memory_owner is None,
+                'replacement memory service requires its configured unused channel')
+        owner.bind_initial(self, initial_proof)
+        self.selector.register(owner.parent, selectors.EVENT_READ, owner)
+        self._replacement_memory_owner = owner
 
     def receive(self, *, seconds=20):
         deadline = time.monotonic() + seconds
@@ -461,7 +492,22 @@ def legacy_descriptors(value):
     return result
 
 
-def instance_observation(actor, initial, uid, gid, outer_namespace, *, memory_owner_channel=None):
+def _memory_channel_descriptors(pid, value, channel, field, occupied):
+    if channel is None:
+        require(field not in value, 'unrequested startup memory-owner channel: ' + field)
+        return []
+    require(isinstance(channel, (tuple, list)) and len(channel) == 2,
+            'startup memory-owner channel identity is absent: ' + field)
+    descriptor, inode = channel
+    require(type(descriptor) is type(inode) is int and descriptor > 2 and inode > 0 and
+            value.get(field) == [descriptor] and descriptor not in occupied and
+            os.readlink(f'/proc/{pid}/fd/{descriptor}') == f'socket:[{inode}]',
+            'startup memory-owner channel differs from its retained endpoint: ' + field)
+    return [descriptor]
+
+
+def instance_observation(actor, initial, uid, gid, outer_namespace, *, memory_owner_channel=None,
+                         replacement_memory_channel=None):
     require(initial.get('phase') == 'instance' and type(initial.get('host_pid')) is int and
             initial['host_pid'] == actor.pid and initial.get('launchd_waiting') is True and
             initial.get('real_startup_directories') is True,
@@ -477,17 +523,16 @@ def instance_observation(actor, initial, uid, gid, outer_namespace, *, memory_ow
             'startup instance or launchd mount namespace differs')
     controls, legacy = protocol_descriptors(initial), legacy_descriptors(initial)
     require(not set(controls) & set(legacy), 'startup control aliases a directory reference')
-    memory_channels = []
-    if memory_owner_channel is not None:
-        descriptor, inode = memory_owner_channel
-        require(type(descriptor) is type(inode) is int and descriptor > 2 and inode > 0 and
-                initial.get('memory_owner_channel_fds') == [descriptor] and
-                descriptor not in controls + legacy and
-                os.readlink(f'/proc/{actor.pid}/fd/{descriptor}') == f'socket:[{inode}]',
-                'startup memory-owner channel differs from its one retained endpoint')
-        memory_channels = [descriptor]
-    else:
-        require('memory_owner_channel_fds' not in initial, 'unrequested startup memory-owner channel')
+    require(replacement_memory_channel is None or memory_owner_channel is not None,
+            'replacement memory channel requires its initial capture channel')
+    memory_channels = _memory_channel_descriptors(actor.pid, initial, memory_owner_channel,
+        'memory_owner_channel_fds', controls + legacy)
+    replacement_channels = _memory_channel_descriptors(actor.pid, initial, replacement_memory_channel,
+        'replacement_memory_owner_channel_fds', controls + legacy + memory_channels)
+    if replacement_channels:
+        require(replacement_memory_channel[1] != memory_owner_channel[1],
+                'replacement and initial memory channels alias the same socket')
+    memory_channels += replacement_channels
     child_control = initial.get('child_control_fd')
     require(type(child_control) is int and child_control > 2, 'launchd control descriptor is absent')
     child_status = native.host_status(actor.launchd_pid)

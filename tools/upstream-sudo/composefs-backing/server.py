@@ -127,9 +127,10 @@ class FixtureMemoryOwner:
                 'fixture memory pidfd has no live outer-namespace identity')
         return outer, namespace
 
-    def _request(self, actor):
+    def _receive_request(self, actor, *, allow_eof=False):
         ready = select.select([self.parent, actor.pidfd, actor.launchd_pidfd], [], [], 40)[0]
-        require(self.parent in ready and actor.pidfd not in ready and actor.launchd_pidfd not in ready,
+        require(self.parent in ready and (allow_eof or
+                (actor.pidfd not in ready and actor.launchd_pidfd not in ready)),
                 'fixture memory request timed out or its original process retired')
         frame, control, flags, unused = self.parent.recvmsg(MEMORY_OWNER_FRAME.size,
             socket.CMSG_SPACE(MEMORY_OWNER_CREDENTIALS.size) + socket.CMSG_SPACE(4 * array.array('i').itemsize),
@@ -146,10 +147,18 @@ class FixtureMemoryOwner:
                 credentials.append(MEMORY_OWNER_CREDENTIALS.unpack(payload))
             else:
                 unexpected = True
+        if allow_eof and not frame and not control and not flags:
+            return None
         require(not unexpected and not flags & (socket.MSG_TRUNC | socket.MSG_CTRUNC) and
                 len(frame) == MEMORY_OWNER_FRAME.size and
                 credentials == [(actor.pid, self.uid, self.gid)],
                 'fixture memory request has invalid framing, descriptors or sender credentials')
+        require(actor.pidfd not in ready and actor.launchd_pidfd not in ready,
+                'fixture memory request outlived its original process')
+        return frame
+
+    def _request(self, actor):
+        frame = self._receive_request(actor)
         version, child, identity, sequence = MEMORY_OWNER_FRAME.unpack(frame)
         require(version == 1 and child == actor.launchd_pid and identity > 0 and sequence == 0,
                 'fixture memory request does not name the independently retained original child')
@@ -298,13 +307,12 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
         require(frame == b'' and not control and not flags & (socket.MSG_TRUNC | socket.MSG_CTRUNC),
                 'initial image owner channel did not end with exact EOF')
 
-    def capture(self, actor):
-        require(not self.used and actor.launchd_pidfd is not None and self.source_fd is not None,
-                'initial image memory requires its retained source and original child')
-        self.used = True
+    def _open_image_memory(self, actor):
+        """Open one current image through the original child and retained loader."""
+        require(actor.launchd_pidfd is not None and self.source_fd is not None,
+                'image memory requires its retained source and original child')
         memory = directory = executable = None
         try:
-            frame, request = self._request(actor)
             self.validate_boot_configuration(Path('/proc/cmdline').read_text())
             private_readonly = bool(os.statvfs('/proc').f_flag & os.ST_RDONLY)
             require(os.getpid() == 1 and private_readonly,
@@ -342,6 +350,23 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
                     not select.select([actor.pidfd, actor.launchd_pidfd], [], [], 0)[0] and
                     int(native.host_status(actor.launchd_pid)['PPid']) == actor.pid,
                     'initial original child or held image changed during capture')
+            result = (memory, outer_actor, outer_child, ordinary_credentials, identity, private_readonly)
+            memory = None
+            return result
+        finally:
+            for descriptor in (memory, directory, executable):
+                if descriptor is not None:
+                    os.close(descriptor)
+
+    def capture(self, actor):
+        require(not self.used and actor.launchd_pidfd is not None and self.source_fd is not None,
+                'initial image memory requires its retained source and original child')
+        self.used = True
+        memory = None
+        try:
+            frame, request = self._request(actor)
+            memory, outer_actor, outer_child, ordinary_credentials, identity, private_readonly = \
+                self._open_image_memory(actor)
             require(self.parent.sendmsg([frame], [(socket.SOL_SOCKET, socket.SCM_RIGHTS,
                     array.array('i', [memory]).tobytes())]) == len(frame),
                     'initial memory owner response was not delivered in one complete message')
@@ -350,7 +375,7 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
                                              ordinary_credentials, identity, private_readonly)
             return self.proof
         finally:
-            for descriptor in (memory, directory, executable, self.source_fd):
+            for descriptor in (memory, self.source_fd):
                 if descriptor is not None:
                     os.close(descriptor)
             self.source_fd = None
@@ -392,6 +417,103 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
         if self.source_fd is not None:
             os.close(self.source_fd)
             self.source_fd = None
+
+
+class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
+    """Optional repeated capture for the same held child after managed exec.
+
+    This has its own native channel and source pin. The initial format-1
+    channel still closes after its single response. Each format-2 response
+    opens a fresh memory owner while the replacement loader waits for check-in.
+    """
+    def __init__(self, proc_root, uid, gid, source, expected):
+        self._actor = None
+        self._process_identity = 0
+        self._last_sequence = 0
+        super().__init__(proc_root, uid, gid, source, expected)
+
+    def bind_initial(self, actor, initial):
+        require(self._actor is None and self.proof is None and self.source_fd is not None,
+                'replacement memory owner has already been bound or retired')
+        require(isinstance(initial, dict) and initial.get('format') == 1 and
+                initial.get('scope') == 'initial-selected-image' and
+                initial.get('actor_pid') == actor.pid and
+                initial.get('child_pid') == actor.launchd_pid and
+                initial.get('source_identity') == self.source_identity and
+                initial.get('source_executable') == self.source_reference and
+                initial.get('supervisor_source_retired') is True and
+                initial.get('supervisor_channel_retired') is True and
+                initial.get('supervisor_memory_retired') is True and
+                initial.get('actor_channel_eof') is True and
+                initial.get('channel_inode') != self.identity[1],
+                'replacement memory requires the completed independent initial capture')
+        request = initial.get('request')
+        require(isinstance(request, dict) and request.get('format') == 1 and
+                request.get('child_pid') == actor.launchd_pid and
+                type(request.get('process_identity')) is int and
+                0 < request['process_identity'] < (1 << 64) - 1 and
+                request.get('image_sequence') == 0,
+                'replacement memory initial process binding differs')
+        # Initial signing refusal can retire the child before registration.
+        # Binding authorizes no capture: dispatch accepts terminal EOF, and
+        # every nonempty capture request still requires both lifetimes live.
+        require(actor.pidfd is not None and actor.launchd_pidfd is not None,
+                'replacement memory original process owners are absent')
+        self._actor = actor
+        self._process_identity = request['process_identity']
+        self.proof = {'format': 2, 'scope': 'replacement-selected-image',
+            'actor_pid': actor.pid, 'child_pid': actor.launchd_pid,
+            'process_identity': self._process_identity,
+            'channel_fd': self.identity[0], 'channel_inode': self.identity[1],
+            'source_identity': self.source_identity, 'source_executable': self.source_reference,
+            'capture_count': 0, 'last_capture': None, 'actor_channel_eof': False,
+            'supervisor_memory_retired': True, 'supervisor_source_retired': False,
+            'supervisor_channel_retired': False, 'runtime_qualified': False}
+
+    def dispatch(self, actor):
+        require(actor is self._actor and self.source_fd is not None,
+                'replacement memory request has no live initial binding')
+        memory = None
+        try:
+            frame = self._receive_request(actor, allow_eof=True)
+            if frame is None:
+                self.proof['actor_channel_eof'] = True
+                self.close()
+                return False
+            version, child, identity, sequence = MEMORY_OWNER_FRAME.unpack(frame)
+            require(version == 2 and child == actor.launchd_pid and
+                    identity == self._process_identity and sequence > self._last_sequence,
+                    'replacement memory request differs from its exact process or image sequence')
+            # A refusal consumes this channel. It must never retry an old
+            # request against a later native address space.
+            self._last_sequence = sequence
+            memory, outer_actor, outer_child, credentials, metadata, private_readonly = \
+                self._open_image_memory(actor)
+            require(self.parent.sendmsg([frame], [(socket.SOL_SOCKET, socket.SCM_RIGHTS,
+                    array.array('i', [memory]).tobytes())],
+                    socket.MSG_NOSIGNAL | socket.MSG_DONTWAIT) == len(frame),
+                    'replacement memory response was not delivered in one complete message')
+            self.proof['capture_count'] += 1
+            self.proof['last_capture'] = {'format': version, 'child_pid': child,
+                'process_identity': identity, 'image_sequence': sequence,
+                'outer_actor_pid': outer_actor, 'outer_child_pid': outer_child,
+                'memory_identity': list(shared.identity(metadata)), 'memory_access': 'write-only',
+                'child_native_ids': credentials['uids'], 'private_proc_readonly': private_readonly,
+                'original_child_pidfd_bound': True, 'post_exec_source_matched': True,
+                'force_override_never': True, 'one_response_sent': True}
+            return True
+        except BaseException:
+            self.close()
+            raise
+        finally:
+            if memory is not None:
+                os.close(memory)
+
+    def close(self):
+        super().close()
+        self._actor = None
+        if self.proof is not None:
+            self.proof.update(supervisor_source_retired=True, supervisor_channel_retired=True)
 
 
 def reference(raw):
@@ -527,9 +649,11 @@ def validate_final(value, *, counted_read=False):
     return observations
 
 
-def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_streams=False, initial_image_memory=False):
+def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_streams=False,
+                   initial_image_memory=False, replacement_memory=False):
     require(type(counted_read) is bool and type(startup_streams) is bool and type(initial_image_memory) is bool and
-            not (counted_read and startup_streams) and (not initial_image_memory or startup_streams),
+            type(replacement_memory) is bool and not (counted_read and startup_streams) and
+            (not initial_image_memory or startup_streams) and (not replacement_memory or initial_image_memory),
             'invalid actual Server owner selection')
     require(isinstance(ready, dict) and ready.get('phase') == 'server-ready' and
             all(ready.get(key) is True for key in ('ready', 'native_transition', 'startup_owner',
@@ -560,6 +684,14 @@ def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_st
     else:
         require('memory_owner_channel_fds' not in ready and 'memory_owner_channel_fds' not in initial,
                 'unrequested actual Server memory-owner channel')
+    if replacement_memory:
+        sizes['replacement_memory_owner_channel_fds'] = 1
+        require(ready.get('replacement_memory_owner_channel_fds') == initial.get('replacement_memory_owner_channel_fds'),
+                'actual Server replaced its replacement-memory channel')
+    else:
+        require('replacement_memory_owner_channel_fds' not in ready and
+                'replacement_memory_owner_channel_fds' not in initial,
+                'unrequested actual Server replacement-memory channel')
     if startup_streams:
         sizes['startup_pipe_fds'] = 6
     else:
@@ -588,6 +720,12 @@ def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_st
                 all(event_targets.count(name) == 1 for name in
                     ('anon_inode:[eventfd]', 'anon_inode:[eventpoll]', 'anon_inode:[timerfd]')),
                 'actual Server did not retain its exact listener/event/epoll/timer closure')
+        if replacement_memory:
+            memory_targets = [targets.get(str(fd), '') for fd in
+                ready['memory_owner_channel_fds'] + ready['replacement_memory_owner_channel_fds']]
+            require(len(set(memory_targets)) == 2 and
+                    all(re.fullmatch(r'socket:\[[0-9]+\]', target) is not None for target in memory_targets),
+                    'actual Server memory channels are not independent socket objects')
         if startup_streams:
             validate_startup_pipe_inventory(owner.get('startup_pipe_inventory'), ready['startup_pipe_fds'],
                                             owner['descriptors']['descriptors'],
@@ -595,15 +733,15 @@ def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_st
 
 
 def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace, *, counted_read=False,
-                      startup_streams=False, initial_image_memory=False):
+                      startup_streams=False, initial_image_memory=False, replacement_memory=False):
     validate_ready(ready, initial, counted_read=counted_read, startup_streams=startup_streams,
-                   initial_image_memory=initial_image_memory)
+                   initial_image_memory=initial_image_memory, replacement_memory=replacement_memory)
     require(ready['host_pid'] == actor.pid and ready['native_client_pid'] == actor.launchd_pid,
             'actual Server record differs from pinned native processes')
     roots, controls = ready['root_fds'], ready['protocol_fds']
     legacy, pidfds = ready['startup_directory_fds'], ready['child_guard_fds'] + ready['startup_process_fds']
     namespace_fds, servers = ready['namespace_reservation_fds'], ready['server_fds']
-    channels = ready.get('memory_owner_channel_fds', [])
+    channels = ready.get('memory_owner_channel_fds', []) + ready.get('replacement_memory_owner_channel_fds', [])
     pipes = ready.get('startup_pipe_fds', [])
     observed = startup.descriptor_observation(actor.pid,
         [0, 1, 2] + roots + controls + legacy + pidfds + namespace_fds + servers + channels + pipes,
@@ -669,7 +807,7 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
     if startup_streams:
         value['startup_pipe_inventory'] = startup_pipe_observation(actor.pid, actor.launchd_pid, pipes)
     validate_ready(ready, initial, value, counted_read=counted_read, startup_streams=startup_streams,
-                   initial_image_memory=initial_image_memory)
+                   initial_image_memory=initial_image_memory, replacement_memory=replacement_memory)
     return value
 
 

@@ -1,6 +1,6 @@
 # Latest sudo development checkpoint
 
-9 December 2026. **Unchanged upstream sudo remains NOT_QUALIFIED:
+10 December 2026. **Unchanged upstream sudo remains NOT_QUALIFIED:
 9 passed / 10 failed / 5 not run.** Production switches remain OFF.
 
 Active development is on **`work/sudo-managed-exec`** in the user's darling,
@@ -13,22 +13,49 @@ instructions are superseded by this checkpoint and the user's current direction.
 ## Current source and completed increments
 
 The root commit containing this checkpoint pins the following component heads.
-Its parent is the completed path-query cohort `e67b3f26`; use this root branch's
+Its parent is the preparation/image-identity cohort `b251e5d5`; use this root branch's
 HEAD and gitlinks rather than resuming that predecessor.
 
 | Component | Commit |
 | --- | --- |
-| Server | `2827b1bf80c89c11b888c33aaf0ee8101067d306` |
+| Server | `daf2f4f17b28a06ffa9cd175226022245b9ba8dd` |
 | XNU | `bd03fd035a1565f575de84662327411ee031917e` |
 
-This increment prepares a selected immutable executable through the
-existing authority and shared sealing machinery, connects a bounded preparation
-RPC and XNU adapter, and separates native image identity from issued checkout
+The previous increment prepared a selected immutable executable through the
+existing authority and shared sealing machinery, connected a bounded preparation
+RPC and XNU adapter, and separated native image identity from issued checkout
 IDs. The loader already consumes an owned read-only regular image descriptor
 and needs no duplicate handoff mechanism. Server commit `76f5b59d` contains the
 image-identity change; `2827b1bf` contains preparation. These are completed
-source prerequisites. The selected public exec refusal remains in place;
-preparation grants no new identity, replacement completion or descriptor inheritance.
+source prerequisites. Preparation alone grants no replacement completion.
+
+This increment implements replacement memory ownership and selected descriptor
+inheritance. A separately configured supervisor channel uses format 2 of the
+existing native capture envelope. The initial format-1 exchange remains one-shot.
+Initial Process attachment binds the optional replacement channel to its accepted
+memory owner; `beginExecReplacement` obtains a fresh owner for the exact selected
+image on the blocking lane. Publication rechecks the Process, image, session and
+lifetime. Selected completion requires that matching owner. Exchange failure
+retires the channel, and Process death releases it outside the native lock.
+
+Selected completion preserves shared descriptor leases, file positions,
+directory cursors, native pipe identities, namespace and process cwd. Native
+`FD_CLOEXEC` remains per alias; the existing last-writer monitor retires closed
+managed leases. Thread cwd overrides clear at completion. The bounded native
+pipe identity table retains entries across exec until Process retirement; its
+O_PATH pins hold no pipe endpoint. This keeps the existing 256-entry lifetime
+bound rather than inventing another descriptor registry.
+
+The root supervisor, Actor and native startup join support the optional separate
+channel. Its source and original child are retained before launch, each request
+uses a fresh memory descriptor, and only increasing replacement image sequences
+are accepted after the initial Process binding. Current profiles remain unchanged;
+the optional `run_case(..., replacement_memory=True)` path provisions this channel
+without enabling selected public exec or claiming replacement execution.
+
+**This increment has source review only. No builds, syntax execution, tests,
+guest runs or CI/CD were performed.** Selected public exec refusal remains in
+both checkout layers. No new runtime or sudo result is claimed.
 
 Preparation supports a direct thin x86_64 Mach-O executable up to 64 MiB.
 It uses effective traversal and read/execute permissions and an admitted
@@ -36,7 +63,8 @@ payload digest. Execute-only, set-ID, script and other executable forms remain
 outside this bounded preparation interface. The existing loader retains full
 load-command and signing responsibility.
 
-Focused local targets passed: 15 preparation/sealing controls, 10 generated
+For the previous preparation/image-identity cohort only, focused local targets
+passed: 15 preparation/sealing controls, 10 generated
 handler/FD controls, one append-only schema test, 11 lifecycle controls,
 six owner/admission controls with five cleanup invariants, and 19 XNU adapter
 controls. The original 160 RPC definitions are unchanged; preparation is RPC 161.
@@ -55,9 +83,11 @@ not promote the runtime ledger.
 | Initial selected guest stat, streams, regular reads and directory descriptions | Later bounded guest milestones exercised these public routes; directory-description cohort root `860cf891`, Server `b4a3c840`, XNU `9af7c60a`. | Preserve exact-source receipts. These results do not establish later exec, fork or the full sudo gate. |
 | Directory enumeration/statfs | Public route and caller are implemented. Run `48456795760` passed its three guest cases, then failed outer fixture cleanup. Root `03ce02c0` fixes that bound with focused local checks. | The corrected complete runtime was not rerun; retain the failed run and separate local correction. |
 | Public readlink/readlinkat/access/faccessat | Root `e67b3f26`, Server `4688962b`, XNU `8136bf29` added the selected RPC/public connection, effective/no-follow access options and readlinkat count-width correction. Existing readlink bodies were reused. | Focused local component checks passed. The new guest caller has not run. Its expected marker is not a receipt. |
-| Exec transition lifecycle | Process checkout, begin/complete/cancel, attempt identity, XNU owned-image handoff and mldr pre-entry completion already exist. | Reuse them. Selected immutable-source preparation is the current increment. |
-| Native image identity | This increment adds a current-image sequence separate from issued checkout IDs. Replacement selection advances it; failure/cancellation before selection leaves it unchanged. | Admitted operations still check their issued-attempt epoch. This does not provide a replacement memory capture channel. |
-| Selected exec replacement | Existing selected refusal prevents an incomplete transition. | Replacement memory-owner capture/publication and selected descriptor inheritance are incomplete; keep refusal. |
+| Exec transition lifecycle | Process checkout, begin/complete/cancel, attempt identity, XNU owned-image handoff and mldr pre-entry completion already exist. | Reuse them and the completed immutable-source preparation adapter. |
+| Native image identity | Server `76f5b59d` separates current-image identity from issued checkout IDs. Replacement selection advances image identity; pre-selection cancellation preserves it. | Admitted operations still check both their issued-attempt epoch and image sequence. |
+| Replacement memory ownership | This increment adds an optional separately authenticated capture channel and connects exact-image capture/publication to replacement begin/complete. | Implemented and source-reviewed; no replacement capture or guest replacement has executed. |
+| Selected descriptor inheritance | This increment preserves transport identities and shared descriptions, uses native per-alias CLOEXEC, retains process cwd/namespace, and clears thread overrides. | Implemented and source-reviewed; native pipe records keep the existing Process-lifetime capacity bound. |
+| Selected public exec | Both existing selected checkout refusals remain active. | Connect preparation and validate the complete ordinary replacement route before changing these gates. |
 | Executable privilege transition and unchanged sudo | Existing credential storage and ordinary saved-ID effects are prerequisites. | Trusted executable identity changes and unchanged sudo still need their own complete runtime connection and evidence. |
 
 The duplication audit inspected all 50 current Server and 47 current XNU branch
@@ -68,22 +98,22 @@ new filesystem capabilities or expanded into another milestone.
 
 ## Remaining ordinary exec work
 
-1. Retain and rebind memory delivery to the exact replacement image. Current
-   startup capture is one-shot and sequence zero. Reuse the current-image and
-   issued-attempt sequence separation added in this increment; do not relabel
-   a retained owner when a checkout merely returns failure.
-2. Preserve the selected namespace and process cwd; clear obsolete thread cwd
-   overrides. Native CLOEXEC is per descriptor alias. Preserve surviving shared
-   leases and stdio rather than applying the current blanket transport retirement.
-3. Connect the implemented preparation adapter to the existing public exec
-   checkout and loader completion
-   only after those contracts are present. Then proceed to the separate executable
-   privilege contract and the unchanged sudo policy witness.
+1. Connect the implemented preparation adapter to XNU's direct Mach-O exec path.
+   It currently still uses pathname expansion/open/read. Reuse the existing
+   owned-image carrier, checkout and mldr check-in/completion sequence.
+2. Replace the two broad selected checkout refusals only with admission that
+   requires the completed ordinary source, memory channel and inheritance
+   contracts. Keep unsupported executable forms and selected fork refused.
+   The optional source-only channel setup is not evidence of an executed handoff.
+3. Implement the separate executable privilege contract. Actual guest exec,
+   unchanged sudo/plugins and policy qualification remain outstanding; preserve
+   the current no-execution instruction until the user changes it.
 
 ## Current working rules
 
-- Use local checks limited to new code. Do not trigger CI/CD or move test
-  branches. Earlier instructions requiring hosted runs do not override this.
+- Implement and review source without running builds, tests or CI/CD. Do not
+  move test branches. Earlier focused-check or hosted-run instructions do not
+  override the user's implementation-only direction.
 - Preserve failed evidence and distinguish implementation, focused component
   checks, actual guest execution and sudo qualification. Do not turn predicted
   output or assertion totals into runtime completion claims.
