@@ -109,10 +109,11 @@ class PayloadControls(unittest.TestCase):
         self.assertEqual(self.binding['core_inventory'], c.reference(raw))
         self.assertEqual((self.stage() / 'core-build-inventory.json').read_bytes(), raw)
 
-    def streams_binding(self, *, regular_file_read=False, directory_descriptions=False):
+    def streams_binding(self, *, regular_file_read=False, directory_descriptions=False, directory_enumeration=False):
         builder = load('initial_streams_builder_controls', HERE / 'build.py')
         configuration, mode, defines = builder.build_profile(True, regular_file_read=regular_file_read,
-                                                            directory_descriptions=directory_descriptions)
+                                                            directory_descriptions=directory_descriptions,
+                                                            directory_enumeration=directory_enumeration)
         self.core_inventory.update(startup_pipe_streams=True, configuration=list(configuration),
                                    policy_caller={'mode': mode, 'defines': list(defines)})
         if regular_file_read:
@@ -121,6 +122,9 @@ class PayloadControls(unittest.TestCase):
         if directory_descriptions:
             self.core_inventory['directory_descriptions'] = True
             self.core_receipt['directory_descriptions'] = True
+        if directory_enumeration:
+            self.core_inventory['directory_enumeration'] = True
+            self.core_receipt['directory_enumeration'] = True
         raw = c.pack_core_inventory(self.core_inventory)
         (self.core / 'core-build-inventory.json').write_bytes(raw)
         self.core_receipt.update(startup_pipe_streams=True, core_inventory=c.reference(raw))
@@ -289,6 +293,64 @@ class PayloadControls(unittest.TestCase):
             else: altered['public_guest_file_syscalls_qualified'] = True
             with self.subTest(change=change), self.assertRaises(ValueError): f.validate_result(altered, binding)
 
+    def test_enumeration_profile_requires_coherent_build_binding_and_prerequisites(self):
+        builder = load('initial_enumeration_build_controls', HERE / 'build.py')
+        for streams, files, directories, enumeration in ((True, True, False, True), (True, False, True, True),
+                                                         (False, True, True, True), (True, True, True, 1)):
+            with self.subTest(selection=(streams, files, directories, enumeration)), self.assertRaises(ValueError):
+                builder.build_profile(streams, regular_file_read=files, directory_descriptions=directories,
+                                      directory_enumeration=enumeration)
+        old_configuration, old_mode, old_defines = builder.build_profile(True, regular_file_read=True,
+                                                                        directory_descriptions=True)
+        self.assertNotIn('-DDARLING_TEST_PUBLIC_ENUMERATION=ON', old_configuration)
+        self.assertEqual(old_mode, 'caller-directories')
+        self.assertNotIn('-DDARLING_POLICY_PUBLIC_ENUMERATION=1', old_defines)
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True)
+        self.assertEqual(self.binding['format'], 5)
+        c.verify_payload(self.binding, self.stage())
+        for field, replacement in (('format', 4), ('directory_enumeration', False),
+                                   ('directory_enumeration', 1), ('directory_descriptions', False)):
+            altered = copy.deepcopy(self.binding); altered[field] = replacement
+            with self.subTest(field=field, replacement=replacement), self.assertRaises(ValueError):
+                c.validate_binding(altered)
+        for change in ('missing-flag', 'duplicate-flag', 'old-caller', 'missing-define', 'missing-core'):
+            core, inventory = copy.deepcopy(self.core_receipt), copy.deepcopy(self.core_inventory)
+            if change == 'missing-flag': inventory['configuration'].remove('-DDARLING_TEST_PUBLIC_ENUMERATION=ON')
+            elif change == 'duplicate-flag': inventory['configuration'].append('-DDARLING_TEST_PUBLIC_ENUMERATION=ON')
+            elif change == 'old-caller': inventory['policy_caller']['mode'] = 'caller-directories'
+            elif change == 'missing-define': inventory['policy_caller']['defines'].remove('-DDARLING_POLICY_PUBLIC_ENUMERATION=1')
+            else: del core['directory_enumeration']
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                c.validate_core_profile(self.binding, core, inventory)
+        old = copy.deepcopy(self.binding); old['format'] = 4; del old['directory_enumeration']
+        c.validate_binding(old)
+        with self.assertRaises(ValueError): c.validate_core_profile(old, self.core_receipt, self.core_inventory)
+
+    def test_enumeration_receipt_requires_all_markers_and_bound_profile(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True)
+        result = EnumerationReceiptControls.result(self.binding)
+        f.validate_result(result, self.binding)
+        self.assertLessEqual(len(c.encoded(result)), f.MAX_RESULT)
+        with self.assertRaises(ValueError): f.validate_result(result)
+        for change in ('old-format', 'missing-qualification', 'missing-marker', 'old-output-hash',
+                       'negative-marker', 'missing-case-field', 'old-binding', 'widened'):
+            altered, binding = copy.deepcopy(result), copy.deepcopy(self.binding)
+            if change == 'old-format': altered['format'] = 5
+            elif change == 'missing-qualification': del altered['directory_enumeration_qualified']
+            elif change == 'missing-marker': altered['cases'][0]['enumeration_output'] = None
+            elif change == 'old-output-hash':
+                altered['cases'][0]['native']['startup_streams'] = DirectoryReceiptControls.native()['startup_streams']
+            elif change == 'negative-marker': altered['cases'][1]['enumeration_output'] = f.ENUMERATION
+            elif change == 'missing-case-field': del altered['cases'][2]['enumeration_output']
+            elif change == 'old-binding':
+                binding['format'] = 4; del binding['directory_enumeration']
+                altered['binding'] = c.reference(c.encoded(binding))
+            else: altered['public_guest_file_syscalls_qualified'] = True
+            with self.subTest(change=change), self.assertRaises(ValueError): f.validate_result(altered, binding)
+
+    def test_completed_enumeration_summary_preserves_all_cases_and_markers(self):
+        self.check_completed_summary(directories=True, enumeration=True)
+
     def test_completed_file_summary_preserves_every_case_without_truncation(self):
         self.check_completed_summary()
 
@@ -333,10 +395,12 @@ class PayloadControls(unittest.TestCase):
                     self.assertIn(f'| {name} | completed/yes |', text)
                 self.assertIn(text.encode(), observed.stdout)
 
-    def check_completed_summary(self, *, directories=False):
-        self.streams_binding(regular_file_read=True, directory_descriptions=directories)
+    def check_completed_summary(self, *, directories=False, enumeration=False):
+        self.streams_binding(regular_file_read=True, directory_descriptions=directories,
+                             directory_enumeration=enumeration)
         work = self.root / 'summary-model'; (work / 'guest').mkdir(parents=True)
-        result = (DirectoryReceiptControls if directories else RegularFileReceiptControls).result(self.binding)
+        result = (EnumerationReceiptControls if enumeration else DirectoryReceiptControls if directories else
+                  RegularFileReceiptControls).result(self.binding)
         binding_sha = c.reference(c.encoded(self.binding))['sha256']
         self.write(work, 'guest-input.json', {'root_commit': self.binding['root_commit'], 'initial_macho': self.binding})
         self.write(work / 'guest', 'native.json', {'status': 'completed', 'initial_macho_binding_sha256': binding_sha,
@@ -350,7 +414,7 @@ class PayloadControls(unittest.TestCase):
             env={**os.environ, 'GITHUB_SHA': self.binding['root_commit'], 'GITHUB_STEP_SUMMARY': str(summary)},
             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         text = summary.read_text()
-        self.assertLessEqual(len(text.encode()), 2048)
+        self.assertLessEqual(len(text.encode()), 3072 if enumeration else 2048)
         self.assertNotIn('truncated', text)
         self.assertIn(self.binding['root_commit'], text)
         self.assertIn(binding_sha, text)
@@ -360,6 +424,9 @@ class PayloadControls(unittest.TestCase):
         if directories:
             self.assertIn('initial directories=yes', text)
             self.assertIn(f.DIRECTORIES, text)
+        if enumeration:
+            self.assertIn('initial enumeration=yes', text)
+            self.assertIn(f.ENUMERATION, text)
         self.assertIn('Owner pub/retired', text)
         for row in result['cases']:
             stream = row['native']['startup_streams']
@@ -925,6 +992,52 @@ class DirectoryReceiptControls(unittest.TestCase):
             with self.assertRaises(ValueError):
                 f.validate_native(self.native(name), name, *outputs,
                     **{**options, 'directory_output': None if yes else f.DIRECTORIES})
+
+
+class EnumerationReceiptControls(unittest.TestCase):
+    """Model receipt joins only; libc and selected syscall execution stay hosted."""
+    @staticmethod
+    def native(name='signed'):
+        value = DirectoryReceiptControls.native(name)
+        if name == 'signed':
+            stdout = ('\n'.join((f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES, f.DIRECTORIES, f.ENUMERATION)) + '\n').encode()
+            value['startup_streams'].update(stdout_bytes=len(stdout), stdout_sha256=c.reference(stdout)['sha256'])
+        return value
+
+    @classmethod
+    def result(cls, binding):
+        value = DirectoryReceiptControls.result(binding)
+        value.update(format=6, directory_enumeration_qualified=True)
+        for row in value['cases']:
+            row['native'] = cls.native(row['name'])
+            row['enumeration_output'] = f.ENUMERATION if row['name'] == 'signed' else None
+        return value
+
+    def test_enumeration_marker_order_selection_and_refused_images(self):
+        def receive(lines, selected=True):
+            actor = object.__new__(f.InitialActor)
+            actor.pending = bytearray(('\n'.join(lines) + '\n').encode()); actor.records = []
+            return actor.receive_execution(startup_streams=True, regular_file_read=True,
+                                           directory_descriptions=True, directory_enumeration=selected)
+        final = json.dumps(self.native())
+        lines = [f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES, f.DIRECTORIES, f.ENUMERATION, final]
+        self.assertEqual(receive(lines), (self.native(), *lines[:-1]))
+        for changed in (lines[:5] + [f.ENUMERATION, f.DIRECTORIES, final],
+                        lines[:-1] + [f.ENUMERATION, final],
+                        lines[:-2] + [f.ENUMERATION.replace('multi_batch=1', 'multi_batch=0'), final]):
+            with self.assertRaises(ValueError): receive(changed)
+        with self.assertRaises(ValueError): receive(lines, selected=False)
+        for name in c.CASES:
+            yes = name == 'signed'
+            options = {'startup_streams': True, 'stream_output': f.STREAMS if yes else None,
+                'regular_file_read': True, 'file_output': f.FILES if yes else None,
+                'directory_descriptions': True, 'directory_output': f.DIRECTORIES if yes else None,
+                'directory_enumeration': True, 'enumeration_output': f.ENUMERATION if yes else None}
+            outputs = (f.POLICY, f.MEMORY, f.STAT) if yes else (None,) * 3
+            f.validate_native(self.native(name), name, *outputs, **options)
+            with self.assertRaises(ValueError):
+                f.validate_native(self.native(name), name, *outputs,
+                    **{**options, 'enumeration_output': None if yes else f.ENUMERATION})
 
 
 class RecoveryControls(unittest.TestCase):

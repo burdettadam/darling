@@ -1,8 +1,8 @@
-name: Initial directory descriptions on Linux 7.3
+name: Initial directory enumeration on Linux 7.3
 
 on:
   push:
-    branches: [test/sudo-directory-descriptions-linux73]
+    branches: [test/sudo-directory-enumeration-linux73]
 
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   linux73_initial_macho:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-directory-descriptions-linux73'
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-directory-enumeration-linux73'
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 180
@@ -64,6 +64,8 @@ jobs:
             "$GITHUB_WORKSPACE/src/external/darlingserver" cc
           timeout -s KILL 60 sh src/external/xnu/darling/tests/readonly-descriptor/run-host.sh \
             "$GITHUB_WORKSPACE/src/external/darlingserver" cc directories
+          timeout -s KILL 60 sh src/external/xnu/darling/tests/readonly-descriptor/run-host.sh \
+            "$GITHUB_WORKSPACE/src/external/darlingserver" cc enumeration
           timeout -s KILL 60 python3 src/external/xnu/darling/tests/readonly-cwd/run-host.py \
             "$GITHUB_WORKSPACE/src/external/darlingserver"
           timeout -s KILL 60 python3 src/external/xnu/darling/tests/recorded-stat/run-host.py cc
@@ -94,7 +96,7 @@ jobs:
           timeout -s KILL 8100 python3 -I -B tools/upstream-sudo/initial-macho/build.py \
             --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
             --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 \
-            --startup-pipe-streams --regular-file-read --directory-descriptions </dev/null
+            --startup-pipe-streams --regular-file-read --directory-descriptions --directory-enumeration </dev/null
       - name: Run selected native startup and initial Mach-O execution
         id: investigate
         run: |
@@ -115,9 +117,9 @@ jobs:
         run: |
           set -euo pipefail
           {
-            printf '# Initial directory descriptions on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
+            printf '# Initial directory enumeration on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
             printf 'Run: %s:%s\n\nCore build: %s\n\nInitial execution: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$CORE_OUTCOME" "$INVESTIGATION_OUTCOME"
-            printf 'This run checks retained directory descriptions, relative operations, descriptor-based cwd and nested getcwd through exported guest APIs, retaining all initial regular-file, pipe and memory controls. These options are enabled only for this bound test build. Enumeration, writable files, general descriptor import, managed exec and unchanged sudo remain unqualified. No cache or artifact upload is used.\n'
+            printf 'This run checks libc directory enumeration, selected filesystem metadata, multiple refills and directory cookies, retaining all initial directory, regular-file, pipe and memory controls. These options are enabled only for this bound test build. Writable files, general descriptor import, managed exec and unchanged sudo remain unqualified. No cache or artifact upload is used.\n'
           } >> "$GITHUB_STEP_SUMMARY"
           investigation_work="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           python3 - "$investigation_work" <<'PY_SUMMARY'
@@ -168,6 +170,7 @@ jobs:
 
 
           lines = ['\n## Initial directory, file and stream receipt\n']
+          summary_limit = 2048
           try:
               work = Path(sys.argv[1])
               invocation = record(work / 'guest-input.json')
@@ -180,6 +183,8 @@ jobs:
               server = mapping(authority.get('server_startup'))
               initial = mapping(authority.get('initial_macho'))
               binding = mapping(invocation.get('initial_macho'))
+              if binding.get('directory_enumeration') is True:
+                  summary_limit = 3072
               raw = (json.dumps(binding, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode()
               sha = hashlib.sha256(raw).hexdigest()
               source = os.environ.get('GITHUB_SHA', '')
@@ -194,6 +199,8 @@ jobs:
                                  initial.get('regular_file_read_qualified') is True)
               directories_qualified = (files_qualified and binding.get('directory_descriptions') is True and
                                        initial.get('directory_descriptions_qualified') is True)
+              enumeration_qualified = (directories_qualified and binding.get('directory_enumeration') is True and
+                                       initial.get('directory_enumeration_qualified') is True)
               startup_status = status(startup.get('status', failure.get('startup_status')))
               server_status = status(server.get('status', failure.get('server_startup_status')))
               initial_status = status(initial.get('status'))
@@ -207,6 +214,8 @@ jobs:
                         f"Qualified: anonymous memory={flag(guest.get('retained_memory_anonymous_qualified', report.get('retained_memory_anonymous_qualified')))}; "
                         f'initial pipes={flag(qualified)}; initial file reads={flag(files_qualified)}; '
                         f'initial directories={flag(directories_qualified)}.\n']
+              if binding.get('directory_enumeration') is True:
+                  lines.append(f'Qualified: initial enumeration={flag(enumeration_qualified)}.\n')
               rows = initial.get('cases', [])
               rows = rows if isinstance(rows, list) else []
               candidates = [('Server', server.get('error', failure.get('server_startup_error')))]
@@ -267,15 +276,19 @@ jobs:
                   if (isinstance(directory_output, str) and len(directory_output) <= 512 and
                       re.fullmatch(r'MACH_DIRECTORY_DESCRIPTIONS(?: [a-z_]+=[0-9]+)+', directory_output)):
                       lines.append('\nDirectory results: `' + directory_output + '`.')
+                  enumeration_output = signed[0].get('enumeration_output') if len(signed) == 1 else None
+                  if (isinstance(enumeration_output, str) and len(enumeration_output) <= 512 and
+                      re.fullmatch(r'MACH_DIRECTORY_ENUMERATION(?: [a-z_]+=[0-9]+)+', enumeration_output)):
+                      lines.append('\nEnumeration results: `' + enumeration_output + '`.')
               else:
                   lines.append('Initial case receipt unavailable; no initial stream qualification is inferred.')
               lines.append('\nScope: initial selected directories/reads/pipes. Full receipts follow in the job log.')
           except (ValueError, KeyError, TypeError, AttributeError):
               lines += ['Unavailable: execution summary could not be read. No qualification is inferred.']
           summary = '\n'.join(lines) + '\n'
-          if len(summary.encode()) > 2048:
+          if len(summary.encode()) > summary_limit:
               note = '\n[Summary truncated; full execution receipts follow.]\n'
-              summary = summary.encode()[:2048 - len(note.encode())].decode('utf-8', 'ignore') + note
+              summary = summary.encode()[:summary_limit - len(note.encode())].decode('utf-8', 'ignore') + note
           print('::group::composefs-authority-linux73/functional-summary')
           print(summary, end='')
           print('::endgroup::')

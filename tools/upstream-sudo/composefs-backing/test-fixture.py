@@ -32,6 +32,51 @@ class AuthoredPolicy(unittest.TestCase):
         self.assertNotIn('data/a-only', cb)
         self.assertNotIn('data/b-only', ca)
 
+    def test_enumeration_fixture_adds_long_nested_and_empty_members_only_when_selected(self):
+        fixture = run.fixture_module
+        prefix = fixture.ENUMERATION_ROOT + '/'
+        for generation in ('a', 'b'):
+            with self.subTest(generation=generation):
+                baseline, base_contents, base_expected = fixture.authored(b'inert-test-payload', generation,
+                    authority=True, regular_file_read=True)
+                policy, contents, expected = fixture.authored(b'inert-test-payload', generation,
+                    authority=True, regular_file_read=True, directory_enumeration=True)
+                self.assertFalse(any(name.startswith(prefix) for name in base_expected))
+                self.assertEqual({name: expected[name] for name in base_expected}, base_expected)
+                self.assertEqual({name: contents[name] for name in base_contents}, base_contents)
+                self.assertEqual([row for row in policy['entries']
+                    if row['path'] != fixture.ENUMERATION_ROOT and not row['path'].startswith(prefix)],
+                    baseline['entries'])
+                self.assertEqual(policy['regular_aliases'], baseline['regular_aliases'])
+                children = {name[len(prefix):]: value for name, value in expected.items()
+                    if name.startswith(prefix) and '/' not in name[len(prefix):]}
+                names = {fixture.enumeration_name(index) for index in range(96)}
+                self.assertEqual(set(children), names | {'empty', 'nested', 'nested-link', 'leaf-link'})
+                self.assertTrue(all(len(name.encode('ascii')) == 255 for name in names))
+                self.assertTrue(all(children[name]['type'] == 'file' for name in names))
+                self.assertTrue(all(contents[prefix + name] == base_contents['bin/task'] for name in names))
+                self.assertEqual(contents[prefix + 'nested/leaf'], base_contents['bin/task'])
+                self.assertEqual(children['empty']['type'], 'directory')
+                self.assertFalse(any(name.startswith(prefix + 'empty/') for name in expected))
+                self.assertEqual(children['nested']['type'], 'directory')
+                self.assertEqual(expected[prefix + 'nested/leaf']['type'], 'file')
+                self.assertEqual(children['nested-link']['target'], 'nested')
+                self.assertEqual(children['leaf-link']['target'], 'nested/leaf')
+                record_names = list(children) + ['.', '..']
+                self.assertEqual(len(record_names), 102)
+                for header, alignment in ((8, 4), (21, 8)):
+                    encoded_bytes = sum((header + len(name) + 1 + alignment - 1) // alignment * alignment
+                                        for name in record_names)
+                    self.assertGreater(encoded_bytes, 3 * 8192)
+
+    def test_enumeration_fixture_requires_its_composed_profile(self):
+        fixture = run.fixture_module
+        for options in ({'directory_enumeration': True},
+                        {'authority': True, 'directory_enumeration': True},
+                        {'authority': True, 'regular_file_read': True, 'directory_enumeration': 1}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                fixture.authored(b'inert-test-payload', 'a', **options)
+
 
 class SourceFdTrace(unittest.TestCase):
     def observe(self, lines):

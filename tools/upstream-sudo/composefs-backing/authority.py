@@ -153,7 +153,7 @@ def selected_policy(generation, destination):
             'original_manifest_sha256': sha256(original), 'test_only_policy_copy': True}
 
 
-def prepare(root, checkout, payload, commands, *, regular_file_read=False):
+def prepare(root, checkout, payload, commands, *, regular_file_read=False, directory_enumeration=False):
     code = root / 'code'
     code.mkdir(mode=0o700)
     for name in shared.spec.PROGRAMS:
@@ -167,7 +167,7 @@ def prepare(root, checkout, payload, commands, *, regular_file_read=False):
         base.mkdir(mode=0o700)
         source_generation = 'b' if label == 'b' else 'a'
         policy, contents, expected = backing.fixture_module.authored(payload, source_generation, authority=True,
-                                                                    regular_file_read=regular_file_read)
+            regular_file_read=regular_file_read, directory_enumeration=directory_enumeration)
         if label == 'policy-only':
             for entry in policy['entries']:
                 if entry['path'] == 'private/config':
@@ -480,7 +480,8 @@ def run(args):
         pin = os.open(root, native.DIRECTORY)
         commands = []
         fixture = prepare(root, args.checkout, payload, commands,
-                          regular_file_read=initial_enabled and initial_binding.get('regular_file_read', False))
+                          regular_file_read=initial_enabled and initial_binding.get('regular_file_read', False),
+                          directory_enumeration=initial_enabled and initial_binding.get('directory_enumeration', False))
         fixture.update(runtime=runtime, probe=root / 'code/composefs-probe',
                        mount_helper=root / 'code/darling-composefs-mount',
                        mount_helper_sha256=args.mount_helper_sha256,

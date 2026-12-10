@@ -144,6 +144,20 @@ def server_payload(directory, value):
 
 
 class ContractTests(unittest.TestCase):
+    def test_enumeration_profile_retains_directory_and_counted_memory_bindings(self):
+        value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
+        value['initial_macho'].update(format=5, startup_pipe_streams=True, regular_file_read=True,
+                                      directory_descriptions=True, directory_enumeration=True)
+        api.validate_contract(value)
+        self.assertEqual(api.vm_commandline(value, 'f' * 64).split().count(api.RETAINED_MEMORY_PARAMETER), 1)
+        for change in ('directory_descriptions', 'regular_file_read'):
+            malformed = copy.deepcopy(value)
+            del malformed['initial_macho'][change]
+            with self.subTest(change=change), self.assertRaises(ValueError): api.validate_contract(malformed)
+        old = contract(True, server_startup=True, initial_macho=True)
+        old['initial_macho'].update(value['initial_macho'])
+        with self.assertRaisesRegex(ValueError, 'counted-memory controls'): api.validate_contract(old)
+
     def test_directory_profile_retains_the_file_and_memory_bindings(self):
         value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
         value['initial_macho'].update(format=4, startup_pipe_streams=True, regular_file_read=True,
@@ -336,7 +350,7 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(api.workflow_profile(authority=True, server_startup=True),
                          (api.AUTHORITY_REF, api.AUTHORITY_WORKFLOW))
         self.assertEqual(api.workflow_profile(authority=True, server_startup=True, initial_macho=True),
-                         ('refs/heads/test/sudo-directory-descriptions-linux73', 'Initial directory descriptions on Linux 7.3'))
+                         ('refs/heads/test/sudo-directory-enumeration-linux73', 'Initial directory enumeration on Linux 7.3'))
         for options in ({'server_startup': True}, {'initial_macho': True},
                         {'authority': True, 'initial_macho': True}):
             with self.subTest(options=options), self.assertRaises(ValueError):

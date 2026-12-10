@@ -7,6 +7,50 @@ startup child. Its optional `caller-memory` mode checks guest identity and
 named-entry shared memory. The signed Mach-O invocation succeeds; unsigned and
 modified copies are refused by the existing signing gate.
 
+## Initial directory-enumeration profile
+
+`build.py --startup-pipe-streams --regular-file-read --directory-descriptions
+--directory-enumeration` selects `caller-enumeration`, binding format 5 and
+three-case result format 6. It adds the default-OFF
+`DARLING_TEST_PUBLIC_ENUMERATION` switch and requires the preceding directory,
+file and stream profiles. Older profiles retain their exact schemas and output.
+
+The selected directory view comes from the immutable recorded graph. Directory
+aliases share an enumeration position through their existing open description;
+independent opens keep separate positions. Entries use recorded file identity
+and type, with dot entries rooted in that graph. Position cookies are opaque
+within the retained generation. The public interfaces do not promise backing
+filesystem order or regular-file byte arithmetic.
+
+The signed guest exercises the existing libc `opendir`, `readdir`, `fdopendir`,
+`closedir`, `telldir`, `seekdir` and `rewinddir`, plus both raw directory layouts.
+An explicit fixture adds 96 maximum-length filenames, an empty directory, a
+nested directory and two symlinks: 102 immediate entries including dot entries.
+It requires multiple refills, recorded metadata agreement, alias and independent
+positions, and hardlink identity using the earlier fixture. Selected `statfs`
+metadata supports libc's existing mount checks without exposing the native
+lease filesystem or inventing unavailable capacity metrics.
+
+Counted delivery writes one complete-record batch, then its starting cookie,
+before committing the shared cursor. A short or failed write returns `EFAULT`
+without advancing it. Bytes already copied may remain in guest memory; no
+memory rollback is claimed. A zero-byte directory result supplies EOF; the
+optional wide EOF footer remains untouched.
+
+Only an exact-source hosted result qualifies this profile. The compact summary
+has a 3 KiB bound for enumeration and retains all three image cases, output
+hashes and preceding markers. Earlier profiles retain their 2 KiB bound. The
+full receipts remain in the job log. Writable namespace changes, arbitrary
+descriptor imports, later process transitions, full public file I/O and unchanged
+sudo remain separate gates.
+
+Provenance: the pinned open-source libc and public target headers, and Apple's
+documented [getdirentries](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/getdirentries.2.html),
+[directory stream](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/readdir.3.html)
+and [statfs](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/statfs.2.html)
+contracts. The implementation and fixture are project-authored; no native
+directory listing or application-specific fallback defines the selected view.
+
 ## Initial directory-description profile
 
 `build.py --startup-pipe-streams --regular-file-read --directory-descriptions`

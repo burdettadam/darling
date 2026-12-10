@@ -11,6 +11,16 @@
 #error "Directory acceptance requires the composed file, stream, stat and Mach VM profiles"
 #endif
 
+#if defined(DARLING_POLICY_PUBLIC_ENUMERATION) && !defined(DARLING_POLICY_PUBLIC_DIRECTORY)
+#error "Enumeration acceptance requires the selected directory profile"
+#endif
+
+#ifdef DARLING_POLICY_PUBLIC_ENUMERATION
+#include <dirent.h>
+#include <stdint.h>
+#include <sys/mount.h>
+#endif
+
 #ifdef DARLING_POLICY_PUBLIC_DIRECTORY
 #include <sys/param.h>
 #endif
@@ -813,6 +823,602 @@ cleanup:
 }
 #endif
 
+#ifdef DARLING_POLICY_PUBLIC_ENUMERATION
+enum { enumeration_members = 102, enumeration_files = 96, enumeration_batch = 8192 };
+static const char enumeration_root[] = "/data/enumeration";
+
+struct enumeration_entry {
+    uint64_t inode;
+    unsigned short length, record_length;
+    unsigned char type;
+    char name[256];
+};
+struct enumeration_identity { uint64_t inode; unsigned char type; };
+struct enumeration_positions {
+    long early, late;
+    struct enumeration_entry first, early_next, late_next;
+};
+union enumeration_base { long legacy; off_t wide; unsigned char bytes[8]; };
+static int (*enumeration_legacy)(int, char*, unsigned int, long*);
+static ssize_t (*enumeration_wide)(int, void*, size_t, off_t*);
+
+_Static_assert(sizeof(long) == 8 && sizeof(off_t) == 8,
+    "Initial enumeration acceptance uses the declared x86_64 base-cookie layouts");
+
+#define ENUM_REQUIRE(condition, label) \
+    do { if (!(condition)) { failure = label; saved_errno = errno; goto cleanup; } } while (0)
+
+static ssize_t enumeration_read(int descriptor, int wide, void *buffer, size_t capacity, void *base)
+{
+    return wide ? enumeration_wide(descriptor, buffer, capacity, (off_t*)base) :
+        enumeration_legacy(descriptor, (char*)buffer, (unsigned int)capacity, (long*)base);
+}
+
+static off_t enumeration_base_value(const union enumeration_base *base)
+{
+    off_t value;
+    memcpy(&value, base->bytes, sizeof(value));
+    return value;
+}
+
+static int enumeration_index(const char *name)
+{
+    if (strlen(name) == 255 && !memcmp(name, "item-", 5) && name[8] == '-') {
+        unsigned index = 0;
+        for (unsigned at = 5; at < 8; ++at) {
+            if (name[at] < '0' || name[at] > '9') return -1;
+            index = index * 10 + (unsigned)(name[at] - '0');
+        }
+        for (unsigned at = 9; at < 255; ++at)
+            if (name[at] != 'x') return -1;
+        return index < enumeration_files ? (int)index : -1;
+    }
+    const char *others[] = {".", "..", "empty", "nested", "nested-link", "leaf-link"};
+    for (unsigned index = 0; index < sizeof(others) / sizeof(others[0]); ++index)
+        if (!strcmp(name, others[index])) return enumeration_files + (int)index;
+    return -1;
+}
+
+static int enumeration_accept(int descriptor, const struct enumeration_entry *entry,
+    struct enumeration_identity *identities, unsigned char *seen)
+{
+    const int index = enumeration_index(entry->name);
+    if (index < 0 || !entry->inode || !entry->length || entry->length > 255 ||
+        strlen(entry->name) != entry->length || (seen && seen[index])) return 0;
+    const unsigned char type = index < enumeration_files ? DT_REG : index < enumeration_files + 4 ? DT_DIR : DT_LNK;
+    if (entry->type != type) return 0;
+    if (!identities[index].inode) {
+        struct stat state;
+        if (fstatat(descriptor, entry->name, &state, AT_SYMLINK_NOFOLLOW) ||
+            (uint64_t)state.st_ino != entry->inode ||
+            (type == DT_REG && !S_ISREG(state.st_mode)) ||
+            (type == DT_DIR && !S_ISDIR(state.st_mode)) ||
+            (type == DT_LNK && !S_ISLNK(state.st_mode))) return 0;
+        identities[index].inode = entry->inode;
+        identities[index].type = type;
+    }
+    if (identities[index].inode != entry->inode || identities[index].type != type) return 0;
+    if (seen) seen[index] = 1;
+    return 1;
+}
+
+static int enumeration_from_libc(const struct dirent *source, struct enumeration_entry *entry)
+{
+    const size_t length = strnlen(source->d_name, sizeof(entry->name));
+    if (!length || length >= sizeof(entry->name) || source->d_namlen != length) return 0;
+    memset(entry, 0, sizeof(*entry));
+    entry->inode = source->d_ino; entry->type = source->d_type;
+    entry->length = (unsigned short)length; entry->record_length = source->d_reclen;
+    memcpy(entry->name, source->d_name, length + 1);
+    return 1;
+}
+
+static int enumeration_same(const struct enumeration_entry *left, const struct enumeration_entry *right)
+{
+    return left->inode == right->inode && left->type == right->type &&
+        left->length == right->length && !strcmp(left->name, right->name);
+}
+
+static int enumeration_decode(const unsigned char *bytes, size_t available, int wide,
+    struct enumeration_entry *entry)
+{
+    const size_t name_offset = wide ? 21 : 8, alignment = wide ? 8 : 4;
+    if (available <= name_offset) return 0;
+    memset(entry, 0, sizeof(*entry));
+    memcpy(&entry->record_length, bytes + (wide ? 16 : 4), 2);
+    if (wide) {
+        memcpy(&entry->inode, bytes, 8); memcpy(&entry->length, bytes + 18, 2);
+        entry->type = bytes[20];
+    } else {
+        uint32_t inode;
+        memcpy(&inode, bytes, 4); entry->inode = inode;
+        entry->length = bytes[7]; entry->type = bytes[6];
+    }
+    if (!entry->record_length || entry->record_length % alignment || entry->record_length > available ||
+        !entry->length || entry->length > 255 || name_offset + entry->length + 1 > entry->record_length ||
+        bytes[name_offset + entry->length] || memchr(bytes + name_offset, 0, entry->length) ||
+        memchr(bytes + name_offset, '/', entry->length)) return 0;
+    memcpy(entry->name, bytes + name_offset, entry->length + 1);
+    return 1;
+}
+
+static int enumeration_batch_members(int descriptor, int wide, const unsigned char *bytes, size_t count,
+    struct enumeration_identity *identities, unsigned char *seen, unsigned *members)
+{
+    size_t offset = 0;
+    while (offset < count) {
+        struct enumeration_entry entry;
+        if (!enumeration_decode(bytes + offset, count - offset, wide, &entry) ||
+            !enumeration_accept(descriptor, &entry, identities, seen)) return 0;
+        offset += entry.record_length; ++*members;
+    }
+    return offset == count;
+}
+
+static int enumeration_same_batch(const unsigned char *left, size_t left_size,
+    const unsigned char *right, size_t right_size, int wide)
+{
+    size_t a = 0, b = 0;
+    while (a < left_size && b < right_size) {
+        struct enumeration_entry first, second;
+        if (!enumeration_decode(left + a, left_size - a, wide, &first) ||
+            !enumeration_decode(right + b, right_size - b, wide, &second) ||
+            !enumeration_same(&first, &second)) return 0;
+        a += first.record_length; b += second.record_length;
+    }
+    return a == left_size && b == right_size;
+}
+
+static const char *enumeration_libc_scan(DIR *stream, struct enumeration_identity *identities,
+    struct enumeration_positions *positions, unsigned *actual)
+{
+    unsigned char seen[enumeration_members] = {0};
+    for (unsigned count = 0; count <= enumeration_members; ++count) {
+        if (positions && (count == 7 || count == 70)) {
+            const long token = telldir(stream);
+            if (token == -1) return "save libc directory position";
+            if (count == 7) positions->early = token; else positions->late = token;
+        }
+        errno = 0;
+        const struct dirent *next = readdir(stream);
+        if (!next) {
+            if (errno || count != enumeration_members) return "libc enumeration count and ordinary EOF";
+            for (unsigned index = 0; index < enumeration_members; ++index)
+                if (!seen[index]) return "libc enumeration omitted an authored member";
+            errno = 0;
+            if (readdir(stream) || errno) return "libc repeated EOF preserves errno";
+            *actual = count;
+            return NULL;
+        }
+        struct enumeration_entry entry;
+        if (!enumeration_from_libc(next, &entry) ||
+            !enumeration_accept(dirfd(stream), &entry, identities, seen))
+            return "libc names, types and selected stat identities";
+        if (positions) {
+            if (!count) positions->first = entry;
+            if (count == 7) positions->early_next = entry;
+            if (count == 70) positions->late_next = entry;
+        }
+    }
+    return "libc enumeration exceeds its authored membership";
+}
+
+static int enumeration_next_is(DIR *stream, const struct enumeration_entry *expected)
+{
+    const struct dirent *next = readdir(stream);
+    struct enumeration_entry actual;
+    return next && enumeration_from_libc(next, &actual) && enumeration_same(expected, &actual);
+}
+
+static const char *enumeration_small_directory(const char *path, int nested)
+{
+    DIR *stream = opendir(path);
+    if (!stream) return "open nested or empty directory through libc";
+    unsigned seen = 0, count = 0;
+    const char *failure = NULL;
+    int saved_errno = 0;
+    for (; count < 4; ++count) {
+        errno = 0;
+        const struct dirent *entry = readdir(stream);
+        if (!entry) { ENUM_REQUIRE(errno == 0, "nested or empty directory EOF"); break; }
+        const unsigned bit = !strcmp(entry->d_name, ".") ? 1 : !strcmp(entry->d_name, "..") ? 2 :
+            nested && !strcmp(entry->d_name, "leaf") ? 4 : 0;
+        struct stat state;
+        ENUM_REQUIRE(bit && !(seen & bit) && !fstatat(dirfd(stream), entry->d_name, &state, AT_SYMLINK_NOFOLLOW) &&
+            entry->d_ino == state.st_ino && entry->d_type == (bit == 4 ? DT_REG : DT_DIR),
+            "nested and empty directory membership and identity");
+        seen |= bit;
+    }
+    ENUM_REQUIRE(count == (nested ? 3 : 2) && seen == (nested ? 7 : 3),
+        "nested and empty directory exact membership");
+cleanup:
+    if (closedir(stream) && !failure) { failure = "close nested or empty stream"; saved_errno = errno; }
+    if (failure) errno = saved_errno;
+    return failure;
+}
+
+static const char *enumeration_hardlinks(void)
+{
+    DIR *stream = opendir("/bin");
+    if (!stream) return "open authored hardlink directory";
+    uint64_t identity[3] = {0};
+    const char *failure = NULL;
+    int saved_errno = 0, ended = 0;
+    for (unsigned count = 0; count < 4096; ++count) {
+        errno = 0;
+        const struct dirent *entry = readdir(stream);
+        if (!entry) { ENUM_REQUIRE(errno == 0, "hardlink directory EOF"); ended = 1; break; }
+        const int index = !strcmp(entry->d_name, "task") ? 0 : !strcmp(entry->d_name, "task-alias") ? 1 :
+            !strcmp(entry->d_name, "task-independent") ? 2 : -1;
+        if (index >= 0) {
+            struct stat state;
+            ENUM_REQUIRE(!identity[index] && entry->d_type == DT_REG &&
+                !fstatat(dirfd(stream), entry->d_name, &state, 0) && entry->d_ino == state.st_ino &&
+                state.st_nlink == (index == 2 ? 1 : 2), "hardlink enumeration agrees with selected stat");
+            identity[index] = entry->d_ino;
+        }
+    }
+    ENUM_REQUIRE(ended && identity[0] && identity[0] == identity[1] && identity[2] && identity[0] != identity[2],
+        "hardlink aliases and equal-content independent identity");
+cleanup:
+    if (closedir(stream) && !failure) { failure = "close hardlink directory stream"; saved_errno = errno; }
+    if (failure) errno = saved_errno;
+    return failure;
+}
+
+static void enumeration_close(int *descriptor, const char **failure, int *saved_errno)
+{
+    if (*descriptor >= 0 && close(*descriptor) && !*failure) {
+        *failure = "close owned enumeration descriptor"; *saved_errno = errno;
+    }
+    *descriptor = -1;
+}
+
+static const char *enumeration_raw_scan(int descriptor, int wide,
+    struct enumeration_identity *identities)
+{
+    unsigned char bytes[enumeration_batch + 8], seen[enumeration_members] = {0};
+    unsigned members = 0, batches = 0;
+    for (unsigned attempt = 0; attempt <= enumeration_members; ++attempt) {
+        const off_t before = lseek(descriptor, 0, SEEK_CUR);
+        if (before == (off_t)-1) return "query raw directory cookie";
+        union enumeration_base base;
+        memset(&base, 0x6d, sizeof(base)); memset(bytes, 0x6d, sizeof(bytes));
+        const ssize_t count = enumeration_read(descriptor, wide, bytes, enumeration_batch, &base);
+        if (count < 0 || count > enumeration_batch || enumeration_base_value(&base) != before)
+            return "raw directory count and block-start cookie";
+        for (size_t index = (size_t)count; index < sizeof(bytes); ++index)
+            if (bytes[index] != 0x6d) return "raw directory output preserves its unused suffix";
+        if (!count) {
+            if (members != enumeration_members || batches < 4 || lseek(descriptor, 0, SEEK_CUR) != before)
+                return "raw multi-batch membership and stable EOF cookie";
+            for (unsigned index = 0; index < enumeration_members; ++index)
+                if (!seen[index]) return "raw directory omitted an authored member";
+            memset(&base, 0x6d, sizeof(base));
+            if (enumeration_read(descriptor, wide, NULL, enumeration_batch, &base) != 0 ||
+                enumeration_base_value(&base) != before) return "raw EOF does not inspect the data buffer";
+            return NULL;
+        }
+        if (!enumeration_batch_members(descriptor, wide, bytes, (size_t)count, identities, seen, &members) ||
+            lseek(descriptor, 0, SEEK_CUR) == before) return "raw ABI projection and advancing complete records";
+        ++batches;
+    }
+    return "raw directory iteration exceeds its authored bound";
+}
+
+static int enumeration_retry(int descriptor, int wide, const unsigned char *expected, size_t expected_size)
+{
+    unsigned char bytes[enumeration_batch];
+    union enumeration_base base;
+    if (lseek(descriptor, 0, SEEK_CUR) != 0) return 0;
+    const ssize_t count = enumeration_read(descriptor, wide, bytes, sizeof(bytes), &base);
+    return count > 0 && count <= enumeration_batch && enumeration_base_value(&base) == 0 &&
+        enumeration_same_batch(expected, expected_size, bytes, (size_t)count, wide);
+}
+
+static const char *enumeration_raw_checks(int wide, struct enumeration_identity *identities)
+{
+    int descriptor = -1, alias = -1, independent = -1, file = -1, closed = -1;
+    unsigned char first[enumeration_batch], second[enumeration_batch], again[enumeration_batch];
+    unsigned char seen[enumeration_members] = {0};
+    unsigned members = 0;
+    unsigned char *guard = MAP_FAILED;
+    const long page = sysconf(_SC_PAGESIZE);
+    const char *failure = NULL;
+    int saved_errno = 0;
+    union enumeration_base base;
+    struct enumeration_entry first_entry, second_entry;
+    descriptor = open(enumeration_root, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    independent = open(enumeration_root, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    ENUM_REQUIRE(descriptor >= 0 && independent >= 0 && (alias = dup(descriptor)) >= 0,
+        "open raw directory descriptions and alias");
+    const ssize_t first_count = enumeration_read(descriptor, wide, first, sizeof(first), &base);
+    ENUM_REQUIRE(first_count > 0 && first_count <= enumeration_batch && enumeration_base_value(&base) == 0 &&
+        enumeration_batch_members(descriptor, wide, first, (size_t)first_count, identities, seen, &members),
+        "first raw batch has selected record identities");
+    const off_t second_cookie = lseek(alias, 0, SEEK_CUR);
+    ENUM_REQUIRE(second_cookie != (off_t)-1 && second_cookie != 0 &&
+        lseek(descriptor, 0, SEEK_CUR) == second_cookie, "raw aliases share the first advanced cookie");
+    const ssize_t second_count = enumeration_read(alias, wide, second, sizeof(second), &base);
+    ENUM_REQUIRE(second_count > 0 && second_count <= enumeration_batch &&
+        enumeration_base_value(&base) == second_cookie &&
+        enumeration_batch_members(alias, wide, second, (size_t)second_count, identities, seen, &members) &&
+        lseek(descriptor, 0, SEEK_CUR) == lseek(alias, 0, SEEK_CUR),
+        "raw aliases continue without repeated entries");
+    ssize_t count = enumeration_read(independent, wide, again, sizeof(again), &base);
+    ENUM_REQUIRE(count > 0 && count <= enumeration_batch && enumeration_base_value(&base) == 0 &&
+        enumeration_same_batch(first, (size_t)first_count, again, (size_t)count, wide),
+        "an independent directory open retains its own starting position");
+    ENUM_REQUIRE(lseek(descriptor, second_cookie, SEEK_SET) == second_cookie &&
+        lseek(alias, 0, SEEK_CUR) == second_cookie, "restore an issued raw block cookie through an alias");
+    count = enumeration_read(descriptor, wide, again, sizeof(again), &base);
+    ENUM_REQUIRE(count > 0 && count <= enumeration_batch && enumeration_base_value(&base) == second_cookie &&
+        enumeration_same_batch(second, (size_t)second_count, again, (size_t)count, wide),
+        "restored raw cookie reproduces its observed batch");
+    enumeration_close(&descriptor, &failure, &saved_errno);
+    ENUM_REQUIRE(!failure && lseek(alias, 0, SEEK_SET) == 0,
+        "remaining raw alias survives the original close and rewinds");
+    ENUM_REQUIRE(!(failure = enumeration_raw_scan(alias, wide, identities)), failure);
+
+    ENUM_REQUIRE(enumeration_decode(first, (size_t)first_count, wide, &first_entry) &&
+        enumeration_decode(first + first_entry.record_length, (size_t)first_count - first_entry.record_length,
+                           wide, &second_entry), "observed complete records for exact-size and fault controls");
+    ENUM_REQUIRE(lseek(independent, 0, SEEK_SET) == 0, "rewind independent size-control stream");
+    memset(&base, 0x6d, sizeof(base)); memset(again, 0x6d, sizeof(again));
+    union enumeration_base untouched_base = base;
+    errno = 0;
+    ENUM_REQUIRE(enumeration_read(independent, wide, again, first_entry.record_length - 1, &base) == -1 &&
+        errno == EINVAL && !memcmp(&base, &untouched_base, sizeof(base)) && again[0] == 0x6d &&
+        lseek(independent, 0, SEEK_CUR) == 0, "undersized next record leaves output and cursor unchanged");
+    count = enumeration_read(independent, wide, again, first_entry.record_length, &base);
+    struct enumeration_entry exact;
+    ENUM_REQUIRE(count == first_entry.record_length && enumeration_base_value(&base) == 0 &&
+        enumeration_decode(again, (size_t)count, wide, &exact) && enumeration_same(&first_entry, &exact),
+        "an exact record-sized buffer returns one complete record");
+    const off_t exact_cookie = lseek(independent, 0, SEEK_CUR);
+    errno = 0;
+    ENUM_REQUIRE(enumeration_read(independent, wide, NULL, 0, &base) == -1 && errno == EINVAL &&
+        lseek(independent, 0, SEEK_CUR) == exact_cookie, "zero raw capacity is refused without progress");
+
+    ENUM_REQUIRE(page >= 4096 && page <= 1024 * 1024, "bounded enumeration fault pages");
+    guard = mmap(NULL, (size_t)page * 2, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
+    ENUM_REQUIRE(guard != MAP_FAILED && mprotect(guard + page, (size_t)page, PROT_NONE) == 0,
+        "prepare inaccessible enumeration destinations");
+    for (unsigned fault = 0; fault < 5; ++fault) {
+        ENUM_REQUIRE(lseek(independent, 0, SEEK_SET) == 0, "rewind before a controlled directory fault");
+        memset(&base, 0x6d, sizeof(base)); untouched_base = base;
+        void *output = again, *base_output = &base;
+        if (fault == 0) output = NULL;
+        if (fault == 1) output = guard + page - (first_entry.record_length - 1);
+        if (fault == 2) {
+            const size_t prefix = first_entry.record_length + second_entry.record_length / 2;
+            ENUM_REQUIRE(prefix < (size_t)page, "bounded mid-record destination");
+            output = guard + page - prefix;
+        }
+        if (fault == 3) base_output = NULL;
+        if (fault == 4) base_output = guard + page - 4;
+        errno = 0;
+        ENUM_REQUIRE(enumeration_read(independent, wide, output, enumeration_batch, base_output) == -1 &&
+            errno == EFAULT && lseek(independent, 0, SEEK_CUR) == 0,
+            "data or base-cookie delivery fault preserves the directory cursor");
+        if (fault < 3)
+            ENUM_REQUIRE(!memcmp(&base, &untouched_base, sizeof(base)),
+                "data delivery failure does not attempt the base-cookie write");
+        ENUM_REQUIRE(enumeration_retry(independent, wide, first, (size_t)first_count),
+            "clean retry after a delivery fault starts at the unchanged record");
+    }
+    ENUM_REQUIRE(lseek(independent, 0, SEEK_SET) == 0 &&
+        mprotect(guard, (size_t)page, PROT_READ) == 0, "prepare read-only enumeration destination");
+    memset(&base, 0x6d, sizeof(base)); untouched_base = base;
+    errno = 0;
+    ENUM_REQUIRE(enumeration_read(independent, wide, guard, enumeration_batch, &base) == -1 && errno == EFAULT &&
+        !memcmp(&base, &untouched_base, sizeof(base)) &&
+        enumeration_retry(independent, wide, first, (size_t)first_count),
+        "read-only enumeration destination refuses delivery without advancing");
+
+    closed = fcntl(independent, F_DUPFD_CLOEXEC, 64);
+    ENUM_REQUIRE(closed >= 64 && close(closed) == 0, "prepare a closed raw directory slot");
+    const int invalid[] = {-1, closed}; closed = -1;
+    for (unsigned index = 0; index < 2; ++index) {
+        errno = 0;
+        ENUM_REQUIRE(enumeration_read(invalid[index], wide, again, sizeof(again), &base) == -1 && errno == EBADF,
+            "raw enumeration refuses invalid and closed descriptors");
+    }
+    file = open("/private/config", O_RDONLY | O_CLOEXEC);
+    ENUM_REQUIRE(file >= 0, "open a regular descriptor for directory refusal");
+    errno = 0;
+    ENUM_REQUIRE(enumeration_read(file, wide, again, sizeof(again), &base) == -1 && errno == ENOTDIR &&
+        lseek(file, 0, SEEK_CUR) == 0, "raw enumeration refuses a regular file without changing its offset");
+cleanup:
+    enumeration_close(&descriptor, &failure, &saved_errno);
+    enumeration_close(&alias, &failure, &saved_errno);
+    enumeration_close(&independent, &failure, &saved_errno);
+    enumeration_close(&file, &failure, &saved_errno);
+    enumeration_close(&closed, &failure, &saved_errno);
+    if (guard != MAP_FAILED && munmap(guard, (size_t)page * 2) && !failure) {
+        failure = "release enumeration destination pages"; saved_errno = errno;
+    }
+    if (failure) errno = saved_errno;
+    return failure;
+}
+
+static int enumeration_filesystem_valid(const struct statfs *value, uint64_t device)
+{
+    int32_t identity[2];
+    if (sizeof(value->f_fsid) != sizeof(identity)) return 0;
+    memcpy(identity, &value->f_fsid, sizeof(identity));
+    if ((uint64_t)identity[0] != device || identity[1] != 0 || value->f_flags != MNT_RDONLY ||
+        value->f_files < enumeration_members || value->f_files == UINT64_MAX ||
+        value->f_bsize != UINT32_MAX || value->f_iosize != -1 ||
+        value->f_blocks != UINT64_MAX || value->f_bfree != UINT64_MAX ||
+        value->f_bavail != UINT64_MAX || value->f_ffree != UINT64_MAX ||
+        value->f_owner != (uid_t)-1 || value->f_type != UINT32_MAX || value->f_fssubtype != UINT32_MAX ||
+        strnlen(value->f_fstypename, sizeof(value->f_fstypename)) != 8 ||
+        strcmp(value->f_fstypename, "recorded") ||
+        strnlen(value->f_mntonname, sizeof(value->f_mntonname)) != 1 || strcmp(value->f_mntonname, "/") ||
+        strnlen(value->f_mntfromname, sizeof(value->f_mntfromname)) != 41 ||
+        memcmp(value->f_mntfromname, "recorded:", 9)) return 0;
+    for (unsigned index = 9; index < 41; ++index)
+        if (!((value->f_mntfromname[index] >= '0' && value->f_mntfromname[index] <= '9') ||
+              (value->f_mntfromname[index] >= 'a' && value->f_mntfromname[index] <= 'f'))) return 0;
+    return 1;
+}
+
+static int enumeration_same_filesystem(const struct statfs *left, const struct statfs *right)
+{
+    return left->f_bsize == right->f_bsize && left->f_iosize == right->f_iosize &&
+        left->f_blocks == right->f_blocks && left->f_bfree == right->f_bfree &&
+        left->f_bavail == right->f_bavail && left->f_files == right->f_files && left->f_ffree == right->f_ffree &&
+        !memcmp(&left->f_fsid, &right->f_fsid, sizeof(left->f_fsid)) &&
+        left->f_owner == right->f_owner && left->f_type == right->f_type &&
+        left->f_flags == right->f_flags && left->f_fssubtype == right->f_fssubtype &&
+        !strncmp(left->f_fstypename, right->f_fstypename, sizeof(left->f_fstypename)) &&
+        !strncmp(left->f_mntonname, right->f_mntonname, sizeof(left->f_mntonname)) &&
+        !strncmp(left->f_mntfromname, right->f_mntfromname, sizeof(left->f_mntfromname));
+}
+
+static const char *enumeration_filesystem(void)
+{
+    int descriptor = -1, alias = -1, file = -1;
+    struct statfs expected, actual;
+    struct stat state;
+    const char *failure = NULL;
+    int saved_errno = 0;
+    descriptor = open(enumeration_root, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    file = open("/private/config", O_RDONLY | O_CLOEXEC);
+    ENUM_REQUIRE(descriptor >= 0 && file >= 0 && (alias = dup(descriptor)) >= 0 &&
+        fstat(descriptor, &state) == 0 && fstatfs(descriptor, &expected) == 0 &&
+        enumeration_filesystem_valid(&expected, state.st_dev),
+        "selected filesystem identity, readonly flags and explicit unavailable metrics");
+    const char *paths[] = {"/", enumeration_root, "/data/enumeration/nested", "/data/enumeration/nested-link",
+                           "/private/config", "/config-link"};
+    for (unsigned index = 0; index < sizeof(paths) / sizeof(paths[0]); ++index)
+        ENUM_REQUIRE(statfs(paths[index], &actual) == 0 && enumeration_same_filesystem(&expected, &actual),
+            "path statfs agrees across selected directories, files and links");
+    ENUM_REQUIRE(fstatfs(file, &actual) == 0 && enumeration_same_filesystem(&expected, &actual) &&
+        fstatfs(alias, &actual) == 0 && enumeration_same_filesystem(&expected, &actual),
+        "regular and alias descriptors identify the same selected filesystem");
+    const int closed = descriptor;
+    enumeration_close(&descriptor, &failure, &saved_errno);
+    ENUM_REQUIRE(!failure && fstatfs(alias, &actual) == 0 && enumeration_same_filesystem(&expected, &actual),
+        "filesystem metadata survives original directory close");
+    errno = 0;
+    ENUM_REQUIRE(fstatfs(closed, &actual) == -1 && errno == EBADF, "fstatfs refuses a closed descriptor");
+    errno = 0;
+    ENUM_REQUIRE(fstatfs(-1, &actual) == -1 && errno == EBADF, "fstatfs refuses an invalid descriptor");
+    errno = 0;
+    ENUM_REQUIRE(fstatfs(alias, NULL) == -1 && errno == EFAULT, "fstatfs rejects an invalid destination");
+    errno = 0;
+    ENUM_REQUIRE(statfs(NULL, &actual) == -1 && errno == EFAULT, "statfs rejects an invalid pathname");
+    errno = 0;
+    ENUM_REQUIRE(statfs("/data/enumeration/absent", &actual) == -1 && errno == ENOENT,
+        "statfs preserves missing-path errors");
+    errno = 0;
+    ENUM_REQUIRE(statfs("/private/config/child", &actual) == -1 && errno == ENOTDIR,
+        "statfs preserves non-directory traversal errors");
+cleanup:
+    enumeration_close(&descriptor, &failure, &saved_errno);
+    enumeration_close(&alias, &failure, &saved_errno);
+    enumeration_close(&file, &failure, &saved_errno);
+    if (failure) errno = saved_errno;
+    return failure;
+}
+
+/* These ordinary libc calls exercise the documented directory and statfs
+ * layers above the selected immutable directory syscalls. Raw comparisons use
+ * names and identities observed from this generation, never native ordering.
+ * Fault controls require an unchanged cursor, not rollback of copied bytes. */
+static int enumeration_command(void)
+{
+    DIR *stream = NULL;
+    int descriptor = -1, file = -1;
+    struct enumeration_identity identities[enumeration_members] = {{0}};
+    struct enumeration_positions positions;
+    unsigned actual = 0;
+    const char *failure = NULL;
+    int saved_errno = 0;
+    enumeration_legacy = (int (*)(int, char*, unsigned int, long*))dlsym(RTLD_DEFAULT, "getdirentries");
+    enumeration_wide = (ssize_t (*)(int, void*, size_t, off_t*))dlsym(RTLD_DEFAULT, "__getdirentries64");
+    ENUM_REQUIRE(enumeration_legacy && enumeration_wide, "existing exported raw directory ABI entry points");
+    ENUM_REQUIRE(!(failure = enumeration_filesystem()), failure);
+
+    stream = opendir(enumeration_root);
+    ENUM_REQUIRE(stream && dirfd(stream) >= 0 && fcntl(dirfd(stream), F_GETFD) == FD_CLOEXEC,
+        "exported opendir and dirfd own a close-on-exec selected directory");
+    ENUM_REQUIRE(!(failure = enumeration_libc_scan(stream, identities, &positions, &actual)), failure);
+    for (unsigned left = 0; left < enumeration_files; ++left)
+        for (unsigned right = 0; right < left; ++right)
+            ENUM_REQUIRE(identities[left].inode != identities[right].inode,
+                "equal-content authored entries retain distinct file identities");
+    seekdir(stream, positions.early);
+    ENUM_REQUIRE(enumeration_next_is(stream, &positions.early_next),
+        "seekdir restores an early token after multiple refills");
+    seekdir(stream, positions.late);
+    ENUM_REQUIRE(enumeration_next_is(stream, &positions.late_next),
+        "seekdir restores a later refill token on the same stream");
+    rewinddir(stream);
+    ENUM_REQUIRE(enumeration_next_is(stream, &positions.first), "rewinddir returns to the observed first entry");
+    rewinddir(stream);
+    ENUM_REQUIRE(!(failure = enumeration_libc_scan(stream, identities, NULL, &actual)), failure);
+    int owned = dirfd(stream);
+    int result = closedir(stream); stream = NULL;
+    ENUM_REQUIRE(result == 0, "closedir releases its directory stream");
+    errno = 0;
+    ENUM_REQUIRE(fcntl(owned, F_GETFD) == -1 && errno == EBADF, "closedir closes its owned descriptor");
+
+    descriptor = open(enumeration_root, O_RDONLY | O_DIRECTORY);
+    ENUM_REQUIRE(descriptor >= 0 && fcntl(descriptor, F_GETFD) == 0,
+        "prepare an ordinary non-cloexec descriptor for fdopendir");
+    owned = descriptor;
+    stream = fdopendir(descriptor);
+    ENUM_REQUIRE(stream != NULL, "exported fdopendir accepts a selected directory");
+    descriptor = -1;
+    ENUM_REQUIRE(dirfd(stream) == owned && fcntl(owned, F_GETFD) == FD_CLOEXEC,
+        "fdopendir transfers its descriptor and sets close-on-exec");
+    ENUM_REQUIRE(!(failure = enumeration_libc_scan(stream, identities, NULL, &actual)), failure);
+    result = closedir(stream); stream = NULL;
+    ENUM_REQUIRE(result == 0, "closedir releases the transferred stream");
+    errno = 0;
+    ENUM_REQUIRE(fcntl(owned, F_GETFD) == -1 && errno == EBADF,
+        "closedir closes the fdopendir-owned descriptor");
+
+    ENUM_REQUIRE(!(failure = enumeration_small_directory("/data/enumeration/empty", 0)), failure);
+    ENUM_REQUIRE(!(failure = enumeration_small_directory("/data/enumeration/nested", 1)), failure);
+    ENUM_REQUIRE(!(failure = enumeration_small_directory("/data/enumeration/nested-link", 1)), failure);
+    ENUM_REQUIRE(!(failure = enumeration_hardlinks()), failure);
+    ENUM_REQUIRE(!(failure = enumeration_raw_checks(1, identities)), failure);
+    ENUM_REQUIRE(!(failure = enumeration_raw_checks(0, identities)), failure);
+
+    file = open("/private/config", O_RDONLY | O_CLOEXEC);
+    ENUM_REQUIRE(file >= 0, "open a non-directory fdopendir operand");
+    errno = 0;
+    stream = fdopendir(file);
+    if (stream) file = -1;
+    ENUM_REQUIRE(!stream && errno == ENOTDIR && fcntl(file, F_GETFD) >= 0,
+        "failed fdopendir preserves caller ownership of a non-directory");
+    errno = 0;
+    stream = fdopendir(-1);
+    ENUM_REQUIRE(!stream && errno == EBADF, "fdopendir refuses an invalid descriptor");
+    errno = 0;
+    stream = opendir("/private/config");
+    ENUM_REQUIRE(!stream && errno == ENOTDIR, "opendir refuses a regular file");
+    errno = 0;
+    stream = opendir("/data/enumeration/absent");
+    ENUM_REQUIRE(!stream && errno == ENOENT, "opendir preserves missing-path errors");
+cleanup:
+    if (stream && closedir(stream) && !failure) { failure = "close remaining directory stream"; saved_errno = errno; }
+    enumeration_close(&descriptor, &failure, &saved_errno);
+    enumeration_close(&file, &failure, &saved_errno);
+    if (failure) {
+        fprintf(stderr, "FAIL public directory enumeration: %s (errno=%d)\n", failure, saved_errno);
+        return 1;
+    }
+    printf("MACH_DIRECTORY_ENUMERATION entries=%u libc=1 fdopendir=1 nested=1 empty=1 types=1 hardlinks=1 multi_batch=1 cookies=1 aliases=1 independent=1 abi=1 statfs=1 faults=1 eof=1 cleanup=1\n", actual);
+    return fflush(stdout) == 0 ? 0 : 1;
+}
+#undef ENUM_REQUIRE
+#endif
+
 int main(int argc, char **argv)
 {
     int memory = 0;
@@ -824,7 +1430,12 @@ int main(int argc, char **argv)
 #ifdef DARLING_POLICY_PUBLIC_FILE_READ
     int files = argc == 2 && strcmp(argv[1], "caller-files") == 0;
 #ifdef DARLING_POLICY_PUBLIC_DIRECTORY
+#ifdef DARLING_POLICY_PUBLIC_ENUMERATION
+    const int enumeration = argc == 2 && strcmp(argv[1], "caller-enumeration") == 0;
+    const int directories = (argc == 2 && strcmp(argv[1], "caller-directories") == 0) || enumeration;
+#else
     const int directories = argc == 2 && strcmp(argv[1], "caller-directories") == 0;
+#endif
     files = files || directories;
 #endif
     streams = streams || files;
@@ -856,6 +1467,9 @@ int main(int argc, char **argv)
 #endif
 #ifdef DARLING_POLICY_PUBLIC_DIRECTORY
         if (!result && directories) result = directory_command();
+#endif
+#ifdef DARLING_POLICY_PUBLIC_ENUMERATION
+        if (!result && enumeration) result = enumeration_command();
 #endif
         return result;
     }

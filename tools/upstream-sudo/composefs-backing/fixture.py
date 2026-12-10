@@ -22,6 +22,9 @@ B_ONLY = 'data/b-only'
 SHARED = 'data/partial'
 READ_WITNESS = 'data/read-witness'
 READ_WITNESS_SIZE = 128 * 1024 + 17
+ENUMERATION_ROOT = 'data/enumeration'
+ENUMERATION_FILES = 96
+ENUMERATION_NAME_LENGTH = 255
 ALIASES = [['bin/task', 'bin/task-alias']]
 
 
@@ -42,10 +45,44 @@ def sha256(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def authored(payload, generation, *, authority=False, regular_file_read=False):
+def enumeration_name(index):
+    require(type(index) is int and 0 <= index < ENUMERATION_FILES, 'unknown enumeration member')
+    prefix = f'item-{index:03d}-'
+    return prefix + 'x' * (ENUMERATION_NAME_LENGTH - len(prefix))
+
+
+def enumeration_inputs(catalogs, contents, expected):
+    """One immutable directory large enough for several libc-sized refills."""
+    entries = [shared.spec.entry(ENUMERATION_ROOT + suffix, 'directory', 0, 0, '0755')
+               for suffix in ('', '/empty', '/nested')]
+    entries += [shared.spec.entry(ENUMERATION_ROOT + '/' + name, 'symlink', 501, 502, '0777', target=target)
+                for name, target in (('nested-link', 'nested'), ('leaf-link', 'nested/leaf'))]
+    for name in [enumeration_name(index) for index in range(ENUMERATION_FILES)] + ['nested/leaf']:
+        path = ENUMERATION_ROOT + '/' + name
+        entries.append(shared.spec.entry(path, uid=124, gid=457, mode='0644'))
+        # Reuse an existing content object while retaining separately authored
+        # file identities; additional bytes are unrelated to enumeration.
+        contents[path] = contents['bin/task']
+    for entry in entries:
+        path, kind = entry['path'], entry['type']
+        row = {'type': kind, 'guest_uid': entry['uid'], 'guest_gid': entry['gid'],
+               'guest_mode': entry['mode'],
+               'native_mode': '0555' if kind == 'directory' else '0777' if kind == 'symlink' else '0444'}
+        if kind == 'file':
+            raw = contents[path]
+            row.update(size=len(raw), sha256=sha256(raw), sample_reads=erofs.samples(raw))
+        elif kind == 'symlink':
+            row['target'] = entry['target']
+        expected[path] = row
+    catalogs['core'].extend(entries)
+
+
+def authored(payload, generation, *, authority=False, regular_file_read=False, directory_enumeration=False):
     require(generation in ('a', 'b'), 'unknown authored generation')
     require(type(regular_file_read) is bool and (not regular_file_read or authority),
             'regular-file witness requires its selected authority profile')
+    require(type(directory_enumeration) is bool and (not directory_enumeration or (authority and regular_file_read)),
+            'directory enumeration requires the selected authority and regular-file profile')
     catalogs, contents, expected = erofs.authored_inputs(payload, shared.spec, authority=authority)
     # Incompressible deterministic inputs keep the comparison about shared
     # content. Plain EROFS and the CAS both receive these exact bytes.
@@ -59,6 +96,8 @@ def authored(payload, generation, *, authority=False, regular_file_read=False):
     if regular_file_read:
         contents[READ_WITNESS] = bytes((index * 17 + 3) % 251 for index in range(READ_WITNESS_SIZE))
         catalogs['core'].append(shared.spec.entry(READ_WITNESS, uid=124, gid=457, mode='0644'))
+    if directory_enumeration:
+        enumeration_inputs(catalogs, contents, expected)
     if generation == 'b':
         # Equal readable native bytes can carry a different authored guest
         # owner. No mount metadata is consulted to derive this declaration.
