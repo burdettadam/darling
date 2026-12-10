@@ -20,6 +20,7 @@
 #include <linux_premigration/vchroot_expand.h>
 #include <conversion/fcntl/fcntl.h>
 #include <darlingserver/exec-transition.h>
+#include <darlingserver/exec-startup.h>
 
 /* Public image magic values; this is classification data, not executable code. */
 #define MH_MAGIC 0xfeedfaceu
@@ -295,6 +296,22 @@ static int dserver_rpc_exec_cancel(uint64_t identity, uint64_t attempt) {
     return observed.cancel_rpc_error ? -observed.cancel_rpc_error : 0;
 }
 
+/* The selected filesystem route is disabled in this ordinary caller fixture.
+ * Keep its newly referenced boundaries closed; these adapters provide no
+ * selected startup or environment-ownership evidence. */
+static int darling_exec_environment_capture(const char* const* environment, int* descriptor) {
+    (void)environment; (void)descriptor;
+    return -EOPNOTSUPP;
+}
+static int dserver_rpc_exec_startup(uint64_t identity, uint64_t attempt, int image_fd,
+    int environment_fd, uint32_t phase, uint32_t capacity, uint32_t* version,
+    uint32_t* disposition, uint32_t* root_length, uint8_t* runtime_root) {
+    (void)identity; (void)attempt; (void)image_fd; (void)environment_fd;
+    (void)phase; (void)capacity; (void)version; (void)disposition;
+    (void)root_length; (void)runtime_root;
+    return -EOPNOTSUPP;
+}
+
 static void _xtrace_execve_inject(const char*** environment) {
     (void)environment;
     ++observed.xtrace_calls;
@@ -310,6 +327,8 @@ static void capture_vector(char output[][512], unsigned capacity, unsigned* coun
 }
 
 static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_t third, uintptr_t fourth) {
+    if (number == __NR_write)
+        return sys_write_nocancel((int)first, (const void*)second, (size_t)third);
     if (number == __NR_pipe2) {
         ++observed.pipe_calls;
         if (observed.pipe_error) return -observed.pipe_error;
@@ -446,7 +465,7 @@ static void check_return_cleanup(bool cancellation, const char* description) {
 }
 
 static void version_and_path_rejection(void) {
-    const uint32_t rejected_versions[] = {0, 1, 2, DSERVER_EXEC_PROTOCOL_VERSION + 1};
+    const uint32_t rejected_versions[] = {0, 1, 2, 3, DSERVER_EXEC_PROTOCOL_VERSION + 1};
     for (unsigned i = 0; i < sizeof(rejected_versions) / sizeof(rejected_versions[0]); ++i) {
         reset_macho(); observed.version = rejected_versions[i];
         long result = sys_execve("/guest/program", arguments, environment);
@@ -473,7 +492,7 @@ static void managed_carrier_and_error(void) {
         observed.cancelled_attempt == observed.attempt && observed.cancel_rpc_after_cleanup &&
         observed.cancel_rpc_without_exec_signal_block,
         "returned managed failure retires the exact tuple after descriptor cleanup and signal unblock");
-    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=3:9385764210123456789:17293822569102704641"),
+    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=4:9385764210123456789:17293822569102704641"),
         "the outgoing carrier is exactly the returned Process identity and attempt in their defined order");
     CHECK(!env_contains("__mldr_exec=1:17:19") && !env_contains("__mldr_exec=bad") && env_contains("KEEP=one") &&
         env_contains("KEEP=two") && env_contains("__mldr_exec_extra=keep"), "supplied private carriers are removed while ordinary and similarly named entries survive");
@@ -501,7 +520,7 @@ static void managed_carrier_and_error(void) {
 
     reset_macho(); observed.identity = UINT64_MAX - 1; observed.attempt = UINT64_MAX;
     (void)sys_execve("/guest/program", arguments, NULL);
-    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=3:18446744073709551614:18446744073709551615"),
+    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=4:18446744073709551614:18446744073709551615"),
         "wide identities are formatted completely with a null incoming environment");
     check_return_cleanup(true, "wide identity formatting retains returned-error cleanup");
 }
@@ -554,7 +573,7 @@ static void script_native_and_borrowed_state(void) {
         strcmp(observed.argv[1], "/mapped/bin/sh") == 0 && strcmp(observed.argv[2], "-f") == 0 && strcmp(observed.argv[3], "/guest/script") == 0 &&
         strcmp(observed.argv[4], "argument") == 0,
         "script routing uses the managed transition and preserves interpreter arguments");
-    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=3:9385764210123456789:17293822569102704641"),
+    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=4:9385764210123456789:17293822569102704641"),
         "scripts receive the same exact newly issued carrier contract");
     CHECK(observed.checkout_image_fd == -1 && server_image == -1 && env_count("__mldr_exec_fd=") == 0 &&
         env_contains("__mldr_exec_fd_extra=keep") && !observed.image_open_at_exec,

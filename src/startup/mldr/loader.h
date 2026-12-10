@@ -5,6 +5,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <darlingserver/exec-transition.h>
+#include <darlingserver/exec-startup.h>
 #include "initial_image.h"
 
 struct load_results {
@@ -39,6 +40,13 @@ struct load_results {
 	// Selected exec transports a guest spelling for metadata. Its source
 	// still comes only from the independently checked owned descriptor.
 	bool exec_path_is_guest;
+	// Selected exec keeps caller environment data outside native environ.
+	// The descriptor survives pre-checkin retries and is consumed only after
+	// the exact Server startup admission. envp then owns the restored vector
+	// and strings for the lifetime of this guest image.
+	int exec_environment_fd;
+	bool has_exec_environment;
+	bool selected_startup_admitted;
 
 	// Distinct first-launch owned source. Mutually exclusive with either
 	// managed exec carrier; carries no guest or native credential authority.

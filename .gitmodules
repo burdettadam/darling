@@ -384,7 +384,7 @@
 	url = ../darling-Libsystem.git
 [submodule "src/external/dyld"]
 	path = src/external/dyld
-	url = ../darling-dyld.git
+	url = https://github.com/burdettadam/darling-dyld.git
 [submodule "src/external/AvailabilityVersions"]
 	path = src/external/AvailabilityVersions
 	url = ../darling-AvailabilityVersions

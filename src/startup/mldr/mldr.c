@@ -309,6 +309,9 @@ int main(int argc, char** argv, char** envp)
 			ENV_VAR_MATCHES(DSERVER_EXEC_ENV_PREFIX) ||
 			ENV_VAR_MATCHES(DSERVER_EXEC_IMAGE_ENV_PREFIX) ||
 			ENV_VAR_MATCHES(DSERVER_EXEC_GUEST_PATH_ENV_PREFIX) ||
+			ENV_VAR_MATCHES(DSERVER_EXEC_ENVIRONMENT_ENV_PREFIX) ||
+			(mldr_load_results.selected_startup_admitted &&
+				(ENV_VAR_MATCHES("__mldr_DYLD_ROOT_PATH=") || ENV_VAR_MATCHES("DYLD_ROOT_PATH="))) ||
 			ENV_VAR_MATCHES(MLDR_INITIAL_IMAGE_ENV_PREFIX)
 		) {
 			char* removed_env = mldr_load_results.envp[i];
@@ -629,6 +632,13 @@ static void process_special_env(struct load_results* lr) {
 		}
 		lr->exec_path_is_guest = true;
 	}
+	if (!dserver_exec_environment_from_env((const char* const*)lr->envp,
+		&lr->exec_environment_fd, &lr->has_exec_environment) ||
+		lr->has_exec_environment != lr->exec_path_is_guest ||
+		(lr->has_exec_environment && lr->exec_environment_fd == lr->exec_image_fd)) {
+		fprintf(stderr, "mldr: invalid or unbound " DSERVER_EXEC_ENVIRONMENT_ENV_NAME " descriptor\n");
+		exit(1);
+	}
 	if (!mldr_initial_image_from_env((const char* const*)lr->envp,
 		&lr->initial_image_fd, &lr->has_initial_image) ||
 		(lr->has_initial_image && (lr->has_exec_transition || lr->has_exec_image ||
@@ -679,7 +689,7 @@ static void process_special_env(struct load_results* lr) {
 
 	str = getenv("__mldr_DYLD_ROOT_PATH");
 
-	if (str != NULL && lr->root_path == NULL) {
+	if (str != NULL && lr->root_path == NULL && !lr->exec_path_is_guest) {
 		strncpy(root_path, str, sizeof(root_path) - 1);
 		root_path[sizeof(root_path) - 1] = '\0';
 		lr->root_path = root_path;
@@ -696,8 +706,14 @@ static void unset_special_env() {
 	unsetenv(DSERVER_EXEC_ENV_NAME);
 	unsetenv(DSERVER_EXEC_IMAGE_ENV_NAME);
 	unsetenv(DSERVER_EXEC_GUEST_PATH_ENV_NAME);
+	unsetenv(DSERVER_EXEC_ENVIRONMENT_ENV_NAME);
+	if (mldr_load_results.exec_path_is_guest) unsetenv("__mldr_DYLD_ROOT_PATH");
 	unsetenv(MLDR_INITIAL_IMAGE_ENV_NAME);
 };
+
+const char* __mldr_selected_runtime_root(void) {
+	return mldr_load_results.selected_startup_admitted ? mldr_load_results.root_path : NULL;
+}
 
 int __mldr_inherited_nofile_limit(unsigned int limits[2]) {
 	if (!have_inherited_nofile) {
@@ -933,6 +949,96 @@ static bool map_main_stack_i386(struct load_results* lr, unsigned long reserve) 
 }
 #endif
 
+static int read_selected_environment(int fd, char*** vector, size_t* count) {
+	int code = mldr_sealed_image_validate(fd);
+	if (code < 0) return code;
+	struct stat state;
+	if (fstat(fd, &state) < 0) return -errno;
+	if (state.st_size < DSERVER_EXEC_ENVIRONMENT_HEADER_SIZE ||
+		(uint64_t)state.st_size > DSERVER_EXEC_ENVIRONMENT_STORAGE_LIMIT) return -EINVAL;
+
+	uint8_t header[DSERVER_EXEC_ENVIRONMENT_HEADER_SIZE];
+	size_t done = 0;
+	while (done < sizeof(header)) {
+		ssize_t bytes = pread(fd, header + done, sizeof(header) - done, done);
+		if (bytes < 0 && errno == EINTR) continue;
+		if (bytes <= 0) return bytes < 0 ? -errno : -EIO;
+		done += (size_t)bytes;
+	}
+	dserver_exec_environment_layout_t layout;
+	if (!dserver_exec_environment_decode(header, (size_t)state.st_size, &layout)) return -EINVAL;
+
+	// One allocation holds the terminated pointer vector and its strings.
+	// It remains owned by lr->envp while guest code uses those strings; it is
+	// deliberately unrelated to the host C library's native environ.
+	size_t pointer_bytes = ((size_t)layout.count + 1) * sizeof(char*);
+	char** restored = malloc(pointer_bytes + layout.blob_size);
+	if (!restored) return -ENOMEM;
+	uint8_t* blob = (uint8_t*)restored + pointer_bytes;
+	done = 0;
+	while (done < layout.blob_size) {
+		ssize_t bytes = pread(fd, blob + done, layout.blob_size - done, done);
+		if (bytes < 0 && errno == EINTR) continue;
+		if (bytes <= 0) {
+			code = bytes < 0 ? -errno : -EIO;
+			free(restored);
+			return code;
+		}
+		done += (size_t)bytes;
+	}
+	if (!dserver_exec_environment_validate(blob, layout.blob_size, &layout)) {
+		free(restored);
+		return -EINVAL;
+	}
+	char* entry = (char*)blob + DSERVER_EXEC_ENVIRONMENT_HEADER_SIZE;
+	for (uint32_t i = 0; i < layout.count; ++i) {
+		restored[i] = entry;
+		entry += strlen(entry) + 1;
+	}
+	restored[layout.count] = NULL;
+	*vector = restored;
+	*count = layout.count;
+	return 0;
+}
+
+static int admit_selected_startup(struct load_results* lr) {
+	if (!lr->exec_path_is_guest) return 0;
+	if (!lr->has_exec_transition || !lr->has_exec_image ||
+		!lr->has_exec_environment || lr->selected_startup_admitted) return -EINVAL;
+
+	// Layout and architecture retries have finished. Keep this private
+	// descriptor out of any later exec even if startup fails below.
+	int flags = fcntl(lr->exec_environment_fd, F_GETFD);
+	if (flags < 0 || fcntl(lr->exec_environment_fd, F_SETFD, flags | FD_CLOEXEC) < 0)
+		return -errno;
+
+	static char runtime_root[DSERVER_EXEC_STARTUP_ROOT_CAPACITY];
+	uint32_t version = 0, disposition = 0, root_length = 0;
+	int code = dserver_rpc_exec_startup(lr->exec_transition.process_identity,
+		lr->exec_transition.attempt, lr->exec_image_fd, lr->exec_environment_fd,
+		dserver_exec_startup_admit, sizeof(runtime_root) - 1,
+		&version, &disposition, &root_length, (uint8_t*)runtime_root);
+	if (code < 0) return code;
+	if (version != DSERVER_EXEC_STARTUP_CONTRACT_VERSION ||
+		disposition != dserver_exec_startup_ordinary_restore ||
+		!dserver_exec_startup_root_valid((const uint8_t*)runtime_root, root_length)) return -EPROTO;
+	runtime_root[root_length] = '\0';
+
+	char** guest_environment;
+	size_t guest_environment_count;
+	code = read_selected_environment(lr->exec_environment_fd,
+		&guest_environment, &guest_environment_count);
+	if (code < 0) return code;
+	close(lr->exec_environment_fd);
+	lr->exec_environment_fd = -1;
+	lr->envp = guest_environment;
+	lr->envc = guest_environment_count;
+	lr->root_path = runtime_root;
+	lr->root_path_length = root_length;
+	lr->selected_startup_admitted = true;
+	return 0;
+}
+
 static int checkin_process(struct load_results* lr, void* stack_hint, int lifetime_reader) {
 	int code;
 	if (!lr->has_exec_transition) {
@@ -1066,6 +1172,10 @@ static void setup_space(struct load_results* lr, bool is_64_bit) {
 	int dummy_stack_variable;
 	if (checkin_process(lr, &dummy_stack_variable, lifetime_pipe[0]) < 0) {
 		fprintf(stderr, "Failed to checkin with darlingserver\n");
+		exit(1);
+	}
+	if (admit_selected_startup(lr) < 0) {
+		fprintf(stderr, "Failed to admit selected loader startup\n");
 		exit(1);
 	}
 

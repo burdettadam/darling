@@ -4,7 +4,7 @@
 9 passed / 10 failed / 5 not run.** Production switches remain OFF.
 
 Active development is on **`work/sudo-managed-exec`** in the user's darling,
-darlingserver and darling-xnu forks. Inspect the live branch head, working tree
+darlingserver, darling-xnu and darling-dyld forks. Inspect the live branch head, working tree
 and root submodule gitlinks before continuing. Do not restart from the older
 protected-runtime branch. The [December 6 checkpoint](CHECKPOINT-HISTORY-THROUGH-2026-12-06.md)
 is retained verbatim as historical evidence; its next-step and hosted-run
@@ -13,13 +13,35 @@ instructions are superseded by this checkpoint and the user's current direction.
 ## Current source and completed increments
 
 The root commit containing this checkpoint pins the following component heads.
-Its parent is the selected-public-exec cohort `ab72d0b0`; use this root branch's
+Its parent is the executable-authority cohort `b75e8a5f`; use this root branch's
 HEAD and gitlinks rather than resuming that predecessor.
 
 | Component | Commit |
 | --- | --- |
-| Server | `9f7b766c1dc97bda3a095b2f9c7f04c8f8ee964e` |
-| XNU | `3478ac1085bdd53578376708c8f58a9770e77baf` |
+| Server | `4b487c4c63d467bf746a151758e06235c004bb1a` |
+| XNU | `181f806ed80e40b83495a7ff011a9b6dd9eea93e` |
+| dyld | `ed99f0760749bc4eaadf92b3af58ee90db5ea0a9` |
+
+These dependency commits are published on the user's forks. The dyld tree
+matches the previously prepared source; this root cohort uses its actual
+published commit rather than the earlier local-only object.
+
+### Current validation authorization
+
+The user approved local and hosted CI validation for this run on 10 December
+2026, superseding the earlier implementation-only instruction for this cohort.
+Focused host checks passed for exec lifecycle, generated RPC162/ENV1 transport,
+dormant fork completion, Process filesystem behavior and existing mldr/exec
+fixtures. The actual XNU environment helper needed two missing native
+declarations; both compilation errors were fixed and the same compiler command
+then passed. Narrow selected-loader and producer controls use controlled RPC
+and memory seams; they are not guest replacement evidence.
+
+The local native counted-memory suite retains its failed result because this
+execution environment denies positive self process-memory transfers. The
+approved hosted run must repeat it and build the complete mldr, XNU and dyld
+linkage before a runtime claim. No selected replacement or new sudo result has
+been established by these local checks. Hosted validation is the next gate.
 
 The preparation increment prepared a selected immutable executable through the
 existing authority and shared sealing machinery, connected a bounded preparation
@@ -65,9 +87,9 @@ The selected public wrapper resolves through preparation before any native
 pathname expansion or source open. It reuses the existing descriptor carrier,
 listener, cancellation, loader check-in and completion. Loader-path delivery
 uses the admitted current image owner. The optional startup profile configures
-the packaged native loader independently of other installation resources, and
-the replacement carries its corresponding runtime root through the existing
-private loader environment. This public connection uses the existing
+the packaged native loader independently of other installation resources. The
+startup contract below now delivers its runtime root through an internal loader
+interface. This public connection uses the existing
 `DARLING_TEST_PUBLIC_PATH_QUERIES && !VARIANT_DYLD` candidate; production defaults
 remain unchanged.
 
@@ -113,10 +135,43 @@ and [issetugid](https://developer.apple.com/library/archive/documentation/System
 contracts. No new credential RPC, guest-supplied ownership field or native
 credential change is introduced.
 
-**This increment has source review only. No builds, syntax execution, tests,
-guest runs or CI/CD were performed.** The selected preparation RPC, replacement
-capture and guest replacement have not run. No new runtime or sudo result is
-claimed.
+### Selected loader startup and dormant fork installation
+
+Matched exec protocol 4 adds startup RPC 162 without changing the first 161
+RPC schemas. Bind retains the bounded sealed guest environment beside the
+pending executable owner. Admit rechecks that same environment, source and
+attempt after loader check-in, before restoring the guest environment or
+loading the interpreter. Completion requires the admitted startup disposition
+as well as the existing signing, memory and credential conditions. Only
+ordinary restoration is issued; restricted startup remains reserved.
+
+XNU captures the guest strings into a bounded anonymous source and passes only
+generated bootstrap fields through native exec. mldr restores a separate guest
+vector; native environ remains separate. The admitted runtime root travels
+through an appended, size-checked native loader callback. The matching dyld
+dependency consumes this internal value and preserves its existing loader
+restriction handling. Shared ENV1 framing accounts for both strings and pointer
+storage within 1 MiB. Existing check-in, cancellation and descriptor ownership
+remain the lifecycle boundaries.
+
+The existing dormant fork reservation now installs its exact captured six-ID,
+taint, supplementary-group and filesystem snapshot into an unpublished child.
+The one-time installation right is consumed only after preparation and locking
+succeed. Each child receives its own monitor for inherited leases while
+sharing the existing open descriptions and cursors. Fork preserves per-alias
+CLOEXEC state; exec closure remains separate. Selected public fork returns
+before native child creation until its distinct native-birth and child-memory
+contracts are connected. This development installer does not activate it.
+
+These increments received independent source review. The subsequent authorized
+validation adds direct framing and generated startup-transport controls to the
+existing fixture, retaining earlier contracts and failed attempts. Host
+component results are separate from guest execution and sudo qualification.
+
+**The initial implementation checkpoint had source review only.** The current
+authorized host validation is recorded above. The selected preparation RPC,
+replacement capture and guest replacement have not run. No new guest runtime
+or sudo result is claimed.
 
 Preparation supports a direct thin x86_64 Mach-O executable up to 64 MiB.
 It uses effective traversal and read/execute permissions and an admitted
@@ -152,6 +207,8 @@ not promote the runtime ledger.
 | Selected descriptor inheritance | Ownership cohort `e33129b3` preserves transport identities and shared descriptions, uses native per-alias CLOEXEC, retains process cwd/namespace, and clears thread overrides. | Implemented and source-reviewed; native pipe records keep the existing Process-lifetime capacity bound. |
 | Selected public exec | Public-exec cohort `ab72d0b0` connects the existing preparation adapter, bounded source admission, ordinary checkout and owned-image loader handoff in the opted-in candidate. | Source implementation only. Requires selected attachment, retained current memory, replacement channel and configured native loader; production defaults and unsupported forms remain gated. |
 | Executable authority and credential completion | This increment carries trusted guest executable metadata with the exact sealed source, plans the current credential transition and requires source-bound enforced signing at selected completion. | The selected public route remains ordinary-only. Trusted set-ID policy has no activated guest route; unchanged sudo remains unqualified. |
+| Selected loader startup | Protocol 4 binds and admits the same sealed guest environment and internal runtime root, using the existing exec lifecycle and an appended loader callback. | Published dyld is pinned with the matching root source. Only ordinary restoration is issued. Full linkage and guest behavior require the approved hosted run; no selected replacement has executed. |
+| Dormant fork installation | Existing reservation completion installs captured credentials/groups/filesystem and child-owned lease monitors before child publication. | Selected public fork remains closed pending native-birth and child-memory ownership; no child execution evidence is claimed. |
 
 The duplication audit inspected all 50 current Server and 47 current XNU branch
 tips. It found the previous lower layers and native access behavior, but no
@@ -161,22 +218,26 @@ new filesystem capabilities or expanded into another milestone.
 
 ## Remaining work
 
-1. Connect the separate trusted loader startup contract before activating the
-   executable privilege policy. Reuse the typed source and atomic credential
-   plan completed here. The ordinary-only connection does not admit set-ID
-   execution. Keep selected fork, non-main-thread exec and unsupported forms
-   outside this route until their separate lifecycle contracts are implemented.
-2. Actual selected preparation, replacement memory capture, guest exec,
+1. Complete the approved hosted core build and initial-MachO regression for this
+   matched cohort, preserving exact sources and failed attempts.
+2. Continue the standard-descriptor disposition and existing tracing/task-observer
+   policy before activating restricted startup and the executable privilege policy.
+   Reuse the typed source, atomic credential plan and ordinary startup contract.
+3. Connect selected fork only after its exact native-birth, authenticated
+   forking-Thread and separate child-memory/replacement-channel contracts exist.
+   Keep non-main-thread exec and unsupported executable forms outside this route.
+4. Actual selected preparation, replacement memory capture, guest exec,
    descriptor inheritance and unchanged sudo/plugins still need runtime
    qualification. The source connection and optional transport setup are not
-   executed-handoff evidence. Preserve the current no-execution instruction
-   until the user changes it.
+   executed-handoff evidence. The currently approved CI run must report its
+   actual scope and cannot promote unexecuted selected replacement paths.
 
 ## Current working rules
 
-- Implement and review source without running builds, tests or CI/CD. Do not
-  move test branches. Earlier focused-check or hosted-run instructions do not
-  override the user's implementation-only direction.
+- The user authorized validation for this run. Use the public user fork,
+  GitHub-hosted runners and `ci-approval`; no paid infrastructure, caches or
+  artifact uploads. Do not move old test branches. Future runs still require
+  the applicable user authorization; this is not permission for recurring CI.
 - Preserve failed evidence and distinguish implementation, focused component
   checks, actual guest execution and sudo qualification. Do not turn predicted
   output or assertion totals into runtime completion claims.

@@ -85,6 +85,12 @@ struct elf_calls
 	// reinitialize mldr's locks before the child closes the parent's descriptors
 	// through the socket bitmap.
 	void (*postfork_child)(void);
+
+	// Matched selected-loader startup only: the Server-admitted native
+	// runtime root, or NULL for ordinary legacy startup. This read-only
+	// metadata conveys no credential authority. Consumers must check the
+	// advertised elf_calls_size before accessing this appended member.
+	const char* (*selected_runtime_root)(void);
 };
 
 /* Table entries and dlsym results are raw host addresses, but arm64e
