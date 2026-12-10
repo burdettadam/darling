@@ -18,7 +18,7 @@ executable-authority cohort `b75e8a5f`.
 
 | Component | Commit |
 | --- | --- |
-| Server | `d6b4d0fd9bc701311d58c29bb23d830fd52b0816` |
+| Server | `814755e7323361f9f98480845603ddc1d7dd56fa` |
 | XNU | `181f806ed80e40b83495a7ff011a9b6dd9eea93e` |
 | dyld | `ed99f0760749bc4eaadf92b3af58ee90db5ea0a9` |
 
@@ -38,16 +38,22 @@ then passed. Narrow selected-loader and producer controls use controlled RPC
 and memory seams; they are not guest replacement evidence.
 
 The local native counted-memory suite retains its failed result because this
-execution environment denies positive self process-memory transfers. The first
-[hosted run](https://github.com/burdettadam/darling/actions/runs/48638341261),
-on root `fbc6dcd66804ad0adee4d67f9a056f5cf700cf47`, passed all 12 focused commands,
-including all 39 native counted-memory checks. Its production-core build stopped
-when the filesystem-account test target omitted the existing readable-object
-implementation from its link inputs. The initial Mach-O VM baseline was skipped;
-the failed run and complete provider log are retained. The matching CMake and
-standalone test build descriptions now include that existing implementation.
-The corrected cohort requires a new full-core build and VM baseline. These
-checks do not execute selected replacement or establish a new sudo result.
+execution environment denies positive self process-memory transfers. Both hosted
+attempts passed all 12 focused commands, including all 39 native counted-memory
+checks. Their complete provider logs and original failures are retained.
+
+| Hosted attempt | Source | Production-core result |
+| --- | --- | --- |
+| [48638341261](https://github.com/burdettadam/darling/actions/runs/48638341261) | `fbc6dcd66804ad0adee4d67f9a056f5cf700cf47` | Account test omitted the existing readable-object implementation. |
+| [48641289204](https://github.com/burdettadam/darling/actions/runs/48641289204) | `20b75f67655d7cf4bf69ad1a9a2a043d9326a54b` | Corrected account target built; isolated open-description and immutable-authority test linkage needed the fork-credential helper and an explicit fixture boundary for inherited leases. |
+
+Both initial Mach-O VM baselines were skipped because their core builds stopped.
+The account CMake and standalone build descriptions now include readable-object.
+The isolated filesystem fixtures link the real credential installer and explicitly
+refuse inherited-monitor operations they do not own; the full Process filesystem
+suite continues to exercise the real inheritance implementation. The corrected
+cohort requires a new full-core build and VM baseline. These focused checks do
+not execute selected replacement or establish a new sudo result.
 
 The preparation increment prepared a selected immutable executable through the
 existing authority and shared sealing machinery, connected a bounded preparation
