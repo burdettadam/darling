@@ -308,6 +308,7 @@ int main(int argc, char** argv, char** envp)
 			ENV_VAR_MATCHES("__mldr_layout_retry=") ||
 			ENV_VAR_MATCHES(DSERVER_EXEC_ENV_PREFIX) ||
 			ENV_VAR_MATCHES(DSERVER_EXEC_IMAGE_ENV_PREFIX) ||
+			ENV_VAR_MATCHES(DSERVER_EXEC_GUEST_PATH_ENV_PREFIX) ||
 			ENV_VAR_MATCHES(MLDR_INITIAL_IMAGE_ENV_PREFIX)
 		) {
 			char* removed_env = mldr_load_results.envp[i];
@@ -610,6 +611,19 @@ static void process_special_env(struct load_results* lr) {
 		fprintf(stderr, "mldr: invalid or unbound " DSERVER_EXEC_IMAGE_ENV_NAME " descriptor\n");
 		exit(1);
 	}
+	lr->exec_path_is_guest = false;
+	for (size_t i = 0; lr->envp[i]; ++i) {
+		const char* entry = lr->envp[i];
+		if (strncmp(entry, DSERVER_EXEC_GUEST_PATH_ENV_PREFIX,
+			sizeof(DSERVER_EXEC_GUEST_PATH_ENV_PREFIX) - 1) != 0) continue;
+		if (lr->exec_path_is_guest || !lr->has_exec_transition || !lr->has_exec_image ||
+			strcmp(entry + sizeof(DSERVER_EXEC_GUEST_PATH_ENV_PREFIX) - 1,
+				DSERVER_EXEC_GUEST_PATH_ENV_VALUE) != 0) {
+			fprintf(stderr, "mldr: invalid or unbound " DSERVER_EXEC_GUEST_PATH_ENV_NAME " metadata\n");
+			exit(1);
+		}
+		lr->exec_path_is_guest = true;
+	}
 	if (!mldr_initial_image_from_env((const char* const*)lr->envp,
 		&lr->initial_image_fd, &lr->has_initial_image) ||
 		(lr->has_initial_image && (lr->has_exec_transition || lr->has_exec_image ||
@@ -676,6 +690,7 @@ static void unset_special_env() {
 	unsetenv(LAYOUT_RETRY_ENV);
 	unsetenv(DSERVER_EXEC_ENV_NAME);
 	unsetenv(DSERVER_EXEC_IMAGE_ENV_NAME);
+	unsetenv(DSERVER_EXEC_GUEST_PATH_ENV_NAME);
 	unsetenv(MLDR_INITIAL_IMAGE_ENV_NAME);
 };
 

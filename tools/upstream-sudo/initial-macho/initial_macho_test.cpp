@@ -9,6 +9,7 @@
 #include <darlingserver/startup-composefs-coordinator.hpp>
 #include <darlingserver/startup-filesystem.hpp>
 #include <darlingserver/system-config.hpp>
+#include <darlingserver/config.hpp>
 #include <darlingserver/retained-image-memory.hpp>
 #include "retained-image-memory-fixture.hpp"
 #include "initial_image.h"
@@ -540,9 +541,15 @@ int main(int argc, char** argv) {
         if (regularRead)
             okay(childGuard.prepareImageMemory(std::move(memoryChannel), memorySupervisor),
                 "adopt original child's one-shot initial image memory owner");
-        if (replacementMemoryChannelDescriptor >= 0)
+        if (replacementMemoryChannelDescriptor >= 0) {
             okay(childGuard.prepareReplacementImageMemory(std::move(replacementMemoryChannel), memorySupervisor),
                 "adopt original child's replacement image memory owner");
+            // The optional replacement route must name the same packaged
+            // loader retained by its independent supervisor. Configure the
+            // native loader before Server starts any threads, preserving the
+            // independent installation resource locations.
+            Config::setMldrPath(argv[14]);
+        }
         dserver_system_config_t config{}; config.version = DSERVER_SYSTEM_CONFIG_VERSION; config.size = sizeof(config);
         config.present = DSERVER_SYSTEM_CONFIG_HAS_CODE_SIGNING_POLICY; config.code_signing_policy = dserver_code_signing_policy_enforce;
         bool first = false; okay(SystemConfig::sharedInstance().apply(config, first), "install signing enforcement before Process construction");

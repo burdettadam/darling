@@ -129,7 +129,10 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 
 	executable_path = executable_buf;
 
-	if (lr->root_path)
+	// A selected replacement already carries the guest pathname spelling.
+	// Preserve either absolute or relative metadata without interpreting it
+	// as a host path under the separate native loader runtime root.
+	if (lr->root_path && !lr->exec_path_is_guest)
 	{
 		exepath_len = strlen(executable_path);
 

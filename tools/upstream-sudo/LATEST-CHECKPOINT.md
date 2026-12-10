@@ -13,15 +13,15 @@ instructions are superseded by this checkpoint and the user's current direction.
 ## Current source and completed increments
 
 The root commit containing this checkpoint pins the following component heads.
-Its parent is the preparation/image-identity cohort `b251e5d5`; use this root branch's
+Its parent is the replacement-ownership cohort `e33129b3`; use this root branch's
 HEAD and gitlinks rather than resuming that predecessor.
 
 | Component | Commit |
 | --- | --- |
-| Server | `daf2f4f17b28a06ffa9cd175226022245b9ba8dd` |
-| XNU | `bd03fd035a1565f575de84662327411ee031917e` |
+| Server | `abc86cf43bb206b50972ae41bd65671d944bd31f` |
+| XNU | `3478ac1085bdd53578376708c8f58a9770e77baf` |
 
-The previous increment prepared a selected immutable executable through the
+The preparation increment prepared a selected immutable executable through the
 existing authority and shared sealing machinery, connected a bounded preparation
 RPC and XNU adapter, and separated native image identity from issued checkout
 IDs. The loader already consumes an owned read-only regular image descriptor
@@ -29,7 +29,7 @@ and needs no duplicate handoff mechanism. Server commit `76f5b59d` contains the
 image-identity change; `2827b1bf` contains preparation. These are completed
 source prerequisites. Preparation alone grants no replacement completion.
 
-This increment implements replacement memory ownership and selected descriptor
+The ownership increment implements replacement memory ownership and selected descriptor
 inheritance. A separately configured supervisor channel uses format 2 of the
 existing native capture envelope. The initial format-1 exchange remains one-shot.
 Initial Process attachment binds the optional replacement channel to its accepted
@@ -51,17 +51,46 @@ channel. Its source and original child are retained before launch, each request
 uses a fresh memory descriptor, and only increasing replacement image sequences
 are accepted after the initial Process binding. Current profiles remain unchanged;
 the optional `run_case(..., replacement_memory=True)` path provisions this channel
-without enabling selected public exec or claiming replacement execution.
+without claiming replacement execution.
+
+This increment connects selected public `execve` to that prepared source and
+the existing owned-image loader handoff. A separate capability admits the
+ordinary main-thread replacement route only when its selected startup prerequisites
+are present. Preparation retains one bounded pending source admission per Process;
+checkout matches and consumes it against the current image, filesystem session
+and credentials before issuing the existing attempt identity. Native, script,
+pre-attachment and unprepared selected checkout remain refused.
+
+The selected public wrapper resolves through preparation before any native
+pathname expansion or source open. It reuses the existing descriptor carrier,
+listener, cancellation, loader check-in and completion. Loader-path delivery
+uses the admitted current image owner. The optional startup profile configures
+the packaged native loader independently of other installation resources, and
+the replacement carries its corresponding runtime root through the existing
+private loader environment. This public connection uses the existing
+`DARLING_TEST_PUBLIC_PATH_QUERIES && !VARIANT_DYLD` candidate; production defaults
+remain unchanged.
+
+The loader preserves captured guest executable-path metadata without applying
+host-root translation. Private listener failure notifications use native pipe
+writes, while existing cancellation preserves the original exec error.
+Preparation, capability selection and selected loader-path delivery return
+`EAGAIN` on credential contention before their owners move to blocking-work
+state; no new waiting stack owns those resources. Credential changes remain
+blocked while a selected checkout is pending or replacement is active.
 
 **This increment has source review only. No builds, syntax execution, tests,
-guest runs or CI/CD were performed.** Selected public exec refusal remains in
-both checkout layers. No new runtime or sudo result is claimed.
+guest runs or CI/CD were performed.** The selected preparation RPC, replacement
+capture and guest replacement have not run. No new runtime or sudo result is
+claimed.
 
 Preparation supports a direct thin x86_64 Mach-O executable up to 64 MiB.
 It uses effective traversal and read/execute permissions and an admitted
 payload digest. Execute-only, set-ID, script and other executable forms remain
-outside this bounded preparation interface. The existing loader retains full
-load-command and signing responsibility.
+outside this bounded preparation interface. The connected replacement route
+currently admits the original main thread; non-main-thread exec and selected
+fork remain unavailable. The existing loader retains full load-command and
+signing responsibility.
 
 For the previous preparation/image-identity cohort only, focused local targets
 passed: 15 preparation/sealing controls, 10 generated
@@ -85,9 +114,9 @@ not promote the runtime ledger.
 | Public readlink/readlinkat/access/faccessat | Root `e67b3f26`, Server `4688962b`, XNU `8136bf29` added the selected RPC/public connection, effective/no-follow access options and readlinkat count-width correction. Existing readlink bodies were reused. | Focused local component checks passed. The new guest caller has not run. Its expected marker is not a receipt. |
 | Exec transition lifecycle | Process checkout, begin/complete/cancel, attempt identity, XNU owned-image handoff and mldr pre-entry completion already exist. | Reuse them and the completed immutable-source preparation adapter. |
 | Native image identity | Server `76f5b59d` separates current-image identity from issued checkout IDs. Replacement selection advances image identity; pre-selection cancellation preserves it. | Admitted operations still check both their issued-attempt epoch and image sequence. |
-| Replacement memory ownership | This increment adds an optional separately authenticated capture channel and connects exact-image capture/publication to replacement begin/complete. | Implemented and source-reviewed; no replacement capture or guest replacement has executed. |
-| Selected descriptor inheritance | This increment preserves transport identities and shared descriptions, uses native per-alias CLOEXEC, retains process cwd/namespace, and clears thread overrides. | Implemented and source-reviewed; native pipe records keep the existing Process-lifetime capacity bound. |
-| Selected public exec | Both existing selected checkout refusals remain active. | Connect preparation and validate the complete ordinary replacement route before changing these gates. |
+| Replacement memory ownership | Ownership cohort `e33129b3` adds an optional separately authenticated capture channel and connects exact-image capture/publication to replacement begin/complete. | Implemented and source-reviewed; no replacement capture or guest replacement has executed. |
+| Selected descriptor inheritance | Ownership cohort `e33129b3` preserves transport identities and shared descriptions, uses native per-alias CLOEXEC, retains process cwd/namespace, and clears thread overrides. | Implemented and source-reviewed; native pipe records keep the existing Process-lifetime capacity bound. |
+| Selected public exec | This increment connects the existing preparation adapter, bounded source admission, ordinary checkout and owned-image loader handoff in the opted-in candidate. | Source implementation only. Requires selected attachment, retained current memory, replacement channel and configured native loader; production defaults and unsupported forms remain gated. |
 | Executable privilege transition and unchanged sudo | Existing credential storage and ordinary saved-ID effects are prerequisites. | Trusted executable identity changes and unchanged sudo still need their own complete runtime connection and evidence. |
 
 The duplication audit inspected all 50 current Server and 47 current XNU branch
@@ -96,18 +125,18 @@ earlier completed selected public path-query connection. Small path-capture
 helper overlap and repeated compatibility controls should not be described as
 new filesystem capabilities or expanded into another milestone.
 
-## Remaining ordinary exec work
+## Remaining work
 
-1. Connect the implemented preparation adapter to XNU's direct Mach-O exec path.
-   It currently still uses pathname expansion/open/read. Reuse the existing
-   owned-image carrier, checkout and mldr check-in/completion sequence.
-2. Replace the two broad selected checkout refusals only with admission that
-   requires the completed ordinary source, memory channel and inheritance
-   contracts. Keep unsupported executable forms and selected fork refused.
-   The optional source-only channel setup is not evidence of an executed handoff.
-3. Implement the separate executable privilege contract. Actual guest exec,
-   unchanged sudo/plugins and policy qualification remain outstanding; preserve
-   the current no-execution instruction until the user changes it.
+1. Implement the separate executable privilege contract using trusted guest
+   ownership, the retained source and existing credential lifecycle. Ordinary
+   saved-ID completion does not supply set-ID executable behavior. Keep selected
+   fork, non-main-thread exec and unsupported executable forms outside the
+   ordinary route until their separate lifecycle contracts are implemented.
+2. Actual selected preparation, replacement memory capture, guest exec,
+   descriptor inheritance and unchanged sudo/plugins still need runtime
+   qualification. The source connection and optional transport setup are not
+   executed-handoff evidence. Preserve the current no-execution instruction
+   until the user changes it.
 
 ## Current working rules
 

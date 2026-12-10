@@ -36,6 +36,9 @@ struct load_results {
 	// retries and is distinct from any sealed code-signing mapping snapshot.
 	int exec_image_fd;
 	bool has_exec_image;
+	// Selected exec transports a guest spelling for metadata. Its source
+	// still comes only from the independently checked owned descriptor.
+	bool exec_path_is_guest;
 
 	// Distinct first-launch owned source. Mutually exclusive with either
 	// managed exec carrier; carries no guest or native credential authority.
