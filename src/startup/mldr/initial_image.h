@@ -12,13 +12,18 @@
  */
 #define MLDR_INITIAL_IMAGE_ENV_NAME "__mldr_initial_image"
 #define MLDR_INITIAL_IMAGE_ENV_PREFIX MLDR_INITIAL_IMAGE_ENV_NAME "="
-#define MLDR_INITIAL_IMAGE_MAX (64UL * 1024UL * 1024UL)
+#define MLDR_SEALED_IMAGE_MAX (64UL * 1024UL * 1024UL)
+#define MLDR_INITIAL_IMAGE_MAX MLDR_SEALED_IMAGE_MAX
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 bool mldr_initial_image_from_env(const char* const* environment, int* descriptor,
     bool* present);
+/* Validate a bounded, read-only, fully sealed owned source without changing
+ * its offset or lifetime. The initial carrier additionally reserves stdio;
+ * an exec source can occupy any inherited nonnegative descriptor number. */
+int mldr_sealed_image_validate(int descriptor);
 int mldr_initial_image_validate(int descriptor);
 #ifdef __cplusplus
 }

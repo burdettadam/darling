@@ -395,6 +395,11 @@ void load(const char* path, cpu_type_t forced_arch, bool expect_dylinker, char**
 			fprintf(stderr, "mldr: invalid initial image descriptor\n");
 			exit(1);
 		}
+		if (lr->exec_path_is_guest && lr->has_exec_transition && lr->has_exec_image &&
+			mldr_sealed_image_validate(fd) < 0) {
+			fprintf(stderr, "mldr: invalid selected executable descriptor\n");
+			exit(1);
+		}
 		struct stat st;
 		int flags = fcntl(fd, F_GETFL);
 		if (flags < 0 || (flags & O_ACCMODE) != O_RDONLY ||
@@ -1137,13 +1142,15 @@ static void __attribute__((noreturn)) refuse_executable(const char* problem) {
 //     not started (refuse_executable()).
 // An unknown policy value is treated as `enforce`. If darlingserver cannot be
 // asked for the policy, it is taken to be `off`, as in dyld.
+// First-launch owned images and selected replacements additionally require
+// observed enforcement before they can be admitted.
 //
 // Under `enforce`, the whole file is first copied into a sealed snapshot
 // (mldr_snapshot_image()); darlingserver checks the snapshot and the image is
-// mapped from it, so the file changing between the check and the mapping
-// does not matter. This costs a copy of the file in memory, which is why it is
-// done only under `enforce`. Without it, the file is checked and mapped as it
-// is.
+// mapped from it. Selected replacement already owns the authority's bounded,
+// sealed source and keeps that exact object for registration and mapping.
+// The other launch paths retain their existing snapshot behavior. Without
+// enforcement, the file is checked and mapped as it is.
 //
 // Whatever the policy, the read-only segments of the images mldr maps are
 // sealed (`lr->seal_images`, see seal_segment()) when `SealImages` is on and
@@ -1159,9 +1166,11 @@ static int code_signing_gate(int fd, uint64_t image_offset, struct load_results*
 	uint32_t policy = dserver_code_signing_policy_off;
 	uint32_t flags = 0;
 	int code;
+	const bool selected_source = lr->exec_path_is_guest &&
+		lr->has_exec_transition && lr->has_exec_image;
 
 	bool have_state = own_code_signing_state(&state);
-	if (lr->has_initial_image && (!have_state ||
+	if ((lr->has_initial_image || selected_source) && (!have_state ||
 		state.code_signing_policy != dserver_code_signing_policy_enforce))
 		refuse_executable("cannot be admitted without observed signing enforcement");
 	if (have_state)
@@ -1169,7 +1178,13 @@ static int code_signing_gate(int fd, uint64_t image_offset, struct load_results*
 	if (policy > dserver_code_signing_policy_enforce)
 		policy = dserver_code_signing_policy_enforce;
 
-	if (policy == dserver_code_signing_policy_enforce) {
+	if (selected_source) {
+		// Checkout and replacement check-in bound this exact sealed object.
+		// Keep its identity through signing; another anonymous copy cannot
+		// establish the source that Server retained for this transition.
+		if (fd != lr->exec_image_fd || image_offset != 0 || mldr_sealed_image_validate(fd) < 0)
+			refuse_executable("cannot be checked against the selected sealed source");
+	} else if (policy == dserver_code_signing_policy_enforce) {
 		int snapshot = mldr_snapshot_image(fd);
 		if (snapshot < 0) {
 			char problem[128];

@@ -13,12 +13,12 @@ instructions are superseded by this checkpoint and the user's current direction.
 ## Current source and completed increments
 
 The root commit containing this checkpoint pins the following component heads.
-Its parent is the replacement-ownership cohort `e33129b3`; use this root branch's
+Its parent is the selected-public-exec cohort `ab72d0b0`; use this root branch's
 HEAD and gitlinks rather than resuming that predecessor.
 
 | Component | Commit |
 | --- | --- |
-| Server | `abc86cf43bb206b50972ae41bd65671d944bd31f` |
+| Server | `9f7b766c1dc97bda3a095b2f9c7f04c8f8ee964e` |
 | XNU | `3478ac1085bdd53578376708c8f58a9770e77baf` |
 
 The preparation increment prepared a selected immutable executable through the
@@ -53,7 +53,7 @@ are accepted after the initial Process binding. Current profiles remain unchange
 the optional `run_case(..., replacement_memory=True)` path provisions this channel
 without claiming replacement execution.
 
-This increment connects selected public `execve` to that prepared source and
+The public-exec increment connects selected public `execve` to that prepared source and
 the existing owned-image loader handoff. A separate capability admits the
 ordinary main-thread replacement route only when its selected startup prerequisites
 are present. Preparation retains one bounded pending source admission per Process;
@@ -78,6 +78,40 @@ Preparation, capability selection and selected loader-path delivery return
 `EAGAIN` on credential contention before their owners move to blocking-work
 state; no new waiting stack owns those resources. Credential changes remain
 blocked while a selected checkout is pending or replacement is active.
+
+### Executable authority and credential completion
+
+This increment retains a typed executable owner containing the same sealed
+image and its installation-authored guest metadata, record identity/revision
+and admitted payload size/digest. The authority produces those values in one
+immutable preparation operation. Native backing ownership never supplies the
+guest executable owner or group.
+
+Selected checkout retains an exact credential plan beside that owner. The plan
+captures all six predecessor IDs and taint, and completion validates the same
+source, session and attempt before applying it. The internal application step
+preserves real IDs and Process-owned supplementary groups, saves the resulting
+effective IDs and reports any token publication for after native locks release.
+Ordinary policy rejects set-ID bits explicitly. The internal trusted-set-ID
+policy is reserved for the later complete startup contract; the selected public
+route continues to use ordinary policy only. Sticky taint remains conservative;
+no clean-exec reset is inferred.
+
+Selected completion returns `EAGAIN` without changing the active attempt when
+the credential lock is busy. It does not suspend while retaining replacement
+resources on the caller's stack; legacy completion keeps its existing behavior.
+
+Selected signing registration now joins the same retained executable object and
+the signing generation observed before verification. Completion requires the
+current accepted source under observed signing enforcement before applying the
+plan. The selected loader validates and reuses its already sealed image for
+registration and mapping, avoiding a second anonymous copy. Initial and legacy
+launches retain their existing snapshot and descriptor ownership behavior.
+
+The credential semantics use Apple's public [execve](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/execve.2.html)
+and [issetugid](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/issetugid.2.html)
+contracts. No new credential RPC, guest-supplied ownership field or native
+credential change is introduced.
 
 **This increment has source review only. No builds, syntax execution, tests,
 guest runs or CI/CD were performed.** The selected preparation RPC, replacement
@@ -116,8 +150,8 @@ not promote the runtime ledger.
 | Native image identity | Server `76f5b59d` separates current-image identity from issued checkout IDs. Replacement selection advances image identity; pre-selection cancellation preserves it. | Admitted operations still check both their issued-attempt epoch and image sequence. |
 | Replacement memory ownership | Ownership cohort `e33129b3` adds an optional separately authenticated capture channel and connects exact-image capture/publication to replacement begin/complete. | Implemented and source-reviewed; no replacement capture or guest replacement has executed. |
 | Selected descriptor inheritance | Ownership cohort `e33129b3` preserves transport identities and shared descriptions, uses native per-alias CLOEXEC, retains process cwd/namespace, and clears thread overrides. | Implemented and source-reviewed; native pipe records keep the existing Process-lifetime capacity bound. |
-| Selected public exec | This increment connects the existing preparation adapter, bounded source admission, ordinary checkout and owned-image loader handoff in the opted-in candidate. | Source implementation only. Requires selected attachment, retained current memory, replacement channel and configured native loader; production defaults and unsupported forms remain gated. |
-| Executable privilege transition and unchanged sudo | Existing credential storage and ordinary saved-ID effects are prerequisites. | Trusted executable identity changes and unchanged sudo still need their own complete runtime connection and evidence. |
+| Selected public exec | Public-exec cohort `ab72d0b0` connects the existing preparation adapter, bounded source admission, ordinary checkout and owned-image loader handoff in the opted-in candidate. | Source implementation only. Requires selected attachment, retained current memory, replacement channel and configured native loader; production defaults and unsupported forms remain gated. |
+| Executable authority and credential completion | This increment carries trusted guest executable metadata with the exact sealed source, plans the current credential transition and requires source-bound enforced signing at selected completion. | The selected public route remains ordinary-only. Trusted set-ID policy has no activated guest route; unchanged sudo remains unqualified. |
 
 The duplication audit inspected all 50 current Server and 47 current XNU branch
 tips. It found the previous lower layers and native access behavior, but no
@@ -127,11 +161,11 @@ new filesystem capabilities or expanded into another milestone.
 
 ## Remaining work
 
-1. Implement the separate executable privilege contract using trusted guest
-   ownership, the retained source and existing credential lifecycle. Ordinary
-   saved-ID completion does not supply set-ID executable behavior. Keep selected
-   fork, non-main-thread exec and unsupported executable forms outside the
-   ordinary route until their separate lifecycle contracts are implemented.
+1. Connect the separate trusted loader startup contract before activating the
+   executable privilege policy. Reuse the typed source and atomic credential
+   plan completed here. The ordinary-only connection does not admit set-ID
+   execution. Keep selected fork, non-main-thread exec and unsupported forms
+   outside this route until their separate lifecycle contracts are implemented.
 2. Actual selected preparation, replacement memory capture, guest exec,
    descriptor inheritance and unchanged sudo/plugins still need runtime
    qualification. The source connection and optional transport setup are not

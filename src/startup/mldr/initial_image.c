@@ -40,19 +40,25 @@ bool mldr_initial_image_from_env(const char* const* environment, int* descriptor
     return true;
 }
 
-int mldr_initial_image_validate(int descriptor)
+int mldr_sealed_image_validate(int descriptor)
 {
     struct stat state;
-    if (descriptor < 3) return -EBADF;
+    if (descriptor < 0) return -EBADF;
     int flags = fcntl(descriptor, F_GETFL);
     if (flags < 0) return -errno;
     if ((flags & O_ACCMODE) != O_RDONLY || (flags & O_PATH)) return -EINVAL;
     if (fstat(descriptor, &state)) return -errno;
     if (!S_ISREG(state.st_mode) || state.st_size <= 0 ||
-        (unsigned long long)state.st_size > MLDR_INITIAL_IMAGE_MAX) return -EINVAL;
+        (unsigned long long)state.st_size > MLDR_SEALED_IMAGE_MAX) return -EINVAL;
     int seals = fcntl(descriptor, F_GET_SEALS);
     if (seals < 0) return -errno;
     const int required = F_SEAL_WRITE | F_SEAL_GROW | F_SEAL_SHRINK | F_SEAL_SEAL;
     if ((seals & required) != required) return -EPERM;
     return 0;
+}
+
+int mldr_initial_image_validate(int descriptor)
+{
+    if (descriptor < 3) return -EBADF;
+    return mldr_sealed_image_validate(descriptor);
 }
