@@ -30,7 +30,8 @@ def compile_consumer(server, destination):
                'filesystem-object', 'readable-object', 'filesystem-authority', 'filesystem-records',
                'filesystem-path-context', 'filesystem-path-resolver', 'utility']
     command = [os.environ.get('CXX', 'c++'), '-std=c++17', '-g', '-O1', '-Wall', '-Wextra', '-Werror',
-               '-pthread', '-I' + str(server / 'internal-include')]
+               '-pthread', '-I' + str(server / 'include'),
+               '-I' + str(server / 'internal-include')]
     if os.environ.get('IMAGE_GENERATION_AUTHORITY_SANITIZE') == '1':
         command += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer', '-fno-sanitize-recover=undefined']
     command += [str(server / 'tests/host/image_generation_authority_test.cpp')]

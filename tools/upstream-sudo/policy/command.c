@@ -18,6 +18,7 @@
 #ifdef DARLING_POLICY_PUBLIC_ENUMERATION
 #include <dirent.h>
 #include <stdint.h>
+#include <sys/mman.h>
 #include <sys/mount.h>
 #endif
 
