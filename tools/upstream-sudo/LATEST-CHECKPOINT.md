@@ -13,12 +13,12 @@ instructions are superseded by this checkpoint and the user's current direction.
 ## Current source and completed increments
 
 The root commit containing this checkpoint pins the following component heads.
-Its parent is the executable-authority cohort `b75e8a5f`; use this root branch's
-HEAD and gitlinks rather than resuming that predecessor.
+Use this root branch's HEAD and gitlinks rather than resuming the earlier
+executable-authority cohort `b75e8a5f`.
 
 | Component | Commit |
 | --- | --- |
-| Server | `4b487c4c63d467bf746a151758e06235c004bb1a` |
+| Server | `d6b4d0fd9bc701311d58c29bb23d830fd52b0816` |
 | XNU | `181f806ed80e40b83495a7ff011a9b6dd9eea93e` |
 | dyld | `ed99f0760749bc4eaadf92b3af58ee90db5ea0a9` |
 
@@ -38,10 +38,16 @@ then passed. Narrow selected-loader and producer controls use controlled RPC
 and memory seams; they are not guest replacement evidence.
 
 The local native counted-memory suite retains its failed result because this
-execution environment denies positive self process-memory transfers. The
-approved hosted run must repeat it and build the complete mldr, XNU and dyld
-linkage before a runtime claim. No selected replacement or new sudo result has
-been established by these local checks. Hosted validation is the next gate.
+execution environment denies positive self process-memory transfers. The first
+[hosted run](https://github.com/burdettadam/darling/actions/runs/48638341261),
+on root `fbc6dcd66804ad0adee4d67f9a056f5cf700cf47`, passed all 12 focused commands,
+including all 39 native counted-memory checks. Its production-core build stopped
+when the filesystem-account test target omitted the existing readable-object
+implementation from its link inputs. The initial Mach-O VM baseline was skipped;
+the failed run and complete provider log are retained. The matching CMake and
+standalone test build descriptions now include that existing implementation.
+The corrected cohort requires a new full-core build and VM baseline. These
+checks do not execute selected replacement or establish a new sudo result.
 
 The preparation increment prepared a selected immutable executable through the
 existing authority and shared sealing machinery, connected a bounded preparation
