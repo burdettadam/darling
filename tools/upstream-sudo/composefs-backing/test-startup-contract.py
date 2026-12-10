@@ -2,6 +2,7 @@
 """Check lifecycle evidence and bounded protocol handling without native mounts."""
 import copy
 import importlib.util
+import json
 import os
 from pathlib import Path
 import signal
@@ -402,6 +403,41 @@ class ExactDetailCompaction(unittest.TestCase):
         self.assertEqual(api.expanded_details(compact), original)
         self.assertEqual(api.compact_details(copy.deepcopy(original)), compact)
         api.validate_result(compact)
+
+    def test_newly_exposed_children_share_details_and_overflow_stays_bounded(self):
+        # The initial parent and leaf hide a repeated child. Removing the
+        # parent exposes that child; a second pass can share its leaf too.
+        leaf = 'x' * 512
+        child = {'payload': leaf}
+        parent = {'child': child, 'shared': leaf}
+        original = {'cases': {'normal': {'build': [parent, parent],
+                                         'external_objects': [leaf, leaf]}}}
+        compact = api.compact_details(copy.deepcopy(original))
+        self.assertEqual([entry['value'] for entry in compact['detail_table']], [leaf])
+        self.assertEqual(api.expanded_details(compact), original)
+        self.assertEqual(api.compact_details(copy.deepcopy(original)), compact)
+        self.assertIs(api.require_result_size(compact), compact)
+
+        # A remaining overflow still fails at the same bound and reports only
+        # sizes plus a bounded prefix of the earlier failure, not raw details.
+        overflow = copy.deepcopy(compact)
+        overflow.update(status='failed', error='earlier startup failure: ' + '\u2603' * 1000,
+                        observations='private-provenance-' + 'z' * api.MAX_RESULT)
+        with self.assertRaises(ValueError) as caught:
+            api.require_result_size(overflow)
+        message = str(caught.exception)
+        self.assertIn(f'{len(api.encoded(overflow))} > {api.MAX_RESULT} bytes', message)
+        context = json.loads(message.split('; diagnostics=', 1)[1])
+        self.assertEqual(context['prior_status'], 'failed')
+        self.assertTrue(context['prior_error_prefix'].startswith('earlier startup failure: '))
+        self.assertLessEqual(len(context['prior_error_prefix'].encode()), 256)
+        self.assertEqual(context['cases_bytes'], len(api.encoded(overflow['cases'])))
+        self.assertEqual(context['detail_table_bytes'], len(api.encoded(overflow['detail_table'])))
+        self.assertEqual(set(context['case_bytes']), set(api.CASES))
+        self.assertEqual(context['case_bytes']['normal'], len(api.encoded(overflow['cases']['normal'])))
+        self.assertTrue(all(size == 0 for name, size in context['case_bytes'].items() if name != 'normal'))
+        self.assertNotIn('private-provenance-', message)
+        self.assertLess(len(message.encode()), 4096)
 
     def test_table_digest_and_reference_bounds_cannot_be_bypassed(self):
         for change in ('digest', 'negative', 'boolean', 'past-end', 'orphan'):

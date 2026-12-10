@@ -39,8 +39,8 @@ then passed. Narrow selected-loader and producer controls use controlled RPC
 and memory seams; they are not guest replacement evidence.
 
 The local native counted-memory suite retains its failed result because this
-execution environment denies positive self process-memory transfers. All five hosted
-attempts passed all 12 focused commands, including all 39 native counted-memory
+execution environment denies positive self process-memory transfers. The first six hosted
+attempts passed all 12 original focused commands, including all 39 native counted-memory
 checks. Their complete provider logs and original failures are retained.
 
 | Hosted attempt | Source | Production-core result |
@@ -291,7 +291,51 @@ and the existing 567 Process filesystem controls passed. Actual hosted
 replacement has not yet run for this cohort. A successful future receipt can
 establish only `ordinary_replacement_qualified`; broad managed exec, restricted
 startup, native fork and sudo remain separate gates. The exact fifth source
-above remains the last verified initial baseline until the new run finishes.
+above remains the last verified initial baseline; the sixth result is recorded below.
+
+## Sixth validation result and next repair
+
+The [sixth run](https://github.com/burdettadam/darling/actions/runs/48664076234)
+validated source `2614c669222fe7d30232a792c6c57a6c1654e356`. All 12 focused
+commands passed, and the full core plus replacement target built in 485.258
+seconds. The VM stage then stopped at the existing startup lifecycle receipt
+limit: **168,621 bytes > 163,840 bytes**, an excess of 4,781 bytes.
+
+This gate is in `composefs-backing/startup.py::run_cases`, after
+`compact_details`. It raised before `authority.py` could retain the startup
+aggregate. Actual Server, initial-image and ordinary replacement cases were
+not reached. Individual startup-case results and exact per-field overflow
+attribution are unavailable. Native namespace, mounts, children, private proc
+and root-fixture cleanup completed; QEMU exited zero and was reaped, and host
+mounts stayed unchanged. The failed run is retained rather than promoted.
+
+The optional target is included in the shared authored generation used by all
+16 startup lifecycle cases. The retained build has five external objects per
+generation and 119 declared entries. Its additional provenance must fit the
+existing lossless report representation; this does not establish which fields
+caused the exact observed excess.
+
+The source correction preserves the complete existing greedy packing pass,
+then considers newly exposed reference choices with a bounded worklist. Each
+choice is evaluated at most once; a removal is accepted only when the complete
+encoded result becomes strictly smaller. Starting from the old pass's final
+result prevents an increase relative to its output. The flat table, exact
+restored observations, digests and decoder remain unchanged, together with the
+160 KiB wire, 1 MiB expansion, depth-64 and 4,096-entry limits.
+
+Independent immutable-source review found no remaining blocker. A missing
+import in the first review's regression was corrected before publication.
+The existing `ExactDetailCompaction` controls now cover newly exposed child
+choices, exact restoration, deterministic packing and bounded overflow context.
+They are added to the focused hosted stage. No local test or numerical saving
+is claimed while the execution workspace is unavailable; the actual aggregate
+must still fit its unchanged limit in the authorized rerun.
+
+The correction retains bounded overflow diagnostics for the original status/
+error prefix and fixed case/detail-table byte counts before the same refusal,
+so a size error cannot hide an earlier case error. Rerun the authorized validation and require
+actual replacement/capture/cleanup evidence. The fifth run remains the last
+verified initial baseline; selected replacement and sudo remain unqualified.
 
 ## Capability map: reuse the implementation already present
 
@@ -319,10 +363,11 @@ new filesystem capabilities or expanded into another milestone.
 
 ## Remaining work
 
-1. Complete the explicitly opted-in ordinary replacement fixture using the
-   existing preparation, replacement-memory channel and loader handoff. Preserve
-   default initial profiles and the exact fifth successful baseline; require its
-   own executed-handoff and cleanup receipts before qualifying replacement.
+1. Validate the startup receipt correction, then complete the already
+   implemented ordinary replacement fixture. Its source is published at
+   `2614c669222fe7d30232a792c6c57a6c1654e356`; do not recreate its build, binding,
+   observer or memory channel. Preserve the fifth successful initial baseline
+   and require executed-handoff and cleanup receipts before qualification.
 2. Continue the standard-descriptor disposition and existing tracing/task-observer
    policy before activating restricted startup and the executable privilege policy.
    Reuse the typed source, atomic credential plan and ordinary startup contract.

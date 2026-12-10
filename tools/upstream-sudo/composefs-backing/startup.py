@@ -113,17 +113,56 @@ def compact_details(value):
 
     best, references = pack(chosen)
     best_size = len(encoded(best))
+    considered = set(references)
+    best_references = references
     # Flat table entries retain their children verbatim. A repeated parent can
     # therefore duplicate children already shared elsewhere. Try each initially
     # used choice once, largest first, and keep only a strictly smaller complete
     # encoding. Table values and the decoder's allocation bounds stay unchanged.
     for raw in sorted(references, key=lambda item: (-len(item), item)):
-        candidate, unused = pack(chosen - {raw})
+        candidate, candidate_references = pack(chosen - {raw})
         candidate_size = len(encoded(candidate))
         if candidate_size < best_size:
             chosen.remove(raw)
             best, best_size = candidate, candidate_size
+            best_references = candidate_references
+    # Finish the original pass before considering children it exposed. Starting
+    # from that result and accepting only smaller complete encodings preserves
+    # its size guarantee. Each selected value is considered at most once.
+    pending = set(best_references) - considered
+    while pending:
+        raw = min(pending, key=lambda item: (-len(item), item))
+        pending.remove(raw)
+        considered.add(raw)
+        candidate, candidate_references = pack(chosen - {raw})
+        candidate_size = len(encoded(candidate))
+        if candidate_size < best_size:
+            chosen.remove(raw)
+            best, best_size = candidate, candidate_size
+            pending.update(set(candidate_references) - considered)
     value.update(best)
+    return value
+
+
+def require_result_size(value):
+    result_bytes = len(encoded(value))
+    if result_bytes > MAX_RESULT:
+        # A refused aggregate cannot be returned to the outer receipt. Preserve
+        # only bounded failure context and fixed field sizes, never its body.
+        status = value.get('status')
+        error = value.get('error')
+        cases = value.get('cases', {})
+        context = {
+            'prior_status': status[:32] if isinstance(status, str) else None,
+            'prior_error_prefix': error.encode('utf-8', errors='replace')[:256].decode('utf-8', errors='ignore')
+                if isinstance(error, str) else None,
+            'cases_bytes': len(encoded(cases)),
+            'detail_table_bytes': len(encoded(value.get('detail_table', []))),
+            'case_bytes': {name: len(encoded(cases[name])) if isinstance(cases, dict) and name in cases else 0
+                           for name in CASES}}
+        raise ValueError(f'startup lifecycle receipt exceeds its transport allowance: '
+                         f'{result_bytes} > {MAX_RESULT} bytes; diagnostics=' +
+                         encoded(context).decode('utf-8').rstrip('\n'))
     return value
 
 
@@ -1250,7 +1289,5 @@ def run_cases(root, fixture, uid, gid):
                       error=type(error).__name__ + ': ' + str(error))
     result['elapsed_ms'] = round((time.monotonic() - started) * 1000, 3)
     compact_details(result)
-    result_bytes = len(encoded(result))
-    require(result_bytes <= MAX_RESULT,
-            f'startup lifecycle receipt exceeds its transport allowance: {result_bytes} > {MAX_RESULT} bytes')
+    require_result_size(result)
     return result

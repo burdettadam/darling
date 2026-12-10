@@ -93,6 +93,7 @@ jobs:
           }
           run_check initial-macho-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
           run_check vm-contract python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
+          run_check startup-receipt python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py ExactDetailCompaction
           run_check server-executable-preparation sh "$server_source/tests/run-executable-preparation.sh"
           run_check server-exec-attempts sh "$server_source/tests/run-exec-attempts.sh"
           run_check server-exec-protocol sh "$server_source/tests/run-exec-protocol-transport.sh"
