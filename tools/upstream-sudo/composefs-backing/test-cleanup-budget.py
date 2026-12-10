@@ -24,6 +24,17 @@ OPTIONS = {'regular_file_read': True, 'directory_enumeration': True}
 
 
 class CleanupBudgetTests(unittest.TestCase):
+    def test_path_query_budget_covers_only_one_new_link_per_tree(self):
+        options = dict(OPTIONS, path_queries=True)
+        limit = authority.cleanup_object_limit(PAYLOAD, **options)
+        self.assertEqual(limit, 1080)
+        for index, generation in enumerate(('a', 'a', 'a', 'b', 'b', 'b', 'a', 'a')):
+            _, contents, expected = fixture.authored(PAYLOAD, generation, authority=True, **options)
+            fixture.project(self.root / ('copy-' + str(index)), contents, expected)
+        self.assertEqual(len(native.inventory(self.root, object_limit=limit)), 953)
+        native.cleanup(self.root, self.pin, object_limit=limit)
+        self.assertFalse(self.root.exists())
+
     def setUp(self):
         directory = tempfile.TemporaryDirectory(prefix='darling-image-control-', dir='/root')
         self.addCleanup(directory.cleanup)

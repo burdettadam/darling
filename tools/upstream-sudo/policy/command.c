@@ -1,4 +1,5 @@
-/* A disposable policy-test command; it never changes its own identity. */
+/* A disposable policy-test command. The opt-in path-query profile changes
+ * guest credentials for permission checks and restores them before returning. */
 #include <stdio.h>
 #include <string.h>
 #include <sys/types.h>
@@ -13,6 +14,14 @@
 
 #if defined(DARLING_POLICY_PUBLIC_ENUMERATION) && !defined(DARLING_POLICY_PUBLIC_DIRECTORY)
 #error "Enumeration acceptance requires the selected directory profile"
+#endif
+
+#if defined(DARLING_POLICY_PUBLIC_PATH_QUERIES) && !defined(DARLING_POLICY_PUBLIC_ENUMERATION)
+#error "Path-query acceptance requires the selected enumeration profile"
+#endif
+
+#ifdef DARLING_POLICY_PUBLIC_PATH_QUERIES
+#include <grp.h>
 #endif
 
 #ifdef DARLING_POLICY_PUBLIC_ENUMERATION
@@ -1420,6 +1429,231 @@ cleanup:
 #undef ENUM_REQUIRE
 #endif
 
+#ifdef DARLING_POLICY_PUBLIC_PATH_QUERIES
+/* These are exported libc calls. Public readlink/access contracts and the
+ * pinned XNU faccessat manual define their count, credential and flag rules.
+ * This profile makes no claim about fault-copy atomicity or fault precedence. */
+static int path_query_link_matches(int relative, int descriptor, const char *path,
+        const char *target, size_t capacity)
+{
+    unsigned char output[64];
+    size_t copied = strlen(target);
+    if (copied > capacity) copied = capacity;
+    if (copied + 2 > sizeof(output)) return 0;
+    memset(output, 0x6d, sizeof(output));
+    ssize_t (*plain)(const char*, char*, size_t) = readlink;
+    ssize_t (*at)(int, const char*, char*, size_t) = readlinkat;
+    ssize_t count = relative ? at(descriptor, path, (char*)output + 1, capacity) :
+        plain(path, (char*)output + 1, capacity);
+    if (count != (ssize_t)copied || output[0] != 0x6d || memcmp(output + 1, target, copied)) return 0;
+    for (size_t index = copied + 1; index < sizeof(output); ++index)
+        if (output[index] != 0x6d) return 0;
+    return 1;
+}
+
+static int path_query_command(void)
+{
+    int root = -1, directory = -1, alias = -1, file = -1, scratch = -1;
+    int saved_errno = 0, credentials_started = 0, group_count = 0;
+    const char *failure = NULL;
+    gid_t original_groups[64], group = 503, observed_groups[4];
+    char names[5][256], paths[5][MAXPATHLEN], output[64];
+    char *guard = MAP_FAILED;
+    const long page = sysconf(_SC_PAGESIZE);
+    int (*thread_fchdir)(int) = (int (*)(int))dlsym(RTLD_DEFAULT, "__pthread_fchdir");
+    int (*thread_chdir)(const char*) = (int (*)(const char*))dlsym(RTLD_DEFAULT, "__pthread_chdir");
+    ssize_t (*plain)(const char*, char*, size_t) = readlink;
+    ssize_t (*at)(int, const char*, char*, size_t) = readlinkat;
+    int (*permission)(const char*, int) = access;
+    int (*permission_at)(int, const char*, int, int) = faccessat;
+
+#define QUERY_REQUIRE(condition, label) \
+    do { if (!(condition)) { failure = label; saved_errno = errno; goto cleanup; } } while (0)
+
+    QUERY_REQUIRE(getuid() == 0 && geteuid() == 0 && getgid() == 0 && getegid() == 0,
+        "initial guest identities before path-query checks");
+    group_count = getgroups(0, NULL);
+    QUERY_REQUIRE(group_count >= 0 && group_count <= 64 &&
+        getgroups(group_count, original_groups) == group_count, "retain bounded original guest groups");
+    QUERY_REQUIRE(thread_fchdir && thread_chdir && thread_fchdir(-1) == 0,
+        "exported thread cwd controls");
+    root = open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    directory = open(enumeration_root, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    file = open("/bin/task", O_RDONLY | O_CLOEXEC);
+    QUERY_REQUIRE(root >= 0 && directory >= 0 && file >= 0 && (alias = dup(directory)) >= 0,
+        "capture directory aliases and a regular-file anchor");
+    QUERY_REQUIRE(close(directory) == 0, "close original query directory"); directory = -1;
+
+    const size_t capacities[] = {0, 3, 8, 32};
+    for (size_t index = 0; index < sizeof(capacities) / sizeof(capacities[0]); ++index) {
+        QUERY_REQUIRE(path_query_link_matches(0, AT_FDCWD, "/link", "bin/task", capacities[index]) &&
+            path_query_link_matches(1, alias, "../..//link", "bin/task", capacities[index]),
+            "link output is counted, truncated and never NUL-terminated");
+    }
+    QUERY_REQUIRE(path_query_link_matches(1, alias, "leaf-link", "nested/leaf", (size_t)INT_MAX + 1) &&
+        plain("/link", NULL, 0) == 0 && at(alias, "nested-link", NULL, 0) == 0,
+        "readlinkat size_t counts and zero-copy requests");
+    errno = 0;
+    QUERY_REQUIRE(at(alias, "nested-link", output, SIZE_MAX) == -1 && errno == EINVAL,
+        "selected readlinkat refuses its implementation-defined oversized range");
+    QUERY_REQUIRE(path_query_link_matches(0, AT_FDCWD, "/path-query-dangling", "data/path-query-absent", 63),
+        "readlink retains a dangling final link");
+    errno = 0;
+    QUERY_REQUIRE(plain("/private/config", output, sizeof(output)) == -1 && errno == EINVAL,
+        "readlink rejects a non-link");
+    errno = 0;
+    QUERY_REQUIRE(at(alias, "missing", output, sizeof(output)) == -1 && errno == ENOENT,
+        "readlinkat reports missing entries");
+    errno = 0;
+    QUERY_REQUIRE(plain("/private/config/child", output, sizeof(output)) == -1 && errno == ENOTDIR,
+        "readlink preserves non-directory traversal errors");
+    errno = 0;
+    QUERY_REQUIRE(plain("/private/config", NULL, 0) == -1 && errno == EINVAL,
+        "zero count still checks the final object type");
+
+    scratch = fcntl(alias, F_DUPFD_CLOEXEC, 64);
+    QUERY_REQUIRE(scratch >= 64, "allocate a closed-slot anchor control");
+    const int closed = scratch;
+    QUERY_REQUIRE(close(scratch) == 0, "retire closed-slot anchor"); scratch = -1;
+    const int invalid[] = {-1, -100, closed};
+    for (size_t index = 0; index < sizeof(invalid) / sizeof(invalid[0]); ++index) {
+        errno = 0;
+        QUERY_REQUIRE(at(invalid[index], "nested-link", output, sizeof(output)) == -1 && errno == EBADF,
+            "relative readlinkat refuses invalid Darwin descriptors");
+        errno = 0;
+        QUERY_REQUIRE(permission_at(invalid[index], "nested-link", F_OK, 0) == -1 && errno == EBADF,
+            "relative faccessat refuses invalid Darwin descriptors");
+        QUERY_REQUIRE(path_query_link_matches(1, invalid[index], "/link", "bin/task", 32) &&
+            permission_at(invalid[index], "/bin/task", F_OK, 0) == 0,
+            "absolute queries omit unused directory anchors");
+    }
+    errno = 0;
+    QUERY_REQUIRE(at(file, "link", output, sizeof(output)) == -1 && errno == ENOTDIR,
+        "readlinkat refuses a regular-file anchor");
+    errno = 0;
+    QUERY_REQUIRE(permission_at(file, "link", F_OK, 0) == -1 && errno == ENOTDIR,
+        "faccessat refuses a regular-file anchor");
+
+    QUERY_REQUIRE(chdir(enumeration_root) == 0 &&
+        path_query_link_matches(0, AT_FDCWD, "leaf-link", "nested/leaf", 32) &&
+        thread_chdir("/") == 0 && chdir("/data") == 0 &&
+        path_query_link_matches(0, AT_FDCWD, "link", "bin/task", 32) &&
+        path_query_link_matches(1, AT_FDCWD, "link", "bin/task", 32) &&
+        permission("bin/task", R_OK) == 0 && permission_at(AT_FDCWD, "bin/task", X_OK, 0) == 0 &&
+        thread_fchdir(-1) == 0 && path_query_link_matches(0, AT_FDCWD, "enumeration/leaf-link", "nested/leaf", 32) &&
+        fchdir(root) == 0, "plain and at queries honor process and thread cwd");
+
+    QUERY_REQUIRE(page >= 4096 && page <= 1024 * 1024, "bounded path-query fault storage");
+    guard = mmap(NULL, (size_t)page * 2, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
+    QUERY_REQUIRE(guard != MAP_FAILED && mprotect(guard + page, (size_t)page, PROT_NONE) == 0,
+        "prepare inaccessible output storage");
+    errno = 0;
+    QUERY_REQUIRE(plain("/link", guard + page, 8) == -1 && errno == EFAULT,
+        "readlink reports a faulted output copy");
+    errno = 0;
+    QUERY_REQUIRE(at(alias, "leaf-link", guard + page - 2, 11) == -1 && errno == EFAULT,
+        "readlinkat reports a short output copy");
+    errno = 0;
+    QUERY_REQUIRE(plain(NULL, output, sizeof(output)) == -1 && errno == EFAULT,
+        "readlink checks pathname storage");
+    errno = 0;
+    QUERY_REQUIRE(permission(NULL, F_OK) == -1 && errno == EFAULT,
+        "access checks pathname storage");
+    errno = 0;
+    QUERY_REQUIRE(permission("/bin/task", 8) == -1 && errno == EINVAL,
+        "access refuses unknown mode bits");
+    errno = 0;
+    QUERY_REQUIRE(permission_at(AT_FDCWD, "/bin/task", F_OK, 0x40000000) == -1 && errno == EINVAL,
+        "faccessat refuses unknown flags");
+    errno = 0;
+    QUERY_REQUIRE(permission("/bin/task", W_OK) == -1 && errno == EROFS,
+        "access preserves read-only authority");
+    errno = 0;
+    QUERY_REQUIRE(permission("/path-query-dangling", F_OK) == -1 && errno == ENOENT,
+        "access follows the final symlink");
+    QUERY_REQUIRE(permission_at(AT_FDCWD, "/path-query-dangling", F_OK, AT_SYMLINK_NOFOLLOW) == 0 &&
+        permission_at(AT_FDCWD, "/path-query-dangling", R_OK, AT_SYMLINK_NOFOLLOW | AT_EACCESS) == 0,
+        "faccessat retains a literal dangling link when requested");
+
+    for (unsigned index = 0; index < 5; ++index) {
+        QUERY_REQUIRE(snprintf(names[index], sizeof(names[index]), "item-%03u-", index) == 9,
+            "construct authored permission member names");
+        memset(names[index] + 9, 'x', 246); names[index][255] = 0;
+        int length = snprintf(paths[index], sizeof(paths[index]), "%s/%s", enumeration_root, names[index]);
+        QUERY_REQUIRE(length > 0 && (size_t)length < sizeof(paths[index]), "bound authored permission paths");
+    }
+    credentials_started = 1;
+    QUERY_REQUIRE(setgroups(1, &group) == 0 && setregid(504, 505) == 0 && setreuid(501, 0) == 0 &&
+        seteuid(502) == 0 && getuid() == 501 && geteuid() == 502 && getgid() == 504 && getegid() == 505 &&
+        getgroups(4, observed_groups) == 1 && observed_groups[0] == group,
+        "observe distinct real/effective guest IDs and supplementary group");
+    const int real_allowed[] = {1, 0, 1, 0, 1};
+    const int effective_allowed[] = {0, 1, 0, 1, 1};
+    for (unsigned index = 0; index < 5; ++index) {
+        errno = 0;
+        int result = permission(paths[index], R_OK);
+        QUERY_REQUIRE(real_allowed[index] ? result == 0 : result == -1 && errno == EACCES,
+            "access selects real IDs and the supplementary group");
+        errno = 0;
+        result = permission_at(alias, names[index], R_OK, AT_EACCESS);
+        QUERY_REQUIRE(effective_allowed[index] ? result == 0 : result == -1 && errno == EACCES,
+            "AT_EACCESS selects effective IDs and the supplementary group");
+    }
+    QUERY_REQUIRE(permission("/data/enumeration/nested/leaf", R_OK) == 0,
+        "real-ID search reaches a readable final object");
+    errno = 0;
+    QUERY_REQUIRE(permission_at(AT_FDCWD, "/data/enumeration/nested/leaf", R_OK, AT_EACCESS) == -1 && errno == EACCES,
+        "effective-ID search is enforced on every prefix");
+    errno = 0;
+    QUERY_REQUIRE(permission("/data/enumeration/empty/absent", F_OK) == -1 && errno == EACCES,
+        "real-ID search denial precedes missing entry lookup");
+    errno = 0;
+    QUERY_REQUIRE(permission_at(AT_FDCWD, "/data/enumeration/empty/absent", F_OK, AT_EACCESS) == -1 && errno == ENOENT,
+        "effective-ID search reaches an ordinary missing entry");
+    errno = 0;
+    QUERY_REQUIRE(plain("/data/enumeration/nested/leaf", output, sizeof(output)) == -1 && errno == EACCES,
+        "readlink traversal uses effective credentials");
+    errno = 0;
+    QUERY_REQUIRE(permission(paths[0], X_OK) == -1 && errno == EACCES,
+        "non-root execute query requires execute permission");
+    errno = 0;
+    QUERY_REQUIRE((scratch = open(paths[0], O_RDONLY)) == -1 && errno == EACCES,
+        "real-ID access success does not grant an effective-ID open");
+    scratch = open(paths[1], O_RDONLY | O_CLOEXEC);
+    QUERY_REQUIRE(scratch >= 0, "effective-ID open agrees with the effective permission query");
+    QUERY_REQUIRE(close(scratch) == 0, "retire effective-ID open"); scratch = -1;
+
+cleanup:
+    if (credentials_started && (seteuid(0) != 0 || setreuid(0, 0) != 0 || setregid(0, 0) != 0 ||
+            setgroups(group_count, original_groups) != 0 || getuid() != 0 || geteuid() != 0 ||
+            getgid() != 0 || getegid() != 0)) {
+        if (!failure) { failure = "restore guest identities"; saved_errno = errno; }
+    }
+    if (thread_fchdir && thread_fchdir(-1) != 0 && !failure) {
+        failure = "clear thread query directory"; saved_errno = errno;
+    }
+    if (root >= 0 && fchdir(root) != 0 && !failure) {
+        failure = "restore process query directory"; saved_errno = errno;
+    }
+    for (unsigned index = 0; index < 5; ++index) {
+        int *descriptors[] = {&scratch, &file, &alias, &directory, &root};
+        if (*descriptors[index] >= 0 && close(*descriptors[index]) != 0 && !failure) {
+            failure = "retire path-query descriptor"; saved_errno = errno;
+        }
+    }
+    if (guard != MAP_FAILED && munmap(guard, (size_t)page * 2) != 0 && !failure) {
+        failure = "release path-query storage"; saved_errno = errno;
+    }
+    if (failure) {
+        fprintf(stderr, "FAIL path queries: %s (errno=%d)\n", failure, saved_errno);
+        return 1;
+    }
+    printf("MACH_PATH_QUERIES readlink=1 readlinkat=1 counts=1 faults=1 anchors=1 cwd=1 access=1 credentials=1 groups=1 traversal=1 nofollow=1 readonly=1 cleanup=1\n");
+    return fflush(stdout) == 0 ? 0 : 1;
+#undef QUERY_REQUIRE
+}
+#endif
+
 int main(int argc, char **argv)
 {
     int memory = 0;
@@ -1432,7 +1666,12 @@ int main(int argc, char **argv)
     int files = argc == 2 && strcmp(argv[1], "caller-files") == 0;
 #ifdef DARLING_POLICY_PUBLIC_DIRECTORY
 #ifdef DARLING_POLICY_PUBLIC_ENUMERATION
-    const int enumeration = argc == 2 && strcmp(argv[1], "caller-enumeration") == 0;
+#ifdef DARLING_POLICY_PUBLIC_PATH_QUERIES
+    const int path_queries = argc == 2 && strcmp(argv[1], "caller-path-queries") == 0;
+#else
+    const int path_queries = 0;
+#endif
+    const int enumeration = (argc == 2 && strcmp(argv[1], "caller-enumeration") == 0) || path_queries;
     const int directories = (argc == 2 && strcmp(argv[1], "caller-directories") == 0) || enumeration;
 #else
     const int directories = argc == 2 && strcmp(argv[1], "caller-directories") == 0;
@@ -1471,6 +1710,9 @@ int main(int argc, char **argv)
 #endif
 #ifdef DARLING_POLICY_PUBLIC_ENUMERATION
         if (!result && enumeration) result = enumeration_command();
+#endif
+#ifdef DARLING_POLICY_PUBLIC_PATH_QUERIES
+        if (!result && path_queries) result = path_query_command();
 #endif
         return result;
     }

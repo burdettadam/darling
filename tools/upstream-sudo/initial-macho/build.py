@@ -50,12 +50,18 @@ POLICY_CALLER_DEFINES = ('-DDARLING_POLICY_MACH_VM=1', '-DDARLING_POLICY_READONL
 
 
 def build_profile(startup_pipe_streams=False, *, regular_file_read=False, directory_descriptions=False,
-                  directory_enumeration=False):
+                  directory_enumeration=False, path_queries=False):
     require(type(startup_pipe_streams) is bool and type(regular_file_read) is bool and
-            type(directory_descriptions) is bool and type(directory_enumeration) is bool and
+            type(directory_descriptions) is bool and type(directory_enumeration) is bool and type(path_queries) is bool and
             (not regular_file_read or startup_pipe_streams) and
             (not directory_descriptions or regular_file_read) and
-            (not directory_enumeration or directory_descriptions), 'invalid initial directory/file/stream selection')
+            (not directory_enumeration or directory_descriptions) and
+            (not path_queries or directory_enumeration), 'invalid initial path/directory/file/stream selection')
+    if path_queries:
+        configuration, _, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
+            directory_descriptions=directory_descriptions, directory_enumeration=directory_enumeration)
+        return (configuration + ('-DDARLING_TEST_PUBLIC_PATH_QUERIES=ON',), 'caller-path-queries',
+                defines + ('-DDARLING_POLICY_PUBLIC_PATH_QUERIES=1',))
     if directory_enumeration:
         configuration, _, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
                                                   directory_descriptions=directory_descriptions)
@@ -291,10 +297,12 @@ def main():
                         help='compose retained directory operations with the regular-file profile')
     parser.add_argument('--directory-enumeration', action='store_true',
                         help='compose libc enumeration and volume metadata with the directory profile')
+    parser.add_argument('--path-queries', action='store_true',
+                        help='compose literal-link and access queries with the enumeration profile')
     args = parser.parse_args()
     configuration, caller_mode, caller_defines = build_profile(args.startup_pipe_streams,
         regular_file_read=args.regular_file_read, directory_descriptions=args.directory_descriptions,
-        directory_enumeration=args.directory_enumeration)
+        directory_enumeration=args.directory_enumeration, path_queries=args.path_queries)
     checkout, work, output = (value.resolve() for value in (args.checkout, args.work, args.output))
     require(os.geteuid() != 0 and 1 <= args.jobs <= 8 and not work.exists() and not output.exists() and
             not work.is_relative_to(checkout) and not output.is_relative_to(checkout) and work != output and
@@ -311,6 +319,8 @@ def main():
         report['directory_descriptions'] = True
     if args.directory_enumeration:
         report['directory_enumeration'] = True
+    if args.path_queries:
+        report['path_queries'] = True
     started = time.monotonic()
     try:
         sources = source_inventory(checkout)
@@ -403,6 +413,8 @@ def main():
             inventory['directory_descriptions'] = True
         if args.directory_enumeration:
             inventory['directory_enumeration'] = True
+        if args.path_queries:
+            inventory['path_queries'] = True
         # This stays in build-result.json even if packing or writing refuses a
         # bound. Counts and exact sizes diagnose the limit without dumping inputs.
         sizing = {'section_counts': {'source_repositories': len(repositories), 'source_files': len(sources['files']),

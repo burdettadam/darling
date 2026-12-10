@@ -77,12 +77,34 @@ def enumeration_inputs(catalogs, contents, expected):
     catalogs['core'].extend(entries)
 
 
-def authored(payload, generation, *, authority=False, regular_file_read=False, directory_enumeration=False):
+def path_query_inputs(catalogs, expected):
+    """Reuse enumeration objects for explicit real/effective permission checks."""
+    permissions = {
+        ENUMERATION_ROOT + '/' + enumeration_name(index): (uid, gid, mode)
+        for index, uid, gid, mode in ((0, 501, 999, '0400'), (1, 502, 999, '0400'),
+            (2, 999, 504, '0040'), (3, 999, 505, '0040'), (4, 999, 503, '0040'))}
+    permissions.update({ENUMERATION_ROOT + '/nested': (501, 999, '0100'),
+                        ENUMERATION_ROOT + '/empty': (502, 999, '0100')})
+    for entry in catalogs['core']:
+        if entry['path'] in permissions:
+            uid, gid, mode = permissions[entry['path']]
+            entry.update(uid=uid, gid=gid, mode=mode)
+            expected[entry['path']].update(guest_uid=uid, guest_gid=gid, guest_mode=mode)
+    target = 'data/path-query-absent'
+    catalogs['core'].append(shared.spec.entry('path-query-dangling', 'symlink', 501, 502, '0777', target=target))
+    expected['path-query-dangling'] = {'type': 'symlink', 'guest_uid': 501, 'guest_gid': 502,
+        'guest_mode': '0777', 'native_mode': '0777', 'target': target}
+
+
+def authored(payload, generation, *, authority=False, regular_file_read=False, directory_enumeration=False,
+             path_queries=False):
     require(generation in ('a', 'b'), 'unknown authored generation')
     require(type(regular_file_read) is bool and (not regular_file_read or authority),
             'regular-file witness requires its selected authority profile')
     require(type(directory_enumeration) is bool and (not directory_enumeration or (authority and regular_file_read)),
             'directory enumeration requires the selected authority and regular-file profile')
+    require(type(path_queries) is bool and (not path_queries or directory_enumeration),
+            'path queries require the selected enumeration profile')
     catalogs, contents, expected = erofs.authored_inputs(payload, shared.spec, authority=authority)
     # Incompressible deterministic inputs keep the comparison about shared
     # content. Plain EROFS and the CAS both receive these exact bytes.
@@ -98,6 +120,8 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
         catalogs['core'].append(shared.spec.entry(READ_WITNESS, uid=124, gid=457, mode='0644'))
     if directory_enumeration:
         enumeration_inputs(catalogs, contents, expected)
+    if path_queries:
+        path_query_inputs(catalogs, expected)
     if generation == 'b':
         # Equal readable native bytes can carry a different authored guest
         # owner. No mount metadata is consulted to derive this declaration.

@@ -144,6 +144,19 @@ def server_payload(directory, value):
 
 
 class ContractTests(unittest.TestCase):
+    def test_path_query_profile_requires_enumeration_and_counted_memory_binding(self):
+        value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
+        value['initial_macho'].update(format=6, startup_pipe_streams=True, regular_file_read=True,
+            directory_descriptions=True, directory_enumeration=True, path_queries=True)
+        api.validate_contract(value)
+        self.assertEqual(api.vm_commandline(value, 'f' * 64).split().count(api.RETAINED_MEMORY_PARAMETER), 1)
+        for field in ('directory_enumeration', 'regular_file_read'):
+            altered = copy.deepcopy(value); del altered['initial_macho'][field]
+            with self.subTest(field=field), self.assertRaises(ValueError): api.validate_contract(altered)
+        old = contract(True, server_startup=True, initial_macho=True)
+        old['initial_macho'].update(value['initial_macho'])
+        with self.assertRaisesRegex(ValueError, 'counted-memory controls'): api.validate_contract(old)
+
     def test_enumeration_profile_retains_directory_and_counted_memory_bindings(self):
         value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
         value['initial_macho'].update(format=5, startup_pipe_streams=True, regular_file_read=True,

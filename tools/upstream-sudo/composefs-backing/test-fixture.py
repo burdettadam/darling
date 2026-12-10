@@ -13,6 +13,35 @@ spec.loader.exec_module(run)
 
 
 class AuthoredPolicy(unittest.TestCase):
+    def test_path_queries_reuse_payloads_and_declare_distinct_credentials(self):
+        fixture = run.fixture_module
+        for generation in ('a', 'b'):
+            with self.subTest(generation=generation):
+                baseline, contents, expected = fixture.authored(b'inert-test-payload', generation,
+                    authority=True, regular_file_read=True, directory_enumeration=True)
+                selected, actual_contents, actual = fixture.authored(b'inert-test-payload', generation,
+                    authority=True, regular_file_read=True, directory_enumeration=True, path_queries=True)
+                self.assertEqual(actual_contents, contents)
+                self.assertEqual(selected['regular_aliases'], baseline['regular_aliases'])
+                self.assertEqual(set(actual) - set(expected), {'path-query-dangling'})
+                self.assertEqual(len(selected['entries']), len(baseline['entries']) + 1)
+                for index, values in enumerate(((501, 999, '0400'), (502, 999, '0400'),
+                        (999, 504, '0040'), (999, 505, '0040'), (999, 503, '0040'))):
+                    path = fixture.ENUMERATION_ROOT + '/' + fixture.enumeration_name(index)
+                    self.assertEqual(tuple(actual[path][key] for key in ('guest_uid', 'guest_gid', 'guest_mode')), values)
+                    self.assertEqual(actual[path]['native_mode'], expected[path]['native_mode'])
+                for name, owner in (('nested', 501), ('empty', 502)):
+                    row = actual[fixture.ENUMERATION_ROOT + '/' + name]
+                    self.assertEqual((row['guest_uid'], row['guest_mode'], row['native_mode']), (owner, '0100', '0555'))
+                self.assertEqual(actual['path-query-dangling']['target'], 'data/path-query-absent')
+                self.assertNotIn('data/path-query-absent', actual)
+
+    def test_path_queries_require_the_composed_profile(self):
+        for options in ({'path_queries': True}, {'authority': True, 'regular_file_read': True, 'path_queries': True},
+                        {'authority': True, 'regular_file_read': True, 'directory_enumeration': True, 'path_queries': 1}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                run.fixture_module.authored(b'inert-test-payload', 'a', **options)
+
     def test_shared_native_bytes_have_independent_guest_declarations(self):
         a, ca, ea = run.fixture_module.authored(b'inert-test-payload', 'a')
         b, cb, eb = run.fixture_module.authored(b'inert-test-payload', 'b')

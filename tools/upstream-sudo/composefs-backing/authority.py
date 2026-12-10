@@ -154,14 +154,15 @@ def selected_policy(generation, destination):
             'original_manifest_sha256': sha256(original), 'test_only_policy_copy': True}
 
 
-def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumeration=False):
+def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumeration=False, path_queries=False):
     """Budget outer cleanup from authored growth before any fixture is created."""
     limit = native.OBJECT_LIMIT
     for label, generation in GENERATIONS:
         baseline, _, _ = backing.fixture_module.authored(payload, generation, authority=True,
             regular_file_read=regular_file_read)
         selected, _, _ = backing.fixture_module.authored(payload, generation, authority=True,
-            regular_file_read=regular_file_read, directory_enumeration=directory_enumeration)
+            regular_file_read=regular_file_read, directory_enumeration=directory_enumeration,
+            path_queries=path_queries)
         growth = len(selected['entries']) - len(baseline['entries'])
         require(growth >= 0, 'negative authored fixture growth')
         # Every generation has a stage and publication; a/b also project a
@@ -170,7 +171,8 @@ def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumerat
     return limit
 
 
-def prepare(root, checkout, payload, commands, *, regular_file_read=False, directory_enumeration=False):
+def prepare(root, checkout, payload, commands, *, regular_file_read=False, directory_enumeration=False,
+            path_queries=False):
     code = root / 'code'
     code.mkdir(mode=0o700)
     for name in shared.spec.PROGRAMS:
@@ -183,7 +185,8 @@ def prepare(root, checkout, payload, commands, *, regular_file_read=False, direc
         base = root / label
         base.mkdir(mode=0o700)
         policy, contents, expected = backing.fixture_module.authored(payload, source_generation, authority=True,
-            regular_file_read=regular_file_read, directory_enumeration=directory_enumeration)
+            regular_file_read=regular_file_read, directory_enumeration=directory_enumeration,
+            path_queries=path_queries)
         if label == 'policy-only':
             for entry in policy['entries']:
                 if entry['path'] == 'private/config':
@@ -495,7 +498,8 @@ def run(args):
         dumpability_policy = Path('/proc/sys/fs/suid_dumpable').read_text()
         fixture_options = {
             'regular_file_read': initial_enabled and initial_binding.get('regular_file_read', False),
-            'directory_enumeration': initial_enabled and initial_binding.get('directory_enumeration', False)}
+            'directory_enumeration': initial_enabled and initial_binding.get('directory_enumeration', False),
+            'path_queries': initial_enabled and initial_binding.get('path_queries', False)}
         cleanup_limit = cleanup_object_limit(payload, **fixture_options)
         root = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))
         pin = os.open(root, native.DIRECTORY)

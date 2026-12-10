@@ -109,11 +109,13 @@ class PayloadControls(unittest.TestCase):
         self.assertEqual(self.binding['core_inventory'], c.reference(raw))
         self.assertEqual((self.stage() / 'core-build-inventory.json').read_bytes(), raw)
 
-    def streams_binding(self, *, regular_file_read=False, directory_descriptions=False, directory_enumeration=False):
+    def streams_binding(self, *, regular_file_read=False, directory_descriptions=False, directory_enumeration=False,
+                        path_queries=False):
         builder = load('initial_streams_builder_controls', HERE / 'build.py')
         configuration, mode, defines = builder.build_profile(True, regular_file_read=regular_file_read,
                                                             directory_descriptions=directory_descriptions,
-                                                            directory_enumeration=directory_enumeration)
+                                                            directory_enumeration=directory_enumeration,
+                                                            path_queries=path_queries)
         self.core_inventory.update(startup_pipe_streams=True, configuration=list(configuration),
                                    policy_caller={'mode': mode, 'defines': list(defines)})
         if regular_file_read:
@@ -125,6 +127,9 @@ class PayloadControls(unittest.TestCase):
         if directory_enumeration:
             self.core_inventory['directory_enumeration'] = True
             self.core_receipt['directory_enumeration'] = True
+        if path_queries:
+            self.core_inventory['path_queries'] = True
+            self.core_receipt['path_queries'] = True
         raw = c.pack_core_inventory(self.core_inventory)
         (self.core / 'core-build-inventory.json').write_bytes(raw)
         self.core_receipt.update(startup_pipe_streams=True, core_inventory=c.reference(raw))
@@ -292,6 +297,58 @@ class PayloadControls(unittest.TestCase):
                 altered['binding'] = c.reference(c.encoded(binding))
             else: altered['public_guest_file_syscalls_qualified'] = True
             with self.subTest(change=change), self.assertRaises(ValueError): f.validate_result(altered, binding)
+
+    def test_path_query_profile_requires_coherent_build_binding_and_prerequisites(self):
+        builder = load('initial_path_query_build_controls', HERE / 'build.py')
+        profile = {'regular_file_read': True, 'directory_descriptions': True, 'directory_enumeration': True}
+        original = builder.build_profile(True, **profile)
+        selected = builder.build_profile(True, **profile, path_queries=True)
+        self.assertEqual(selected, (original[0] + ('-DDARLING_TEST_PUBLIC_PATH_QUERIES=ON',),
+            'caller-path-queries', original[2] + ('-DDARLING_POLICY_PUBLIC_PATH_QUERIES=1',)))
+        self.assertEqual(builder.build_profile(True, **profile, path_queries=False), original)
+        for changed in ({**profile, 'directory_enumeration': False, 'path_queries': True},
+                        {**profile, 'path_queries': 1}):
+            with self.subTest(profile=changed), self.assertRaises(ValueError): builder.build_profile(True, **changed)
+        self.streams_binding(**profile, path_queries=True)
+        self.assertEqual(self.binding['format'], 6)
+        c.verify_payload(self.binding, self.stage())
+        for key, value in (('format', 5), ('path_queries', False), ('path_queries', 1), ('directory_enumeration', False)):
+            altered = {**self.binding, key: value}
+            with self.subTest(binding=(key, value)), self.assertRaises(ValueError): c.validate_binding(altered)
+        for change in ('missing-flag', 'duplicate-flag', 'old-caller', 'missing-define', 'missing-core'):
+            core, inventory = copy.deepcopy(self.core_receipt), copy.deepcopy(self.core_inventory)
+            if change == 'missing-flag': inventory['configuration'].remove('-DDARLING_TEST_PUBLIC_PATH_QUERIES=ON')
+            elif change == 'duplicate-flag': inventory['configuration'].append('-DDARLING_TEST_PUBLIC_PATH_QUERIES=ON')
+            elif change == 'old-caller': inventory['policy_caller']['mode'] = 'caller-enumeration'
+            elif change == 'missing-define': inventory['policy_caller']['defines'].remove('-DDARLING_POLICY_PUBLIC_PATH_QUERIES=1')
+            else: del core['path_queries']
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                c.validate_core_profile(self.binding, core, inventory)
+        old = copy.deepcopy(self.binding); old['format'] = 5; del old['path_queries']
+        c.validate_binding(old)
+        with self.assertRaises(ValueError): c.validate_core_profile(old, self.core_receipt, self.core_inventory)
+
+    def test_path_query_receipt_requires_exact_marker_hashes_and_complete_cleanup(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True,
+                             directory_enumeration=True, path_queries=True)
+        result = PathQueryReceiptControls.result(self.binding)
+        f.validate_result(result, self.binding)
+        self.assertLessEqual(len(c.encoded(result)), f.MAX_RESULT)
+        for change in ('old-format', 'missing-qualification', 'missing-marker', 'negative-marker',
+                       'missing-case-field', 'old-output-hash', 'old-binding', 'incomplete-cleanup'):
+            altered, binding = copy.deepcopy(result), copy.deepcopy(self.binding)
+            if change == 'old-format': altered['format'] = 6
+            elif change == 'missing-qualification': del altered['path_queries_qualified']
+            elif change == 'missing-marker': altered['cases'][0]['path_query_output'] = None
+            elif change == 'negative-marker': altered['cases'][1]['path_query_output'] = f.PATH_QUERIES
+            elif change == 'missing-case-field': del altered['cases'][2]['path_query_output']
+            elif change == 'old-output-hash': altered['cases'][0]['native'] = EnumerationReceiptControls.native()
+            elif change == 'old-binding':
+                binding['format'] = 5; del binding['path_queries']
+                altered['binding'] = c.reference(c.encoded(binding))
+            else: altered['cases'][0]['root_fixture_removed'] = False
+            with self.subTest(change=change), self.assertRaises(ValueError): f.validate_result(altered, binding)
+        with self.assertRaises(ValueError): f.validate_result(result)
 
     def test_enumeration_profile_requires_coherent_build_binding_and_prerequisites(self):
         builder = load('initial_enumeration_build_controls', HERE / 'build.py')
@@ -1038,6 +1095,55 @@ class EnumerationReceiptControls(unittest.TestCase):
             with self.assertRaises(ValueError):
                 f.validate_native(self.native(name), name, *outputs,
                     **{**options, 'enumeration_output': None if yes else f.ENUMERATION})
+
+
+class PathQueryReceiptControls(unittest.TestCase):
+    """Model only the new receipt contract; these bytes are not guest evidence."""
+    @staticmethod
+    def native(name='signed'):
+        value = EnumerationReceiptControls.native(name)
+        if name == 'signed':
+            stdout = ('\n'.join((f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES,
+                                   f.DIRECTORIES, f.ENUMERATION, f.PATH_QUERIES)) + '\n').encode()
+            value['startup_streams'].update(stdout_bytes=len(stdout), stdout_sha256=c.reference(stdout)['sha256'])
+        return value
+
+    @classmethod
+    def result(cls, binding):
+        value = EnumerationReceiptControls.result(binding)
+        value.update(format=7, path_queries_qualified=True)
+        for row in value['cases']:
+            row['native'] = cls.native(row['name'])
+            row['path_query_output'] = f.PATH_QUERIES if row['name'] == 'signed' else None
+        return value
+
+    def test_path_query_marker_order_selection_and_refused_images(self):
+        def receive(lines, selected=True):
+            actor = object.__new__(f.InitialActor)
+            actor.pending = bytearray(('\n'.join(lines) + '\n').encode()); actor.records = []
+            return actor.receive_execution(startup_streams=True, regular_file_read=True,
+                directory_descriptions=True, directory_enumeration=True, path_queries=selected)
+        final = json.dumps(self.native())
+        lines = [f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES, f.DIRECTORIES,
+                 f.ENUMERATION, f.PATH_QUERIES, final]
+        self.assertEqual(receive(lines), (self.native(), *lines[:-1]))
+        for changed in (lines[:6] + [f.PATH_QUERIES, f.ENUMERATION, final],
+                        lines[:-1] + [f.PATH_QUERIES, final],
+                        lines[:-2] + [f.PATH_QUERIES.replace('credentials=1', 'credentials=0'), final]):
+            with self.assertRaises(ValueError): receive(changed)
+        with self.assertRaises(ValueError): receive(lines, selected=False)
+        for name in c.CASES:
+            yes = name == 'signed'
+            options = {'startup_streams': True, 'stream_output': f.STREAMS if yes else None,
+                'regular_file_read': True, 'file_output': f.FILES if yes else None,
+                'directory_descriptions': True, 'directory_output': f.DIRECTORIES if yes else None,
+                'directory_enumeration': True, 'enumeration_output': f.ENUMERATION if yes else None,
+                'path_queries': True, 'path_query_output': f.PATH_QUERIES if yes else None}
+            outputs = (f.POLICY, f.MEMORY, f.STAT) if yes else (None,) * 3
+            f.validate_native(self.native(name), name, *outputs, **options)
+            with self.assertRaises(ValueError):
+                f.validate_native(self.native(name), name, *outputs,
+                    **{**options, 'path_query_output': None if yes else f.PATH_QUERIES})
 
 
 class RecoveryControls(unittest.TestCase):

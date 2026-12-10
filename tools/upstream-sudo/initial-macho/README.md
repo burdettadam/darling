@@ -7,6 +7,29 @@ startup child. Its optional `caller-memory` mode checks guest identity and
 named-entry shared memory. The signed Mach-O invocation succeeds; unsigned and
 modified copies are refused by the existing signing gate.
 
+## Initial path-query profile
+
+`build.py --startup-pipe-streams --regular-file-read --directory-descriptions
+--directory-enumeration --path-queries` selects `caller-path-queries`, binding
+format 6 and three-case result format 7. The additional
+`DARLING_TEST_PUBLIC_PATH_QUERIES` option is OFF by default and composes the
+previous enumeration, directory, file, stream and memory requirements.
+The native launcher accepts `--path-queries` only as the last composed argument.
+
+The signed caller must emit exactly:
+
+```text
+MACH_PATH_QUERIES readlink=1 readlinkat=1 counts=1 faults=1 anchors=1 cwd=1 access=1 credentials=1 groups=1 traversal=1 nofollow=1 readonly=1 cleanup=1
+```
+
+The marker follows the enumeration marker and is included in the exact stdout
+byte count and digest. Each case has a `path_query_output` field; refused images
+must leave it null. `path_queries_qualified` requires the complete bound result,
+all earlier outputs, memory-owner retirement and fixture cleanup. A modeled
+receipt or focused local component test does not qualify guest execution.
+The current development instruction is to run only new local tests and avoid
+CI/CD; no workflow is added or launched by this profile work.
+
 ## Initial directory-enumeration profile
 
 `build.py --startup-pipe-streams --regular-file-read --directory-descriptions
