@@ -166,8 +166,9 @@ def mount_id(descriptor):
     return values[0]
 
 
-def inventory(root):
+def inventory(root, *, object_limit=OBJECT_LIMIT):
     """Profile-local bounds; the older publication helper's 1 MiB limit stays intact."""
+    require(type(object_limit) is int and object_limit > 0, 'invalid fixture object limit')
     result, total, root_mount = {}, 0, None
     def visit(fd, prefix):
         nonlocal total
@@ -176,7 +177,7 @@ def inventory(root):
         result[prefix] = {'identity': [value.st_dev, value.st_ino], 'uid': value.st_uid,
                          'gid': value.st_gid, 'mode': stat.S_IMODE(value.st_mode), 'kind': 'directory'}
         for name in sorted(os.listdir(fd)):
-            require(len(result) < OBJECT_LIMIT, 'fixture object bound exceeded')
+            require(len(result) < object_limit, 'fixture object bound exceeded')
             path = prefix + '/' + name if prefix else name
             state = os.stat(name, dir_fd=fd, follow_symlinks=False)
             require(state.st_uid == state.st_gid == 0, 'foreign native owner in fixture')
@@ -213,13 +214,13 @@ def inventory(root):
     return result
 
 
-def cleanup(root, pin):
+def cleanup(root, pin, *, object_limit=OBJECT_LIMIT):
     value = os.fstat(pin)
     require(root.parent == Path('/root') and re.fullmatch('darling-image-control-[a-z0-9_]+', root.name) and
             shared.identity(root.lstat()) == shared.identity(value) and value.st_uid == value.st_gid == 0 and
             stat.S_IMODE(value.st_mode) == 0o700, 'cleanup root protection or identity changed')
     root_mount = mount_id(pin)
-    rows = inventory(root)
+    rows = inventory(root, object_limit=object_limit)
     def remove(fd, prefix):
         require(mount_id(fd) == root_mount, 'cleanup directory crosses mount boundary')
         names = sorted(name.rsplit('/', 1)[-1] for name in rows if name and

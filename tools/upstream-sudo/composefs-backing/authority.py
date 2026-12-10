@@ -48,6 +48,7 @@ SOURCE_FILES = tuple(name for name in source_api.SOURCE_FILES if name not in (
     'tests/run-startup-filesystem.sh', 'tests/host/startup_filesystem_test.cpp')
 SOURCE_DIRECTORIES = source_api.SOURCE_DIRECTORIES
 COLLIDING_GENERATION = 'c' * 32
+GENERATIONS = (('a', 'a'), ('b', 'b'), ('policy-only', 'a'))
 
 
 def source_names(checkout):
@@ -153,6 +154,22 @@ def selected_policy(generation, destination):
             'original_manifest_sha256': sha256(original), 'test_only_policy_copy': True}
 
 
+def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumeration=False):
+    """Budget outer cleanup from authored growth before any fixture is created."""
+    limit = native.OBJECT_LIMIT
+    for label, generation in GENERATIONS:
+        baseline, _, _ = backing.fixture_module.authored(payload, generation, authority=True,
+            regular_file_read=regular_file_read)
+        selected, _, _ = backing.fixture_module.authored(payload, generation, authority=True,
+            regular_file_read=regular_file_read, directory_enumeration=directory_enumeration)
+        growth = len(selected['entries']) - len(baseline['entries'])
+        require(growth >= 0, 'negative authored fixture growth')
+        # Every generation has a stage and publication; a/b also project a
+        # native tree. Per-tree inventories retain the ordinary object bound.
+        limit += growth * (2 if label == 'policy-only' else 3)
+    return limit
+
+
 def prepare(root, checkout, payload, commands, *, regular_file_read=False, directory_enumeration=False):
     code = root / 'code'
     code.mkdir(mode=0o700)
@@ -162,10 +179,9 @@ def prepare(root, checkout, payload, commands, *, regular_file_read=False, direc
         shared.write_new(path, read_regular(checkout / name), 0o644)
     publisher, producer = (code / name for name in shared.spec.PROGRAMS[:2])
     result = {'generations': {}, 'commands': commands}
-    for label in ('a', 'b', 'policy-only'):
+    for label, source_generation in GENERATIONS:
         base = root / label
         base.mkdir(mode=0o700)
-        source_generation = 'b' if label == 'b' else 'a'
         policy, contents, expected = backing.fixture_module.authored(payload, source_generation, authority=True,
             regular_file_read=regular_file_read, directory_enumeration=directory_enumeration)
         if label == 'policy-only':
@@ -411,6 +427,7 @@ def run(args):
         result.update(initial_macho_joined=False, macho_initial_execution_qualified=False,
                       initial_macho_binding_sha256=getattr(args, 'initial_macho_binding_sha256', None))
     root, pin = None, None
+    cleanup_limit = native.OBJECT_LIMIT
     try:
         require(sys.flags.isolated and sys.dont_write_bytecode and platform.machine() == 'x86_64',
                 'authority requires isolated Python on x86_64')
@@ -476,12 +493,14 @@ def run(args):
                 Path(backing.vm.INITIAL_MACHO_DIRECTORY), reader=read_regular)
         outer = Path('/proc/self/mountinfo').read_bytes()
         dumpability_policy = Path('/proc/sys/fs/suid_dumpable').read_text()
+        fixture_options = {
+            'regular_file_read': initial_enabled and initial_binding.get('regular_file_read', False),
+            'directory_enumeration': initial_enabled and initial_binding.get('directory_enumeration', False)}
+        cleanup_limit = cleanup_object_limit(payload, **fixture_options)
         root = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))
         pin = os.open(root, native.DIRECTORY)
         commands = []
-        fixture = prepare(root, args.checkout, payload, commands,
-                          regular_file_read=initial_enabled and initial_binding.get('regular_file_read', False),
-                          directory_enumeration=initial_enabled and initial_binding.get('directory_enumeration', False))
+        fixture = prepare(root, args.checkout, payload, commands, **fixture_options)
         fixture.update(runtime=runtime, probe=root / 'code/composefs-probe',
                        mount_helper=root / 'code/darling-composefs-mount',
                        mount_helper_sha256=args.mount_helper_sha256,
@@ -540,7 +559,7 @@ def run(args):
     finally:
         if root is not None and pin is not None:
             try:
-                native.cleanup(root, pin)
+                native.cleanup(root, pin, object_limit=cleanup_limit)
                 result['root_fixture_removed'] = not root.exists()
             except (OSError, ValueError) as error:
                 result.update(status='failed', cleanup_error=type(error).__name__ + ': ' + str(error))

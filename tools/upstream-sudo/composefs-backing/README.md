@@ -91,6 +91,16 @@ for the narrow upstream adapter, checked patch preparation, Cargo invocation
 and its remaining integration obligations. A direct Cargo invocation without the
 two checked path overrides intentionally cannot build the strict helper.
 
+For a focused local check of the authority fixture's cleanup object budget:
+
+```sh
+python3 -I -B tools/upstream-sudo/composefs-backing/test-cleanup-budget.py -v
+```
+
+This uses private Linux user and mount namespaces with a temporary root. It
+checks real filesystem traversal and removal, including partial preparation and
+over-limit refusal. It does not launch a VM or qualify guest/native authority.
+
 A native `status: completed` means the study ran to completion. Candidate
 eligibility additionally requires every explicit gate: `identity_gate`,
 `live_gc_gate`, `integrity_gate`, `source_fd_gate` and `plain_control_gate`.
