@@ -4,7 +4,7 @@
 9 passed / 10 failed / 5 not run.** Production switches remain OFF.
 
 Active development is on **`work/sudo-managed-exec`** in the user's darling,
-darlingserver, darling-xnu and darling-dyld forks. Inspect the live branch head, working tree
+darlingserver, darling-xnu, darling-dyld and darling-Libc forks. Inspect the live branch head, working tree
 and root submodule gitlinks before continuing. Do not restart from the older
 protected-runtime branch. The [December 6 checkpoint](CHECKPOINT-HISTORY-THROUGH-2026-12-06.md)
 is retained verbatim as historical evidence; its next-step and hosted-run
@@ -21,6 +21,7 @@ executable-authority cohort `b75e8a5f`.
 | Server | `814755e7323361f9f98480845603ddc1d7dd56fa` |
 | XNU | `181f806ed80e40b83495a7ff011a9b6dd9eea93e` |
 | dyld | `ed99f0760749bc4eaadf92b3af58ee90db5ea0a9` |
+| Libc | `ce064518c001bd6ed28266b86ce5465cd3aeb83c` |
 
 These dependency commits are published on the user's forks. The dyld tree
 matches the previously prepared source; this root cohort uses its actual
@@ -38,7 +39,7 @@ then passed. Narrow selected-loader and producer controls use controlled RPC
 and memory seams; they are not guest replacement evidence.
 
 The local native counted-memory suite retains its failed result because this
-execution environment denies positive self process-memory transfers. All three hosted
+execution environment denies positive self process-memory transfers. All four hosted
 attempts passed all 12 focused commands, including all 39 native counted-memory
 checks. Their complete provider logs and original failures are retained.
 
@@ -60,14 +61,30 @@ credential/group assertion failed with reported errno 1. This did not identify
 which operation failed, and a later mismatch could retain a stale errno. The
 unsigned-image case passed. The tampered-case subobject crosses the provider's
 bounded native-report excerpt and has no separately recovered conclusion. QEMU
-and cleanup completed, while aggregate guest qualification failed.
+and VM-level cleanup completed, while aggregate guest qualification failed.
 
-The current diagnostic cohort splits the same credential operations/readbacks
-into precise assertions and retains the already-bounded retired Server log on
-failed cases. Required behavior, native restrictions, retained memory descriptor
-mode and qualification gates are unchanged. No production credential or memory
-behavior is inferred from the generic failure. This diagnostic cohort requires
-its own hosted run; selected replacement and sudo qualification remain unchanged.
+The [fourth diagnostic run](https://github.com/burdettadam/darling/actions/runs/48651244800)
+on root `9d23ea74fc5f9710ef83ccd6a310dbce0fe8bcfb` completed the full core in
+618.517 seconds. It proves that `setgroups` succeeded, then the exported
+`setregid(504,505)` failed with errno 1. Later UID calls were not reached. The
+unsigned case passed; signed-case namespace retirement was false, while its
+children were reaped. The existing Server diagnostic was absent from the intact
+signed case. Per-operation labels and bounded failed-case diagnostics are retained.
+
+The exact pinned Libc compatibility wrappers supplied the public calls and
+rejected a new real ID before invoking the paired kernel implementation. The
+matching UID wrapper had the same limitation. The current Libc fix forwards both
+original operands once through the existing private `__setregid`/`__setreuid`
+entries. Server still owns permissions, saved IDs, taint and atomic publication.
+The userfork URL is explicit so clean CI obtains this matching dependency.
+
+Original wrapper failures are preserved. Corrected forwarding passes 22 bounded
+host cases / 154 assertions, covering full-width operands, unchanged sentinels,
+exactly one private call and errno propagation; no native credentials were changed
+by those controls. Export mapping and supported architecture stubs received
+independent source review. The new cohort still requires full hosted linking and
+guest validation. No group-transport or retained-memory authority change was made.
+Selected replacement and sudo qualification remain unchanged.
 
 The preparation increment prepared a selected immutable executable through the
 existing authority and shared sealing machinery, connected a bounded preparation
