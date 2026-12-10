@@ -26,6 +26,9 @@ AUTHORITY_REF = 'refs/heads/test/sudo-composefs-authority-linux73'
 AUTHORITY_WORKFLOW = 'Composefs authority on Linux 7.3'
 INITIAL_MACHO_REF = 'refs/heads/test/sudo-directory-enumeration-linux73'
 INITIAL_MACHO_WORKFLOW = 'Initial directory enumeration on Linux 7.3'
+MANAGED_EXEC_REF = 'refs/heads/work/sudo-managed-exec'
+MANAGED_EXEC_WORKFLOW = 'Managed exec validation on Linux 7.3'
+MANAGED_EXEC_WORKFLOW_SOURCE = '.github/workflows/managed-exec-validation.yaml'
 SERVER = 'src/external/darlingserver'
 RUST_VERSION = '1.100.1'
 UPSTREAM_REV = '9e20e108876790b34500e24607a76ff2e5377fc5'
@@ -120,6 +123,15 @@ def workflow_profile(*, authority=False, server_startup=False, initial_macho=Fal
     return (AUTHORITY_REF, AUTHORITY_WORKFLOW) if authority else (REF, WORKFLOW)
 
 
+def workflow_allowed(ref, workflow, *, authority=False, server_startup=False, initial_macho=False):
+    expected = workflow_profile(authority=authority, server_startup=server_startup,
+                                initial_macho=initial_macho)
+    # Each approved cohort is one exact pair. Never combine a branch from one
+    # cohort with the workflow of another, or extend the ordinary profiles.
+    return (ref, workflow) == expected or (initial_macho and
+        (ref, workflow) == (MANAGED_EXEC_REF, MANAGED_EXEC_WORKFLOW))
+
+
 def execution_timeouts(*, initial_macho=False, retained_memory=False):
     """Fixed investigation ceilings; ordinary/default profiles keep their limits.
 
@@ -145,6 +157,7 @@ def source_names(authority=False, *, server_startup=False, initial_macho=False, 
     require(not retained_memory or initial_macho, 'Retained memory profile requires initial Mach-O')
     if initial_macho:
         return tuple(sorted(set(SERVER_STARTUP_SOURCE_NAMES + initial_macho_api().source_names() +
+                                (MANAGED_EXEC_WORKFLOW_SOURCE,) +
                                 (RETAINED_MEMORY_SOURCES if retained_memory else ()))))
     if server_startup:
         return SERVER_STARTUP_SOURCE_NAMES
@@ -1054,8 +1067,8 @@ def run(args):
         initial_mode = initial_core is not None
         retained_mode = getattr(args, 'retained_memory_probe', False)
         require(not retained_mode or initial_mode, '--retained-memory-probe requires --initial-macho-build')
-        expected_ref, expected_workflow = workflow_profile(authority=authority_mode,
-            server_startup=server_mode, initial_macho=initial_mode)
+        approved_workflow = workflow_allowed(os.environ.get('GITHUB_REF'), os.environ.get('GITHUB_WORKFLOW'),
+            authority=authority_mode, server_startup=server_mode, initial_macho=initial_mode)
         timeouts = execution_timeouts(initial_macho=initial_mode, retained_memory=retained_mode)
         if authority_mode:
             report.update({key: False for key in AUTHORITY_OUTCOMES})
@@ -1065,8 +1078,7 @@ def run(args):
             report.update(initial_macho_joined=False, macho_initial_execution_qualified=False)
         require(os.environ.get('GITHUB_ACTIONS') == 'true' and
                 os.environ.get('GITHUB_REPOSITORY') == REPOSITORY and
-                os.environ.get('GITHUB_REF') == expected_ref and
-                os.environ.get('GITHUB_WORKFLOW') == expected_workflow,
+                approved_workflow,
                 'VM requires the approved fork, branch and workflow')
         require(sys.flags.isolated and sys.dont_write_bytecode and platform.machine() == 'x86_64',
                 'VM requires isolated Python on x86_64')

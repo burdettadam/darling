@@ -381,6 +381,65 @@ class ContractTests(unittest.TestCase):
         self.assertIn("github.ref == '" + profile[0] + "'", workflow)
         self.assertIn('    environment: ci-approval\n', workflow)
 
+    def test_managed_exec_admission_requires_its_exact_initial_macho_pair(self):
+        original = ('refs/heads/test/sudo-directory-enumeration-linux73',
+                    'Initial directory enumeration on Linux 7.3')
+        managed = ('refs/heads/work/sudo-managed-exec', 'Managed exec validation on Linux 7.3')
+        initial = {'authority': True, 'server_startup': True, 'initial_macho': True}
+        for pair in (original, managed):
+            with self.subTest(pair=pair):
+                self.assertTrue(api.workflow_allowed(*pair, **initial))
+        for pair in ((original[0], managed[1]), (managed[0], original[1]),
+                     (api.AUTHORITY_REF, managed[1]), (managed[0], api.AUTHORITY_WORKFLOW),
+                     ('refs/heads/work/sudo-managed-exec-other', managed[1]),
+                     ('refs/tags/work/sudo-managed-exec', managed[1]),
+                     (managed[0], managed[1] + ' other'), (None, managed[1]),
+                     (managed[0], None)):
+            with self.subTest(pair=pair):
+                self.assertFalse(api.workflow_allowed(*pair, **initial))
+        for options in ({}, {'authority': True}, {'authority': True, 'server_startup': True}):
+            with self.subTest(options=options):
+                expected = api.workflow_profile(**options)
+                self.assertTrue(api.workflow_allowed(*expected, **options))
+                self.assertFalse(api.workflow_allowed(*managed, **options))
+                self.assertFalse(api.workflow_allowed(*original, **options))
+        for options in ({'server_startup': True}, {'initial_macho': True},
+                        {'authority': True, 'initial_macho': True}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                api.workflow_allowed(*managed, **options)
+
+    def test_managed_exec_workflow_is_bound_only_to_initial_macho_sources(self):
+        name = '.github/workflows/managed-exec-validation.yaml'
+        self.assertEqual(api.MANAGED_EXEC_WORKFLOW_SOURCE, name)
+        initial = {'authority': True, 'server_startup': True, 'initial_macho': True}
+        for retained in (False, True):
+            with self.subTest(retained=retained):
+                value = contract(**initial, retained_memory=retained)
+                self.assertIn(name, value['source_files'])
+                api.validate_contract(value)
+                del value['source_files'][name]
+                value['source_digest'] = api.sha256(api.encoded(value['source_files']))
+                with self.assertRaisesRegex(ValueError, 'source map differs'):
+                    api.validate_contract(value)
+        for options in ({}, {'authority': True}, {'authority': True, 'server_startup': True}):
+            with self.subTest(options=options):
+                self.assertNotIn(name, api.source_names(**options))
+
+    def test_managed_exec_pair_matches_the_approved_workflow(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        name = re.search(r'^name: (.+)$', workflow, re.MULTILINE)
+        branch = re.search(r'^    branches: \[([^\]\n]+)\]$', workflow, re.MULTILINE)
+        self.assertIsNotNone(name)
+        self.assertIsNotNone(branch)
+        pair = ('refs/heads/' + branch.group(1), name.group(1))
+        self.assertEqual(pair, (api.MANAGED_EXEC_REF, api.MANAGED_EXEC_WORKFLOW))
+        self.assertTrue(api.workflow_allowed(*pair, authority=True, server_startup=True, initial_macho=True))
+        self.assertIn("github.repository == 'burdettadam/darling'", workflow)
+        self.assertIn('github.event.repository.private == false', workflow)
+        self.assertIn("github.ref == '" + pair[0] + "'", workflow)
+        self.assertIn('    environment: ci-approval\n', workflow)
+        self.assertIn('[[ "$RUNNER_ENVIRONMENT" == github-hosted ]]', workflow)
+
     def test_initial_macho_timeout_budget_preserves_historical_ceilings(self):
         ordinary = {'namespace': 95, 'native': 180, 'controller': 190, 'qemu': 360, 'watch': 370}
         initial = {'namespace': 815, 'native': 900, 'controller': 910, 'qemu': 1080, 'watch': 1090}

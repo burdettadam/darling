@@ -1,0 +1,200 @@
+name: Managed exec validation on Linux 7.3
+
+on:
+  push:
+    branches: [work/sudo-managed-exec]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/work/sudo-managed-exec' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci managed-exec]')))
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 240
+    # Only admitted jobs enter this group; an ordinary unmarked push must not
+    # cancel an explicitly requested validation already in progress.
+    concurrency:
+      group: managed-exec-validation-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Prepare production core dependencies and fixed VM tools
+        id: dependencies
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          # Same disposable-runner space preparation as initial-macho-vm.yaml.
+          sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends devscripts equivs git-lfs \
+            erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev libjitterentropy3-dev qemu-system-x86 qemu-utils \
+            gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
+          mkdir -p "$RUNNER_TEMP/managed-exec-dependencies"
+          cd "$RUNNER_TEMP/managed-exec-dependencies"
+          sudo -n mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control"
+          sudo -n apt-get clean
+          rustup toolchain install 1.100.1 --profile minimal
+          test -c /dev/kvm
+          sudo -n setfacl -m "u:$(id -u):rw" /dev/kvm
+
+      - name: Materialize exact recursive core source and LFS inputs
+        id: sources
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          unset GIT_LFS_SKIP_SMUDGE
+          python3 tools/configure-submodule-remotes.py
+          git submodule update --init --recursive --depth 1 --jobs 4
+          git lfs pull
+          git submodule foreach --recursive 'git lfs install --local && git lfs pull'
+          git submodule status --recursive
+          git diff --exit-code
+          git diff --cached --exit-code
+
+      - name: Run focused Server XNU and loader contracts
+        id: focused
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          host_logs="$RUNNER_TEMP/managed-exec-host"
+          server_source="$GITHUB_WORKSPACE/src/external/darlingserver"
+          xnu_tests="$GITHUB_WORKSPACE/src/external/xnu/darling/tests"
+          mkdir -p "$host_logs"
+          failed=0
+          run_check() {
+            local label="$1" status=0 token
+            shift
+            printf 'COMMAND %s:' "$label"
+            printf ' %q' "$@"
+            printf '\n'
+            if timeout -s KILL 180 "$@" > "$host_logs/$label.log" 2>&1; then
+              status=0
+            else
+              status=$?
+              failed=1
+            fi
+            printf '%s\t%s\n' "$label" "$status" >> "$host_logs/results.tsv"
+            token="$(cat /proc/sys/kernel/random/uuid)"
+            printf '::group::%s (exit %s; last 32 KiB)\n::stop-commands::%s\n' "$label" "$status" "$token"
+            tail -c 32768 "$host_logs/$label.log"
+            printf '\n::%s::\n::endgroup::\n' "$token"
+          }
+          run_check initial-macho-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+          run_check vm-contract python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
+          run_check server-executable-preparation sh "$server_source/tests/run-executable-preparation.sh"
+          run_check server-exec-attempts sh "$server_source/tests/run-exec-attempts.sh"
+          run_check server-exec-protocol sh "$server_source/tests/run-exec-protocol-transport.sh"
+          run_check server-filesystem-protocol sh "$server_source/tests/run-readonly-filesystem-protocol.sh"
+          run_check server-fork-completion env SANITIZE=undefined \
+            bash "$server_source/tests/run-host.sh" fork_completion
+          run_check server-process-filesystem env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
+            sh "$server_source/tests/run-process-filesystem.sh"
+          run_check xnu-exec-prepare sh "$xnu_tests/readonly-descriptor/run-host.sh" "$server_source" cc exec-prepare
+          run_check xnu-user-memory sh "$xnu_tests/user-memory/run-host.sh" cc
+          run_check mldr-exec-transition python3 -I -B tests/mldr/run-exec-transition.py \
+            --source-root "$GITHUB_WORKSPACE" --cc /usr/bin/clang
+          run_check xnu-exec-transition python3 -I -B tests/mldr/run-xnu-exec-transition.py \
+            --cc /usr/bin/clang
+          exit "$failed"
+
+      - name: Build production core with the selected path-query code
+        id: core
+        timeout-minutes: 140
+        run: |
+          set -euo pipefail
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          timeout -s KILL 8100 python3 -I -B tools/upstream-sudo/initial-macho/build.py \
+            --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
+            --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 \
+            --startup-pipe-streams --regular-file-read --directory-descriptions \
+            --directory-enumeration --path-queries </dev/null
+
+      - name: Run the initial Mach-O path-query baseline in the fixed VM
+        id: baseline
+        timeout-minutes: 55
+        run: |
+          set -euo pipefail
+          composefs_cargo="$(rustup which --toolchain 1.100.1 cargo)"
+          composefs_rustc="$(rustup which --toolchain 1.100.1 rustc)"
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          timeout -s KILL 3000 python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
+            --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
+            --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
+            --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
+
+      - name: Preserve bounded diagnostics and qualification limits
+        if: always()
+        timeout-minutes: 5
+        env:
+          DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          SOURCES_OUTCOME: ${{ steps.sources.outcome }}
+          FOCUSED_OUTCOME: ${{ steps.focused.outcome }}
+          CORE_OUTCOME: ${{ steps.core.outcome }}
+          BASELINE_OUTCOME: ${{ steps.baseline.outcome }}
+        run: |
+          set -euo pipefail
+          python3 -I -B - <<'PY'
+          import os
+          from pathlib import Path
+          import uuid
+
+          temporary = Path(os.environ['RUNNER_TEMP'])
+          core = temporary / 'initial-macho-core-build'
+          vm = temporary / ('composefs-vm-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
+          summary = ['# Managed exec validation', '', 'Source: `' + os.environ['GITHUB_SHA'] + '`.', '',
+                     '| Stage | Outcome |', '| --- | --- |']
+          for name in ('dependencies', 'sources', 'focused', 'core', 'baseline'):
+              outcome = os.environ.get(name.upper() + '_OUTCOME', '')
+              if outcome not in ('success', 'failure', 'cancelled', 'skipped'):
+                  outcome = 'unavailable'
+              summary.append('| ' + name + ' | ' + outcome + ' |')
+          summary += ['', 'This compiles the candidate selected-exec path and runs the existing initial '
+                      'Mach-O path-query baseline. It does not qualify selected replacement, privileged '
+                      'startup, fork/exec inheritance, or unchanged sudo. Production selection remains off.',
+                      '', 'No caches or artifact uploads are used. Bounded log excerpts follow in this step; '
+                      'each focused control also has a bounded log group in its execution step.']
+          Path(os.environ['GITHUB_STEP_SUMMARY']).write_text('\n'.join(summary) + '\n')
+
+          paths = [temporary / 'managed-exec-host/results.tsv', core / 'build-result.json',
+                   temporary / 'initial-macho-core/core-build-receipt.json',
+                   vm / 'report.json', vm / 'guest/guest-report.json', vm / 'guest/native.json',
+                   vm / 'guest/native.stderr', vm / 'commands.json', vm / 'build-report.json',
+                   vm / 'prepare-report.json', vm / 'serial.log']
+          paths += sorted(core.glob('*.log'))
+          paths += sorted((vm / 'server-startup-build').glob('*.log'))
+          paths += sorted(vm.glob('prepare-*.log'))
+          paths += sorted((vm / 'commands').glob('*'))[-8:]
+          # At most 32 files, each at most 64 KiB of head/tail diagnostics.
+          # Large inventories are deliberately omitted; truncation is explicit.
+          shown = 0
+          for path in paths:
+              if shown == 32 or not path.is_file() or path.is_symlink():
+                  continue
+              shown += 1
+              with path.open('rb') as stream:
+                  size = os.fstat(stream.fileno()).st_size
+                  if size <= 65536:
+                      raw = stream.read(65536)
+                  else:
+                      raw = stream.read(32768) + b'\n[truncated; final 32 KiB follows]\n'
+                      stream.seek(-32768, 2)
+                      raw += stream.read(32768)
+              token = uuid.uuid4().hex
+              print('::group::' + str(path.relative_to(temporary)) + ' (' + str(size) + ' bytes)')
+              print('::stop-commands::' + token)
+              print(raw.decode('utf-8', 'replace'))
+              print('::' + token + '::')
+              print('::endgroup::')
+          PY
