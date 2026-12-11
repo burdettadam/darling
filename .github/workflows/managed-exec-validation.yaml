@@ -94,6 +94,8 @@ jobs:
           run_check initial-macho-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
           run_check vm-contract python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
           run_check startup-receipt python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py ExactDetailCompaction
+          run_check admit-standard-slot-observation python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py \
+            AdmitStandardSlotObservation
           run_check memory-owner-channel python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py \
             ActualServerEvidence.test_initial_owner_channel_retirement_requires_actual_peer_eof \
             ActualServerEvidence.test_replacement_channel_native_eof_retires_without_another_capture \
