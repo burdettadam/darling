@@ -64,3 +64,24 @@ attempts. Restricted startup, continuous descriptor quiescence, Mach observer
 retirement, selected native fork and unchanged sudo/plugins remain separate.
 The historical sudo ledger remains **9 passed / 10 failed / 5 not run**, with
 production selection **OFF**.
+
+## Combined-run focused gate and fixture correction
+
+[Run 48824163802](https://github.com/burdettadam/darling/actions/runs/48824163802)
+at source `c14531c31b4a69ed39e6b21863f4dc77778e4d20` passed 16 of 17 focused
+groups, including all ten native observer controls and all 49 loader transport
+checks. The initial Mach-O suite reported five subcase errors in its bounded
+diagnostic test: it uses `object.__new__` instead of the normal Actor constructor
+and had not initialized the newly added `_native_exec_observer` field.
+
+The smallest correction initializes that field to `None`, as production
+construction already does. Every existing parsing, state, byte/digest and
+truncation assertion remains unchanged. Production code and admission guards
+are untouched. The identical failure was reproduced locally and preserved;
+the complete corrected initial Mach-O suite passes **67 tests**. Independent
+review also passed the targeted diagnostic control.
+
+The failed workflow skipped the production build and VM. It contains no guest
+execution result or phase observation. Retain its 625,157-byte provider log,
+SHA-256 `8d99e81a64e67ea9dbdf46de8759d4906ea048272453473b1fe2353d9fd17d30`,
+separately from the upcoming exact-source retry.

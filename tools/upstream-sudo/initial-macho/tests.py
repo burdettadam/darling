@@ -946,6 +946,7 @@ class ExecutionReceiptControls(unittest.TestCase):
                 actor.last_record = b'{"phase":"server-ready"}'
                 actor.error = bytearray(f.STREAM_STDERR)
                 actor.output_bytes = len(actor.pending) + len(actor.error)
+                actor._native_exec_observer = None
                 error = ValueError if raw.startswith(b'MACH_DIRECTORY_DESCRIPTIONS ') else json.JSONDecodeError
                 with self.assertRaises(error):
                     actor.receive_execution(startup_streams=True, regular_file_read=True,

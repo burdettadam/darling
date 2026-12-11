@@ -37,7 +37,7 @@ initial-only result formats and binding format 7 remain unchanged.
 | Loader production RPC integration | Missing atomic receive hook corrected. Actual generated wrapper with production hooks passes 49 checks; pinned old hook reproduces pre-send refusal. Loader/diagnostic controls pass 65/32/82. |
 | Descriptor-plan guest | [Run 48813012830](https://github.com/burdettadam/darling/actions/runs/48813012830) failed at marker `96e9d37b4d73eaf2035273df0372fa42bacb2c9b`. The three initial cases passed; ordinary startup failed after replacement capture and before a completed supervisor phase sample. This is format 8, before the native observer. |
 | Earlier observation-only guest baseline | [Run 48801677219](https://github.com/burdettadam/darling/actions/runs/48801677219) passed its four cases at root `1c39b2f9a71f417876d9d92c22a28c19b6b893d2`. |
-| Combined format-9 guest | Pending exact-source validation. |
+| Combined format-9 guest | [Run 48824163802](https://github.com/burdettadam/darling/actions/runs/48824163802) stopped in the focused test stage at `c14531c31b4a69ed39e6b21863f4dc77778e4d20`; core/VM were skipped. A manually constructed diagnostic test actor omitted the new absent-observer field. That fixture is corrected; all 67 initial Mach-O contract tests now pass locally. Exact-source guest retry remains required. |
 | Restricted startup / executable privileges | Gated. Own native detach does not establish Mach observer retirement or restricted disposition. |
 | Restricted standard-slot repair | Trusted null resource and shared installer exist; ordinary preservation does not fill closed slots. |
 | Selected native fork / child execution | Authenticated native birth and child-owned memory/channel lifetime remain gated. |
@@ -58,9 +58,10 @@ quiescence, Mach observer transition, restricted slot disposition, selected
 child lifecycle and unchanged sudo/plugins remain distinct work. Reuse existing
 owners, captures, registries and transaction machinery.
 
-The durable recovery ZIP's comment identifies its current pointer. v31 records
-the preceding published descriptor-plan cohort; the next additive checkpoint
-must preserve it and all failed evidence. Restore repository sources from pinned
+The durable recovery ZIP's comment identifies its current pointer. v32 records
+the published native observer and loader transport fixes, with run 48824163802
+still pending at that snapshot. Its later focused-test failure and the corrected
+fixture must be appended without rewriting that history. Restore repository sources from pinned
 fork commits, not evidence-only recovery entries. Follow
 [bounded publication](CHECKPOINT-PUBLICATION.md): exact parents/trees, expected
 head lease and readback verification.
