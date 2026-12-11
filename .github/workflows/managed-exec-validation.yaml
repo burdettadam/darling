@@ -233,6 +233,23 @@ jobs:
                           if isinstance(transport.get('source_identity'), list):
                               proof['source_identity'] = transport['source_identity']
                           item['replacement_image_memory_transport'] = proof
+                      # Keep a compact independent observation even if native.json
+                      # exceeds the separate head/tail log limit. This is not a
+                      # qualification or a reconstruction of the guest receipt.
+                      observation = case.get('replacement_standard_slots')
+                      if isinstance(observation, dict):
+                          rows = observation.get('slots')
+                          detail = json.dumps(observation, sort_keys=True, separators=(',', ':')).encode()
+                          item['replacement_standard_slots'] = {
+                              'observation_sha256': hashlib.sha256(detail).hexdigest(),
+                              'slot_presence': [row.get('present') if isinstance(row, dict) and
+                                                type(row.get('present')) is int and row['present'] in (0, 1)
+                                                else None for row in rows]
+                                                if isinstance(rows, list) and len(rows) == 3 else None,
+                              **{field: observation[field] for field in
+                                 ('quiescence_qualified', 'restricted_startup_qualified')
+                                 if type(observation.get(field)) is bool},
+                          }
                       diagnostics = case.get('actor_diagnostics', {})
                       stderr = diagnostics.get('stderr') if isinstance(diagnostics, dict) else None
                       for field, diagnostic in (('guest_stderr', stderr),
