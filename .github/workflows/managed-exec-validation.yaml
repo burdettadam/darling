@@ -114,6 +114,8 @@ jobs:
           run_check xnu-user-memory sh "$xnu_tests/user-memory/run-host.sh" cc
           run_check mldr-exec-transition python3 -I -B tests/mldr/run-exec-transition.py \
             --source-root "$GITHUB_WORKSPACE" --cc /usr/bin/clang
+          run_check mldr-startup-transport python3 -I -B tests/mldr/run-startup-transport.py \
+            --source-root "$GITHUB_WORKSPACE" --cc /usr/bin/clang
           run_check xnu-exec-transition python3 -I -B tests/mldr/run-xnu-exec-transition.py \
             --cc /usr/bin/clang
           exit "$failed"

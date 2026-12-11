@@ -3,12 +3,14 @@
 **The ordinary fixture now binds initial/replacement memory capture to real
 Linux exec events and samples Admit/Confirm during owned stops. Confirm must
 detach this observer and restore the supervisor signal mask before replying.
-Local contracts pass; real kernel controls and the combined guest path remain
-separate gates. Restricted startup stays inactive. Unchanged sudo remains
+Local contracts and all ten real hosted native controls pass; the combined
+guest path remains a separate gate. Restricted startup stays inactive. Unchanged sudo remains
 NOT_QUALIFIED: 9 passed / 10 failed / 5 not run. Production switches stay OFF.**
 
 Read [the current increment](ORDINARY-NATIVE-EXEC-2026-12-11.md) for ownership,
-implementation, validation and remaining limits. The preceding LATEST is
+implementation, validation and remaining limits, and the
+[loader transport correction](LOADER-STARTUP-TRANSPORT-2026-12-11.md) for the
+concrete pre-send startup defect exposed by guest validation. The preceding LATEST is
 preserved in [ordinary descriptor-plan history](CHECKPOINT-HISTORY-THROUGH-ORDINARY-STANDARD-PLAN.md).
 Older reports and failed evidence remain unchanged.
 
@@ -31,8 +33,9 @@ initial-only result formats and binding format 7 remain unchanged.
 | Scope | State |
 | --- | --- |
 | Local observer integration | 43 Server, 59 startup, four focused receipt and 53 VM contract controls pass; real attach-refusal cleanup passes. |
-| Authored native ELF controls | Local runtime denies ptrace. Hosted run 48818937497 passed nine of ten real controls and exposed a delayed interrupt-stop race. The targeted correction retains every original control; exact-source rerun pending. |
-| Descriptor-plan guest | [Run 48813012830](https://github.com/burdettadam/darling/actions/runs/48813012830) at marker `96e9d37b4d73eaf2035273df0372fa42bacb2c9b` is in progress. It tests format 8, before this observer. |
+| Authored native ELF controls | [Run 48820081414](https://github.com/burdettadam/darling/actions/runs/48820081414) passed all ten original controls at `ae83b8d0def8a1044e460f061ee49b59e244f479`. Earlier local refusal and hosted nine-pass/one-error attempt remain retained. |
+| Loader production RPC integration | Missing atomic receive hook corrected. Actual generated wrapper with production hooks passes 49 checks; pinned old hook reproduces pre-send refusal. Loader/diagnostic controls pass 65/32/82. |
+| Descriptor-plan guest | [Run 48813012830](https://github.com/burdettadam/darling/actions/runs/48813012830) failed at marker `96e9d37b4d73eaf2035273df0372fa42bacb2c9b`. The three initial cases passed; ordinary startup failed after replacement capture and before a completed supervisor phase sample. This is format 8, before the native observer. |
 | Earlier observation-only guest baseline | [Run 48801677219](https://github.com/burdettadam/darling/actions/runs/48801677219) passed its four cases at root `1c39b2f9a71f417876d9d92c22a28c19b6b893d2`. |
 | Combined format-9 guest | Pending exact-source validation. |
 | Restricted startup / executable privileges | Gated. Own native detach does not establish Mach observer retirement or restricted disposition. |
@@ -49,8 +52,8 @@ recording results.
 
 ## Next work and recovery
 
-Resolve the real native control result, record the descriptor-plan guest result,
-then validate the combined ordinary fixture at its exact source. Continuous
+Validate the combined ordinary fixture and corrected production receive hook
+at their exact source. Continuous
 quiescence, Mach observer transition, restricted slot disposition, selected
 child lifecycle and unchanged sudo/plugins remain distinct work. Reuse existing
 owners, captures, registries and transaction machinery.

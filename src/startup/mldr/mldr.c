@@ -1051,16 +1051,24 @@ static int validate_standard_plan_descriptor(int descriptor, unsigned slot, void
 		expected_flags == received_flags ? 0 : -ESTALE;
 }
 
+static int selected_startup_failure(const char* stage, int code) {
+	// Stages are fixed internal labels; expose no source path, descriptor,
+	// process identity or environment content. Keep the original return code.
+	fprintf(stderr, "Selected loader startup failed: phase=%s error=%d\n", stage, code);
+	return code;
+}
+
 static int admit_selected_startup(struct load_results* lr) {
 	if (!lr->exec_path_is_guest) return 0;
 	if (!lr->has_exec_transition || !lr->has_exec_image ||
-		!lr->has_exec_environment || lr->selected_startup_admitted) return -EINVAL;
+		!lr->has_exec_environment || lr->selected_startup_admitted)
+		return selected_startup_failure("selection", -EINVAL);
 
 	// Layout and architecture retries have finished. Keep this private
 	// descriptor out of any later exec even if startup fails below.
 	int flags = fcntl(lr->exec_environment_fd, F_GETFD);
 	if (flags < 0 || fcntl(lr->exec_environment_fd, F_SETFD, flags | FD_CLOEXEC) < 0)
-		return -errno;
+		return selected_startup_failure("environment-fd", -errno);
 
 	static char runtime_root[DSERVER_EXEC_STARTUP_ROOT_CAPACITY];
 	uint32_t version = 0, disposition = 0, root_length = 0;
@@ -1069,15 +1077,18 @@ static int admit_selected_startup(struct load_results* lr) {
 	int standard[3];
 	uint32_t standard_flags[3];
 	uint64_t blocked_signals = UINT64_MAX, previous_signals;
+	const char* stage = "signal-block";
 	// On the actual successful native exec path, Linux has unshared the
 	// descriptor table and retired the predecessor's other threads. Keep this
 	// trusted, pre-guest loader interval free of native signal handlers too.
 	// Neither this guard nor the slot observations attest that exec boundary
 	// to Server or authorize a restricted startup.
 	int code = standard_descriptor_signal_mask(SIG_BLOCK, &blocked_signals, &previous_signals);
-	if (code < 0) return code;
+	if (code < 0) return selected_startup_failure(stage, code);
+	stage = "slot-capture";
 	code = capture_standard_descriptors(standard, standard_flags);
 	if (code < 0) goto finished;
+	stage = "admit-rpc";
 	code = dserver_rpc_exec_startup(lr->exec_transition.process_identity,
 		lr->exec_transition.attempt, lr->exec_image_fd, lr->exec_environment_fd,
 		standard[0], standard[1], standard[2],
@@ -1086,12 +1097,14 @@ static int admit_selected_startup(struct load_results* lr) {
 		&version, &disposition, &root_length, (uint8_t*)runtime_root,
 		&plan_kind, &plan_mask, &plan[0], &plan[1], &plan[2]);
 	if (code < 0) goto finished;
+	stage = "admit-reply";
 	if (version != DSERVER_EXEC_STARTUP_CONTRACT_VERSION ||
 		disposition != dserver_exec_startup_ordinary_restore ||
 		!dserver_exec_startup_root_valid((const uint8_t*)runtime_root, root_length)) {
 		code = -EPROTO;
 		goto finished;
 	}
+	stage = "plan-shape";
 	if (plan_kind == dserver_exec_standard_plan_none) {
 		if (plan_mask || plan[0] != -1 || plan[1] != -1 || plan[2] != -1) {
 			code = -EPROTO;
@@ -1116,11 +1129,14 @@ static int admit_selected_startup(struct load_results* lr) {
 		// standard slot. The shared helper moves all owners above2, validates
 		// the full plan, closes incoming aliases, then replaces selected slots.
 		// Failure after any dup2 is terminal to this replacement loader.
+		stage = "plan-install";
 		code = dserver_native_standard_install_owned(plan, plan_mask,
 			validate_standard_plan_descriptor, standard);
 		if (code < 0) goto finished;
+		stage = "slot-recapture";
 		code = capture_standard_descriptors(standard, standard_flags);
 		if (code < 0) goto finished;
+		stage = "slot-recheck";
 		for (unsigned slot = 0; slot < 3; ++slot) {
 			if ((standard[slot] >= 0) != !!(expected_mask & (UINT32_C(1) << slot)) || standard_flags[slot]) {
 				code = -EPROTO;
@@ -1130,6 +1146,7 @@ static int admit_selected_startup(struct load_results* lr) {
 		uint8_t confirmed_root[DSERVER_EXEC_STARTUP_ROOT_CAPACITY];
 		uint32_t confirmed_version = 0, confirmed_disposition = 0, confirmed_length = 0;
 		plan_kind = plan_mask = 0;
+		stage = "confirm-rpc";
 		code = dserver_rpc_exec_startup(lr->exec_transition.process_identity,
 			lr->exec_transition.attempt, lr->exec_image_fd, lr->exec_environment_fd,
 			standard[0], standard[1], standard[2],
@@ -1138,6 +1155,7 @@ static int admit_selected_startup(struct load_results* lr) {
 			&confirmed_version, &confirmed_disposition, &confirmed_length, confirmed_root,
 			&plan_kind, &plan_mask, &plan[0], &plan[1], &plan[2]);
 		if (code < 0) goto finished;
+		stage = "confirm-reply";
 		if (confirmed_version != version || confirmed_disposition != disposition ||
 			confirmed_length != root_length || confirmed_length >= sizeof(confirmed_root) ||
 			memcmp(confirmed_root, runtime_root, root_length) ||
@@ -1152,15 +1170,18 @@ static int admit_selected_startup(struct load_results* lr) {
 finished:
 	dserver_native_standard_discard_owned(plan);
 	int restore = standard_descriptor_signal_mask(SIG_SETMASK, &previous_signals, NULL);
-	if (code == 0 && restore < 0) code = restore;
-	if (code < 0) return code;
+	if (code == 0 && restore < 0) {
+		stage = "signal-restore";
+		code = restore;
+	}
+	if (code < 0) return selected_startup_failure(stage, code);
 	runtime_root[root_length] = '\0';
 
 	char** guest_environment;
 	size_t guest_environment_count;
 	code = read_selected_environment(lr->exec_environment_fd,
 		&guest_environment, &guest_environment_count);
-	if (code < 0) return code;
+	if (code < 0) return selected_startup_failure("environment-read", code);
 	close(lr->exec_environment_fd);
 	lr->exec_environment_fd = -1;
 	lr->envp = guest_environment;
@@ -1307,7 +1328,6 @@ static void setup_space(struct load_results* lr, bool is_64_bit) {
 		exit(1);
 	}
 	if (admit_selected_startup(lr) < 0) {
-		fprintf(stderr, "Failed to admit selected loader startup\n");
 		exit(1);
 	}
 

@@ -116,3 +116,36 @@ Bounded diagnostics retain pending/issued state and the observed status. The
 failing control and all other native controls remain unchanged. Independent
 source review passed; the corrected kernel result remains a separate hosted
 gate.
+
+## Corrected hosted native result
+
+[Run 48820081414](https://github.com/burdettadam/darling/actions/runs/48820081414),
+job 150106234091, succeeded at exact source
+`ae83b8d0def8a1044e460f061ee49b59e244f479`, tree
+`ffbffc2ecb033c6d89d5a0ef780595ed76641b17`. All **ten original native controls
+passed**, including the unchanged queued-signal control, in 1.610 seconds.
+The hosted runner used Linux `7.0.0-1020-azure`, Python 3.14.4 and GCC 15.2.0.
+Exact-source and hosted-runner checks passed. Full run/jobs/provider logs and a
+compact result are retained separately from the failed attempt.
+
+This qualifies the owned observer against the authored ordinary ELF child. It
+does not qualify the combined Darling guest fixture or any restricted path.
+
+## Earlier descriptor-plan guest result
+
+Run 48813012830 subsequently completed with **failure**. Dependencies, exact
+recursive sources, focused contracts and the production core build passed.
+The signed, unsigned and tampered cases passed. The ordinary case completed one
+replacement-memory capture, then failed during loader startup setup. No
+completed Admit or Confirm supervisor sample was retained. The broad loader
+message does not identify which internal stage returned an error; the later
+observer's `errno=11` is not the startup return code.
+
+The native ordinary receipt remains absent, phase observations remain unknown,
+and ordinary namespace retirement was not established. Children were reaped
+and fixture paths removed. The full 1,274,091-byte provider log is retained with
+SHA-256 `a33fe330a60d58ea2bad831b5a9586a5a35fb949095a0f56e9cb2f0e2cb18ad7`.
+The original native-report reference is 252,330 bytes, SHA-256
+`a515b665b862fa157e247ab0de8f68ab018cd91adf0601b492788246b8b8d391`; it is not
+reconstructed from bounded excerpts. This failed format-8 cohort remains
+separate from the successful authored native ELF controls.

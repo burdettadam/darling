@@ -57,8 +57,8 @@ static long int dserver_rpc_hooks_send_message(int socket, const dserver_rpc_hoo
 	return ret;
 };
 
-static long int dserver_rpc_hooks_receive_message(int socket, dserver_rpc_hooks_msghdr_t* out_message) {
-	ssize_t ret = recvmsg(socket, out_message, 0);
+static long int mldr_receive_message(int socket, dserver_rpc_hooks_msghdr_t* out_message, int flags) {
+	ssize_t ret = recvmsg(socket, out_message, flags);
 	if (ret < 0) {
 		return -errno;
 	}
@@ -75,6 +75,17 @@ static long int dserver_rpc_hooks_receive_message(int socket, dserver_rpc_hooks_
 
 	return ret;
 };
+
+static long int dserver_rpc_hooks_receive_message(int socket, dserver_rpc_hooks_msghdr_t* out_message) {
+	return mldr_receive_message(socket, out_message, 0);
+};
+
+/* Bounded replies with owned rights require close-on-exec at receipt. Keep
+ * the legacy receive mode unchanged and never fall back to a later fcntl. */
+static long int mldr_receive_message_cloexec(int socket, dserver_rpc_hooks_msghdr_t* out_message) {
+	return mldr_receive_message(socket, out_message, MSG_CMSG_CLOEXEC);
+};
+#define dserver_rpc_hooks_receive_message_cloexec mldr_receive_message_cloexec
 
 #define dserver_rpc_hooks_get_bad_message_status() (-EBADMSG)
 

@@ -189,6 +189,12 @@ add_test(NAME mldr_exec_transition
 		--source-root "${CMAKE_SOURCE_DIR}" --cc "${CMAKE_C_COMPILER}")
 set_tests_properties(mldr_exec_transition PROPERTIES TIMEOUT 30 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
 
+# Exercise generated startup RPC with the real production native receive hooks.
+add_test(NAME mldr_startup_transport
+	COMMAND python3 "${CMAKE_SOURCE_DIR}/tests/mldr/run-startup-transport.py"
+		--source-root "${CMAKE_SOURCE_DIR}" --cc "${CMAKE_C_COMPILER}")
+set_tests_properties(mldr_startup_transport PROPERTIES TIMEOUT 30 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+
 # Actual XNU exec caller with controlled RPC/native-exec boundaries and real FDs.
 add_test(NAME mldr_xnu_exec_transition
 	COMMAND python3 "${CMAKE_SOURCE_DIR}/tests/mldr/run-xnu-exec-transition.py"

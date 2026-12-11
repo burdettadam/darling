@@ -37,14 +37,14 @@ static int counted_install_dup2(int source, int destination) {
 
 static unsigned checks, failures, mask, rpc_calls;
 static int injected_slot = -1, injected_error, injections;
-static int rpc_error;
+static int rpc_error, environment_error;
 static uint32_t rpc_version = DSERVER_EXEC_STARTUP_CONTRACT_VERSION;
 static bool rpc_shape;
 static int saved[3], saved_flags[3], endpoints[2];
 #if MLDR_HAS_STANDARD_PLAN
 static bool preserve_plan, rpc_signals_blocked, received_low;
 static int channel[2], last_rights[3] = {-1, -1, -1};
-static int confirm_error, signal_block_error, signal_restore_error;
+static int confirm_error, signal_block_error, signal_restore_error, recapture_error;
 enum reply_fault { REPLY_VALID, REPLY_BAD_MASK, REPLY_UNKNOWN_KIND, REPLY_WRONG_SOURCE,
     REPLY_CONFIRM_ROOT, REPLY_CONFIRM_RIGHT, REPLY_ERROR_WITH_RIGHTS, REPLY_DEFAULT_RIGHT };
 static enum reply_fault reply_fault;
@@ -52,6 +52,32 @@ static enum reply_fault reply_fault;
 #define CHECK(value, message) do { ++checks; if (!(value)) { ++failures; fprintf(stderr, "FAIL %s\n", message); } } while (0)
 
 static void require(bool value) { if (!value) { perror("standard-slot fixture"); exit(2); } }
+#if MLDR_HAS_STARTUP_DIAGNOSTICS
+static unsigned diagnostic_lines;
+static char diagnostic[128];
+static int fixture_startup_fprintf(FILE* stream, const char* format, ...) {
+    require(stream == stderr);
+    ++diagnostic_lines;
+    va_list arguments; va_start(arguments, format);
+    int length = vsnprintf(diagnostic, sizeof(diagnostic), format, arguments);
+    va_end(arguments);
+    require(length >= 0 && (size_t)length < sizeof(diagnostic));
+    return length;
+}
+static void check_startup_diagnostic(const char* stage, int code) {
+    if (!stage) {
+        CHECK(diagnostic_lines == 0, "successful admission emits no failure diagnostic");
+        return;
+    }
+    char expected[128];
+    int length = snprintf(expected, sizeof(expected),
+        "Selected loader startup failed: phase=%s error=%d\n", stage, code);
+    CHECK(length > 0 && (size_t)length < sizeof(expected) && diagnostic_lines == 1 &&
+        !strcmp(diagnostic, expected), "one bounded diagnostic preserves the actual failed stage and returned error");
+}
+#else
+#define check_startup_diagnostic(stage, code) ((void)0)
+#endif
 static void install_slots(unsigned present) {
     for (int slot = 0; slot < 3; ++slot) {
         if (!(present & (1u << slot))) { close(slot); continue; }
@@ -83,6 +109,7 @@ static int read_selected_environment(int fd, char*** result, size_t* count) {
     static char entry[] = "KEEP=value";
     static char* environment[] = {entry, NULL};
     require(fd >= 3);
+    if (environment_error) return environment_error;
     *result = environment; *count = 1;
     return 0;
 }
@@ -137,7 +164,7 @@ static bool returned_rights_closed(void) {
 }
 static void reset_plan(void) {
     preserve_plan = true; reply_fault = REPLY_VALID;
-    rpc_error = confirm_error = signal_block_error = signal_restore_error = 0;
+    rpc_error = confirm_error = signal_block_error = signal_restore_error = recapture_error = environment_error = 0;
     rpc_calls = 0; rpc_version = DSERVER_EXEC_STARTUP_CONTRACT_VERSION;
     native_installations = 0;
     rpc_signals_blocked = received_low = false;
@@ -192,6 +219,9 @@ static int dserver_rpc_exec_startup(uint64_t identity, uint64_t attempt, int ima
     }
     *plan_input = returned[0]; *plan_output = returned[1]; *plan_error = returned[2];
     if (reply_fault == REPLY_ERROR_WITH_RIGHTS) return -EIO;
+    if (phase == dserver_exec_startup_admit && recapture_error) {
+        injected_slot = 2; injected_error = recapture_error; injections = 1;
+    }
 #endif
     return 0;
 }
@@ -200,7 +230,11 @@ static int dserver_rpc_exec_startup(uint64_t identity, uint64_t attempt, int ima
 #if MLDR_HAS_STANDARD_PLAN
 #define syscall fixture_sigmask_syscall
 #endif
+#if MLDR_HAS_STARTUP_DIAGNOSTICS
+#define fprintf fixture_startup_fprintf
+#endif
 #include "startup-descriptors.inc"
+#undef fprintf
 #undef syscall
 #undef fcntl
 #define LINUX_SYSCALL(number, fd, command, unused) fixture_linux_fcntl(fd, command)
@@ -210,6 +244,9 @@ static int dserver_rpc_exec_startup(uint64_t identity, uint64_t attempt, int ima
 #undef LINUX_SYSCALL
 
 static struct load_results selected(void) {
+#if MLDR_HAS_STARTUP_DIAGNOSTICS
+    diagnostic_lines = 0; diagnostic[0] = '\0';
+#endif
     struct load_results result = {0};
     result.exec_path_is_guest = result.has_exec_transition = result.has_exec_image = result.has_exec_environment = true;
     result.exec_transition = (dserver_exec_transition_t){99, 7};
@@ -260,6 +297,7 @@ int main(void) {
         CHECK(status == 0 && rpc_calls == 1 && rpc_shape && lr.selected_startup_admitted && consumed &&
             lr.exec_environment_fd == -1 && lr.envc == 1 && !strcmp(lr.root_path, "/runtime"),
             "actual Admit forwards slots and flags and consumes environment only after matched admission");
+        check_startup_diagnostic(NULL, 0);
         close(lr.exec_image_fd);
     }
     mask = 7; install_slots(mask);
@@ -293,6 +331,7 @@ int main(void) {
         CHECK(status == (variant == 0 ? -EIO : variant == 1 ? -ESTALE : -EPROTO) &&
             rpc_calls == (variant == 0 ? 0u : 1u) && retained && !lr.selected_startup_admitted,
             "capture, RPC and old-contract failures cannot publish Admit or consume its environment");
+        check_startup_diagnostic(variant == 0 ? "slot-capture" : variant == 1 ? "admit-rpc" : "admit-reply", status);
         close(environment); close(lr.exec_image_fd);
     }
 #if MLDR_HAS_STANDARD_PLAN
@@ -318,6 +357,7 @@ int main(void) {
             lr.selected_startup_admitted && consumed && released && native_installations == installed &&
             received_low == (mask != 0 && mask != 7) && native_signal_mask() == prior_signal_mask,
             "actual plan and Confirm preserve every fixed-slot layout, low incoming rights and saved signal mask");
+        check_startup_diagnostic(NULL, 0);
         close(lr.exec_image_fd);
     }
     const enum reply_fault preparation_faults[] = {REPLY_BAD_MASK, REPLY_UNKNOWN_KIND,
@@ -334,6 +374,8 @@ int main(void) {
         CHECK(status == expected && rpc_calls == 1 && native_installations == 0 && released && retained &&
             !lr.selected_startup_admitted && native_signal_mask() == prior_signal_mask,
             "invalid complete plans and failed replies release real rights before any native installation");
+        check_startup_diagnostic(reply_fault == REPLY_WRONG_SOURCE ? "plan-install" :
+            reply_fault == REPLY_ERROR_WITH_RIGHTS ? "admit-rpc" : "plan-shape", status);
         close(environment); close(lr.exec_image_fd);
     }
     for (unsigned variant = 0; variant < 3; ++variant) {
@@ -349,6 +391,7 @@ int main(void) {
             rpc_signals_blocked && released && retained && !lr.selected_startup_admitted &&
             native_signal_mask() == prior_signal_mask,
             "failed or mismatched Confirm cannot restore the guest environment or publish admission");
+        check_startup_diagnostic(variant == 0 ? "confirm-rpc" : "confirm-reply", status);
         close(environment); close(lr.exec_image_fd);
     }
     reset_plan(); mask = 7;
@@ -361,6 +404,7 @@ int main(void) {
     CHECK(status == -EPROTO && rpc_calls == 1 && native_installations == 0 && flags_unchanged &&
         retained && released && !lr.selected_startup_admitted,
         "opted-in post-exec plan refuses CLOEXEC aliases without changing ordinary default handling");
+    check_startup_diagnostic("plan-shape", status);
     close(environment); close(lr.exec_image_fd);
 
     reset_plan(); preserve_plan = false; reply_fault = REPLY_DEFAULT_RIGHT;
@@ -371,6 +415,7 @@ int main(void) {
     restore_slots();
     CHECK(status == -EPROTO && rpc_calls == 1 && !native_installations && released && !lr.selected_startup_admitted,
         "a no-plan response carrying an owned right is refused and cleaned up");
+    check_startup_diagnostic("plan-shape", status);
     close(environment); close(lr.exec_image_fd);
 
     for (unsigned variant = 0; variant < 2; ++variant) {
@@ -386,8 +431,34 @@ int main(void) {
         restore_slots();
         CHECK(status == -EIO && rpc_calls == (variant == 0 ? 0u : 2u) && retained && !lr.selected_startup_admitted,
             "checked signal block and restore errors terminate admission before guest environment publication");
+        check_startup_diagnostic(variant == 0 ? "signal-block" : "signal-restore", status);
         close(environment); close(lr.exec_image_fd);
     }
+
+#if MLDR_HAS_STARTUP_DIAGNOSTICS
+    for (unsigned variant = 0; variant < 4; ++variant) {
+        reset_plan(); mask = 7;
+        lr = selected(); environment = lr.exec_environment_fd;
+        install_slots(mask); clear_standard_cloexec();
+        if (variant == 0) close(environment);
+        else if (variant == 1) recapture_error = EIO;
+        else if (variant == 2) environment_error = -EBADMSG;
+        else { rpc_error = -ESTALE; signal_restore_error = EIO; }
+        status = admit_selected_startup(&lr);
+        retained = variant == 0 || fcntl(environment, F_GETFD) >= 0;
+        require(syscall(SYS_rt_sigprocmask, SIG_SETMASK, &prior_signal_mask, NULL, sizeof(prior_signal_mask)) == 0);
+        restore_slots();
+        const int errors[] = {-EBADF, -EIO, -EBADMSG, -ESTALE};
+        const unsigned calls[] = {0, 1, 2, 1};
+        const char* stages[] = {"environment-fd", "slot-recapture", "environment-read", "admit-rpc"};
+        CHECK(status == errors[variant] && rpc_calls == calls[variant] && retained &&
+            returned_rights_closed() && !lr.selected_startup_admitted,
+            "diagnostics preserve early and late failures, retained owners, and first-error precedence");
+        check_startup_diagnostic(stages[variant], status);
+        if (variant != 0) close(environment);
+        close(lr.exec_image_fd);
+    }
+#endif
 
     reset_plan(); mask = 1;
     lr = selected();

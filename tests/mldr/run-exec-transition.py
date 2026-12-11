@@ -64,6 +64,7 @@ def main():
         (work / 'environment.inc').write_text(function(source, 'process_special_env') + function(source, 'unset_special_env'))
         checkin = function(source, 'checkin_process', optional=True)
         startup_protocol = bool(function(source, 'admit_selected_startup', optional=True))
+        startup_diagnostics = bool(function(source, 'selected_startup_failure', optional=True))
         standard_plan = bool(function(source, 'standard_descriptor_signal_mask', optional=True))
         image_protocol = bool(function(source, 'load_from_fd', optional=True))
         ptrauth_result = bool(re.search(r'static\s+bool\s+maybe_disable_ptrauth\(bool\s+arm64e\)', source))
@@ -83,6 +84,7 @@ def main():
                    '-pthread', '-I' + str(work), '-I' + str(staged), '-I' + str(server / 'include'),
                    '-DMLDR_HAS_PROTOCOL=' + ('1' if checkin else '0'),
                    '-DMLDR_HAS_STARTUP_PROTOCOL=' + ('1' if startup_protocol else '0'),
+                   '-DMLDR_HAS_STARTUP_DIAGNOSTICS=' + ('1' if startup_diagnostics else '0'),
                    '-DMLDR_HAS_STANDARD_PLAN=' + ('1' if standard_plan else '0'),
                    '-DMLDR_HAS_IMAGE_PROTOCOL=' + ('1' if image_protocol else '0'),
                    '-DMLDR_HAS_INITIAL_IMAGE=' + ('1' if initial_image else '0'),
@@ -101,6 +103,7 @@ def main():
             (work / 'startup-descriptors.inc').write_text(function(source, 'capture_standard_descriptors') +
                 function(source, 'standard_descriptor_signal_mask', optional=True) +
                 function(source, 'validate_standard_plan_descriptor', optional=True) +
+                function(source, 'selected_startup_failure', optional=True) +
                 function(source, 'admit_selected_startup'))
             emulation = root / 'src/external/xnu/darling/src/libsystem_kernel/emulation'
             caller = (emulation / 'src/xnu_syscall/bsd/impl/process/execve.c').read_text()
