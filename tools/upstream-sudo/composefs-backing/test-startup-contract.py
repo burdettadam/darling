@@ -372,6 +372,95 @@ class InstalledSelectorEvidence(unittest.TestCase):
 
 
 class ExactDetailCompaction(unittest.TestCase):
+    def transport_envelope(self, table=None, *, raw=None, packed=None):
+        if raw is None:
+            raw = api.encoded(table)
+        if packed is None:
+            packed = api.zlib.compress(raw)
+        return {'format': 1, 'encoding': 'zlib-base64', 'raw_bytes': len(raw),
+            'sha256': api.backing.sha256(raw), 'data': api.base64.b64encode(packed).decode('ascii')}
+
+    def source_shaped_receipt(self, object_count=5, retired_attempts=1):
+        # Modeled metadata, not a native receipt. Match probe build/import_tree,
+        # run.partition, startup.gc_observation and Probe's stdout_json_at
+        # records. Distinct hashes and case roots avoid repetitive-hash filler.
+        self.assertTrue(2 <= object_count <= 32 and 1 <= retired_attempts < 26)
+        original = model()
+        digest = lambda label: api.backing.sha256(label.encode())
+        image_digests = {name: digest('image-' + name) for name in ('a', 'b')}
+        shared = [digest('shared-' + str(index)) for index in range(object_count - 1)]
+        unique = {name: digest('unique-' + name) for name in ('a', 'b')}
+        runtime = ['/root/darling-image-control-runtime/runtime/ld-linux-x86-64.so.2',
+            '--library-path', '/root/darling-image-control-runtime/runtime/lib',
+            '/root/darling-image-control-runtime/composefs-probe']
+        for index, (name, row) in enumerate(original['cases'].items()):
+            root = '/root/darling-image-control-' + digest(name)[:8]
+            installed, repo = root + '/installed', root + '/installed/repo'
+            object_path = lambda item: repo + '/objects/' + item[:2] + '/' + item[2:]
+            objects = {generation: [{'digest': item, 'path': object_path(item), 'size': 131089}
+                for item in sorted(shared + [unique[generation]])] for generation in ('a', 'b')}
+            images = {generation: {'digest': image_digests[generation], 'ref': generation,
+                'object_path': object_path(image_digests[generation]), 'objects': objects[generation],
+                'format': {'composefs_version': 1, 'erofs_block_size': 4096},
+                'verity': {'digest': image_digests[generation], 'descriptor_version': 1,
+                    'hash_algorithm': 'sha256', 'block_size': 4096, 'salt_size': 0,
+                    'descriptor_digest_matches': True}, 'build_elapsed_ms': 10 + index}
+                for generation in ('a', 'b')}
+            inventory = {'logical_bytes': 131089 * (object_count + 3), 'allocated_bytes': 4096 * (object_count + 3),
+                'files': object_count + 3, 'unique_files': object_count + 3}
+            row['build'] = {'schema': 1, 'command': 'build', 'ok': True, 'repository': repo,
+                'profile': {'composefs_version': '0.10.1', 'composefs_commit': api.backing.vm.UPSTREAM_REV,
+                    'composefs_optional_features': [], 'target': 'x86_64-unknown-linux-gnu',
+                    'image_format': 'v1', 'fsverity_algorithm': 'fsverity-sha256-12', 'fsverity_block_size': 4096,
+                    'integrity_policy': 'explicit-enabled', 'content_verity': 'require', 'hardlinks': 'tracked',
+                    'pre_6_15': False, 'rhel9': False, 'erofs_source_fd_required': True,
+                    'proc_source_fallback': False, 'production_activation': False},
+                'images': images, 'storage_after_a': inventory, 'storage_after_b': dict(inventory)}
+            rows = {item['digest']: item for items in objects.values() for item in items}
+            row['external_objects'] = {'a_only': rows[unique['a']], 'b_only': rows[unique['b']],
+                'shared': [rows[item] for item in sorted(shared)],
+                'distinct_external_objects': object_count + 1,
+                'per_generation_external_objects': {'a': object_count, 'b': object_count}}
+            subject = row['collection_subject_generation']
+            selected = image_digests[subject]
+            row.update(independently_selected_digest=selected, collection_subject_digest=selected,
+                fixture={'path': root}, selector=model_selector(name, selected, root))
+            row['command'] = runtime[:3] + [root + '/consumer', '--startup-owner',
+                installed + '/generation', 'a' * 32, 'b' * 64, object_path(selected), selected,
+                installed + '/mount', '1001', '1001', installed, root + '/tree-a', root + '/legacy-prefix']
+            row['initial'] = {'phase': 'instance', 'host_pid': 100 + index, 'launchd_pid': 41,
+                'launchd_waiting': True, 'real_startup_directories': True, 'protocol_fds': [5],
+                'startup_directory_fds': [6, 7], 'child_control_fd': 5}
+            events = [('build', [repo, root + '/tree-a', root + '/tree-b'], row['build'])]
+            row['remove_ref'] = {'schema': 1, 'command': 'remove-ref', 'ok': True,
+                'ref': subject, 'previous_target': '../' + selected, 'removed': True}
+            events.append(('remove-ref', [repo, subject], row['remove_ref']))
+            for field in ('live_gc', 'namespace_only_gc', 'retired_gc'):
+                if field not in row:
+                    continue
+                retained = field != 'retired_gc'
+                attempts = [True] * (retired_attempts - 1) + [False] if not retained else [True]
+                locks = [{'schema': 1, 'command': 'object-lock', 'ok': True,
+                    'digest': selected, 'locked': locked} for locked in attempts]
+                collected = {'schema': 1, 'command': 'gc', 'ok': True, 'objects_removed': 0 if retained else 1,
+                    'objects_bytes': 0 if retained else 131089, 'images_pruned': 0 if retained else 1,
+                    'streams_pruned': 0, 'storage': dict(inventory)}
+                row[field].update(image_lock=locks[-1], lock_observations=locks, gc=collected,
+                    presence={item: retained if item == unique[subject] else True for item in rows},
+                    image_presence={'a': {'object': retained, 'registration': retained},
+                        'b': {'object': True, 'registration': True}}, observer_outside_instance=True)
+                events.extend(('object-lock', [repo, selected], lock) for lock in locks)
+                events.append(('gc', [repo], collected))
+            row['commands'] = [{'label': f'composefs-{number}-{command}', 'argv': runtime + [command] + args,
+                'returncode': 0, 'stdout': api.encoded(event).decode(), 'stderr': '',
+                'terminal_observed': True, 'elapsed_ms': index + number / 10}
+                for number, (command, args, event) in enumerate(events, 1)]
+            api.backing.compact_command_duplicates(row)
+            self.assertTrue(all('stdout_json_at' in record and 'stdout' not in record
+                                for record in row['commands']))
+        api.validate_result(original)
+        return original
+
     def receipt(self):
         original = model()
         for row in original['cases'].values():
@@ -438,6 +527,195 @@ class ExactDetailCompaction(unittest.TestCase):
         self.assertTrue(all(size == 0 for name, size in context['case_bytes'].items() if name != 'normal'))
         self.assertNotIn('private-provenance-', message)
         self.assertLess(len(message.encode()), 4096)
+
+    def test_table_transport_preserves_fitting_source_shaped_receipts(self):
+        original = self.source_shaped_receipt()
+        flat = api.compact_details(copy.deepcopy(original))
+        before = copy.deepcopy(flat)
+        self.assertLessEqual(len(api.encoded(flat)), api.MAX_RESULT)
+        self.assertIs(api.compact_detail_table(flat), flat)
+        self.assertEqual(flat, before)
+        self.assertIsInstance(flat['detail_table'], list)
+        self.assertEqual(api.expanded_details(flat), original)
+        api.validate_result(flat)
+
+    def test_table_transport_fits_the_observed_budget_with_source_shaped_details(self):
+        # This is a deterministic transport-budget model, not a replay of the
+        # unavailable seventh-run body. Its 16 cases and five-object image lists
+        # come from the source-shaped model; only uncompressed stderr lengths
+        # are apportioned to the observed 124655-byte inline-case budget.
+        source = self.source_shaped_receipt()
+        original = model()
+        for name, row in original['cases'].items():
+            for key in ('independently_selected_digest', 'collection_subject_digest',
+                        'fixture', 'selector', 'command'):
+                row[key] = copy.deepcopy(source['cases'][name][key])
+            row['build'] = {'images': copy.deepcopy(source['cases'][name]['build']['images'])}
+            row['terminal'].setdefault('stderr', '')
+        flat = copy.deepcopy(original)
+        table = []
+        for index, (name, row) in enumerate(flat['cases'].items()):
+            for generation in ('a', 'b'):
+                image = row['build']['images'][generation]
+                # Both are existing legal flat-table subtree choices. Mixing
+                # them gives a source-shaped table close to the observed 43 KiB
+                # without relying on the compactor's candidate heuristics.
+                value = image if index < 4 else image['objects']
+                reference = {'detail_ref': len(table)}
+                table.append({'sha256': api.backing.sha256(api.encoded(value)), 'value': value})
+                if index < 4:
+                    row['build']['images'][generation] = reference
+                else:
+                    image['objects'] = reference
+        flat['detail_table'] = table
+        remaining = 124655 - len(api.encoded(flat['cases']))
+        self.assertGreater(remaining, 0)
+        for index, name in enumerate(api.CASES):
+            length = remaining // len(api.CASES) + (index < remaining % len(api.CASES))
+            text = ''.join(api.backing.sha256(f'{name}-stderr-{item}'.encode())
+                           for item in range((length + 63) // 64))[:length]
+            flat['cases'][name]['terminal']['stderr'] += text
+            original['cases'][name]['terminal']['stderr'] += text
+        self.assertEqual(len(api.encoded(flat['cases'])), 124655)
+        self.assertEqual(api.MAX_RESULT, 160 * 1024)
+        table_bytes, before_bytes = len(api.encoded(table)), len(api.encoded(flat))
+        self.assertTrue(40 * 1024 <= table_bytes <= 44 * 1024)
+        self.assertGreater(before_bytes, api.MAX_RESULT)
+        cases_before = api.encoded(flat['cases'])
+        packed = api.compact_detail_table(copy.deepcopy(flat))
+        after_bytes = len(api.encoded(packed))
+        self.assertIsInstance(packed['detail_table'], dict)
+        self.assertLess(after_bytes, before_bytes)
+        self.assertLessEqual(after_bytes, api.MAX_RESULT)
+        self.assertGreaterEqual(before_bytes - after_bytes, 4766)
+        self.assertEqual(api.encoded(packed['cases']), cases_before)
+        self.assertEqual(api.expanded_details(packed), original)
+        self.assertEqual(api.compact_detail_table(copy.deepcopy(flat)), packed)
+        api.validate_result(packed)
+        print('STARTUP_TABLE_TRANSPORT_MODEL ' + api.encoded({
+            'cases_bytes': 124655, 'flat_table_bytes': table_bytes,
+            'flat_receipt_bytes': before_bytes, 'packed_receipt_bytes': after_bytes,
+            'transport_limit_bytes': api.MAX_RESULT, 'native_receipt_replay': False}).decode().strip())
+
+    def test_compressed_table_envelope_and_wire_bounds_precede_inflation(self):
+        unused, flat = self.receipt()
+        envelope = self.transport_envelope(flat['detail_table'])
+        changes = ({'format': True}, {'format': 2}, {'encoding': 'gzip-base64'},
+            {'raw_bytes': True}, {'raw_bytes': 0}, {'raw_bytes': -1},
+            {'raw_bytes': api.MAX_RESULT + 1}, {'sha256': 'G' * 64},
+            {'extra': 0}, {'data': 'A' * (api.MAX_RESULT + 1)})
+        for changeset in changes:
+            candidate = {**flat, 'detail_table': {**envelope, **changeset}}
+            with self.subTest(changes=tuple(changeset)), mock.patch.object(api.zlib, 'decompressobj') as inflate:
+                with self.assertRaises(ValueError):
+                    api.expanded_details(candidate)
+                inflate.assert_not_called()
+        candidate = {**flat, 'detail_table': {**envelope, 'data': 'A' * api.MAX_RESULT}}
+        with mock.patch.object(api.zlib, 'decompressobj') as inflate, self.assertRaisesRegex(ValueError, 'wire bound'):
+            api.expanded_details(candidate)
+        inflate.assert_not_called()
+
+    def test_compressed_table_streams_are_exact_and_output_bounded(self):
+        unused, flat = self.receipt()
+        raw = api.encoded(flat['detail_table'])
+        compressed = api.zlib.compress(raw)
+        for packed in (b'not-zlib', compressed[:-1], compressed + b'trailing',
+                       compressed + compressed, api.zlib.compress(b'x' * (len(raw) + 1))):
+            candidate = {**flat, 'detail_table': self.transport_envelope(raw=raw, packed=packed)}
+            with self.subTest(packed_bytes=len(packed)), mock.patch.object(api.json, 'loads') as parse:
+                with self.assertRaises(ValueError):
+                    api.expanded_details(candidate)
+                parse.assert_not_called()
+        for declared in (len(raw) - 1, len(raw) + 1):
+            candidate = {**flat, 'detail_table': {**self.transport_envelope(raw=raw), 'raw_bytes': declared}}
+            with self.subTest(raw_bytes=declared), mock.patch.object(api.json, 'loads') as parse:
+                with self.assertRaises(ValueError):
+                    api.expanded_details(candidate)
+                parse.assert_not_called()
+        candidate = {**flat, 'detail_table': self.transport_envelope(
+            raw=b'x' * api.MAX_RESULT, packed=api.zlib.compress(b'x' * (api.MAX_RESULT + 1)))}
+        with mock.patch.object(api.json, 'loads') as parse, self.assertRaises(ValueError):
+            api.expanded_details(candidate)
+        parse.assert_not_called()
+
+    def test_compressed_table_base64_digest_and_json_are_canonical(self):
+        unused, flat = self.receipt()
+        envelope = self.transport_envelope(flat['detail_table'])
+        for data in ('!', '\u2603', envelope['data'] + '\n'):
+            with self.subTest(base64=data[:8]), self.assertRaises(ValueError):
+                api.expanded_details({**flat, 'detail_table': {**envelope, 'data': data}})
+        with self.assertRaisesRegex(ValueError, 'canonical'):
+            api.expanded_details({**flat, 'detail_table': {**envelope, 'data': 'eB=='}})
+        with self.assertRaisesRegex(ValueError, 'digest'):
+            api.expanded_details({**flat, 'detail_table': {**envelope, 'sha256': '0' * 64}})
+        raw_values = (b'[]', b'[] \n', b'{}\n', b'[]\n[]\n', b'\xff',
+            b'[{"value":NaN}]\n', b'[{"value":Infinity}]\n', b'[{"value":-Infinity}]\n',
+            b'[{"value":1,"value":2}]\n')
+        for raw in raw_values:
+            candidate = {**flat, 'detail_table': self.transport_envelope(raw=raw)}
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                api.expanded_details(candidate)
+
+    def test_compressed_table_keeps_flat_reference_and_allocation_guards(self):
+        for change in ('digest', 'orphan', 'nested-reference', 'nested-table', 'outside-provenance'):
+            unused, flat = self.receipt()
+            table = flat['detail_table']
+            if change == 'digest':
+                table[0]['sha256'] = '0' * 64
+            elif change == 'orphan':
+                table.append(copy.deepcopy(table[0]))
+            elif change in ('nested-reference', 'nested-table'):
+                table[0]['value'] = {'detail_ref': 0} if change == 'nested-reference' else {'detail_table': []}
+                table[0]['sha256'] = api.backing.sha256(api.encoded(table[0]['value']))
+            else:
+                flat['cases']['normal']['ready'] = {'detail_ref': 0}
+            flat['detail_table'] = self.transport_envelope(table)
+            with self.subTest(change=change), mock.patch.object(api.copy, 'deepcopy') as copying:
+                with self.assertRaises(ValueError):
+                    api.expanded_details(flat)
+                copying.assert_not_called()
+        text = 'x' * 4096
+        table = [{'sha256': api.backing.sha256(api.encoded(text)), 'value': text}]
+        compact = {'cases': {'normal': {'owner': [{'detail_ref': 0}] * 300}},
+            'detail_table': self.transport_envelope(table)}
+        with mock.patch.object(api.copy, 'deepcopy') as copying, self.assertRaisesRegex(ValueError, 'allocation bound'):
+            api.expanded_details(compact)
+        copying.assert_not_called()
+
+    def test_compressed_table_depth_scan_preserves_strings_and_exact_depth_guards(self):
+        def receipt(value):
+            table = [{'sha256': api.backing.sha256(api.encoded(value)), 'value': value}]
+            return {'cases': {'normal': {'owner': {'detail_ref': 0}}},
+                    'detail_table': self.transport_envelope(table)}
+        text = r'braces {[[]]} with escaped quote \" and backslash \\ end'
+        self.assertEqual(api.expanded_details(receipt(text))['cases']['normal']['owner'], text)
+        nested = 0
+        for unused in range(api.MAX_DETAIL_DEPTH - 3):
+            nested = [nested]
+        self.assertEqual(api.expanded_details(receipt(nested))['cases']['normal']['owner'], nested)
+        with mock.patch.object(api.copy, 'deepcopy') as copying, self.assertRaisesRegex(ValueError, 'nesting'):
+            api.expanded_details(receipt([nested]))
+        copying.assert_not_called()
+        # The parser's lexical cap includes the table+entry wrappers. The old
+        # exact entry check permits this empty-ended shape; reference placement
+        # remains subject to the separate unchanged expanded-depth check.
+        empty = []
+        for unused in range(api.MAX_DETAIL_DEPTH - 1):
+            empty = [empty]
+        candidate = receipt(empty)
+        self.assertEqual(api._decoded_detail_table(candidate)[0]['value'], empty)
+        candidate = receipt([empty])
+        with mock.patch.object(api.json, 'loads') as parse, self.assertRaisesRegex(ValueError, 'nesting'):
+            api.expanded_details(candidate)
+        parse.assert_not_called()
+
+    def test_table_transport_never_relaxes_an_uncompressible_overflow(self):
+        value = {'cases': {}, 'observations': 'x' * api.MAX_RESULT, 'detail_table': []}
+        before = copy.deepcopy(value)
+        self.assertIs(api.compact_detail_table(value), value)
+        self.assertEqual(value, before)
+        with self.assertRaisesRegex(ValueError, 'transport allowance'):
+            api.require_result_size(value)
 
     def test_table_digest_and_reference_bounds_cannot_be_bypassed(self):
         for change in ('digest', 'negative', 'boolean', 'past-end', 'orphan'):

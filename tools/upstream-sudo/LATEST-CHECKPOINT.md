@@ -86,8 +86,9 @@ independent source review. No group-transport or retained-memory authority chang
 was made.
 
 The [fifth hosted run](https://github.com/burdettadam/darling/actions/runs/48658158027)
-on root `4acd88bb83f3208e1c591d8e2e564424673a1b94`, with the component heads in
-the table above, **passed all stages**. The full production core completed in
+on root `4acd88bb83f3208e1c591d8e2e564424673a1b94`, with Server
+`814755e7323361f9f98480845603ddc1d7dd56fa` and the XNU, dyld and Libc heads
+listed above, **passed all stages**. The full production core completed in
 474.864 seconds, including the matching Libc wrappers, mldr and dyld. The fixed
 Linux `7.3.7-070307-generic` VM then completed the composed initial stat, stream,
 regular-file, directory, enumeration and path-query baseline. Complete host and
@@ -337,6 +338,63 @@ so a size error cannot hide an earlier case error. Rerun the authorized validati
 actual replacement/capture/cleanup evidence. The fifth run remains the last
 verified initial baseline; selected replacement and sudo remain unqualified.
 
+## Seventh validation result and table transport repair
+
+The [seventh run](https://github.com/burdettadam/darling/actions/runs/48671890008)
+validated root `5c518d536c0c9370019dcc5208933b1a93f77ae7`. All **13 focused
+commands passed**, including the added `ExactDetailCompaction` controls. The
+full production core and ordinary replacement target built in **600.996 seconds**.
+The VM again stopped before actual Server, initial-image or replacement cases:
+the startup lifecycle receipt was **168,606 bytes against 163,840 allowed**,
+an excess of **4,766 bytes**.
+
+The new bounded diagnostic reports `cases_bytes=124655` and
+`detail_table_bytes=43210`, with prior status `completed` and no prior error.
+That status is assigned after the lifecycle case checks and validation in
+`run_cases`; the aggregate itself was still refused and not returned. Individual
+startup observations cannot be reconstructed from the byte counts. No selected
+preparation, replacement capture or guest replacement evidence is established.
+The complete 64,783-byte native report has no initial-image aggregate; its
+absence is not an excerpt truncation.
+
+Native children, namespaces, mounts, private proc and the root fixture retired.
+QEMU exited zero and was reaped, and host mounts were unchanged. Core, host and
+guest receipts agree on the exact root, format-7 binding and opted-in ordinary
+replacement profile. The provider retains the complete 1,231,427-byte job log;
+no new local log digest was computed while workspace execution was unavailable.
+
+The additional compaction pass passed its regression but did not resolve this
+real report's size. This correction adds a bounded, versioned lossless transport
+for the existing flat provenance table after the established compaction still
+leaves an oversized receipt. Reports already within the wire limit keep their
+existing flat representation; a compressed candidate is selected only when
+the complete encoded receipt becomes smaller. Lifecycle and qualification
+fields remain inline.
+
+The table decoder bounds the outer wire representation and decompressed table
+before parsing, then restores the existing flat table for its original digest,
+reference-location, 4,096-entry, depth-64 and 1 MiB restored-result checks. The
+160 KiB wire limit is unchanged. Focused controls cover exact restoration,
+legacy fitting receipts, canonical representation, malformed streams and the
+allocation boundaries. A synthetic 16-case/five-object provenance shape models
+the observed case/table budget; it is not a replay of the unavailable seventh
+aggregate. Independent immutable-source review found no remaining blocker.
+All 17 `ExactDetailCompaction` methods, including eight new table-transport
+controls, remain selected by the existing focused hosted command before the
+full build. No local test or actual runtime saving is claimed while workspace
+execution remains unavailable.
+
+### Recovery continuity while workspace execution is unavailable
+
+Source publication and hosted validation continue through GitHub. Physical
+working trees last aligned to root `2614c669222fe7d30232a792c6c57a6c1654e356`
+before the outage; inspect them before any later fast-forward and preserve
+unrelated work. The durable recovery ZIP is version 27 and includes the fifth
+success, sixth source and initial sixth run metadata. Its update after the
+sixth/seventh terminal results could not be completed. The hosted run links and
+this exact-source checkpoint retain the current conclusions; do not describe
+the older ZIP as containing the later full logs or source repairs.
+
 ## Capability map: reuse the implementation already present
 
 | Area | Existing implementation and evidence | Remaining connection or limit |
@@ -363,7 +421,7 @@ new filesystem capabilities or expanded into another milestone.
 
 ## Remaining work
 
-1. Validate the startup receipt correction, then complete the already
+1. Validate the bounded table-transport correction, then complete the already
    implemented ordinary replacement fixture. Its source is published at
    `2614c669222fe7d30232a792c6c57a6c1654e356`; do not recreate its build, binding,
    observer or memory channel. Preserve the fifth successful initial baseline

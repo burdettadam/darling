@@ -12,6 +12,8 @@ https://man7.org/linux/man-pages/man7/namespaces.7.html. All mount and repositor
 operations use the already pinned upstream helper; no collector is implemented
 here and no namespace reference is silently held by the GC observer.
 """
+import base64
+import binascii
 import ctypes
 from collections import Counter
 import copy
@@ -28,6 +30,7 @@ import stat
 import subprocess
 import tempfile
 import time
+import zlib
 
 
 HERE = Path(__file__).resolve().parent
@@ -144,6 +147,88 @@ def compact_details(value):
     return value
 
 
+def compact_detail_table(value):
+    """Use a bounded transport envelope only when the flat receipt is too large."""
+    previous_size = len(encoded(value))
+    if previous_size <= MAX_RESULT:
+        return value
+    table = value.get('detail_table')
+    require(isinstance(table, list) and len(table) <= 4096,
+            'startup detail table exceeds its bound')
+    raw = encoded(table)
+    require(len(raw) <= MAX_RESULT, 'startup detail table exceeds its wire bound')
+    try:
+        packed = zlib.compress(raw)
+    except zlib.error as error:
+        raise ValueError('startup detail compression failed') from error
+    envelope = {'format': 1, 'encoding': 'zlib-base64', 'raw_bytes': len(raw),
+        'sha256': backing.sha256(raw), 'data': base64.b64encode(packed).decode('ascii')}
+    candidate = {**value, 'detail_table': envelope}
+    if len(encoded(candidate)) < previous_size:
+        value['detail_table'] = envelope
+    return value
+
+
+def _decoded_detail_table(value):
+    table = value.get('detail_table', [])
+    if not isinstance(table, dict):
+        return table
+    require(set(table) == {'format', 'encoding', 'raw_bytes', 'sha256', 'data'} and
+            type(table['format']) is int and table['format'] == 1 and
+            table['encoding'] == 'zlib-base64' and
+            type(table['raw_bytes']) is int and 0 < table['raw_bytes'] <= MAX_RESULT and
+            isinstance(table['sha256'], str) and re.fullmatch('[0-9a-f]{64}', table['sha256']) and
+            isinstance(table['data'], str) and len(table['data']) <= MAX_RESULT,
+            'startup compressed detail envelope differs')
+    try:
+        # Bound the original wire object before decoding or inflating anything.
+        # Keep it unchanged: the final wire check must measure this envelope,
+        # not the larger reconstructed table alongside the original cases.
+        require(len(encoded(value)) <= MAX_RESULT, 'startup compact details exceed their wire bound')
+        packed = base64.b64decode(table['data'], validate=True)
+        require(base64.b64encode(packed).decode('ascii') == table['data'],
+                'startup compressed detail base64 is not canonical')
+        decoder = zlib.decompressobj()
+        raw = decoder.decompress(packed, table['raw_bytes'] + 1)
+        require(len(raw) == table['raw_bytes'] and decoder.eof and
+                not decoder.unused_data and not decoder.unconsumed_tail,
+                'startup compressed detail stream differs from its bounded length')
+        require(backing.sha256(raw) == table['sha256'], 'startup compressed detail digest differs')
+
+        # Reject excessive container nesting before the JSON parser allocates
+        # its object tree. The two wrapper levels are the table and entry;
+        # the existing exact value/entry depth checks still run below.
+        depth, quoted, escaped = 0, False, False
+        for byte in raw:
+            if quoted:
+                if escaped:
+                    escaped = False
+                elif byte == 92:
+                    escaped = True
+                elif byte == 34:
+                    quoted = False
+            elif byte == 34:
+                quoted = True
+            elif byte in (91, 123):
+                depth += 1
+                require(depth <= MAX_DETAIL_DEPTH + 2, 'startup detail nesting exceeds its bound')
+            elif byte in (93, 125):
+                depth -= 1
+                require(depth >= 0, 'startup compressed detail JSON is malformed')
+        require(not quoted and depth == 0, 'startup compressed detail JSON is malformed')
+
+        def reject_constant(unused):
+            raise ValueError('startup compressed detail contains non-finite JSON')
+        decoded = json.loads(raw.decode('utf-8'), parse_constant=reject_constant)
+        # Canonical equality also rejects duplicate keys, alternate numeric or
+        # string spellings, and additional whitespace/trailing JSON content.
+        require(isinstance(decoded, list) and encoded(decoded) == raw,
+                'startup compressed detail JSON is not the canonical flat table')
+        return decoded
+    except (binascii.Error, zlib.error, UnicodeError, RecursionError) as error:
+        raise ValueError('startup compressed detail encoding is malformed') from error
+
+
 def require_result_size(value):
     result_bytes = len(encoded(value))
     if result_bytes > MAX_RESULT:
@@ -169,7 +254,7 @@ def require_result_size(value):
 def expanded_details(value):
     """Restore exact measured detail before validating or inspecting a receipt."""
     require(isinstance(value, dict), 'startup lifecycle receipt is not an object')
-    table = value.get('detail_table', [])
+    table = _decoded_detail_table(value)
     require(isinstance(table, list) and len(table) <= 4096, 'startup detail table exceeds its bound')
     sizes, depths, used = [], [], set()
     def measure(item, depth=0, path=(), references=False):
@@ -1289,5 +1374,6 @@ def run_cases(root, fixture, uid, gid):
                       error=type(error).__name__ + ': ' + str(error))
     result['elapsed_ms'] = round((time.monotonic() - started) * 1000, 3)
     compact_details(result)
+    compact_detail_table(result)
     require_result_size(result)
     return result
