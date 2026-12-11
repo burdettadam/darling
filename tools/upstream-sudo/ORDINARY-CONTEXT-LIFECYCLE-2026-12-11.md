@@ -6,10 +6,62 @@ ordinary execution cases. It descends from
 is [run 48838258456](https://github.com/burdettadam/darling/actions/runs/48838258456)
 at runtime source `7295e9e2be742c9316957cf8c6c8af248597fc7c`.
 
+The new exact-source gate also passed:
+[run 48868540062](https://github.com/burdettadam/darling/actions/runs/48868540062),
+job `150278414210`, attempt 1, at runtime source
+`776de5bb58dfb06435f5eb79ad162c313a8f23f8`, tree
+`393bdd8f3cd30bb25bdba5c3f7d5831a271a2547`. This later documentation update has
+no runtime change from that tested source.
+
 **This observes release of the fixture's own retained references. It does not
 observe final predecessor destruction or establish completion of every old
 operation. Restricted startup remains inactive. Unmodified sudo remains
 NOT_QUALIFIED; the last full ledger is 9 passed / 10 failed / 5 not run.**
+
+## Exact guest result
+
+All 17 focused groups, the production core build and all five ordered VM cases
+passed. The hosted initial contract suite passed all 75 tests and the VM
+contract suite passed all 57, with no hosted skips. The guest observed Linux
+`7.3.7-070307-generic`, x86_64.
+
+Both ordinary records contain the selected lifecycle observation, joined to
+their exact native child, Process identity, attempt 1 and image sequence 1.
+Each records distinct current replacement Task/Thread contexts, successful
+predecessor releases, an intact replacement after those releases, exactly two
+Task and two Thread reference releases, and fresh current-context observations
+after all four fixture-owned references have been released. Both guests
+continued through X and completed their ordinary output/EOF contract.
+
+The original replacement retains `[1,1,1]` descriptor presence at both Admit
+and Confirm; the closed-stderr case retains `[1,1,0]`. Both still have one fresh
+replacement memory capture, two native exec events, capture generations
+`[1,2]`, held phase-2/3 samples, successful phase-3 observer detach, restored
+signal masks, and completed process/namespace/root/prefix cleanup. All five
+cases preserve their payload and initial descriptor contract. The unsigned
+and tampered cases continue to pass by expected refusal.
+
+| Actual receipt or output | Observed bytes | Unchanged limit |
+| --- | ---: | ---: |
+| Namespace before parent augmentation | 253,074 | 256,000 |
+| Initial five-case result | 40,509 | 49,152 |
+| Closed-stderr actor combined output | 4,249 | 131,072 |
+| Native outer report | 269,270 | 2,097,152 |
+
+The producer retains 2,926 bytes of namespace headroom and the initial result
+retains 8,643. These are actual canonical serialization measurements from the
+workflow, separate from the historical local size estimate. The parent adds
+24 bytes to the namespace result; its after-parent measurement is 253,098.
+No transport limit, timeout or qualification boundary was widened.
+
+The complete decoded terminal log is 1,296,532 bytes, SHA-256
+`7c64ffb2d6fc8606c8623af84e131c081e9ce759252a4e30b64a0298250e306f`.
+All five bounded case projections retain their small lifecycle observations.
+Eight complete smaller reports were recovered with their printed lengths
+verified. The large native report still has only its declared head/tail
+excerpt plus the projections; its omitted body was not reconstructed. That
+report's reference is SHA-256
+`637c156281e8f0f8e790725df8c820be83b9e84251fd18d9669336e5b8e4e025`.
 
 ## Existing mechanisms and observation order
 
@@ -80,9 +132,9 @@ projection; the exact guest run must still satisfy the unchanged limits.
   compile-equivalence checks unchanged.
 - Independent ownership and integration review found no blocker in the
   native implementation, explicit binding, receipt joins or unchanged limits.
-- Exact-source hosted production build and VM lifecycle observations are
-  pending for this increment. Prior successful execution does not qualify the
-  added observation.
+- Exact-source hosted production build and VM lifecycle observations were
+  pending at source preparation. The completed result above supplies this
+  increment's evidence separately from the earlier five-case pass.
 
 ## Remaining boundary
 
