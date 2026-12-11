@@ -1,46 +1,50 @@
 # Latest sudo development checkpoint
 
-**A substantial accepted-native-work feature batch is written and manually
-reviewed, but untested. The user explicitly prohibited tests until approval.
-No tests, builds, compiler checks, linters, guest runs or CI were executed for
-this batch. Restricted startup remains inactive and production switches remain
-OFF. Unmodified sudo remains NOT_QUALIFIED: 9 passed / 10 failed / 5 not run.**
+**A second substantial native-work feature batch is written and manually
+reviewed. Both v36 and v37 are UNTESTED. Tests remain prohibited until approval;
+no tests, builds, compiler or syntax checks, linters, guest runs or runtime probes
+were run by this continuation, and no CI was requested. Restricted startup and
+production activation switches remain OFF. Unmodified sudo remains NOT_QUALIFIED:
+9 passed / 10 failed / 5 not run.**
 
-Read [the feature and ownership report](ACCEPTED-WORK-LIFECYCLE-2026-12-11.md)
-for the implementation, inspection findings and remaining limits. The entire
-preceding checkpoint is preserved in
-[context-lifecycle history](CHECKPOINT-HISTORY-THROUGH-CONTEXT-LIFECYCLE.md).
-Earlier evidence, failed runs and assertions remain intact.
+Read [native work checkpoints and interruptible admission](NATIVE-WORK-CHECKPOINTS-2026-12-11.md)
+for this increment. The preceding
+[accepted-work implementation report](ACCEPTED-WORK-LIFECYCLE-2026-12-11.md)
+remains unchanged, and its complete latest-checkpoint text is preserved in
+[accepted-work history](CHECKPOINT-HISTORY-THROUGH-ACCEPTED-WORK.md).
+Earlier checkpoint history, evidence, failed runs and assertions remain intact.
 
 ## Current implementation
 
-The new Server source records native callbacks independently of their caller's
-stack, distinguishes queued/running/completed execution from cancellation,
-and retains exact Process, Thread, image, admission, attempt and startup-phase
-provenance. Cancellation domains cover late queue admission as well as already
-accepted work. Snapshot/count APIs describe accepted work without claiming a
-sealed admission set or all-image completion.
+The accepted-work lifecycle now reaches selected lower lock waits and native
+operation boundaries. A retained token-only context distinguishes cancellation
+and deadline expiry from ordinary native errors. Controlled description,
+authority, capture and maps/smaps admission uses cooperative timed-mutex slices
+capped at 25 milliseconds. Deep guest work observes lifecycle retirement while
+excluding `ExplicitRequest` from that predicate.
 
-All eleven native-work consumers are integrated: scalar/vector reads, directory
-delivery, executable preparation, loader-path delivery, initial/replacement
-memory capture, startup phases, residency scans, mapping lookup and next-region
-traversal. Mapping fast paths now share the tracked worker with their text
-fallbacks. The initial Checkin call chain transfers owners into accepted capture
-work before suspension. Existing read-prefix and directory commit rules remain.
+Each capture or supervisor-observation call shares one existing 15-second
+budget across mutex admission, transport retries, validation and local
+publication. A pre-send stop preserves the transaction; any stopped uncertain
+send retires the channel. Descriptor cleanup and exact response association
+remain required before a result can be published.
 
-Checkout, replacement, attempt retirement and Process/Thread death request
-cancellation after invalidating the corresponding authoritative state. Bind has
-a separate child domain; retiring it leaves replacement/Admit/Confirm work on
-the current attempt. Mapping observations refuse known transition windows until
-the existing replacement readiness point. No callback drain is added to exec,
-and no cancellation request is treated as completed native execution.
+Read retries, directory enumeration/encoding, executable preparation, sealed
+payload copying and hashing now check retirement within their lower work.
+Process maps typed stops through its authoritative publication status. Actual
+delivered read prefixes and the existing records-plus-cookie directory commit
+boundary remain intact. Cancellation still does not mean a callback completed,
+and no callback drain or blanket join was added.
 
 ## Source
 
 Use `work/sudo-managed-exec` on the user's forks. This root increment descends
-from `9caf9e11e3f1e494a4effd035050758a35ca6fb1` and advances the Server gitlink to
-`4fdc70dd911a68827e2b3e7f386b6ead580b69bd` (tree
-`dd9e20d41ae3edfab2e9cd87f9bc0a97e29a1be0`).
+from `5ea9060944217961f8a3c6c6c65b622512ead327`; the Server baseline is
+`4fdc70dd911a68827e2b3e7f386b6ead580b69bd`.
+
+The published Server is `b090e57c6c636c3db4eb58e6ac9c54ab1d3fe62a`, tree
+`5772c5823c61f3ac0cfc607b96a973f482810e71`, with the Server baseline above as
+its parent.
 
 The other component pins remain unchanged:
 
@@ -52,9 +56,9 @@ The other component pins remain unchanged:
 
 Production RPC/exec/startup/memory/supervisor formats are unchanged. No fixture,
 contract, result-format, test assertion or CI workflow was modified. Both source
-commits use `[skip ci]`; no workflow dispatch or opt-in CI marker is authorized
-by this continuation. The latest no-test instruction supersedes the older
-validation authorization quoted in historical checkpoint documents.
+commits use `[skip ci]`; no workflow dispatch or opt-in CI marker is authorized by
+this continuation. The latest no-test instruction supersedes the older
+validation authorization recorded in historical checkpoint documents.
 
 ## Evidence boundary
 
@@ -63,19 +67,19 @@ The last validated runtime is still
 `5abcdb3fb892dd009f71305d1a469899603b3b9f`, in
 [run 48868540062](https://github.com/burdettadam/darling/actions/runs/48868540062).
 That run passed the five-case Task/Thread own-reference lifecycle gate and its
-existing supporting checks. It does not validate this new Server source.
+existing supporting checks. It does not validate either recent untested batch.
 
-The new batch has source inspection only. Existing host stubs and source
-extraction fixtures still require adaptation to the new overload and private
-mapping signatures when validation is approved. Native syscalls and locks can
-remain unbounded; cooperative cancellation is not a completion-time guarantee.
-Final predecessor destruction, all-old-work completion, observer retirement,
-restricted activation, selected native fork and full sudo/plugin execution
-remain unfinished milestones.
+The new batch has source inspection only. Existing fixture adaptation and
+compile/runtime validation remain deferred. Legacy path resolution, some
+bounded record searches, native syscalls already executing and Process-lock
+waits remain outside the new cooperative checkpoints. Selected timed admission
+is not a whole-callback completion guarantee. Final predecessor destruction,
+all-old-work completion, observer retirement, restricted activation, selected
+native fork and full sudo/plugin execution remain unfinished milestones.
 
 ## Continuation
 
 Keep tests, builds, compiler/lint checks, guest execution and CI paused until
 explicit approval. Further feature work may continue by source inspection.
-The private recovery checkpoint records the exact untested source separately
-from the validated runtime and retains all prior history.
+Preserve both untested source batches separately from the validated runtime and
+retain all prior history.
