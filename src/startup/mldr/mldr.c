@@ -1001,6 +1001,22 @@ static int read_selected_environment(int fd, char*** vector, size_t* count) {
 	return 0;
 }
 
+static int capture_standard_descriptors(int descriptors[3], uint32_t flags[3]) {
+	int selected[3];
+	uint32_t selected_flags[3];
+	for (int slot = 0; slot < 3; ++slot) {
+		int native_flags;
+		do { native_flags = fcntl(slot, F_GETFD); } while (native_flags < 0 && errno == EINTR);
+		if (native_flags < 0 && errno != EBADF) return -errno;
+		selected[slot] = native_flags < 0 ? -1 : slot;
+		selected_flags[slot] = native_flags >= 0 && (native_flags & FD_CLOEXEC) ?
+			DSERVER_EXEC_STANDARD_CLOEXEC : 0;
+	}
+	memcpy(descriptors, selected, sizeof(selected));
+	memcpy(flags, selected_flags, sizeof(selected_flags));
+	return 0;
+}
+
 static int admit_selected_startup(struct load_results* lr) {
 	if (!lr->exec_path_is_guest) return 0;
 	if (!lr->has_exec_transition || !lr->has_exec_image ||
@@ -1014,8 +1030,14 @@ static int admit_selected_startup(struct load_results* lr) {
 
 	static char runtime_root[DSERVER_EXEC_STARTUP_ROOT_CAPACITY];
 	uint32_t version = 0, disposition = 0, root_length = 0;
-	int code = dserver_rpc_exec_startup(lr->exec_transition.process_identity,
+	int standard[3];
+	uint32_t standard_flags[3];
+	int code = capture_standard_descriptors(standard, standard_flags);
+	if (code < 0) return code;
+	code = dserver_rpc_exec_startup(lr->exec_transition.process_identity,
 		lr->exec_transition.attempt, lr->exec_image_fd, lr->exec_environment_fd,
+		standard[0], standard[1], standard[2],
+		standard_flags[0], standard_flags[1], standard_flags[2],
 		dserver_exec_startup_admit, sizeof(runtime_root) - 1,
 		&version, &disposition, &root_length, (uint8_t*)runtime_root);
 	if (code < 0) return code;

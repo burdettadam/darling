@@ -94,7 +94,18 @@ def main():
                        str(staged / 'fat_slice.c'), str(staged / 'image_protection.c'),
                        '-o', str(work / 'image-test')], check=True, timeout=30)
         image_result = subprocess.run([str(work / 'image-test'), str(work)], timeout=20)
-        return result.returncode or image_result.returncode
+        descriptor_result = 0
+        if function(source, 'capture_standard_descriptors', optional=True):
+            (work / 'startup-descriptors.inc').write_text(function(source, 'capture_standard_descriptors') +
+                function(source, 'admit_selected_startup'))
+            emulation = root / 'src/external/xnu/darling/src/libsystem_kernel/emulation'
+            caller = (emulation / 'src/xnu_syscall/bsd/impl/process/execve.c').read_text()
+            (work / 'xnu-standard-descriptors.inc').write_text(function(caller, 'capture_standard_descriptors'))
+            subprocess.run(command + ['-I' + str(emulation / 'include'),
+                str(fixture.with_name('exec_startup_descriptors.c')), '-o', str(work / 'startup-test')],
+                check=True, timeout=30)
+            descriptor_result = subprocess.run([str(work / 'startup-test')], timeout=20).returncode
+        return result.returncode or image_result.returncode or descriptor_result
 
 
 if __name__ == '__main__':
