@@ -94,6 +94,7 @@ jobs:
           run_check initial-macho-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
           run_check vm-contract python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
           run_check startup-receipt python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py ExactDetailCompaction
+          run_check native-exec-observer python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py
           run_check admit-standard-slot-observation python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py \
             AdmitStandardSlotObservation
           run_check memory-owner-channel python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py \
@@ -204,6 +205,34 @@ jobs:
                      for field in ('quiescence_qualified', 'restricted_startup_qualified')},
               }
 
+          def native_exec_summary(observation):
+              if not isinstance(observation, dict) or type(observation.get('format')) is not int or (
+                  observation['format'] != 1 or observation.get('scope') != 'ordinary-fixture-native-exec'
+              ):
+                  return None
+              events, captures, samples = (observation.get(key) for key in ('events', 'captures', 'samples'))
+              detached = observation.get('detach')
+              sample_fields = ('phase', 'generation', 'wait_status')
+              detach_fields = (*sample_fields, 'result')
+              detail = json.dumps(observation, sort_keys=True, separators=(',', ':')).encode()
+              return {
+                  'observation_sha256': hashlib.sha256(detail).hexdigest(),
+                  'event_count': len(events) if isinstance(events, list) and 2 <= len(events) <= 18 and
+                      all(isinstance(row, dict) and all(type(row.get(key)) is int for key in
+                          ('generation', 'child_pid', 'former_tid', 'wait_status')) for row in events) else None,
+                  'capture_generations': [row['generation'] for row in captures]
+                      if isinstance(captures, list) and len(captures) == 2 and
+                      all(isinstance(row, dict) and type(row.get('generation')) is int for row in captures) else None,
+                  'samples': [{key: row[key] for key in sample_fields} for row in samples]
+                      if isinstance(samples, list) and len(samples) == 2 and all(isinstance(row, dict) and
+                          all(type(row.get(key)) is int for key in sample_fields) for row in samples) else None,
+                  'detach': {key: detached[key] for key in detach_fields} if isinstance(detached, dict) and
+                      all(type(detached.get(key)) is int for key in detach_fields) else None,
+                  **{field: observation[field] if type(observation.get(field)) is bool else None for field in
+                     ('signal_mask_restored', 'restricted_startup_qualified', 'continuous_quiescence_qualified',
+                      'mach_observer_retirement_qualified')},
+              }
+
           native_path = vm / 'guest/native.json'
           if native_path.is_file() and not native_path.is_symlink():
               token = uuid.uuid4().hex
@@ -272,6 +301,8 @@ jobs:
                                   for name, phase in (('admit', 2), ('confirm', 3))}
                           else:
                               item['replacement_standard_slots'] = standard_slot_summary(observation)
+                      if 'native_exec_observation' in case:
+                          item['native_exec_observation'] = native_exec_summary(case['native_exec_observation'])
                       diagnostics = case.get('actor_diagnostics', {})
                       stderr = diagnostics.get('stderr') if isinstance(diagnostics, dict) else None
                       for field, diagnostic in (('guest_stderr', stderr),

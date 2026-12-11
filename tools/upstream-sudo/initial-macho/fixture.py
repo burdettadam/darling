@@ -378,6 +378,89 @@ def validate_replacement_standard_slots(value, native, transport, external):
     return value
 
 
+def validate_native_exec_observation(value, native, initial, transport, slots):
+    """Join the owned Linux observer's evidence; no privilege qualification."""
+    fields = {'format', 'scope', 'actor_pid', 'child_pid', 'outer_actor_pid', 'outer_child_pid',
+        'tracer_pid', 'tracer_tid', 'source_identity', 'source_executable', 'events', 'captures',
+        'samples', 'detach', 'signal_mask_restored', 'restricted_startup_qualified',
+        'continuous_quiescence_qualified', 'mach_observer_retirement_qualified'}
+    require(isinstance(value, dict) and set(value) == fields and
+            type(value['format']) is int and value['format'] == 1 and
+            value['scope'] == 'ordinary-fixture-native-exec' and
+            all(type(value[key]) is int and value[key] > 0 for key in
+                ('actor_pid', 'child_pid', 'outer_actor_pid', 'outer_child_pid', 'tracer_pid', 'tracer_tid')) and
+            value['signal_mask_restored'] is True and
+            all(value[key] is False for key in ('restricted_startup_qualified',
+                'continuous_quiescence_qualified', 'mach_observer_retirement_qualified')),
+            'native exec observer evidence is absent, incomplete or widens its scope')
+    require(isinstance(value['source_identity'], list) and len(value['source_identity']) == 2 and
+            all(type(item) is int and item >= 0 for item in value['source_identity']) and
+            value['source_identity'][1] > 0, 'native exec observer source identity is invalid')
+    contract.validate_reference(value['source_executable'], server.MAX_BINARY)
+    completed, capture = native['ordinary_replacement'], transport['last_capture']
+    require(value['tracer_pid'] == value['tracer_tid'] == initial['supervisor_pid'] and
+            value['actor_pid'] == initial['actor_pid'] == transport['actor_pid'] and
+            value['child_pid'] == initial['child_pid'] == transport['child_pid'] == completed['native_process'] and
+            value['outer_actor_pid'] == initial['outer_actor_pid'] == capture['outer_actor_pid'] and
+            value['outer_child_pid'] == initial['outer_child_pid'] == capture['outer_child_pid'] and
+            value['source_identity'] == initial['source_identity'] == transport['source_identity'] and
+            value['source_executable'] == initial['source_executable'] == transport['source_executable'],
+            'native exec observer differs from its retained child, source or memory owners')
+    events = value['events']
+    require(isinstance(events, list) and 2 <= len(events) <= 18,
+            'native exec event count is absent or exceeds the bounded layout retries')
+    for generation, event in enumerate(events, 1):
+        require(isinstance(event, dict) and set(event) == {'generation', 'child_pid', 'former_tid', 'wait_status'} and
+                all(type(event[key]) is int for key in event) and event['generation'] == generation and
+                event['child_pid'] == event['former_tid'] == value['child_pid'] and
+                0 <= event['wait_status'] <= 0xffffffff and os.WIFSTOPPED(event['wait_status']) and
+                os.WSTOPSIG(event['wait_status']) == signal.SIGTRAP and event['wait_status'] >> 16 == 4,
+                'native replacement lacks an ordered main-thread Linux exec event')
+    captures = value['captures']
+    require(isinstance(captures, list) and len(captures) == 2,
+            'native exec observer must join exactly the initial and replacement captures')
+    for observed, expected, memory in ((captures[0], initial['request'], initial['memory_identity']),
+                                      (captures[1], capture, capture['memory_identity'])):
+        require(isinstance(observed, dict) and set(observed) == {'format', 'child_pid', 'process_identity',
+                'image_sequence', 'generation', 'memory_identity'} and
+                all(type(observed[key]) is int and observed[key] == expected[key] for key in
+                    ('format', 'child_pid', 'process_identity', 'image_sequence')) and
+                type(observed['generation']) is int and 1 <= observed['generation'] <= len(events) and
+                isinstance(observed['memory_identity'], list) and len(observed['memory_identity']) == 2 and
+                all(type(item) is int and item >= 0 for item in observed['memory_identity']) and
+                observed['memory_identity'][1] > 0 and
+                observed['memory_identity'] == memory,
+                'native exec event does not join the exact captured memory and image')
+    require(captures[0]['format'] == 1 and captures[0]['image_sequence'] == 0 and
+            captures[1]['format'] == 2 and
+            captures[0]['generation'] < captures[1]['generation'] == len(events),
+            'replacement memory did not consume a fresh native exec generation')
+    samples = value['samples']
+    require(isinstance(samples, list) and len(samples) == 2,
+            'native exec observer must retain both stopped phase samples')
+    for sample, name, phase in ((samples[0], 'admit', 2), (samples[1], 'confirm', 3)):
+        expected = slots[name]
+        require(isinstance(sample, dict) and set(sample) == {'phase', 'child_pid', 'process_identity',
+                'image_sequence', 'attempt', 'generation', 'wait_status'} and
+                all(type(sample[key]) is int and sample[key] == expected[key] for key in
+                    ('phase', 'child_pid', 'process_identity', 'image_sequence', 'attempt')) and
+                sample['phase'] == phase and type(sample['generation']) is int and
+                sample['generation'] == captures[1]['generation'] and
+                type(sample['wait_status']) is int and 0 <= sample['wait_status'] <= 0xffffffff and
+                os.WIFSTOPPED(sample['wait_status']) and sample['wait_status'] >> 16 == 128 and
+                os.WSTOPSIG(sample['wait_status']) == signal.SIGTRAP,
+                'native slot sample lacks its matching held generation and phase')
+    detached = value['detach']
+    require(isinstance(detached, dict) and set(detached) ==
+            {'child_pid', 'generation', 'phase', 'wait_status', 'result'} and
+            all(type(detached[key]) is int for key in detached) and
+            detached['child_pid'] == value['child_pid'] and detached['phase'] == 3 and
+            detached['generation'] == samples[1]['generation'] and
+            detached['wait_status'] == samples[1]['wait_status'] and detached['result'] == 0,
+            'native observer did not detach successfully from the held Confirm generation')
+    return value
+
+
 def observation_summary(initial, instance, ready, owner, *, startup_streams=False, regular_file_read=False,
                         replacement_memory=False, startup_null=False):
     # The complete existing observer checks have already run. Keep the actual
@@ -548,7 +631,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
               **{key: False for key in CASE_TRUE}}
     if replacement:
         result['replacement_image'] = binding['images'][contract.REPLACEMENT_IMAGE]
-    actor = case_root = pin = prefix = prefix_pin = memory_owner = replacement_owner = None
+    actor = case_root = pin = prefix = prefix_pin = memory_owner = replacement_owner = native_exec_observer = None
     cleanup = None
     commands = []
     try:
@@ -620,6 +703,10 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
         probe.call('remove-ref', inputs['repo'], 'a')
         live = startup.gc_observation(probe, inputs['repo'], inputs['image']['digest'], inputs['parts'], inputs['built']['images'], retained=True)
         result['live_gc'] = reference(encoded(live)); result['live_generation_retained'] = True
+        if replacement:
+            native_exec_observer = actor.observe_native_execs(replacement_owner)
+            memory_owner.bind_native_exec_observer(actor, native_exec_observer)
+            replacement_owner.bind_native_exec_observer(actor, native_exec_observer)
         actor.release(b'G')
         if memory_owner is not None:
             result['initial_image_memory_handoff'] = memory_owner.capture(actor)
@@ -632,6 +719,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
             result['replacement_output'] = markers
             result['replacement_standard_slots'] = {'admit': replacement_owner.standard_slots,
                 'confirm': replacement_owner.confirmed_standard_slots}
+            result['native_exec_observation'] = native_exec_observer.receipt()
             policy = memory = metadata = stream_output = file_output = None
             directory_output = enumeration_output = path_query_output = None
         else:
@@ -677,6 +765,9 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                 validate_replacement_capture(result['native'], result['replacement_image_memory_transport'])
                 validate_replacement_standard_slots(result['replacement_standard_slots'], result['native'],
                     result['replacement_image_memory_transport'], result['external'])
+                validate_native_exec_observation(result['native_exec_observation'], result['native'],
+                    result['initial_image_memory_handoff'], result['replacement_image_memory_transport'],
+                    result['replacement_standard_slots'])
         require(terminal['parent_reaped'] is True and terminal['launchd']['reaped'] is True and
             terminal['terminal_stdout_empty'] is True, 'initial native processes did not retire')
         stderr = terminal['stderr']
@@ -708,7 +799,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
             'initial launch changed the outer namespace or empty legacy lower')
         contract.verify_payload(binding, contract.PAYLOAD)
         result.update(namespace_retired=True, payload_unchanged=True, status='completed')
-    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError) as error:
         result['error'] = type(error).__name__ + ': ' + str(error)
         if actor is not None:
             result['actor_diagnostics'] = actor.diagnostics()
@@ -732,7 +823,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                 result['prefix_fixture_removed'] = not prefix.exists()
             if case_root is not None and pin is not None:
                 native.cleanup(case_root, pin); result['root_fixture_removed'] = not case_root.exists()
-        except (OSError, ValueError, subprocess.SubprocessError) as error:
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
             result.update(status='failed', cleanup_error=type(error).__name__ + ': ' + str(error))
         finally:
             for descriptor in (pin, prefix_pin):
@@ -767,7 +858,7 @@ def validate_result(result, binding=None):
         (not enumeration or (directories and binding is not None and result['directory_enumeration_qualified'] is True)) and
         (not paths or (enumeration and binding is not None and result['path_queries_qualified'] is True)) and
         (not replacement or (paths and binding is not None and result['ordinary_replacement_qualified'] is True)) and
-        type(result['format']) is int and result['format'] == (8 if replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2) and result['status'] == 'completed' and
+        type(result['format']) is int and result['format'] == (9 if replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2) and result['status'] == 'completed' and
         type(result['case_count']) is int and result['case_count'] == (4 if replacement else 3) and
         result['initial_macho_joined'] is True and result['macho_initial_execution_qualified'] is True and
         all(result[key] is False for key in contract.FALSE_SCOPES), 'initial Mach-O qualification is incomplete or widened')
@@ -798,7 +889,7 @@ def validate_result(result, binding=None):
             ({'enumeration_output'} if enumeration else set()) |
             ({'path_query_output'} if paths else set()) |
             ({'replacement_image_memory_transport'} if replacement_memory else set()) |
-            ({'replacement_image', 'replacement_output', 'replacement_standard_slots'} if ordinary else set()) and row['status'] == 'completed' and
+            ({'replacement_image', 'replacement_output', 'replacement_standard_slots', 'native_exec_observation'} if ordinary else set()) and row['status'] == 'completed' and
             all(row[key] is True for key in CASE_TRUE), 'initial execution case or cleanup incomplete')
         if ordinary:
             validate_native_replacement(row['native'], row['replacement_output'])
@@ -824,6 +915,9 @@ def validate_result(result, binding=None):
                 validate_replacement_capture(row['native'], row['replacement_image_memory_transport'])
                 validate_replacement_standard_slots(row['replacement_standard_slots'], row['native'],
                     row['replacement_image_memory_transport'], row['external'])
+                validate_native_exec_observation(row['native_exec_observation'], row['native'],
+                    row['initial_image_memory_handoff'], row['replacement_image_memory_transport'],
+                    row['replacement_standard_slots'])
         for key in ('image', 'command', 'commands', 'live_gc', 'selector', 'retired_gc', 'prefix_cleanup'):
             contract.validate_reference(row[key], contract.MAX_FILE)
         terminal = row['terminal']
@@ -861,7 +955,7 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
     directories = binding.get('directory_descriptions', False)
     enumeration = binding.get('directory_enumeration', False)
     paths = binding.get('path_queries', False)
-    result = {'format': 8 if ordinary_replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
+    result = {'format': 9 if ordinary_replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
         'case_count': len(rows), 'cases': rows, 'initial_macho_joined': passed,
         'macho_initial_execution_qualified': passed, **{key: False for key in contract.FALSE_SCOPES}}
     if streams:

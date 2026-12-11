@@ -23,6 +23,7 @@ import json
 import os
 from pathlib import Path
 import re
+import select
 import selectors
 import signal
 import socket
@@ -46,6 +47,7 @@ def load(name, path):
 
 backing = load('composefs_startup_backing', HERE / 'run.py')
 selector_author = load('composefs_startup_selector_author', HERE.parents[1] / 'install' / 'select-composefs-installation.py')
+native_exec = load('composefs_startup_native_exec', HERE / 'native-exec-observer.py')
 native, shared = backing.native, backing.shared
 require, encoded = backing.require, backing.encoded
 FACTORY_ERRORS = {'unprotected-helper': -errno.EPERM, 'unprotected-ancestry': -errno.EPERM,
@@ -332,6 +334,24 @@ def _enter_instance():
         ctypes.c_ulong(0x80000 | 16384), ctypes.c_void_p()), 'startup recursive slave mount propagation')
 
 
+def wait_native_readable(actor, descriptors, seconds):
+    """Service only this actor's owned exec stops while a native reply waits."""
+    deadline = time.monotonic() + seconds
+    while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return []
+        observer = getattr(actor, '_native_exec_observer', None)
+        wake = observer.fileno() if observer is not None and observer.active else None
+        ready = select.select(list(descriptors) + ([wake] if wake is not None else []), [], [], remaining)[0]
+        if wake is not None and wake in ready:
+            observer.dispatch(actor)
+            actor._retire_native_exec_service()
+            ready.remove(wake)
+        if ready or not observer or not observer.active:
+            return ready
+
+
 class Actor:
     """Bounded staged protocol with exact-process signalling and group cleanup."""
     def __init__(self, command, *, instance=True, memory_owner_socket=None, initial_image_memory=False,
@@ -386,6 +406,8 @@ class Actor:
         self.launchd_reaped = False
         self._replacement_memory_configured = replacement_memory_socket is not None
         self._replacement_memory_owner = None
+        self._native_exec_observer = None
+        self._native_exec_key = None
         try:
             self.pidfd = os.pidfd_open(self.pid)
             for name, stream in (('stdout', self.process.stdout), ('stderr', self.process.stderr)):
@@ -396,14 +418,21 @@ class Actor:
             raise
 
     def _read(self, deadline):
+        self._retire_native_exec_service()
         remaining = deadline - time.monotonic()
         require(remaining > 0 and self.selector.get_map(), 'startup actor protocol deadline or premature EOF')
         events = self.selector.select(remaining)
         require(events, 'startup actor protocol deadline expired')
         for key, unused in events:
+            if key.data is self._native_exec_observer:
+                if key.data.active:
+                    key.data.dispatch(self)
+                self._retire_native_exec_service()
+                continue
             if key.data is self._replacement_memory_owner:
                 if not key.data.dispatch(self):
                     self.selector.unregister(key.fd)
+                self._retire_native_exec_service()
                 continue
             block = os.read(key.fileobj.fileno(), 4096)
             if not block:
@@ -412,6 +441,33 @@ class Actor:
             self.output_bytes += len(block)
             require(self.output_bytes <= MAX_OUTPUT, 'startup actor output exceeds bound')
             (self.pending if key.data == 'stdout' else self.error).extend(block)
+
+    def observe_native_execs(self, source_owner):
+        require(self._native_exec_observer is None and self._replacement_memory_configured and
+                self.launchd_pidfd is not None and source_owner.source_fd is not None,
+                'native exec observation requires the held original child and retained replacement source')
+        def validate_image():
+            with source_owner._bound_image_directory(self) as selected:
+                unused_directory, outer_actor, outer_child, unused_credentials, unused_readonly = selected
+                return outer_actor, outer_child
+        observer = native_exec.NativeExecObserver(self.launchd_pid, self.launchd_pidfd, self.pid,
+            validate_image, source_owner.source_identity, source_owner.source_reference)
+        self._native_exec_observer = observer
+        try:
+            self._native_exec_key = observer.fileno()
+            self.selector.register(self._native_exec_key, selectors.EVENT_READ, observer)
+        except BaseException:
+            observer.close()
+            raise
+        return observer
+
+    def _retire_native_exec_service(self):
+        if self._native_exec_key is not None and not self._native_exec_observer.active:
+            try:
+                self.selector.unregister(self._native_exec_key)
+            except KeyError:
+                pass
+            self._native_exec_key = None
 
     def serve_memory_replacements(self, owner, initial_proof):
         require(self._replacement_memory_configured and self._replacement_memory_owner is None,
@@ -510,15 +566,25 @@ class Actor:
             raw = bytes(raw)
             return {'bytes': len(raw), 'sha256': backing.sha256(raw),
                     'text': raw[:8192].decode('utf-8', 'replace'), 'truncated': len(raw) > 8192}
-        return {'stderr': bounded(self.error), 'pending_stdout': bounded(self.pending),
+        value = {'stderr': bounded(self.error), 'pending_stdout': bounded(self.pending),
                 'last_record': bounded(self.last_record),
                 'records_received': len(self.records), 'output_bytes_observed': self.output_bytes}
+        if self._native_exec_observer is not None:
+            value['native_exec_observer'] = self._native_exec_observer.diagnostics()
+        return value
 
     def close(self):
         # An invalid helper receipt can follow a successful mount. Kill the
         # entire still-owned instance group before reaping its leader; cleanup
         # never assumes that an unsuccessful receipt means no mount occurred.
+        observer_error = None
         try:
+            if self._native_exec_observer is not None:
+                try:
+                    self._native_exec_observer.close()
+                except Exception as error:
+                    observer_error = error
+                self._retire_native_exec_service()
             if not self.reaped:
                 try:
                     os.killpg(self.pid, signal.SIGKILL)
@@ -558,6 +624,8 @@ class Actor:
             for stream in (self.process.stdin, self.process.stdout, self.process.stderr):
                 if stream is not None:
                     stream.close()
+        if observer_error is not None:
+            raise observer_error
 
 
 def ordinary_credentials(pid, uid, gid):

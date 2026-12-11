@@ -11,7 +11,7 @@ modified copies are refused by the existing signing gate.
 
 Add `--ordinary-replacement` to the composed path-query build below to bind
 one additional signed thin x86_64 image, binding format 7 and four-case result
-format 8. The installation fixture publishes its exact bound bytes at
+format 9. The installation fixture publishes its exact bound bytes at
 `/bin/replacement` with authored guest ownership 501:502 and mode 0755.
 The original signed, unsigned and tampered cases remain mandatory.
 
@@ -31,6 +31,23 @@ exec and sudo qualification remain separate.
 The bound optional case adds one 240-second failure-path allowance through
 the existing host, guest and namespace timeout calculation. Initial-only and
 ordinary fixture ceilings are unchanged.
+
+The ordinary fixture also selects the owned Linux native exec observer. It
+attaches to the retained original child before release and requires a fresh
+`PTRACE_EVENT_EXEC` generation before issuing each initial or replacement memory
+owner. Loader address-layout retries remain native events within the same guest
+image sequence. Admit and Confirm observations sample the matching generation
+while it is stopped. Confirm retires the observer's own tracing attachment and
+restores the supervisor's prior signal mask before its positive reply.
+
+The separate `native_exec_observation` receipt joins these kernel events,
+captures, samples and detach result to the original child, source and completed
+ordinary attempt. Initial-only cases, memory formats 1/2, standard-slot format 3
+and the Server admission contract keep their existing shapes. The instrumentation
+is limited to this ordinary main-thread fixture; continuous descriptor-table
+quiescence, Mach observer retirement and restricted startup remain unqualified.
+Linux event, signal-stop and detach semantics follow the public
+[ptrace(2) contract](https://man7.org/linux/man-pages/man2/ptrace.2.html).
 
 ## Initial path-query profile
 

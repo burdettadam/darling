@@ -90,6 +90,7 @@ AUTHORITY_SOURCE_NAMES = tuple(sorted(set(SOURCE_NAMES + (
     MODULE + '/source-fd.py', MODULE + '/test-source-fd-contract.py',
     MODULE + '/mount-helper-fd-exec.py',
     MODULE + '/server.py', MODULE + '/test-server-contract.py',
+    MODULE + '/native-exec-observer.py', MODULE + '/test-native-exec-observer.py',
     'tools/install/select-composefs-installation.py',
 ))))
 SERVER_STARTUP_SOURCE_NAMES = tuple(sorted(set(AUTHORITY_SOURCE_NAMES + (

@@ -526,6 +526,47 @@ class ContractTests(unittest.TestCase):
             self.assertLess(len(json.dumps(row).encode()), 1024)
         self.assertNotIn('private-phase-detail', output)
 
+    def test_managed_exec_retains_native_events_without_inventing_missing_evidence(self):
+        observation = {'format': 1, 'scope': 'ordinary-fixture-native-exec',
+            'events': [{'generation': index, 'child_pid': 41, 'former_tid': 41, 'wait_status': 263551}
+                       for index in range(1, 5)],
+            'captures': [{'generation': 2}, {'generation': 4}],
+            'samples': [{'phase': phase, 'generation': 4, 'wait_status': 8390015} for phase in (2, 3)],
+            'detach': {'phase': 3, 'generation': 4, 'wait_status': 8390015, 'result': 0},
+            'signal_mask_restored': True, 'restricted_startup_qualified': False,
+            'continuous_quiescence_qualified': False, 'mach_observer_retirement_qualified': False,
+            'do_not_project': 'private-native-detail:' + 'n' * 10000}
+        variants = [('complete', observation), ('missing-record', None),
+            ('wrong-format', {**observation, 'format': True}),
+            ('nonboolean-flags', {**observation, 'signal_mask_restored': 1,
+                'restricted_startup_qualified': 'false'}),
+            ('malformed-samples', {**observation, 'samples': [observation['samples'][0]]}),
+            ('missing-detach', {key: value for key, value in observation.items() if key != 'detach'}),
+            ('oversized-events', {**observation, 'events': observation['events'] * 5})]
+        cases = [{'name': 'signed', 'status': 'completed'}] + [
+            {'name': name, 'status': 'failed', 'native_exec_observation': value} for name, value in variants]
+        rows, output = self._managed_exec_case_summaries(cases)
+        self.assertNotIn('native_exec_observation', rows[0])
+        projected = rows[1]['native_exec_observation']
+        self.assertEqual(projected, {
+            'observation_sha256': hashlib.sha256(json.dumps(observation, sort_keys=True,
+                separators=(',', ':')).encode()).hexdigest(),
+            'event_count': 4, 'capture_generations': [2, 4], 'samples': observation['samples'],
+            'detach': observation['detach'], 'signal_mask_restored': True,
+            'restricted_startup_qualified': False, 'continuous_quiescence_qualified': False,
+            'mach_observer_retirement_qualified': False})
+        self.assertIsNone(rows[2]['native_exec_observation'])
+        self.assertIsNone(rows[3]['native_exec_observation'])
+        self.assertIsNone(rows[4]['native_exec_observation']['signal_mask_restored'])
+        self.assertIsNone(rows[4]['native_exec_observation']['restricted_startup_qualified'])
+        self.assertIsNone(rows[5]['native_exec_observation']['samples'])
+        self.assertIsNone(rows[6]['native_exec_observation']['detach'])
+        self.assertIsNone(rows[7]['native_exec_observation']['event_count'])
+        for case, row in zip(cases, rows):
+            self.assertEqual(row['status'], case['status'])
+            self.assertLess(len(json.dumps(row).encode()), 1024)
+        self.assertNotIn('private-native-detail', output)
+
     def test_initial_macho_timeout_budget_preserves_historical_ceilings(self):
         ordinary = {'namespace': 95, 'native': 180, 'controller': 190, 'qemu': 360, 'watch': 370}
         initial = {'namespace': 815, 'native': 900, 'controller': 910, 'qemu': 1080, 'watch': 1090}

@@ -1,0 +1,64 @@
+name: Ordinary native exec observer controls
+
+on:
+  push:
+    branches: [work/sudo-managed-exec]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/work/sudo-managed-exec' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci native-exec-observer]')))
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 10
+    concurrency:
+      group: native-exec-observer-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Verify disposable hosted runner and exact source
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code
+          git diff --cached --exit-code
+          uname -a
+          python3 --version
+          cc --version
+
+      - name: Exercise owned ordinary child through real kernel stops
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py -v
+
+      - name: Record the scope of this run
+        if: always()
+        env:
+          VALIDATION_STATUS: ${{ job.status }}
+        run: |
+          python3 -I -B - <<'PY'
+          import os
+          from pathlib import Path
+          Path(os.environ['GITHUB_STEP_SUMMARY']).write_text(
+              '# Ordinary native exec observer controls\n\n'
+              'Source: `' + os.environ['GITHUB_SHA'] + '`.\n\n'
+              'Outcome: ' + os.environ['VALIDATION_STATUS'] + '.\n\n'
+              'This run exercises an authored ordinary ELF child through real Linux '
+              'exec events, signals, stopped samples and owned detach. It does not '
+              'execute the Darling guest or qualify restricted startup, continuous '
+              'descriptor quiescence, Mach observer retirement or unchanged sudo.\n\n'
+              'No caches or artifact uploads are used.\n')
+          PY

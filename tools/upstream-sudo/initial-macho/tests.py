@@ -242,6 +242,67 @@ class PayloadControls(unittest.TestCase):
             f.run_cases(self.root, {'initial_macho': self.binding}, 1001, 1001, memory_proc_root=12)
         run_case.assert_not_called()
 
+    def test_native_exec_evidence_joins_kernel_events_captures_samples_and_detach(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True,
+                             directory_enumeration=True, path_queries=True, ordinary_replacement=True)
+        result = OrdinaryReplacementReceiptControls.result(self.binding)
+        f.validate_result(result, self.binding)
+        # Layout retries are native events, not new guest image sequences.
+        largest = copy.deepcopy(result)
+        observed = largest['cases'][-1]['native_exec_observation']
+        event = observed['events'][0]
+        observed['events'] = [{**event, 'generation': generation} for generation in range(1, 19)]
+        observed['captures'][0]['generation'] = 9
+        observed['captures'][1]['generation'] = 18
+        for sample in observed['samples']:
+            sample['generation'] = 18
+        observed['detach']['generation'] = 18
+        f.validate_result(largest, self.binding)
+        self.assertLessEqual(len(c.encoded(largest)), f.MAX_REPLACEMENT_RESULT)
+        for change in ('missing', 'old-format', 'baseline', 'source', 'outer-child', 'inner-child',
+                       'tracer-process', 'tracer-thread',
+                       'synthetic-trap', 'non-main-exec', 'repeated-generation', 'too-many-events',
+                       'stale-capture', 'wrong-memory', 'unconsumed-event', 'missing-sample',
+                       'reversed-phases', 'wrong-attempt', 'sample-not-stopped', 'sample-generation',
+                       'sample-group-stop', 'sample-exec-event',
+                       'detach-failure', 'detach-boolean', 'detach-child', 'detach-generation',
+                       'mask-not-restored', 'quiescence', 'mach-retirement', 'restricted'):
+            broken = copy.deepcopy(result)
+            row = broken['cases'][-1]
+            observed = row['native_exec_observation']
+            if change == 'missing': del row['native_exec_observation']
+            elif change == 'old-format': broken['format'] = 8
+            elif change == 'baseline': broken['cases'][0]['native_exec_observation'] = observed
+            elif change == 'source': observed['source_identity'][1] += 1
+            elif change == 'outer-child': observed['outer_child_pid'] += 1
+            elif change == 'inner-child': observed['child_pid'] += 1
+            elif change == 'tracer-process': observed['tracer_pid'] += 1
+            elif change == 'tracer-thread': observed['tracer_tid'] += 1
+            elif change == 'synthetic-trap': observed['events'][1]['wait_status'] = (signal.SIGTRAP << 8) | 0x7f
+            elif change == 'non-main-exec': observed['events'][1]['former_tid'] += 1
+            elif change == 'repeated-generation': observed['events'][1]['generation'] = 1
+            elif change == 'too-many-events': observed['events'] *= 5
+            elif change == 'stale-capture': observed['captures'][1]['generation'] = observed['captures'][0]['generation']
+            elif change == 'wrong-memory': observed['captures'][1]['memory_identity'][1] += 1
+            elif change == 'unconsumed-event': observed['events'].append({**observed['events'][-1], 'generation': 5})
+            elif change == 'missing-sample': observed['samples'].pop()
+            elif change == 'reversed-phases': observed['samples'].reverse()
+            elif change == 'wrong-attempt': observed['samples'][1]['attempt'] += 1
+            elif change == 'sample-not-stopped': observed['samples'][1]['wait_status'] = 0
+            elif change == 'sample-generation': observed['samples'][1]['generation'] -= 1
+            elif change == 'sample-group-stop': observed['samples'][1]['wait_status'] = (128 << 16) | (signal.SIGSTOP << 8) | 0x7f
+            elif change == 'sample-exec-event': observed['samples'][1]['wait_status'] = (4 << 16) | (signal.SIGTRAP << 8) | 0x7f
+            elif change == 'detach-failure': observed['detach']['result'] = -1
+            elif change == 'detach-boolean': observed['detach']['result'] = False
+            elif change == 'detach-child': observed['detach']['child_pid'] += 1
+            elif change == 'detach-generation': observed['detach']['generation'] -= 1
+            elif change == 'mask-not-restored': observed['signal_mask_restored'] = False
+            elif change == 'quiescence': observed['continuous_quiescence_qualified'] = True
+            elif change == 'mach-retirement': observed['mach_observer_retirement_qualified'] = True
+            elif change == 'restricted': observed['restricted_startup_qualified'] = True
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                f.validate_result(broken, self.binding)
+
     def test_startup_streams_profile_is_bound_through_build_and_staging(self):
         original = copy.deepcopy(self.binding)
         builder = load('initial_streams_build_controls', HERE / 'build.py')
@@ -1315,8 +1376,27 @@ class OrdinaryReplacementReceiptControls(unittest.TestCase):
         confirmed_slots = copy.deepcopy(admitted_slots)
         confirmed_slots.update(scope='replacement-confirm-standard-slots', phase=3)
         row['replacement_standard_slots'] = {'admit': admitted_slots, 'confirm': confirmed_slots}
+        exec_stop = (4 << 16) | (signal.SIGTRAP << 8) | 0x7f
+        held_stop = (128 << 16) | (signal.SIGTRAP << 8) | 0x7f
+        row['native_exec_observation'] = {
+            'format': 1, 'scope': 'ordinary-fixture-native-exec', 'actor_pid': 40, 'child_pid': 41,
+            'outer_actor_pid': 540, 'outer_child_pid': 541, 'tracer_pid': 1, 'tracer_tid': 1,
+            'source_identity': list(initial['source_identity']),
+            'source_executable': dict(initial['source_executable']),
+            'events': [{'generation': generation, 'child_pid': 41, 'former_tid': 41,
+                        'wait_status': exec_stop} for generation in range(1, 5)],
+            'captures': [{**initial['request'], 'generation': 2,
+                          'memory_identity': list(initial['memory_identity'])},
+                         {**{key: capture[key] for key in ('format', 'child_pid', 'process_identity', 'image_sequence')},
+                          'generation': 4, 'memory_identity': list(capture['memory_identity'])}],
+            'samples': [{**{key: admitted_slots[key] for key in
+                         ('child_pid', 'process_identity', 'image_sequence', 'attempt')},
+                         'phase': phase, 'generation': 4, 'wait_status': held_stop} for phase in (2, 3)],
+            'detach': {'child_pid': 41, 'generation': 4, 'phase': 3, 'wait_status': held_stop, 'result': 0},
+            'signal_mask_restored': True, 'restricted_startup_qualified': False,
+            'continuous_quiescence_qualified': False, 'mach_observer_retirement_qualified': False}
         value['cases'].append(row)
-        value.update(format=8, case_count=4, ordinary_replacement_qualified=True)
+        value.update(format=9, case_count=4, ordinary_replacement_qualified=True)
         return value
 
     def test_replacement_markers_are_exact_ordered_and_separate_from_baseline(self):

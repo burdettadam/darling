@@ -8,7 +8,7 @@ It does not execute launchd, a Mach-O guest,
 public Darwin filesystem syscalls, or the production main executable.
 """
 import array
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 import errno
 import fcntl
 import hashlib
@@ -170,6 +170,7 @@ class FixtureMemoryOwner:
         self.identity = self.child.fileno(), os.fstat(self.child.fileno()).st_ino
         self.used = False
         self.proof = None
+        self._native_exec_observer = None
 
     @staticmethod
     def _text(directory, name):
@@ -189,7 +190,7 @@ class FixtureMemoryOwner:
         return outer, namespace
 
     def _receive_request(self, actor, *, allow_eof=False, standard_slots=False):
-        ready = select.select([self.parent, actor.pidfd, actor.launchd_pidfd], [], [], 40)[0]
+        ready = startup.wait_native_readable(actor, [self.parent, actor.pidfd, actor.launchd_pidfd], 40)
         require(self.parent in ready and (allow_eof or
                 (actor.pidfd not in ready and actor.launchd_pidfd not in ready)),
                 'fixture memory request timed out or its original process retired')
@@ -361,7 +362,7 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
     def _observe_channel_retirement(self, actor):
         # A refused child image may exit after reply; the live Server must
         # close this endpoint even when its old numeric FD has been reused.
-        ready = select.select([self.parent, actor.pidfd], [], [], 10)[0]
+        ready = startup.wait_native_readable(actor, [self.parent, actor.pidfd], 10)
         require(self.parent in ready and actor.pidfd not in ready,
                 'initial image owner channel did not retire before its Server')
         frame, control, flags, unused = self.parent.recvmsg(1,
@@ -439,6 +440,31 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
             if memory is not None:
                 os.close(memory)
 
+    def bind_native_exec_observer(self, actor, observer):
+        require(self._native_exec_observer is None and observer is actor._native_exec_observer and
+                observer.active and observer.child_pid == actor.launchd_pid and observer.actor_pid == actor.pid and
+                tuple(self.source_identity) == observer.source_identity and
+                self.source_reference == observer.source_executable and not self.used,
+                'image memory observer differs from its selected actor and retained source')
+        self._native_exec_observer = observer
+
+    def _capture_image_memory(self, actor, binding):
+        observer = self._native_exec_observer
+        if observer is None:
+            return self._open_image_memory(actor)
+        require(observer is actor._native_exec_observer, 'native memory observer owner changed')
+        result = None
+        try:
+            with observer.held_sample():
+                reservation = observer.begin_capture(binding)
+                result = self._open_image_memory(actor)
+                observer.finish_capture(reservation, shared.identity(result[4]))
+        except BaseException:
+            if result is not None:
+                os.close(result[0])
+            raise
+        return result
+
     def capture(self, actor):
         require(not self.used and actor.launchd_pidfd is not None and self.source_fd is not None,
                 'initial image memory requires its retained source and original child')
@@ -447,7 +473,7 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
         try:
             frame, request = self._request(actor)
             memory, outer_actor, outer_child, ordinary_credentials, identity, private_readonly = \
-                self._open_image_memory(actor)
+                self._capture_image_memory(actor, request)
             require(self.parent.sendmsg([frame], [(socket.SOL_SOCKET, socket.SCM_RIGHTS,
                     array.array('i', [memory]).tobytes())]) == len(frame),
                     'initial memory owner response was not delivered in one complete message')
@@ -583,7 +609,8 @@ class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
             # request against a later native address space.
             self._last_sequence = sequence
             memory, outer_actor, outer_child, credentials, metadata, private_readonly = \
-                self._open_image_memory(actor)
+                self._capture_image_memory(actor, {'format': version, 'child_pid': child,
+                    'process_identity': identity, 'image_sequence': sequence})
             require(self.parent.sendmsg([frame], [(socket.SOL_SOCKET, socket.SCM_RIGHTS,
                     array.array('i', [memory]).tobytes())],
                     socket.MSG_NOSIGNAL | socket.MSG_DONTWAIT) == len(frame),
@@ -633,9 +660,19 @@ class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
             self._confirmed_standard_sequence = sequence
         # Each phase is consumed before sampling. A refusal retires the channel;
         # repeated successful phases reuse the Server's retained immutable receipt.
-        with self._bound_image_directory(actor) as selected:
-            directory, outer_actor, outer_child, unused_credentials, private_readonly = selected
-            rows = native_standard_slot_observation(directory)
+        native_binding = {'phase': phase, 'child_pid': child, 'process_identity': identity,
+                          'image_sequence': sequence, 'attempt': attempt}
+        observer = self._native_exec_observer
+        if observer is not None:
+            require(observer is actor._native_exec_observer, 'native standard observer owner changed')
+        held = observer.held_sample(expected_generation=observer.replacement_generation(native_binding)) \
+            if observer is not None else nullcontext()
+        with held:
+            with self._bound_image_directory(actor) as selected:
+                directory, outer_actor, outer_child, unused_credentials, private_readonly = selected
+                rows = native_standard_slot_observation(directory)
+            if observer is not None:
+                observer.finish_sample(native_binding)
         response = frame + b''.join(STANDARD_SLOT_ROW.pack(*(row[key] for key in STANDARD_SLOT_FIELDS)) for row in rows)
         require(len(response) == 160 and self.parent.sendmsg([response], [],
                 socket.MSG_NOSIGNAL | socket.MSG_DONTWAIT) == len(response),
