@@ -1029,6 +1029,7 @@ class ContractTests(unittest.TestCase):
         proof = server_controls.model(counted_read=True)
         value['server_startup'] = server_controls.binding_model(proof['build'])
         counted = proof['observations']['counted_read_delivery']
+        cause = b'FAIL actual Server observer: Blocking work provenance has a different originating thread (errno=22)\n'
         for case in ('failed', 'blocked', 'failed-after-server', 'failed-with-join',
                      'completed-without-join', 'completed-with-changed-counts', 'completed'):
             with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
@@ -1037,12 +1038,16 @@ class ContractTests(unittest.TestCase):
                 (work / 'guest-input.json').write_bytes(api.encoded(value))
                 complete = case.startswith('completed')
                 status = 'completed' if complete else ('blocked' if case == 'blocked' else 'failed')
+                stderr = b'!' + '\u20ac'.encode() * 1000 if case == 'blocked' else b'x' * 10000 if case == 'failed-with-join' else cause
+                stderr_capture = {'bytes': len(stderr), 'sha256': api.sha256(stderr),
+                    'text': stderr[:8192].decode('utf-8', 'replace'), 'truncated': len(stderr) > 8192}
                 native = dict(receipt(value), status=status, server_startup_joined=complete,
                     initial_macho_joined=complete, macho_initial_execution_qualified=complete,
                     initial_macho_binding_sha256=api.sha256(api.encoded(value['initial_macho'])),
                     **{key: complete for key in api.AUTHORITY_OUTCOMES},
                     authority={'status': status, 'startup': {'status': 'completed'},
-                        'server_startup': {'status': status, 'error': 'controlled Server fixture failure'}})
+                        'server_startup': {'status': status, 'error': 'controlled Server fixture failure',
+                            'actor_diagnostics': {'stderr': stderr_capture}}})
                 if complete or case == 'failed-after-server':
                     native['authority']['server_startup'] = copy.deepcopy(proof)
                 if complete:
@@ -1104,6 +1109,16 @@ class ContractTests(unittest.TestCase):
                     self.assertEqual(observation['native_failure']['error'], native['error'])
                     self.assertEqual(observation['native_failure']['server_startup_error'],
                                      native['authority']['server_startup'].get('error'))
+                    projected = observation['native_failure']['server_startup_actor_stderr']
+                    if case == 'failed-after-server':
+                        self.assertIsNone(projected)
+                    else:
+                        self.assertEqual(set(projected), {'bytes', 'sha256', 'text', 'truncated'})
+                        self.assertEqual((projected['bytes'], projected['sha256']), (len(stderr), api.sha256(stderr)))
+                        expected_text = '!' + '\u20ac' * 682 if case == 'blocked' else 'x' * 2048 if case == 'failed-with-join' else cause.decode()
+                        self.assertEqual(projected['text'], expected_text)
+                        self.assertLessEqual(len(projected['text'].encode('utf-8')), 2048)
+                        self.assertIs(projected['truncated'], case in ('blocked', 'failed-with-join'))
                 if case == 'completed':
                     self.assertIs(observation['counted_read_fixture_joined'], True)
                     self.assertEqual(observation['counted_read_delivery'], counted)
@@ -1112,6 +1127,7 @@ class ContractTests(unittest.TestCase):
                     self.assertNotIn('counted_read_delivery', observation)
                 for name, raw in files.items():
                     self.assertEqual((work / 'guest' / name).read_bytes(), raw)
+        self.assertIsNone(api.bounded_actor_stderr({**stderr_capture, 'bytes': True}))
 
     def test_openssl_static_closure_preserves_named_archive_order_and_repeats(self):
         # Ubuntu 26.04 libcrypto.pc uses GNU's named static archive form; the

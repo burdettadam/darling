@@ -39,6 +39,7 @@ MAX_SOURCE = 2 * 1024**2
 MAX_INPUT = 256 * 1024
 MAX_SERVER_INVENTORY = 16 * 1024**2
 MAX_SERVER_RECEIPT = 16 * 1024
+MAX_FAILURE_STDERR_TEXT = 2048
 SERVER_STARTUP = 'tools/upstream-sudo/server-startup'
 SERVER_PAYLOAD = 'server-startup'
 SERVER_BINARIES = ('darlingserver', 'server-startup-test')
@@ -957,6 +958,21 @@ def verify_native(value, contract):
                 'unrequested native initial Mach-O evidence')
 
 
+def bounded_actor_stderr(value):
+    """Project existing actor evidence without replacing its full-byte reference."""
+    if (not isinstance(value, dict) or type(value.get('bytes')) is not int or
+            not 0 <= value['bytes'] <= 128 * 1024 or
+            not isinstance(value.get('sha256'), str) or not re.fullmatch('[0-9a-f]{64}', value['sha256']) or
+            not isinstance(value.get('text'), str) or type(value.get('truncated')) is not bool):
+        return None
+    # At most 2,049 code points are encoded; discard an incomplete final UTF-8
+    # character instead of expanding a cut byte into a replacement character.
+    preview = value['text'][:MAX_FAILURE_STDERR_TEXT + 1].encode('utf-8', 'replace')
+    return {'bytes': value['bytes'], 'sha256': value['sha256'],
+            'text': preview[:MAX_FAILURE_STDERR_TEXT].decode('utf-8', 'ignore'),
+            'truncated': value['truncated'] or len(preview) > MAX_FAILURE_STDERR_TEXT}
+
+
 def verify_guest(work, contract, transport, observation):
     require(all(transport['files'][name]['status'] == 'extracted' for name in shared.GUEST_FILES),
             'VM did not supply the complete fixed receipt set')
@@ -1002,6 +1018,8 @@ def verify_guest(work, contract, transport, observation):
         startup_failure = startup_failure if isinstance(startup_failure, dict) else {}
         server_failure = authority_failure.get('server_startup')
         server_failure = server_failure if isinstance(server_failure, dict) else {}
+        actor_diagnostics = server_failure.get('actor_diagnostics')
+        actor_diagnostics = actor_diagnostics if isinstance(actor_diagnostics, dict) else {}
         observation['native_failure'] = {
             'status': native.get('status'),
             'error': native.get('error'),
@@ -1010,7 +1028,8 @@ def verify_guest(work, contract, transport, observation):
             'startup_status': startup_failure.get('status'),
             'startup_error': startup_failure.get('error'),
             'server_startup_status': server_failure.get('status'),
-            'server_startup_error': server_failure.get('error')}
+            'server_startup_error': server_failure.get('error'),
+            'server_startup_actor_stderr': bounded_actor_stderr(actor_diagnostics.get('stderr'))}
     verify_native(native, contract)
     if 'retained_memory' in contract:
         require(report.get('retained_memory') == contract['retained_memory'],
