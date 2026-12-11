@@ -323,6 +323,48 @@ def validate_replacement_capture(native, transport):
             'ordinary replacement does not join exactly one fresh matching supervisor capture')
 
 
+def validate_replacement_standard_slots(value, native, transport, external):
+    fields = {'format', 'scope', 'child_pid', 'process_identity', 'image_sequence', 'attempt', 'phase',
+        'outer_actor_pid', 'outer_child_pid', 'source_identity', 'source_executable', 'slots',
+        'private_proc_readonly', 'original_child_pidfd_bound', 'post_exec_source_matched', 'one_response_sent',
+        'quiescence_qualified', 'restricted_startup_qualified'}
+    require(isinstance(value, dict) and set(value) == fields and
+            type(value['format']) is int and value['format'] == 3 and
+            value['scope'] == 'replacement-admit-standard-slots' and
+            all(type(value[key]) is int and value[key] > 0 for key in
+                ('child_pid', 'process_identity', 'image_sequence', 'attempt', 'phase', 'outer_actor_pid', 'outer_child_pid')) and
+            value['phase'] == 2 and value['quiescence_qualified'] is False and
+            value['restricted_startup_qualified'] is False and
+            all(value[key] is True for key in ('private_proc_readonly', 'original_child_pidfd_bound',
+                'post_exec_source_matched', 'one_response_sent')),
+            'replacement standard slot observation is absent or widens its scope')
+    require(isinstance(value['source_identity'], list) and len(value['source_identity']) == 2 and
+            all(type(item) is int and item >= 0 for item in value['source_identity']) and
+            value['source_identity'][1] > 0, 'replacement standard slot source identity differs')
+    contract.validate_reference(value['source_executable'], server.MAX_BINARY)
+    observed, capture = native['ordinary_replacement'], transport['last_capture']
+    require(value['child_pid'] == observed['native_process'] == capture['child_pid'] == external['child_pid'] and
+            value['process_identity'] == observed['process_identity'] == capture['process_identity'] and
+            value['image_sequence'] == value['attempt'] == observed['image_sequence'] == observed['attempt'] ==
+                capture['image_sequence'] and
+            value['outer_actor_pid'] == capture['outer_actor_pid'] and value['outer_child_pid'] == capture['outer_child_pid'] and
+            value['source_identity'] == transport['source_identity'] and
+            value['source_executable'] == transport['source_executable'],
+            'replacement standard slots do not join the completed attempt and retained loader source')
+    rows = server.validate_standard_slot_rows(value['slots'])
+    # This ordinary fixture retains its three original pipes. The independent
+    # sample establishes these positions only at Admit; it is no table freeze
+    # or restricted-startup disposition contract.
+    for row, pipe in zip(rows, external['startup_pipe_inventory']['channels']):
+        require(row['present'] == 1 and row['descriptor_flags'] == 0 and
+                stat.S_ISFIFO(row['mode']) and row['rdev'] == 0 and
+                row['device'] == pipe['device'] and row['inode'] == pipe['inode'] and
+                not row['status_flags'] & os.O_PATH and
+                row['status_flags'] & os.O_ACCMODE == pipe['child_flags'] & os.O_ACCMODE,
+                'replacement standard slot differs from its independently retained initial pipe')
+    return value
+
+
 def observation_summary(initial, instance, ready, owner, *, startup_streams=False, regular_file_read=False,
                         replacement_memory=False, startup_null=False):
     # The complete existing observer checks have already run. Keep the actual
@@ -531,7 +573,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                 contract.PAYLOAD / 'runtime' / contract.MLDR, binding['mldr'])
             if replacement_memory:
                 replacement_owner = server.ReplacementImageMemoryOwner(memory_proc_root, uid, gid,
-                    contract.PAYLOAD / 'runtime' / contract.MLDR, binding['mldr'])
+                    contract.PAYLOAD / 'runtime' / contract.MLDR, binding['mldr'],
+                    observe_standard_descriptors=replacement)
         if directories:
             command.append('--directory-descriptions')
         if enumeration:
@@ -574,6 +617,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
             observed, markers = actor.receive_replacement()
             result['native'] = validate_native_replacement(observed, markers)
             result['replacement_output'] = markers
+            result['replacement_standard_slots'] = replacement_owner.standard_slots
             policy = memory = metadata = stream_output = file_output = None
             directory_output = enumeration_output = path_query_output = None
         else:
@@ -617,6 +661,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                 result['external'], result['initial_image_memory_handoff'])
             if replacement:
                 validate_replacement_capture(result['native'], result['replacement_image_memory_transport'])
+                validate_replacement_standard_slots(result['replacement_standard_slots'], result['native'],
+                    result['replacement_image_memory_transport'], result['external'])
         require(terminal['parent_reaped'] is True and terminal['launchd']['reaped'] is True and
             terminal['terminal_stdout_empty'] is True, 'initial native processes did not retire')
         stderr = terminal['stderr']
@@ -659,6 +705,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
             replacement_owner.close()
             if replacement_owner.proof is not None:
                 result['replacement_image_memory_transport'] = replacement_owner.proof
+            if replacement and replacement_owner.standard_slots is not None:
+                result['replacement_standard_slots'] = replacement_owner.standard_slots
         try:
             if actor is not None:
                 actor.close(); result['all_children_reaped'] = True
@@ -734,7 +782,7 @@ def validate_result(result, binding=None):
             ({'enumeration_output'} if enumeration else set()) |
             ({'path_query_output'} if paths else set()) |
             ({'replacement_image_memory_transport'} if replacement_memory else set()) |
-            ({'replacement_image', 'replacement_output'} if ordinary else set()) and row['status'] == 'completed' and
+            ({'replacement_image', 'replacement_output', 'replacement_standard_slots'} if ordinary else set()) and row['status'] == 'completed' and
             all(row[key] is True for key in CASE_TRUE), 'initial execution case or cleanup incomplete')
         if ordinary:
             validate_native_replacement(row['native'], row['replacement_output'])
@@ -758,6 +806,8 @@ def validate_result(result, binding=None):
                                                  row['initial_image_memory_handoff'])
             if ordinary:
                 validate_replacement_capture(row['native'], row['replacement_image_memory_transport'])
+                validate_replacement_standard_slots(row['replacement_standard_slots'], row['native'],
+                    row['replacement_image_memory_transport'], row['external'])
         for key in ('image', 'command', 'commands', 'live_gc', 'selector', 'retired_gc', 'prefix_cleanup'):
             contract.validate_reference(row[key], contract.MAX_FILE)
         terminal = row['terminal']

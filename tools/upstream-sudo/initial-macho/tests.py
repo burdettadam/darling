@@ -185,7 +185,9 @@ class PayloadControls(unittest.TestCase):
         self.assertLessEqual(len(c.encoded(result)), f.MAX_REPLACEMENT_RESULT)
         for change in ('missing-baseline', 'missing-capture', 'extra-capture', 'wrong-memory',
                        'wrong-image', 'old-signing', 'wrong-credential', 'tainted', 'wrong-groups',
-                       'missing-null', 'aliased-null', 'null-on-baseline', 'pending'):
+                       'missing-null', 'aliased-null', 'null-on-baseline', 'missing-slots',
+                       'wrong-slot-attempt', 'wrong-slot-source', 'closed-slot', 'slot-quiescence',
+                       'slots-on-baseline', 'pending'):
             broken = copy.deepcopy(result)
             row = broken['cases'][-1]
             observed = row['native']['ordinary_replacement']
@@ -205,6 +207,12 @@ class PayloadControls(unittest.TestCase):
                 row['external']['startup_null_inventory']['descriptor'] = row['external']['startup_null_fds'][0]
             elif change == 'null-on-baseline':
                 broken['cases'][0]['external']['startup_null_fds'] = row['external']['startup_null_fds']
+            elif change == 'missing-slots': del row['replacement_standard_slots']
+            elif change == 'wrong-slot-attempt': row['replacement_standard_slots']['attempt'] += 1
+            elif change == 'wrong-slot-source': row['replacement_standard_slots']['source_identity'][1] += 1
+            elif change == 'closed-slot': row['replacement_standard_slots']['slots'][0] = dict.fromkeys(f.server.STANDARD_SLOT_FIELDS, 0)
+            elif change == 'slot-quiescence': row['replacement_standard_slots']['quiescence_qualified'] = True
+            elif change == 'slots-on-baseline': broken['cases'][0]['replacement_standard_slots'] = row['replacement_standard_slots']
             else: observed['completed_idle'] = False
             with self.subTest(change=change), self.assertRaises(ValueError): f.validate_result(broken, self.binding)
 
@@ -1284,6 +1292,16 @@ class OrdinaryReplacementReceiptControls(unittest.TestCase):
             'capture_count': 1, 'last_capture': capture, 'runtime_qualified': False,
             **{key: True for key in ('actor_channel_eof', 'supervisor_memory_retired',
                                     'supervisor_source_retired', 'supervisor_channel_retired')}}
+        row['replacement_standard_slots'] = {'format': 3, 'scope': 'replacement-admit-standard-slots',
+            'child_pid': 41, 'process_identity': 7, 'image_sequence': 1, 'attempt': 1, 'phase': 2,
+            'outer_actor_pid': 540, 'outer_child_pid': 541,
+            'source_identity': list(initial['source_identity']), 'source_executable': dict(initial['source_executable']),
+            'slots': [{'present': 1, 'descriptor_flags': 0, 'status_flags': pipe['child_flags'],
+                'mode': 0o10600, 'device': pipe['device'], 'inode': pipe['inode'], 'rdev': 0}
+                for pipe in row['external']['startup_pipe_inventory']['channels']],
+            **{key: True for key in ('private_proc_readonly', 'original_child_pidfd_bound',
+                'post_exec_source_matched', 'one_response_sent')},
+            'quiescence_qualified': False, 'restricted_startup_qualified': False}
         value['cases'].append(row)
         value.update(format=8, case_count=4, ordinary_replacement_qualified=True)
         return value

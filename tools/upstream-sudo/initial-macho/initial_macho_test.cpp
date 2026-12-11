@@ -693,7 +693,8 @@ int main(int argc, char** argv) {
             okay(childGuard.prepareImageMemory(std::move(memoryChannel), memorySupervisor),
                 "adopt original child's one-shot initial image memory owner");
         if (replacementMemoryChannelDescriptor >= 0) {
-            okay(childGuard.prepareReplacementImageMemory(std::move(replacementMemoryChannel), memorySupervisor),
+            okay(childGuard.prepareReplacementImageMemory(std::move(replacementMemoryChannel), memorySupervisor,
+                    ordinaryReplacement),
                 "adopt original child's replacement image memory owner");
             // The optional replacement route must name the same packaged
             // loader retained by its independent supervisor. Configure the

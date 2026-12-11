@@ -5,6 +5,7 @@ The synthetic acceptance model only tests the verifier's shape and joins. It
 cannot qualify Server startup, native mounting, launchd, or a Darwin guest.
 """
 import copy
+from contextlib import contextmanager, nullcontext
 import errno
 import importlib.util
 from pathlib import Path
@@ -151,6 +152,203 @@ def model(*, counted_read=False):
     return value
 
 
+class AdmitStandardSlotObservation(unittest.TestCase):
+    """Real native slots and sockets; no VM, loader-source or memory qualification."""
+    @staticmethod
+    @contextmanager
+    def held_child():
+        reader, writer = api.os.pipe2(api.os.O_CLOEXEC)
+        parent, child = api.socket.socketpair(api.socket.AF_UNIX, api.socket.SOCK_SEQPACKET | api.socket.SOCK_CLOEXEC)
+        pid = directory = None
+        try:
+            pid = api.os.fork()
+            if pid == 0:
+                try:
+                    parent.close()
+                    api.os.dup2(reader, 0)
+                    null = api.os.open('/dev/null', api.os.O_RDWR | api.os.O_CLOEXEC)
+                    api.os.dup2(null, 1, inheritable=False)
+                    for descriptor in (reader, writer, null):
+                        if descriptor > 2: api.os.close(descriptor)
+                    api.os.close(2)
+                    child.send(b'R')
+                    while True:
+                        command = child.recv(1)
+                        if command == b'P':
+                            path = api.os.open('/dev/null', api.os.O_PATH | api.os.O_CLOEXEC)
+                            api.os.dup2(path, 1, inheritable=False)
+                            if path != 1: api.os.close(path)
+                        elif command == b'S':
+                            api.os.dup2(child.fileno(), 1)
+                        else:
+                            break
+                        child.send(command)
+                    api.os._exit(0)
+                except BaseException:
+                    api.os._exit(2)
+            child.close(); parent.settimeout(5)
+            if parent.recv(1) != b'R': raise AssertionError('held native child did not prepare its slots')
+            directory = api.os.open('/proc/' + str(pid), api.native.DIRECTORY)
+            yield SimpleNamespace(pid=pid, directory=directory, control=parent, pipe=api.os.fstat(reader))
+        finally:
+            parent.close(); child.close()
+            if pid not in (None, 0):
+                try: api.os.kill(pid, signal.SIGKILL)
+                except ProcessLookupError: pass
+                api.os.waitpid(pid, 0)
+            for descriptor in (directory, reader, writer):
+                if descriptor is not None: api.os.close(descriptor)
+
+    @staticmethod
+    @contextmanager
+    def channel(held, *, enabled=True):
+        # Only native transport is exercised. The private source/proc guard is
+        # separately substituted in these tests; no target memory is opened.
+        owner = api.ReplacementImageMemoryOwner.__new__(api.ReplacementImageMemoryOwner)
+        api.FixtureMemoryOwner.__init__(owner, 99, 1001, 1001)
+        owner.uid, owner.gid = api.os.getuid(), api.os.getgid()
+        owner.source_fd = api.os.open('/dev/null', api.os.O_RDONLY | api.os.O_CLOEXEC)
+        owner.source_identity = list(api.shared.identity(api.os.fstat(owner.source_fd)))
+        owner.source_reference = api.reference(b'modeled retained loader source')
+        owner._process_identity = 7; owner._last_sequence = owner._standard_sequence = 0
+        owner._observe_standard_descriptors = enabled; owner.standard_slots = None
+        actor = SimpleNamespace(pid=api.os.getpid(), launchd_pid=held.pid,
+            pidfd=api.os.pidfd_open(api.os.getpid()), launchd_pidfd=api.os.pidfd_open(held.pid))
+        owner._actor = actor
+        owner.proof = {'format': 2, 'scope': 'replacement-selected-image', 'capture_count': 0,
+            'last_capture': None, 'actor_channel_eof': False, 'supervisor_memory_retired': True,
+            'supervisor_source_retired': False, 'supervisor_channel_retired': False, 'runtime_qualified': False}
+        try:
+            yield owner, actor
+        finally:
+            owner.close(); api.os.close(actor.pidfd); api.os.close(actor.launchd_pidfd)
+
+    def test_fixed_native_slots_include_pipe_null_closed_and_unknown_types(self):
+        with self.held_child() as held:
+            with patch.object(api.os, 'open', wraps=api.os.open) as opened:
+                rows = api.native_standard_slot_observation(held.directory)
+            self.assertEqual({call.args[0] for call in opened.call_args_list}, {'fdinfo/0', 'fdinfo/1', 'fdinfo/2'})
+            self.assertTrue(api.stat.S_ISFIFO(rows[0]['mode']))
+            self.assertEqual((rows[0]['device'], rows[0]['inode']), (held.pipe.st_dev, held.pipe.st_ino))
+            self.assertEqual((rows[0]['present'], rows[0]['descriptor_flags']), (1, 0))
+            self.assertTrue(api.stat.S_ISCHR(rows[1]['mode']))
+            self.assertEqual(rows[1]['rdev'], api.os.makedev(1, 3))
+            self.assertEqual((rows[1]['descriptor_flags'], rows[1]['status_flags'] & api.os.O_ACCMODE), (1, api.os.O_RDWR))
+            self.assertEqual(rows[2], dict.fromkeys(api.STANDARD_SLOT_FIELDS, 0))
+            held.control.send(b'P'); self.assertEqual(held.control.recv(1), b'P')
+            self.assertTrue(api.native_standard_slot_observation(held.directory)[1]['status_flags'] & api.os.O_PATH)
+            held.control.send(b'S'); self.assertEqual(held.control.recv(1), b'S')
+            self.assertTrue(api.stat.S_ISSOCK(api.native_standard_slot_observation(held.directory)[1]['mode']))
+
+    def test_partial_absence_inconsistent_metadata_and_access_errors_are_not_closed(self):
+        with self.held_child() as held:
+            before = api.os.stat('fd/0', dir_fd=held.directory)
+            changed = SimpleNamespace(st_mode=before.st_mode, st_dev=before.st_dev,
+                                      st_ino=before.st_ino + 1, st_rdev=before.st_rdev)
+            with patch.object(api.os, 'stat', side_effect=[before, changed]), self.assertRaises(ValueError):
+                api.native_standard_slot_observation(held.directory)
+            with patch.object(api.FixtureMemoryOwner, '_text', side_effect=FileNotFoundError(errno.ENOENT, 'controlled absence')), \
+                    self.assertRaises(ValueError):
+                api.native_standard_slot_observation(held.directory)
+            with patch.object(api.FixtureMemoryOwner, '_text', side_effect=PermissionError(errno.EACCES, 'controlled denial')), \
+                    self.assertRaises(PermissionError):
+                api.native_standard_slot_observation(held.directory)
+            rows = api.native_standard_slot_observation(held.directory)
+            for field, value in (('present', True), ('descriptor_flags', 2), ('status_flags', 2**31),
+                                 ('status_flags', api.os.O_CLOEXEC), ('device', 2**64)):
+                altered = copy.deepcopy(rows); altered[0][field] = value
+                with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                    api.validate_standard_slot_rows(altered)
+
+    def test_one_native_channel_keeps_memory_capture_and_slot_reply_separate(self):
+        with self.held_child() as held, self.channel(held) as (owner, actor), tempfile.TemporaryDirectory() as directory:
+            memory = api.os.open(Path(directory) / 'local-write-only', api.os.O_CREAT | api.os.O_EXCL |
+                                 api.os.O_WRONLY | api.os.O_CLOEXEC, 0o600)
+            metadata = api.os.fstat(memory)
+            frame = api.MEMORY_OWNER_FRAME.pack(2, held.pid, 7, 1)
+            owner.child.send(frame)
+            with patch.object(owner, '_open_image_memory', return_value=(memory, actor.pid, held.pid,
+                    {'uids': [owner.uid] * 4}, metadata, True)):
+                self.assertTrue(owner.dispatch(actor))
+            raw, controls, flags, unused = owner.child.recvmsg(160, 128, api.socket.MSG_CMSG_CLOEXEC)
+            self.assertEqual(raw, frame)
+            rights = []
+            for level, kind, data in controls:
+                if level == api.socket.SOL_SOCKET and kind == api.socket.SCM_RIGHTS:
+                    descriptors = api.array.array('i'); descriptors.frombytes(data); rights.extend(descriptors)
+            try: self.assertEqual(len(rights), 1)
+            finally:
+                for descriptor in rights: api.os.close(descriptor)
+            original = copy.deepcopy(owner.proof)
+            request = api.STANDARD_SLOT_REQUEST.pack(3, held.pid, 7, 1, 1, 2, 0)
+            owner.child.send(request)
+            selected = (held.directory, actor.pid, held.pid, {'uids': [owner.uid] * 4}, True)
+            with patch.object(owner, '_bound_image_directory', return_value=nullcontext(selected)), \
+                    patch.object(owner, '_open_image_memory') as capture:
+                self.assertTrue(owner.dispatch(actor)); capture.assert_not_called()
+            raw, controls, flags, unused = owner.child.recvmsg(161, 128, api.socket.MSG_CMSG_CLOEXEC)
+            self.assertEqual(len(raw), 160); self.assertEqual(raw[:40], request)
+            self.assertFalse(any(level == api.socket.SOL_SOCKET and kind == api.socket.SCM_RIGHTS for level, kind, data in controls))
+            self.assertEqual([api.STANDARD_SLOT_ROW.unpack_from(raw, 40 + slot * 40) for slot in range(3)],
+                [tuple(row[key] for key in api.STANDARD_SLOT_FIELDS) for row in owner.standard_slots['slots']])
+            self.assertEqual(owner.proof, original); self.assertEqual(owner._last_sequence, 1)
+            owner.child.close()
+            self.assertFalse(owner.dispatch(actor))
+            self.assertEqual(owner.proof['capture_count'], 1)
+            self.assertEqual(owner.proof['last_capture'], original['last_capture'])
+            self.assertTrue(owner.proof['actor_channel_eof'])
+            self.assertTrue(owner.proof['supervisor_source_retired'])
+            self.assertTrue(owner.proof['supervisor_channel_retired'])
+
+    def test_memory_owner_still_closes_if_post_operation_source_revalidation_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / 'mem').write_bytes(b'local fixture file, not process memory')
+            root = api.os.open(directory, api.native.DIRECTORY)
+            owner = api.InitialImageMemoryOwner.__new__(api.InitialImageMemoryOwner)
+            acquired, native_open = [], api.os.open
+
+            def record_open(*args, **kwargs):
+                descriptor = native_open(*args, **kwargs)
+                acquired.append(descriptor)
+                return descriptor
+
+            @contextmanager
+            def refused_source():
+                yield root, 40, 41, {'uids': [1001] * 4}, True
+                raise ValueError('controlled post-operation source refusal')
+
+            try:
+                with patch.object(owner, '_bound_image_directory', return_value=refused_source()), \
+                        patch.object(api.os, 'open', side_effect=record_open), \
+                        self.assertRaisesRegex(ValueError, 'post-operation'):
+                    owner._open_image_memory(SimpleNamespace())
+                self.assertEqual(len(acquired), 1)
+                with self.assertRaises(OSError): api.os.fstat(acquired[0])
+            finally:
+                api.os.close(root)
+
+    def test_native_channel_refuses_unselected_out_of_phase_and_replayed_slot_requests(self):
+        with self.held_child() as held:
+            for case in ('disabled', 'no-capture', 'wrong-attempt', 'bind', 'reserved', 'replay', 'wrong-process', 'rights'):
+                with self.subTest(case=case), self.channel(held, enabled=case != 'disabled') as (owner, actor):
+                    owner._last_sequence = 1
+                    owner.proof.update(capture_count=1, last_capture={'format': 2, 'child_pid': held.pid,
+                        'process_identity': 7, 'image_sequence': 1, 'one_response_sent': True})
+                    if case == 'no-capture': owner.proof['last_capture'] = None
+                    if case == 'replay': owner._standard_sequence = 1
+                    frame = api.STANDARD_SLOT_REQUEST.pack(3, held.pid, 8 if case == 'wrong-process' else 7,
+                        1, 2 if case == 'wrong-attempt' else 1, 1 if case == 'bind' else 2, int(case == 'reserved'))
+                    controls = [(api.socket.SOL_SOCKET, api.socket.SCM_RIGHTS,
+                        api.array.array('i', [owner.source_fd]).tobytes())] if case == 'rights' else []
+                    owner.child.sendmsg([frame], controls)
+                    with patch.object(owner, '_bound_image_directory') as sample, self.assertRaises(ValueError):
+                        owner.dispatch(actor)
+                    sample.assert_not_called()
+                    self.assertIsNone(owner.standard_slots)
+                    self.assertEqual(owner._last_sequence, 1); self.assertEqual(owner.proof['capture_count'], 1)
+                    self.assertEqual(owner.parent.fileno(), -1); self.assertIsNone(owner.source_fd)
+
+
 class ActualServerEvidence(unittest.TestCase):
     def test_startup_null_inventory_observes_the_real_native_resource(self):
         descriptor = api.os.open('/dev/null', api.os.O_RDWR | api.os.O_CLOEXEC)
@@ -258,6 +456,7 @@ class ActualServerEvidence(unittest.TestCase):
         # msg_flags result. No guest or process-memory descriptor is opened.
         owner = api.ReplacementImageMemoryOwner.__new__(api.ReplacementImageMemoryOwner)
         api.FixtureMemoryOwner.__init__(owner, 99, 1001, 1001)
+        owner._observe_standard_descriptors = False
         owner.source_fd = api.os.open('/dev/null', api.os.O_RDONLY | api.os.O_CLOEXEC)
         source = owner.source_fd
         read_end, write_end = api.os.pipe2(api.os.O_CLOEXEC | api.os.O_NONBLOCK)

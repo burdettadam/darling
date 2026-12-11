@@ -8,6 +8,7 @@ It does not execute launchd, a Mach-O guest,
 public Darwin filesystem syscalls, or the production main executable.
 """
 import array
+from contextlib import contextmanager
 import errno
 import fcntl
 import hashlib
@@ -90,6 +91,66 @@ COUNTED_READ_UNQUALIFIED = ('runtime_qualified', 'public_sequential_read_qualifi
                            'general_mapping_qualified')
 MEMORY_OWNER_FRAME = struct.Struct('<IiQQ')
 MEMORY_OWNER_CREDENTIALS = struct.Struct('=iii')
+STANDARD_SLOT_REQUEST = struct.Struct('<IiQQQII')
+STANDARD_SLOT_ROW = struct.Struct('<IIIIQQQ')
+STANDARD_SLOT_FIELDS = ('present', 'descriptor_flags', 'status_flags', 'mode', 'device', 'inode', 'rdev')
+
+
+def _native_descriptor_flags(raw):
+    values = re.findall(r'^flags:\s+([0-7]+)$', raw, re.M)
+    require(len(values) == 1, 'native descriptor flags are absent or repeated')
+    value = int(values[0], 8)
+    require(0 <= value < 2**32, 'native descriptor flags exceed the fixed observation width')
+    return value
+
+
+def validate_standard_slot_rows(rows):
+    require(isinstance(rows, list) and len(rows) == 3, 'standard slot observation requires exactly three rows')
+    for row in rows:
+        require(isinstance(row, dict) and set(row) == set(STANDARD_SLOT_FIELDS) and
+                all(type(row[key]) is int for key in STANDARD_SLOT_FIELDS) and
+                row['present'] in (0, 1) and row['descriptor_flags'] in (0, 1) and
+                all(0 <= row[key] < 2**32 for key in STANDARD_SLOT_FIELDS[:4]) and
+                all(0 <= row[key] < 2**64 for key in STANDARD_SLOT_FIELDS[4:]) and
+                row['status_flags'] < 2**31 and
+                not row['status_flags'] & os.O_CLOEXEC and
+                (row['present'] == 1 or not any(row.values())),
+                'standard slot observation has noncanonical numeric metadata')
+    return rows
+
+
+def native_standard_slot_observation(directory):
+    """Sample fixed slots without opening endpoints or claiming table quiescence."""
+    rows = []
+    for slot in range(3):
+        def metadata():
+            try:
+                value = os.stat('fd/' + str(slot), dir_fd=directory)
+            except FileNotFoundError:
+                return None
+            return value.st_mode, value.st_dev, value.st_ino, value.st_rdev
+
+        def flags():
+            try:
+                raw = FixtureMemoryOwner._text(directory, 'fdinfo/' + str(slot))
+            except FileNotFoundError:
+                return None
+            return _native_descriptor_flags(raw)
+
+        before, first_flags = metadata(), flags()
+        after, last_flags = metadata(), flags()
+        if None in (before, first_flags, after, last_flags):
+            require(before is first_flags is after is last_flags is None,
+                    'standard slot disappeared or changed while it was observed')
+            rows.append(dict.fromkeys(STANDARD_SLOT_FIELDS, 0))
+            continue
+        require(before == after and first_flags == last_flags,
+                'standard slot metadata changed while it was observed')
+        mode, device, inode, rdev = before
+        rows.append({'present': 1, 'descriptor_flags': int(bool(first_flags & os.O_CLOEXEC)),
+            'status_flags': first_flags & ~os.O_CLOEXEC, 'mode': mode,
+            'device': device, 'inode': inode, 'rdev': rdev})
+    return validate_standard_slot_rows(rows)
 
 
 class FixtureMemoryOwner:
@@ -127,12 +188,13 @@ class FixtureMemoryOwner:
                 'fixture memory pidfd has no live outer-namespace identity')
         return outer, namespace
 
-    def _receive_request(self, actor, *, allow_eof=False):
+    def _receive_request(self, actor, *, allow_eof=False, standard_slots=False):
         ready = select.select([self.parent, actor.pidfd, actor.launchd_pidfd], [], [], 40)[0]
         require(self.parent in ready and (allow_eof or
                 (actor.pidfd not in ready and actor.launchd_pidfd not in ready)),
                 'fixture memory request timed out or its original process retired')
-        frame, control, flags, unused = self.parent.recvmsg(MEMORY_OWNER_FRAME.size,
+        sizes = (MEMORY_OWNER_FRAME.size, STANDARD_SLOT_REQUEST.size) if standard_slots else (MEMORY_OWNER_FRAME.size,)
+        frame, control, flags, unused = self.parent.recvmsg(max(sizes),
             socket.CMSG_SPACE(MEMORY_OWNER_CREDENTIALS.size) + socket.CMSG_SPACE(4 * array.array('i').itemsize),
             socket.MSG_CMSG_CLOEXEC)
         credentials, unexpected, descriptors = [], False, 0
@@ -154,7 +216,7 @@ class FixtureMemoryOwner:
         if allow_eof and not frame and not control and not (flags & ~socket.MSG_CMSG_CLOEXEC):
             return None
         require(not unexpected and not flags & (socket.MSG_TRUNC | socket.MSG_CTRUNC) and
-                len(frame) == MEMORY_OWNER_FRAME.size and
+                len(frame) in sizes and
                 credentials == [(actor.pid, self.uid, self.gid)],
                 'fixture memory request has invalid framing, descriptors or sender credentials; '
                 f'frame_bytes={len(frame)}, control_records={len(control)}, '
@@ -314,11 +376,12 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
         require(frame == b'' and not control and not flags & (socket.MSG_TRUNC | socket.MSG_CTRUNC),
                 'initial image owner channel did not end with exact EOF')
 
-    def _open_image_memory(self, actor):
-        """Open one current image through the original child and retained loader."""
+    @contextmanager
+    def _bound_image_directory(self, actor):
+        """Retain the exact live child/source join around one bounded operation."""
         require(actor.launchd_pidfd is not None and self.source_fd is not None,
                 'image memory requires its retained source and original child')
-        memory = directory = executable = None
+        directory = executable = None
         try:
             self.validate_boot_configuration(Path('/proc/cmdline').read_text())
             private_readonly = bool(os.statvfs('/proc').f_flag & os.ST_RDONLY)
@@ -347,23 +410,34 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
                     self.descriptor_reference(executable) == self.source_reference ==
                         self.descriptor_reference(self.source_fd),
                     'initial child has not executed the independently retained source-bound mldr')
-            memory = os.open('mem', os.O_WRONLY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory)
-            identity = os.fstat(memory)
-            require(stat.S_ISREG(identity.st_mode) and
-                    fcntl.fcntl(memory, fcntl.F_GETFL) & os.O_ACCMODE == os.O_WRONLY and
-                    fcntl.fcntl(memory, fcntl.F_GETFD) & fcntl.FD_CLOEXEC,
-                    'initial memory capture did not produce the exact write-only owner')
+            yield directory, outer_actor, outer_child, ordinary_credentials, private_readonly
             require(shared.identity(image_before) == shared.identity(os.stat('exe', dir_fd=directory)) and
                     not select.select([actor.pidfd, actor.launchd_pidfd], [], [], 0)[0] and
                     int(native.host_status(actor.launchd_pid)['PPid']) == actor.pid,
                     'initial original child or held image changed during capture')
-            result = (memory, outer_actor, outer_child, ordinary_credentials, identity, private_readonly)
+        finally:
+            for descriptor in (directory, executable):
+                if descriptor is not None:
+                    os.close(descriptor)
+
+    def _open_image_memory(self, actor):
+        """Open one current image through the original child and retained loader."""
+        memory = None
+        try:
+            with self._bound_image_directory(actor) as selected:
+                directory, outer_actor, outer_child, credentials, private_readonly = selected
+                memory = os.open('mem', os.O_WRONLY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory)
+                identity = os.fstat(memory)
+                require(stat.S_ISREG(identity.st_mode) and
+                        fcntl.fcntl(memory, fcntl.F_GETFL) & os.O_ACCMODE == os.O_WRONLY and
+                        fcntl.fcntl(memory, fcntl.F_GETFD) & fcntl.FD_CLOEXEC,
+                        'initial memory capture did not produce the exact write-only owner')
+            result = (memory, outer_actor, outer_child, credentials, identity, private_readonly)
             memory = None
             return result
         finally:
-            for descriptor in (memory, directory, executable):
-                if descriptor is not None:
-                    os.close(descriptor)
+            if memory is not None:
+                os.close(memory)
 
     def capture(self, actor):
         require(not self.used and actor.launchd_pidfd is not None and self.source_fd is not None,
@@ -433,10 +507,14 @@ class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
     channel still closes after its single response. Each format-2 response
     opens a fresh memory owner while the replacement loader waits for check-in.
     """
-    def __init__(self, proc_root, uid, gid, source, expected):
+    def __init__(self, proc_root, uid, gid, source, expected, *, observe_standard_descriptors=False):
+        require(type(observe_standard_descriptors) is bool, 'invalid trusted standard slot observation selection')
         self._actor = None
         self._process_identity = 0
         self._last_sequence = 0
+        self._observe_standard_descriptors = observe_standard_descriptors
+        self._standard_sequence = 0
+        self.standard_slots = None
         super().__init__(proc_root, uid, gid, source, expected)
 
     def bind_initial(self, actor, initial):
@@ -482,11 +560,15 @@ class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
                 'replacement memory request has no live initial binding')
         memory = None
         try:
-            frame = self._receive_request(actor, allow_eof=True)
+            frame = self._receive_request(actor, allow_eof=True,
+                                          standard_slots=self._observe_standard_descriptors)
             if frame is None:
                 self.proof['actor_channel_eof'] = True
                 self.close()
                 return False
+            if len(frame) == STANDARD_SLOT_REQUEST.size:
+                self._observe_standard_slots(actor, frame)
+                return True
             version, child, identity, sequence = MEMORY_OWNER_FRAME.unpack(frame)
             require(version == 2 and child == actor.launchd_pid and
                     identity == self._process_identity and sequence > self._last_sequence,
@@ -515,6 +597,37 @@ class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
         finally:
             if memory is not None:
                 os.close(memory)
+
+    def _observe_standard_slots(self, actor, frame):
+        version, child, identity, sequence, attempt, phase, reserved = STANDARD_SLOT_REQUEST.unpack(frame)
+        captured = self.proof.get('last_capture')
+        require(self._observe_standard_descriptors and version == 3 and phase == 2 and reserved == 0 and
+                child == actor.launchd_pid and identity == self._process_identity and
+                sequence == attempt == self._last_sequence and sequence > self._standard_sequence and
+                self.proof.get('capture_count', 0) > 0 and
+                isinstance(captured, dict) and captured.get('format') == 2 and
+                captured.get('child_pid') == child and captured.get('process_identity') == identity and
+                captured.get('image_sequence') == sequence and captured.get('one_response_sent') is True,
+                'standard slot request differs from its enabled completed replacement capture')
+        # A request is consumed before sampling. A refusal retires the channel;
+        # the Server retains the immutable accepted result for repeated Admit.
+        self._standard_sequence = sequence
+        with self._bound_image_directory(actor) as selected:
+            directory, outer_actor, outer_child, unused_credentials, private_readonly = selected
+            rows = native_standard_slot_observation(directory)
+        response = frame + b''.join(STANDARD_SLOT_ROW.pack(*(row[key] for key in STANDARD_SLOT_FIELDS)) for row in rows)
+        require(len(response) == 160 and self.parent.sendmsg([response], [],
+                socket.MSG_NOSIGNAL | socket.MSG_DONTWAIT) == len(response),
+                'standard slot observation was not delivered in one complete descriptor-free message')
+        # Deliberately separate from the unchanged format-2 memory proof. These
+        # per-slot samples grant neither native table quiescence nor privilege.
+        self.standard_slots = {'format': version, 'scope': 'replacement-admit-standard-slots',
+            'child_pid': child, 'process_identity': identity, 'image_sequence': sequence,
+            'attempt': attempt, 'phase': phase, 'outer_actor_pid': outer_actor, 'outer_child_pid': outer_child,
+            'source_identity': list(self.source_identity), 'source_executable': dict(self.source_reference),
+            'slots': rows, 'private_proc_readonly': private_readonly, 'original_child_pidfd_bound': True,
+            'post_exec_source_matched': True, 'one_response_sent': True,
+            'quiescence_qualified': False, 'restricted_startup_qualified': False}
 
     def close(self):
         super().close()
@@ -903,9 +1016,8 @@ def startup_pipe_observation(server_pid, child_pid, descriptors):
             state = path.stat()
             require(stat.S_ISFIFO(state.st_mode) and os.readlink(path).startswith('pipe:['),
                     'startup stream endpoint is not the authored anonymous pipe')
-            match = re.search(r'^flags:\s+([0-7]+)$', Path('/proc', str(pid), 'fdinfo', str(fd)).read_text(), re.M)
-            require(match is not None, 'startup pipe endpoint flags are absent')
-            identities.append((state.st_dev, state.st_ino)); flags.append(int(match[1], 8))
+            observed_flags = _native_descriptor_flags(Path('/proc', str(pid), 'fdinfo', str(fd)).read_text())
+            identities.append((state.st_dev, state.st_ino)); flags.append(observed_flags)
         require(identities[0] == identities[1] == identities[2],
                 'child standard stream does not match its retained channel owner')
         channels.append({'slot': slot, 'peer_fd': peer, 'identity_fd': pin,
