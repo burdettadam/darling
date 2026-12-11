@@ -442,7 +442,7 @@ class ContractTests(unittest.TestCase):
         self.assertIn('    environment: ci-approval\n', workflow)
         self.assertIn('[[ "$RUNNER_ENVIRONMENT" == github-hosted ]]', workflow)
 
-    def _managed_exec_case_summaries(self, cases):
+    def _managed_exec_case_summaries(self, cases, *, result_format=None, namespace_reaped=None):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
         start = "          python3 -I -B - <<'PY'\n"
         diagnostics = textwrap.dedent(workflow.split(start, 1)[1].split('\n          PY', 1)[0])
@@ -450,8 +450,13 @@ class ContractTests(unittest.TestCase):
             work = Path(directory)
             native = work / 'composefs-vm-123-1/guest/native.json'
             native.parent.mkdir(parents=True)
-            native.write_text(json.dumps({'left': 'x' * 40000, 'authority':
-                {'initial_macho': {'cases': cases}}, 'right': 'x' * 40000}))
+            initial = {'cases': cases}
+            if result_format is not None:
+                initial['format'] = result_format
+            authority = {'initial_macho': initial}
+            if namespace_reaped is not None:
+                authority['namespace_reaped'] = namespace_reaped
+            native.write_text(json.dumps({'left': 'x' * 40000, 'authority': authority, 'right': 'x' * 40000}))
             summary = work / 'summary'
             output = subprocess.run([sys.executable, '-I', '-B', '-c', diagnostics], check=True,
                 text=True, capture_output=True, env={**os.environ, 'RUNNER_TEMP': directory,
@@ -464,6 +469,36 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(len(rows), len(cases) + 1)
         self.assertIn('[truncated; final 32 KiB follows]', output)
         return rows[1:], output
+
+    def test_managed_exec_sizes_distinguish_each_receipt_boundary_and_missing_evidence(self):
+        cases = [{'name': 'ordinary-replacement-closed-stderr', 'status': 'completed', 'actor_output_bytes': 302},
+                 {'name': 'failed', 'status': 'failed', 'actor_diagnostics': {'output_bytes_observed': 401}},
+                 {'name': 'unretained', 'status': 'completed'}]
+        for result_format, aggregate_limit in ((7, 24 * 1024), (9, 32 * 1024), (10, 48 * 1024)):
+            for parent_reaped in (None, False, True):
+                with self.subTest(result_format=result_format, namespace_reaped=parent_reaped):
+                    rows, output = self._managed_exec_case_summaries(cases, result_format=result_format,
+                                                                    namespace_reaped=parent_reaped)
+                    group = output.split('::group::Initial Mach-O case summaries\n', 1)[1].split('::endgroup::', 1)[0]
+                    header = next(json.loads(line) for line in group.splitlines() if line.startswith('{'))
+                    measured = header['receipt_boundaries']
+                    initial = {'format': result_format, 'cases': cases}
+                    namespace = {'initial_macho': initial}
+                    after_parent = {**namespace, **({'namespace_reaped': parent_reaped} if parent_reaped is not None else {})}
+                    self.assertEqual(measured['namespace_before_parent_bytes'],
+                                     len(api.encoded(namespace)) if parent_reaped is True else None)
+                    self.assertEqual(measured['namespace_after_parent_bytes'], len(api.encoded(after_parent)))
+                    self.assertEqual(measured['initial_result_bytes'], len(api.encoded(initial)))
+                    self.assertEqual(measured['initial_result_limit_bytes'], aggregate_limit)
+                    self.assertEqual(measured['namespace_producer_limit_bytes'], 250 * 1024)
+                    self.assertEqual(measured['namespace_pipe_limit_bytes'], 256 * 1024)
+                    self.assertEqual(measured['guest_stream_limit_bytes'], 16 * 1024)
+                    self.assertEqual(measured['actor_combined_output_limit_bytes'], 128 * 1024)
+                    self.assertEqual(measured['outer_file_limit_bytes'], 2 * 1024 * 1024)
+                    self.assertEqual(measured['diagnostic_read_limit_bytes'], 1024 * 1024)
+                    self.assertGreater(header['native_report_bytes'], measured['namespace_after_parent_bytes'] + 80000)
+                    self.assertEqual([row['receipt_bytes'] for row in rows], [len(api.encoded(case)) for case in cases])
+                    self.assertEqual([row['actor_output_bytes'] for row in rows], [302, 401, None])
 
     def test_managed_exec_keeps_bounded_slot_evidence_outside_raw_log_excerpt(self):
         observation = {'slots': [{'present': 1, 'inode': 10}, {'present': 1}, {'present': 0}],
@@ -589,12 +624,58 @@ class ContractTests(unittest.TestCase):
         for options in ({'ordinary_replacement': True}, {'initial_macho': True, 'ordinary_replacement': 1}):
             with self.subTest(options=options), self.assertRaises(ValueError): api.execution_timeouts(**options)
 
+    def test_closed_stderr_adds_one_case_only_to_the_bound_ordinary_profile(self):
+        options = {'initial_macho': True, 'ordinary_replacement': True}
+        baseline = api.execution_timeouts(**options)
+        selected = api.execution_timeouts(**options, ordinary_replacement_closed_stderr=True)
+        self.assertEqual(selected, {key: seconds + 240 for key, seconds in baseline.items()})
+        self.assertEqual(api.execution_timeouts(**options, ordinary_replacement_closed_stderr=False), baseline)
+        self.assertEqual(api.execution_timeouts(**options, ordinary_replacement_closed_stderr=True,
+                                               retained_memory=True),
+                         {key: seconds + (30 if key in ('qemu', 'watch') else 0) for key, seconds in selected.items()})
+        for changed in ({'ordinary_replacement_closed_stderr': True},
+                        {'initial_macho': True, 'ordinary_replacement_closed_stderr': True},
+                        {**options, 'ordinary_replacement_closed_stderr': 1},
+                        {**options, 'ordinary_replacement_closed_stderr': None}):
+            with self.subTest(options=changed), self.assertRaises(ValueError): api.execution_timeouts(**changed)
+
+    def test_guest_timeout_selection_uses_the_validated_fifth_case_binding(self):
+        guest = api.load('composefs_guest_closed_stderr_timeout_test', HERE / 'vm-guest.py')
+        for closed_stderr in (False, True):
+            value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
+            value['initial_macho'].update(format=7, startup_pipe_streams=True, regular_file_read=True,
+                directory_descriptions=True, directory_enumeration=True, path_queries=True, ordinary_replacement=True)
+            value['initial_macho']['images']['replacement'] = {'bytes': 1024, 'sha256': '4' * 64}
+            if closed_stderr:
+                value['initial_macho'].update(format=8, ordinary_replacement_closed_stderr=True)
+            api.validate_contract(value)
+            # Exercise the actual guest entry and stop after its validated
+            # selection, before tools, mounts, payloads or native execution.
+            with self.subTest(closed_stderr=closed_stderr), \
+                    patch.object(guest, 'sys', SimpleNamespace(flags=SimpleNamespace(isolated=True), dont_write_bytecode=True)), \
+                    patch.object(guest, 'platform', SimpleNamespace(machine=lambda: 'x86_64')), \
+                    patch.object(guest, 'os', SimpleNamespace(getresuid=lambda: (0, 0, 0),
+                        getresgid=lambda: (0, 0, 0), stat=lambda path: SimpleNamespace(st_ino=1))), \
+                    patch.object(Path, 'read_text', return_value='0 0 4294967295\n'), \
+                    patch.object(guest, 'CHECKOUT', HERE.parents[2]), \
+                    patch.object(guest, 'read_owned_file', return_value=api.encoded(value)), \
+                    patch.object(guest.api, 'execution_timeouts', side_effect=ValueError('test stopped at timeout selection')) as selected, \
+                    patch('builtins.print') as printed:
+                self.assertEqual(guest.run(), 2)
+            selected.assert_called_once_with(initial_macho=True, retained_memory=True,
+                ordinary_replacement=True, ordinary_replacement_closed_stderr=closed_stderr)
+            result = json.loads(printed.call_args.args[0])
+            self.assertEqual(result['error'], 'ValueError: test stopped at timeout selection')
+            self.assertFalse(result['native_launched'])
+            self.assertFalse(result['runtime_admitted'])
+
     def test_namespace_timeout_is_validated_and_forwarded_without_global_changes(self):
         native = api.load('initial_namespace_timeout_control', HERE.parent / 'erofs-backing/native.py')
         # Exercise the real wrapper's wait forwarding with controlled namespace
         # primitives. This never opens or changes a real namespace.
         for options, expected in (({}, 95), ({'observation_seconds': 815}, 815),
-                ({'observation_seconds': 1055, 'observation_limit_seconds': 1140}, 1055)):
+                ({'observation_seconds': 1055, 'observation_limit_seconds': 1140}, 1055),
+                ({'observation_seconds': 1295, 'observation_limit_seconds': 1380}, 1295)):
             with self.subTest(options=options), \
                  patch.object(native.os, 'open', return_value=11), \
                  patch.object(native.os, 'pidfd_open', side_effect=[12, 15]), \
@@ -616,7 +697,8 @@ class ContractTests(unittest.TestCase):
                 native.isolated(Path('/root/control'), {}, 1001, 1001, observation_seconds=invalid)
         for options in ({'observation_seconds': 1141, 'observation_limit_seconds': 1140},
                         {'observation_limit_seconds': 1141}, {'observation_limit_seconds': True},
-                        {'observation_limit_seconds': 0}):
+                        {'observation_limit_seconds': 0}, {'observation_limit_seconds': 1381},
+                        {'observation_seconds': 1381, 'observation_limit_seconds': 1380}):
             with self.subTest(options=options), \
                  patch.object(native.os, 'open', side_effect=AssertionError('must reject before native resources')), \
                  self.assertRaises(ValueError):

@@ -351,7 +351,8 @@ def namespace_run(root, fixture, uid, gid):
             initial = backing.vm.initial_macho_fixture()
             result['initial_macho'] = initial.run_cases(root, fixture, uid, gid,
                 memory_proc_root=inherited if fixture['initial_macho'].get('regular_file_read', False) else None,
-                ordinary_replacement=fixture['initial_macho'].get('ordinary_replacement', False))
+                ordinary_replacement=fixture['initial_macho'].get('ordinary_replacement', False),
+                ordinary_replacement_closed_stderr=fixture['initial_macho'].get('ordinary_replacement_closed_stderr', False))
             initial.validate_result(result['initial_macho'], fixture['initial_macho'])
         result.update(authority_joined=True, status='completed')
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
@@ -535,9 +536,11 @@ def run(args):
         isolation = {}
         if initial_enabled:
             ordinary_replacement = initial_binding.get('ordinary_replacement', False)
+            closed_stderr = initial_binding.get('ordinary_replacement_closed_stderr', False)
             isolation = {'observation_seconds': backing.vm.execution_timeouts(initial_macho=True,
-                ordinary_replacement=ordinary_replacement)['namespace'],
-                'observation_limit_seconds': 1140 if ordinary_replacement else 900}
+                ordinary_replacement=ordinary_replacement,
+                ordinary_replacement_closed_stderr=closed_stderr)['namespace'],
+                'observation_limit_seconds': 1380 if closed_stderr else 1140 if ordinary_replacement else 900}
         result['authority'] = native.isolated(root, fixture, args.actor_uid, args.actor_gid,
                                              operation=namespace_run, **isolation)
         for label, row in fixture['generations'].items():

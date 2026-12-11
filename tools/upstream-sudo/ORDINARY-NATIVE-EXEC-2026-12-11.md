@@ -1,5 +1,28 @@
 # Owned native exec evidence for the ordinary fixture
 
+## Combined guest result, 2026-12-11
+
+[Run 48830290120](https://github.com/burdettadam/darling/actions/runs/48830290120)
+passed at root `9b3449ea4f628bfccfd6aeafe32a1d892fb540d9`, tree
+`841edd3bd4b22a83ecda0ca522d5253124259b4c`. All 17 focused groups, the production
+build and four VM cases passed. The ordinary case retained all three original
+pipes at Admit and Confirm, made one replacement memory capture, recorded two
+native exec events with capture generations 1/2, held phase-2/3 samples at
+generation 2 and detached its observer at Confirm with result 0. Signal-mask
+restoration, child reaping, namespace retirement and fixture removal passed.
+This establishes the bounded ordinary conjunction with the corrected production
+receive hook. Restricted startup, continuous quiescence, Mach observer retirement,
+selected fork, broad managed exec and unchanged sudo remain unqualified.
+
+Run 48824163802 at `c14531c31b4a69ed39e6b21863f4dc77778e4d20` stopped before the
+build/VM when a manually constructed diagnostic test actor lacked the newly
+introduced absent-observer field. The retry adds only that missing test state
+plus documentation; production observer and loader behavior were unchanged.
+The old focused failure, older guest failure, and both native-control attempts
+remain preserved. Historical source-preparation notes below retain their timing.
+
+## Original increment
+
 This increment connects the ordinary fixture's retained image-memory owners to
 actual Linux exec events and stopped descriptor samples. It is an explicitly
 selected fixture path. It does not enable restricted startup, selected native

@@ -133,7 +133,8 @@ def workflow_allowed(ref, workflow, *, authority=False, server_startup=False, in
         (ref, workflow) == (MANAGED_EXEC_REF, MANAGED_EXEC_WORKFLOW))
 
 
-def execution_timeouts(*, initial_macho=False, retained_memory=False, ordinary_replacement=False):
+def execution_timeouts(*, initial_macho=False, retained_memory=False, ordinary_replacement=False,
+                       ordinary_replacement_closed_stderr=False):
     """Fixed investigation ceilings; ordinary/default profiles keep their limits.
 
     Each initial case reserves actor phases 20+35+45+15,
@@ -147,7 +148,11 @@ def execution_timeouts(*, initial_macho=False, retained_memory=False, ordinary_r
             'invalid retained-memory timeout profile')
     require(type(ordinary_replacement) is bool and (not ordinary_replacement or initial_macho),
             'invalid ordinary-replacement timeout profile')
-    additional = (3 + int(ordinary_replacement)) * (20 + 35 + 45 + 15 + 6 * 20 + 5) if initial_macho else 0
+    require(type(ordinary_replacement_closed_stderr) is bool and
+            (not ordinary_replacement_closed_stderr or ordinary_replacement),
+            'invalid closed-stderr replacement timeout profile')
+    additional = (3 + int(ordinary_replacement) + int(ordinary_replacement_closed_stderr)) * (
+        20 + 35 + 45 + 15 + 6 * 20 + 5) if initial_macho else 0
     return {name: seconds + additional + (30 if retained_memory and name in ('qemu', 'watch') else 0)
             for name, seconds in
             (('namespace', 95), ('native', 180), ('controller', 190), ('qemu', 360), ('watch', 370))}
@@ -1143,7 +1148,8 @@ def run(args):
             initial_api = initial_macho_api()
             initial_binding = initial_api.make_binding(initial_core, work / SERVER_PAYLOAD)
             timeouts = execution_timeouts(initial_macho=True, retained_memory=retained_mode,
-                ordinary_replacement=initial_binding.get('ordinary_replacement', False))
+                ordinary_replacement=initial_binding.get('ordinary_replacement', False),
+                ordinary_replacement_closed_stderr=initial_binding.get('ordinary_replacement_closed_stderr', False))
             require(initial_binding['root_commit'] == commit and
                     initial_binding['server_commit'] == server_binding['server_commit'],
                     'initial Mach-O build selected different source commits')

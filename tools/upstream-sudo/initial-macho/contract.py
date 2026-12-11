@@ -17,6 +17,7 @@ PAYLOAD = Path('/opt/initial-macho')
 MLDR = 'usr/libexec/darling/mldr'
 CASES = ('signed', 'unsigned', 'tampered')
 REPLACEMENT_CASE = 'ordinary-replacement'
+CLOSED_STDERR_CASE = 'ordinary-replacement-closed-stderr'
 REPLACEMENT_IMAGE = 'replacement'
 MAX_FILE = 64 * 1024**2
 MAX_RUNTIME = 512 * 1024**2
@@ -53,10 +54,15 @@ def image_names(binding):
     return CASES + ((REPLACEMENT_IMAGE,) if binding.get('ordinary_replacement', False) else ())
 
 
-def replacement_target_profile():
-    return {'source': 'tools/upstream-sudo/policy/command.c', 'mode': 'replacement-post',
+def replacement_target_profile(*, closed_stderr=False):
+    require(type(closed_stderr) is bool, 'invalid replacement target profile')
+    result = {'source': 'tools/upstream-sudo/policy/command.c', 'mode': 'replacement-post',
             'defines': ['-DDARLING_POLICY_REPLACEMENT_TARGET=1'],
             'guest_path': '/bin/replacement', 'guest_uid': 501, 'guest_gid': 502, 'guest_mode': '0755'}
+    if closed_stderr:
+        result['modes'] = [result.pop('mode'), 'replacement-post-closed-stderr']
+        result['defines'].append('-DDARLING_POLICY_REPLACEMENT_CLOSED_STDERR=1')
+    return result
 
 
 def read_regular(path, maximum=MAX_FILE):
@@ -287,18 +293,21 @@ def validate_binding(value):
     enumeration = 'directory_enumeration' in value
     paths = 'path_queries' in value
     replacement = 'ordinary_replacement' in value
+    closed_stderr = 'ordinary_replacement_closed_stderr' in value
     require(set(value) == fields | ({'startup_pipe_streams'} if streams else set()) |
                 ({'regular_file_read'} if files else set()) |
                 ({'directory_descriptions'} if directories else set()) |
                 ({'directory_enumeration'} if enumeration else set()) | ({'path_queries'} if paths else set()) |
-                ({'ordinary_replacement'} if replacement else set()) and
-            type(value['format']) is int and value['format'] == (7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
+                ({'ordinary_replacement'} if replacement else set()) |
+                ({'ordinary_replacement_closed_stderr'} if closed_stderr else set()) and
+            type(value['format']) is int and value['format'] == (8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
             (not streams or value['startup_pipe_streams'] is True) and
             (not files or (streams and value['regular_file_read'] is True)) and
             (not directories or (files and value['directory_descriptions'] is True)) and
             (not enumeration or (directories and value['directory_enumeration'] is True)) and
             (not paths or (enumeration and value['path_queries'] is True)) and
-            (not replacement or (paths and value['ordinary_replacement'] is True)),
+            (not replacement or (paths and value['ordinary_replacement'] is True)) and
+            (not closed_stderr or (replacement and value['ordinary_replacement_closed_stderr'] is True)),
             'invalid initial Mach-O binding schema')
     for key in ('root_commit', 'server_commit', 'xnu_commit'):
         require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{40}', value[key]),
@@ -376,6 +385,10 @@ def make_binding(core_dir, native_dir):
         require(core['ordinary_replacement'] is True and value.get('path_queries') is True,
                 'ordinary replacement requires the composed path-query build')
         value.update(format=7, ordinary_replacement=True)
+    if 'ordinary_replacement_closed_stderr' in core:
+        require(core['ordinary_replacement_closed_stderr'] is True and value.get('ordinary_replacement') is True,
+                'closed stderr requires the ordinary replacement build')
+        value.update(format=8, ordinary_replacement_closed_stderr=True)
     for key in ('core_inventory', 'runtime_manifest', 'native_runtime'):
         value[key] = core[key]
     validate_binding(value)
@@ -412,6 +425,7 @@ def validate_core_profile(binding, core, inventory):
     enumeration = binding.get('directory_enumeration', False)
     paths = binding.get('path_queries', False)
     replacement = binding.get('ordinary_replacement', False)
+    closed_stderr = binding.get('ordinary_replacement_closed_stderr', False)
     configuration = inventory.get('configuration', [])
     caller = inventory.get('policy_caller', {})
     defines = caller.get('defines', [])
@@ -494,7 +508,7 @@ def validate_core_profile(binding, core, inventory):
                 [item for item in defines if item.startswith('-DDARLING_POLICY_ORDINARY_REPLACEMENT=')] ==
                     ['-DDARLING_POLICY_ORDINARY_REPLACEMENT=1'] and
                 not any(item.startswith('-DDARLING_POLICY_REPLACEMENT_TARGET=') for item in defines) and
-                inventory.get('replacement_target') == replacement_target_profile(),
+                inventory.get('replacement_target') == replacement_target_profile(closed_stderr=closed_stderr),
                 'ordinary replacement target, caller or authored metadata differs')
     else:
         require('ordinary_replacement' not in core and 'ordinary_replacement' not in inventory and
@@ -502,6 +516,17 @@ def validate_core_profile(binding, core, inventory):
                 not any(item.startswith(('-DDARLING_POLICY_ORDINARY_REPLACEMENT=',
                                          '-DDARLING_POLICY_REPLACEMENT_TARGET=')) for item in defines),
                 'unrequested ordinary replacement build')
+    if closed_stderr:
+        require(replacement and core.get('ordinary_replacement_closed_stderr') is True and
+                inventory.get('ordinary_replacement_closed_stderr') is True and
+                [item for item in defines if item.startswith('-DDARLING_POLICY_REPLACEMENT_CLOSED_STDERR=')] ==
+                    ['-DDARLING_POLICY_REPLACEMENT_CLOSED_STDERR=1'],
+                'closed-stderr replacement caller and target profile differ')
+    else:
+        require('ordinary_replacement_closed_stderr' not in core and
+                'ordinary_replacement_closed_stderr' not in inventory and
+                not any(item.startswith('-DDARLING_POLICY_REPLACEMENT_CLOSED_STDERR=') for item in defines),
+                'unrequested closed-stderr replacement build')
 
 
 def runtime_loader(binding, core_dir):

@@ -110,13 +110,14 @@ class PayloadControls(unittest.TestCase):
         self.assertEqual((self.stage() / 'core-build-inventory.json').read_bytes(), raw)
 
     def streams_binding(self, *, regular_file_read=False, directory_descriptions=False, directory_enumeration=False,
-                        path_queries=False, ordinary_replacement=False):
+                        path_queries=False, ordinary_replacement=False, ordinary_replacement_closed_stderr=False):
         builder = load('initial_streams_builder_controls', HERE / 'build.py')
         configuration, mode, defines = builder.build_profile(True, regular_file_read=regular_file_read,
                                                             directory_descriptions=directory_descriptions,
                                                             directory_enumeration=directory_enumeration,
                                                             path_queries=path_queries,
-                                                            ordinary_replacement=ordinary_replacement)
+                                                            ordinary_replacement=ordinary_replacement,
+                                                            ordinary_replacement_closed_stderr=ordinary_replacement_closed_stderr)
         self.core_inventory.update(startup_pipe_streams=True, configuration=list(configuration),
                                    policy_caller={'mode': mode, 'defines': list(defines)})
         if regular_file_read:
@@ -132,11 +133,15 @@ class PayloadControls(unittest.TestCase):
             self.core_inventory['path_queries'] = True
             self.core_receipt['path_queries'] = True
         if ordinary_replacement:
-            self.core_inventory.update(ordinary_replacement=True, replacement_target=c.replacement_target_profile())
+            self.core_inventory.update(ordinary_replacement=True,
+                replacement_target=c.replacement_target_profile(closed_stderr=ordinary_replacement_closed_stderr))
             self.core_receipt['ordinary_replacement'] = True
             raw = b'\x03' * 64
             (self.core / 'images' / c.REPLACEMENT_IMAGE).write_bytes(raw)
             self.core_receipt['images'][c.REPLACEMENT_IMAGE] = c.reference(raw)
+        if ordinary_replacement_closed_stderr:
+            self.core_inventory['ordinary_replacement_closed_stderr'] = True
+            self.core_receipt['ordinary_replacement_closed_stderr'] = True
         raw = c.pack_core_inventory(self.core_inventory)
         (self.core / 'core-build-inventory.json').write_bytes(raw)
         self.core_receipt.update(startup_pipe_streams=True, core_inventory=c.reference(raw))
@@ -176,6 +181,109 @@ class PayloadControls(unittest.TestCase):
             else: inventory['policy_caller']['defines'].append('-DDARLING_POLICY_REPLACEMENT_TARGET=1')
             with self.subTest(change=change), self.assertRaises(ValueError):
                 c.validate_core_profile(self.binding, self.core_receipt, inventory)
+
+    def test_closed_stderr_profile_is_explicit_and_leaves_four_case_profile_intact(self):
+        builder = load('initial_closed_stderr_builder_controls', HERE / 'build.py')
+        options = {'regular_file_read': True, 'directory_descriptions': True,
+                   'directory_enumeration': True, 'path_queries': True, 'ordinary_replacement': True}
+        baseline = builder.build_profile(True, **options)
+        selected = builder.build_profile(True, **options, ordinary_replacement_closed_stderr=True)
+        self.assertEqual(selected, (*baseline[:2], baseline[2] + ('-DDARLING_POLICY_REPLACEMENT_CLOSED_STDERR=1',)))
+        for changed in ({**options, 'ordinary_replacement': False, 'ordinary_replacement_closed_stderr': True},
+                        {**options, 'ordinary_replacement_closed_stderr': 1}):
+            with self.subTest(options=changed), self.assertRaises(ValueError): builder.build_profile(True, **changed)
+        self.streams_binding(**options, ordinary_replacement_closed_stderr=True)
+        self.assertEqual(self.binding['format'], 8)
+        self.assertEqual(self.core_inventory['replacement_target']['modes'],
+                         ['replacement-post', 'replacement-post-closed-stderr'])
+        staged = self.stage()
+        self.assertEqual(set((staged / 'images').iterdir()),
+                         {staged / 'images' / name for name in (*c.CASES, c.REPLACEMENT_IMAGE)})
+        for change in ('old-format', 'false-selection', 'missing-ordinary', 'non-bool'):
+            broken = copy.deepcopy(self.binding)
+            if change == 'old-format': broken['format'] = 7
+            elif change == 'false-selection': broken['ordinary_replacement_closed_stderr'] = False
+            elif change == 'missing-ordinary': del broken['ordinary_replacement']
+            else: broken['ordinary_replacement_closed_stderr'] = 1
+            with self.subTest(change=change), self.assertRaises(ValueError): c.validate_binding(broken)
+        for change in ('missing-define', 'old-target', 'missing-target-mode', 'missing-inventory-selection'):
+            inventory = copy.deepcopy(self.core_inventory)
+            if change == 'missing-define':
+                inventory['policy_caller']['defines'].remove('-DDARLING_POLICY_REPLACEMENT_CLOSED_STDERR=1')
+            elif change == 'old-target': inventory['replacement_target'] = c.replacement_target_profile()
+            elif change == 'missing-target-mode': inventory['replacement_target']['modes'].pop()
+            else: del inventory['ordinary_replacement_closed_stderr']
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                c.validate_core_profile(self.binding, self.core_receipt, inventory)
+
+    def test_closed_stderr_requires_fifth_case_and_exact_both_phase_layouts(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+                            path_queries=True, ordinary_replacement=True, ordinary_replacement_closed_stderr=True)
+        result = ClosedStderrReplacementReceiptControls.result(self.binding)
+        f.validate_result(result, self.binding)
+        for change in ('missing-fifth', 'changed-original', 'open-stderr', 'noncanonical-closed',
+                       'changed-stdin', 'changed-stdout', 'wrong-case', 'old-markers', 'wrong-confirm-source',
+                       'wrong-confirm-attempt', 'restricted', 'widened-scope', 'wrong-binding', 'missing-confirm',
+                       'actor-output-overflow', 'actor-output-non-int'):
+            broken = copy.deepcopy(result)
+            row = broken['cases'][-1]
+            slots = row['replacement_standard_slots']
+            if change == 'missing-fifth': broken['cases'].pop()
+            elif change == 'changed-original':
+                broken['cases'][-2]['replacement_standard_slots']['admit']['slots'][2] = dict.fromkeys(f.server.STANDARD_SLOT_FIELDS, 0)
+            elif change == 'open-stderr':
+                slots['admit']['slots'][2] = copy.deepcopy(broken['cases'][-2]['replacement_standard_slots']['admit']['slots'][2])
+            elif change == 'noncanonical-closed': slots['confirm']['slots'][2]['inode'] = 1
+            elif change == 'changed-stdin': slots['admit']['slots'][0]['inode'] += 1
+            elif change == 'changed-stdout': slots['confirm']['slots'][1]['inode'] += 1
+            elif change == 'wrong-case': row['native']['case'] = c.REPLACEMENT_CASE
+            elif change == 'old-markers': row['replacement_output'] = list(f.REPLACEMENT_OUTPUT)
+            elif change == 'wrong-confirm-source': slots['confirm']['source_identity'][1] += 1
+            elif change == 'wrong-confirm-attempt': slots['confirm']['attempt'] += 1
+            elif change == 'restricted': slots['admit']['restricted_startup_qualified'] = True
+            elif change == 'widened-scope': broken['sudo_qualified'] = True
+            elif change == 'wrong-binding': broken['binding']['sha256'] = '0' * 64
+            elif change == 'missing-confirm': del slots['confirm']
+            elif change == 'actor-output-overflow': row['actor_output_bytes'] = f.startup.MAX_OUTPUT + 1
+            else: row['actor_output_bytes'] = True
+            with self.subTest(change=change), self.assertRaises(ValueError): f.validate_result(broken, self.binding)
+
+    def test_closed_stderr_opt_in_runs_original_four_then_exact_fifth(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+                            path_queries=True, ordinary_replacement=True, ordinary_replacement_closed_stderr=True)
+        expected = ClosedStderrReplacementReceiptControls.result(self.binding)
+        with mock.patch.object(f, 'run_case', side_effect=copy.deepcopy(expected['cases'])) as run_case:
+            result = f.run_cases(self.root, {'initial_macho': self.binding}, 1001, 1001,
+                                memory_proc_root=12, ordinary_replacement=True, ordinary_replacement_closed_stderr=True)
+        f.validate_result(result, self.binding)
+        self.assertEqual([call.args[4] for call in run_case.call_args_list],
+                         [*c.CASES, c.REPLACEMENT_CASE, c.CLOSED_STDERR_CASE])
+        self.assertEqual([call.kwargs.get('replacement_memory', False) for call in run_case.call_args_list],
+                         [False, False, False, True, True])
+        for selection in (False, 1):
+            with mock.patch.object(f, 'run_case') as run_case, self.assertRaises(ValueError):
+                f.run_cases(self.root, {'initial_macho': self.binding}, 1001, 1001, memory_proc_root=12,
+                            ordinary_replacement=True, ordinary_replacement_closed_stderr=selection)
+            run_case.assert_not_called()
+
+    def test_closed_stderr_aggregate_bound_contains_two_maximum_event_receipts(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+                            path_queries=True, ordinary_replacement=True, ordinary_replacement_closed_stderr=True)
+        result = ClosedStderrReplacementReceiptControls.result(self.binding)
+        for row in result['cases'][-2:]:
+            observed = row['native_exec_observation']
+            event = observed['events'][0]
+            observed['events'] = [{**event, 'generation': generation} for generation in range(1, 19)]
+            observed['captures'][0]['generation'] = 9
+            observed['captures'][1]['generation'] = 18
+            for sample in observed['samples']: sample['generation'] = 18
+            observed['detach']['generation'] = 18
+        size = len(c.encoded(result))
+        self.assertGreater(size, f.MAX_REPLACEMENT_RESULT)
+        self.assertLess(size, f.MAX_CLOSED_STDERR_RESULT)
+        f.validate_result(result, self.binding)
+        with mock.patch.object(f, 'MAX_CLOSED_STDERR_RESULT', size - 1), self.assertRaises(ValueError):
+            f.validate_result(result, self.binding)
 
     def test_ordinary_replacement_receipt_requires_exact_capture_and_default_cases(self):
         self.streams_binding(regular_file_read=True, directory_descriptions=True,
@@ -1414,6 +1522,40 @@ class OrdinaryReplacementReceiptControls(unittest.TestCase):
                       [*f.REPLACEMENT_OUTPUT, f.REPLACEMENT_OUTPUT[2], final],
                       [*f.REPLACEMENT_OUTPUT[:2], final]):
             with self.subTest(lines=lines), self.assertRaises(ValueError): receive(lines)
+
+
+class ClosedStderrReplacementReceiptControls(unittest.TestCase):
+    """Modeled profile/framing checks; the five-case guest gate is separate."""
+    @classmethod
+    def result(cls, binding):
+        value = OrdinaryReplacementReceiptControls.result(binding)
+        row = copy.deepcopy(value['cases'][-1])
+        row.update(name=c.CLOSED_STDERR_CASE, replacement_output=list(f.CLOSED_STDERR_OUTPUT))
+        row['native']['case'] = c.CLOSED_STDERR_CASE
+        stdout = ('\n'.join(f.CLOSED_STDERR_OUTPUT) + '\n').encode()
+        row['native']['startup_streams'].update(stdout_bytes=len(stdout), stdout_sha256=c.reference(stdout)['sha256'])
+        row['actor_output_bytes'] = len(c.encoded(row['native'])) + len(stdout) + len(f.STREAM_STDERR) + 1024
+        for phase in ('admit', 'confirm'):
+            row['replacement_standard_slots'][phase]['slots'][2] = dict.fromkeys(f.server.STANDARD_SLOT_FIELDS, 0)
+        value['cases'].append(row)
+        value.update(format=10, case_count=5, ordinary_replacement_closed_stderr_qualified=True)
+        return value
+
+    def test_closed_stderr_markers_do_not_substitute_for_original_case(self):
+        def receive(lines, name):
+            actor = object.__new__(f.InitialActor)
+            actor.pending = bytearray(('\n'.join(lines) + '\n').encode()); actor.records = []
+            return actor.receive_replacement(name=name)
+        value = OrdinaryReplacementReceiptControls.native()
+        value['case'] = c.CLOSED_STDERR_CASE
+        stdout = ('\n'.join(f.CLOSED_STDERR_OUTPUT) + '\n').encode()
+        value['startup_streams'].update(stdout_bytes=len(stdout), stdout_sha256=c.reference(stdout)['sha256'])
+        lines = [*f.CLOSED_STDERR_OUTPUT, json.dumps(value)]
+        self.assertEqual(receive(lines, c.CLOSED_STDERR_CASE), (value, list(f.CLOSED_STDERR_OUTPUT)))
+        f.validate_native_replacement(value, list(f.CLOSED_STDERR_OUTPUT), name=c.CLOSED_STDERR_CASE)
+        for name, markers in ((c.REPLACEMENT_CASE, f.CLOSED_STDERR_OUTPUT),
+                              (c.CLOSED_STDERR_CASE, f.REPLACEMENT_OUTPUT), ('arbitrary-mask', f.CLOSED_STDERR_OUTPUT)):
+            with self.subTest(name=name), self.assertRaises(ValueError): receive([*markers, json.dumps(value)], name)
 
 
 class RecoveryControls(unittest.TestCase):

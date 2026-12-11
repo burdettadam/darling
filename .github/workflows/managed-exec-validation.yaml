@@ -130,7 +130,8 @@ jobs:
             --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
             --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 \
             --startup-pipe-streams --regular-file-read --directory-descriptions \
-            --directory-enumeration --path-queries --ordinary-replacement </dev/null
+            --directory-enumeration --path-queries --ordinary-replacement \
+            --ordinary-replacement-closed-stderr </dev/null
 
       - name: Run initial Mach-O and ordinary replacement cases in the fixed VM
         id: baseline
@@ -173,8 +174,9 @@ jobs:
               if outcome not in ('success', 'failure', 'cancelled', 'skipped'):
                   outcome = 'unavailable'
               summary.append('| ' + name + ' | ' + outcome + ' |')
-          summary += ['', 'This retains the initial Mach-O path-query baseline and adds one explicitly '
-                      'selected ordinary replacement case. A passing replacement receipt establishes only '
+          summary += ['', 'This retains the initial Mach-O path-query baseline and the original ordinary '
+                      'replacement case, and adds one explicitly selected closed-stderr replacement. '
+                      'A passing replacement receipt establishes only '
                       'that bounded handoff. Restricted startup, selected native fork, broader exec '
                       'coverage and unchanged sudo remain separate gates. Production selection remains off.',
                       '', 'No caches or artifact uploads are used. Bounded log excerpts follow in this step; '
@@ -183,6 +185,30 @@ jobs:
 
           # Project small per-case receipts before the bounded raw report excerpt.
           # Missing/invalid input is diagnostic only; original stage outcomes stand.
+          def canonical_bytes(value):
+              return len((json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode())
+
+          def receipt_boundaries(authority, initial):
+              # The parent adds exactly this member after receiving the namespace
+              # message. Report its encoded size separately, never as raw evidence.
+              namespace = {key: value for key, value in authority.items() if key != 'namespace_reaped'}
+              return {
+                  'format': 1,
+                  'namespace_before_parent_bytes': canonical_bytes(namespace)
+                      if authority.get('namespace_reaped') is True else None,
+                  'namespace_after_parent_bytes': canonical_bytes(authority),
+                  'namespace_producer_limit_bytes': 250 * 1024,
+                  'namespace_pipe_limit_bytes': 256 * 1024,
+                  'initial_result_bytes': canonical_bytes(initial),
+                  'initial_result_limit_bytes': {2: 24 * 1024, 3: 24 * 1024, 4: 24 * 1024,
+                      5: 24 * 1024, 6: 24 * 1024, 7: 24 * 1024, 8: 32 * 1024,
+                      9: 32 * 1024, 10: 48 * 1024}.get(initial.get('format')),
+                  'guest_stream_limit_bytes': 16 * 1024,
+                  'actor_combined_output_limit_bytes': 128 * 1024,
+                  'outer_file_limit_bytes': 2 * 1024 * 1024,
+                  'diagnostic_read_limit_bytes': 1024 * 1024,
+              }
+
           def standard_slot_summary(observation, phase=None):
               if not isinstance(observation, dict):
                   return None
@@ -257,7 +283,8 @@ jobs:
                       raise ValueError('initial case list is missing or exceeds diagnostic bound')
                   print(json.dumps({'native_report_bytes': len(raw_native),
                                     'native_report_sha256': hashlib.sha256(raw_native).hexdigest(),
-                                    'case_count': len(cases)}, sort_keys=True))
+                                    'case_count': len(cases),
+                                    'receipt_boundaries': receipt_boundaries(authority_report, initial_report)}, sort_keys=True))
                   for case in cases:
                       if not isinstance(case, dict):
                           raise ValueError('initial case is not an object')
@@ -265,6 +292,12 @@ jobs:
                                 'namespace_retired', 'prefix_fixture_removed', 'root_fixture_removed',
                                 'initial_descriptor_contract', 'payload_unchanged')
                       item = {key: case[key] for key in fields if key in case}
+                      item['receipt_bytes'] = canonical_bytes(case)
+                      actor_output = case.get('actor_output_bytes')
+                      if type(actor_output) is not int:
+                          diagnostics = case.get('actor_diagnostics')
+                          actor_output = diagnostics.get('output_bytes_observed') if isinstance(diagnostics, dict) else None
+                      item['actor_output_bytes'] = actor_output if type(actor_output) is int else None
                       # Native scalars include checks, signing, retirement and scoped qualification.
                       observed = case.get('native', {})
                       if isinstance(observed, dict):

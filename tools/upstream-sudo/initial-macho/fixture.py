@@ -52,6 +52,7 @@ REPLACEMENT_OUTPUT = (
     'MACH_ORDINARY_EXEC_PRE ids=1 taint_clear=1 input=1',
     'MACH_ORDINARY_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 taint_clear=1',
     'MACH_ORDINARY_EXEC_DONE stdin_eof=1')
+CLOSED_STDERR_OUTPUT = (REPLACEMENT_OUTPUT[0], REPLACEMENT_OUTPUT[1] + ' stderr_closed=1', REPLACEMENT_OUTPUT[2])
 NATIVE_TRUE = ('actual_server_loop', 'original_child_checkin', 'actual_process_thread',
                'guest_root_credentials', 'selected_owner_retained', 'client_reaped', 'registries_retired')
 CASE_TRUE = ('initial_descriptor_contract', 'independent_startup_observed', 'same_uid_sibling_refused',
@@ -60,10 +61,21 @@ CASE_TRUE = ('initial_descriptor_contract', 'independent_startup_observed', 'sam
              'root_fixture_removed', 'prefix_fixture_removed', 'payload_unchanged')
 MAX_RESULT = 24 * 1024
 MAX_REPLACEMENT_RESULT = 32 * 1024
+# Five-case format 10: two independently joined replacement receipts. Keep
+# the older four-case bound; this selected aggregate still uses the unchanged
+# 250 KiB namespace and 256 KiB child-to-parent transport contracts.
+MAX_CLOSED_STDERR_RESULT = 48 * 1024
+
+
+def replacement_output(name):
+    require(name in (contract.REPLACEMENT_CASE, contract.CLOSED_STDERR_CASE),
+            'unknown ordinary replacement case')
+    return CLOSED_STDERR_OUTPUT if name == contract.CLOSED_STDERR_CASE else REPLACEMENT_OUTPUT
 
 
 class InitialActor(startup.Actor):
-    def receive_replacement(self, *, seconds=45):
+    def receive_replacement(self, *, seconds=45, name=contract.REPLACEMENT_CASE):
+        expected = replacement_output(name)
         deadline, markers = time.monotonic() + seconds, []
         while True:
             while b'\n' not in self.pending:
@@ -71,8 +83,8 @@ class InitialActor(startup.Actor):
             raw, remainder = self.pending.split(b'\n', 1)
             self.pending = bytearray(remainder)
             self.last_record = bytes(raw)
-            if len(markers) < len(REPLACEMENT_OUTPUT):
-                require(raw.decode('ascii') == REPLACEMENT_OUTPUT[len(markers)],
+            if len(markers) < len(expected):
+                require(raw.decode('ascii') == expected[len(markers)],
                         'ordinary replacement guest marker is missing, repeated or out of order')
                 markers.append(raw.decode('ascii'))
                 continue
@@ -223,7 +235,7 @@ def validate_native_streams(value, name, stream_output, *, regular_file_read=Fal
     require(isinstance(value, dict) and set(value) == set(flags) |
             {'stdout_bytes', 'stderr_bytes', 'stdout_sha256', 'stderr_sha256', 'guest_contract_completed'} and
             all(value[key] is True for key in flags) and
-            value['guest_contract_completed'] is (name in ('signed', contract.REPLACEMENT_CASE)),
+            value['guest_contract_completed'] is (name in ('signed', contract.REPLACEMENT_CASE, contract.CLOSED_STDERR_CASE)),
             'startup stream handoff, guest execution or endpoint retirement is incomplete')
     stdout = ((POLICY + '\n' + MEMORY + '\n' + STAT + '\n' + STREAMS + '\n' +
                (FILES + '\n' if regular_file_read else '') +
@@ -231,15 +243,15 @@ def validate_native_streams(value, name, stream_output, *, regular_file_read=Fal
                (ENUMERATION + '\n' if directory_enumeration else '') +
                (PATH_QUERIES + '\n' if path_queries else '')).encode('ascii')
               if name == 'signed' else b'')
-    if name == contract.REPLACEMENT_CASE:
-        stdout = ('\n'.join(REPLACEMENT_OUTPUT) + '\n').encode('ascii')
+    if name in (contract.REPLACEMENT_CASE, contract.CLOSED_STDERR_CASE):
+        stdout = ('\n'.join(replacement_output(name)) + '\n').encode('ascii')
     for channel in ('stdout', 'stderr'):
         contract.validate_reference({'bytes': value[channel + '_bytes'], 'sha256': value[channel + '_sha256']},
                                     startup.MAX_OUTPUT)
     require(reference(stdout) == {'bytes': value['stdout_bytes'], 'sha256': value['stdout_sha256']} and
             stream_output == (STREAMS if name == 'signed' else None),
             'startup stdout is not the complete observed guest contract')
-    if name in ('signed', contract.REPLACEMENT_CASE):
+    if name in ('signed', contract.REPLACEMENT_CASE, contract.CLOSED_STDERR_CASE):
         require(reference(STREAM_STDERR) == {'bytes': value['stderr_bytes'], 'sha256': value['stderr_sha256']},
                 'startup stderr did not carry the distinct guest bytes')
     else:
@@ -259,18 +271,19 @@ def validate_native_initial_memory(value):
     return value
 
 
-def validate_native_replacement(value, markers):
+def validate_native_replacement(value, markers, *, name=contract.REPLACEMENT_CASE):
+    expected = replacement_output(name)
     require(isinstance(value, dict) and set(value) == {'passed', 'case', 'checks', 'child_status',
         'signing_status', 'signing_policy', 'signing_initial_generation', 'signing_generation', *NATIVE_TRUE,
         'public_guest_file_syscalls_qualified', 'managed_exec_qualified', 'startup_streams',
         'initial_image_memory', 'ordinary_replacement'} and value['passed'] is True and
-        value['case'] == contract.REPLACEMENT_CASE and type(value['checks']) is int and value['checks'] > 0 and
-        all(value[key] is True for key in NATIVE_TRUE) and markers == list(REPLACEMENT_OUTPUT) and
+        value['case'] == name and type(value['checks']) is int and value['checks'] > 0 and
+        all(value[key] is True for key in NATIVE_TRUE) and markers == list(expected) and
         type(value['child_status']) is int and value['child_status'] == 0 and
         value['public_guest_file_syscalls_qualified'] is False and value['managed_exec_qualified'] is False,
         'ordinary selected replacement execution is incomplete or widened')
     validate_native_initial_memory(value['initial_image_memory'])
-    validate_native_streams(value['startup_streams'], contract.REPLACEMENT_CASE, None)
+    validate_native_streams(value['startup_streams'], name, None)
     record = value['ordinary_replacement']
     integers = {'format', 'native_process', 'process_identity', 'attempt', 'image_sequence', 'last_exec_attempt',
                 'signing_initial_generation', 'signing_generation', 'signing_status', 'signing_policy'}
@@ -323,7 +336,8 @@ def validate_replacement_capture(native, transport):
             'ordinary replacement does not join exactly one fresh matching supervisor capture')
 
 
-def _validate_replacement_standard_slot_phase(value, phase, native, transport, external):
+def _validate_replacement_standard_slot_phase(value, phase, native, transport, external, name):
+    replacement_output(name)
     fields = {'format', 'scope', 'child_pid', 'process_identity', 'image_sequence', 'attempt', 'phase',
         'outer_actor_pid', 'outer_child_pid', 'source_identity', 'source_executable', 'slots',
         'private_proc_readonly', 'original_child_pidfd_bound', 'post_exec_source_matched', 'one_response_sent',
@@ -353,10 +367,14 @@ def _validate_replacement_standard_slot_phase(value, phase, native, transport, e
             value['source_executable'] == transport['source_executable'],
             'replacement standard slots do not join the completed attempt and retained loader source')
     rows = server.validate_standard_slot_rows(value['slots'])
-    # This ordinary fixture retains its three original pipes. The independent
+    # Each ordinary case has an exact fixture-owned layout. The independent
     # samples describe the two selected phases. Their metadata does not prove
     # table quiescence or identity of the underlying open descriptions.
-    for row, pipe in zip(rows, external['startup_pipe_inventory']['channels']):
+    for slot, (row, pipe) in enumerate(zip(rows, external['startup_pipe_inventory']['channels'])):
+        if name == contract.CLOSED_STDERR_CASE and slot == 2:
+            require(row == dict.fromkeys(server.STANDARD_SLOT_FIELDS, 0),
+                    'closed stderr was reopened or has noncanonical metadata')
+            continue
         require(row['present'] == 1 and row['descriptor_flags'] == 0 and
                 stat.S_ISFIFO(row['mode']) and row['rdev'] == 0 and
                 row['device'] == pipe['device'] and row['inode'] == pipe['inode'] and
@@ -366,11 +384,11 @@ def _validate_replacement_standard_slot_phase(value, phase, native, transport, e
     return value
 
 
-def validate_replacement_standard_slots(value, native, transport, external):
+def validate_replacement_standard_slots(value, native, transport, external, *, name=contract.REPLACEMENT_CASE):
     require(isinstance(value, dict) and set(value) == {'admit', 'confirm'},
             'ordinary replacement requires both standard slot phase observations')
-    before = _validate_replacement_standard_slot_phase(value['admit'], 2, native, transport, external)
-    after = _validate_replacement_standard_slot_phase(value['confirm'], 3, native, transport, external)
+    before = _validate_replacement_standard_slot_phase(value['admit'], 2, native, transport, external, name)
+    after = _validate_replacement_standard_slot_phase(value['confirm'], 3, native, transport, external, name)
     require(before['slots'] == after['slots'],
             'ordinary preserve plan changed its observed slots or closed-slot mask')
     # Both observations join the same native completed attempt above. Process
@@ -625,7 +643,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
     directories = binding.get('directory_descriptions', False)
     enumeration = binding.get('directory_enumeration', False)
     paths = binding.get('path_queries', False)
-    replacement = name == contract.REPLACEMENT_CASE
+    replacement = name in (contract.REPLACEMENT_CASE, contract.CLOSED_STDERR_CASE)
+    closed_stderr = name == contract.CLOSED_STDERR_CASE
     image_name = 'signed' if replacement else name
     result = {'name': name, 'status': 'failed', 'image': binding['images'][image_name],
               **{key: False for key in CASE_TRUE}}
@@ -642,6 +661,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                 'replacement memory provisioning requires regular-file delivery')
         require(not replacement or (binding.get('ordinary_replacement') is True and paths and replacement_memory),
                 'ordinary replacement requires its bound image, composed profile and explicit memory owner')
+        require(not closed_stderr or binding.get('ordinary_replacement_closed_stderr') is True,
+                'closed stderr requires its explicitly bound ordinary profile')
         contract.verify_payload(binding, contract.PAYLOAD)
         case_root = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))
         pin = os.open(case_root, native.DIRECTORY)
@@ -678,7 +699,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
         if paths:
             command.append('--path-queries')
         if replacement:
-            command.append('--ordinary-replacement')
+            command.append('--ordinary-replacement-closed-stderr' if closed_stderr else '--ordinary-replacement')
         result['command'] = reference(encoded(command))
         actor = InitialActor(command, memory_owner_socket=memory_owner.child if memory_owner else None,
                              initial_image_memory=files,
@@ -714,8 +735,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                 actor.serve_memory_replacements(replacement_owner, result['initial_image_memory_handoff'])
                 result['replacement_image_memory_transport'] = replacement_owner.proof
         if replacement:
-            observed, markers = actor.receive_replacement()
-            result['native'] = validate_native_replacement(observed, markers)
+            observed, markers = actor.receive_replacement(name=name)
+            result['native'] = validate_native_replacement(observed, markers, name=name)
             result['replacement_output'] = markers
             result['replacement_standard_slots'] = {'admit': replacement_owner.standard_slots,
                 'confirm': replacement_owner.confirmed_standard_slots}
@@ -756,7 +777,10 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
         # code. Successful registration plus the bounded source/ownership gate
         # is required in every case, including the two refused images.
         result['initial_descriptor_contract'] = True
-        actor.kill_parent(); terminal = actor.finish(-signal.SIGKILL); actor.close(); actor = None
+        actor.kill_parent(); terminal = actor.finish(-signal.SIGKILL)
+        if closed_stderr:
+            result['actor_output_bytes'] = actor.output_bytes
+        actor.close(); actor = None
         if replacement_owner is not None:
             replacement_owner.close()
             validate_replacement_memory_transport(result['replacement_image_memory_transport'],
@@ -764,7 +788,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
             if replacement:
                 validate_replacement_capture(result['native'], result['replacement_image_memory_transport'])
                 validate_replacement_standard_slots(result['replacement_standard_slots'], result['native'],
-                    result['replacement_image_memory_transport'], result['external'])
+                    result['replacement_image_memory_transport'], result['external'], name=name)
                 validate_native_exec_observation(result['native_exec_observation'], result['native'],
                     result['initial_image_memory_handoff'], result['replacement_image_memory_transport'],
                     result['replacement_standard_slots'])
@@ -844,6 +868,7 @@ def validate_result(result, binding=None):
     enumeration = isinstance(result, dict) and 'directory_enumeration_qualified' in result
     paths = isinstance(result, dict) and 'path_queries_qualified' in result
     replacement = isinstance(result, dict) and 'ordinary_replacement_qualified' in result
+    closed_stderr = isinstance(result, dict) and 'ordinary_replacement_closed_stderr_qualified' in result
     require(isinstance(result, dict) and set(result) == {'format', 'status', 'binding', 'case_count', 'cases',
         'initial_macho_joined', 'macho_initial_execution_qualified', *contract.FALSE_SCOPES} |
         ({'startup_pipe_streams_qualified'} if streams else set()) |
@@ -851,15 +876,17 @@ def validate_result(result, binding=None):
         ({'directory_descriptions_qualified'} if directories else set()) |
         ({'directory_enumeration_qualified'} if enumeration else set()) |
         ({'path_queries_qualified'} if paths else set()) |
-        ({'ordinary_replacement_qualified'} if replacement else set()) and
+        ({'ordinary_replacement_qualified'} if replacement else set()) |
+        ({'ordinary_replacement_closed_stderr_qualified'} if closed_stderr else set()) and
         (not streams or result['startup_pipe_streams_qualified'] is True) and
         (not files or (streams and binding is not None and result['regular_file_read_qualified'] is True)) and
         (not directories or (files and binding is not None and result['directory_descriptions_qualified'] is True)) and
         (not enumeration or (directories and binding is not None and result['directory_enumeration_qualified'] is True)) and
         (not paths or (enumeration and binding is not None and result['path_queries_qualified'] is True)) and
         (not replacement or (paths and binding is not None and result['ordinary_replacement_qualified'] is True)) and
-        type(result['format']) is int and result['format'] == (9 if replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2) and result['status'] == 'completed' and
-        type(result['case_count']) is int and result['case_count'] == (4 if replacement else 3) and
+        (not closed_stderr or (replacement and result['ordinary_replacement_closed_stderr_qualified'] is True)) and
+        type(result['format']) is int and result['format'] == (10 if closed_stderr else 9 if replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2) and result['status'] == 'completed' and
+        type(result['case_count']) is int and result['case_count'] == (5 if closed_stderr else 4 if replacement else 3) and
         result['initial_macho_joined'] is True and result['macho_initial_execution_qualified'] is True and
         all(result[key] is False for key in contract.FALSE_SCOPES), 'initial Mach-O qualification is incomplete or widened')
     contract.validate_reference(result['binding'], contract.MAX_RECEIPT)
@@ -871,13 +898,15 @@ def validate_result(result, binding=None):
                 directories is binding.get('directory_descriptions', False) and
                 enumeration is binding.get('directory_enumeration', False) and
                 paths is binding.get('path_queries', False) and
-                replacement is binding.get('ordinary_replacement', False),
+                replacement is binding.get('ordinary_replacement', False) and
+                closed_stderr is binding.get('ordinary_replacement_closed_stderr', False),
                 'initial execution does not join bound payload or startup-stream profile')
-    names = list(contract.CASES) + ([contract.REPLACEMENT_CASE] if replacement else [])
+    names = list(contract.CASES) + ([contract.REPLACEMENT_CASE] if replacement else []) + (
+        [contract.CLOSED_STDERR_CASE] if closed_stderr else [])
     require(isinstance(result['cases'], list) and [row.get('name') for row in result['cases']] == names,
         'initial positive/negative execution cases differ')
     for row in result['cases']:
-        ordinary = row.get('name') == contract.REPLACEMENT_CASE
+        ordinary = row.get('name') in (contract.REPLACEMENT_CASE, contract.CLOSED_STDERR_CASE)
         replacement_memory = isinstance(row, dict) and 'replacement_image_memory_transport' in row
         require(not replacement_memory or files, 'replacement transport has no initial memory profile')
         require(not ordinary or replacement_memory, 'ordinary replacement has no capture transport')
@@ -889,13 +918,17 @@ def validate_result(result, binding=None):
             ({'enumeration_output'} if enumeration else set()) |
             ({'path_query_output'} if paths else set()) |
             ({'replacement_image_memory_transport'} if replacement_memory else set()) |
-            ({'replacement_image', 'replacement_output', 'replacement_standard_slots', 'native_exec_observation'} if ordinary else set()) and row['status'] == 'completed' and
+            ({'replacement_image', 'replacement_output', 'replacement_standard_slots', 'native_exec_observation'} if ordinary else set()) |
+            ({'actor_output_bytes'} if row.get('name') == contract.CLOSED_STDERR_CASE else set()) and row['status'] == 'completed' and
             all(row[key] is True for key in CASE_TRUE), 'initial execution case or cleanup incomplete')
         if ordinary:
-            validate_native_replacement(row['native'], row['replacement_output'])
+            validate_native_replacement(row['native'], row['replacement_output'], name=row['name'])
             require(all(row[key] is None for key in ('policy_output', 'memory_output', 'stat_output',
                 'stream_output', 'file_output', 'directory_output', 'enumeration_output', 'path_query_output')),
                 'ordinary replacement reported unrelated initial guest controls')
+            if row['name'] == contract.CLOSED_STDERR_CASE:
+                require(type(row['actor_output_bytes']) is int and 0 < row['actor_output_bytes'] <= startup.MAX_OUTPUT,
+                        'closed-stderr actor output exceeded its unchanged stream bound')
         else:
             validate_native(row['native'], row['name'], row['policy_output'], row['memory_output'], row['stat_output'],
                             startup_streams=streams, stream_output=row.get('stream_output'),
@@ -914,7 +947,7 @@ def validate_result(result, binding=None):
             if ordinary:
                 validate_replacement_capture(row['native'], row['replacement_image_memory_transport'])
                 validate_replacement_standard_slots(row['replacement_standard_slots'], row['native'],
-                    row['replacement_image_memory_transport'], row['external'])
+                    row['replacement_image_memory_transport'], row['external'], name=row['name'])
                 validate_native_exec_observation(row['native_exec_observation'], row['native'],
                     row['initial_image_memory_handoff'], row['replacement_image_memory_transport'],
                     row['replacement_standard_slots'])
@@ -936,18 +969,27 @@ def validate_result(result, binding=None):
             if ordinary:
                 require(row['replacement_image'] == binding['images'][contract.REPLACEMENT_IMAGE],
                         'executed replacement image does not join core build')
-    require(len(encoded(result)) <= (MAX_REPLACEMENT_RESULT if replacement else MAX_RESULT),
+    require(len(encoded(result)) <= (MAX_CLOSED_STDERR_RESULT if closed_stderr else
+                                    MAX_REPLACEMENT_RESULT if replacement else MAX_RESULT),
             'initial execution receipt exceeds bounded transport profile')
     return result
 
 
-def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replacement=False):
+def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replacement=False,
+              ordinary_replacement_closed_stderr=False):
     binding = contract.validate_binding(fixture['initial_macho'])
     require(type(ordinary_replacement) is bool and ordinary_replacement is binding.get('ordinary_replacement', False),
             'ordinary replacement must be explicitly selected by its bound authority profile')
+    require(type(ordinary_replacement_closed_stderr) is bool and
+            ordinary_replacement_closed_stderr is binding.get('ordinary_replacement_closed_stderr', False) and
+            (not ordinary_replacement_closed_stderr or ordinary_replacement),
+            'closed stderr must be explicitly selected by its bound authority profile')
     rows = [run_case(Path(root), fixture, uid, gid, name, memory_proc_root=memory_proc_root) for name in contract.CASES]
     if ordinary_replacement:
         rows.append(run_case(Path(root), fixture, uid, gid, contract.REPLACEMENT_CASE,
+                             memory_proc_root=memory_proc_root, replacement_memory=True))
+    if ordinary_replacement_closed_stderr:
+        rows.append(run_case(Path(root), fixture, uid, gid, contract.CLOSED_STDERR_CASE,
                              memory_proc_root=memory_proc_root, replacement_memory=True))
     passed = all(row['status'] == 'completed' and all(row[key] is True for key in CASE_TRUE) for row in rows)
     streams = binding.get('startup_pipe_streams', False)
@@ -955,7 +997,7 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
     directories = binding.get('directory_descriptions', False)
     enumeration = binding.get('directory_enumeration', False)
     paths = binding.get('path_queries', False)
-    result = {'format': 9 if ordinary_replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
+    result = {'format': 10 if ordinary_replacement_closed_stderr else 9 if ordinary_replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
         'case_count': len(rows), 'cases': rows, 'initial_macho_joined': passed,
         'macho_initial_execution_qualified': passed, **{key: False for key in contract.FALSE_SCOPES}}
     if streams:
@@ -970,6 +1012,8 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
         result['path_queries_qualified'] = passed
     if ordinary_replacement:
         result['ordinary_replacement_qualified'] = passed
+    if ordinary_replacement_closed_stderr:
+        result['ordinary_replacement_closed_stderr_qualified'] = passed
     if passed:
         validate_result(result, binding)
     return result

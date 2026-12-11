@@ -24,6 +24,11 @@
 #error "Ordinary replacement acceptance requires the composed path-query build"
 #endif
 
+#if defined(DARLING_POLICY_REPLACEMENT_CLOSED_STDERR) && \
+    !defined(DARLING_POLICY_ORDINARY_REPLACEMENT) && !defined(DARLING_POLICY_REPLACEMENT_TARGET)
+#error "Closed-stderr acceptance requires the ordinary caller or replacement target"
+#endif
+
 #if defined(DARLING_POLICY_ORDINARY_REPLACEMENT) || defined(DARLING_POLICY_REPLACEMENT_TARGET)
 #include <errno.h>
 #include <fcntl.h>
@@ -1707,13 +1712,24 @@ static int replacement_failure(const char *step)
 #endif
 
 #ifdef DARLING_POLICY_ORDINARY_REPLACEMENT
-static int ordinary_replacement_command(void)
+static int ordinary_replacement_command(int closed_stderr)
 {
     static const char expected[] = "Darling startup input\n";
     static const char error_marker[] = "MACH_STARTUP_STDERR\n";
     char input[sizeof(expected) - 1], token, process[32];
-    char *const arguments[] = {"/bin/replacement", "replacement-post", process, NULL};
-    char *const environment[] = {"DARLING_REPLACEMENT_FIXTURE=ordinary-v1", NULL};
+    char *const arguments[] = {"/bin/replacement",
+#ifdef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
+        closed_stderr ? "replacement-post-closed-stderr" :
+#endif
+        "replacement-post", process, NULL};
+    char *const environment[] = {
+#ifdef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
+        closed_stderr ? "DARLING_REPLACEMENT_FIXTURE=ordinary-closed-stderr-v1" :
+#endif
+        "DARLING_REPLACEMENT_FIXTURE=ordinary-v1", NULL};
+#ifndef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
+    (void)closed_stderr;
+#endif
     int length = snprintf(process, sizeof(process), "%ld", (long)getpid());
     if (length <= 0 || (size_t)length >= sizeof(process) || !replacement_identity())
         return replacement_failure("initial identity");
@@ -1724,6 +1740,15 @@ static int ordinary_replacement_command(void)
         return replacement_failure("pre-exec marker");
     if (replacement_read(&token, 1) != 0 || token != 'E')
         return replacement_failure("pre-exec release");
+#ifdef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
+    if (closed_stderr) {
+        if (close(STDERR_FILENO) != 0)
+            return replacement_failure("close stderr before exec");
+        errno = 0;
+        if (fcntl(STDERR_FILENO, F_GETFD) != -1 || errno != EBADF)
+            return replacement_failure("closed stderr before exec");
+    }
+#endif
     execve(arguments[0], arguments, environment);
     return replacement_failure("execve");
 }
@@ -1733,18 +1758,39 @@ static int ordinary_replacement_command(void)
 static int ordinary_replacement_post(int argc, char **argv)
 {
     char process[32], token;
+    const char *mode = "replacement-post", *expected_environment = "ordinary-v1";
+    const char *post_marker = "MACH_ORDINARY_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 taint_clear=1";
+#ifdef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
+    const int closed_stderr = argc == 3 && strcmp(argv[1], "replacement-post-closed-stderr") == 0;
+    if (closed_stderr) {
+        mode = "replacement-post-closed-stderr";
+        expected_environment = "ordinary-closed-stderr-v1";
+        post_marker = "MACH_ORDINARY_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 taint_clear=1 stderr_closed=1";
+    }
+#endif
     const char *environment = getenv("DARLING_REPLACEMENT_FIXTURE");
     int length = snprintf(process, sizeof(process), "%ld", (long)getpid());
-    if (argc != 3 || strcmp(argv[0], "/bin/replacement") != 0 || strcmp(argv[1], "replacement-post") != 0 ||
+    if (argc != 3 || strcmp(argv[0], "/bin/replacement") != 0 || strcmp(argv[1], mode) != 0 ||
             length <= 0 || (size_t)length >= sizeof(process) || strcmp(argv[2], process) != 0 ||
-            !environment || strcmp(environment, "ordinary-v1") != 0 || !replacement_identity())
+            !environment || strcmp(environment, expected_environment) != 0 || !replacement_identity())
         return replacement_failure("post-exec arguments, environment or identity");
     for (int descriptor = 0; descriptor < 3; ++descriptor) {
         struct stat state;
+#ifdef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
+        if (closed_stderr && descriptor == STDERR_FILENO) {
+            errno = 0;
+            if (fstat(descriptor, &state) != -1 || errno != EBADF)
+                return replacement_failure("closed stderr after exec");
+            errno = 0;
+            if (fcntl(descriptor, F_GETFD) != -1 || errno != EBADF)
+                return replacement_failure("closed stderr flags after exec");
+            continue;
+        }
+#endif
         if (fstat(descriptor, &state) != 0 || !S_ISFIFO(state.st_mode) || fcntl(descriptor, F_GETFD) != 0)
             return replacement_failure("inherited standard streams");
     }
-    if (puts("MACH_ORDINARY_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 taint_clear=1") < 0 || fflush(stdout) != 0)
+    if (puts(post_marker) < 0 || fflush(stdout) != 0)
         return replacement_failure("post-exec marker");
     if (replacement_read(&token, 1) != 0 || token != 'X' || read(STDIN_FILENO, &token, 1) != 0)
         return replacement_failure("post-exec release and EOF");
@@ -1761,7 +1807,11 @@ int main(int argc, char **argv)
 #endif
 #ifdef DARLING_POLICY_ORDINARY_REPLACEMENT
     if (argc == 2 && strcmp(argv[1], "caller-ordinary-replacement") == 0)
-        return ordinary_replacement_command();
+        return ordinary_replacement_command(0);
+#ifdef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
+    if (argc == 2 && strcmp(argv[1], "caller-ordinary-replacement-closed-stderr") == 0)
+        return ordinary_replacement_command(1);
+#endif
 #endif
     int memory = 0;
 #ifdef DARLING_POLICY_MACH_VM

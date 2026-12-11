@@ -2,8 +2,9 @@
 // the production Server and mldr. The optional stream profile adds only
 // startup-owned pipes. The separate regular-read profile retains the initial
 // image's memory owner and joins selected regular-file reads to those streams.
-// One explicit ordinary-replacement case reuses those streams as live-image
-// barriers; the original initial-only cases retain their independent checks.
+// Explicit ordinary-replacement cases reuse those streams as live-image
+// barriers; the closed-stderr case closes only that slot before replacement.
+// The original initial-only cases retain their independent checks.
 #include <darlingserver/server.hpp>
 #include <darlingserver/process.hpp>
 #include <darlingserver/thread.hpp>
@@ -60,6 +61,7 @@ constexpr const char* streamInput = "Darling startup input\n";
 constexpr const char* streamError = "MACH_STARTUP_STDERR\n";
 constexpr const char* ordinaryExecPre = "MACH_ORDINARY_EXEC_PRE ids=1 taint_clear=1 input=1\n";
 constexpr const char* ordinaryExecPost = "MACH_ORDINARY_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 taint_clear=1\n";
+constexpr const char* ordinaryExecPostClosedStderr = "MACH_ORDINARY_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 taint_clear=1 stderr_closed=1\n";
 constexpr const char* ordinaryExecDone = "MACH_ORDINARY_EXEC_DONE stdin_eof=1\n";
 void require(bool value, const char* label) {
     if (!value) throw std::runtime_error(label);
@@ -301,7 +303,7 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
 
 [[noreturn]] void child(int control, char** argv, uid_t uid, gid_t gid, bool pipeStreams,
         bool regularRead, bool directoryDescriptions, bool directoryEnumeration, bool pathQueries,
-        bool ordinaryReplacement) {
+        bool ordinaryReplacement, bool closedStderr) {
     try {
         require(getpid() == 1 && getppid() == 0, "original child is PID namespace init");
         require(prctl(PR_CAP_AMBIENT, PR_CAP_AMBIENT_CLEAR_ALL, 0, 0, 0) == 0 && prctl(PR_SET_KEEPCAPS, 0) == 0 &&
@@ -338,7 +340,8 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
         // runtime. Direct exec preserves /proc/self/exe for mldr's unchanged
         // layout retry path. argv[1] is diagnostic: the sealed FD supplies it.
         execl(argv[14], argv[14],
-            "/initial-policy-caller", ordinaryReplacement ? "caller-ordinary-replacement" :
+            "/initial-policy-caller", closedStderr ? "caller-ordinary-replacement-closed-stderr" :
+                ordinaryReplacement ? "caller-ordinary-replacement" :
                 pathQueries ? "caller-path-queries" : directoryEnumeration ? "caller-enumeration" :
                 directoryDescriptions ? "caller-directories" :
                 regularRead ? "caller-files" : pipeStreams ? "caller-streams" : "caller-memory",
@@ -350,9 +353,10 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
 }
 
 void observe(Server* server, pid_t childPid, int control, std::string caseName,
-        bool pipeStreams, bool regularRead, bool ordinaryReplacement, StartupPipePeers peers) {
+        bool pipeStreams, bool regularRead, bool ordinaryReplacement, bool closedStderr, StartupPipePeers peers) {
     try {
         StreamCapture streams(std::move(peers));
+        const char* postMarker = closedStderr ? ordinaryExecPostClosedStderr : ordinaryExecPost;
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(35);
         std::shared_ptr<Process> process;
         std::shared_ptr<Thread> thread;
@@ -424,8 +428,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                         preReleased = true;
                     }
                 }
-                if (!postReleased && streams.output.find(ordinaryExecPost) != std::string::npos) {
-                    require(preReleased && streams.output == std::string(ordinaryExecPre) + ordinaryExecPost,
+                if (!postReleased && streams.output.find(postMarker) != std::string::npos) {
+                    require(preReleased && streams.output == std::string(ordinaryExecPre) + postMarker,
                         "post-exec marker follows the exact released initial image");
                     auto currentProcess = processRegistry().lookupEntryByID(childPid);
                     auto currentThread = threadRegistry().lookupEntryByID(childPid);
@@ -481,7 +485,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
             "actual Process signing generation matches its explicit initial or replacement mode");
         if (ordinaryReplacement)
             require(preReleased && postReleased && streams.output ==
-                std::string(ordinaryExecPre) + ordinaryExecPost + ordinaryExecDone,
+                std::string(ordinaryExecPre) + postMarker + ordinaryExecDone,
                 "one pre-image and one post-image guest complete the bounded ordinary replacement handshake");
         const bool signedCase = caseName == "signed" || ordinaryReplacement;
         const uint32_t expected = signedCase ? dserver_cs_status_valid : caseName == "unsigned" ?
@@ -564,7 +568,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
 
 int main(int argc, char** argv) {
     try {
-        const bool ordinaryReplacement = argc == 25 && !strcmp(argv[24], "--ordinary-replacement");
+        const bool closedStderr = argc == 25 && !strcmp(argv[24], "--ordinary-replacement-closed-stderr");
+        const bool ordinaryReplacement = closedStderr || (argc == 25 && !strcmp(argv[24], "--ordinary-replacement"));
         const bool pathQueries = (argc == 24 || ordinaryReplacement) && !strcmp(argv[23], "--path-queries");
         const bool directoryEnumeration = (argc == 23 || pathQueries) && !strcmp(argv[22], "--directory-enumeration");
         const bool directoryDescriptions = (argc == 22 || directoryEnumeration) && !strcmp(argv[21], "--directory-descriptions");
@@ -574,7 +579,9 @@ int main(int argc, char** argv) {
         for (int index : {2, 5, 7, 10, 11, 12, 14, 15, 16}) require(argv[index][0] == '/', "absolute fixture input");
         const std::string caseName(argv[18]);
         require((caseName == "signed" || caseName == "unsigned" || caseName == "tampered" ||
-                caseName == "ordinary-replacement") && ordinaryReplacement == (caseName == "ordinary-replacement") &&
+                caseName == "ordinary-replacement" || caseName == "ordinary-replacement-closed-stderr") &&
+            ordinaryReplacement == (caseName == "ordinary-replacement" || caseName == "ordinary-replacement-closed-stderr") &&
+            closedStderr == (caseName == "ordinary-replacement-closed-stderr") &&
             std::string(argv[14]) == std::string(payload) + "/runtime/usr/libexec/darling/mldr" &&
             std::string(argv[15]) == std::string(payload) + "/runtime" &&
             std::string(argv[16]) == std::string(payload) + "/images/" + (ordinaryReplacement ? "signed" : caseName),
@@ -639,7 +646,7 @@ int main(int argc, char** argv) {
         if (!childPid) {
             close(pair[0]); directories.reset(); memoryChannel = FD(); replacementMemoryChannel = FD();
             child(pair[1], argv, uid, gid, pipeStreams, regularRead, directoryDescriptions, directoryEnumeration,
-                pathQueries, ordinaryReplacement);
+                pathQueries, ordinaryReplacement, closedStderr);
         }
         close(pair[1]); expectByte(pair[0], 'R');
         auto memoryChannelReceipt = regularRead ?
@@ -734,7 +741,7 @@ int main(int argc, char** argv) {
             }
         }
         std::thread(observe, server, childPid, pair[0], caseName, pipeStreams, regularRead,
-            ordinaryReplacement, std::move(pipePeers)).detach();
+            ordinaryReplacement, closedStderr, std::move(pipePeers)).detach();
         okay(childGuard.allowReady(), "release original child only after actual Server readiness");
         server->start(); throw std::runtime_error("actual Server loop returned");
     } catch (const std::exception& error) {

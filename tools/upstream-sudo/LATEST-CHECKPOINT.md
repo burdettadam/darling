@@ -3,8 +3,9 @@
 **The ordinary fixture now binds initial/replacement memory capture to real
 Linux exec events and samples Admit/Confirm during owned stops. Confirm must
 detach this observer and restore the supervisor signal mask before replying.
-Local contracts and all ten real hosted native controls pass; the combined
-guest path remains a separate gate. Restricted startup stays inactive. Unchanged sudo remains
+The combined format-9 guest path passed at `9b3449ea4f628bfccfd6aeafe32a1d892fb540d9`.
+The next explicitly bound case preserves a closed stderr; its guest result
+remains a separate gate. Restricted startup stays inactive. Unchanged sudo remains
 NOT_QUALIFIED: 9 passed / 10 failed / 5 not run. Production switches stay OFF.**
 
 Read [the current increment](ORDINARY-NATIVE-EXEC-2026-12-11.md) for ownership,
@@ -13,6 +14,10 @@ implementation, validation and remaining limits, and the
 concrete pre-send startup defect exposed by guest validation. The preceding LATEST is
 preserved in [ordinary descriptor-plan history](CHECKPOINT-HISTORY-THROUGH-ORDINARY-STANDARD-PLAN.md).
 Older reports and failed evidence remain unchanged.
+
+The next [closed-stderr fixture increment](ORDINARY-CLOSED-STDERR-2026-12-11.md)
+retains all four current cases and adds only one exact selected layout. It
+reuses the same Process plan, native observer, installer and Confirm path.
 
 ## Source and contracts
 
@@ -24,9 +29,9 @@ XNU remains `96b5c80398cfea7bf3055ef350c2bbe5cfdf0393`. dyld remains
 `ce064518c001bd6ed28266b86ce5465cd3aeb83c`.
 
 Private exec protocol 6, startup contract 3, ENV1, memory formats 1/2 and
-supervisor format 3 are unchanged. Only the ordinary fixture result advances
-to format 9, adding its independently validated native-event receipt. Existing
-initial-only result formats and binding format 7 remain unchanged.
+supervisor format 3 are unchanged. Existing ordinary result format 9 and binding
+format 7 remain unchanged. The explicitly selected five-case fixture uses binding
+format 8 and result format 10; no production protocol or component gitlink changes.
 
 ## Validation ledger at source preparation
 
@@ -37,7 +42,8 @@ initial-only result formats and binding format 7 remain unchanged.
 | Loader production RPC integration | Missing atomic receive hook corrected. Actual generated wrapper with production hooks passes 49 checks; pinned old hook reproduces pre-send refusal. Loader/diagnostic controls pass 65/32/82. |
 | Descriptor-plan guest | [Run 48813012830](https://github.com/burdettadam/darling/actions/runs/48813012830) failed at marker `96e9d37b4d73eaf2035273df0372fa42bacb2c9b`. The three initial cases passed; ordinary startup failed after replacement capture and before a completed supervisor phase sample. This is format 8, before the native observer. |
 | Earlier observation-only guest baseline | [Run 48801677219](https://github.com/burdettadam/darling/actions/runs/48801677219) passed its four cases at root `1c39b2f9a71f417876d9d92c22a28c19b6b893d2`. |
-| Combined format-9 guest | [Run 48824163802](https://github.com/burdettadam/darling/actions/runs/48824163802) stopped in the focused test stage at `c14531c31b4a69ed39e6b21863f4dc77778e4d20`; core/VM were skipped. A manually constructed diagnostic test actor omitted the new absent-observer field. That fixture is corrected; all 67 initial Mach-O contract tests now pass locally. Exact-source guest retry remains required. |
+| Combined format-9 guest | [Run 48830290120](https://github.com/burdettadam/darling/actions/runs/48830290120) passed at `9b3449ea4f628bfccfd6aeafe32a1d892fb540d9`: all 17 focused groups, production core, and four VM cases. Both ordinary phase samples retain all three pipes, one replacement memory capture joins two native events, and Confirm detaches the owned observer. Cleanup and signal-mask restoration passed. Earlier run 48824163802 stopped at a manually constructed diagnostic test actor's missing field; that fixture-only failure remains preserved. |
+| Closed-stderr ordinary extension | Implementation adds an explicitly selected fifth case, exact mask 3 at Admit/Confirm, and guest EBADF for slot 2. Local profile/receipt controls pass; exact-source five-case guest validation is required. |
 | Restricted startup / executable privileges | Gated. Own native detach does not establish Mach observer retirement or restricted disposition. |
 | Restricted standard-slot repair | Trusted null resource and shared installer exist; ordinary preservation does not fill closed slots. |
 | Selected native fork / child execution | Authenticated native birth and child-owned memory/channel lifetime remain gated. |
@@ -52,16 +58,15 @@ recording results.
 
 ## Next work and recovery
 
-Validate the combined ordinary fixture and corrected production receive hook
-at their exact source. Continuous
+Validate the selected closed-stderr extension at its exact source. Continuous
 quiescence, Mach observer transition, restricted slot disposition, selected
 child lifecycle and unchanged sudo/plugins remain distinct work. Reuse existing
 owners, captures, registries and transaction machinery.
 
 The durable recovery ZIP's comment identifies its current pointer. v32 records
 the published native observer and loader transport fixes, with run 48824163802
-still pending at that snapshot. Its later focused-test failure and the corrected
-fixture must be appended without rewriting that history. Restore repository sources from pinned
+still pending at that snapshot. Its later focused-test failure, the corrected
+fixture and successful retry must be appended without rewriting that history. Restore repository sources from pinned
 fork commits, not evidence-only recovery entries. Follow
 [bounded publication](CHECKPOINT-PUBLICATION.md): exact parents/trees, expected
 head lease and readback verification.

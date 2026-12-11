@@ -1,5 +1,11 @@
 # Selected loader startup transport integration
 
+The combined production guest gate passed in
+[run 48830290120](https://github.com/burdettadam/darling/actions/runs/48830290120)
+at `9b3449ea4f628bfccfd6aeafe32a1d892fb540d9`: all four VM cases completed,
+including ordinary Admit, plan installation, Confirm and guest entry. The
+earlier failed guest and focused-test attempts below remain separate evidence.
+
 The descriptor-plan guest run exposed a production loader transport gap. The
 generated startup RPC now supports optional reply descriptors and requires an
 atomic close-on-exec receive hook. The loader's production hook header exposed

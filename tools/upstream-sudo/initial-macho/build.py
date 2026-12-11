@@ -50,19 +50,23 @@ POLICY_CALLER_DEFINES = ('-DDARLING_POLICY_MACH_VM=1', '-DDARLING_POLICY_READONL
 
 
 def build_profile(startup_pipe_streams=False, *, regular_file_read=False, directory_descriptions=False,
-                  directory_enumeration=False, path_queries=False, ordinary_replacement=False):
+                  directory_enumeration=False, path_queries=False, ordinary_replacement=False,
+                  ordinary_replacement_closed_stderr=False):
     require(type(startup_pipe_streams) is bool and type(regular_file_read) is bool and
             type(directory_descriptions) is bool and type(directory_enumeration) is bool and type(path_queries) is bool and
             (not regular_file_read or startup_pipe_streams) and
             (not directory_descriptions or regular_file_read) and
             (not directory_enumeration or directory_descriptions) and
             (not path_queries or directory_enumeration) and type(ordinary_replacement) is bool and
-            (not ordinary_replacement or path_queries), 'invalid initial path/directory/file/stream selection')
+            (not ordinary_replacement or path_queries) and type(ordinary_replacement_closed_stderr) is bool and
+            (not ordinary_replacement_closed_stderr or ordinary_replacement),
+            'invalid initial path/directory/file/stream selection')
     if ordinary_replacement:
         configuration, mode, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
             directory_descriptions=directory_descriptions, directory_enumeration=directory_enumeration,
             path_queries=path_queries)
-        return configuration, mode, defines + ('-DDARLING_POLICY_ORDINARY_REPLACEMENT=1',)
+        return configuration, mode, defines + ('-DDARLING_POLICY_ORDINARY_REPLACEMENT=1',) + (
+            ('-DDARLING_POLICY_REPLACEMENT_CLOSED_STDERR=1',) if ordinary_replacement_closed_stderr else ())
     if path_queries:
         configuration, _, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
             directory_descriptions=directory_descriptions, directory_enumeration=directory_enumeration)
@@ -307,11 +311,14 @@ def main():
                         help='compose literal-link and access queries with the enumeration profile')
     parser.add_argument('--ordinary-replacement', action='store_true',
                         help='add one source-bound ordinary replacement case to the composed path-query profile')
+    parser.add_argument('--ordinary-replacement-closed-stderr', action='store_true',
+                        help='also preserve an explicitly closed stderr in a fifth ordinary replacement case')
     args = parser.parse_args()
     configuration, caller_mode, caller_defines = build_profile(args.startup_pipe_streams,
         regular_file_read=args.regular_file_read, directory_descriptions=args.directory_descriptions,
         directory_enumeration=args.directory_enumeration, path_queries=args.path_queries,
-        ordinary_replacement=args.ordinary_replacement)
+        ordinary_replacement=args.ordinary_replacement,
+        ordinary_replacement_closed_stderr=args.ordinary_replacement_closed_stderr)
     checkout, work, output = (value.resolve() for value in (args.checkout, args.work, args.output))
     require(os.geteuid() != 0 and 1 <= args.jobs <= 8 and not work.exists() and not output.exists() and
             not work.is_relative_to(checkout) and not output.is_relative_to(checkout) and work != output and
@@ -332,6 +339,8 @@ def main():
         report['path_queries'] = True
     if args.ordinary_replacement:
         report['ordinary_replacement'] = True
+    if args.ordinary_replacement_closed_stderr:
+        report['ordinary_replacement_closed_stderr'] = True
     started = time.monotonic()
     try:
         sources = source_inventory(checkout)
@@ -380,7 +389,7 @@ def main():
         require(macho_sections(tampered)[0] == signature, 'tampered control changed signature structure')
         if args.ordinary_replacement:
             target = output / 'images' / contract.REPLACEMENT_IMAGE
-            target_profile = contract.replacement_target_profile()
+            target_profile = contract.replacement_target_profile(closed_stderr=args.ordinary_replacement_closed_stderr)
             commands.run('replacement-target', [checkout / 'tools/upstream-sudo/darling-clang',
                 '-Wall', '-Wextra', '-Werror', *target_profile['defines'],
                 checkout / target_profile['source'], '-Wl,-syslibroot,' + str(stage / 'usr/libexec/darling'),
@@ -441,6 +450,8 @@ def main():
             inventory['path_queries'] = True
         if args.ordinary_replacement:
             inventory.update(ordinary_replacement=True, replacement_target=target_profile)
+        if args.ordinary_replacement_closed_stderr:
+            inventory['ordinary_replacement_closed_stderr'] = True
         # This stays in build-result.json even if packing or writing refuses a
         # bound. Counts and exact sizes diagnose the limit without dumping inputs.
         sizing = {'section_counts': {'source_repositories': len(repositories), 'source_files': len(sources['files']),
