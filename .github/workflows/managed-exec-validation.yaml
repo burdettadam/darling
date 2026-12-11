@@ -103,13 +103,25 @@ jobs:
             ActualServerEvidence.test_replacement_eof_keeps_exact_flags_controls_and_initial_refusal \
             ActualServerEvidence.test_memory_owner_request_binds_the_actual_sender_and_retires_unexpected_fds
           run_check server-executable-preparation sh "$server_source/tests/run-executable-preparation.sh"
+          run_check server-native-work sh "$server_source/tests/run-native-work.sh"
+          run_check server-retained-image-transport sh "$server_source/tests/run-retained-image-transport.sh"
+          run_check server-filesystem-path-queries sh "$server_source/tests/run-filesystem-path-queries.sh"
+          run_check server-filesystem-authority sh "$server_source/tests/run-filesystem-authority.sh"
           run_check server-exec-attempts sh "$server_source/tests/run-exec-attempts.sh"
           run_check server-exec-protocol sh "$server_source/tests/run-exec-protocol-transport.sh"
           run_check server-filesystem-protocol sh "$server_source/tests/run-readonly-filesystem-protocol.sh"
           run_check server-fork-completion env SANITIZE=undefined \
             bash "$server_source/tests/run-host.sh" fork_completion
+          run_check server-blocking-offload bash "$server_source/tests/run-host.sh" blocking_offload
+          run_check server-region-lookup env SANITIZE=undefined \
+            bash "$server_source/tests/run-host.sh" process_region_lookup
+          run_check server-ordinary-lifetime env SANITIZE=undefined \
+            bash "$server_source/tests/run-host.sh" ordinary_lifetime
+          run_check server-ordinary-lifetime-scheduler bash "$server_source/tests/run-host.sh" ordinary_lifetime_scheduler
           run_check server-process-filesystem env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
             sh "$server_source/tests/run-process-filesystem.sh"
+          run_check server-open-description env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
+            sh "$server_source/tests/run-open-file-description.sh"
           run_check xnu-exec-prepare sh "$xnu_tests/readonly-descriptor/run-host.sh" "$server_source" cc exec-prepare
           run_check xnu-user-memory sh "$xnu_tests/user-memory/run-host.sh" cc
           run_check mldr-exec-transition python3 -I -B tests/mldr/run-exec-transition.py \
