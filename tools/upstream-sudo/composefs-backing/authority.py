@@ -352,7 +352,8 @@ def namespace_run(root, fixture, uid, gid):
             result['initial_macho'] = initial.run_cases(root, fixture, uid, gid,
                 memory_proc_root=inherited if fixture['initial_macho'].get('regular_file_read', False) else None,
                 ordinary_replacement=fixture['initial_macho'].get('ordinary_replacement', False),
-                ordinary_replacement_closed_stderr=fixture['initial_macho'].get('ordinary_replacement_closed_stderr', False))
+                ordinary_replacement_closed_stderr=fixture['initial_macho'].get('ordinary_replacement_closed_stderr', False),
+                ordinary_context_lifecycle=fixture['initial_macho'].get('ordinary_context_lifecycle', False))
             initial.validate_result(result['initial_macho'], fixture['initial_macho'])
         result.update(authority_joined=True, status='completed')
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:

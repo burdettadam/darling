@@ -20,6 +20,11 @@ The [closed-stderr fixture increment](ORDINARY-CLOSED-STDERR-2026-12-11.md)
 retains all four current cases and adds only one exact selected layout. It
 reuses the same Process plan, native observer, installer and Confirm path.
 
+The [owned Task/Thread lifecycle increment](ORDINARY-CONTEXT-LIFECYCLE-2026-12-11.md)
+now adds explicit current-context and own-reference-release observations to
+both ordinary cases. Its exact-source guest validation is pending; the prior
+five-case result does not qualify the new observation.
+
 ## Source and contracts
 
 Use `work/sudo-managed-exec` on the user's forks. This root increment descends
@@ -33,6 +38,9 @@ Private exec protocol 6, startup contract 3, ENV1, memory formats 1/2 and
 supervisor format 3 are unchanged. Existing ordinary result format 9 and binding
 format 7 remain unchanged. The explicitly selected five-case fixture uses binding
 format 8 and result format 10; no production protocol or component gitlink changes.
+The optional owned-context observation uses binding 9/result 11, the same five
+cases and unchanged transport/time limits. Guest compiler options remain those
+of the closed-stderr profile.
 
 ## Validation ledger at source preparation
 
@@ -45,6 +53,7 @@ format 8 and result format 10; no production protocol or component gitlink chang
 | Earlier observation-only guest baseline | [Run 48801677219](https://github.com/burdettadam/darling/actions/runs/48801677219) passed its four cases at root `1c39b2f9a71f417876d9d92c22a28c19b6b893d2`. |
 | Combined format-9 guest | [Run 48830290120](https://github.com/burdettadam/darling/actions/runs/48830290120) passed at `9b3449ea4f628bfccfd6aeafe32a1d892fb540d9`: all 17 focused groups, production core, and four VM cases. Both ordinary phase samples retain all three pipes, one replacement memory capture joins two native events, and Confirm detaches the owned observer. Cleanup and signal-mask restoration passed. Earlier run 48824163802 stopped at a manually constructed diagnostic test actor's missing field; that fixture-only failure remains preserved. |
 | Closed-stderr ordinary extension | [Run 48838258456](https://github.com/burdettadam/darling/actions/runs/48838258456) passed at `7295e9e2be742c9316957cf8c6c8af248597fc7c`: all stages and five ordered cases. Original Admit/Confirm presence remains `[1,1,1]`; the new case requires `[1,1,0]` at both phases and guest EBADF for slot 2. Both replacements have one fresh memory capture, two native events, held Admit/Confirm samples, successful Confirm detach, restored signal masks and completed cleanup. |
+| Owned Task/Thread lifecycle observation | Local 75 initial controls pass; VM controls pass 56 with one existing local skip. Complete actual native fixture compiles and links cleanly; all 42 shared production compile-equivalence checks pass. Independent review found no blocker. Exact-source guest validation is pending. No final predecessor destruction or all-old-work retirement claim. |
 | Restricted startup / executable privileges | Gated. Own native detach does not establish Mach observer retirement or restricted disposition. |
 | Restricted standard-slot repair | Trusted null resource and shared installer exist; ordinary preservation does not fill closed slots. |
 | Selected native fork / child execution | Authenticated native birth and child-owned memory/channel lifetime remain gated. |
@@ -59,19 +68,17 @@ recording results.
 
 ## Next work and recovery
 
-The next bounded work is predecessor Task/Thread lifecycle ownership in the
-existing ordinary replacement fixture: retain the exact predecessor contexts,
-observe replacements, release only owned retains on a valid kernel lane, and
-verify the replacement remains intact. This must not claim completion of all
-admitted old-image work or enable restricted reset. Continuous quiescence, Mach
+The next bounded gate is exact-source native and guest validation of the
+explicit owned Task/Thread lifecycle observation. It must not claim completion
+of all admitted old-image work or enable restricted reset. Continuous quiescence, Mach
 observer transition, restricted slot disposition, selected child lifecycle and
 unchanged sudo/plugins remain distinct work. Reuse existing owners, captures,
 registries and transaction machinery.
 
-The durable recovery ZIP's comment identifies its current pointer. v33 preserves
-the focused-test failure, corrected four-case success and published fifth-case
-source while run 48838258456 was still pending. Append its terminal success and
-this documentation-only result update without rewriting that history. Restore repository sources from pinned
+The durable recovery ZIP's comment identifies its current pointer. v34 preserves
+the focused-test failure, corrected four-case success, terminal five-case
+success and the lifecycle design/review notes. Append this increment's exact
+source and results without rewriting that history. Restore repository sources from pinned
 fork commits, not evidence-only recovery entries. Follow
 [bounded publication](CHECKPOINT-PUBLICATION.md): exact parents/trees, expected
 head lease and readback verification.

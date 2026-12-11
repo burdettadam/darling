@@ -110,14 +110,16 @@ class PayloadControls(unittest.TestCase):
         self.assertEqual((self.stage() / 'core-build-inventory.json').read_bytes(), raw)
 
     def streams_binding(self, *, regular_file_read=False, directory_descriptions=False, directory_enumeration=False,
-                        path_queries=False, ordinary_replacement=False, ordinary_replacement_closed_stderr=False):
+                        path_queries=False, ordinary_replacement=False, ordinary_replacement_closed_stderr=False,
+                        ordinary_context_lifecycle=False):
         builder = load('initial_streams_builder_controls', HERE / 'build.py')
         configuration, mode, defines = builder.build_profile(True, regular_file_read=regular_file_read,
                                                             directory_descriptions=directory_descriptions,
                                                             directory_enumeration=directory_enumeration,
                                                             path_queries=path_queries,
                                                             ordinary_replacement=ordinary_replacement,
-                                                            ordinary_replacement_closed_stderr=ordinary_replacement_closed_stderr)
+                                                            ordinary_replacement_closed_stderr=ordinary_replacement_closed_stderr,
+                                                            ordinary_context_lifecycle=ordinary_context_lifecycle)
         self.core_inventory.update(startup_pipe_streams=True, configuration=list(configuration),
                                    policy_caller={'mode': mode, 'defines': list(defines)})
         if regular_file_read:
@@ -142,6 +144,9 @@ class PayloadControls(unittest.TestCase):
         if ordinary_replacement_closed_stderr:
             self.core_inventory['ordinary_replacement_closed_stderr'] = True
             self.core_receipt['ordinary_replacement_closed_stderr'] = True
+        if ordinary_context_lifecycle:
+            self.core_inventory['ordinary_context_lifecycle'] = True
+            self.core_receipt['ordinary_context_lifecycle'] = True
         raw = c.pack_core_inventory(self.core_inventory)
         (self.core / 'core-build-inventory.json').write_bytes(raw)
         self.core_receipt.update(startup_pipe_streams=True, core_inventory=c.reference(raw))
@@ -282,6 +287,98 @@ class PayloadControls(unittest.TestCase):
         self.assertGreater(size, f.MAX_REPLACEMENT_RESULT)
         self.assertLess(size, f.MAX_CLOSED_STDERR_RESULT)
         f.validate_result(result, self.binding)
+        with mock.patch.object(f, 'MAX_CLOSED_STDERR_RESULT', size - 1), self.assertRaises(ValueError):
+            f.validate_result(result, self.binding)
+
+    def test_owned_context_profile_binds_only_native_observation_and_requires_explicit_selection(self):
+        builder = load('initial_context_lifecycle_builder_controls', HERE / 'build.py')
+        options = {'regular_file_read': True, 'directory_descriptions': True, 'directory_enumeration': True,
+                   'path_queries': True, 'ordinary_replacement': True, 'ordinary_replacement_closed_stderr': True}
+        baseline = builder.build_profile(True, **options)
+        self.assertEqual(builder.build_profile(True, **options, ordinary_context_lifecycle=True), baseline)
+        for changed in ({**options, 'ordinary_replacement_closed_stderr': False, 'ordinary_context_lifecycle': True},
+                        {**options, 'ordinary_context_lifecycle': 1}):
+            with self.subTest(options=changed), self.assertRaises(ValueError): builder.build_profile(True, **changed)
+        self.streams_binding(**options, ordinary_context_lifecycle=True)
+        self.assertEqual(self.binding['format'], 9)
+        self.stage()
+        for change in ('old-format', 'missing-five-case-profile', 'non-bool', 'false-selection'):
+            broken = copy.deepcopy(self.binding)
+            if change == 'old-format': broken['format'] = 8
+            elif change == 'missing-five-case-profile': del broken['ordinary_replacement_closed_stderr']
+            elif change == 'non-bool': broken['ordinary_context_lifecycle'] = 1
+            else: broken['ordinary_context_lifecycle'] = False
+            with self.subTest(change=change), self.assertRaises(ValueError): c.validate_binding(broken)
+        for key in ('ordinary_context_lifecycle', 'ordinary_replacement_closed_stderr'):
+            for changed_source in ('core', 'inventory'):
+                core, inventory = copy.deepcopy(self.core_receipt), copy.deepcopy(self.core_inventory)
+                del (core if changed_source == 'core' else inventory)[key]
+                with self.subTest(key=key, source=changed_source), self.assertRaises(ValueError):
+                    c.validate_core_profile(self.binding, core, inventory)
+
+    def test_owned_context_observation_requires_both_exact_joined_reference_release_receipts(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+            path_queries=True, ordinary_replacement=True, ordinary_replacement_closed_stderr=True,
+            ordinary_context_lifecycle=True)
+        result = OrdinaryContextLifecycleReceiptControls.result(self.binding)
+        f.validate_result(result, self.binding)
+        for index in (-2, -1):
+            for change in ('missing', 'wrong-process', 'wrong-attempt', 'missing-release', 'replacement-unreleased',
+                           'missing-current', 'aliased-context', 'changed-tracer', 'traced-guest', 'destruction-claim',
+                           'observer-reset', 'extra-task-release', 'non-integer-count', 'wrong-scope', 'old-result'):
+                broken = copy.deepcopy(result)
+                record = broken['cases'][index]['native']['ordinary_replacement']
+                observation = record['ordinary_context_lifecycle']
+                if change == 'missing': del record['ordinary_context_lifecycle']
+                elif change == 'wrong-process': observation['process_identity'] += 1
+                elif change == 'wrong-attempt': observation['attempt'] += 1
+                elif change == 'missing-release': observation['predecessor_refs_released'] = False
+                elif change == 'replacement-unreleased': observation['replacement_refs_released'] = False
+                elif change == 'missing-current': observation['replacement_current_observed'] = False
+                elif change == 'aliased-context': observation['distinct_task_thread'] = False
+                elif change == 'changed-tracer': observation['tracer_disposition_preserved'] = False
+                elif change == 'traced-guest': observation['guest_tracer_present'] = True
+                elif change == 'destruction-claim': observation['predecessor_final_destruction_observed'] = True
+                elif change == 'observer-reset': observation['observer_reset_qualified'] = True
+                elif change == 'extra-task-release': observation['own_task_refs_released'] = 3
+                elif change == 'non-integer-count': observation['own_thread_refs_released'] = True
+                elif change == 'wrong-scope': observation['scope'] = 'all-contexts-retired'
+                else: broken['format'] = 10
+                with self.subTest(case=index, change=change), self.assertRaises(ValueError):
+                    f.validate_result(broken, self.binding)
+        # A valid receipt from the opt-in cannot silently widen an old profile.
+        for row in result['cases'][-2:]:
+            with self.assertRaises(ValueError):
+                f.validate_native_replacement(row['native'], row['replacement_output'], name=row['name'])
+
+    def test_owned_context_selection_extends_same_five_cases_with_unchanged_aggregate_bound(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+            path_queries=True, ordinary_replacement=True, ordinary_replacement_closed_stderr=True,
+            ordinary_context_lifecycle=True)
+        expected = OrdinaryContextLifecycleReceiptControls.result(self.binding)
+        with mock.patch.object(f, 'run_case', side_effect=copy.deepcopy(expected['cases'])) as run_case:
+            result = f.run_cases(self.root, {'initial_macho': self.binding}, 1001, 1001,
+                memory_proc_root=12, ordinary_replacement=True, ordinary_replacement_closed_stderr=True,
+                ordinary_context_lifecycle=True)
+        self.assertEqual([call.args[4] for call in run_case.call_args_list],
+                         [*c.CASES, c.REPLACEMENT_CASE, c.CLOSED_STDERR_CASE])
+        self.assertEqual(result['format'], 11)
+        for selection in (False, 1):
+            with mock.patch.object(f, 'run_case') as run_case, self.assertRaises(ValueError):
+                f.run_cases(self.root, {'initial_macho': self.binding}, 1001, 1001, memory_proc_root=12,
+                    ordinary_replacement=True, ordinary_replacement_closed_stderr=True,
+                    ordinary_context_lifecycle=selection)
+            run_case.assert_not_called()
+        for row in result['cases'][-2:]:
+            observed = row['native_exec_observation']
+            observed['events'] = [{**observed['events'][0], 'generation': generation} for generation in range(1, 19)]
+            observed['captures'][0]['generation'] = 9
+            observed['captures'][1]['generation'] = 18
+            for sample in observed['samples']: sample['generation'] = 18
+            observed['detach']['generation'] = 18
+        f.validate_result(result, self.binding)
+        size = len(c.encoded(result))
+        self.assertLess(size, f.MAX_CLOSED_STDERR_RESULT)
         with mock.patch.object(f, 'MAX_CLOSED_STDERR_RESULT', size - 1), self.assertRaises(ValueError):
             f.validate_result(result, self.binding)
 
@@ -1522,6 +1619,26 @@ class OrdinaryReplacementReceiptControls(unittest.TestCase):
                       [*f.REPLACEMENT_OUTPUT, f.REPLACEMENT_OUTPUT[2], final],
                       [*f.REPLACEMENT_OUTPUT[:2], final]):
             with self.subTest(lines=lines), self.assertRaises(ValueError): receive(lines)
+
+
+class OrdinaryContextLifecycleReceiptControls:
+    """Modeled receipt join controls; only native guest execution observes release."""
+    @classmethod
+    def result(cls, binding):
+        value = ClosedStderrReplacementReceiptControls.result(binding)
+        for row in value['cases'][-2:]:
+            replacement = row['native']['ordinary_replacement']
+            replacement['ordinary_context_lifecycle'] = {
+                'format': 1, 'scope': 'owned-current-context-and-retained-reference-release',
+                **{key: replacement[key] for key in ('native_process', 'process_identity', 'attempt', 'image_sequence')},
+                **{key: True for key in ('predecessor_current_observed', 'predecessor_refs_retained',
+                    'replacement_current_observed', 'distinct_task_thread', 'predecessor_refs_released',
+                    'replacement_survived_release', 'tracer_disposition_preserved', 'replacement_refs_released')},
+                **{key: False for key in ('predecessor_final_destruction_observed', 'all_old_work_retired',
+                    'mach_observer_retirement_qualified', 'observer_reset_qualified', 'guest_tracer_present')},
+                'own_task_refs_released': 2, 'own_thread_refs_released': 2}
+        value.update(format=11, ordinary_context_lifecycle_observed=True)
+        return value
 
 
 class ClosedStderrReplacementReceiptControls(unittest.TestCase):

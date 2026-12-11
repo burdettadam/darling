@@ -131,7 +131,7 @@ jobs:
             --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 \
             --startup-pipe-streams --regular-file-read --directory-descriptions \
             --directory-enumeration --path-queries --ordinary-replacement \
-            --ordinary-replacement-closed-stderr </dev/null
+            --ordinary-replacement-closed-stderr --ordinary-context-lifecycle </dev/null
 
       - name: Run initial Mach-O and ordinary replacement cases in the fixed VM
         id: baseline
@@ -175,9 +175,11 @@ jobs:
                   outcome = 'unavailable'
               summary.append('| ' + name + ' | ' + outcome + ' |')
           summary += ['', 'This retains the initial Mach-O path-query baseline and the original ordinary '
-                      'replacement case, and adds one explicitly selected closed-stderr replacement. '
+                      'replacement case and the explicitly selected closed-stderr replacement, with owned '
+                      'Task/Thread reference-release observations in both ordinary cases. '
                       'A passing replacement receipt establishes only '
-                      'that bounded handoff. Restricted startup, selected native fork, broader exec '
+                      'that bounded handoff and owned-reference lifetime check. Final predecessor destruction, '
+                      'Mach observer retirement, restricted startup, selected native fork, broader exec '
                       'coverage and unchanged sudo remain separate gates. Production selection remains off.',
                       '', 'No caches or artifact uploads are used. Bounded log excerpts follow in this step; '
                       'each focused control also has a bounded log group in its execution step.']
@@ -202,7 +204,7 @@ jobs:
                   'initial_result_bytes': canonical_bytes(initial),
                   'initial_result_limit_bytes': {2: 24 * 1024, 3: 24 * 1024, 4: 24 * 1024,
                       5: 24 * 1024, 6: 24 * 1024, 7: 24 * 1024, 8: 32 * 1024,
-                      9: 32 * 1024, 10: 48 * 1024}.get(initial.get('format')),
+                      9: 32 * 1024, 10: 48 * 1024, 11: 48 * 1024}.get(initial.get('format')),
                   'guest_stream_limit_bytes': 16 * 1024,
                   'actor_combined_output_limit_bytes': 128 * 1024,
                   'outer_file_limit_bytes': 2 * 1024 * 1024,

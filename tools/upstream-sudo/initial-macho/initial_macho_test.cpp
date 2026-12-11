@@ -4,6 +4,8 @@
 // image's memory owner and joins selected regular-file reads to those streams.
 // Explicit ordinary-replacement cases reuse those streams as live-image
 // barriers; the closed-stderr case closes only that slot before replacement.
+// The optional context control retains only this fixture's Task/Thread owners
+// and observes its current replacement after releasing those own references.
 // The original initial-only cases retain their independent checks.
 #include <darlingserver/server.hpp>
 #include <darlingserver/process.hpp>
@@ -14,6 +16,10 @@
 #include <darlingserver/system-config.hpp>
 #include <darlingserver/config.hpp>
 #include <darlingserver/retained-image-memory.hpp>
+#include <darlingserver/duct-tape.h>
+extern "C" {
+#include <darlingserver/duct-tape/hooks.internal.h>
+}
 #include "retained-image-memory-fixture.hpp"
 #include "initial_image.h"
 #include <kern/cs_blobs.h>
@@ -25,12 +31,14 @@
 #include <cstdlib>
 #include <cstring>
 #include <dirent.h>
+#include <exception>
 #include <fcntl.h>
 #include <grp.h>
 #include <iterator>
 #include <linux/capability.h>
 #include <linux/magic.h>
 #include <linux/memfd.h>
+#include <memory>
 #include <openssl/sha.h>
 #include <poll.h>
 #include <sched.h>
@@ -49,6 +57,7 @@
 #include <sys/wait.h>
 #include <thread>
 #include <unistd.h>
+#include <utility>
 #include <vector>
 
 using namespace DarlingServer;
@@ -71,6 +80,146 @@ void okay(int value, const char* label) {
     if (value) throw std::runtime_error(std::string(label) + ": " + std::to_string(value));
     ++checks;
 }
+
+// The guest waits at E and X while its native controller uses the existing
+// admitted impersonation path. No hooks are replaced and no observer reset is
+// requested. Reference release completion is not final-object destruction or
+// completion of every operation admitted by a predecessor context.
+class OwnedContextLifecycle {
+    struct Owners {
+        std::shared_ptr<Process> process;
+        std::shared_ptr<Thread> thread;
+        dtape_task_t* predecessorTask = nullptr;
+        dtape_thread_t* predecessorThread = nullptr;
+        dtape_task_t* replacementTask = nullptr;
+        dtape_thread_t* replacementThread = nullptr;
+        unsigned taskReleases = 0, threadReleases = 0;
+
+        void release(dtape_task_t*& task, dtape_thread_t*& thread) noexcept {
+            // Clear ownership before a release that may dispose its object.
+            // No caller reads or compares either released pointer afterward.
+            if (auto* owned = std::exchange(thread, nullptr)) {
+                dtape_thread_release(owned);
+                ++threadReleases;
+            }
+            if (auto* owned = std::exchange(task, nullptr)) {
+                dtape_task_release(owned);
+                ++taskReleases;
+            }
+        }
+        void releaseAll() noexcept {
+            release(predecessorTask, predecessorThread);
+            release(replacementTask, replacementThread);
+        }
+        bool empty() const noexcept {
+            return !predecessorTask && !predecessorThread && !replacementTask && !replacementThread;
+        }
+    };
+
+    std::shared_ptr<Owners> owners_;
+    std::unique_ptr<PreparedKernelWork> cleanup_;
+    bool predecessorObserved_ = false, completed_ = false;
+
+    template<class Operation>
+    static void withCurrent(const std::shared_ptr<Owners>& owners, const Operation& operation) {
+        auto kernel = Thread::currentThread();
+        require(kernel && kernel != owners->thread && !kernel->impersonatingThread(),
+            "owned context control starts on its unborrowed kernel microthread");
+        auto* kernelTask = dtape_hooks->current_task();
+        auto* kernelThread = dtape_hooks->current_thread();
+        require(kernelTask && kernelThread, "kernel lane has its own current Task and Thread");
+        std::exception_ptr failure;
+        const int result = kernel->withImpersonation(owners->thread, [&] {
+            try {
+                auto* task = dtape_hooks->current_task();
+                auto* thread = dtape_hooks->current_thread();
+                require(Thread::currentThread() == kernel && kernel->impersonatingThread() == owners->thread &&
+                    task && thread && dtape_thread_context(thread) == owners->thread.get(),
+                    "production current hooks resolve the exact admitted guest Thread and Task");
+                auto processEntry = processRegistry().lookupEntryByID(owners->process->id());
+                auto threadEntry = threadRegistry().lookupEntryByID(owners->thread->id());
+                require(processEntry && *processEntry == owners->process &&
+                    threadEntry && *threadEntry == owners->thread &&
+                    owners->thread->process() == owners->process &&
+                    !owners->process->isDead() && !owners->thread->isDead(),
+                    "owned current context retains its exact live registered Process and Thread");
+                require(!owners->process->tracerProcess(),
+                    "owned untraced guest keeps its ordinary tracer disposition");
+                operation(task, thread);
+            } catch (...) {
+                failure = std::current_exception();
+                throw;
+            }
+        });
+        if (failure) std::rethrow_exception(failure);
+        okay(result, "owned guest impersonation completes");
+        require(Thread::currentThread() == kernel && !kernel->impersonatingThread() &&
+            dtape_hooks->current_task() == kernelTask && dtape_hooks->current_thread() == kernelThread,
+            "completed impersonation restores the kernel current context");
+    }
+
+public:
+    OwnedContextLifecycle(const std::shared_ptr<Process>& process, const std::shared_ptr<Thread>& thread):
+        owners_(std::make_shared<Owners>()) {
+        owners_->process = process;
+        owners_->thread = thread;
+        // Prepare a nonallocating failure-cleanup submission before the first
+        // retain. Its heap owner keeps C++ contexts alive through that release.
+        cleanup_ = Thread::prepareKernelCleanup([owners = owners_]() noexcept { owners->releaseAll(); });
+    }
+    OwnedContextLifecycle(const OwnedContextLifecycle&) = delete;
+    OwnedContextLifecycle& operator=(const OwnedContextLifecycle&) = delete;
+    ~OwnedContextLifecycle() {
+        if (owners_ && !owners_->empty()) Thread::postKernelCleanup(std::move(cleanup_));
+    }
+
+    void retainPredecessor() {
+        require(owners_ && owners_->empty() && !predecessorObserved_, "one owned pre-exec context observation");
+        Thread::kernelSync([owners = owners_] {
+            withCurrent(owners, [&](dtape_task_t* task, dtape_thread_t* thread) {
+                dtape_task_retain(task);
+                owners->predecessorTask = task;
+                dtape_thread_retain(thread);
+                owners->predecessorThread = thread;
+            });
+        });
+        predecessorObserved_ = true;
+    }
+
+    void observeReplacementAndRelease() {
+        require(owners_ && predecessorObserved_ && owners_->predecessorTask && owners_->predecessorThread &&
+            !owners_->replacementTask && !owners_->replacementThread && !completed_,
+            "one owned post-exec observation follows its retained predecessor");
+        Thread::kernelSync([owners = owners_] {
+            withCurrent(owners, [&](dtape_task_t* task, dtape_thread_t* thread) {
+                require(task != owners->predecessorTask && thread != owners->predecessorThread,
+                    "completed selected exec has distinct current Task and Thread owners");
+                dtape_task_retain(task);
+                owners->replacementTask = task;
+                dtape_thread_retain(thread);
+                owners->replacementThread = thread;
+            });
+            // Outside impersonation and native locks, retire exactly our old
+            // Thread retain before our old Task retain on this kernel lane.
+            owners->release(owners->predecessorTask, owners->predecessorThread);
+            withCurrent(owners, [&](dtape_task_t* task, dtape_thread_t* thread) {
+                require(task == owners->replacementTask && thread == owners->replacementThread,
+                    "exact replacement current contexts survive our predecessor reference releases");
+            });
+            owners->release(owners->replacementTask, owners->replacementThread);
+            // Read only the current hooks anew; all saved raw owners are empty.
+            withCurrent(owners, [](dtape_task_t*, dtape_thread_t*) {});
+        });
+        require(owners_->empty() && owners_->taskReleases == 2 && owners_->threadReleases == 2,
+            "all four fixture-owned Task and Thread reference releases completed before guest continuation");
+        completed_ = true;
+        cleanup_.reset();
+        owners_.reset();
+    }
+
+    bool completed() const noexcept { return completed_; }
+};
+
 std::vector<int> numbers(const char* path, bool descriptors = false) {
     DIR* directory = opendir(path);
     require(directory, "open exact native inventory");
@@ -353,7 +502,8 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
 }
 
 void observe(Server* server, pid_t childPid, int control, std::string caseName,
-        bool pipeStreams, bool regularRead, bool ordinaryReplacement, bool closedStderr, StartupPipePeers peers) {
+        bool pipeStreams, bool regularRead, bool ordinaryReplacement, bool closedStderr,
+        bool contextLifecycle, StartupPipePeers peers) {
     try {
         StreamCapture streams(std::move(peers));
         const char* postMarker = closedStderr ? ordinaryExecPostClosedStderr : ordinaryExecPost;
@@ -367,6 +517,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         std::weak_ptr<const RetainedImageMemory> memoryLifetime;
         RetainedImageMemoryFixture::SelectedExecObservation initialExec{}, completedExec{};
         std::weak_ptr<const RetainedImageMemory> replacementLifetime;
+        std::unique_ptr<OwnedContextLifecycle> lifecycle;
         bool preReleased = false, postReleased = false;
         int status = 0;
         while (true) {
@@ -424,6 +575,10 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                             "initial selected identity, owner and accepted signing match before release");
                         requireOrdinaryCredentials(initialExec);
                         credentialsObserved = true;
+                        if (contextLifecycle) {
+                            lifecycle = std::make_unique<OwnedContextLifecycle>(process, thread);
+                            lifecycle->retainPredecessor();
+                        }
                         writeAll(streams.peers.input.fd(), "E", 1);
                         preReleased = true;
                     }
@@ -452,6 +607,10 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                             completedExec.signing.generation > initialSigningGeneration,
                             "one exact completed attempt has a fresh matching owner and accepted thin image");
                         requireOrdinaryCredentials(completedExec);
+                        if (contextLifecycle) {
+                            require(lifecycle != nullptr, "selected lifecycle has its own retained predecessor");
+                            lifecycle->observeReplacementAndRelease();
+                        }
                         writeAll(streams.peers.input.fd(), "X", 1);
                         streams.peers.input = FD();
                         postReleased = true;
@@ -487,6 +646,9 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
             require(preReleased && postReleased && streams.output ==
                 std::string(ordinaryExecPre) + postMarker + ordinaryExecDone,
                 "one pre-image and one post-image guest complete the bounded ordinary replacement handshake");
+        if (contextLifecycle)
+            require(lifecycle && lifecycle->completed(),
+                "selected owned context control completed before the ordinary guest exited");
         const bool signedCase = caseName == "signed" || ordinaryReplacement;
         const uint32_t expected = signedCase ? dserver_cs_status_valid : caseName == "unsigned" ?
             dserver_cs_status_unsigned : dserver_cs_status_invalid;
@@ -531,6 +693,21 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         std::string replacementReceipt;
         if (ordinaryReplacement) {
             const auto& replacement = completedExec.memory;
+            const auto lifecycleReceipt = contextLifecycle ?
+                ",\"ordinary_context_lifecycle\":{\"format\":1,"
+                "\"scope\":\"owned-current-context-and-retained-reference-release\","
+                "\"native_process\":" + std::to_string(replacement.binding.nativeProcess) +
+                ",\"process_identity\":" + std::to_string(replacement.binding.processIdentity) +
+                ",\"attempt\":" + std::to_string(completedExec.lastExecAttempt) +
+                ",\"image_sequence\":" + std::to_string(replacement.binding.imageSequence) +
+                ",\"predecessor_current_observed\":true,\"predecessor_refs_retained\":true,"
+                "\"replacement_current_observed\":true,\"distinct_task_thread\":true,"
+                "\"predecessor_refs_released\":true,\"replacement_refs_released\":true,"
+                "\"own_task_refs_released\":2,\"own_thread_refs_released\":2,"
+                "\"replacement_survived_release\":true,\"tracer_disposition_preserved\":true,"
+                "\"guest_tracer_present\":false,\"predecessor_final_destruction_observed\":false,"
+                "\"all_old_work_retired\":false,\"mach_observer_retirement_qualified\":false,"
+                "\"observer_reset_qualified\":false}" : std::string();
             replacementReceipt = ",\"ordinary_replacement\":{\"format\":1,\"scope\":\"ordinary-selected-replacement\","
                 "\"native_process\":" + std::to_string(replacement.binding.nativeProcess) +
                 ",\"process_identity\":" + std::to_string(replacement.binding.processIdentity) +
@@ -553,7 +730,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 ",\"image_sequence\":" + std::to_string(replacement.binding.imageSequence) +
                 ",\"memory_descriptor\":" + std::to_string(replacement.memoryDescriptor) +
                 ",\"memory_device\":" + std::to_string(replacement.memoryDevice) +
-                ",\"memory_inode\":" + std::to_string(replacement.memoryInode) + "}}";
+                ",\"memory_inode\":" + std::to_string(replacement.memoryInode) + "}" + lifecycleReceipt + "}";
         }
         printf("{\"passed\":true,\"case\":\"%s\",\"checks\":%u,\"child_status\":%d,\"signing_status\":%u,\"signing_policy\":%u,\"signing_initial_generation\":%llu,\"signing_generation\":%llu,\"actual_server_loop\":true,\"original_child_checkin\":true,\"actual_process_thread\":true,\"guest_root_credentials\":true,\"selected_owner_retained\":true,\"client_reaped\":true,\"registries_retired\":true,\"public_guest_file_syscalls_qualified\":false,\"managed_exec_qualified\":false%s%s%s}\n",
             caseName.c_str(), checks.load(), status, signing.status, signing.code_signing_policy,
@@ -568,8 +745,11 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
 
 int main(int argc, char** argv) {
     try {
-        const bool closedStderr = argc == 25 && !strcmp(argv[24], "--ordinary-replacement-closed-stderr");
-        const bool ordinaryReplacement = closedStderr || (argc == 25 && !strcmp(argv[24], "--ordinary-replacement"));
+        const bool contextLifecycle = argc == 26 && !strcmp(argv[25], "--ordinary-context-lifecycle");
+        const bool closedStderr = (argc == 25 || contextLifecycle) &&
+            !strcmp(argv[24], "--ordinary-replacement-closed-stderr");
+        const bool ordinaryReplacement = closedStderr || ((argc == 25 || contextLifecycle) &&
+            !strcmp(argv[24], "--ordinary-replacement"));
         const bool pathQueries = (argc == 24 || ordinaryReplacement) && !strcmp(argv[23], "--path-queries");
         const bool directoryEnumeration = (argc == 23 || pathQueries) && !strcmp(argv[22], "--directory-enumeration");
         const bool directoryDescriptions = (argc == 22 || directoryEnumeration) && !strcmp(argv[21], "--directory-descriptions");
@@ -741,7 +921,7 @@ int main(int argc, char** argv) {
             }
         }
         std::thread(observe, server, childPid, pair[0], caseName, pipeStreams, regularRead,
-            ordinaryReplacement, closedStderr, std::move(pipePeers)).detach();
+            ordinaryReplacement, closedStderr, contextLifecycle, std::move(pipePeers)).detach();
         okay(childGuard.allowReady(), "release original child only after actual Server readiness");
         server->start(); throw std::runtime_error("actual Server loop returned");
     } catch (const std::exception& error) {

@@ -474,7 +474,7 @@ class ContractTests(unittest.TestCase):
         cases = [{'name': 'ordinary-replacement-closed-stderr', 'status': 'completed', 'actor_output_bytes': 302},
                  {'name': 'failed', 'status': 'failed', 'actor_diagnostics': {'output_bytes_observed': 401}},
                  {'name': 'unretained', 'status': 'completed'}]
-        for result_format, aggregate_limit in ((7, 24 * 1024), (9, 32 * 1024), (10, 48 * 1024)):
+        for result_format, aggregate_limit in ((7, 24 * 1024), (9, 32 * 1024), (10, 48 * 1024), (11, 48 * 1024)):
             for parent_reaped in (None, False, True):
                 with self.subTest(result_format=result_format, namespace_reaped=parent_reaped):
                     rows, output = self._managed_exec_case_summaries(cases, result_format=result_format,
