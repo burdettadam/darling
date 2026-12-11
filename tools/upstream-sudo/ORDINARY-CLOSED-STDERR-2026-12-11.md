@@ -1,5 +1,51 @@
 # Ordinary replacement with stderr closed
 
+## Exact-source guest result
+
+[Run 48838258456](https://github.com/burdettadam/darling/actions/runs/48838258456),
+job `150170820034`, passed at root
+`7295e9e2be742c9316957cf8c6c8af248597fc7c`, tree
+`003cf88769c4aa72a25fa34dc5a83c77c69b9172`. Dependency preparation, exact recursive
+sources, focused contracts, production core/fixture build and the fixed-VM gate
+all passed. The job completed at `2026-12-11T18:17:19Z`.
+
+All five cases completed in the required order: signed, unsigned refusal,
+tampered refusal, ordinary replacement, and ordinary replacement with stderr
+closed. The original replacement kept slot presence `[1,1,1]` at both Admit and
+Confirm; the added case kept `[1,1,0]` at both. Its observed 179-byte stdout
+matches the exact expected guest handshake, including `stderr_closed=1` after
+the target's EBADF checks, SHA-256
+`9ec04e989c8b3ccfde2b08f46010e3492d90c78a7cb70afad0344adf1ea650ba`.
+
+Each replacement recorded two native exec events, capture generations 1/2,
+one fresh replacement memory capture, held generation-2 Admit/Confirm samples,
+successful phase-3 detach and restored signal masks. Child reaping, namespace
+retirement, fixture removal and payload preservation passed. Restricted startup,
+continuous quiescence, Mach observer retirement, selected fork, broad managed
+exec, sudo and production selection remain unqualified.
+
+| Actual encoded/raw boundary | Observed bytes | Existing/selected limit |
+| --- | ---: | ---: |
+| Compacted namespace before parent field | 251,638 | 256,000 |
+| Returned namespace including parent field | 251,662 | Measured separately |
+| Initial five-case result | 39,090 | 49,152 |
+| Closed-stderr case | 10,672 | Included in aggregate |
+| Closed-stderr actor stdout + stderr | 3,563 | 131,072 |
+| Raw outer native report | 267,834 | 2,097,152 |
+
+The namespace has 4,362 bytes of headroom under the unchanged producer cap and
+also fits the unchanged 262,144-byte pipe limit. These are exact workflow size
+measurements of the identified objects. The raw native report remains available
+only as bounded workflow excerpts plus projections; missing body bytes are not
+reconstructed. The observations qualify this bounded ordinary case, including
+closed-slot preservation, without extending its declared scope.
+
+The remaining sections preserve the implementation and source-preparation
+record. This result was added in a documentation-only follow-up to the exact
+tested source above; it does not supply a new runtime qualification.
+
+## Implementation
+
 This explicitly selected fixture extends the passing four-case ordinary cohort
 with one live closed-slot case. It descends from the successful format-9 source
 `9b3449ea4f628bfccfd6aeafe32a1d892fb540d9`; Server, XNU, dyld and Libc gitlinks,
