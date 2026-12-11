@@ -152,6 +152,58 @@ def model(*, counted_read=False):
 
 
 class ActualServerEvidence(unittest.TestCase):
+    def test_startup_null_inventory_observes_the_real_native_resource(self):
+        descriptor = api.os.open('/dev/null', api.os.O_RDWR | api.os.O_CLOEXEC)
+        try:
+            value = api.startup_null_observation(api.os.getpid(), [descriptor])
+            state = api.os.fstat(descriptor)
+            self.assertEqual((value['device'], value['inode'], value['mode'], value['rdev']),
+                             (state.st_dev, state.st_ino, state.st_mode, state.st_rdev))
+            self.assertEqual(value['descriptor'], descriptor)
+            self.assertEqual(value['flags'] & api.os.O_ACCMODE, api.os.O_RDWR)
+            self.assertTrue(value['flags'] & api.os.O_CLOEXEC)
+            self.assertIs(api.validate_startup_null_inventory(value, [descriptor], [descriptor]), value)
+            api.os.set_inheritable(descriptor, True)
+            with self.assertRaises(ValueError):
+                api.startup_null_observation(api.os.getpid(), [descriptor])
+        finally:
+            api.os.close(descriptor)
+        # The observer never reclassifies an arbitrary native object as null.
+        for path, flags in (('/dev/zero', api.os.O_RDWR), ('/dev/null', api.os.O_RDONLY),
+                            ('/dev/null', api.os.O_PATH)):
+            descriptor = api.os.open(path, flags | api.os.O_CLOEXEC)
+            try:
+                with self.subTest(path=path, flags=flags), self.assertRaises(ValueError):
+                    api.startup_null_observation(api.os.getpid(), [descriptor])
+            finally:
+                api.os.close(descriptor)
+        with tempfile.TemporaryFile() as regular, self.assertRaises(ValueError):
+            api.startup_null_observation(api.os.getpid(), [regular.fileno()])
+
+    def test_startup_null_inventory_requires_exact_fields_and_a_distinct_requested_role(self):
+        descriptor = api.os.open('/dev/null', api.os.O_RDWR | api.os.O_CLOEXEC)
+        try:
+            observed = api.startup_null_observation(api.os.getpid(), [descriptor])
+            for field, replacement in (('format', True), ('descriptor', descriptor + 1),
+                    ('rdev', api.os.makedev(1, 5)), ('mode', 0o100666),
+                    ('flags', observed['flags'] | api.os.O_PATH), ('extra', True)):
+                value = dict(observed); value[field] = replacement
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    api.validate_startup_null_inventory(value, [descriptor], [descriptor])
+            with self.assertRaises(ValueError):
+                api.validate_startup_null_inventory(observed, [descriptor], [])
+            with self.assertRaises(ValueError):
+                api.validate_startup_null_inventory(observed, [descriptor], [descriptor], [descriptor])
+        finally:
+            api.os.close(descriptor)
+        baseline = model()
+        api.validate_ready(baseline['ready'], baseline['initial'], baseline['owner'])
+        baseline['ready']['startup_null_fds'] = [14]
+        with self.assertRaises(ValueError):
+            api.validate_ready(baseline['ready'], baseline['initial'])
+        with self.assertRaises(ValueError):
+            api.validate_ready(baseline['ready'], baseline['initial'], startup_null=True)
+
     def test_initial_loader_observation_hashes_the_retained_regular_descriptor(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'loader'

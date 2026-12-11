@@ -324,12 +324,12 @@ def validate_replacement_capture(native, transport):
 
 
 def observation_summary(initial, instance, ready, owner, *, startup_streams=False, regular_file_read=False,
-                        replacement_memory=False):
+                        replacement_memory=False, startup_null=False):
     # The complete existing observer checks have already run. Keep the actual
     # identities and FD inventories inline, with a reference for every larger
     # source observation. These references are diagnostic, never authorities.
     server.validate_ready(ready, initial, owner, startup_streams=startup_streams,
-                          initial_image_memory=regular_file_read, replacement_memory=replacement_memory)
+                          initial_image_memory=regular_file_read, replacement_memory=replacement_memory, startup_null=startup_null)
     sibling = owner['same_uid_sibling']
     require(sibling.get('reaped') is True, 'same-UID sibling did not retire')
     result = {'host_pid': ready['host_pid'], 'child_pid': ready['native_client_pid'],
@@ -347,6 +347,9 @@ def observation_summary(initial, instance, ready, owner, *, startup_streams=Fals
     if startup_streams:
         result.update(startup_pipe_fds=ready['startup_pipe_fds'],
                       startup_pipe_inventory=owner['startup_pipe_inventory'])
+    if startup_null:
+        result.update(startup_null_fds=ready['startup_null_fds'],
+                      startup_null_inventory=owner['startup_null_inventory'])
     for enabled, field, inode_field in (
             (regular_file_read, 'memory_owner_channel_fds', 'memory_owner_channel_inode'),
             (replacement_memory, 'replacement_memory_owner_channel_fds', 'replacement_memory_owner_channel_inode')):
@@ -360,15 +363,17 @@ def observation_summary(initial, instance, ready, owner, *, startup_streams=Fals
     return result
 
 
-def validate_external(value, *, startup_streams=False, regular_file_read=False, replacement_memory=False):
+def validate_external(value, *, startup_streams=False, regular_file_read=False, replacement_memory=False, startup_null=False):
     require(type(startup_streams) is bool and type(regular_file_read) is bool and
-            type(replacement_memory) is bool and (not regular_file_read or startup_streams) and
+            type(replacement_memory) is bool and type(startup_null) is bool and
+            (not startup_null or replacement_memory) and (not regular_file_read or startup_streams) and
             (not replacement_memory or regular_file_read), 'invalid independent startup stream/file selection')
     require(isinstance(value, dict) and set(value) == {'host_pid', 'child_pid', 'server_credentials',
         'child_credentials', 'server_descriptors', 'child_descriptors', 'pidfd_processes', 'prefix',
         'root_fd', 'native_dumpable', 'namespace_reservation_fd', 'namespace_reservation_exclusive',
         'client_has_no_backing_descriptor', 'legacy_prefix_has_no_private_payload', 'phases'} |
         ({'startup_pipe_fds', 'startup_pipe_inventory'} if startup_streams else set()) |
+        ({'startup_null_fds', 'startup_null_inventory'} if startup_null else set()) |
         ({'memory_owner_channel_fds', 'memory_owner_channel_inode'} if regular_file_read else set()) |
         ({'replacement_memory_owner_channel_fds', 'replacement_memory_owner_channel_inode'} if replacement_memory else set()),
         'initial independent startup summary differs')
@@ -385,7 +390,7 @@ def validate_external(value, *, startup_streams=False, regular_file_read=False, 
             row.get('groups') == [1001] and isinstance(row.get('capabilities'), dict) and row['capabilities'] and
             not any(row['capabilities'].values()) and row.get('no_new_privileges') == 1,
             'independent native credentials differ')
-    for key, count in (('server_descriptors', (21 if regular_file_read else 20 if startup_streams else 14) + int(replacement_memory)),
+    for key, count in (('server_descriptors', (21 if regular_file_read else 20 if startup_streams else 14) + int(replacement_memory) + int(startup_null)),
                        ('child_descriptors', 4)):
         row = value[key]
         require(isinstance(row, list) and len(row) == count and row == sorted(set(row)) and row[:3] == [0, 1, 2] and
@@ -419,6 +424,12 @@ def validate_external(value, *, startup_streams=False, regular_file_read=False, 
         require(value['memory_owner_channel_fds'] != value['replacement_memory_owner_channel_fds'] and
                 value['memory_owner_channel_inode'] != value['replacement_memory_owner_channel_inode'],
                 'initial and replacement image memory channel observations alias')
+    if startup_null:
+        occupied = [0, 1, 2, value['root_fd'], value['namespace_reservation_fd']] + \
+            [int(fd) for fd in value['pidfd_processes']] + value['startup_pipe_fds'] + \
+            value['memory_owner_channel_fds'] + value['replacement_memory_owner_channel_fds']
+        server.validate_startup_null_inventory(value['startup_null_inventory'], value['startup_null_fds'],
+                                               value['server_descriptors'], occupied)
     for row in value['phases'].values():
         contract.validate_reference(row, 128 * 1024)
 
@@ -544,11 +555,11 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
         actor.release(b'M'); ready = actor.receive(seconds=35)
         owner = server.owner_observation(actor, ready, initial, inputs, prefix, uid, gid, instance['namespace'],
                                          startup_streams=streams, initial_image_memory=files,
-                                         replacement_memory=replacement_memory)
+                                         replacement_memory=replacement_memory, startup_null=replacement)
         result['external'] = observation_summary(initial, instance, ready, owner, startup_streams=streams,
-                                                 regular_file_read=files, replacement_memory=replacement_memory)
+                                                 regular_file_read=files, replacement_memory=replacement_memory, startup_null=replacement)
         validate_external(result['external'], startup_streams=streams, regular_file_read=files,
-                          replacement_memory=replacement_memory)
+                          replacement_memory=replacement_memory, startup_null=replacement)
         result.update(independent_startup_observed=True, same_uid_sibling_refused=True)
         probe.call('remove-ref', inputs['repo'], 'a')
         live = startup.gc_observation(probe, inputs['repo'], inputs['image']['digest'], inputs['parts'], inputs['built']['images'], retained=True)
@@ -738,7 +749,7 @@ def validate_result(result, binding=None):
                             directory_enumeration=enumeration, enumeration_output=row.get('enumeration_output'),
                             path_queries=paths, path_query_output=row.get('path_query_output'))
         validate_external(row['external'], startup_streams=streams, regular_file_read=files,
-                          replacement_memory=replacement_memory)
+                          replacement_memory=replacement_memory, startup_null=ordinary)
         if files:
             server.validate_initial_image_memory_handoff(row['initial_image_memory_handoff'], row['external'],
                                                          row['native']['initial_image_memory'], binding)

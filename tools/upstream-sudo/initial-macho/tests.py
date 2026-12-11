@@ -184,7 +184,8 @@ class PayloadControls(unittest.TestCase):
         f.validate_result(result, self.binding)
         self.assertLessEqual(len(c.encoded(result)), f.MAX_REPLACEMENT_RESULT)
         for change in ('missing-baseline', 'missing-capture', 'extra-capture', 'wrong-memory',
-                       'wrong-image', 'old-signing', 'wrong-credential', 'tainted', 'wrong-groups', 'pending'):
+                       'wrong-image', 'old-signing', 'wrong-credential', 'tainted', 'wrong-groups',
+                       'missing-null', 'aliased-null', 'null-on-baseline', 'pending'):
             broken = copy.deepcopy(result)
             row = broken['cases'][-1]
             observed = row['native']['ordinary_replacement']
@@ -198,6 +199,12 @@ class PayloadControls(unittest.TestCase):
             elif change == 'wrong-credential': observed['replacement_credentials']['saved_gid'] = 502
             elif change == 'tainted': observed['initial_credentials']['tainted'] = True
             elif change == 'wrong-groups': observed['replacement_credentials']['supplementary_groups'] = [503]
+            elif change == 'missing-null': del row['external']['startup_null_inventory']
+            elif change == 'aliased-null':
+                row['external']['startup_null_fds'] = row['external']['memory_owner_channel_fds']
+                row['external']['startup_null_inventory']['descriptor'] = row['external']['startup_null_fds'][0]
+            elif change == 'null-on-baseline':
+                broken['cases'][0]['external']['startup_null_fds'] = row['external']['startup_null_fds']
             else: observed['completed_idle'] = False
             with self.subTest(change=change), self.assertRaises(ValueError): f.validate_result(broken, self.binding)
 
@@ -1259,8 +1266,11 @@ class OrdinaryReplacementReceiptControls(unittest.TestCase):
         for key in ('policy_output', 'memory_output', 'stat_output', 'stream_output', 'file_output',
                     'directory_output', 'enumeration_output', 'path_query_output'):
             row[key] = None
-        row['external'].update(server_descriptors=list(range(22)),
-            replacement_memory_owner_channel_fds=[21], replacement_memory_owner_channel_inode=108)
+        row['external'].update(server_descriptors=list(range(23)),
+            replacement_memory_owner_channel_fds=[21], replacement_memory_owner_channel_inode=108,
+            startup_null_fds=[22], startup_null_inventory={'format': 1, 'scope': 'selected-startup-null',
+                'descriptor': 22, 'device': 1, 'inode': 110, 'mode': 0o20666,
+                'rdev': os.makedev(1, 3), 'flags': os.O_RDWR | os.O_CLOEXEC})
         initial = row['initial_image_memory_handoff']
         capture = {'format': 2, 'child_pid': 41, 'process_identity': 7, 'image_sequence': 1,
             'outer_actor_pid': 540, 'outer_child_pid': 541, 'memory_identity': [11, 109],

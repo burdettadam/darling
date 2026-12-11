@@ -44,6 +44,7 @@
 #include <sys/statfs.h>
 #include <sys/statvfs.h>
 #include <sys/syscall.h>
+#include <sys/sysmacros.h>
 #include <sys/wait.h>
 #include <thread>
 #include <unistd.h>
@@ -673,6 +674,21 @@ int main(int argc, char** argv) {
             okay(childGuard.preparePipeStreams(pipePeers), "handoff startup-owned streams before first check-in");
             pipeFds = pipeInventory(added(descriptors(), before), pipePeers);
         }
+        std::vector<int> nullFds;
+        if (ordinaryReplacement) {
+            before = descriptors();
+            okay(childGuard.prepareNullDevice(), "capture private selected null resource after native drop");
+            nullFds = added(descriptors(), before);
+            require(nullFds.size() == 1 && nullFds[0] > 2, "single private native null resource");
+            struct stat metadata{};
+            const int nativeFlags = fcntl(nullFds[0], F_GETFL);
+            const int descriptorFlags = fcntl(nullFds[0], F_GETFD);
+            require(fstat(nullFds[0], &metadata) == 0 && S_ISCHR(metadata.st_mode) &&
+                major(metadata.st_rdev) == 1 && minor(metadata.st_rdev) == 3 &&
+                nativeFlags >= 0 && (nativeFlags & (O_PATH | O_ACCMODE)) == O_RDWR &&
+                descriptorFlags >= 0 && (descriptorFlags & FD_CLOEXEC),
+                "exact private native null resource inventory");
+        }
         if (regularRead)
             okay(childGuard.prepareImageMemory(std::move(memoryChannel), memorySupervisor),
                 "adopt original child's one-shot initial image memory owner");
@@ -703,9 +719,10 @@ int main(int argc, char** argv) {
             "exact actual Server startup closure including namespace reservation");
         require(fcntl(namespaceFds[0], F_GETFD) & FD_CLOEXEC, "namespace reservation is close-on-exec");
         const auto pipeReceipt = pipeStreams ? ",\"startup_pipe_fds\":" + jsonNumbers(pipeFds) : std::string();
-        printf("{\"ready\":true,\"phase\":\"server-ready\",\"host_pid\":%d,\"root_fd\":%d,\"root_fds\":%s,\"retained_descriptors\":1,\"dumpable\":0,\"native_transition\":true,\"startup_owner\":true,\"typed_handoff_completed\":true,\"startup_owner_consumed\":true,\"startup_coordinator_joined\":true,\"installed_selector_joined\":true,\"selector_invoked\":true,\"strict_helper_policy_enforced\":true,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"startup_directory_fds\":%s,\"child_guard_fds\":%s,\"startup_process_fds\":%s,\"namespace_reservation_fds\":%s,\"namespace_reservation_held\":true,\"server_fds\":%s,\"single_native_thread_before_owner\":true,\"source_mode\":\"composefs\",\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448%s%s}\n",
+        const auto nullReceipt = ordinaryReplacement ? ",\"startup_null_fds\":" + jsonNumbers(nullFds) : std::string();
+        printf("{\"ready\":true,\"phase\":\"server-ready\",\"host_pid\":%d,\"root_fd\":%d,\"root_fds\":%s,\"retained_descriptors\":1,\"dumpable\":0,\"native_transition\":true,\"startup_owner\":true,\"typed_handoff_completed\":true,\"startup_owner_consumed\":true,\"startup_coordinator_joined\":true,\"installed_selector_joined\":true,\"selector_invoked\":true,\"strict_helper_policy_enforced\":true,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"startup_directory_fds\":%s,\"child_guard_fds\":%s,\"startup_process_fds\":%s,\"namespace_reservation_fds\":%s,\"namespace_reservation_held\":true,\"server_fds\":%s,\"single_native_thread_before_owner\":true,\"source_mode\":\"composefs\",\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448%s%s%s}\n",
             serverPid, rootFds[0], jsonNumbers(rootFds).c_str(), childPid, childPid, pair[0], jsonNumbers(directoryFds).c_str(),
-            jsonNumbers(guardFds).c_str(), jsonNumbers(processFds).c_str(), jsonNumbers(namespaceFds).c_str(), jsonNumbers(serverFds).c_str(), uid, gid, pipeReceipt.c_str(), memoryChannelReceipt.c_str());
+            jsonNumbers(guardFds).c_str(), jsonNumbers(processFds).c_str(), jsonNumbers(namespaceFds).c_str(), jsonNumbers(serverFds).c_str(), uid, gid, pipeReceipt.c_str(), memoryChannelReceipt.c_str(), nullReceipt.c_str());
         fflush(stdout); expectByte(STDIN_FILENO, 'G');
         if (pipeStreams) {
             writeAll(pipePeers.input.fd(), streamInput, strlen(streamInput));

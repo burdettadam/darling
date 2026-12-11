@@ -63,7 +63,10 @@ static struct {
     uint64_t cancelled_identity, cancelled_attempt;
     unsigned cancel_rpc_calls;
     bool cancel_rpc_after_cleanup, cancel_rpc_without_exec_signal_block;
-    int image_getfd_error, image_setfd_error, classified_fd, checkout_image_fd;
+    int image_getfd_error, image_setfd_error, classified_fd, checkout_image_fd, opened_image_fd;
+    int carrier_relocation_error;
+    enum descriptor_kind carrier_relocation_kind;
+    bool carrier_relocation_interrupt;
     int signal_block_error, signal_restore_error, lifetime_getfd_error, lifetime_dup_error;
     int lifetime_duplicate, lifetime_at_exec, lifetime_original_flags_at_exec;
     unsigned image_getfd_calls, image_setfd_calls;
@@ -76,6 +79,7 @@ static struct {
     unsigned xtrace_calls, conversion_calls, bad_close_calls;
     bool checkout_managed, pipe_cloexec, read_closed_at_exec, writer_cloexec_at_exec;
     bool lifetime_open_at_exec, lifetime_inheritable_at_exec, lifetime_same_at_exec;
+    bool stdin_closed_at_checkout, stdin_closed_at_exec;
     uint64_t signal_mask, initial_signal_mask, signal_mask_at_exec;
     char exec_path[4096];
     char argv[16][512], env[24][512];
@@ -197,6 +201,7 @@ static int sys_open_nocancel(const char* path, int flags, int mode) {
     int fd = open(fixture_path, O_RDONLY | O_CLOEXEC);
     if (fd < 0) setup_failure("open classification image");
     observed.classified_fd = fd;
+    observed.opened_image_fd = fd;
     track(fd, IMAGE);
     return fd;
 }
@@ -270,16 +275,19 @@ static int dserver_rpc_checkout(int read_fd, bool managed
 ) {
     ++observed.checkout_calls;
     observed.checkout_managed = managed;
+    observed.stdin_closed_at_checkout = fcntl(STDIN_FILENO, F_GETFD) < 0 && errno == EBADF;
 #if XNU_EXEC_PROTOCOL >= 2
     observed.checkout_image_fd = image_fd;
     if (image_fd >= 0) {
-        server_image = fcntl(image_fd, F_DUPFD_CLOEXEC, 0);
+        // These references belong to a separate server in production. The
+        // in-process fixture must not occupy the caller's closed standard slots.
+        server_image = fcntl(image_fd, F_DUPFD_CLOEXEC, 3);
         if (server_image < 0) setup_failure("retain server image reference");
     }
 #endif
     struct descriptor* item = active(read_fd);
     if (!item || item->kind != PIPE_READ) setup_failure("checkout listener descriptor");
-    server_read = fcntl(read_fd, F_DUPFD_CLOEXEC, 0);
+    server_read = fcntl(read_fd, F_DUPFD_CLOEXEC, 3);
     if (server_read < 0 || fcntl(server_read, F_SETFL, O_NONBLOCK) < 0) setup_failure("retain server listener");
 #if XNU_EXEC_PROTOCOL
     *attempt = observed.attempt;
@@ -364,6 +372,20 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
     }
     if (number == __NR_fcntl) {
         struct descriptor* item = active((int)first);
+        if (item && second == F_DUPFD_CLOEXEC) {
+            if (third != 3) setup_failure("private carrier minimum descriptor");
+            if (observed.carrier_relocation_interrupt) {
+                observed.carrier_relocation_interrupt = false;
+                return -EINTR;
+            }
+            if (observed.carrier_relocation_error && item->kind == observed.carrier_relocation_kind)
+                return -observed.carrier_relocation_error;
+            int result = fcntl((int)first, (int)second, (int)third);
+            if (result < 0) return -errno;
+            track(result, item->kind);
+            if (item->kind == IMAGE) observed.classified_fd = result;
+            return result;
+        }
         if (item && item->kind == IMAGE) {
             if (second == F_GETFD) {
                 ++observed.image_getfd_calls;
@@ -394,6 +416,7 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
     if (number == __NR_faccessat) return -ENOENT;
     if (number != __NR_execve) setup_failure("unexpected native syscall");
     ++observed.exec_calls;
+    observed.stdin_closed_at_exec = fcntl(STDIN_FILENO, F_GETFD) < 0 && errno == EBADF;
     observed.signal_mask_at_exec = observed.signal_mask;
     const char* path = (const char*)first;
     if (strlen(path) >= sizeof(observed.exec_path)) setup_failure("outgoing exec path");
@@ -774,14 +797,51 @@ static void short_images_and_descriptor_zero(void) {
     int saved_input = fcntl(STDIN_FILENO, F_DUPFD_CLOEXEC, 3);
     if (saved_input < 0 && errno != EBADF) setup_failure("retain fixture stdin");
     close(STDIN_FILENO);
+    observed.carrier_relocation_interrupt = true;
     long result = sys_execve("/guest/program", arguments, environment);
-    CHECK(result == -EACCES - 1000 && observed.classified_fd == 0 && observed.checkout_image_fd == 0 &&
-        exact_image_carrier(0) && observed.image_inheritable_at_exec && original_image(server_image),
-        "descriptor zero is a valid owned direct-image handoff rather than an absent descriptor");
-    check_return_cleanup(true, "descriptor-zero failure closes the owned image and listener endpoints");
+    CHECK(result == -EACCES - 1000 && observed.opened_image_fd == 0 && observed.checkout_image_fd >= 3 &&
+        exact_image_carrier(observed.checkout_image_fd) && observed.image_inheritable_at_exec && original_image(server_image),
+        "a low private image descriptor is relocated without changing the exact image handoff, including EINTR retry");
+    CHECK(observed.stdin_closed_at_checkout && observed.stdin_closed_at_exec &&
+        fcntl(STDIN_FILENO, F_GETFD) < 0 && errno == EBADF,
+        "private image and listener carriers leave closed stdin closed through checkout, native exec and returned failure");
+    check_return_cleanup(true, "low-descriptor failure closes all owned image and listener references");
     if (saved_input >= 0) {
         if (dup2(saved_input, STDIN_FILENO) != STDIN_FILENO) setup_failure("restore fixture stdin");
         close(saved_input);
+    }
+}
+
+static void private_carrier_refusals(void) {
+    for (unsigned stage = 0; stage < 3; ++stage) {
+        reset_macho();
+        int saved_input = fcntl(STDIN_FILENO, F_DUPFD_CLOEXEC, 3);
+        if (saved_input < 0 && errno != EBADF) setup_failure("retain refusal stdin");
+        if (stage == 2 && pipe2(fixture_lifetime, O_CLOEXEC) < 0)
+            setup_failure("closed-stdin lifetime fixture");
+        close(STDIN_FILENO);
+        if (stage < 2) {
+            observed.carrier_relocation_error = EMFILE;
+            observed.carrier_relocation_kind = stage == 0 ? IMAGE : PIPE_READ;
+        }
+        long result = sys_execve("/guest/program", arguments, environment);
+        bool remained_closed = fcntl(STDIN_FILENO, F_GETFD) < 0 && errno == EBADF;
+        if (saved_input >= 0) {
+            if (dup2(saved_input, STDIN_FILENO) != STDIN_FILENO) setup_failure("restore refusal stdin");
+            close(saved_input);
+        }
+        if (stage < 2) {
+            CHECK(result == -EMFILE - 1000 && observed.checkout_calls == 0 && observed.exec_calls == 0 &&
+                active_count() == 0 && observed.bad_close_calls == 0 && remained_closed,
+                "private image/listener relocation refusal preserves closed stdin and cleans up before checkout");
+        } else {
+            CHECK(result == -EACCES - 1000 && observed.lifetime_at_exec >= 3 &&
+                observed.lifetime_same_at_exec && observed.lifetime_inheritable_at_exec &&
+                observed.stdin_closed_at_exec && remained_closed,
+                "an inherited lifetime duplicate stays above standard slots when stdin is closed");
+            CHECK(fcntl(fixture_lifetime[1], F_GETFD) == FD_CLOEXEC && active_count() == 0,
+                "lifetime handoff failure preserves borrowed flags and retires its private duplicate");
+        }
     }
 }
 
@@ -802,6 +862,7 @@ int main(int argc, char** argv) {
     retained_image_and_reuse();
     image_flag_errors();
     short_images_and_descriptor_zero();
+    private_carrier_refusals();
     cleanup_case();
     close(fixture_image);
     if (unlink(fixture_path) != 0) setup_failure("remove final image pathname");

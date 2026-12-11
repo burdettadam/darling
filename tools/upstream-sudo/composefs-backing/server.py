@@ -657,9 +657,10 @@ def validate_final(value, *, counted_read=False):
 
 
 def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_streams=False,
-                   initial_image_memory=False, replacement_memory=False):
+                   initial_image_memory=False, replacement_memory=False, startup_null=False):
     require(type(counted_read) is bool and type(startup_streams) is bool and type(initial_image_memory) is bool and
-            type(replacement_memory) is bool and not (counted_read and startup_streams) and
+            type(replacement_memory) is bool and type(startup_null) is bool and
+            (not startup_null or replacement_memory) and not (counted_read and startup_streams) and
             (not initial_image_memory or startup_streams) and (not replacement_memory or initial_image_memory),
             'invalid actual Server owner selection')
     require(isinstance(ready, dict) and ready.get('phase') == 'server-ready' and
@@ -704,6 +705,11 @@ def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_st
     else:
         require('startup_pipe_fds' not in ready, 'unrequested startup stream owners')
     require('startup_pipe_fds' not in initial, 'startup streams were created before the native transition')
+    require('startup_null_fds' not in initial, 'startup null resource was captured before the native transition')
+    if startup_null:
+        sizes['startup_null_fds'] = 1
+    else:
+        require('startup_null_fds' not in ready, 'unrequested startup null resource')
     inventory = [0, 1, 2]
     for key, size in sizes.items():
         row = ready.get(key)
@@ -737,12 +743,17 @@ def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_st
             validate_startup_pipe_inventory(owner.get('startup_pipe_inventory'), ready['startup_pipe_fds'],
                                             owner['descriptors']['descriptors'],
                                             owner.get('client_descriptors', {}).get('descriptors', []))
+        if startup_null:
+            validate_startup_null_inventory(owner.get('startup_null_inventory'), ready['startup_null_fds'],
+                owner['descriptors']['descriptors'], [fd for fd in inventory if fd not in ready['startup_null_fds']])
+        else:
+            require('startup_null_inventory' not in owner, 'unrequested startup null observation')
 
 
 def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace, *, counted_read=False,
-                      startup_streams=False, initial_image_memory=False, replacement_memory=False):
+                      startup_streams=False, initial_image_memory=False, replacement_memory=False, startup_null=False):
     validate_ready(ready, initial, counted_read=counted_read, startup_streams=startup_streams,
-                   initial_image_memory=initial_image_memory, replacement_memory=replacement_memory)
+                   initial_image_memory=initial_image_memory, replacement_memory=replacement_memory, startup_null=startup_null)
     require(ready['host_pid'] == actor.pid and ready['native_client_pid'] == actor.launchd_pid,
             'actual Server record differs from pinned native processes')
     roots, controls = ready['root_fds'], ready['protocol_fds']
@@ -750,8 +761,9 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
     namespace_fds, servers = ready['namespace_reservation_fds'], ready['server_fds']
     channels = ready.get('memory_owner_channel_fds', []) + ready.get('replacement_memory_owner_channel_fds', [])
     pipes = ready.get('startup_pipe_fds', [])
+    nulls = ready.get('startup_null_fds', [])
     observed = startup.descriptor_observation(actor.pid,
-        [0, 1, 2] + roots + controls + legacy + pidfds + namespace_fds + servers + channels + pipes,
+        [0, 1, 2] + roots + controls + legacy + pidfds + namespace_fds + servers + channels + pipes + nulls,
         socket_fds=controls + channels, path_fds=roots + legacy + pipes[3:], pid_fds=pidfds)
     require(observed['targets'][str(roots[0])] == str(inputs['target']) and
             observed['targets'][str(legacy[0])] == str(inputs['legacy_lower']) and
@@ -770,7 +782,7 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
             raise ValueError('actual Server did not retain exclusive mount-namespace ownership')
     finally:
         os.close(namespace_probe)
-    for descriptor in servers + namespace_fds + channels:
+    for descriptor in servers + namespace_fds + channels + nulls:
         raw = Path('/proc', str(actor.pid), 'fdinfo', str(descriptor)).read_text()
         match = re.search(r'^flags:\s+([0-7]+)$', raw, re.M)
         require(match and int(match[1], 8) & os.O_CLOEXEC, 'actual Server descriptor is not close-on-exec')
@@ -813,9 +825,44 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
         'same_uid_sibling': native.sibling(uid, gid, inputs['target'], ready)}
     if startup_streams:
         value['startup_pipe_inventory'] = startup_pipe_observation(actor.pid, actor.launchd_pid, pipes)
+    if startup_null:
+        value['startup_null_inventory'] = startup_null_observation(actor.pid, nulls)
     validate_ready(ready, initial, value, counted_read=counted_read, startup_streams=startup_streams,
-                   initial_image_memory=initial_image_memory, replacement_memory=replacement_memory)
+                   initial_image_memory=initial_image_memory, replacement_memory=replacement_memory, startup_null=startup_null)
     return value
+
+
+def validate_startup_null_inventory(value, descriptors, server_fds, occupied=()):
+    require(isinstance(descriptors, list) and len(descriptors) == 1 and
+            type(descriptors[0]) is int and descriptors[0] > 2 and descriptors[0] in server_fds and
+            descriptors[0] not in occupied, 'startup null descriptor inventory differs')
+    fields = {'format', 'scope', 'descriptor', 'device', 'inode', 'mode', 'rdev', 'flags'}
+    require(isinstance(value, dict) and set(value) == fields and
+            value.get('scope') == 'selected-startup-null' and
+            all(type(value[key]) is int for key in fields - {'scope'}) and value['format'] == 1 and
+            value['descriptor'] == descriptors[0] and value['device'] >= 0 and value['inode'] > 0 and
+            0 <= value['mode'] < 2**32 and stat.S_ISCHR(value['mode']) and 0 <= value['rdev'] < 2**64 and
+            os.major(value['rdev']) == 1 and os.minor(value['rdev']) == 3 and
+            0 <= value['flags'] < 2**32 and value['flags'] & os.O_CLOEXEC and
+            not value['flags'] & os.O_PATH and value['flags'] & os.O_ACCMODE == os.O_RDWR,
+            'independent startup null type device or access observation differs')
+    return value
+
+
+def startup_null_observation(server_pid, descriptors):
+    # Fixed native resource inventory only. It grants no guest pathname,
+    # standard-slot position or restricted-startup qualification.
+    require(isinstance(descriptors, list) and len(descriptors) == 1 and
+            type(descriptors[0]) is int and descriptors[0] > 2, 'startup null descriptor is absent')
+    descriptor = descriptors[0]
+    state = Path('/proc', str(server_pid), 'fd', str(descriptor)).stat()
+    match = re.search(r'^flags:\s+([0-7]+)$',
+        Path('/proc', str(server_pid), 'fdinfo', str(descriptor)).read_text(), re.M)
+    require(match is not None, 'startup null descriptor flags are absent')
+    value = {'format': 1, 'scope': 'selected-startup-null', 'descriptor': descriptor,
+        'device': state.st_dev, 'inode': state.st_ino, 'mode': state.st_mode,
+        'rdev': state.st_rdev, 'flags': int(match[1], 8)}
+    return validate_startup_null_inventory(value, descriptors, descriptors)
 
 
 def validate_startup_pipe_inventory(value, descriptors, server_fds, child_fds):
