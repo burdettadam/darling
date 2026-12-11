@@ -94,6 +94,11 @@ jobs:
           run_check initial-macho-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
           run_check vm-contract python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
           run_check startup-receipt python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py ExactDetailCompaction
+          run_check memory-owner-channel python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py \
+            ActualServerEvidence.test_initial_owner_channel_retirement_requires_actual_peer_eof \
+            ActualServerEvidence.test_replacement_channel_native_eof_retires_without_another_capture \
+            ActualServerEvidence.test_replacement_eof_keeps_exact_flags_controls_and_initial_refusal \
+            ActualServerEvidence.test_memory_owner_request_binds_the_actual_sender_and_retires_unexpected_fds
           run_check server-executable-preparation sh "$server_source/tests/run-executable-preparation.sh"
           run_check server-exec-attempts sh "$server_source/tests/run-exec-attempts.sh"
           run_check server-exec-protocol sh "$server_source/tests/run-exec-protocol-transport.sh"
@@ -214,6 +219,18 @@ jobs:
                       transport = case.get('replacement_image_memory_transport', {})
                       if isinstance(transport, dict) and type(transport.get('capture_count')) is int:
                           item['replacement_capture_count'] = transport['capture_count']
+                          proof_fields = ('format', 'scope', 'actor_pid', 'child_pid', 'process_identity',
+                                          'capture_count', 'actor_channel_eof', 'supervisor_memory_retired',
+                                          'supervisor_source_retired', 'supervisor_channel_retired',
+                                          'runtime_qualified')
+                          proof = {key: transport[key] for key in proof_fields if key in transport and
+                                   type(transport[key]) in (bool, int, str, type(None))}
+                          for field in ('source_executable', 'last_capture'):
+                              if isinstance(transport.get(field), dict):
+                                  proof[field] = transport[field]
+                          if isinstance(transport.get('source_identity'), list):
+                              proof['source_identity'] = transport['source_identity']
+                          item['replacement_image_memory_transport'] = proof
                       diagnostics = case.get('actor_diagnostics', {})
                       stderr = diagnostics.get('stderr') if isinstance(diagnostics, dict) else None
                       for field, diagnostic in (('guest_stderr', stderr),

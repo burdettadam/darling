@@ -135,11 +135,12 @@ class FixtureMemoryOwner:
         frame, control, flags, unused = self.parent.recvmsg(MEMORY_OWNER_FRAME.size,
             socket.CMSG_SPACE(MEMORY_OWNER_CREDENTIALS.size) + socket.CMSG_SPACE(4 * array.array('i').itemsize),
             socket.MSG_CMSG_CLOEXEC)
-        credentials, unexpected = [], False
+        credentials, unexpected, descriptors = [], False, 0
         for level, kind, payload in control:
             if level == socket.SOL_SOCKET and kind == socket.SCM_RIGHTS:
                 received = array.array('i')
                 received.frombytes(payload[:len(payload) - len(payload) % received.itemsize])
+                descriptors += len(received)
                 for descriptor in received:
                     os.close(descriptor)
                 unexpected = True
@@ -147,12 +148,18 @@ class FixtureMemoryOwner:
                 credentials.append(MEMORY_OWNER_CREDENTIALS.unpack(payload))
             else:
                 unexpected = True
-        if allow_eof and not frame and not control and not flags:
+        # Linux echoes MSG_CMSG_CLOEXEC in recvmsg's output flags, including
+        # peer-close EOF. It is the only accepted flag on an otherwise empty,
+        # control-free EOF; a zero-length packet still carries credentials.
+        if allow_eof and not frame and not control and not (flags & ~socket.MSG_CMSG_CLOEXEC):
             return None
         require(not unexpected and not flags & (socket.MSG_TRUNC | socket.MSG_CTRUNC) and
                 len(frame) == MEMORY_OWNER_FRAME.size and
                 credentials == [(actor.pid, self.uid, self.gid)],
-                'fixture memory request has invalid framing, descriptors or sender credentials')
+                'fixture memory request has invalid framing, descriptors or sender credentials; '
+                f'frame_bytes={len(frame)}, control_records={len(control)}, '
+                f'credential_records={len(credentials)}, descriptors={descriptors}, '
+                f'flags={flags:#x}, empty={not frame}')
         require(actor.pidfd not in ready and actor.launchd_pidfd not in ready,
                 'fixture memory request outlived its original process')
         return frame

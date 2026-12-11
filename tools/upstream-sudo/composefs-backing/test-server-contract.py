@@ -201,6 +201,92 @@ class ActualServerEvidence(unittest.TestCase):
             finally:
                 owner.close(); api.os.close(read_end); api.os.close(write_end)
 
+    def test_replacement_channel_native_eof_retires_without_another_capture(self):
+        # Ordinary local sockets and unread pipes exercise the real kernel
+        # msg_flags result. No guest or process-memory descriptor is opened.
+        owner = api.ReplacementImageMemoryOwner.__new__(api.ReplacementImageMemoryOwner)
+        api.FixtureMemoryOwner.__init__(owner, 99, 1001, 1001)
+        owner.source_fd = api.os.open('/dev/null', api.os.O_RDONLY | api.os.O_CLOEXEC)
+        source = owner.source_fd
+        read_end, write_end = api.os.pipe2(api.os.O_CLOEXEC | api.os.O_NONBLOCK)
+        actor = SimpleNamespace(pid=api.os.getpid(), pidfd=read_end, launchd_pidfd=read_end)
+        owner._actor = actor
+        owner.proof = {'capture_count': 1, 'actor_channel_eof': False,
+            'supervisor_source_retired': False, 'supervisor_channel_retired': False}
+        try:
+            owner.child.close()
+            raw, control, flags, unused = owner.parent.recvmsg(api.MEMORY_OWNER_FRAME.size,
+                api.socket.CMSG_SPACE(api.MEMORY_OWNER_CREDENTIALS.size),
+                api.socket.MSG_PEEK | api.socket.MSG_CMSG_CLOEXEC)
+            self.assertEqual((raw, control, flags), (b'', [], api.socket.MSG_CMSG_CLOEXEC))
+            with patch.object(owner, '_open_image_memory') as capture:
+                self.assertFalse(owner.dispatch(actor))
+                capture.assert_not_called()
+            self.assertEqual(owner.proof['capture_count'], 1)
+            self.assertTrue(owner.proof['actor_channel_eof'])
+            self.assertTrue(owner.proof['supervisor_source_retired'])
+            self.assertTrue(owner.proof['supervisor_channel_retired'])
+            self.assertEqual(owner.parent.fileno(), -1)
+            self.assertIsNone(owner.source_fd)
+            self.assertIsNone(owner._actor)
+            with self.assertRaises(OSError):
+                api.os.fstat(source)
+        finally:
+            owner.close(); api.os.close(read_end); api.os.close(write_end)
+
+    def test_replacement_eof_keeps_exact_flags_controls_and_initial_refusal(self):
+        actor = SimpleNamespace(pid=40, launchd_pid=41, pidfd=50, launchd_pidfd=51)
+        credentials = (api.socket.SOL_SOCKET, api.socket.SCM_CREDENTIALS,
+                       api.MEMORY_OWNER_CREDENTIALS.pack(40, 1001, 1001))
+        for case in ('eof', 'cloexec-eof', 'initial-eof', 'data', 'credentials',
+                     'rights', 'truncated', 'control-truncated', 'unknown-flag'):
+            owner = api.FixtureMemoryOwner.__new__(api.FixtureMemoryOwner)
+            owner.parent = Mock()
+            owner.uid = owner.gid = 1001
+            raw, control, flags = b'', [], api.socket.MSG_CMSG_CLOEXEC
+            transferred = None
+            if case == 'eof':
+                flags = 0
+            elif case == 'data':
+                raw = b'not-an-eof'
+            elif case == 'credentials':
+                control = [credentials]
+            elif case == 'rights':
+                transferred = api.os.open('/dev/null', api.os.O_RDONLY | api.os.O_CLOEXEC)
+                control = [(api.socket.SOL_SOCKET, api.socket.SCM_RIGHTS,
+                            api.array.array('i', [transferred]).tobytes())]
+            elif case == 'truncated':
+                flags |= api.socket.MSG_TRUNC
+            elif case == 'control-truncated':
+                flags |= api.socket.MSG_CTRUNC
+            elif case == 'unknown-flag':
+                flags |= api.socket.MSG_EOR
+            owner.parent.recvmsg.return_value = raw, control, flags, None
+            try:
+                with self.subTest(case=case), patch.object(api.select, 'select',
+                        return_value=([owner.parent], [], [])):
+                    if case in ('eof', 'cloexec-eof'):
+                        self.assertIsNone(owner._receive_request(actor, allow_eof=True))
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'invalid framing') as caught:
+                            owner._receive_request(actor, allow_eof=case != 'initial-eof')
+                        message = str(caught.exception)
+                        self.assertIn(f'frame_bytes={len(raw)}', message)
+                        self.assertIn(f'control_records={len(control)}', message)
+                        self.assertIn(f'flags={flags:#x}', message)
+                        self.assertLess(len(message), 512)
+                        self.assertNotIn('not-an-eof', message)
+                if transferred is not None:
+                    with self.assertRaises(OSError):
+                        api.os.fstat(transferred)
+                    transferred = None
+            finally:
+                if transferred is not None:
+                    try:
+                        api.os.close(transferred)
+                    except OSError:
+                        pass
+
     def test_refused_initial_capture_retires_source_and_channel_before_memory_access(self):
         owner = api.InitialImageMemoryOwner.__new__(api.InitialImageMemoryOwner)
         api.FixtureMemoryOwner.__init__(owner, 99, 1001, 1001)
@@ -295,14 +381,16 @@ class ActualServerEvidence(unittest.TestCase):
         frame = api.MEMORY_OWNER_FRAME.pack(1, 41, 7, 0)
         credentials = (api.socket.SOL_SOCKET, api.socket.SCM_CREDENTIALS,
                        api.MEMORY_OWNER_CREDENTIALS.pack(40, 1001, 1001))
-        for case in ('valid', 'foreign-child', 'later-image', 'foreign-sender', 'missing-credentials',
+        for case in ('valid', 'cloexec', 'foreign-child', 'later-image', 'foreign-sender', 'missing-credentials',
                      'truncated', 'unexpected-fd'):
             owner = api.FixtureMemoryOwner.__new__(api.FixtureMemoryOwner)
             owner.parent = Mock()
             owner.uid = owner.gid = 1001
             raw, control, flags = frame, [credentials], 0
             transferred = None
-            if case == 'foreign-child':
+            if case == 'cloexec':
+                flags = api.socket.MSG_CMSG_CLOEXEC
+            elif case == 'foreign-child':
                 raw = api.MEMORY_OWNER_FRAME.pack(1, 42, 7, 0)
             elif case == 'later-image':
                 raw = api.MEMORY_OWNER_FRAME.pack(1, 41, 7, 1)
@@ -319,7 +407,7 @@ class ActualServerEvidence(unittest.TestCase):
                                 api.array.array('i', [transferred]).tobytes()))
             owner.parent.recvmsg.return_value = raw, control, flags, None
             with self.subTest(case=case), patch.object(api.select, 'select', return_value=([owner.parent], [], [])):
-                if case == 'valid':
+                if case in ('valid', 'cloexec'):
                     self.assertEqual(owner._request(actor), (frame, {
                         'format': 1, 'child_pid': 41, 'process_identity': 7, 'image_sequence': 0}))
                 else:
