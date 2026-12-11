@@ -31,7 +31,7 @@ initial-only result formats and binding format 7 remain unchanged.
 | Scope | State |
 | --- | --- |
 | Local observer integration | 43 Server, 59 startup, four focused receipt and 53 VM contract controls pass; real attach-refusal cleanup passes. |
-| Authored native ELF controls | Ten attempted locally; this runtime denies ptrace. Failure evidence retained. Separate short hosted native workflow prepared. |
+| Authored native ELF controls | Local runtime denies ptrace. Hosted run 48818937497 passed nine of ten real controls and exposed a delayed interrupt-stop race. The targeted correction retains every original control; exact-source rerun pending. |
 | Descriptor-plan guest | [Run 48813012830](https://github.com/burdettadam/darling/actions/runs/48813012830) at marker `96e9d37b4d73eaf2035273df0372fa42bacb2c9b` is in progress. It tests format 8, before this observer. |
 | Earlier observation-only guest baseline | [Run 48801677219](https://github.com/burdettadam/darling/actions/runs/48801677219) passed its four cases at root `1c39b2f9a71f417876d9d92c22a28c19b6b893d2`. |
 | Combined format-9 guest | Pending exact-source validation. |

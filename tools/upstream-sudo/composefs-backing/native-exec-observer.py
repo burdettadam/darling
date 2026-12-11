@@ -65,6 +65,7 @@ class NativeExecObserver:
         self._old_mask = None
         self._mask_restored = False
         self._attached = self._interrupt_pending = self._held = self._group_stop = False
+        self._interrupt_issued = False
         self._state = 'unattached'
         self._events, self._captures, self._samples = [], [], []
         self._last_capture = 0
@@ -177,18 +178,24 @@ class NativeExecObserver:
                 self._group_stop = True
                 self._ptrace(LISTEN)
                 self._state = 'listening'
-            elif stopped_signal == signal.SIGTRAP and interrupted:
-                require(not self._group_stop, 'native sample cannot release an uncontinued group stop')
-                self._held, self._held_status, self._state = True, status, 'held'
-                if not holding:
-                    self._resume()
             elif stopped_signal == signal.SIGTRAP and self._group_stop:
                 # PTRACE_LISTEN reports the external SIGCONT wakeup without
                 # replacing the signal's later delivery stop.
                 self._group_stop = False
                 self._resume()
+            elif stopped_signal == signal.SIGTRAP and self._interrupt_issued:
+                # INTERRUPT may race an already-entered delivery/control
+                # stop and produce EVENT_STOP only after that stop resumes.
+                # Its lifetime is not a one-to-one request acknowledgment.
+                # With no auto-child options, this exact child's kernel
+                # control stop belongs to our earlier issued interrupts.
+                self._held, self._held_status, self._state = True, status, 'held'
+                if not holding:
+                    self._resume()
             else:
-                raise RuntimeError('native observer received an unexpected event stop')
+                raise RuntimeError('native observer received an unexpected event stop: '
+                    f'status={status:#x}, pending={interrupted}, '
+                    f'issued={self._interrupt_issued}, group={self._group_stop}')
         else:
             require(event == 0, 'native observer received an unrequested event')
             info = (ctypes.c_byte * 128)()
@@ -235,14 +242,15 @@ class NativeExecObserver:
                         'native sample stop timed out or child retired')
                 if not self._interrupt_pending and not self._group_stop:
                     self._ptrace(INTERRUPT)
+                    self._interrupt_issued = True
                     self._interrupt_pending = True
                 self.dispatch(holding=True, deadline=deadline)
                 if self._held:
                     break
                 if not self._interrupt_pending and not self._group_stop:
-                    # A competing delivery/exec stop consumed INTERRUPT.
-                    # Reacquire immediately instead of waiting for a stop
-                    # the kernel is not required to send a second time.
+                    # A competing stop need not be followed by another stop.
+                    # Reacquire immediately; any delayed EVENT_STOP still
+                    # belongs to our interrupt history, not an exec event.
                     continue
                 remaining = deadline - time.monotonic()
                 require(remaining > 0 and not self._dead(), 'native sample stop timed out or child retired')
@@ -331,6 +339,7 @@ class NativeExecObserver:
         return {'state': self._state, 'attached': self._attached, 'events': len(self._events),
                 'captures': len(self._captures), 'samples': len(self._samples),
                 'last_capture_generation': self._last_capture, 'group_stopped': self._group_stop,
+                'interrupt_pending': self._interrupt_pending, 'interrupt_issued': self._interrupt_issued,
                 'signal_mask_restored': self._mask_restored, 'last_error': self._last_error}
 
     def close(self):

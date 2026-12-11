@@ -95,3 +95,24 @@ this fixture observer does not retire Mach task/thread observers or guest
 tracers. Restricted disposition and null repair still require their own
 authoritative transaction. Selected child lifecycle, unchanged sudo/plugins
 and production delivery acceptance remain outstanding.
+
+## First hosted native result and targeted correction
+
+[Run 48818937497](https://github.com/burdettadam/darling/actions/runs/48818937497),
+job 150102170280, executed the unchanged ten authored native controls at marker
+`831b205f77b36a6ef4024bf3ec406f5aac57758f`, source tree
+`cc06e460fde50f64a25cb8f6777284580872519a`. Nine passed. The queued-signal
+control refused a real `PTRACE_EVENT_STOP` during ordinary dispatch after its
+sample returned. A delayed interrupt stop after a competing signal is the
+inference from the failing branch and documented Linux behavior; the first
+diagnostic did not retain the precise status/interleaving. This failed run and
+its complete provider log are retained.
+
+The targeted correction separates issued-interrupt history from the current
+sampling request. An exact child's genuine delayed control stop can resume or
+be held as appropriate, without becoming exec evidence. Existing signal and
+group-stop rules still apply, and phase generation matching is unchanged.
+Bounded diagnostics retain pending/issued state and the observed status. The
+failing control and all other native controls remain unchanged. Independent
+source review passed; the corrected kernel result remains a separate hosted
+gate.
