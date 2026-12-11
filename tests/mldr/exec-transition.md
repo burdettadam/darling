@@ -1,7 +1,9 @@
 # Loader managed-exec transition
 
-The loader connects version 3 of the matched-runtime ordinary-exec protocol
-declared in `darlingserver/exec-transition.h`. One private carrier identifies an
+The original version-3 handoff foundation is described below. The current
+version-6 selected standard-descriptor continuation is documented in
+[Post-exec ordinary preservation](#post-exec-ordinary-preservation).
+One private carrier identifies an
 existing Process and pending attempt; a second can identify the inherited
 read-only source descriptor for a direct Mach-O image. These fields supply no
 executable trust, guest owner projection, native privilege or new saved-ID
@@ -23,7 +25,7 @@ During setup, `checkin_process` has two routes:
 
 | Route | Required call order |
 |---|---|
-| Initial launch | Existing `checkin`, including the lifetime reader, then the known `mldr_path(NULL, 0, ...)` call to require protocol version 3. |
+| Initial launch | Existing `checkin`, including the lifetime reader, then the known `mldr_path(NULL, 0, ...)` call to require the matched runtime version. |
 | Managed replacement | Known `mldr_path` version check, then `exec_checkin` with the exact Process/attempt tuple, current main-stack hint and original source descriptor, or `-1` for the descriptor-free script route. No legacy check-in fallback. |
 
 Initial registration precedes version negotiation because an ordinary RPC must
@@ -163,6 +165,65 @@ The strict fixture compile scopes warning exceptions to existing unused
 locals/parameters, signed loop comparisons in the old stack builder, and the
 unused generated call-name helper. The new protocol functions and fixture keep
 `-Wall -Wextra -Werror`; no production warning setting is changed.
+
+## Post-exec ordinary preservation
+
+Matched protocol 6 and startup contract 3 add an optional ordinary standard-slot
+plan to the existing `exec_startup` reply. The trusted startup configuration
+enables this operation; a caller cannot request privileged disposition through
+the slot fields. Default startup still receives `plan_none` and uses its
+existing admission behavior.
+
+| Phase | Native behavior |
+|---|---|
+| Bind | The predecessor reports its current slots. It rejects and closes any returned plan rights. Its fixed slots are never changed. |
+| Admit | After replacement check-in, the loader receives either no plan or an ordinary preservation plan with an exact open mask and one owned right for each open slot. |
+| Confirm | After applying the complete plan, the loader sends all three current slots and flags. It requires the same runtime root and a reply without another plan or rights. |
+
+The plan is applied in `admit_selected_startup`, after the actual native exec
+has entered the selected loader and after `checkin_process`, before the sealed
+guest environment is restored or guest code runs. Linux successful exec
+unshares the descriptor table and removes the predecessor's other threads.
+The loader additionally saves its native signal mask and blocks all blockable
+native signals across observation, Admit, plan validation, installation and
+Confirm. It checks both native mask operations and restores the saved mask.
+These guarantees describe this loader path; the operation does not independently
+attest native exec or grant restricted-startup authority.
+See the public [Linux exec contract](https://man7.org/linux/man-pages/man2/execve.2.html)
+and [native signal-mask contract](https://man7.org/linux/man-pages/man2/sigprocmask.2.html).
+
+Open-mask bits must match the loader's complete pre-request fixed-slot sample,
+and preserved post-exec aliases must have CLOEXEC clear. The returned rights
+refer to the same open descriptions retained by the exact Server attempt.
+They preserve offsets and file-status flags without reopening a pathname.
+Native metadata and status comparisons reject mismatched objects; those
+comparisons do not by themselves prove open-description identity.
+
+The shared `dserver_native_standard_install_owned` helper consumes all incoming
+owners, relocates them above slot 2, and validates every input before the first
+`dup2`. This matters when SCM_RIGHTS initially lands in a closed standard slot.
+All incoming aliases close before any destination is replaced. The loader then
+checks every open and closed slot, including the complement of the plan mask,
+and requests Confirm. The independent supervisor's second observation remains
+distinct from Admit and does not increment memory capture counts.
+
+Any preparation, installation, confirmation or mask-restoration error returns
+to the existing terminal startup failure path. A partially applied multi-slot
+plan never resumes the predecessor or enters the guest. The environment remains
+sealed until the complete operation succeeds. Server completion separately
+requires the immutable plan and its accepted confirmation; temporary endpoint
+references retire with the attempt before successful completion returns.
+
+The current local actual-body runner passes **65 startup checks, 32 image
+checks and 44 standard-descriptor checks**. The descriptor controls use real
+native pipes, regular files, SCM_RIGHTS and the shared production installer.
+They cover all eight open/closed layouts, low-number incoming rights, complete
+validation before installation, preserved file offset/status, pipe EOF after
+success and refusal, negative/malformed confirmation, and saved signal-mask
+restoration. RPC/observer responses are controlled boundaries. A separate
+actual setup control verifies that a negative admission result terminates
+before completion or guest entry. These are host controls, not a VM run,
+restricted credential transition, selected fork or sudo qualification.
 
 ### Descriptor-handoff baseline
 

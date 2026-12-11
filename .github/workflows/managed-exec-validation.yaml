@@ -180,6 +180,30 @@ jobs:
 
           # Project small per-case receipts before the bounded raw report excerpt.
           # Missing/invalid input is diagnostic only; original stage outcomes stand.
+          def standard_slot_summary(observation, phase=None):
+              if not isinstance(observation, dict):
+                  return None
+              rows = observation.get('slots')
+              if phase is not None and (
+                  type(observation.get('format')) is not int or observation['format'] != 3 or
+                  type(observation.get('phase')) is not int or observation['phase'] != phase or
+                  observation.get('scope') != 'replacement-' + ('admit' if phase == 2 else 'confirm') + '-standard-slots' or
+                  not isinstance(rows, list) or len(rows) != 3 or
+                  any(not isinstance(row, dict) or type(row.get('present')) is not int or
+                      row['present'] not in (0, 1) for row in rows)
+              ):
+                  return None
+              detail = json.dumps(observation, sort_keys=True, separators=(',', ':')).encode()
+              return {
+                  'observation_sha256': hashlib.sha256(detail).hexdigest(),
+                  'slot_presence': [row.get('present') if isinstance(row, dict) and
+                                    type(row.get('present')) is int and row['present'] in (0, 1)
+                                    else None for row in rows]
+                                    if isinstance(rows, list) and len(rows) == 3 else None,
+                  **{field: observation[field] if type(observation.get(field)) is bool else None
+                     for field in ('quiescence_qualified', 'restricted_startup_qualified')},
+              }
+
           native_path = vm / 'guest/native.json'
           if native_path.is_file() and not native_path.is_symlink():
               token = uuid.uuid4().hex
@@ -237,19 +261,17 @@ jobs:
                       # exceeds the separate head/tail log limit. This is not a
                       # qualification or a reconstruction of the guest receipt.
                       observation = case.get('replacement_standard_slots')
-                      if isinstance(observation, dict):
-                          rows = observation.get('slots')
-                          detail = json.dumps(observation, sort_keys=True, separators=(',', ':')).encode()
-                          item['replacement_standard_slots'] = {
-                              'observation_sha256': hashlib.sha256(detail).hexdigest(),
-                              'slot_presence': [row.get('present') if isinstance(row, dict) and
-                                                type(row.get('present')) is int and row['present'] in (0, 1)
-                                                else None for row in rows]
-                                                if isinstance(rows, list) and len(rows) == 3 else None,
-                              **{field: observation[field] for field in
-                                 ('quiescence_qualified', 'restricted_startup_qualified')
-                                 if type(observation.get(field)) is bool},
-                          }
+                      if 'replacement_standard_slots' in case:
+                          if isinstance(observation, dict) and (
+                              'admit' in observation or 'confirm' in observation or 'slots' not in observation
+                          ):
+                              # Always show both phases. Null means unavailable or
+                              # malformed, never an inferred successful observation.
+                              item['replacement_standard_slots'] = {
+                                  name: standard_slot_summary(observation.get(name), phase)
+                                  for name, phase in (('admit', 2), ('confirm', 3))}
+                          else:
+                              item['replacement_standard_slots'] = standard_slot_summary(observation)
                       diagnostics = case.get('actor_diagnostics', {})
                       stderr = diagnostics.get('stderr') if isinstance(diagnostics, dict) else None
                       for field, diagnostic in (('guest_stderr', stderr),

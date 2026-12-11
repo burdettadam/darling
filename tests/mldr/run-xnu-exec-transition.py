@@ -68,6 +68,7 @@ def main():
             "-std=gnu11", "-O1", "-g", "-Wall", "-Wextra", "-Werror",
             "-Wno-unused-function", "-Wno-unused-parameter",
             f'-DXNU_EXECVE_INC="{body}"', f"-DXNU_EXEC_PROTOCOL={protocol}",
+            f'-DXNU_EXEC_STANDARD_PLAN={int("dserver_exec_standard_plan_none" in text)}',
             f"-I{xnu_include}", f"-I{root / 'src/external/darlingserver/include'}",
         ]
         if args.sanitize:

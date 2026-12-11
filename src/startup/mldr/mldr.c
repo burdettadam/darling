@@ -43,9 +43,12 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <sys/prctl.h>
 #include <sys/personality.h>
 #include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/syscall.h>
 #include <sys/un.h>
 #include <darlingserver/rpc.h>
 #include <darlingserver/rpc-supplement.h>
+#include <darlingserver/native-standard-descriptors.h>
 #include <sys/ptrace.h>
 #include <pthread.h>
 #include <sys/utsname.h>
@@ -1017,6 +1020,37 @@ static int capture_standard_descriptors(int descriptors[3], uint32_t flags[3]) {
 	return 0;
 }
 
+static int standard_descriptor_signal_mask(int operation, const uint64_t* mask, uint64_t* previous) {
+	// Use the native 64-signal kernel ABI, including the signals reserved by
+	// libc. The selected loader has not started a guest thread or handler.
+	long result;
+	do { result = syscall(SYS_rt_sigprocmask, operation, mask, previous, sizeof(*mask)); }
+	while (result < 0 && errno == EINTR);
+	return result < 0 ? -errno : 0;
+}
+
+static int validate_standard_plan_descriptor(int descriptor, unsigned slot, void* context) {
+	const int* original = context;
+	if (slot >= 3 || original[slot] != (int)slot) return -EINVAL;
+	struct stat expected, received;
+	int result;
+	do { result = fstat(original[slot], &expected); } while (result < 0 && errno == EINTR);
+	if (result < 0) return -errno;
+	do { result = fstat(descriptor, &received); } while (result < 0 && errno == EINTR);
+	if (result < 0) return -errno;
+	int expected_flags, received_flags;
+	do { expected_flags = fcntl(original[slot], F_GETFL); } while (expected_flags < 0 && errno == EINTR);
+	if (expected_flags < 0) return -errno;
+	do { received_flags = fcntl(descriptor, F_GETFL); } while (received_flags < 0 && errno == EINTR);
+	if (received_flags < 0) return -errno;
+	// The exact returned rights preserve the open descriptions. These checks
+	// reject a changed or mismatched object; metadata alone proves no such
+	// identity, slot authority, or privilege-transition readiness.
+	return expected.st_dev == received.st_dev && expected.st_ino == received.st_ino &&
+		expected.st_mode == received.st_mode && expected.st_rdev == received.st_rdev &&
+		expected_flags == received_flags ? 0 : -ESTALE;
+}
+
 static int admit_selected_startup(struct load_results* lr) {
 	if (!lr->exec_path_is_guest) return 0;
 	if (!lr->has_exec_transition || !lr->has_exec_image ||
@@ -1030,20 +1064,96 @@ static int admit_selected_startup(struct load_results* lr) {
 
 	static char runtime_root[DSERVER_EXEC_STARTUP_ROOT_CAPACITY];
 	uint32_t version = 0, disposition = 0, root_length = 0;
+	uint32_t plan_kind = 0, plan_mask = 0;
+	int plan[3] = {-1, -1, -1};
 	int standard[3];
 	uint32_t standard_flags[3];
-	int code = capture_standard_descriptors(standard, standard_flags);
+	uint64_t blocked_signals = UINT64_MAX, previous_signals;
+	// On the actual successful native exec path, Linux has unshared the
+	// descriptor table and retired the predecessor's other threads. Keep this
+	// trusted, pre-guest loader interval free of native signal handlers too.
+	// Neither this guard nor the slot observations attest that exec boundary
+	// to Server or authorize a restricted startup.
+	int code = standard_descriptor_signal_mask(SIG_BLOCK, &blocked_signals, &previous_signals);
 	if (code < 0) return code;
+	code = capture_standard_descriptors(standard, standard_flags);
+	if (code < 0) goto finished;
 	code = dserver_rpc_exec_startup(lr->exec_transition.process_identity,
 		lr->exec_transition.attempt, lr->exec_image_fd, lr->exec_environment_fd,
 		standard[0], standard[1], standard[2],
 		standard_flags[0], standard_flags[1], standard_flags[2],
 		dserver_exec_startup_admit, sizeof(runtime_root) - 1,
-		&version, &disposition, &root_length, (uint8_t*)runtime_root);
-	if (code < 0) return code;
+		&version, &disposition, &root_length, (uint8_t*)runtime_root,
+		&plan_kind, &plan_mask, &plan[0], &plan[1], &plan[2]);
+	if (code < 0) goto finished;
 	if (version != DSERVER_EXEC_STARTUP_CONTRACT_VERSION ||
 		disposition != dserver_exec_startup_ordinary_restore ||
-		!dserver_exec_startup_root_valid((const uint8_t*)runtime_root, root_length)) return -EPROTO;
+		!dserver_exec_startup_root_valid((const uint8_t*)runtime_root, root_length)) {
+		code = -EPROTO;
+		goto finished;
+	}
+	if (plan_kind == dserver_exec_standard_plan_none) {
+		if (plan_mask || plan[0] != -1 || plan[1] != -1 || plan[2] != -1) {
+			code = -EPROTO;
+			goto finished;
+		}
+	} else if (plan_kind == dserver_exec_standard_plan_preserve) {
+		uint32_t expected_mask = 0;
+		for (unsigned slot = 0; slot < 3; ++slot) {
+			if (standard[slot] >= 0) expected_mask |= UINT32_C(1) << slot;
+			// Surviving aliases from the successful native exec have no
+			// CLOEXEC flag. Default observation-only startup is unchanged.
+			if (standard_flags[slot]) {
+				code = -EPROTO;
+				goto finished;
+			}
+		}
+		if (plan_mask != expected_mask) {
+			code = -EPROTO;
+			goto finished;
+		}
+		// Incoming SCM_RIGHTS may temporarily occupy a previously closed
+		// standard slot. The shared helper moves all owners above2, validates
+		// the full plan, closes incoming aliases, then replaces selected slots.
+		// Failure after any dup2 is terminal to this replacement loader.
+		code = dserver_native_standard_install_owned(plan, plan_mask,
+			validate_standard_plan_descriptor, standard);
+		if (code < 0) goto finished;
+		code = capture_standard_descriptors(standard, standard_flags);
+		if (code < 0) goto finished;
+		for (unsigned slot = 0; slot < 3; ++slot) {
+			if ((standard[slot] >= 0) != !!(expected_mask & (UINT32_C(1) << slot)) || standard_flags[slot]) {
+				code = -EPROTO;
+				goto finished;
+			}
+		}
+		uint8_t confirmed_root[DSERVER_EXEC_STARTUP_ROOT_CAPACITY];
+		uint32_t confirmed_version = 0, confirmed_disposition = 0, confirmed_length = 0;
+		plan_kind = plan_mask = 0;
+		code = dserver_rpc_exec_startup(lr->exec_transition.process_identity,
+			lr->exec_transition.attempt, lr->exec_image_fd, lr->exec_environment_fd,
+			standard[0], standard[1], standard[2],
+			standard_flags[0], standard_flags[1], standard_flags[2],
+			dserver_exec_startup_confirm, sizeof(confirmed_root) - 1,
+			&confirmed_version, &confirmed_disposition, &confirmed_length, confirmed_root,
+			&plan_kind, &plan_mask, &plan[0], &plan[1], &plan[2]);
+		if (code < 0) goto finished;
+		if (confirmed_version != version || confirmed_disposition != disposition ||
+			confirmed_length != root_length || confirmed_length >= sizeof(confirmed_root) ||
+			memcmp(confirmed_root, runtime_root, root_length) ||
+			plan_kind != dserver_exec_standard_plan_none || plan_mask ||
+			plan[0] != -1 || plan[1] != -1 || plan[2] != -1) {
+			code = -EPROTO;
+			goto finished;
+		}
+	} else {
+		code = -EPROTO;
+	}
+finished:
+	dserver_native_standard_discard_owned(plan);
+	int restore = standard_descriptor_signal_mask(SIG_SETMASK, &previous_signals, NULL);
+	if (code == 0 && restore < 0) code = restore;
+	if (code < 0) return code;
 	runtime_root[root_length] = '\0';
 
 	char** guest_environment;

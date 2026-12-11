@@ -507,14 +507,20 @@ class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
     channel still closes after its single response. Each format-2 response
     opens a fresh memory owner while the replacement loader waits for check-in.
     """
-    def __init__(self, proc_root, uid, gid, source, expected, *, observe_standard_descriptors=False):
-        require(type(observe_standard_descriptors) is bool, 'invalid trusted standard slot observation selection')
+    def __init__(self, proc_root, uid, gid, source, expected, *, observe_standard_descriptors=False,
+                 dispose_standard_descriptors=False):
+        require(type(observe_standard_descriptors) is bool and type(dispose_standard_descriptors) is bool and
+                (not dispose_standard_descriptors or observe_standard_descriptors),
+                'invalid trusted standard slot observation or disposition selection')
         self._actor = None
         self._process_identity = 0
         self._last_sequence = 0
         self._observe_standard_descriptors = observe_standard_descriptors
+        self._dispose_standard_descriptors = dispose_standard_descriptors
         self._standard_sequence = 0
+        self._confirmed_standard_sequence = 0
         self.standard_slots = None
+        self.confirmed_standard_slots = None
         super().__init__(proc_root, uid, gid, source, expected)
 
     def bind_initial(self, actor, initial):
@@ -601,17 +607,32 @@ class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
     def _observe_standard_slots(self, actor, frame):
         version, child, identity, sequence, attempt, phase, reserved = STANDARD_SLOT_REQUEST.unpack(frame)
         captured = self.proof.get('last_capture')
-        require(self._observe_standard_descriptors and version == 3 and phase == 2 and reserved == 0 and
+        require(self._observe_standard_descriptors and version == 3 and phase in (2, 3) and reserved == 0 and
                 child == actor.launchd_pid and identity == self._process_identity and
-                sequence == attempt == self._last_sequence and sequence > self._standard_sequence and
+                sequence == attempt == self._last_sequence and
                 self.proof.get('capture_count', 0) > 0 and
                 isinstance(captured, dict) and captured.get('format') == 2 and
                 captured.get('child_pid') == child and captured.get('process_identity') == identity and
                 captured.get('image_sequence') == sequence and captured.get('one_response_sent') is True,
                 'standard slot request differs from its enabled completed replacement capture')
-        # A request is consumed before sampling. A refusal retires the channel;
-        # the Server retains the immutable accepted result for repeated Admit.
-        self._standard_sequence = sequence
+        if phase == 2:
+            require(sequence > self._standard_sequence, 'standard slot Admit has already been observed')
+            self._standard_sequence = sequence
+        else:
+            before = self.standard_slots
+            require(self._dispose_standard_descriptors and sequence > self._confirmed_standard_sequence and
+                    sequence == self._standard_sequence and isinstance(before, dict) and
+                    before.get('format') == 3 and before.get('phase') == 2 and
+                    before.get('scope') == 'replacement-admit-standard-slots' and
+                    before.get('child_pid') == child and before.get('process_identity') == identity and
+                    before.get('image_sequence') == sequence and before.get('attempt') == attempt and
+                    before.get('source_identity') == self.source_identity and
+                    before.get('source_executable') == self.source_reference and
+                    before.get('one_response_sent') is True,
+                    'standard slot Confirm differs from its enabled completed Admit observation')
+            self._confirmed_standard_sequence = sequence
+        # Each phase is consumed before sampling. A refusal retires the channel;
+        # repeated successful phases reuse the Server's retained immutable receipt.
         with self._bound_image_directory(actor) as selected:
             directory, outer_actor, outer_child, unused_credentials, private_readonly = selected
             rows = native_standard_slot_observation(directory)
@@ -621,13 +642,18 @@ class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
                 'standard slot observation was not delivered in one complete descriptor-free message')
         # Deliberately separate from the unchanged format-2 memory proof. These
         # per-slot samples grant neither native table quiescence nor privilege.
-        self.standard_slots = {'format': version, 'scope': 'replacement-admit-standard-slots',
+        observation = {'format': version,
+            'scope': 'replacement-admit-standard-slots' if phase == 2 else 'replacement-confirm-standard-slots',
             'child_pid': child, 'process_identity': identity, 'image_sequence': sequence,
             'attempt': attempt, 'phase': phase, 'outer_actor_pid': outer_actor, 'outer_child_pid': outer_child,
             'source_identity': list(self.source_identity), 'source_executable': dict(self.source_reference),
             'slots': rows, 'private_proc_readonly': private_readonly, 'original_child_pidfd_bound': True,
             'post_exec_source_matched': True, 'one_response_sent': True,
             'quiescence_qualified': False, 'restricted_startup_qualified': False}
+        if phase == 2:
+            self.standard_slots = observation
+        else:
+            self.confirmed_standard_slots = observation
 
     def close(self):
         super().close()

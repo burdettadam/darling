@@ -442,16 +442,10 @@ class ContractTests(unittest.TestCase):
         self.assertIn('    environment: ci-approval\n', workflow)
         self.assertIn('[[ "$RUNNER_ENVIRONMENT" == github-hosted ]]', workflow)
 
-    def test_managed_exec_keeps_bounded_slot_evidence_outside_raw_log_excerpt(self):
+    def _managed_exec_case_summaries(self, cases):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
         start = "          python3 -I -B - <<'PY'\n"
         diagnostics = textwrap.dedent(workflow.split(start, 1)[1].split('\n          PY', 1)[0])
-        observation = {'slots': [{'present': 1, 'inode': 10}, {'present': 1}, {'present': 0}],
-                       'quiescence_qualified': False, 'restricted_startup_qualified': False,
-                       'do_not_project': 'bounded-private-detail'}
-        cases = [{'name': 'signed', 'status': 'completed'},
-                 {'name': 'ordinary-replacement', 'status': 'failed',
-                  'replacement_standard_slots': observation}]
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)
             native = work / 'composefs-vm-123-1/guest/native.json'
@@ -466,16 +460,71 @@ class ContractTests(unittest.TestCase):
             self.assertIn('| baseline | failure |', summary.read_text())
         group = output.split('::group::Initial Mach-O case summaries\n', 1)[1].split('::endgroup::', 1)[0]
         rows = [json.loads(line) for line in group.splitlines() if line.startswith('{')]
-        self.assertEqual(rows[0]['case_count'], 2)
-        self.assertNotIn('replacement_standard_slots', rows[1])
-        self.assertEqual(rows[2]['status'], 'failed')
-        self.assertEqual(rows[2]['replacement_standard_slots'], {
+        self.assertEqual(rows[0]['case_count'], len(cases))
+        self.assertEqual(len(rows), len(cases) + 1)
+        self.assertIn('[truncated; final 32 KiB follows]', output)
+        return rows[1:], output
+
+    def test_managed_exec_keeps_bounded_slot_evidence_outside_raw_log_excerpt(self):
+        observation = {'slots': [{'present': 1, 'inode': 10}, {'present': 1}, {'present': 0}],
+                       'quiescence_qualified': False, 'restricted_startup_qualified': False,
+                       'do_not_project': 'bounded-private-detail'}
+        cases = [{'name': 'signed', 'status': 'completed'},
+                 {'name': 'ordinary-replacement', 'status': 'failed',
+                  'replacement_standard_slots': observation}]
+        rows, output = self._managed_exec_case_summaries(cases)
+        self.assertNotIn('replacement_standard_slots', rows[0])
+        self.assertEqual(rows[1]['status'], 'failed')
+        self.assertEqual(rows[1]['replacement_standard_slots'], {
             'observation_sha256': hashlib.sha256(json.dumps(observation, sort_keys=True,
                 separators=(',', ':')).encode()).hexdigest(),
             'slot_presence': [1, 1, 0], 'quiescence_qualified': False,
             'restricted_startup_qualified': False})
         self.assertNotIn('bounded-private-detail', output)
-        self.assertIn('[truncated; final 32 KiB follows]', output)
+
+    def test_managed_exec_projects_both_slot_phases_without_filling_missing_evidence(self):
+        admit = {'format': 3, 'phase': 2, 'scope': 'replacement-admit-standard-slots',
+                 'slots': [{'present': 1, 'inode': 10}, {'present': 1}, {'present': 0}],
+                 'quiescence_qualified': False, 'restricted_startup_qualified': False,
+                 'do_not_project': 'private-phase-detail:' + 'p' * 10000}
+        confirm = {**admit, 'phase': 3, 'scope': 'replacement-confirm-standard-slots'}
+        malformed_slots = {**confirm, 'slots': [{'present': True}, {'present': 1}, {'present': 0}]}
+        nonboolean_flags = {**confirm, 'quiescence_qualified': 0, 'restricted_startup_qualified': 'false'}
+        observations = [
+            ('preserved', {'admit': admit, 'confirm': confirm}),
+            ('missing-confirm', {'admit': admit}),
+            ('missing-admit', {'confirm': confirm}),
+            ('malformed-confirm', {'admit': admit, 'confirm': ['private-phase-detail']}),
+            ('wrong-confirm-phase', {'admit': admit, 'confirm': admit}),
+            ('malformed-slots', {'admit': admit, 'confirm': malformed_slots}),
+            ('nonboolean-flags', {'admit': admit, 'confirm': nonboolean_flags}),
+            ('missing-both', {}),
+        ]
+        cases = [{'name': name, 'status': 'completed' if name == 'preserved' else 'failed',
+                  'replacement_standard_slots': observation} for name, observation in observations]
+        rows, output = self._managed_exec_case_summaries(cases)
+        before = {'observation_sha256': hashlib.sha256(json.dumps(admit, sort_keys=True,
+                      separators=(',', ':')).encode()).hexdigest(),
+                  'slot_presence': [1, 1, 0], 'quiescence_qualified': False,
+                  'restricted_startup_qualified': False}
+        after = {**before, 'observation_sha256': hashlib.sha256(json.dumps(confirm, sort_keys=True,
+                     separators=(',', ':')).encode()).hexdigest()}
+        self.assertNotEqual(before['observation_sha256'], after['observation_sha256'])
+        self.assertEqual(rows[0]['replacement_standard_slots'], {'admit': before, 'confirm': after})
+        for index in (1, 3, 4, 5):
+            with self.subTest(case=rows[index]['name']):
+                self.assertEqual(rows[index]['replacement_standard_slots'], {'admit': before, 'confirm': None})
+        self.assertEqual(rows[2]['replacement_standard_slots'], {'admit': None, 'confirm': after})
+        self.assertEqual(rows[6]['replacement_standard_slots'], {'admit': before, 'confirm': {
+            'observation_sha256': hashlib.sha256(json.dumps(nonboolean_flags, sort_keys=True,
+                separators=(',', ':')).encode()).hexdigest(),
+            'slot_presence': [1, 1, 0], 'quiescence_qualified': None,
+            'restricted_startup_qualified': None}})
+        self.assertEqual(rows[7]['replacement_standard_slots'], {'admit': None, 'confirm': None})
+        for case, row in zip(cases, rows):
+            self.assertEqual(row['status'], case['status'])
+            self.assertLess(len(json.dumps(row).encode()), 1024)
+        self.assertNotIn('private-phase-detail', output)
 
     def test_initial_macho_timeout_budget_preserves_historical_ceilings(self):
         ordinary = {'namespace': 95, 'native': 180, 'controller': 190, 'qemu': 360, 'watch': 370}

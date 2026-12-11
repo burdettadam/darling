@@ -201,7 +201,7 @@ class AdmitStandardSlotObservation(unittest.TestCase):
 
     @staticmethod
     @contextmanager
-    def channel(held, *, enabled=True):
+    def channel(held, *, enabled=True, disposition=False):
         # Only native transport is exercised. The private source/proc guard is
         # separately substituted in these tests; no target memory is opened.
         owner = api.ReplacementImageMemoryOwner.__new__(api.ReplacementImageMemoryOwner)
@@ -211,7 +211,9 @@ class AdmitStandardSlotObservation(unittest.TestCase):
         owner.source_identity = list(api.shared.identity(api.os.fstat(owner.source_fd)))
         owner.source_reference = api.reference(b'modeled retained loader source')
         owner._process_identity = 7; owner._last_sequence = owner._standard_sequence = 0
-        owner._observe_standard_descriptors = enabled; owner.standard_slots = None
+        owner._observe_standard_descriptors = enabled; owner._dispose_standard_descriptors = disposition
+        owner._confirmed_standard_sequence = 0
+        owner.standard_slots = owner.confirmed_standard_slots = None
         actor = SimpleNamespace(pid=api.os.getpid(), launchd_pid=held.pid,
             pidfd=api.os.pidfd_open(api.os.getpid()), launchd_pidfd=api.os.pidfd_open(held.pid))
         owner._actor = actor
@@ -222,6 +224,167 @@ class AdmitStandardSlotObservation(unittest.TestCase):
             yield owner, actor
         finally:
             owner.close(); api.os.close(actor.pidfd); api.os.close(actor.launchd_pidfd)
+
+    def memory_capture(self, owner, actor, held, sequence=1):
+        # This write-only local file exercises SCM_RIGHTS ownership only. It
+        # deliberately does not stand in for a source-bound guest memory proof.
+        with tempfile.TemporaryDirectory() as directory:
+            descriptor = api.os.open(Path(directory) / 'local-write-only',
+                api.os.O_CREAT | api.os.O_EXCL | api.os.O_WRONLY | api.os.O_CLOEXEC, 0o600)
+            try:
+                metadata = api.os.fstat(descriptor)
+                frame = api.MEMORY_OWNER_FRAME.pack(2, held.pid, 7, sequence)
+                owner.child.send(frame)
+                with patch.object(owner, '_open_image_memory', return_value=(descriptor, actor.pid,
+                        held.pid, {'uids': [owner.uid] * 4}, metadata, True)):
+                    self.assertTrue(owner.dispatch(actor))
+                descriptor = None  # dispatch consumed the temporary response owner
+                raw, controls, flags, unused = owner.child.recvmsg(160, 128, api.socket.MSG_CMSG_CLOEXEC)
+                rights = []
+                for level, kind, data in controls:
+                    if level == api.socket.SOL_SOCKET and kind == api.socket.SCM_RIGHTS:
+                        values = api.array.array('i'); values.frombytes(data); rights.extend(values)
+                try:
+                    self.assertEqual(raw, frame)
+                    self.assertFalse(flags & (api.socket.MSG_TRUNC | api.socket.MSG_CTRUNC))
+                    self.assertEqual(len(rights), 1)
+                finally:
+                    for received in rights: api.os.close(received)
+            finally:
+                if descriptor is not None:
+                    try: api.os.close(descriptor)
+                    except OSError as error:
+                        if error.errno != errno.EBADF: raise
+
+    def slot_reply(self, owner, actor, held, phase, sequence=1):
+        request = api.STANDARD_SLOT_REQUEST.pack(3, held.pid, 7, sequence, sequence, phase, 0)
+        owner.child.send(request)
+        selected = (held.directory, actor.pid, held.pid, {'uids': [owner.uid] * 4}, True)
+        with patch.object(owner, '_bound_image_directory', return_value=nullcontext(selected)), \
+                patch.object(owner, '_open_image_memory') as capture:
+            self.assertTrue(owner.dispatch(actor)); capture.assert_not_called()
+        raw, controls, flags, unused = owner.child.recvmsg(161, 128, api.socket.MSG_CMSG_CLOEXEC)
+        rights = []
+        for level, kind, data in controls:
+            if level == api.socket.SOL_SOCKET and kind == api.socket.SCM_RIGHTS:
+                values = api.array.array('i'); values.frombytes(data); rights.extend(values)
+        for received in rights: api.os.close(received)
+        self.assertFalse(rights)
+        self.assertFalse(flags & (api.socket.MSG_TRUNC | api.socket.MSG_CTRUNC))
+        self.assertEqual(len(raw), 160); self.assertEqual(raw[:40], request)
+        receipt = owner.standard_slots if phase == 2 else owner.confirmed_standard_slots
+        self.assertEqual([api.STANDARD_SLOT_ROW.unpack_from(raw, 40 + slot * 40) for slot in range(3)],
+            [tuple(row[key] for key in api.STANDARD_SLOT_FIELDS) for row in receipt['slots']])
+        return receipt
+
+    def test_disposition_is_default_off_and_requires_observation_opt_in(self):
+        with patch.object(api.InitialImageMemoryOwner, '__init__', return_value=None):
+            owner = api.ReplacementImageMemoryOwner(99, 1001, 1001, None, None)
+            self.assertIs(owner._observe_standard_descriptors, False)
+            self.assertIs(owner._dispose_standard_descriptors, False)
+        for observe, dispose in ((False, False), (True, False), (True, True)):
+            with self.subTest(observe=observe, dispose=dispose), \
+                    patch.object(api.InitialImageMemoryOwner, '__init__', return_value=None):
+                owner = api.ReplacementImageMemoryOwner(99, 1001, 1001, None, None,
+                    observe_standard_descriptors=observe, dispose_standard_descriptors=dispose)
+                self.assertIs(owner._observe_standard_descriptors, observe)
+                self.assertIs(owner._dispose_standard_descriptors, dispose)
+                self.assertIsNone(owner.standard_slots); self.assertIsNone(owner.confirmed_standard_slots)
+        for observe, dispose in ((False, True), (1, False), (True, 1), (True, None)):
+            with self.subTest(observe=observe, dispose=dispose), \
+                    patch.object(api.InitialImageMemoryOwner, '__init__', return_value=None) as initialize, \
+                    self.assertRaises(ValueError):
+                api.ReplacementImageMemoryOwner(99, 1001, 1001, None, None,
+                    observe_standard_descriptors=observe, dispose_standard_descriptors=dispose)
+            initialize.assert_not_called()
+
+    def test_confirm_samples_separate_rows_without_changing_memory_capture_proof(self):
+        with self.held_child() as held, self.channel(held, disposition=True) as (owner, actor):
+            self.memory_capture(owner, actor, held)
+            memory = copy.deepcopy(owner.proof)
+            with patch.object(api, 'native_standard_slot_observation',
+                              wraps=api.native_standard_slot_observation) as sample:
+                before = self.slot_reply(owner, actor, held, 2)
+                saved = copy.deepcopy(before)
+                after = self.slot_reply(owner, actor, held, 3)
+            self.assertEqual(sample.call_count, 2)
+            self.assertEqual(before, saved); self.assertIs(owner.standard_slots, before)
+            self.assertIs(owner.confirmed_standard_slots, after)
+            self.assertIsNot(before, after); self.assertIsNot(before['slots'], after['slots'])
+            self.assertEqual(before['slots'], after['slots'])
+            self.assertEqual(after['slots'][2], dict.fromkeys(api.STANDARD_SLOT_FIELDS, 0))
+            self.assertEqual((before['phase'], after['phase']), (2, 3))
+            self.assertEqual(after['scope'], 'replacement-confirm-standard-slots')
+            self.assertFalse(after['quiescence_qualified']); self.assertFalse(after['restricted_startup_qualified'])
+            self.assertEqual(owner.proof, memory); self.assertEqual(owner._last_sequence, 1)
+            owner.child.close(); self.assertFalse(owner.dispatch(actor))
+            self.assertEqual(owner.proof['capture_count'], 1)
+            self.assertEqual(owner.proof['last_capture'], memory['last_capture'])
+            self.assertTrue(owner.proof['actor_channel_eof'])
+            self.assertTrue(owner.proof['supervisor_source_retired'])
+            self.assertTrue(owner.proof['supervisor_channel_retired'])
+
+    def test_confirm_observes_actual_changed_slot_instead_of_copying_admit(self):
+        with self.held_child() as held, self.channel(held, disposition=True) as (owner, actor):
+            self.memory_capture(owner, actor, held)
+            before = self.slot_reply(owner, actor, held, 2)
+            saved = copy.deepcopy(before)
+            held.control.send(b'P'); self.assertEqual(held.control.recv(1), b'P')
+            after = self.slot_reply(owner, actor, held, 3)
+            self.assertEqual(before, saved)
+            self.assertFalse(before['slots'][1]['status_flags'] & api.os.O_PATH)
+            self.assertTrue(after['slots'][1]['status_flags'] & api.os.O_PATH)
+            self.assertNotEqual(before['slots'], after['slots'])
+            self.assertEqual(owner.proof['capture_count'], 1)
+
+    def test_confirm_requires_enabled_exact_prior_admit_and_is_not_replayed(self):
+        descriptors_before = len(list(Path('/proc/self/fd').iterdir()))
+        with self.held_child() as held:
+            for case in ('observe-only', 'missing-admit', 'new-image', 'prior-attempt',
+                         'prior-source', 'prior-not-sent', 'replay', 'wrong-phase', 'rights'):
+                with self.subTest(case=case), self.channel(held, disposition=case != 'observe-only') as (owner, actor):
+                    self.memory_capture(owner, actor, held)
+                    if case != 'missing-admit': self.slot_reply(owner, actor, held, 2)
+                    if case == 'new-image': self.memory_capture(owner, actor, held, 2)
+                    if case == 'prior-attempt': owner.standard_slots['attempt'] += 1
+                    if case == 'prior-source': owner.standard_slots['source_identity'][1] += 1
+                    if case == 'prior-not-sent': owner.standard_slots['one_response_sent'] = False
+                    if case == 'replay': self.slot_reply(owner, actor, held, 3)
+                    before, after = owner.standard_slots, owner.confirmed_standard_slots
+                    captured = copy.deepcopy(owner.proof['last_capture']); count = owner.proof['capture_count']
+                    sequence = 2 if case == 'new-image' else 1
+                    frame = api.STANDARD_SLOT_REQUEST.pack(3, held.pid, 7, sequence, sequence,
+                                                          4 if case == 'wrong-phase' else 3, 0)
+                    controls = [(api.socket.SOL_SOCKET, api.socket.SCM_RIGHTS,
+                        api.array.array('i', [owner.source_fd]).tobytes())] if case == 'rights' else []
+                    owner.child.sendmsg([frame], controls)
+                    with patch.object(owner, '_bound_image_directory') as sample, self.assertRaises(ValueError):
+                        owner.dispatch(actor)
+                    sample.assert_not_called()
+                    self.assertIs(owner.standard_slots, before); self.assertIs(owner.confirmed_standard_slots, after)
+                    self.assertEqual(owner.proof['last_capture'], captured)
+                    self.assertEqual(owner.proof['capture_count'], count)
+                    self.assertEqual(owner.parent.fileno(), -1); self.assertIsNone(owner.source_fd)
+        self.assertEqual(len(list(Path('/proc/self/fd').iterdir())), descriptors_before)
+
+    def test_confirm_post_sample_source_refusal_preserves_only_admit(self):
+        with self.held_child() as held, self.channel(held, disposition=True) as (owner, actor):
+            self.memory_capture(owner, actor, held)
+            before = self.slot_reply(owner, actor, held, 2)
+
+            @contextmanager
+            def refused_source():
+                yield held.directory, actor.pid, held.pid, {'uids': [owner.uid] * 4}, True
+                raise ValueError('controlled Confirm source retirement')
+
+            owner.child.send(api.STANDARD_SLOT_REQUEST.pack(3, held.pid, 7, 1, 1, 3, 0))
+            with patch.object(owner, '_bound_image_directory', return_value=refused_source()), \
+                    self.assertRaisesRegex(ValueError, 'Confirm source retirement'):
+                owner.dispatch(actor)
+            self.assertIs(owner.standard_slots, before); self.assertIsNone(owner.confirmed_standard_slots)
+            self.assertEqual(owner._confirmed_standard_sequence, 1)
+            self.assertEqual(owner.proof['capture_count'], 1)
+            self.assertEqual(owner.parent.fileno(), -1); self.assertIsNone(owner.source_fd)
 
     def test_fixed_native_slots_include_pipe_null_closed_and_unknown_types(self):
         with self.held_child() as held:

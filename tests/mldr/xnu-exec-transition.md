@@ -2,7 +2,7 @@
 
 ## Direct Mach-O descriptor handoff
 
-The current caller uses matched protocol version 3. A direct Mach-O image keeps
+The current caller uses matched protocol version 6. A direct Mach-O image keeps
 the descriptor opened by `sys_open_nocancel` for classification, passes that
 same descriptor in Checkout, and names it canonically in `__mldr_exec_fd` for
 the loader. Checkout transfers a separate server reference; a successful native
@@ -23,6 +23,14 @@ caller-supplied transition and image carriers; only direct Mach-O appends the
 actual owned image descriptor. Native ELF routing and environment forwarding
 retain their existing behavior. This establishes object continuity, not image
 immutability, executable trust, guest ownership or a new set-ID policy.
+
+The selected Bind reply in protocol 6 includes the standard-plan output fields
+shared with the replacement loader. Bind requires `plan_none`, a zero mask and
+three absent rights. Any unexpected received right is closed before the
+existing exact-attempt cancellation path. The predecessor never executes the
+native standard-slot installer: the optional ordinary preservation plan belongs
+to the post-native-exec loader's Admit/Confirm interval. Thus a returning native
+exec error preserves the old standard descriptors.
 
 ## Acknowledged failure and native rollback
 
@@ -63,7 +71,7 @@ No new guest credential rule or public API is introduced.
 
 ## Running the actual-source controls
 
-`run-xnu-exec-transition.py` compiles the actual `sys_execve` body and its six
+`run-xnu-exec-transition.py` compiles the actual `sys_execve` body and its
 local helpers from
 `src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c`.
 It reads that source once, prints its SHA-256, and extracts complete definitions
@@ -99,7 +107,13 @@ observes local descriptor ownership and the independent retained reader's byte
 and EOF state before fixture teardown. The failure-byte-write control records
 EOF without claiming that cancellation was delivered.
 
-The current 142 assertions retain the descriptor-handoff controls and cover:
+This caller fixture retains its explicit refusal of the selected filesystem
+RPC path while compiling its current Bind signature. The companion
+`exec_startup_descriptors.c` controls execute the actual loader plan consumer
+with real SCM_RIGHTS, closed slots, pipe EOF and regular-file offset checks;
+they do not simulate a successful guest or privileged execution.
+
+The current 154 assertions retain the descriptor-handoff controls and cover:
 
 - Absent, version-1, version-2 or unsupported protocol versions and an oversized returned loader
   path rejected before image opening, listener creation or checkout.

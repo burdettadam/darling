@@ -316,12 +316,19 @@ static int dserver_rpc_exec_startup(uint64_t identity, uint64_t attempt, int ima
     int environment_fd, int standard_input, int standard_output, int standard_error,
     uint32_t input_flags, uint32_t output_flags, uint32_t error_flags,
     uint32_t phase, uint32_t capacity, uint32_t* version,
-    uint32_t* disposition, uint32_t* root_length, uint8_t* runtime_root) {
+    uint32_t* disposition, uint32_t* root_length, uint8_t* runtime_root
+#if XNU_EXEC_STANDARD_PLAN
+    , uint32_t* plan_kind, uint32_t* plan_mask, int* plan_input, int* plan_output, int* plan_error
+#endif
+    ) {
     (void)identity; (void)attempt; (void)image_fd; (void)environment_fd;
     (void)standard_input; (void)standard_output; (void)standard_error;
     (void)input_flags; (void)output_flags; (void)error_flags;
     (void)phase; (void)capacity; (void)version; (void)disposition;
     (void)root_length; (void)runtime_root;
+#if XNU_EXEC_STANDARD_PLAN
+    (void)plan_kind; (void)plan_mask; (void)plan_input; (void)plan_output; (void)plan_error;
+#endif
     return -EOPNOTSUPP;
 }
 
@@ -521,7 +528,7 @@ static void managed_carrier_and_error(void) {
         observed.cancelled_attempt == observed.attempt && observed.cancel_rpc_after_cleanup &&
         observed.cancel_rpc_without_exec_signal_block,
         "returned managed failure retires the exact tuple after descriptor cleanup and signal unblock");
-    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=5:9385764210123456789:17293822569102704641"),
+    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=6:9385764210123456789:17293822569102704641"),
         "the outgoing carrier is exactly the returned Process identity and attempt in their defined order");
     CHECK(!env_contains("__mldr_exec=1:17:19") && !env_contains("__mldr_exec=bad") && env_contains("KEEP=one") &&
         env_contains("KEEP=two") && env_contains("__mldr_exec_extra=keep"), "supplied private carriers are removed while ordinary and similarly named entries survive");
@@ -549,7 +556,7 @@ static void managed_carrier_and_error(void) {
 
     reset_macho(); observed.identity = UINT64_MAX - 1; observed.attempt = UINT64_MAX;
     (void)sys_execve("/guest/program", arguments, NULL);
-    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=5:18446744073709551614:18446744073709551615"),
+    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=6:18446744073709551614:18446744073709551615"),
         "wide identities are formatted completely with a null incoming environment");
     check_return_cleanup(true, "wide identity formatting retains returned-error cleanup");
 }
@@ -602,7 +609,7 @@ static void script_native_and_borrowed_state(void) {
         strcmp(observed.argv[1], "/mapped/bin/sh") == 0 && strcmp(observed.argv[2], "-f") == 0 && strcmp(observed.argv[3], "/guest/script") == 0 &&
         strcmp(observed.argv[4], "argument") == 0,
         "script routing uses the managed transition and preserves interpreter arguments");
-    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=5:9385764210123456789:17293822569102704641"),
+    CHECK(env_count("__mldr_exec=") == 1 && env_contains("__mldr_exec=6:9385764210123456789:17293822569102704641"),
         "scripts receive the same exact newly issued carrier contract");
     CHECK(observed.checkout_image_fd == -1 && server_image == -1 && env_count("__mldr_exec_fd=") == 0 &&
         env_contains("__mldr_exec_fd_extra=keep") && !observed.image_open_at_exec,
