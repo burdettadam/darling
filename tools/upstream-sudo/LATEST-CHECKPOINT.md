@@ -1,31 +1,16 @@
 # Latest sudo development checkpoint
 
-**Stable image callback accounting passed hosted validation. Runtime
-`fcb6135934c6607299b65d66fadddeb598567341`, selecting Server
-`4892354235180329b2dcea62e228e77542724e91`, passed all 32 shared focused groups,
-two independent production core builds, both native message tests in each
-profile, and all five ordinary plus four inverse VM cases. Production activation
-and restricted startup remain OFF. Full unmodified sudo remains NOT_QUALIFIED:
-9 passed / 10 failed / 5 not run.**
+**Retained refused submission is implemented, and both read-delivery helpers now preserve their selected owners through refusal handling. Hosted validation passed: 32 shared focused groups, two production builds, both native message tests in each profile, and all five ordinary plus four inverse cases. Production activation and restricted startup remain OFF. Full unmodified sudo remains NOT_QUALIFIED: 9 passed / 10 failed / 5 not run.**
 
-Read [the image callback accounting record](IMAGE-LIFETIME-2026-12-12.md) for
-implementation, validation and evidence limits. The preceding
-[inverse lifetime and callback foundation](INVERSE-LIFETIME-2026-12-12.md),
-[native deallocation](NATIVE-DEALLOCATION-2026-12-11.md),
-[upstream synchronization](UPSTREAM-SYNC-2026-12-11.md) and
-[native-context implementation](NATIVE-CONTEXT-LIFETIME-2026-12-11.md)
-records remain available.
+Read the [refused-submission record](REFUSED-SUBMISSION-2026-12-12.md) for the ownership contract, validation and evidence limits. The preceding [stable image callback accounting record](IMAGE-LIFETIME-2026-12-12.md) remains available with the earlier [inverse lifetime foundation](INVERSE-LIFETIME-2026-12-12.md), [native deallocation](NATIVE-DEALLOCATION-2026-12-11.md) and [upstream synchronization](UPSTREAM-SYNC-2026-12-11.md) records.
 
-## Tested runtime source
+## Runtime source
 
-Use `work/sudo-managed-exec` on `burdettadam/darling`. The tested runtime is
-[fcb6135934c6607299b65d66fadddeb598567341](https://github.com/burdettadam/darling/commit/fcb6135934c6607299b65d66fadddeb598567341),
-tree `2970eab5d3aa40930d180a4f48b624bff862adc9`, extending documentation checkpoint
-`1dac45d97113c4dd31aa35a27fca4f3903a8e3a2`. It changes only the Server gitlink.
+Use `work/sudo-managed-exec` on `burdettadam/darling`. The implementation runtime is [8257ea356f4495576533bcf7a2bb7e33222b69c3](https://github.com/burdettadam/darling/commit/8257ea356f4495576533bcf7a2bb7e33222b69c3), tree `688d371c9149ec541f435d3f4bf5c402a7c689e0`, extending reporting checkpoint `68ce4f81455f5f9e1b1bfbfc67b33a75438542f1`. It changes only the Server gitlink. This documentation-only checkpoint is separate from the tested runtime.
 
 | Component | Commit |
 | --- | --- |
-| Server | `4892354235180329b2dcea62e228e77542724e91` |
+| Server | `31997fa83b3affad1b56df99690f68e8d026bbd7` |
 | XNU | `cbe353c67b2b6bb9f2829d68db0a7984a917bc3f` |
 | dyld | `64b0df92d6844e12d9a59480d2315052098454db` |
 | Libc | `17773d855960ebfc35169fadb7060c89c46037fa` |
@@ -34,90 +19,30 @@ tree `2970eab5d3aa40930d180a4f48b624bff862adc9`, extending documentation checkpo
 | Certificates | `41a7d1cb2d296c5cff9d3ae8872f27872cb31313` |
 | liblzma | `5571a7bf2915eb43165e84d53cd298041dc6b7a1` |
 
-Server branch `work/sudo-image-lifetime-20261212` contains implementation
-`6b5adcb4d93882579002374bdf28db6f5d63c5b1` followed by the fixture-only historical
-capability guard correction at the selected commit. Both the previous
-`work/sudo-callback-lifecycle-20261212` branch and the older managed-exec branch
-are preserved. PR #2831's branch remains at
-`e90c7efd507719a14f83a31f6870991bb04a01ad`. This increment opens no upstream PR.
+Server branch `work/sudo-refused-submission-20261212` contains the implementation. Earlier development branches remain preserved. PR #2831's `fix/sudo-command-listing-path-iteration` branch remains at `e90c7efd507719a14f83a31f6870991bb04a01ad`. This increment opens no upstream PR.
 
 ## Delivered behavior
 
-A Process now keeps a stable image-lifetime parent over its sibling admission
-domains. Accepted callbacks remain accounted across failed and canceled
-checkout attempts, including late enrollment through a retained old selection.
-Actual replacement selection publishes a fresh parent with the new image
-identity. Death invalidates publication before retiring the current parent.
-Exact replacement-attempt and Bind domains remain independent.
+`BlockingSubmission` distinguishes completed callbacks from pre-invocation domain refusal and retains the callable/control/captures in either outcome. Refusal registers, queues and suspends nothing. Ancestor reservations roll back; unsubmitted queue/wake owners release after unlocking. The returned owner must be released before another suspension.
 
-Selected checkout revalidates its captured parent before credential planning;
-legacy checkout creates and publishes its sibling under the same Process lock.
-No public API, production seal caller, wait, retry policy or new guest errno was
-added. Parent activity includes temporary enrollment reservations; callback idle
-does not prove completion publication, capture destruction or entire-image
-quiescence.
+Both read helpers share their exact authoritative publication checks between accepted callbacks and refused callers. On refusal, invalid selections preserve existing status precedence, bytes, transfer count and cursor. Current or cancellation-only selections preserve the compatibility exception; no guest errno is invented. Accepted partial delivery and cancellation observation are unchanged. Allocation, origin/stack, identifier and callback failures remain exceptions. No production seal caller or wait/drain was added.
 
-## Latest completed validation
+## Completed validation
 
-[Run 48987124843](https://github.com/burdettadam/darling/actions/runs/48987124843),
-attempt 1, completed successfully at the exact runtime source above.
+Local blocking-offload controls passed 18 groups, compared with 15 on the original baseline. The immutable open-description baseline passed 640/640. New controls with the candidate outcome/adapter but old read bodies produced **34 expected failures: 652/686 passed**. Candidate read bodies passed **686/686**, preserving all original controls. Actual Thread and read-delivery source passed syntax checks before and after against project headers, with stable inputs.
 
-| Gate | Ordinary profile | Inverse profile |
-| --- | --- | --- |
-| Shared focused controls | 32 groups passed | Intentionally run once in ordinary |
-| Actual production core, `stubs: false` | Built | Built independently |
-| Native message CTests | Both executed and passed | Both executed and passed |
-| Ordered VM cases | 5/5 completed | 4/4 completed |
+These are plain GCC controls. The read fixture's native-worker seam does not establish actual scheduler behavior; the blocking fixture uses real extracted Thread bodies with documented stand-ins. Exhausted-outcome conversion does not test the domain's activity limit. Initial setup/compiler failures and their corrections remain retained.
 
-The ordinary profile retained signed execution, unsigned/tampered refusal,
-ordinary replacement and replacement with stderr closed. Both replacement cases
-observed exact predecessor Task/Thread frees before guest resume and current
-context survival. The inverse profile retained predecessor references through
-successor exit, observed current frees, then predecessor frees and separate C++
-Process/Thread weak expiration. All required inverse controls and case cleanup
-observations passed. Observation phases describe combined pairs, not individual
-free timestamps or Task-versus-Thread ordering.
+[Run 48994725759, attempt 1](https://github.com/burdettadam/darling/actions/runs/48994725759) completed successfully at this exact runtime. All 32 shared focused groups passed. Both profiles independently built the production core with `stubs: false`, executed both native message CTests, and completed their expected VM cases with cleanup: five ordinary and four inverse.
 
-Local new accounting controls first failed 14 assertions against the previous
-production implementation. The final exec suite passed 234 checks; ordinary
-lifetime passed 12, region lookup emitted 46 PASS lines including setup, and
-filesystem passed 625/625. The new direct aggregation assertions are host
-controls with explicit seams; the unchanged guest cases provide integration
-regressions. Actual Process source also passed bounded GCC syntax checking.
-The preserved default-sanitizer attempt reported unsupported LeakSanitizer
-execution under ptrace; matching lifetime UBSan runs passed.
+Ordinary replacement retained predecessor native frees before guest resume and current-context survival. Inverse retained predecessor references through successor exit, observed current then predecessor paired frees, and separately observed C++ weak expiration. All required inverse controls passed; broader retirement/reset qualification flags remain false. Combined phase observations do not establish individual free timestamps or order within a pair.
 
-The complete available decoded logs, nine byte-complete printed reports per
-job and every bounded case projection are retained. Native bodies were printed
-as head/tail excerpts only; their omitted middles and full build inventories
-were not reconstructed. The detailed record distinguishes actual receipt sizes,
-source-bound live validation and the limits of independently recovered evidence.
-This reporting checkpoint changes Markdown only and is distinct from the tested
-runtime commit.
+Nine complete printed report/result groups per profile, all case projections and the complete available decoded logs are retained. Native-report middles remain omitted. The detailed record separates declared source-map verification and source-bound live validation from unavailable full inventories and binary evidence. Existing bounds and cases are unchanged.
+
+The previous image-accounting runtime `fcb6135934c6607299b65d66fadddeb598567341` passed [run 48987124843](https://github.com/burdettadam/darling/actions/runs/48987124843). Earlier failures and canceled attempts remain preserved.
 
 ## Qualification and next work
 
-Production activation and restricted startup remain **OFF**. Full unmodified
-sudo remains **NOT_QUALIFIED: 9 passed / 10 failed / 5 not run**. Broader native
-retirement, Mach-observer/reset, selected-fork and application/privilege gates
-remain separate.
+Production activation and restricted startup remain **OFF**; the full-sudo ledger remains **9 passed / 10 failed / 5 not run**. Ten typed consumers still use the compatibility wrapper. Directory and loader-path delivery are next. Before production sealing, define the still-current refusal contract and prove failed-handoff recovery with exact image/attempt/recipient joins. Cancellation acknowledgement does not prove callback completion or predecessor resumption. Broader native retirement, selected-fork and application/privilege qualification remain separate.
 
-Next: introduce an explicit internal refused-submission outcome that retains
-owners, starting with the two read-delivery helpers. Production sealing still
-requires a defined result for otherwise-current refusal and a proven failed
-handoff recovery contract. Cancellation acknowledgment alone does not prove
-the predecessor resumed.
-
-## Preserved validation history
-
-The previous callback foundation and inverse lifetime profiles passed at
-runtime `1104fe65d75fae33175ea482b528d734a03af0ba` in
-[run 48974659196](https://github.com/burdettadam/darling/actions/runs/48974659196).
-The preceding native predecessor-deallocation baseline passed at
-`2b1a8568851d7a9c81c34b859636760618cd699c` in
-[run 48932628770](https://github.com/burdettadam/darling/actions/runs/48932628770).
-
-Earlier failed and canceled integration attempts, their corrections, and the
-upstream synchronization history remain in the
-[previous checkpoint record](https://github.com/burdettadam/darling/blob/1dac45d97113c4dd31aa35a27fca4f3903a8e3a2/tools/upstream-sudo/LATEST-CHECKPOINT.md)
-and private recovery evidence. They have not been reclassified as successful.
+Provenance: AI-assisted work using project-owned source and existing contracts; no restricted implementation material was used.
