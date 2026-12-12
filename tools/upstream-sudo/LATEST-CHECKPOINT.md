@@ -1,37 +1,30 @@
 # Latest sudo development checkpoint
 
-**PrepareExec now retains selected owners through refused-submission status checks. Its new component comparison improves from 28/43 to 43/43; hosted integration passed at the exact runtime below. Production activation and restricted startup remain OFF. Full unmodified sudo remains NOT_QUALIFIED: 9 passed / 10 failed / 5 not run.**
+**Initial-image capture now retains selected owners through refused-submission status checks. Its focused comparison improves from 15/27 to 27/27; hosted integration passed at the exact runtime below. Production activation and restricted startup remain OFF. Full unmodified sudo remains NOT_QUALIFIED: 9 passed / 10 failed / 5 not run.** Those historical candidate-18 results are 24 qualification gates, not component assertion totals.
 
-Read the [PrepareExec record](PREPARE-EXEC-REFUSAL-2026-12-12.md) for the implementation, controls and limits. The preceding [v43 directory and loader record](https://github.com/burdettadam/darling/blob/6c29ae62905a700b809e3c4b01209342f49c6643/tools/upstream-sudo/DIRECTORY-LOADER-REFUSAL-2026-12-12.md) remains the baseline.
+Read the [initial-capture record](INITIAL-CAPTURE-REFUSAL-2026-12-12.md) for implementation, validation and limits. The [v44 PrepareExec report](https://github.com/burdettadam/darling/blob/ca13fe38f0f942990884b219f59021882a68e157/tools/upstream-sudo/PREPARE-EXEC-REFUSAL-2026-12-12.md) remains the preceding checkpoint.
 
-## Runtime source
+## Runtime and behavior
 
-The tested [root runtime `77c521f9b3a1018fda63bc90bd23eb0c28c4159d`](https://github.com/burdettadam/darling/commit/77c521f9b3a1018fda63bc90bd23eb0c28c4159d) has tree `ed404672b2b2794bfc7abd700efabf6cf9e542a9` and parent `6c29ae62905a700b809e3c4b01209342f49c6643`. It changes only the Server gitlink. [Server `9f114dfeb086bceba970937e0ae04de1de71a6f6`](https://github.com/burdettadam/darlingserver/commit/9f114dfeb086bceba970937e0ae04de1de71a6f6), tree `04ab5afdaf791bdbd816ae25a62dfd2d4bad2334`, contains six changed files. All other component pins and the existing workflow remain unchanged. This Markdown checkpoint is separate from the tested runtime.
+[Root runtime `ffa691e78cd5a116c2f00c914b8c8904e7d7cfa7`](https://github.com/burdettadam/darling/commit/ffa691e78cd5a116c2f00c914b8c8904e7d7cfa7) changes only the Server gitlink from parent `ca13fe38f0f942990884b219f59021882a68e157`. [Server `a40f668eb191ab48e357b85016f9eabe9e14aa91`](https://github.com/burdettadam/darlingserver/commit/a40f668eb191ab48e357b85016f9eabe9e14aa91) changes one production method plus five test/documentation files. Other pins and the workflow remain unchanged; this report is separate from the tested source.
 
-## Delivered behavior
+Initial capture in `_attachStartupFilesystem` shares its existing status checker between accepted work and refused submission. Refusal retains moved owners through the locked check, returns an established invalid-selection status, or preserves the current-selection exception. Completion remains required before result reads and owner recovery. Accepted cancellation ordering, native-error precedence and the complete publication suffix are unchanged. No startup authority or production sealing was added.
 
-[`readonlyFilesystemPrepareExec`](https://github.com/burdettadam/darlingserver/blob/9f114dfeb086bceba970937e0ae04de1de71a6f6/src/process-readonly-filesystem.cpp) now uses the existing retained `BlockingSubmission`. One stateless publication checker serves accepted work and a refused caller. Refusal retains moved inputs through the locked recheck, returns an established invalid-selection status, or preserves the compatibility exception for a current selection. It cannot read an uninvoked callback's default result.
+## Validation
 
-Accepted cancellation observation, resolver and authority preparation, native-error precedence, descriptor capture, PreparedExec publication and unlocked release retain their existing order. The completed-result/publication tail is byte-identical. No core API, guest refusal errno, production seal or startup authority was added.
-
-## Completed validation
-
-| Evidence | Result |
+| Check | Result |
 | --- | --- |
-| Immutable old PrepareExec body with new controls | 28/43; 15 expected failures |
-| Candidate with the same ordered controls | 43/43 |
-| Complete local Process runner | 625/625 + 71/71 + 43/43 |
-| Actual changed production translation unit | Baseline and candidate syntax passed |
-| Added CMake target and exact CTest | 1/1; 43/43 controls |
+| Immutable old block / candidate, same controls | 15/27 → 27/27 |
+| Full local Process runner | 625/625 + 71/71 + 43/43 + 27/27 |
+| Actual production syntax | Baseline and candidate passed |
+| Exact new CMake target/CTest | 1/1; 27/27 assertions |
 
-The companion executes the actual extracted consumer, real resolver and development-authority refusal. Selection/publication status are modeled, and the shared Thread adapter is synchronous. Successful immutable-image preparation and final publication remain **UNREACHED**. The unchanged success tail and unconditional accepted cancellation observation have source evidence; these controls do not dynamically establish either. The failed initial compile, initial CMake layout failure and old-body failures remain retained.
+The 12 expected old-body failures remain retained. Focused inputs match; the full runner's 2,673 source inputs stayed unchanged. The exact extracted block uses explicit admission, thread and capture-outcome models with the shared synchronous Thread adapter. Real initial transport and complete attachment remain **UNREACHED locally**; modeled completion is not successful image publication.
 
-[Run 49009622303, attempt 1](https://github.com/burdettadam/darling/actions/runs/49009622303) passed. [Ordinary job 150745350642](https://github.com/burdettadam/darling/actions/runs/49009622303/job/150745350642) ran 32 shared focused groups; [inverse job 150745350896](https://github.com/burdettadam/darling/actions/runs/49009622303/job/150745350896) reused that gate. Both independently built the production core with `stubs: false`, ran both native message CTests, and passed their expected VM cases and cleanup: 5 ordinary plus 4 inverse. The existing Process group retained all 43 new assertions and their explicit UNREACHED statement, alongside the 625/625 and 71/71 suite summaries.
-
-Nine complete printed report/result groups per profile and the full available decoded logs are retained. Native-report middles and full binary inventories remain unavailable. Unchanged VM cases provide integration regression; they do not identify positive PrepareExec execution or broaden the historical sudo ledger.
+[Run 49018416252, attempt 1](https://github.com/burdettadam/darling/actions/runs/49018416252) passed: 5/5 ordinary and 4/4 inverse expected VM cases, including expected refusals; both production builds used `stubs: false` and passed 2/2 native message CTests. Nine initial-owner observations support actual initial capture, completed recovery and attachment publication through reviewed **source/dataflow inference**, not a callback count. Hosted refused submission remains unexercised. Complete aggregate/binary inventories remain unavailable; deeper joins rely on executed source-bound validators.
 
 ## Next work
 
-Five Process sites now use `submitBlocking`; seven typed compatibility sites remain. The retained `review/next-consumer-milestone.md` proposes only [initial-image capture inside `_attachStartupFilesystem`](https://github.com/burdettadam/darlingserver/blob/9f114dfeb086bceba970937e0ae04de1de71a6f6/src/process-startup-filesystem.cpp). Preserve its pre-lock cancellation snapshot, invalid-status precedence, moved owners and completion-only recovery. Replacement capture, ExecStartup and memory-query/protection consumers retain separate contracts. The plan is architecture work; no next-consumer implementation or new qualification is claimed.
+Six Process consumers now use `submitBlocking`; six remain. The next reviewed increment is replacement capture in `beginExecReplacement`, preserving its distinct checker ordering, completed-owner recovery and prepared kernel cleanup. Native replacement has already occurred there; retention supplies no predecessor-resumption authority. ExecStartup and four memory consumers retain separate contracts.
 
-Provenance: AI-assisted changes using project-owned source and existing contracts; no restricted implementation material was used.
+Provenance: AI-assisted work using project-owned source and existing contracts; no restricted implementation material was used.
