@@ -21,7 +21,7 @@ upstream root `6776afab165038dc55b32990c13c8737a12721eb` into previously tested 
 
 | Component | Commit |
 | --- | --- |
-| Server | `1df8a3331f0e74d20207a16df990b1906f5b7137` |
+| Server | `33bc62cef41aee824b5ed1ba012cecd86443d5a0` |
 | XNU | `cbe353c67b2b6bb9f2829d68db0a7984a917bc3f` |
 | dyld | `64b0df92d6844e12d9a59480d2315052098454db` |
 | Libc | `17773d855960ebfc35169fadb7060c89c46037fa` |
@@ -42,6 +42,18 @@ memory-query correction before the upstream merge. Its earlier fixture compile
 failure in [run 48914217682](https://github.com/burdettadam/darling/actions/runs/48914217682)
 is preserved; that attempt executed no guest cases.
 
+The first combined run,
+[48921411718](https://github.com/burdettadam/darling/actions/runs/48921411718), passed
+28 of 29 focused groups. Its only failure was a constructor fixture that still
+expected a descriptor-vector allocation removed by the upstream slot-transfer
+implementation. All 463 transport checks passed. The fixture now verifies the
+allocation-free generated transfer and the separate call-storage failure boundary;
+463 transport and 61 constructor checks pass locally, including sanitizers. No
+production descriptor code changed in this correction. The failed run did not
+execute its production build, native CTests or guest cases.
+
+The current cohort follows root merge
+`4b14a731eccb623515da61ebb9b98bc4dc356ec1` and selects the corrected Server fixture.
 The combined merge has focused local evidence but is not yet a fully validated
 runtime. Its next CI lane executes 29 focused groups, builds the actual production
 core, runs two native datagram contracts, and repeats all five guest cases. Locally

@@ -53,6 +53,16 @@ The pre-sync native-context correction completed
 26 focused groups, production core, and all five fixed-VM guest cases passed.
 That result applies to the exact pre-sync source, not this merge.
 
+The first combined run,
+[48921411718](https://github.com/burdettadam/darling/actions/runs/48921411718),
+passed 28 of 29 focused groups. The remaining constructor control expected the
+descriptor-vector allocation that upstream replaced with direct stable-slot
+extraction. Its transport controls passed 463 checks. The corrected fixture
+passes those 463 checks and 61 constructor checks, including sanitizers, while
+retaining ownership and malformed-input controls. The failed hosted attempt
+stopped before production, native CTests and guest execution; its evidence is
+preserved. The corrected component requires the complete hosted lane again.
+
 Focused merge controls pass for Server execution/lifetime/registration and
 protocol handling, XNU paths and metadata, loader execution/held-image/startup
 and callback metadata, and resource producer/install policy. Selected-root and
