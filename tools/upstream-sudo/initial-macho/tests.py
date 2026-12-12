@@ -111,7 +111,7 @@ class PayloadControls(unittest.TestCase):
 
     def streams_binding(self, *, regular_file_read=False, directory_descriptions=False, directory_enumeration=False,
                         path_queries=False, ordinary_replacement=False, ordinary_replacement_closed_stderr=False,
-                        ordinary_context_lifecycle=False):
+                        ordinary_context_lifecycle=False, predecessor_native_destruction=False):
         builder = load('initial_streams_builder_controls', HERE / 'build.py')
         configuration, mode, defines = builder.build_profile(True, regular_file_read=regular_file_read,
                                                             directory_descriptions=directory_descriptions,
@@ -147,6 +147,9 @@ class PayloadControls(unittest.TestCase):
         if ordinary_context_lifecycle:
             self.core_inventory['ordinary_context_lifecycle'] = True
             self.core_receipt['ordinary_context_lifecycle'] = True
+        if predecessor_native_destruction:
+            self.core_inventory['predecessor_native_destruction'] = True
+            self.core_receipt['predecessor_native_destruction'] = True
         raw = c.pack_core_inventory(self.core_inventory)
         (self.core / 'core-build-inventory.json').write_bytes(raw)
         self.core_receipt.update(startup_pipe_streams=True, core_inventory=c.reference(raw))
@@ -369,6 +372,111 @@ class PayloadControls(unittest.TestCase):
                     ordinary_replacement=True, ordinary_replacement_closed_stderr=True,
                     ordinary_context_lifecycle=selection)
             run_case.assert_not_called()
+        for row in result['cases'][-2:]:
+            observed = row['native_exec_observation']
+            observed['events'] = [{**observed['events'][0], 'generation': generation} for generation in range(1, 19)]
+            observed['captures'][0]['generation'] = 9
+            observed['captures'][1]['generation'] = 18
+            for sample in observed['samples']: sample['generation'] = 18
+            observed['detach']['generation'] = 18
+        f.validate_result(result, self.binding)
+        size = len(c.encoded(result))
+        self.assertLess(size, f.MAX_CLOSED_STDERR_RESULT)
+        with mock.patch.object(f, 'MAX_CLOSED_STDERR_RESULT', size - 1), self.assertRaises(ValueError):
+            f.validate_result(result, self.binding)
+
+    def test_native_destruction_selection_binds_core_and_inventory_without_rewriting_history(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+            path_queries=True, ordinary_replacement=True, ordinary_replacement_closed_stderr=True,
+            ordinary_context_lifecycle=True, predecessor_native_destruction=True)
+        self.assertEqual(self.binding['format'], 10)
+        self.stage()
+        for change in ('old-format', 'missing-lifecycle', 'non-bool', 'false-selection'):
+            broken = copy.deepcopy(self.binding)
+            if change == 'old-format': broken['format'] = 9
+            elif change == 'missing-lifecycle': del broken['ordinary_context_lifecycle']
+            elif change == 'non-bool': broken['predecessor_native_destruction'] = 1
+            else: broken['predecessor_native_destruction'] = False
+            with self.subTest(change=change), self.assertRaises(ValueError): c.validate_binding(broken)
+        for selected in ('core', 'inventory'):
+            core, inventory = copy.deepcopy(self.core_receipt), copy.deepcopy(self.core_inventory)
+            del (core if selected == 'core' else inventory)['predecessor_native_destruction']
+            with self.subTest(source=selected), self.assertRaises(ValueError):
+                c.validate_core_profile(self.binding, core, inventory)
+        historical = copy.deepcopy(self.binding)
+        historical.pop('predecessor_native_destruction'); historical['format'] = 9
+        c.validate_binding(historical)
+        f.validate_result(OrdinaryContextLifecycleReceiptControls.result(historical), historical)
+        with self.assertRaises(ValueError):
+            c.validate_core_profile(historical, self.core_receipt, self.core_inventory)
+
+    def test_native_destruction_requires_two_exact_frees_and_active_controls(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+            path_queries=True, ordinary_replacement=True, ordinary_replacement_closed_stderr=True,
+            ordinary_context_lifecycle=True, predecessor_native_destruction=True)
+        result = NativeDestructionReceiptControls.result(self.binding)
+        f.validate_result(result, self.binding)
+        for index in (-2, -1):
+            for change in ('missing-proof', 'old-version', 'wrong-mechanism', 'wrong-scope', 'wrong-phase',
+                           'forwarding_control', 'retained_negative_control', 'task_freed', 'thread_freed',
+                           'non-bool', 'missing-claim', 'extra-address', 'old-result'):
+                broken = copy.deepcopy(result)
+                observation = broken['cases'][index]['native']['ordinary_replacement']['ordinary_context_lifecycle']
+                proof = observation['native_destruction']
+                if change == 'missing-proof': del observation['native_destruction']
+                elif change == 'old-version': observation['format'] = 1
+                elif change == 'wrong-mechanism': proof['mechanism'] = 'reference-release'
+                elif change == 'wrong-scope': proof['scope'] = 'all-native-objects'
+                elif change == 'wrong-phase': proof['phase'] = 'during-release'
+                elif change == 'non-bool': proof['task_freed'] = 1
+                elif change == 'missing-claim': observation['predecessor_final_destruction_observed'] = False
+                elif change == 'extra-address': proof['address'] = 42
+                elif change == 'old-result': broken['format'] = 11
+                else: proof[change] = False
+                with self.subTest(case=index, change=change), self.assertRaises(ValueError):
+                    f.validate_result(broken, self.binding)
+        historical = OrdinaryContextLifecycleReceiptControls.result(self.binding)
+        with self.assertRaises(ValueError): f.validate_result(historical, self.binding)
+        for row in result['cases'][-2:]:
+            with self.assertRaises(ValueError):
+                f.validate_native_replacement(row['native'], row['replacement_output'], name=row['name'],
+                                              ordinary_context_lifecycle=True)
+
+    def test_post_exit_native_destruction_remains_bound_to_normal_exit_and_cleanup(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+            path_queries=True, ordinary_replacement=True, ordinary_replacement_closed_stderr=True,
+            ordinary_context_lifecycle=True, predecessor_native_destruction=True)
+        result = NativeDestructionReceiptControls.result(self.binding, phase='after-guest-exit')
+        f.validate_result(result, self.binding)
+        for index in (-2, -1):
+            for change in ('child-status', 'guest-done', 'owner-retired', 'registries-retired',
+                           'supervisor-cleanup', 'namespace-cleanup'):
+                broken = copy.deepcopy(result)
+                row = broken['cases'][index]
+                if change == 'child-status': row['native']['child_status'] = 256
+                elif change == 'guest-done': row['native']['ordinary_replacement']['post_guest_done'] = False
+                elif change == 'owner-retired': row['native']['ordinary_replacement']['replacement_owner_retired'] = False
+                elif change == 'registries-retired': row['native']['registries_retired'] = False
+                elif change == 'supervisor-cleanup': row['terminal']['child_reaped'] = False
+                else: row['namespace_retired'] = False
+                with self.subTest(case=index, change=change), self.assertRaises(ValueError):
+                    f.validate_result(broken, self.binding)
+
+    def test_native_destruction_extends_the_same_five_cases_with_bounded_evidence(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+            path_queries=True, ordinary_replacement=True, ordinary_replacement_closed_stderr=True,
+            ordinary_context_lifecycle=True, predecessor_native_destruction=True)
+        expected = NativeDestructionReceiptControls.result(self.binding)
+        with mock.patch.object(f, 'run_case', side_effect=copy.deepcopy(expected['cases'])) as run_case:
+            result = f.run_cases(self.root, {'initial_macho': self.binding}, 1001, 1001,
+                memory_proc_root=12, ordinary_replacement=True, ordinary_replacement_closed_stderr=True,
+                ordinary_context_lifecycle=True)
+        self.assertEqual([call.args[4] for call in run_case.call_args_list],
+                         [*c.CASES, c.REPLACEMENT_CASE, c.CLOSED_STDERR_CASE])
+        self.assertEqual(result['format'], 12)
+        self.assertIs(result['predecessor_native_destruction_observed'], True)
+        self.assertLess(len(c.encoded(result)) - len(c.encoded(
+            OrdinaryContextLifecycleReceiptControls.result(self.binding))), 1024)
         for row in result['cases'][-2:]:
             observed = row['native_exec_observation']
             observed['events'] = [{**observed['events'][0], 'generation': generation} for generation in range(1, 19)]
@@ -1638,6 +1746,22 @@ class OrdinaryContextLifecycleReceiptControls:
                     'mach_observer_retirement_qualified', 'observer_reset_qualified', 'guest_tracer_present')},
                 'own_task_refs_released': 2, 'own_thread_refs_released': 2}
         value.update(format=11, ordinary_context_lifecycle_observed=True)
+        return value
+
+
+class NativeDestructionReceiptControls:
+    """Modeled receipt controls, not evidence of real native destruction."""
+    @classmethod
+    def result(cls, binding, *, phase='before-guest-resume'):
+        value = OrdinaryContextLifecycleReceiptControls.result(binding)
+        for row in value['cases'][-2:]:
+            lifecycle = row['native']['ordinary_replacement']['ordinary_context_lifecycle']
+            lifecycle.update(format=2, scope='owned-current-context-and-native-predecessor-free',
+                predecessor_final_destruction_observed=True,
+                native_destruction={'format': 1, 'scope': 'exact-predecessor-native-allocations',
+                    'mechanism': 'forwarded-free-return', 'forwarding_control': True,
+                    'retained_negative_control': True, 'task_freed': True, 'thread_freed': True, 'phase': phase})
+        value.update(format=12, predecessor_native_destruction_observed=True)
         return value
 
 

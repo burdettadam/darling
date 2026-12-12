@@ -316,7 +316,7 @@ def main():
     parser.add_argument('--ordinary-replacement-closed-stderr', action='store_true',
                         help='also preserve an explicitly closed stderr in a fifth ordinary replacement case')
     parser.add_argument('--ordinary-context-lifecycle', action='store_true',
-                        help='observe owned Task/Thread reference release in both ordinary replacement cases')
+                        help='observe retained reference release and exact predecessor Task/Thread destruction')
     args = parser.parse_args()
     configuration, caller_mode, caller_defines = build_profile(args.startup_pipe_streams,
         regular_file_read=args.regular_file_read, directory_descriptions=args.directory_descriptions,
@@ -348,6 +348,7 @@ def main():
         report['ordinary_replacement_closed_stderr'] = True
     if args.ordinary_context_lifecycle:
         report['ordinary_context_lifecycle'] = True
+        report['predecessor_native_destruction'] = True
     started = time.monotonic()
     try:
         sources = source_inventory(checkout)
@@ -461,6 +462,7 @@ def main():
             inventory['ordinary_replacement_closed_stderr'] = True
         if args.ordinary_context_lifecycle:
             inventory['ordinary_context_lifecycle'] = True
+            inventory['predecessor_native_destruction'] = True
         # This stays in build-result.json even if packing or writing refuses a
         # bound. Counts and exact sizes diagnose the limit without dumping inputs.
         sizing = {'section_counts': {'source_repositories': len(repositories), 'source_files': len(sources['files']),

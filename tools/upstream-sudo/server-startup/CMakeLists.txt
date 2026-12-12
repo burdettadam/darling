@@ -133,10 +133,18 @@ if(DARLING_INITIAL_MACHO_FIXTURE)
     # is shared with the native launch fixture; no native RPC client is linked.
     add_library(initial_macho_source STATIC "${mldr_source}/initial_image.c")
     set_target_properties(initial_macho_source PROPERTIES C_STANDARD 11 C_EXTENSIONS ON)
+    # Observe only this test executable's completed native deallocations. The
+    # production executable and shared Server translation units are unchanged.
+    add_library(initial_macho_native_observer STATIC
+        "${DARLING_CHECKOUT}/tools/upstream-sudo/initial-macho/native-deallocation-observer.cpp")
+    set_target_properties(initial_macho_native_observer PROPERTIES
+        CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF
+        INCLUDE_DIRECTORIES "")
     set_property(SOURCE "${initial_entry}" APPEND PROPERTY INCLUDE_DIRECTORIES
         "${mldr_source}" "${server_source}/tests/host"
         "${server_source}/duct-tape/internal-include")
-    target_link_libraries(initial-macho-test PRIVATE initial_macho_source)
+    target_link_libraries(initial-macho-test PRIVATE initial_macho_source initial_macho_native_observer)
+    target_link_options(initial-macho-test PRIVATE "-Wl,--wrap=free")
     set(initial_fixture_json ",\"initial_fixture\":\"$<TARGET_FILE:initial-macho-test>\"")
 endif()
 

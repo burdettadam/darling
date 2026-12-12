@@ -292,6 +292,87 @@ def make_dependencies(raw):
     return dependencies
 
 
+def native_deallocation_link(checkout, build, production, fixture):
+    """Bind the test observer to the actual native teardown call sites.
+
+    Inspect only our source-built Linux ELF glue, never guest or Apple binaries.
+    GNU ld wraps undefined references, so a wrapper symbol or link option alone
+    cannot prove the final Task/Thread deallocations actually reach it:
+    https://sourceware.org/binutils/docs/ld/Options.html#index-_002d_002dwrap_003dsymbol
+    The guest's exact-allocation controls separately establish runtime behavior.
+    """
+    found = shutil.which('objdump', path=ENVIRONMENT['PATH'])
+    require(found is not None, 'native deallocation inspection requires binutils objdump')
+    resolved = Path(found).resolve(strict=True)
+    tool = {'path': found, 'resolved_path': str(resolved), **regular(resolved),
+            'version': run([found, '--version'], timeout=20).decode('utf-8').splitlines()[0]}
+    binaries = {'production': regular(production), 'fixture': regular(fixture)}
+    inspections, calls, links, objects = {}, {}, {}, {}
+    for label, path in (
+            ('production', build / 'src/external/darlingserver/CMakeFiles/darlingserver.dir/link.txt'),
+            ('fixture', build / 'CMakeFiles/initial-macho-test.dir/link.txt')):
+        links[label] = regular(path, MAX_INVENTORY)
+        arguments = shlex.split(path.read_text())
+        wrappers = [word for word in arguments if '--wrap' in word]
+        require(wrappers == (['-Wl,--wrap=free'] if label == 'fixture' else []),
+                'native deallocation wrapper escaped its exact fixture link')
+
+    entries = json.loads((build / 'compile_commands.json').read_bytes())
+    for name in ('task', 'thread'):
+        source = checkout / ('src/external/darlingserver/duct-tape/src/' + name + '.c')
+        rows = [row for row in entries if (Path(row['directory']) / row['file']).resolve() == source.resolve()]
+        require(len(rows) == 1, 'native deallocation object is absent or ambiguous: ' + name)
+        row = rows[0]
+        arguments = row.get('arguments') or shlex.split(row['command'])
+        require(arguments.count('-o') == 1 and arguments.index('-o') + 1 < len(arguments),
+                'native deallocation object destination is absent: ' + name)
+        path = (Path(row['directory']) / arguments[arguments.index('-o') + 1]).resolve()
+        require(path.is_relative_to(build) and path.suffix == '.o',
+                'native deallocation object escapes its build: ' + name)
+        raw = run([found, '--reloc', '--wide', path])
+        require(0 < len(raw) <= 1024 * 1024, 'native deallocation relocations exceed their bound')
+        relocations = re.findall(r'^\s*[0-9a-fA-F]+\s+R_[A-Z0-9_]+\s+free(?:[+-]0x[0-9a-fA-F]+)?\s*$',
+                                 raw.decode('ascii'), re.MULTILINE)
+        require(relocations, 'native allocation teardown has no external free relocation: ' + name)
+        objects[name] = {'path': str(path.relative_to(build)), **regular(path),
+                         'free_relocations': len(relocations)}
+        inspections[name + '-relocations'] = {'bytes': len(raw), 'sha256': digest(raw)}
+
+    def targets(binary, symbol, label):
+        raw = run([found, '--disassemble=' + symbol, '--no-show-raw-insn', '--dwarf=no-follow-links', binary])
+        require(0 < len(raw) <= 128 * 1024, 'native teardown inspection exceeds its bound')
+        text = raw.decode('ascii')
+        require(len(re.findall(r'^[0-9a-fA-F]+ <' + re.escape(symbol) + r'>:$', text, re.MULTILINE)) == 1,
+                'exact native teardown symbol is absent: ' + symbol)
+        direct = sorted(set(re.findall(r'\b(?:callq?|jmpq?)\s+[0-9a-fA-F]+\s+<([^>]+)>', text)))
+        # Branches within the same function are control flow, not another call.
+        direct = [target for target in direct if not target.startswith(symbol + '+')]
+        inspections[label] = {'bytes': len(raw), 'sha256': digest(raw)}
+        return direct
+
+    def is_free(symbol):
+        return symbol.split('@', 1)[0] == 'free'
+
+    for label, binary in (('production', production), ('fixture', fixture)):
+        calls[label] = {}
+        for symbol in ('dtape_task_destroy', 'dtape_thread_destroy'):
+            direct = targets(binary, symbol, label + '-' + symbol)
+            require(('__wrap_free' in direct and not any(is_free(target) for target in direct))
+                    if label == 'fixture' else
+                    (any(is_free(target) for target in direct) and '__wrap_free' not in direct),
+                    'native teardown does not use its required allocator route: ' + label + '/' + symbol)
+            calls[label][symbol] = direct
+    forwarder = targets(fixture, '__wrap_free', 'fixture-forwarder')
+    require(any(is_free(target) for target in forwarder) and '__wrap_free' not in forwarder,
+            'native deallocation observer does not forward to the real allocator')
+    calls['forwarder'] = forwarder
+    require(binaries == {'production': regular(production), 'fixture': regular(fixture)},
+            'native executable changed during deallocation-link inspection')
+    return {'format': 1, 'mechanism': 'gnu-ld-wrap-free', 'tool': tool,
+            'binaries': binaries, 'link_commands': links, 'objects': objects,
+            'calls': calls, 'inspections': inspections}
+
+
 def dependency_directory(depfile, build):
     """CMake invokes a target's compiler/linker from its binary directory."""
     parts = depfile.relative_to(build).parts
@@ -477,6 +558,7 @@ def main():
     initial = None
     if args.initial_macho:
         built = Path(targets['initial_fixture'])
+        deallocation_link = native_deallocation_link(checkout, build, Path(targets['production']), built)
         original = regular(built)
         destination = output / 'initial-macho-test'
         shutil.copyfile(built, destination)
@@ -488,12 +570,20 @@ def main():
                     for name, row in initial_runtime['libraries'].items()),
                 'initial Mach-O fixture requires libraries outside the bound native Server runtime')
         initial = {'fixture': {'built': original, 'packaged': regular(destination, MAX_BINARY)},
-                   'runtime': initial_runtime, 'shared_sources': equivalence['shared_sources']}
+                   'runtime': initial_runtime, 'shared_sources': equivalence['shared_sources'],
+                   'native_deallocation_link': deallocation_link}
     inventory = {'format': FORMAT, 'sources': sources, 'tools': tools,
                  'configuration': {'commands': commands, 'target_summary': targets},
                  **dependency_inventory(checkout, build, sources), 'binaries': binaries,
                  'runtime': runtime}
     if initial is not None:
+        # Linker dependencies can name only the enclosing static archive. Keep
+        # the two inspected member identities alongside its normal inventory.
+        for row in initial['native_deallocation_link']['objects'].values():
+            metadata = {key: row[key] for key in ('bytes', 'sha256')}
+            existing = inventory['generated_inputs'].get(row['path'], metadata)
+            require(existing == metadata, 'inspected native teardown object changed during inventory')
+            inventory['generated_inputs'][row['path']] = metadata
         inventory['initial_macho'] = initial
     inventory_reference = write(output / 'build-inventory.json', inventory)
     receipt = {'format': FORMAT, 'kind': 'actual-native-server-build',

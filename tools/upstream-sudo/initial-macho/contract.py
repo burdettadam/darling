@@ -295,14 +295,16 @@ def validate_binding(value):
     replacement = 'ordinary_replacement' in value
     closed_stderr = 'ordinary_replacement_closed_stderr' in value
     lifecycle = 'ordinary_context_lifecycle' in value
+    destruction = 'predecessor_native_destruction' in value
     require(set(value) == fields | ({'startup_pipe_streams'} if streams else set()) |
                 ({'regular_file_read'} if files else set()) |
                 ({'directory_descriptions'} if directories else set()) |
                 ({'directory_enumeration'} if enumeration else set()) | ({'path_queries'} if paths else set()) |
                 ({'ordinary_replacement'} if replacement else set()) |
                 ({'ordinary_replacement_closed_stderr'} if closed_stderr else set()) |
-                ({'ordinary_context_lifecycle'} if lifecycle else set()) and
-            type(value['format']) is int and value['format'] == (9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
+                ({'ordinary_context_lifecycle'} if lifecycle else set()) |
+                ({'predecessor_native_destruction'} if destruction else set()) and
+            type(value['format']) is int and value['format'] == (10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
             (not streams or value['startup_pipe_streams'] is True) and
             (not files or (streams and value['regular_file_read'] is True)) and
             (not directories or (files and value['directory_descriptions'] is True)) and
@@ -310,7 +312,8 @@ def validate_binding(value):
             (not paths or (enumeration and value['path_queries'] is True)) and
             (not replacement or (paths and value['ordinary_replacement'] is True)) and
             (not closed_stderr or (replacement and value['ordinary_replacement_closed_stderr'] is True)) and
-            (not lifecycle or (closed_stderr and value['ordinary_context_lifecycle'] is True)),
+            (not lifecycle or (closed_stderr and value['ordinary_context_lifecycle'] is True)) and
+            (not destruction or (lifecycle and value['predecessor_native_destruction'] is True)),
             'invalid initial Mach-O binding schema')
     for key in ('root_commit', 'server_commit', 'xnu_commit'):
         require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{40}', value[key]),
@@ -396,6 +399,10 @@ def make_binding(core_dir, native_dir):
         require(core['ordinary_context_lifecycle'] is True and value.get('ordinary_replacement_closed_stderr') is True,
                 'owned context lifecycle observation requires the five-case ordinary replacement build')
         value.update(format=9, ordinary_context_lifecycle=True)
+    if 'predecessor_native_destruction' in core:
+        require(core['predecessor_native_destruction'] is True and value.get('ordinary_context_lifecycle') is True,
+                'native predecessor destruction requires the owned context lifecycle build')
+        value.update(format=10, predecessor_native_destruction=True)
     for key in ('core_inventory', 'runtime_manifest', 'native_runtime'):
         value[key] = core[key]
     validate_binding(value)
@@ -434,6 +441,7 @@ def validate_core_profile(binding, core, inventory):
     replacement = binding.get('ordinary_replacement', False)
     closed_stderr = binding.get('ordinary_replacement_closed_stderr', False)
     lifecycle = binding.get('ordinary_context_lifecycle', False)
+    destruction = binding.get('predecessor_native_destruction', False)
     configuration = inventory.get('configuration', [])
     caller = inventory.get('policy_caller', {})
     defines = caller.get('defines', [])
@@ -544,6 +552,13 @@ def validate_core_profile(binding, core, inventory):
     else:
         require('ordinary_context_lifecycle' not in core and 'ordinary_context_lifecycle' not in inventory,
                 'unrequested owned context lifecycle observation')
+    if destruction:
+        require(lifecycle and core.get('predecessor_native_destruction') is True and
+                inventory.get('predecessor_native_destruction') is True,
+                'native predecessor destruction does not join the bound core build')
+    else:
+        require('predecessor_native_destruction' not in core and 'predecessor_native_destruction' not in inventory,
+                'unrequested native predecessor destruction observation')
 
 
 def runtime_loader(binding, core_dir):

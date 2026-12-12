@@ -92,6 +92,8 @@ jobs:
             printf '\n::%s::\n::endgroup::\n' "$token"
           }
           run_check initial-macho-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+          run_check native-deallocation-observer sh tools/upstream-sudo/initial-macho/test-native-deallocation.sh
+          run_check server-startup-build python3 -I -B tools/upstream-sudo/server-startup/test-build.py
           run_check build-diagnostics python3 -I -B tools/upstream-sudo/tests/build-diagnostics.py
           run_check vm-contract python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
           run_check startup-receipt python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py ExactDetailCompaction
@@ -252,7 +254,7 @@ jobs:
                   'initial_result_bytes': canonical_bytes(initial),
                   'initial_result_limit_bytes': {2: 24 * 1024, 3: 24 * 1024, 4: 24 * 1024,
                       5: 24 * 1024, 6: 24 * 1024, 7: 24 * 1024, 8: 32 * 1024,
-                      9: 32 * 1024, 10: 48 * 1024, 11: 48 * 1024}.get(initial.get('format')),
+                      9: 32 * 1024, 10: 48 * 1024, 11: 48 * 1024, 12: 48 * 1024}.get(initial.get('format')),
                   'guest_stream_limit_bytes': 16 * 1024,
                   'actor_combined_output_limit_bytes': 128 * 1024,
                   'outer_file_limit_bytes': 2 * 1024 * 1024,

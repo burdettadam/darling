@@ -38,6 +38,9 @@ and its corresponding header under `emulation/include/`. This one adapter is
 compiled into a native static library linked only to the fixture.
 Clang, CMake 3.20 or later, Make, Python 3, Bison, Flex, OpenSSL 3 development
 headers, LibXml2 development headers and native binutils are required.
+The optional initial Mach-O lifecycle fixture also uses binutils `objdump` to
+verify its allocator interception in the source-built native objects and ELF
+executables.
 
 ```sh
 python3 -B tools/upstream-sudo/server-startup/build.py \
@@ -71,6 +74,24 @@ existing generated-input inventory. The generated RPC and XNU adapter C units
 are recorded separately from the compared Server C++ units. Adapter include
 directories apply only to the adapter target and fixture entry point; they must
 not alter any shared Server translation unit's settings.
+
+The initial Mach-O fixture links a separate, native C++17 allocator observer
+library and uses GNU ld's `--wrap=free` only on that fixture executable. Its
+three preallocated, single-use atomic slots observe the forwarding control and
+the exact retained predecessor Task and Thread allocations. No observer is
+linked into the production executable, and no shared Server source is compiled
+with different settings. The observer library has its own native include scope
+so the bootstrap SDK headers do not affect the system C++ library headers.
+
+After linking, the builder verifies external `free` relocations in the actual
+Task/Thread objects, the normal allocator route in each production destructor,
+the wrapped route in each fixture destructor, and forwarding from `__wrap_free`
+to the real allocator. Inspection is limited to the project's own native ELF
+glue; it does not inspect guest or Apple binaries. Binary, object, tool, link
+command and bounded inspection hashes are recorded in
+`initial_macho.native_deallocation_link`. A wrapper symbol or advertised link
+flag without the effective call sites fails this gate. Actual completed native
+deallocation remains a separate runtime observation in the guest case receipt.
 
 The output directory contains:
 

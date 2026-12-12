@@ -60,6 +60,9 @@ REQUIRED_READONLY_MEMORY_COMPILED = tuple(
 REQUIRED_NATIVE_PIPE_COMPILED = (SERVER + '/internal-include/darlingserver/native-pipe.hpp',)
 REQUIRED_INITIAL_MACHO_COMPILED = ('src/startup/mldr/initial_image.c',
     'src/startup/mldr/initial_image.h', 'tools/upstream-sudo/initial-macho/initial_macho_test.cpp')
+REQUIRED_NATIVE_DEALLOCATION_COMPILED = tuple(
+    'tools/upstream-sudo/initial-macho/native-deallocation-observer.' + extension for extension in ('cpp', 'hpp')) + tuple(
+    SERVER + '/duct-tape/src/' + name + '.c' for name in ('task', 'thread'))
 REQUIRED_GENERATED = (
     'CMakeCache.txt', 'compile_commands.json', 'server-startup-targets.json', 'build-mig',
     'src/startup/rtsig.h', 'src/include/darling-config.h',
@@ -309,6 +312,76 @@ def source_closure(args, sources, binding, builder, *, initial_macho=False):
     return counts
 
 
+def native_deallocation_evidence(value, inventory, initial):
+    """Validate hash-bound build observations, not native runtime destruction."""
+    fields(value, ('format', 'mechanism', 'tool', 'binaries', 'link_commands', 'objects', 'calls', 'inspections'),
+           'native deallocation link')
+    require(type(value['format']) is int and value['format'] == 1 and value['mechanism'] == 'gnu-ld-wrap-free',
+            'native deallocation link version or mechanism differs')
+    require(set(REQUIRED_NATIVE_DEALLOCATION_COMPILED).issubset(inventory['compiled_project_inputs']),
+            'native deallocation observer and native teardown compilation is absent')
+    tool = value['tool']
+    fields(tool, ('path', 'resolved_path', 'bytes', 'sha256', 'version'), 'native deallocation inspection tool')
+    absolute_path(tool['path'], 'native deallocation inspection tool')
+    absolute_path(tool['resolved_path'], 'resolved native deallocation inspection tool')
+    require(PurePosixPath(tool['path']).name == 'objdump' and isinstance(tool['version'], str) and
+            0 < len(tool['version']) <= 8192 and '\n' not in tool['version'],
+            'native deallocation inspection tool identity differs')
+    metadata({key: tool[key] for key in ('bytes', 'sha256')}, 'native deallocation inspection tool', MAX_BLOB, 1)
+    fields(value['binaries'], ('production', 'fixture'), 'native deallocation binaries')
+    expected_binaries = {'production': inventory['binaries']['darlingserver']['built'],
+                         'fixture': initial['fixture']['built']}
+    require(value['binaries'] == expected_binaries, 'native deallocation built binaries differ')
+    links = value['link_commands']
+    fields(links, ('production', 'fixture'), 'native deallocation link commands')
+    for name, path in (('production', SERVER + '/CMakeFiles/darlingserver.dir/link.txt'),
+                       ('fixture', 'CMakeFiles/initial-macho-test.dir/link.txt')):
+        metadata(links[name], 'native deallocation link command', MAX_INVENTORY, 1)
+        require(inventory['generated_inputs'].get(path) == links[name],
+                'native deallocation link command is not a bound generated input: ' + name)
+    fields(value['objects'], ('task', 'thread'), 'native deallocation objects')
+    for name, row in value['objects'].items():
+        fields(row, ('path', 'bytes', 'sha256', 'free_relocations'), 'native deallocation object')
+        path = relative_path(row['path'], 'native deallocation object')
+        expected = SERVER + '/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/' + name + '.c.o'
+        require(path == expected and type(row['free_relocations']) is int and 0 < row['free_relocations'] <= 65536,
+                'native deallocation object or external allocator relocation differs')
+        identity = {key: row[key] for key in ('bytes', 'sha256')}
+        metadata(identity, 'native deallocation object', MAX_BLOB, 1)
+        require(inventory['generated_inputs'].get(path) == identity,
+                'native deallocation object is not a bound generated input: ' + name)
+    calls = value['calls']
+    fields(calls, ('production', 'fixture', 'forwarder'), 'native deallocation call routes')
+    symbols = ('dtape_task_destroy', 'dtape_thread_destroy')
+
+    def call_targets(targets):
+        require(isinstance(targets, list) and 0 < len(targets) <= 1024 and
+                all(isinstance(target, str) and 0 < len(target) <= 4096 and
+                    not re.search(r'[\s\x00-\x1f\x7f]', target) for target in targets) and
+                targets == sorted(set(targets)), 'native deallocation call targets differ')
+
+    def allocator(target):
+        return target.split('@', 1)[0] == 'free'
+
+    for name in ('production', 'fixture'):
+        fields(calls[name], symbols, 'native deallocation teardown routes')
+        for targets in calls[name].values():
+            call_targets(targets)
+            require(('__wrap_free' in targets and not any(allocator(target) for target in targets))
+                    if name == 'fixture' else
+                    (any(allocator(target) for target in targets) and '__wrap_free' not in targets),
+                    'native deallocation allocator route differs: ' + name)
+    call_targets(calls['forwarder'])
+    require(any(allocator(target) for target in calls['forwarder']) and '__wrap_free' not in calls['forwarder'],
+            'native deallocation forwarder does not call the real allocator')
+    inspections = value['inspections']
+    fields(inspections, ('task-relocations', 'thread-relocations', 'fixture-forwarder') + tuple(
+        name + '-' + symbol for name in ('production', 'fixture') for symbol in symbols),
+        'native deallocation inspections')
+    for name, row in inspections.items():
+        metadata(row, 'native deallocation inspection', 1024**2 if name.endswith('-relocations') else 128 * 1024, 1)
+
+
 def build_evidence(args, contract, builder, *, readonly_transport=False, readonly_adapter=False,
                    readonly_memory=False, native_pipes=False):
     """Bind observed build inputs/outputs; never claim a reproduced binary."""
@@ -455,7 +528,9 @@ def build_evidence(args, contract, builder, *, readonly_transport=False, readonl
         require(targets['initial_fixture'] == build_path + '/initial-macho-test',
                 'initial Mach-O native fixture path differs')
         initial = inventory['initial_macho']
-        fields(initial, ('fixture', 'runtime', 'shared_sources'), 'initial Mach-O native build inventory')
+        has_deallocation = isinstance(initial, dict) and 'native_deallocation_link' in initial
+        fields(initial, ('fixture', 'runtime', 'shared_sources') +
+               (('native_deallocation_link',) if has_deallocation else ()), 'initial Mach-O native build inventory')
         fields(initial['fixture'], ('built', 'packaged'), 'initial Mach-O native fixture stages')
         for stage, row in initial['fixture'].items():
             metadata(row, 'initial Mach-O fixture ' + stage, MAX_BLOB if stage == 'built' else MAX_BINARY, 1)
@@ -470,6 +545,11 @@ def build_evidence(args, contract, builder, *, readonly_transport=False, readonl
                 'initial Mach-O native runtime escapes the Server payload')
         fields(observed_runtime['ldd_output_sha256'], ('initial-macho-test',), 'initial native runtime inspection')
         hexadecimal(observed_runtime['ldd_output_sha256']['initial-macho-test'], 64, 'initial native runtime inspection')
+        destruction = contract['initial_macho'].get('predecessor_native_destruction', False)
+        require(type(destruction) is bool and (not destruction or has_deallocation),
+                'selected native predecessor destruction lacks its bound native allocator link proof')
+        if has_deallocation:
+            native_deallocation_evidence(initial['native_deallocation_link'], inventory, initial)
         initial_summary = initial
     return {'validated': True, 'source_counts': source_counts, 'source_files': len(sources['files']),
             'readonly_transport_sources_checked': readonly_transport,

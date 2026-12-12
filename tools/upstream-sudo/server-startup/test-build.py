@@ -542,5 +542,71 @@ int shared() { return 0; }
         self.assertFalse(any(directory.glob('**/CMakeFiles/server-startup-test.dir/**/*.o')))
 
 
+class NativeDeallocationLink(unittest.TestCase):
+    """Actual linker models; these small C functions are not Server substitutes."""
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='native-deallocation-link-')
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name) / 'checkout'
+        self.directory = Path(self.temporary.name) / 'build'
+        self.directory.mkdir()
+        self.compiler = shutil.which('gcc')
+        self.assertIsNotNone(self.compiler)
+        self.rows, self.objects = [], []
+        for name in ('task', 'thread'):
+            source = self.root / ('src/external/darlingserver/duct-tape/src/' + name + '.c')
+            write(source, '#include <stdlib.h>\nvoid dtape_' + name + '_destroy(void *p) { free(p); }\n')
+            destination = self.directory / (name + '.c.o')
+            command = [self.compiler, '-O2', '-c', str(source), '-o', str(destination)]
+            self.execute(command)
+            self.rows.append({'directory': str(self.directory), 'file': str(source), 'arguments': command})
+            self.objects.append(str(destination))
+        write(self.directory / 'compile_commands.json', json.dumps(self.rows))
+        write(self.directory / 'entry.c', 'int main(void) { return 0; }\n')
+        write(self.directory / 'observer.c', 'void __real_free(void *);\n'
+              'void __wrap_free(void *p) { __real_free(p); }\n')
+        self.production, self.fixture = self.directory / 'darlingserver', self.directory / 'initial-macho-test'
+        self.production_link = self.directory / 'src/external/darlingserver/CMakeFiles/darlingserver.dir/link.txt'
+        self.fixture_link = self.directory / 'CMakeFiles/initial-macho-test.dir/link.txt'
+        command = [self.compiler, '-O2', str(self.directory / 'entry.c'), *self.objects, '-o', str(self.production)]
+        self.execute(command)
+        write(self.production_link, shlex.join(command))
+        self.fixture_command = [self.compiler, '-O2', str(self.directory / 'entry.c'), *self.objects,
+                                str(self.directory / 'observer.c'), '-Wl,--wrap=free', '-o', str(self.fixture)]
+        self.execute(self.fixture_command)
+        write(self.fixture_link, shlex.join(self.fixture_command))
+
+    def execute(self, command):
+        result = subprocess.run(command, env=build.ENVIRONMENT, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout.decode('utf-8', errors='replace'))
+
+    def verify(self):
+        return build.native_deallocation_link(self.root, self.directory, self.production, self.fixture)
+
+    def test_actual_external_calls_are_wrapped_only_in_fixture(self):
+        result = self.verify()
+        self.assertEqual(result['binaries']['fixture'], build.regular(self.fixture))
+        for name in ('task', 'thread'):
+            self.assertGreater(result['objects'][name]['free_relocations'], 0)
+            self.assertIn('__wrap_free', result['calls']['fixture']['dtape_' + name + '_destroy'])
+        self.assertTrue(any(target.startswith('free@') for target in result['calls']['forwarder']))
+
+    def test_advertised_link_flag_does_not_substitute_for_effective_calls(self):
+        shutil.copyfile(self.production, self.fixture)
+        with self.assertRaisesRegex(RuntimeError, 'required allocator route: fixture'):
+            self.verify()
+
+    def test_production_wrapper_and_missing_actual_object_are_refused(self):
+        original = self.production_link.read_text()
+        write(self.production_link, original + ' -Wl,--wrap=free')
+        with self.assertRaisesRegex(RuntimeError, 'escaped its exact fixture link'):
+            self.verify()
+        write(self.production_link, original)
+        write(self.directory / 'compile_commands.json', json.dumps(self.rows[:1]))
+        with self.assertRaisesRegex(RuntimeError, 'absent or ambiguous: thread'):
+            self.verify()
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -49,7 +49,9 @@ class GitSources:
                 path = name + '/control-source.h'
             self.file('', path, ('offline source: ' + path + '\n').encode())
         if initial_macho:
-            for name in recovery.REQUIRED_INITIAL_MACHO_COMPILED:
+            for name in (*recovery.REQUIRED_INITIAL_MACHO_COMPILED,
+                         *(name for name in recovery.REQUIRED_NATIVE_DEALLOCATION_COMPILED
+                           if not name.startswith(recovery.SERVER + '/'))):
                 self.file('', name, ('offline initial input: ' + name + '\n').encode())
         self.file('', 'src/include/control-target.h', b'offline target\n')
         self.link('', 'src/include/control-link.h', 'control-target.h')
@@ -62,7 +64,8 @@ class GitSources:
                 for name in (*recovery.REQUIRED_COMPILED, *recovery.REQUIRED_READONLY_COMPILED,
                              *recovery.REQUIRED_NATIVE_PIPE_COMPILED):
                     self.file(relative, name[len(relative) + 1:], ('offline input: ' + name + '\n').encode())
-                self.file(relative, 'duct-tape/src/task.c', b'offline duct-tape input\n')
+                for name in ('task', 'thread'):
+                    self.file(relative, 'duct-tape/src/' + name + '.c', b'offline duct-tape input\n')
             elif relative == recovery.BOOTSTRAP:
                 self.file(relative, 'migcom.tproj/mig.c', b'offline bootstrap input\n')
             else:
@@ -295,7 +298,7 @@ class ServerRecovery(unittest.TestCase):
             with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, 'compilation is absent'):
                 recovery.build_evidence(self.args, contract, self.builder, **{flag: True})
 
-    def test_optional_initial_build_has_explicit_closure_targets_and_runtime(self):
+    def initial_model(self):
         self.fixture = GitSources(Path(self.work.name) / 'initial-checkout', initial_macho=True)
         self.args.checkout = self.fixture.root
         self.args.root_commit = self.fixture.commits['']
@@ -314,6 +317,10 @@ class ServerRecovery(unittest.TestCase):
         runtime['ldd_output_sha256'] = {'initial-macho-test': recovery.sha(b'unexecuted initial inspection')}
         inventory['initial_macho'] = {'fixture': {'built': reference(b'unexecuted initial built'),
             'packaged': reference(b'unexecuted initial packaged')}, 'runtime': runtime, 'shared_sources': 39}
+        return inventory
+
+    def test_optional_initial_build_has_explicit_closure_targets_and_runtime(self):
+        inventory = self.initial_model()
         contract, _ = self.package(inventory)
         with self.assertRaisesRegex(ValueError, 'inventory schema differs'):
             recovery.build_evidence(self.args, contract, self.builder)
@@ -334,6 +341,75 @@ class ServerRecovery(unittest.TestCase):
                 altered['initial_macho']['runtime']['libraries']['ld-linux-x86-64.so.2']['sha256'] = 'a' * 64
             contract, _ = self.package(altered)
             contract.update(format=5, initial_macho={'offline-model': True})
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                recovery.build_evidence(self.args, contract, self.builder)
+
+    def deallocation_model(self):
+        inventory = self.initial_model()
+        for name in recovery.REQUIRED_NATIVE_DEALLOCATION_COMPILED:
+            inventory['compiled_project_inputs'][name] = copy.deepcopy(inventory['sources']['files'][name])
+        links, objects = {}, {}
+        for name, path in (('production', recovery.SERVER + '/CMakeFiles/darlingserver.dir/link.txt'),
+                           ('fixture', 'CMakeFiles/initial-macho-test.dir/link.txt')):
+            links[name] = reference(('unexecuted link ' + name).encode())
+            inventory['generated_inputs'][path] = copy.deepcopy(links[name])
+        for name in ('task', 'thread'):
+            path = recovery.SERVER + '/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/' + name + '.c.o'
+            identity = reference(('unexecuted object ' + name).encode())
+            objects[name] = {'path': path, **identity, 'free_relocations': 1}
+            inventory['generated_inputs'][path] = identity
+        symbols = ('dtape_task_destroy', 'dtape_thread_destroy')
+        inventory['initial_macho']['native_deallocation_link'] = {
+            'format': 1, 'mechanism': 'gnu-ld-wrap-free',
+            'tool': {'path': '/usr/bin/objdump', 'resolved_path': '/usr/bin/x86_64-linux-gnu-objdump',
+                     'version': 'offline inspection tool control', **reference(b'unexecuted objdump')},
+            'binaries': {'production': inventory['binaries']['darlingserver']['built'],
+                         'fixture': inventory['initial_macho']['fixture']['built']},
+            'link_commands': links, 'objects': objects,
+            'calls': {'production': {symbol: ['free@plt'] for symbol in symbols},
+                      'fixture': {symbol: ['__wrap_free'] for symbol in symbols}, 'forwarder': ['free@plt']},
+            'inspections': {name: reference(('unexecuted inspection ' + name).encode())
+                for name in ('task-relocations', 'thread-relocations', 'fixture-forwarder',
+                             *(target + '-' + symbol for target in ('production', 'fixture') for symbol in symbols))}}
+        return inventory
+
+    def test_native_deallocation_proof_is_optional_for_history_required_by_new_selection(self):
+        inventory = self.deallocation_model()
+        contract, _ = self.package(inventory)
+        contract.update(format=5, initial_macho={'offline-model': True})
+        proof = recovery.build_evidence(self.args, contract, self.builder)
+        self.assertFalse(proof['binary_reproduced'])
+        contract['initial_macho']['predecessor_native_destruction'] = True
+        self.assertTrue(recovery.build_evidence(self.args, contract, self.builder)['validated'])
+        del inventory['initial_macho']['native_deallocation_link']
+        contract, _ = self.package(inventory)
+        contract.update(format=5, initial_macho={'offline-model': True})
+        self.assertTrue(recovery.build_evidence(self.args, contract, self.builder)['validated'])
+        contract['initial_macho']['predecessor_native_destruction'] = True
+        with self.assertRaisesRegex(ValueError, 'lacks its bound native allocator link proof'):
+            recovery.build_evidence(self.args, contract, self.builder)
+
+    def test_native_deallocation_proof_requires_exact_binary_object_link_and_allocator_routes(self):
+        inventory = self.deallocation_model()
+        for change in ('binary', 'tool', 'compiled-source', 'object', 'object-path', 'relocations', 'link',
+                       'fixture-route', 'production-route', 'forwarder', 'inspection', 'extra-claim'):
+            altered = copy.deepcopy(inventory)
+            proof = altered['initial_macho']['native_deallocation_link']
+            if change == 'binary': proof['binaries']['fixture'] = reference(b'foreign binary')
+            elif change == 'tool': proof['tool']['sha256'] = 'not-a-digest'
+            elif change == 'compiled-source':
+                del altered['compiled_project_inputs'][recovery.REQUIRED_NATIVE_DEALLOCATION_COMPILED[0]]
+            elif change == 'object': proof['objects']['task']['sha256'] = 'a' * 64
+            elif change == 'object-path': proof['objects']['task']['path'] = proof['objects']['thread']['path']
+            elif change == 'relocations': proof['objects']['task']['free_relocations'] = 0
+            elif change == 'link': proof['link_commands']['fixture'] = reference(b'foreign link')
+            elif change == 'fixture-route': proof['calls']['fixture']['dtape_task_destroy'] = ['free@plt']
+            elif change == 'production-route': proof['calls']['production']['dtape_thread_destroy'] = ['__wrap_free']
+            elif change == 'forwarder': proof['calls']['forwarder'] = ['__wrap_free']
+            elif change == 'inspection': del proof['inspections']['fixture-forwarder']
+            else: proof['native_destruction_observed'] = True
+            contract, _ = self.package(altered)
+            contract.update(format=5, initial_macho={'predecessor_native_destruction': True})
             with self.subTest(change=change), self.assertRaises(ValueError):
                 recovery.build_evidence(self.args, contract, self.builder)
 

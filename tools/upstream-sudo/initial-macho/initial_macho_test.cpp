@@ -6,6 +6,8 @@
 // barriers; the closed-stderr case closes only that slot before replacement.
 // The optional context control retains only this fixture's Task/Thread owners
 // and observes its current replacement after releasing those own references.
+// Exact predecessor deallocations are observed by a fixture-only forwarding
+// allocator wrapper, separately from reference release and work retirement.
 // The original initial-only cases retain their independent checks.
 #include <darlingserver/server.hpp>
 #include <darlingserver/process.hpp>
@@ -22,6 +24,7 @@ extern "C" {
 }
 #include "retained-image-memory-fixture.hpp"
 #include "initial_image.h"
+#include "native-deallocation-observer.hpp"
 #include <kern/cs_blobs.h>
 #include <algorithm>
 #include <atomic>
@@ -83,9 +86,10 @@ void okay(int value, const char* label) {
 
 // The guest waits at E and X while its native controller uses the existing
 // admitted impersonation path. No hooks are replaced and no observer reset is
-// requested. Reference release completion is not final-object destruction or
-// completion of every operation admitted by a predecessor context.
+// requested. Exact predecessor deallocations have their own observations;
+// reference release alone does not prove either destruction or work retirement.
 class OwnedContextLifecycle {
+    using AllocationSlot = NativeDeallocationObserver::Slot;
     struct Owners {
         std::shared_ptr<Process> process;
         std::shared_ptr<Thread> thread;
@@ -94,6 +98,7 @@ class OwnedContextLifecycle {
         dtape_task_t* replacementTask = nullptr;
         dtape_thread_t* replacementThread = nullptr;
         unsigned taskReleases = 0, threadReleases = 0;
+        bool retainedNegativeObserved = false;
 
         void release(dtape_task_t*& task, dtape_thread_t*& thread) noexcept {
             // Clear ownership before a release that may dispose its object.
@@ -119,6 +124,8 @@ class OwnedContextLifecycle {
     std::shared_ptr<Owners> owners_;
     std::unique_ptr<PreparedKernelWork> cleanup_;
     bool predecessorObserved_ = false, completed_ = false;
+    bool retainedNegativeObserved_ = false, destructionObserved_ = false;
+    bool destructionBeforeResume_ = false;
 
     template<class Operation>
     static void withCurrent(const std::shared_ptr<Owners>& owners, const Operation& operation) {
@@ -175,12 +182,23 @@ public:
 
     void retainPredecessor() {
         require(owners_ && owners_->empty() && !predecessorObserved_, "one owned pre-exec context observation");
+        std::unique_ptr<void, decltype(&std::free)> forwarding(std::calloc(1, 1), std::free);
+        require(forwarding && NativeDeallocationObserver::arm(AllocationSlot::ForwardingControl, forwarding.get()),
+            "allocator forwarding control owns one exact armed allocation");
+        require(!NativeDeallocationObserver::completed(AllocationSlot::ForwardingControl),
+            "allocator forwarding control is not complete before free");
+        forwarding.reset();
+        require(NativeDeallocationObserver::completed(AllocationSlot::ForwardingControl),
+            "active allocator wrapper observes the completed real free");
         Thread::kernelSync([owners = owners_] {
             withCurrent(owners, [&](dtape_task_t* task, dtape_thread_t* thread) {
                 dtape_task_retain(task);
                 owners->predecessorTask = task;
                 dtape_thread_retain(thread);
                 owners->predecessorThread = thread;
+                require(NativeDeallocationObserver::arm(AllocationSlot::PredecessorTask, task) &&
+                    NativeDeallocationObserver::arm(AllocationSlot::PredecessorThread, thread),
+                    "exact predecessor allocations are armed while native retains prevent destruction");
             });
         });
         predecessorObserved_ = true;
@@ -199,6 +217,10 @@ public:
                 dtape_thread_retain(thread);
                 owners->replacementThread = thread;
             });
+            require(!NativeDeallocationObserver::completed(AllocationSlot::PredecessorTask) &&
+                !NativeDeallocationObserver::completed(AllocationSlot::PredecessorThread),
+                "retained predecessor Task and Thread have not been freed at the replacement barrier");
+            owners->retainedNegativeObserved = true;
             // Outside impersonation and native locks, retire exactly our old
             // Thread retain before our old Task retain on this kernel lane.
             owners->release(owners->predecessorTask, owners->predecessorThread);
@@ -213,11 +235,33 @@ public:
         require(owners_->empty() && owners_->taskReleases == 2 && owners_->threadReleases == 2,
             "all four fixture-owned Task and Thread reference releases completed before guest continuation");
         completed_ = true;
+        retainedNegativeObserved_ = owners_->retainedNegativeObserved;
+        // The receipt records the first observation phase for both completed
+        // frees. A later phase does not assert when the deallocations occurred.
+        destructionObserved_ = NativeDeallocationObserver::completed(AllocationSlot::PredecessorTask) &&
+            NativeDeallocationObserver::completed(AllocationSlot::PredecessorThread);
+        destructionBeforeResume_ = destructionObserved_;
         cleanup_.reset();
         owners_.reset();
     }
 
     bool completed() const noexcept { return completed_; }
+
+    bool observeDestructionAfterExit() noexcept {
+        destructionObserved_ = destructionObserved_ ||
+            (NativeDeallocationObserver::completed(AllocationSlot::PredecessorTask) &&
+             NativeDeallocationObserver::completed(AllocationSlot::PredecessorThread));
+        return destructionObserved_;
+    }
+    std::string destructionReceipt() const {
+        require(completed_ && retainedNegativeObserved_ && destructionObserved_,
+            "native destruction receipt requires both exact completed allocator observations");
+        return std::string(",\"native_destruction\":{\"format\":1,"
+            "\"scope\":\"exact-predecessor-native-allocations\","
+            "\"mechanism\":\"forwarded-free-return\",\"forwarding_control\":true,"
+            "\"retained_negative_control\":true,\"task_freed\":true,\"thread_freed\":true,"
+            "\"phase\":\"") + (destructionBeforeResume_ ? "before-guest-resume" : "after-guest-exit") + "\"}";
+    }
 };
 
 std::vector<int> numbers(const char* path, bool descriptors = false) {
@@ -681,6 +725,13 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 std::this_thread::sleep_for(std::chrono::milliseconds(1));
             }
         }
+        if (contextLifecycle) {
+            while (!lifecycle->observeDestructionAfterExit()) {
+                require(std::chrono::steady_clock::now() < retirement,
+                    "exact predecessor Task and Thread deallocations complete within the existing retirement bound");
+                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            }
+        }
         const auto streamReceipt = pipeStreams ? streams.receipt(signedCase) : std::string();
         const auto memoryReceipt = regularRead ?
             ",\"initial_image_memory\":{\"format\":1,\"native_process\":" + std::to_string(memory.binding.nativeProcess) +
@@ -694,8 +745,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         if (ordinaryReplacement) {
             const auto& replacement = completedExec.memory;
             const auto lifecycleReceipt = contextLifecycle ?
-                ",\"ordinary_context_lifecycle\":{\"format\":1,"
-                "\"scope\":\"owned-current-context-and-retained-reference-release\","
+                ",\"ordinary_context_lifecycle\":{\"format\":2,"
+                "\"scope\":\"owned-current-context-and-native-predecessor-free\","
                 "\"native_process\":" + std::to_string(replacement.binding.nativeProcess) +
                 ",\"process_identity\":" + std::to_string(replacement.binding.processIdentity) +
                 ",\"attempt\":" + std::to_string(completedExec.lastExecAttempt) +
@@ -705,9 +756,9 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 "\"predecessor_refs_released\":true,\"replacement_refs_released\":true,"
                 "\"own_task_refs_released\":2,\"own_thread_refs_released\":2,"
                 "\"replacement_survived_release\":true,\"tracer_disposition_preserved\":true,"
-                "\"guest_tracer_present\":false,\"predecessor_final_destruction_observed\":false,"
+                "\"guest_tracer_present\":false,\"predecessor_final_destruction_observed\":true,"
                 "\"all_old_work_retired\":false,\"mach_observer_retirement_qualified\":false,"
-                "\"observer_reset_qualified\":false}" : std::string();
+                "\"observer_reset_qualified\":false" + lifecycle->destructionReceipt() + "}" : std::string();
             replacementReceipt = ",\"ordinary_replacement\":{\"format\":1,\"scope\":\"ordinary-selected-replacement\","
                 "\"native_process\":" + std::to_string(replacement.binding.nativeProcess) +
                 ",\"process_identity\":" + std::to_string(replacement.binding.processIdentity) +
