@@ -320,6 +320,10 @@ def native_deallocation_evidence(value, inventory, initial):
             'native deallocation link version or mechanism differs')
     require(set(REQUIRED_NATIVE_DEALLOCATION_COMPILED).issubset(inventory['compiled_project_inputs']),
             'native deallocation observer and native teardown compilation is absent')
+    raw = encoded(value)
+    require(len(raw) <= 16 * 1024 and inventory['generated_inputs'].get('native-deallocation-link.json') ==
+            {'bytes': len(raw), 'sha256': sha(raw)},
+            'native deallocation link projection is not a bound generated input')
     tool = value['tool']
     fields(tool, ('path', 'resolved_path', 'bytes', 'sha256', 'version'), 'native deallocation inspection tool')
     absolute_path(tool['path'], 'native deallocation inspection tool')

@@ -442,7 +442,7 @@ class ContractTests(unittest.TestCase):
         self.assertIn('    environment: ci-approval\n', workflow)
         self.assertIn('[[ "$RUNNER_ENVIRONMENT" == github-hosted ]]', workflow)
 
-    def _managed_exec_case_summaries(self, cases, *, result_format=None, namespace_reaped=None):
+    def _managed_exec_case_summaries(self, cases, *, result_format=None, namespace_reaped=None, link_projection=None):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
         start = "          python3 -I -B - <<'PY'\n"
         diagnostics = textwrap.dedent(workflow.split(start, 1)[1].split('\n          PY', 1)[0])
@@ -457,6 +457,10 @@ class ContractTests(unittest.TestCase):
             if namespace_reaped is not None:
                 authority['namespace_reaped'] = namespace_reaped
             native.write_text(json.dumps({'left': 'x' * 40000, 'authority': authority, 'right': 'x' * 40000}))
+            if link_projection is not None:
+                projection = work / 'composefs-vm-123-1/server-startup-build/build/native-deallocation-link.json'
+                projection.parent.mkdir(parents=True)
+                projection.write_bytes(api.encoded(link_projection))
             summary = work / 'summary'
             output = subprocess.run([sys.executable, '-I', '-B', '-c', diagnostics], check=True,
                 text=True, capture_output=True, env={**os.environ, 'RUNNER_TEMP': directory,
@@ -469,6 +473,17 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(len(rows), len(cases) + 1)
         self.assertIn('[truncated; final 32 KiB follows]', output)
         return rows[1:], output
+
+    def test_managed_exec_preserves_complete_native_link_projection(self):
+        # Exercise the actual workflow logger with a bounded report model.
+        # Its contents are not a claim that any native teardown was executed.
+        projection = {'format': 1, 'mechanism': 'gnu-ld-wrap-free', 'model_padding': 'x' * 8192}
+        _, output = self._managed_exec_case_summaries([], result_format=12,
+                                                     namespace_reaped=True, link_projection=projection)
+        group = output.split('::group::composefs-vm-123-1/server-startup-build/build/native-deallocation-link.json ', 1)[1]
+        group = group.split('::endgroup::', 1)[0]
+        self.assertNotIn('[truncated;', group)
+        self.assertEqual([json.loads(line) for line in group.splitlines() if line.startswith('{')], [projection])
 
     def test_managed_exec_sizes_distinguish_each_receipt_boundary_and_missing_evidence(self):
         cases = [{'name': 'ordinary-replacement-closed-stderr', 'status': 'completed', 'actor_output_bytes': 302},
@@ -855,17 +870,22 @@ class ContractTests(unittest.TestCase):
             initial_built = artifact(build_dir / 'initial-macho-test', initial_bytes)
             initial_packaged = artifact(directory / 'initial-macho-test', initial_bytes)
             targets['initial_fixture'] = str(build_dir / 'initial-macho-test')
+            link_proof = {'format': 1, 'mechanism': 'gnu-ld-wrap-free', 'offline-recheck-model': True}
+            projection_path = build_dir / 'native-deallocation-link.json'
+            projection = artifact(projection_path, api.encoded(link_proof))
             initial = {'fixture': {'built': initial_built, 'packaged': initial_packaged},
                 'runtime': {'format': 1, 'libraries': value['runtime_files'],
-                            'ldd_output_sha256': {'initial-macho-test': 'f' * 64}}, 'shared_sources': 40}
+                            'ldd_output_sha256': {'initial-macho-test': 'f' * 64}}, 'shared_sources': 40,
+                'native_deallocation_link': link_proof}
             tools = {'control': 'fixed tools'}
             inventory = {'format': 1, 'sources': sources, 'binaries': build['binaries'],
                 'runtime': json.loads((directory / 'runtime.json').read_bytes()), 'tools': tools,
-                'compiled_project_inputs': project, 'generated_inputs': {'generated/header.h': generated},
+                'compiled_project_inputs': project, 'generated_inputs': {'generated/header.h': generated,
+                    'native-deallocation-link.json': projection},
                 'system_inputs': {str(system_path): {**system, 'resolved_path': str(system_path)}},
                 'configuration': {'target_summary': targets}, 'initial_macho': initial}
             build.update(source_digest=api.sha256(api.encoded(sources)), source_files=2,
-                         compiled_project_inputs=2, generated_inputs=1, system_inputs=1,
+                         compiled_project_inputs=2, generated_inputs=2, system_inputs=1,
                          build_inventory=artifact(directory / 'build-inventory.json', api.encoded(inventory)))
             server_receipt = artifact(directory / 'build-receipt.json', api.encoded(build))
             optional = {'format': 1, 'kind': 'actual-native-initial-macho-build',
@@ -878,10 +898,59 @@ class ContractTests(unittest.TestCase):
             builder.tool_inventory.return_value = tools
             builder.source_inventory.side_effect = lambda path, **options: \
                 sources if options.get('initial_macho') is True else original
+            builder.native_deallocation_link.return_value = copy.deepcopy(link_proof)
             with patch.object(api, 'server_build_api', return_value=builder):
                 expected = api.verify_server_build(checkout, work, sources, initial_macho=True)
                 self.assertEqual(api.verify_server_build(checkout, work, sources, expected,
                                                         initial_macho=True), expected)
+                self.assertEqual([call.args for call in builder.native_deallocation_link.call_args_list],
+                    [(checkout, build_dir, Path(targets['production']), Path(targets['initial_fixture']))] * 2)
+                builder.native_deallocation_link.return_value = {**link_proof, 'changed-output': True}
+                with self.assertRaisesRegex(ValueError, 'native deallocation link'):
+                    api.verify_server_build(checkout, work, sources, expected, initial_macho=True)
+                builder.native_deallocation_link.return_value = copy.deepcopy(link_proof)
+                builder.native_deallocation_link.side_effect = RuntimeError('controlled allocator route refusal')
+                with self.assertRaisesRegex(ValueError, 'controlled allocator route refusal'):
+                    api.verify_server_build(checkout, work, sources, expected, initial_macho=True)
+                builder.native_deallocation_link.side_effect = None
+                # Even freshly rehashed inventory/receipts cannot omit the
+                # current adapter's proof; history is read by recovery instead.
+                files = ('build-inventory.json', 'build-receipt.json', 'initial-macho-receipt.json')
+                saved = {name: (directory / name).read_bytes() for name in files}
+                def replace_receipts():
+                    changed_inventory = artifact(directory / files[0], api.encoded(inventory))
+                    changed_build = dict(build, build_inventory=changed_inventory,
+                                         generated_inputs=len(inventory['generated_inputs']))
+                    changed_receipt = artifact(directory / files[1], api.encoded(changed_build))
+                    artifact(directory / files[2], api.encoded(dict(optional,
+                        build_inventory=changed_inventory, server_build_receipt=changed_receipt)))
+                del initial['native_deallocation_link']
+                replace_receipts()
+                with self.assertRaisesRegex(ValueError, 'optional native fixture inventory differs'):
+                    api.verify_server_build(checkout, work, sources, initial_macho=True)
+                initial['native_deallocation_link'] = link_proof
+                # The durable projection must bind the same bounded proof even
+                # when every enclosing receipt and actual file hash is fresh.
+                for mode in ('missing', 'foreign', 'oversized'):
+                    if mode == 'missing':
+                        del inventory['generated_inputs']['native-deallocation-link.json']
+                    else:
+                        other = {**link_proof, 'model_padding': 'x' * 16 * 1024} if mode == 'oversized' else \
+                            {**link_proof, 'foreign-projection': True}
+                        inventory['generated_inputs']['native-deallocation-link.json'] = \
+                            artifact(projection_path, api.encoded(other))
+                        if mode == 'oversized':
+                            initial['native_deallocation_link'] = other
+                            builder.native_deallocation_link.return_value = copy.deepcopy(other)
+                    replace_receipts()
+                    with self.subTest(projection=mode):
+                        with self.assertRaisesRegex(ValueError, 'native deallocation link projection'):
+                            api.verify_server_build(checkout, work, sources, initial_macho=True)
+                    initial['native_deallocation_link'] = link_proof
+                    builder.native_deallocation_link.return_value = copy.deepcopy(link_proof)
+                    inventory['generated_inputs']['native-deallocation-link.json'] = projection
+                    projection_path.write_bytes(api.encoded(link_proof))
+                for name, raw in saved.items(): (directory / name).write_bytes(raw)
                 (build_dir / 'initial-macho-test').write_bytes(initial_bytes + b'changed')
                 with self.assertRaisesRegex(ValueError, 'built initial Mach-O fixture changed'):
                     api.verify_server_build(checkout, work, sources, expected, initial_macho=True)

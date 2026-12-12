@@ -410,6 +410,7 @@ jobs:
 
           paths = [temporary / 'managed-exec-host/results.tsv', core / 'build-result.json',
                    temporary / 'initial-macho-core/core-build-receipt.json',
+                   vm / 'server-startup-build/build/native-deallocation-link.json',
                    vm / 'report.json', vm / 'guest/guest-report.json', vm / 'guest/native.json',
                    vm / 'guest/native.stderr', vm / 'commands.json', vm / 'build-report.json',
                    vm / 'prepare-report.json', vm / 'serial.log']

@@ -444,6 +444,7 @@ def dependency_inventory(checkout, build, sources):
         except (OSError, RuntimeError, ValueError) as error:
             raise RuntimeError('dependency file ' + str(depfile) + ': ' + str(error)) from error
     for pattern in ('CMakeCache.txt', 'compile_commands.json', 'server-startup-targets.json',
+                    'native-deallocation-link.json',
                     '**/link.txt', '**/flags.make', '**/build.make', '**/DependInfo.cmake',
                     'build-mig', 'src/startup/rtsig.h', 'src/include/darling-config.h',
                     'src/external/darlingserver/src/rpc.c', 'src/external/darlingserver/include/darlingserver/rpc.h',
@@ -572,6 +573,9 @@ def main():
         initial = {'fixture': {'built': original, 'packaged': regular(destination, MAX_BINARY)},
                    'runtime': initial_runtime, 'shared_sources': equivalence['shared_sources'],
                    'native_deallocation_link': deallocation_link}
+        # A bounded, complete projection survives the log-only hosted lane.
+        # Its bytes are also bound in generated_inputs in the full inventory.
+        write(build / 'native-deallocation-link.json', deallocation_link, 16 * 1024)
     inventory = {'format': FORMAT, 'sources': sources, 'tools': tools,
                  'configuration': {'commands': commands, 'target_summary': targets},
                  **dependency_inventory(checkout, build, sources), 'binaries': binaries,

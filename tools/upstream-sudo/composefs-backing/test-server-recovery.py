@@ -371,6 +371,8 @@ class ServerRecovery(unittest.TestCase):
             'inspections': {name: reference(('unexecuted inspection ' + name).encode())
                 for name in ('task-relocations', 'thread-relocations', 'fixture-forwarder',
                              *(target + '-' + symbol for target in ('production', 'fixture') for symbol in symbols))}}
+        inventory['generated_inputs']['native-deallocation-link.json'] = reference(
+            recovery.encoded(inventory['initial_macho']['native_deallocation_link']))
         return inventory
 
     def test_native_deallocation_proof_is_optional_for_history_required_by_new_selection(self):
@@ -392,7 +394,7 @@ class ServerRecovery(unittest.TestCase):
     def test_native_deallocation_proof_requires_exact_binary_object_link_and_allocator_routes(self):
         inventory = self.deallocation_model()
         for change in ('binary', 'tool', 'compiled-source', 'object', 'object-path', 'relocations', 'link',
-                       'fixture-route', 'production-route', 'forwarder', 'inspection', 'extra-claim'):
+                       'fixture-route', 'production-route', 'forwarder', 'inspection', 'extra-claim', 'projection'):
             altered = copy.deepcopy(inventory)
             proof = altered['initial_macho']['native_deallocation_link']
             if change == 'binary': proof['binaries']['fixture'] = reference(b'foreign binary')
@@ -407,7 +409,11 @@ class ServerRecovery(unittest.TestCase):
             elif change == 'production-route': proof['calls']['production']['dtape_thread_destroy'] = ['__wrap_free']
             elif change == 'forwarder': proof['calls']['forwarder'] = ['__wrap_free']
             elif change == 'inspection': del proof['inspections']['fixture-forwarder']
+            elif change == 'projection':
+                altered['generated_inputs']['native-deallocation-link.json'] = reference(b'foreign projection')
             else: proof['native_destruction_observed'] = True
+            if change != 'projection':
+                altered['generated_inputs']['native-deallocation-link.json'] = reference(recovery.encoded(proof))
             contract, _ = self.package(altered)
             contract.update(format=5, initial_macho={'predecessor_native_destruction': True})
             with self.subTest(change=change), self.assertRaises(ValueError):

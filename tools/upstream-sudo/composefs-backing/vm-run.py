@@ -540,12 +540,19 @@ def verify_server_build(checkout, work, expected_sources, expected=None, *, init
         require(type(receipt['production_sources']) is int and receipt['production_sources'] >= 2,
                 'native production source membership is invalid')
         shared_sources = receipt['production_sources'] - 1
-        require(isinstance(initial, dict) and set(initial) == {'fixture', 'runtime', 'shared_sources'} and
+        require(isinstance(initial, dict) and set(initial) ==
+                {'fixture', 'runtime', 'shared_sources', 'native_deallocation_link'} and
+                isinstance(initial['native_deallocation_link'], dict) and
                 type(initial['shared_sources']) is int and initial['shared_sources'] == shared_sources and
                 isinstance(initial['fixture'], dict) and set(initial['fixture']) == {'built', 'packaged'} and
                 bounded_reference(initial['fixture']['built'], 256 * 1024**2) and
                 bounded_reference(initial['fixture']['packaged'], MAX_PROBE),
                 'optional native fixture inventory differs')
+        projection_raw = encoded(initial['native_deallocation_link'])
+        require(len(projection_raw) <= 16 * 1024 and
+                inventory['generated_inputs'].get('native-deallocation-link.json') ==
+                {'bytes': len(projection_raw), 'sha256': sha256(projection_raw)},
+                'native deallocation link projection is not a bound generated input')
         require(isinstance(optional, dict) and set(optional) == {'format', 'kind', 'root_commit',
                 'server_commit', 'xnu_commit', 'fixture', 'server_build_receipt', 'build_inventory',
                 'shared_sources', 'native_only', 'macho_guest_executed'} and
@@ -575,6 +582,15 @@ def verify_server_build(checkout, work, expected_sources, expected=None, *, init
         path = Path(targets['initial_fixture'])
         require(path.is_absolute() and path.is_relative_to(build) and
                 observed(path) == initial['fixture']['built'], 'built initial Mach-O fixture changed')
+        try:
+            # This live route always uses a fresh current adapter build. Older
+            # inventories without the proof remain handled by offline recovery.
+            # Repeat the bounded native ELF inspection before staging and after
+            # VM execution; hash equality alone cannot stand in for that join.
+            require(adapter.native_deallocation_link(checkout, build, Path(targets['production']), path) ==
+                    initial['native_deallocation_link'], 'native deallocation link observations changed')
+        except RuntimeError as error:
+            raise ValueError('native deallocation link recheck refused: ' + str(error)) from error
         packaged = read_file(directory / 'initial-macho-test', MAX_PROBE)
         require(packaged.startswith(b'\x7fELF') and
                 {'bytes': len(packaged), 'sha256': sha256(packaged)} == initial['fixture']['packaged'],

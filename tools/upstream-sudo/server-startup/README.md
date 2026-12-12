@@ -92,6 +92,10 @@ command and bounded inspection hashes are recorded in
 `initial_macho.native_deallocation_link`. A wrapper symbol or advertised link
 flag without the effective call sites fails this gate. Actual completed native
 deallocation remains a separate runtime observation in the guest case receipt.
+The same link observation is written as a complete, bounded
+`native-deallocation-link.json` in the native build directory, hashed with the
+other generated inputs, and printed by the hosted lane. The VM controller
+rechecks the linked call routes before staging and after execution.
 
 The output directory contains:
 
