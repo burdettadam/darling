@@ -1,53 +1,37 @@
 # Latest sudo development checkpoint
 
-**Directory delivery and loader-path delivery now retain their selected owners through refused-submission status checks. Hosted validation passed: 32 shared focused groups, two production builds, both native message tests in each profile, and all five ordinary plus four inverse cases. Production activation and restricted startup remain OFF. Full unmodified sudo remains NOT_QUALIFIED: 9 passed / 10 failed / 5 not run.**
+**PrepareExec now retains selected owners through refused-submission status checks. Its new component comparison improves from 28/43 to 43/43; hosted integration passed at the exact runtime below. Production activation and restricted startup remain OFF. Full unmodified sudo remains NOT_QUALIFIED: 9 passed / 10 failed / 5 not run.**
 
-Read the [directory and loader record](DIRECTORY-LOADER-REFUSAL-2026-12-12.md) for behavior, before/after comparisons and evidence limits. The preceding [retained-submission and read-delivery record](REFUSED-SUBMISSION-2026-12-12.md), [image callback accounting](IMAGE-LIFETIME-2026-12-12.md) and [inverse lifetime foundation](INVERSE-LIFETIME-2026-12-12.md) remain available.
+Read the [PrepareExec record](PREPARE-EXEC-REFUSAL-2026-12-12.md) for the implementation, controls and limits. The preceding [v43 directory and loader record](https://github.com/burdettadam/darling/blob/6c29ae62905a700b809e3c4b01209342f49c6643/tools/upstream-sudo/DIRECTORY-LOADER-REFUSAL-2026-12-12.md) remains the baseline.
 
 ## Runtime source
 
-Use `work/sudo-managed-exec` on `burdettadam/darling`. The tested runtime is [38d1691a09fc1ced051834b8a660a9a021d637fd](https://github.com/burdettadam/darling/commit/38d1691a09fc1ced051834b8a660a9a021d637fd), tree `9ccaf314c662eca61f51f6c25bce860695c3afdc`, extending reporting checkpoint `81c9218e208859affad4cf2d077f890637284818`. It changes only the Server gitlink. This documentation-only checkpoint remains separate from the tested runtime.
-
-| Component | Commit |
-| --- | --- |
-| Server | `c4bd45c6d915a3831b9dc0b4dca2f9e5277d217f` |
-| XNU | `cbe353c67b2b6bb9f2829d68db0a7984a917bc3f` |
-| dyld | `64b0df92d6844e12d9a59480d2315052098454db` |
-| Libc | `17773d855960ebfc35169fadb7060c89c46037fa` |
-| Libinfo | `754c0b57b1b9c06a037478efa8fb15a8e51499e4` |
-| Libutil | `423b1cc3da30228714511ba1deca8d228401a697` |
-| Certificates | `41a7d1cb2d296c5cff9d3ae8872f27872cb31313` |
-| liblzma | `5571a7bf2915eb43165e84d53cd298041dc6b7a1` |
-
-Server branch `work/sudo-directory-loader-refusal-20261212` contains the implementation. Earlier development branches remain preserved. PR #2831's `fix/sudo-command-listing-path-iteration` branch remains at `e90c7efd507719a14f83a31f6870991bb04a01ad`. This increment opens no upstream PR.
+The tested [root runtime `77c521f9b3a1018fda63bc90bd23eb0c28c4159d`](https://github.com/burdettadam/darling/commit/77c521f9b3a1018fda63bc90bd23eb0c28c4159d) has tree `ed404672b2b2794bfc7abd700efabf6cf9e542a9` and parent `6c29ae62905a700b809e3c4b01209342f49c6643`. It changes only the Server gitlink. [Server `9f114dfeb086bceba970937e0ae04de1de71a6f6`](https://github.com/burdettadam/darlingserver/commit/9f114dfeb086bceba970937e0ae04de1de71a6f6), tree `04ab5afdaf791bdbd816ae25a62dfd2d4bad2334`, contains six changed files. All other component pins and the existing workflow remain unchanged. This Markdown checkpoint is separate from the tested runtime.
 
 ## Delivered behavior
 
-Both consumers now use the existing retained `BlockingSubmission` outcome. Each shares its exact authoritative publication checker between an accepted callback and a refused caller. The outcome retains the selected operation and captures until the check releases Process/Thread locks. Worker results are consumed only after completed ownership is obtained.
+[`readonlyFilesystemPrepareExec`](https://github.com/burdettadam/darlingserver/blob/9f114dfeb086bceba970937e0ae04de1de71a6f6/src/process-readonly-filesystem.cpp) now uses the existing retained `BlockingSubmission`. One stateless publication checker serves accepted work and a refused caller. Refusal retains moved inputs through the locked recheck, returns an established invalid-selection status, or preserves the compatibility exception for a current selection. It cannot read an uninvoked callback's default result.
 
-Directory refusal preserves records, base cookie, output count and directory position. Loader refusal retains the moved path through the recheck and writes no destination bytes. Existing authoritative errors retain their precedence; current or cancellation-only selections retain the compatibility exception. Accepted directory partial effects, cursor commit, loader truncation, NUL delivery and short-write behavior remain unchanged. No production seal caller or new guest refusal errno was added.
+Accepted cancellation observation, resolver and authority preparation, native-error precedence, descriptor capture, PreparedExec publication and unlocked release retain their existing order. The completed-result/publication tail is byte-identical. No core API, guest refusal errno, production seal or startup authority was added.
 
 ## Completed validation
 
-| Local control | Before | Candidate |
-| --- | ---: | ---: |
-| Immutable directory baseline | 686/686 | Preserved |
-| New directory controls with old body | 690/708; 18 expected failures | 708/708 |
-| New loader controls with old body | 56/71; 15 expected failures | 71/71 |
-| Existing full Process runner | Existing controls | 625/625 plus loader 71/71 |
-| Added CMake target and CTest | New wiring | 1/1, loader 71/71 |
-| Both changed production TUs against project headers | Syntax passed | Syntax passed |
+| Evidence | Result |
+| --- | --- |
+| Immutable old PrepareExec body with new controls | 28/43; 15 expected failures |
+| Candidate with the same ordered controls | 43/43 |
+| Complete local Process runner | 625/625 + 71/71 + 43/43 |
+| Actual changed production translation unit | Baseline and candidate syntax passed |
+| Added CMake target and exact CTest | 1/1; 43/43 controls |
 
-The directory comparison preserves all 686 original assertions and adds 22 across Export and IdentityOnly. The loader's 71 controls are handle-independent: its method is extracted verbatim, while initial selection and publication statuses are explicit models. Real native memory writes, partial delivery and owner retirement are exercised. These plain GCC controls do not establish guest startup or scheduler authority. Initial setup failures and all before/after failures remain retained.
+The companion executes the actual extracted consumer, real resolver and development-authority refusal. Selection/publication status are modeled, and the shared Thread adapter is synchronous. Successful immutable-image preparation and final publication remain **UNREACHED**. The unchanged success tail and unconditional accepted cancellation observation have source evidence; these controls do not dynamically establish either. The failed initial compile, initial CMake layout failure and old-body failures remain retained.
 
-[Run 49005158371, attempt 1](https://github.com/burdettadam/darling/actions/runs/49005158371) passed at this exact runtime. Both profiles built the production core with `stubs: false`, executed the two native message CTests, and passed their expected VM cases and cleanup. Ordinary retained both replacement variants; inverse retained current-before-predecessor native lifetime observations and separate C++ weak expiration. Combined pair observations do not establish within-pair destruction order or individual free timestamps.
+[Run 49009622303, attempt 1](https://github.com/burdettadam/darling/actions/runs/49009622303) passed. [Ordinary job 150745350642](https://github.com/burdettadam/darling/actions/runs/49009622303/job/150745350642) ran 32 shared focused groups; [inverse job 150745350896](https://github.com/burdettadam/darling/actions/runs/49009622303/job/150745350896) reused that gate. Both independently built the production core with `stubs: false`, ran both native message CTests, and passed their expected VM cases and cleanup: 5 ordinary plus 4 inverse. The existing Process group retained all 43 new assertions and their explicit UNREACHED statement, alongside the 625/625 and 71/71 suite summaries.
 
-Nine complete printed report/result groups per profile, all case projections and full available decoded logs are retained. The hosted tail includes 11 directory refusal assertions and all 71 loader assertions; the complete local directory logs retain all 22. Native report middles and full binary inventories remain unavailable. Existing cases, bounds and workflow are unchanged.
+Nine complete printed report/result groups per profile and the full available decoded logs are retained. Native-report middles and full binary inventories remain unavailable. Unchanged VM cases provide integration regression; they do not identify positive PrepareExec execution or broaden the historical sudo ledger.
 
 ## Next work
 
-Eight typed Process consumer sites still use the compatibility wrapper. `readonlyFilesystemPrepareExec` is the next bounded conversion: keep image FD, size and prepared-exec publication tied to actual completion. Capture, exec-startup and memory-query consumers retain separate result and cleanup contracts.
+Five Process sites now use `submitBlocking`; seven typed compatibility sites remain. The retained `review/next-consumer-milestone.md` proposes only [initial-image capture inside `_attachStartupFilesystem`](https://github.com/burdettadam/darlingserver/blob/9f114dfeb086bceba970937e0ae04de1de71a6f6/src/process-startup-filesystem.cpp). Preserve its pre-lock cancellation snapshot, invalid-status precedence, moved owners and completion-only recovery. Replacement capture, ExecStartup and memory-query/protection consumers retain separate contracts. The plan is architecture work; no next-consumer implementation or new qualification is claimed.
 
-Before production sealing, establish the still-current refusal contract and failed-handoff recovery with exact image/attempt/recipient joins. Cancellation acknowledgement does not prove callback completion or predecessor resumption. Broader native retirement, selected-fork, application and privilege qualification remain separate. The historical full-sudo ledger is unchanged.
-
-Provenance: AI-assisted work using project-owned source and existing contracts; no restricted implementation material was used.
+Provenance: AI-assisted changes using project-owned source and existing contracts; no restricted implementation material was used.
