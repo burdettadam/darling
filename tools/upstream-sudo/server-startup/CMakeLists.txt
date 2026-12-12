@@ -140,11 +140,24 @@ if(DARLING_INITIAL_MACHO_FIXTURE)
     set_target_properties(initial_macho_native_observer PROPERTIES
         CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF
         INCLUDE_DIRECTORIES "")
+    # One-shot submission/RPC observation is another fixture-only object.
+    # Shared Process/Thread/Call/Message sources keep their exact production
+    # settings; the builder verifies the actual linked routes separately.
+    add_library(initial_macho_submission_observer STATIC
+        "${DARLING_CHECKOUT}/tools/upstream-sudo/initial-macho/native-submission-observer.cpp")
+    inherit_native_target(initial_macho_submission_observer darlingserver)
+    target_include_directories(initial_macho_submission_observer PRIVATE
+        "${server_source}/tests/host" "${server_source}/duct-tape/internal-include")
+    add_dependencies(initial_macho_submission_observer generate_dserver_rpc_wrappers rtsig_h)
     set_property(SOURCE "${initial_entry}" APPEND PROPERTY INCLUDE_DIRECTORIES
         "${mldr_source}" "${server_source}/tests/host"
         "${server_source}/duct-tape/internal-include")
-    target_link_libraries(initial-macho-test PRIVATE initial_macho_source initial_macho_native_observer)
-    target_link_options(initial-macho-test PRIVATE "-Wl,--wrap=free")
+    target_link_libraries(initial-macho-test PRIVATE initial_macho_source initial_macho_native_observer
+        initial_macho_submission_observer)
+    target_link_options(initial-macho-test PRIVATE "-Wl,--wrap=free"
+        "-Wl,--wrap=_ZN13DarlingServer6Thread14submitBlockingENS_19BlockingWorkOptionsESt8functionIFvRKNS_20BlockingCancellationEEE"
+        "-Wl,--wrap=_ZN13DarlingServer4Call15callFromMessageEONS_7MessageE"
+        "-Wl,--wrap=sendmmsg")
     set(initial_fixture_json ",\"initial_fixture\":\"$<TARGET_FILE:initial-macho-test>\"")
 endif()
 

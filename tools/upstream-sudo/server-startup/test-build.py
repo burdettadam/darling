@@ -572,7 +572,8 @@ class NativeDeallocationLink(unittest.TestCase):
         self.execute(command)
         write(self.production_link, shlex.join(command))
         self.fixture_command = [self.compiler, '-O2', str(self.directory / 'entry.c'), *self.objects,
-                                str(self.directory / 'observer.c'), '-Wl,--wrap=free', '-o', str(self.fixture)]
+                                str(self.directory / 'observer.c'), *build.NATIVE_FIXTURE_WRAP_FLAGS,
+                                '-o', str(self.fixture)]
         self.execute(self.fixture_command)
         write(self.fixture_link, shlex.join(self.fixture_command))
 
@@ -605,6 +606,132 @@ class NativeDeallocationLink(unittest.TestCase):
         write(self.production_link, original)
         write(self.directory / 'compile_commands.json', json.dumps(self.rows[:1]))
         with self.assertRaisesRegex(RuntimeError, 'absent or ambiguous: thread'):
+            self.verify()
+
+
+class NativeSubmissionLink(unittest.TestCase):
+    """Tiny owned ELF link graphs, not Process/Thread or admission substitutes.
+
+    Explicit assembly labels exercise route validation. No executable is run;
+    no modeled callback or RPC result qualifies native execution.
+    """
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='native-submission-link-')
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name) / 'checkout'
+        self.directory = Path(self.temporary.name) / 'build'
+        self.directory.mkdir()
+        self.compiler = shutil.which('gcc')
+        self.assertIsNotNone(self.compiler)
+        for name in build.NATIVE_SUBMISSION_SOURCES:
+            write(self.root / name, '/* bounded link-graph control only */\n')
+        self.rows, self.objects = [], {'production': [], 'fixture': []}
+        symbols = build.SUBMISSION_SYMBOLS
+        begin = build.SUBMISSION_CALLERS['capture'][1]
+        def declaration(name, symbol):
+            return 'int ' + name + '(int value) __asm__("' + symbol + '");\n'
+        texts = {
+            'process': declaration('submit', symbols['submission']) + declaration('capture', begin) +
+                       'int capture(int value) { return submit(value); }\n',
+            'thread': declaration('submit', symbols['submission']) +
+                      'int submit(int value) { return value + 1; }\n',
+            'call': declaration('request', symbols['request']) + declaration('capture', begin) +
+                    declaration('dispatch', build.EXEC_CHECKIN_SYMBOL) +
+                    'int request(int value) { return value + 2; }\n'
+                    'int dispatch(int value) { return capture(value); }\n',
+            'server': declaration('request', symbols['request']) +
+                      declaration('start', build.SUBMISSION_CALLERS['request'][1]) +
+                      'int start(int value) { return request(value); }\n',
+            'message': '#define _GNU_SOURCE\n#include <sys/socket.h>\n' +
+                       declaration('send_many', build.SUBMISSION_CALLERS['reply'][1]) +
+                       'int send_many(int value) { return sendmmsg(value, 0, 0, 0); }\n',
+        }
+        for name, text in texts.items():
+            source = self.root / ('src/external/darlingserver/src/' + name + '.cpp')
+            write(source, text)
+            for label, target in (('production', 'darlingserver'), ('fixture', 'initial-macho-test')):
+                self.objects[label].append(self.compile(source, target, name))
+        self.observer_source = self.root / 'tools/upstream-sudo/initial-macho/native-submission-observer.cpp'
+        self.observer_text = '#define _GNU_SOURCE\n#include <sys/socket.h>\n'
+        for name in ('submission', 'request'):
+            self.observer_text += declaration('real_' + name, '__real_' + symbols[name])
+            self.observer_text += declaration('wrapped_' + name, '__wrap_' + symbols[name])
+            self.observer_text += 'int wrapped_' + name + '(int value) { return real_' + name + '(value); }\n'
+        self.observer_text += ('int __real_sendmmsg(int, struct mmsghdr*, unsigned int, int);\n'
+            'int __wrap_sendmmsg(int fd, struct mmsghdr* m, unsigned int n, int f) {\n'
+            ' return __real_sendmmsg(fd, m, n, f); }\n')
+        write(self.observer_source, self.observer_text)
+        self.observer_object = self.compile(self.observer_source, 'initial_macho_submission_observer', 'observer')
+        write(self.directory / 'compile_commands.json', json.dumps(self.rows))
+        write(self.directory / 'entry.c', 'int main(void) { return 0; }\n')
+        self.production, self.fixture = self.directory / 'darlingserver', self.directory / 'initial-macho-test'
+        self.production_link = self.directory / 'src/external/darlingserver/CMakeFiles/darlingserver.dir/link.txt'
+        self.fixture_link = self.directory / 'CMakeFiles/initial-macho-test.dir/link.txt'
+        command = [self.compiler, str(self.directory / 'entry.c'), *self.objects['production'], '-o', str(self.production)]
+        self.execute(command)
+        write(self.production_link, shlex.join(command))
+        self.fixture_command = [self.compiler, str(self.directory / 'entry.c'), *self.objects['fixture'],
+                                self.observer_object, *build.NATIVE_FIXTURE_WRAP_FLAGS, '-o', str(self.fixture)]
+        self.execute(self.fixture_command)
+        write(self.fixture_link, shlex.join(self.fixture_command))
+
+    def execute(self, command):
+        result = subprocess.run(command, env=build.ENVIRONMENT, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout.decode('utf-8', errors='replace'))
+
+    def compile(self, source, target, name):
+        path = self.directory / 'CMakeFiles' / (target + '.dir') / (name + '.cpp.o')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        command = [self.compiler, '-x', 'c', '-O2', '-fno-inline', '-c', str(source), '-o', str(path)]
+        self.execute(command)
+        self.rows.append({'directory': str(self.directory), 'file': str(source), 'arguments': command})
+        return str(path)
+
+    def verify(self):
+        return build.native_submission_link(self.root, self.directory, self.production, self.fixture)
+
+    def test_effective_fixture_routes_and_real_forwarders(self):
+        result = self.verify()
+        self.assertEqual(set(result['sources']), set(build.NATIVE_SUBMISSION_SOURCES))
+        self.assertEqual(len(result['objects']), 11)
+        self.assertEqual(len(result['inspections']), 35)
+        self.assertLessEqual(len(build.encoded(result)), 64 * 1024)
+        for name, (_, _, called) in build.SUBMISSION_CALLERS.items():
+            symbol = build.SUBMISSION_SYMBOLS[called]
+            self.assertTrue(any(target.split('@')[0] == symbol
+                                for target in result['calls']['production'][name]['targets']))
+            self.assertIn('__wrap_' + symbol, result['calls']['fixture'][name]['targets'])
+
+    def test_link_flags_do_not_replace_actual_fixture_routes(self):
+        shutil.copyfile(self.production, self.fixture)
+        with self.assertRaisesRegex(RuntimeError, 'definition escaped its fixture executable'):
+            self.verify()
+
+    def test_production_wrap_and_missing_actual_object_refused(self):
+        original = self.production_link.read_text()
+        write(self.production_link, original + ' -Wl,--wrap=sendmmsg')
+        with self.assertRaisesRegex(RuntimeError, 'escaped its exact fixture link'):
+            self.verify()
+        write(self.production_link, original)
+        rows = [row for row in self.rows if not (
+            'initial-macho-test.dir' in row['arguments'][-1] and row['file'].endswith('/call.cpp'))]
+        write(self.directory / 'compile_commands.json', json.dumps(rows))
+        with self.assertRaisesRegex(RuntimeError, 'object absent or ambiguous'):
+            self.verify()
+
+    def test_wrapper_cannot_substitute_an_unforwarded_result(self):
+        write(self.observer_source, self.observer_text.replace('return real_submission(value);', 'return value;'))
+        self.execute(self.rows[-1]['arguments'])
+        self.execute(self.fixture_command)
+        with self.assertRaisesRegex(RuntimeError, 'external relocation absent: observer/'):
+            self.verify()
+
+    def test_observer_target_rejects_an_unlisted_source(self):
+        extra = copy.deepcopy(self.rows[-1])
+        extra['file'] = str(self.root / 'tools/upstream-sudo/initial-macho/unlisted.cpp')
+        write(self.directory / 'compile_commands.json', json.dumps(self.rows + [extra]))
+        with self.assertRaisesRegex(RuntimeError, 'unexpected native submission observer source'):
             self.verify()
 
 

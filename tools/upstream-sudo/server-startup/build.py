@@ -38,6 +38,26 @@ ADAPTER_INCLUDE_LINK = 'readonly-adapter-include/darling/emulation'
 ADAPTER_SOURCE_INCLUDE = 'src/external/xnu/darling/src/libsystem_kernel/emulation/include'
 ENVIRONMENT = {'PATH': '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
                'LC_ALL': 'C', 'LANG': 'C', 'TZ': 'UTC'}
+SUBMISSION_SYMBOLS = {
+    'submission': '_ZN13DarlingServer6Thread14submitBlockingENS_19BlockingWorkOptionsESt8functionIFvRKNS_20BlockingCancellationEEE',
+    'request': '_ZN13DarlingServer4Call15callFromMessageEONS_7MessageE',
+    'reply': 'sendmmsg',
+}
+SUBMISSION_CALLERS = {
+    'capture': ('process', '_ZN13DarlingServer7Process20beginExecReplacementENS0_12ArchitectureEbmmi', 'submission'),
+    'request': ('server', '_ZN13DarlingServer6Server5startEv', 'request'),
+    'reply': ('message', '_ZN13DarlingServer12MessageQueue8sendManyEi', 'reply'),
+}
+EXEC_CHECKIN_SYMBOL = '_ZN13DarlingServer4Call11ExecCheckin11processCallEv'
+NATIVE_FIXTURE_WRAP_FLAGS = ['-Wl,--wrap=free'] + [
+    '-Wl,--wrap=' + symbol for symbol in SUBMISSION_SYMBOLS.values()]
+NATIVE_SUBMISSION_SOURCES = tuple('src/external/darlingserver/src/' + name + '.cpp'
+    for name in ('process', 'thread', 'call', 'message', 'server')) + tuple(
+    'src/external/darlingserver/internal-include/darlingserver/' + name + '.hpp'
+    for name in ('process', 'thread', 'blocking-work', 'call', 'message')) + (
+    'src/external/darlingserver/tests/host/retained-image-memory-fixture.hpp',
+    'tools/upstream-sudo/initial-macho/native-submission-observer.cpp',
+    'tools/upstream-sudo/initial-macho/native-submission-observer.hpp')
 
 
 def require(value, message):
@@ -314,7 +334,7 @@ def native_deallocation_link(checkout, build, production, fixture):
         links[label] = regular(path, MAX_INVENTORY)
         arguments = shlex.split(path.read_text())
         wrappers = [word for word in arguments if '--wrap' in word]
-        require(wrappers == (['-Wl,--wrap=free'] if label == 'fixture' else []),
+        require(wrappers == (NATIVE_FIXTURE_WRAP_FLAGS if label == 'fixture' else []),
                 'native deallocation wrapper escaped its exact fixture link')
 
     entries = json.loads((build / 'compile_commands.json').read_bytes())
@@ -371,6 +391,138 @@ def native_deallocation_link(checkout, build, production, fixture):
     return {'format': 1, 'mechanism': 'gnu-ld-wrap-free', 'tool': tool,
             'binaries': binaries, 'link_commands': links, 'objects': objects,
             'calls': calls, 'inspections': inspections}
+
+
+def native_submission_link(checkout, build, production, fixture):
+    """Bind fixture interposition to actual Process, RPC and transport objects.
+
+    Only our source-built Linux ELF objects/executables are inspected. Each
+    caller must have an undefined object relocation and its final direct call
+    must reach the wrapper only in the fixture. Every wrapper must in turn
+    call the real function. This proves the link route, not callback execution.
+    """
+    found = shutil.which('objdump', path=ENVIRONMENT['PATH'])
+    require(found is not None, 'native submission inspection requires binutils objdump')
+    resolved = Path(found).resolve(strict=True)
+    tool = {'path': found, 'resolved_path': str(resolved), **regular(resolved),
+            'version': run([found, '--version'], timeout=20).decode('utf-8').splitlines()[0]}
+    binaries = {'production': regular(production), 'fixture': regular(fixture)}
+    sources = {name: regular(checkout / name) for name in NATIVE_SUBMISSION_SOURCES}
+    links, objects, calls, inspections = {}, {}, {}, {}
+    for label, path in (
+            ('production', build / 'src/external/darlingserver/CMakeFiles/darlingserver.dir/link.txt'),
+            ('fixture', build / 'CMakeFiles/initial-macho-test.dir/link.txt')):
+        links[label] = regular(path, MAX_INVENTORY)
+        arguments = shlex.split(path.read_text())
+        require([word for word in arguments if '--wrap' in word] ==
+                (NATIVE_FIXTURE_WRAP_FLAGS if label == 'fixture' else []),
+                'native submission wrapper escaped its exact fixture link')
+        observer_inputs = [word for word in arguments if 'initial_macho_submission_observer' in word]
+        require((len(observer_inputs) == 1) if label == 'fixture' else not observer_inputs,
+                'native submission observer escaped its exact fixture target')
+    entries = json.loads((build / 'compile_commands.json').read_bytes())
+
+    def inspect(arguments, label, maximum):
+        raw = run([found, *arguments])
+        require(0 < len(raw) <= maximum, 'native submission inspection exceeds its bound: ' + label)
+        inspections[label] = {'bytes': len(raw), 'sha256': digest(raw)}
+        return raw.decode('ascii')
+
+    def object_for(source, target, *, exclusive=False):
+        candidates = []
+        for row in entries:
+            arguments = row.get('arguments') or shlex.split(row['command'])
+            require(arguments.count('-o') == 1 and arguments.index('-o') + 1 < len(arguments),
+                    'native submission object destination is absent')
+            path = (Path(row['directory']) / arguments[arguments.index('-o') + 1]).resolve()
+            if any(path.parts[index:index + 2] == ('CMakeFiles', target + '.dir')
+                   for index in range(len(path.parts) - 1)):
+                matches = (Path(row['directory']) / row['file']).resolve() == source.resolve()
+                require(matches or not exclusive, 'unexpected native submission observer source')
+                if matches:
+                    candidates.append(path)
+        require(len(candidates) == 1 and candidates[0].is_relative_to(build) and
+                candidates[0].suffix == '.o', 'native submission object absent or ambiguous: ' + target + '/' + source.name)
+        return candidates[0]
+
+    def object_proof(path, label, required_relocations, required_definitions):
+        before = regular(path)
+        text = inspect(['--reloc', '--wide', path], label + '-relocations', 8 * 1024 * 1024)
+        relocations = {}
+        for symbol in required_relocations:
+            matches = re.findall(r'^\s*[0-9a-fA-F]+\s+R_[A-Z0-9_]+\s+' + re.escape(symbol) +
+                                 r'(?:[+-]0x[0-9a-fA-F]+)?\s*$', text, re.MULTILINE)
+            require(matches, 'native submission external relocation absent: ' + label + '/' + symbol)
+            relocations[symbol] = len(matches)
+        symbols = inspect(['--syms', '--wide', path], label + '-symbols', 8 * 1024 * 1024)
+        definitions = []
+        for symbol in required_definitions:
+            rows = [line for line in symbols.splitlines() if line.split() and line.split()[-1] == symbol
+                    and '*UND*' not in line]
+            require(len(rows) == 1, 'native submission definition absent or ambiguous: ' + label + '/' + symbol)
+            definitions.append(symbol)
+        require(before == regular(path), 'native submission object changed during inspection')
+        objects[label] = {'path': str(path.relative_to(build)), **before,
+                          'relocations': relocations, 'definitions': definitions}
+
+    begin = SUBMISSION_CALLERS['capture'][1]
+    definitions = {'process': [begin], 'thread': [SUBMISSION_SYMBOLS['submission']],
+                   'call': [SUBMISSION_SYMBOLS['request'], EXEC_CHECKIN_SYMBOL],
+                   'server': [SUBMISSION_CALLERS['request'][1]],
+                   'message': [SUBMISSION_CALLERS['reply'][1]]}
+    relocations = {'process': [SUBMISSION_SYMBOLS['submission']], 'thread': [],
+                   'call': [begin], 'server': [SUBMISSION_SYMBOLS['request']],
+                   'message': [SUBMISSION_SYMBOLS['reply']]}
+    for label, target in (('production', 'darlingserver'), ('fixture', 'initial-macho-test')):
+        for name in ('process', 'thread', 'call', 'message', 'server'):
+            source = checkout / ('src/external/darlingserver/src/' + name + '.cpp')
+            object_proof(object_for(source, target), label + '-' + name,
+                         relocations[name], definitions[name])
+    observer_source = checkout / 'tools/upstream-sudo/initial-macho/native-submission-observer.cpp'
+    object_proof(object_for(observer_source, 'initial_macho_submission_observer', exclusive=True), 'observer',
+                 ['__real_' + value for value in SUBMISSION_SYMBOLS.values()],
+                 ['__wrap_' + value for value in SUBMISSION_SYMBOLS.values()])
+
+    def targets(binary, symbol, label):
+        text = inspect(['--disassemble=' + symbol, '--no-show-raw-insn', '--dwarf=no-follow-links', binary],
+                       label, 512 * 1024)
+        require(len(re.findall(r'^[0-9a-fA-F]+ <' + re.escape(symbol) + r'>:$', text, re.MULTILINE)) == 1,
+                'exact native submission symbol is absent: ' + symbol)
+        direct = sorted(set(re.findall(r'\b(?:callq?|jmpq?)\s+[0-9a-fA-F]+\s+<([^>]+)>', text)))
+        return [target for target in direct if not target.startswith(symbol + '+')]
+
+    def reaches(targets, symbol):
+        return any(value.split('@', 1)[0] == symbol for value in targets)
+
+    for label, binary in (('production', production), ('fixture', fixture)):
+        calls[label] = {}
+        symbols = inspect(['--syms', '--wide', binary], label + '-symbols', 16 * 1024 * 1024)
+        names = {line.split()[-1] for line in symbols.splitlines() if line.split() and '*UND*' not in line}
+        for symbol in SUBMISSION_SYMBOLS.values():
+            require(('__wrap_' + symbol in names) == (label == 'fixture'),
+                    'native submission wrapper definition escaped its fixture executable')
+        for name, (_, caller, called) in SUBMISSION_CALLERS.items():
+            symbol = SUBMISSION_SYMBOLS[called]
+            direct = targets(binary, caller, label + '-' + name)
+            expected, excluded = ('__wrap_' + symbol, symbol) if label == 'fixture' else (symbol, '__wrap_' + symbol)
+            require(reaches(direct, expected) and not reaches(direct, excluded),
+                    'native submission caller does not use its required route: ' + label + '/' + name)
+            calls[label][name] = {'symbol': caller, 'targets': direct}
+        direct = targets(binary, EXEC_CHECKIN_SYMBOL, label + '-dispatch')
+        require(reaches(direct, begin), 'native ExecCheckin does not dispatch actual replacement capture')
+        calls[label]['dispatch'] = {'symbol': EXEC_CHECKIN_SYMBOL, 'targets': direct}
+    calls['forwarders'] = {}
+    for name, symbol in SUBMISSION_SYMBOLS.items():
+        direct = targets(fixture, '__wrap_' + symbol, 'forwarder-' + name)
+        require(reaches(direct, symbol) and not reaches(direct, '__wrap_' + symbol),
+                'native submission observer does not forward to its real function: ' + name)
+        calls['forwarders'][name] = {'symbol': '__wrap_' + symbol, 'targets': direct}
+    require(binaries == {'production': regular(production), 'fixture': regular(fixture)} and
+            sources == {name: regular(checkout / name) for name in NATIVE_SUBMISSION_SOURCES},
+            'native submission source or executable changed during inspection')
+    return {'format': 1, 'mechanism': 'gnu-ld-wrap-submission-rpc', 'wrapped_symbols': SUBMISSION_SYMBOLS,
+            'tool': tool, 'binaries': binaries, 'link_commands': links, 'sources': sources,
+            'objects': objects, 'calls': calls, 'inspections': inspections}
 
 
 def dependency_directory(depfile, build):
@@ -444,7 +596,7 @@ def dependency_inventory(checkout, build, sources):
         except (OSError, RuntimeError, ValueError) as error:
             raise RuntimeError('dependency file ' + str(depfile) + ': ' + str(error)) from error
     for pattern in ('CMakeCache.txt', 'compile_commands.json', 'server-startup-targets.json',
-                    'native-deallocation-link.json',
+                    'native-deallocation-link.json', 'native-submission-link.json',
                     '**/link.txt', '**/flags.make', '**/build.make', '**/DependInfo.cmake',
                     'build-mig', 'src/startup/rtsig.h', 'src/include/darling-config.h',
                     'src/external/darlingserver/src/rpc.c', 'src/external/darlingserver/include/darlingserver/rpc.h',
@@ -560,6 +712,7 @@ def main():
     if args.initial_macho:
         built = Path(targets['initial_fixture'])
         deallocation_link = native_deallocation_link(checkout, build, Path(targets['production']), built)
+        submission_link = native_submission_link(checkout, build, Path(targets['production']), built)
         original = regular(built)
         destination = output / 'initial-macho-test'
         shutil.copyfile(built, destination)
@@ -572,10 +725,11 @@ def main():
                 'initial Mach-O fixture requires libraries outside the bound native Server runtime')
         initial = {'fixture': {'built': original, 'packaged': regular(destination, MAX_BINARY)},
                    'runtime': initial_runtime, 'shared_sources': equivalence['shared_sources'],
-                   'native_deallocation_link': deallocation_link}
+                   'native_deallocation_link': deallocation_link, 'native_submission_link': submission_link}
         # A bounded, complete projection survives the log-only hosted lane.
         # Its bytes are also bound in generated_inputs in the full inventory.
         write(build / 'native-deallocation-link.json', deallocation_link, 16 * 1024)
+        write(build / 'native-submission-link.json', submission_link, 64 * 1024)
     inventory = {'format': FORMAT, 'sources': sources, 'tools': tools,
                  'configuration': {'commands': commands, 'target_summary': targets},
                  **dependency_inventory(checkout, build, sources), 'binaries': binaries,
@@ -588,6 +742,15 @@ def main():
             existing = inventory['generated_inputs'].get(row['path'], metadata)
             require(existing == metadata, 'inspected native teardown object changed during inventory')
             inventory['generated_inputs'][row['path']] = metadata
+        for row in initial['native_submission_link']['objects'].values():
+            metadata = {key: row[key] for key in ('bytes', 'sha256')}
+            existing = inventory['generated_inputs'].get(row['path'], metadata)
+            require(existing == metadata, 'inspected native submission object changed during inventory')
+            inventory['generated_inputs'][row['path']] = metadata
+        for name, metadata in initial['native_submission_link']['sources'].items():
+            require(inventory['compiled_project_inputs'].get(name) == {'kind': 'file', **metadata} and
+                    sources['files'].get(name) == {'kind': 'file', **metadata},
+                    'native submission proof is not an exact compiled project input: ' + name)
         inventory['initial_macho'] = initial
     inventory_reference = write(output / 'build-inventory.json', inventory)
     receipt = {'format': FORMAT, 'kind': 'actual-native-server-build',
