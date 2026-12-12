@@ -1,36 +1,25 @@
 # Latest sudo development checkpoint
 
-**All twelve inventoried typed Process blocking consumers now retain their work through refused-submission checks. This batch completes replacement capture, ExecStartup and four memory consumers. Production activation and restricted startup remain OFF. Full unmodified sudo remains NOT_QUALIFIED: 9 passed / 10 failed / 5 not run.** The historical candidate-18 result comprises 24 qualification gates, not component assertions.
+**Native current replacement-capture refusal is now joined through actual RPC dispatch, a sent `-EIO` reply, terminal loader exit and exact weak-owner retirement.** The matched ordinary replacement passes too. All twelve inventoried typed Process consumers already use retained submission. Production activation and restricted startup remain OFF. Full unchanged sudo remains **NOT_QUALIFIED: 9 passed / 10 failed / 5 not run** across the historical candidate-18 qualification gates.
 
-Read the [combined consumer record](RETAINED-PROCESS-CONSUMERS-2026-12-12.md) for implementation, comparisons and limits. The [initial-capture record](https://github.com/burdettadam/darling/blob/44010df10df9f53578a2ebff83618626aef5b159/tools/upstream-sudo/INITIAL-CAPTURE-REFUSAL-2026-12-12.md) is the preceding checkpoint.
+Read the [native refusal record](NATIVE-REPLACEMENT-CAPTURE-REFUSAL-2026-12-12.md) for source, behavior, failed-run preservation and evidence limits. The preceding [retained Process consumer record](RETAINED-PROCESS-CONSUMERS-2026-12-12.md) remains unchanged.
 
 ## Runtime and behavior
 
-[Root runtime `5bfe5e89a7e0db250c84f5085767afdb4cb1da26`](https://github.com/burdettadam/darling/commit/5bfe5e89a7e0db250c84f5085767afdb4cb1da26) changes only the Server gitlink from `44010df10df9f53578a2ebff83618626aef5b159`, selecting [Server `0db4912566b86118bade02121c5dad9b09b509bb`](https://github.com/burdettadam/darlingserver/commit/0db4912566b86118bade02121c5dad9b09b509bb). Other pins and the workflow are unchanged. This report is separate from the tested runtime.
+[Root runtime `ba13fd0a53aa4995afb67a025beddf4ec9088338`](https://github.com/burdettadam/darling/commit/ba13fd0a53aa4995afb67a025beddf4ec9088338) selects [Server `e1617b0d73f5555f4084c2c467c0c982d7bf5485`](https://github.com/burdettadam/darlingserver/commit/e1617b0d73f5555f4084c2c467c0c982d7bf5485). Server changes are confined to the existing test fixture header. This reporting update is separate from the tested runtime.
 
-Refusal retains selected owners through existing checks. Invalid selections return established results; current selections preserve the compatibility exception. Completion is required for callback results and owner recovery. Replacement cleanup, ExecStartup phase/supervisor owners, Bind independence and distinct memory results are preserved. Accepted ordering, exceptions and publication are unchanged; no production seal or new refusal errno is introduced.
+A fixture wrapper seals the exact current idle domain and forwards the original work into real submission. The refused result remains incomplete and unpublished. One authenticated ExecCheckin reply carries `-EIO`; Bind occurs once, with no Admit, Confirm or ExecComplete. The retained supervisor projection records no replacement capture and terminal channel EOF. The native child exits normally with status 1; its Process, Thread, selected attempt and domain weak owners expire. The matched unsealed control completes submission and all phases. No production seal, new guest errno policy, predecessor recovery or broader activation is introduced.
 
 ## Validation and scope
 
-| Same-control comparison | Before → after |
-| --- | ---: |
-| Replacement capture | 45/55 → 55/55 |
-| ExecStartup | 18/31 → 31/31 |
-| Four memory consumers, UBSan | 62/94 → 94/94 |
+[Corrected run 49035133812](https://github.com/burdettadam/darling/actions/runs/49035133812), attempt 1, passed ordinary, inverse and refusal profiles: **14 native cases**, **six native CTests**, and **14 native observer controls** are separate retained results. The completed cases include expected unsigned/tampered signing refusals. Each profile retains ten complete printed report groups. Evidence audits accepted 174/126/140 profile checks and 62 cohort joins.
 
-The 55 expected old-body failures remain retained. Identical controls compare frozen bodies with stable inputs.
+[First run 49031718629](https://github.com/burdettadam/darling/actions/runs/49031718629) remains failed and preserved: ordinary/inverse passed, while the new refusal case hit an incorrect empty-stdout rule in final receipt construction. Three explicit stream outcomes fix that mismatch. The same five native receipt controls reproduce two old failures and pass inside the corrected **95-test** fixture suite; actual-header C++ syntax passes. Build, VM and recovery local suites also remain recorded, including the existing local VM ownership skip and local ptrace limitation.
 
-Combined validation passes: **797/797** Process controls (625 + 71 + 43 + 27 +
-31), **289/289** exec controls, **94/94** memory controls, baseline/candidate
-production syntax and **2/2** registered CMake tests. All three suites retain
-2,677 stable source inputs.
-
-[Run 49023933018](https://github.com/burdettadam/darling/actions/runs/49023933018), attempt 1, passed both profiles; audits accepted 119/74 checks and 38 supplemental checks. Hosted logs retain all 289 exec, 94 memory and 55/31/94 component labels, plus 382/797 Process labels and all suite summaries; 415 earlier labels were truncated. `process.cpp` is absent from retained source maps; its native build link relies on exact build references and executed source-bound validators. Full native inventories/report bodies remain unavailable. Detailed job links and evidence limits are in the combined record.
-
-Capture/startup controls combine actual owners and descriptor work with explicit admission/capture/task models; final credential publication refuses. Memory controls query native mappings, with modeled outgoing protection. Production admission, replacement transport, scheduling and final publication remain **UNREACHED locally** where modeled. Component sealed-refusal controls do not qualify native service refusal.
+The retained native link proof includes 13 immutable source/header comparisons, 11 object identities and 35 inspection references per profile. Full native report bodies, full native inventories, original dependency rows, raw object/inspection bodies, the full independent supervisor handoff and a separate actor-pidfd sample are unavailable. Their complete joins and live-actor requirement rely on executed source-bound validators. Weak expiry does not assert individual native free timestamps, cleanup-after-reply order or complete old-work retirement.
 
 ## Next work
 
-Next, join one current replacement refusal through actual RPC dispatch and terminal loader failure, verifying exact-attempt cleanup and no partial completion. Production sealing stays off. This addresses the post-native-exec handoff gap; predecessor recovery and any production current-selection refusal policy remain separate.
+Next, observe a returning native exec failure after successful selected Checkout and Bind: join the actual error to exact-attempt cancellation, continued predecessor use and a fresh successful replacement. Direct bounded syscall entry/return observation is the remaining engineering prerequisite. This is separate from the terminal failure after native exec now covered. Production sealing stays off; saved-ID timing, privileged recovery and full sudo acceptance remain separate.
 
 Provenance: AI-assisted work using existing project contracts and source; no restricted material was used.
