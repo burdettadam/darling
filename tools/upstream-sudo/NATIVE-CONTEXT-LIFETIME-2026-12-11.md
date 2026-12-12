@@ -57,6 +57,26 @@ five-case guest regression. Its result will be recorded against the exact
 tested root and Server revisions; the previous successful run does not validate
 the new implementation.
 
+## First full run and fixture correction
+
+[Run 48914217682](https://github.com/burdettadam/darling/actions/runs/48914217682),
+job `150437005630`, attempt 1, tested root
+`7ccf841e06d7b8ebf97933374360339bba02d29e` and the Server revision above. All
+26 focused commands passed. The production build gate then found a missing
+native-thread type alias in the microthread and kernel-cleanup fixture
+configurations. The native-context owner member is shared by those fixtures,
+while the alias had been declared only in the async and blocking configurations.
+The following class declaration diagnostics were consequences of that error.
+The guest stage did not run; diagnostics and cleanup completed successfully.
+
+Server `8e068cbaeb20b9b93afa26ef470f20c783211c33`, tree
+`f1d75ad0d10d88f9fce13dfbaf64f68244d4da76`, corrects the fixture declaration.
+Production code and assertions are unchanged. The microthread compilation
+failure was reproduced locally before the correction. Migration, cleanup in
+both worker modes, and blocking-offload controls all pass afterward. The full
+failed job log and local before/after evidence are retained separately.
+The corrected cohort still requires its full build and guest run.
+
 ## Remaining boundary
 
 The ownership mechanism does not seal all accepted work, interrupt native

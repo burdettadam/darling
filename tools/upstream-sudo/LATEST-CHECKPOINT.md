@@ -1,7 +1,8 @@
 # Latest sudo development checkpoint
 
 **Native-context ownership and memory-query retirement are implemented and pass
-focused local validation. The combined full CI run is pending. Restricted
+focused local validation. The first full CI attempt found a scheduler-fixture
+compilation error; that declaration is corrected and a new full run is pending. Restricted
 startup and production activation remain OFF. Unmodified sudo remains
 NOT_QUALIFIED: 9 passed / 10 failed / 5 not run.**
 
@@ -12,10 +13,10 @@ authorizes tests, CI and fixes after the earlier feature-only batches.
 
 ## Current source
 
-Use `work/sudo-managed-exec` on the user's forks. This increment descends from
-root `77d9e17b63f5c8a4cda299a6782270b7173a0808` and pins Server
-`1bacd53d69356612dcfc8a8407ea151855fd7e27`, tree
-`8f760db7f2ea2cca5fc55ad64d40c1d70be8a65c`. XNU remains
+Use `work/sudo-managed-exec` on the user's forks. This correction descends from
+root `7ccf841e06d7b8ebf97933374360339bba02d29e` and pins Server
+`8e068cbaeb20b9b93afa26ef470f20c783211c33`, tree
+`f1d75ad0d10d88f9fce13dfbaf64f68244d4da76`. XNU remains
 `96b5c80398cfea7bf3055ef350c2bbe5cfdf0393`; dyld and Libc pins are unchanged.
 
 Each registered native Task/Thread now retains its exact C++ callback owner
@@ -32,6 +33,13 @@ request cases fail against the preceding source. Existing assertions remain.
 Affected lifecycle, registration, scheduler and kernel-work controls also pass.
 The address/undefined sanitizer exec run passes 192/192; no leak scan is claimed.
 Independent source review found no blocking issue in the integrated scope.
+
+[Run 48914217682](https://github.com/burdettadam/darling/actions/runs/48914217682)
+passed all 26 focused commands, then failed while compiling two scheduler fixture
+configurations. Their shared native-thread alias is now declared consistently.
+The reproduced microthread compile failure and corrected migration, cleanup in
+both worker modes, and blocking-offload results are retained. No guest cases
+executed in that failed run; the same full lane is required after the correction.
 
 The last full validated runtime is root
 `77d9e17b63f5c8a4cda299a6782270b7173a0808`, Server
