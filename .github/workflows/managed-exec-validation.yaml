@@ -226,11 +226,11 @@ jobs:
               summary.append('| ' + name + ' | ' + outcome + ' |')
           summary += ['', 'This retains the initial Mach-O path-query baseline and the original ordinary '
                       'replacement case and the explicitly selected closed-stderr replacement, with owned '
-                      'Task/Thread reference-release observations in both ordinary cases. '
-                      'A passing replacement receipt establishes only '
-                      'that bounded handoff and owned-reference lifetime check. Final predecessor destruction, '
-                      'Mach observer retirement, restricted startup, selected native fork, broader exec '
-                      'coverage and unchanged sudo remain separate gates. Production selection remains off.',
+                      'Task/Thread reference-release and exact predecessor deallocation observations in both ordinary cases. '
+                      'A passing selected lifecycle receipt establishes the bounded handoff, owned-reference checks '
+                      'and completed native predecessor frees for those cases. Its phase identifies the first sample '
+                      'of both frees. Retirement of all old work, Mach observers, restricted startup, selected native fork, '
+                      'broader exec coverage and unmodified sudo remain separate gates. Production selection remains off.',
                       '', 'No caches or artifact uploads are used. Bounded log excerpts follow in this step; '
                       'each focused control also has a bounded log group in its execution step.']
           Path(os.environ['GITHUB_STEP_SUMMARY']).write_text('\n'.join(summary) + '\n')
