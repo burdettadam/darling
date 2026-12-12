@@ -554,6 +554,11 @@ std::vector<int> pipeInventory(const std::vector<int>& created, const StartupPip
         "complete disjoint startup stream inventory");
     return result;
 }
+enum class StreamOutcome {
+    InitialRejected,
+    GuestCompleted,
+    ReplacementCaptureRefused,
+};
 struct StreamCapture {
     StartupPipePeers peers;
     std::string output, error;
@@ -578,14 +583,26 @@ struct StreamCapture {
         drain(peers.output, output, outputEof, STDOUT_FILENO);
         drain(peers.error, error, errorEof, STDERR_FILENO);
     }
-    std::string receipt(bool signedCase) const {
+    std::string receipt(StreamOutcome outcome) const {
         require(outputEof && errorEof && peers.input.fd() < 0, "all startup channel endpoints have retired");
-        require(signedCase ? error == streamError : output.empty(), "case-specific guest stream output");
+        switch (outcome) {
+            case StreamOutcome::InitialRejected:
+                require(output.empty(), "initial rejection has no guest stream output");
+                break;
+            case StreamOutcome::GuestCompleted:
+                require(error == streamError, "completed guest has exact startup stderr");
+                break;
+            case StreamOutcome::ReplacementCaptureRefused:
+                require(output == ordinaryExecPre &&
+                    error == std::string(streamError) + "Failed to checkin with darlingserver\n",
+                    "refused replacement has only its pre-exec marker and terminal loader diagnostic");
+                break;
+        }
         return ",\"startup_streams\":{\"stdin_payload_sent\":true,\"stdin_peer_closed\":true,"
             "\"stdout_eof\":true,\"stderr_eof\":true,\"stdout_bytes\":" + std::to_string(output.size()) +
             ",\"stderr_bytes\":" + std::to_string(error.size()) + ",\"stdout_sha256\":\"" + streamDigest(output) +
             "\",\"stderr_sha256\":\"" + streamDigest(error) + "\",\"guest_contract_completed\":" +
-            (signedCase ? "true}" : "false}");
+            (outcome == StreamOutcome::GuestCompleted ? "true}" : "false}");
     }
 };
 void requireOrdinaryCredentials(const RetainedImageMemoryFixture::SelectedExecObservation& observed) {
@@ -1029,7 +1046,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 std::this_thread::sleep_for(std::chrono::milliseconds(1));
             }
         }
-        const auto streamReceipt = pipeStreams ? streams.receipt(signedCase && !captureRefused) : std::string();
+        const auto streamReceipt = pipeStreams ? streams.receipt(captureRefused ? StreamOutcome::ReplacementCaptureRefused :
+            signedCase ? StreamOutcome::GuestCompleted : StreamOutcome::InitialRejected) : std::string();
         const auto memoryReceipt = regularRead ?
             ",\"initial_image_memory\":{\"format\":1,\"native_process\":" + std::to_string(memory.binding.nativeProcess) +
             ",\"process_identity\":" + std::to_string(memory.binding.processIdentity) +

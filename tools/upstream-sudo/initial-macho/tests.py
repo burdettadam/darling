@@ -8,6 +8,8 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
+import shlex
 import signal
 import subprocess
 import sys
@@ -1528,6 +1530,126 @@ class ExecutionReceiptControls(unittest.TestCase):
                 diagnostic = actor.diagnostics()['last_record']
                 self.assertEqual(diagnostic, {**c.reference(raw),
                     'text': raw[:8192].decode('utf-8'), 'truncated': len(raw) > 8192})
+
+
+class NativeStreamReceiptControls(unittest.TestCase):
+    """Actual receipt method/call; endpoint states only, no closure or native-route evidence."""
+    @classmethod
+    def setUpClass(cls):
+        source_path = Path(os.environ.get('INITIAL_MACHO_STREAM_SOURCE', HERE / 'initial_macho_test.cpp'))
+        source = source_path.read_text()
+
+        def one(pattern, text=source):
+            matches = re.findall(pattern, text, re.MULTILINE | re.DOTALL)
+            if len(matches) != 1:
+                raise AssertionError(f'exactly one native stream source match required: {pattern}')
+            return matches[0]
+
+        capture = one(r'^struct StreamCapture \{.*?^\};')
+        method = one(r'^    std::string receipt\((?:bool signedCase|StreamOutcome outcome)\) const \{.*?^    \}', capture)
+        call = one(r'^        const auto streamReceipt = pipeStreams \? streams\.receipt\(.*?\) : std::string\(\);$')
+        outcome = re.findall(r'^enum class StreamOutcome \{\n.*?^\};', source, re.MULTILINE | re.DOTALL)
+        if len(outcome) != int('StreamOutcome outcome' in method):
+            raise AssertionError('receipt outcome declaration must match its actual signature')
+        declarations = [
+            one(r'^std::atomic<unsigned> checks\{0\};$'),
+            one(r'^constexpr const char\* streamError = [^\n]+;$'),
+            one(r'^constexpr const char\* ordinaryExecPre = [^\n]+;$'),
+            one(r'^void require\(bool value, const char\* label\) \{.*?^\}'),
+            one(r'^std::string streamDigest\(const std::string& bytes\) \{.*?^\}'),
+            *outcome,
+        ]
+        cls.temporary = tempfile.TemporaryDirectory(prefix='native-stream-receipt-')
+        cls.addClassCleanup(cls.temporary.cleanup)
+        root = Path(cls.temporary.name)
+        translation_unit = root / 'receipt.cpp'
+        cls.executable = root / 'receipt'
+        translation_unit.write_text(textwrap.dedent(r'''
+            #include <atomic>
+            #include <iostream>
+            #include <stdexcept>
+            #include <string>
+            #include <openssl/sha.h>
+        ''') + '\n'.join(declarations) + r'''
+struct StreamCapture {
+    // Only the endpoint state read by receipt is supplied here.
+    struct Input { int value = -1; int fd() const { return value; } };
+    struct Peers { Input input; } peers;
+    std::string output, error;
+    bool outputEof = false, errorEof = false;
+''' + method + r'''
+};
+int main(int argc, char** argv) {
+    if (argc != 7) return 2;
+    const std::string mode(argv[1]);
+    if (mode != "initial" && mode != "completed" && mode != "refused") return 2;
+    const bool signedCase = mode != "initial", captureRefused = mode == "refused", pipeStreams = true;
+    StreamCapture streams;
+    streams.output = argv[2]; streams.error = argv[3];
+    streams.outputEof = std::string(argv[4]) == "1";
+    streams.errorEof = std::string(argv[5]) == "1";
+    streams.peers.input.value = std::string(argv[6]) == "1" ? 0 : -1;
+    try {
+''' + call + r'''
+        std::cout << streamReceipt;
+        return 0;
+    } catch (const std::runtime_error& failure) {
+        std::cerr << failure.what();
+        return 1;
+    }
+}
+''')
+        command = [*shlex.split(os.environ.get('CXX', 'c++')), '-std=c++17', '-Wall', '-Wextra',
+                   str(translation_unit), '-lcrypto', '-o', str(cls.executable)]
+        built = subprocess.run(command, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
+        if built.returncode:
+            raise AssertionError(f'actual stream receipt compilation failed:\n{built.stdout}{built.stderr}')
+
+    def receipt(self, mode, output, error, *, accepted=True, output_eof=True, error_eof=True, input_open=False):
+        result = subprocess.run([str(self.executable), mode, output.decode(), error.decode(),
+                                 str(int(output_eof)), str(int(error_eof)), str(int(input_open))],
+                                text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=5)
+        self.assertEqual(result.returncode, 0 if accepted else 1, result.stdout + result.stderr)
+        if not accepted:
+            self.assertEqual(result.stdout, '')
+            self.assertTrue(result.stderr)
+            return
+        self.assertTrue(result.stdout.startswith(',"startup_streams":'))
+        self.assertEqual(json.loads('{' + result.stdout[1:] + '}')['startup_streams'], {
+            'stdin_payload_sent': True, 'stdin_peer_closed': True, 'stdout_eof': True, 'stderr_eof': True,
+            'stdout_bytes': len(output), 'stderr_bytes': len(error),
+            'stdout_sha256': hashlib.sha256(output).hexdigest(), 'stderr_sha256': hashlib.sha256(error).hexdigest(),
+            'guest_contract_completed': mode == 'completed',
+        })
+
+    def test_initial_rejection_preserves_empty_stdout(self):
+        self.receipt('initial', b'', b'signature refusal\n')
+        self.receipt('initial', (f.REPLACEMENT_OUTPUT[0] + '\n').encode(), b'signature refusal\n', accepted=False)
+        self.receipt('initial', b'', b'signature refusal\n', accepted=False, input_open=True)
+
+    def test_completed_guest_preserves_exact_stderr(self):
+        output = ('\n'.join(f.REPLACEMENT_OUTPUT) + '\n').encode()
+        self.receipt('completed', output, f.STREAM_STDERR)
+        for error in (b'', f.STREAM_STDERR + b'extra\n'):
+            with self.subTest(error=error):
+                self.receipt('completed', output, error, accepted=False)
+
+    def test_refused_replacement_keeps_pre_and_loader_error_without_completion(self):
+        self.receipt('refused', (f.REPLACEMENT_OUTPUT[0] + '\n').encode(), f.REFUSAL_STDERR)
+
+    def test_refused_replacement_rejects_missing_extra_or_post_exec_output(self):
+        pre = (f.REPLACEMENT_OUTPUT[0] + '\n').encode()
+        for output in (b'', pre[:-1], pre + b'extra\n',
+                       pre + (f.REPLACEMENT_OUTPUT[1] + '\n').encode(),
+                       pre + (f.REPLACEMENT_OUTPUT[2] + '\n').encode()):
+            with self.subTest(output=output):
+                self.receipt('refused', output, f.REFUSAL_STDERR, accepted=False)
+
+    def test_refused_replacement_requires_exact_loader_error(self):
+        pre = (f.REPLACEMENT_OUTPUT[0] + '\n').encode()
+        for error in (b'', f.STREAM_STDERR, f.REFUSAL_STDERR[:-1], f.REFUSAL_STDERR + b'extra\n'):
+            with self.subTest(error=error):
+                self.receipt('refused', pre, error, accepted=False)
 
 
 class StartupStreamReceiptControls(unittest.TestCase):
