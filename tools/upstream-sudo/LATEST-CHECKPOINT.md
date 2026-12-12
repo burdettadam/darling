@@ -1,16 +1,16 @@
 # Latest sudo development checkpoint
 
-**Retained refused submission is implemented, and both read-delivery helpers now preserve their selected owners through refusal handling. Hosted validation passed: 32 shared focused groups, two production builds, both native message tests in each profile, and all five ordinary plus four inverse cases. Production activation and restricted startup remain OFF. Full unmodified sudo remains NOT_QUALIFIED: 9 passed / 10 failed / 5 not run.**
+**Directory delivery and loader-path delivery now retain their selected owners through refused-submission status checks. Hosted validation passed: 32 shared focused groups, two production builds, both native message tests in each profile, and all five ordinary plus four inverse cases. Production activation and restricted startup remain OFF. Full unmodified sudo remains NOT_QUALIFIED: 9 passed / 10 failed / 5 not run.**
 
-Read the [refused-submission record](REFUSED-SUBMISSION-2026-12-12.md) for the ownership contract, validation and evidence limits. The preceding [stable image callback accounting record](IMAGE-LIFETIME-2026-12-12.md) remains available with the earlier [inverse lifetime foundation](INVERSE-LIFETIME-2026-12-12.md), [native deallocation](NATIVE-DEALLOCATION-2026-12-11.md) and [upstream synchronization](UPSTREAM-SYNC-2026-12-11.md) records.
+Read the [directory and loader record](DIRECTORY-LOADER-REFUSAL-2026-12-12.md) for behavior, before/after comparisons and evidence limits. The preceding [retained-submission and read-delivery record](REFUSED-SUBMISSION-2026-12-12.md), [image callback accounting](IMAGE-LIFETIME-2026-12-12.md) and [inverse lifetime foundation](INVERSE-LIFETIME-2026-12-12.md) remain available.
 
 ## Runtime source
 
-Use `work/sudo-managed-exec` on `burdettadam/darling`. The implementation runtime is [8257ea356f4495576533bcf7a2bb7e33222b69c3](https://github.com/burdettadam/darling/commit/8257ea356f4495576533bcf7a2bb7e33222b69c3), tree `688d371c9149ec541f435d3f4bf5c402a7c689e0`, extending reporting checkpoint `68ce4f81455f5f9e1b1bfbfc67b33a75438542f1`. It changes only the Server gitlink. This documentation-only checkpoint is separate from the tested runtime.
+Use `work/sudo-managed-exec` on `burdettadam/darling`. The tested runtime is [38d1691a09fc1ced051834b8a660a9a021d637fd](https://github.com/burdettadam/darling/commit/38d1691a09fc1ced051834b8a660a9a021d637fd), tree `9ccaf314c662eca61f51f6c25bce860695c3afdc`, extending reporting checkpoint `81c9218e208859affad4cf2d077f890637284818`. It changes only the Server gitlink. This documentation-only checkpoint remains separate from the tested runtime.
 
 | Component | Commit |
 | --- | --- |
-| Server | `31997fa83b3affad1b56df99690f68e8d026bbd7` |
+| Server | `c4bd45c6d915a3831b9dc0b4dca2f9e5277d217f` |
 | XNU | `cbe353c67b2b6bb9f2829d68db0a7984a917bc3f` |
 | dyld | `64b0df92d6844e12d9a59480d2315052098454db` |
 | Libc | `17773d855960ebfc35169fadb7060c89c46037fa` |
@@ -19,30 +19,35 @@ Use `work/sudo-managed-exec` on `burdettadam/darling`. The implementation runtim
 | Certificates | `41a7d1cb2d296c5cff9d3ae8872f27872cb31313` |
 | liblzma | `5571a7bf2915eb43165e84d53cd298041dc6b7a1` |
 
-Server branch `work/sudo-refused-submission-20261212` contains the implementation. Earlier development branches remain preserved. PR #2831's `fix/sudo-command-listing-path-iteration` branch remains at `e90c7efd507719a14f83a31f6870991bb04a01ad`. This increment opens no upstream PR.
+Server branch `work/sudo-directory-loader-refusal-20261212` contains the implementation. Earlier development branches remain preserved. PR #2831's `fix/sudo-command-listing-path-iteration` branch remains at `e90c7efd507719a14f83a31f6870991bb04a01ad`. This increment opens no upstream PR.
 
 ## Delivered behavior
 
-`BlockingSubmission` distinguishes completed callbacks from pre-invocation domain refusal and retains the callable/control/captures in either outcome. Refusal registers, queues and suspends nothing. Ancestor reservations roll back; unsubmitted queue/wake owners release after unlocking. The returned owner must be released before another suspension.
+Both consumers now use the existing retained `BlockingSubmission` outcome. Each shares its exact authoritative publication checker between an accepted callback and a refused caller. The outcome retains the selected operation and captures until the check releases Process/Thread locks. Worker results are consumed only after completed ownership is obtained.
 
-Both read helpers share their exact authoritative publication checks between accepted callbacks and refused callers. On refusal, invalid selections preserve existing status precedence, bytes, transfer count and cursor. Current or cancellation-only selections preserve the compatibility exception; no guest errno is invented. Accepted partial delivery and cancellation observation are unchanged. Allocation, origin/stack, identifier and callback failures remain exceptions. No production seal caller or wait/drain was added.
+Directory refusal preserves records, base cookie, output count and directory position. Loader refusal retains the moved path through the recheck and writes no destination bytes. Existing authoritative errors retain their precedence; current or cancellation-only selections retain the compatibility exception. Accepted directory partial effects, cursor commit, loader truncation, NUL delivery and short-write behavior remain unchanged. No production seal caller or new guest refusal errno was added.
 
 ## Completed validation
 
-Local blocking-offload controls passed 18 groups, compared with 15 on the original baseline. The immutable open-description baseline passed 640/640. New controls with the candidate outcome/adapter but old read bodies produced **34 expected failures: 652/686 passed**. Candidate read bodies passed **686/686**, preserving all original controls. Actual Thread and read-delivery source passed syntax checks before and after against project headers, with stable inputs.
+| Local control | Before | Candidate |
+| --- | ---: | ---: |
+| Immutable directory baseline | 686/686 | Preserved |
+| New directory controls with old body | 690/708; 18 expected failures | 708/708 |
+| New loader controls with old body | 56/71; 15 expected failures | 71/71 |
+| Existing full Process runner | Existing controls | 625/625 plus loader 71/71 |
+| Added CMake target and CTest | New wiring | 1/1, loader 71/71 |
+| Both changed production TUs against project headers | Syntax passed | Syntax passed |
 
-These are plain GCC controls. The read fixture's native-worker seam does not establish actual scheduler behavior; the blocking fixture uses real extracted Thread bodies with documented stand-ins. Exhausted-outcome conversion does not test the domain's activity limit. Initial setup/compiler failures and their corrections remain retained.
+The directory comparison preserves all 686 original assertions and adds 22 across Export and IdentityOnly. The loader's 71 controls are handle-independent: its method is extracted verbatim, while initial selection and publication statuses are explicit models. Real native memory writes, partial delivery and owner retirement are exercised. These plain GCC controls do not establish guest startup or scheduler authority. Initial setup failures and all before/after failures remain retained.
 
-[Run 48994725759, attempt 1](https://github.com/burdettadam/darling/actions/runs/48994725759) completed successfully at this exact runtime. All 32 shared focused groups passed. Both profiles independently built the production core with `stubs: false`, executed both native message CTests, and completed their expected VM cases with cleanup: five ordinary and four inverse.
+[Run 49005158371, attempt 1](https://github.com/burdettadam/darling/actions/runs/49005158371) passed at this exact runtime. Both profiles built the production core with `stubs: false`, executed the two native message CTests, and passed their expected VM cases and cleanup. Ordinary retained both replacement variants; inverse retained current-before-predecessor native lifetime observations and separate C++ weak expiration. Combined pair observations do not establish within-pair destruction order or individual free timestamps.
 
-Ordinary replacement retained predecessor native frees before guest resume and current-context survival. Inverse retained predecessor references through successor exit, observed current then predecessor paired frees, and separately observed C++ weak expiration. All required inverse controls passed; broader retirement/reset qualification flags remain false. Combined phase observations do not establish individual free timestamps or order within a pair.
+Nine complete printed report/result groups per profile, all case projections and full available decoded logs are retained. The hosted tail includes 11 directory refusal assertions and all 71 loader assertions; the complete local directory logs retain all 22. Native report middles and full binary inventories remain unavailable. Existing cases, bounds and workflow are unchanged.
 
-Nine complete printed report/result groups per profile, all case projections and the complete available decoded logs are retained. Native-report middles remain omitted. The detailed record separates declared source-map verification and source-bound live validation from unavailable full inventories and binary evidence. Existing bounds and cases are unchanged.
+## Next work
 
-The previous image-accounting runtime `fcb6135934c6607299b65d66fadddeb598567341` passed [run 48987124843](https://github.com/burdettadam/darling/actions/runs/48987124843). Earlier failures and canceled attempts remain preserved.
+Eight typed Process consumer sites still use the compatibility wrapper. `readonlyFilesystemPrepareExec` is the next bounded conversion: keep image FD, size and prepared-exec publication tied to actual completion. Capture, exec-startup and memory-query consumers retain separate result and cleanup contracts.
 
-## Qualification and next work
-
-Production activation and restricted startup remain **OFF**; the full-sudo ledger remains **9 passed / 10 failed / 5 not run**. Ten typed consumers still use the compatibility wrapper. Directory and loader-path delivery are next. Before production sealing, define the still-current refusal contract and prove failed-handoff recovery with exact image/attempt/recipient joins. Cancellation acknowledgement does not prove callback completion or predecessor resumption. Broader native retirement, selected-fork and application/privilege qualification remain separate.
+Before production sealing, establish the still-current refusal contract and failed-handoff recovery with exact image/attempt/recipient joins. Cancellation acknowledgement does not prove callback completion or predecessor resumption. Broader native retirement, selected-fork, application and privilege qualification remain separate. The historical full-sudo ledger is unchanged.
 
 Provenance: AI-assisted work using project-owned source and existing contracts; no restricted implementation material was used.
