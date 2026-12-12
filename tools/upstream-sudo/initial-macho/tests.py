@@ -112,7 +112,7 @@ class PayloadControls(unittest.TestCase):
     def streams_binding(self, *, regular_file_read=False, directory_descriptions=False, directory_enumeration=False,
                         path_queries=False, ordinary_replacement=False, ordinary_replacement_closed_stderr=False,
                         ordinary_context_lifecycle=False, predecessor_native_destruction=False,
-                        ordinary_inverse_lifetime=False):
+                        ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False):
         builder = load('initial_streams_builder_controls', HERE / 'build.py')
         configuration, mode, defines = builder.build_profile(True, regular_file_read=regular_file_read,
                                                             directory_descriptions=directory_descriptions,
@@ -121,7 +121,8 @@ class PayloadControls(unittest.TestCase):
                                                             ordinary_replacement=ordinary_replacement,
                                                             ordinary_replacement_closed_stderr=ordinary_replacement_closed_stderr,
                                                             ordinary_context_lifecycle=ordinary_context_lifecycle,
-                                                            **({'ordinary_inverse_lifetime': True} if ordinary_inverse_lifetime else {}))
+                                                            **({'ordinary_inverse_lifetime': True} if ordinary_inverse_lifetime else {}),
+                                                            **({'ordinary_replacement_refusal': True} if ordinary_replacement_refusal else {}))
         self.core_inventory.update(startup_pipe_streams=True, configuration=list(configuration),
                                    policy_caller={'mode': mode, 'defines': list(defines)})
         if regular_file_read:
@@ -155,12 +156,144 @@ class PayloadControls(unittest.TestCase):
         if ordinary_inverse_lifetime:
             self.core_inventory['ordinary_inverse_lifetime'] = True
             self.core_receipt['ordinary_inverse_lifetime'] = True
+        if ordinary_replacement_refusal:
+            self.core_inventory['ordinary_replacement_refusal'] = True
+            self.core_receipt['ordinary_replacement_refusal'] = True
         raw = c.pack_core_inventory(self.core_inventory)
         (self.core / 'core-build-inventory.json').write_bytes(raw)
         self.core_receipt.update(startup_pipe_streams=True, core_inventory=c.reference(raw))
         self.write(self.core, 'core-build-receipt.json', self.core_receipt)
         self.binding = c.make_binding(self.core, self.native)
         return self.binding
+
+    def test_refusal_profile_is_explicit_and_keeps_the_existing_guest_build(self):
+        builder = load('initial_refusal_build_controls', HERE / 'build.py')
+        options = dict(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+                       path_queries=True, ordinary_replacement=True)
+        self.assertEqual(builder.build_profile(True, **options, ordinary_replacement_refusal=True),
+                         builder.build_profile(True, **options))
+        for changed in ({'ordinary_replacement': False}, {'ordinary_replacement_closed_stderr': True},
+                        {'ordinary_context_lifecycle': True}, {'ordinary_inverse_lifetime': True},
+                        {'ordinary_replacement_refusal': 1}):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                builder.build_profile(True, **{**options, 'ordinary_replacement_refusal': True, **changed})
+        self.streams_binding(**options, ordinary_replacement_refusal=True)
+        self.assertEqual(self.binding['format'], 12)
+        for key, value in (('format', 11), ('ordinary_replacement_refusal', False),
+                           ('ordinary_inverse_lifetime', True), ('ordinary_replacement', False)):
+            broken = copy.deepcopy(self.binding); broken[key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError): c.validate_binding(broken)
+        for target in ('core', 'inventory'):
+            core, inventory = copy.deepcopy(self.core_receipt), copy.deepcopy(self.core_inventory)
+            del (core if target == 'core' else inventory)['ordinary_replacement_refusal']
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                c.validate_core_profile(self.binding, core, inventory)
+        historical = copy.deepcopy(self.binding)
+        del historical['ordinary_replacement_refusal']; historical['format'] = 7
+        with self.assertRaises(ValueError): c.validate_core_profile(historical, self.core_receipt, self.core_inventory)
+
+    def test_refusal_requires_real_sealed_admission_and_exact_authenticated_reply(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+            path_queries=True, ordinary_replacement=True, ordinary_replacement_refusal=True)
+        result = ReplacementRefusalReceipts.result(self.binding)
+        f.validate_result(result, self.binding)
+        changes = (('admission_observed', 1), ('completed', True), ('seal_succeeded', False),
+            ('current_after_refusal', False), ('unpublished_after_refusal', False),
+            ('exec_checkin_factory_bound', False), ('active_call_matches_request', False),
+            ('supplied_domain_matches_selected', False), ('request_attempt', 2), ('request_process_identity', 8),
+            ('credential_pid', 42), ('credential_uid', 0), ('request_tid', 2), ('reply_code', 0),
+            ('reply_destination_matched', False), ('sent_exec_checkin_replies', 0),
+            ('sent_exec_checkin_replies', 2), ('replacement_capture_count', 0))
+        for key, changed in changes:
+            broken = copy.deepcopy(result)
+            broken['cases'][-1]['native']['submission_observation'][key] = changed
+            with self.subTest(key=key, value=changed), self.assertRaises(ValueError): f.validate_result(broken, self.binding)
+
+    def test_refusal_keeps_matched_success_and_terminal_owner_retirement(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+            path_queries=True, ordinary_replacement=True, ordinary_replacement_refusal=True)
+        result = ReplacementRefusalReceipts.result(self.binding)
+        for change in ('normal-proof', 'normal-sealed', 'admit', 'confirm', 'complete', 'process-owner',
+                       'thread-owner', 'attempt-owner', 'domain-owner', 'channel-eof', 'capture', 'child-exit'):
+            broken = copy.deepcopy(result); row = broken['cases'][-1]
+            observation = row['native']['submission_observation']
+            if change == 'normal-proof': del broken['cases'][-2]['native']['submission_observation']
+            elif change == 'normal-sealed': broken['cases'][-2]['native']['submission_observation']['admission_observed'] = 2
+            elif change in ('admit', 'confirm'): observation['startup_' + change + '_count'] = 1
+            elif change == 'complete': observation['exec_complete_count'] = 1
+            elif change.endswith('-owner'): observation['weak_' + change.split('-')[0] + '_expired'] = False
+            elif change == 'channel-eof': row['replacement_image_memory_transport']['actor_channel_eof'] = False
+            elif change == 'capture': row['replacement_image_memory_transport']['capture_count'] = 1
+            else: row['native']['child_status'] = 0
+            with self.subTest(change=change), self.assertRaises(ValueError): f.validate_result(broken, self.binding)
+
+    def test_refusal_native_trace_requires_fresh_exec_and_unforced_terminal_wait(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+            path_queries=True, ordinary_replacement=True, ordinary_replacement_refusal=True)
+        result = ReplacementRefusalReceipts.result(self.binding)
+        for change in ('old-generation', 'terminal-generation', 'wrong-child', 'signal-exit', 'fake-exec',
+                       'extra-capture', 'phase-sample', 'detach', 'abort', 'signal-mask', 'source'):
+            broken = copy.deepcopy(result); trace = broken['cases'][-1]['native_exec_observation']
+            if change == 'old-generation': trace['captures'][0]['generation'] = len(trace['events'])
+            elif change == 'terminal-generation': trace['terminal']['generation'] -= 1
+            elif change == 'wrong-child': trace['terminal']['child_pid'] += 1
+            elif change == 'signal-exit': trace['terminal']['wait_status'] = signal.SIGKILL
+            elif change == 'fake-exec': trace['events'][-1]['wait_status'] = (128 << 16) | (signal.SIGTRAP << 8) | 0x7f
+            elif change == 'extra-capture': trace['captures'].append(copy.deepcopy(trace['captures'][0]))
+            elif change == 'phase-sample': trace['samples'] = [{'phase': 2}]
+            elif change == 'detach': trace['detach'] = {'result': 0}
+            elif change == 'abort': trace['abort_cleanup'] = True
+            elif change == 'signal-mask': trace['signal_mask_restored'] = False
+            else: trace['source_executable'] = {**trace['source_executable'], 'sha256': 'd' * 64}
+            with self.subTest(change=change), self.assertRaises(ValueError): f.validate_result(broken, self.binding)
+
+    def test_refusal_output_cannot_include_replacement_guest_markers(self):
+        def receive(lines):
+            actor = object.__new__(f.InitialActor)
+            actor.pending = bytearray(('\n'.join(lines) + '\n').encode()); actor.records = []
+            return actor.receive_replacement(name=c.REFUSAL_CASE)
+        self.assertEqual(receive([f.REPLACEMENT_OUTPUT[0], '{}']), ({}, [f.REPLACEMENT_OUTPUT[0]]))
+        for lines in ([*f.REPLACEMENT_OUTPUT, '{}'], [f.REPLACEMENT_OUTPUT[1], '{}'],
+                      [f.REPLACEMENT_OUTPUT[0], f.REPLACEMENT_OUTPUT[2], '{}']):
+            with self.subTest(lines=lines), self.assertRaises(ValueError): receive(lines)
+
+    def test_refusal_channel_eof_requires_a_still_live_actor(self):
+        # Real Linux child/pidfd lifetime only; no Server or guest qualification.
+        process = subprocess.Popen([sys.executable, '-I', '-c', 'import os; os.read(0, 1)'],
+            stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        descriptor = None
+        try:
+            descriptor = os.pidfd_open(process.pid)
+            actor = mock.Mock(pidfd=descriptor, process=process)
+            f.require_live_refusal_actor(actor)
+            process.kill(); process.wait(timeout=5)
+            with self.assertRaisesRegex(ValueError, 'actor death'):
+                f.require_live_refusal_actor(actor)
+        finally:
+            if process.poll() is None:
+                process.kill(); process.wait(timeout=5)
+            process.stdin.close()
+            if descriptor is not None:
+                os.close(descriptor)
+
+    def test_refusal_profile_runs_exact_five_cases_with_the_existing_bound(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+            path_queries=True, ordinary_replacement=True, ordinary_replacement_refusal=True)
+        expected = ReplacementRefusalReceipts.result(self.binding)
+        with mock.patch.object(f, 'run_case', side_effect=copy.deepcopy(expected['cases'])) as run_case:
+            result = f.run_cases(self.root, {'initial_macho': self.binding}, 1001, 1001,
+                memory_proc_root=12, ordinary_replacement=True, ordinary_replacement_refusal=True)
+        self.assertEqual([call.args[4] for call in run_case.call_args_list], [*c.CASES, c.REPLACEMENT_CASE, c.REFUSAL_CASE])
+        self.assertEqual(result['format'], 14)
+        self.assertIs(result['ordinary_replacement_refusal_observed'], True)
+        self.assertLessEqual(len(c.encoded(result)), f.MAX_CLOSED_STDERR_RESULT)
+        for selection in (False, 1):
+            with mock.patch.object(f, 'run_case') as run_case, self.assertRaises(ValueError):
+                f.run_cases(self.root, {'initial_macho': self.binding}, 1001, 1001,
+                    memory_proc_root=12, ordinary_replacement=True, ordinary_replacement_refusal=selection)
+            run_case.assert_not_called()
+        broken = copy.deepcopy(result); broken['cases'].reverse()
+        with self.assertRaises(ValueError): f.validate_result(broken, self.binding)
 
     def test_ordinary_replacement_build_binding_and_staging_are_explicit(self):
         builder = load('initial_replacement_builder_controls', HERE / 'build.py')
@@ -1852,6 +1985,53 @@ class OrdinaryReplacementReceiptControls(unittest.TestCase):
                       [*f.REPLACEMENT_OUTPUT, f.REPLACEMENT_OUTPUT[2], final],
                       [*f.REPLACEMENT_OUTPUT[:2], final]):
             with self.subTest(lines=lines), self.assertRaises(ValueError): receive(lines)
+
+
+class ReplacementRefusalReceipts:
+    """Synthetic validation inputs; only the native fixture observes refusal and exit."""
+    @staticmethod
+    def submission(refused):
+        return {'format': 1, 'scope': 'ordinary-replacement-submission', 'failure': 0, 'mode': int(refused),
+            'process_identity': 7, 'thread_identity': 8, 'native_pid': 41, 'exec_checkin_count': 1,
+            'request_process_identity': 7, 'request_attempt': 1, 'request_architecture': 2,
+            'request_pid': 1, 'request_tid': 1, 'credential_pid': 41, 'credential_uid': 1001, 'credential_gid': 1001,
+            'replacement_capture_count': 1, 'image_sequence': 1, 'exec_sequence': 1,
+            'admission_observed': 2 if refused else 1, 'sent_exec_checkin_replies': 1,
+            'reply_code': -5 if refused else 0, 'startup_bind_count': 1,
+            'startup_admit_count': 0 if refused else 1, 'startup_confirm_count': 0 if refused else 1,
+            'exec_complete_count': 0 if refused else 1, 'completed': not refused, 'failed': False,
+            **{key: True for key in ('armed', 'exec_checkin_factory_bound', 'active_call_matches_request',
+                'current_selection_observed', 'capture_unpublished', 'supplied_domain_matches_selected',
+                'domain_idle_before', 'reply_destination_matched', 'weak_process_expired', 'weak_thread_expired',
+                'weak_attempt_expired', 'weak_domain_expired')},
+            **{key: refused for key in ('seal_attempted', 'seal_succeeded', 'current_after_refusal', 'unpublished_after_refusal')}}
+
+    @classmethod
+    def result(cls, binding):
+        value = OrdinaryReplacementReceiptControls.result(binding)
+        normal = value['cases'][-1]
+        normal['native']['submission_observation'] = cls.submission(False)
+        row = copy.deepcopy(normal)
+        row.update(name=c.REFUSAL_CASE, replacement_output=list(f.REPLACEMENT_OUTPUT[:1]),
+                   replacement_standard_slots={'admit': None, 'confirm': None})
+        native = row['native']
+        native.update(case=c.REFUSAL_CASE, child_status=256,
+                      signing_generation=native['signing_initial_generation'],
+                      submission_observation=cls.submission(True))
+        del native['ordinary_replacement']
+        stdout = (f.REPLACEMENT_OUTPUT[0] + '\n').encode()
+        native['startup_streams'].update(stdout_bytes=len(stdout), stdout_sha256=c.reference(stdout)['sha256'],
+            stderr_bytes=len(f.REFUSAL_STDERR), stderr_sha256=c.reference(f.REFUSAL_STDERR)['sha256'],
+            guest_contract_completed=False)
+        row['terminal']['stderr'] = c.reference(f.REFUSAL_STDERR)
+        row['replacement_image_memory_transport'].update(capture_count=0, last_capture=None)
+        observed = row['native_exec_observation']
+        observed.update(format=2, scope='ordinary-fixture-native-exec-refusal',
+            captures=observed['captures'][:1], samples=[], detach=None, abort_cleanup=False,
+            terminal={'child_pid': 41, 'generation': len(observed['events']), 'wait_status': 256, 'exit_code': 1})
+        value['cases'].append(row)
+        value.update(format=14, case_count=5, ordinary_replacement_refusal_observed=True)
+        return value
 
 
 class OrdinaryContextLifecycleReceiptControls:

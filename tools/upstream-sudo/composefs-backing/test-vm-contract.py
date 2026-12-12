@@ -441,13 +441,15 @@ class ContractTests(unittest.TestCase):
         self.assertIn("github.ref == '" + pair[0] + "'", workflow)
         self.assertIn('    environment: ci-approval\n', workflow)
         self.assertIn('[[ "$RUNNER_ENVIRONMENT" == github-hosted ]]', workflow)
-        self.assertIn('        profile: [ordinary, inverse]\n', workflow)
+        self.assertIn('        profile: [ordinary, inverse, refusal]\n', workflow)
         self.assertIn('      fail-fast: false\n', workflow)
         self.assertIn('      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}\n', workflow)
         self.assertIn("        if: matrix.profile == 'ordinary'\n", workflow)
 
-    def _managed_exec_case_summaries(self, cases, *, result_format=None, namespace_reaped=None, link_projection=None):
+    def _managed_exec_case_summaries(self, cases, *, result_format=None, namespace_reaped=None,
+                                   link_projection=None, submission_projection=None):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        profile = 'refusal' if result_format == 14 else 'inverse' if result_format == 13 else 'ordinary'
         start = "          python3 -I -B - <<'PY'\n"
         diagnostics = textwrap.dedent(workflow.split(start, 1)[1].split('\n          PY', 1)[0])
         with tempfile.TemporaryDirectory() as directory:
@@ -461,15 +463,17 @@ class ContractTests(unittest.TestCase):
             if namespace_reaped is not None:
                 authority['namespace_reaped'] = namespace_reaped
             native.write_text(json.dumps({'left': 'x' * 40000, 'authority': authority, 'right': 'x' * 40000}))
-            if link_projection is not None:
-                projection = work / 'composefs-vm-123-1/server-startup-build/build/native-deallocation-link.json'
-                projection.parent.mkdir(parents=True)
-                projection.write_bytes(api.encoded(link_projection))
+            for name, value in (('native-deallocation-link.json', link_projection),
+                                ('native-submission-link.json', submission_projection)):
+                if value is not None:
+                    projection = work / 'composefs-vm-123-1/server-startup-build/build' / name
+                    projection.parent.mkdir(parents=True, exist_ok=True)
+                    projection.write_bytes(api.encoded(value))
             summary = work / 'summary'
             output = subprocess.run([sys.executable, '-I', '-B', '-c', diagnostics], check=True,
                 text=True, capture_output=True, env={**os.environ, 'RUNNER_TEMP': directory,
                 'GITHUB_RUN_ID': '123', 'GITHUB_RUN_ATTEMPT': '1', 'GITHUB_SHA': 'a' * 40,
-                'MANAGED_EXEC_PROFILE': 'inverse' if result_format == 13 else 'ordinary',
+                'MANAGED_EXEC_PROFILE': profile,
                 'GITHUB_STEP_SUMMARY': str(summary), 'BASELINE_OUTCOME': 'failure'}).stdout
             self.assertIn('| baseline | failure |', summary.read_text())
             if result_format == 13:
@@ -477,7 +481,7 @@ class ContractTests(unittest.TestCase):
         group = output.split('::group::Initial Mach-O case summaries\n', 1)[1].split('::endgroup::', 1)[0]
         rows = [json.loads(line) for line in group.splitlines() if line.startswith('{')]
         self.assertEqual(rows[0]['case_count'], len(cases))
-        self.assertEqual(rows[0]['profile'], 'inverse' if result_format == 13 else 'ordinary')
+        self.assertEqual(rows[0]['profile'], profile)
         self.assertEqual(rows[0]['initial_result_format'], result_format)
         self.assertEqual(len(rows), len(cases) + 1)
         self.assertIn('[truncated; final 32 KiB follows]', output)
@@ -487,19 +491,23 @@ class ContractTests(unittest.TestCase):
         # Exercise the actual workflow logger with a bounded report model.
         # Its contents are not a claim that any native teardown was executed.
         projection = {'format': 1, 'mechanism': 'gnu-ld-wrap-free', 'model_padding': 'x' * 8192}
-        _, output = self._managed_exec_case_summaries([], result_format=12,
-                                                     namespace_reaped=True, link_projection=projection)
-        group = output.split('::group::composefs-vm-123-1/server-startup-build/build/native-deallocation-link.json ', 1)[1]
-        group = group.split('::endgroup::', 1)[0]
-        self.assertNotIn('[truncated;', group)
-        self.assertEqual([json.loads(line) for line in group.splitlines() if line.startswith('{')], [projection])
+        submission = {'format': 1, 'mechanism': 'gnu-ld-wrap-submission-rpc', 'model_padding': 'x' * 40000}
+        _, output = self._managed_exec_case_summaries([], result_format=14, namespace_reaped=True,
+            link_projection=projection, submission_projection=submission)
+        for name, value in (('native-deallocation-link.json', projection), ('native-submission-link.json', submission)):
+            group = output.split('::group::composefs-vm-123-1/server-startup-build/build/' + name + ' ', 1)[1]
+            group = group.split('::endgroup::', 1)[0]
+            with self.subTest(projection=name):
+                self.assertNotIn('[truncated;', group)
+                self.assertEqual([json.loads(line) for line in group.splitlines() if line.startswith('{')], [value])
 
     def test_managed_exec_sizes_distinguish_each_receipt_boundary_and_missing_evidence(self):
         cases = [{'name': 'ordinary-replacement-closed-stderr', 'status': 'completed', 'actor_output_bytes': 302},
                  {'name': 'failed', 'status': 'failed', 'actor_diagnostics': {'output_bytes_observed': 401}},
                  {'name': 'unretained', 'status': 'completed'}]
         for result_format, aggregate_limit in ((7, 24 * 1024), (9, 32 * 1024), (10, 48 * 1024),
-                                                (11, 48 * 1024), (12, 48 * 1024), (13, 32 * 1024)):
+                                                (11, 48 * 1024), (12, 48 * 1024), (13, 32 * 1024),
+                                                (14, 48 * 1024)):
             for parent_reaped in (None, False, True):
                 with self.subTest(result_format=result_format, namespace_reaped=parent_reaped):
                     rows, output = self._managed_exec_case_summaries(cases, result_format=result_format,
@@ -627,6 +635,35 @@ class ContractTests(unittest.TestCase):
             self.assertLess(len(json.dumps(row).encode()), 1024)
         self.assertNotIn('private-native-detail', output)
 
+    def test_managed_exec_retains_bounded_refusal_receipts_without_filling_missing_evidence(self):
+        # Inert logging models: semantic acceptance remains the native fixture
+        # validator's job; the workflow must preserve its bounded observations.
+        observation = {'format': 2, 'scope': 'ordinary-fixture-native-exec-refusal',
+            'events': [{'generation': 1}, {'generation': 2}, {'generation': 3}],
+            'captures': [{'generation': 2}], 'samples': [], 'terminal': {'wait_status': 256},
+            'abort_cleanup': False, 'signal_mask_restored': True}
+        submission = {'format': 1, 'scope': 'ordinary-replacement-submission',
+                      'admission_observed': 2, 'completed': False, 'reply_code': -5}
+        variants = [('complete', observation), ('missing', None),
+            ('wrong-format', {**observation, 'format': True}),
+            ('wrong-scope', {**observation, 'scope': 'ordinary-fixture-native-exec'}),
+            ('oversized', {**observation, 'padding': 'x' * 4096})]
+        cases = [{'name': 'signed', 'status': 'completed'}] + [
+            {'name': name, 'status': 'failed', 'native_exec_observation': value,
+             'native': {'submission_observation': submission if name == 'complete' else None}}
+            for name, value in variants]
+        rows, _ = self._managed_exec_case_summaries(cases, result_format=14)
+        self.assertNotIn('native_exec_observation', rows[0])
+        self.assertNotIn('submission_observation', rows[0]['native'])
+        self.assertEqual(rows[1]['native_exec_observation'], {
+            'observation_sha256': hashlib.sha256(json.dumps(observation, sort_keys=True,
+                separators=(',', ':')).encode()).hexdigest(), 'format': 2, 'detail': observation})
+        self.assertEqual(rows[1]['native']['submission_observation'], submission)
+        for row in rows[2:]:
+            self.assertIsNone(row['native_exec_observation'])
+            self.assertIsNone(row['native']['submission_observation'])
+        self.assertEqual([row['status'] for row in rows], [case['status'] for case in cases])
+
     def test_initial_macho_timeout_budget_preserves_historical_ceilings(self):
         ordinary = {'namespace': 95, 'native': 180, 'controller': 190, 'qemu': 360, 'watch': 370}
         initial = {'namespace': 815, 'native': 900, 'controller': 910, 'qemu': 1080, 'watch': 1090}
@@ -679,9 +716,29 @@ class ContractTests(unittest.TestCase):
             with self.subTest(options=changed), self.assertRaises(ValueError):
                 api.execution_timeouts(**changed)
 
-    def test_guest_timeout_selection_uses_the_validated_lifetime_binding(self):
+    def test_replacement_refusal_reuses_the_existing_five_case_timeout_budget(self):
+        options = {'initial_macho': True, 'ordinary_replacement': True}
+        baseline = api.execution_timeouts(**options)
+        selected = api.execution_timeouts(**options, ordinary_replacement_refusal=True)
+        self.assertEqual(selected, {key: seconds + 240 for key, seconds in baseline.items()})
+        self.assertEqual(selected, api.execution_timeouts(**options, ordinary_replacement_closed_stderr=True))
+        self.assertEqual(api.execution_timeouts(**options, ordinary_replacement_refusal=False), baseline)
+        self.assertEqual(api.execution_timeouts(**options, ordinary_replacement_refusal=True, retained_memory=True),
+                         {key: seconds + (30 if key in ('qemu', 'watch') else 0) for key, seconds in selected.items()})
+        for changed in ({'ordinary_replacement_refusal': True},
+                        {'initial_macho': True, 'ordinary_replacement_refusal': True},
+                        *({**options, 'ordinary_replacement_refusal': invalid}
+                          for invalid in (None, 0, 1, 'refusal')),
+                        {**options, 'ordinary_replacement_refusal': True,
+                         'ordinary_replacement_closed_stderr': True},
+                        {**options, 'ordinary_replacement_refusal': True, 'ordinary_inverse_lifetime': True}):
+            with self.subTest(options=changed), self.assertRaises(ValueError):
+                api.execution_timeouts(**changed)
+
+    def test_guest_timeout_selection_uses_the_validated_replacement_binding(self):
         guest = api.load('composefs_guest_closed_stderr_timeout_test', HERE / 'vm-guest.py')
-        for closed_stderr, inverse in ((False, False), (True, False), (False, True)):
+        for closed_stderr, inverse, refusal in ((False, False, False), (True, False, False),
+                                                (False, True, False), (False, False, True)):
             value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
             value['initial_macho'].update(format=7, startup_pipe_streams=True, regular_file_read=True,
                 directory_descriptions=True, directory_enumeration=True, path_queries=True, ordinary_replacement=True)
@@ -690,10 +747,12 @@ class ContractTests(unittest.TestCase):
                 value['initial_macho'].update(format=8, ordinary_replacement_closed_stderr=True)
             if inverse:
                 value['initial_macho'].update(format=11, ordinary_inverse_lifetime=True)
+            if refusal:
+                value['initial_macho'].update(format=12, ordinary_replacement_refusal=True)
             api.validate_contract(value)
             # Exercise the actual guest entry and stop after its validated
             # selection, before tools, mounts, payloads or native execution.
-            with self.subTest(closed_stderr=closed_stderr, inverse=inverse), \
+            with self.subTest(closed_stderr=closed_stderr, inverse=inverse, refusal=refusal), \
                     patch.object(guest, 'sys', SimpleNamespace(flags=SimpleNamespace(isolated=True), dont_write_bytecode=True)), \
                     patch.object(guest, 'platform', SimpleNamespace(machine=lambda: 'x86_64')), \
                     patch.object(guest, 'os', SimpleNamespace(getresuid=lambda: (0, 0, 0),
@@ -706,7 +765,7 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(guest.run(), 2)
             selected.assert_called_once_with(initial_macho=True, retained_memory=True,
                 ordinary_replacement=True, ordinary_replacement_closed_stderr=closed_stderr,
-                ordinary_inverse_lifetime=inverse)
+                ordinary_inverse_lifetime=inverse, ordinary_replacement_refusal=refusal)
             result = json.loads(printed.call_args.args[0])
             self.assertEqual(result['error'], 'ValueError: test stopped at timeout selection')
             self.assertFalse(result['native_launched'])
@@ -897,22 +956,28 @@ class ContractTests(unittest.TestCase):
             initial_built = artifact(build_dir / 'initial-macho-test', initial_bytes)
             initial_packaged = artifact(directory / 'initial-macho-test', initial_bytes)
             targets['initial_fixture'] = str(build_dir / 'initial-macho-test')
-            link_proof = {'format': 1, 'mechanism': 'gnu-ld-wrap-free', 'offline-recheck-model': True}
-            projection_path = build_dir / 'native-deallocation-link.json'
-            projection = artifact(projection_path, api.encoded(link_proof))
+            link_proofs = {
+                'native_deallocation_link': {'format': 1, 'mechanism': 'gnu-ld-wrap-free',
+                                            'offline-recheck-model': True},
+                'native_submission_link': {'format': 1, 'mechanism': 'gnu-ld-wrap-submission-rpc',
+                                          'offline-recheck-model': True}}
+            link_profiles = (
+                ('native_deallocation_link', 'native-deallocation-link.json', 'native deallocation', 16 * 1024),
+                ('native_submission_link', 'native-submission-link.json', 'native submission', 64 * 1024))
+            projections = {name: artifact(build_dir / name, api.encoded(link_proofs[key]))
+                           for key, name, _, _ in link_profiles}
             initial = {'fixture': {'built': initial_built, 'packaged': initial_packaged},
                 'runtime': {'format': 1, 'libraries': value['runtime_files'],
                             'ldd_output_sha256': {'initial-macho-test': 'f' * 64}}, 'shared_sources': 40,
-                'native_deallocation_link': link_proof}
+                **link_proofs}
             tools = {'control': 'fixed tools'}
             inventory = {'format': 1, 'sources': sources, 'binaries': build['binaries'],
                 'runtime': json.loads((directory / 'runtime.json').read_bytes()), 'tools': tools,
-                'compiled_project_inputs': project, 'generated_inputs': {'generated/header.h': generated,
-                    'native-deallocation-link.json': projection},
+                'compiled_project_inputs': project, 'generated_inputs': {'generated/header.h': generated, **projections},
                 'system_inputs': {str(system_path): {**system, 'resolved_path': str(system_path)}},
                 'configuration': {'target_summary': targets}, 'initial_macho': initial}
             build.update(source_digest=api.sha256(api.encoded(sources)), source_files=2,
-                         compiled_project_inputs=2, generated_inputs=2, system_inputs=1,
+                         compiled_project_inputs=2, generated_inputs=3, system_inputs=1,
                          build_inventory=artifact(directory / 'build-inventory.json', api.encoded(inventory)))
             server_receipt = artifact(directory / 'build-receipt.json', api.encoded(build))
             optional = {'format': 1, 'kind': 'actual-native-initial-macho-build',
@@ -925,21 +990,25 @@ class ContractTests(unittest.TestCase):
             builder.tool_inventory.return_value = tools
             builder.source_inventory.side_effect = lambda path, **options: \
                 sources if options.get('initial_macho') is True else original
-            builder.native_deallocation_link.return_value = copy.deepcopy(link_proof)
+            for key, proof in link_proofs.items():
+                getattr(builder, key).return_value = copy.deepcopy(proof)
             with patch.object(api, 'server_build_api', return_value=builder):
                 expected = api.verify_server_build(checkout, work, sources, initial_macho=True)
                 self.assertEqual(api.verify_server_build(checkout, work, sources, expected,
                                                         initial_macho=True), expected)
-                self.assertEqual([call.args for call in builder.native_deallocation_link.call_args_list],
-                    [(checkout, build_dir, Path(targets['production']), Path(targets['initial_fixture']))] * 2)
-                builder.native_deallocation_link.return_value = {**link_proof, 'changed-output': True}
-                with self.assertRaisesRegex(ValueError, 'native deallocation link'):
-                    api.verify_server_build(checkout, work, sources, expected, initial_macho=True)
-                builder.native_deallocation_link.return_value = copy.deepcopy(link_proof)
-                builder.native_deallocation_link.side_effect = RuntimeError('controlled allocator route refusal')
-                with self.assertRaisesRegex(ValueError, 'controlled allocator route refusal'):
-                    api.verify_server_build(checkout, work, sources, expected, initial_macho=True)
-                builder.native_deallocation_link.side_effect = None
+                for key, _, _, _ in link_profiles:
+                    self.assertEqual([call.args for call in getattr(builder, key).call_args_list],
+                        [(checkout, build_dir, Path(targets['production']), Path(targets['initial_fixture']))] * 2)
+                for key, _, label, _ in link_profiles:
+                    inspect = getattr(builder, key)
+                    inspect.return_value = {**link_proofs[key], 'changed-output': True}
+                    with self.subTest(link=key), self.assertRaisesRegex(ValueError, label + ' link'):
+                        api.verify_server_build(checkout, work, sources, expected, initial_macho=True)
+                    inspect.return_value = copy.deepcopy(link_proofs[key])
+                    inspect.side_effect = RuntimeError('controlled ' + label + ' route refusal')
+                    with self.subTest(link=key), self.assertRaisesRegex(ValueError, 'controlled ' + label + ' route refusal'):
+                        api.verify_server_build(checkout, work, sources, expected, initial_macho=True)
+                    inspect.side_effect = None
                 # Even freshly rehashed inventory/receipts cannot omit the
                 # current adapter's proof; history is read by recovery instead.
                 files = ('build-inventory.json', 'build-receipt.json', 'initial-macho-receipt.json')
@@ -951,32 +1020,33 @@ class ContractTests(unittest.TestCase):
                     changed_receipt = artifact(directory / files[1], api.encoded(changed_build))
                     artifact(directory / files[2], api.encoded(dict(optional,
                         build_inventory=changed_inventory, server_build_receipt=changed_receipt)))
-                del initial['native_deallocation_link']
-                replace_receipts()
-                with self.assertRaisesRegex(ValueError, 'optional native fixture inventory differs'):
-                    api.verify_server_build(checkout, work, sources, initial_macho=True)
-                initial['native_deallocation_link'] = link_proof
-                # The durable projection must bind the same bounded proof even
-                # when every enclosing receipt and actual file hash is fresh.
-                for mode in ('missing', 'foreign', 'oversized'):
-                    if mode == 'missing':
-                        del inventory['generated_inputs']['native-deallocation-link.json']
-                    else:
-                        other = {**link_proof, 'model_padding': 'x' * 16 * 1024} if mode == 'oversized' else \
-                            {**link_proof, 'foreign-projection': True}
-                        inventory['generated_inputs']['native-deallocation-link.json'] = \
-                            artifact(projection_path, api.encoded(other))
-                        if mode == 'oversized':
-                            initial['native_deallocation_link'] = other
-                            builder.native_deallocation_link.return_value = copy.deepcopy(other)
+                for key, name, label, maximum in link_profiles:
+                    proof, inspect = link_proofs[key], getattr(builder, key)
+                    del initial[key]
                     replace_receipts()
-                    with self.subTest(projection=mode):
-                        with self.assertRaisesRegex(ValueError, 'native deallocation link projection'):
+                    with self.subTest(link=key), self.assertRaisesRegex(ValueError, 'optional native fixture inventory differs'):
+                        api.verify_server_build(checkout, work, sources, initial_macho=True)
+                    initial[key] = proof
+                    # Each durable projection must bind the same bounded proof
+                    # even when every enclosing receipt and file hash is fresh.
+                    for mode in ('missing', 'foreign', 'oversized'):
+                        if mode == 'missing':
+                            del inventory['generated_inputs'][name]
+                        else:
+                            other = {**proof, 'model_padding': 'x' * maximum} if mode == 'oversized' else \
+                                {**proof, 'foreign-projection': True}
+                            inventory['generated_inputs'][name] = artifact(build_dir / name, api.encoded(other))
+                            if mode == 'oversized':
+                                initial[key] = other
+                                inspect.return_value = copy.deepcopy(other)
+                        replace_receipts()
+                        with self.subTest(link=key, projection=mode), \
+                                self.assertRaisesRegex(ValueError, label + ' link projection'):
                             api.verify_server_build(checkout, work, sources, initial_macho=True)
-                    initial['native_deallocation_link'] = link_proof
-                    builder.native_deallocation_link.return_value = copy.deepcopy(link_proof)
-                    inventory['generated_inputs']['native-deallocation-link.json'] = projection
-                    projection_path.write_bytes(api.encoded(link_proof))
+                        initial[key] = proof
+                        inspect.return_value = copy.deepcopy(proof)
+                        inventory['generated_inputs'][name] = projections[name]
+                        (build_dir / name).write_bytes(api.encoded(proof))
                 for name, raw in saved.items(): (directory / name).write_bytes(raw)
                 (build_dir / 'initial-macho-test').write_bytes(initial_bytes + b'changed')
                 with self.assertRaisesRegex(ValueError, 'built initial Mach-O fixture changed'):

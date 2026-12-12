@@ -49,9 +49,56 @@ quiescence, Mach observer retirement and restricted startup remain unqualified.
 Linux event, signal-stop and detach semantics follow the public
 [ptrace(2) contract](https://man7.org/linux/man-pages/man2/ptrace.2.html).
 
+### Current replacement-capture refusal
+
+The separate `--ordinary-replacement-refusal` selection requires
+`--ordinary-replacement` and the earlier composed path-query flags. Binding
+format 12 and result format 14 contain exactly five cases within the existing
+48 KiB bound: signed, unsigned, tampered, ordinary replacement, and
+`ordinary-replacement-capture-refused`. It cannot combine with the closed-stderr,
+context-lifecycle or inverse-lifetime profiles. The caller, target and production
+loader use the same source and compiler profile as ordinary replacement.
+
+At the real guest PRE barrier, the native fixture arms a one-shot observer with
+the legitimate registered Process and Thread. Fixture-only linker wrappers
+forward the production `Thread::submitBlocking` options and callable unchanged.
+The negative case seals only the actual supplied idle attempt domain at the
+`ReplacementCapture`/`CaptureMemory` boundary. Acceptance requires the real
+returned `Sealed` result and current, unpublished selection observations while
+that result still retains its work. The matched ordinary case must return a
+completed `Accepted` result without sealing. The observer does not construct a
+submission token, selected startup owner or prepared attempt.
+
+The observation joins the actual authenticated ExecCheckin factory result to
+its Process, Thread, attempt and reply address. A forwarding `sendmmsg` observer
+counts only the reply actually accepted by the kernel, requiring `-EIO` for the
+refusal. The unchanged loader must emit its checkin error and exit with status
+1. Only the original guest PRE marker is allowed; replacement POST/DONE output,
+startup Admit/Confirm and ExecComplete are forbidden. Pre-exec Bind remains
+required. These observations do not authorize resuming the previous image.
+
+The refused case retains its real native exec observer until terminal exit.
+Its separate format-2 receipt requires a fresh kernel exec generation after
+the initial capture, one initial capture, zero replacement captures or phase
+samples, the exact parent/tracer terminal status, restored signal ownership,
+and no abort cleanup. It does not invent a Confirm detach. Layout retries retain
+the existing 18-event limit. The supervisor's actual replacement channel must
+reach EOF with zero captures and no standard-slot observations before actor
+termination. The exact actor pidfd must still be live after that drain; a quiet
+interval or EOF caused by actor death is insufficient.
+
+After child reap, the fixture drops its strong context owners, waits for
+registry retirement, and requires the exact Process, Thread, attempt and domain
+weak owners to expire. This covers retained cleanup ownership without asserting an
+individual native-free timestamp or an order relative to the reply. The
+`submission_observation` record is required in both matched cases. Local
+synthetic receipt controls only test these joins. Production sealing remains
+off, existing error translation is unchanged, and full managed-exec or sudo
+qualification remains outside this bounded case.
+
 ### Native lifetime profiles
 
-The managed-exec workflow builds two independently bound production cores.
+The managed-exec workflow preserves two independently bound lifetime profiles.
 The `ordinary` profile selects `--ordinary-replacement-closed-stderr
 --ordinary-context-lifecycle`: binding format 10 and result format 12 retain
 five ordered cases within 48 KiB. Both ordinary cases observe exact native

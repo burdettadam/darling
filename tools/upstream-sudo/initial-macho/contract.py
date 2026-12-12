@@ -19,7 +19,8 @@ CASES = ('signed', 'unsigned', 'tampered')
 REPLACEMENT_CASE = 'ordinary-replacement'
 CLOSED_STDERR_CASE = 'ordinary-replacement-closed-stderr'
 INVERSE_LIFETIME_CASE = 'ordinary-replacement-inverse-lifetime'
-ORDINARY_CASES = (REPLACEMENT_CASE, CLOSED_STDERR_CASE, INVERSE_LIFETIME_CASE)
+REFUSAL_CASE = 'ordinary-replacement-capture-refused'
+ORDINARY_CASES = (REPLACEMENT_CASE, CLOSED_STDERR_CASE, INVERSE_LIFETIME_CASE, REFUSAL_CASE)
 REPLACEMENT_IMAGE = 'replacement'
 MAX_FILE = 64 * 1024**2
 MAX_RUNTIME = 512 * 1024**2
@@ -180,7 +181,7 @@ def read_core_inventory(path):
 def source_names():
     return tuple(sorted((MODULE + '/' + name for name in
         ('contract.py', 'build.py', 'fixture.py', 'recover.py', 'tests.py', 'README.md',
-         'initial_macho_test.cpp')))) + (
+         'initial_macho_test.cpp', 'native-submission-observer.cpp', 'native-submission-observer.hpp')))) + (
         '.github/workflows/initial-macho-vm.yaml',
         'src/startup/mldr/mldr.c', 'src/startup/mldr/loader.h',
         'src/startup/mldr/loader.c', 'src/startup/mldr/initial_image.c',
@@ -299,6 +300,7 @@ def validate_binding(value):
     lifecycle = 'ordinary_context_lifecycle' in value
     destruction = 'predecessor_native_destruction' in value
     inverse = 'ordinary_inverse_lifetime' in value
+    refusal = 'ordinary_replacement_refusal' in value
     require(set(value) == fields | ({'startup_pipe_streams'} if streams else set()) |
                 ({'regular_file_read'} if files else set()) |
                 ({'directory_descriptions'} if directories else set()) |
@@ -307,8 +309,9 @@ def validate_binding(value):
                 ({'ordinary_replacement_closed_stderr'} if closed_stderr else set()) |
                 ({'ordinary_context_lifecycle'} if lifecycle else set()) |
                 ({'predecessor_native_destruction'} if destruction else set()) |
-                ({'ordinary_inverse_lifetime'} if inverse else set()) and
-            type(value['format']) is int and value['format'] == (11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
+                ({'ordinary_inverse_lifetime'} if inverse else set()) |
+                ({'ordinary_replacement_refusal'} if refusal else set()) and
+            type(value['format']) is int and value['format'] == (12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
             (not streams or value['startup_pipe_streams'] is True) and
             (not files or (streams and value['regular_file_read'] is True)) and
             (not directories or (files and value['directory_descriptions'] is True)) and
@@ -319,7 +322,9 @@ def validate_binding(value):
             (not lifecycle or (closed_stderr and value['ordinary_context_lifecycle'] is True)) and
             (not destruction or (lifecycle and value['predecessor_native_destruction'] is True)) and
             (not inverse or (replacement and not closed_stderr and not lifecycle and not destruction and
-                             value['ordinary_inverse_lifetime'] is True)),
+                             value['ordinary_inverse_lifetime'] is True)) and
+            (not refusal or (replacement and not closed_stderr and not lifecycle and not destruction and not inverse and
+                             value['ordinary_replacement_refusal'] is True)),
             'invalid initial Mach-O binding schema')
     for key in ('root_commit', 'server_commit', 'xnu_commit'):
         require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{40}', value[key]),
@@ -415,6 +420,12 @@ def make_binding(core_dir, native_dir):
                                                  'predecessor_native_destruction')),
                 'inverse lifetime requires its separate four-case ordinary replacement build')
         value.update(format=11, ordinary_inverse_lifetime=True)
+    if 'ordinary_replacement_refusal' in core:
+        require(core['ordinary_replacement_refusal'] is True and value.get('ordinary_replacement') is True and
+                not any(key in value for key in ('ordinary_replacement_closed_stderr', 'ordinary_context_lifecycle',
+                                                 'predecessor_native_destruction', 'ordinary_inverse_lifetime')),
+                'replacement refusal requires its separate ordinary profile')
+        value.update(format=12, ordinary_replacement_refusal=True)
     for key in ('core_inventory', 'runtime_manifest', 'native_runtime'):
         value[key] = core[key]
     validate_binding(value)
@@ -455,6 +466,7 @@ def validate_core_profile(binding, core, inventory):
     lifecycle = binding.get('ordinary_context_lifecycle', False)
     destruction = binding.get('predecessor_native_destruction', False)
     inverse = binding.get('ordinary_inverse_lifetime', False)
+    refusal = binding.get('ordinary_replacement_refusal', False)
     configuration = inventory.get('configuration', [])
     caller = inventory.get('policy_caller', {})
     defines = caller.get('defines', [])
@@ -583,6 +595,13 @@ def validate_core_profile(binding, core, inventory):
     else:
         require('ordinary_inverse_lifetime' not in core and 'ordinary_inverse_lifetime' not in inventory,
                 'unrequested inverse lifetime observation')
+    if refusal:
+        require(refusal is True and replacement and not closed_stderr and not lifecycle and not destruction and not inverse and
+                core.get('ordinary_replacement_refusal') is True and inventory.get('ordinary_replacement_refusal') is True,
+                'replacement refusal does not join its separate bound core build')
+    else:
+        require('ordinary_replacement_refusal' not in core and 'ordinary_replacement_refusal' not in inventory,
+                'unrequested replacement refusal observation')
 
 
 def runtime_loader(binding, core_dir):

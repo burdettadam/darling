@@ -135,7 +135,8 @@ def workflow_allowed(ref, workflow, *, authority=False, server_startup=False, in
 
 
 def execution_timeouts(*, initial_macho=False, retained_memory=False, ordinary_replacement=False,
-                       ordinary_replacement_closed_stderr=False, ordinary_inverse_lifetime=False):
+                       ordinary_replacement_closed_stderr=False, ordinary_inverse_lifetime=False,
+                       ordinary_replacement_refusal=False):
     """Fixed investigation ceilings; ordinary/default profiles keep their limits.
 
     Each initial case reserves actor phases 20+35+45+15,
@@ -156,7 +157,12 @@ def execution_timeouts(*, initial_macho=False, retained_memory=False, ordinary_r
             (not ordinary_inverse_lifetime or (ordinary_replacement and
                                               not ordinary_replacement_closed_stderr)),
             'invalid inverse lifetime timeout profile')
-    additional = (3 + int(ordinary_replacement) + int(ordinary_replacement_closed_stderr)) * (
+    require(type(ordinary_replacement_refusal) is bool and
+            (not ordinary_replacement_refusal or (ordinary_replacement and
+                not ordinary_replacement_closed_stderr and not ordinary_inverse_lifetime)),
+            'invalid replacement refusal timeout profile')
+    additional = (3 + int(ordinary_replacement) + int(ordinary_replacement_closed_stderr) +
+                  int(ordinary_replacement_refusal)) * (
         20 + 35 + 45 + 15 + 6 * 20 + 5) if initial_macho else 0
     return {name: seconds + additional + (30 if retained_memory and name in ('qemu', 'watch') else 0)
             for name, seconds in
@@ -545,18 +551,21 @@ def verify_server_build(checkout, work, expected_sources, expected=None, *, init
                 'native production source membership is invalid')
         shared_sources = receipt['production_sources'] - 1
         require(isinstance(initial, dict) and set(initial) ==
-                {'fixture', 'runtime', 'shared_sources', 'native_deallocation_link'} and
+                {'fixture', 'runtime', 'shared_sources', 'native_deallocation_link', 'native_submission_link'} and
                 isinstance(initial['native_deallocation_link'], dict) and
+                isinstance(initial['native_submission_link'], dict) and
                 type(initial['shared_sources']) is int and initial['shared_sources'] == shared_sources and
                 isinstance(initial['fixture'], dict) and set(initial['fixture']) == {'built', 'packaged'} and
                 bounded_reference(initial['fixture']['built'], 256 * 1024**2) and
                 bounded_reference(initial['fixture']['packaged'], MAX_PROBE),
                 'optional native fixture inventory differs')
-        projection_raw = encoded(initial['native_deallocation_link'])
-        require(len(projection_raw) <= 16 * 1024 and
-                inventory['generated_inputs'].get('native-deallocation-link.json') ==
-                {'bytes': len(projection_raw), 'sha256': sha256(projection_raw)},
-                'native deallocation link projection is not a bound generated input')
+        for key, name, label, maximum in (
+                ('native_deallocation_link', 'native-deallocation-link.json', 'native deallocation', 16 * 1024),
+                ('native_submission_link', 'native-submission-link.json', 'native submission', 64 * 1024)):
+            projection_raw = encoded(initial[key])
+            require(len(projection_raw) <= maximum and inventory['generated_inputs'].get(name) ==
+                    {'bytes': len(projection_raw), 'sha256': sha256(projection_raw)},
+                    label + ' link projection is not a bound generated input')
         require(isinstance(optional, dict) and set(optional) == {'format', 'kind', 'root_commit',
                 'server_commit', 'xnu_commit', 'fixture', 'server_build_receipt', 'build_inventory',
                 'shared_sources', 'native_only', 'macho_guest_executed'} and
@@ -586,15 +595,18 @@ def verify_server_build(checkout, work, expected_sources, expected=None, *, init
         path = Path(targets['initial_fixture'])
         require(path.is_absolute() and path.is_relative_to(build) and
                 observed(path) == initial['fixture']['built'], 'built initial Mach-O fixture changed')
-        try:
-            # This live route always uses a fresh current adapter build. Older
-            # inventories without the proof remain handled by offline recovery.
-            # Repeat the bounded native ELF inspection before staging and after
-            # VM execution; hash equality alone cannot stand in for that join.
-            require(adapter.native_deallocation_link(checkout, build, Path(targets['production']), path) ==
-                    initial['native_deallocation_link'], 'native deallocation link observations changed')
-        except RuntimeError as error:
-            raise ValueError('native deallocation link recheck refused: ' + str(error)) from error
+        # This live route always uses a fresh current adapter build. Older
+        # inventories without either proof remain handled by offline recovery.
+        # Repeat both bounded native ELF inspections before staging and after
+        # VM execution; hash equality alone cannot stand in for those joins.
+        for key, label, inspect in (
+                ('native_deallocation_link', 'native deallocation', adapter.native_deallocation_link),
+                ('native_submission_link', 'native submission', adapter.native_submission_link)):
+            try:
+                require(inspect(checkout, build, Path(targets['production']), path) == initial[key],
+                        label + ' link observations changed')
+            except RuntimeError as error:
+                raise ValueError(label + ' link recheck refused: ' + str(error)) from error
         packaged = read_file(directory / 'initial-macho-test', MAX_PROBE)
         require(packaged.startswith(b'\x7fELF') and
                 {'bytes': len(packaged), 'sha256': sha256(packaged)} == initial['fixture']['packaged'],
@@ -1189,7 +1201,8 @@ def run(args):
             timeouts = execution_timeouts(initial_macho=True, retained_memory=retained_mode,
                 ordinary_replacement=initial_binding.get('ordinary_replacement', False),
                 ordinary_replacement_closed_stderr=initial_binding.get('ordinary_replacement_closed_stderr', False),
-                ordinary_inverse_lifetime=initial_binding.get('ordinary_inverse_lifetime', False))
+                ordinary_inverse_lifetime=initial_binding.get('ordinary_inverse_lifetime', False),
+                ordinary_replacement_refusal=initial_binding.get('ordinary_replacement_refusal', False))
             require(initial_binding['root_commit'] == commit and
                     initial_binding['server_commit'] == server_binding['server_commit'],
                     'initial Mach-O build selected different source commits')

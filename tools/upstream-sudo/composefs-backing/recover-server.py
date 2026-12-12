@@ -63,6 +63,24 @@ REQUIRED_INITIAL_MACHO_COMPILED = ('src/startup/mldr/initial_image.c',
 REQUIRED_NATIVE_DEALLOCATION_COMPILED = tuple(
     'tools/upstream-sudo/initial-macho/native-deallocation-observer.' + extension for extension in ('cpp', 'hpp')) + tuple(
     SERVER + '/duct-tape/src/' + name + '.c' for name in ('task', 'thread'))
+SUBMISSION_SYMBOLS = {
+    'submission': '_ZN13DarlingServer6Thread14submitBlockingENS_19BlockingWorkOptionsESt8functionIFvRKNS_20BlockingCancellationEEE',
+    'request': '_ZN13DarlingServer4Call15callFromMessageEONS_7MessageE',
+    'reply': 'sendmmsg',
+}
+SUBMISSION_CALLERS = {
+    'capture': ('process', '_ZN13DarlingServer7Process20beginExecReplacementENS0_12ArchitectureEbmmi', 'submission'),
+    'request': ('server', '_ZN13DarlingServer6Server5startEv', 'request'),
+    'reply': ('message', '_ZN13DarlingServer12MessageQueue8sendManyEi', 'reply'),
+}
+EXEC_CHECKIN_SYMBOL = '_ZN13DarlingServer4Call11ExecCheckin11processCallEv'
+REQUIRED_NATIVE_SUBMISSION_COMPILED = tuple(SERVER + '/src/' + name + '.cpp'
+    for name in ('process', 'thread', 'call', 'message', 'server')) + tuple(
+    SERVER + '/internal-include/darlingserver/' + name + '.hpp'
+    for name in ('process', 'thread', 'blocking-work', 'call', 'message')) + (
+    SERVER + '/tests/host/retained-image-memory-fixture.hpp',
+    'tools/upstream-sudo/initial-macho/native-submission-observer.cpp',
+    'tools/upstream-sudo/initial-macho/native-submission-observer.hpp')
 REQUIRED_GENERATED = (
     'CMakeCache.txt', 'compile_commands.json', 'server-startup-targets.json', 'build-mig',
     'src/startup/rtsig.h', 'src/include/darling-config.h',
@@ -386,6 +404,124 @@ def native_deallocation_evidence(value, inventory, initial):
         metadata(row, 'native deallocation inspection', 1024**2 if name.endswith('-relocations') else 128 * 1024, 1)
 
 
+def native_submission_evidence(value, inventory, initial):
+    """Validate source-bound link observations, without claiming runtime refusal."""
+    fields(value, ('format', 'mechanism', 'wrapped_symbols', 'tool', 'binaries', 'link_commands',
+                   'sources', 'objects', 'calls', 'inspections'), 'native submission link')
+    require(type(value['format']) is int and value['format'] == 1 and
+            value['mechanism'] == 'gnu-ld-wrap-submission-rpc' and
+            value['wrapped_symbols'] == SUBMISSION_SYMBOLS,
+            'native submission link version, mechanism or symbols differ')
+    raw = encoded(value)
+    require(len(raw) <= 64 * 1024 and inventory['generated_inputs'].get('native-submission-link.json') ==
+            {'bytes': len(raw), 'sha256': sha(raw)},
+            'native submission link projection is not a bound generated input')
+    fields(value['sources'], REQUIRED_NATIVE_SUBMISSION_COMPILED, 'native submission sources')
+    for name, row in value['sources'].items():
+        metadata(row, 'native submission source', MAX_BLOB, 1)
+        expected = {'kind': 'file', **row}
+        require(inventory['sources']['files'].get(name) == expected and
+                inventory['compiled_project_inputs'].get(name) == expected,
+                'native submission source is not an exact compiled Git input: ' + name)
+    tool = value['tool']
+    fields(tool, ('path', 'resolved_path', 'bytes', 'sha256', 'version'), 'native submission inspection tool')
+    absolute_path(tool['path'], 'native submission inspection tool')
+    absolute_path(tool['resolved_path'], 'resolved native submission inspection tool')
+    require(PurePosixPath(tool['path']).name == 'objdump' and isinstance(tool['version'], str) and
+            0 < len(tool['version']) <= 8192 and '\n' not in tool['version'],
+            'native submission inspection tool identity differs')
+    metadata({key: tool[key] for key in ('bytes', 'sha256')}, 'native submission inspection tool', MAX_BLOB, 1)
+    fields(value['binaries'], ('production', 'fixture'), 'native submission binaries')
+    require(value['binaries'] == {'production': inventory['binaries']['darlingserver']['built'],
+                                  'fixture': initial['fixture']['built']},
+            'native submission built binaries differ')
+    fields(value['link_commands'], ('production', 'fixture'), 'native submission link commands')
+    for name, path in (('production', SERVER + '/CMakeFiles/darlingserver.dir/link.txt'),
+                       ('fixture', 'CMakeFiles/initial-macho-test.dir/link.txt')):
+        row = value['link_commands'][name]
+        metadata(row, 'native submission link command', MAX_INVENTORY, 1)
+        require(inventory['generated_inputs'].get(path) == row,
+                'native submission link command is not a bound generated input: ' + name)
+    begin = SUBMISSION_CALLERS['capture'][1]
+    definitions = {'process': [begin], 'thread': [SUBMISSION_SYMBOLS['submission']],
+                   'call': [SUBMISSION_SYMBOLS['request'], EXEC_CHECKIN_SYMBOL],
+                   'message': [SUBMISSION_CALLERS['reply'][1]], 'server': [SUBMISSION_CALLERS['request'][1]]}
+    relocations = {'process': [SUBMISSION_SYMBOLS['submission']], 'thread': [], 'call': [begin],
+                   'message': [SUBMISSION_SYMBOLS['reply']], 'server': [SUBMISSION_SYMBOLS['request']]}
+    object_names = tuple(label + '-' + name for label in ('production', 'fixture') for name in definitions) + ('observer',)
+    fields(value['objects'], object_names, 'native submission objects')
+    paths = set()
+    for label, row in value['objects'].items():
+        fields(row, ('path', 'bytes', 'sha256', 'relocations', 'definitions'), 'native submission object')
+        path = relative_path(row['path'], 'native submission object')
+        parts = PurePosixPath(path).parts
+        if label == 'observer':
+            target = 'initial_macho_submission_observer'
+            source_object = 'native-submission-observer.cpp.o'
+            expected_definitions = ['__wrap_' + symbol for symbol in SUBMISSION_SYMBOLS.values()]
+            expected_relocations = ['__real_' + symbol for symbol in SUBMISSION_SYMBOLS.values()]
+        else:
+            kind, name = label.split('-', 1)
+            target = 'darlingserver' if kind == 'production' else 'initial-macho-test'
+            source_object = name + '.cpp.o'
+            expected_definitions, expected_relocations = definitions[name], relocations[name]
+        # CMake can encode an out-of-directory source using either absolute
+        # components or __ components. Bind the exact target and source name;
+        # the source-bound live inspector resolves compile_commands.json.
+        require(path not in paths and parts[-1] == source_object and
+                sum(parts[index:index + 2] == ('CMakeFiles', target + '.dir')
+                    for index in range(len(parts) - 1)) == 1 and row['definitions'] == expected_definitions,
+                'native submission object target, source or definitions differ: ' + label)
+        paths.add(path)
+        fields(row['relocations'], expected_relocations, 'native submission external relocations')
+        require(all(type(count) is int and 0 < count <= 65536 for count in row['relocations'].values()),
+                'native submission external relocation count differs')
+        identity = {key: row[key] for key in ('bytes', 'sha256')}
+        metadata(identity, 'native submission object', MAX_BLOB, 1)
+        require(inventory['generated_inputs'].get(path) == identity,
+                'native submission object is not a bound generated input: ' + label)
+
+    def targets(row, expected_symbol):
+        fields(row, ('symbol', 'targets'), 'native submission call route')
+        result = row['targets']
+        require(row['symbol'] == expected_symbol and isinstance(result, list) and 0 < len(result) <= 1024 and
+                all(isinstance(target, str) and 0 < len(target) <= 4096 and
+                    not re.search(r'[\s\x00-\x1f\x7f]', target) for target in result) and
+                result == sorted(set(result)), 'native submission call targets differ')
+        return result
+
+    def reaches(result, symbol):
+        return any(target.split('@', 1)[0] == symbol for target in result)
+
+    calls = value['calls']
+    fields(calls, ('production', 'fixture', 'forwarders'), 'native submission call routes')
+    for label in ('production', 'fixture'):
+        fields(calls[label], (*SUBMISSION_CALLERS, 'dispatch'), 'native submission caller routes')
+        for name, (_, caller, called) in SUBMISSION_CALLERS.items():
+            direct = targets(calls[label][name], caller)
+            symbol = SUBMISSION_SYMBOLS[called]
+            expected, excluded = ('__wrap_' + symbol, symbol) if label == 'fixture' else (symbol, '__wrap_' + symbol)
+            require(reaches(direct, expected) and not reaches(direct, excluded),
+                    'native submission caller route differs: ' + label + '/' + name)
+        require(reaches(targets(calls[label]['dispatch'], EXEC_CHECKIN_SYMBOL), begin),
+                'native ExecCheckin route does not dispatch actual replacement capture')
+    fields(calls['forwarders'], SUBMISSION_SYMBOLS, 'native submission forwarders')
+    for name, symbol in SUBMISSION_SYMBOLS.items():
+        direct = targets(calls['forwarders'][name], '__wrap_' + symbol)
+        require(reaches(direct, symbol) and not reaches(direct, '__wrap_' + symbol),
+                'native submission forwarder does not call its real function: ' + name)
+    inspections = value['inspections']
+    expected_inspections = tuple(label + suffix for label in object_names for suffix in ('-relocations', '-symbols')) + \
+        ('production-symbols', 'fixture-symbols') + tuple(label + '-' + name
+            for label in ('production', 'fixture') for name in (*SUBMISSION_CALLERS, 'dispatch')) + \
+        tuple('forwarder-' + name for name in SUBMISSION_SYMBOLS)
+    fields(inspections, expected_inspections, 'native submission inspections')
+    for name, row in inspections.items():
+        maximum = 16 * 1024**2 if name in ('production-symbols', 'fixture-symbols') else \
+            8 * 1024**2 if name.endswith(('-relocations', '-symbols')) else 512 * 1024
+        metadata(row, 'native submission inspection', maximum, 1)
+
+
 def build_evidence(args, contract, builder, *, readonly_transport=False, readonly_adapter=False,
                    readonly_memory=False, native_pipes=False):
     """Bind observed build inputs/outputs; never claim a reproduced binary."""
@@ -533,8 +669,10 @@ def build_evidence(args, contract, builder, *, readonly_transport=False, readonl
                 'initial Mach-O native fixture path differs')
         initial = inventory['initial_macho']
         has_deallocation = isinstance(initial, dict) and 'native_deallocation_link' in initial
+        has_submission = isinstance(initial, dict) and 'native_submission_link' in initial
         fields(initial, ('fixture', 'runtime', 'shared_sources') +
-               (('native_deallocation_link',) if has_deallocation else ()), 'initial Mach-O native build inventory')
+               (('native_deallocation_link',) if has_deallocation else ()) +
+               (('native_submission_link',) if has_submission else ()), 'initial Mach-O native build inventory')
         fields(initial['fixture'], ('built', 'packaged'), 'initial Mach-O native fixture stages')
         for stage, row in initial['fixture'].items():
             metadata(row, 'initial Mach-O fixture ' + stage, MAX_BLOB if stage == 'built' else MAX_BINARY, 1)
@@ -556,6 +694,13 @@ def build_evidence(args, contract, builder, *, readonly_transport=False, readonl
                 'selected native lifetime lacks its bound native allocator link proof')
         if has_deallocation:
             native_deallocation_evidence(initial['native_deallocation_link'], inventory, initial)
+        refusal = contract['initial_macho'].get('ordinary_replacement_refusal', False)
+        require(type(refusal) is bool and (not refusal or (has_submission and not destruction and not inverse and
+                contract['initial_macho'].get('ordinary_replacement_closed_stderr', False) is False and
+                contract['initial_macho'].get('ordinary_context_lifecycle', False) is False)),
+                'selected replacement refusal lacks its bound native submission link proof or mixes profiles')
+        if has_submission:
+            native_submission_evidence(initial['native_submission_link'], inventory, initial)
         initial_summary = initial
     return {'validated': True, 'source_counts': source_counts, 'source_files': len(sources['files']),
             'readonly_transport_sources_checked': readonly_transport,

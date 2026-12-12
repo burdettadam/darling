@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [ordinary, inverse]
+        profile: [ordinary, inverse, refusal]
     env:
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
     timeout-minutes: 240
@@ -157,6 +157,7 @@ jobs:
           case "$MANAGED_EXEC_PROFILE" in
             ordinary) lifetime_options=(--ordinary-replacement-closed-stderr --ordinary-context-lifecycle) ;;
             inverse) lifetime_options=(--ordinary-inverse-lifetime) ;;
+            refusal) lifetime_options=(--ordinary-replacement-refusal) ;;
             *) exit 64 ;;
           esac
           timeout -s KILL 8100 python3 -I -B tools/upstream-sudo/initial-macho/build.py \
@@ -244,6 +245,11 @@ jobs:
                        'then ordinary replacement with current native objects freed before the retained predecessors. '
                        'Its receipt also requires eventual Process/Thread weak-owner expiration. '
                        'The ordinary profile runs the shared focused suite in this same workflow run. ')
+          elif profile == 'refusal':
+              scope = ('This separately bound profile retains the initial signing controls and a normal ordinary '
+                       'replacement, then exercises one current replacement-capture submission refusal. '
+                       'Its receipt joins the real refused submission, authenticated RPC reply, loader exit '
+                       'and terminal owner/channel retirement. This is a fixture-only admission seal. ')
           else:
               scope = ('This retains the initial Mach-O path-query baseline and the original ordinary '
                       'replacement case and the explicitly selected closed-stderr replacement, with owned '
@@ -277,7 +283,7 @@ jobs:
                   'initial_result_limit_bytes': {2: 24 * 1024, 3: 24 * 1024, 4: 24 * 1024,
                       5: 24 * 1024, 6: 24 * 1024, 7: 24 * 1024, 8: 32 * 1024,
                       9: 32 * 1024, 10: 48 * 1024, 11: 48 * 1024, 12: 48 * 1024,
-                      13: 32 * 1024}.get(initial.get('format')),
+                       13: 32 * 1024, 14: 48 * 1024}.get(initial.get('format')),
                   'guest_stream_limit_bytes': 16 * 1024,
                   'actor_combined_output_limit_bytes': 128 * 1024,
                   'outer_file_limit_bytes': 2 * 1024 * 1024,
@@ -309,6 +315,17 @@ jobs:
               }
 
           def native_exec_summary(observation):
+              # Keep this bounded terminal proof complete: its exact event,
+              # source and child joins must survive the aggregate log tail.
+              if isinstance(observation, dict) and type(observation.get('format')) is int and (
+                  observation['format'] == 2 and
+                  observation.get('scope') == 'ordinary-fixture-native-exec-refusal'
+              ):
+                  detail = json.dumps(observation, sort_keys=True, separators=(',', ':')).encode()
+                  if len(detail) > 4096:
+                      return None
+                  return {'observation_sha256': hashlib.sha256(detail).hexdigest(),
+                          'format': 2, 'detail': observation}
               if not isinstance(observation, dict) or type(observation.get('format')) is not int or (
                   observation['format'] != 1 or observation.get('scope') != 'ordinary-fixture-native-exec'
               ):
@@ -380,7 +397,8 @@ jobs:
                       if isinstance(observed, dict):
                           item['native'] = {key: value for key, value in observed.items()
                                             if type(value) in (bool, int, str, type(None))}
-                          for field in ('initial_image_memory', 'startup_streams', 'ordinary_replacement'):
+                          for field in ('initial_image_memory', 'startup_streams', 'ordinary_replacement',
+                                        'submission_observation'):
                               if isinstance(observed.get(field), dict):
                                   item['native'][field] = observed[field]
                       transport = case.get('replacement_image_memory_transport', {})
@@ -436,6 +454,7 @@ jobs:
           paths = [temporary / 'managed-exec-host/results.tsv', core / 'build-result.json',
                    temporary / 'initial-macho-core/core-build-receipt.json',
                    vm / 'server-startup-build/build/native-deallocation-link.json',
+                    vm / 'server-startup-build/build/native-submission-link.json',
                    vm / 'report.json', vm / 'guest/guest-report.json', vm / 'guest/native.json',
                    vm / 'guest/native.stderr', vm / 'commands.json', vm / 'build-report.json',
                    vm / 'prepare-report.json', vm / 'serial.log']

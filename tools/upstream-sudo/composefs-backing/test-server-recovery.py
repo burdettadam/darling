@@ -50,7 +50,8 @@ class GitSources:
             self.file('', path, ('offline source: ' + path + '\n').encode())
         if initial_macho:
             for name in (*recovery.REQUIRED_INITIAL_MACHO_COMPILED,
-                         *(name for name in recovery.REQUIRED_NATIVE_DEALLOCATION_COMPILED
+                         *(name for name in (*recovery.REQUIRED_NATIVE_DEALLOCATION_COMPILED,
+                                            *recovery.REQUIRED_NATIVE_SUBMISSION_COMPILED)
                            if not name.startswith(recovery.SERVER + '/'))):
                 self.file('', name, ('offline initial input: ' + name + '\n').encode())
         self.file('', 'src/include/control-target.h', b'offline target\n')
@@ -62,7 +63,9 @@ class GitSources:
             self.file(relative, 'CMakeLists.txt', ('offline repository: ' + relative + '\n').encode())
             if relative == recovery.SERVER:
                 for name in (*recovery.REQUIRED_COMPILED, *recovery.REQUIRED_READONLY_COMPILED,
-                             *recovery.REQUIRED_NATIVE_PIPE_COMPILED):
+                             *recovery.REQUIRED_NATIVE_PIPE_COMPILED,
+                             *(name for name in recovery.REQUIRED_NATIVE_SUBMISSION_COMPILED
+                               if initial_macho and name.startswith(relative + '/'))):
                     self.file(relative, name[len(relative) + 1:], ('offline input: ' + name + '\n').encode())
                 for name in ('task', 'thread'):
                     self.file(relative, 'duct-tape/src/' + name + '.c', b'offline duct-tape input\n')
@@ -420,6 +423,140 @@ class ServerRecovery(unittest.TestCase):
                 altered['generated_inputs']['native-deallocation-link.json'] = reference(recovery.encoded(proof))
             contract, _ = self.package(altered)
             contract.update(format=5, initial_macho={'predecessor_native_destruction': True})
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                recovery.build_evidence(self.args, contract, self.builder)
+
+    def submission_model(self):
+        inventory = self.initial_model()
+        for name in recovery.REQUIRED_NATIVE_SUBMISSION_COMPILED:
+            inventory['compiled_project_inputs'][name] = copy.deepcopy(inventory['sources']['files'][name])
+        links, objects = {}, {}
+        for name, path in (('production', recovery.SERVER + '/CMakeFiles/darlingserver.dir/link.txt'),
+                           ('fixture', 'CMakeFiles/initial-macho-test.dir/link.txt')):
+            links[name] = reference(('unexecuted submission link ' + name).encode())
+            inventory['generated_inputs'][path] = copy.deepcopy(links[name])
+        symbols, callers = recovery.SUBMISSION_SYMBOLS, recovery.SUBMISSION_CALLERS
+        begin = callers['capture'][1]
+        definitions = {'process': [begin], 'thread': [symbols['submission']],
+            'call': [symbols['request'], recovery.EXEC_CHECKIN_SYMBOL],
+            'message': [callers['reply'][1]], 'server': [callers['request'][1]]}
+        relocations = {'process': [symbols['submission']], 'thread': [], 'call': [begin],
+                      'message': [symbols['reply']], 'server': [symbols['request']]}
+        for kind in ('production', 'fixture'):
+            prefix = recovery.SERVER + '/CMakeFiles/darlingserver.dir/src/' if kind == 'production' else \
+                'CMakeFiles/initial-macho-test.dir/model/' + recovery.SERVER + '/src/'
+            for name in definitions:
+                label = kind + '-' + name
+                path, identity = prefix + name + '.cpp.o', reference(('unexecuted object ' + label).encode())
+                objects[label] = {'path': path, **identity, 'definitions': definitions[name],
+                                  'relocations': {symbol: 1 for symbol in relocations[name]}}
+                inventory['generated_inputs'][path] = identity
+        path = 'CMakeFiles/initial_macho_submission_observer.dir/model/' + \
+            'tools/upstream-sudo/initial-macho/native-submission-observer.cpp.o'
+        identity = reference(b'unexecuted submission observer object')
+        objects['observer'] = {'path': path, **identity,
+            'relocations': {'__real_' + symbol: 1 for symbol in symbols.values()},
+            'definitions': ['__wrap_' + symbol for symbol in symbols.values()]}
+        inventory['generated_inputs'][path] = identity
+        calls = {}
+        for kind in ('production', 'fixture'):
+            calls[kind] = {name: {'symbol': caller,
+                'targets': [('__wrap_' if kind == 'fixture' else '') + symbols[called]]}
+                for name, (_, caller, called) in callers.items()}
+            calls[kind]['dispatch'] = {'symbol': recovery.EXEC_CHECKIN_SYMBOL, 'targets': [begin]}
+        calls['forwarders'] = {name: {'symbol': '__wrap_' + symbol, 'targets': [symbol]}
+                               for name, symbol in symbols.items()}
+        inspections = tuple(label + suffix for label in objects for suffix in ('-relocations', '-symbols')) + \
+            ('production-symbols', 'fixture-symbols') + tuple(kind + '-' + name
+                for kind in ('production', 'fixture') for name in (*callers, 'dispatch')) + \
+            tuple('forwarder-' + name for name in symbols)
+        proof = {'format': 1, 'mechanism': 'gnu-ld-wrap-submission-rpc', 'wrapped_symbols': copy.deepcopy(symbols),
+            'tool': {'path': '/usr/bin/objdump', 'resolved_path': '/usr/bin/x86_64-linux-gnu-objdump',
+                     'version': 'offline submission tool control', **reference(b'unexecuted objdump')},
+            'binaries': {'production': inventory['binaries']['darlingserver']['built'],
+                         'fixture': inventory['initial_macho']['fixture']['built']},
+            'link_commands': links,
+            'sources': {name: {key: inventory['sources']['files'][name][key] for key in ('bytes', 'sha256')}
+                        for name in recovery.REQUIRED_NATIVE_SUBMISSION_COMPILED},
+            'objects': objects, 'calls': calls,
+            'inspections': {name: reference(('unexecuted inspection ' + name).encode()) for name in inspections}}
+        inventory['initial_macho']['native_submission_link'] = proof
+        inventory['generated_inputs']['native-submission-link.json'] = reference(recovery.encoded(proof))
+        return inventory
+
+    def test_native_submission_proof_is_optional_for_history_required_by_refusal_selection(self):
+        inventory = self.submission_model()
+        contract, _ = self.package(inventory)
+        contract.update(format=5, initial_macho={'ordinary_replacement_refusal': True})
+        result = recovery.build_evidence(self.args, contract, self.builder)
+        self.assertTrue(result['validated'])
+        self.assertFalse(result['binary_reproduced'])
+        self.assertEqual(result['initial_macho_native_build'], inventory['initial_macho'])
+        for invalid in (None, 0, 1, 'true'):
+            contract['initial_macho'] = {'ordinary_replacement_refusal': invalid}
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, 'selected replacement refusal'):
+                recovery.build_evidence(self.args, contract, self.builder)
+        for other in ('ordinary_replacement_closed_stderr', 'ordinary_context_lifecycle',
+                      'predecessor_native_destruction', 'ordinary_inverse_lifetime'):
+            contract['initial_macho'] = {'ordinary_replacement_refusal': True, other: True}
+            with self.subTest(other=other), self.assertRaises(ValueError):
+                recovery.build_evidence(self.args, contract, self.builder)
+        del inventory['initial_macho']['native_submission_link']
+        del inventory['generated_inputs']['native-submission-link.json']
+        contract, _ = self.package(inventory)
+        contract.update(format=5, initial_macho={'offline-model': True})
+        self.assertTrue(recovery.build_evidence(self.args, contract, self.builder)['validated'])
+        contract['initial_macho'] = {'ordinary_replacement_refusal': False}
+        self.assertTrue(recovery.build_evidence(self.args, contract, self.builder)['validated'])
+        contract['initial_macho'] = {'ordinary_replacement_refusal': True}
+        with self.assertRaisesRegex(ValueError, 'selected replacement refusal lacks its bound native submission link proof'):
+            recovery.build_evidence(self.args, contract, self.builder)
+
+    def test_native_submission_proof_requires_exact_sources_objects_and_real_routes(self):
+        inventory = self.submission_model()
+        for change in ('binary', 'tool', 'symbols', 'source', 'source-membership', 'compiled-source', 'link',
+                       'object', 'object-target', 'object-source', 'definitions', 'relocations', 'boolean-count',
+                       'production-route', 'fixture-route', 'request-route', 'reply-route', 'dispatch',
+                       'forwarder', 'inspection', 'projection', 'extra-claim'):
+            altered = copy.deepcopy(inventory)
+            proof = altered['initial_macho']['native_submission_link']
+            if change == 'binary': proof['binaries']['fixture'] = reference(b'foreign binary')
+            elif change == 'tool': proof['tool']['sha256'] = 'not-a-digest'
+            elif change == 'symbols': proof['wrapped_symbols']['reply'] = 'unbound_send'
+            elif change == 'source': proof['sources'][recovery.REQUIRED_NATIVE_SUBMISSION_COMPILED[0]]['sha256'] = 'a' * 64
+            elif change == 'source-membership': del proof['sources'][recovery.REQUIRED_NATIVE_SUBMISSION_COMPILED[-1]]
+            elif change == 'compiled-source':
+                del altered['compiled_project_inputs'][recovery.REQUIRED_NATIVE_SUBMISSION_COMPILED[-1]]
+            elif change == 'link': proof['link_commands']['fixture'] = reference(b'foreign link')
+            elif change == 'object': proof['objects']['fixture-process']['sha256'] = 'a' * 64
+            elif change == 'object-target':
+                proof['objects']['fixture-process']['path'] = proof['objects']['production-process']['path']
+            elif change == 'object-source':
+                row = proof['objects']['fixture-process']
+                old_path = row['path']
+                row['path'] = old_path.rsplit('/', 1)[0] + '/unbound.cpp.o'
+                altered['generated_inputs'][row['path']] = altered['generated_inputs'].pop(old_path)
+            elif change == 'definitions': proof['objects']['fixture-call']['definitions'].pop()
+            elif change in ('relocations', 'boolean-count'):
+                proof['objects']['fixture-process']['relocations'][recovery.SUBMISSION_SYMBOLS['submission']] = \
+                    True if change == 'boolean-count' else 0
+            elif change == 'production-route':
+                proof['calls']['production']['capture']['targets'] = ['__wrap_' + recovery.SUBMISSION_SYMBOLS['submission']]
+            elif change == 'fixture-route':
+                proof['calls']['fixture']['capture']['targets'] = [recovery.SUBMISSION_SYMBOLS['submission']]
+            elif change == 'request-route':
+                proof['calls']['fixture']['request']['targets'] = [recovery.SUBMISSION_SYMBOLS['request']]
+            elif change == 'reply-route': proof['calls']['fixture']['reply']['targets'] = ['sendmmsg@plt']
+            elif change == 'dispatch': proof['calls']['fixture']['dispatch']['targets'] = ['unbound_capture']
+            elif change == 'forwarder': proof['calls']['forwarders']['reply']['targets'] = ['__wrap_sendmmsg']
+            elif change == 'inspection': del proof['inspections']['fixture-symbols']
+            elif change == 'projection':
+                altered['generated_inputs']['native-submission-link.json'] = reference(b'foreign projection')
+            else: proof['refusal_observed'] = True
+            if change != 'projection':
+                altered['generated_inputs']['native-submission-link.json'] = reference(recovery.encoded(proof))
+            contract, _ = self.package(altered)
+            contract.update(format=5, initial_macho={'ordinary_replacement_refusal': True})
             with self.subTest(change=change), self.assertRaises(ValueError):
                 recovery.build_evidence(self.args, contract, self.builder)
 

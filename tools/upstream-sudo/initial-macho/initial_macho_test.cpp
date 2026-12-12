@@ -27,6 +27,7 @@ extern "C" {
 #include "retained-image-memory-fixture.hpp"
 #include "initial_image.h"
 #include "native-deallocation-observer.hpp"
+#include "native-submission-observer.hpp"
 #include <kern/cs_blobs.h>
 #include <algorithm>
 #include <atomic>
@@ -740,11 +741,61 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
     }
 }
 
+std::string submissionReceipt(bool refused) {
+    const auto value = NativeSubmissionObserver::snapshot();
+    require(value.armed && !value.failed && !value.failure && value.process_identity && value.thread_identity &&
+        value.native_pid > 0 && value.exec_checkin_count == 1 && value.exec_checkin_factory_bound &&
+        value.request_process_identity == value.process_identity && value.request_attempt == 1 &&
+        value.request_architecture == dserver_rpc_architecture_x86_64 && value.request_pid == 1 && value.request_tid == 1 &&
+        value.credential_pid == value.native_pid && value.credential_uid == 1001 && value.credential_gid == 1001 &&
+        value.replacement_capture_count == 1 && value.active_call_matches_request && value.current_selection_observed &&
+        value.capture_unpublished && value.supplied_domain_matches_selected && value.image_sequence == 1 &&
+        value.exec_sequence == 1 && value.domain_idle_before && value.sent_exec_checkin_replies == 1 &&
+        value.reply_destination_matched && value.startup_bind_count == 1 && value.weak_process_expired &&
+        value.weak_thread_expired && value.weak_attempt_expired && value.weak_domain_expired,
+        "actual submission, authenticated RPC recipient and exact terminal owners are joined");
+    require(value.mode == (refused ? NativeSubmissionObserver::Mode::RefuseReplacementCapture :
+            NativeSubmissionObserver::Mode::Observe) &&
+        value.admission_observed == (refused ? NativeSubmissionObserver::Admission::Sealed :
+            NativeSubmissionObserver::Admission::Accepted) && value.completed == !refused &&
+        value.seal_attempted == refused && value.seal_succeeded == refused &&
+        value.current_after_refusal == refused && value.unpublished_after_refusal == refused &&
+        value.reply_code == (refused ? -EIO : 0) && value.startup_admit_count == (refused ? 0u : 1u) &&
+        value.startup_confirm_count == (refused ? 0u : 1u) && value.exec_complete_count == (refused ? 0u : 1u),
+        "refusal and matched completion retain distinct real admission, reply and phase results");
+    std::string output = ",\"submission_observation\":{\"format\":1,\"scope\":\"ordinary-replacement-submission\"";
+    auto number = [&](const char* key, auto item) { output += ",\"" + std::string(key) + "\":" + std::to_string(item); };
+    auto flag = [&](const char* key, bool item) { output += ",\"" + std::string(key) + "\":" + (item ? "true" : "false"); };
+#define SUBMISSION_NUMBER(name) number(#name, value.name)
+#define SUBMISSION_FLAG(name) flag(#name, value.name)
+    SUBMISSION_FLAG(armed); SUBMISSION_FLAG(failed); SUBMISSION_NUMBER(failure);
+    number("mode", static_cast<uint32_t>(value.mode));
+    SUBMISSION_NUMBER(process_identity); SUBMISSION_NUMBER(thread_identity); SUBMISSION_NUMBER(native_pid);
+    SUBMISSION_NUMBER(exec_checkin_count); SUBMISSION_FLAG(exec_checkin_factory_bound);
+    SUBMISSION_NUMBER(request_process_identity); SUBMISSION_NUMBER(request_attempt); SUBMISSION_NUMBER(request_architecture);
+    SUBMISSION_NUMBER(request_pid); SUBMISSION_NUMBER(request_tid); SUBMISSION_NUMBER(credential_pid);
+    SUBMISSION_NUMBER(credential_uid); SUBMISSION_NUMBER(credential_gid); SUBMISSION_NUMBER(replacement_capture_count);
+    SUBMISSION_FLAG(active_call_matches_request); SUBMISSION_FLAG(current_selection_observed);
+    SUBMISSION_FLAG(capture_unpublished); SUBMISSION_FLAG(supplied_domain_matches_selected);
+    SUBMISSION_NUMBER(image_sequence); SUBMISSION_NUMBER(exec_sequence); SUBMISSION_FLAG(domain_idle_before);
+    SUBMISSION_FLAG(seal_attempted); SUBMISSION_FLAG(seal_succeeded);
+    number("admission_observed", static_cast<uint32_t>(value.admission_observed));
+    SUBMISSION_FLAG(completed); SUBMISSION_FLAG(current_after_refusal); SUBMISSION_FLAG(unpublished_after_refusal);
+    SUBMISSION_NUMBER(sent_exec_checkin_replies); SUBMISSION_NUMBER(reply_code); SUBMISSION_FLAG(reply_destination_matched);
+    SUBMISSION_NUMBER(startup_bind_count); SUBMISSION_NUMBER(startup_admit_count); SUBMISSION_NUMBER(startup_confirm_count);
+    SUBMISSION_NUMBER(exec_complete_count); SUBMISSION_FLAG(weak_process_expired); SUBMISSION_FLAG(weak_thread_expired);
+    SUBMISSION_FLAG(weak_attempt_expired); SUBMISSION_FLAG(weak_domain_expired);
+#undef SUBMISSION_NUMBER
+#undef SUBMISSION_FLAG
+    return output + '}';
+}
+
 void observe(Server* server, pid_t childPid, int control, std::string caseName,
         bool pipeStreams, bool regularRead, bool ordinaryReplacement, bool closedStderr,
-        bool contextLifecycle, bool inverseLifetime, StartupPipePeers peers) {
+        bool contextLifecycle, bool inverseLifetime, bool refusalProfile, StartupPipePeers peers) {
     try {
         StreamCapture streams(std::move(peers));
+        const bool captureRefused = caseName == "ordinary-replacement-capture-refused";
         const char* postMarker = closedStderr ? ordinaryExecPostClosedStderr : ordinaryExecPost;
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(35);
         std::shared_ptr<Process> process;
@@ -817,6 +868,11 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                             "initial selected identity, owner and accepted signing match before release");
                         requireOrdinaryCredentials(initialExec);
                         credentialsObserved = true;
+                        if (refusalProfile)
+                            require(NativeSubmissionObserver::arm(captureRefused ?
+                                NativeSubmissionObserver::Mode::RefuseReplacementCapture :
+                                NativeSubmissionObserver::Mode::Observe, process, thread, childPid),
+                                "arm one fixture submission observer for the exact live pre-exec guest");
                         if (contextLifecycle) {
                             lifecycle = std::make_unique<OwnedContextLifecycle>(process, thread);
                             lifecycle->retainPredecessor();
@@ -829,7 +885,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                         preReleased = true;
                     }
                 }
-                if (!postReleased && streams.output.find(postMarker) != std::string::npos) {
+                if (!captureRefused && !postReleased && streams.output.find(postMarker) != std::string::npos) {
                     require(preReleased && streams.output == std::string(ordinaryExecPre) + postMarker,
                         "post-exec marker follows the exact released initial image");
                     {
@@ -884,6 +940,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 "bounded original Mach-O child execution and reap");
             std::this_thread::yield();
         }
+        if (captureRefused) streams.peers.input = FD();
         if (pipeStreams) {
             const auto streamDeadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
             while (!streams.outputEof || !streams.errorEof) {
@@ -907,11 +964,15 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         }
         require(!regularRead || memoryObserved, "initial memory owner was observed before child retirement");
         require(signing.code_signing_policy == dserver_code_signing_policy_enforce &&
-            initialSigningGeneration > 0 && (ordinaryReplacement ?
+            initialSigningGeneration > 0 && (ordinaryReplacement && !captureRefused ?
                 postReleased && signing.generation == completedExec.signing.generation &&
                     signing.generation > initialSigningGeneration : signing.generation == initialSigningGeneration),
             "actual Process signing generation matches its explicit initial or replacement mode");
-        if (ordinaryReplacement)
+        if (captureRefused)
+            require(refusalProfile && preReleased && !postReleased && streams.output == ordinaryExecPre &&
+                streams.error == std::string(streamError) + "Failed to checkin with darlingserver\n",
+                "refused replacement emits only the original guest marker and terminal loader checkin error");
+        else if (ordinaryReplacement)
             require(preReleased && postReleased && streams.output ==
                 std::string(ordinaryExecPre) + postMarker + ordinaryExecDone,
                 "one pre-image and one post-image guest complete the bounded ordinary replacement handshake");
@@ -925,7 +986,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         // its same-namespace self SIGKILL, so mldr's existing terminal _exit(1)
         // remains the observed refusal. Do not change production signal code
         // or reinterpret this as an ordinary post-startup exec termination.
-        require(signing.status == expected && WIFEXITED(status) && WEXITSTATUS(status) == (signedCase ? 0 : 1),
+        require(signing.status == expected && WIFEXITED(status) && WEXITSTATUS(status) == (signedCase && !captureRefused ? 0 : 1),
             "observed signing classification and exact namespace-init termination");
         require(server->startupFilesystem().source() == StartupFilesystem::Source::Composefs &&
             server->installationDeclarations().state() == InstallationDeclarations::State::Empty,
@@ -937,6 +998,13 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
             require(std::chrono::steady_clock::now() < retirement, "actual Process and Thread retirement is bounded");
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }
+        if (refusalProfile) {
+            while (!NativeSubmissionObserver::ownersExpired()) {
+                require(!NativeSubmissionObserver::snapshot().failed && std::chrono::steady_clock::now() < retirement,
+                    "exact observed Process, Thread, attempt and domain owners expire after terminal cleanup");
+                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            }
+        }
         // The retained predecessor's production C++ pins may keep image-owner
         // state reachable. Complete the inverse release before those separate
         // existing memory-owner expiry checks, using the same deadline.
@@ -947,7 +1015,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 std::this_thread::sleep_for(std::chrono::milliseconds(1));
             }
         }
-        if (ordinaryReplacement) {
+        if (ordinaryReplacement && !captureRefused) {
             while (!replacementLifetime.expired()) {
                 require(std::chrono::steady_clock::now() < retirement,
                     "replacement image memory owner retires after the same Process and accepted work");
@@ -961,7 +1029,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 std::this_thread::sleep_for(std::chrono::milliseconds(1));
             }
         }
-        const auto streamReceipt = pipeStreams ? streams.receipt(signedCase) : std::string();
+        const auto streamReceipt = pipeStreams ? streams.receipt(signedCase && !captureRefused) : std::string();
         const auto memoryReceipt = regularRead ?
             ",\"initial_image_memory\":{\"format\":1,\"native_process\":" + std::to_string(memory.binding.nativeProcess) +
             ",\"process_identity\":" + std::to_string(memory.binding.processIdentity) +
@@ -971,7 +1039,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
             ",\"memory_inode\":" + std::to_string(memory.memoryInode) +
             ",\"published_owner_observed\":true,\"owner_retired\":true}" : std::string();
         std::string replacementReceipt;
-        if (ordinaryReplacement) {
+        if (ordinaryReplacement && !captureRefused) {
             const auto& replacement = completedExec.memory;
             const auto lifecycleReceipt = contextLifecycle ?
                 ",\"ordinary_context_lifecycle\":{\"format\":2,"
@@ -1013,10 +1081,11 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 ",\"memory_device\":" + std::to_string(replacement.memoryDevice) +
                 ",\"memory_inode\":" + std::to_string(replacement.memoryInode) + "}" + lifecycleReceipt + inverseReceipt + "}";
         }
-        printf("{\"passed\":true,\"case\":\"%s\",\"checks\":%u,\"child_status\":%d,\"signing_status\":%u,\"signing_policy\":%u,\"signing_initial_generation\":%llu,\"signing_generation\":%llu,\"actual_server_loop\":true,\"original_child_checkin\":true,\"actual_process_thread\":true,\"guest_root_credentials\":true,\"selected_owner_retained\":true,\"client_reaped\":true,\"registries_retired\":true,\"public_guest_file_syscalls_qualified\":false,\"managed_exec_qualified\":false%s%s%s}\n",
+        const auto submission = refusalProfile ? submissionReceipt(captureRefused) : std::string();
+        printf("{\"passed\":true,\"case\":\"%s\",\"checks\":%u,\"child_status\":%d,\"signing_status\":%u,\"signing_policy\":%u,\"signing_initial_generation\":%llu,\"signing_generation\":%llu,\"actual_server_loop\":true,\"original_child_checkin\":true,\"actual_process_thread\":true,\"guest_root_credentials\":true,\"selected_owner_retained\":true,\"client_reaped\":true,\"registries_retired\":true,\"public_guest_file_syscalls_qualified\":false,\"managed_exec_qualified\":false%s%s%s%s}\n",
             caseName.c_str(), checks.load(), status, signing.status, signing.code_signing_policy,
             static_cast<unsigned long long>(initialSigningGeneration),
-            static_cast<unsigned long long>(signing.generation), streamReceipt.c_str(), memoryReceipt.c_str(), replacementReceipt.c_str());
+            static_cast<unsigned long long>(signing.generation), streamReceipt.c_str(), memoryReceipt.c_str(), replacementReceipt.c_str(), submission.c_str());
         fflush(stdout);
     } catch (const std::exception& error) {
         fprintf(stderr, "FAIL initial Mach-O observer: %s (errno=%d)\n", error.what(), errno); _exit(1);
@@ -1028,9 +1097,10 @@ int main(int argc, char** argv) {
     try {
         const bool contextLifecycle = argc == 26 && !strcmp(argv[25], "--ordinary-context-lifecycle");
         const bool inverseLifetime = argc == 26 && !strcmp(argv[25], "--ordinary-inverse-lifetime");
-        const bool closedStderr = (argc == 25 || contextLifecycle || inverseLifetime) &&
+        const bool refusalProfile = argc == 26 && !strcmp(argv[25], "--ordinary-replacement-refusal");
+        const bool closedStderr = (argc == 25 || contextLifecycle || inverseLifetime || refusalProfile) &&
             !strcmp(argv[24], "--ordinary-replacement-closed-stderr");
-        const bool ordinaryReplacement = closedStderr || ((argc == 25 || contextLifecycle || inverseLifetime) &&
+        const bool ordinaryReplacement = closedStderr || ((argc == 25 || contextLifecycle || inverseLifetime || refusalProfile) &&
             !strcmp(argv[24], "--ordinary-replacement"));
         const bool pathQueries = (argc == 24 || ordinaryReplacement) && !strcmp(argv[23], "--path-queries");
         const bool directoryEnumeration = (argc == 23 || pathQueries) && !strcmp(argv[22], "--directory-enumeration");
@@ -1042,11 +1112,13 @@ int main(int argc, char** argv) {
         const std::string caseName(argv[18]);
         require((caseName == "signed" || caseName == "unsigned" || caseName == "tampered" ||
                 caseName == "ordinary-replacement" || caseName == "ordinary-replacement-closed-stderr" ||
-                caseName == "ordinary-replacement-inverse-lifetime") &&
+                caseName == "ordinary-replacement-inverse-lifetime" || caseName == "ordinary-replacement-capture-refused") &&
             ordinaryReplacement == (caseName == "ordinary-replacement" || caseName == "ordinary-replacement-closed-stderr" ||
-                caseName == "ordinary-replacement-inverse-lifetime") &&
+                caseName == "ordinary-replacement-inverse-lifetime" || caseName == "ordinary-replacement-capture-refused") &&
             closedStderr == (caseName == "ordinary-replacement-closed-stderr") &&
             inverseLifetime == (caseName == "ordinary-replacement-inverse-lifetime") &&
+            (caseName != "ordinary-replacement-capture-refused" || refusalProfile) &&
+            (!refusalProfile || (caseName == "ordinary-replacement" || caseName == "ordinary-replacement-capture-refused")) &&
             std::string(argv[14]) == std::string(payload) + "/runtime/usr/libexec/darling/mldr" &&
             std::string(argv[15]) == std::string(payload) + "/runtime" &&
             std::string(argv[16]) == std::string(payload) + "/images/" + (ordinaryReplacement ? "signed" : caseName),
@@ -1206,7 +1278,7 @@ int main(int argc, char** argv) {
             }
         }
         std::thread(observe, server, childPid, pair[0], caseName, pipeStreams, regularRead,
-            ordinaryReplacement, closedStderr, contextLifecycle, inverseLifetime, std::move(pipePeers)).detach();
+            ordinaryReplacement, closedStderr, contextLifecycle, inverseLifetime, refusalProfile, std::move(pipePeers)).detach();
         okay(childGuard.allowReady(), "release original child only after actual Server readiness");
         server->start(); throw std::runtime_error("actual Server loop returned");
     } catch (const std::exception& error) {
