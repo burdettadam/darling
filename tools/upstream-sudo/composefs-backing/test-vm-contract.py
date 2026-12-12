@@ -650,7 +650,9 @@ class ContractTests(unittest.TestCase):
             ('oversized', {**observation, 'padding': 'x' * 4096})]
         cases = [{'name': 'signed', 'status': 'completed'}] + [
             {'name': name, 'status': 'failed', 'native_exec_observation': value,
-             'native': {'submission_observation': submission if name == 'complete' else None}}
+             'native': {'submission_observation': submission if name == 'complete' else None},
+             'replacement_image_memory_transport': {'capture_count': 0,
+                 **({'last_capture': None} if name == 'complete' else {})}}
             for name, value in variants]
         rows, _ = self._managed_exec_case_summaries(cases, result_format=14)
         self.assertNotIn('native_exec_observation', rows[0])
@@ -659,9 +661,11 @@ class ContractTests(unittest.TestCase):
             'observation_sha256': hashlib.sha256(json.dumps(observation, sort_keys=True,
                 separators=(',', ':')).encode()).hexdigest(), 'format': 2, 'detail': observation})
         self.assertEqual(rows[1]['native']['submission_observation'], submission)
+        self.assertIsNone(rows[1]['replacement_image_memory_transport']['last_capture'])
         for row in rows[2:]:
             self.assertIsNone(row['native_exec_observation'])
             self.assertIsNone(row['native']['submission_observation'])
+            self.assertNotIn('last_capture', row['replacement_image_memory_transport'])
         self.assertEqual([row['status'] for row in rows], [case['status'] for case in cases])
 
     def test_initial_macho_timeout_budget_preserves_historical_ceilings(self):

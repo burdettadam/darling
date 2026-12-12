@@ -405,7 +405,7 @@ jobs:
                       if isinstance(transport, dict) and type(transport.get('capture_count')) is int:
                           item['replacement_capture_count'] = transport['capture_count']
                           proof_fields = ('format', 'scope', 'actor_pid', 'child_pid', 'process_identity',
-                                          'capture_count', 'actor_channel_eof', 'supervisor_memory_retired',
+                                          'capture_count', 'last_capture', 'actor_channel_eof', 'supervisor_memory_retired',
                                           'supervisor_source_retired', 'supervisor_channel_retired',
                                           'runtime_qualified')
                           proof = {key: transport[key] for key in proof_fields if key in transport and
