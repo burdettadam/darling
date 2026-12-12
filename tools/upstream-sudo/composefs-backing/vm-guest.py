@@ -207,7 +207,8 @@ def run():
         timeouts = api.execution_timeouts(initial_macho='initial_macho' in value,
             retained_memory='retained_memory' in value,
             ordinary_replacement=value.get('initial_macho', {}).get('ordinary_replacement', False),
-            ordinary_replacement_closed_stderr=value.get('initial_macho', {}).get('ordinary_replacement_closed_stderr', False))
+            ordinary_replacement_closed_stderr=value.get('initial_macho', {}).get('ordinary_replacement_closed_stderr', False),
+            ordinary_inverse_lifetime=value.get('initial_macho', {}).get('ordinary_inverse_lifetime', False))
         words = Path('/proc/cmdline').read_text().split()
         require(shared.boot_marker(words, 'darling.composefs_vm') == value['nonce'] and
                 shared.boot_marker(words, 'darling.composefs_input_sha256') == sha256(raw),

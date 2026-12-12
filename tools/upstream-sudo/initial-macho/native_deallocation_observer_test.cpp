@@ -77,7 +77,9 @@ int main() {
     void* first = std::malloc(1);
     void* task = std::malloc(32);
     void* thread = std::malloc(64);
-    if (!first || !task || !thread) return 2;
+    void* currentTask = std::malloc(32);
+    void* currentThread = std::malloc(64);
+    if (!first || !task || !thread || !currentTask || !currentThread) return 2;
     expect(!arm(Slot::ForwardingControl, nullptr), "null allocations are refused");
     expect(!arm(Slot::Count, first) && !completed(Slot::Count), "invalid slots are refused");
     expect(arm(Slot::ForwardingControl, first), "positive forwarding allocation is armed");
@@ -98,6 +100,21 @@ int main() {
         "distinct selected allocations are armed");
     expect(!completed(Slot::PredecessorTask) && !completed(Slot::PredecessorThread),
         "retained selected allocations are not freed");
+    expect(arm(Slot::CurrentTask, currentTask) && arm(Slot::CurrentThread, currentThread),
+        "both current slots coexist with the retained predecessor pair");
+    expect(!completed(Slot::CurrentTask) && !completed(Slot::CurrentThread),
+        "retained current allocations are not freed");
+    std::thread currentWorker([currentThread] { std::free(currentThread); });
+    currentThread = nullptr;
+    currentWorker.join();
+    expect(completed(Slot::CurrentThread), "real forwarded current thread-slot free is observed");
+    expect(!completed(Slot::CurrentTask) && !completed(Slot::PredecessorTask) &&
+        !completed(Slot::PredecessorThread), "a current free cannot complete any other live slot");
+    std::free(currentTask);
+    currentTask = nullptr;
+    expect(completed(Slot::CurrentTask), "real forwarded current task-slot free is observed");
+    expect(!completed(Slot::PredecessorTask) && !completed(Slot::PredecessorThread),
+        "both predecessor allocations remain unfreed after the current pair is freed");
     std::thread worker([thread] { std::free(thread); });
     thread = nullptr;
     worker.join();

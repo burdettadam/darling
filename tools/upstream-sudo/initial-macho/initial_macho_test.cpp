@@ -8,6 +8,8 @@
 // and observes its current replacement after releasing those own references.
 // Exact predecessor deallocations are observed by a fixture-only forwarding
 // allocator wrapper, separately from reference release and work retirement.
+// A separately selected inverse case holds the predecessor across normal guest
+// exit, then observes current native free, old native free and C++ weak expiry.
 // The original initial-only cases retain their independent checks.
 #include <darlingserver/server.hpp>
 #include <darlingserver/process.hpp>
@@ -84,6 +86,44 @@ void okay(int value, const char* label) {
     ++checks;
 }
 
+template<class Operation>
+void withOwnedCurrentContext(const std::shared_ptr<Process>& process,
+        const std::shared_ptr<Thread>& guest, const Operation& operation) {
+    auto kernel = Thread::currentThread();
+    require(kernel && kernel != guest && !kernel->impersonatingThread(),
+        "owned context control starts on its unborrowed kernel microthread");
+    auto* kernelTask = dtape_hooks->current_task();
+    auto* kernelThread = dtape_hooks->current_thread();
+    require(kernelTask && kernelThread, "kernel lane has its own current Task and Thread");
+    std::exception_ptr failure;
+    const int result = kernel->withImpersonation(guest, [&] {
+        try {
+            auto* task = dtape_hooks->current_task();
+            auto* thread = dtape_hooks->current_thread();
+            require(Thread::currentThread() == kernel && kernel->impersonatingThread() == guest &&
+                task && thread && dtape_thread_context(thread) == guest.get(),
+                "production current hooks resolve the exact admitted guest Thread and Task");
+            auto processEntry = processRegistry().lookupEntryByID(process->id());
+            auto threadEntry = threadRegistry().lookupEntryByID(guest->id());
+            require(processEntry && *processEntry == process &&
+                threadEntry && *threadEntry == guest && guest->process() == process &&
+                !process->isDead() && !guest->isDead(),
+                "owned current context retains its exact live registered Process and Thread");
+            require(!process->tracerProcess(),
+                "owned untraced guest keeps its ordinary tracer disposition");
+            operation(task, thread);
+        } catch (...) {
+            failure = std::current_exception();
+            throw;
+        }
+    });
+    if (failure) std::rethrow_exception(failure);
+    okay(result, "owned guest impersonation completes");
+    require(Thread::currentThread() == kernel && !kernel->impersonatingThread() &&
+        dtape_hooks->current_task() == kernelTask && dtape_hooks->current_thread() == kernelThread,
+        "completed impersonation restores the kernel current context");
+}
+
 // The guest waits at E and X while its native controller uses the existing
 // admitted impersonation path. No hooks are replaced and no observer reset is
 // requested. Exact predecessor deallocations have their own observations;
@@ -129,40 +169,7 @@ class OwnedContextLifecycle {
 
     template<class Operation>
     static void withCurrent(const std::shared_ptr<Owners>& owners, const Operation& operation) {
-        auto kernel = Thread::currentThread();
-        require(kernel && kernel != owners->thread && !kernel->impersonatingThread(),
-            "owned context control starts on its unborrowed kernel microthread");
-        auto* kernelTask = dtape_hooks->current_task();
-        auto* kernelThread = dtape_hooks->current_thread();
-        require(kernelTask && kernelThread, "kernel lane has its own current Task and Thread");
-        std::exception_ptr failure;
-        const int result = kernel->withImpersonation(owners->thread, [&] {
-            try {
-                auto* task = dtape_hooks->current_task();
-                auto* thread = dtape_hooks->current_thread();
-                require(Thread::currentThread() == kernel && kernel->impersonatingThread() == owners->thread &&
-                    task && thread && dtape_thread_context(thread) == owners->thread.get(),
-                    "production current hooks resolve the exact admitted guest Thread and Task");
-                auto processEntry = processRegistry().lookupEntryByID(owners->process->id());
-                auto threadEntry = threadRegistry().lookupEntryByID(owners->thread->id());
-                require(processEntry && *processEntry == owners->process &&
-                    threadEntry && *threadEntry == owners->thread &&
-                    owners->thread->process() == owners->process &&
-                    !owners->process->isDead() && !owners->thread->isDead(),
-                    "owned current context retains its exact live registered Process and Thread");
-                require(!owners->process->tracerProcess(),
-                    "owned untraced guest keeps its ordinary tracer disposition");
-                operation(task, thread);
-            } catch (...) {
-                failure = std::current_exception();
-                throw;
-            }
-        });
-        if (failure) std::rethrow_exception(failure);
-        okay(result, "owned guest impersonation completes");
-        require(Thread::currentThread() == kernel && !kernel->impersonatingThread() &&
-            dtape_hooks->current_task() == kernelTask && dtape_hooks->current_thread() == kernelThread,
-            "completed impersonation restores the kernel current context");
+        withOwnedCurrentContext(owners->process, owners->thread, operation);
     }
 
 public:
@@ -261,6 +268,194 @@ public:
             "\"mechanism\":\"forwarded-free-return\",\"forwarding_control\":true,"
             "\"retained_negative_control\":true,\"task_freed\":true,\"thread_freed\":true,"
             "\"phase\":\"") + (destructionBeforeResume_ ? "before-guest-resume" : "after-guest-exit") + "\"}";
+    }
+};
+
+// Inverse lifetime control: no stored or queued fixture owner may keep the C++
+// Process/Thread alive across X. Native references are the only owned objects;
+// weak observations must never be locked after the guest is allowed to exit.
+class OwnedContextInverseLifetime {
+    using AllocationSlot = NativeDeallocationObserver::Slot;
+    struct NativeReferences {
+        dtape_task_t* predecessorTask = nullptr;
+        dtape_thread_t* predecessorThread = nullptr;
+        dtape_task_t* replacementTask = nullptr;
+        dtape_thread_t* replacementThread = nullptr;
+        unsigned taskReleases = 0, threadReleases = 0;
+
+        void release(dtape_task_t*& task, dtape_thread_t*& thread) noexcept {
+            // Consume each owned reference before native disposal. Released
+            // pointers are never read or compared by the fixture afterward.
+            if (auto* owned = std::exchange(thread, nullptr)) {
+                dtape_thread_release(owned);
+                ++threadReleases;
+            }
+            if (auto* owned = std::exchange(task, nullptr)) {
+                dtape_task_release(owned);
+                ++taskReleases;
+            }
+        }
+        void releaseAll() noexcept {
+            release(replacementTask, replacementThread);
+            release(predecessorTask, predecessorThread);
+        }
+        bool empty() const noexcept {
+            return !predecessorTask && !predecessorThread && !replacementTask && !replacementThread;
+        }
+    };
+
+    std::weak_ptr<Process> process_;
+    std::weak_ptr<Thread> thread_;
+    std::shared_ptr<NativeReferences> references_ = std::make_shared<NativeReferences>();
+    std::unique_ptr<PreparedKernelWork> cleanup_;
+    bool predecessorObserved_ = false, replacementObserved_ = false;
+    bool contextOwnersReleased_ = false, completed_ = false;
+
+public:
+    OwnedContextInverseLifetime(const std::shared_ptr<Process>& process, const std::shared_ptr<Thread>& thread):
+        process_(process), thread_(thread) {
+        // Prepared failure cleanup captures only native references, never a
+        // Process/Thread shared_ptr or this observer's address.
+        cleanup_ = Thread::prepareKernelCleanup([references = references_]() noexcept { references->releaseAll(); });
+    }
+    OwnedContextInverseLifetime(const OwnedContextInverseLifetime&) = delete;
+    OwnedContextInverseLifetime& operator=(const OwnedContextInverseLifetime&) = delete;
+    ~OwnedContextInverseLifetime() {
+        if (references_ && !references_->empty()) Thread::postKernelCleanup(std::move(cleanup_));
+    }
+
+    void retainPredecessor() {
+        require(references_->empty() && !predecessorObserved_, "one inverse pre-exec context observation");
+        std::unique_ptr<void, decltype(&std::free)> forwarding(std::calloc(1, 1), std::free);
+        require(forwarding && NativeDeallocationObserver::arm(AllocationSlot::ForwardingControl, forwarding.get()),
+            "inverse allocator control owns one exact armed allocation");
+        require(!NativeDeallocationObserver::completed(AllocationSlot::ForwardingControl),
+            "inverse allocator control remains incomplete before free");
+        forwarding.reset();
+        require(NativeDeallocationObserver::completed(AllocationSlot::ForwardingControl),
+            "inverse active forwarding control observes the completed real free");
+        Thread::kernelSync([weakProcess = process_, weakThread = thread_, references = references_] {
+            // These strong owners are callback locals. Queued callable storage
+            // retains only the weak contexts and native reference holder.
+            auto process = weakProcess.lock();
+            auto thread = weakThread.lock();
+            require(process && thread, "inverse initial C++ contexts are live before guest release");
+            withOwnedCurrentContext(process, thread, [&](dtape_task_t* task, dtape_thread_t* nativeThread) {
+                dtape_task_retain(task);
+                references->predecessorTask = task;
+                dtape_thread_retain(nativeThread);
+                references->predecessorThread = nativeThread;
+                require(NativeDeallocationObserver::arm(AllocationSlot::PredecessorTask, task) &&
+                    NativeDeallocationObserver::arm(AllocationSlot::PredecessorThread, nativeThread),
+                    "inverse predecessor allocation slots are armed under owned native retains");
+            });
+        });
+        predecessorObserved_ = true;
+    }
+
+    void observeReplacementAndReleaseCurrent() {
+        require(predecessorObserved_ && !replacementObserved_ && references_->predecessorTask &&
+            references_->predecessorThread && !references_->replacementTask && !references_->replacementThread,
+            "one inverse replacement observation follows its retained predecessor");
+        Thread::kernelSync([weakProcess = process_, weakThread = thread_, references = references_] {
+            auto process = weakProcess.lock();
+            auto thread = weakThread.lock();
+            require(process && thread, "inverse replacement C++ contexts are live at the held barrier");
+            withOwnedCurrentContext(process, thread, [&](dtape_task_t* task, dtape_thread_t* nativeThread) {
+                require(task != references->predecessorTask && nativeThread != references->predecessorThread,
+                    "inverse replacement owns a distinct exact native Task and Thread");
+                dtape_task_retain(task);
+                references->replacementTask = task;
+                dtape_thread_retain(nativeThread);
+                references->replacementThread = nativeThread;
+                require(NativeDeallocationObserver::arm(AllocationSlot::CurrentTask, task) &&
+                    NativeDeallocationObserver::arm(AllocationSlot::CurrentThread, nativeThread),
+                    "inverse current allocation slots are armed under owned native retains");
+            });
+            require(!NativeDeallocationObserver::completed(AllocationSlot::PredecessorTask) &&
+                !NativeDeallocationObserver::completed(AllocationSlot::PredecessorThread),
+                "inverse predecessor remains unfreed at the replacement barrier");
+            references->release(references->replacementTask, references->replacementThread);
+            withOwnedCurrentContext(process, thread, [](dtape_task_t*, dtape_thread_t*) {});
+            require(!NativeDeallocationObserver::completed(AllocationSlot::CurrentTask) &&
+                !NativeDeallocationObserver::completed(AllocationSlot::CurrentThread),
+                "inverse current native objects remain live after only the fixture references are released");
+        });
+        require(!references_->replacementTask && !references_->replacementThread &&
+            references_->taskReleases == 1 && references_->threadReleases == 1,
+            "inverse replacement fixture native references are both released before X");
+        replacementObserved_ = true;
+    }
+
+    void releaseFixtureContextOwners(std::shared_ptr<Process>& process, std::shared_ptr<Thread>& thread) {
+        require(replacementObserved_ && !contextOwnersReleased_ && process && thread &&
+            !process_.owner_before(process) && !process.owner_before(process_) &&
+            !thread_.owner_before(thread) && !thread.owner_before(thread_),
+            "inverse fixture drops exactly the previously observed C++ context owners");
+        thread.reset();
+        process.reset();
+        contextOwnersReleased_ = true;
+    }
+
+    bool readyForGuestExit() const noexcept { return contextOwnersReleased_; }
+
+    void completeAfterGuestExit(pid_t childPid, std::chrono::steady_clock::time_point deadline) {
+        require(contextOwnersReleased_ && !completed_, "inverse finalization follows fixture owner release and guest exit");
+        while (!NativeDeallocationObserver::completed(AllocationSlot::CurrentTask) ||
+                !NativeDeallocationObserver::completed(AllocationSlot::CurrentThread)) {
+            require(std::chrono::steady_clock::now() < deadline,
+                "inverse exact current Task and Thread frees complete within the existing retirement bound");
+            std::this_thread::yield();
+        }
+        require(!processRegistry().lookupEntryByID(childPid) && !threadRegistry().lookupEntryByID(childPid),
+            "inverse registries are retired after both current frees and before predecessor release");
+        require(references_->predecessorTask && references_->predecessorThread &&
+            !NativeDeallocationObserver::completed(AllocationSlot::PredecessorTask) &&
+            !NativeDeallocationObserver::completed(AllocationSlot::PredecessorThread),
+            "retained predecessor allocations remain unfreed after both current frees");
+        require(!process_.expired() && !thread_.expired(),
+            "production predecessor native pins preserve both C++ contexts after current free without fixture owners");
+        Thread::kernelSync([references = references_] {
+            auto kernel = Thread::currentThread();
+            require(kernel && !kernel->impersonatingThread(),
+                "inverse predecessor release uses the existing unborrowed kernel lane");
+            // No guest lookup, impersonation or current-hook query after exit.
+            references->release(references->predecessorTask, references->predecessorThread);
+        });
+        require(references_->empty() && references_->taskReleases == 2 && references_->threadReleases == 2,
+            "inverse fixture released exactly its two Task and two Thread references");
+        while (!NativeDeallocationObserver::completed(AllocationSlot::PredecessorTask) ||
+                !NativeDeallocationObserver::completed(AllocationSlot::PredecessorThread) ||
+                !process_.expired() || !thread_.expired()) {
+            require(std::chrono::steady_clock::now() < deadline,
+                "inverse old native frees and separate C++ weak expirations complete within the existing retirement bound");
+            std::this_thread::yield();
+        }
+        completed_ = true;
+        cleanup_.reset();
+        references_.reset();
+    }
+
+    std::string receipt(const RetainedImageMemoryFixture::SelectedExecObservation& selected) const {
+        require(completed_, "inverse receipt requires current free, retained predecessor controls and final weak expiry");
+        // Phases name the first combined observation of each pair, without a
+        // Task-versus-Thread order and without claiming all old work retired.
+        return ",\"ordinary_inverse_lifetime\":{\"format\":1,"
+            "\"scope\":\"current-native-free-before-retained-predecessor-release\","
+            "\"native_process\":" + std::to_string(selected.memory.binding.nativeProcess) +
+            ",\"process_identity\":" + std::to_string(selected.memory.binding.processIdentity) +
+            ",\"attempt\":" + std::to_string(selected.lastExecAttempt) +
+            ",\"image_sequence\":" + std::to_string(selected.memory.binding.imageSequence) +
+            ",\"forwarding_control\":true,\"predecessor_current_observed\":true,\"predecessor_refs_retained\":true,"
+            "\"replacement_current_observed\":true,\"distinct_task_thread\":true,\"replacement_refs_released\":true,"
+            "\"fixture_context_owners_released\":true,\"current_task_freed\":true,\"current_thread_freed\":true,"
+            "\"current_free_phase\":\"after-guest-exit\",\"registries_retired_before_predecessor_release\":true,"
+            "\"predecessor_retained_negative\":true,\"process_alive_while_predecessor_retained\":true,"
+            "\"thread_alive_while_predecessor_retained\":true,\"predecessor_refs_released\":true,"
+            "\"own_task_refs_released\":2,\"own_thread_refs_released\":2,\"predecessor_task_freed\":true,"
+            "\"predecessor_thread_freed\":true,\"predecessor_free_phase\":\"after-current-free\","
+            "\"cpp_process_expired\":true,\"cpp_thread_expired\":true,\"all_old_work_retired\":false,"
+            "\"mach_observer_retirement_qualified\":false,\"observer_reset_qualified\":false}";
     }
 };
 
@@ -547,13 +742,15 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
 
 void observe(Server* server, pid_t childPid, int control, std::string caseName,
         bool pipeStreams, bool regularRead, bool ordinaryReplacement, bool closedStderr,
-        bool contextLifecycle, StartupPipePeers peers) {
+        bool contextLifecycle, bool inverseLifetime, StartupPipePeers peers) {
     try {
         StreamCapture streams(std::move(peers));
         const char* postMarker = closedStderr ? ordinaryExecPostClosedStderr : ordinaryExecPost;
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(35);
         std::shared_ptr<Process> process;
         std::shared_ptr<Thread> thread;
+        bool inverseDetached = false, inverseIdentityObserved = false;
+        dserver_cs_state_t inverseSigning{};
         uint64_t initialSigningGeneration = 0;
         bool credentialsObserved = false;
         bool memoryObserved = false;
@@ -562,10 +759,11 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         RetainedImageMemoryFixture::SelectedExecObservation initialExec{}, completedExec{};
         std::weak_ptr<const RetainedImageMemory> replacementLifetime;
         std::unique_ptr<OwnedContextLifecycle> lifecycle;
+        std::unique_ptr<OwnedContextInverseLifetime> inverse;
         bool preReleased = false, postReleased = false;
         int status = 0;
         while (true) {
-            if (!process) {
+            if (!process && !inverseDetached) {
                 auto found = processRegistry().lookupEntryByID(childPid);
                 if (found) {
                     process = *found;
@@ -575,7 +773,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                     initialSigningGeneration = state.generation;
                 }
             }
-            if (!thread) { auto found = threadRegistry().lookupEntryByID(childPid); if (found) thread = *found; }
+            if (!thread && !inverseDetached) { auto found = threadRegistry().lookupEntryByID(childPid); if (found) thread = *found; }
             if (regularRead && process && !memoryObserved) {
                 const int result = RetainedImageMemoryFixture::observeInitialOwner(*process, memory, memoryLifetime);
                 require(result == 0 || result == -ENOENT || result == -ESRCH,
@@ -623,6 +821,10 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                             lifecycle = std::make_unique<OwnedContextLifecycle>(process, thread);
                             lifecycle->retainPredecessor();
                         }
+                        if (inverseLifetime) {
+                            inverse = std::make_unique<OwnedContextInverseLifetime>(process, thread);
+                            inverse->retainPredecessor();
+                        }
                         writeAll(streams.peers.input.fd(), "E", 1);
                         preReleased = true;
                     }
@@ -630,10 +832,14 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 if (!postReleased && streams.output.find(postMarker) != std::string::npos) {
                     require(preReleased && streams.output == std::string(ordinaryExecPre) + postMarker,
                         "post-exec marker follows the exact released initial image");
-                    auto currentProcess = processRegistry().lookupEntryByID(childPid);
-                    auto currentThread = threadRegistry().lookupEntryByID(childPid);
-                    require(currentProcess && *currentProcess == process && currentThread && *currentThread == thread &&
-                        thread->process() == process, "selected exec retains the exact registered Process and main Thread");
+                    {
+                        // Registry lookup owners must die before the inverse
+                        // case drops the outer owners and writes X below.
+                        auto currentProcess = processRegistry().lookupEntryByID(childPid);
+                        auto currentThread = threadRegistry().lookupEntryByID(childPid);
+                        require(currentProcess && *currentProcess == process && currentThread && *currentThread == thread &&
+                            thread->process() == process, "selected exec retains the exact registered Process and main Thread");
+                    }
                     const int result = RetainedImageMemoryFixture::observeSelectedExecIdle(*process,
                         completedExec, replacementLifetime);
                     require(result == 0 || result == -EAGAIN,
@@ -654,6 +860,17 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                         if (contextLifecycle) {
                             require(lifecycle != nullptr, "selected lifecycle has its own retained predecessor");
                             lifecycle->observeReplacementAndRelease();
+                        }
+                        if (inverseLifetime) {
+                            require(inverse != nullptr, "selected inverse control has its own retained predecessor");
+                            inverse->observeReplacementAndReleaseCurrent();
+                            require(credentialsObserved && process->id() == childPid && process->nsid() == 1 &&
+                                thread->id() == childPid && thread->nsid() == 1 && thread->process() == process,
+                                "inverse identity is observed while the exact replacement guest is held");
+                            inverseIdentityObserved = true;
+                            inverseSigning = process->codeSigningState();
+                            inverse->releaseFixtureContextOwners(process, thread);
+                            inverseDetached = true;
                         }
                         writeAll(streams.peers.input.fd(), "X", 1);
                         streams.peers.input = FD();
@@ -676,11 +893,19 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
             }
         }
         close(control);
-        require(process && thread && credentialsObserved && process->id() == childPid && process->nsid() == 1 &&
-            thread->id() == childPid && thread->nsid() == 1 && thread->process() == process,
-            "original child registered real authenticated Process and Thread");
+        dserver_cs_state_t signing{};
+        if (inverseLifetime) {
+            require(inverseDetached && inverseIdentityObserved && inverse && inverse->readyForGuestExit() &&
+                !process && !thread, "inverse guest exited after all fixture C++ owners were released");
+            // This is the live X-barrier value, not a post-exit Process query.
+            signing = inverseSigning;
+        } else {
+            require(process && thread && credentialsObserved && process->id() == childPid && process->nsid() == 1 &&
+                thread->id() == childPid && thread->nsid() == 1 && thread->process() == process,
+                "original child registered real authenticated Process and Thread");
+            signing = process->codeSigningState();
+        }
         require(!regularRead || memoryObserved, "initial memory owner was observed before child retirement");
-        const auto signing = process->codeSigningState();
         require(signing.code_signing_policy == dserver_code_signing_policy_enforce &&
             initialSigningGeneration > 0 && (ordinaryReplacement ?
                 postReleased && signing.generation == completedExec.signing.generation &&
@@ -712,6 +937,10 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
             require(std::chrono::steady_clock::now() < retirement, "actual Process and Thread retirement is bounded");
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }
+        // The retained predecessor's production C++ pins may keep image-owner
+        // state reachable. Complete the inverse release before those separate
+        // existing memory-owner expiry checks, using the same deadline.
+        if (inverseLifetime) inverse->completeAfterGuestExit(childPid, retirement);
         if (regularRead) {
             while (!memoryLifetime.expired()) {
                 require(std::chrono::steady_clock::now() < retirement, "initial image memory owner retires after accepted work");
@@ -759,6 +988,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 "\"guest_tracer_present\":false,\"predecessor_final_destruction_observed\":true,"
                 "\"all_old_work_retired\":false,\"mach_observer_retirement_qualified\":false,"
                 "\"observer_reset_qualified\":false" + lifecycle->destructionReceipt() + "}" : std::string();
+            const auto inverseReceipt = inverseLifetime ? inverse->receipt(completedExec) : std::string();
             replacementReceipt = ",\"ordinary_replacement\":{\"format\":1,\"scope\":\"ordinary-selected-replacement\","
                 "\"native_process\":" + std::to_string(replacement.binding.nativeProcess) +
                 ",\"process_identity\":" + std::to_string(replacement.binding.processIdentity) +
@@ -781,7 +1011,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 ",\"image_sequence\":" + std::to_string(replacement.binding.imageSequence) +
                 ",\"memory_descriptor\":" + std::to_string(replacement.memoryDescriptor) +
                 ",\"memory_device\":" + std::to_string(replacement.memoryDevice) +
-                ",\"memory_inode\":" + std::to_string(replacement.memoryInode) + "}" + lifecycleReceipt + "}";
+                ",\"memory_inode\":" + std::to_string(replacement.memoryInode) + "}" + lifecycleReceipt + inverseReceipt + "}";
         }
         printf("{\"passed\":true,\"case\":\"%s\",\"checks\":%u,\"child_status\":%d,\"signing_status\":%u,\"signing_policy\":%u,\"signing_initial_generation\":%llu,\"signing_generation\":%llu,\"actual_server_loop\":true,\"original_child_checkin\":true,\"actual_process_thread\":true,\"guest_root_credentials\":true,\"selected_owner_retained\":true,\"client_reaped\":true,\"registries_retired\":true,\"public_guest_file_syscalls_qualified\":false,\"managed_exec_qualified\":false%s%s%s}\n",
             caseName.c_str(), checks.load(), status, signing.status, signing.code_signing_policy,
@@ -797,9 +1027,10 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
 int main(int argc, char** argv) {
     try {
         const bool contextLifecycle = argc == 26 && !strcmp(argv[25], "--ordinary-context-lifecycle");
-        const bool closedStderr = (argc == 25 || contextLifecycle) &&
+        const bool inverseLifetime = argc == 26 && !strcmp(argv[25], "--ordinary-inverse-lifetime");
+        const bool closedStderr = (argc == 25 || contextLifecycle || inverseLifetime) &&
             !strcmp(argv[24], "--ordinary-replacement-closed-stderr");
-        const bool ordinaryReplacement = closedStderr || ((argc == 25 || contextLifecycle) &&
+        const bool ordinaryReplacement = closedStderr || ((argc == 25 || contextLifecycle || inverseLifetime) &&
             !strcmp(argv[24], "--ordinary-replacement"));
         const bool pathQueries = (argc == 24 || ordinaryReplacement) && !strcmp(argv[23], "--path-queries");
         const bool directoryEnumeration = (argc == 23 || pathQueries) && !strcmp(argv[22], "--directory-enumeration");
@@ -810,9 +1041,12 @@ int main(int argc, char** argv) {
         for (int index : {2, 5, 7, 10, 11, 12, 14, 15, 16}) require(argv[index][0] == '/', "absolute fixture input");
         const std::string caseName(argv[18]);
         require((caseName == "signed" || caseName == "unsigned" || caseName == "tampered" ||
-                caseName == "ordinary-replacement" || caseName == "ordinary-replacement-closed-stderr") &&
-            ordinaryReplacement == (caseName == "ordinary-replacement" || caseName == "ordinary-replacement-closed-stderr") &&
+                caseName == "ordinary-replacement" || caseName == "ordinary-replacement-closed-stderr" ||
+                caseName == "ordinary-replacement-inverse-lifetime") &&
+            ordinaryReplacement == (caseName == "ordinary-replacement" || caseName == "ordinary-replacement-closed-stderr" ||
+                caseName == "ordinary-replacement-inverse-lifetime") &&
             closedStderr == (caseName == "ordinary-replacement-closed-stderr") &&
+            inverseLifetime == (caseName == "ordinary-replacement-inverse-lifetime") &&
             std::string(argv[14]) == std::string(payload) + "/runtime/usr/libexec/darling/mldr" &&
             std::string(argv[15]) == std::string(payload) + "/runtime" &&
             std::string(argv[16]) == std::string(payload) + "/images/" + (ordinaryReplacement ? "signed" : caseName),
@@ -972,7 +1206,7 @@ int main(int argc, char** argv) {
             }
         }
         std::thread(observe, server, childPid, pair[0], caseName, pipeStreams, regularRead,
-            ordinaryReplacement, closedStderr, contextLifecycle, std::move(pipePeers)).detach();
+            ordinaryReplacement, closedStderr, contextLifecycle, inverseLifetime, std::move(pipePeers)).detach();
         okay(childGuard.allowReady(), "release original child only after actual Server readiness");
         server->start(); throw std::runtime_error("actual Server loop returned");
     } catch (const std::exception& error) {

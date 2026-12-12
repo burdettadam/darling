@@ -11,6 +11,8 @@ enum class Slot : unsigned {
     ForwardingControl,
     PredecessorTask,
     PredecessorThread,
+    CurrentTask,
+    CurrentThread,
     Count,
 };
 

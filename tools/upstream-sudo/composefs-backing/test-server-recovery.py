@@ -381,15 +381,19 @@ class ServerRecovery(unittest.TestCase):
         contract.update(format=5, initial_macho={'offline-model': True})
         proof = recovery.build_evidence(self.args, contract, self.builder)
         self.assertFalse(proof['binary_reproduced'])
-        contract['initial_macho']['predecessor_native_destruction'] = True
-        self.assertTrue(recovery.build_evidence(self.args, contract, self.builder)['validated'])
+        for selection in ('predecessor_native_destruction', 'ordinary_inverse_lifetime'):
+            contract['initial_macho'] = {selection: True}
+            with self.subTest(selection=selection):
+                self.assertTrue(recovery.build_evidence(self.args, contract, self.builder)['validated'])
         del inventory['initial_macho']['native_deallocation_link']
         contract, _ = self.package(inventory)
         contract.update(format=5, initial_macho={'offline-model': True})
         self.assertTrue(recovery.build_evidence(self.args, contract, self.builder)['validated'])
-        contract['initial_macho']['predecessor_native_destruction'] = True
-        with self.assertRaisesRegex(ValueError, 'lacks its bound native allocator link proof'):
-            recovery.build_evidence(self.args, contract, self.builder)
+        for selection in ('predecessor_native_destruction', 'ordinary_inverse_lifetime'):
+            contract['initial_macho'] = {selection: True}
+            with self.subTest(selection=selection), self.assertRaisesRegex(
+                    ValueError, 'lacks its bound native allocator link proof'):
+                recovery.build_evidence(self.args, contract, self.builder)
 
     def test_native_deallocation_proof_requires_exact_binary_object_link_and_allocator_routes(self):
         inventory = self.deallocation_model()

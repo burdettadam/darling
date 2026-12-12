@@ -441,6 +441,10 @@ class ContractTests(unittest.TestCase):
         self.assertIn("github.ref == '" + pair[0] + "'", workflow)
         self.assertIn('    environment: ci-approval\n', workflow)
         self.assertIn('[[ "$RUNNER_ENVIRONMENT" == github-hosted ]]', workflow)
+        self.assertIn('        profile: [ordinary, inverse]\n', workflow)
+        self.assertIn('      fail-fast: false\n', workflow)
+        self.assertIn('      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}\n', workflow)
+        self.assertIn("        if: matrix.profile == 'ordinary'\n", workflow)
 
     def _managed_exec_case_summaries(self, cases, *, result_format=None, namespace_reaped=None, link_projection=None):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
@@ -465,11 +469,16 @@ class ContractTests(unittest.TestCase):
             output = subprocess.run([sys.executable, '-I', '-B', '-c', diagnostics], check=True,
                 text=True, capture_output=True, env={**os.environ, 'RUNNER_TEMP': directory,
                 'GITHUB_RUN_ID': '123', 'GITHUB_RUN_ATTEMPT': '1', 'GITHUB_SHA': 'a' * 40,
+                'MANAGED_EXEC_PROFILE': 'inverse' if result_format == 13 else 'ordinary',
                 'GITHUB_STEP_SUMMARY': str(summary), 'BASELINE_OUTCOME': 'failure'}).stdout
             self.assertIn('| baseline | failure |', summary.read_text())
+            if result_format == 13:
+                self.assertIn('current native objects freed before the retained predecessors', summary.read_text())
         group = output.split('::group::Initial Mach-O case summaries\n', 1)[1].split('::endgroup::', 1)[0]
         rows = [json.loads(line) for line in group.splitlines() if line.startswith('{')]
         self.assertEqual(rows[0]['case_count'], len(cases))
+        self.assertEqual(rows[0]['profile'], 'inverse' if result_format == 13 else 'ordinary')
+        self.assertEqual(rows[0]['initial_result_format'], result_format)
         self.assertEqual(len(rows), len(cases) + 1)
         self.assertIn('[truncated; final 32 KiB follows]', output)
         return rows[1:], output
@@ -490,7 +499,7 @@ class ContractTests(unittest.TestCase):
                  {'name': 'failed', 'status': 'failed', 'actor_diagnostics': {'output_bytes_observed': 401}},
                  {'name': 'unretained', 'status': 'completed'}]
         for result_format, aggregate_limit in ((7, 24 * 1024), (9, 32 * 1024), (10, 48 * 1024),
-                                                (11, 48 * 1024), (12, 48 * 1024)):
+                                                (11, 48 * 1024), (12, 48 * 1024), (13, 32 * 1024)):
             for parent_reaped in (None, False, True):
                 with self.subTest(result_format=result_format, namespace_reaped=parent_reaped):
                     rows, output = self._managed_exec_case_summaries(cases, result_format=result_format,
@@ -655,19 +664,36 @@ class ContractTests(unittest.TestCase):
                         {**options, 'ordinary_replacement_closed_stderr': None}):
             with self.subTest(options=changed), self.assertRaises(ValueError): api.execution_timeouts(**changed)
 
-    def test_guest_timeout_selection_uses_the_validated_fifth_case_binding(self):
+    def test_inverse_lifetime_uses_the_existing_four_case_timeout_budget(self):
+        options = {'initial_macho': True, 'ordinary_replacement': True}
+        baseline = api.execution_timeouts(**options)
+        self.assertEqual(api.execution_timeouts(**options, ordinary_inverse_lifetime=True), baseline)
+        self.assertEqual(api.execution_timeouts(**options, ordinary_inverse_lifetime=False), baseline)
+        self.assertEqual(api.execution_timeouts(**options, ordinary_inverse_lifetime=True, retained_memory=True),
+                         {key: seconds + (30 if key in ('qemu', 'watch') else 0) for key, seconds in baseline.items()})
+        for changed in ({'ordinary_inverse_lifetime': True},
+                        {'initial_macho': True, 'ordinary_inverse_lifetime': True},
+                        {**options, 'ordinary_inverse_lifetime': 1},
+                        {**options, 'ordinary_inverse_lifetime': None},
+                        {**options, 'ordinary_inverse_lifetime': True, 'ordinary_replacement_closed_stderr': True}):
+            with self.subTest(options=changed), self.assertRaises(ValueError):
+                api.execution_timeouts(**changed)
+
+    def test_guest_timeout_selection_uses_the_validated_lifetime_binding(self):
         guest = api.load('composefs_guest_closed_stderr_timeout_test', HERE / 'vm-guest.py')
-        for closed_stderr in (False, True):
+        for closed_stderr, inverse in ((False, False), (True, False), (False, True)):
             value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
             value['initial_macho'].update(format=7, startup_pipe_streams=True, regular_file_read=True,
                 directory_descriptions=True, directory_enumeration=True, path_queries=True, ordinary_replacement=True)
             value['initial_macho']['images']['replacement'] = {'bytes': 1024, 'sha256': '4' * 64}
             if closed_stderr:
                 value['initial_macho'].update(format=8, ordinary_replacement_closed_stderr=True)
+            if inverse:
+                value['initial_macho'].update(format=11, ordinary_inverse_lifetime=True)
             api.validate_contract(value)
             # Exercise the actual guest entry and stop after its validated
             # selection, before tools, mounts, payloads or native execution.
-            with self.subTest(closed_stderr=closed_stderr), \
+            with self.subTest(closed_stderr=closed_stderr, inverse=inverse), \
                     patch.object(guest, 'sys', SimpleNamespace(flags=SimpleNamespace(isolated=True), dont_write_bytecode=True)), \
                     patch.object(guest, 'platform', SimpleNamespace(machine=lambda: 'x86_64')), \
                     patch.object(guest, 'os', SimpleNamespace(getresuid=lambda: (0, 0, 0),
@@ -679,7 +705,8 @@ class ContractTests(unittest.TestCase):
                     patch('builtins.print') as printed:
                 self.assertEqual(guest.run(), 2)
             selected.assert_called_once_with(initial_macho=True, retained_memory=True,
-                ordinary_replacement=True, ordinary_replacement_closed_stderr=closed_stderr)
+                ordinary_replacement=True, ordinary_replacement_closed_stderr=closed_stderr,
+                ordinary_inverse_lifetime=inverse)
             result = json.loads(printed.call_args.args[0])
             self.assertEqual(result['error'], 'ValueError: test stopped at timeout selection')
             self.assertFalse(result['native_launched'])

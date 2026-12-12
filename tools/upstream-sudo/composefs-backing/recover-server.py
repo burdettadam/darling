@@ -550,8 +550,10 @@ def build_evidence(args, contract, builder, *, readonly_transport=False, readonl
         fields(observed_runtime['ldd_output_sha256'], ('initial-macho-test',), 'initial native runtime inspection')
         hexadecimal(observed_runtime['ldd_output_sha256']['initial-macho-test'], 64, 'initial native runtime inspection')
         destruction = contract['initial_macho'].get('predecessor_native_destruction', False)
-        require(type(destruction) is bool and (not destruction or has_deallocation),
-                'selected native predecessor destruction lacks its bound native allocator link proof')
+        inverse = contract['initial_macho'].get('ordinary_inverse_lifetime', False)
+        require(type(destruction) is bool and type(inverse) is bool and not (destruction and inverse) and
+                (not (destruction or inverse) or has_deallocation),
+                'selected native lifetime lacks its bound native allocator link proof')
         if has_deallocation:
             native_deallocation_evidence(initial['native_deallocation_link'], inventory, initial)
         initial_summary = initial

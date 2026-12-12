@@ -111,7 +111,8 @@ class PayloadControls(unittest.TestCase):
 
     def streams_binding(self, *, regular_file_read=False, directory_descriptions=False, directory_enumeration=False,
                         path_queries=False, ordinary_replacement=False, ordinary_replacement_closed_stderr=False,
-                        ordinary_context_lifecycle=False, predecessor_native_destruction=False):
+                        ordinary_context_lifecycle=False, predecessor_native_destruction=False,
+                        ordinary_inverse_lifetime=False):
         builder = load('initial_streams_builder_controls', HERE / 'build.py')
         configuration, mode, defines = builder.build_profile(True, regular_file_read=regular_file_read,
                                                             directory_descriptions=directory_descriptions,
@@ -119,7 +120,8 @@ class PayloadControls(unittest.TestCase):
                                                             path_queries=path_queries,
                                                             ordinary_replacement=ordinary_replacement,
                                                             ordinary_replacement_closed_stderr=ordinary_replacement_closed_stderr,
-                                                            ordinary_context_lifecycle=ordinary_context_lifecycle)
+                                                            ordinary_context_lifecycle=ordinary_context_lifecycle,
+                                                            **({'ordinary_inverse_lifetime': True} if ordinary_inverse_lifetime else {}))
         self.core_inventory.update(startup_pipe_streams=True, configuration=list(configuration),
                                    policy_caller={'mode': mode, 'defines': list(defines)})
         if regular_file_read:
@@ -150,6 +152,9 @@ class PayloadControls(unittest.TestCase):
         if predecessor_native_destruction:
             self.core_inventory['predecessor_native_destruction'] = True
             self.core_receipt['predecessor_native_destruction'] = True
+        if ordinary_inverse_lifetime:
+            self.core_inventory['ordinary_inverse_lifetime'] = True
+            self.core_receipt['ordinary_inverse_lifetime'] = True
         raw = c.pack_core_inventory(self.core_inventory)
         (self.core / 'core-build-inventory.json').write_bytes(raw)
         self.core_receipt.update(startup_pipe_streams=True, core_inventory=c.reference(raw))
@@ -409,6 +414,126 @@ class PayloadControls(unittest.TestCase):
         f.validate_result(OrdinaryContextLifecycleReceiptControls.result(historical), historical)
         with self.assertRaises(ValueError):
             c.validate_core_profile(historical, self.core_receipt, self.core_inventory)
+
+    def test_inverse_lifetime_selection_has_its_own_bound_profile_without_downgrade(self):
+        builder = load('initial_inverse_lifetime_build_controls', HERE / 'build.py')
+        options = {'regular_file_read': True, 'directory_descriptions': True, 'directory_enumeration': True,
+                   'path_queries': True, 'ordinary_replacement': True}
+        self.assertEqual(builder.build_profile(True, **options, ordinary_inverse_lifetime=True),
+                         builder.build_profile(True, **options))
+        for changed in ({**options, 'ordinary_replacement': False, 'ordinary_inverse_lifetime': True},
+                        {**options, 'ordinary_replacement_closed_stderr': True, 'ordinary_inverse_lifetime': True},
+                        {**options, 'ordinary_replacement_closed_stderr': True, 'ordinary_context_lifecycle': True,
+                         'ordinary_inverse_lifetime': True}, {**options, 'ordinary_inverse_lifetime': 1}):
+            with self.subTest(options=changed), self.assertRaises(ValueError): builder.build_profile(True, **changed)
+        self.streams_binding(**options, ordinary_inverse_lifetime=True)
+        self.assertEqual(self.binding['format'], 11)
+        self.stage()
+        for change in ('old-format', 'missing-replacement', 'non-bool', 'false', 'closed-stderr', 'old-lifecycle'):
+            broken = copy.deepcopy(self.binding)
+            if change == 'old-format': broken['format'] = 10
+            elif change == 'missing-replacement': del broken['ordinary_replacement']
+            elif change == 'non-bool': broken['ordinary_inverse_lifetime'] = 1
+            elif change == 'false': broken['ordinary_inverse_lifetime'] = False
+            elif change == 'closed-stderr': broken['ordinary_replacement_closed_stderr'] = True
+            else: broken.update(ordinary_context_lifecycle=True, predecessor_native_destruction=True)
+            with self.subTest(change=change), self.assertRaises(ValueError): c.validate_binding(broken)
+        for source in ('core', 'inventory'):
+            core, inventory = copy.deepcopy(self.core_receipt), copy.deepcopy(self.core_inventory)
+            del (core if source == 'core' else inventory)['ordinary_inverse_lifetime']
+            with self.subTest(source=source), self.assertRaises(ValueError):
+                c.validate_core_profile(self.binding, core, inventory)
+        historical = copy.deepcopy(self.binding)
+        del historical['ordinary_inverse_lifetime']; historical['format'] = 7
+        c.validate_binding(historical)
+        f.validate_result(OrdinaryReplacementReceiptControls.result(historical), historical)
+        with self.assertRaises(ValueError):
+            c.validate_core_profile(historical, self.core_receipt, self.core_inventory)
+
+    def test_inverse_lifetime_receipt_rejects_incomplete_order_controls_and_unjoined_owners(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+            path_queries=True, ordinary_replacement=True, ordinary_inverse_lifetime=True)
+        result = InverseLifetimeReceiptControls.result(self.binding)
+        f.validate_result(result, self.binding)
+        observation = result['cases'][-1]['native']['ordinary_replacement']['ordinary_inverse_lifetime']
+        # Every positive observation is necessary, including weak-context life
+        # while the old pair is retained and expiration after its actual frees.
+        for key, observed in observation.items():
+            if type(observed) is not bool:
+                continue
+            for invalid in (not observed, int(observed)):
+                broken = copy.deepcopy(result)
+                broken['cases'][-1]['native']['ordinary_replacement']['ordinary_inverse_lifetime'][key] = invalid
+                with self.subTest(key=key, invalid=invalid), self.assertRaises(ValueError):
+                    f.validate_result(broken, self.binding)
+        mutations = {'format': 2, 'scope': 'all-native-contexts', 'native_process': 42, 'process_identity': 8,
+            'attempt': 2, 'image_sequence': 2, 'current_free_phase': 'before-guest-resume',
+            'predecessor_free_phase': 'after-guest-exit', 'own_task_refs_released': 1,
+            'own_thread_refs_released': True, 'raw_address': 1234}
+        for key, invalid in mutations.items():
+            broken = copy.deepcopy(result)
+            broken['cases'][-1]['native']['ordinary_replacement']['ordinary_inverse_lifetime'][key] = invalid
+            with self.subTest(key=key), self.assertRaises(ValueError): f.validate_result(broken, self.binding)
+        broken = copy.deepcopy(result)
+        del broken['cases'][-1]['native']['ordinary_replacement']['ordinary_inverse_lifetime']
+        with self.assertRaises(ValueError): f.validate_result(broken, self.binding)
+        row = result['cases'][-1]
+        with self.assertRaises(ValueError):
+            f.validate_native_replacement(row['native'], row['replacement_output'], name=row['name'])
+
+    def test_inverse_lifetime_remains_joined_to_normal_exit_and_independent_cleanup(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+            path_queries=True, ordinary_replacement=True, ordinary_inverse_lifetime=True)
+        result = InverseLifetimeReceiptControls.result(self.binding)
+        f.validate_result(result, self.binding)
+        for change in ('child-status', 'guest-done', 'owner-retired', 'registries-retired', 'client-reaped',
+                       'supervisor-cleanup', 'namespace-cleanup', 'missing-phase', 'old-case', 'old-result'):
+            broken = copy.deepcopy(result)
+            row = broken['cases'][-1]
+            if change == 'child-status': row['native']['child_status'] = 256
+            elif change == 'guest-done': row['native']['ordinary_replacement']['post_guest_done'] = False
+            elif change == 'owner-retired': row['native']['ordinary_replacement']['replacement_owner_retired'] = False
+            elif change == 'registries-retired': row['native']['registries_retired'] = False
+            elif change == 'client-reaped': row['native']['client_reaped'] = False
+            elif change == 'supervisor-cleanup': row['terminal']['child_reaped'] = False
+            elif change == 'namespace-cleanup': row['namespace_retired'] = False
+            elif change == 'missing-phase':
+                del row['native']['ordinary_replacement']['ordinary_inverse_lifetime']['current_free_phase']
+            elif change == 'old-case': row['name'] = row['native']['case'] = c.REPLACEMENT_CASE
+            else: broken['format'] = 12
+            with self.subTest(change=change), self.assertRaises(ValueError): f.validate_result(broken, self.binding)
+
+    def test_inverse_lifetime_runs_four_selected_cases_with_the_existing_replacement_bound(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+            path_queries=True, ordinary_replacement=True, ordinary_inverse_lifetime=True)
+        expected = InverseLifetimeReceiptControls.result(self.binding)
+        with mock.patch.object(f, 'run_case', side_effect=copy.deepcopy(expected['cases'])) as run_case:
+            result = f.run_cases(self.root, {'initial_macho': self.binding}, 1001, 1001,
+                memory_proc_root=12, ordinary_replacement=True, ordinary_inverse_lifetime=True)
+        self.assertEqual([call.args[4] for call in run_case.call_args_list], [*c.CASES, c.INVERSE_LIFETIME_CASE])
+        self.assertEqual(result['format'], 13)
+        self.assertIs(result['ordinary_inverse_lifetime_observed'], True)
+        self.assertNotIn('ordinary_context_lifecycle_observed', result)
+        self.assertNotIn('predecessor_native_destruction_observed', result)
+        self.assertNotIn('ordinary_replacement_closed_stderr_qualified', result)
+        for selection in (False, 1):
+            with mock.patch.object(f, 'run_case') as run_case, self.assertRaises(ValueError):
+                f.run_cases(self.root, {'initial_macho': self.binding}, 1001, 1001,
+                    memory_proc_root=12, ordinary_replacement=True, ordinary_inverse_lifetime=selection)
+            run_case.assert_not_called()
+        broken = copy.deepcopy(result)
+        broken['cases'].append(copy.deepcopy(broken['cases'][-1])); broken['case_count'] = 5
+        with self.assertRaises(ValueError): f.validate_result(broken, self.binding)
+        row = result['cases'][-1]['native_exec_observation']
+        row['events'] = [{**row['events'][0], 'generation': generation} for generation in range(1, 19)]
+        row['captures'][0]['generation'] = 9; row['captures'][1]['generation'] = 18
+        for sample in row['samples']: sample['generation'] = 18
+        row['detach']['generation'] = 18
+        f.validate_result(result, self.binding)
+        size = len(c.encoded(result))
+        self.assertLess(size, f.MAX_REPLACEMENT_RESULT)
+        with mock.patch.object(f, 'MAX_REPLACEMENT_RESULT', size - 1), self.assertRaises(ValueError):
+            f.validate_result(result, self.binding)
 
     def test_native_destruction_requires_two_exact_frees_and_active_controls(self):
         self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
@@ -1762,6 +1887,32 @@ class NativeDestructionReceiptControls:
                     'mechanism': 'forwarded-free-return', 'forwarding_control': True,
                     'retained_negative_control': True, 'task_freed': True, 'thread_freed': True, 'phase': phase})
         value.update(format=12, predecessor_native_destruction_observed=True)
+        return value
+
+
+class InverseLifetimeReceiptControls:
+    """Synthetic ordered lifetime joins only; native execution supplies evidence."""
+    @classmethod
+    def result(cls, binding):
+        value = OrdinaryReplacementReceiptControls.result(binding)
+        row = value['cases'][-1]
+        row['name'] = row['native']['case'] = c.INVERSE_LIFETIME_CASE
+        replacement = row['native']['ordinary_replacement']
+        replacement['ordinary_inverse_lifetime'] = {
+            'format': 1, 'scope': 'current-native-free-before-retained-predecessor-release',
+            **{key: replacement[key] for key in ('native_process', 'process_identity', 'attempt', 'image_sequence')},
+            **{key: True for key in ('forwarding_control', 'predecessor_current_observed', 'predecessor_refs_retained',
+                'replacement_current_observed', 'distinct_task_thread', 'replacement_refs_released',
+                'fixture_context_owners_released', 'current_task_freed', 'current_thread_freed',
+                'registries_retired_before_predecessor_release', 'predecessor_retained_negative',
+                'process_alive_while_predecessor_retained', 'thread_alive_while_predecessor_retained',
+                'predecessor_refs_released', 'predecessor_task_freed', 'predecessor_thread_freed',
+                'cpp_process_expired', 'cpp_thread_expired')},
+            **{key: False for key in ('all_old_work_retired', 'mach_observer_retirement_qualified',
+                                     'observer_reset_qualified')},
+            'own_task_refs_released': 2, 'own_thread_refs_released': 2,
+            'current_free_phase': 'after-guest-exit', 'predecessor_free_phase': 'after-current-free'}
+        value.update(format=13, ordinary_inverse_lifetime_observed=True)
         return value
 
 

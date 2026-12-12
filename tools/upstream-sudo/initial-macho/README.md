@@ -49,6 +49,48 @@ quiescence, Mach observer retirement and restricted startup remain unqualified.
 Linux event, signal-stop and detach semantics follow the public
 [ptrace(2) contract](https://man7.org/linux/man-pages/man2/ptrace.2.html).
 
+### Native lifetime profiles
+
+The managed-exec workflow builds two independently bound production cores.
+The `ordinary` profile selects `--ordinary-replacement-closed-stderr
+--ordinary-context-lifecycle`: binding format 10 and result format 12 retain
+five ordered cases within 48 KiB. Both ordinary cases observe exact native
+predecessor Task/Thread frees through the fixture's forwarding allocator
+observer, separately from the release of its owned references.
+
+The `inverse` profile selects `--ordinary-inverse-lifetime` with
+`--ordinary-replacement` and all earlier composed path-query flags. Binding
+format 11 and result format 13 contain four ordered cases within 32 KiB:
+signed, unsigned, tampered and `ordinary-replacement-inverse-lifetime`.
+The original initial controls execute in this profile too. It cannot combine
+with closed-stderr or the original context-lifecycle selection, and its core
+receipts cannot be relabeled as another profile.
+
+The inverse case retains the exact predecessor native Task and Thread across
+normal successor exit. At the replacement barrier it releases its current
+native references, drops its strong C++ Process/Thread owners and prevents
+later reacquisition. After exit it requires current native frees, retired
+registries, still-retained predecessor allocations and live weak C++ contexts.
+It then releases the predecessor references on the existing unborrowed kernel
+lane and requires both old native frees and separate C++ weak-owner expiration.
+Post-exit observation does not impersonate the exited guest. The existing
+retirement deadline bounds these observations; no new work drain is introduced.
+
+The strict nested inverse receipt records the first paired current-free
+observation as `after-guest-exit` and the paired predecessor observation as
+`after-current-free`. It does not impose an ordering between Task and Thread
+within either pair. Full outstanding-work retirement, Mach observers, selected
+fork, restricted startup and unmodified sudo remain separate gates.
+
+Each matrix job builds and validates its own exact source and native-link
+inventory, executes the two registered native message contracts, and runs its
+VM profile. The ordinary job runs the shared focused suite once. Per-profile
+concurrency groups prevent the sibling jobs from canceling each other; the
+existing time and output bounds, hosted-runner requirement and absence of
+caches/artifact uploads are unchanged. Acceptance requires the completed
+source-bound receipts; local controls and size estimates alone do not qualify
+the inverse guest case.
+
 ## Initial path-query profile
 
 `build.py --startup-pipe-streams --regular-file-read --directory-descriptions
@@ -69,8 +111,8 @@ byte count and digest. Each case has a `path_query_output` field; refused images
 must leave it null. `path_queries_qualified` requires the complete bound result,
 all earlier outputs, memory-owner retirement and fixture cleanup. A modeled
 receipt or focused local component test does not qualify guest execution.
-The current development instruction is to run only new local tests and avoid
-CI/CD; no workflow is added or launched by this profile work.
+The original path-query increment used local tests only. Subsequent authorized
+managed-exec validation runs this baseline inside its bounded hosted profiles.
 
 ## Initial directory-enumeration profile
 

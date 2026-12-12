@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   validate:
+    name: Native lifetime (${{ matrix.profile }})
     if: >-
       github.repository == 'burdettadam/darling' &&
       github.event.repository.private == false &&
@@ -18,11 +19,18 @@ jobs:
        (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci managed-exec]')))
     runs-on: ubuntu-26.04
     environment: ci-approval
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [ordinary, inverse]
+    env:
+      MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
     timeout-minutes: 240
     # Only admitted jobs enter this group; an ordinary unmarked push must not
     # cancel an explicitly requested validation already in progress.
+    # Each matrix profile has its own group so sibling jobs cannot cancel it.
     concurrency:
-      group: managed-exec-validation-${{ github.ref }}
+      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -65,6 +73,7 @@ jobs:
 
       - name: Run focused Server XNU and loader contracts
         id: focused
+        if: matrix.profile == 'ordinary'
         timeout-minutes: 20
         run: |
           set -euo pipefail
@@ -145,12 +154,17 @@ jobs:
         run: |
           set -euo pipefail
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          case "$MANAGED_EXEC_PROFILE" in
+            ordinary) lifetime_options=(--ordinary-replacement-closed-stderr --ordinary-context-lifecycle) ;;
+            inverse) lifetime_options=(--ordinary-inverse-lifetime) ;;
+            *) exit 64 ;;
+          esac
           timeout -s KILL 8100 python3 -I -B tools/upstream-sudo/initial-macho/build.py \
             --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
             --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 \
             --startup-pipe-streams --regular-file-read --directory-descriptions \
             --directory-enumeration --path-queries --ordinary-replacement \
-            --ordinary-replacement-closed-stderr --ordinary-context-lifecycle </dev/null
+            "${lifetime_options[@]}" </dev/null
 
       - name: Run native message queue contracts from the production build
         id: native_host
@@ -217,19 +231,27 @@ jobs:
           temporary = Path(os.environ['RUNNER_TEMP'])
           core = temporary / 'initial-macho-core-build'
           vm = temporary / ('composefs-vm-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
-          summary = ['# Managed exec validation', '', 'Source: `' + os.environ['GITHUB_SHA'] + '`.', '',
+          profile = os.environ.get('MANAGED_EXEC_PROFILE', 'ordinary')
+          summary = ['# Managed exec validation: ' + profile, '', 'Source: `' + os.environ['GITHUB_SHA'] + '`.', '',
                      '| Stage | Outcome |', '| --- | --- |']
           for name in ('dependencies', 'sources', 'focused', 'core', 'native_host', 'baseline'):
               outcome = os.environ.get(name.upper() + '_OUTCOME', '')
               if outcome not in ('success', 'failure', 'cancelled', 'skipped'):
                   outcome = 'unavailable'
               summary.append('| ' + name + ' | ' + outcome + ' |')
-          summary += ['', 'This retains the initial Mach-O path-query baseline and the original ordinary '
+          if profile == 'inverse':
+              scope = ('This separately bound profile runs the signed, unsigned and tampered initial controls, '
+                       'then ordinary replacement with current native objects freed before the retained predecessors. '
+                       'Its receipt also requires eventual Process/Thread weak-owner expiration. '
+                       'The ordinary profile runs the shared focused suite in this same workflow run. ')
+          else:
+              scope = ('This retains the initial Mach-O path-query baseline and the original ordinary '
                       'replacement case and the explicitly selected closed-stderr replacement, with owned '
                       'Task/Thread reference-release and exact predecessor deallocation observations in both ordinary cases. '
                       'A passing selected lifecycle receipt establishes the bounded handoff, owned-reference checks '
                       'and completed native predecessor frees for those cases. Its phase identifies the first sample '
-                      'of both frees. Retirement of all old work, Mach observers, restricted startup, selected native fork, '
+                      'of both frees. ')
+          summary += ['', scope + 'Retirement of all old work, Mach observers, restricted startup, selected native fork, '
                       'broader exec coverage and unmodified sudo remain separate gates. Production selection remains off.',
                       '', 'No caches or artifact uploads are used. Bounded log excerpts follow in this step; '
                       'each focused control also has a bounded log group in its execution step.']
@@ -254,7 +276,8 @@ jobs:
                   'initial_result_bytes': canonical_bytes(initial),
                   'initial_result_limit_bytes': {2: 24 * 1024, 3: 24 * 1024, 4: 24 * 1024,
                       5: 24 * 1024, 6: 24 * 1024, 7: 24 * 1024, 8: 32 * 1024,
-                      9: 32 * 1024, 10: 48 * 1024, 11: 48 * 1024, 12: 48 * 1024}.get(initial.get('format')),
+                      9: 32 * 1024, 10: 48 * 1024, 11: 48 * 1024, 12: 48 * 1024,
+                      13: 32 * 1024}.get(initial.get('format')),
                   'guest_stream_limit_bytes': 16 * 1024,
                   'actor_combined_output_limit_bytes': 128 * 1024,
                   'outer_file_limit_bytes': 2 * 1024 * 1024,
@@ -335,6 +358,8 @@ jobs:
                       raise ValueError('initial case list is missing or exceeds diagnostic bound')
                   print(json.dumps({'native_report_bytes': len(raw_native),
                                     'native_report_sha256': hashlib.sha256(raw_native).hexdigest(),
+                                    'profile': profile,
+                                    'initial_result_format': initial_report.get('format'),
                                     'case_count': len(cases),
                                     'receipt_boundaries': receipt_boundaries(authority_report, initial_report)}, sort_keys=True))
                   for case in cases:
