@@ -63,6 +63,24 @@ retaining ownership and malformed-input controls. The failed hosted attempt
 stopped before production, native CTests and guest execution; its evidence is
 preserved. The corrected component requires the complete hosted lane again.
 
+[Run 48922813160](https://github.com/burdettadam/darling/actions/runs/48922813160)
+then passed all 29 focused groups but failed the production Server build before
+native or guest execution. Its bounded head/tail output omitted the compiler
+diagnostic. A local syntax compilation of the actual Server source identified
+a protection-query caller using the previous method signature; this is a
+reproduced source defect, not a reconstruction of the missing log. The full
+production and guest lane remains required after the integration correction.
+
+Server `c0515b7f45314a4d8281f4274fc418a81cb0c4b8` adapts the new
+executable-protection scan to the existing owned mapping-work path. Local GCC
+syntax checking passes for all 46 actual C++ target translation units, and the
+actual-source region fixture passes 46 UBSan controls. The optional ASan fixture
+retains the same earlier mapping-snapshot mismatch as the published baseline;
+its new controls pass. These local results do not establish a linked runtime.
+The root workflow also gains a tested, bounded diagnostic selector that extracts
+compiler/linker context from the completed log before reporting wrapper errors.
+The original missing diagnostic remains unknown.
+
 Focused merge controls pass for Server execution/lifetime/registration and
 protocol handling, XNU paths and metadata, loader execution/held-image/startup
 and callback metadata, and resource producer/install policy. Selected-root and
@@ -76,7 +94,7 @@ Their setup uses checked nonblocking datagrams so a queue limit cannot leave the
 fixture waiting for itself. The focused lane also executes the complete
 readonly-descriptor profile and XNU S2C receive controls. Hosted controls must
 pass; local socket/process-memory restrictions are not treated as successes.
-The combined lane contains 29 focused groups, production build, two native
+The combined lane contains 30 focused groups, production build, two native
 contracts, and the existing five guest cases.
 
 Restricted startup and production activation remain OFF. The historical full

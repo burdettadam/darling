@@ -92,6 +92,7 @@ jobs:
             printf '\n::%s::\n::endgroup::\n' "$token"
           }
           run_check initial-macho-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+          run_check build-diagnostics python3 -I -B tools/upstream-sudo/tests/build-diagnostics.py
           run_check vm-contract python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
           run_check startup-receipt python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py ExactDetailCompaction
           run_check native-exec-observer python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py
@@ -208,6 +209,7 @@ jobs:
           import json
           import os
           from pathlib import Path
+          import runpy
           import uuid
 
           temporary = Path(os.environ['RUNNER_TEMP'])
@@ -420,6 +422,20 @@ jobs:
               if shown == 32 or not path.is_file() or path.is_symlink():
                   continue
               shown += 1
+              if path == core / 'build.log' and os.environ.get('CORE_OUTCOME') == 'failure':
+                  # A parallel build can hide its first error outside head/tail.
+                  # Scan the original log, but print at most 32 KiB of windows.
+                  token = uuid.uuid4().hex
+                  print('::group::' + str(path.relative_to(temporary)) + ' error windows')
+                  print('::stop-commands::' + token)
+                  try:
+                      helper = Path(os.environ['GITHUB_WORKSPACE']) / 'tools/upstream-sudo/build-diagnostics.py'
+                      render = runpy.run_path(str(helper))['render_build_diagnostics']
+                      print(render(path), end='')
+                  except (OSError, ValueError) as error:
+                      print('Build error windows unavailable: ' + str(error))
+                  print('::' + token + '::')
+                  print('::endgroup::')
               with path.open('rb') as stream:
                   size = os.fstat(stream.fileno()).st_size
                   if size <= 65536:

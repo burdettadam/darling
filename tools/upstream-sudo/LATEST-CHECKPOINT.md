@@ -21,7 +21,7 @@ upstream root `6776afab165038dc55b32990c13c8737a12721eb` into previously tested 
 
 | Component | Commit |
 | --- | --- |
-| Server | `33bc62cef41aee824b5ed1ba012cecd86443d5a0` |
+| Server | `c0515b7f45314a4d8281f4274fc418a81cb0c4b8` |
 | XNU | `cbe353c67b2b6bb9f2829d68db0a7984a917bc3f` |
 | dyld | `64b0df92d6844e12d9a59480d2315052098454db` |
 | Libc | `17773d855960ebfc35169fadb7060c89c46037fa` |
@@ -52,10 +52,25 @@ allocation-free generated transfer and the separate call-storage failure boundar
 production descriptor code changed in this correction. The failed run did not
 execute its production build, native CTests or guest cases.
 
+The subsequent [run 48922813160](https://github.com/burdettadam/darling/actions/runs/48922813160)
+passed all 29 focused groups, including 463 transport and 61 constructor checks,
+then failed in the production Server build. Native CTests and guest cases were
+skipped. The captured head/tail log slices omitted the compiler diagnostic;
+local compilation of the actual Server source subsequently identified an
+upstream protection-query caller still using the previous method signature.
+This failure and the diagnostic limitation remain part of the validation record.
+
 The current cohort follows root merge
-`4b14a731eccb623515da61ebb9b98bc4dc356ec1` and selects the corrected Server fixture.
-The combined merge has focused local evidence but is not yet a fully validated
-runtime. Its next CI lane executes 29 focused groups, builds the actual production
+`4b14a731eccb623515da61ebb9b98bc4dc356ec1` and retry
+`2bf6f30bd3d13d9f78cb7762f09cf4c8d965d55d`. It selects the corrected constructor
+fixture and adapts the protection-region scan to the existing owned mapping-work
+path. All 46 actual Server C++ translation units pass local GCC syntax checking,
+and its 46 UBSan region controls pass. These checks do not replace the hosted
+production build. The workflow now retains bounded compiler/linker context from
+the full build log, with a separately tested diagnostic selector.
+
+The combined merge is not yet a fully validated runtime. Its next CI lane
+executes 30 focused groups, builds the actual production
 core, runs two native datagram contracts, and repeats all five guest cases. Locally
 restricted Unix sockets and process-memory operations remain explicit CI gates.
 This checkpoint does not claim full sudo/plugin or privilege-transition
