@@ -16,6 +16,9 @@ The Server source is `1c6647912fa64a82baa906473628a1242d72cab9`, tree
 
 Local validation covers the accumulated v36/v37 work and this increment.
 The full production build and fixed-VM run are pending at this source checkpoint.
+The subsequent fixture correction and successful exact-source full run are
+recorded in [the completed validation report](NATIVE-PATH-VALIDATION-2026-12-11.md);
+the preparation state and local attempts below remain historical evidence.
 Unmodified sudo remains **NOT_QUALIFIED: 9 passed / 10 failed / 5 not run**.
 Restricted startup and production activation remain **OFF**.
 

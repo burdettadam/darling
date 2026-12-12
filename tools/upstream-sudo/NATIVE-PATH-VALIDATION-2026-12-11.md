@@ -7,7 +7,9 @@ The user explicitly authorized tests and CI after the v38 feature batch. The
 describes the new behavior and the two preceding accumulated feature batches.
 The first full CI run passed its focused controls and production compilation,
 then found an outdated execution context in the native Server test fixture.
-The fixture correction is published; a new full run is required at this checkpoint.
+The fixture correction and its full follow-up run are complete. The exact-source
+result below supersedes the pending state recorded when the correction was
+published; the first failed run remains a separate failure.
 
 Unmodified sudo remains **NOT_QUALIFIED: 9 passed / 10 failed / 5 not run**.
 Restricted startup and production activation remain **OFF**.
@@ -65,14 +67,36 @@ truncation. Its existing failure-preservation control passed with exact-error,
 multibyte, truncated, missing and malformed diagnostic cases. Deadlines, verdict
 rules, qualification checks and production provenance checks are unchanged.
 
-## Required follow-up
+## Completed follow-up
 
-Run the same full managed-exec lane against the corrected source. Record the
-new exact root and Server identities and inspect all five ordered case receipts:
-signed, unsigned, tampered, ordinary replacement, and replacement with closed
-stderr. Negative controls must retain their expected refusals. The two ordinary
-cases must retain their owned Task/Thread reference-release observations and
-cleanup joins. A green host suite or successful build alone is insufficient.
+[Run 48898823353](https://github.com/burdettadam/darling/actions/runs/48898823353),
+job `150384260746`, attempt 1, succeeded at root
+`77d9e17b63f5c8a4cda299a6782270b7173a0808`, tree
+`424ad1c99eeb2c9790e5f948fbeef615acde2773`, and Server
+`54900977c63ea58450a88b7c497735f05289cbb6`. XNU remains
+`96b5c80398cfea7bf3055ef350c2bbe5cfdf0393`.
+
+All 26 focused commands, the actual production core build, and all five ordered
+guest cases passed on Linux `7.3.7-070307-generic`. Signed execution completed;
+unsigned and tampered inputs retained their expected refusals. Both ordinary
+replacement cases preserved credentials, observed distinct owned contexts,
+released their two Task and two Thread retains, and preserved the replacement
+after those releases. The closed-stderr case retained `[1,1,0]` at Admit and
+Confirm. All five cases completed their child, registry, namespace and fixture
+cleanup contracts.
+
+The corrected counted-read fixture completed in both joined host and guest
+reports: its full read delivered six bytes, its short read delivered eight and
+advanced the cursor only to fourteen, fault and zero-length operations preserved
+fourteen, and EOF remained at source size forty-two. This is the existing
+anonymous fixture observation, not a general public-read qualification.
+
+The complete terminal log and source/receipt audit are retained in the private
+recovery record. Eight smaller printed reports were recovered byte-for-byte;
+all five bounded guest projections were inspected. The large native report was
+printed only as head/tail excerpts, so its omitted body is not reconstructed.
+The namespace producer used 253,053 of 256,000 bytes; transport limits and
+qualification boundaries remain unchanged.
 
 Final predecessor destruction, all-old-work completion, observer retirement,
 restricted activation, selected native fork and full sudo/plugin execution
