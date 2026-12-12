@@ -52,6 +52,7 @@ defaults:
 
 jobs:
   build:
+    if: github.repository == 'darlinghq/darling'
     name: Build ${{ inputs.arch }}
     runs-on: ${{ inputs.runs-on }}
     container: ${{ fromJSON(inputs.container) }}

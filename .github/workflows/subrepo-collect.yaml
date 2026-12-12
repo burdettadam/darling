@@ -26,9 +26,7 @@ jobs:
   # The same gate as in actions.yaml: branches of this repository wait for approval in the
   # ci-approval environment, pushes to the default branch and pull requests from forks do not.
   approval:
-    if: >-
-      !(github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) &&
-      !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)
+    if: github.repository == 'darlinghq/darling' && (!(github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) && !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository))
     runs-on: ubuntu-latest
     environment: ci-approval
     steps:
@@ -37,8 +35,8 @@ jobs:
   # The image the unit jobs run in (null when it is not there and cannot be built: the jobs then install the
   # dependencies themselves).
   image:
+    if: github.repository == 'darlinghq/darling' && (!cancelled() && (needs.approval.result == 'success' || needs.approval.result == 'skipped'))
     needs: approval
-    if: ${{ !cancelled() && (needs.approval.result == 'success' || needs.approval.result == 'skipped') }}
     permissions:
       contents: read
       packages: write
@@ -46,8 +44,8 @@ jobs:
 
   # Computes the key of every unit and slice and asks the store which ones it has.
   plan:
+    if: github.repository == 'darlinghq/darling' && (!cancelled() && (needs.approval.result == 'success' || needs.approval.result == 'skipped'))
     needs: [approval, image]
-    if: ${{ !cancelled() && (needs.approval.result == 'success' || needs.approval.result == 'skipped') }}
     runs-on: ubuntu-latest
     outputs:
       x86_64: ${{ steps.plan.outputs.x86_64 }}
@@ -85,9 +83,9 @@ jobs:
         path: plan.json
 
   x86_64:
+    if: github.repository == 'darlinghq/darling' && (needs.plan.result == 'success')
     name: Slice x86_64
     needs: [plan, image]
-    if: ${{ needs.plan.result == 'success' }}
     permissions:
       contents: write
     uses: ./.github/workflows/subrepo-arch.yaml
@@ -101,9 +99,9 @@ jobs:
       container: ${{ needs.image.outputs.container }}
 
   arm64:
+    if: github.repository == 'darlinghq/darling' && (needs.plan.result == 'success')
     name: Slice arm64
     needs: [plan, image]
-    if: ${{ needs.plan.result == 'success' }}
     permissions:
       contents: write
     uses: ./.github/workflows/subrepo-arch.yaml
@@ -117,9 +115,9 @@ jobs:
       container: ${{ needs.image.outputs.container }}
 
   i386:
+    if: github.repository == 'darlinghq/darling' && (needs.plan.result == 'success')
     name: Slice i386
     needs: [plan, image]
-    if: ${{ needs.plan.result == 'success' }}
     permissions:
       contents: write
     uses: ./.github/workflows/subrepo-arch.yaml
@@ -133,9 +131,9 @@ jobs:
       container: ${{ needs.image.outputs.container }}
 
   native:
+    if: github.repository == 'darlinghq/darling' && (needs.plan.result == 'success' && needs.plan.outputs.native != '[]')
     name: Native ${{ matrix.arch }}
     needs: [plan, image]
-    if: ${{ needs.plan.result == 'success' && needs.plan.outputs.native != '[]' }}
     strategy:
       fail-fast: false
       matrix:
@@ -155,11 +153,9 @@ jobs:
       container: ${{ matrix.arch == 'arm64' && needs.image.outputs.container-arm64 || needs.image.outputs.container }}
 
   collect-native-arm64:
+    if: github.repository == 'darlinghq/darling' && (!cancelled() && needs.plan.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled'))
     name: Package darling-core-native (arm64)
     needs: [plan, image, native]
-    if: >-
-      ${{ !cancelled() && needs.plan.result == 'success' &&
-      !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
     runs-on: ubuntu-24.04-arm
     container: ${{ fromJSON(needs.image.outputs.container-arm64) }}
     steps:
@@ -211,11 +207,9 @@ jobs:
         path: dist-arm64/
 
   collect:
+    if: github.repository == 'darlinghq/darling' && (!cancelled() && needs.plan.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled'))
     name: Collect subrepo artifacts
     needs: [plan, x86_64, arm64, i386, native, collect-native-arm64]
-    if: >-
-      ${{ !cancelled() && needs.plan.result == 'success' &&
-      !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
     runs-on: ubuntu-latest
     steps:
     - name: Checkout Darling

@@ -100,6 +100,7 @@ env:
 
 jobs:
   fex-shim:
+    if: github.repository == 'darlinghq/darling'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     steps:

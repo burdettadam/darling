@@ -74,6 +74,7 @@ permissions:
 
 jobs:
   ppc-interp:
+    if: github.repository == 'darlinghq/darling'
     name: ppc-interp (${{ matrix.arch }})
     runs-on: ${{ matrix.runs-on }}
     timeout-minutes: 30

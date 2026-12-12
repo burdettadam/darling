@@ -107,6 +107,7 @@ permissions:
 
 jobs:
   emu-unit-tests:
+    if: github.repository == 'darlinghq/darling'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 15
     steps:

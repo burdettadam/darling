@@ -43,6 +43,7 @@ permissions:
 
 jobs:
   build-ppc:
+    if: github.repository == 'darlinghq/darling'
     name: Build the ppc slice
     runs-on: ubuntu-24.04
     timeout-minutes: 340
