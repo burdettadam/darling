@@ -155,12 +155,6 @@ void* FPShowHideFontPanel(void)
     return NULL;
 }
 
-void* GetColor(void)
-{
-    if (verbose) puts("STUB: GetColor called");
-    return NULL;
-}
-
 void* GetHandleApplicationEventsUPP(void)
 {
     if (verbose) puts("STUB: GetHandleApplicationEventsUPP called");
@@ -243,7 +237,9 @@ void* _SoftLinkingLoadBundleFromLocation(void)
 
 #import <Foundation/Foundation.h>
 #import <objc/message.h>
+#include <string.h>
 #include <dlfcn.h>
+#include <pthread.h>
 
 // NPickColor() shows the colour panel of the application framework, which is not linked: the Carbon framework
 // loads it when a colour is first picked, as it does for Navigation Services. The panel is run as a modal
@@ -328,19 +324,24 @@ static BOOL readColor(id color, RGBColor* rgb)
 	return YES;
 }
 
+static BOOL appKitLoaded;
+static pthread_once_t appKitOnce = PTHREAD_ONCE_INIT;
+
+static void loadAppKit(void)
+{
+	appKitLoaded = dlopen("/System/Library/Frameworks/AppKit.framework/AppKit", RTLD_LAZY | RTLD_GLOBAL) != NULL;
+}
+
 static BOOL runColorPanel(NColorPickerInfo* info)
 {
-	static dispatch_once_t once;
-	static BOOL loaded;
 	BOOL accepted = NO;
+	NSAutoreleasePool* pool;
 
-	dispatch_once(&once, ^{
-		loaded = dlopen("/System/Library/Frameworks/AppKit.framework/AppKit", RTLD_LAZY | RTLD_GLOBAL) != NULL;
-	});
-	if (!loaded)
+	pthread_once(&appKitOnce, loadAppKit);
+	if (!appKitLoaded)
 		return NO;
 
-	@autoreleasepool
+	pool = [[NSAutoreleasePool alloc] init];
 	{
 		Class panelClass = NSClassFromString(@"NSColorPanel");
 		id app = ((id (*)(id, SEL)) objc_msgSend)(NSClassFromString(@"NSApplication"), @selector(sharedApplication));
@@ -349,7 +350,11 @@ static BOOL runColorPanel(NColorPickerInfo* info)
 		CFStringRef prompt = CFStringCreateWithPascalString(NULL, info->prompt, kCFStringEncodingMacRoman);
 
 		if (!panelClass || !app)
+		{
+			[buttons release];
+			[pool drain];
 			return NO;
+		}
 		panel = ((id (*)(id, SEL)) objc_msgSend)(panelClass, @selector(sharedColorPanel));
 		((void (*)(id, SEL, id)) objc_msgSend)(panel, @selector(setColor:), makeColor(&info->theColor.color.rgb));
 		if (prompt && CFStringGetLength(prompt) > 0)
@@ -380,6 +385,7 @@ static BOOL runColorPanel(NColorPickerInfo* info)
 		((void (*)(id, SEL, id)) objc_msgSend)(panel, @selector(setAccessoryView:), nil);
 		[buttons release];
 	}
+	[pool drain];
 	return accepted;
 }
 
@@ -390,6 +396,26 @@ OSErr NPickColor(NColorPickerInfo* theColorInfo)
 		return paramErr;
 	theColorInfo->newColorChosen = runColorPanel(theColorInfo);
 	return noErr;
+}
+
+Boolean GetColor(Point where, ConstStr255Param prompt, const RGBColor* inColor, RGBColor* outColor)
+{
+	NColorPickerInfo info;
+
+	if (inColor == NULL || outColor == NULL)
+		return false;
+	memset(&info, 0, sizeof(info));
+	info.theColor.color.rgb = *inColor;
+	info.placeWhere = (where.h == 0 && where.v == 0) ? kCenterOnMainScreen : kAtSpecifiedOrigin;
+	info.dialogOrigin = where;
+	if (prompt != NULL)
+		memcpy(info.prompt, prompt, (size_t) prompt[0] + 1);
+	if (NPickColor(&info) == noErr && info.newColorChosen) {
+		*outColor = info.theColor.color.rgb;
+		return true;
+	}
+	*outColor = *inColor;
+	return false;
 }
 
 #undef NewNColorChangedUPP

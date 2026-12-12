@@ -72,6 +72,7 @@ class FrameworkInstallOwnership(unittest.TestCase):
                 .replace('include(darling_framework)\n', 'include(' + literal(FRAMEWORK_MODULE) + ')\n')
                 .replace('${CMAKE_CURRENT_BINARY_DIR}/fixture.c', '${CMAKE_BINARY_DIR}/fixture.c')
                 + 'include(' + literal(OWNERSHIP_MODULE) + ')\n'
+                'include(darling_unit)\n'
                 'function(target_link_libraries)\nendfunction()\n')
 
     def configure(self, body, **options):

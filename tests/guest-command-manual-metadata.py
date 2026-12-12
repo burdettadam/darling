@@ -56,7 +56,8 @@ class CommandManualMetadata(unittest.TestCase):
         source = (POLICY_ROOT / 'src/CMakeLists.txt').read_text()
         expression = (r'(?m)^([ \t]*darling_declare_guest_resource_metadata\(FAMILY '
                       + re.escape(family) + r' COMPONENT "\$\{CMAKE_INSTALL_DEFAULT_COMPONENT_NAME\}"\)\n)'
-                      + r'[ \t]*add_subdirectory\(external/' + re.escape(FAMILIES[family][0]) + r'\)')
+                      + r'[ \t]*(?:add_subdirectory\(|darling_add_unit\('
+                      + re.escape(FAMILIES[family][0]) + r' )external/' + re.escape(FAMILIES[family][0]) + r'\)')
         found = re.search(expression, source)
         return found.group(1) if found else ''
 

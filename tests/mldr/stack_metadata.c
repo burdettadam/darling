@@ -1,0 +1,142 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Actual stack construction with controlled elf_calls providers. These host
+ * controls cover the published byte extent and independent Apple strings;
+ * they do not execute a guest instruction or emulate a selected operation.
+ */
+#define _GNU_SOURCE
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+
+#ifndef MLDR_METADATA_32
+#define MLDR_METADATA_32 0
+#endif
+
+#if MLDR_METADATA_32
+#define GEN_32BIT
+#define DARLING_EMU_GUEST_I386 1
+#define DARLING_EMU_GUEST_PPC 1
+#else
+#define GEN_64BIT
+#define DARLING_EMU_GUEST_ARM64 1
+#endif
+#include "loader.h"
+#include "elfcalls/elfcalls.h"
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#pragma GCC diagnostic ignored "-Wsign-compare"
+#include "stack.c"
+#pragma GCC diagnostic pop
+
+static unsigned checks, failures;
+#define CHECK(value, label) do { ++checks; if (!(value)) { ++failures; \
+    printf("FAIL: %s\n", label); } else printf("PASS: %s\n", label); } while (0)
+
+static const char* selected_root(void) { return "/controlled/runtime"; }
+void elfcalls_make(struct elf_calls* calls) {
+    memset(calls, 0, sizeof(*calls));
+    calls->selected_runtime_root_contract = MLDR_SELECTED_RUNTIME_ROOT_CONTRACT;
+    calls->selected_runtime_root = selected_root;
+}
+#if MLDR_METADATA_32
+uint32_t emu_elfcalls32_table(const struct elf_calls* calls) { (void)calls; return 0x10000; }
+uint32_t emu_elfcalls32_ppc_table(const struct elf_calls* calls) { (void)calls; return 0x10000; }
+#else
+static struct arm64_elf_calls arm64_table;
+uintptr_t emu_arm64_elfcalls(const struct elf_calls* calls) {
+    (void)calls; memset(&arm64_table, 0, sizeof(arm64_table));
+    return (uintptr_t)&arm64_table;
+}
+#if defined(__aarch64__)
+uintptr_t __darling_arm64_tsd_slot_offset(void) { return 0x10; }
+bool __darling_arm64_rseq_cpu_offset(intptr_t* value) { (void)value; return false; }
+#endif
+#endif
+
+static uintptr_t stack_word(const void* stack, size_t index, bool big_endian) {
+#if MLDR_METADATA_32
+    uint32_t word; memcpy(&word, (const char*)stack + index * sizeof(word), sizeof(word));
+    return big_endian ? __builtin_bswap32(word) : word;
+#else
+    unsigned long word; (void)big_endian;
+    memcpy(&word, (const char*)stack + index * sizeof(word), sizeof(word)); return word;
+#endif
+}
+
+static void run_case(bool emulated, bool dylinker, bool big_endian) {
+    const size_t size = 1 << 20;
+    void* memory = mmap((void*)0x30000000, size, PROT_READ | PROT_WRITE,
+        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (memory == MAP_FAILED || (MLDR_METADATA_32 && (uintptr_t)memory + size > UINT32_MAX)) abort();
+    memset(memory, 0xa5, size);
+    char* arguments[] = {"guest", NULL};
+    char* environment[] = {"KEY=value", NULL};
+    struct load_results lr = {.stack_top = (uintptr_t)memory + size, .stack_map_size = size,
+        .argv = arguments, .argc = 1, .envp = environment, .envc = 1, .kernfd = 19,
+        .mh = 0x1234, .has_dylinker = dylinker, .exec_path_is_guest = true,
+        .root_path = "/private/runtime", .root_path_length = 16};
+#if MLDR_METADATA_32
+    lr.cputype = big_endian ? CPU_TYPE_POWERPC : CPU_TYPE_X86;
+    lr.emulated_ppc = big_endian; lr.emulated_i386 = !big_endian;
+    setup_stack32("/guest/program", &lr);
+    size_t expected_size = 36 * sizeof(uint32_t);
+    size_t expected_count = 4;
+#else
+    lr.emulated_arm64 = emulated;
+    setup_stack64("/guest/program", &lr);
+    size_t expected_size = emulated ? (dylinker ? sizeof(struct arm64_elf_calls) : 0) : sizeof(struct elf_calls);
+    size_t expected_count = 4 + (emulated && dylinker);
+#if defined(__aarch64__)
+    expected_count = 5;
+#endif
+#endif
+    const void* stack = (const void*)(uintptr_t)lr.stack_top;
+    size_t first = !MLDR_METADATA_32 && emulated && !dylinker ? 0 : 1;
+    CHECK(stack_word(stack, first, big_endian) == 1, "argument count follows the selected Mach header layout");
+    size_t cursor = first + 1 + 2 + 2;
+    size_t count = 0, sizes = 0, tsds = 0, paths = 0;
+    bool size_matches = false, tsd_matches = false;
+    uintptr_t pointer;
+    while ((pointer = stack_word(stack, cursor++, big_endian)) != 0 && count < 8) {
+        const char* value = (const char*)pointer;
+        if (pointer < (uintptr_t)memory || pointer >= (uintptr_t)memory + size ||
+            !memchr(value, 0, (uintptr_t)memory + size - pointer)) abort();
+        if (!strncmp(value, "elf_calls_size=", 15)) {
+            ++sizes; size_matches = strtoull(value + 15, NULL, 16) == expected_size;
+        }
+        if (!strncmp(value, "darling_tsd_slot_offset=", 24)) {
+            ++tsds;
+#if !MLDR_METADATA_32
+            tsd_matches = strtoull(value + 24, NULL, 16) ==
+#if defined(__aarch64__)
+                0x10;
+#else
+                EMU_ARM64_TSD_SLOT_OFFSET;
+#endif
+#endif
+        }
+        if (!strcmp(value, "executable_path=/guest/program")) ++paths;
+        ++count;
+    }
+    CHECK(pointer == 0 && count == expected_count, "Apple vector is packed and terminates at its selected extent");
+    CHECK(sizes == 1 && size_matches, "one size entry describes the actual native or guest callback table");
+    CHECK(paths == 1, "guest executable metadata remains independent of the native runtime root");
+    CHECK(tsds == expected_count - 4 && (!tsds || tsd_matches), "table size and optional TSD strings remain distinct and intact");
+    munmap(memory, size);
+}
+
+int main(void) {
+#if MLDR_METADATA_32
+    run_case(true, true, false);
+    run_case(true, true, true);
+#else
+    run_case(false, true, false);
+    run_case(true, true, false);
+    run_case(true, false, false);
+#endif
+    printf("stack metadata checks=%u failures=%u\n", checks, failures);
+    return failures ? 1 : 0;
+}

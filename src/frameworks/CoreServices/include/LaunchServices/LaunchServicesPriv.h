@@ -63,6 +63,12 @@ extern const CFStringRef _kLSPIDKey;
 // Key of the options dictionary of the private open calls: a true value opens
 // the item without bringing the application to the front.
 extern const CFStringRef _kLSOpenOptionBackgroundLaunchKey;
+
+// Declared as in WebKit's LaunchServicesSPI.h.
+extern const CFStringRef _kLSOpenOptionActivateKey;
+extern const CFStringRef _kLSOpenOptionPreferRunningInstanceKey;
+extern const CFStringRef _kLSAuditTokenKey;
+
 extern const CFStringRef _kLSExecutablePathKey;
 extern const CFStringRef _kLSCheckInTimeKey;
 extern const CFStringRef _kLSDisplayNameKey;
@@ -97,7 +103,12 @@ OSStatus _LSSetApplicationInformationItem(LSSessionID sessionID, LSASNRef asn, C
 // no such application exists (or has never been tracked).
 LSASNRef _LSCopyFrontApplication(LSSessionID sessionID);
 
+#ifdef __BLOCKS__
 typedef bool (^LSServerConnectionAllowedBlock) ( CFDictionaryRef optionsRef );
+#else
+// (a block pointer, of which code built without Blocks can only pass NULL)
+typedef const void* LSServerConnectionAllowedBlock;
+#endif
 void _LSSetApplicationLaunchServicesServerConnectionStatus(uint64_t flags, LSServerConnectionAllowedBlock block);
 
 CFTypeRef _LSCopyApplicationInformationItem(LSSessionID sessionID, CFTypeRef asn, CFStringRef what);
@@ -107,6 +118,11 @@ CFDictionaryRef _LSCopyApplicationInformation(LSSessionID sessionID, CFTypeRef a
 LSASNRef _LSASNCreateWithPid(CFAllocatorRef allocator, pid_t pid);
 
 OSStatus _LSLaunchApplication(CFURLRef appPath);
+
+// Open URLs with optional arguments and environment for any newly launched application.
+// When requested, the PID identifies the same application as outLaunchedURL, or is zero if no guest app handled the request.
+OSStatus _LSOpenFromURLSpecWithParameters(const LSLaunchURLSpec *spec, CFArrayRef argv,
+    CFDictionaryRef environment, CFURLRef *outLaunchedURL, pid_t *outApplicationPID);
 
 // Shows a file or folder in the host desktop's file manager (the folder containing it with the item selected when
 // reveal is set, otherwise the item opened). No file manager lives in the prefix, so this reaches the host through the

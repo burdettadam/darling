@@ -44,6 +44,15 @@ function(darling_declare_guest_resource_metadata)
     else()
         message(FATAL_ERROR "Resource source inventory: unknown resource family")
     endif()
+    # Imported/skipped build units do not run this producer's install rules.
+    # Do not emit a source declaration for payload absent from this install.
+    set(unit "${module}")
+    if(module STREQUAL "libc")
+        set(unit "core")
+    endif()
+    if("${unit}" IN_LIST DARLING_PREBUILT_UNITS OR "${unit}" IN_LIST DARLING_SKIP_UNITS)
+        return()
+    endif()
     if(NOT DARLING_BUILD_MACHO OR
         ((family STREQUAL "libc-locales" OR family STREQUAL "file-magic") AND DARLING_NO_EXECUTABLES))
         return()

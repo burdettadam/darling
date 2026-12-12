@@ -120,10 +120,11 @@ class ResourceMetadata(unittest.TestCase):
     def hook(self, family):
         source = (POLICY_ROOT / 'src/CMakeLists.txt').read_text()
         producer = 'libc' if family == 'libc-locales' else FAMILIES[family][1]
+        unit = 'core' if family == 'libc-locales' else FAMILIES[family][0]
         expression = (r'(?m)^([ \t]*darling_declare_guest_resource_metadata\(FAMILY '
                       + re.escape(family) + r' COMPONENT "\$\{CMAKE_INSTALL_DEFAULT_COMPONENT_NAME\}"\)\n)'
                       + r'(?:[ \t]*endif\(\)\n)?'
-                      + r'[ \t]*(?:add_subdirectory\(|darling_add_unit\(core )external/'
+                      + r'[ \t]*(?:add_subdirectory\(|darling_add_unit\(' + re.escape(unit) + r' )external/'
                       + re.escape(producer) + r'\)')
         match = re.search(expression, source)
         # An exact previous root has no hook. Let it install the real producer
@@ -247,6 +248,42 @@ class ResourceMetadata(unittest.TestCase):
         (directory / 'tree').chmod(0o700)
         (directory / 'metadata').chmod(0o700)
         return directory
+
+    def test_actual_libc_producer_preserves_locale_policy_and_checks_both_inputs(self):
+        self.assertNotEqual(os.geteuid(), 0, 'use an ordinary native installer for this control')
+        families = ('libc-locales',)
+        baseline = self.configure(families=families, policy=False)
+        previous = self.fixture.install(baseline)
+        native = native_snapshot(previous / 'libexec/darling')
+        project = self.configure(families=families)
+        current = self.fixture.install(project, 'core')
+        self.assertEqual(native_snapshot(current / 'libexec/darling'), native)
+        catalog = self.records(current)
+        inventory = INVENTORIES['libc-locales']
+        self.assertEqual(len(inventory['outputs']), 1683)
+        self.assertEqual(set(catalog), set(ALL_PARENTS) | {row['path'] for row in inventory['outputs']})
+        for row in inventory['outputs']:
+            entry = catalog[row['path']]
+            self.assertEqual((entry['type'], entry['uid'], entry['gid']), (row['type'], 0, 0))
+            self.assertEqual(entry['mode'], {'directory': '0755', 'file': '0644', 'symlink': '0777'}[row['type']])
+            if row['type'] == 'symlink':
+                self.assertEqual(entry['target'], row['target'])
+        for relative in ('CMakeLists.txt', 'locale/CMakeLists.txt'):
+            with self.subTest(bound_producer=relative):
+                source = project.source / 'src/external/libc' / relative
+                original = source.read_bytes()
+                source.write_bytes(original + b'\n# changed after source review\n')
+                stage = self.fixture.root / ('refused-' + relative.replace('/', '-'))
+                result = self.fixture.command(declarations.CMAKE, '-DCOMPONENT=core', '-P',
+                    project.build / 'cmake_install.cmake', env={'DESTDIR': str(stage)})
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('Resource source inventory:', result.stdout)
+                self.assertFalse((stage / project.prefix.relative_to('/') / 'libexec/darling/usr/share/locale').exists())
+                source.write_bytes(original)
+        disabled = self.configure(families=families, no_executables=True)
+        omitted = self.fixture.install(disabled, 'core')
+        self.assertFalse((omitted / 'libexec/darling/usr/share/locale').exists())
+        self.assertFalse(any(name.startswith('usr/share/locale') for name in self.records(omitted)))
 
     def test_actual_producers_keep_native_outputs_and_complete_6558_entries(self):
         self.assertNotEqual(os.geteuid(), 0, 'use an ordinary native installer for this control')

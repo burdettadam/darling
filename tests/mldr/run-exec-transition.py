@@ -46,6 +46,7 @@ def main():
     source = read('src/startup/mldr/mldr.c')
     threads = read('src/startup/mldr/elfcalls/threads.c')
     initial_image = 'mldr_initial_image_from_env' in source
+    external_emulator = bool(function(source, 'maybe_exec_external_emulator', optional=True))
     with tempfile.TemporaryDirectory(prefix='darling-loader-exec-') as temporary:
         work = Path(temporary)
         staged = work / 'loader'
@@ -53,6 +54,12 @@ def main():
         for relative in ['loader.h', 'stack.c', 'elfcalls/elfcalls.h', 'fat_slice.h', 'fat_slice.c',
                          'image_protection.h', 'image_protection.c']:
             (staged / relative).write_text(read('src/startup/mldr/' + relative))
+        if external_emulator:
+            (staged / 'emu').mkdir()
+            for relative in ('emu/emu_external.h', 'emu/emu_external.c', 'exec_target.h', 'exec_target.c',
+                             'emu/emu_bridge.h', 'emu/emu_elfcalls32.h', 'emu/arm64/emu_arm64.h'):
+                (staged / relative).parent.mkdir(parents=True, exist_ok=True)
+                (staged / relative).write_text(read('src/startup/mldr/' + relative))
         if initial_image:
             for relative in ('initial_image.h', 'initial_image.c'):
                 (staged / relative).write_text(read('src/startup/mldr/' + relative))
@@ -69,7 +76,10 @@ def main():
         image_protocol = bool(function(source, 'load_from_fd', optional=True))
         ptrauth_result = bool(re.search(r'static\s+bool\s+maybe_disable_ptrauth\(bool\s+arm64e\)', source))
         (work / 'registration.inc').write_text(checkin + function(source, 'setup_space'))
-        (work / 'retry.inc').write_text(function(source, 'ensure_top_range_free') + function(source, 'reexec32'))
+        retry = function(source, 'ensure_top_range_free') + function(source, 'reexec32', optional=True)
+        if external_emulator:
+            retry += function(source, 'host_runs_cputype') + function(source, 'env_get') + function(source, 'maybe_exec_external_emulator')
+        (work / 'retry.inc').write_text(retry)
         (work / 'main.inc').write_text(function(source, 'main'))
         (work / 'termination.inc').write_text(function(threads, '__darling_thread_terminate'))
         (work / 'image-load.inc').write_text(function(source, 'load') +
@@ -88,10 +98,13 @@ def main():
                    '-DMLDR_HAS_STANDARD_PLAN=' + ('1' if standard_plan else '0'),
                    '-DMLDR_HAS_IMAGE_PROTOCOL=' + ('1' if image_protocol else '0'),
                    '-DMLDR_HAS_INITIAL_IMAGE=' + ('1' if initial_image else '0'),
+                   '-DMLDR_HAS_EXTERNAL_EMULATOR=' + ('1' if external_emulator else '0'),
                    '-DMLDR_HAS_PTRAUTH_RESULT=' + ('1' if ptrauth_result else '0')]
         if args.sanitize:
             command += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer', '-fno-sanitize-recover=undefined']
         helper = [str(staged / 'initial_image.c')] if initial_image else []
+        if external_emulator:
+            helper += [str(staged / 'emu/emu_external.c'), str(staged / 'exec_target.c')]
         subprocess.run(command + helper + [str(fixture), '-o', str(work / 'test')], check=True, timeout=30)
         result = subprocess.run([str(work / 'test')], timeout=20)
         subprocess.run(command + helper + [str(fixture.with_name('exec_image.c')),
@@ -106,13 +119,22 @@ def main():
                 function(source, 'selected_startup_failure', optional=True) +
                 function(source, 'admit_selected_startup'))
             emulation = root / 'src/external/xnu/darling/src/libsystem_kernel/emulation'
+            (work / 'darling').mkdir()
+            (work / 'darling/emulation').symlink_to(emulation / 'include', target_is_directory=True)
             caller = (emulation / 'src/xnu_syscall/bsd/impl/process/execve.c').read_text()
             (work / 'xnu-standard-descriptors.inc').write_text(function(caller, 'capture_standard_descriptors'))
             subprocess.run(command + ['-I' + str(emulation / 'include'),
                 str(fixture.with_name('exec_startup_descriptors.c')), '-o', str(work / 'startup-test')],
                 check=True, timeout=30)
             descriptor_result = subprocess.run([str(work / 'startup-test')], timeout=20).returncode
-        return result.returncode or image_result.returncode or descriptor_result
+        metadata_result = 0
+        if external_emulator:
+            for bits in (64, 32):
+                executable = work / ('metadata-' + str(bits))
+                subprocess.run(command + ['-DMLDR_METADATA_32=' + str(int(bits == 32)),
+                    str(fixture.with_name('stack_metadata.c')), '-o', str(executable)], check=True, timeout=30)
+                metadata_result |= subprocess.run([str(executable)], timeout=15).returncode
+        return result.returncode or image_result.returncode or descriptor_result or metadata_result
 
 
 if __name__ == '__main__':

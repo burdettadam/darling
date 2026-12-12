@@ -35,9 +35,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cc", default=os.environ.get("CC", "cc"))
     parser.add_argument("--execve-source", type=Path)
+    parser.add_argument("--source-root", type=Path)
     parser.add_argument("--sanitize", action="store_true")
     args = parser.parse_args()
-    root = Path(__file__).resolve().parents[2]
+    root = (args.source_root or Path(__file__).resolve().parents[2]).resolve()
     xnu_include = root / "src/external/xnu/darling/src/libsystem_kernel/emulation/include"
     source = (args.execve_source or root /
               "src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c").resolve()
@@ -61,6 +62,12 @@ def main():
     print(f"SOURCE {source} sha256={hashlib.sha256(data).hexdigest()} protocol_adapter={protocol}", flush=True)
     with tempfile.TemporaryDirectory(prefix="darling-xnu-exec-") as directory:
         work = Path(directory)
+        (work / "darling").mkdir()
+        (work / "darling/emulation").symlink_to(xnu_include, target_is_directory=True)
+        # The actual bin-preference header needs only cpu_type_t from the
+        # guest SDK here. This host fixture does not compile a guest ABI.
+        (work / "mach").mkdir()
+        (work / "mach/machine.h").write_text("#include <stdint.h>\ntypedef int32_t cpu_type_t;\n")
         body = work / "execve.inc"
         body.write_text(extracted)
         binary = work / "test"
@@ -69,7 +76,9 @@ def main():
             "-Wno-unused-function", "-Wno-unused-parameter",
             f'-DXNU_EXECVE_INC="{body}"', f"-DXNU_EXEC_PROTOCOL={protocol}",
             f'-DXNU_EXEC_STANDARD_PLAN={int("dserver_exec_standard_plan_none" in text)}',
-            f"-I{xnu_include}", f"-I{root / 'src/external/darlingserver/include'}",
+            f'-DXNU_EXEC_CLASSIC={int("execve_classic_candidate(" in text)}',
+            f'-DXNU_EXEC_AFFINITY={int("exec_affinity_prefs(" in text)}',
+            f"-I{work}", f"-I{xnu_include}", f"-I{root / 'src/external/darlingserver/include'}",
         ]
         if args.sanitize:
             command += ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]

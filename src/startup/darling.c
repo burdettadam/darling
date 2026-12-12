@@ -18,6 +18,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 #include <stdio.h>
+#include <limits.h>
 #include <sys/types.h>
 #include <unistd.h>
 #include <stdlib.h>
@@ -28,6 +29,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <sys/stat.h>
 #include <signal.h>
 #include <stdbool.h>
+#include <stdint.h>
 #include <sched.h>
 #include <sys/poll.h>
 #include <sys/syscall.h>
@@ -57,6 +59,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include "launcher-server.h"
 #include "launcher-tmp.h"
 #include "launcher-workdir.h"
+#include "muvm-trampoline.h"
 #include "prefix-state.h"
 #include "profile-prefix.h"
 
@@ -168,6 +171,15 @@ static void waitForProcessExit(int handle, pid_t pid)
 		usleep(10000);
 }
 
+// darlingserver has printed why it stopped, if it knew; this names the point the container got to.
+static void reportServerExit(const char* when, int status)
+{
+	if (WIFSIGNALED(status))
+		fprintf(stderr, "darlingserver was killed by signal %d %s\n", WTERMSIG(status), when);
+	else
+		fprintf(stderr, "darlingserver exited with status %d %s\n", WEXITSTATUS(status), when);
+}
+
 // Whether the process has any effective or permitted capability. A failure to tell counts as having one.
 static bool hasCapabilities(void)
 {
@@ -178,6 +190,76 @@ static bool hasCapabilities(void)
 		return true;
 	return (data[0].effective | data[1].effective | data[0].permitted | data[1].permitted) != 0;
 }
+
+#if DARLING_EMU
+// A Mach-O run by the emulator backend whose page size is smaller than the host's
+// re-execs under muvm before any prefix work.
+static void relaunchUnderMuvm(char** argv)
+{
+	const char* which;
+	const char* arch;
+	uint32_t bprefs[4];
+	enum darling_target_slice slice;
+	size_t pageSize, index;
+	char* path;
+
+	if (argv[1] == NULL || argv[1][0] == '-')
+		return;
+	if (strcmp(argv[1], "shell") == 0 || strcmp(argv[1], "shutdown") == 0 || strcmp(argv[1], "remove-workdir") == 0)
+		return;
+
+	index = strcmp(argv[1], "exec") == 0 ? 2 : 1;
+	if (argv[index] == NULL)
+		return;
+
+	// The path and the file behind it are the user's, so they are resolved and read
+	// with the user's own ids; as root they would reveal files the user cannot reach.
+	useInvokingIds();
+	// A path that does not resolve is left for the code below to report.
+	path = realpath(argv[index], NULL);
+	darling_read_mldr_bprefs(bprefs);
+	slice = path != NULL ? darling_target_slice_arch(path, bprefs) : DARLING_TARGET_SLICE_NONE;
+	restoreRootIds();
+	if (path == NULL)
+		return;
+
+	pageSize = (size_t) sysconf(_SC_PAGESIZE);
+
+	if (!darling_muvm_needed((long) pageSize, slice))
+	{
+		free(path);
+		return;
+	}
+
+	arch = darling_target_slice_name(slice);
+
+	// muvm routes its guest's console to a terminal only, so a redirected run
+	// would lose the program's output entirely rather than part of it.
+	if (!darling_muvm_stdio_ok(STDIN_FILENO, STDOUT_FILENO, STDERR_FILENO))
+	{
+		which = !isatty(STDIN_FILENO) ? "standard input"
+			: !isatty(STDOUT_FILENO) ? "standard output" : "standard error";
+		fprintf(stderr,
+			"A program for %s needs muvm on this host, and muvm shows a program's output only on a terminal: %s is not one.\n",
+			arch, which);
+		exit(1);
+	}
+
+	// execve keeps the saved set-uid, so the drop has to be final before anything
+	// named on PATH is run; this is how the rest of the launcher drops it too.
+	dropPrivileges();
+
+	// The probe reads files named on PATH, so it runs only with the user's own
+	// privileges.
+	darling_reexec_under_muvm(argv, index, path,
+		darling_muvm_wayland_wanted(getenv("WAYLAND_DISPLAY"), getenv("PATH"), darling_muvm_wayland_capable));
+
+	fprintf(stderr,
+		"Cannot run muvm: %s\nA program for %s cannot be loaded on this host's %zu-byte pages; install muvm and put it on PATH.\n",
+		strerror(errno), arch, pageSize);
+	exit(1);
+}
+#endif
 
 int main(int argc, char ** argv)
 {
@@ -209,8 +291,6 @@ int main(int argc, char ** argv)
 		missingSetuidRoot();
 		return 1;
 	}
-	unsetenv("DARLING_NONROOT");
-	unsetenv("DARLING_ROOTLESS");
 
 	{
 		char exePath[4096], installPrefix[4096];
@@ -243,6 +323,12 @@ int main(int argc, char ** argv)
 		fprintf(stderr, "Cannot switch to root ids: %s\n", strerror(errno));
 		return 1;
 	}
+
+#if DARLING_EMU
+	relaunchUnderMuvm(argv);
+#endif
+	unsetenv("DARLING_NONROOT");
+	unsetenv("DARLING_ROOTLESS");
 
 	enum darling_prefix_error prefixError;
 	prefix = darlingSelectPrefix(getenv("DPREFIX"), getenv("DARLING_PROFILE"),
@@ -520,20 +606,26 @@ int main(int argc, char ** argv)
 		pidInit = spawnInitProcess();
 		putInitPid(pidInit);
 		
-		// Wait until shellspawn starts. The socket is in the user's prefix, so
-		// look for it with the user's ids: access() would check with the real
-		// uid, which is 0.
+		// Look for shellspawn's socket with the user's ids (access() checks the real uid, 0); nothing
+		// in the container can run without the server, so its exit ends the wait.
+		int serverStatus;
 		useInvokingIds();
-		bool started = false;
-		for (int i = 0; i < 60 && !started; i++)
-		{
-			started = faccessat(AT_FDCWD, socketPath, F_OK, AT_EACCESS) == 0;
-			if (!started)
-				sleep(1);
-		}
+		enum launcher_socket_wait waited = launcherWaitForServerSocket(socketPath, pidInit, 60 * 1000, &serverStatus);
+		int waitError = errno;
 		restoreRootIds();
 
-		if (!started)
+		if (waited == LAUNCHER_SOCKET_SERVER_EXITED)
+		{
+			reportServerExit("before shellspawn started in the container", serverStatus);
+			fprintf(stderr, "A launchd of this container may still be running; run 'darling shutdown' before trying again.\n");
+			return 1;
+		}
+		if (waited == LAUNCHER_SOCKET_WAIT_FAILED)
+		{
+			fprintf(stderr, "Cannot wait for darlingserver: %s\n", strerror(waitError));
+			return 1;
+		}
+		if (waited != LAUNCHER_SOCKET_READY)
 		{
 			fprintf(stderr, "Timed out waiting for shellspawn in container\n");
 			return 1;
@@ -913,6 +1005,12 @@ static void pushShellspawnCommandData(int sockfd, shellspawn_cmd_type_t type, co
 	struct shellspawn_cmd* cmd;
 	size_t length;
 
+	if (data_length > USHRT_MAX)
+	{
+		fprintf(stderr, "shellspawn: command payload too large (%zu bytes, maximum %u)\n", data_length, (unsigned)USHRT_MAX);
+		exit(EXIT_FAILURE);
+	}
+
 	length = sizeof(*cmd) + data_length;
 
 	cmd = (struct shellspawn_cmd*) malloc(length);
@@ -1242,14 +1340,10 @@ int connectToShellspawn(void)
 		exit(1);
 	}
 
-	sockfd = socket(AF_UNIX, SOCK_STREAM, 0);
+	// The launcher waits only for the socket file to appear, and shellspawn
+	// creates it before it listens.
+	sockfd = launcherConnectUnixSocket(&addr, 10000);
 	if (sockfd == -1)
-	{
-		fprintf(stderr, "Error creating a unix domain socket: %s\n", strerror(errno));
-		exit(1);
-	}
-
-	if (connect(sockfd, (struct sockaddr*) &addr, sizeof(addr)) == -1)
 	{
 		fprintf(stderr, "Error connecting to shellspawn in the container (%s" SHELLSPAWN_SOCKPATH "): %s\n", prefix, strerror(errno));
 		exit(1);
@@ -1627,8 +1721,15 @@ pid_t spawnInitProcess(void)
 	{
 		// The server exits with EX_UNAVAILABLE if it cannot assemble the prefix in the selected filesystem mode
 		int status;
-		if (waitpid(pid, &status, 0) == pid && WIFEXITED(status) && WEXITSTATUS(status) == EX_UNAVAILABLE && chooseFsMode())
+		if (waitpid(pid, &status, 0) != pid)
+		{
+			fprintf(stderr, "Cannot wait for darlingserver: %s\n", strerror(errno));
+			exit(1);
+		}
+		if (WIFEXITED(status) && WEXITSTATUS(status) == EX_UNAVAILABLE && chooseFsMode())
 			return spawnInitProcess();
+		reportServerExit("while setting up the prefix", status);
+		exit(1);
 	}
 
 	/*
@@ -1943,12 +2044,173 @@ int checkPrefixDir()
 	exit(1);
 }
 
+// the guest account record as macOS writes it for a local user:
+// the full name in the GECOS field and zsh as the login shell (macOS 10.15+).
+#define GUEST_LOGIN_SHELL "/bin/zsh"
+
+// The account's full name: the first GECOS field of the Linux account, or the
+// login name when it has none. ':' and newlines would break the record.
+static void accountRealName(const struct passwd* pw, char* out, size_t len)
+{
+	const char* name = pw->pw_gecos ? pw->pw_gecos : "";
+	size_t n = strcspn(name, ",");
+
+	if (n == 0)
+	{
+		name = pw->pw_name;
+		n = strlen(name);
+	}
+	if (n >= len)
+		n = len - 1;
+	for (size_t i = 0; i < n; i++)
+		out[i] = (name[i] == ':' || name[i] == '\n') ? ' ' : name[i];
+	out[n] = '\0';
+}
+
+// /etc/passwd (master == 0) or /etc/master.passwd (master != 0) for the guest.
+static int formatPasswd(char* buf, size_t len, const struct passwd* pw, int uid, int gid, int master)
+{
+	char realName[256];
+
+	accountRealName(pw, realName, sizeof(realName));
+	if (master)
+		return snprintf(buf, len,
+			"root:*:0:0::0:0:System Administrator:/var/root:/bin/sh\n"
+			"%s:*:%d:%d::0:0:%s:/Users/%s:" GUEST_LOGIN_SHELL "\n",
+			pw->pw_name, uid, gid, realName, pw->pw_name);
+	return snprintf(buf, len,
+		"root:*:0:0:System Administrator:/var/root:/bin/sh\n"
+		"%s:*:%d:%d:%s:/Users/%s:" GUEST_LOGIN_SHELL "\n",
+		pw->pw_name, uid, gid, realName, pw->pw_name);
+}
+
+// The groups macOS 15 lists in /etc/group. `user` marks the ones Setup
+// Assistant puts the first (administrator) account in; on macOS membership of
+// everyone, localaccounts and staff comes from Directory Services, which
+// Darling does not have, so the file lists the user there too.
+static const struct
+{
+	const char* name;
+	int gid;
+	const char* members;
+	bool user;
+} macosGroups[] = {
+	{ "nobody", -2, "", false },
+	{ "nogroup", -1, "", false },
+	{ "wheel", 0, "root", false },
+	{ "daemon", 1, "root", false },
+	{ "kmem", 2, "root", false },
+	{ "sys", 3, "root", false },
+	{ "tty", 4, "root", false },
+	{ "operator", 5, "root", false },
+	{ "mail", 6, "", false },
+	{ "bin", 7, "", false },
+	{ "procview", 8, "root", false },
+	{ "procmod", 9, "root", false },
+	{ "owner", 10, "", false },
+	{ "everyone", 12, "", true },
+	{ "group", 16, "", false },
+	{ "staff", 20, "root", true },
+	{ "_appstore", 33, "", true },
+	{ "localaccounts", 61, "", true },
+	{ "_appserverusr", 79, "", true },
+	{ "admin", 80, "root", true },
+	{ "_appserveradm", 81, "", true },
+	{ "_lpadmin", 98, "", true },
+	{ "_lpoperator", 100, "", true },
+	{ "_developer", 204, "", true },
+	{ "_analyticsusers", 250, "", true },
+};
+
+// /etc/group for the guest. A primary gid macOS has no group for gets one
+// named after the user, so it still resolves.
+static int formatGroup(char* buf, size_t len, const struct passwd* pw, int gid)
+{
+	size_t used = 0;
+	bool primaryListed = false;
+
+	for (size_t i = 0; i < sizeof(macosGroups) / sizeof(macosGroups[0]); i++)
+	{
+		const char* members = macosGroups[i].members;
+		const char* user = macosGroups[i].user ? pw->pw_name : "";
+		const char* comma = (*members && *user) ? "," : "";
+		int n = snprintf(buf + used, used < len ? len - used : 0, "%s:*:%d:%s%s%s\n",
+			macosGroups[i].name, macosGroups[i].gid, members, comma, user);
+
+		if (n < 0)
+			return n;
+		used += n;
+		primaryListed |= macosGroups[i].gid == gid;
+	}
+
+	if (!primaryListed)
+	{
+		int n = snprintf(buf + used, used < len ? len - used : 0, "%s:*:%d:%s\n",
+			pw->pw_name, gid, pw->pw_name);
+		if (n < 0)
+			return n;
+		used += n;
+	}
+	return (int) used;
+}
+
+// Create `path` with `content`; a file that exists is never touched.
+static int createFile(const char* path, const char* content)
+{
+	size_t len = strlen(content);
+	int fd = open(path, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0644);
+
+	if (fd < 0)
+		return errno == EEXIST ? 0 : -1;
+	if (write(fd, content, len) != (ssize_t) len)
+	{
+		close(fd);
+		unlink(path);
+		return -1;
+	}
+	return close(fd);
+}
+
+// Write the passwd, master.passwd and group of a new prefix. A file the prefix already has (also a link to
+// the host's database in an older prefix) is never changed; ensureSystemAccounts adds what is missing.
+void writeAccountFiles(void)
+{
+	static const struct { const char* path; int kind; } files[] = {
+		{ "/private/etc/passwd", 0 },
+		{ "/private/etc/master.passwd", 1 },
+		{ "/private/etc/group", 2 },
+	};
+	struct passwd* pw = getpwuid(g_originalUid);
+	char content[8192];
+	char path[4096];
+
+	if (!pw)
+	{
+		fprintf(stderr, "Failed to find Linux /etc/passwd entry for current user\n");
+		return;
+	}
+
+	useInvokingIds();
+
+	for (size_t i = 0; i < sizeof(files) / sizeof(files[0]); i++)
+	{
+		int n = files[i].kind == 2
+			? formatGroup(content, sizeof(content), pw, g_originalGid)
+			: formatPasswd(content, sizeof(content), pw, g_originalUid, g_originalGid, files[i].kind);
+
+		snprintf(path, sizeof(path), "%s%s", prefix, files[i].path);
+
+		if (n < 0 || (size_t) n >= sizeof(content) || createFile(path, content) != 0)
+			fprintf(stderr, "Failed to write %s within the prefix\n", files[i].path);
+	}
+
+	restoreRootIds();
+}
+
 void setupPrefix()
 {
 	char path[4096];
 	size_t plen;
-	FILE* file;
-	struct passwd* passwd_entry;
 	
 	const char* dirs[] = {
 		"/Volumes",
@@ -1999,67 +2261,7 @@ void setupPrefix()
 		exit(1);
 	}
 
-	// create passwd, master.passwd, and group
-
-	passwd_entry = getpwuid(g_originalUid);
-	if (!passwd_entry) {
-		fprintf(stderr, "Failed to find Linux /etc/passwd entry for current user\n");
-		exit(1);
-	}
-
-	path[plen] = '\0';
-	strcat(path, "/private/etc/passwd");
-	file = fopen(path, "w");
-	if (!file) {
-		fprintf(stderr, "Failed to open /private/etc/passwd within the prefix\n");
-		exit(1);
-	}
-
-	fprintf(file,
-		"root:*:0:0:System Administrator:/var/root:/bin/sh\n"
-		"%s:*:%d:%d:Darling User:/Users/%s:/bin/zsh\n",
-		passwd_entry->pw_name,
-		passwd_entry->pw_uid,
-		passwd_entry->pw_gid,
-		passwd_entry->pw_name
-	);
-	fclose(file);
-
-	path[plen] = '\0';
-	strcat(path, "/private/etc/master.passwd");
-	file = fopen(path, "w");
-	if (!file) {
-		fprintf(stderr, "Failed to open /private/etc/master.passwd within the prefix\n");
-		exit(1);
-	}
-
-	fprintf(file,
-		"root:*:0:0::0:0:System Administrator:/var/root:/bin/sh\n"
-		"%s:*:%d:%d::0:0:Darling User:/Users/%s:/bin/zsh\n",
-		passwd_entry->pw_name,
-		passwd_entry->pw_uid,
-		passwd_entry->pw_gid,
-		passwd_entry->pw_name
-	);
-	fclose(file);
-
-	path[plen] = '\0';
-	strcat(path, "/private/etc/group");
-	file = fopen(path, "w");
-	if (!file) {
-		fprintf(stderr, "Failed to open /private/etc/group within the prefix\n");
-		exit(1);
-	}
-
-	fprintf(file,
-		"wheel:*:0:root,%s\n"
-		"%s:*:%d:%s\n",
-		passwd_entry->pw_name,
-		passwd_entry->pw_name,
-		passwd_entry->pw_gid,
-		passwd_entry->pw_name
-	);
-	fclose(file);
+	writeAccountFiles();
 
 	restoreRootIds();
 }
@@ -2402,6 +2604,49 @@ static pid_t findInitProcess(void)
 		return 0;
 	}
 	free(exeBuf);
+
+	// Does that darlingserver serve this prefix? A prefix copied while its
+	// container was running carries the original's .init.pid, so the pid names a
+	// live darlingserver of this user, but one started for another directory.
+	// Joining it would run this prefix's commands in that container, while the
+	// sockets here belong to nothing: take such a pid file for stale.
+	snprintf(procBuf, sizeof(procBuf), "/proc/%d/cmdline", pid);
+	fp = fopen(procBuf, "r");
+	if (fp != NULL)
+	{
+		char cmdline[4096];
+		size_t length = fread(cmdline, 1, sizeof(cmdline), fp);
+
+		fclose(fp);
+
+		if (!launcherServerCommandLineMatchesPrefix(cmdline, length, prefix))
+		{
+			// The same directory under another spelling is still this prefix's
+			// container, as when a prefix is reached through a different path.
+			// Any other directory means the pid file came from elsewhere.
+			char serverPrefix[PATH_MAX];
+			size_t prefixLength = 0;
+			const char* argument = launcherServerCommandLinePrefix(cmdline, length, &prefixLength);
+			struct stat serverStat, prefixStat;
+			bool sameDirectory = false;
+
+			if (argument != NULL && prefixLength < sizeof(serverPrefix))
+			{
+				memcpy(serverPrefix, argument, prefixLength);
+				serverPrefix[prefixLength] = '\0';
+				sameDirectory = stat(serverPrefix, &serverStat) == 0
+					&& stat(prefix, &prefixStat) == 0
+					&& serverStat.st_dev == prefixStat.st_dev
+					&& serverStat.st_ino == prefixStat.st_ino;
+			}
+
+			if (!sameDirectory)
+			{
+				unlink(pidPath);
+				return 0;
+			}
+		}
+	}
 
 	// Is it owned by the current user?
 	if (g_originalUid != 0)

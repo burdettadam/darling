@@ -139,9 +139,11 @@ class RuntimeSupportMetadata(unittest.TestCase):
     def native_baseline_mig(self):
         source = (ROOT / 'cmake/mig.cmake').read_text()
         source = source.replace('include(darling_mig_metadata)\n', '').replace(POLICY_CALL, '')
+        # This is the incoming producer verbatim after removing only the
+        # metadata hook. PPC/NDR compiler selection does not author outputs.
         self.assertEqual(hashlib.sha256(source.encode()).hexdigest(),
-                         'd935391cae420a2786cb423730489ee4ed8a69b3cb82f87a1b444f974e00dfbb',
-                         'native comparison must retain the exact predecessor mig() producer')
+                         'da2700569b1af2c55104a5ee5a8f2b93594c6da63f07ae98df5ad53da58f8833',
+                         'native comparison must retain the exact selected upstream mig() producer')
         path = self.fixture.root / 'predecessor-mig.cmake'
         path.write_text(source)
         return path

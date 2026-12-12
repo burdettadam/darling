@@ -35,7 +35,7 @@ FAMILIES = {
              'runtime/syntax', 'runtime/tutor')),
     'zsh-shared': ('https://github.com/darlinghq/darling-zsh.git',
                    ('gen/install-this/usr/share/zsh/5.7.1/functions', 'zsh/Doc/help')),
-    'libc-locales': ('https://github.com/darlinghq/darling-Libc.git',
+    'libc-locales': ('https://github.com/burdettadam/darling-Libc.git',
                      ('darling/assets/locale',)),
     'curl-manuals': ('https://github.com/darlinghq/darling-curl.git',
                      ('curl/docs/libcurl',)),

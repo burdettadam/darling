@@ -148,11 +148,17 @@ class InstalledLibraryMetadata(unittest.TestCase):
 
     def directory_setup(self):
         # Exercise the root's actual integration lines. The archived predecessor
-        # has no directory-owner include or invocation here.
+        # has no directory-owner include or invocation here. Architecture
+        # admission and the optional PPC build graph are separate producers.
         source = (SOURCE_ROOT / 'CMakeLists.txt').read_text()
         start = re.search(r'(?m)^generate_architecture\(\)\n', source).end()
-        end = source.index('\n# Optional:', start)
-        return source[start:end] + '\n'
+        hook = re.match(r'include\(darling_library_directories\)\n'
+                        r'darling_install_guest_library_directories\(\)\n', source[start:])
+        if hook is not None:
+            return hook.group() + '\n'
+        self.assertNotIn('darling_install_guest_library_directories()', source,
+                         'the actual directory integration moved beyond the fixture boundary')
+        return '\n'
 
     def dnssd_hook(self):
         start = SOURCE_BUILD.index('darling_add_unit(core external/mDNSResponder)\n')
@@ -178,6 +184,7 @@ class InstalledLibraryMetadata(unittest.TestCase):
         body = (self.wrapper_prelude()
                 + 'set(DARLING_BUILD_MACHO ' + ('ON' if macho else 'OFF') + ')\n'
                 'set(TARGET_x86_64 ' + ('TRUE' if x86 else 'FALSE') + ')\n'
+                'set(DARLING_ARCHS ' + ('x86_64' if x86 else 'arm64') + ')\n'
                 'include(darling_parse_components)\n'
                 'darling_parse_components(' + ('cli' if cli else 'core') + ')\n'
                 + self.directory_setup() + self.root_layout())
@@ -191,8 +198,13 @@ class InstalledLibraryMetadata(unittest.TestCase):
             targets = {row[2] for row in selected}
             body += 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME ' + component + ')\n'
             if producer == 'xtrace':
-                condition = re.search(r'(?m)^if\s*\(TARGET_x86_64\)', text)
+                condition = re.search(r'(?m)^if\s*\((TARGET_x86_64|xtrace_archs)\)', text)
                 self.assertIsNotNone(condition)
+                if condition.group(1) == 'xtrace_archs':
+                    selectors = commands(text, 'darling_archs')
+                    self.assertEqual(len(selectors), 1)
+                    body += ('include(' + literal(SOURCE_ROOT / 'cmake/architecture.cmake') + ')\n'
+                             + selectors[0] + '\n')
                 body += condition.group() + '\n'
             for target in sorted(targets):
                 body += 'add_darling_library(' + target + ')\n'
@@ -502,9 +514,11 @@ class InstalledLibraryMetadata(unittest.TestCase):
     def test_imported_core_does_not_declare_an_uninstalled_dnssd_client(self):
         if DNSSD_PRODUCER != 'external/mDNSResponder':
             self.skipTest('archived predecessor has no imported Bonjour producer')
-        body = 'set(DARLING_PREBUILT_UNITS core)\n' + self.dnssd_hook()
-        project = self.configure(body)
-        self.assertFalse(list((project.build / 'guest-metadata').glob('*.json')))
+        for selection in ('DARLING_PREBUILT_UNITS', 'DARLING_SKIP_UNITS'):
+            with self.subTest(selection=selection):
+                body = 'set(' + selection + ' core)\n' + self.dnssd_hook()
+                project = self.configure(body)
+                self.assertFalse(list((project.build / 'guest-metadata').glob('*.json')))
 
     def test_wrapper_custom_destination_and_generated_source_keep_component(self):
         body = (self.wrapper_prelude() + 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME custom)\n'

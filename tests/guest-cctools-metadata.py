@@ -16,7 +16,7 @@ import unittest
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = Path(os.environ.get('DARLING_CCTOOLS_POLICY_SOURCE_ROOT', ROOT)).resolve()
-CCTOOLS = ROOT / 'src/external/cctools'
+CCTOOLS = Path(os.environ.get('DARLING_CCTOOLS_SOURCE_ROOT', ROOT / 'src/external/cctools')).resolve()
 
 
 def load(name, path):

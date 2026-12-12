@@ -123,7 +123,11 @@ jobs:
           run_check server-open-description env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
             sh "$server_source/tests/run-open-file-description.sh"
           run_check xnu-exec-prepare sh "$xnu_tests/readonly-descriptor/run-host.sh" "$server_source" cc exec-prepare
+          run_check xnu-readonly-descriptor sh "$xnu_tests/readonly-descriptor/run-host.sh" "$server_source" cc all
+          run_check xnu-rpc-receive-s2c sh "$xnu_tests/rpc-receive-s2c/run-host.sh" "$server_source"
           run_check xnu-user-memory sh "$xnu_tests/user-memory/run-host.sh" cc
+          run_check xnu-elfcalls-selected-root python3 -I -B "$xnu_tests/elfcalls-selected-root/run-host.py" \
+            --root "$GITHUB_WORKSPACE"
           run_check mldr-exec-transition python3 -I -B tests/mldr/run-exec-transition.py \
             --source-root "$GITHUB_WORKSPACE" --cc /usr/bin/clang
           run_check mldr-startup-transport python3 -I -B tests/mldr/run-startup-transport.py \
@@ -144,6 +148,35 @@ jobs:
             --startup-pipe-streams --regular-file-read --directory-descriptions \
             --directory-enumeration --path-queries --ordinary-replacement \
             --ordinary-replacement-closed-stderr --ordinary-context-lifecycle </dev/null
+
+      - name: Run native message queue contracts from the production build
+        id: native_host
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          host_logs="$RUNNER_TEMP/managed-exec-host"
+          mkdir -p "$host_logs"
+          failed=0
+          # Run each exact name separately: a missing registration must fail,
+          # even when the other contract is present. No socket refusal is a skip.
+          for topic in message_recv_reuse message_send_stall; do
+            label="server-$topic"
+            status=0
+            if timeout -s KILL 45 ctest --test-dir "$RUNNER_TEMP/initial-macho-core-build/build" \
+                --no-tests=error --output-on-failure --timeout 30 \
+                -R "^darlingserver_${topic}$" > "$host_logs/$label.log" 2>&1; then
+              status=0
+            else
+              status=$?
+              failed=1
+            fi
+            printf '%s\t%s\n' "$label" "$status" >> "$host_logs/results.tsv"
+            token="$(cat /proc/sys/kernel/random/uuid)"
+            printf '::group::%s (exit %s; last 32 KiB)\n::stop-commands::%s\n' "$label" "$status" "$token"
+            tail -c 32768 "$host_logs/$label.log"
+            printf '\n::%s::\n::endgroup::\n' "$token"
+          done
+          exit "$failed"
 
       - name: Run initial Mach-O and ordinary replacement cases in the fixed VM
         id: baseline
@@ -166,6 +199,7 @@ jobs:
           SOURCES_OUTCOME: ${{ steps.sources.outcome }}
           FOCUSED_OUTCOME: ${{ steps.focused.outcome }}
           CORE_OUTCOME: ${{ steps.core.outcome }}
+          NATIVE_HOST_OUTCOME: ${{ steps.native_host.outcome }}
           BASELINE_OUTCOME: ${{ steps.baseline.outcome }}
         run: |
           set -euo pipefail
@@ -181,7 +215,7 @@ jobs:
           vm = temporary / ('composefs-vm-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
           summary = ['# Managed exec validation', '', 'Source: `' + os.environ['GITHUB_SHA'] + '`.', '',
                      '| Stage | Outcome |', '| --- | --- |']
-          for name in ('dependencies', 'sources', 'focused', 'core', 'baseline'):
+          for name in ('dependencies', 'sources', 'focused', 'core', 'native_host', 'baseline'):
               outcome = os.environ.get(name.upper() + '_OUTCOME', '')
               if outcome not in ('success', 'failure', 'cancelled', 'skipped'):
                   outcome = 'unavailable'

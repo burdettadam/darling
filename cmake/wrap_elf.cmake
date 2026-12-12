@@ -32,7 +32,11 @@ function(wrap_elf name elfname)
 	endif ()
 
 	set(_wrap_elfname "${elfname}")
-	if (NOT IS_ABSOLUTE "${_wrap_elfname}" AND NOT EXISTS "${_wrap_elfname}")
+	# a library Darling builds itself, $<TARGET_FILE:target>: wrapgen runs after the target is linked
+	set(_wrap_elf_depends "")
+	if (_wrap_elfname MATCHES "^\\$<TARGET_FILE:([^>]+)>$")
+		set(_wrap_elf_depends ${CMAKE_MATCH_1})
+	elseif (NOT IS_ABSOLUTE "${_wrap_elfname}" AND NOT EXISTS "${_wrap_elfname}")
 		get_filename_component(_wrap_elf_base "${_wrap_elfname}" NAME_WE)
 		string(REGEX REPLACE "^lib" "" _wrap_elf_libname "${_wrap_elf_base}")
 		find_library(_WRAP_ELF_${name}_PATH NAMES ${_wrap_elf_libname} ${_wrap_elf_base} ${_wrap_elfname} NAMES_PER_DIR)
@@ -51,7 +55,7 @@ function(wrap_elf name elfname)
 				${CMAKE_CURRENT_BINARY_DIR}/${name}_vars.h
 				${availability}
 		DEPENDS
-			wrapgen
+			wrapgen ${_wrap_elf_depends}
 	)
 
 	set(DYLIB_INSTALL_NAME "/${destination}/lib${name}.dylib")
@@ -61,5 +65,23 @@ function(wrap_elf name elfname)
 	make_fat(${name})
 	darling_install_guest_dylib(TARGET "${name}" NAME "lib${name}.dylib"
 		DESTINATION "${destination}" COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")
+
+	# The ppc slice (opt-in, see cmake/darling_ppc.cmake): the same generated wrapper, compiled for ppc. It
+	# resolves the host library through the same elfcalls interface; what the host function receives and returns
+	# is up to the execution layer (see the interface inventory of the ppc slice). The ppc code only loads the
+	# wrapper of a library it uses, so the wrappers of the libraries of the ppc slice are enough.
+	if (DARLING_PPC)
+		darling_ppc_library(${name}
+			SOURCES ${CMAKE_CURRENT_BINARY_DIR}/${name}.c
+			# the SDK too: wrap_elf() may be called before the directory has the SDK's include directories
+			# (PipeWire.cmake), which add_darling_library() gets from its compile flags
+			INCLUDE_DIRECTORIES ${CMAKE_SOURCE_DIR}/src/startup/mldr/elfcalls
+				${CMAKE_SOURCE_DIR}/${DARLING_SDK_RELATIVE_PATH}/usr/include
+				${CMAKE_BINARY_DIR}/${DARLING_SDK_RELATIVE_PATH}/usr/include
+			INSTALL_NAME "/${destination}/lib${name}.dylib"
+			LIBRARIES system)
+		set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/${name}.c PROPERTIES GENERATED TRUE)
+		darling_ppc_merge(${name} ${name})
+	endif ()
 endfunction(wrap_elf)
 

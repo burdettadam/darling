@@ -22,6 +22,12 @@
 #include <conversion/duct_errno.h>
 #include <darlingserver/exec-transition.h>
 #include <darlingserver/exec-startup.h>
+#if XNU_EXEC_CLASSIC
+#include <xnu_syscall/bsd/impl/process/execve_classic.h>
+#endif
+#if XNU_EXEC_AFFINITY
+#include <xnu_syscall/bsd/helper/misc/binpref.h>
+#endif
 
 /* Public image magic values; this is classification data, not executable code. */
 #define MH_MAGIC 0xfeedfaceu
@@ -74,6 +80,8 @@ static struct {
     bool replace_image_after_read, replaced_image, reuse_image_on_close;
     bool image_open_at_exec, image_inheritable_at_exec, image_same_at_exec;
     bool nofile;
+    bool affinity;
+    unsigned affinity_calls;
     unsigned path_calls, expand_calls, open_calls, read_calls, pipe_calls;
     unsigned checkout_calls, exec_calls, cancel_calls, block_calls, unblock_calls;
     unsigned xtrace_calls, conversion_calls, bad_close_calls;
@@ -173,6 +181,30 @@ static int errno_linux_to_bsd(int error) {
 
 static int get_perthread_wd(void) { return AT_FDCWD; }
 static bool host_platform_is_android(void) { return false; }
+#if XNU_EXEC_CLASSIC
+/* Ordinary executable controls close the external classic-file classifier.
+ * LaunchCFM execution and resource-fork classification are outside this fixture. */
+int execve_classic_candidate(const uint8_t* head, long length) {
+    (void)head; (void)length;
+    return 0;
+}
+int execve_classic_app(int fd, int dfd, const char* path, const char* guest_path,
+    const uint8_t* head, long length) {
+    (void)fd; (void)dfd; (void)path; (void)guest_path; (void)head; (void)length;
+    setup_failure("closed classic classifier reached unexpectedly");
+    return 0;
+}
+#endif
+#if XNU_EXEC_AFFINITY
+int exec_affinity_prefs(cpu_type_t prefs[BINPREF_COUNT]) {
+    ++observed.affinity_calls;
+    if (!observed.affinity) return 0;
+    prefs[0] = 0x01000007;
+    prefs[1] = -1;
+    prefs[2] = prefs[3] = 0;
+    return 1;
+}
+#endif
 static int __dserver_get_process_lifetime_pipe(void) { return fixture_lifetime[1]; }
 static int nofile_limit_exec_env(char* output, unsigned long capacity) {
     if (!observed.nofile) return 0;
@@ -652,6 +684,24 @@ static void script_native_and_borrowed_state(void) {
     check_return_cleanup(true, "borrowed handoff still closes all descriptors owned by this exec attempt");
 }
 
+#if XNU_EXEC_AFFINITY
+static void affinity_forwarding(void) {
+    reset_macho(); observed.affinity = true;
+    (void)sys_execve("/guest/program", arguments, NULL);
+    CHECK(observed.affinity_calls == 1 && env_count("__mldr_bprefs=") == 1 &&
+        env_contains("__mldr_bprefs=1000007,ffffffff,0,0"),
+        "ordinary Mach-O exec serializes its queried architecture preference once");
+    check_return_cleanup(true, "architecture preference forwarding retains returned-error cleanup");
+    static const char* explicit_preferences[] = {"__mldr_bprefs=12,ffffffff,0,0", NULL};
+    reset_macho(); observed.affinity = true;
+    (void)sys_execve("/guest/program", arguments, explicit_preferences);
+    CHECK(observed.affinity_calls == 0 && env_count("__mldr_bprefs=") == 1 &&
+        env_contains(explicit_preferences[0]),
+        "explicit architecture preferences bypass affinity query and remain unchanged");
+    check_return_cleanup(true, "explicit preference forwarding retains returned-error cleanup");
+}
+#endif
+
 static void cancellation_write_failure(void) {
     reset_macho(); observed.exec_error = ENOEXEC; observed.cancel_error = EPIPE;
     CHECK(sys_execve("/guest/program", arguments, environment) == -ENOEXEC - 1000 && observed.cancel_calls == 1,
@@ -863,6 +913,9 @@ int main(int argc, char** argv) {
     checkout_and_format_failures();
     early_errors();
     script_native_and_borrowed_state();
+#if XNU_EXEC_AFFINITY
+    affinity_forwarding();
+#endif
     cancellation_write_failure();
     cancellation_rpc_errors();
     returned_state_rollback();

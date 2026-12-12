@@ -157,6 +157,7 @@ void ShowCursor(void);
 /* Point arithmetic of QuickDraw (32-bit only): AddPt adds the first point to the second */
 void AddPt(Point src, Point *dst);
 void SubPt(Point src, Point *dst);
+void SetPt(Point *pt, short h, short v);
 #endif
 void SetRect(Rect *r, short left, short top, short right, short bottom);
 void OffsetRect(Rect *r, short dh, short dv);
@@ -205,6 +206,8 @@ Boolean PtInRgn(Point pt, RgnHandle rgn);
 Boolean RectInRgn(const Rect *r, RgnHandle rgn);
 Rect *GetRegionBounds(RgnHandle region, Rect *bounds);
 Boolean EqualPt(Point a, Point b);
+/* The smallest rectangle that has both points as corners */
+void Pt2Rect(Point pt1, Point pt2, Rect *dstRect);
 void MapPt(Point *pt, const Rect *srcRect, const Rect *dstRect);
 void MapRect(Rect *r, const Rect *srcRect, const Rect *dstRect);
 void MapRgn(RgnHandle rgn, const Rect *srcRect, const Rect *dstRect);
@@ -284,6 +287,12 @@ QDErr NewGWorldFromPtr(GWorldPtr *offscreenGWorld, UInt32 PixelFormat, const Rec
 void DisposeGWorld(GWorldPtr offscreenGWorld);
 PixMapHandle GetGWorldPixMap(GWorldPtr offscreenGWorld);
 PixMapHandle GetPortPixMap(CGrafPtr port);
+#ifndef __LP64__
+/* A colour graphics port of the size of the main screen, which DisposePort disposes of */
+CGrafPtr CreateNewPort(void);
+void DisposePort(CGrafPtr port);
+GrafPtr GetQDGlobalsThePort(void);
+#endif
 Boolean LockPixels(PixMapHandle pm);
 void UnlockPixels(PixMapHandle pm);
 Ptr GetPixBaseAddr(PixMapHandle pm);
@@ -452,6 +461,31 @@ struct Cursor *GetQDGlobalsArrow(struct Cursor *arrow);
 void ShieldCursor(const Rect *shieldRect, Point offsetPt);
 CursHandle GetCursor(short cursorID);
 
+/* Colour cursors (32-bit only): a pixel map with a mask, and the black and white form for screens of one bit */
+#pragma pack(push, 2)
+struct CCrsr {
+	short crsrType;           /* 0x8001 for a colour cursor */
+	PixMapHandle crsrMap;
+	Handle crsrData;
+	Handle crsrXData;
+	short crsrXValid;
+	Handle crsrXHandle;
+	Bits16 crsr1Data;
+	Bits16 crsrMask;
+	Point crsrHotSpot;
+	SInt32 crsrXTable;
+	SInt32 crsrID;
+};
+#pragma pack(pop)
+typedef struct CCrsr CCrsr;
+typedef CCrsr *CCrsrPtr;
+typedef CCrsrPtr *CCrsrHandle;
+#ifndef __LP64__
+CCrsrHandle GetCCursor(short crsrID);
+void SetCCursor(CCrsrHandle cCrsr);
+void DisposeCCursor(CCrsrHandle cCrsr);
+#endif
+
 /* Graphics devices: the screens and the device of an offscreen world */
 GDHandle GetMainDevice(void);
 GDHandle GetDeviceList(void);
@@ -464,6 +498,21 @@ Boolean TestDeviceAttribute(GDHandle gdh, short attribute);
 
 /* Color and depth of the current and of any graphics device (32-bit only) */
 long Color2Index(const RGBColor *myColor);
+
+// The inverse table of a color table (Inside Macintosh: Imaging With QuickDraw, "Color Matching"; QuickDraw Reference,
+// MakeITable): iTTable has one entry for each color of iTabRes bits per component, that is 2^(3 * iTabRes) bytes, holding the
+// index of the entry of the color table nearest to the color of the cell. iTabSeed is the ctSeed of the table it was made for.
+#pragma pack(push, 2)
+struct ITab {
+	SInt32 iTabSeed;
+	short iTabRes;
+	UInt8 iTTable[256];
+};
+#pragma pack(pop)
+typedef struct ITab ITab;
+typedef ITab * ITabPtr;
+typedef ITabPtr * ITabHandle;
+void MakeITable(CTabHandle cTabH, ITabHandle iTabH, short res);
 void Index2Color(long index, RGBColor *aColor);
 void SetEntries(short start, short count, ColorSpec *aTable);
 void SaveEntries(CTabHandle srcTable, CTabHandle resultTable, ReqListRec *selection);
@@ -478,8 +527,50 @@ SInt32 GetCTSeed(void);
 void CTabChanged(CTabHandle ctab);
 PixMapHandle NewPixMap(void);
 void DisposePixMap(PixMapHandle pm);
-SInt8 GetPixelsState(PixMapHandle pm);
-void SetPixelsState(PixMapHandle pm, SInt8 state);
+GWorldFlags GetPixelsState(PixMapHandle pm);
+void SetPixelsState(PixMapHandle pm, GWorldFlags state);
+
+/* The Palette Manager: palettes of colors for the windows of a screen with a color table (32-bit only). A window's
+   palette takes effect when it is activated, and animated entries change on the screen at once. */
+#pragma pack(push, 2)
+struct ColorInfo {
+	RGBColor ciRGB;
+	short ciUsage;
+	short ciTolerance;
+	short ciDataFields[3];
+};
+typedef struct ColorInfo ColorInfo;
+struct Palette {
+	short pmEntries;
+	short pmDataFields[7];
+	ColorInfo pmInfo[1];
+};
+typedef struct Palette Palette;
+typedef Palette *PalettePtr;
+typedef PalettePtr *PaletteHandle;
+#pragma pack(pop)
+enum {
+	pmCourteous = 0, pmDithered = 1, pmTolerant = 2, pmAnimated = 4, pmExplicit = 8, pmWhite = 0x10, pmBlack = 0x20,
+	pmInhibitG2 = 0x100, pmInhibitC2 = 0x200, pmInhibitG4 = 0x400, pmInhibitC4 = 0x800, pmInhibitG8 = 0x1000, pmInhibitC8 = 0x2000,
+	pmNoUpdates = 0x8000, pmBkUpdates = 0xA000, pmFgUpdates = 0xC000, pmAllUpdates = 0xE000
+};
+PaletteHandle NewPalette(short entries, CTabHandle srcColors, short srcUsage, short srcTolerance);
+void DisposePalette(PaletteHandle srcPalette);
+void SetPalette(WindowRef dstWindow, PaletteHandle srcPalette, Boolean cUpdates);
+void NSetPalette(WindowRef dstWindow, PaletteHandle srcPalette, short nCUpdates);
+PaletteHandle GetPalette(WindowRef srcWindow);
+void ActivatePalette(WindowRef srcWindow);
+void SetEntryColor(PaletteHandle dstPalette, short dstEntry, const RGBColor *srcRGB);
+void GetEntryColor(PaletteHandle srcPalette, short srcEntry, RGBColor *dstRGB);
+void SetEntryUsage(PaletteHandle dstPalette, short dstEntry, short srcUsage, short srcTolerance);
+void GetEntryUsage(PaletteHandle srcPalette, short srcEntry, short *dstUsage, short *dstTolerance);
+void AnimateEntry(WindowRef dstWindow, short dstEntry, const RGBColor *srcRGB);
+void AnimatePalette(WindowRef dstWindow, CTabHandle srcCTab, short srcIndex, short dstEntry, short dstLength);
+void CTab2Palette(CTabHandle srcCTab, PaletteHandle dstPalette, short srcUsage, short srcTolerance);
+void Palette2CTab(PaletteHandle srcPalette, CTabHandle dstCTab);
+void RestoreDeviceClut(GDHandle gd);
+void PmForeColor(short dstEntry);
+void PmBackColor(short dstEntry);
 
 /* The fields of a port, through accessors (the port record itself is opaque here). */
 RGBColor *GetPortBackColor(CGrafPtr port, RGBColor *backColor);
@@ -595,6 +686,11 @@ struct PixPat {
 typedef struct PixPat PixPat;
 typedef PixPat *PixPatPtr;
 typedef PixPatPtr *PixPatHandle;
+/* The patterns of the resources of the classic interface: GetPattern reads a 'PAT ' resource (8 bytes), GetIndPattern one pattern of a 'PAT#' list */
+typedef Pattern *PatPtr;
+typedef PatPtr *PatHandle;
+PatHandle GetPattern(short patternID);
+void GetIndPattern(Pattern *thePattern, short patternListID, short index);
 PixPatHandle NewPixPat(void);
 void DisposePixPat(PixPatHandle pp);
 void CopyPixPat(PixPatHandle srcPP, PixPatHandle dstPP);
@@ -629,6 +725,10 @@ typedef struct PenState PenState;
 void GetPenState(PenState *pnState);
 void SetPenState(const PenState *pnState);
 void ScrollRect(const Rect *r, short dh, short dv, RgnHandle updateRgn);
+// The random number generator: Random returns the next number of the sequence the seed starts, in -32767...32767
+short Random(void);
+long GetQDGlobalsRandomSeed(void);
+void SetQDGlobalsRandomSeed(long seed);
 Pattern *GetQDGlobalsBlack(Pattern *black);
 Pattern *GetQDGlobalsWhite(Pattern *white);
 Pattern *GetQDGlobalsGray(Pattern *gray);
@@ -647,6 +747,8 @@ void GetBackColor(RGBColor *color);
 void ForeColor(SInt32 color);
 void BackColor(SInt32 color);
 void GetCPixel(short h, short v, RGBColor *cPix);
+/* Whether the pixel at the point (local coordinates of the current port) is black */
+Boolean GetPixel(short h, short v);
 void SetCPixel(short h, short v, const RGBColor *cPix);
 
 /* Text state of the current port */
@@ -695,6 +797,8 @@ GWorldFlags UpdateGWorld(GWorldPtr *offscreenGWorld, short pixelDepth, const Rec
 
 /* Run-length coding, bit images, pixel maps (32-bit only) */
 void PackBits(Ptr *srcPtr, Ptr *dstPtr, short srcBytes);
+/* Stores the bytes that the hexadecimal digits of the string give, two digits for a byte, at thingPtr */
+void StuffHex(void *thingPtr, ConstStr255Param s);
 void UnpackBits(Ptr *srcPtr, Ptr *dstPtr, short dstBytes);
 Ptr GetMaskTable(void);
 void SeedFill(const void *srcPtr, void *dstPtr, short srcRow, short dstRow, short height, short words, short seedH, short seedV);
@@ -729,6 +833,34 @@ short TextWidth(const void *textBuf, short firstByte, short byteCount);
 short StringWidth(ConstStr255Param s);
 short CharWidth(CharParameter ch);
 void GetFontInfo(FontInfo *info);
+
+/* Text layout: justification, truncation and line breaks (Inside Macintosh: Text, chapters 3 and 5). The text is one byte
+   per character, measured in the font of the current port. */
+typedef short JustStyleCode;
+enum {
+	onlyStyleRun = 0, leftStyleRun = 1, rightStyleRun = 2, middleStyleRun = 3,
+	smOnlyStyleRun = 0, smLeftStyleRun = 1, smRightStyleRun = 2, smMiddleStyleRun = 3
+};
+enum { leftCaret = 0, rightCaret = -1, smLeftCaret = 0, smRightCaret = -1 };
+typedef short TruncCode;
+enum { truncEnd = 0, truncMiddle = 0x4000, smTruncEnd = 0, smTruncMiddle = 0x4000 };
+enum { notTruncated = 0, truncated = 1, truncErr = -1, smNotTruncated = 0, smTruncated = 1, smTruncErr = -1 };
+typedef SInt8 StyledLineBreakCode;
+enum { smBreakWord = 0, smBreakChar = 1, smBreakOverflow = 2 };
+#ifndef __LP64__
+void DrawJustified(Ptr textPtr, long textLength, Fixed slop, JustStyleCode styleRunPosition, Point numer, Point denom);
+void MeasureJustified(Ptr textPtr, long textLength, Fixed slop, Ptr charLocs, JustStyleCode styleRunPosition, Point numer,
+	Point denom);
+short PixelToChar(Ptr textBuf, long textLength, Fixed slop, Fixed pixelWidth, Boolean* leadingEdge, Fixed* widthRemaining,
+	JustStyleCode styleRunPosition, Point numer, Point denom);
+short CharToPixel(Ptr textBuf, long textLength, Fixed slop, long offset, short direction, JustStyleCode styleRunPosition,
+	Point numer, Point denom);
+long VisibleLength(Ptr textPtr, long textLength);
+short TruncString(short width, Str255 theString, TruncCode truncWhere);
+short TruncText(short width, Ptr textPtr, short* length, TruncCode truncWhere);
+StyledLineBreakCode StyledLineBreak(Ptr textPtr, long textLen, long textStart, long textEnd, long flags, Fixed* textWidth,
+	long* textOffset);
+#endif
 #pragma pack(push, 2)
 struct FMetricRec {
 	Fixed ascent;
@@ -761,6 +893,42 @@ OSStatus FMDisposeFontFamilyIterator(FMFontFamilyIterator *ioIterator);
 OSStatus FMResetFontFamilyIterator(const FMFilter *iFilter, void *iRefCon, OptionBits iOptions, FMFontFamilyIterator *ioIterator);
 OSStatus FMGetNextFontFamily(FMFontFamilyIterator *ioIterator, FMFontFamily *oFontFamily);
 FMFontFamily FMGetFontFamilyFromName(ConstStr255Param iName);
+
+/* The Font Manager: a font for a request (deprecated in Mac OS X 10.4) */
+#pragma pack(push, 2)
+struct FMInput {
+	short family;
+	short size;
+	Style face;
+	Boolean needBits;
+	short device;
+	Point numer;
+	Point denom;
+};
+typedef struct FMInput FMInput;
+struct FMOutput {
+	short errNum;
+	Handle fontHandle;
+	UInt8 boldPixels;
+	UInt8 italicPixels;
+	UInt8 ulOffset;
+	UInt8 ulShadow;
+	UInt8 ulThick;
+	UInt8 shadowPixels;
+	SInt8 extra;
+	UInt8 ascent;
+	UInt8 descent;
+	UInt8 widMax;
+	SInt8 leading;
+	SInt8 curStyle;
+	Point numer;
+	Point denom;
+};
+#pragma pack(pop)
+typedef struct FMOutput FMOutput;
+typedef FMOutput *FMOutputPtr;
+typedef FMOutputPtr FMOutPtr;
+FMOutPtr FMSwapFont(const FMInput *inRec);
 OSStatus FMGetFontFamilyName(FMFontFamily iFontFamily, Str255 oName);
 OSStatus FMGetFontFamilyTextEncoding(FMFontFamily iFontFamily, UInt32 *oTextEncoding);
 

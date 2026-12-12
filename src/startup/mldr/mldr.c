@@ -28,16 +28,36 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <stdlib.h>
 #include <stdint.h>
 #include <stdbool.h>
+#if __has_include(<mach-o/loader.h>)
 #include <mach-o/loader.h>
+#endif
+#if __has_include(<mach-o/fat.h>)
 #include <mach-o/fat.h>
+#endif
 #include <dlfcn.h>
 #include <endian.h>
 #include "commpage.h"
 #include "loader.h"
+#if DARLING_EMU
+#include "emu/emu_bridge.h"
+#include "emu/emu_space32.h"
+#include "emu/emu_lowheap32.h"
+#endif
+#if DARLING_EMU_GUEST_PPC
+#include "emu/ppc/emu_ppc.h"
+#endif
+#if DARLING_EMU_GUEST_ARM64
+#include "emu/arm64/emu_arm64.h"
+#endif
+#if DARLING_EMU_COMPAT32
+#include "emu/emu_compat32.h"
+#endif
 #include "socket_bitmap.h"
 #include "image_protection.h"
 #include "interpreter_path.h"
 #include "fat_slice.h"
+#include "exec_target.h"
+#include "emu/emu_external.h"
 #include "exec_policy.h"
 #include <sys/resource.h>
 #include <sys/prctl.h>
@@ -49,6 +69,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <darlingserver/rpc.h>
 #include <darlingserver/rpc-supplement.h>
 #include <darlingserver/native-standard-descriptors.h>
+#include "rpc_arch.h"
 #include <sys/ptrace.h>
 #include <pthread.h>
 #include <sys/utsname.h>
@@ -136,10 +157,12 @@ int __dserver_process_lifetime_pipe_fd = -1;
 #if defined(__x86_64__) || defined(__aarch64__)
 static void load64(int fd, bool expect_dylinker, struct load_results* lr);
 #endif
-#ifdef __x86_64__
-static void reexec32(char** argv);
-#endif
+static void maybe_exec_external_emulator(uint32_t cputype, char** argv);
 static void load32(int fd, bool expect_dylinker, struct load_results* lr);
+#if defined(__x86_64__)
+static bool big_endian_guest_in_process(bool big_endian);
+static void require_i386_in_process(void);
+#endif
 static void load_fat(int fd, cpu_type_t cpu, bool expect_dylinker, char** argv, struct load_results* lr);
 static void load(const char* path, cpu_type_t cpu, bool expect_dylinker, char** argv, struct load_results* lr);
 static void load_from_fd(int fd, const char* path, cpu_type_t cpu, bool expect_dylinker, char** argv, struct load_results* lr);
@@ -169,6 +192,13 @@ static uint32_t stack_size = 0;
 // the path of the executable being started, for messages
 static const char* exec_path = NULL;
 
+// whether the program path came after the '!' in argv[0] (or from EMU_EXTERNAL_EXEC_PATH_ENV) rather than argv[1]
+static bool exec_path_explicit = false;
+
+// set when this mldr is the loader an external emulator runs (emu/emu_external.h): the guest architecture
+// the outer mldr chose
+static uint32_t external_guest_cputype = 0;
+
 // how many times mldr executed itself again to place the top of the address space
 #define LAYOUT_RETRY_ENV "__mldr_layout_retry"
 #define LAYOUT_RETRY_MAX 8
@@ -192,10 +222,15 @@ int main(int argc, char** argv, char** envp)
 {
 	void** sp;
 	int pushCount = 0;
-	char *filename, *p = NULL;
+	char* filename;
+	const char* target;
+	enum mldr_exec_target_source target_source;
 	size_t arg_strings_total_size_after = 0;
 	size_t orig_argv0_len = 0;
 	const char* orig_argv1 = NULL;
+	const char* exec_path_env;
+	const char* external_guest;
+	cpu_type_t forced_arch;
 
 	mldr_load_results.kernfd = -1;
 	mldr_load_results.argc = argc;
@@ -206,32 +241,36 @@ int main(int argc, char** argv, char** envp)
 	}
 	mldr_load_results.envp = envp;
 
-	// sys_execve() passes the original file path appended to the mldr path in argv[0].
-	if (argc > 0)
-		p = strchr(argv[0], '!');
-
-	if (argc <= 1)
+	// A loader started by an external emulator cannot be given the path in argv[0] (the emulator sets it);
+	// see maybe_exec_external_emulator().
+	external_guest = getenv(EMU_EXTERNAL_GUEST_ENV);
+	if (external_guest != NULL)
 	{
-		if (p == NULL) {
-			fprintf(stderr, "mldr is part of Darling. It is not to be executed directly.\n");
+		external_guest_cputype = emu_external_arch_cputype(external_guest);
+		if (external_guest_cputype == 0)
+		{
+			fprintf(stderr, "mldr: unknown guest architecture in " EMU_EXTERNAL_GUEST_ENV ": %s\n", external_guest);
 			return 1;
 		}
-		else
-		{
-			fprintf(stderr, "mldr: warning: Executing with no argv[0]. Continuing anyway, but this is probably a bug.\n");
-		}
-	}
-
-	if (p != NULL)
-	{
-		filename = (char*) __builtin_alloca(strlen(argv[0])+1);
-		strcpy(filename, p + 1);
+		exec_path_env = getenv(EMU_EXTERNAL_EXEC_PATH_ENV);
 	}
 	else
+		exec_path_env = NULL;
+
+	// sys_execve() passes the original file path appended to the mldr path in argv[0].
+	target = mldr_exec_target(argc, argv, exec_path_env, &target_source);
+	if (target == NULL)
 	{
-		filename = (char*) __builtin_alloca(strlen(argv[1])+1);
-		strcpy(filename, argv[1]);
+		fprintf(stderr, "mldr is part of Darling. It is not to be executed directly.\n");
+		return 1;
 	}
+	exec_path_explicit = target_source != MLDR_TARGET_ARGV1;
+
+	if (argc <= 1)
+		fprintf(stderr, "mldr: warning: Executing with no argv[0]. Continuing anyway, but this is probably a bug.\n");
+
+	filename = (char*) __builtin_alloca(strlen(target)+1);
+	strcpy(filename, target);
 
 	// allow any process to ptrace us
 	// the only process we really care about being able to do this is the server,
@@ -242,11 +281,9 @@ int main(int argc, char** argv, char** envp)
 
 	exec_path = filename;
 
-#ifdef __i386__
-	load(filename, CPU_TYPE_X86, false, argv, &mldr_load_results); // accept i386 only
-#else
-	load(filename, 0, false, argv, &mldr_load_results);
-#endif
+	// under an external emulator, the slice the outer mldr chose
+	forced_arch = (cpu_type_t) external_guest_cputype;
+	load(filename, forced_arch, false, argv, &mldr_load_results);
 
 	// this was previously necessary when we were loading the binary from the LKM
 	// (presumably because the break was detected incorrectly)
@@ -285,7 +322,7 @@ int main(int argc, char** argv, char** envp)
 	memmove(mldr_load_results.argv[0], orig_argv1, arg_strings_total_size_after);
 	memset(mldr_load_results.argv[0] + arg_strings_total_size_after, 0, orig_argv0_len);
 
-	if (p == NULL) {
+	if (!exec_path_explicit) {
 		vchroot_unexpand_interpreter(&mldr_load_results);
 	}
 
@@ -345,6 +382,10 @@ int main(int argc, char** argv, char** envp)
 	// called from main() (see the helper).
 	mldr_load_results.ptrauth_disabled = maybe_disable_ptrauth(mldr_load_results.arm64e);
 
+#if DARLING_EMU_GUEST_ARM64
+	if (mldr_load_results.emulated_arm64)
+		emu_arm64_copy_arguments(&mldr_load_results);
+#endif
 	if (mldr_load_results._32on64)
 		setup_stack32(filename, &mldr_load_results);
 	else
@@ -419,7 +460,7 @@ void load(const char* path, cpu_type_t forced_arch, bool expect_dylinker, char**
 	} else {
 		// Descriptor-free initial launches, managed scripts and dyld retain
 		// their pathname route. Owned main-image handoffs never fall back here.
-		fd = open(path, O_RDONLY);
+		fd = open(path, O_RDONLY | O_CLOEXEC);
 	}
 	if (fd < 0)
 	{
@@ -453,9 +494,25 @@ static void load_from_fd(int fd, const char* path, cpu_type_t forced_arch, bool 
 		exit(1);
 	}
 
+	// a thin file of an architecture that only an external emulator runs (or that is configured to replace
+	// the host's own route) goes to that emulator; universal files are handled in load_fat()
+	if (!expect_dylinker && (magic == MH_MAGIC_64 || magic == MH_CIGAM_64 || magic == MH_MAGIC || magic == MH_CIGAM))
+	{
+		uint32_t cputype;
+
+		if (pread(fd, &cputype, sizeof(cputype), 4) == sizeof(cputype))
+		{
+			if (magic == MH_CIGAM_64 || magic == MH_CIGAM)
+				cputype = __builtin_bswap32(cputype);
+			maybe_exec_external_emulator(cputype, argv);
+		}
+	}
+
 	if (magic == MH_MAGIC_64 || magic == MH_CIGAM_64)
 	{
 #if defined(__x86_64__) || defined(__aarch64__)
+		if (forced_arch != 0)
+			lr->cputype = forced_arch;
 		lseek(fd, 0, SEEK_SET);
 		load64(fd, expect_dylinker, lr);
 #else
@@ -468,8 +525,18 @@ static void load_from_fd(int fd, const char* path, cpu_type_t forced_arch, bool 
 		lseek(fd, 0, SEEK_SET);
 		load32(fd, expect_dylinker, lr);
 #else
-		// Re-run self as mldr32
-		reexec32(argv);
+		// a big-endian image (PowerPC) is not i386
+		if (!big_endian_guest_in_process(magic == MH_CIGAM))
+		{
+			if (magic == MH_CIGAM)
+			{
+				fprintf(stderr, "mldr: cannot run the PowerPC program %s: this Darling was built without PowerPC support\n", path);
+				exit(1);
+			}
+			require_i386_in_process();
+		}
+		lseek(fd, 0, SEEK_SET);
+		load32(fd, expect_dylinker, lr);
 #endif
 	}
 	else if (mldr_fat_is_magic((const uint8_t*) &magic))
@@ -488,17 +555,33 @@ static void load_fat(int fd, cpu_type_t forced_arch, bool expect_dylinker, char*
 	uint8_t header[MLDR_FAT_MAX_HEADER];
 	struct mldr_fat_slice slice;
 	struct stat st;
-	uint32_t native, fallback;
+	uint32_t native;
+	// After the native slice: one the host also runs itself, then the guest architectures of the emulator
+	// backend (emu/), in the order they are preferred. The list ends with a 0 that is not counted.
+	static const uint32_t fallbacks[] = {
+#if defined(__x86_64__)
+		CPU_TYPE_X86,
+#endif
+#if DARLING_EMU_GUEST_X86_64
+		CPU_TYPE_X86_64,
+#endif
+#if DARLING_EMU_GUEST_I386 && !defined(__x86_64__)
+		CPU_TYPE_X86,
+#endif
+#if DARLING_EMU_GUEST_ARM64
+		CPU_TYPE_ARM64,
+#endif
+#if DARLING_EMU_GUEST_PPC
+		CPU_TYPE_POWERPC,
+#endif
+		0
+	};
+	const size_t nfallbacks = sizeof(fallbacks) / sizeof(fallbacks[0]) - 1;
 
 #if defined(__x86_64__)
 	native = CPU_TYPE_X86_64;
-	fallback = CPU_TYPE_X86;
-#elif defined(__i386__)
-	native = CPU_TYPE_X86;
-	fallback = 0;
 #elif defined(__aarch64__)
 	native = CPU_TYPE_ARM64;
-	fallback = CPU_TYPE_ARM;
 #else
 	#error Unsupported CPU architecture
 #endif
@@ -516,12 +599,31 @@ static void load_fat(int fd, cpu_type_t forced_arch, bool expect_dylinker, char*
 		exit(1);
 	}
 
-	switch (mldr_fat_select(header, (size_t) got, (uint64_t) st.st_size, lr->bprefs, (uint32_t) forced_arch,
-			native, fallback, &slice))
+	switch (mldr_fat_select_chain(header, (size_t) got, (uint64_t) st.st_size, lr->bprefs, (uint32_t) forced_arch,
+			native, fallbacks, nfallbacks, &slice))
 	{
 		case MLDR_FAT_OK:
+			// a slice picked by preference or force that only an external emulator runs, or one whose
+			// architecture is configured to replace the host's own route
+			if (!expect_dylinker)
+				maybe_exec_external_emulator(slice.cputype, argv);
 			break;
 		case MLDR_FAT_NO_MATCH:
+			// nothing the host or an in-process backend runs: the first slice an external emulator is
+			// configured for
+			if (!expect_dylinker && forced_arch == 0)
+			{
+				static const uint32_t no_prefs[4] = {0, 0, 0, 0};
+
+				for (size_t i = 0; emu_external_arch_order[i] != 0; i++)
+				{
+					struct mldr_fat_slice guest_slice;
+
+					if (mldr_fat_select(header, (size_t) got, (uint64_t) st.st_size, no_prefs, 0,
+							emu_external_arch_order[i], 0, &guest_slice) == MLDR_FAT_OK)
+						maybe_exec_external_emulator(guest_slice.cputype, argv);
+				}
+			}
 			fprintf(stderr, "No supported architecture found in fat binary.\n");
 			exit(1);
 		default:
@@ -549,8 +651,18 @@ static void load_fat(int fd, cpu_type_t forced_arch, bool expect_dylinker, char*
 #if !__x86_64__
 		load32(fd, expect_dylinker, lr);
 #else
-		// Re-run self as mldr32
-		reexec32(argv);
+		if (!big_endian_guest_in_process(slice.cputype == CPU_TYPE_POWERPC))
+		{
+			// a PowerPC slice that this build cannot run (no PowerPC guest): not an i386 program
+			if (slice.cputype == CPU_TYPE_POWERPC)
+			{
+				fprintf(stderr, "mldr: cannot run the PowerPC program %s: this Darling was built without PowerPC support\n",
+					exec_path ? exec_path : "(unknown)");
+				exit(1);
+			}
+			require_i386_in_process();
+		}
+		load32(fd, expect_dylinker, lr);
 #endif
 	}
 };
@@ -581,25 +693,146 @@ int native_prot(int prot)
 	return protOut;
 }
 
-static void reexec32(char** argv)
+// The architecture the calls to darlingserver name (resources/dserver-rpc-defs.h); rpc_arch.h has the rule.
+int mldr_rpc_architecture(void)
 {
-	char selfpath[1024];
+	return mldr_rpc_architecture_of(&mldr_load_results);
+}
+
+#if defined(__x86_64__)
+// Whether this mldr runs a 32-bit big-endian image (`big_endian`) itself: a PowerPC image, through the emulator
+// backend (emu/ppc/emu_ppc.h), when the build has it.
+static bool big_endian_guest_in_process(bool big_endian)
+{
+#if DARLING_EMU_GUEST_PPC
+	return big_endian;
+#else
+	(void)big_endian;
+	return false;
+#endif
+}
+
+// This mldr runs an i386 image itself, in the processor's compatibility mode (emu/emu_compat32.h). Exits when it
+// cannot: the build has no i386 backend, or the kernel runs no 32-bit code.
+static void require_i386_in_process(void)
+{
+#if DARLING_EMU_COMPAT32
+	char why[160];
+	if (emu_compat32_supported(why, sizeof(why)))
+		return;
+	fprintf(stderr, "mldr: cannot run the i386 program %s: %s\n", exec_path ? exec_path : "(unknown)", why);
+#else
+	fprintf(stderr, "mldr: cannot run the i386 program %s: this build has no i386 backend (DARLING_EMU_GUESTS)\n",
+		exec_path ? exec_path : "(unknown)");
+#endif
+	exit(1);
+}
+#endif
+
+// The architecture this mldr is built for, and whether it runs `cputype` itself, as the host's own code
+#if defined(__x86_64__)
+#define MLDR_SELF_CPU_TYPE CPU_TYPE_X86_64
+#elif defined(__aarch64__)
+#define MLDR_SELF_CPU_TYPE CPU_TYPE_ARM64
+#else
+#error Unsupported CPU architecture
+#endif
+
+static bool host_runs_cputype(uint32_t cputype)
+{
+	return cputype == MLDR_SELF_CPU_TYPE;
+}
+
+static const char* env_get(const char* name)
+{
+	return getenv(name);
+}
+
+// The external emulator backend (emu/emu_external.h): if an image of `cputype` is to run under an external
+// emulator, replaces this process with `<emulator> <its arguments> <loader> <argv[1]...>`. Returns when the
+// image stays here; exits if the configuration is unusable or the emulator cannot be executed.
+static void maybe_exec_external_emulator(uint32_t cputype, char** argv)
+{
+	struct emu_external_config config;
+	char error[256];
+	char self[EMU_EXTERNAL_PATH_MAX];
+	char default_loader[EMU_EXTERNAL_PATH_MAX];
+	const char* arch = emu_external_arch_name(cputype);
+	enum emu_external_config_result result;
+	bool in_process;
+	int argc = 0;
+	char** nargv;
+	size_t nargv_size;
 	ssize_t len;
 
-	len = readlink("/proc/self/exe", selfpath, sizeof(selfpath)-3);
-	if (len == -1)
+	if (arch == NULL || argv == NULL || !emu_external_is_set(cputype, env_get))
+		return;
+
+	len = readlink("/proc/self/exe", self, sizeof(self) - 1);
+	if (len < 0)
+		len = 0;
+	self[len] = '\0';
+	emu_external_default_loader(self, MLDR_SELF_CPU_TYPE, cputype, default_loader, sizeof(default_loader));
+
+	result = emu_external_config_get(cputype, env_get, default_loader, &config,
+			error, sizeof(error));
+
+	in_process = (cputype & CPU_ARCH_ABI64) ? mldr_emulated_cputype64((int32_t) cputype)
+		: mldr_emulated_cputype32((int32_t) cputype);
+#if DARLING_EMU_COMPAT32
+	// i386 runs here only where the kernel runs 32-bit code
+	if (in_process && cputype == CPU_TYPE_X86)
 	{
-		perror("Cannot readlink /proc/self/exe");
-		abort();
+		char why[160];
+		in_process = emu_compat32_supported(why, sizeof(why));
+	}
+#endif
+	if (!emu_external_wanted(host_runs_cputype(cputype), in_process, result != EMU_EXTERNAL_NOT_CONFIGURED,
+			config.replace_native, external_guest_cputype != 0))
+		return;
+
+	// The external loader has no selected-operation or owned-source handoff.
+	// Keep those native admission boundaries closed before replacing mldr.
+	if (mldr_load_results.has_exec_transition || mldr_load_results.has_initial_image) {
+		fprintf(stderr, "mldr: selected startup cannot use an external emulator\n");
+		exit(1);
 	}
 
-	selfpath[len] = '\0';
-	strcat(selfpath, "32");
+	if (result == EMU_EXTERNAL_INVALID)
+	{
+		fprintf(stderr, "mldr: cannot run the %s program %s under an external emulator: %s\n", arch, exec_path, error);
+		exit(1);
+	}
 
-	execv(selfpath, argv);
+	while (argv[argc] != NULL)
+		++argc;
 
-	perror("Cannot re-execute as 32-bit process");
-	abort();
+	nargv_size = EMU_EXTERNAL_MAX_WORDS + (size_t) argc + 2;
+	nargv = (char**) calloc(nargv_size, sizeof(char*));
+	if (nargv == NULL)
+	{
+		fprintf(stderr, "Out of memory\n");
+		exit(1);
+	}
+	if (emu_external_argv(&config, argc, argv, nargv, nargv_size) < 0)
+	{
+		fprintf(stderr, "mldr: " EMU_EXTERNAL_ENV_PREFIX "%s has more than %d words\n", arch, EMU_EXTERNAL_MAX_WORDS);
+		exit(1);
+	}
+
+	// The emulator sets the loader's argv[0] itself, so a path given after the '!' in argv[0] travels in the
+	// environment. A path taken from argv[1] is still argv[1] for the loader.
+	if (setenv(EMU_EXTERNAL_GUEST_ENV, arch, 1) != 0 ||
+			(exec_path_explicit && setenv(EMU_EXTERNAL_EXEC_PATH_ENV, exec_path, 1) != 0))
+	{
+		perror("mldr: cannot set the environment for the external emulator");
+		exit(1);
+	}
+
+	execv(nargv[0], nargv);
+
+	fprintf(stderr, "mldr: cannot execute the %s emulator %s: %s\n", arch, nargv[0], strerror(errno));
+	exit(1);
 }
 
 // Given that there's no proper way of passing special parameters to the binary loader
@@ -712,6 +945,8 @@ static void unset_special_env() {
 	unsetenv(DSERVER_EXEC_ENVIRONMENT_ENV_NAME);
 	if (mldr_load_results.exec_path_is_guest) unsetenv("__mldr_DYLD_ROOT_PATH");
 	unsetenv(MLDR_INITIAL_IMAGE_ENV_NAME);
+	unsetenv(EMU_EXTERNAL_GUEST_ENV);
+	unsetenv(EMU_EXTERNAL_EXEC_PATH_ENV);
 };
 
 const char* __mldr_selected_runtime_root(void) {
@@ -861,6 +1096,19 @@ void __mldr_close_process_lifetime_pipe(int fd) {
 // address is fixed). Now and then the kernel puts one of them in that range. If
 // it is taken, execute ourselves again to get another placement.
 static void ensure_top_range_free(struct load_results* lr, bool is_64_bit, unsigned long stack_size) {
+#if DARLING_EMU_GUEST32
+	// An emulated 32-bit guest is not a 32-bit host process: the host's stack is far above 4 GiB, and
+	// emu_space32_setup() places the commpage (fixed, 0xffff0000) and the stack in the guest's own space, so there is
+	// nothing to probe or to retry by executing again (commpage_address() below is the host's own 32-bit one, not the
+	// guest's).
+	if (mldr_emulated32(lr))
+		return;
+#endif
+#if DARLING_EMU_GUEST_ARM64
+	// This fixed ARM64 address is separate from the x86-64 stack range.
+	if (lr->emulated_arm64)
+		return;
+#endif
 	unsigned long start = commpage_address(is_64_bit) - stack_size;
 	unsigned long length = commpage_length(is_64_bit) + stack_size;
 
@@ -909,48 +1157,6 @@ static void ensure_top_range_free(struct load_results* lr, bool is_64_bit, unsig
 	unsetenv(LAYOUT_RETRY_ENV);
 }
 
-#ifdef __i386__
-// How much stack the main thread gets: the stack limit, like the main thread
-// of a macOS process (8 MB by default), but at most 8 MB and at least the
-// initial size.
-#define MAIN_STACK_RESERVE_MAX (8UL * 1024 * 1024)
-
-static unsigned long main_stack_reserve(const struct rlimit* limit, unsigned long initial_size) {
-	unsigned long reserve = MAIN_STACK_RESERVE_MAX;
-	if (limit->rlim_cur != RLIM_INFINITY && limit->rlim_cur < reserve)
-		reserve = limit->rlim_cur;
-	if (reserve < initial_size)
-		reserve = initial_size;
-	return reserve & ~((unsigned long) PAGE_SIZE - 1);
-}
-
-// Maps the main thread stack in full, with a guard page at its low end. It goes
-// right below the commpage when that range is free, otherwise wherever the
-// kernel finds room; lr->stack_top is the end of the mapping either way.
-static bool map_main_stack_i386(struct load_results* lr, unsigned long reserve) {
-	const int prot = PROT_READ | PROT_WRITE;
-	const int flags = MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE;
-
-	void* wanted = (void*)(lr->stack_top - reserve);
-	void* stack = compatible_mmap(wanted, reserve, prot, flags | MAP_FIXED_NOREPLACE, -1, 0);
-	if (stack == MAP_FAILED && errno == EEXIST) {
-		stack = compatible_mmap(NULL, reserve, prot, flags, -1, 0);
-		if (stack != MAP_FAILED)
-			lr->stack_top = (unsigned long) stack + reserve;
-	}
-	if (stack == MAP_FAILED)
-		return false;
-
-	// The lowest page is a guard, so that a stack overflow faults instead of
-	// running into the mapping below. It is not part of the usable stack, which
-	// the exec policy may make executable.
-	if (mprotect(stack, PAGE_SIZE, PROT_NONE) != 0)
-		return false;
-
-	lr->stack_map_size = reserve - PAGE_SIZE;
-	return true;
-}
-#endif
 
 static int read_selected_environment(int fd, char*** vector, size_t* count) {
 	int code = mldr_sealed_image_validate(fd);
@@ -1194,6 +1400,9 @@ finished:
 
 static int checkin_process(struct load_results* lr, void* stack_hint, int lifetime_reader) {
 	int code;
+	if (lr->has_exec_transition &&
+		(lr->emulated_x86_64 || lr->emulated_arm64 || lr->emulated_i386 || lr->emulated_ppc))
+		return -ENOTSUP;
 	if (!lr->has_exec_transition) {
 		// Every address-layout retry has finished before this first check-in.
 		// The owned initial source must not leak through any later exec.
@@ -1234,43 +1443,61 @@ static void setup_space(struct load_results* lr, bool is_64_bit) {
 		size = limit.rlim_cur;
 	}
 
+#if DARLING_EMU_GUEST_ARM64
+	if (lr->emulated_arm64) {
+		// The host cannot grow a stack on a Dynarmic memory callback:
+		// Linux sees the host SP. Map the guest stack to its limit and
+		// let Linux commit its anonymous pages when the guest uses them.
+		const unsigned long max_stack = 8UL * 1024 * 1024;
+		size = (limit.rlim_cur == RLIM_INFINITY) ? max_stack : limit.rlim_cur;
+		size = PAGE_ALIGN(size);
+	}
+#endif
 	ensure_top_range_free(lr, is_64_bit, size);
 
-	commpage_setup(is_64_bit);
+#if DARLING_EMU_GUEST32
+	if (mldr_emulated32(lr)) {
+		// guest memory: the commpage and the stack below it are placed by the guest's allocator
+		emu_space32_setup(lr, size);
+		// the host libraries the guest calls allocate below 4 GiB from now on, so that the guest can hold what they
+		// return (emu/emu_lowheap32.h)
+		if (mldr_lowheap32_wanted(lr))
+			emu_lowheap32_enable();
+	} else {
+#endif
+#if DARLING_EMU_GUEST_ARM64
+	if (lr->emulated_arm64) {
+		lr->stack_top = emu_arm64_setup_commpage();
+	} else
+#endif
+	{
+		commpage_setup_arch(is_64_bit, lr->emulated_x86_64);
 
 	// Using the default stack top would cause the stack to be placed just above the commpage
 	// and would collide with it eventually.
 	// Instead, we manually allocate a new stack below the commpage.
 #if __x86_64__ || __aarch64__
-	lr->stack_top = commpage_address(true);
-#elif __i386__
-	lr->stack_top = commpage_address(false);
+	lr->stack_top = commpage_address_arch(true, lr->emulated_x86_64);
 #else
 	#error Unsupported architecture
 #endif
+	}
 
 	// The personality is inherited across fork and exec, so drop whatever the
 	// previous process of this tree had; the main executable's header decides
 	// again in mldr_apply_exec_policy().
 	mldr_apply_exec_policy(lr, false, 0);
 
-#ifdef __i386__
-	// A 32-bit process has the host's initial stack (with argv, envp and the
-	// auxiliary vector) at a random place close to the top of the address
-	// space, possibly right below the commpage. A main-thread stack that only
-	// grows on demand then runs into that mapping without any fault and
-	// overwrites those strings and the auxiliary vector (the C library reads
-	// the page size from it). So the whole stack is mapped up front, and if
-	// the space below the commpage is not free it is put elsewhere.
-	if (!map_main_stack_i386(lr, main_stack_reserve(&limit, size))) {
-		fprintf(stderr, "Failed to allocate the main thread stack: %d (%s)\n", errno, strerror(errno));
-		exit(1);
-	}
-#else
 	lr->stack_map_size = size;
 	if (compatible_mmap((void*)(lr->stack_top - size), size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE | MAP_GROWSDOWN, -1, 0) == MAP_FAILED) {
 		fprintf(stderr, "Failed to allocate stack of %lu bytes: %d (%s)\n", size, errno, strerror(errno));
 		exit(1);
+	}
+#if DARLING_EMU_GUEST_ARM64
+	if (lr->emulated_arm64)
+		emu_arm64_register_memory(lr->stack_top - size, size, PROT_READ | PROT_WRITE);
+#endif
+#if DARLING_EMU_GUEST32
 	}
 #endif
 
@@ -1478,16 +1705,12 @@ static int code_signing_gate(int fd, uint64_t image_offset, struct load_results*
 		}
 	}
 
-#ifndef __i386__
 	// the configuration is read only for a program the setting could apply to
 	if (code == 0 && (flags & (CS_VALID | CS_RUNTIME | CS_GET_TASK_ALLOW)) == (CS_VALID | CS_RUNTIME)) {
 		dserver_system_config_t config;
 		if (dserver_rpc_get_system_config(&config, sizeof(config)) == 0 && config.seal_images)
 			lr->seal_images = true;
 	}
-#else
-	(void) lr;
-#endif
 
 	return fd;
 }
@@ -1506,19 +1729,27 @@ static void seal_segment(const char* name, uintptr_t address, uint64_t file_size
 }
 
 static void start_thread(struct load_results* lr) {
+	// An emulated guest's main thread runs in the emulator backend (neither returns).
+#if DARLING_EMU_GUEST_ARM64
+	if (lr->emulated_arm64)
+		emu_arm64_start_main_thread(lr);
+#endif
+#if DARLING_EMU_GUEST_X86_64
+	if (lr->emulated_x86_64)
+		emu_start_main_thread(lr);
+#endif
+#if DARLING_EMU_GUEST_I386
+	if (lr->emulated_i386)
+		emu_start_main_thread32(lr);
+#endif
+#if DARLING_EMU_GUEST_PPC
+	if (lr->emulated_ppc)
+		emu_ppc_start_main_thread(lr);
+#endif
 #ifdef __x86_64__
 	__asm__ volatile(
 		"mov %1, %%rsp\n"
 		"jmpq *%0"
-		::
-		"m"(lr->entry_point),
-		"r"(lr->stack_top)
-		:
-	);
-#elif defined(__i386__)
-	__asm__ volatile(
-		"mov %1, %%esp\n"
-		"jmp *%0"
 		::
 		"m"(lr->entry_point),
 		"r"(lr->stack_top)

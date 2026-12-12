@@ -30,7 +30,9 @@ def main():
             hooks = work / 'baseline-dserver-rpc-defs.h'
             hooks.write_bytes(subprocess.check_output(['git', '-C', str(root), 'show',
                 args.baseline + ':src/startup/mldr/resources/dserver-rpc-defs.h']))
-        includes = ['-I' + str(work), '-I' + str(server / 'include')]
+        includes = ['-I' + str(work), '-I' + str(server / 'include'),
+                    '-I' + str(root / 'src/startup/mldr')]
+        architecture_selector = 'mldr_rpc_architecture' in hooks.read_text()
         # Match mldr_dserver_rpc: compile the complete generated translation
         # unit with the real production header force-included, not a test hook.
         subprocess.run(compiler + ['-std=gnu11', '-O1', '-pthread'] + includes +
@@ -40,6 +42,7 @@ def main():
             '-Wno-unused-parameter', '-Wno-unused-function', '-Wno-sign-compare',
             '-Wno-attributes', '-pthread'] + includes +
             ['-DMLDR_RPC_HOOKS_HEADER="' + str(hooks) + '"',
+            '-DMLDR_RPC_ARCHITECTURE_SELECTOR=' + str(int(architecture_selector)),
             str(Path(__file__).with_name('startup_transport.c')), str(work / 'rpc.o'),
             '-o', str(work / 'test')],
             check=True, timeout=30)

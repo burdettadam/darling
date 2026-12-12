@@ -20,7 +20,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <LaunchServices/LaunchServices.h>
 #include <CarbonCore/MacErrors.h>
-#include "LSLaunch.h"
+#include <LaunchServices/LaunchServicesPriv.h>
 #include <stdio.h>
 
 OSStatus
@@ -47,16 +47,22 @@ LSOpenURLsWithRole(
 		if (inAppParams->application)
 		{
 			char path[4096];
-			if (FSRefMakePath(inAppParams->application, (UInt8*) path, sizeof(path) - 1) == noErr)
-			{
-				CFStringRef urlStr = CFStringCreateWithCString(NULL, path, kCFStringEncodingUTF8);
-				if (urlStr)
-				{
-					// Application bundles (.app) are directories
-					appURL = CFURLCreateWithFileSystemPath(NULL, urlStr, kCFURLPOSIXPathStyle, TRUE);
-					CFRelease(urlStr);
-				}
-			}
+			// QUIRK: an application FSRef that cannot be converted to a path gives fnfErr (-43), not the
+			// status of FSRefMakePath (-1401 for an invalid FSRef). Not documented. Evidence: black-box
+			// observation of LSOpenURLsWithRole with a bogus FSRef on macOS 27.0.1 (x86_64 under Rosetta; tier 2),
+			// other OS versions not checked.
+			// Test: tests/src/launchservices_open_bad_app_ref.c
+			if (FSRefMakePath(inAppParams->application, (UInt8*) path, sizeof(path) - 1) != noErr)
+				return fnfErr;
+
+			CFStringRef urlStr = CFStringCreateWithCString(NULL, path, kCFStringEncodingUTF8);
+			if (!urlStr)
+				return coreFoundationUnknownErr;
+			// Application bundles (.app) are directories
+			appURL = CFURLCreateWithFileSystemPath(NULL, urlStr, kCFURLPOSIXPathStyle, TRUE);
+			CFRelease(urlStr);
+			if (!appURL)
+				return coreFoundationUnknownErr;
 		}
 		spec.appURL = appURL;
 		spec.launchFlags = inAppParams->flags;
@@ -66,7 +72,7 @@ LSOpenURLsWithRole(
 	// A process that is started gets argv after its executable's path, and environment on top of
 	// the session's environment.
 	OSStatus status = _LSOpenFromURLSpecWithParameters(&spec,
-		inAppParams ? inAppParams->argv : NULL, inAppParams ? inAppParams->environment : NULL, NULL);
+		inAppParams ? inAppParams->argv : NULL, inAppParams ? inAppParams->environment : NULL, NULL, NULL);
 	if (appURL)
 		CFRelease(appURL);
 

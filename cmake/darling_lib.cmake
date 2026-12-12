@@ -45,6 +45,12 @@ FUNCTION(add_darling_library name)
 	endforeach(f)
 
 	set(CMAKE_SKIP_RPATH TRUE)
+	_darling_lib_archs(lib_archs)
+	if (NOT lib_archs)
+		darling_skip_empty_slices(skipped "add_darling_library(${name})")
+		darling_make_skipped_target(${name})
+		return()
+	endif ()
 	add_library(${name} SHARED ${files})
 
 	# Link using Apple's ld64
@@ -76,10 +82,6 @@ FUNCTION(add_darling_library name)
 	set_property(TARGET ${name} APPEND_STRING PROPERTY COMPILE_FLAGS  " -B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/")
 	add_dependencies(${name} lipo)
 
-	_darling_lib_archs(lib_archs)
-	if (NOT lib_archs)
-		message(FATAL_ERROR "add_darling_library(${name}): none of the requested slices is enabled (DARLING_ARCHS: ${DARLING_ARCHS})")
-	endif ()
 	darling_arch_flags(lib_arch_flags ${lib_archs})
 	set_property(TARGET ${name} APPEND_STRING PROPERTY COMPILE_FLAGS " ${lib_arch_flags}")
 	set_property(TARGET ${name} APPEND_STRING PROPERTY LINK_FLAGS " ${lib_arch_flags}")
@@ -134,7 +136,35 @@ FUNCTION(make_fat)
 		add_dependencies(${tgt} lipo)
 		_darling_fat_header_dependencies(${tgt})
 	endforeach(tgt)
+	darling_note_fat_targets(${ARGV})
 ENDFUNCTION(make_fat)
+
+# The executables that make_fat() gives every enabled slice, 32-bit ones included, unlike the executables of
+# add_darling_executable(), which have the 64-bit slices only when there are any. A build of one slice (the units
+# of the CI) has all of them as that slice's executables and has to tell the two kinds apart: their file names
+# are written to fat-executables.txt in the build directory.
+function(darling_note_fat_targets)
+	set_property(GLOBAL APPEND PROPERTY DARLING_FAT_TARGETS ${ARGN})
+	get_property(deferred GLOBAL PROPERTY DARLING_FAT_TARGETS_DEFERRED)
+	if (NOT deferred AND NOT CMAKE_VERSION VERSION_LESS 3.19)
+		set_property(GLOBAL PROPERTY DARLING_FAT_TARGETS_DEFERRED TRUE)
+		cmake_language(DEFER DIRECTORY "${CMAKE_SOURCE_DIR}" CALL darling_write_fat_targets)
+	endif ()
+endfunction()
+
+function(darling_write_fat_targets)
+	get_property(targets GLOBAL PROPERTY DARLING_FAT_TARGETS)
+	set(content "")
+	foreach (t IN LISTS targets)
+		if (TARGET ${t})
+			get_target_property(type ${t} TYPE)
+			if (type STREQUAL "EXECUTABLE")
+				string(APPEND content "$<TARGET_FILE_NAME:${t}>\n")
+			endif ()
+		endif ()
+	endforeach ()
+	file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/fat-executables.txt" CONTENT "${content}")
+endfunction()
 
 # add_circular(name ...)
 #
@@ -156,13 +186,23 @@ ENDFUNCTION(make_fat)
 #             loaded and initialized after the current library is fully loaded. This is needed to break
 #             certain dependency issues, esp. if a libSystem sublibrary depends on a library that depends on libSystem
 #             and has initializers. dyld bails out unless this dependency is upward.
+# * PPC: Also build the ppc slice of the library with the GCC toolchain (only when DARLING_PPC is ON) and
+#             add it to the fat file; see cmake/darling_ppc.cmake. This is the whitelist: a library without
+#             PPC has no ppc slice. The ppc slice is built from PPC_SOURCES when given, otherwise from SOURCES
+#             (OBJECTS are clang's and cannot be used), and linked to the ppc builds of PPC_SIBLINGS (the
+#             ppc libraries it is circular with) and of PPC_REEXPORT (re-exported). Undefined symbols are
+#             left to be looked up at run time, as not every sibling has a ppc build.
+#             PPC_LINK_OPTIONS are options for ld64 (not -Wl,). PPC_STRICT links the ppc slice without ALLOW_UNDEFINED.
+#             PPC_OBJECT_LIBRARIES names object libraries (DARLING_PPC_OBJECT_TARGETS) whose ppc objects are linked too.
+#             PPC_DEFINITIONS and PPC_OPTIONS are extra -D definitions and compiler options for the ppc slice.
+#             PPC_INCLUDE_DIRECTORIES are searched before the directory's include directories in the ppc slice.
 # * STRONG_DEPENDENCIES: Which regular dependencies we should link against in the firstpass.
 #             Just like STRONG_SIBLINGS, this should only be used in special cases. The intended use case is when
 #             another sibling depends on symbols linked into this sibling from dependencies (usually static libraries).
 #             Current use case is for Security to link to its static libraries in the firstpass,
 #             because coretls_cfhelpers depends on them.
 FUNCTION(add_circular name)
-	cmake_parse_arguments(CIRCULAR "FAT" "LINK_FLAGS" "SOURCES;OBJECTS;SIBLINGS;STRONG_SIBLINGS;DEPENDENCIES;UPWARD;STRONG_DEPENDENCIES" ${ARGN})
+	cmake_parse_arguments(CIRCULAR "FAT;PPC;PPC_STRICT" "LINK_FLAGS" "SOURCES;OBJECTS;SIBLINGS;STRONG_SIBLINGS;DEPENDENCIES;UPWARD;STRONG_DEPENDENCIES;PPC_SOURCES;PPC_OBJECT_LIBRARIES;PPC_SIBLINGS;PPC_REEXPORT;PPC_DEFINITIONS;PPC_INCLUDE_DIRECTORIES;PPC_OPTIONS;PPC_LINK_OPTIONS" ${ARGN})
 	#message(STATUS "${name} sources: ${CIRCULAR_SOURCES}")
 	#message(STATUS "${name} siblings ${CIRCULAR_SIBLINGS}")
 	#message(STATUS "${name} deps: ${CIRCULAR_DEPENDENCIES}")
@@ -180,6 +220,11 @@ FUNCTION(add_circular name)
 
 	# Then create a shared Darling library, while ignoring all dependencies and using flat namespace
 	add_darling_library("${name}_firstpass" SHARED ${all_objects})
+	get_target_property(firstpass_skipped "${name}_firstpass" DARLING_NO_SLICE)
+	if (firstpass_skipped)
+		darling_make_skipped_target(${name})
+		return()
+	endif ()
 	set_property(TARGET "${name}_firstpass" APPEND_STRING PROPERTY LINK_FLAGS " ${CIRCULAR_LINK_FLAGS} -Wl,-flat_namespace -Wl,-undefined,suppress")
 
 	foreach(dep ${CIRCULAR_STRONG_SIBLINGS})
@@ -217,6 +262,40 @@ FUNCTION(add_circular name)
 	if (CIRCULAR_FAT)
 		make_fat(${name})
 	endif (CIRCULAR_FAT)
+
+	if (CIRCULAR_PPC AND DARLING_PPC)
+		if (CIRCULAR_PPC_SOURCES)
+			set(ppc_sources ${CIRCULAR_PPC_SOURCES})
+		else ()
+			set(ppc_sources ${CIRCULAR_SOURCES})
+		endif ()
+		set(ppc_version_args "")
+		if (DYLIB_CURRENT_VERSION)
+			list(APPEND ppc_version_args CURRENT_VERSION ${DYLIB_CURRENT_VERSION})
+		endif ()
+		if (DYLIB_COMPAT_VERSION)
+			list(APPEND ppc_version_args COMPATIBILITY_VERSION ${DYLIB_COMPAT_VERSION})
+		endif ()
+		# a library whose symbols are all found in its siblings is linked without ALLOW_UNDEFINED: a regression shows up as a link error
+		set(ppc_allow_undefined ALLOW_UNDEFINED)
+		if (CIRCULAR_PPC_STRICT)
+			set(ppc_allow_undefined)
+		endif ()
+		darling_ppc_library(${name}
+			SOURCES ${ppc_sources}
+			OBJECT_LIBRARIES ${CIRCULAR_PPC_OBJECT_LIBRARIES}
+			DEFINITIONS ${CIRCULAR_PPC_DEFINITIONS}
+			INCLUDE_DIRECTORIES ${CIRCULAR_PPC_INCLUDE_DIRECTORIES}
+			COMPILE_OPTIONS ${CIRCULAR_PPC_OPTIONS}
+			LINK_OPTIONS ${CIRCULAR_PPC_LINK_OPTIONS}
+			INSTALL_NAME ${DYLIB_INSTALL_NAME}
+			STATIC_LIBGCC
+			${ppc_version_args}
+			FIRSTPASS_SIBLINGS ${CIRCULAR_PPC_SIBLINGS}
+			REEXPORT ${CIRCULAR_PPC_REEXPORT}
+			${ppc_allow_undefined})
+		darling_ppc_merge(${name} ${name})
+	endif ()
 ENDFUNCTION(add_circular)
 
 # add_darling_object_library(<name> [32BIT_ONLY | 64BIT_ONLY] <sources>...)
@@ -231,21 +310,23 @@ function(add_darling_object_library name)
 		set(files ${files} ${f})
 	endforeach(f)
 
-	if ("ARCHS" IN_LIST ARGN AND NOT OBJECT_LIB_ARCHS)
-		message(FATAL_ERROR "add_darling_object_library(${name}): ARCHS is given without any slice")
+	_darling_select_archs(object_archs "${OBJECT_LIB_32BIT_ONLY}" "${OBJECT_LIB_64BIT_ONLY}" "${OBJECT_LIB_ARCHS}")
+	if (("ARCHS" IN_LIST ARGN AND NOT OBJECT_LIB_ARCHS) OR NOT object_archs)
+		darling_skip_empty_slices(skipped "add_darling_object_library(${name})")
+		darling_make_skipped_target(${name})
+		return()
 	endif ()
 
 	add_library(${name} OBJECT ${files})
+	if (DARLING_PPC AND name IN_LIST DARLING_PPC_OBJECT_TARGETS)
+		darling_ppc_object_library(${name})
+	endif ()
 	add_dependencies(${name} lipo)
 	# Set through COMPILE_OPTIONS rather than COMPILE_FLAGS: a caller that sets COMPILE_FLAGS on the
 	# library afterwards (for a -D, say) replaces that property, which would silently drop the
 	# slices and leave an object file for the default slice only.
 	target_compile_options(${name} PRIVATE "SHELL:-B ${CMAKE_BINARY_DIR}/src/external/cctools-port/cctools/misc/")
 
-	_darling_select_archs(object_archs "${OBJECT_LIB_32BIT_ONLY}" "${OBJECT_LIB_64BIT_ONLY}" "${OBJECT_LIB_ARCHS}")
-	if (NOT object_archs)
-		message(FATAL_ERROR "add_darling_object_library(${name}): none of the requested slices is enabled (DARLING_ARCHS: ${DARLING_ARCHS})")
-	endif ()
 	foreach (arch IN LISTS object_archs)
 		target_compile_options(${name} PRIVATE "SHELL:-arch ${arch}")
 	endforeach ()

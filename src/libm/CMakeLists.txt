@@ -42,6 +42,9 @@ set_source_files_properties(Source/exp10.c PROPERTIES COMPILE_FLAGS "-fno-builti
 # without SSE4.1 the compiler expands round() and trunc() into arithmetic that
 # depends on the rounding direction; roundeven must not
 set_source_files_properties(Source/roundeven.c PROPERTIES COMPILE_FLAGS "-fno-builtin")
+# Lower __builtin_fma/__builtin_rint/__builtin_round/__builtin_sqrt to
+# ARM64 hardware FP instructions without libcalls.
+set_source_files_properties(Source/ARM/arm64_float_math.c PROPERTIES COMPILE_FLAGS "-O2")
 
 # The sources of the Intel slices (i386, x86_64)
 set(libm_intel_sources
@@ -208,9 +211,9 @@ set(libm_intel_sources
 		Source/ARM/cosh_freeBSD.c
 		Source/ARM/coshf_freeBSD.c
 		Source/ARM/exp_freeBSD.c
-		Source/ARM/expf_freeBSD.c
+		# Source/ARM/expf_freeBSD.c (superseded by arm64_float_math.c)
 		Source/ARM/exp2_freeBSD.c
-		Source/ARM/exp2f_freeBSD.c
+		# Source/ARM/exp2f_freeBSD.c (superseded by arm64_float_math.c)
 		Source/ARM/expm1_freeBSD.c
 		Source/ARM/expm1f_freeBSD.c
 		# fma / fmaf now come from arm64_builtins.c (__builtin_fma → FMADD).
@@ -219,26 +222,26 @@ set(libm_intel_sources
 		Source/ARM/fmod_freeBSD.c
 		Source/ARM/fmodf.c
 		Source/ARM/e_hypot.c
-		Source/ARM/e_hypotf.c
+		# Source/ARM/e_hypotf.c (superseded by arm64_float_math.c)
 		Source/ARM/log.c		# Apple: log10 + log1p (table-based)
 		Source/ARM/log_freeBSD.c
-		Source/ARM/logf_freeBSD.c
+		# Source/ARM/logf_freeBSD.c (superseded by arm64_float_math.c)
 		Source/ARM/log2_freeBSD.c
-		Source/ARM/log10f_freeBSD.c
+		# Source/ARM/log10f_freeBSD.c (superseded by arm64_float_math.c)
 		Source/ARM/log2f_freeBSD.c
 		Source/ARM/log1pf_freeBSD.c
 		Source/ARM/e_pow.c
-		Source/ARM/e_powf.c
+		# Source/ARM/e_powf.c (superseded by arm64_float_math.c)
 		Source/ARM/sinh_freeBSD.c
 		Source/ARM/sinhf_freeBSD.c
 		Source/ARM/s_sin.c
 		Source/ARM/s_cos.c
 		Source/ARM/s_tan.c
-		Source/ARM/s_sinf.c
-		Source/ARM/s_cosf.c
-		Source/ARM/s_tanf.c
+		# Source/ARM/s_sinf.c (superseded by arm64_float_math.c)
+		# Source/ARM/s_cosf.c (superseded by arm64_float_math.c)
+		# Source/ARM/s_tanf.c (superseded by arm64_float_math.c)
 		Source/ARM/tanh_freeBSD.c
-		Source/ARM/tanhf_freeBSD.c
+		# Source/ARM/tanhf_freeBSD.c (superseded by arm64_float_math.c)
 		# bessel / gamma / error
 		Source/ARM/erf.c
 		Source/ARM/erfc.c
@@ -307,6 +310,9 @@ set(libm_intel_sources
 		# copysign SIMD) — each __builtin_* verified at -O2 to lower to
 		# hardware. Self-recursing builtins (sin, exp, log, ...) are NOT here.
 		Source/ARM/arm64_builtins.c
+		# Clean-room bit-exact ARM64 single-precision math implementations
+		# (expf, exp2f, tanhf, logf, log10f, sinf, cosf, tanf, powf, hypotf).
+		Source/ARM/arm64_float_math.c
 		# math.h classification family backings (___isnan, ___isinf, ...,
 		# ___fpclassify variants) implemented via clang predicate builtins.
 		Source/ARM/arm64_classify.c
@@ -361,7 +367,94 @@ if (libm_arch_count GREATER 1)
 	# Each slice's link gets the objects of the other slices too, which it skips
 	string(APPEND LIBM_LINK_FLAGS " -Wl,-no_arch_warnings")
 endif ()
-add_circular(system_m FAT
+# The sources of the ppc slice (opt-in, see cmake/darling_ppc.cmake): the generic ones and those of Source/PowerPC
+set(libm_ppc_sources
+	${libm_sources}
+		Source/PowerPC/ArcHyperbolicDD.c
+		Source/PowerPC/ArcSinCosDD.c
+		Source/PowerPC/ArcTanDD.c
+		Source/PowerPC/AuxiliaryDD.c
+		Source/PowerPC/ErfDD.c
+		Source/PowerPC/ExpDD.c
+		Source/PowerPC/ExpTableLD.c
+		Source/PowerPC/FastSinCos.c
+		Source/PowerPC/GammaDD.c
+		Source/PowerPC/HyperbolicDD.c
+		Source/PowerPC/LogDD.c
+		Source/PowerPC/LogTableLD.c
+		Source/PowerPC/PowerDD.c
+		Source/PowerPC/SinCosTanDD.c
+		Source/PowerPC/SqrtDD.c
+		Source/PowerPC/arctg.c
+		Source/PowerPC/ashachath.c
+		Source/PowerPC/asinacos.c
+		Source/PowerPC/atan2.c
+		Source/PowerPC/ceilfloor.c
+		Source/PowerPC/complex.c
+		Source/PowerPC/complexld64.c
+		Source/PowerPC/containsNothingPowerPC.c
+		Source/PowerPC/copysign.c
+		Source/PowerPC/d3ops.c
+		Source/PowerPC/e_j0.c
+		Source/PowerPC/e_j1.c
+		Source/PowerPC/e_jn.c
+		Source/PowerPC/erfcerf.c
+		Source/PowerPC/expTable.c
+		Source/PowerPC/fabs.c
+		Source/PowerPC/fenv.c
+		Source/PowerPC/sincos.c
+		Source/PowerPC/c99extra.c
+		Source/PowerPC/finite.c
+		Source/PowerPC/floating.c
+		Source/PowerPC/fpmacros.c
+		Source/PowerPC/frexpldexp.c
+		Source/PowerPC/gamma.c
+		Source/PowerPC/gamma9.c
+		Source/PowerPC/hypot.c
+		Source/PowerPC/ld64.c
+		Source/PowerPC/lgamma.c
+		Source/PowerPC/libversion.c
+		Source/PowerPC/logTable.c
+		Source/PowerPC/logb.c
+		Source/PowerPC/matherr.c
+		Source/PowerPC/minmaxdim.c
+		Source/PowerPC/nan.c
+		Source/PowerPC/nanl.c
+		Source/PowerPC/nanl64.c
+		Source/PowerPC/nextafter.c
+		Source/PowerPC/power.c
+		Source/PowerPC/remmod.c
+		Source/PowerPC/rndint.c
+		Source/PowerPC/rndtol.c
+		Source/PowerPC/s_cbrt.c
+		Source/PowerPC/scalb.c
+		Source/PowerPC/shchth.c
+		Source/PowerPC/significand.c
+		Source/PowerPC/sqrt.c
+		Source/PowerPC/tableExpD.c
+		Source/PowerPC/tableLogD.c
+		Source/PowerPC/tanatantable.c
+		Source/PowerPC/tg.c
+		Source/PowerPC/w_cabs.c
+		Source/PowerPC/w_drem.c
+		Source/PowerPC/w_scalb.c
+)
+# long double is 128 bits on ppc; these sources provide the entry points (named $LDBL64) of programs built
+# with long double as 64 bits, and are compiled that way
+set_source_files_properties(Source/PowerPC/ld64.c Source/PowerPC/complexld64.c Source/PowerPC/nanl64.c
+	PROPERTIES COMPILE_FLAGS "-mlong-double-64")
+# sqrtf is the double sqrt rounded to float. GCC turns that expression into a call of sqrtf when it knows sqrt as a
+# built-in (the result is the same), which makes sqrtf call itself
+set_source_files_properties(Source/PowerPC/floating.c PROPERTIES COMPILE_FLAGS "-fno-builtin-sqrt")
+# The same for sincos, made of a sin and a cos of the same argument: GCC turns the pair into a call of sincos
+set_source_files_properties(Source/PowerPC/sincos.c PROPERTIES COMPILE_FLAGS "-fno-builtin-sin -fno-builtin-cos")
+# the simd functions use vector extensions of clang
+list(REMOVE_ITEM libm_ppc_sources Source/simd_invert.c Source/simd_identity.c)
+
+add_circular(system_m FAT PPC PPC_STRICT
+	PPC_SOURCES ${libm_ppc_sources}
+	PPC_OPTIONS -I${CMAKE_CURRENT_SOURCE_DIR}/Source/PowerPC
+	PPC_SIBLINGS system_kernel system_c system_malloc system_pthread platform system_dyld compiler_rt
 	OBJECTS
 		${libm_arch_objects}
 	SIBLINGS

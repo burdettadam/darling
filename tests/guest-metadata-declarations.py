@@ -272,7 +272,7 @@ class GuestMetadataDeclarations(unittest.TestCase):
     def test_shared_ancestor_composition_preserves_component_selection(self):
         project = self.configure(self.ancestor_composition())
         self.build(project)
-        expected = {'core': 42, 'cli': 8, 'gui': 1, 'core_native': 2}
+        expected = {'core': 42, 'cli': 9, 'gui': 1, 'core_native': 2}
         catalogs = {component: self.catalog(project.build, component) for component in expected}
         self.assertEqual({name: len(rows) for name, rows in catalogs.items()}, expected)
         seen = set()
@@ -352,7 +352,7 @@ class GuestMetadataDeclarations(unittest.TestCase):
         positive = staged('complete-ancestor-fixture')
         receipt = envelope.complete(positive, declarations, 'c' * 32)
         self.assertTrue(receipt['completed'])
-        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (53, 11))
+        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (54, 12))
         self.assertFalse(receipt['native_root_protection_observed'])
         for flag in envelope.contract.FALSE_QUALIFICATIONS:
             self.assertIs(receipt[flag], False)
@@ -555,7 +555,7 @@ class GuestMetadataDeclarations(unittest.TestCase):
         destination = self.install(project)
         cli = self.assert_declared_objects(destination, 'cli')
         gui = self.assert_declared_objects(destination, 'gui')
-        expected_cli = {'usr/bin/' + name for name in ('sudo', 'sw_vers', 'codesign', 'dsmemberutil', 'darpath')}
+        expected_cli = {'usr/bin/' + name for name in ('sudo', 'sw_vers', 'codesign', 'dsmemberutil', 'darpath', 'derq')}
         expected_cli |= {'usr/sbin/' + name for name in ('softwareupdate', 'spctl', 'system_profiler')}
         self.assertEqual(set(cli), expected_cli)
         self.assertEqual(set(gui), {'usr/bin/open'})
@@ -593,27 +593,25 @@ class GuestMetadataDeclarations(unittest.TestCase):
                          (ROOT / 'src/shellspawn/org.darlinghq.shellspawn.plist').read_bytes())
         self.assertFalse((self.install(project, 'core_native') / 'share/darling/guest-metadata').exists())
 
-    def test_actual_native_loader_install_blocks_keep_native_component_and_32bit_selection(self):
+    def test_actual_native_loader_install_blocks_keep_native_component_without_obsolete_32bit_output(self):
         source = (ROOT / 'src/startup/mldr/CMakeLists.txt').read_text()
         start = source.index('install(TARGETS mldr DESTINATION')
-        native64 = source[start:source.index('\nconfigure_file(', start)]
-        start = source.index('\tinstall(TARGETS mldr32 DESTINATION')
-        native32 = source[start:source.index('\nendif()', start)]
+        native_loader = source[start:source.index('\nconfigure_file(', start)]
+        self.assertNotIn('mldr32', source)
         for enabled in (False, True):
             with self.subTest(enabled=enabled):
                 body = (self.program_prelude()
                         + 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME core_native)\n'
-                        'add_darling_executable(mldr)\n' + native64 + '\n'
                         'set(BUILD_TARGET_32BIT ' + ('TRUE' if enabled else 'FALSE') + ')\n'
-                        'if(BUILD_TARGET_32BIT)\nadd_darling_executable(mldr32)\n' + native32 + '\nendif()\n')
+                        'add_darling_executable(mldr)\n' + native_loader + '\n')
                 project = self.configure(body)
                 self.build(project)
                 destination = self.install(project, 'core_native')
                 entries = self.assert_declared_objects(destination, 'core_native')
                 expected = {'bin/mldr', 'usr/libexec/darling/mldr'}
-                if enabled:
-                    expected |= {'bin/mldr32', 'usr/libexec/darling/mldr32'}
                 self.assertEqual(set(entries), expected)
+                for path in ('bin/mldr32', 'usr/libexec/darling/mldr32'):
+                    self.assertFalse((destination / 'libexec/darling' / path).exists())
                 for path, entry in entries.items():
                     self.assertEqual(entry['mode'], '0755')
                     self.assertEqual(stat.S_IMODE((destination / 'libexec/darling' / path).stat().st_mode), 0o755)
@@ -803,7 +801,7 @@ class GuestMetadataDeclarations(unittest.TestCase):
         positive = staged('complete-direct-producers')
         receipt = envelope.complete(positive, declarations, 'e' * 32)
         self.assertTrue(receipt['completed'])
-        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (58, 7))
+        self.assertEqual((receipt['entry_count'], receipt['declared_regular_files']), (59, 7))
         self.assertFalse(receipt['native_root_protection_observed'])
         for flag in envelope.contract.FALSE_QUALIFICATIONS:
             self.assertIs(receipt[flag], False)
@@ -979,7 +977,7 @@ class GuestMetadataDeclarations(unittest.TestCase):
                                  expect=False, error_prefix='Complete image declarations:', minimum='3.14')
         self.assertIn('explicit selected directory ancestor', ' '.join(project.result.stdout.split()))
 
-    def cli_tool_install_composition(self, *, cli=True, x86_64=True):
+    def cli_tool_install_composition(self, *, cli=True, archs=('x86_64',)):
         # Retain the real install clauses, scripts and xtrace architecture guard.
         # Only the two executable compilation graphs become native stand-ins;
         # the already-authored xtrace dylib has its own installation controls.
@@ -1001,10 +999,12 @@ class GuestMetadataDeclarations(unittest.TestCase):
             source = (ROOT / 'src' / directory / 'CMakeLists.txt').read_text()
             body += source[source.index(start):] + '\n'
         source = (ROOT / 'src/xtrace/CMakeLists.txt').read_text()
-        guard = source.index('\nif (TARGET_x86_64)\n') + 1
+        selection = source.index('darling_archs(xtrace_archs FAMILY x86)\n')
+        guard = source.index('\nif (xtrace_archs)\n', selection) + 1
         script = source.index('\tinstall(FILES xtrace DESTINATION', guard)
-        body += ('set(TARGET_x86_64 ' + ('TRUE' if x86_64 else 'FALSE') + ')\n'
-                 + source[guard:source.index('\n', guard) + 1] + source[script:] + '\n')
+        body += ('include(' + literal(ROOT / 'cmake/architecture.cmake') + ')\n'
+                 'set(DARLING_ARCHS ' + literal(';'.join(archs)) + ')\n'
+                 + source[selection:source.index('\n', guard) + 1] + source[script:] + '\n')
         return body
 
     def test_cli_tool_install_rules_preserve_components_bytes_and_executable_policy(self):
@@ -1048,15 +1048,18 @@ class GuestMetadataDeclarations(unittest.TestCase):
                 self.assertFalse((destination / 'image.json').exists())
 
     def test_cli_tool_selection_and_actual_xtrace_guard_leave_no_unselected_entries(self):
-        for cli, x86_64 in ((False, True), (True, False)):
-            with self.subTest(cli=cli, x86_64=x86_64):
-                project = self.configure(self.cli_tool_install_composition(cli=cli, x86_64=x86_64))
+        for cli, archs in ((False, ('x86_64',)), (True, ('arm64',)),
+                           (True, ('i386',)), (True, ('arm64', 'x86_64'))):
+            with self.subTest(cli=cli, archs=archs):
+                project = self.configure(self.cli_tool_install_composition(cli=cli, archs=archs))
                 self.build(project)
                 destination = self.install(project)
                 metadata = destination / 'share/darling/guest-metadata'
                 self.assertEqual({path.stem for path in metadata.glob('*.json')}, {'core', 'cli'} if cli else {'core'})
                 self.assertEqual(len(self.catalog(destination, installed=True)), 42)
-                expected = {path for _, name, path, _ in CLI_TOOL_FILES if cli and (name != 'xtrace' or x86_64)}
+                selected_x86 = bool({'i386', 'x86_64'} & set(archs))
+                expected = {path for _, name, path, _ in CLI_TOOL_FILES
+                            if cli and (name != 'xtrace' or selected_x86)}
                 if cli:
                     self.assertEqual(set(self.catalog(destination, 'cli', installed=True)), expected)
                 for _, _, path, _ in CLI_TOOL_FILES:
@@ -1298,12 +1301,14 @@ class GuestMetadataDeclarations(unittest.TestCase):
         # and complete clt producer. Only xcrun's compilation is a native stub.
         source = (ROOT / 'src/CMakeLists.txt').read_text()
         start = source.index('if (NOT DARLING_BUILD_MACHO)\n')
-        selection = source[start:source.index('include(PipeWire)', start)]
+        parent_end = source.index('darling_install_guest_clt_directories()\n', start)
+        selection = source[start:source.index('\n', parent_end) + 1]
         cli_start = source.index('if (COMPONENT_cli)\n')
         cli_end = source.index('\nendif()', cli_start)
         cli_body = source[cli_start:cli_end]
         self.assertIn('\tadd_subdirectory(clt)\n', cli_body)
-        selection += cli_body[:cli_body.index('\tadd_subdirectory(')]
+        component_end = cli_body.index('\tset(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "cli")\n')
+        selection += cli_body[:cli_body.index('\n', component_end) + 1]
         selection += '\tadd_subdirectory(clt)\nendif()\n'
         producer = (ROOT / 'src/clt/CMakeLists.txt').read_text()
         return (self.core_layout()

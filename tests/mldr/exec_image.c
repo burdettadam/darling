@@ -27,16 +27,25 @@
 #include "loader.h"
 #include "fat_slice.h"
 #include "image_protection.h"
+#if MLDR_HAS_EXTERNAL_EMULATOR
+#include "emu/emu_external.h"
+#endif
 
 /* Public format/flag values; the inert files are never executed. */
 typedef int32_t cpu_type_t;
+#ifndef CPU_TYPE_X86
 #define CPU_TYPE_X86 7
+#endif
 #define CPU_ARCH_ABI64 0x01000000
+#ifndef CPU_TYPE_X86_64
 #define CPU_TYPE_X86_64 (CPU_TYPE_X86 | CPU_ARCH_ABI64)
+#endif
+#ifndef MH_MAGIC
 #define MH_MAGIC 0xfeedfaceu
 #define MH_CIGAM 0xcefaedfeu
 #define MH_MAGIC_64 0xfeedfacfu
 #define MH_CIGAM_64 0xcffaedfeu
+#endif
 #define CS_VALID 0x00000001u
 #define CS_GET_TASK_ALLOW 0x00000004u
 #define CS_RUNTIME 0x00010000u
@@ -106,7 +115,13 @@ static void load_fat(int, cpu_type_t, bool, char**, struct load_results*);
 #if MLDR_HAS_IMAGE_PROTOCOL
 static void load_from_fd(int, const char*, cpu_type_t, bool, char**, struct load_results*);
 #endif
+#if MLDR_HAS_EXTERNAL_EMULATOR
+static void maybe_exec_external_emulator(uint32_t type, char** argv) { (void)type; (void)argv; }
+static bool big_endian_guest_in_process(bool value) { (void)value; return false; }
+static void require_i386_in_process(void) { }
+#else
 static void reexec32(char** argv) { (void)argv; ++retry_calls; longjmp(outcome, 3); }
+#endif
 
 static void load64(int fd, bool dylinker, struct load_results* lr) {
     if (dylinker) {
@@ -130,6 +145,9 @@ static void load64(int fd, bool dylinker, struct load_results* lr) {
         snapshot_closed = fcntl(mapping_fd, F_GETFD) < 0 && errno == EBADF;
     }
 }
+#if MLDR_HAS_EXTERNAL_EMULATOR
+static void load32(int fd, bool dylinker, struct load_results* lr) { load64(fd, dylinker, lr); }
+#endif
 
 #define exit controlled_exit
 #define abort() controlled_exit(134)
@@ -238,9 +256,16 @@ static void fat_and_retry(void) {
     CHECK(source_closes == 1, "fat-file loading releases the original whole-file reference once");
     cleanup_source(fd);
     reset(); fd = thin_image(source_path, "x86!", MH_MAGIC, NULL); bind_image(&lr, fd);
+#if MLDR_HAS_EXTERNAL_EMULATOR
+    CHECK(invoke(&lr, false) == 0 && source_seen && main_calls == 1 && !path_opens && !retry_calls,
+          "thin 32-bit selection maps its retained source through the in-process architecture boundary");
+    CHECK(source_closes == 1 && fcntl(fd, F_GETFD) < 0 && errno == EBADF,
+          "in-process architecture mapping releases its held source once after mapping completes");
+#else
     CHECK(invoke(&lr, false) == 3 && retry_calls == 1 && !main_calls && !path_opens,
           "thin 32-bit selection requests architecture retry without reopening the source");
     CHECK(source_closes == 0 && fcntl(fd, F_GETFD) >= 0, "architecture retry retains the inherited source for the replacement loader");
+#endif
     cleanup_source(fd);
 }
 static void path_roles(void) {

@@ -13,6 +13,11 @@
 #include MLDR_RPC_HOOKS_HEADER
 #include <darlingserver/rpc.h>
 #include <darlingserver/exec-startup.h>
+#if MLDR_RPC_ARCHITECTURE_SELECTOR
+#include "rpc_arch.h"
+static struct load_results transport_image;
+int mldr_rpc_architecture(void) { return mldr_rpc_architecture_of(&transport_image); }
+#endif
 
 struct sockaddr_un __dserver_socket_address_data;
 int __dserver_main_thread_socket_fd = -1;
@@ -107,7 +112,8 @@ static void check_request(int socket, uint32_t phase) {
         count += number;
     }
     check(request.header.number == dserver_callnum_exec_startup &&
-        request.header.pid == getpid() && request.header.tid == (pid_t)syscall(SYS_gettid),
+        request.header.pid == getpid() && request.header.tid == (pid_t)syscall(SYS_gettid) &&
+        request.header.architecture == dserver_rpc_hooks_get_architecture(),
         "actual hook supplies native caller header");
     check(request.body.process_identity == 11 && request.body.exec_attempt == 29 &&
         request.body.phase == phase, "request preserves identity, attempt, and phase");

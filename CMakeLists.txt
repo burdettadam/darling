@@ -269,10 +269,13 @@ if (NOT "${_darling_archs_updated}" STREQUAL "${DARLING_ARCHS}")
 endif()
 option(DARLING_BUILD_MACHO
 	"Build the Mach-O part of Darling; OFF builds only the parts that run on Linux (install component core_native)" ON)
+option(DARLING_SKIP_EMPTY_SLICES
+	"Skip, instead of failing on, the libraries none of whose slices is in DARLING_ARCHS (for a build of some slices only)" OFF)
 option(DEBIAN_PACKAGING "Packaging for Debian" OFF)
 option(ENABLE_TESTS "Install in-prefix unit tests" OFF)
 option(REGENERATE_SDK "Regenerate Header Files For Open Source SDK" OFF)
 option(ADHOC_CODESIGN "Ad-hoc sign every Mach-O image Darling builds" ON)
+option(DARLING_PPC "Build a 32-bit PowerPC slice of a whitelist of libraries (needs the GCC toolchain in DARLING_PPC_TOOLCHAIN)" OFF)
 
 # Host-side unit tests, run with ctest from the build directory
 enable_testing()
@@ -395,6 +398,15 @@ if (Python3_Interpreter_FOUND)
 		COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/rpm-packaging.py)
 	# rpm-packaging.py exits with 77 when rpmspec is not installed
 	set_tests_properties(rpm_packaging PROPERTIES SKIP_RETURN_CODE 77)
+	# classic-gen self-test; exits with 77 when PyYAML or the Multiversal submodule is missing
+	add_test(NAME classic_gen
+		COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tools/classic-gen/test_gen.py
+			${CMAKE_SOURCE_DIR}/src/external/multiversal/defs)
+	set_tests_properties(classic_gen PROPERTIES SKIP_RETURN_CODE 77)
+	add_test(NAME classic_gen_cfm68k
+		COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tools/classic-gen/test_cfm68k.py
+			${CMAKE_SOURCE_DIR}/src/external/multiversal/defs)
+	set_tests_properties(classic_gen_cfm68k PROPERTIES SKIP_RETURN_CODE 77)
 	add_test(NAME target_conditionals
 		COMMAND sh ${CMAKE_SOURCE_DIR}/tests/headers/target-conditionals.sh ${CMAKE_SOURCE_DIR})
 	add_test(NAME carboncore_folders_header
@@ -461,6 +473,17 @@ cmake_policy(SET CMP0014 NEW)
 generate_architecture()
 include(darling_library_directories)
 darling_install_guest_library_directories()
+
+# Programs are built for the 64-bit slices, so a build of the Mach-O part needs one of them. Only a build
+# of some slices to be joined with the others later (the per-slice CI) may go without.
+if (DARLING_BUILD_MACHO AND NOT DARLING_ARCHS_64BIT AND NOT DARLING_SKIP_EMPTY_SLICES)
+	message(FATAL_ERROR "DARLING_ARCHS (${DARLING_ARCHS}) has no 64-bit slice: Darling's programs are built "
+		"for x86_64 and/or arm64. Add one of them, or set DARLING_SKIP_EMPTY_SLICES=ON for a build of the "
+		"other slices that is joined with a 64-bit one later.")
+endif ()
+
+# The ppc slice of the libraries that have one; nothing happens unless DARLING_PPC is ON
+include(darling_ppc)
 
 # Optional: builds the Swift SDK overlays in src/external/swift when a Swift toolchain is available
 include(swift_toolchain)
@@ -603,7 +626,9 @@ darling_declare_guest_metadata(PATH private/var/db/timezone/zoneinfo TYPE symlin
 
 add_subdirectory(src)
 
-verify_sdk_header_include()
+if (DARLING_BUILD_MACHO)
+	verify_sdk_header_include()
+endif()
 
 darling_install_guest_metadata_declarations()
 

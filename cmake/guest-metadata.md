@@ -116,8 +116,8 @@ payloads:
 | Component | Declared payloads |
 | --- | --- |
 | `core` | `sbin/launchd`, `bin/launchctl`, `usr/libexec/launchproxy`, `usr/libexec/shellspawn`, `usr/libexec/darling/vchroot`, and `System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist`. |
-| `core_native` | Both installed names for `mldr`; both names for `mldr32` only when that existing build option is enabled. These are native loader payloads located in the lower image, not guest-compiled executables. |
-| `cli` | The ordinary `sudo` shim only when selected, `sw_vers`, `codesign`, `dsmemberutil`, `darpath`, `softwareupdate`, `spctl`, and `system_profiler`. |
+| `core_native` | Both installed names for `mldr`. These are native loader payloads located in the lower image, not guest-compiled executables. |
+| `cli` | The ordinary `sudo` shim only when selected, `sw_vers`, `codesign`, `derq`, `dsmemberutil`, `darpath`, `softwareupdate`, `spctl`, and `system_profiler`. |
 | `gui` | `usr/bin/open`. |
 
 All these files are explicitly `0:0`, mode `0755`, except the shellspawn plist,
@@ -267,7 +267,7 @@ The existing full non-current graph has a duplicate slice-alias declaration;
 this test neither changes that unrelated rule nor claims that build succeeds.
 Program cases use the actual CLI/GUI install code and the selected core/loader
 install blocks with tiny native executables. These verify payload presence,
-native modes, literal target associations, optional `mldr32`, and component
+native modes, literal target associations, and component
 catalog isolation without a Darling build. They do not qualify framework
 functionality, loader execution or installed-generation admission.
 

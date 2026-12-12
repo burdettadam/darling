@@ -31,11 +31,19 @@
 #include <darlingserver/exec-transition.h>
 #include "loader.h"
 #include "elfcalls/elfcalls.h"
+#if MLDR_HAS_EXTERNAL_EMULATOR
+#include "emu/emu_external.h"
+#include "exec_target.h"
+#define MLDR_SELF_CPU_TYPE CPU_TYPE_X86_64
+#define CPU_ARCH_ABI64 0x01000000
+#endif
 
 #define PAGE_SIZE 4096UL
 #define LAYOUT_RETRY_ENV "__mldr_layout_retry"
 #define LAYOUT_RETRY_MAX 8
+#ifndef CPU_TYPE_X86
 #define CPU_TYPE_X86 7
+#endif
 
 static unsigned checks, failures;
 #define CHECK(condition, label) do { ++checks; if (!(condition)) { ++failures; \
@@ -49,6 +57,10 @@ static struct sockaddr_un __dserver_socket_address_data;
 static int __dserver_main_thread_socket_fd, __dserver_process_lifetime_pipe_fd;
 static void* __mldr_main_stack_top;
 static const char* exec_path;
+#if MLDR_HAS_EXTERNAL_EMULATOR
+static uint32_t external_guest_cputype;
+static bool exec_path_explicit;
+#endif
 static unsigned int inherited_nofile[2];
 static bool have_inherited_nofile;
 static int socket_bitmap;
@@ -89,7 +101,9 @@ static void event(char value) {
     events[event_count] = 0;
 }
 static _Noreturn void controlled_exit(int value) { exited = value; longjmp(outcome, 1); }
+#if !MLDR_HAS_EXTERNAL_EMULATOR
 static _Noreturn void controlled_abort(void) { controlled_exit(134); }
+#endif
 
 static bool contains_carrier(char* const* values) {
     for (size_t i = 0; values && values[i]; ++i)
@@ -152,7 +166,12 @@ static void __mldr_close_process_lifetime_pipe(int fd) { controlled_close(fd); }
 static int socket_bitmap_place(int* bitmap, int fd) { (void)bitmap; return fd + 100; }
 static unsigned long commpage_address(bool wide) { (void)wide; return (unsigned long)(stack_storage + sizeof(stack_storage)); }
 static unsigned long commpage_length(bool wide) { (void)wide; return PAGE_SIZE; }
+#if MLDR_HAS_EXTERNAL_EMULATOR
+static void commpage_setup_arch(bool wide, bool emulated) { (void)wide; (void)emulated; }
+static unsigned long commpage_address_arch(bool wide, bool emulated) { (void)emulated; return commpage_address(wide); }
+#else
 static void commpage_setup(bool wide) { (void)wide; }
+#endif
 static void mldr_apply_exec_policy(struct load_results* lr, bool narrow, uint32_t flags) { (void)lr; (void)narrow; (void)flags; }
 static void* compatible_mmap(void* address, size_t length, int prot, int flags, int fd, off_t offset) {
     (void)length; (void)flags; (void)fd; (void)offset;
@@ -349,6 +368,9 @@ static void reset(const char* carrier, bool separate) {
     mapping_conflict = image_loaded = stack_ready = guest_started = false;
     guest_carrier = native_carrier = original_carrier = ordinary_env_preserved = false;
     retry_carrier = retry_image = real_retry = false;
+#if MLDR_HAS_EXTERNAL_EMULATOR
+    external_guest_cputype = 0; exec_path_explicit = false;
+#endif
     expected_process = 99; expected_attempt = 7; expected_lifetime = -1; expected_image_fd = -1;
     environment_used = environment_count = 0;
     add_environment("KEEP_ONE=first");
@@ -387,6 +409,15 @@ static void registration_controls(void) {
     reset(NULL, false);
     CHECK(checkin_process(&lr, &stack, -1) == 0 && !strcmp(events, "VB") && arguments_ok,
           "managed check-in negotiates before sending the exact operation tuple");
+#if MLDR_HAS_EXTERNAL_EMULATOR
+    bool* emulated[] = {&lr.emulated_x86_64, &lr.emulated_arm64, &lr.emulated_i386, &lr.emulated_ppc};
+    for (size_t i = 0; i < sizeof(emulated) / sizeof(*emulated); ++i) {
+        reset(NULL, false); *emulated[i] = true;
+        CHECK(checkin_process(&lr, &stack, -1) == -ENOTSUP && !events[0] && !legacy_calls && !begin_calls,
+              "emulated managed replacement refuses before any registration RPC");
+        *emulated[i] = false;
+    }
+#endif
     reset(NULL, false); advertised_version = DSERVER_EXEC_PROTOCOL_VERSION + 1;
     CHECK(checkin_process(&lr, &stack, -1) == -EPROTONOSUPPORT && !strcmp(events, "V") && !legacy_calls && !begin_calls,
           "managed version mismatch sends no new call and has no legacy fallback");
@@ -476,6 +507,18 @@ static void startup_controls(void) {
           "similar ordinary variable names are preserved without selecting managed exec");
 }
 
+#if MLDR_HAS_EXTERNAL_EMULATOR
+static void invoke_selected_external(struct load_results* lr) {
+    mldr_load_results = *lr;
+    require(setenv("DARLING_EMULATOR_I386", "/controlled/emulator", 1) == 0 &&
+            setenv("DARLING_EMULATOR_I386_LOADER", "/controlled/loader", 1) == 0,
+            "external emulator configuration");
+    if (!setjmp(outcome)) maybe_exec_external_emulator(CPU_TYPE_X86, arguments);
+    unsetenv("DARLING_EMULATOR_I386");
+    unsetenv("DARLING_EMULATOR_I386_LOADER");
+}
+#endif
+
 static void retry_controls(void) {
     reset("__mldr_exec=6:99:7", false);
     struct load_results lr = {.argv = arguments, .envp = original_environment};
@@ -486,9 +529,21 @@ static void retry_controls(void) {
     reset("__mldr_exec=6:99:7", false);
     lr = (struct load_results){.argv = arguments, .envp = original_environment};
     process_special_env(&lr);
+#if MLDR_HAS_EXTERNAL_EMULATOR
+    invoke_selected_external(&lr);
+    CHECK(exited == 1 && !retry_calls && !legacy_calls && !begin_calls && getenv(DSERVER_EXEC_ENV_NAME) &&
+          !getenv(EMU_EXTERNAL_GUEST_ENV),
+          "external architecture handoff refuses managed startup before exec or environment mutation");
+    reset(NULL, false);
+    lr = (struct load_results){.has_initial_image = true};
+    invoke_selected_external(&lr);
+    CHECK(exited == 1 && !retry_calls && !legacy_calls && !begin_calls && !getenv(EMU_EXTERNAL_GUEST_ENV),
+          "external architecture handoff refuses an owned initial image before replacing its loader");
+#else
     if (!setjmp(outcome)) reexec32(arguments);
     CHECK(retry_calls == 1 && retry_carrier && !legacy_calls && !begin_calls && getenv(DSERVER_EXEC_ENV_NAME),
           "architecture re-exec carries the exact operation before registration");
+#endif
 }
 
 static void image_carrier_controls(void) {
@@ -534,9 +589,16 @@ static void image_carrier_controls(void) {
     reset(token, false); expected_image_fd = 42; add_environment("__mldr_exec_fd=42");
     lr = (struct load_results){.argv = arguments, .envp = original_environment};
     process_special_env(&lr);
+#if MLDR_HAS_EXTERNAL_EMULATOR
+    invoke_selected_external(&lr);
+    CHECK(exited == 1 && !retry_calls && !begin_calls && getenv(DSERVER_EXEC_IMAGE_ENV_NAME) &&
+          !getenv(EMU_EXTERNAL_GUEST_ENV),
+          "external handoff refusal preserves the owned image carrier before registration");
+#else
     if (!setjmp(outcome)) reexec32(arguments);
     CHECK(retry_calls == 1 && retry_carrier && retry_image && !begin_calls && getenv(DSERVER_EXEC_IMAGE_ENV_NAME),
           "architecture re-exec preserves the image descriptor before registration");
+#endif
 }
 
 static void termination_controls(void) {

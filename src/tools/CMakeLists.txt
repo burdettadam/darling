@@ -11,15 +11,25 @@ if (COMPONENT_cli)
 		install(TARGETS sudo DESTINATION libexec/darling/usr/bin)
 		darling_declare_guest_metadata(PATH usr/bin/sudo TYPE file UID 0 GID 0 MODE 0755 COMPONENT cli)
 	endif()
-	add_darling_executable(codesign codesign.c)
+	# the signature layout is written by the host tool's source: compiled in as a library with CommonCrypto for SHA-256
+	add_darling_executable(codesign
+		codesign/codesign.c
+		codesign/signature.c
+		codesign/bundle.c
+		codesign/rules.c
+		../buildtools/adhoc-sign.c
+		entitlements/entitlements-der.c
+		entitlements/entitlements-plist.c)
+	target_compile_definitions(codesign PRIVATE ADHOC_SIGN_LIBRARY)
 	add_darling_executable(dsmemberutil dsmemberutil.c)
 	add_darling_executable(softwareupdate softwareupdate.c)
 	add_darling_executable(spctl spctl.c)
 	add_darling_executable(darpath darpath.c)
+	add_darling_executable(derq derq.c entitlements/entitlements-der.c entitlements/entitlements-plist.c)
 
-	install(TARGETS sw_vers codesign dsmemberutil darpath DESTINATION libexec/darling/usr/bin)
+	install(TARGETS sw_vers codesign dsmemberutil darpath derq DESTINATION libexec/darling/usr/bin)
 	install(TARGETS softwareupdate spctl system_profiler DESTINATION libexec/darling/usr/sbin)
-	foreach(program IN ITEMS sw_vers codesign dsmemberutil darpath)
+	foreach(program IN ITEMS sw_vers codesign dsmemberutil darpath derq)
 		darling_declare_guest_metadata(PATH "usr/bin/${program}" TYPE file UID 0 GID 0 MODE 0755 COMPONENT cli)
 	endforeach()
 	foreach(program IN ITEMS softwareupdate spctl system_profiler)
@@ -28,6 +38,8 @@ if (COMPONENT_cli)
 
 	target_link_libraries(sw_vers CoreFoundation)
 	target_link_libraries(system_profiler CoreFoundation)
+	target_link_libraries(derq CoreFoundation)
+	target_link_libraries(codesign CoreFoundation)
 endif()
 
 if (COMPONENT_gui)
