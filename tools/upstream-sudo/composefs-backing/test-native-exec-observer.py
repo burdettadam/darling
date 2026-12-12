@@ -52,6 +52,7 @@ int main(int argc, char **argv) {
         ssize_t count = read(STDIN_FILENO, &command, 1);
         if (count < 0 && errno == EINTR) continue;
         if (count != 1 || command == 'Q') return 0;
+        if (command == 'X') return 1;
         if (command == 'E') {
             execl("/proc/self/exe", argv[0], "next", (char *)NULL);
             return 83;
@@ -74,12 +75,13 @@ int main(int argc, char **argv) {
 
 
 class Child:
-    def __init__(self, executable, *, attach=True):
+    def __init__(self, executable, *, attach=True, terminal_refusal=False):
         self.process = subprocess.Popen([str(executable)], stdin=subprocess.PIPE,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0)
         self.pid = self.process.pid
         self.pidfd = os.pidfd_open(self.pid)
         self.observer = None
+        self.terminal_refusal = terminal_refusal
         self.mask = signal.pthread_sigmask(signal.SIG_BLOCK, set())
         self.source = executable.stat()
         self.reference = {'bytes': executable.stat().st_size,
@@ -104,8 +106,9 @@ class Child:
         return os.getpid(), self.pid
 
     def attach(self):
+        options = {'terminal_refusal': True} if self.terminal_refusal else {}
         self.observer = native_exec.NativeExecObserver(self.pid, self.pidfd, os.getpid(),
-            self.validate_image, self.source_identity(), self.reference)
+            self.validate_image, self.source_identity(), self.reference, **options)
         self.actor = SimpleNamespace(_native_exec_observer=self.observer,
             _retire_native_exec_service=lambda: None)
 
@@ -151,6 +154,17 @@ class Child:
             if time.monotonic() >= deadline:
                 raise RuntimeError('authored group stop did not reach LISTEN')
             select.select([self.observer.fileno()], [], [], 0.02)
+
+    def wait_terminal(self):
+        deadline = time.monotonic() + 5
+        while self.observer.active:
+            self.observer.dispatch()
+            if not self.observer.active:
+                break
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise RuntimeError('authored child terminal event deadline expired')
+            select.select([self.observer.fileno(), self.pidfd], [], [], remaining)
 
     def close(self):
         try:
@@ -320,6 +334,75 @@ class NativeExecControls(unittest.TestCase):
             self.assertEqual(len(errors), 1)
             self.assertIn('attaching native thread', errors[0])
             child.execute(); child.capture(1, 0)
+
+    def test_terminal_refusal_retains_real_retry_events_and_exit_status(self):
+        with self.child(terminal_refusal=True) as child:
+            child.execute(); child.execute(); child.capture(1, 0)
+            child.execute(); child.execute()
+            child.command(b'X'); child.wait_terminal()
+            receipt = child.observer.receipt()
+            self.assertEqual(receipt['format'], 2)
+            self.assertEqual(receipt['scope'], 'ordinary-fixture-native-exec-refusal')
+            self.assertEqual([row['generation'] for row in receipt['events']], [1, 2, 3, 4])
+            self.assertEqual([row['generation'] for row in receipt['captures']], [2])
+            self.assertEqual(receipt['samples'], [])
+            self.assertIsNone(receipt['detach'])
+            self.assertEqual(receipt['terminal'], {'child_pid': child.pid, 'generation': 4,
+                'wait_status': 1 << 8, 'exit_code': 1})
+            self.assertFalse(receipt['abort_cleanup'])
+            self.assertTrue(receipt['signal_mask_restored'])
+            self.assertEqual(signal.pthread_sigmask(signal.SIG_BLOCK, set()), child.mask)
+            child.observer.close()
+            self.assertEqual(child.observer.receipt(), receipt)
+
+    def test_regular_mode_still_rejects_exit_instead_of_detach(self):
+        with self.child() as child:
+            child.execute(); child.capture(1, 0); child.execute()
+            child.command(b'X')
+            with self.assertRaisesRegex(RuntimeError, 'exited before owned detach'):
+                child.wait_terminal()
+            with self.assertRaisesRegex(RuntimeError, 'no completed detached receipt'):
+                child.observer.receipt()
+
+    def test_terminal_refusal_rejects_wrong_exit_and_abort_cleanup(self):
+        for ending in ('zero', 'signal', 'abort'):
+            with self.subTest(ending=ending), self.child(terminal_refusal=True) as child:
+                child.execute(); child.capture(1, 0); child.execute()
+                if ending == 'abort':
+                    child.observer.close()
+                else:
+                    if ending == 'zero':
+                        child.command(b'Q')
+                    else:
+                        signal.pidfd_send_signal(child.pidfd, signal.SIGKILL)
+                    with self.assertRaisesRegex(RuntimeError, 'normal exit with status one'):
+                        child.wait_terminal()
+                with self.assertRaisesRegex(RuntimeError, 'no completed terminal refusal receipt'):
+                    child.observer.receipt()
+
+    def test_terminal_refusal_requires_fresh_uncaptured_generation(self):
+        for progress in ('no_initial_capture', 'no_replacement_exec', 'replacement_capture', 'admit'):
+            with self.subTest(progress=progress), self.child(terminal_refusal=True) as child:
+                child.execute()
+                if progress != 'no_initial_capture':
+                    child.capture(1, 0)
+                if progress != 'no_replacement_exec':
+                    child.execute()
+                if progress in ('replacement_capture', 'admit'):
+                    child.capture(2, 1)
+                if progress == 'admit':
+                    child.sample(2)
+                child.command(b'X')
+                with self.assertRaisesRegex(RuntimeError, 'fresh uncaptured exec generation'):
+                    child.wait_terminal()
+                with self.assertRaisesRegex(RuntimeError, 'no completed terminal refusal receipt'):
+                    child.observer.receipt()
+        with self.child(terminal_refusal=True) as child:
+            child.execute(); child.capture(1, 0)
+            child.execute(); child.capture(2, 1)
+            child.sample(2); child.sample(3)
+            with self.assertRaisesRegex(RuntimeError, 'no completed terminal refusal receipt'):
+                child.observer.receipt()
 
 
 if __name__ == '__main__':

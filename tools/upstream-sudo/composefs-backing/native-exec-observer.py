@@ -53,9 +53,11 @@ class NativeExecObserver:
     existing source owner's outer actor/child IDs. All ptrace and wait calls
     stay on the attaching native thread. Abort kills only our still-owned
     fixture child; it never detaches a tracer we did not install.
+    The separate terminal_refusal mode accepts only an observed normal exit
+    after a fresh replacement exec, with no replacement capture or samples.
     """
     def __init__(self, child_pid, child_pidfd, actor_pid, validate_image,
-                 source_identity, source_executable):
+                 source_identity, source_executable, *, terminal_refusal=False):
         self.child_pid, self.actor_pid = child_pid, actor_pid
         self.tracer_pid, self.tracer_tid = os.getpid(), threading.get_native_id()
         self.source_identity = tuple(source_identity)
@@ -71,9 +73,13 @@ class NativeExecObserver:
         self._last_capture = 0
         self._outer_ids = None
         self._detach = None
+        self._terminal_refusal = terminal_refusal
+        self._terminal = None
+        self._abort_cleanup = False
         self._held_status = None
         self._last_error = None
         try:
+            require(type(terminal_refusal) is bool, 'native terminal refusal selection must be boolean')
             require(type(child_pid) is int and child_pid > 0 and child_pid != self.tracer_pid,
                     'native observer requires a distinct selected child')
             require(self.tracer_tid == self.tracer_pid and
@@ -153,7 +159,23 @@ class NativeExecObserver:
     def _status(self, status, holding):
         if os.WIFEXITED(status) or os.WIFSIGNALED(status):
             self._attached, self._state = False, 'exited'
-            raise RuntimeError('native observed child exited before owned detach')
+            if not self._terminal_refusal:
+                raise RuntimeError('native observed child exited before owned detach')
+            # This distinct fixture mode observes the real terminal wait event.
+            # Neither abort cleanup nor an incomplete capture can supply it.
+            require(os.WIFEXITED(status) and os.WEXITSTATUS(status) == 1 and
+                    not holding and not self._held and not self._interrupt_pending and
+                    not self._group_stop and not self._abort_cleanup and self._last_error is None,
+                    'native refusal requires an unforced normal exit with status one')
+            require(self._detach is None and not self._samples and len(self._captures) == 1 and
+                    self._captures[0]['format'] == 1 and self._captures[0]['image_sequence'] == 0 and
+                    self._last_capture == self._captures[0]['generation'] and
+                    self._captures[0]['generation'] < len(self._events) <= MAX_EVENTS,
+                    'native refusal lacks its initial capture and fresh uncaptured exec generation')
+            self._terminal = {'child_pid': self.child_pid, 'generation': len(self._events),
+                              'wait_status': status, 'exit_code': 1}
+            self._retire_signals()
+            return
         require(os.WIFSTOPPED(status), 'native observer received a non-stop status')
         event, stopped_signal = status >> 16, os.WSTOPSIG(status)
         interrupted = self._interrupt_pending
@@ -323,9 +345,20 @@ class NativeExecObserver:
 
     def receipt(self):
         self._thread()
-        require(self._detach is not None and self._mask_restored and not self._attached and
-                len(self._captures) == len(self._samples) == 2, 'native observer has no completed detached receipt')
-        return copy.deepcopy({'format': 1, 'scope': 'ordinary-fixture-native-exec',
+        if self._terminal_refusal:
+            require(self._terminal is not None and self._state == 'exited' and self._mask_restored and
+                    not self._attached and not self._held and not self._interrupt_pending and
+                    not self._group_stop and not self._abort_cleanup and self._last_error is None and
+                    self._detach is None and not self._samples and len(self._captures) == 1,
+                    'native observer has no completed terminal refusal receipt')
+            outcome = {'format': 2, 'scope': 'ordinary-fixture-native-exec-refusal',
+                       'terminal': self._terminal, 'abort_cleanup': self._abort_cleanup}
+        else:
+            require(self._detach is not None and self._mask_restored and not self._attached and
+                    len(self._captures) == len(self._samples) == 2,
+                    'native observer has no completed detached receipt')
+            outcome = {'format': 1, 'scope': 'ordinary-fixture-native-exec'}
+        return copy.deepcopy({**outcome,
             'actor_pid': self.actor_pid, 'child_pid': self.child_pid,
             'outer_actor_pid': self._outer_ids[0], 'outer_child_pid': self._outer_ids[1],
             'tracer_pid': self.tracer_pid, 'tracer_tid': self.tracer_tid,
@@ -340,12 +373,15 @@ class NativeExecObserver:
                 'captures': len(self._captures), 'samples': len(self._samples),
                 'last_capture_generation': self._last_capture, 'group_stopped': self._group_stop,
                 'interrupt_pending': self._interrupt_pending, 'interrupt_issued': self._interrupt_issued,
-                'signal_mask_restored': self._mask_restored, 'last_error': self._last_error}
+                'signal_mask_restored': self._mask_restored, 'last_error': self._last_error,
+                'terminal_refusal': self._terminal_refusal, 'terminal_observed': self._terminal is not None,
+                'abort_cleanup': self._abort_cleanup}
 
     def close(self):
         self._thread()
         try:
             if self._attached:
+                self._abort_cleanup = True
                 # An incomplete observation never produces a detached success.
                 # Only this owned fixture target is terminated; Actor still
                 # owns its surrounding instance and original-parent cleanup.

@@ -442,7 +442,7 @@ class Actor:
             require(self.output_bytes <= MAX_OUTPUT, 'startup actor output exceeds bound')
             (self.pending if key.data == 'stdout' else self.error).extend(block)
 
-    def observe_native_execs(self, source_owner):
+    def observe_native_execs(self, source_owner, *, terminal_refusal=False):
         require(self._native_exec_observer is None and self._replacement_memory_configured and
                 self.launchd_pidfd is not None and source_owner.source_fd is not None,
                 'native exec observation requires the held original child and retained replacement source')
@@ -451,7 +451,8 @@ class Actor:
                 unused_directory, outer_actor, outer_child, unused_credentials, unused_readonly = selected
                 return outer_actor, outer_child
         observer = native_exec.NativeExecObserver(self.launchd_pid, self.launchd_pidfd, self.pid,
-            validate_image, source_owner.source_identity, source_owner.source_reference)
+            validate_image, source_owner.source_identity, source_owner.source_reference,
+            terminal_refusal=terminal_refusal)
         self._native_exec_observer = observer
         try:
             self._native_exec_key = observer.fileno()
