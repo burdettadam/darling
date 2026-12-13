@@ -6,6 +6,7 @@ real kernel stops. No test supplies synthetic wait statuses to the observer.
 """
 from contextlib import contextmanager
 import ctypes
+import errno
 import hashlib
 import importlib.util
 import os
@@ -21,7 +22,8 @@ import unittest
 
 
 HERE = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location('tested_native_exec_observer', HERE / 'native-exec-observer.py')
+NATIVE_SOURCE = Path(os.environ.get('NATIVE_EXEC_OBSERVER_SOURCE', HERE / 'native-exec-observer.py'))
+spec = importlib.util.spec_from_file_location('tested_native_exec_observer', NATIVE_SOURCE)
 native_exec = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(native_exec)
 spec = importlib.util.spec_from_file_location('tested_native_exec_startup', HERE / 'startup.py')
@@ -32,6 +34,7 @@ CHILD = r'''
 #include <errno.h>
 #include <signal.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
 static void delivered(int sig, siginfo_t *info, void *context) {
     (void)context;
@@ -57,7 +60,22 @@ int main(int argc, char **argv) {
             execl("/proc/self/exe", argv[0], "next", (char *)NULL);
             return 83;
         }
-        if (command == 'F') {
+        if (command == 'B') {
+            const long limit = sysconf(_SC_ARG_MAX);
+            if (limit <= 0 || limit > 8 * 1024 * 1024) return 88;
+            const size_t length = (size_t)limit + 1;
+            char *argument = malloc(length + 1);
+            if (!argument) return 89;
+            memset(argument, 'x', length);
+            argument[length] = '\0';
+            char *arguments[] = {argv[0], argument, NULL};
+            char *environment[] = {NULL};
+            execve("/proc/self/exe", arguments, environment);
+            const int failed = errno;
+            free(argument);
+            output = 'B';
+            if (failed != E2BIG || write(STDOUT_FILENO, &output, 1) != 1) return 90;
+        } else if (command == 'F') {
             execl("/path-that-does-not-exist/native-observer", "missing", (char *)NULL);
             output = 'F';
             if (errno != ENOENT || write(STDOUT_FILENO, &output, 1) != 1) return 84;
@@ -75,13 +93,14 @@ int main(int argc, char **argv) {
 
 
 class Child:
-    def __init__(self, executable, *, attach=True, terminal_refusal=False):
+    def __init__(self, executable, *, attach=True, terminal_refusal=False, observe_exec_returns=False):
         self.process = subprocess.Popen([str(executable)], stdin=subprocess.PIPE,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0)
         self.pid = self.process.pid
         self.pidfd = os.pidfd_open(self.pid)
         self.observer = None
         self.terminal_refusal = terminal_refusal
+        self.observe_exec_returns = observe_exec_returns
         self.mask = signal.pthread_sigmask(signal.SIG_BLOCK, set())
         self.source = executable.stat()
         self.reference = {'bytes': executable.stat().st_size,
@@ -107,6 +126,8 @@ class Child:
 
     def attach(self):
         options = {'terminal_refusal': True} if self.terminal_refusal else {}
+        if self.observe_exec_returns:
+            options['observe_exec_returns'] = True
         self.observer = native_exec.NativeExecObserver(self.pid, self.pidfd, os.getpid(),
             self.validate_image, self.source_identity(), self.reference, **options)
         self.actor = SimpleNamespace(_native_exec_observer=self.observer,
@@ -126,6 +147,10 @@ class Child:
     def execute(self):
         self.command(b'E')
         self.output(b'N')
+
+    def arm_exec_return(self, **bounds):
+        with self.observer.held_sample(expected_generation=1):
+            self.observer.arm_exec_return(expected_generation=1, expected_errno=errno.E2BIG, **bounds)
 
     def capture(self, version, sequence):
         binding = {'format': version, 'child_pid': self.pid,
@@ -334,6 +359,89 @@ class NativeExecControls(unittest.TestCase):
             self.assertEqual(len(errors), 1)
             self.assertIn('attaching native thread', errors[0])
             child.execute(); child.capture(1, 0)
+
+    def test_exec_return_e2big_pair_preserves_signals_and_fresh_exec(self):
+        with self.child(observe_exec_returns=True) as child:
+            child.execute(); child.capture(1, 0)
+            child.arm_exec_return()
+            for command in (b'S', b'T'):
+                child.command(command); child.output(command)
+            with child.observer.held_sample(expected_generation=1) as generation:
+                self.assertEqual(generation, 1)
+            signal.pidfd_send_signal(child.pidfd, signal.SIGSTOP)
+            child.wait_group_stop()
+            self.assertTrue(child.observer.diagnostics()['group_stopped'])
+            signal.pidfd_send_signal(child.pidfd, signal.SIGCONT)
+            child.command(b'B'); child.output(b'B')
+            receipt = child.observer.exec_return_receipt()
+            self.assertEqual({key: receipt[key] for key in (
+                'format', 'scope', 'child_pid', 'actor_pid', 'tracer_pid', 'tracer_tid',
+                'generation', 'audit_arch', 'syscall_number', 'expected_errno',
+                'syscall_info_metadata_only', 'guest_transaction_qualified')}, {
+                'format': 1, 'scope': 'owned-native-execve-error-return',
+                'child_pid': child.pid, 'actor_pid': os.getpid(),
+                'tracer_pid': os.getpid(), 'tracer_tid': threading.get_native_id(),
+                'generation': 1, 'audit_arch': 0xc000003e, 'syscall_number': 59,
+                'expected_errno': errno.E2BIG, 'syscall_info_metadata_only': True,
+                'guest_transaction_qualified': False})
+            self.assertEqual(receipt['source_identity'], child.source_identity())
+            self.assertEqual(receipt['source_executable'], child.reference)
+            self.assertEqual(receipt['entry']['syscall_number'], 59)
+            for stop in (receipt['entry'], receipt['exit']):
+                self.assertEqual(stop['audit_arch'], 0xc000003e)
+                self.assertTrue(os.WIFSTOPPED(stop['wait_status']))
+                self.assertEqual(os.WSTOPSIG(stop['wait_status']), signal.SIGTRAP | 0x80)
+                self.assertEqual(stop['wait_status'] >> 16, 0)
+            self.assertEqual(receipt['exit']['return_value'], -errno.E2BIG)
+            self.assertIs(receipt['exit']['is_error'], True)
+            self.assertTrue(0 < receipt['entry']['stop_index'] < receipt['exit']['stop_index']
+                            <= receipt['stops_observed'] <= 128)
+            self.assertEqual(receipt['arm']['max_stops'], 128)
+            child.command(b'P'); child.output(b'P')
+            self.assertEqual(child.observer.diagnostics()['events'], 1)
+            child.execute(); child.capture(2, 1)
+            child.sample(2); child.sample(3)
+            self.assertEqual([row['generation'] for row in child.observer.receipt()['events']], [1, 2])
+            self.assertEqual(child.observer.exec_return_receipt(), receipt)
+            self.assertEqual(signal.pthread_sigmask(signal.SIG_BLOCK, set()), child.mask)
+
+    def test_exec_return_wrong_real_errno_cannot_complete(self):
+        with self.child(observe_exec_returns=True) as child:
+            child.execute(); child.capture(1, 0); child.arm_exec_return()
+            child.command(b'F')
+            with self.assertRaisesRegex(RuntimeError, 'execve error return differs'):
+                child.output(b'F')
+            with self.assertRaisesRegex(RuntimeError, 'no completed execve error-return pair'):
+                child.observer.exec_return_receipt()
+
+    def test_exec_return_successful_exec_cannot_supply_error_pair(self):
+        with self.child(observe_exec_returns=True) as child:
+            child.execute(); child.capture(1, 0); child.arm_exec_return()
+            child.command(b'E')
+            with self.assertRaisesRegex(RuntimeError, 'exec return window crossed a successful exec'):
+                child.output(b'N')
+            with self.assertRaisesRegex(RuntimeError, 'no completed execve error-return pair'):
+                child.observer.exec_return_receipt()
+
+    def test_exec_return_missing_pair_deadline_wakes_blocked_child_wait(self):
+        with self.child(observe_exec_returns=True) as child:
+            child.execute(); child.capture(1, 0); child.arm_exec_return(seconds=0.05)
+            with self.assertRaisesRegex(RuntimeError, 'exec return window deadline expired'):
+                child.output(b'B', seconds=1)
+            with self.assertRaisesRegex(RuntimeError, 'no completed execve error-return pair'):
+                child.observer.exec_return_receipt()
+            child.observer.close()
+            self.assertEqual(signal.pthread_sigmask(signal.SIG_BLOCK, set()), child.mask)
+
+    def test_exec_return_abort_retires_child_without_a_pair(self):
+        with self.child(observe_exec_returns=True) as child:
+            child.execute(); child.capture(1, 0); child.arm_exec_return()
+            child.observer.close()
+            self.assertFalse(child.observer.active)
+            self.assertTrue(select.select([child.pidfd], [], [], 0)[0])
+            self.assertEqual(signal.pthread_sigmask(signal.SIG_BLOCK, set()), child.mask)
+            with self.assertRaisesRegex(RuntimeError, 'no completed execve error-return pair'):
+                child.observer.exec_return_receipt()
 
     def test_terminal_refusal_retains_real_retry_events_and_exit_status(self):
         with self.child(terminal_refusal=True) as child:
