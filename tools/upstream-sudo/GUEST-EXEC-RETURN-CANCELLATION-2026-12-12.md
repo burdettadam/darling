@@ -1,9 +1,11 @@
 # Guest exec-return, cancellation and retry fixture
 
-**The guest integration is implemented and has now been exercised, but its
-return/cancel/retry witness did not complete.** The composed candidate built and
-completed the four preceding guest controls; the returning case stopped at its
-fixture request/reply observation check. Production activation and restricted
+**The guest integration has been exercised, but its return/cancel/retry witness
+has not completed.** The 13 December diagnostic run retained the complete failed
+result and first observer exception. A
+[reply-boundary correction](RETURNING-REPLY-BOUNDARY-2026-12-13.md) is now published
+and awaits guest validation. The earlier composed run below remains preserved.
+Production activation and restricted
 startup remain **OFF**. Unchanged upstream sudo remains
 **NOT_QUALIFIED: 9 passed / 10 failed / 5 not run** across the historical
 candidate-18 gates.
@@ -112,7 +114,7 @@ failed before the VM because shared host models used an older pending-image map
 type. The correction and original failure are retained in the
 [descriptor preparation record](STANDARD-DESCRIPTOR-REPAIR-2026-12-12.md).
 
-## Diagnostic follow-up and remaining acceptance
+## 12 December diagnostic follow-up and remaining acceptance
 
 The generic failure did not retain the native observer's first failure code or
 per-route counters. The follow-up emits those values as one bounded stderr

@@ -1,72 +1,76 @@
 # Latest sudo development checkpoint
 
-**Owned standard-descriptor repair preparation is implemented and published.**
-The composed candidate built, and its ordinary guest replacement completed.
-The separate return/cancel/retry case **failed** at the fixture's observation
-check. Its cause remains unresolved; the current follow-up adds diagnostics
-without changing authentication, ownership, ordering or acceptance requirements.
+**The returning fixture's reply observation now runs outside sender locks.**
+The diagnostic run recovered the first observer exception and complete failed
+result. Source review identified a recursive Thread-lock acquisition consistent
+with that failure; the correction is published and awaits a repaired guest run.
 
 Production activation and restricted startup remain **OFF**. Unchanged upstream
-sudo remains **NOT_QUALIFIED**. The historical candidate-18 ledger is still
-**9 passed / 10 failed / 5 not run**; it was not rerun or rescored.
+sudo remains **NOT_QUALIFIED**. The historical candidate-18 ledger remains
+**9 passed / 10 failed / 5 not run** and was not rerun or rescored.
 
-## Published source
+## Published changes
 
-[Server 6210b70](https://github.com/burdettadam/darlingserver/commit/6210b70b0135b9a22d83ce9367322d5deb42cbb0)
-adds the private transactional descriptor-plan builder and focused controls.
-The ordinary Admit path selects `PreserveExisting`; the unselected `RepairClosed`
-mode prepares absent slots from the retained startup null owner. The
-[c33fc3d follow-up](https://github.com/burdettadam/darlingserver/commit/c33fc3da5dce40b26d6ab0ae5de174dff38d88c2)
-corrects shared host Process models without weakening any ownership assertion.
-Both are on `work/sudo-standard-repair-server-20261212`, pinned by root
-[8e5d547](https://github.com/burdettadam/darling/commit/8e5d54729c313212bdfe8091561d76cbd98c34e8)
-on `work/sudo-managed-exec`. All twelve inventoried typed Process consumers use
-retained submission.
+- [Root f30ce2c](https://github.com/burdettadam/darling/commit/f30ce2c5a1c0b888b53dbd78145920d5079539d2)
+  moves authenticated Bind observation to the forwarding reply entry before the
+  Thread lock. Native send acceptance queues a one-shot notification delivered
+  by the existing fixture loop, with fresh liveness checks outside sender locks.
+  Exact link and recovery evidence binds the additional wrapper, and short
+  metadata controls now run before the returning profile's production build.
+- [Root db0ea91](https://github.com/burdettadam/darling/commit/db0ea91e2dd9aa32f6aa382d43568afec34bed4d)
+  with [Server c5d9d6a](https://github.com/burdettadam/darlingserver/commit/c5d9d6ae7bf27841139fe92b677a23d32d63535f)
+  excludes unselected host tests from that profile's default build and explicitly
+  builds both required native message tests with the complete production graph.
+  Default builds and other profiles retain their previous behavior. No speedup
+  has been measured.
 
-## Observed runtime result
+These changes are on the user's forks: root `work/sudo-managed-exec` and Server
+`work/sudo-standard-repair-server-20261212`. XNU remains
+`cbe353c67b2b6bb9f2829d68db0a7984a917bc3f`. Follow-ups use `[skip ci]`.
 
-[Run 49071460906](https://github.com/burdettadam/darling/actions/runs/49071460906)
-tested **8e5d547 / c33fc3d**, selecting only the returning profile. Production
-compilation, two native message-queue CTests, seven modeled controls and five
-native-return controls passed. Retained case projections show signed, unsigned,
-tampered and ordinary replacement completed; the signing refusals are expected.
-By the reviewed source route, ordinary replacement exercises `PreserveExisting`.
-It does not select `RepairClosed` or qualify privileged execution.
+The earlier owned standard-descriptor preparation remains implemented. Ordinary
+Admit selects `PreserveExisting`; `RepairClosed` remains unselected. All twelve
+inventoried typed Process consumers use retained submission.
 
-The returning case stopped at its authenticated request/reply observation check,
-accompanied by a controller JSON decoding error. It retained no successful returning
-stage sequence or fresh replacement capture. The full source binding was recovered
-and validated, but the complete result was truncated inside the larger report.
-No missing result is reconstructed from projections. The earlier
-[run 49070410176](https://github.com/burdettadam/darling/actions/runs/49070410176)
-failed during host-model compilation before the VM; both failures remain preserved.
+## Latest actual runtime
 
-## Short checks and diagnostic follow-up
+[Run 49116889495](https://github.com/burdettadam/darling/actions/runs/49116889495),
+at **8e47a3f / c33fc3d**, passed production compilation in 708.245 seconds,
+both production message-queue CTests, seven modeled returning controls and five
+native return-observer controls. Signed, unsigned, tampered and ordinary
+replacement cases completed; the signing refusals are expected.
 
-Real credential-plan controls passed **35/35** against both exact prior and current
-implementations. Descriptor/admission controls passed **109** checks in 3.33 seconds;
-the complete modified ExecStartup caller passed **31/31** in 4.28 seconds with
-modeled admission and a refusing final credential gate. Three corrected host-model
-translation units passed syntax compilation in 0.72-1.28 seconds each.
+The returning case **failed**. The complete 34,405-byte result is retained and
+correctly rejected by the existing validator. Its first observer exception is
+code 13, with A Checkout/Bind/Cancel requests and sent replies recorded but no
+accepted stage sequence or retry. The guest RETURN text is retained; the separate
+native error-return observer remained idle, so no independent E2BIG witness is
+claimed. The earlier truncated-result and compilation failures are preserved.
 
-The current follow-up exports a complete returning result within the existing
-48 KiB limit and records the observer's first failure code and bounded route
-counters on stderr. The actual-logger regression passed its three modeled scenarios
-in 0.360 seconds. The changed native fixture passed actual-header syntax compilation
-in 3.175 seconds with 106 stable inputs. Independent reviews passed. This follow-up
-is published with `[skip ci]` and was not part of the failed guest run.
+## Short validation
 
-## Next bounded step
+Both changed C++ translation units passed actual-header syntax checks in about
+3.46 and 3.70 seconds, with 106 stable inputs. Eleven authored-ELF link methods
+and four offline recovery methods passed. The final bounded route projection
+passed focused rechecks; source reviews found no blocking issue. These checks
+establish syntax, link metadata and recovery rules, not actual observer execution.
 
-Use the diagnostic candidate in the single returning profile to identify and
-correct the first observation failure, then obtain the complete matching
-return/cancel/retry witness. No semantic fix to that failure is claimed yet.
-Native descriptor installation, observer retirement, saved-ID publication timing,
-privileged recovery and full unchanged sudo acceptance remain open. The broader
-three-profile matrix was not run in this cycle.
+The private full-result extractor also passed five modeled scenarios, including
+rejection of altered hashes and failed runtime status. The faster-build recipe
+passed a 0.305-second modeled command/failure-order control. Neither supplies new
+guest qualification.
 
-Read the [descriptor preparation record](STANDARD-DESCRIPTOR-REPAIR-2026-12-12.md)
-and [guest attempt record](GUEST-EXEC-RETURN-CANCELLATION-2026-12-12.md) for exact
-source, evidence and limitations.
+## Next bounded milestone
+
+Obtain the native behavioral regression result and complete guest
+return/cancel/retry witness on the repaired source. No second guest run or broad
+matrix was launched in this cycle. Keep the original assertions and failed
+receipts. Native descriptor installation, exact observer retirement, unequal-ID
+saved-ID publication, privileged recovery and full unchanged sudo acceptance
+remain separate requirements.
+
+Read the [reply-boundary record](RETURNING-REPLY-BOUNDARY-2026-12-13.md),
+[build-selection record](RETURNING-BUILD-SELECTION-2026-12-13.md), and earlier
+[descriptor preparation record](STANDARD-DESCRIPTOR-REPAIR-2026-12-12.md).
 
 Provenance: AI-assisted development using existing project source and public interfaces.
