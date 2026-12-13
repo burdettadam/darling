@@ -820,6 +820,42 @@ struct ObservationJson {
     std::string finish() const { return value + '}'; }
 };
 
+// Diagnostic only: keep the first sticky failure and bounded route progress
+// visible when the unchanged fail-closed check below aborts the native actor.
+// A guest RETURN marker alone does not establish that Bind or its gate passed.
+void reportReturningObserverFailure(const NativeSubmissionObserver::ReturningSnapshot& value) noexcept {
+    if (!value.failed) return;
+    const int savedError = errno;
+    using NativeSubmissionObserver::ReturnRpc;
+    auto rpc = [](const NativeSubmissionObserver::ReturningAttempt& row, ReturnRpc kind)
+        -> const NativeSubmissionObserver::RpcSnapshot& { return row.rpc[static_cast<size_t>(kind)]; };
+    const auto& a = value.attempt_a;
+    const auto& b = value.attempt_b;
+    char line[1024];
+    const int length = snprintf(line, sizeof(line),
+        "RETURNING_EXEC_OBSERVER_FAILURE code=%u a_attempt=%llu b_attempt=%llu "
+        "stages=%u/%u/%u retry=%u alive=%u "
+        "a_checkout=%u/%u a_bind=%u/%u a_cancel=%u/%u "
+        "b_checkout=%u/%u b_bind=%u/%u b_checkin=%u/%u b_admit=%u/%u b_confirm=%u/%u b_complete=%u/%u\n",
+        value.failure, static_cast<unsigned long long>(a.attempt), static_cast<unsigned long long>(b.attempt),
+        value.bind_gate_count, value.bind_sent_stage_count, value.cancelled_stage_count,
+        unsigned(value.retry_released), unsigned(value.process_thread_alive),
+        rpc(a, ReturnRpc::Checkout).requests, rpc(a, ReturnRpc::Checkout).sent_replies,
+        rpc(a, ReturnRpc::Bind).requests, rpc(a, ReturnRpc::Bind).sent_replies,
+        rpc(a, ReturnRpc::Cancel).requests, rpc(a, ReturnRpc::Cancel).sent_replies,
+        rpc(b, ReturnRpc::Checkout).requests, rpc(b, ReturnRpc::Checkout).sent_replies,
+        rpc(b, ReturnRpc::Bind).requests, rpc(b, ReturnRpc::Bind).sent_replies,
+        rpc(b, ReturnRpc::Checkin).requests, rpc(b, ReturnRpc::Checkin).sent_replies,
+        rpc(b, ReturnRpc::Admit).requests, rpc(b, ReturnRpc::Admit).sent_replies,
+        rpc(b, ReturnRpc::Confirm).requests, rpc(b, ReturnRpc::Confirm).sent_replies,
+        rpc(b, ReturnRpc::Complete).requests, rpc(b, ReturnRpc::Complete).sent_replies);
+    if (length > 0 && static_cast<size_t>(length) < sizeof(line))
+        (void)fwrite(line, 1, static_cast<size_t>(length), stderr);
+    else
+        (void)fputs("RETURNING_EXEC_OBSERVER_FAILURE diagnostic exceeds bound\n", stderr);
+    errno = savedError;
+}
+
 bool returningStage(NativeSubmissionObserver::ReturnStage stage,
         const NativeSubmissionObserver::ReturningSnapshot& value) noexcept {
     try {
@@ -1077,6 +1113,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                     require(result == 0 || result == -EAGAIN,
                         "returned exec leaves no prepared, pending, active or incomplete replacement state");
                     const auto route = NativeSubmissionObserver::returningSnapshot();
+                    reportReturningObserverFailure(route);
                     require(!route.failed, "returning exec retains valid authenticated request/reply routes");
                     if (!result && route.attempt_a.rpc[static_cast<size_t>(NativeSubmissionObserver::ReturnRpc::Cancel)].sent_replies == 1 &&
                         route.attempt_a.weak_attempt_expired && route.attempt_a.weak_domain_expired) {

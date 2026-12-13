@@ -497,6 +497,39 @@ jobs:
               print('::' + token + '::')
               print('::endgroup::')
 
+          # Preserve this complete bounded result even when its enclosing native
+          # report exceeds the separate head/tail or case-summary read limits.
+          # This is a diagnostic copy, not another acceptance or qualification.
+          if profile == 'returning':
+              token = uuid.uuid4().hex
+              print('::group::Complete returning initial Mach-O result')
+              print('::stop-commands::' + token)
+              try:
+                  if not native_path.is_file() or native_path.is_symlink():
+                      raise ValueError('native report is unavailable')
+                  with native_path.open('rb') as stream:
+                      raw_native = stream.read(2 * 1024 * 1024 + 1)
+                  if len(raw_native) > 2 * 1024 * 1024:
+                      raise ValueError('native report exceeds 2 MiB producer bound')
+                  initial_report = json.loads(raw_native)['authority']['initial_macho']
+                  if not isinstance(initial_report, dict) or type(initial_report.get('format')) is not int or initial_report['format'] != 15:
+                      raise ValueError('returning initial result format is unavailable')
+                  raw_result = (json.dumps(initial_report, sort_keys=True, separators=(',', ':'),
+                                           allow_nan=False) + '\n').encode()
+                  if len(raw_result) > 48 * 1024:
+                      raise ValueError('initial result exceeds 48 KiB export bound')
+                  print(json.dumps({'format': 1, 'scope': 'diagnostic-only',
+                      'json_path': ['authority', 'initial_macho'],
+                      'native_report_bytes': len(raw_native),
+                      'native_report_sha256': hashlib.sha256(raw_native).hexdigest(),
+                      'initial_result_bytes': len(raw_result),
+                      'initial_result_sha256': hashlib.sha256(raw_result).hexdigest()}, sort_keys=True))
+                  print(raw_result.decode('utf-8'), end='')
+              except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+                  print(json.dumps({'full_initial_result_unavailable': str(error)[:1024]}))
+              print('::' + token + '::')
+              print('::endgroup::')
+
           paths = [temporary / 'managed-exec-host/results.tsv', core / 'build-result.json',
                    temporary / 'initial-macho-core/core-build-receipt.json',
                    vm / 'server-startup-build/build/native-deallocation-link.json',

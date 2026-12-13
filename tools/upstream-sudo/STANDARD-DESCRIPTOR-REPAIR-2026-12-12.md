@@ -97,6 +97,37 @@ selects the existing ordinary, inverse and refusal profiles. Five focused
 workflow controls passed in 0.130 seconds, including preservation of the
 bounded returning records; YAML, embedded shell and Python syntax checks passed.
 
+The composed retry,
+[run 49071460906](https://github.com/burdettadam/darling/actions/runs/49071460906)
+at root
+[8e5d547](https://github.com/burdettadam/darling/commit/8e5d54729c313212bdfe8091561d76cbd98c34e8)
+/ Server **c33fc3d**, successfully built the production core and passed both
+native message-queue CTests. Its retained guest summaries report all four
+preceding controls completed, including ordinary replacement through the new
+`PreserveExisting` builder by source-route inference. Its separate returning
+case failed at a fixture observation check. The whole profile therefore failed;
+it does not qualify cancellation/retry, `RepairClosed` or privileged startup.
+See the [guest attempt record](GUEST-EXEC-RETURN-CANCELLATION-2026-12-12.md) for
+the retained evidence and limits.
+
+## Bounded diagnostic follow-up
+
+The failed run exposed an evidence-export gap: a bounded initial result can
+still be truncated inside its larger native report. A returning-only diagnostic
+group now prints the complete canonical format-15 result within its existing
+48 KiB limit, with the exact result and enclosing-report byte counts and hashes.
+Its separate input reader uses the existing 2 MiB producer bound. Missing,
+malformed or oversized input produces an explicit unavailable record. Existing
+case summaries, raw head/tail diagnostics, default profiles and runtime acceptance
+are unchanged.
+
+One regression executes the actual workflow logger with three modeled scenarios:
+a complete result inside a report larger than 1 MiB, oversized-result refusal,
+and unchanged ordinary-profile behavior. The old workflow reproduced the two
+missing-export failures; the candidate passed all scenarios in 0.360 seconds.
+Syntax checks and independent review passed. This follow-up was not in the
+composed guest run and does not establish any additional guest execution.
+
 Full unchanged sudo remains **NOT_QUALIFIED**. The historical candidate-18 ledger
 is still **9 passed / 10 failed / 5 not run** and is not rescored by these controls.
 

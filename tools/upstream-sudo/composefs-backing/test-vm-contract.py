@@ -736,6 +736,71 @@ class ContractTests(unittest.TestCase):
                       if line.startswith('{') and 'receipt_boundaries' in line)
         self.assertEqual(header['receipt_boundaries']['initial_result_limit_bytes'], 48 * 1024)
 
+    def test_managed_exec_exports_full_returning_result_outside_truncated_native_report(self):
+        # Run the actual logger on a complete receipt model. The surrounding
+        # padding tests export bounds only; no guest transaction runs here.
+        path = HERE.parent / 'initial-macho/test-returning-exec.py'
+        description = importlib.util.spec_from_file_location('returning_full_export_model', path)
+        modeled = importlib.util.module_from_spec(description)
+        description.loader.exec_module(modeled)
+        payload = modeled.helpers.PayloadControls(methodName='runTest')
+        payload.setUp()
+        self.addCleanup(payload.tearDown)
+        binding = payload.streams_binding(regular_file_read=True, directory_descriptions=True,
+            directory_enumeration=True, path_queries=True, ordinary_replacement=True, ordinary_returning_exec=True)
+        complete = modeled.complete_result(binding)
+        modeled.f.validate_result(complete, binding)
+        expected = api.encoded(complete)
+        self.assertLessEqual(len(expected), 48 * 1024)
+        # A test-only override permits this same control against a frozen old
+        # workflow. It does not alter workflow selection or runtime inputs.
+        workflow_path = Path(os.environ.get('MANAGED_EXEC_DIAGNOSTIC_WORKFLOW_SOURCE',
+            str(HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE)))
+        workflow = workflow_path.read_text()
+        start = "          python3 -I -B - <<'PY'\n"
+        diagnostics = textwrap.dedent(workflow.split(start, 1)[1].split('\n          PY', 1)[0])
+        marker = '::group::Complete returning initial Mach-O result\n'
+        oversized = {**complete, 'logger_model_padding': 'x' * (48 * 1024)}
+        for label, profile, initial in (('complete', 'returning', complete),
+                ('oversized', 'returning', oversized), ('ordinary-unchanged', 'ordinary', complete)):
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as directory:
+                work = Path(directory)
+                native = work / 'composefs-vm-123-1/guest/native.json'
+                native.parent.mkdir(parents=True)
+                raw = json.dumps({'left': 'x' * (600 * 1024),
+                    'authority': {'initial_macho': initial}, 'right': 'x' * (600 * 1024)}).encode()
+                self.assertGreater(len(raw), 1024 * 1024)
+                self.assertLessEqual(len(raw), 2 * 1024 * 1024)
+                native.write_bytes(raw)
+                summary = work / 'summary'
+                output = subprocess.run([sys.executable, '-I', '-B', '-c', diagnostics], check=True,
+                    text=True, capture_output=True, timeout=5, env={**os.environ, 'RUNNER_TEMP': directory,
+                    'GITHUB_RUN_ID': '123', 'GITHUB_RUN_ATTEMPT': '1', 'GITHUB_SHA': 'a' * 40,
+                    'MANAGED_EXEC_PROFILE': profile, 'GITHUB_STEP_SUMMARY': str(summary),
+                    'BASELINE_OUTCOME': 'failure'}).stdout
+                self.assertIn('| baseline | failure |', summary.read_text())
+                self.assertIn('[truncated; final 32 KiB follows]', output)
+                self.assertIn('native report exceeds diagnostic read bound', output)
+                if profile != 'returning':
+                    self.assertNotIn(marker, output)
+                    continue
+                self.assertTrue(marker in output, 'complete returning result export is absent')
+                group = output.split(marker, 1)[1].split('::endgroup::', 1)[0]
+                rows = [line for line in group.splitlines(keepends=True) if line.startswith('{')]
+                self.assertNotIn('[truncated;', group)
+                if label == 'oversized':
+                    self.assertEqual(len(rows), 1)
+                    self.assertEqual(json.loads(rows[0]), {
+                        'full_initial_result_unavailable': 'initial result exceeds 48 KiB export bound'})
+                    continue
+                self.assertEqual(len(rows), 2)
+                self.assertEqual(rows[1].encode(), expected)
+                self.assertEqual(json.loads(rows[0]), {'format': 1, 'scope': 'diagnostic-only',
+                    'json_path': ['authority', 'initial_macho'],
+                    'native_report_bytes': len(raw), 'native_report_sha256': hashlib.sha256(raw).hexdigest(),
+                    'initial_result_bytes': len(expected),
+                    'initial_result_sha256': hashlib.sha256(expected).hexdigest()})
+
     def test_initial_macho_timeout_budget_preserves_historical_ceilings(self):
         ordinary = {'namespace': 95, 'native': 180, 'controller': 190, 'qemu': 360, 'watch': 370}
         initial = {'namespace': 815, 'native': 900, 'controller': 910, 'qemu': 1080, 'watch': 1090}
