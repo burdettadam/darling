@@ -441,15 +441,49 @@ class ContractTests(unittest.TestCase):
         self.assertIn("github.ref == '" + pair[0] + "'", workflow)
         self.assertIn('    environment: ci-approval\n', workflow)
         self.assertIn('[[ "$RUNNER_ENVIRONMENT" == github-hosted ]]', workflow)
-        self.assertIn('        profile: [ordinary, inverse, refusal]\n', workflow)
+        self.assertIn("'[\"ordinary\",\"inverse\",\"refusal\"]'", workflow)
         self.assertIn('      fail-fast: false\n', workflow)
         self.assertIn('      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}\n', workflow)
-        self.assertIn("        if: matrix.profile == 'ordinary'\n", workflow)
+        self.assertIn("        if: matrix.profile == 'ordinary' || matrix.profile == 'returning'\n", workflow)
+
+    def test_managed_exec_returning_selection_is_explicit_and_single_profile(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        selected = re.search(r'^        profile: \$\{\{ (.+) \}\}$', workflow, re.MULTILINE)
+        self.assertIsNotNone(selected)
+        # Evaluate only the checked-in boolean selector, using the same truthy
+        # JSON strings. This does not emulate Actions scheduling or run a job.
+        expression = selected.group(1).replace('&&', ' and ').replace('||', ' or ')
+        for event, choice, message, expected in (
+                ('push', '', '[ci managed-exec]', ['ordinary', 'inverse', 'refusal']),
+                ('push', '', '[ci returning-exec]', ['returning']),
+                ('push', '', '[ci managed-exec] [ci returning-exec]', ['returning']),
+                ('push', 'returning', 'unmarked', ['ordinary', 'inverse', 'refusal']),
+                ('workflow_dispatch', 'all', '[ci returning-exec]', ['ordinary', 'inverse', 'refusal']),
+                ('workflow_dispatch', 'returning', '', ['returning'])):
+            with self.subTest(event=event, choice=choice, message=message):
+                context = {'__builtins__': {}, 'fromJSON': json.loads,
+                    'contains': lambda value, fragment: fragment in value,
+                    'inputs': SimpleNamespace(profile=choice),
+                    'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
+                        head_commit=SimpleNamespace(message=message)))}
+                self.assertEqual(eval(expression, context), expected)
+        self.assertIn('        default: all\n        type: choice\n        options: [all, returning]\n', workflow)
+        self.assertIn("contains(github.event.head_commit.message, '[ci returning-exec]')", workflow)
+        self.assertIn("timeout-minutes: ${{ matrix.profile == 'returning' && 45 || 240 }}", workflow)
+        self.assertIn('returning) lifetime_options=(--ordinary-returning-exec) ; core_seconds=1440 ;;', workflow)
+        narrow = workflow.split('if [[ "$MANAGED_EXEC_PROFILE" == returning ]]; then\n', 1)[1]
+        narrow = narrow.split('          fi\n', 1)[0]
+        self.assertIn('run_check returning-exec-contract ', narrow)
+        self.assertIn('run_check native-exec-return ', narrow)
+        self.assertEqual(narrow.count('NativeExecControls.test_exec_return_'), 5)
+        self.assertIn('exit "$failed"', narrow)
+        self.assertNotIn('run-host.sh', narrow)
 
     def _managed_exec_case_summaries(self, cases, *, result_format=None, namespace_reaped=None,
                                    link_projection=None, submission_projection=None):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
-        profile = 'refusal' if result_format == 14 else 'inverse' if result_format == 13 else 'ordinary'
+        profile = ('returning' if result_format == 15 else 'refusal' if result_format == 14
+                   else 'inverse' if result_format == 13 else 'ordinary')
         start = "          python3 -I -B - <<'PY'\n"
         diagnostics = textwrap.dedent(workflow.split(start, 1)[1].split('\n          PY', 1)[0])
         with tempfile.TemporaryDirectory() as directory:
@@ -667,6 +701,40 @@ class ContractTests(unittest.TestCase):
             self.assertIsNone(row['native']['submission_observation'])
             self.assertNotIn('last_capture', row['replacement_image_memory_transport'])
         self.assertEqual([row['status'] for row in rows], [case['status'] for case in cases])
+
+    def test_managed_exec_retains_complete_returning_receipts_with_explicit_bounds(self):
+        # Reuse the complete, independently validated result model. These are
+        # logger controls, not observations of a guest transaction.
+        path = HERE.parent / 'initial-macho/test-returning-exec.py'
+        description = importlib.util.spec_from_file_location('returning_projection_model', path)
+        modeled = importlib.util.module_from_spec(description)
+        description.loader.exec_module(modeled)
+        payload = modeled.helpers.PayloadControls(methodName='runTest')
+        payload.setUp()
+        self.addCleanup(payload.tearDown)
+        binding = payload.streams_binding(regular_file_read=True, directory_descriptions=True,
+            directory_enumeration=True, path_queries=True, ordinary_replacement=True, ordinary_returning_exec=True)
+        complete = modeled.complete_result(binding)['cases'][-1]
+        fields = ('returning_exec_controls', 'native_exec_return_observation')
+        cases = [complete, {'name': 'missing', 'status': 'failed'}]
+        for name, value in (('malformed', []), ('oversized', {'padding': 'x' * 8192})):
+            cases.append({'name': name, 'status': 'failed', **dict.fromkeys(fields, value),
+                          'native': {'returning_exec_observation': value}})
+        rows, output = self._managed_exec_case_summaries(cases, result_format=15, namespace_reaped=True)
+        self.assertEqual(rows[0]['native']['returning_exec_observation'],
+                         complete['native']['returning_exec_observation'])
+        for field in fields:
+            self.assertEqual(rows[0][field], complete[field])
+            self.assertNotIn(field, rows[1])
+            for row in rows[2:]:
+                self.assertIsNone(row[field])
+        self.assertNotIn('returning_exec_observation', rows[1]['native'])
+        for row in rows[2:]:
+            self.assertIsNone(row['native']['returning_exec_observation'])
+        self.assertLessEqual(len(json.dumps(rows[0], sort_keys=True).encode()), 16 * 1024)
+        header = next(json.loads(line) for line in output.splitlines()
+                      if line.startswith('{') and 'receipt_boundaries' in line)
+        self.assertEqual(header['receipt_boundaries']['initial_result_limit_bytes'], 48 * 1024)
 
     def test_initial_macho_timeout_budget_preserves_historical_ceilings(self):
         ordinary = {'namespace': 95, 'native': 180, 'controller': 190, 'qemu': 360, 'watch': 370}
