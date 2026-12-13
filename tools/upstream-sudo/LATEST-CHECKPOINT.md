@@ -1,5 +1,14 @@
 # Latest sudo development checkpoint
 
+**The isolated-namespace failure transport now preserves bounded child exceptions and exit status.** The short hosted [run 49178330695](https://github.com/burdettadam/darling/actions/runs/49178330695) passed 19 native exec observer controls and three new real-pipe failure controls against root [5901b5b](https://github.com/burdettadam/darling/commit/5901b5b28c2005936f71d9e9006dae15e2f7ce56).
+
+The immediately preceding [guest run 49170728349](https://github.com/burdettadam/darling/actions/runs/49170728349) at root `43a8fcda` / Server `c5d9d6a` passed source checkout, targeted host controls, the production build, and both message-queue CTests, but **failed inside the VM**. It emitted `ValueError: ordinary actor closed its protocol early` before a completed namespace/initial-Mach-O result was retained. The prior exception-swallowing boundary did not supply the child failure or exit status. No completed returning-exec, cancellation or retry witness can be inferred.
+
+The new code provides a bounded, explicitly failed child diagnostic and preserves a nonzero or signaled exit code if no record arrives. It **does not correct or qualify the underlying guest failure**. See [namespace failure record](NAMESPACE-PROTOCOL-DIAGNOSTICS-2026-12-13.md). Production privileged activation and restricted startup remain **OFF**. Unchanged upstream sudo remains **NOT_QUALIFIED**; the historical 9 passed / 10 failed / 5 not run ledger is unchanged.
+
+## Previous checkpoint (reply observation and build selection)
+
+
 **The returning fixture's reply observation now runs outside sender locks.**
 The diagnostic run recovered the first observer exception and complete failed
 result. Source review identified a recursive Thread-lock acquisition consistent
