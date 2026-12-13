@@ -5,9 +5,12 @@ The retained supervisor owns one tracee, on one native thread. Kernel exec
 events gate memory capture; interrupted stops bound individual samples. This
 does not prove continuous descriptor stability or retire Mach observers.
 
-Contracts: https://man7.org/linux/man-pages/man2/ptrace.2.html and
-https://man7.org/linux/man-pages/man2/signalfd.2.html. No tracee memory or
-registers are read or changed. Signal-delivery stops preserve their signal;
+Contracts: https://man7.org/linux/man-pages/man2/ptrace.2.html,
+https://man7.org/linux/man-pages/man2/signalfd.2.html and
+https://man7.org/linux/man-pages/man2/timerfd_create.2.html. No GET/SETREGS,
+tracee memory access, argument dereference or tracee writes are used. The
+optional syscall window decodes only syscall-info op/ABI/number/return fields,
+not its IP, SP or argument fields. Signal-delivery stops preserve their signal;
 group stops stay in PTRACE_LISTEN until an external continuation.
 """
 from collections import namedtuple
@@ -16,11 +19,13 @@ import copy
 import ctypes
 import errno
 import fcntl
+import math
 import os
 from pathlib import Path
 import select
 import signal
 import struct
+import sys
 import threading
 import time
 
@@ -28,6 +33,9 @@ import time
 # Linux UAPI ptrace requests/options and wait flags.
 CONT, GETEVENTMSG, GETSIGINFO, DETACH = 7, 0x4201, 0x4202, 17
 SEIZE, INTERRUPT, LISTEN = 0x4206, 0x4207, 0x4208
+SYSCALL, GET_SYSCALL_INFO, TRACESYSGOOD = 24, 0x420e, 1
+SYSCALL_ENTRY, SYSCALL_EXIT, AUDIT_X86_64, EXECVE_X86_64 = 1, 2, 0xc000003e, 59
+MAX_RETURN_STOPS, MAX_RETURN_SECONDS = 128, 5
 TRACEEXEC, EXITKILL, EVENT_EXEC, EVENT_STOP, WALL = 0x10, 0x100000, 4, 128, 0x40000000
 STOP_SIGNALS = {signal.SIGSTOP, signal.SIGTSTP, signal.SIGTTIN, signal.SIGTTOU}
 MAX_EVENTS = 18  # Initial/replacement exec plus each loader's eight layout retries.
@@ -57,7 +65,8 @@ class NativeExecObserver:
     after a fresh replacement exec, with no replacement capture or samples.
     """
     def __init__(self, child_pid, child_pidfd, actor_pid, validate_image,
-                 source_identity, source_executable, *, terminal_refusal=False):
+                 source_identity, source_executable, *, terminal_refusal=False,
+                 observe_exec_returns=False):
         self.child_pid, self.actor_pid = child_pid, actor_pid
         self.tracer_pid, self.tracer_tid = os.getpid(), threading.get_native_id()
         self.source_identity = tuple(source_identity)
@@ -78,8 +87,20 @@ class NativeExecObserver:
         self._abort_cleanup = False
         self._held_status = None
         self._last_error = None
+        self._observe_exec_returns = observe_exec_returns
+        self._return_state, self._return_window = 'idle', None
+        self._return_pending = None
+        self._return_synchronizing = False
+        self._return_timer = -1
+        self._return_wake = None
         try:
             require(type(terminal_refusal) is bool, 'native terminal refusal selection must be boolean')
+            require(type(observe_exec_returns) is bool and not (observe_exec_returns and terminal_refusal),
+                    'native exec return observation requires its separate boolean selection')
+            if observe_exec_returns:
+                require(os.uname().machine == 'x86_64' and sys.byteorder == 'little' and
+                        ctypes.sizeof(ctypes.c_void_p) == ctypes.sizeof(ctypes.c_long) == 8,
+                        'native exec return observation requires native x86_64')
             require(type(child_pid) is int and child_pid > 0 and child_pid != self.tracer_pid,
                     'native observer requires a distinct selected child')
             require(self.tracer_tid == self.tracer_pid and
@@ -103,7 +124,9 @@ class NativeExecObserver:
             self._signal_fd = _LIBC.signalfd(-1, ctypes.byref(mask), os.O_CLOEXEC | os.O_NONBLOCK)
             if self._signal_fd < 0:
                 raise OSError(ctypes.get_errno(), 'native observer signalfd')
-            self._ptrace(SEIZE, TRACEEXEC | EXITKILL)
+            if observe_exec_returns:
+                self._open_return_deadline()
+            self._ptrace(SEIZE, TRACEEXEC | EXITKILL | (TRACESYSGOOD if observe_exec_returns else 0))
             self._attached, self._state = True, 'running'
         except BaseException:
             self.close()
@@ -113,21 +136,158 @@ class NativeExecObserver:
         require(os.getpid() == self.tracer_pid and threading.get_native_id() == self.tracer_tid,
                 'native observer operation left its attaching native thread')
 
-    def _ptrace(self, operation, value=0):
+    def _ptrace(self, operation, value=0, *, address=0):
         self._thread()
         argument = ctypes.c_void_p(value) if isinstance(value, int) else ctypes.cast(value, ctypes.c_void_p)
-        if _LIBC.ptrace(operation, self.child_pid, None, argument) == -1:
+        result = _LIBC.ptrace(operation, self.child_pid, ctypes.c_void_p(address), argument)
+        if result == -1:
             raise OSError(ctypes.get_errno(), 'native observer ptrace operation ' + str(operation))
+        return result
 
     def _dead(self):
         return self._pidfd < 0 or bool(select.select([self._pidfd], [], [], 0)[0])
 
     def fileno(self):
-        return self._signal_fd
+        return self._return_wake.fileno() if self._return_wake is not None else self._signal_fd
 
     @property
     def active(self):
         return self._attached and self._signal_fd >= 0
+
+    def _open_return_deadline(self):
+        # A stopped or blocked child need not send another SIGCHLD. Give the
+        # existing select-based service a deadline wake without changing its
+        # signal handler or waiting for an unrelated tracee event.
+        create = _LIBC.timerfd_create
+        create.restype = ctypes.c_int
+        create.argtypes = [ctypes.c_int, ctypes.c_int]
+        self._return_settime = _LIBC.timerfd_settime
+        self._return_settime.restype = ctypes.c_int
+        self._return_settime.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p]
+        self._return_timer = create(1, os.O_CLOEXEC | os.O_NONBLOCK)  # CLOCK_MONOTONIC
+        if self._return_timer < 0:
+            raise OSError(ctypes.get_errno(), 'native exec return timerfd')
+        self._return_wake = select.epoll()
+        self._return_wake.register(self._signal_fd, select.EPOLLIN)
+        self._return_wake.register(self._return_timer, select.EPOLLIN)
+
+    def _set_return_deadline(self, deadline_ns=0):
+        # This optional mode requires the native x86_64 LP64 ABI above.
+        # itimerspec is two timespec pairs: interval then absolute expiry.
+        seconds, nanoseconds = divmod(deadline_ns, 1_000_000_000)
+        timer = (ctypes.c_long * 4)(0, 0, seconds, nanoseconds)
+        if self._return_settime(self._return_timer, 1, ctypes.byref(timer), None) < 0:
+            raise OSError(ctypes.get_errno(), 'native exec return timerfd_settime')
+
+    def _check_return_deadline(self):
+        if self._return_state == 'armed' and time.monotonic_ns() >= self._return_window['deadline_ns']:
+            self._return_state = 'failed'
+            self._last_error = 'exec return window deadline expired'
+            raise RuntimeError(self._last_error)
+
+    def arm_exec_return(self, *, expected_generation, expected_errno=errno.E2BIG,
+                        seconds=MAX_RETURN_SECONDS, max_stops=MAX_RETURN_STOPS):
+        """Arm once, while held, before the caller releases its causal gate.
+
+        Only the first subsequent execve can supply this observation. This
+        native prerequisite does not bind or manufacture a managed attempt.
+        """
+        self._thread()
+        require(self._observe_exec_returns and self.active and self._held and
+                not self._group_stop and not self._interrupt_pending and
+                self._return_state == 'idle' and self._last_error is None and
+                type(expected_generation) is int and expected_generation > 0 and
+                expected_generation == len(self._events),
+                'exec return arm requires its exact held generation')
+        require(type(expected_errno) is int and expected_errno in errno.errorcode,
+                'exec return arm requires a named native errno')
+        require(type(seconds) in (int, float) and math.isfinite(seconds) and
+                0 < seconds <= MAX_RETURN_SECONDS and type(max_stops) is int and
+                0 < max_stops <= MAX_RETURN_STOPS,
+                'exec return arm exceeds its time or stop bound')
+        self._source()
+        deadline = time.monotonic_ns() + int(seconds * 1_000_000_000)
+        self._return_window = {'generation': expected_generation, 'expected_errno': expected_errno,
+            'arm': {'wait_status': self._held_status, 'seconds': seconds, 'max_stops': max_stops},
+            'deadline_ns': deadline, 'stops': 0, 'entry': None, 'exit': None,
+            'initial_unpaired_exit': False}
+        self._return_pending, self._return_synchronizing = None, True
+        self._return_state = 'armed'
+        self._set_return_deadline(deadline)
+
+    def _syscall_info(self):
+        # GET_SYSCALL_INFO returns the available byte count, not sizeof its
+        # padded union. Check each complete UAPI variant before consuming it.
+        # IP/SP and all six argument values are intentionally left undecoded.
+        info = (ctypes.c_ubyte * 88)()
+        count = self._ptrace(GET_SYSCALL_INFO, ctypes.byref(info), address=ctypes.sizeof(info))
+        require(count >= 8, 'exec return syscall information is truncated')
+        operation, architecture = info[0], struct.unpack_from('<I', info, 4)[0]
+        require(architecture == AUDIT_X86_64, 'exec return syscall ABI differs')
+        if operation == SYSCALL_ENTRY:
+            require(count >= 80, 'exec return syscall entry information is truncated')
+            number = struct.unpack_from('<Q', info, 24)[0]
+            require(number < 0x40000000, 'exec return syscall ABI differs')  # Excludes x32.
+            return operation, architecture, number
+        require(operation == SYSCALL_EXIT and count >= 33,
+                'exec return syscall exit information is absent or truncated')
+        result, failed = struct.unpack_from('<q', info, 24)[0], info[32]
+        require(failed in (0, 1), 'exec return syscall error discriminator differs')
+        return operation, architecture, (result, bool(failed))
+
+    def _syscall_status(self, status, holding, interrupted):
+        require(self._return_state == 'armed', 'native syscall stop is outside its armed return window')
+        window = self._return_window
+        operation, architecture, value = self._syscall_info()
+        self._check_return_deadline()
+        if operation == SYSCALL_ENTRY:
+            require(self._return_pending is None, 'exec return syscall entry/exit ordering differs')
+            self._return_synchronizing = False
+            self._return_pending = value
+            if value == EXECVE_X86_64:
+                require(window['entry'] is None, 'exec return window repeated its target entry')
+                window['entry'] = {'wait_status': status, 'stop_index': window['stops'],
+                                   'audit_arch': architecture, 'syscall_number': value}
+        elif self._return_pending is None:
+            # Arming can interrupt a syscall entered under CONT. Permit only
+            # this first unpaired exit; it cannot become target evidence.
+            require(self._return_synchronizing, 'exec return syscall entry/exit ordering differs')
+            self._return_synchronizing = False
+            window['initial_unpaired_exit'] = True
+        else:
+            number, self._return_pending = self._return_pending, None
+            if number == EXECVE_X86_64:
+                result, failed = value
+                require(failed and result == -window['expected_errno'], 'execve error return differs')
+                window['exit'] = {'wait_status': status, 'stop_index': window['stops'],
+                                  'audit_arch': architecture, 'return_value': result, 'is_error': failed}
+                self._set_return_deadline()
+                self._return_state = 'complete'
+        # INTERRUPT may produce a genuine syscall exit instead of EVENT_STOP.
+        # Process the exit first, preserving a real pair or rejecting a wrong
+        # result/restart code, then hold that actual stop for the caller.
+        if holding and interrupted:
+            self._held, self._held_status, self._state = True, status, 'held'
+        else:
+            self._resume()
+
+    def exec_return_receipt(self):
+        self._thread()
+        self._check_return_deadline()
+        require(self._return_state == 'complete' and self._last_error is None and
+                not self._abort_cleanup and (self.active or self._detach is not None),
+                'no completed execve error-return pair')
+        window = self._return_window
+        return copy.deepcopy({'format': 1, 'scope': 'owned-native-execve-error-return',
+            'actor_pid': self.actor_pid, 'child_pid': self.child_pid,
+            'outer_actor_pid': self._outer_ids[0], 'outer_child_pid': self._outer_ids[1],
+            'tracer_pid': self.tracer_pid, 'tracer_tid': self.tracer_tid,
+            'source_identity': list(self.source_identity), 'source_executable': self.source_executable,
+            'generation': window['generation'], 'audit_arch': AUDIT_X86_64,
+            'syscall_number': EXECVE_X86_64, 'expected_errno': window['expected_errno'],
+            'arm': window['arm'], 'entry': window['entry'], 'exit': window['exit'],
+            'stops_observed': window['stops'], 'initial_unpaired_exit': window['initial_unpaired_exit'],
+            'syscall_info_metadata_only': True, 'guest_transaction_qualified': False})
 
     def _drain_signal_fd(self):
         # Keep signal draining bounded too: another child may continuously
@@ -153,7 +313,8 @@ class NativeExecObserver:
         self._outer_ids = outer
 
     def _resume(self, delivered_signal=0):
-        self._ptrace(CONT, delivered_signal)
+        self._check_return_deadline()
+        self._ptrace(SYSCALL if self._return_state == 'armed' else CONT, delivered_signal)
         self._state, self._held = 'running', False
 
     def _status(self, status, holding):
@@ -181,7 +342,15 @@ class NativeExecObserver:
         interrupted = self._interrupt_pending
         self._interrupt_pending = False
         self._state = 'stopped'
+        if self._return_state == 'armed':
+            self._check_return_deadline()
+            self._return_window['stops'] += 1
+            require(self._return_window['stops'] <= self._return_window['arm']['max_stops'],
+                    'exec return window stop bound exceeded')
+            require(self._return_window['generation'] == len(self._events),
+                    'exec return window generation changed')
         if event == EVENT_EXEC:
+            require(self._return_state != 'armed', 'exec return window crossed a successful exec')
             require(stopped_signal == signal.SIGTRAP, 'native exec stop signal differs')
             former = ctypes.c_ulong()
             self._ptrace(GETEVENTMSG, ctypes.byref(former))
@@ -195,6 +364,8 @@ class NativeExecObserver:
                 self._held, self._held_status, self._state = True, status, 'held'
             else:
                 self._resume()
+        elif event == 0 and stopped_signal == (signal.SIGTRAP | 0x80):
+            self._syscall_status(status, holding, interrupted)
         elif event == EVENT_STOP:
             if stopped_signal in STOP_SIGNALS:
                 self._group_stop = True
@@ -233,10 +404,16 @@ class NativeExecObserver:
     def dispatch(self, actor=None, *, holding=False, deadline=None):
         self._thread()
         try:
+            if self._observe_exec_returns:
+                require(self._last_error is None, 'native exec return observer already failed')
+                self._check_return_deadline()
+                if self._return_wake is not None:
+                    self._return_wake.poll(0, 2)
             self._drain_signal_fd()
             for unused in range(64):
                 if not self._attached or self._held:
                     break
+                self._check_return_deadline()
                 require(deadline is None or time.monotonic() < deadline,
                         'native sample stop deadline expired')
                 try:
@@ -250,6 +427,8 @@ class NativeExecObserver:
             return self.active
         except BaseException as error:
             self._last_error = str(error)[:240]
+            if self._return_state == 'armed':
+                self._return_state = 'failed'
             raise
 
     @contextmanager
@@ -276,7 +455,7 @@ class NativeExecObserver:
                     continue
                 remaining = deadline - time.monotonic()
                 require(remaining > 0 and not self._dead(), 'native sample stop timed out or child retired')
-                ready = select.select([self._signal_fd, self._pidfd], [], [], remaining)[0]
+                ready = select.select([self.fileno(), self._pidfd], [], [], remaining)[0]
                 require(ready, 'native sample stop deadline expired')
             require(self._events, 'native sample has no successful exec event')
             generation = self._events[-1].generation
@@ -284,8 +463,14 @@ class NativeExecObserver:
                     'native sample crossed a different exec generation')
             self._source()
             yield generation
+        except BaseException as error:
+            if self._observe_exec_returns:
+                self._last_error = str(error)[:240]
+                if self._return_state == 'armed':
+                    self._return_state = 'failed'
+            raise
         finally:
-            if self._attached and self._held:
+            if self._attached and self._held and (not self._observe_exec_returns or self._last_error is None):
                 self._resume()
 
     def begin_capture(self, binding):
@@ -326,6 +511,9 @@ class NativeExecObserver:
                 'native phase is not its held Admit/Confirm sample')
         self._samples.append({**binding, 'generation': generation, 'wait_status': self._held_status})
         if binding['phase'] == 3:
+            require(not self._observe_exec_returns or
+                    (self._return_state not in ('armed', 'failed') and self._last_error is None),
+                    'native Confirm cannot detach an incomplete exec return window')
             require(not self._group_stop, 'native Confirm cannot detach an uncontinued group stop')
             self._ptrace(DETACH)
             self._attached, self._held, self._state = False, False, 'detached'
@@ -334,6 +522,12 @@ class NativeExecObserver:
             self._retire_signals()
 
     def _retire_signals(self):
+        if self._return_wake is not None:
+            self._return_wake.close()
+            self._return_wake = None
+        if self._return_timer >= 0:
+            os.close(self._return_timer)
+            self._return_timer = -1
         if self._signal_fd >= 0:
             os.close(self._signal_fd)
             self._signal_fd = -1
@@ -345,6 +539,10 @@ class NativeExecObserver:
 
     def receipt(self):
         self._thread()
+        if self._observe_exec_returns:
+            self._check_return_deadline()
+            require(self._return_state not in ('armed', 'failed') and self._last_error is None,
+                    'native observer has an incomplete exec return window')
         if self._terminal_refusal:
             require(self._terminal is not None and self._state == 'exited' and self._mask_restored and
                     not self._attached and not self._held and not self._interrupt_pending and
@@ -369,19 +567,25 @@ class NativeExecObserver:
             'mach_observer_retirement_qualified': False})
 
     def diagnostics(self):
-        return {'state': self._state, 'attached': self._attached, 'events': len(self._events),
+        result = {'state': self._state, 'attached': self._attached, 'events': len(self._events),
                 'captures': len(self._captures), 'samples': len(self._samples),
                 'last_capture_generation': self._last_capture, 'group_stopped': self._group_stop,
                 'interrupt_pending': self._interrupt_pending, 'interrupt_issued': self._interrupt_issued,
                 'signal_mask_restored': self._mask_restored, 'last_error': self._last_error,
                 'terminal_refusal': self._terminal_refusal, 'terminal_observed': self._terminal is not None,
                 'abort_cleanup': self._abort_cleanup}
+        if self._observe_exec_returns:
+            result.update(exec_return_state=self._return_state,
+                          exec_return_stops=self._return_window['stops'] if self._return_window else 0)
+        return result
 
     def close(self):
         self._thread()
         try:
             if self._attached:
                 self._abort_cleanup = True
+                if self._return_state == 'armed':
+                    self._return_state = 'failed'
                 # An incomplete observation never produces a detached success.
                 # Only this owned fixture target is terminated; Actor still
                 # owns its surrounding instance and original-parent cleanup.
