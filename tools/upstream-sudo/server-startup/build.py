@@ -42,6 +42,7 @@ SUBMISSION_SYMBOLS = {
     'submission': '_ZN13DarlingServer6Thread14submitBlockingENS_19BlockingWorkOptionsESt8functionIFvRKNS_20BlockingCancellationEEE',
     'request': '_ZN13DarlingServer4Call15callFromMessageEONS_7MessageE',
     'reply': 'sendmmsg',
+    'reply_entry': '_ZN13DarlingServer6Thread13pushCallReplyESt10shared_ptrINS_4CallEEONS_7MessageE',
 }
 SUBMISSION_CALLERS = {
     'capture': ('process', '_ZN13DarlingServer7Process20beginExecReplacementENS0_12ArchitectureEbmmi', 'submission'),
@@ -49,6 +50,8 @@ SUBMISSION_CALLERS = {
     'reply': ('message', '_ZN13DarlingServer12MessageQueue8sendManyEi', 'reply'),
 }
 EXEC_CHECKIN_SYMBOL = '_ZN13DarlingServer4Call11ExecCheckin11processCallEv'
+EXEC_STARTUP_SYMBOL = '_ZN13DarlingServer4Call11ExecStartup11processCallEv'
+EXEC_STARTUP_REPLY_SYMBOL = '_ZN13DarlingServer4Call11ExecStartup10_sendReplyEijjjPKhjjNS_2FDES4_S4_'
 NATIVE_FIXTURE_WRAP_FLAGS = ['-Wl,--wrap=free'] + [
     '-Wl,--wrap=' + symbol for symbol in SUBMISSION_SYMBOLS.values()]
 NATIVE_SUBMISSION_SOURCES = tuple('src/external/darlingserver/src/' + name + '.cpp'
@@ -409,6 +412,7 @@ def native_submission_link(checkout, build, production, fixture):
     binaries = {'production': regular(production), 'fixture': regular(fixture)}
     sources = {name: regular(checkout / name) for name in NATIVE_SUBMISSION_SOURCES}
     links, objects, calls, inspections = {}, {}, {}, {}
+    object_definitions, reply_entry_routes = {}, {}
     for label, path in (
             ('production', build / 'src/external/darlingserver/CMakeFiles/darlingserver.dir/link.txt'),
             ('fixture', build / 'CMakeFiles/initial-macho-test.dir/link.txt')):
@@ -455,23 +459,27 @@ def native_submission_link(checkout, build, production, fixture):
             require(matches, 'native submission external relocation absent: ' + label + '/' + symbol)
             relocations[symbol] = len(matches)
         symbols = inspect(['--syms', '--wide', path], label + '-symbols', 8 * 1024 * 1024)
+        defined = [line.split()[-1] for line in symbols.splitlines()
+                   if line.split() and '*UND*' not in line]
+        object_definitions[label] = defined
         definitions = []
         for symbol in required_definitions:
-            rows = [line for line in symbols.splitlines() if line.split() and line.split()[-1] == symbol
-                    and '*UND*' not in line]
-            require(len(rows) == 1, 'native submission definition absent or ambiguous: ' + label + '/' + symbol)
+            require(defined.count(symbol) == 1,
+                    'native submission definition absent or ambiguous: ' + label + '/' + symbol)
             definitions.append(symbol)
         require(before == regular(path), 'native submission object changed during inspection')
         objects[label] = {'path': str(path.relative_to(build)), **before,
                           'relocations': relocations, 'definitions': definitions}
 
     begin = SUBMISSION_CALLERS['capture'][1]
-    definitions = {'process': [begin], 'thread': [SUBMISSION_SYMBOLS['submission']],
-                   'call': [SUBMISSION_SYMBOLS['request'], EXEC_CHECKIN_SYMBOL],
+    definitions = {'process': [begin],
+                   'thread': [SUBMISSION_SYMBOLS['submission'], SUBMISSION_SYMBOLS['reply_entry']],
+                   'call': [SUBMISSION_SYMBOLS['request'], EXEC_CHECKIN_SYMBOL, EXEC_STARTUP_SYMBOL],
                    'server': [SUBMISSION_CALLERS['request'][1]],
                    'message': [SUBMISSION_CALLERS['reply'][1]]}
     relocations = {'process': [SUBMISSION_SYMBOLS['submission']], 'thread': [],
-                   'call': [begin], 'server': [SUBMISSION_SYMBOLS['request']],
+                   'call': [begin, SUBMISSION_SYMBOLS['reply_entry']],
+                   'server': [SUBMISSION_SYMBOLS['request']],
                    'message': [SUBMISSION_SYMBOLS['reply']]}
     for label, target in (('production', 'darlingserver'), ('fixture', 'initial-macho-test')):
         for name in ('process', 'thread', 'call', 'message', 'server'):
@@ -511,6 +519,36 @@ def native_submission_link(checkout, build, production, fixture):
         direct = targets(binary, EXEC_CHECKIN_SYMBOL, label + '-dispatch')
         require(reaches(direct, begin), 'native ExecCheckin does not dispatch actual replacement capture')
         calls[label]['dispatch'] = {'symbol': EXEC_CHECKIN_SYMBOL, 'targets': direct}
+        # The generated ExecStartup reply may be inlined into processCall or
+        # retain this one exact member body. Bind either real compiled route;
+        # an arbitrary named bridge cannot stand in for the generated caller.
+        symbol = SUBMISSION_SYMBOLS['reply_entry']
+        expected, excluded = ('__wrap_' + symbol, symbol) if label == 'fixture' else (symbol, '__wrap_' + symbol)
+        direct = targets(binary, EXEC_STARTUP_SYMBOL, label + '-reply-entry-dispatch')
+        require(not reaches(direct, excluded), 'native reply entry dispatch uses the wrong destination: ' + label)
+        route = {'dispatch': {'symbol': EXEC_STARTUP_SYMBOL, 'targets': direct}, 'outlined': None}
+        if reaches(direct, EXEC_STARTUP_REPLY_SYMBOL):
+            require(object_definitions[label + '-call'].count(EXEC_STARTUP_REPLY_SYMBOL) == 1,
+                    'native generated reply body is not defined in the actual Call object: ' + label)
+            objects[label + '-call']['definitions'].append(EXEC_STARTUP_REPLY_SYMBOL)
+            outlined = targets(binary, EXEC_STARTUP_REPLY_SYMBOL, label + '-reply-entry-outlined')
+            require(reaches(outlined, expected) and not reaches(outlined, excluded) and
+                    not reaches(outlined, EXEC_STARTUP_REPLY_SYMBOL),
+                    'native generated reply body does not use its required route: ' + label)
+            route['outlined'] = {'symbol': EXEC_STARTUP_REPLY_SYMBOL, 'targets': outlined}
+        require(reaches(direct, expected) or route['outlined'] is not None,
+                'native reply entry dispatch has no exact generated route: ' + label)
+        # Validate against every inspected edge above, then retain only the
+        # three proof-relevant destinations. Complete disassembly hashes and
+        # sizes remain bound by inspections; unrelated generated-code calls
+        # cannot inflate the 64 KiB retained proof. Canonical bases preserve
+        # the same @ suffix semantics used by reaches().
+        relevant = {symbol, '__wrap_' + symbol, EXEC_STARTUP_REPLY_SYMBOL}
+        for row in (route['dispatch'], route['outlined']):
+            if row is not None:
+                row['targets'] = sorted({target.split('@', 1)[0] for target in row['targets']
+                                         if target.split('@', 1)[0] in relevant})
+        reply_entry_routes[label] = route
     calls['forwarders'] = {}
     for name, symbol in SUBMISSION_SYMBOLS.items():
         direct = targets(fixture, '__wrap_' + symbol, 'forwarder-' + name)
@@ -520,9 +558,9 @@ def native_submission_link(checkout, build, production, fixture):
     require(binaries == {'production': regular(production), 'fixture': regular(fixture)} and
             sources == {name: regular(checkout / name) for name in NATIVE_SUBMISSION_SOURCES},
             'native submission source or executable changed during inspection')
-    return {'format': 1, 'mechanism': 'gnu-ld-wrap-submission-rpc', 'wrapped_symbols': SUBMISSION_SYMBOLS,
+    return {'format': 2, 'mechanism': 'gnu-ld-wrap-submission-rpc', 'wrapped_symbols': SUBMISSION_SYMBOLS,
             'tool': tool, 'binaries': binaries, 'link_commands': links, 'sources': sources,
-            'objects': objects, 'calls': calls, 'inspections': inspections}
+            'objects': objects, 'calls': calls, 'reply_entry_routes': reply_entry_routes, 'inspections': inspections}
 
 
 def dependency_directory(depfile, build):

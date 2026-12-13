@@ -437,10 +437,10 @@ class ServerRecovery(unittest.TestCase):
             inventory['generated_inputs'][path] = copy.deepcopy(links[name])
         symbols, callers = recovery.SUBMISSION_SYMBOLS, recovery.SUBMISSION_CALLERS
         begin = callers['capture'][1]
-        definitions = {'process': [begin], 'thread': [symbols['submission']],
-            'call': [symbols['request'], recovery.EXEC_CHECKIN_SYMBOL],
+        definitions = {'process': [begin], 'thread': [symbols['submission'], symbols['reply_entry']],
+            'call': [symbols['request'], recovery.EXEC_CHECKIN_SYMBOL, recovery.EXEC_STARTUP_SYMBOL],
             'message': [callers['reply'][1]], 'server': [callers['request'][1]]}
-        relocations = {'process': [symbols['submission']], 'thread': [], 'call': [begin],
+        relocations = {'process': [symbols['submission']], 'thread': [], 'call': [begin, symbols['reply_entry']],
                       'message': [symbols['reply']], 'server': [symbols['request']]}
         for kind in ('production', 'fixture'):
             prefix = recovery.SERVER + '/CMakeFiles/darlingserver.dir/src/' if kind == 'production' else \
@@ -448,7 +448,7 @@ class ServerRecovery(unittest.TestCase):
             for name in definitions:
                 label = kind + '-' + name
                 path, identity = prefix + name + '.cpp.o', reference(('unexecuted object ' + label).encode())
-                objects[label] = {'path': path, **identity, 'definitions': definitions[name],
+                objects[label] = {'path': path, **identity, 'definitions': list(definitions[name]),
                                   'relocations': {symbol: 1 for symbol in relocations[name]}}
                 inventory['generated_inputs'][path] = identity
         path = 'CMakeFiles/initial_macho_submission_observer.dir/model/' + \
@@ -466,11 +466,15 @@ class ServerRecovery(unittest.TestCase):
             calls[kind]['dispatch'] = {'symbol': recovery.EXEC_CHECKIN_SYMBOL, 'targets': [begin]}
         calls['forwarders'] = {name: {'symbol': '__wrap_' + symbol, 'targets': [symbol]}
                                for name, symbol in symbols.items()}
+        reply_entry_routes = {kind: {'dispatch': {'symbol': recovery.EXEC_STARTUP_SYMBOL,
+            'targets': [('__wrap_' if kind == 'fixture' else '') + symbols['reply_entry']]}, 'outlined': None}
+            for kind in ('production', 'fixture')}
         inspections = tuple(label + suffix for label in objects for suffix in ('-relocations', '-symbols')) + \
             ('production-symbols', 'fixture-symbols') + tuple(kind + '-' + name
                 for kind in ('production', 'fixture') for name in (*callers, 'dispatch')) + \
-            tuple('forwarder-' + name for name in symbols)
-        proof = {'format': 1, 'mechanism': 'gnu-ld-wrap-submission-rpc', 'wrapped_symbols': copy.deepcopy(symbols),
+            tuple('forwarder-' + name for name in symbols) + tuple(
+                kind + '-reply-entry-dispatch' for kind in ('production', 'fixture'))
+        proof = {'format': 2, 'mechanism': 'gnu-ld-wrap-submission-rpc', 'wrapped_symbols': copy.deepcopy(symbols),
             'tool': {'path': '/usr/bin/objdump', 'resolved_path': '/usr/bin/x86_64-linux-gnu-objdump',
                      'version': 'offline submission tool control', **reference(b'unexecuted objdump')},
             'binaries': {'production': inventory['binaries']['darlingserver']['built'],
@@ -478,7 +482,7 @@ class ServerRecovery(unittest.TestCase):
             'link_commands': links,
             'sources': {name: {key: inventory['sources']['files'][name][key] for key in ('bytes', 'sha256')}
                         for name in recovery.REQUIRED_NATIVE_SUBMISSION_COMPILED},
-            'objects': objects, 'calls': calls,
+            'objects': objects, 'calls': calls, 'reply_entry_routes': reply_entry_routes,
             'inspections': {name: reference(('unexecuted inspection ' + name).encode()) for name in inspections}}
         inventory['initial_macho']['native_submission_link'] = proof
         inventory['generated_inputs']['native-submission-link.json'] = reference(recovery.encoded(proof))
@@ -559,6 +563,42 @@ class ServerRecovery(unittest.TestCase):
             contract.update(format=5, initial_macho={'ordinary_replacement_refusal': True})
             with self.subTest(change=change), self.assertRaises(ValueError):
                 recovery.build_evidence(self.args, contract, self.builder)
+
+    def test_native_reply_entry_accepts_only_the_exact_generated_helper_hop(self):
+        # These are offline proof-schema controls, not native observer execution.
+        inventory = self.submission_model()
+        proof = inventory['initial_macho']['native_submission_link']
+        helper = recovery.EXEC_STARTUP_REPLY_SYMBOL
+        for kind in ('production', 'fixture'):
+            route = proof['reply_entry_routes'][kind]
+            route['outlined'] = {'symbol': helper, 'targets': route['dispatch']['targets']}
+            route['dispatch']['targets'] = [helper]
+            proof['objects'][kind + '-call']['definitions'].append(helper)
+            proof['inspections'][kind + '-reply-entry-outlined'] = reference(b'unexecuted outlined inspection')
+        inventory['generated_inputs']['native-submission-link.json'] = reference(recovery.encoded(proof))
+        contract, _ = self.package(inventory)
+        contract.update(format=5, initial_macho={'ordinary_replacement': True, 'ordinary_returning_exec': True})
+        self.assertTrue(recovery.build_evidence(self.args, contract, self.builder)['validated'])
+        for change in ('old-format', 'foreign-helper', 'wrong-target', 'unused-helper', 'extraneous-edge',
+                       'missing-definition', 'missing-inspection'):
+            altered = copy.deepcopy(inventory)
+            value = altered['initial_macho']['native_submission_link']
+            route = value['reply_entry_routes']['fixture']
+            if change == 'old-format': value['format'] = 1
+            elif change == 'foreign-helper': route['outlined']['symbol'] = 'unbound_reply_helper'
+            elif change == 'wrong-target': route['outlined']['targets'] = [recovery.SUBMISSION_SYMBOLS['reply_entry']]
+            elif change == 'unused-helper':
+                route['dispatch']['targets'] = ['__wrap_' + recovery.SUBMISSION_SYMBOLS['reply_entry']]
+            elif change == 'extraneous-edge':
+                route['dispatch']['targets'] = sorted([helper, 'unbound_reply_helper'])
+            elif change == 'missing-definition': value['objects']['fixture-call']['definitions'].remove(helper)
+            else: del value['inspections']['fixture-reply-entry-outlined']
+            altered['generated_inputs']['native-submission-link.json'] = reference(recovery.encoded(value))
+            changed_contract, _ = self.package(altered)
+            changed_contract.update(format=5, initial_macho={
+                'ordinary_replacement': True, 'ordinary_returning_exec': True})
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                recovery.build_evidence(self.args, changed_contract, self.builder)
 
     def test_returning_exec_recovery_requires_separate_profile_and_submission_build_proof(self):
         # These source/build models validate packaging only, never guest cancellation.

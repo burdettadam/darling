@@ -115,6 +115,11 @@ jobs:
           if [[ "$MANAGED_EXEC_PROFILE" == returning ]]; then
             check_seconds=60
             run_check returning-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
+            run_check returning-reply-link python3 -I -B tools/upstream-sudo/server-startup/test-build.py \
+              NativeSubmissionLink NativeDeallocationLink
+            run_check returning-reply-recovery python3 -I -B tools/upstream-sudo/composefs-backing/test-server-recovery.py \
+              ServerRecovery.test_native_submission_proof_requires_exact_sources_objects_and_real_routes \
+              ServerRecovery.test_native_reply_entry_accepts_only_the_exact_generated_helper_hop
             run_check native-exec-return python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py \
               NativeExecControls.test_exec_return_e2big_pair_preserves_signals_and_fresh_exec \
               NativeExecControls.test_exec_return_wrong_real_errno_cannot_complete \

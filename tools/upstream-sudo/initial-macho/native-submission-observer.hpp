@@ -118,11 +118,15 @@ struct ReturningSnapshot {
 enum class ReturnStage { Bind, BindSent, Cancelled };
 using ReturnStageCallback = bool (*)(ReturnStage, const ReturningSnapshot&) noexcept;
 
-// Distinct fixture-only mode. Its one pre-send gate waits for the controller
-// while the child awaits Bind; the callback must need no guest RPC progress.
+// Distinct fixture-only mode. Its one gate runs before pushCallReply takes
+// the Thread lock while the child awaits Bind; no guest RPC progress is needed.
 bool armReturning(const std::shared_ptr<DarlingServer::Process>& process,
     const std::shared_ptr<DarlingServer::Thread>& thread, int nativePid, ReturnStageCallback callback) noexcept;
 ReturningSnapshot returningSnapshot() noexcept;
+// The existing native fixture loop calls this outside sender/queue locks.
+// After actual A Bind acceptance it delivers BindSent once with a fresh live
+// snapshot. No work pending is success; an observer or callback failure is not.
+bool dispatchReturningStages() noexcept;
 // The caller supplies its held guest checkpoint comparison. This function
 // additionally requires exact sent cancellation and weak A retirement while
 // Process/Thread are alive, then gates the independent retry authorization.

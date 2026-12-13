@@ -67,6 +67,7 @@ SUBMISSION_SYMBOLS = {
     'submission': '_ZN13DarlingServer6Thread14submitBlockingENS_19BlockingWorkOptionsESt8functionIFvRKNS_20BlockingCancellationEEE',
     'request': '_ZN13DarlingServer4Call15callFromMessageEONS_7MessageE',
     'reply': 'sendmmsg',
+    'reply_entry': '_ZN13DarlingServer6Thread13pushCallReplyESt10shared_ptrINS_4CallEEONS_7MessageE',
 }
 SUBMISSION_CALLERS = {
     'capture': ('process', '_ZN13DarlingServer7Process20beginExecReplacementENS0_12ArchitectureEbmmi', 'submission'),
@@ -74,6 +75,8 @@ SUBMISSION_CALLERS = {
     'reply': ('message', '_ZN13DarlingServer12MessageQueue8sendManyEi', 'reply'),
 }
 EXEC_CHECKIN_SYMBOL = '_ZN13DarlingServer4Call11ExecCheckin11processCallEv'
+EXEC_STARTUP_SYMBOL = '_ZN13DarlingServer4Call11ExecStartup11processCallEv'
+EXEC_STARTUP_REPLY_SYMBOL = '_ZN13DarlingServer4Call11ExecStartup10_sendReplyEijjjPKhjjNS_2FDES4_S4_'
 REQUIRED_NATIVE_SUBMISSION_COMPILED = tuple(SERVER + '/src/' + name + '.cpp'
     for name in ('process', 'thread', 'call', 'message', 'server')) + tuple(
     SERVER + '/internal-include/darlingserver/' + name + '.hpp'
@@ -407,8 +410,8 @@ def native_deallocation_evidence(value, inventory, initial):
 def native_submission_evidence(value, inventory, initial):
     """Validate source-bound link observations, without claiming runtime refusal."""
     fields(value, ('format', 'mechanism', 'wrapped_symbols', 'tool', 'binaries', 'link_commands',
-                   'sources', 'objects', 'calls', 'inspections'), 'native submission link')
-    require(type(value['format']) is int and value['format'] == 1 and
+                   'sources', 'objects', 'calls', 'reply_entry_routes', 'inspections'), 'native submission link')
+    require(type(value['format']) is int and value['format'] == 2 and
             value['mechanism'] == 'gnu-ld-wrap-submission-rpc' and
             value['wrapped_symbols'] == SUBMISSION_SYMBOLS,
             'native submission link version, mechanism or symbols differ')
@@ -443,10 +446,14 @@ def native_submission_evidence(value, inventory, initial):
         require(inventory['generated_inputs'].get(path) == row,
                 'native submission link command is not a bound generated input: ' + name)
     begin = SUBMISSION_CALLERS['capture'][1]
-    definitions = {'process': [begin], 'thread': [SUBMISSION_SYMBOLS['submission']],
-                   'call': [SUBMISSION_SYMBOLS['request'], EXEC_CHECKIN_SYMBOL],
+    fields(value['reply_entry_routes'], ('production', 'fixture'), 'native reply entry routes')
+    for row in value['reply_entry_routes'].values():
+        fields(row, ('dispatch', 'outlined'), 'native reply entry route')
+    definitions = {'process': [begin], 'thread': [SUBMISSION_SYMBOLS['submission'], SUBMISSION_SYMBOLS['reply_entry']],
+                   'call': [SUBMISSION_SYMBOLS['request'], EXEC_CHECKIN_SYMBOL, EXEC_STARTUP_SYMBOL],
                    'message': [SUBMISSION_CALLERS['reply'][1]], 'server': [SUBMISSION_CALLERS['request'][1]]}
-    relocations = {'process': [SUBMISSION_SYMBOLS['submission']], 'thread': [], 'call': [begin],
+    relocations = {'process': [SUBMISSION_SYMBOLS['submission']], 'thread': [],
+                   'call': [begin, SUBMISSION_SYMBOLS['reply_entry']],
                    'message': [SUBMISSION_SYMBOLS['reply']], 'server': [SUBMISSION_SYMBOLS['request']]}
     object_names = tuple(label + '-' + name for label in ('production', 'fixture') for name in definitions) + ('observer',)
     fields(value['objects'], object_names, 'native submission objects')
@@ -464,7 +471,9 @@ def native_submission_evidence(value, inventory, initial):
             kind, name = label.split('-', 1)
             target = 'darlingserver' if kind == 'production' else 'initial-macho-test'
             source_object = name + '.cpp.o'
-            expected_definitions, expected_relocations = definitions[name], relocations[name]
+            expected_definitions, expected_relocations = list(definitions[name]), relocations[name]
+            if name == 'call' and value['reply_entry_routes'][kind]['outlined'] is not None:
+                expected_definitions.append(EXEC_STARTUP_REPLY_SYMBOL)
         # CMake can encode an out-of-directory source using either absolute
         # components or __ components. Bind the exact target and source name;
         # the source-bound live inspector resolves compile_commands.json.
@@ -493,6 +502,32 @@ def native_submission_evidence(value, inventory, initial):
     def reaches(result, symbol):
         return any(target.split('@', 1)[0] == symbol for target in result)
 
+    # The generated reply helper may be inlined or remain one exact hop from
+    # ExecStartup. Neither arbitrary bridges nor a wrapped production route
+    # can supply this fixture-only entry-boundary proof.
+    entry_inspections = []
+    entry_symbols = {SUBMISSION_SYMBOLS['reply_entry'], '__wrap_' + SUBMISSION_SYMBOLS['reply_entry'],
+                     EXEC_STARTUP_REPLY_SYMBOL}
+    for label, row in value['reply_entry_routes'].items():
+        direct = targets(row['dispatch'], EXEC_STARTUP_SYMBOL)
+        require(set(direct) <= entry_symbols, 'native reply entry targets are not the bounded canonical projection')
+        symbol = SUBMISSION_SYMBOLS['reply_entry']
+        expected, excluded = ('__wrap_' + symbol, symbol) if label == 'fixture' else (symbol, '__wrap_' + symbol)
+        require(not reaches(direct, excluded), 'native reply entry bypasses its selected route')
+        entry_inspections.append(label + '-reply-entry-dispatch')
+        outlined = reaches(direct, EXEC_STARTUP_REPLY_SYMBOL)
+        if outlined:
+            forwarded = targets(row['outlined'], EXEC_STARTUP_REPLY_SYMBOL)
+            require(set(forwarded) <= entry_symbols,
+                    'native outlined reply entry targets are not the bounded canonical projection')
+            require(reaches(forwarded, expected) and not reaches(forwarded, excluded) and
+                    not reaches(forwarded, EXEC_STARTUP_REPLY_SYMBOL),
+                    'native outlined reply entry does not reach its selected route')
+            entry_inspections.append(label + '-reply-entry-outlined')
+        else:
+            require(row['outlined'] is None, 'native reply entry has an unused outlined route')
+        require(reaches(direct, expected) or outlined, 'native reply entry dispatch is unbound')
+
     calls = value['calls']
     fields(calls, ('production', 'fixture', 'forwarders'), 'native submission call routes')
     for label in ('production', 'fixture'):
@@ -514,7 +549,7 @@ def native_submission_evidence(value, inventory, initial):
     expected_inspections = tuple(label + suffix for label in object_names for suffix in ('-relocations', '-symbols')) + \
         ('production-symbols', 'fixture-symbols') + tuple(label + '-' + name
             for label in ('production', 'fixture') for name in (*SUBMISSION_CALLERS, 'dispatch')) + \
-        tuple('forwarder-' + name for name in SUBMISSION_SYMBOLS)
+        tuple('forwarder-' + name for name in SUBMISSION_SYMBOLS) + tuple(entry_inspections)
     fields(inspections, expected_inspections, 'native submission inspections')
     for name, row in inspections.items():
         maximum = 16 * 1024**2 if name in ('production-symbols', 'fixture-symbols') else \

@@ -64,6 +64,7 @@ struct Observer {
     size_t returnRouteCount = 0;
     std::array<std::weak_ptr<const void>, 2> returnAttempts;
     std::array<std::weak_ptr<BlockingCancellationDomain>, 2> returnDomains;
+    bool returnBindSentPending = false;
 };
 Observer observer;
 void fail(Failure failure) noexcept {
@@ -91,6 +92,7 @@ NativeSubmissionObserver::ReturningAttempt& returningAttempt(size_t index) {
 void recordReturningRequest(const Request&, const std::shared_ptr<Call>&) noexcept;
 bool beforeReturningSubmission(const BlockingWorkOptions&) noexcept;
 void afterReturningSubmission(const BlockingSubmission&) noexcept;
+void beforeReturningReply(Thread*, const std::shared_ptr<Call>&, Message&) noexcept;
 void beforeReturningSend(mmsghdr*, unsigned int) noexcept;
 void observeReturningSent(mmsghdr*, unsigned int) noexcept;
 
@@ -433,77 +435,109 @@ bool validateReturningReply(const ReturningRoute& route, const dserver_rpc_reply
     return true;
 }
 
-void beforeReturningSend(mmsghdr* messages, unsigned int count) noexcept {
+void beforeReturningReply(Thread* replyThread, const std::shared_ptr<Call>& expectedCall,
+    Message& message) noexcept {
     if (!observer.enabled.load(std::memory_order_acquire) || !observer.returning) return;
     bool gate = false;
     try {
-        for (unsigned int index = 0; index < count; ++index) {
-            dserver_rpc_replyhdr_t header{};
-            const void* bytes = nullptr; size_t size = 0;
-            if (!returningReply(messages[index], header, bytes, size)) continue;
-            ReturningRoute route;
-            uint64_t attempt = 0;
-            bool observePending = false;
-            {
-                std::lock_guard lock(observer.mutex);
-                const int found = returningRoute(messages[index].msg_hdr, header.number);
-                if (found < 0) continue;
-                route = observer.returnRoutes[found];
-                if (!validateReturningReply(route, header, bytes, size)) continue;
-                auto& row = returningAttempt(route.attemptIndex);
-                if (route.kind == ReturnRpc::Checkout) {
-                    // Publish the offered tuple before the kernel can let the
-                    // client send Bind. Only observeReturningSent counts it as
-                    // accepted; this outbox lock prevents the Bind reply from
-                    // being sent before that acceptance observation finishes.
-                    row.attempt = route.attemptIndex + 1;
-                }
-                attempt = row.attempt;
-                observePending = route.kind == ReturnRpc::Bind && !row.pending_selected_observed;
+        mmsghdr envelope{};
+        envelope.msg_hdr = message.rawHeader();
+        dserver_rpc_replyhdr_t header{};
+        const void* bytes = nullptr; size_t size = 0;
+        if (!returningReply(envelope, header, bytes, size)) return;
+        ReturningRoute route;
+        uint64_t attempt = 0;
+        {
+            std::lock_guard lock(observer.mutex);
+            const int found = returningRoute(envelope.msg_hdr, header.number);
+            if (found < 0) return;
+            route = observer.returnRoutes[found];
+            if (route.kind != ReturnRpc::Bind) return;
+            if (!expectedCall || !sameOwner(route.call, expectedCall) ||
+                static_cast<dserver_callnum_t>(expectedCall->number()) != route.number) {
+                fail(RequestIdentity); return;
             }
-            if (!observePending) continue;
-            RetainedImageMemoryFixture::PendingExecObservation pending;
-            {
-                auto process = observer.process.lock();
-                auto thread = observer.thread.lock();
-                if (!process || !thread || thread->isDead() ||
-                    RetainedImageMemoryFixture::observePendingExec(*process, thread,
-                        observer.processIdentity, attempt, pending)) { fail(Selection); continue; }
-            }
-            {
-                std::lock_guard lock(observer.mutex);
-                auto& row = returningAttempt(route.attemptIndex);
-                if (row.rpc[rpcIndex(ReturnRpc::Checkout)].sent_replies != 1 ||
-                    row.pending_selected_observed) { fail(ReturnOrder); continue; }
-                row.image_sequence_at_bind = pending.imageSequence;
-                row.exec_sequence_at_bind = pending.execSequence;
-                row.pending_selected_observed = true;
-                row.credential_plan_observed = pending.credentialPlan;
-                row.startup_bound_observed = pending.startupBound;
-                row.source_device = pending.sourceDevice;
-                row.source_inode = pending.sourceInode;
-                row.source_size = pending.sourceSize;
-                row.source_digest = pending.sourceDigest;
-                observer.returnAttempts[route.attemptIndex] = pending.attempt;
-                observer.returnDomains[route.attemptIndex] = pending.domain;
-                if (!route.attemptIndex) {
-                    if (++observer.returned.bind_gate_count != 1) fail(ReturnGate);
-                    else gate = true;
-                }
+            if (!validateReturningReply(route, header, bytes, size)) return;
+            const auto& row = returningAttempt(route.attemptIndex);
+            if (row.rpc[rpcIndex(ReturnRpc::Checkout)].sent_replies != 1 ||
+                row.pending_selected_observed) { fail(ReturnOrder); return; }
+            attempt = row.attempt;
+        }
+        RetainedImageMemoryFixture::PendingExecObservation pending;
+        {
+            auto process = observer.process.lock();
+            auto thread = observer.thread.lock();
+            if (!process || !thread || replyThread != thread.get() ||
+                expectedCall->thread() != thread || thread->process() != process ||
+                thread->isDead() || process->isDead() ||
+                process->eternalID() != observer.processIdentity ||
+                thread->eternalID() != observer.threadIdentity ||
+                RetainedImageMemoryFixture::observePendingExec(*process, thread,
+                    observer.processIdentity, attempt, pending)) { fail(Selection); return; }
+        }
+        {
+            std::lock_guard lock(observer.mutex);
+            auto& row = returningAttempt(route.attemptIndex);
+            if (row.rpc[rpcIndex(ReturnRpc::Checkout)].sent_replies != 1 ||
+                row.pending_selected_observed) { fail(ReturnOrder); return; }
+            row.image_sequence_at_bind = pending.imageSequence;
+            row.exec_sequence_at_bind = pending.execSequence;
+            row.pending_selected_observed = true;
+            row.credential_plan_observed = pending.credentialPlan;
+            row.startup_bound_observed = pending.startupBound;
+            row.source_device = pending.sourceDevice;
+            row.source_inode = pending.sourceInode;
+            row.source_size = pending.sourceSize;
+            row.source_digest = pending.sourceDigest;
+            observer.returnAttempts[route.attemptIndex] = pending.attempt;
+            observer.returnDomains[route.attemptIndex] = pending.domain;
+            if (!route.attemptIndex) {
+                if (++observer.returned.bind_gate_count != 1) fail(ReturnGate);
+                else gate = true;
             }
         }
-        // MessageQueue still owns its outbox lock. The fixed fixture callback
-        // waits only for controller stdin, with a deadline; it must require no
-        // guest RPC or further outbox activity. No observer/Process lock or
-        // strong Process/Thread/attempt owner crosses this wait.
+        // The real Bind has returned, but pushCallReply has not yet acquired
+        // its Thread lock or entered MessageQueue. All observation locks and
+        // temporary strong Process/Thread/attempt owners have retired before
+        // this bounded controller wait. The reply itself is still untouched.
         if (gate && (!observer.returnStage ||
             !observer.returnStage(NativeSubmissionObserver::ReturnStage::Bind,
                 NativeSubmissionObserver::returningSnapshot()))) fail(ReturnGate);
     } catch (...) { fail(ObserverException); }
 }
 
+void beforeReturningSend(mmsghdr* messages, unsigned int count) noexcept {
+    if (!observer.enabled.load(std::memory_order_acquire) || !observer.returning) return;
+    try {
+        // A direct send still owns the caller's Thread lock, and every send
+        // owns MessageQueue's lock. Only wire data and observer state belong
+        // here: taking Process/Thread locks would recurse or invert that order.
+        std::lock_guard lock(observer.mutex);
+        for (unsigned int index = 0; index < count; ++index) {
+            dserver_rpc_replyhdr_t header{};
+            const void* bytes = nullptr; size_t size = 0;
+            if (!returningReply(messages[index], header, bytes, size)) continue;
+            const int found = returningRoute(messages[index].msg_hdr, header.number);
+            if (found < 0) continue;
+            const auto& route = observer.returnRoutes[found];
+            if (!validateReturningReply(route, header, bytes, size)) continue;
+            auto& row = returningAttempt(route.attemptIndex);
+            if (route.kind == ReturnRpc::Checkout) {
+                // Publish the offered tuple before the kernel can let the
+                // client send Bind. Only observeReturningSent counts it as
+                // accepted; the outbox serializes that acceptance observation.
+                row.attempt = route.attemptIndex + 1;
+            } else if (route.kind == ReturnRpc::Bind &&
+                (!row.pending_selected_observed ||
+                    row.rpc[rpcIndex(ReturnRpc::Checkout)].sent_replies != 1 ||
+                    (!route.attemptIndex && observer.returned.bind_gate_count != 1))) {
+                fail(ReturnOrder);
+            }
+        }
+    } catch (...) { fail(ObserverException); }
+}
+
 void observeReturningSent(mmsghdr* messages, unsigned int count) noexcept {
-    bool bindSent = false;
     try {
         {
             std::lock_guard lock(observer.mutex);
@@ -525,16 +559,14 @@ void observeReturningSent(mmsghdr* messages, unsigned int count) noexcept {
                 rpc.destination_matched = true;
                 if (!route.attemptIndex && route.kind == ReturnRpc::Bind) {
                     if (observer.returned.bind_gate_count != 1 ||
-                        ++observer.returned.bind_sent_stage_count != 1) fail(ReturnGate);
-                    else bindSent = true;
+                        observer.returnBindSentPending ||
+                        observer.returned.bind_sent_stage_count) fail(ReturnGate);
+                    else observer.returnBindSentPending = true;
                 }
             }
         }
-        // Notification only: there is no second wait with the outbox held.
-        // The controller consumes this while its own ptrace hold remains live.
-        if (bindSent && (!observer.returnStage ||
-            !observer.returnStage(NativeSubmissionObserver::ReturnStage::BindSent,
-                NativeSubmissionObserver::returningSnapshot()))) fail(ReturnGate);
+        // The existing native fixture loop delivers the notification after
+        // these sender locks are released, with a fresh live-owner snapshot.
     } catch (...) { fail(ObserverException); }
 }
 
@@ -690,12 +722,37 @@ ReturningSnapshot returningSnapshot() noexcept {
     return value;
 }
 
+bool dispatchReturningStages() noexcept {
+    if (!observer.enabled.load(std::memory_order_acquire) || !observer.returning) return true;
+    try {
+        {
+            std::lock_guard lock(observer.mutex);
+            if (observer.failure.load(std::memory_order_relaxed)) return false;
+            if (!observer.returnBindSentPending) return true;
+            if (observer.returned.bind_gate_count != 1 || observer.returned.bind_sent_stage_count ||
+                observer.returned.attempt_a.rpc[rpcIndex(ReturnRpc::Bind)].sent_replies != 1) {
+                fail(ReturnGate); return false;
+            }
+            observer.returnBindSentPending = false;
+            observer.returned.bind_sent_stage_count = 1;
+        }
+        // Called only by the native fixture polling loop, outside the sender's
+        // Thread and outbox locks. The controller keeps its ptrace hold until
+        // this one-shot notification, so no Cancel can overtake the live check.
+        if (!observer.returnStage || !observer.returnStage(ReturnStage::BindSent, returningSnapshot()))
+            fail(ReturnGate);
+    } catch (...) { fail(ObserverException); }
+    return !observer.failure.load(std::memory_order_relaxed);
+}
+
 bool returningCheckpoint(ReturningCheckpoint checkpoint) noexcept {
     try {
         {
             std::lock_guard lock(observer.mutex);
             const auto& row = observer.returned.attempt_a;
             if (!observer.returning || observer.failure.load(std::memory_order_relaxed) ||
+                observer.returned.bind_gate_count != 1 || observer.returned.bind_sent_stage_count != 1 ||
+                observer.returnBindSentPending ||
                 !row.pending_selected_observed || row.attempt != 1 ||
                 row.rpc[rpcIndex(ReturnRpc::Checkout)].sent_replies != 1 ||
                 row.rpc[rpcIndex(ReturnRpc::Bind)].sent_replies != 1 ||
@@ -752,6 +809,17 @@ std::shared_ptr<Call> wrappedCallFromMessage(Message&& message) {
     auto result = realCallFromMessage(std::move(message));
     recordRequest(request, result);
     return result;
+}
+
+void realPushCallReply(Thread*, std::shared_ptr<Call>, Message&&)
+    asm("__real__ZN13DarlingServer6Thread13pushCallReplyESt10shared_ptrINS_4CallEEONS_7MessageE");
+void wrappedPushCallReply(Thread*, std::shared_ptr<Call>, Message&&)
+    asm("__wrap__ZN13DarlingServer6Thread13pushCallReplyESt10shared_ptrINS_4CallEEONS_7MessageE");
+void wrappedPushCallReply(Thread* thread, std::shared_ptr<Call> call, Message&& reply) {
+    const int entryError = errno;
+    beforeReturningReply(thread, call, reply);
+    errno = entryError;
+    realPushCallReply(thread, std::move(call), std::move(reply));
 }
 
 extern "C" int __real_sendmmsg(int, mmsghdr*, unsigned int, int);

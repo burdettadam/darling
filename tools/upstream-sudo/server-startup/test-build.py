@@ -634,11 +634,16 @@ class NativeSubmissionLink(unittest.TestCase):
             'process': declaration('submit', symbols['submission']) + declaration('capture', begin) +
                        'int capture(int value) { return submit(value); }\n',
             'thread': declaration('submit', symbols['submission']) +
-                      'int submit(int value) { return value + 1; }\n',
+                      declaration('enter_reply', symbols['reply_entry']) +
+                      'int submit(int value) { return value + 1; }\n'
+                      'int enter_reply(int value) { return value + 3; }\n',
             'call': declaration('request', symbols['request']) + declaration('capture', begin) +
                     declaration('dispatch', build.EXEC_CHECKIN_SYMBOL) +
+                    declaration('enter_reply', symbols['reply_entry']) +
+                    declaration('startup', build.EXEC_STARTUP_SYMBOL) +
                     'int request(int value) { return value + 2; }\n'
-                    'int dispatch(int value) { return capture(value); }\n',
+                    'int dispatch(int value) { return capture(value); }\n'
+                    'int startup(int value) { return enter_reply(value); }\n',
             'server': declaration('request', symbols['request']) +
                       declaration('start', build.SUBMISSION_CALLERS['request'][1]) +
                       'int start(int value) { return request(value); }\n',
@@ -646,6 +651,7 @@ class NativeSubmissionLink(unittest.TestCase):
                        declaration('send_many', build.SUBMISSION_CALLERS['reply'][1]) +
                        'int send_many(int value) { return sendmmsg(value, 0, 0, 0); }\n',
         }
+        self.source_texts = texts
         for name, text in texts.items():
             source = self.root / ('src/external/darlingserver/src/' + name + '.cpp')
             write(source, text)
@@ -653,7 +659,7 @@ class NativeSubmissionLink(unittest.TestCase):
                 self.objects[label].append(self.compile(source, target, name))
         self.observer_source = self.root / 'tools/upstream-sudo/initial-macho/native-submission-observer.cpp'
         self.observer_text = '#define _GNU_SOURCE\n#include <sys/socket.h>\n'
-        for name in ('submission', 'request'):
+        for name in ('submission', 'request', 'reply_entry'):
             self.observer_text += declaration('real_' + name, '__real_' + symbols[name])
             self.observer_text += declaration('wrapped_' + name, '__wrap_' + symbols[name])
             self.observer_text += 'int wrapped_' + name + '(int value) { return real_' + name + '(value); }\n'
@@ -668,6 +674,7 @@ class NativeSubmissionLink(unittest.TestCase):
         self.production_link = self.directory / 'src/external/darlingserver/CMakeFiles/darlingserver.dir/link.txt'
         self.fixture_link = self.directory / 'CMakeFiles/initial-macho-test.dir/link.txt'
         command = [self.compiler, str(self.directory / 'entry.c'), *self.objects['production'], '-o', str(self.production)]
+        self.production_command = command
         self.execute(command)
         write(self.production_link, shlex.join(command))
         self.fixture_command = [self.compiler, str(self.directory / 'entry.c'), *self.objects['fixture'],
@@ -691,17 +698,82 @@ class NativeSubmissionLink(unittest.TestCase):
     def verify(self):
         return build.native_submission_link(self.root, self.directory, self.production, self.fixture)
 
+    def rebuild_sources(self, texts):
+        for name, text in texts.items():
+            source = self.root / ('src/external/darlingserver/src/' + name + '.cpp')
+            write(source, text)
+            for row in self.rows:
+                if row['file'] == str(source):
+                    self.execute(row['arguments'])
+        self.execute(self.production_command)
+        self.execute(self.fixture_command)
+
+    def outlined_call(self, symbol, *, body=True):
+        replacement = ('int reply_body(int value) __asm__("' + symbol + '");\n'
+                       'int startup(int value) { return reply_body(value); }\n')
+        if body:
+            replacement += 'int reply_body(int value) { return enter_reply(value); }\n'
+        return self.source_texts['call'].replace(
+            'int startup(int value) { return enter_reply(value); }\n', replacement)
+
     def test_effective_fixture_routes_and_real_forwarders(self):
+        # Incidental compiled calls remain in the complete disassembly receipt,
+        # but cannot inflate the retained reply-entry target projection.
+        text = 'int unrelated_reply_edge(int value) { return value + 4; }\n' + self.source_texts['call']
+        text = text.replace('return enter_reply(value);', 'return enter_reply(unrelated_reply_edge(value));')
+        self.rebuild_sources({'call': text})
         result = self.verify()
+        self.assertEqual(result['format'], 2)
         self.assertEqual(set(result['sources']), set(build.NATIVE_SUBMISSION_SOURCES))
         self.assertEqual(len(result['objects']), 11)
-        self.assertEqual(len(result['inspections']), 35)
+        self.assertEqual(len(result['inspections']), 38)
         self.assertLessEqual(len(build.encoded(result)), 64 * 1024)
         for name, (_, _, called) in build.SUBMISSION_CALLERS.items():
             symbol = build.SUBMISSION_SYMBOLS[called]
             self.assertTrue(any(target.split('@')[0] == symbol
                                 for target in result['calls']['production'][name]['targets']))
             self.assertIn('__wrap_' + symbol, result['calls']['fixture'][name]['targets'])
+        for label in ('production', 'fixture'):
+            route = result['reply_entry_routes'][label]
+            self.assertEqual(route['dispatch']['symbol'], build.EXEC_STARTUP_SYMBOL)
+            self.assertIsNone(route['outlined'])
+            symbol = build.SUBMISSION_SYMBOLS['reply_entry']
+            self.assertEqual(route['dispatch']['targets'],
+                             [('__wrap_' if label == 'fixture' else '') + symbol])
+
+    def test_exact_generated_reply_body_route_is_bound_to_call_object(self):
+        text = ('int unrelated_dispatch_edge(int value) { return value + 4; }\n'
+                'int unrelated_helper_edge(int value) { return value + 5; }\n' +
+                self.outlined_call(build.EXEC_STARTUP_REPLY_SYMBOL))
+        text = text.replace('return reply_body(value);', 'return reply_body(unrelated_dispatch_edge(value));')
+        text = text.replace('return enter_reply(value);', 'return enter_reply(unrelated_helper_edge(value));')
+        self.rebuild_sources({'call': text})
+        result = self.verify()
+        self.assertEqual(len(result['inspections']), 40)
+        self.assertLessEqual(len(build.encoded(result)), 64 * 1024)
+        for label in ('production', 'fixture'):
+            route = result['reply_entry_routes'][label]
+            self.assertEqual(route['outlined']['symbol'], build.EXEC_STARTUP_REPLY_SYMBOL)
+            self.assertEqual(route['dispatch']['targets'], [build.EXEC_STARTUP_REPLY_SYMBOL])
+            self.assertEqual(route['outlined']['targets'],
+                             [('__wrap_' if label == 'fixture' else '') + build.SUBMISSION_SYMBOLS['reply_entry']])
+            self.assertIn(build.EXEC_STARTUP_REPLY_SYMBOL, result['objects'][label + '-call']['definitions'])
+
+    def test_renamed_generated_reply_body_is_refused(self):
+        self.rebuild_sources({'call': self.outlined_call(build.EXEC_STARTUP_REPLY_SYMBOL + '_renamed')})
+        with self.assertRaisesRegex(RuntimeError, 'no exact generated route'):
+            self.verify()
+
+    def test_generated_reply_body_in_another_object_is_refused(self):
+        call = self.outlined_call(build.EXEC_STARTUP_REPLY_SYMBOL, body=False) + \
+            'int retain_entry_reference(int value) { return enter_reply(value); }\n'
+        message = self.source_texts['message'] + \
+            'int enter_reply(int value) __asm__("' + build.SUBMISSION_SYMBOLS['reply_entry'] + '");\n' + \
+            'int reply_body(int value) __asm__("' + build.EXEC_STARTUP_REPLY_SYMBOL + '");\n' + \
+            'int reply_body(int value) { return enter_reply(value); }\n'
+        self.rebuild_sources({'call': call, 'message': message})
+        with self.assertRaisesRegex(RuntimeError, 'not defined in the actual Call object'):
+            self.verify()
 
     def test_link_flags_do_not_replace_actual_fixture_routes(self):
         shutil.copyfile(self.production, self.fixture)
@@ -721,11 +793,13 @@ class NativeSubmissionLink(unittest.TestCase):
             self.verify()
 
     def test_wrapper_cannot_substitute_an_unforwarded_result(self):
-        write(self.observer_source, self.observer_text.replace('return real_submission(value);', 'return value;'))
-        self.execute(self.rows[-1]['arguments'])
-        self.execute(self.fixture_command)
-        with self.assertRaisesRegex(RuntimeError, 'external relocation absent: observer/'):
-            self.verify()
+        for name in ('submission', 'reply_entry'):
+            with self.subTest(wrapper=name):
+                write(self.observer_source, self.observer_text.replace('return real_' + name + '(value);', 'return value;'))
+                self.execute(self.rows[-1]['arguments'])
+                self.execute(self.fixture_command)
+                with self.assertRaisesRegex(RuntimeError, 'external relocation absent: observer/'):
+                    self.verify()
 
     def test_observer_target_rejects_an_unlisted_source(self):
         extra = copy.deepcopy(self.rows[-1])

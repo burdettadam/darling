@@ -157,7 +157,8 @@ if(DARLING_INITIAL_MACHO_FIXTURE)
     target_link_options(initial-macho-test PRIVATE "-Wl,--wrap=free"
         "-Wl,--wrap=_ZN13DarlingServer6Thread14submitBlockingENS_19BlockingWorkOptionsESt8functionIFvRKNS_20BlockingCancellationEEE"
         "-Wl,--wrap=_ZN13DarlingServer4Call15callFromMessageEONS_7MessageE"
-        "-Wl,--wrap=sendmmsg")
+        "-Wl,--wrap=sendmmsg"
+        "-Wl,--wrap=_ZN13DarlingServer6Thread13pushCallReplyESt10shared_ptrINS_4CallEEONS_7MessageE")
     set(initial_fixture_json ",\"initial_fixture\":\"$<TARGET_FILE:initial-macho-test>\"")
 endif()
 

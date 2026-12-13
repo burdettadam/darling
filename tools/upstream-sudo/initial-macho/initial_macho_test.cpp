@@ -1063,6 +1063,12 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 }
             }
             if (pipeStreams) streams.drain();
+            if (returningExec && preReleased) {
+                const bool dispatched = NativeSubmissionObserver::dispatchReturningStages();
+                if (!dispatched)
+                    reportReturningObserverFailure(NativeSubmissionObserver::returningSnapshot());
+                require(dispatched, "returning-exec sent stage observes live owners outside sender locks");
+            }
             if (ordinaryReplacement && process && thread && memoryObserved) {
                 if (!preReleased && streams.output.find(ordinaryExecPre) != std::string::npos) {
                     require(streams.output == ordinaryExecPre, "exact ordinary pre-exec guest marker");
