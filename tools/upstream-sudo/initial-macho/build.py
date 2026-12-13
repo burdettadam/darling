@@ -78,6 +78,8 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
         configuration, mode, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
             directory_descriptions=directory_descriptions, directory_enumeration=directory_enumeration,
             path_queries=path_queries)
+        if ordinary_returning_exec:
+            configuration += ('-DDSERVER_HOST_TESTS_IN_ALL=OFF',)
         return configuration, mode, defines + ('-DDARLING_POLICY_ORDINARY_REPLACEMENT=1',) + (
             ('-DDARLING_POLICY_REPLACEMENT_CLOSED_STDERR=1',) if ordinary_replacement_closed_stderr else ()) + (
             ('-DDARLING_POLICY_RETURNING_EXEC=1',) if ordinary_returning_exec else ())
@@ -389,7 +391,11 @@ def main():
                 'core build requires the explicit system Clang toolchain')
         build, stage = work / 'build', work / 'stage'
         commands.run('configure', ['cmake', '-S', checkout, '-B', build, *configuration], timeout=900)
-        commands.run('build', ['cmake', '--build', build, '--parallel', args.jobs], timeout=7200)
+        # Returning CI runs these two native contracts. Build them explicitly
+        # alongside the complete production graph, before recording its closure.
+        targets = (['--target', 'all', 'dserver_message_recv_reuse_test', 'dserver_message_send_stall_test']
+                   if args.ordinary_returning_exec else [])
+        commands.run('build', ['cmake', '--build', build, '--parallel', args.jobs, *targets], timeout=7200)
         install_environment = {**ENVIRONMENT, 'DESTDIR': str(stage)}
         commands.run('install', ['cmake', '--install', build], environment=install_environment, timeout=900)
         # Prove staging retained the exact built loader/kernel/dyld, instead of

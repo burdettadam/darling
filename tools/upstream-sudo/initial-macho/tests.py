@@ -173,13 +173,14 @@ class PayloadControls(unittest.TestCase):
         self.binding = c.make_binding(self.core, self.native)
         return self.binding
 
-    def test_returning_exec_profile_changes_only_its_selected_caller(self):
+    def test_returning_exec_profile_binds_caller_and_selected_host_build(self):
         builder = load('initial_returning_exec_build_controls', HERE / 'build.py')
         options = dict(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
                        path_queries=True, ordinary_replacement=True)
         ordinary = builder.build_profile(True, **options)
         selected = builder.build_profile(True, **options, ordinary_returning_exec=True)
-        self.assertEqual(selected[:2], ordinary[:2])
+        self.assertEqual(selected[0], ordinary[0] + ('-DDSERVER_HOST_TESTS_IN_ALL=OFF',))
+        self.assertEqual(selected[1], ordinary[1])
         self.assertEqual(selected[2], ordinary[2] + ('-DDARLING_POLICY_RETURNING_EXEC=1',))
         self.assertFalse(any('RETURNING_EXEC' in item for item in c.replacement_target_profile()['defines']))
         for changed in ({'ordinary_replacement': False}, {'ordinary_replacement_closed_stderr': True},
