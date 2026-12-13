@@ -355,7 +355,8 @@ def namespace_run(root, fixture, uid, gid):
                 ordinary_replacement_closed_stderr=fixture['initial_macho'].get('ordinary_replacement_closed_stderr', False),
                 ordinary_context_lifecycle=fixture['initial_macho'].get('ordinary_context_lifecycle', False),
                 ordinary_inverse_lifetime=fixture['initial_macho'].get('ordinary_inverse_lifetime', False),
-                ordinary_replacement_refusal=fixture['initial_macho'].get('ordinary_replacement_refusal', False))
+                ordinary_replacement_refusal=fixture['initial_macho'].get('ordinary_replacement_refusal', False),
+                ordinary_returning_exec=fixture['initial_macho'].get('ordinary_returning_exec', False))
             initial.validate_result(result['initial_macho'], fixture['initial_macho'])
         result.update(authority_joined=True, status='completed')
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
@@ -541,12 +542,14 @@ def run(args):
             ordinary_replacement = initial_binding.get('ordinary_replacement', False)
             closed_stderr = initial_binding.get('ordinary_replacement_closed_stderr', False)
             replacement_refusal = initial_binding.get('ordinary_replacement_refusal', False)
+            returning_exec = initial_binding.get('ordinary_returning_exec', False)
             isolation = {'observation_seconds': backing.vm.execution_timeouts(initial_macho=True,
                 ordinary_replacement=ordinary_replacement,
                 ordinary_replacement_closed_stderr=closed_stderr,
                 ordinary_inverse_lifetime=initial_binding.get('ordinary_inverse_lifetime', False),
-                ordinary_replacement_refusal=replacement_refusal)['namespace'],
-                'observation_limit_seconds': 1380 if closed_stderr or replacement_refusal else
+                ordinary_replacement_refusal=replacement_refusal,
+                ordinary_returning_exec=returning_exec)['namespace'],
+                'observation_limit_seconds': 1380 if closed_stderr or replacement_refusal or returning_exec else
                                              1140 if ordinary_replacement else 900}
         result['authority'] = native.isolated(root, fixture, args.actor_uid, args.actor_gid,
                                              operation=namespace_run, **isolation)

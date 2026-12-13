@@ -741,8 +741,9 @@ class ContractTests(unittest.TestCase):
 
     def test_guest_timeout_selection_uses_the_validated_replacement_binding(self):
         guest = api.load('composefs_guest_closed_stderr_timeout_test', HERE / 'vm-guest.py')
-        for closed_stderr, inverse, refusal in ((False, False, False), (True, False, False),
-                                                (False, True, False), (False, False, True)):
+        for closed_stderr, inverse, refusal, returning in ((False, False, False, False),
+                (True, False, False, False), (False, True, False, False),
+                (False, False, True, False), (False, False, False, True)):
             value = contract(True, server_startup=True, initial_macho=True, retained_memory=True)
             value['initial_macho'].update(format=7, startup_pipe_streams=True, regular_file_read=True,
                 directory_descriptions=True, directory_enumeration=True, path_queries=True, ordinary_replacement=True)
@@ -753,10 +754,12 @@ class ContractTests(unittest.TestCase):
                 value['initial_macho'].update(format=11, ordinary_inverse_lifetime=True)
             if refusal:
                 value['initial_macho'].update(format=12, ordinary_replacement_refusal=True)
+            if returning:
+                value['initial_macho'].update(format=13, ordinary_returning_exec=True)
             api.validate_contract(value)
             # Exercise the actual guest entry and stop after its validated
             # selection, before tools, mounts, payloads or native execution.
-            with self.subTest(closed_stderr=closed_stderr, inverse=inverse, refusal=refusal), \
+            with self.subTest(closed_stderr=closed_stderr, inverse=inverse, refusal=refusal, returning=returning), \
                     patch.object(guest, 'sys', SimpleNamespace(flags=SimpleNamespace(isolated=True), dont_write_bytecode=True)), \
                     patch.object(guest, 'platform', SimpleNamespace(machine=lambda: 'x86_64')), \
                     patch.object(guest, 'os', SimpleNamespace(getresuid=lambda: (0, 0, 0),
@@ -769,11 +772,27 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(guest.run(), 2)
             selected.assert_called_once_with(initial_macho=True, retained_memory=True,
                 ordinary_replacement=True, ordinary_replacement_closed_stderr=closed_stderr,
-                ordinary_inverse_lifetime=inverse, ordinary_replacement_refusal=refusal)
+                ordinary_inverse_lifetime=inverse, ordinary_replacement_refusal=refusal,
+                ordinary_returning_exec=returning)
             result = json.loads(printed.call_args.args[0])
             self.assertEqual(result['error'], 'ValueError: test stopped at timeout selection')
             self.assertFalse(result['native_launched'])
             self.assertFalse(result['runtime_admitted'])
+
+    def test_returning_exec_uses_a_separate_five_case_timeout_budget(self):
+        options = {'initial_macho': True, 'ordinary_replacement': True}
+        ordinary = api.execution_timeouts(**options)
+        selected = api.execution_timeouts(**options, ordinary_returning_exec=True)
+        self.assertEqual(selected, {key: seconds + 240 for key, seconds in ordinary.items()})
+        self.assertEqual(selected, api.execution_timeouts(**options, ordinary_replacement_refusal=True))
+        self.assertEqual(api.execution_timeouts(**options, ordinary_returning_exec=False), ordinary)
+        for changed in ({'ordinary_returning_exec': True},
+                        {'initial_macho': True, 'ordinary_returning_exec': True},
+                        *({**options, 'ordinary_returning_exec': invalid} for invalid in (None, 0, 1, 'return')),
+                        *({**options, 'ordinary_returning_exec': True, other: True}
+                          for other in ('ordinary_replacement_closed_stderr', 'ordinary_inverse_lifetime',
+                                        'ordinary_replacement_refusal'))):
+            with self.subTest(options=changed), self.assertRaises(ValueError): api.execution_timeouts(**changed)
 
     def test_namespace_timeout_is_validated_and_forwarded_without_global_changes(self):
         native = api.load('initial_namespace_timeout_control', HERE.parent / 'erofs-backing/native.py')

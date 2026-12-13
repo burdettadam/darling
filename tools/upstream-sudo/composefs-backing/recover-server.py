@@ -699,6 +699,12 @@ def build_evidence(args, contract, builder, *, readonly_transport=False, readonl
                 contract['initial_macho'].get('ordinary_replacement_closed_stderr', False) is False and
                 contract['initial_macho'].get('ordinary_context_lifecycle', False) is False)),
                 'selected replacement refusal lacks its bound native submission link proof or mixes profiles')
+        returning = contract['initial_macho'].get('ordinary_returning_exec', False)
+        require(type(returning) is bool and (not returning or (has_submission and not destruction and not inverse and
+                not refusal and contract['initial_macho'].get('ordinary_replacement') is True and
+                contract['initial_macho'].get('ordinary_replacement_closed_stderr', False) is False and
+                contract['initial_macho'].get('ordinary_context_lifecycle', False) is False)),
+                'selected returning exec lacks its bound native submission link proof or mixes profiles')
         if has_submission:
             native_submission_evidence(initial['native_submission_link'], inventory, initial)
         initial_summary = initial

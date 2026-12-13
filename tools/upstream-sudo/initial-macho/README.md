@@ -96,6 +96,53 @@ synthetic receipt controls only test these joins. Production sealing remains
 off, existing error translation is unchanged, and full managed-exec or sudo
 qualification remains outside this bounded case.
 
+### Returning native exec cancellation and retry
+
+The separate `--ordinary-returning-exec` profile requires ordinary replacement
+and all earlier composed path-query flags. It uses binding format 13 and result
+format 15, retaining the existing 48 KiB/five-case bound: signed, unsigned,
+tampered, the unchanged ordinary replacement control, and
+`ordinary-replacement-returning-exec`. Closed-stderr, context-lifecycle,
+predecessor-destruction, inverse-lifetime and capture-refusal selections are
+incompatible with this profile.
+
+Build the separate caller with the usual pinned checkout and fresh directories:
+
+```sh
+python3 -I -B tools/upstream-sudo/initial-macho/build.py \
+  --checkout /absolute/pinned-checkout \
+  --work /absolute/fresh-core-build --output /absolute/fresh-core --jobs 4 \
+  --startup-pipe-streams --regular-file-read --directory-descriptions \
+  --directory-enumeration --path-queries --ordinary-replacement \
+  --ordinary-returning-exec
+```
+
+The caller alone gains `DARLING_POLICY_RETURNING_EXEC=1`; the replacement target
+keeps its existing build. The VM controller selects this profile from the bound
+core build supplied with `--initial-macho-build`; the native fixture also accepts
+`--ordinary-returning-exec`. The existing preparation path verifies and stages
+the same bound `/bin/replacement` image. No new selected-startup authority is
+created by this selection.
+
+The new guest mode, `caller-ordinary-replacement-returning-exec`, attempts a real
+exec of that valid image with bounded oversized arguments. Acceptance requires
+the exact native execve entry and E2BIG return, authenticated Checkout/Bind for
+attempt A, and a successful exact Cancel reply before retry B. At the held
+post-error marker, the original Process and Thread must remain alive with their
+original published image and committed identity state, no pending prepared
+attempt, and expired A attempt/domain owners. The retry must use a distinct
+later attempt and complete the normal replacement handshake. Both selections
+must retain the same installation-bound payload digest and size; their freshly
+prepared native carriers are observed independently. A guest error marker alone
+cannot establish these joins.
+
+**Actual guest run: NOT EXECUTED in this development cycle.** Local profile,
+payload, timeout and recovery controls validate configuration and receipt
+handling only. Prior native-only syscall-observer controls do not qualify guest
+Checkout/Bind/Cancel or retry. Equal guest IDs do not establish saved-ID timing.
+Production sealing and restricted-startup activation remain off; general
+managed exec, selected fork and unchanged upstream sudo remain separate gates.
+
 ### Native lifetime profiles
 
 The managed-exec workflow preserves two independently bound lifetime profiles.

@@ -114,7 +114,8 @@ class PayloadControls(unittest.TestCase):
     def streams_binding(self, *, regular_file_read=False, directory_descriptions=False, directory_enumeration=False,
                         path_queries=False, ordinary_replacement=False, ordinary_replacement_closed_stderr=False,
                         ordinary_context_lifecycle=False, predecessor_native_destruction=False,
-                        ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False):
+                        ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False,
+                        ordinary_returning_exec=False):
         builder = load('initial_streams_builder_controls', HERE / 'build.py')
         configuration, mode, defines = builder.build_profile(True, regular_file_read=regular_file_read,
                                                             directory_descriptions=directory_descriptions,
@@ -124,7 +125,8 @@ class PayloadControls(unittest.TestCase):
                                                             ordinary_replacement_closed_stderr=ordinary_replacement_closed_stderr,
                                                             ordinary_context_lifecycle=ordinary_context_lifecycle,
                                                             **({'ordinary_inverse_lifetime': True} if ordinary_inverse_lifetime else {}),
-                                                            **({'ordinary_replacement_refusal': True} if ordinary_replacement_refusal else {}))
+                                                            **({'ordinary_replacement_refusal': True} if ordinary_replacement_refusal else {}),
+                                                            **({'ordinary_returning_exec': True} if ordinary_returning_exec else {}))
         self.core_inventory.update(startup_pipe_streams=True, configuration=list(configuration),
                                    policy_caller={'mode': mode, 'defines': list(defines)})
         if regular_file_read:
@@ -161,12 +163,65 @@ class PayloadControls(unittest.TestCase):
         if ordinary_replacement_refusal:
             self.core_inventory['ordinary_replacement_refusal'] = True
             self.core_receipt['ordinary_replacement_refusal'] = True
+        if ordinary_returning_exec:
+            self.core_inventory['ordinary_returning_exec'] = True
+            self.core_receipt['ordinary_returning_exec'] = True
         raw = c.pack_core_inventory(self.core_inventory)
         (self.core / 'core-build-inventory.json').write_bytes(raw)
         self.core_receipt.update(startup_pipe_streams=True, core_inventory=c.reference(raw))
         self.write(self.core, 'core-build-receipt.json', self.core_receipt)
         self.binding = c.make_binding(self.core, self.native)
         return self.binding
+
+    def test_returning_exec_profile_changes_only_its_selected_caller(self):
+        builder = load('initial_returning_exec_build_controls', HERE / 'build.py')
+        options = dict(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+                       path_queries=True, ordinary_replacement=True)
+        ordinary = builder.build_profile(True, **options)
+        selected = builder.build_profile(True, **options, ordinary_returning_exec=True)
+        self.assertEqual(selected[:2], ordinary[:2])
+        self.assertEqual(selected[2], ordinary[2] + ('-DDARLING_POLICY_RETURNING_EXEC=1',))
+        self.assertFalse(any('RETURNING_EXEC' in item for item in c.replacement_target_profile()['defines']))
+        for changed in ({'ordinary_replacement': False}, {'ordinary_replacement_closed_stderr': True},
+                        {'ordinary_context_lifecycle': True}, {'ordinary_inverse_lifetime': True},
+                        {'ordinary_replacement_refusal': True}, {'ordinary_returning_exec': 1}):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                builder.build_profile(True, **{**options, 'ordinary_returning_exec': True, **changed})
+        self.streams_binding(**options, ordinary_returning_exec=True)
+        self.assertEqual(self.binding['format'], 13)
+        self.assertIs(self.binding['ordinary_returning_exec'], True)
+        self.assertEqual(set(self.binding['images']), set(c.CASES) | {c.REPLACEMENT_IMAGE})
+        staged = self.stage()
+        self.assertEqual(json.loads((staged / 'binding.json').read_text()), self.binding)
+        self.assertEqual((staged / 'images' / c.REPLACEMENT_IMAGE).read_bytes(),
+                         (self.core / 'images' / c.REPLACEMENT_IMAGE).read_bytes())
+
+    def test_returning_exec_binding_requires_its_exact_marker_and_caller_define(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+                            path_queries=True, ordinary_replacement=True, ordinary_returning_exec=True)
+        for key, value in (('format', 12), ('ordinary_returning_exec', False), ('ordinary_returning_exec', 1),
+                           ('ordinary_replacement', False), ('ordinary_replacement_refusal', True),
+                           ('predecessor_native_destruction', True)):
+            broken = copy.deepcopy(self.binding); broken[key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError): c.validate_binding(broken)
+        for target in ('core', 'inventory'):
+            core, inventory = copy.deepcopy(self.core_receipt), copy.deepcopy(self.core_inventory)
+            del (core if target == 'core' else inventory)['ordinary_returning_exec']
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                c.validate_core_profile(self.binding, core, inventory)
+        for replacement in ([], ['-DDARLING_POLICY_RETURNING_EXEC=0'],
+                            ['-DDARLING_POLICY_RETURNING_EXEC=1'] * 2):
+            inventory = copy.deepcopy(self.core_inventory)
+            inventory['policy_caller']['defines'] = [item for item in inventory['policy_caller']['defines']
+                if not item.startswith('-DDARLING_POLICY_RETURNING_EXEC=')] + replacement
+            with self.subTest(defines=replacement), self.assertRaises(ValueError):
+                c.validate_core_profile(self.binding, self.core_receipt, inventory)
+        historical = copy.deepcopy(self.binding)
+        del historical['ordinary_returning_exec']; historical['format'] = 7
+        core, inventory = copy.deepcopy(self.core_receipt), copy.deepcopy(self.core_inventory)
+        del core['ordinary_returning_exec']; del inventory['ordinary_returning_exec']
+        with self.assertRaisesRegex(ValueError, 'unrequested returning exec build'):
+            c.validate_core_profile(historical, core, inventory)
 
     def test_refusal_profile_is_explicit_and_keeps_the_existing_guest_build(self):
         builder = load('initial_refusal_build_controls', HERE / 'build.py')

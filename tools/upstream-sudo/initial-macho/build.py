@@ -52,7 +52,8 @@ POLICY_CALLER_DEFINES = ('-DDARLING_POLICY_MACH_VM=1', '-DDARLING_POLICY_READONL
 def build_profile(startup_pipe_streams=False, *, regular_file_read=False, directory_descriptions=False,
                   directory_enumeration=False, path_queries=False, ordinary_replacement=False,
                   ordinary_replacement_closed_stderr=False, ordinary_context_lifecycle=False,
-                  ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False):
+                  ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False,
+                  ordinary_returning_exec=False):
     require(type(startup_pipe_streams) is bool and type(regular_file_read) is bool and
             type(directory_descriptions) is bool and type(directory_enumeration) is bool and type(path_queries) is bool and
             (not regular_file_read or startup_pipe_streams) and
@@ -68,14 +69,18 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
                                                not ordinary_context_lifecycle)) and
             type(ordinary_replacement_refusal) is bool and
             (not ordinary_replacement_refusal or (ordinary_replacement and not ordinary_replacement_closed_stderr and
-                                                  not ordinary_context_lifecycle and not ordinary_inverse_lifetime)),
+                                                  not ordinary_context_lifecycle and not ordinary_inverse_lifetime)) and
+            type(ordinary_returning_exec) is bool and
+            (not ordinary_returning_exec or (ordinary_replacement and not ordinary_replacement_closed_stderr and
+                not ordinary_context_lifecycle and not ordinary_inverse_lifetime and not ordinary_replacement_refusal)),
             'invalid initial path/directory/file/stream selection')
     if ordinary_replacement:
         configuration, mode, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
             directory_descriptions=directory_descriptions, directory_enumeration=directory_enumeration,
             path_queries=path_queries)
         return configuration, mode, defines + ('-DDARLING_POLICY_ORDINARY_REPLACEMENT=1',) + (
-            ('-DDARLING_POLICY_REPLACEMENT_CLOSED_STDERR=1',) if ordinary_replacement_closed_stderr else ())
+            ('-DDARLING_POLICY_REPLACEMENT_CLOSED_STDERR=1',) if ordinary_replacement_closed_stderr else ()) + (
+            ('-DDARLING_POLICY_RETURNING_EXEC=1',) if ordinary_returning_exec else ())
     if path_queries:
         configuration, _, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
             directory_descriptions=directory_descriptions, directory_enumeration=directory_enumeration)
@@ -328,6 +333,8 @@ def main():
                         help='select the separate four-case current-first, predecessor-last native lifetime profile')
     parser.add_argument('--ordinary-replacement-refusal', action='store_true',
                         help='select a matched normal replacement and a terminal capture-submission refusal')
+    parser.add_argument('--ordinary-returning-exec', action='store_true',
+                        help='select a matched normal replacement and a returning native-exec cancellation/retry')
     args = parser.parse_args()
     configuration, caller_mode, caller_defines = build_profile(args.startup_pipe_streams,
         regular_file_read=args.regular_file_read, directory_descriptions=args.directory_descriptions,
@@ -336,7 +343,8 @@ def main():
         ordinary_replacement_closed_stderr=args.ordinary_replacement_closed_stderr,
         ordinary_context_lifecycle=args.ordinary_context_lifecycle,
         ordinary_inverse_lifetime=args.ordinary_inverse_lifetime,
-        ordinary_replacement_refusal=args.ordinary_replacement_refusal)
+        ordinary_replacement_refusal=args.ordinary_replacement_refusal,
+        ordinary_returning_exec=args.ordinary_returning_exec)
     checkout, work, output = (value.resolve() for value in (args.checkout, args.work, args.output))
     require(os.geteuid() != 0 and 1 <= args.jobs <= 8 and not work.exists() and not output.exists() and
             not work.is_relative_to(checkout) and not output.is_relative_to(checkout) and work != output and
@@ -366,6 +374,8 @@ def main():
         report['ordinary_inverse_lifetime'] = True
     if args.ordinary_replacement_refusal:
         report['ordinary_replacement_refusal'] = True
+    if args.ordinary_returning_exec:
+        report['ordinary_returning_exec'] = True
     started = time.monotonic()
     try:
         sources = source_inventory(checkout)
@@ -484,6 +494,8 @@ def main():
             inventory['ordinary_inverse_lifetime'] = True
         if args.ordinary_replacement_refusal:
             inventory['ordinary_replacement_refusal'] = True
+        if args.ordinary_returning_exec:
+            inventory['ordinary_returning_exec'] = True
         # This stays in build-result.json even if packing or writing refuses a
         # bound. Counts and exact sizes diagnose the limit without dumping inputs.
         sizing = {'section_counts': {'source_repositories': len(repositories), 'source_files': len(sources['files']),

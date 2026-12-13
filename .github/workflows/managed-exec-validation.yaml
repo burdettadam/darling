@@ -101,6 +101,7 @@ jobs:
             printf '\n::%s::\n::endgroup::\n' "$token"
           }
           run_check initial-macho-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+          run_check returning-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
           run_check native-deallocation-observer sh tools/upstream-sudo/initial-macho/test-native-deallocation.sh
           run_check server-startup-build python3 -I -B tools/upstream-sudo/server-startup/test-build.py
           run_check build-diagnostics python3 -I -B tools/upstream-sudo/tests/build-diagnostics.py

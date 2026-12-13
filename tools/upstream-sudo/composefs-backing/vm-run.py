@@ -136,7 +136,7 @@ def workflow_allowed(ref, workflow, *, authority=False, server_startup=False, in
 
 def execution_timeouts(*, initial_macho=False, retained_memory=False, ordinary_replacement=False,
                        ordinary_replacement_closed_stderr=False, ordinary_inverse_lifetime=False,
-                       ordinary_replacement_refusal=False):
+                       ordinary_replacement_refusal=False, ordinary_returning_exec=False):
     """Fixed investigation ceilings; ordinary/default profiles keep their limits.
 
     Each initial case reserves actor phases 20+35+45+15,
@@ -161,8 +161,12 @@ def execution_timeouts(*, initial_macho=False, retained_memory=False, ordinary_r
             (not ordinary_replacement_refusal or (ordinary_replacement and
                 not ordinary_replacement_closed_stderr and not ordinary_inverse_lifetime)),
             'invalid replacement refusal timeout profile')
+    require(type(ordinary_returning_exec) is bool and
+            (not ordinary_returning_exec or (ordinary_replacement and not ordinary_replacement_closed_stderr and
+                not ordinary_inverse_lifetime and not ordinary_replacement_refusal)),
+            'invalid returning exec timeout profile')
     additional = (3 + int(ordinary_replacement) + int(ordinary_replacement_closed_stderr) +
-                  int(ordinary_replacement_refusal)) * (
+                  int(ordinary_replacement_refusal) + int(ordinary_returning_exec)) * (
         20 + 35 + 45 + 15 + 6 * 20 + 5) if initial_macho else 0
     return {name: seconds + additional + (30 if retained_memory and name in ('qemu', 'watch') else 0)
             for name, seconds in
@@ -1202,7 +1206,8 @@ def run(args):
                 ordinary_replacement=initial_binding.get('ordinary_replacement', False),
                 ordinary_replacement_closed_stderr=initial_binding.get('ordinary_replacement_closed_stderr', False),
                 ordinary_inverse_lifetime=initial_binding.get('ordinary_inverse_lifetime', False),
-                ordinary_replacement_refusal=initial_binding.get('ordinary_replacement_refusal', False))
+                ordinary_replacement_refusal=initial_binding.get('ordinary_replacement_refusal', False),
+                ordinary_returning_exec=initial_binding.get('ordinary_returning_exec', False))
             require(initial_binding['root_commit'] == commit and
                     initial_binding['server_commit'] == server_binding['server_commit'],
                     'initial Mach-O build selected different source commits')

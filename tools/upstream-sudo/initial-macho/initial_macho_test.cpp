@@ -75,6 +75,7 @@ constexpr const char* payload = "/opt/initial-macho";
 constexpr const char* streamInput = "Darling startup input\n";
 constexpr const char* streamError = "MACH_STARTUP_STDERR\n";
 constexpr const char* ordinaryExecPre = "MACH_ORDINARY_EXEC_PRE ids=1 taint_clear=1 input=1\n";
+constexpr const char* ordinaryExecReturn = "MACH_ORDINARY_EXEC_RETURN errno=E2BIG same_pid=1 ids=1 taint_clear=1 streams=1\n";
 constexpr const char* ordinaryExecPost = "MACH_ORDINARY_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 taint_clear=1\n";
 constexpr const char* ordinaryExecPostClosedStderr = "MACH_ORDINARY_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 taint_clear=1 stderr_closed=1\n";
 constexpr const char* ordinaryExecDone = "MACH_ORDINARY_EXEC_DONE stdin_eof=1\n";
@@ -709,7 +710,7 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
 
 [[noreturn]] void child(int control, char** argv, uid_t uid, gid_t gid, bool pipeStreams,
         bool regularRead, bool directoryDescriptions, bool directoryEnumeration, bool pathQueries,
-        bool ordinaryReplacement, bool closedStderr) {
+        bool ordinaryReplacement, bool closedStderr, bool returningExec) {
     try {
         require(getpid() == 1 && getppid() == 0, "original child is PID namespace init");
         require(prctl(PR_CAP_AMBIENT, PR_CAP_AMBIENT_CLEAR_ALL, 0, 0, 0) == 0 && prctl(PR_SET_KEEPCAPS, 0) == 0 &&
@@ -747,6 +748,7 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
         // layout retry path. argv[1] is diagnostic: the sealed FD supplies it.
         execl(argv[14], argv[14],
             "/initial-policy-caller", closedStderr ? "caller-ordinary-replacement-closed-stderr" :
+                returningExec ? "caller-ordinary-replacement-returning-exec" :
                 ordinaryReplacement ? "caller-ordinary-replacement" :
                 pathQueries ? "caller-path-queries" : directoryEnumeration ? "caller-enumeration" :
                 directoryDescriptions ? "caller-directories" :
@@ -807,13 +809,174 @@ std::string submissionReceipt(bool refused) {
     return output + '}';
 }
 
+struct ObservationJson {
+    std::string value = "{";
+    void member(const char* key, const std::string& item) {
+        if (value.size() != 1) value += ',';
+        value += '"' + std::string(key) + "\":" + item;
+    }
+    template<class T> void number(const char* key, T item) { member(key, std::to_string(item)); }
+    void flag(const char* key, bool item) { member(key, item ? "true" : "false"); }
+    std::string finish() const { return value + '}'; }
+};
+
+bool returningStage(NativeSubmissionObserver::ReturnStage stage,
+        const NativeSubmissionObserver::ReturningSnapshot& value) noexcept {
+    try {
+        using NativeSubmissionObserver::ReturnRpc;
+        using NativeSubmissionObserver::ReturnStage;
+        const auto& a = value.attempt_a;
+        const bool cancelled = stage == ReturnStage::Cancelled;
+        const bool sent = stage != ReturnStage::Bind;
+        auto replies = [&](ReturnRpc kind) { return a.rpc[static_cast<size_t>(kind)].sent_replies; };
+        require(value.armed && !value.failed && value.process_thread_alive && a.attempt == 1 &&
+            a.pending_selected_observed && a.credential_plan_observed && a.startup_bound_observed &&
+            a.image_sequence_at_bind == 0 && a.exec_sequence_at_bind == 1 &&
+            replies(ReturnRpc::Checkout) == 1 && replies(ReturnRpc::Bind) == (sent ? 1u : 0u) &&
+            replies(ReturnRpc::Cancel) == (cancelled ? 1u : 0u) &&
+            a.weak_attempt_expired == cancelled && a.weak_domain_expired == cancelled,
+            "returning-exec control stage follows exact real replies and live owners");
+        ObservationJson output;
+        output.number("format", 1);
+        output.member("phase", stage == ReturnStage::Bind ? "\"returning-exec-bind\"" :
+            stage == ReturnStage::BindSent ? "\"returning-exec-bind-sent\"" : "\"returning-exec-cancelled\"");
+        output.number("native_pid", value.native_pid);
+        output.number("process_identity", value.process_identity);
+        output.number("thread_identity", value.thread_identity);
+        output.number("attempt", a.attempt);
+        output.number("image_sequence", a.image_sequence_at_bind);
+        output.number("exec_sequence", a.exec_sequence_at_bind);
+        output.number("checkout_replies", replies(ReturnRpc::Checkout));
+        output.number("bind_replies", replies(ReturnRpc::Bind));
+        output.number("cancel_replies", replies(ReturnRpc::Cancel));
+        output.flag("selected_pending", !cancelled);
+        output.flag("idle_predecessor", cancelled && value.checkpoint.idle_predecessor);
+        output.flag("weak_attempt_expired", a.weak_attempt_expired);
+        output.flag("weak_domain_expired", a.weak_domain_expired);
+        output.flag("process_thread_alive", value.process_thread_alive);
+        const auto line = output.finish() + '\n';
+        require(line.size() < 4096, "one bounded returning-exec control record");
+        writeAll(STDOUT_FILENO, line.data(), line.size());
+        // BindSent never waits: the controller still holds the child and can
+        // consume this record before allowing any native syscall to continue.
+        if (stage != ReturnStage::BindSent) expectByte(STDIN_FILENO, cancelled ? 'R' : 'B', 5000);
+        return true;
+    } catch (...) { return false; }
+}
+
+bool sameSigningState(const dserver_cs_state_t& a, const dserver_cs_state_t& b) {
+#define SAME_SIGNING(name) if (a.name != b.name) return false
+    SAME_SIGNING(version); SAME_SIGNING(size); SAME_SIGNING(status); SAME_SIGNING(signer);
+    SAME_SIGNING(flags); SAME_SIGNING(darling_flags); SAME_SIGNING(code_signing_policy); SAME_SIGNING(csr_active_config);
+    SAME_SIGNING(hash_type); SAME_SIGNING(platform); SAME_SIGNING(runtime_version);
+    SAME_SIGNING(entitlements_length); SAME_SIGNING(der_entitlements_length); SAME_SIGNING(reserved);
+    SAME_SIGNING(generation); SAME_SIGNING(image_offset); SAME_SIGNING(code_limit);
+    SAME_SIGNING(exec_seg_base); SAME_SIGNING(exec_seg_limit); SAME_SIGNING(exec_seg_flags);
+#undef SAME_SIGNING
+    return !std::memcmp(a.cdhash, b.cdhash, sizeof(a.cdhash)) &&
+        !std::memcmp(a.reserved2, b.reserved2, sizeof(a.reserved2)) &&
+        !std::memcmp(a.team_id, b.team_id, sizeof(a.team_id)) &&
+        !std::memcmp(a.identifier, b.identifier, sizeof(a.identifier));
+}
+
+std::string returningReceipt() {
+    using namespace NativeSubmissionObserver;
+    const auto value = returningSnapshot();
+    require(value.armed && !value.failed && !value.failure && value.native_pid > 0 &&
+        value.process_identity && value.thread_identity && value.request_pid == 1 && value.request_tid == 1 &&
+        value.request_architecture == dserver_rpc_architecture_x86_64 && value.credential_pid == value.native_pid &&
+        value.credential_uid == 1001 && value.credential_gid == 1001 && value.bind_gate_count == 1 &&
+        value.bind_sent_stage_count == 1 && value.cancelled_stage_count == 1 && value.retry_released,
+        "returning-exec exact authenticated routes and controller gates completed");
+    const char* rpcNames[] = {"checkout", "bind", "cancel", "checkin", "admit", "confirm", "complete"};
+    auto attempt = [&](const ReturningAttempt& row, bool second) {
+        require(row.attempt == (second ? 2u : 1u) && row.image_sequence_at_bind == 0 &&
+            row.exec_sequence_at_bind == row.attempt && row.pending_selected_observed &&
+            row.credential_plan_observed && row.startup_bound_observed && row.source_inode && row.source_size &&
+            row.weak_attempt_expired && row.weak_domain_expired,
+            "each distinct selected attempt retains its real Bind and terminal weak-owner evidence");
+        ObservationJson result, calls;
+#define ATTEMPT_NUMBER(name) result.number(#name, row.name)
+#define ATTEMPT_FLAG(name) result.flag(#name, row.name)
+        ATTEMPT_NUMBER(attempt); ATTEMPT_NUMBER(image_sequence_at_bind); ATTEMPT_NUMBER(exec_sequence_at_bind);
+        ATTEMPT_FLAG(pending_selected_observed); ATTEMPT_FLAG(credential_plan_observed); ATTEMPT_FLAG(startup_bound_observed);
+        ATTEMPT_NUMBER(source_device); ATTEMPT_NUMBER(source_inode); ATTEMPT_NUMBER(source_size);
+        constexpr const char* hex = "0123456789abcdef";
+        std::string sourceDigest(64, '0');
+        for (size_t index = 0; index < row.source_digest.size(); ++index) {
+            sourceDigest[index * 2] = hex[row.source_digest[index] >> 4];
+            sourceDigest[index * 2 + 1] = hex[row.source_digest[index] & 15];
+        }
+        result.member("source_sha256", '"' + sourceDigest + '"');
+        ATTEMPT_FLAG(weak_attempt_expired); ATTEMPT_FLAG(weak_domain_expired);
+#undef ATTEMPT_NUMBER
+#undef ATTEMPT_FLAG
+        for (size_t index = 0; index < row.rpc.size(); ++index) {
+            const auto kind = static_cast<ReturnRpc>(index);
+            const bool used = second ? kind != ReturnRpc::Cancel :
+                (kind == ReturnRpc::Checkout || kind == ReturnRpc::Bind || kind == ReturnRpc::Cancel);
+            const auto& rpc = row.rpc[index];
+            require(rpc.requests == static_cast<uint32_t>(used) && rpc.sent_replies == static_cast<uint32_t>(used) &&
+                rpc.reply_code == 0 && rpc.authenticated == used && rpc.destination_matched == used,
+                "used RPCs have one real success reply; unused attempt phases stay absent");
+            ObservationJson call;
+            call.number("requests", rpc.requests); call.number("sent_replies", rpc.sent_replies);
+            call.number("reply_code", rpc.reply_code); call.flag("authenticated", rpc.authenticated);
+            call.flag("destination_matched", rpc.destination_matched); calls.member(rpcNames[index], call.finish());
+        }
+        result.member("rpc", calls.finish()); return result.finish();
+    };
+    ObservationJson output, checkpoint, submission;
+    output.number("format", 1); output.member("scope", "\"ordinary-returning-exec\"");
+#define RETURN_NUMBER(name) output.number(#name, value.name)
+#define RETURN_FLAG(name) output.flag(#name, value.name)
+    RETURN_FLAG(armed); RETURN_FLAG(failed); RETURN_NUMBER(failure);
+    RETURN_NUMBER(native_pid); RETURN_NUMBER(process_identity); RETURN_NUMBER(thread_identity);
+    RETURN_NUMBER(request_pid); RETURN_NUMBER(request_tid); RETURN_NUMBER(request_architecture);
+    RETURN_NUMBER(credential_pid); RETURN_NUMBER(credential_uid); RETURN_NUMBER(credential_gid);
+    RETURN_NUMBER(bind_gate_count); RETURN_NUMBER(bind_sent_stage_count); RETURN_NUMBER(cancelled_stage_count);
+    RETURN_FLAG(retry_released);
+#undef RETURN_NUMBER
+#undef RETURN_FLAG
+    output.member("attempt_a", attempt(value.attempt_a, false));
+    output.member("attempt_b", attempt(value.attempt_b, true));
+    const auto& held = value.checkpoint;
+#define CHECKPOINT_FLAG(name) require(held.name, "held original-image checkpoint preserves " #name); checkpoint.flag(#name, held.name)
+    CHECKPOINT_FLAG(idle_predecessor); CHECKPOINT_FLAG(same_process_thread); CHECKPOINT_FLAG(memory_owner_same);
+    CHECKPOINT_FLAG(memory_identity_same); CHECKPOINT_FLAG(committed_credentials_same); CHECKPOINT_FLAG(groups_same);
+    CHECKPOINT_FLAG(signing_same); CHECKPOINT_FLAG(accepted_signing_same); CHECKPOINT_FLAG(process_thread_alive);
+    CHECKPOINT_FLAG(weak_attempt_expired); CHECKPOINT_FLAG(weak_domain_expired);
+#undef CHECKPOINT_FLAG
+    require(held.image_sequence == 0 && held.last_exec_attempt == 1, "cancelled A left the predecessor image current");
+    checkpoint.number("image_sequence", held.image_sequence); checkpoint.number("last_exec_attempt", held.last_exec_attempt);
+    output.member("checkpoint", checkpoint.finish());
+    const auto& capture = value.replacement_submission;
+    require(capture.attempt == 2 && capture.image_sequence == 2 && capture.exec_sequence == 2 &&
+        capture.capture_count == 1 && capture.active_call_matches_request && capture.current_selection_observed &&
+        capture.capture_unpublished && capture.supplied_domain_matches_selected && capture.domain_idle_before &&
+        capture.admission_observed == Admission::Accepted && capture.completed && !capture.seal_attempted,
+        "fresh B completed through the unchanged retained submission and actual Checkin");
+#define CAPTURE_NUMBER(name) submission.number(#name, capture.name)
+#define CAPTURE_FLAG(name) submission.flag(#name, capture.name)
+    CAPTURE_NUMBER(attempt); CAPTURE_NUMBER(image_sequence); CAPTURE_NUMBER(exec_sequence); CAPTURE_NUMBER(capture_count);
+    CAPTURE_FLAG(active_call_matches_request); CAPTURE_FLAG(current_selection_observed); CAPTURE_FLAG(capture_unpublished);
+    CAPTURE_FLAG(supplied_domain_matches_selected); CAPTURE_FLAG(domain_idle_before);
+    submission.number("admission_observed", static_cast<uint32_t>(capture.admission_observed));
+    CAPTURE_FLAG(completed); CAPTURE_FLAG(seal_attempted);
+#undef CAPTURE_NUMBER
+#undef CAPTURE_FLAG
+    output.member("replacement_submission", submission.finish());
+    return ",\"returning_exec_observation\":" + output.finish();
+}
+
 void observe(Server* server, pid_t childPid, int control, std::string caseName,
         bool pipeStreams, bool regularRead, bool ordinaryReplacement, bool closedStderr,
-        bool contextLifecycle, bool inverseLifetime, bool refusalProfile, StartupPipePeers peers) {
+        bool contextLifecycle, bool inverseLifetime, bool refusalProfile, bool returningExec, StartupPipePeers peers) {
     try {
         StreamCapture streams(std::move(peers));
         const bool captureRefused = caseName == "ordinary-replacement-capture-refused";
         const char* postMarker = closedStderr ? ordinaryExecPostClosedStderr : ordinaryExecPost;
+        const std::string beforePost = std::string(ordinaryExecPre) + (returningExec ? ordinaryExecReturn : "");
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(35);
         std::shared_ptr<Process> process;
         std::shared_ptr<Thread> thread;
@@ -828,7 +991,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         std::weak_ptr<const RetainedImageMemory> replacementLifetime;
         std::unique_ptr<OwnedContextLifecycle> lifecycle;
         std::unique_ptr<OwnedContextInverseLifetime> inverse;
-        bool preReleased = false, postReleased = false;
+        bool preReleased = false, postReleased = false, returnReleased = false;
         int status = 0;
         while (true) {
             if (!process && !inverseDetached) {
@@ -890,6 +1053,9 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                                 NativeSubmissionObserver::Mode::RefuseReplacementCapture :
                                 NativeSubmissionObserver::Mode::Observe, process, thread, childPid),
                                 "arm one fixture submission observer for the exact live pre-exec guest");
+                        if (returningExec)
+                            require(NativeSubmissionObserver::armReturning(process, thread, childPid, returningStage),
+                                "arm read-only exact returning-exec RPC and pending-owner observations");
                         if (contextLifecycle) {
                             lifecycle = std::make_unique<OwnedContextLifecycle>(process, thread);
                             lifecycle->retainPredecessor();
@@ -902,8 +1068,59 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                         preReleased = true;
                     }
                 }
+                if (returningExec && !returnReleased && streams.output.find(ordinaryExecReturn) != std::string::npos) {
+                    require(preReleased && streams.output == beforePost,
+                        "real returned E2BIG marker follows the original guest PRE checkpoint");
+                    RetainedImageMemoryFixture::SelectedExecObservation after{};
+                    std::weak_ptr<const RetainedImageMemory> afterLifetime;
+                    const int result = RetainedImageMemoryFixture::observeSelectedExecIdle(*process, after, afterLifetime);
+                    require(result == 0 || result == -EAGAIN,
+                        "returned exec leaves no prepared, pending, active or incomplete replacement state");
+                    const auto route = NativeSubmissionObserver::returningSnapshot();
+                    require(!route.failed, "returning exec retains valid authenticated request/reply routes");
+                    if (!result && route.attempt_a.rpc[static_cast<size_t>(NativeSubmissionObserver::ReturnRpc::Cancel)].sent_replies == 1 &&
+                        route.attempt_a.weak_attempt_expired && route.attempt_a.weak_domain_expired) {
+                        NativeSubmissionObserver::ReturningCheckpoint held;
+                        held.idle_predecessor = true;
+                        {
+                            auto currentProcess = processRegistry().lookupEntryByID(childPid);
+                            auto currentThread = threadRegistry().lookupEntryByID(childPid);
+                            held.same_process_thread = currentProcess && *currentProcess == process &&
+                                currentThread && *currentThread == thread && thread->process() == process;
+                        }
+                        held.process_thread_alive = !process->isDead() && !thread->isDead();
+                        held.memory_owner_same = !afterLifetime.owner_before(memoryLifetime) &&
+                            !memoryLifetime.owner_before(afterLifetime);
+                        const auto& oldMemory = initialExec.memory;
+                        const auto& currentMemory = after.memory;
+                        held.memory_identity_same = currentMemory.binding.format == oldMemory.binding.format &&
+                            currentMemory.binding.nativeProcess == oldMemory.binding.nativeProcess &&
+                            currentMemory.binding.processIdentity == oldMemory.binding.processIdentity &&
+                            currentMemory.binding.imageSequence == oldMemory.binding.imageSequence &&
+                            currentMemory.memoryDescriptor == oldMemory.memoryDescriptor &&
+                            currentMemory.memoryDevice == oldMemory.memoryDevice && currentMemory.memoryInode == oldMemory.memoryInode;
+                        const auto& prior = initialExec.credentials;
+                        const auto& current = after.credentials;
+                        held.committed_credentials_same = current.eternal_id == prior.eternal_id &&
+                            current.real_uid == prior.real_uid && current.effective_uid == prior.effective_uid &&
+                            current.saved_uid == prior.saved_uid && current.real_gid == prior.real_gid &&
+                            current.effective_gid == prior.effective_gid && current.saved_gid == prior.saved_gid &&
+                            current.is_64_bit == prior.is_64_bit && after.tainted == initialExec.tainted;
+                        held.groups_same = current.group_count == prior.group_count &&
+                            std::equal(current.groups, current.groups + current.group_count, prior.groups);
+                        held.signing_same = sameSigningState(after.signing, initialExec.signing);
+                        held.accepted_signing_same = after.acceptedSigningImage && initialExec.acceptedSigningImage;
+                        held.image_sequence = after.memory.binding.imageSequence;
+                        held.last_exec_attempt = after.lastExecAttempt;
+                        requireOrdinaryCredentials(after);
+                        require(NativeSubmissionObserver::returningCheckpoint(held),
+                            "exact cancellation, live unchanged predecessor and weak A expiry precede external retry authorization");
+                        writeAll(streams.peers.input.fd(), "R", 1);
+                        returnReleased = true;
+                    }
+                }
                 if (!captureRefused && !postReleased && streams.output.find(postMarker) != std::string::npos) {
-                    require(preReleased && streams.output == std::string(ordinaryExecPre) + postMarker,
+                    require(preReleased && (!returningExec || returnReleased) && streams.output == beforePost + postMarker,
                         "post-exec marker follows the exact released initial image");
                     {
                         // Registry lookup owners must die before the inverse
@@ -921,7 +1138,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                         const auto& replacement = completedExec.memory;
                         require(replacement.binding.format == 2 && replacement.binding.nativeProcess == childPid &&
                             replacement.binding.processIdentity == memory.binding.processIdentity &&
-                            replacement.binding.imageSequence == 1 && completedExec.lastExecAttempt == 1 &&
+                            replacement.binding.imageSequence == (returningExec ? 2u : 1u) &&
+                            completedExec.lastExecAttempt == (returningExec ? 2u : 1u) &&
                             replacement.memoryDescriptor > 2 && replacement.memoryInode &&
                             (replacementLifetime.owner_before(memoryLifetime) || memoryLifetime.owner_before(replacementLifetime)) &&
                             completedExec.acceptedSigningImage && completedExec.signing.status == dserver_cs_status_valid &&
@@ -991,7 +1209,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 "refused replacement emits only the original guest marker and terminal loader checkin error");
         else if (ordinaryReplacement)
             require(preReleased && postReleased && streams.output ==
-                std::string(ordinaryExecPre) + postMarker + ordinaryExecDone,
+                beforePost + postMarker + ordinaryExecDone && (!returningExec || returnReleased),
                 "one pre-image and one post-image guest complete the bounded ordinary replacement handshake");
         if (contextLifecycle)
             require(lifecycle && lifecycle->completed(),
@@ -1019,6 +1237,14 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
             while (!NativeSubmissionObserver::ownersExpired()) {
                 require(!NativeSubmissionObserver::snapshot().failed && std::chrono::steady_clock::now() < retirement,
                     "exact observed Process, Thread, attempt and domain owners expire after terminal cleanup");
+                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            }
+        }
+        if (returningExec) {
+            while (!NativeSubmissionObserver::returningOwnersExpired()) {
+                require(!NativeSubmissionObserver::returningSnapshot().failed &&
+                    std::chrono::steady_clock::now() < retirement,
+                    "both observed attempts retire after the exact Process and Thread terminate");
                 std::this_thread::sleep_for(std::chrono::milliseconds(1));
             }
         }
@@ -1099,7 +1325,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 ",\"memory_device\":" + std::to_string(replacement.memoryDevice) +
                 ",\"memory_inode\":" + std::to_string(replacement.memoryInode) + "}" + lifecycleReceipt + inverseReceipt + "}";
         }
-        const auto submission = refusalProfile ? submissionReceipt(captureRefused) : std::string();
+        const auto submission = refusalProfile ? submissionReceipt(captureRefused) :
+            returningExec ? returningReceipt() : std::string();
         printf("{\"passed\":true,\"case\":\"%s\",\"checks\":%u,\"child_status\":%d,\"signing_status\":%u,\"signing_policy\":%u,\"signing_initial_generation\":%llu,\"signing_generation\":%llu,\"actual_server_loop\":true,\"original_child_checkin\":true,\"actual_process_thread\":true,\"guest_root_credentials\":true,\"selected_owner_retained\":true,\"client_reaped\":true,\"registries_retired\":true,\"public_guest_file_syscalls_qualified\":false,\"managed_exec_qualified\":false%s%s%s%s}\n",
             caseName.c_str(), checks.load(), status, signing.status, signing.code_signing_policy,
             static_cast<unsigned long long>(initialSigningGeneration),
@@ -1116,9 +1343,10 @@ int main(int argc, char** argv) {
         const bool contextLifecycle = argc == 26 && !strcmp(argv[25], "--ordinary-context-lifecycle");
         const bool inverseLifetime = argc == 26 && !strcmp(argv[25], "--ordinary-inverse-lifetime");
         const bool refusalProfile = argc == 26 && !strcmp(argv[25], "--ordinary-replacement-refusal");
-        const bool closedStderr = (argc == 25 || contextLifecycle || inverseLifetime || refusalProfile) &&
+        const bool returningProfile = argc == 26 && !strcmp(argv[25], "--ordinary-returning-exec");
+        const bool closedStderr = (argc == 25 || contextLifecycle || inverseLifetime || refusalProfile || returningProfile) &&
             !strcmp(argv[24], "--ordinary-replacement-closed-stderr");
-        const bool ordinaryReplacement = closedStderr || ((argc == 25 || contextLifecycle || inverseLifetime || refusalProfile) &&
+        const bool ordinaryReplacement = closedStderr || ((argc == 25 || contextLifecycle || inverseLifetime || refusalProfile || returningProfile) &&
             !strcmp(argv[24], "--ordinary-replacement"));
         const bool pathQueries = (argc == 24 || ordinaryReplacement) && !strcmp(argv[23], "--path-queries");
         const bool directoryEnumeration = (argc == 23 || pathQueries) && !strcmp(argv[22], "--directory-enumeration");
@@ -1128,15 +1356,17 @@ int main(int argc, char** argv) {
         require((argc == 19 || pipeStreams) && !strcmp(argv[1], "--installed") && !strcmp(argv[13], "--initial-macho"), "fixed initial fixture arguments");
         for (int index : {2, 5, 7, 10, 11, 12, 14, 15, 16}) require(argv[index][0] == '/', "absolute fixture input");
         const std::string caseName(argv[18]);
+        const bool returningExec = caseName == "ordinary-replacement-returning-exec";
         require((caseName == "signed" || caseName == "unsigned" || caseName == "tampered" ||
                 caseName == "ordinary-replacement" || caseName == "ordinary-replacement-closed-stderr" ||
-                caseName == "ordinary-replacement-inverse-lifetime" || caseName == "ordinary-replacement-capture-refused") &&
+                caseName == "ordinary-replacement-inverse-lifetime" || caseName == "ordinary-replacement-capture-refused" || returningExec) &&
             ordinaryReplacement == (caseName == "ordinary-replacement" || caseName == "ordinary-replacement-closed-stderr" ||
-                caseName == "ordinary-replacement-inverse-lifetime" || caseName == "ordinary-replacement-capture-refused") &&
+                caseName == "ordinary-replacement-inverse-lifetime" || caseName == "ordinary-replacement-capture-refused" || returningExec) &&
             closedStderr == (caseName == "ordinary-replacement-closed-stderr") &&
             inverseLifetime == (caseName == "ordinary-replacement-inverse-lifetime") &&
             (caseName != "ordinary-replacement-capture-refused" || refusalProfile) &&
             (!refusalProfile || (caseName == "ordinary-replacement" || caseName == "ordinary-replacement-capture-refused")) &&
+            (!returningExec || returningProfile) && (!returningProfile || (caseName == "ordinary-replacement" || returningExec)) &&
             std::string(argv[14]) == std::string(payload) + "/runtime/usr/libexec/darling/mldr" &&
             std::string(argv[15]) == std::string(payload) + "/runtime" &&
             std::string(argv[16]) == std::string(payload) + "/images/" + (ordinaryReplacement ? "signed" : caseName),
@@ -1201,7 +1431,7 @@ int main(int argc, char** argv) {
         if (!childPid) {
             close(pair[0]); directories.reset(); memoryChannel = FD(); replacementMemoryChannel = FD();
             child(pair[1], argv, uid, gid, pipeStreams, regularRead, directoryDescriptions, directoryEnumeration,
-                pathQueries, ordinaryReplacement, closedStderr);
+                pathQueries, ordinaryReplacement, closedStderr, returningExec);
         }
         close(pair[1]); expectByte(pair[0], 'R');
         auto memoryChannelReceipt = regularRead ?
@@ -1296,7 +1526,8 @@ int main(int argc, char** argv) {
             }
         }
         std::thread(observe, server, childPid, pair[0], caseName, pipeStreams, regularRead,
-            ordinaryReplacement, closedStderr, contextLifecycle, inverseLifetime, refusalProfile, std::move(pipePeers)).detach();
+            ordinaryReplacement, closedStderr, contextLifecycle, inverseLifetime, refusalProfile, returningExec,
+            std::move(pipePeers)).detach();
         okay(childGuard.allowReady(), "release original child only after actual Server readiness");
         server->start(); throw std::runtime_error("actual Server loop returned");
     } catch (const std::exception& error) {

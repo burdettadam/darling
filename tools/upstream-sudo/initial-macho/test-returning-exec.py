@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""Modeled receipt and controller ordering only; no native execution evidence."""
+import copy
+from contextlib import contextmanager
+import errno
+import importlib.util
+import json
+from pathlib import Path
+import signal
+import unittest
+
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location('initial_returning_receipt_helpers', HERE / 'tests.py')
+helpers = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(helpers)
+c, f = helpers.c, helpers.f
+HELD = (128 << 16) | (signal.SIGTRAP << 8) | 0x7f
+SYSCALL = ((signal.SIGTRAP | 0x80) << 8) | 0x7f
+
+
+def controls(initial):
+    result = {}
+    for key, phase in (('bind', 'returning-exec-bind'), ('bind_sent', 'returning-exec-bind-sent'),
+                       ('cancelled', 'returning-exec-cancelled')):
+        cancelled = key == 'cancelled'
+        result[key] = {'format': 1, 'phase': phase, 'native_pid': initial['child_pid'],
+            'process_identity': initial['request']['process_identity'], 'thread_identity': 8,
+            'attempt': 1, 'image_sequence': 0, 'exec_sequence': 1, 'checkout_replies': 1,
+            'bind_replies': int(key != 'bind'), 'cancel_replies': int(cancelled),
+            'selected_pending': not cancelled, 'idle_predecessor': cancelled,
+            'weak_attempt_expired': cancelled, 'weak_domain_expired': cancelled,
+            'process_thread_alive': True}
+    return result
+
+
+def native_return(initial, generation=3):
+    return {'format': 1, 'scope': 'owned-native-execve-error-return',
+        **{key: copy.deepcopy(initial[key]) for key in
+           ('actor_pid', 'child_pid', 'outer_actor_pid', 'outer_child_pid', 'source_identity', 'source_executable')},
+        'tracer_pid': initial['supervisor_pid'], 'tracer_tid': initial['supervisor_pid'],
+        'generation': generation, 'audit_arch': 0xc000003e, 'syscall_number': 59,
+        'expected_errno': errno.E2BIG, 'stops_observed': 6,
+        'arm': {'wait_status': HELD, 'seconds': 5, 'max_stops': 128},
+        'entry': {'wait_status': SYSCALL, 'stop_index': 5, 'audit_arch': 0xc000003e, 'syscall_number': 59},
+        'exit': {'wait_status': SYSCALL, 'stop_index': 6, 'audit_arch': 0xc000003e,
+                 'return_value': -errno.E2BIG, 'is_error': True},
+        'initial_unpaired_exit': True, 'syscall_info_metadata_only': True,
+        'guest_transaction_qualified': False}
+
+
+def final_observation(row):
+    initial = row['initial_image_memory_handoff']
+    value = {'format': 1, 'scope': 'ordinary-returning-exec', 'failure': 0,
+        'native_pid': initial['child_pid'], 'process_identity': initial['request']['process_identity'],
+        'thread_identity': 8, 'request_pid': 1, 'request_tid': 1, 'request_architecture': 2,
+        'credential_pid': initial['child_pid'], 'credential_uid': 1001, 'credential_gid': 1001,
+        'bind_gate_count': 1, 'bind_sent_stage_count': 1, 'cancelled_stage_count': 1,
+        'armed': True, 'failed': False, 'retry_released': True}
+    for number, key, used in ((1, 'attempt_a', {'checkout', 'bind', 'cancel'}),
+                              (2, 'attempt_b', {'checkout', 'bind', 'checkin', 'admit', 'confirm', 'complete'})):
+        value[key] = {'attempt': number, 'image_sequence_at_bind': 0, 'exec_sequence_at_bind': number,
+            # Each preparation may capture a distinct sealed native payload.
+            'source_device': 13, 'source_inode': 113 + number,
+            'source_size': row['replacement_image']['bytes'],
+            'source_sha256': row['replacement_image']['sha256'],
+            **dict.fromkeys(('pending_selected_observed', 'credential_plan_observed',
+                             'startup_bound_observed', 'weak_attempt_expired', 'weak_domain_expired'), True),
+            'rpc': {phase: {'requests': int(phase in used), 'sent_replies': int(phase in used),
+                           'reply_code': 0, 'authenticated': phase in used, 'destination_matched': phase in used}
+                    for phase in ('checkout', 'bind', 'cancel', 'checkin', 'admit', 'confirm', 'complete')}}
+    value['checkpoint'] = {'image_sequence': 0, 'last_exec_attempt': 1,
+        **dict.fromkeys(('idle_predecessor', 'same_process_thread', 'memory_owner_same', 'memory_identity_same',
+                        'committed_credentials_same', 'groups_same', 'signing_same', 'accepted_signing_same',
+                        'process_thread_alive', 'weak_attempt_expired', 'weak_domain_expired'), True)}
+    value['replacement_submission'] = {'attempt': 2, 'image_sequence': 2, 'exec_sequence': 2,
+        'capture_count': 1, 'admission_observed': 1, 'seal_attempted': False,
+        **dict.fromkeys(('active_call_matches_request', 'current_selection_observed', 'capture_unpublished',
+                        'supplied_domain_matches_selected', 'domain_idle_before', 'completed'), True)}
+    return value
+
+
+def complete_result(binding):
+    value = helpers.OrdinaryReplacementReceiptControls.result(binding)
+    row = copy.deepcopy(value['cases'][-1])
+    row['name'] = row['native']['case'] = c.RETURNING_EXEC_CASE
+    row['replacement_output'] = list(f.RETURNING_EXEC_OUTPUT)
+    stdout = ('\n'.join(f.RETURNING_EXEC_OUTPUT) + '\n').encode()
+    row['native']['startup_streams'].update(stdout_bytes=len(stdout), stdout_sha256=c.reference(stdout)['sha256'])
+    replacement = row['native']['ordinary_replacement']
+    replacement.update(attempt=2, image_sequence=2, last_exec_attempt=2)
+    replacement['replacement_image_memory']['image_sequence'] = 2
+    row['replacement_image_memory_transport']['last_capture']['image_sequence'] = 2
+    for phase in ('admit', 'confirm'):
+        row['replacement_standard_slots'][phase].update(attempt=2, image_sequence=2)
+    trace = row['native_exec_observation']
+    # Real loader layout retries can precede the initial capture. Do not assume
+    # that the initial selected image always corresponds to native generation 1.
+    trace['captures'][0]['generation'] = 3
+    trace['captures'][1]['image_sequence'] = 2
+    for sample in trace['samples']:
+        sample.update(attempt=2, image_sequence=2)
+    row['returning_exec_controls'] = controls(row['initial_image_memory_handoff'])
+    row['native_exec_return_observation'] = native_return(row['initial_image_memory_handoff'])
+    row['native']['returning_exec_observation'] = final_observation(row)
+    value['cases'].append(row)
+    value.update(format=15, case_count=5, ordinary_returning_exec_observed=True)
+    return value
+
+
+class ScriptedController:
+    """Scripted Python collaborators, never an emulation of Server or ptrace."""
+    def __init__(self, stages, receipt):
+        self.stages = iter(copy.deepcopy(list(stages.values())))
+        self.receipt = copy.deepcopy(receipt)
+        self.actions = []
+        self.held = False
+
+    def receive_returning_exec_stage(self, *, marker=None, seconds):
+        value = next(self.stages)
+        self.actions.append(('receive', value['phase'], marker, self.held))
+        return value
+
+    def release_returning_exec(self, command):
+        self.actions.append(('release', command, self.held))
+
+    def diagnostics(self):
+        return {'captures': 1, 'samples': 0, 'last_error': None, 'last_capture_generation': 3}
+
+    @contextmanager
+    def held_sample(self, *, expected_generation):
+        self.held = True
+        self.actions.append(('hold', expected_generation))
+        try:
+            yield expected_generation
+        finally:
+            self.actions.append(('resume', expected_generation))
+            self.held = False
+
+    def arm_exec_return(self, *, expected_generation, expected_errno):
+        self.actions.append(('arm', expected_generation, expected_errno, self.held))
+
+    def exec_return_receipt(self):
+        self.actions.append(('receipt', self.held))
+        return copy.deepcopy(self.receipt)
+
+
+class ReturningExecModeledControls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.payload = helpers.PayloadControls(methodName='runTest')
+        cls.payload.setUp()
+        cls.addClassCleanup(cls.payload.tearDown)
+        cls.binding = cls.payload.streams_binding(regular_file_read=True, directory_descriptions=True,
+            directory_enumeration=True, path_queries=True, ordinary_replacement=True, ordinary_returning_exec=True)
+        cls.result = complete_result(cls.binding)
+        cls.row = cls.result['cases'][-1]
+
+    def test_complete_result15_fits_existing_bound_and_requires_return_marker(self):
+        self.assertIs(f.validate_result(self.result, self.binding), self.result)
+        self.assertEqual(self.result['case_count'], 5)
+        self.assertLessEqual(len(c.encoded(self.result)), 48 * 1024)
+        native = self.row['native']
+        attempts = native['returning_exec_observation']
+        self.assertNotEqual(attempts['attempt_a']['source_inode'], attempts['attempt_b']['source_inode'])
+        def receive(markers):
+            actor = object.__new__(f.InitialActor)
+            actor.pending = bytearray(('\n'.join([*markers, json.dumps(native)]) + '\n').encode())
+            actor.records = []
+            return actor.receive_replacement(name=c.RETURNING_EXEC_CASE)
+        self.assertEqual(receive(f.RETURNING_EXEC_OUTPUT), (native, list(f.RETURNING_EXEC_OUTPUT)))
+        with self.assertRaises(ValueError):
+            receive(f.REPLACEMENT_OUTPUT)
+        actor = object.__new__(f.InitialActor)
+        actor.pending = bytearray(('\n'.join([*f.RETURNING_EXEC_OUTPUT[2:], json.dumps(native)]) + '\n').encode())
+        actor.records = []
+        self.assertEqual(actor.receive_replacement(name=c.RETURNING_EXEC_CASE,
+            prefix_markers=f.RETURNING_EXEC_OUTPUT[:2]), (native, list(f.RETURNING_EXEC_OUTPUT)))
+
+    def test_live_marker_stage_framing_accepts_coalesced_and_fragmented_reads(self):
+        def actor_for(chunks):
+            actor = object.__new__(f.InitialActor)
+            actor.pending, actor.records = bytearray(), []
+            remaining = iter(chunks)
+            def read(unused_deadline):
+                actor.pending.extend(next(remaining))
+            actor._read = read
+            return actor
+        for key, marker in (('bind', f.RETURNING_EXEC_OUTPUT[0]), ('bind_sent', None),
+                            ('cancelled', f.RETURNING_EXEC_OUTPUT[1])):
+            stage = self.row['returning_exec_controls'][key]
+            wire = ((marker + '\n') if marker else '').encode() + c.encoded(stage)
+            for chunks in ([wire], [wire[:7], wire[7:len(wire) // 2], wire[len(wire) // 2:]]):
+                with self.subTest(stage=key, fragments=len(chunks)):
+                    actor = actor_for(chunks)
+                    self.assertEqual(actor.receive_returning_exec_stage(marker=marker), stage)
+                    self.assertFalse(actor.pending)
+        stage = c.encoded(self.row['returning_exec_controls']['cancelled'])
+        expected = (f.RETURNING_EXEC_OUTPUT[1] + '\n').encode()
+        for wire in (stage, (f.RETURNING_EXEC_OUTPUT[0] + '\n').encode() + stage,
+                     expected + expected + stage, expected + stage + b'{}\n'):
+            with self.subTest(wire=wire), self.assertRaises(ValueError):
+                actor_for([wire]).receive_returning_exec_stage(marker=f.RETURNING_EXEC_OUTPUT[1])
+
+    def test_final_result_rejects_reused_attempt_or_unretired_predecessor_state(self):
+        for path, change in (
+                (('attempt_b', 'attempt'), 1),
+                (('attempt_a', 'rpc', 'cancel', 'sent_replies'), 0),
+                (('attempt_a', 'weak_domain_expired'), False),
+                (('checkpoint', 'memory_owner_same'), False),
+                (('attempt_a', 'source_size'), self.row['replacement_image']['bytes'] + 1),
+                (('attempt_b', 'source_sha256'), 'f' * 64),
+                (('replacement_submission', 'seal_attempted'), True)):
+            with self.subTest(path=path):
+                changed = copy.deepcopy(self.result)
+                target = changed['cases'][-1]['native']['returning_exec_observation']
+                for key in path[:-1]:
+                    target = target[key]
+                target[path[-1]] = change
+                with self.assertRaises(ValueError):
+                    f.validate_result(changed, self.binding)
+        # Matching A/B content must still join the independently bound image.
+        changed = copy.deepcopy(self.result)
+        for key in ('attempt_a', 'attempt_b'):
+            changed['cases'][-1]['native']['returning_exec_observation'][key]['source_sha256'] = 'f' * 64
+        with self.assertRaises(ValueError):
+            f.validate_result(changed, self.binding)
+
+    def test_stages_reject_wrong_identity_order_and_missing_cancellation(self):
+        for phase, field, value in (('bind', 'process_identity', 99), ('bind_sent', 'thread_identity', 9),
+                ('bind_sent', 'phase', 'returning-exec-cancelled'), ('cancelled', 'cancel_replies', 0),
+                ('cancelled', 'weak_attempt_expired', False), ('cancelled', 'attempt', True)):
+            with self.subTest(phase=phase, field=field):
+                changed = copy.deepcopy(self.row['returning_exec_controls'])
+                changed[phase][field] = value
+                with self.assertRaises(ValueError):
+                    f.validate_returning_exec_controls(changed, self.row['initial_image_memory_handoff'])
+
+    def test_native_return_rejects_wrong_error_abi_order_and_generation(self):
+        for path, value in ((('audit_arch',), 0x40000003), (('exit', 'return_value'), -errno.ENOENT),
+                (('exit', 'stop_index'), 4), (('arm', 'seconds'), 6), (('generation',), 4),
+                (('guest_transaction_qualified',), True)):
+            with self.subTest(path=path):
+                changed = copy.deepcopy(self.row['native_exec_return_observation'])
+                target = changed
+                for key in path[:-1]:
+                    target = target[key]
+                target[path[-1]] = value
+                with self.assertRaises(ValueError):
+                    f.validate_native_exec_return(changed, self.row['returning_exec_controls'],
+                        self.row['initial_image_memory_handoff'], self.row['native_exec_observation'])
+
+    def test_controller_keeps_bind_sent_held_and_releases_retry_after_native_return(self):
+        model = ScriptedController(self.row['returning_exec_controls'], self.row['native_exec_return_observation'])
+        result = {}
+        f.observe_returning_exec_controls(model, model, self.row['initial_image_memory_handoff'], result)
+        self.assertEqual(model.actions, [
+            ('receive', 'returning-exec-bind', f.RETURNING_EXEC_OUTPUT[0], False),
+            ('hold', 3), ('arm', 3, errno.E2BIG, True), ('release', b'B', True),
+            ('receive', 'returning-exec-bind-sent', None, True), ('resume', 3),
+            ('receive', 'returning-exec-cancelled', f.RETURNING_EXEC_OUTPUT[1], False),
+            ('receipt', False), ('release', b'R', False)])
+        self.assertEqual(result['returning_exec_controls'], self.row['returning_exec_controls'])
+        self.assertEqual(result['native_exec_return_observation'], self.row['native_exec_return_observation'])
+        self.assertEqual(result['replacement_output'], list(f.RETURNING_EXEC_OUTPUT[:2]))
+
+    def test_controller_does_not_release_retry_after_invalid_stage_or_native_return(self):
+        for failure in ('bind_sent', 'cancelled', 'native_return'):
+            with self.subTest(failure=failure):
+                stages, receipt = copy.deepcopy(self.row['returning_exec_controls']), copy.deepcopy(self.row['native_exec_return_observation'])
+                if failure == 'native_return':
+                    receipt['exit']['return_value'] = -errno.ENOENT
+                else:
+                    stages[failure]['thread_identity'] = 9
+                model = ScriptedController(stages, receipt)
+                result = {}
+                with self.assertRaises(ValueError):
+                    f.observe_returning_exec_controls(model, model, self.row['initial_image_memory_handoff'], result)
+                self.assertNotIn(('release', b'R', False), model.actions)
+                self.assertFalse(model.held)
+                self.assertIn('returning_exec_controls', result)
+
+
+if __name__ == '__main__':
+    unittest.main()

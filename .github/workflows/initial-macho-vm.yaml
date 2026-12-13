@@ -55,6 +55,7 @@ jobs:
           set -euo pipefail
           python3 -I -B tests/installed-library-metadata.py
           python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+          python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
           timeout -s KILL 180 sh src/external/darlingserver/tests/run-readonly-filesystem-protocol.sh
           DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" timeout -s KILL 180 \
             sh src/external/darlingserver/tests/run-open-file-description.sh

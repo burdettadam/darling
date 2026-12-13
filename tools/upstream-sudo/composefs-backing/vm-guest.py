@@ -209,7 +209,8 @@ def run():
             ordinary_replacement=value.get('initial_macho', {}).get('ordinary_replacement', False),
             ordinary_replacement_closed_stderr=value.get('initial_macho', {}).get('ordinary_replacement_closed_stderr', False),
             ordinary_inverse_lifetime=value.get('initial_macho', {}).get('ordinary_inverse_lifetime', False),
-            ordinary_replacement_refusal=value.get('initial_macho', {}).get('ordinary_replacement_refusal', False))
+            ordinary_replacement_refusal=value.get('initial_macho', {}).get('ordinary_replacement_refusal', False),
+            ordinary_returning_exec=value.get('initial_macho', {}).get('ordinary_returning_exec', False))
         words = Path('/proc/cmdline').read_text().split()
         require(shared.boot_marker(words, 'darling.composefs_vm') == value['nonce'] and
                 shared.boot_marker(words, 'darling.composefs_input_sha256') == sha256(raw),

@@ -560,6 +560,29 @@ class ServerRecovery(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 recovery.build_evidence(self.args, contract, self.builder)
 
+    def test_returning_exec_recovery_requires_separate_profile_and_submission_build_proof(self):
+        # These source/build models validate packaging only, never guest cancellation.
+        inventory = self.submission_model()
+        contract, _ = self.package(inventory)
+        selection = {'ordinary_replacement': True, 'ordinary_returning_exec': True}
+        contract.update(format=5, initial_macho=selection)
+        result = recovery.build_evidence(self.args, contract, self.builder)
+        self.assertTrue(result['validated'])
+        self.assertFalse(result['binary_reproduced'])
+        for change in ({'ordinary_replacement': False}, {'ordinary_returning_exec': 1},
+                       {'ordinary_returning_exec': None}, {'ordinary_replacement_closed_stderr': True},
+                       {'ordinary_context_lifecycle': True}, {'predecessor_native_destruction': True},
+                       {'ordinary_inverse_lifetime': True}, {'ordinary_replacement_refusal': True}):
+            contract['initial_macho'] = {**selection, **change}
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                recovery.build_evidence(self.args, contract, self.builder)
+        del inventory['initial_macho']['native_submission_link']
+        del inventory['generated_inputs']['native-submission-link.json']
+        contract, _ = self.package(inventory)
+        contract.update(format=5, initial_macho=selection)
+        with self.assertRaisesRegex(ValueError, 'selected returning exec lacks its bound native submission link proof'):
+            recovery.build_evidence(self.args, contract, self.builder)
+
     def test_pinned_xnu_image_names_retain_exact_git_blob_binding(self):
         entries = recovery.tree_files(self.fixture.root / 'src/external/xnu',
                                       self.fixture.commits['src/external/xnu'])
