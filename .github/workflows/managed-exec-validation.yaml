@@ -115,6 +115,7 @@ jobs:
           if [[ "$MANAGED_EXEC_PROFILE" == returning ]]; then
             check_seconds=60
             run_check returning-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
+            run_check namespace-failure-transport python3 -I -B tools/upstream-sudo/erofs-backing/test-native-namespace-failure.py
             run_check returning-reply-link python3 -I -B tools/upstream-sudo/server-startup/test-build.py \
               NativeSubmissionLink NativeDeallocationLink
             run_check returning-reply-recovery python3 -I -B tools/upstream-sudo/composefs-backing/test-server-recovery.py \

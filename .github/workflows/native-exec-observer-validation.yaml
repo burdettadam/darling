@@ -44,6 +44,12 @@ jobs:
           set -euo pipefail
           python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py -v
 
+      - name: Check namespace failure diagnostics with a real child pipe
+        timeout-minutes: 1
+        run: |
+          set -euo pipefail
+          timeout -s KILL 30 python3 -I -B tools/upstream-sudo/erofs-backing/test-native-namespace-failure.py -v
+
       - name: Record the scope of this run
         if: always()
         env:

@@ -281,6 +281,32 @@ def send(descriptor, value):
         data = data[count:]
 
 
+def namespace_failure_frame(error):
+    """A bounded diagnostic from the child, never a qualifying receipt."""
+    raw = (type(error).__name__ + ': ' + str(error)).encode('ascii', 'backslashreplace')
+    return {'format': 1, 'scope': 'namespace-child-exception', 'status': 'failed',
+            'error': raw[:1024].decode('ascii'), 'truncated': len(raw) > 1024}
+
+
+def checked_namespace_result(result, exit_code):
+    """Reject any failure frame, regardless of result data and exit status."""
+    require(type(exit_code) is int, 'namespace exit code is not an integer')
+    if exit_code:
+        if (isinstance(result, dict) and set(result) ==
+                {'format', 'scope', 'status', 'error', 'truncated'} and
+                type(result['format']) is int and result['format'] == 1 and
+                result['scope'] == 'namespace-child-exception' and
+                result['status'] == 'failed' and isinstance(result['error'], str) and
+                0 < len(result['error']) <= 1024 and result['error'].isascii() and
+                type(result['truncated']) is bool):
+            raise ValueError('namespace supervisor failed (exit ' + str(exit_code) +
+                             '): ' + result['error'])
+        raise ValueError('namespace supervisor failed (exit ' + str(exit_code) + ')')
+    require(isinstance(result, dict) and result.get('scope') != 'namespace-child-exception',
+            'namespace failure frame cannot qualify')
+    return result
+
+
 def terminate(pid, pidfd):
     if not select.select([pidfd], [], [], 0)[0]:
         try:
@@ -707,19 +733,34 @@ def isolated(root, fixture, uid, gid, *, operation=None, observation_seconds=95,
                 send(writer, value)
                 os.close(writer)
                 os._exit(0)
-            except BaseException:
-                # Never unwind a namespace child's error into the parent's
-                # fixture cleanup. PID 1 exit retires any remaining children.
+            except BaseException as error:
+                # An exception must not pass qualification. Preserve one bounded
+                # failure record; a killed child cannot construct this record.
+                try:
+                    send(writer, namespace_failure_frame(error))
+                except BaseException:
+                    pass
                 os._exit(1)
         os.close(writer)
         writer = None
         descriptor = os.pidfd_open(pid)
         require(select.select([reader], [], [], observation_seconds)[0], 'namespace observation deadline expired')
-        result = shared.receive(reader, limit=262144)
+        try:
+            result = shared.receive(reader, limit=262144)
+        except (OSError, ValueError) as error:
+            # Keep exact exit status if the child died before its JSON record.
+            if select.select([descriptor], [], [], 10)[0]:
+                waited, status = os.waitpid(pid, 0)
+                reaped = waited == pid
+                require(reaped, 'namespace supervisor not reaped after transport loss')
+                raise ValueError('namespace protocol ended after child exit ' +
+                                 str(os.waitstatus_to_exitcode(status)) + ': ' + str(error)) from error
+            raise
         require(select.select([descriptor], [], [], 10)[0], 'namespace completion deadline expired')
-        status = os.waitpid(pid, 0)[1]
-        reaped = True
-        require(os.waitstatus_to_exitcode(status) == 0, 'namespace supervisor failed')
+        waited, status = os.waitpid(pid, 0)
+        reaped = waited == pid
+        require(reaped, 'namespace supervisor not reaped after its record')
+        result = checked_namespace_result(result, os.waitstatus_to_exitcode(status))
         result['namespace_reaped'] = True
         return result
     finally:
