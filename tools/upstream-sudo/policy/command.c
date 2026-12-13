@@ -29,6 +29,12 @@
 #error "Closed-stderr acceptance requires the ordinary caller or replacement target"
 #endif
 
+#if defined(DARLING_POLICY_RETURNING_EXEC) && \
+    (!defined(DARLING_POLICY_ORDINARY_REPLACEMENT) || defined(DARLING_POLICY_REPLACEMENT_TARGET) || \
+     defined(DARLING_POLICY_REPLACEMENT_CLOSED_STDERR))
+#error "Returning-exec acceptance requires the ordinary caller with all standard streams open"
+#endif
+
 #if defined(DARLING_POLICY_ORDINARY_REPLACEMENT) || defined(DARLING_POLICY_REPLACEMENT_TARGET)
 #include <errno.h>
 #include <fcntl.h>
@@ -1754,6 +1760,78 @@ static int ordinary_replacement_command(int closed_stderr)
 }
 #endif
 
+#ifdef DARLING_POLICY_RETURNING_EXEC
+static int ordinary_replacement_returning_exec_command(void)
+{
+    static const char expected[] = "Darling startup input\n";
+    static const char error_marker[] = "MACH_STARTUP_STDERR\n";
+    const pid_t predecessor = getpid();
+    struct stat streams[3];
+    int descriptor_flags[3], status_flags[3];
+    char input[sizeof(expected) - 1], token, process[32];
+    char *const arguments[] = {"/bin/replacement", "replacement-post", process, NULL};
+    char *const environment[] = {"DARLING_REPLACEMENT_FIXTURE=ordinary-v1", NULL};
+    int length = snprintf(process, sizeof(process), "%ld", (long)predecessor);
+    if (predecessor <= 0 || length <= 0 || (size_t)length >= sizeof(process) || !replacement_identity())
+        return replacement_failure("returning-exec initial identity");
+    if (replacement_read(input, sizeof(input)) != 0 || memcmp(input, expected, sizeof(input)) != 0)
+        return replacement_failure("returning-exec initial input");
+    for (int descriptor = 0; descriptor < 3; ++descriptor) {
+        descriptor_flags[descriptor] = fcntl(descriptor, F_GETFD);
+        status_flags[descriptor] = fcntl(descriptor, F_GETFL);
+        if (fstat(descriptor, &streams[descriptor]) != 0 || !S_ISFIFO(streams[descriptor].st_mode) ||
+                descriptor_flags[descriptor] != 0 || status_flags[descriptor] < 0 ||
+                (status_flags[descriptor] & O_ACCMODE) != (descriptor == STDIN_FILENO ? O_RDONLY : O_WRONLY))
+            return replacement_failure("returning-exec initial standard streams");
+    }
+    if (write(STDERR_FILENO, error_marker, sizeof(error_marker) - 1) != (ssize_t)(sizeof(error_marker) - 1) ||
+            puts("MACH_ORDINARY_EXEC_PRE ids=1 taint_clear=1 input=1") < 0 || fflush(stdout) != 0)
+        return replacement_failure("returning-exec pre-exec marker");
+    if (replacement_read(&token, 1) != 0 || token != 'E')
+        return replacement_failure("returning-exec pre-exec release");
+
+    /* Keep the real managed target and argument pointers through preparation.
+     * The native observer must independently establish E2BIG after Bind; this
+     * guest result alone does not qualify the cancellation transaction. An
+     * unavailable limit or allocation fails instead of simulating an error. */
+    const long limit = sysconf(_SC_ARG_MAX);
+    if (limit <= 0 || limit > 8 * 1024 * 1024)
+        return replacement_failure("returning-exec argument limit");
+    const size_t argument_length = (size_t)limit + 1;
+    char *payload = malloc(argument_length + 1);
+    if (!payload)
+        return replacement_failure("returning-exec argument allocation");
+    memset(payload, 'x', argument_length);
+    payload[argument_length] = '\0';
+    char *const oversized_arguments[] = {arguments[0], arguments[1], process, payload, NULL};
+    errno = 0;
+    const int result = execve(arguments[0], oversized_arguments, environment);
+    const int failed = errno;
+    free(payload);
+    if (result != -1 || failed != E2BIG) {
+        errno = failed;
+        return replacement_failure("returning-exec error result");
+    }
+    if (getpid() != predecessor || !replacement_identity())
+        return replacement_failure("returning-exec predecessor identity");
+    for (int descriptor = 0; descriptor < 3; ++descriptor) {
+        struct stat state;
+        if (fstat(descriptor, &state) != 0 || state.st_dev != streams[descriptor].st_dev ||
+                state.st_ino != streams[descriptor].st_ino || state.st_mode != streams[descriptor].st_mode ||
+                fcntl(descriptor, F_GETFD) != descriptor_flags[descriptor] ||
+                fcntl(descriptor, F_GETFL) != status_flags[descriptor])
+            return replacement_failure("returning-exec predecessor standard streams");
+    }
+    if (puts("MACH_ORDINARY_EXEC_RETURN errno=E2BIG same_pid=1 ids=1 taint_clear=1 streams=1") < 0 ||
+            fflush(stdout) != 0)
+        return replacement_failure("returning-exec post-error marker");
+    if (replacement_read(&token, 1) != 0 || token != 'R')
+        return replacement_failure("returning-exec retry release");
+    execve(arguments[0], arguments, environment);
+    return replacement_failure("returning-exec retry execve");
+}
+#endif
+
 #ifdef DARLING_POLICY_REPLACEMENT_TARGET
 static int ordinary_replacement_post(int argc, char **argv)
 {
@@ -1804,6 +1882,10 @@ int main(int argc, char **argv)
 {
 #ifdef DARLING_POLICY_REPLACEMENT_TARGET
     return ordinary_replacement_post(argc, argv);
+#endif
+#ifdef DARLING_POLICY_RETURNING_EXEC
+    if (argc == 2 && strcmp(argv[1], "caller-ordinary-replacement-returning-exec") == 0)
+        return ordinary_replacement_returning_exec_command();
 #endif
 #ifdef DARLING_POLICY_ORDINARY_REPLACEMENT
     if (argc == 2 && strcmp(argv[1], "caller-ordinary-replacement") == 0)
