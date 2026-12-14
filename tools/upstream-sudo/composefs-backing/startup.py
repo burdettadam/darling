@@ -73,11 +73,12 @@ VOLUME_ID = 'a7' + '00' * 14 + '31'
 # paths, with an independent digest. No source observation is discarded.
 DETAIL_FIELDS = ('build', 'external_objects', 'command', 'commands', 'instance', 'owner',
                  'remove_ref', 'live_gc', 'retired_gc', 'namespace_only_gc', 'selector')
+PRIORITIZED_LAYOUTS = ('frequency', 'launches', 'builds')
 
 
 def compact_details(value, *, grouping=None):
     require('detail_table' not in value, 'startup detail table already exists')
-    prioritize = grouping in ('frequency', 'launches')
+    prioritize = grouping in PRIORITIZED_LAYOUTS
     # Only the final passes consider shorter strings and paths that can
     # still save space under the 24-byte reference estimate below.
     minimum_size = 25 if prioritize else 32
@@ -149,13 +150,21 @@ def compact_details(value, *, grouping=None):
         # The metadata pass runs only after command grouping missed the
         # namespace budget. Even short lists can fit this table while the
         # inline instance and publication records still overflow the receipt.
-        if grouping == 'metadata' or len(table) > MAX_DETAIL_ENTRIES or len(encoded(table)) > MAX_RESULT:
+        if (grouping in ('metadata', 'builds') or len(table) > MAX_DETAIL_ENTRIES or
+                len(encoded(table)) > MAX_RESULT):
             # Grouping complete lists can retire flat entries that were
             # referenced only inside them. Measure the actual table again
             # before using the remaining space for single launch commands.
             grouped, _ = pack(chosen)
             launches = field_values('command', rows)
-            groups = [launches, commands] if grouping == 'launches' else [commands, launches]
+            groups = [commands, launches]
+            if grouping == 'launches':
+                groups = [launches, commands]
+            elif grouping == 'builds':
+                # A build repeats object paths and digests across generations.
+                # Give it table space before the probes, which can still use
+                # the command list envelope. Keep each build intact.
+                groups = [launches, field_values('build', rows), commands]
             if grouping == 'metadata' or prioritize:
                 # Long probe lists compete with smaller per-case records.
                 # Group those records first so their common structure can
@@ -299,12 +308,12 @@ def _pack_inline_commands(value, *, probe_rows=False, retry_budget=None):
 
 def _startup_layouts(value, original, budget):
     metadata = None
-    for grouping in ('commands', 'metadata', 'frequency', 'launches'):
+    for grouping in ('commands', 'metadata', *PRIORITIZED_LAYOUTS):
         candidate = compact_details(dict(original), grouping=grouping)
         table = candidate['detail_table']
         if len(table) > MAX_DETAIL_ENTRIES or len(encoded(table)) > MAX_RESULT:
             return
-        prioritize = grouping in ('frequency', 'launches')
+        prioritize = grouping in PRIORITIZED_LAYOUTS
         level = zlib.Z_BEST_COMPRESSION if prioritize else zlib.Z_DEFAULT_COMPRESSION
         compact_detail_table(candidate, budget=budget, level=level)
         if grouping == 'commands' and len(encoded(candidate)) > budget:
@@ -313,10 +322,10 @@ def _startup_layouts(value, original, budget):
             metadata = candidate
         if prioritize and len(encoded(candidate)) > budget:
             # Mixed retirement delays can fill the table with probe lists.
-            # Only those lists have a second envelope, so the last attempt
-            # reserves table space for launch arguments before probe lists.
+            # Only those lists have a second envelope, so the final attempts
+            # reserve table space for launch arguments and then builds.
             candidate = _pack_inline_commands(candidate, probe_rows=True,
-                retry_budget=budget if grouping == 'launches' else None)
+                retry_budget=budget if grouping in ('launches', 'builds') else None)
         yield candidate
         # Preserve the existing fallback for partly grouped lists before
         # trying a different order for the limited flat table.

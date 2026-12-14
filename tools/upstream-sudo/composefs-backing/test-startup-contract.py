@@ -806,6 +806,12 @@ class ExactDetailCompaction(unittest.TestCase):
         self.assertEqual(api._pack_inline_commands(launch, probe_rows=True, retry_budget=size), ordinary)
         self.check_namespace_roundtrip(original, other=250 * 1024 - 48 * 1024 - (size - 1), expect_overflow=True)
 
+    def test_build_records_fit_alongside_mixed_retirement_probes(self):
+        # Vary list sizes in reverse order so different cases compete for the
+        # flat table. Leave 90 KiB for startup after the other failure records.
+        original = self.publication_receipt(range(26, 26 - len(api.CASES), -1))
+        self.check_namespace_roundtrip(original, other=(250 - 48 - 90) * 1024, expect_overflow=True)
+
     def check_full_retirement_namespace(self, count, *, precise_timings=False, processes=False):
         original = self.source_shaped_receipt(object_count=count, retired_attempts=26)
         if processes:
