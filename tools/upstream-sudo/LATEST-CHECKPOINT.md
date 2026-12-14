@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Upstream descriptor cleanup regression
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Test tooling and documentation only.
+
+[Darling `a4c3b963a6da1695500c1d35cec320218029fa93`](https://github.com/burdettadam/darling/commit/a4c3b963a6da1695500c1d35cec320218029fa93)
+retains XNU `4ea7f9a079dd9a7b1d029145858f4c086d248996` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Both Darwin builds of unmodified sudo 1.9.17p2
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` selected the
+  `proc_pidinfo` path and close-on-exec flags. The optional
+  [`--closefrom` link check](../../tests/mldr/exec-transition.md)
+  linked upstream's regression in both layouts. All 47 probe imports
+  had staged providers. The original parser check covered 40 imports.
+  A fallback object, unrelated probe and mixed layout each failed.
+- In a separate unprivileged Linux replay, upstream's five checks passed
+  across seven wrapper builds normally and under ASan/UBSan. The fixture
+  checked that the pipe flags started clear and ended at FD_CLOEXEC with
+  both ends still usable. It used the native phase of each build, Darling
+  pipe and fcntl handlers and the self-list helper with a host adapter.
+  This does not exercise guest libproc or managed descriptor inheritance.
+
+Live guest returning exec, cancellation and retry, child retirement,
+installed CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · Last matched returning-exec marker
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
