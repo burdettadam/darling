@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Fit delayed retirement records in a failed namespace report
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `d8c271c97e1e7dfddd68184079751d20e0157d08`](https://github.com/burdettadam/darling/commit/d8c271c97e1e7dfddd68184079751d20e0157d08)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Eight local models with mixed retirement delays, varying probe timings,
+  incomplete cleanup and full peer budgets exceeded 256000 bytes even after
+  regrouping. The smallest previous layouts required 256154–256254 bytes.
+- [Startup packing](composefs-backing/startup.py) now retries compression
+  of the remaining command lists only when the final layout is too large.
+  Fitting encodings, all decoder checks and both size limits are unchanged.
+- All eight models crossed a Linux pipe in 255810–255918 bytes. The restored
+  records matched the input and retained failed status. The focused startup
+  and selection recovery suites passed 59 tests. The 90 VM inputs now hash
+  to `615b224a0e88ab66d5f08ded698123271030d03245539218e3861d95af7c6173`.
+
+No live guest ran. The latest failed workflow did not return a complete
+namespace report. Actual report size, returning exec, cancellation and retry,
+child retirement, signal routing, installed CLI testing, runtime provider
+review and qualification remain open.
+
 ## 2026-12-14 · Verify the Linux signal mask across exec failure and retry
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
