@@ -8,11 +8,13 @@ import subprocess
 import tempfile
 
 
+MONITOR_CHANNEL = {'_send', '_recv', '_socketpair', '_fcntl', '_waitpid', '_sudo_ev_dispatch_v1'}
 EVENT_PROBES = {
     'event-timers': {'_alarm', '_getitimer', '_setitimer', '_sigaction'},
     'event-children': {'_waitpid', '_fork', '_raise'},
+    'event-monitor': MONITOR_CHANNEL | {'_fork', '_execve', '__NSGetExecutablePath'},
 }
-LIBC_EVENT_IMPORTS = {'___wait4', '_setitimer'}
+LIBC_EVENT_IMPORTS = {'___wait4', '_setitimer', '___sendto', '___recvfrom'}
 LIBC_PTY_IMPORTS = {'_open$NOCANCEL', '_close$NOCANCEL', '_stat$INODE64', '_ioctl'}
 PTY_TERMIOS = {'_tcgetattr', '_tcsetattr', '_cfgetispeed', '_cfgetospeed', '_cfsetispeed', '_cfsetospeed'}
 
@@ -125,8 +127,10 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
     event_imports = {path: symbols(path, '-u') for path in events}
     if events:
         paths.extend(events)
-        providers[libc].update({'_waitpid', '_alarm'})
-        providers[kernel].update(LIBC_EVENT_IMPORTS, {'_getitimer', '_pselect$DARWIN_EXTSN'})
+        providers['/usr/lib/system/libdyld.dylib'].add('__NSGetExecutablePath')
+        providers[libc].update({'_waitpid', '_alarm', '_send', '_recv', '_fork'})
+        providers[kernel].update(LIBC_EVENT_IMPORTS, {'_getitimer', '_pselect$DARWIN_EXTSN',
+                                                     '_socketpair', '_fcntl', '_execve'})
     pty_imports = set()
     if pty is not None:
         paths.append(pty)
@@ -187,7 +191,7 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
         check_bindings(pty, pty_imports, linked)
         print(f'Darwin PTY copy: {len(pty_imports)} imports covered, link only')
     if events:
-        check_kernel_bindings(libc_path, kernel, inputs[libc_path], LIBC_EVENT_IMPORTS, 'wait or timer')
+        check_kernel_bindings(libc_path, kernel, inputs[libc_path], LIBC_EVENT_IMPORTS, 'wait/timer/socket')
         check_events(inputs, cli, utility, event_imports, linked)
     if stream is not None:
         if not {'_sudo_parseln_v2', '_fdopen$DARWIN_EXTSN', '_fclose'} <= stream_imports:
@@ -228,19 +232,37 @@ def check_kernel_bindings(libc, kernel, imports, required, label):
 
 
 def check_events(inputs, cli, utility, event_imports, providers):
-    # The event backend uses pselect directly. The pinned libc implements
-    # waitpid and alarm through the kernel's cancelable wait4 and setitimer.
+    # The event backend uses pselect directly. The pinned libc wraps
+    # wait4, setitimer, sendto and recvfrom for the CLI and probes.
     if '_pselect$DARWIN_EXTSN' not in inputs[utility]:
         raise ValueError('expected Darwin pselect event backend')
     common = {'_sudo_ev_alloc_v2', '_sudo_ev_add_v2'}
     if not (common | {'_waitpid', '_alarm'}) <= inputs[cli]:
         raise ValueError('expected CLI event, child and alarm imports')
+    # The standalone probe forks directly. Both CLI objects use the
+    # utility's debug wrapper and must still use the same status channel.
+    if '_fork' not in inputs[utility]:
+        raise ValueError('expected utility fork import')
+    for name in ('exec_monitor.o', 'exec_pty.o'):
+        obj = cli.parent.parent / name
+        missing = (MONITOR_CHANNEL | {'_sudo_debug_fork_v1'}) - (symbols(obj, '-u') & inputs[cli])
+        if missing:
+            raise ValueError(f'{name} and CLI: missing monitor imports {sorted(missing)}')
     for path, symbols_used in event_imports.items():
         missing = (common | EVENT_PROBES[path.name]) - symbols_used
         if missing:
             raise ValueError(f'{path.name}: missing event imports {sorted(missing)}')
         check_bindings(path, symbols_used, providers)
         print(f'Darwin {path.name}: {len(symbols_used)} imports covered, link only')
+
+
+def check_monitor(probe):
+    definitions = symbols(probe, '--defined-only')
+    callbacks = {'_mon_errsock_cb', '_mon_signal_cb', '_backchannel_cb'}
+    if not callbacks <= definitions:
+        raise ValueError(f'missing monitor callbacks {sorted(callbacks - definitions)}')
+    if definitions & {'_exec_monitor', '_exec_cmnd_pty', '_exec_pty'}:
+        raise ValueError('monitor probe retained command execution paths')
 
 
 def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=None, events=(), pty=None):
@@ -340,7 +362,7 @@ def main():
     parser.add_argument('--closefrom', action='store_true',
                         help='also link the upstream closefrom regression and check descriptor imports')
     parser.add_argument('--events', action='store_true',
-                        help='also link the timer and child probes and check Darwin event dependencies')
+                        help='also link timer, child and monitor probes and check Darwin event dependencies')
     parser.add_argument('--pty', action='store_true',
                         help='also link the PTY copy and lookup probe and check Darwin terminal dependencies')
     args = parser.parse_args()
@@ -376,7 +398,15 @@ def main():
             directory = Path(__file__).resolve().parents[2] / 'tools/upstream-sudo'
             for name in EVENT_PROBES:
                 output = Path(tmp) / name
-                link(output, directory / (name + '.c'))
+                fixture = directory / (name + '.c')
+                if name == 'event-monitor':
+                    # Compile the private callbacks from unmodified sudo.
+                    # Drop unused command paths and their external references.
+                    link(output, '-I' + str(source / 'lib/util'), '-O1', '-Wno-unused-parameter',
+                         '-fvisibility=hidden', '-Wl,-dead_strip', fixture)
+                    check_monitor(output)
+                else:
+                    link(output, fixture)
                 events.append(output)
         pty = None
         if args.pty:

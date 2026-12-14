@@ -1,5 +1,5 @@
 /*
- * Linux host monitor regression. Build with the configured sudo source and
+ * Monitor regression. Build with the configured sudo source and
  * libsudo_util, using section GC to omit the command and policy paths.
  * Include the source to exercise its private callbacks without editing it.
  *
@@ -13,7 +13,8 @@
  *     -o event-monitor
  *   timeout -s KILL 5 ./event-monitor
  *
- * Run unprivileged. Each child targets this probe via /proc/self/exe.
+ * Run unprivileged. Each child targets this probe via /proc/self/exe
+ * on Linux or its dyld executable path on Darwin.
  * The retry belongs to the test child. The monitor sends its PID and
  * final outcome to sudo's PTY parent callback in the same test process.
  * This host test has no managed guest cancellation.
@@ -21,6 +22,14 @@
 #include <config.h>
 #include "exec_monitor.c"
 #include "exec_pty.c"
+
+#ifdef __APPLE__
+#include <limits.h>
+#include <mach-o/dyld.h>
+static char probe_path[PATH_MAX];
+#else
+static char probe_path[] = "/proc/self/exe";
+#endif
 
 #define CHECK(expr) do { if (!(expr)) { \
     fprintf(stderr, "FAIL line %d, %s\n", __LINE__, #expr); \
@@ -87,7 +96,7 @@ observe(int error)
 static void
 run_case(enum scenario scenario, char *large, int (*caller)(int))
 {
-    struct command_details details = { .command = "/proc/self/exe" };
+    struct command_details details = { .command = probe_path };
     struct command_status status = { CMD_INVALID, 0 }, received;
     struct monitor_closure mc;
     int channel[2], errors[2], evidence[2];
@@ -129,7 +138,7 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
                 _exit(4);
             close(evidence[1]);
         }
-        execve("/proc/self/exe", args, env);
+        execve(probe_path, args, env);
         error = errno;
         if (scenario == RETRY && error == E2BIG) {
             /* The failed exec must leave the monitor's error socket live.
@@ -138,7 +147,7 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
                 _exit(5);
             observe(error);
             args[1] = "--retried";
-            execve("/proc/self/exe", args, env);
+            execve(probe_path, args, env);
             error = errno;
         }
         if (send(errors[1], &error, sizeof(error), 0) != sizeof(error))
@@ -197,7 +206,7 @@ run_sudo_monitor(int (*caller)(int))
 static void
 check_lost_monitor(void)
 {
-    struct command_details details = { .command = "/proc/self/exe" };
+    struct command_details details = { .command = probe_path };
     struct command_status announced = { CMD_PID, getpid() };
     int channel[2];
 
@@ -222,6 +231,10 @@ main(int argc, char **argv)
     if (argc != 1)
         return argc == 2 && strcmp(argv[1], "--child") == 0 ? 37 : 2;
 
+#ifdef __APPLE__
+    uint32_t size = sizeof(probe_path);
+    CHECK(_NSGetExecutablePath(probe_path, &size) == 0 && probe_path[0] == '/');
+#endif
     limit = sysconf(_SC_ARG_MAX);
     CHECK(limit > 0);
     large = malloc((size_t)limit + 1);

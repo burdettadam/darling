@@ -280,19 +280,28 @@ and path from sudo's `get_process_ttyname` with `fstat` and `openpty`,
 and expects `ENOENT` whenever detached. The probe does no account lookup
 or ownership change. The Darwin check only links this probe.
 
-To include the command alarm and child status probes, add `--events`.
+To include the command alarm, child status and monitor probes, add `--events`.
 It works with either layout and can run alongside `--closefrom`.
 
 ```sh
 SUDO_LAYOUT=system python3 -I -B tests/mldr/check-sudo-parser-link.py --events --closefrom
 ```
 
-The checker links `event-timers.c` and `event-children.c` against the same
+The checker links `event-timers.c`, `event-children.c` and
+[`event-monitor.c`](../../tools/upstream-sudo/event-monitor.c) against the same
 utility as the CLI and checks every probe binding. It verifies the utility's
 Darwin `pselect` import and checks that the staged libc imports `___wait4`
 and `_setitimer` from the kernel library for this build's `waitpid` and
-`alarm` paths. Signal delivery, retry and child retirement still require
-guest execution.
+`alarm` paths. It also checks the `send` and `recv` wrappers' kernel
+bindings and the status channel imports in both CLI objects.
+
+The monitor probe compiles the private callbacks from the configured
+sudo source. The checker verifies that the monitor's error and signal
+callbacks and the PTY parent's status callback survive dead stripping
+while the command entry points are absent. The Darwin probe uses
+`_NSGetExecutablePath` for self-exec and requires an absolute path.
+The checker only links and inspects the probe. Signal delivery, retry
+and child retirement still require guest execution.
 
 For interpreter launches the fixture supplies a controlled root through
 the existing RPC stub and links the real interpreter path helper. It checks
