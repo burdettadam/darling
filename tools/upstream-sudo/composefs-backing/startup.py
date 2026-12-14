@@ -248,7 +248,14 @@ def compact_detail_table(value, *, budget=MAX_RESULT, level=zlib.Z_DEFAULT_COMPR
     return value
 
 
-def _pack_inline_commands(value):
+# Fixed order for compact_command_duplicates records only. A case can run
+# build, remove-ref, two retained lock/GC pairs and up to 26 locks plus GC.
+PROBE_FIELDS = ('label', 'argv', 'returncode', 'stderr', 'terminal_observed',
+                'elapsed_ms', 'stdout_bytes', 'stdout_sha256', 'stdout_json_at')
+MAX_PROBE_ROWS = 2 + 2 * 2 + 26 + 1
+
+
+def _pack_inline_commands(value, *, probe_rows=False):
     # Late retirement can fill the flat table before all command lists fit.
     # Keep the table unchanged. Only move the remaining inline lists, which
     # can still contain references to the same flat provenance entries.
@@ -256,12 +263,28 @@ def _pack_inline_commands(value):
         return value
     cases = {name: dict(row) for name, row in value['cases'].items()}
     lists = []
+    fields = set(PROBE_FIELDS)
     for name in CASES:
-        if name in cases and isinstance(cases[name].get('commands'), list):
-            lists.append([name, cases[name].pop('commands')])
+        if name not in cases or not isinstance(cases[name].get('commands'), list):
+            continue
+        commands = cases[name]['commands']
+        if probe_rows:
+            if not (0 < len(commands) <= MAX_PROBE_ROWS and
+                    all(isinstance(item, dict) and item.keys() == fields for item in commands)):
+                continue
+            commands = {'probe_rows_v1': [[item[key] for key in PROBE_FIELDS] for item in commands]}
+        cases[name]['commands'] = commands
+        lists.append([name, commands])
     if not lists:
         return value
-    return {**value, 'cases': cases, 'command_lists': _compressed_list(encoded(lists))}
+    if probe_rows and len(encoded({**value, 'cases': cases})) > MAX_RESULT:
+        return value
+    for name, _ in lists:
+        del cases[name]['commands']
+    raw = encoded(lists)
+    if len(raw) > MAX_RESULT:
+        return value
+    return {**value, 'cases': cases, 'command_lists': _compressed_list(raw)}
 
 
 def fit_startup_details(value, budget):
@@ -276,6 +299,10 @@ def fit_startup_details(value, budget):
         compact_detail_table(candidate, budget=budget, level=level)
         if grouping == 'commands' and len(encoded(candidate)) > budget:
             candidate = _pack_inline_commands(value)
+        if grouping == 'frequency' and len(encoded(candidate)) > budget:
+            # Last resort when even the intermediate inline records are too
+            # large. Keep every probe value and omit only repeated field names.
+            candidate = _pack_inline_commands(candidate, probe_rows=True)
         if len(encoded(candidate)) <= budget:
             require(encoded(expanded_details(candidate)) == encoded(original),
                     'startup command regrouping changed measured evidence')
@@ -388,11 +415,20 @@ def _restore_inline_commands(value):
     lists = _decoded_list(value, value['command_lists'])
     require(0 < len(lists) <= len(CASES), 'invalid startup command list count')
     cases = {name: dict(row) for name, row in value['cases'].items()}
+    positional = []
     for pair in lists:
         require(isinstance(pair, list) and len(pair) == 2, 'invalid startup command list entry')
         name, commands = pair
-        require(name in CASES and name in cases and 'commands' not in cases[name] and
-                isinstance(commands, list), 'invalid or repeated startup command list')
+        require(name in CASES and name in cases and 'commands' not in cases[name],
+                'invalid or repeated startup command list')
+        if isinstance(commands, dict):
+            require(set(commands) == {'probe_rows_v1'} and isinstance(commands['probe_rows_v1'], list) and
+                    0 < len(commands['probe_rows_v1']) <= MAX_PROBE_ROWS and
+                    all(isinstance(row, list) and len(row) == len(PROBE_FIELDS)
+                        for row in commands['probe_rows_v1']), 'invalid startup probe rows')
+            positional.append(name)
+        else:
+            require(isinstance(commands, list), 'invalid startup command list')
         cases[name]['commands'] = commands
     names = [name for name, commands in lists]
     require(names == sorted(names, key=CASES.index), 'startup command list order differs')
@@ -401,14 +437,15 @@ def _restore_inline_commands(value):
     # Enforce the original wire bound before decoding the flat table. Its
     # reference, depth and allocation checks apply to every restored list.
     require(len(encoded(restored)) <= MAX_RESULT, 'restored startup commands exceed their wire bound')
-    return restored
+    return restored, positional
 
 
 def expanded_details(value):
     """Restore exact measured detail before validating or inspecting a receipt."""
     require(isinstance(value, dict), 'startup lifecycle receipt is not an object')
+    positional = []
     if 'command_lists' in value:
-        value = _restore_inline_commands(value)
+        value, positional = _restore_inline_commands(value)
     table = _decoded_detail_table(value)
     require(isinstance(table, list) and len(table) <= MAX_DETAIL_ENTRIES, 'startup detail table exceeds its bound')
     sizes, depths, used = [], [], set()
@@ -454,6 +491,14 @@ def expanded_details(value):
         sizes.append(size)
         depths.append(depth)
     output = {key: child for key, child in value.items() if key != 'detail_table'}
+    if positional:
+        # Only unwrap the bounded rows from this envelope. Charge all field
+        # names and references to the normal expanded-size and depth checks.
+        output['cases'] = dict(output['cases'])
+        for name in positional:
+            case = output['cases'][name]
+            records = [dict(zip(PROBE_FIELDS, row)) for row in case['commands']['probe_rows_v1']]
+            output['cases'][name] = dict(case, commands=records)
     # Complete the allocation and depth preflight before making any expanded
     # copies. Count punctuation and keys once, and each reference's full value.
     size, unused_depth = measure(output, references='detail_table' in value)
@@ -473,7 +518,7 @@ def expanded_details(value):
             return [restore(child) for child in item]
         return item
     output['cases'] = {name: {key: restore(child) if key in DETAIL_FIELDS else child for key, child in row.items()}
-                       for name, row in value.get('cases', {}).items()}
+                       for name, row in output.get('cases', {}).items()}
     require(len(encoded(output)) == size + 1 <= MAX_EXPANDED_DETAILS,
             'startup restored detail size differs from its preflight')
     return output

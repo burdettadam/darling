@@ -698,9 +698,52 @@ class ExactDetailCompaction(unittest.TestCase):
     def test_frequent_probe_details_fit_with_millisecond_fractions(self):
         self.check_full_retirement_namespace(7, precise_timings=True)
 
-    def check_full_retirement_namespace(self, count, *, precise_timings=False):
+    @staticmethod
+    def add_process_records(row, index):
+        # Include the per-case fixture, instance_observation and Actor.finish
+        # shapes omitted from the smaller provenance-only transport models.
+        initial = row['initial']
+        root = row['fixture']['path']
+        row['fixture'].update(identity=[2049, 120001 + index], uid=0, gid=0, mode=0o700,
+                              object_limit=api.native.OBJECT_LIMIT, total_byte_limit=api.native.TOTAL_LIMIT)
+        if row['name'] != 'normal':
+            row['command'].append('--' + row['name'])
+        terminal = row['terminal']
+        terminal.setdefault('observed_helper', None)
+        terminal.setdefault('stderr', '')
+        terminal['stdout_records'] = 2
+        terminal['launchd'].update(pid=initial['launchd_pid'], adopted_by_observer=False, returncode=None)
+
+        def identity(uid):
+            return {'uids': [uid] * 4, 'gids': [uid] * 4, 'groups': [uid],
+                    'capabilities': dict.fromkeys(('CapInh', 'CapPrm', 'CapEff', 'CapAmb'), 0),
+                    'no_new_privileges': int(uid != 0)}
+
+        def descriptors(owner):
+            targets = {str(i): f'pipe:[{51000 + index * 10 + i}]' for i in range(3)}
+            targets['5'] = f'socket:[{52000 + index * 2 + int(owner)}]'
+            flags = {}
+            if owner:
+                targets.update({'6': root + '/tree-a', '7': root + '/legacy-prefix'})
+                flags = dict.fromkeys(('6', '7'), os.O_CLOEXEC | os.O_PATH | os.O_DIRECTORY)
+            return {'descriptors': list(map(int, targets)), 'targets': targets, 'flags': flags}
+
+        row['instance'] = {'namespace': {'device': 4, 'inode': 4026533000 + index},
+            'owner_credentials': identity(0), 'launchd_credentials': identity(1001),
+            'owner_descriptors': descriptors(True), 'launchd_descriptors': descriptors(False),
+            'launchd_waiting_before_mount': True, 'child_pid_namespace_init': True,
+            'real_startup_directories': True, 'slave_transition_in_existing_instance': True,
+            'shared_master_topology_reproduced': False}
+
+    def test_retirement_with_process_records_fits_both_transports(self):
+        self.check_full_retirement_namespace(7, precise_timings=True, processes=True)
+
+    def check_full_retirement_namespace(self, count, *, precise_timings=False, processes=False):
         authority = api.load('receipt_authority', HERE / 'authority.py')
         original = self.source_shaped_receipt(object_count=count, retired_attempts=26)
+        if processes:
+            for index, row in enumerate(original['cases'].values()):
+                self.add_process_records(row, index)
         if precise_timings:
             for index, row in enumerate(original['cases'].values()):
                 for number, command in enumerate(row['commands']):
@@ -720,7 +763,8 @@ class ExactDetailCompaction(unittest.TestCase):
         receipt = {'status': 'failed', 'initial_macho_joined': False, 'all_children_reaped': False,
                    'initial_macho': initial, 'startup': startup, 'padding': ''}
         receipt['padding'] = 'y' * (other + len(before) + len(api.encoded(initial)) - len(api.encoded(receipt)))
-        self.assertGreater(len(api.encoded(receipt)), 250 * 1024)
+        if not processes:
+            self.assertGreater(len(api.encoded(receipt)), 250 * 1024)
         expected = api.encoded({**receipt, 'startup': original})
         wire = api.encoded(authority.bounded_namespace_result(receipt, api))
         self.assertLessEqual(len(wire), 250 * 1024)
@@ -770,6 +814,36 @@ class ExactDetailCompaction(unittest.TestCase):
         with mock.patch.object(api.copy, 'deepcopy') as copying, self.assertRaisesRegex(ValueError, 'allocation bound'):
             api.expanded_details(packed)
         copying.assert_not_called()
+
+    def test_probe_rows_preserve_exact_fields_and_preflight(self):
+        record = {'argv': ['probe', 'object-lock'], 'label': 'composefs-4-object-lock',
+                  'stderr': '', 'returncode': 0, 'terminal_observed': True, 'elapsed_ms': 1.375,
+                  'stdout_bytes': 137, 'stdout_sha256': 'a' * 64, 'stdout_json_at': ['retired_gc', 'image_lock']}
+        cases = {'normal': {'commands': [record] * api.MAX_PROBE_ROWS},
+                 'helper-failure': {'commands': [dict(record, extra='keep me')]}}
+        # Give every packed row a real table reference so the preflight
+        # failure below can prove that no referenced data was copied.
+        argv = record['argv']
+        entry = {'value': argv, 'sha256': api.backing.sha256(api.encoded(argv))}
+        source = {'detail_table': [entry], 'cases': {
+            **cases, 'normal': {'commands': [dict(record, argv={'detail_ref': 0})] * api.MAX_PROBE_ROWS}}}
+        packed = api._pack_inline_commands(source, probe_rows=True)
+        self.assertEqual(packed['cases']['helper-failure'], cases['helper-failure'])
+        self.assertEqual(api.expanded_details(packed), {'cases': cases})
+        raw = api._decoded_list(packed, packed['command_lists'])
+        rows = raw[0][1]['probe_rows_v1']
+        self.assertEqual(rows[0], [source['cases']['normal']['commands'][0][key] for key in api.PROBE_FIELDS])
+        for bad in ([], rows + rows[:1], [rows[0][:-1]], [rows[0] + [False]], [None]):
+            frame = self.transport_envelope([['normal', {'probe_rows_v1': bad}]])
+            with self.assertRaisesRegex(ValueError, 'invalid startup probe rows'):
+                api.expanded_details(dict(packed, command_lists=frame))
+        with mock.patch.object(api, 'MAX_EXPANDED_DETAILS', len(api.encoded({'cases': cases})) - 1), \
+                mock.patch.object(api.copy, 'deepcopy') as copying, self.assertRaisesRegex(ValueError, 'bound'):
+            api.expanded_details(packed)
+        copying.assert_not_called()
+        rows[0][0] = {'detail_ref': 1}
+        with self.assertRaisesRegex(ValueError, 'reference'):
+            api.expanded_details(dict(packed, command_lists=self.transport_envelope(raw)))
 
     def test_last_retirement_observation_fits_before_namespace_assembly(self):
         original = self.source_shaped_receipt(retired_attempts=26)
