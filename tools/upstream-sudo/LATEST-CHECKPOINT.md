@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Darwin object checks for emulation and the loader
+
+[Darling `872f68e3dababe056d9a2700333aa769a223c441`](https://github.com/burdettadam/darling/commit/872f68e3dababe056d9a2700333aa769a223c441)
+pins [XNU `a5f9fe2a20de4ba47c4db8305101bc732561cb62`](https://github.com/burdettadam/darling-xnu/commit/a5f9fe2a20de4ba47c4db8305101bc732561cb62)
+with Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+Clang's strict implicit declaration check caught missing prototypes for
+`strcspn` in vchroot and `strcmp` and `memcpy` in VM sysctl. Added the
+declarations beside existing emulation declarations. Path handling,
+ownership and authorization logic are unchanged.
+
+Cross-compiled 99 selected emulation sources twice per profile using
+Clang 14, the pinned SDK headers, generated RPC and signal headers and
+a local build configuration. Both passes produced the same 198 x86_64
+Mach-O objects targeting macOS 11.0. Checked selected references for
+select, counted memory, TTY metadata and returning exec. The loader
+variant has no references from execve to the two returning exec helpers.
+Existing qualifier warnings in connect and posix_spawn remain.
+
+The Linux path suite passed 52 dirfd checks and compared 1,107 cases
+in each of the ordinary and sanitized runs, retaining three documented
+symlink-depth differences. Selected retry (18), returning contracts (10)
+and startup transport (49) passed locally. A full target link, guest
+returning exec, cancellation/retry, retirement and unchanged sudo
+qualification remain open. **NOT_QUALIFIED**. Production sudo and
+privilege activation remain disabled pending qualification and review.
+
 ## 2026-12-14 · Child status after a returning exec
 
 Tested [Darling `dc9dfdd81287f2b9908288d8cc15c95950b4239e`](https://github.com/burdettadam/darling/commit/dc9dfdd81287f2b9908288d8cc15c95950b4239e),
