@@ -1,5 +1,27 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Returning exec cancellation order
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. This change covers host tests only.
+
+[Darling `f18b1e3738d0aa68eb2280a9e59c215032673dcb`](https://github.com/burdettadam/darling/commit/f18b1e3738d0aa68eb2280a9e59c215032673dcb)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [selected retry test](../../tests/mldr/xnu-exec-transition.md#selected-ordinary-retry)
+  now runs listener-first and explicit-cancellation-first cleanup after
+  both a refused Bind and a Linux `E2BIG` return. In each order, the first
+  handler released the image and any bound environment outside the locks.
+  Two local controls retained an extra reference and failed as expected.
+- The default caller passed 187 checks. Both schedules passed with GCC,
+  Clang and GCC ASan/UBSan. The independent observer recorded the error
+  and a fresh replacement for each child. All 20 observer tests passed.
+
+The fixture controls Bind and scheduling and calls Server methods locally.
+Live guest returning exec, cancellation and retry, child retirement, installed
+CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · System-prefix sudo build and layout checks
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
