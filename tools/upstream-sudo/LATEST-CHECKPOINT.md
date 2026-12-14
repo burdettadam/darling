@@ -1,5 +1,26 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Measuring a refused namespace receipt
+
+[`53e1c292a921fb0c5b471df0f818edb503c1edf8`](https://github.com/burdettadam/darling/commit/53e1c292a921fb0c5b471df0f818edb503c1edf8)
+follows `0f65381c4a8f5afac4e31f915422e4afc75e548e`. Server and XNU pins are unchanged.
+
+If the aggregate still exceeds 256,000 bytes after regrouping, the child
+reports its total and the standalone canonical sizes of startup, source FD,
+Server startup and initial Mach-O. Missing sizes are null. A fixed set of
+status and cleanup fields accompanies the sizes. The parent still rejects
+the failure frame even if the child exits successfully.
+
+Local Linux checks passed across startup (66), Server recovery (33), selected
+VM contracts (8), initial Mach-O (97) and the five returning profile groups
+(31, overlapping). A separate synthetic overflow crossed a real child pipe
+with a 339-byte error and no payload text. No transport limit changed.
+
+**NOT_QUALIFIED**. The previous guest result cannot be reconstructed from
+the old failure. A new fixed-VM run must demonstrate the actual guest return,
+cancellation, retry and cleanup. Unmodified sudo still needs end-to-end
+qualification and review. Production sudo and privilege activation stay disabled.
+
 ## 2026-12-13 · Server cancellation during selected caller retry
 
 [`b6b12b9249c65279f51c67a486f9e936be3c573f`](https://github.com/burdettadam/darling/commit/b6b12b9249c65279f51c67a486f9e936be3c573f)
