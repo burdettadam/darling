@@ -1,5 +1,27 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Late returning-exec failure diagnostics
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No guest run or workflow changes.
+
+[Darling `49a186eca7e906597278adbfcc05b76df00925a0`](https://github.com/burdettadam/darling/commit/49a186eca7e906597278adbfcc05b76df00925a0)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- A modeled fifth-case failure reached 67,209 bytes and the local workflow
+  logger refused the 48 KiB export. The producer now shortens diagnostic
+  text only on oversized failed returning results. Original byte counts,
+  hashes, errors, cleanup outcomes and structured observations remain.
+  Completed results and fitting failures are unchanged. Structured evidence
+  alone exceeding the bound still causes export refusal.
+- All 91 focused tests passed. Four text variants produced failed results
+  between 49,147 and 49,150 bytes. Six local pipe replays preserved the
+  emitted results exactly, including failure status.
+
+Live guest returning exec, cancellation and retry, child retirement, installed
+CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · Returning report capacity during delayed cleanup
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
