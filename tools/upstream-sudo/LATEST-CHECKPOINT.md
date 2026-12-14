@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check both directions of sudo's terminal relay
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `69892949da82ce5a307bae30821ec4b5c3d4e288`](https://github.com/burdettadam/darling/commit/69892949da82ce5a307bae30821ec4b5c3d4e288)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [relay probe](event-relay.c) now uses both directions of unmodified
+  sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`'s PTY callbacks.
+  Input waits for raw mode. Each terminal in turn becomes readable and
+  writable in one wait. Cleanup flushes 512 bytes while leaving the next
+  line at the user terminal.
+- 120 native, 24 ordinary and 24 ASan/UBSan adapter trials passed. The
+  adapter observed two ready bits on each shared descriptor through
+  Darling pselect. Four controls dropped one readiness bit at a time.
+  Three more enabled input early, corrupted input or consumed the next
+  byte. The probe rejected all seven.
+
+These trials used synthetic data and Linux line disciplines. No command,
+plugin or guest was run by the relay. Live guest report size, returning
+exec, cancellation and retry, child retirement, installed CLI testing,
+provider review and qualification remain open.
+
 ## 2026-12-14 · Distinguish returning exec progress from cleanup errors
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
