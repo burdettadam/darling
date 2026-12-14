@@ -24,6 +24,15 @@ the header and the five case names in order. The reported statuses are
 claims from the log. A successful read establishes no guest or sudo
 qualification.
 
+- `marker_source` identifies the actor diagnostic or the saved replacement
+  output. The actor may have seen a marker before rejecting a later record.
+  When the actor marker is absent, the reader accepts only an exact ordered
+  prefix of the returning output. An unknown explicit marker stays unknown.
+- `case_errors` and `cleanup_errors` list the cases with each error field.
+  The same case can appear in both. Error text stays private.
+- `returning_retirement` reports the returning case's child, namespace and
+  fixture cleanup flags. Missing or nonboolean fields appear as `null`.
+  A reported `DONE` marker does not establish successful cleanup.
 - Add `--native-report /private/native.json` only with the complete original
   file. The reader checks its size and SHA-256 against the header and compares
   its initial result with the export. Without this file,

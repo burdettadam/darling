@@ -1031,6 +1031,49 @@ class ReturningDiagnostic(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'oversized'):
             self.reader.read_result(self.group())
 
+    def test_late_cleanup_preserves_output_and_separates_case_errors(self):
+        first, returning = self.result['cases'][0], self.result['cases'][-1]
+        first.update(status='failed', error='private failure', cleanup_error='private close')
+        del returning['actor_diagnostics'], returning['error']
+        returning.update(replacement_output=list(self.contract.RETURNING_EXEC_OUTPUT),
+                         cleanup_error='private root path', all_children_reaped=True,
+                         namespace_retired=True, prefix_fixture_removed=True, root_fixture_removed=False)
+        native = self.contract.encoded({'authority': {'initial_macho': self.result}})
+        raw, summary = self.reader.read_result(self.group(native=native), native)
+        self.assertEqual(raw, self.contract.encoded(self.result))
+        self.assertEqual(summary['reported_status'], 'failed')
+        self.assertEqual(summary['reported_last_marker'], 'DONE')
+        self.assertEqual(summary['marker_source'], 'replacement_output')
+        self.assertEqual(summary['case_errors'], [first['name']])
+        self.assertEqual(summary['cleanup_errors'], [first['name'], returning['name']])
+        self.assertEqual(summary['returning_retirement'], {
+            'all_children_reaped': True, 'namespace_retired': True,
+            'prefix_fixture_removed': True, 'root_fixture_removed': False})
+        self.assertNotIn('private', json.dumps(summary))
+
+    def test_marker_fallback_requires_an_exact_ordered_prefix(self):
+        row = self.result['cases'][-1]
+        lines = list(self.contract.RETURNING_EXEC_OUTPUT)
+        row.update(replacement_output=lines[:1], all_children_reaped=1,
+                   namespace_retired='private', prefix_fixture_removed=[])
+        _, summary = self.reader.read_result(self.group())
+        self.assertEqual(summary['reported_last_marker'], 'RETURN')
+        self.assertEqual(summary['marker_source'], 'actor')
+        self.assertTrue(all(value is None for value in summary['returning_retirement'].values()))
+        row['actor_diagnostics']['last_returning_marker'] = 'private'
+        self.assertIsNone(self.reader.read_result(self.group())[1]['reported_last_marker'])
+        del row['actor_diagnostics']
+        for count, name in enumerate(('PRE', 'RETURN', 'POST', 'DONE'), 1):
+            row['replacement_output'] = lines[:count]
+            self.assertEqual(self.reader.read_result(self.group())[1]['reported_last_marker'], name)
+        for bad in ([], lines[-1], [lines[-1]], lines[::-1], lines + lines[:1],
+                    [lines[0], lines[0]], [lines[0], 'private'], [{'private': True}]):
+            row['replacement_output'] = bad
+            _, summary = self.reader.read_result(self.group())
+            self.assertIsNone(summary['reported_last_marker'])
+            self.assertIsNone(summary['marker_source'])
+            self.assertNotIn('private', json.dumps(summary))
+
 
 if __name__ == '__main__':
     unittest.main()

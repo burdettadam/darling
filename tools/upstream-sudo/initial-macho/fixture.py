@@ -51,15 +51,10 @@ ENUMERATION = ('MACH_DIRECTORY_ENUMERATION entries=102 libc=1 fdopendir=1 nested
 PATH_QUERIES = ('MACH_PATH_QUERIES readlink=1 readlinkat=1 counts=1 faults=1 anchors=1 cwd=1 '
                 'access=1 credentials=1 groups=1 traversal=1 nofollow=1 readonly=1 cleanup=1')
 STAT = 'MACH_READONLY_STAT device=301 uid=999 gid=888 size=42 generation=57 identity_stable=1 birth_absent=1 guard_fault=1 short_copy=1 legacy_parity=1 alias_survives_close=1 dispatch=1 invalid_fd=1 native_pipe=1 native_alias=1 native_refusals=1 path_stat=1 typed_path_stat=1 path_stat_dispatch=1 cwd_path_stat=1'
-REPLACEMENT_OUTPUT = (
-    'MACH_ORDINARY_EXEC_PRE ids=1 taint_clear=1 input=1',
-    'MACH_ORDINARY_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 taint_clear=1',
-    'MACH_ORDINARY_EXEC_DONE stdin_eof=1')
+REPLACEMENT_OUTPUT = contract.REPLACEMENT_OUTPUT
 CLOSED_STDERR_OUTPUT = (REPLACEMENT_OUTPUT[0], REPLACEMENT_OUTPUT[1] + ' stderr_closed=1', REPLACEMENT_OUTPUT[2])
-RETURNING_EXEC_OUTPUT = (REPLACEMENT_OUTPUT[0],
-    'MACH_ORDINARY_EXEC_RETURN errno=E2BIG same_pid=1 ids=1 taint_clear=1 streams=1',
-    *REPLACEMENT_OUTPUT[1:])
-RETURNING_MARKERS = dict(zip(RETURNING_EXEC_OUTPUT, ('PRE', 'RETURN', 'POST', 'DONE')))
+RETURNING_EXEC_OUTPUT = contract.RETURNING_EXEC_OUTPUT
+RETURNING_MARKERS = contract.RETURNING_MARKERS
 NATIVE_TRUE = ('actual_server_loop', 'original_child_checkin', 'actual_process_thread',
                'guest_root_credentials', 'selected_owner_retained', 'client_reaped', 'registries_retired')
 CASE_TRUE = ('initial_descriptor_contract', 'independent_startup_observed', 'same_uid_sibling_refused',

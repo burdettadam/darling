@@ -54,6 +54,23 @@ def diagnostic_lines(raw):
     return header, (group[1] + '\n').encode('ascii')
 
 
+def returning_marker(row):
+    # A rejected record can leave the actor one marker ahead of the saved
+    # output. A late teardown failure can leave only the output itself.
+    diagnostics = row.get('actor_diagnostics', {})
+    if not isinstance(diagnostics, dict):
+        return None, None
+    if 'last_returning_marker' in diagnostics:
+        marker = diagnostics['last_returning_marker']
+        if marker in c.RETURNING_MARKERS.values():
+            return marker, 'actor'
+        return None, None
+    output = row.get('replacement_output')
+    if isinstance(output, list) and output and tuple(output) == c.RETURNING_EXEC_OUTPUT[:len(output)]:
+        return c.RETURNING_MARKERS[output[-1]], 'replacement_output'
+    return None, None
+
+
 def read_result(raw, native=None):
     header, payload = diagnostic_lines(raw)
     result = c.canonical_object(payload)
@@ -83,11 +100,16 @@ def read_result(raw, native=None):
     require(result.get('status') in ('failed', 'completed') and
             all(row.get('status') in ('failed', 'completed') for row in cases),
             'unexpected returning diagnostic status')
-    diagnostics = cases[-1].get('actor_diagnostics')
-    marker = diagnostics.get('last_returning_marker') if isinstance(diagnostics, dict) else None
+    returning = cases[-1]
+    marker, source = returning_marker(returning)
+    retirement = ('all_children_reaped', 'namespace_retired', 'prefix_fixture_removed', 'root_fixture_removed')
     return payload, {'scope': 'diagnostic-only', 'native_report_matched': native is not None,
                      'initial_result': c.reference(payload), 'reported_status': result['status'],
-                     'reported_last_marker': marker if marker in ('PRE', 'RETURN', 'POST', 'DONE') else None,
+                     'reported_last_marker': marker, 'marker_source': source,
+                     'case_errors': [row['name'] for row in cases if 'error' in row],
+                     'cleanup_errors': [row['name'] for row in cases if 'cleanup_error' in row],
+                     'returning_retirement': {key: returning[key] if type(returning.get(key)) is bool else None
+                                              for key in retirement},
                      'case_status': {row['name']: row['status'] for row in cases}}
 
 

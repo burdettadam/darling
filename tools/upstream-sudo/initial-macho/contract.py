@@ -21,6 +21,14 @@ CLOSED_STDERR_CASE = 'ordinary-replacement-closed-stderr'
 INVERSE_LIFETIME_CASE = 'ordinary-replacement-inverse-lifetime'
 REFUSAL_CASE = 'ordinary-replacement-capture-refused'
 RETURNING_EXEC_CASE = 'ordinary-replacement-returning-exec'
+REPLACEMENT_OUTPUT = (
+    'MACH_ORDINARY_EXEC_PRE ids=1 taint_clear=1 input=1',
+    'MACH_ORDINARY_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 taint_clear=1',
+    'MACH_ORDINARY_EXEC_DONE stdin_eof=1')
+RETURNING_EXEC_OUTPUT = (REPLACEMENT_OUTPUT[0],
+    'MACH_ORDINARY_EXEC_RETURN errno=E2BIG same_pid=1 ids=1 taint_clear=1 streams=1',
+    *REPLACEMENT_OUTPUT[1:])
+RETURNING_MARKERS = dict(zip(RETURNING_EXEC_OUTPUT, ('PRE', 'RETURN', 'POST', 'DONE')))
 ORDINARY_CASES = (REPLACEMENT_CASE, CLOSED_STDERR_CASE, INVERSE_LIFETIME_CASE, REFUSAL_CASE, RETURNING_EXEC_CASE)
 REPLACEMENT_IMAGE = 'replacement'
 MAX_FILE = 64 * 1024**2
