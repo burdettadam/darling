@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Link the sudo monitor callbacks for Darwin
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `f8d95d3fafbacf5f43b35f9ad21625110b700ed2`](https://github.com/burdettadam/darling/commit/f8d95d3fafbacf5f43b35f9ad21625110b700ed2)
+retains XNU `8618562e2a8b296193929a5787ab440d71c94150` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [Darwin event diagnostic](../../tests/mldr/exec-transition.md)
+  now links [the monitor fixture](event-monitor.c) from unchanged sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`. Both layouts retained
+  the three monitor and parent callbacks, omitted the command entry
+  points and resolved 54 monitor imports. Each rejected 19 simulated
+  monitor mismatches and 12 existing event mismatches.
+- The cached core and CLI builds based on
+  `f810128d7feec690f38f55ed6decb31e05319217` rebuilt 51 XNU and
+  68 loader objects per profile. The kernel and dyld import and export
+  sets were unchanged. Both layouts passed with the refreshed CLI kernel.
+- Normal and sanitized Linux tests passed 48 status exchanges and
+  16 XNU same-child retries with a modeled peer. The fixture detected
+  a changed PID or exit status. No Darwin program ran.
+
+Live guest receipt size, returning exec, cancellation and retry, child
+retirement, installed CLI testing, runtime provider review and qualification
+remain open.
+
 ## 2026-12-14 · Preserve startup diagnostics during delayed retirement
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
