@@ -318,11 +318,14 @@ utility as the CLI and checks every probe binding. It verifies the utility's
 Darwin `pselect` import and checks that the staged libc imports `___wait4`
 and `_setitimer` from the kernel library for this build's `waitpid` and
 `alarm` paths. It also checks the `send` and `recv` wrappers' kernel
-bindings and the status channel imports in both CLI objects.
+bindings and the status channel imports in both CLI objects. The monitor
+probe requires `killpg`, `setpgid`, `getpgid` and `sigwait`. The checker
+verifies libc's `___kill` and libsystem_pthread's `___sigwait` kernel bindings.
 
 The monitor probe compiles the private callbacks from the configured
-sudo source. The checker verifies that the monitor's error and signal
-callbacks and the PTY parent's status callback survive dead stripping
+sudo source. The checker verifies that the monitor's error, signal and
+backchannel callbacks and the PTY parent's status and forwarding callbacks
+survive dead stripping
 while the command entry points are absent. The Darwin probe uses
 `_NSGetExecutablePath` for self-exec and requires an absolute path.
 The checker only links and inspects the probe. Signal delivery, retry

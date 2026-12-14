@@ -1182,7 +1182,8 @@ static int check_kernel_retry(int argc, char** argv) {
 #endif
 #endif
 #ifdef DARLING_TEST_SUDO_MONITOR
-    if (!failures) observer_gate(STDIN_FILENO, 'D', 'Q');
+    extern void monitor_replacement(int fd);
+    if (!failures) monitor_replacement(STDIN_FILENO);
 #endif
     return failures != 0;
 }

@@ -14,9 +14,10 @@ EVENT_PROBES = {
     'event-timers': {'_alarm', '_getitimer', '_setitimer', '_sigaction',
                      '_sudo_ev_loop_v1', '_sudo_ev_pending_v2'},
     'event-children': {'_waitpid', '_fork', '_raise'},
-    'event-monitor': MONITOR_CHANNEL | {'_fork', '_execve', '__NSGetExecutablePath'},
+    'event-monitor': MONITOR_CHANNEL | {'_fork', '_execve', '__NSGetExecutablePath',
+                                      '_setpgid', '_getpgid', '_killpg', '_sigwait'},
 }
-LIBC_EVENT_IMPORTS = {'___wait4', '_setitimer', '___sendto', '___recvfrom'}
+LIBC_EVENT_IMPORTS = {'___wait4', '_setitimer', '___sendto', '___recvfrom', '___kill'}
 LIBC_PTY_IMPORTS = {'_open$NOCANCEL', '_close$NOCANCEL', '_stat$INODE64', '_ioctl'}
 PTY_TERMIOS = {'_tcgetattr', '_tcsetattr', '_cfgetispeed', '_cfgetospeed', '_cfsetispeed', '_cfsetospeed'}
 
@@ -248,9 +249,12 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
     if events:
         paths.extend(events)
         providers['/usr/lib/system/libdyld.dylib'].add('__NSGetExecutablePath')
-        providers[libc].update({'_waitpid', '_alarm', '_send', '_recv', '_fork'})
+        pthread = '/usr/lib/system/libsystem_pthread.dylib'
+        providers[pthread] = {'_sigwait'}
+        providers[libc].update({'_waitpid', '_alarm', '_send', '_recv', '_fork', '_killpg'})
         providers[kernel].update(LIBC_EVENT_IMPORTS, {'_getitimer', '_pselect$DARWIN_EXTSN',
-                                                     '_socketpair', '_fcntl', '_execve'})
+                                                     '_socketpair', '_fcntl', '_execve',
+                                                     '_setpgid', '_getpgid', '___sigwait'})
     pty_imports = set()
     if pty is not None:
         paths.append(pty)
@@ -316,6 +320,8 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
         print(f'Darwin PTY copy: {len(pty_imports)} imports covered, link only')
     if events:
         check_kernel_bindings(libc_path, kernel, inputs[libc_path], LIBC_EVENT_IMPORTS, 'wait/timer/socket')
+        pthread_path = root / pthread.lstrip('/')
+        check_kernel_bindings(pthread_path, kernel, symbols(pthread_path, '-u'), {'___sigwait'}, 'sigwait')
         check_events(inputs, cli, utility, event_imports, linked)
     if stream is not None:
         if not {'_sudo_parseln_v2', '_fdopen$DARWIN_EXTSN', '_fclose'} <= stream_imports:
@@ -351,12 +357,13 @@ def platform_aliases(root, libc, rows, imports):
     return {symbol for symbol, target in aliases.items() if target in exports}
 
 
-def check_kernel_bindings(libc, kernel, imports, required, label):
-    if kernel not in dependencies(libc) or not required <= imports:
-        raise ValueError(f'expected libc {label} imports from libsystem_kernel')
-    actual = {(library, symbol) for library, symbol in bindings(libc) if symbol in required}
+def check_kernel_bindings(consumer, kernel, imports, required, label):
+    source = 'libc' if consumer.name == 'libsystem_c.dylib' else consumer.name
+    if kernel not in dependencies(consumer) or not required <= imports:
+        raise ValueError(f'expected {source} {label} imports from libsystem_kernel')
+    actual = {(library, symbol) for library, symbol in bindings(consumer) if symbol in required}
     if actual != {('libsystem_kernel', symbol) for symbol in required}:
-        raise ValueError(f'unexpected libc {label} binding')
+        raise ValueError(f'unexpected {source} {label} binding')
 
 
 def check_events(inputs, cli, utility, event_imports, providers):
@@ -386,7 +393,8 @@ def check_events(inputs, cli, utility, event_imports, providers):
 
 def check_monitor(probe):
     definitions = symbols(probe, '--defined-only')
-    callbacks = {'_mon_errsock_cb', '_mon_signal_cb', '_backchannel_cb'}
+    callbacks = {'_mon_errsock_cb', '_mon_signal_cb', '_backchannel_cb',
+                 '_fwdchannel_cb', '_mon_backchannel_cb'}
     if not callbacks <= definitions:
         raise ValueError(f'missing monitor callbacks {sorted(callbacks - definitions)}')
     if definitions & {'_exec_monitor', '_exec_cmnd_pty', '_exec_pty'}:

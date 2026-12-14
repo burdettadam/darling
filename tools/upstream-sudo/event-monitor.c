@@ -36,7 +36,7 @@ static char probe_path[] = "/proc/self/exe";
     exit(1); \
 } } while (0)
 
-/* No controlling terminal, process group management or command teardown. */
+/* No controlling terminal or command teardown. */
 int io_fds[6];
 void
 terminate_command(pid_t pid, bool group)
@@ -124,6 +124,71 @@ replacement_ready(int fd, enum scenario scenario, pid_t child)
         after.pid == child && after.error == 0;
 }
 
+/* Only the replacement joins this group. Never signal the invoking group. */
+void
+monitor_replacement(int fd)
+{
+    sigset_t blocked;
+    char step;
+    alarm(4);
+    CHECK(setpgid(0, 0) == 0 && getpgrp() == getpid());
+    CHECK(sigemptyset(&blocked) == 0 && sigaddset(&blocked, SIGUSR1) == 0 &&
+        sigaddset(&blocked, SIGUSR2) == 0 && sigprocmask(SIG_BLOCK, &blocked, NULL) == 0);
+    CHECK(signal(SIGUSR1, SIG_DFL) != SIG_ERR && signal(SIGUSR2, SIG_DFL) != SIG_ERR);
+#ifdef DARLING_TEST_SUDO_MONITOR
+    CHECK(write(fd, "D", 1) == 1);
+#else
+    observe(0);
+#endif
+    for (int i = 0; i < 2; i++) {
+        int signo = 0;
+        CHECK(read(STDIN_FILENO, &step, 1) == 1 && step == 'S');
+        CHECK(sigwait(&blocked, &signo) == 0);
+        CHECK(write(fd, &signo, sizeof(signo)) == sizeof(signo));
+    }
+    CHECK(read(STDIN_FILENO, &step, 1) == 1 && step == 'Q');
+}
+
+static bool
+forward_signals(struct monitor_closure *mc, int parent, int evidence)
+{
+    struct exec_closure ec;
+    struct command_details details = *mc->details;
+    struct command_status status = { CMD_INVALID, 0 };
+    struct user_details user = { 0 };
+    const int signals[] = { SIGUSR2, SIGUSR1 };
+    bool ok = true;
+
+    CHECK(mc->cmnd_pid > 1 && mc->cmnd_pid != getpgrp() &&
+        getpgid(mc->cmnd_pid) == mc->cmnd_pid);
+    init_exec_closure(&ec, &status, &details, &user, getpid(), getpgrp());
+    ec.evbase = sudo_ev_base_alloc();
+    CHECK(ec.evbase != NULL && TAILQ_EMPTY(&monitor_messages));
+    ec.fwdchannel_event = sudo_ev_alloc(parent, SUDO_EV_WRITE, fwdchannel_cb, &ec);
+    mc->backchannel_event = sudo_ev_alloc(mc->backchannel, SUDO_EV_READ | SUDO_EV_PERSIST,
+        mon_backchannel_cb, mc);
+    CHECK(ec.fwdchannel_event && mc->backchannel_event);
+    CHECK(sudo_ev_add(mc->evbase, mc->backchannel_event, NULL, false) == 0);
+    schedule_signal(&ec, signals[0]);
+    schedule_signal(&ec, signals[1]);
+    CHECK(sudo_ev_loop(ec.evbase, SUDO_EVLOOP_ONCE) == 0);
+    CHECK(TAILQ_EMPTY(&monitor_messages) && status.type == CMD_INVALID);
+    for (int i = 0; i < 2; i++) {
+        int delivered;
+        if (sudo_ev_loop(mc->evbase, SUDO_EVLOOP_ONCE | SUDO_EVLOOP_NONBLOCK) != 0 ||
+                mc->cstat->type != CMD_INVALID || write(evidence, "S", 1) != 1 ||
+                !read_evidence(evidence, &delivered, sizeof(delivered)) || delivered != signals[i]) {
+            ok = false;
+            break;
+        }
+    }
+    sudo_ev_free(mc->backchannel_event);
+    mc->backchannel_event = NULL;
+    sudo_ev_free(ec.fwdchannel_event);
+    sudo_ev_base_free(ec.evbase);
+    return ok;
+}
+
 static void
 run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
 {
@@ -134,6 +199,7 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
     const bool report = scenario == REPORT_ERROR || scenario == CALLER_ERROR;
     int channel[2], errors[2], evidence[2];
     bool rollback_verified = false, eof_while_live = false, error_exit_verified = false;
+    bool forwarded = false;
     pid_t child;
 
     CHECK(socketpair(AF_UNIX, SOCK_STREAM, 0, channel) == 0);
@@ -237,6 +303,10 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
                 fcntl(errors[0], F_GETFD) == -1 && errno == EBADF &&
                 status.type == CMD_INVALID && mc.cmnd_pid == child &&
                 waitpid(child, NULL, WNOHANG) == 0;
+            if (eof_while_live)
+                forwarded = forward_signals(&mc, channel[1], evidence[0]);
+        }
+        if (forwarded) {
             CHECK(write(evidence[0], "Q", 1) == 1);
         } else {
             /* Fail the release but let the monitor reap the child. */
@@ -249,6 +319,8 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
         CHECK(error_exit_verified);
     if (scenario == CALLER_RETRY)
         CHECK(rollback_verified);
+    if (retry)
+        CHECK(eof_while_live && forwarded);
     CHECK(!sudo_ev_pending(mc.errsock_event, SUDO_EV_READ, NULL));
     CHECK(send_status(channel[0], &status) == sizeof(status));
     CHECK(status.type == CMD_INVALID);
@@ -272,8 +344,6 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
     sudo_ev_base_free(mc.evbase);
     CHECK(close(channel[0]) == 0);
     CHECK(close(channel[1]) == 0);
-    if (retry)
-        CHECK(eof_while_live);
 }
 
 #ifdef DARLING_TEST_SUDO_MONITOR
@@ -285,6 +355,7 @@ run_sudo_monitor(int (*caller)(int, bool))
     run_case(CALLER_RETRY, NULL, caller);
     puts("PASS sudo monitor observed an open, empty error socket after cancellation");
     puts("PASS sudo monitor observed error socket EOF before replacement exit");
+    puts("PASS sudo monitor forwarded both queued signals to the replacement group");
     puts("PASS sudo monitor reaped the XNU retry child with exit 0");
     return 0;
 }
@@ -311,9 +382,7 @@ main(int argc, char **argv)
     char *large;
 
     if (argc == 2 && strcmp(argv[1], "--retried") == 0) {
-        char release;
-        observe(0);
-        CHECK(read(STDIN_FILENO, &release, 1) == 1 && release == 'Q');
+        monitor_replacement(STDOUT_FILENO);
         return 37;
     }
     if (argc != 1)
