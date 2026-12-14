@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Observe child status through Darling wait4
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `642a8d00a4c7d411d626efd7f4976c4e1401d500`](https://github.com/burdettadam/darling/commit/642a8d00a4c7d411d626efd7f4976c4e1401d500)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [monitor test](../../tests/mldr/xnu-exec-transition.md) previously
+  used Linux libc for all waits. The optional `--xnu-wait` path compiles
+  Darling's wait4, option, signal and errno conversions and routes the
+  unmodified sudo monitor's waitpid calls through them. Linux waitid
+  independently observes the stop and the failed child's exit.
+- Host tests at sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  passed with libc and with XNU. Both selected retirement orders passed
+  with XNU under ASan and UBSan. The error case retained E2BIG after exit
+  1. The retry observed a live child, a SIGTTIN stop, successful resume
+  and exit 0. Both children ended with ECHILD. Dropping the stop record
+  or flipping the recorded exit code caused the expected test failure.
+- The fixture models parts of the Server interaction. It exercises direct
+  children without guest signal delivery, tracing or thread cancellation.
+
+Live report size, guest returning exec, cancellation and retry, retirement,
+signal routing, installed CLI and package behavior, runtime provider review
+and qualification remain open.
+
 ## 2026-12-14 · Inspect guest images in Debian archives
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
