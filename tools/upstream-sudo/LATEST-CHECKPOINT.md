@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check sudo's parent and monitor status exchange
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `8d11e41b8c16ba566db58010bd0bec53c47ad679`](https://github.com/burdettadam/darling/commit/8d11e41b8c16ba566db58010bd0bec53c47ad679)
+retains XNU `a717f0808e7ed39bff787b5f5e5be2ab1bce37e4` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [monitor probe](event-monitor.c) now feeds the PID and terminal
+  status from unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  into its PTY parent callback. Separate event loops in one host process
+  run both sides. The standalone build covered E2BIG, direct exit 37,
+  same-child retry exit 37 and ECONNRESET after a PID without final status.
+- In 24 normal and 24 ASan/UBSan trials, a local adapter exercised XNU
+  socketpair, send, receive, wait and pselect. The callbacks handled
+  injected EINTR and EAGAIN. The probe rejected a changed PID or exit code.
+- The [ordinary XNU retry](../../tests/mldr/xnu-exec-transition.md#native-sudo-monitor)
+  ran eight times normally and eight under sanitizers. The original error
+  socket survived E2BIG and closed on replacement. The parent received
+  the expected PID and exit zero. Three conflicting mode selections failed.
+
+Linux supplied the kernel and the XNU retry used a modeled peer. No guest,
+installed sudo CLI or policy ran. Live receipt size, returning exec,
+cancellation and retry, child retirement, installed CLI testing, provider
+review and qualification remain open.
+
 ## 2026-12-14 · Preserve native phase deadlines across signal interruptions
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
