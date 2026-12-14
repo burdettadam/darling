@@ -374,6 +374,28 @@ class InstalledSelectorEvidence(unittest.TestCase):
 
 
 class ExactDetailCompaction(unittest.TestCase):
+    def test_flat_trials_measure_nested_choices_without_reencoding_receipts(self):
+        # Cross both index-width boundaries, including escaped JSON, and
+        # hide each repeated leaf behind a candidate parent.
+        leaves = [str(i) + '"\n\u2603' * 35 for i in range(101)]
+        parents = [{'arg': leaf} for leaf in leaves]
+        source = {'cases': {'normal': {'build': parents + copy.deepcopy(parents),
+                                       'commands': leaves + leaves}}}
+        encode = api.encoded
+        receipts = 0
+
+        def counted(item):
+            nonlocal receipts
+            if isinstance(item, dict) and 'detail_table' in item:
+                receipts += 1
+            return encode(item)
+
+        with mock.patch.object(api, 'encoded', counted):
+            packed = api.compact_details(dict(source))
+        self.assertEqual([entry['value'] for entry in packed['detail_table']], leaves)
+        self.assertEqual(api.expanded_details(packed), source)
+        self.assertLessEqual(receipts, 2)
+
     def test_packing_trials_reuse_source_encodings(self):
         first = {'argv': ['probe', 'x' * 240], 'ok': True}
         second = copy.deepcopy(first)

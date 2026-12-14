@@ -88,7 +88,11 @@ def compact_details(value, *, grouping=None):
     # canonical keys local to this call. Equal objects still share an entry
     # by encoded value, and every occurrence still contributes to counts.
     detail_keys = {}
+    # In a flat-table trial a reference hides its entire subtree. Record
+    # the next position after each subtree in the same order as pack().
+    spans = []
     def visit(item):
+        start = None
         if isinstance(item, (dict, list, str)):
             if isinstance(item, dict):
                 require('detail_ref' not in item, 'reserved startup detail reference in source data')
@@ -97,12 +101,17 @@ def compact_details(value, *, grouping=None):
                 counts[raw] += 1
                 original = originals.setdefault(raw, item)
                 detail_keys[id(item)] = detail_keys.get(id(original), raw)
+                if not grouping:
+                    start = len(spans)
+                    spans.append(None)
         if isinstance(item, dict):
             for child in item.values():
                 visit(child)
         elif isinstance(item, list):
             for child in item:
                 visit(child)
+        if start is not None:
+            spans[start] = (detail_keys[id(item)], len(spans))
     for row in value.get('cases', {}).values():
         for field in DETAIL_FIELDS:
             if field in row:
@@ -202,8 +211,30 @@ def compact_details(value, *, grouping=None):
         value.update(grouped)
         return value
 
-    best, references = pack(chosen)
-    best_size = len(encoded(best))
+    # Measure changes from an empty table. Replacing a subtree saves its
+    # canonical length minus the reference length (including index digits).
+    # A table entry's trailing LF pays for a comma except on the first entry.
+    baseline = len(encoded({**value, 'cases': value.get('cases', {}), 'detail_table': []}))
+    entry_sizes = {raw: len(encoded(entry(raw))) for raw in chosen}
+    ref_sizes = [len(encoded({'detail_ref': index})) for index in range(len(chosen))]
+
+    def measure(selection):
+        size = baseline
+        references = {}
+        pos = 0
+        while pos < len(spans):
+            raw, end = spans[pos]
+            if raw not in selection:
+                pos += 1
+                continue
+            if raw not in references:
+                size += entry_sizes[raw] - (0 if references else 1)
+                references[raw] = len(references)
+            size += ref_sizes[references[raw]] - len(raw)
+            pos = end
+        return size, references
+
+    best_size, references = measure(chosen)
     considered = set(references)
     best_references = references
     # Flat table entries retain their children verbatim. A repeated parent can
@@ -211,12 +242,10 @@ def compact_details(value, *, grouping=None):
     # used choice once, largest first, and keep only a strictly smaller complete
     # encoding. Table values and the decoder's allocation bounds stay unchanged.
     for raw in sorted(references, key=lambda item: (-len(item), item)):
-        candidate, candidate_references = pack(chosen - {raw})
-        candidate_size = len(encoded(candidate))
+        candidate_size, candidate_references = measure(chosen - {raw})
         if candidate_size < best_size:
             chosen.remove(raw)
-            best, best_size = candidate, candidate_size
-            best_references = candidate_references
+            best_size, best_references = candidate_size, candidate_references
     # Finish the original pass before considering children it exposed. Starting
     # from that result and accepting only smaller complete encodings preserves
     # its size guarantee. Each selected value is considered at most once.
@@ -225,12 +254,13 @@ def compact_details(value, *, grouping=None):
         raw = min(pending, key=lambda item: (-len(item), item))
         pending.remove(raw)
         considered.add(raw)
-        candidate, candidate_references = pack(chosen - {raw})
-        candidate_size = len(encoded(candidate))
+        candidate_size, candidate_references = measure(chosen - {raw})
         if candidate_size < best_size:
             chosen.remove(raw)
-            best, best_size = candidate, candidate_size
+            best_size = candidate_size
             pending.update(set(candidate_references) - considered)
+    best, _ = pack(chosen)
+    require(len(encoded(best)) == best_size, 'startup detail trial size differs from final encoding')
     value.update(best)
     return value
 
