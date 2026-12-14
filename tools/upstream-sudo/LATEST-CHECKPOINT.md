@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check sudo event dependencies against the refreshed kernel
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `98e54e2c8a43e4b24cf85f231275bfd645071e0f`](https://github.com/burdettadam/darling/commit/98e54e2c8a43e4b24cf85f231275bfd645071e0f)
+retains XNU `fa664bdae3589e9de0e979cca8181db1e9803adf` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [Darwin link check](../../tests/mldr/exec-transition.md) now accepts
+  `--events`. The earlier check accepted a simulated missing `___wait4`
+  kernel export. The new mode checks libc's wait and timer bindings, the
+  utility's pselect import and all 26 timer and 16 child probe imports.
+- Using cached build inputs from `f810128d7feec690f38f55ed6decb31e05319217`,
+  each core and CLI profile rebuilt 51 affected XNU objects and 68 mldr
+  objects. Both kernels and dyld binaries relinked with unchanged import
+  and export sets.
+- Both cached layouts of unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` passed the default, event and
+  combined event and closefrom checks using the refreshed CLI kernel.
+  All 24 simulated event mismatches and 36 prior negative controls were
+  rejected.
+
+This incremental link check did not install or execute a guest image.
+Guest receipt size, returning exec, cancellation and retry, child retirement,
+installed CLI testing, runtime provider review and qualification remain open.
+
 ## 2026-12-14 · Continue child cleanup after a failed wait
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
