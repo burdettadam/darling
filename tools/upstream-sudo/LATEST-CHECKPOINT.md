@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check live window changes on the sudo PTY relay
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `1e8f0d7b45d2170f0255a07b55afd17ed6bebf9a`](https://github.com/burdettadam/darling/commit/1e8f0d7b45d2170f0255a07b55afd17ed6bebf9a)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- [The relay probe](event-relay.c) invokes unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` functions
+  `sync_ttysize` and `log_winchange` in a child with a private session.
+  It checks row, column and pixel dimensions, callback signal masking,
+  explicit SIGWINCH delivery and suppression of duplicate updates. The
+  callback uses a local observer. No plugin or command is loaded.
+- The documented build passed, as did 24 native trials and 24 ordinary
+  and 24 ASan/UBSan trials with the host XNU adapter for PTY window
+  requests, read, write and pselect. Skipped resize, changed pixel count,
+  missing signal and duplicate signal controls all failed as expected.
+- Both Darwin builds reference ioctl, killpg and log_winchange in the PTY
+  object. Signal delivery here used Linux, and the probe calls the resize
+  handler directly. Guest signal routing and installed CLI behavior are open.
+
+Guest report size, returning exec, cancellation and retry, child retirement,
+runtime provider review and qualification remain open.
+
 ## 2026-12-14 · Record the guest zlib loaded by sudoers
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
