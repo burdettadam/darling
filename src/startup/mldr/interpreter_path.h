@@ -21,6 +21,34 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #define _MLDR_INTERPRETER_PATH_H_
 
 #include "loader.h"
+#include <darling-config.h>
+#include <string.h>
+
+/* Translate a host spelling for argv or executable_path. The input may
+ * already be in the output buffer. This does not resolve or open a path. */
+static inline bool mldr_unexpand_path(const struct load_results* lr, const char* path,
+		char* out, size_t capacity)
+{
+	size_t prefix = 0;
+	size_t root = lr->root_path_length;
+	if (root) {
+		while (root && lr->root_path[root - 1] == '/')
+			--root;
+		if (strncmp(path, lr->root_path, root) == 0 && (path[root] == '/' || path[root] == '\0')) {
+			path = path[root] ? path + root : "/";
+		} else {
+			prefix = sizeof(SYSTEM_ROOT) - 1;
+		}
+	}
+
+	size_t length = strlen(path);
+	if (prefix >= capacity || length >= capacity - prefix)
+		return false;
+	memmove(out + prefix, path, length + 1);
+	if (prefix)
+		memcpy(out, SYSTEM_ROOT, prefix);
+	return true;
+}
 
 /**
  * Called when argv[0] names an interpreter: converts it from a host path to a

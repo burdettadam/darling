@@ -70,13 +70,14 @@ static int unexpand(const char* root, const char* path, char* out, size_t out_si
 	return WEXITSTATUS(status);
 }
 
-// ROOT followed by `count` characters 'a'
+// The slash is part of the count after ROOT.
 static char* under_root(size_t count)
 {
 	size_t root_len = strlen(ROOT);
 	char* path = malloc(root_len + count + 1);
 	memcpy(path, ROOT, root_len);
 	memset(path + root_len, 'a', count);
+	if (count) path[root_len] = '/';
 	path[root_len + count] = '\0';
 	return path;
 }
@@ -89,6 +90,20 @@ int main(void)
 	check(unexpand(ROOT, ROOT "/usr/bin/perl", out, sizeof(out)) == 0
 		&& strcmp(out, "/usr/bin/perl") == 0,
 		"a path under the root loses the root");
+
+	check(unexpand(ROOT, ROOT "-tools/bin/sh", out, sizeof(out)) == 0
+		&& strcmp(out, SYSTEM_ROOT ROOT "-tools/bin/sh") == 0,
+		"a sibling with a common prefix keeps its complete host spelling");
+
+	check(unexpand(ROOT "///", ROOT "/bin/sh", out, sizeof(out)) == 0
+		&& strcmp(out, "/bin/sh") == 0,
+		"trailing slashes on the root leave the guest path absolute");
+
+	check(unexpand("/", "/bin/sh", out, sizeof(out)) == 0 && strcmp(out, "/bin/sh") == 0,
+		"the filesystem root preserves the leading slash");
+
+	check(unexpand(ROOT, ROOT, out, sizeof(out)) == 0 && strcmp(out, "/") == 0,
+		"the prefix root itself maps to slash");
 
 	check(unexpand(ROOT, "/usr/bin/python3", out, sizeof(out)) == 0
 		&& strcmp(out, SYSTEM_ROOT "/usr/bin/python3") == 0,
@@ -119,6 +134,15 @@ int main(void)
 	path[LIMIT + 1] = '\0';
 	check(unexpand(ROOT, path, out, sizeof(out)) == 1,
 		"a host path too long for SYSTEM_ROOT in front is rejected");
+	size_t host_limit = LIMIT - (sizeof(SYSTEM_ROOT) - 1);
+	path[host_limit + 1] = '\0';
+	check(unexpand(ROOT, path, out, sizeof(out)) == 1,
+		"one byte beyond the host path limit is rejected");
+	path[host_limit] = '\0';
+	check(unexpand(ROOT, path, out, sizeof(out)) == 0 && strlen(out) == LIMIT &&
+		!strncmp(out, SYSTEM_ROOT, sizeof(SYSTEM_ROOT) - 1) &&
+		!strcmp(out + sizeof(SYSTEM_ROOT) - 1, path),
+		"a host path that fits exactly retains the full spelling");
 	free(path);
 
 	if (failures)

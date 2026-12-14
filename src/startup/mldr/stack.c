@@ -26,6 +26,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "loader.h"
+#include "interpreter_path.h"
 #include <darling-config.h>
 #include "elfcalls/elfcalls.h"
 #if defined(GEN_64BIT) && DARLING_EMU_GUEST_X86_64
@@ -208,25 +209,11 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 	// A selected replacement already carries the guest pathname spelling.
 	// Preserve either absolute or relative metadata without interpreting it
 	// as a host path under the separate native loader runtime root.
-	if (lr->root_path && !lr->exec_path_is_guest)
+	if (lr->root_path && !lr->exec_path_is_guest &&
+			!mldr_unexpand_path(lr, executable_path, executable_buf, sizeof(executable_buf)))
 	{
-		exepath_len = strlen(executable_path);
-
-		if (strncmp(executable_path, lr->root_path, lr->root_path_length) == 0)
-		{
-			memmove(executable_buf, executable_path + lr->root_path_length, exepath_len - lr->root_path_length + 1);
-		}
-		else
-		{
-			if (exepath_len + sizeof(SYSTEM_ROOT) > sizeof(executable_buf))
-			{
-				fprintf(stderr, "File path was too big\n");
-				exit(1);
-			}
-			memmove(executable_buf + sizeof(SYSTEM_ROOT) - 1, executable_path, exepath_len + 1);
-			memcpy(executable_buf, SYSTEM_ROOT, sizeof(SYSTEM_ROOT) - 1);
-		}
-		executable_path = executable_buf;
+		fprintf(stderr, "File path was too big\n");
+		exit(1);
 	}
 
 	// printk(KERN_NOTICE "Stack top: %p\n", bprm->p);

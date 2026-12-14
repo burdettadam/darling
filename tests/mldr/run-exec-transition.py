@@ -152,7 +152,8 @@ def main():
         work = Path(temporary)
         staged = work / 'loader'
         (staged / 'elfcalls').mkdir(parents=True)
-        for relative in ['loader.h', 'stack.c', 'elfcalls/elfcalls.h', 'fat_slice.h', 'fat_slice.c',
+        for relative in ['loader.h', 'stack.c', 'interpreter_path.h', 'interpreter_path.c',
+                         'elfcalls/elfcalls.h', 'fat_slice.h', 'fat_slice.c',
                          'image_protection.h', 'image_protection.c']:
             (staged / relative).write_text(read('src/startup/mldr/' + relative))
         if external_emulator:
@@ -204,7 +205,9 @@ def main():
         sanitize = (['-fsanitize=address,undefined', '-fno-omit-frame-pointer', '-fno-sanitize-recover=undefined']
                     if args.sanitize else [])
         command += sanitize
-        helper = [str(staged / 'initial_image.c')] if initial_image else []
+        helper = [str(staged / 'interpreter_path.c')]
+        if initial_image:
+            helper.append(str(staged / 'initial_image.c'))
         if external_emulator:
             helper += [str(staged / 'emu/emu_external.c'), str(staged / 'exec_target.c')]
         subprocess.run(command + helper + [str(fixture), '-o', str(work / 'test')], check=True, timeout=30)

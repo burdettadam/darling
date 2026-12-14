@@ -30,6 +30,7 @@
 #pragma GCC diagnostic pop
 #include <darlingserver/exec-transition.h>
 #include "loader.h"
+#include "interpreter_path.h"
 #include "elfcalls/elfcalls.h"
 #if MLDR_HAS_EXTERNAL_EMULATOR
 #include "emu/emu_external.h"
@@ -270,7 +271,6 @@ static void load(const char* path, int architecture, bool dylinker, char** argv,
     image_loaded = true;
     event('I');
 }
-static void vchroot_unexpand_interpreter(struct load_results* lr) { (void)lr; }
 #if MLDR_HAS_PTRAUTH_RESULT
 static bool maybe_disable_ptrauth(bool arm64e) {
     arguments_ok &= arm64e == mldr_load_results.arm64e && !stack_ready;
