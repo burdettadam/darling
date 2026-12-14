@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Non-PTY suspension and terminal handoff
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No guest or sudo executable ran.
+
+[Darling `1b094b6bb47ba08ef915e4de6fefcd34026768e2`](https://github.com/burdettadam/darling/commit/1b094b6bb47ba08ef915e4de6fefcd34026768e2)
+pins [XNU `e746523ebd62a6a23827abc7fad0249cafc52502`](https://github.com/burdettadam/darling-xnu/commit/e746523ebd62a6a23827abc7fad0249cafc52502).
+Server remains at `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Replayed unchanged suspend_parent.c and the non-PTY monitor from sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` on the host. All 48 ordinary
+  and 48 sanitized trials passed. SIGSTOP and SIGTSTP suspended the parent.
+  SIGTTIN and SIGTTOU prompted foreground handoff. Checks covered resume,
+  command status, reaping and cleanup.
+- The existing terminal regression now continues the stopped group and
+  checks that the original read or tcsetpgrp finishes in the foreground.
+  All 12 cases passed ten times each with and without sanitizers using
+  Darling terminal and read routines on Linux. The target test linked.
+- The replay used native Linux signal delivery and Darling wait conversion.
+  The guest default handler in sigexc.c issues Linux SIGSTOP for both
+  SIGTSTP and SIGSTOP. Check whether the parent sees Darwin 17 instead
+  of 18 for SIGTSTP in the guest. Signal routing is unchanged.
+
+Guest returning exec, cancellation/retry, retirement and live job control
+remain open. The installed manifest, credential-provider review and
+unmodified sudo runtime qualification still require separate evidence.
+
 ## 2026-12-14 · Non-PTY child retirement and waitid status
 
 **NOT_QUALIFIED**. No guest or sudo executable ran. Production sudo and
