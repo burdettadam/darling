@@ -95,6 +95,26 @@ class SelectionRecovery(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'digest differs'):
             recovery.startup_summary(damaged, lifecycle, {}, None)
 
+    def test_compressed_commands_keep_failure_and_count_real_table_entries(self):
+        lifecycle = recovery.load('selection_recovery_inline_control', HERE / 'startup.py')
+        command = {'label': 'retirement observation', 'elapsed_ms': 1}
+        receipt = {'status': 'failed', 'startup_owner_joined': False, 'startup_coordinator_joined': False,
+                   'installed_selector_joined': False, 'cases': {'normal': {
+                       'status': 'failed', 'commands': [{'detail_ref': 0}],
+                       'cleanup_error': 'actor not retired'}},
+                   'detail_table': [{'sha256': lifecycle.backing.sha256(lifecycle.encoded(command)),
+                                     'value': command}]}
+        original = lifecycle.expanded_details(receipt)
+        compressed = lifecycle._pack_inline_commands(receipt)
+        compressed['detail_table'] = lifecycle._compressed_list(lifecycle.encoded(receipt['detail_table']))
+        for value in (receipt, compressed):
+            before = lifecycle.encoded(value)
+            expanded, summary = recovery.startup_summary(value, lifecycle, {'mount_helper_sha256': 'b' * 64}, None)
+            self.assertEqual(expanded, original)
+            self.assertFalse(summary['validated'])
+            self.assertEqual(summary['detail_entries'], 1)
+            self.assertEqual(lifecycle.encoded(value), before)
+
     def test_log_path_and_generated_evidence_refusals_preserve_originals(self):
         with self.assertRaisesRegex(ValueError, 'unsafe evidence group'):
             recovery.common.safe_log_groups(b'::group::composefs-authority-linux73/../escape\n{}\n\n::endgroup::\n')

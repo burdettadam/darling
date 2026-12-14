@@ -140,8 +140,13 @@ def startup_summary(value, lifecycle, contract, independent_policy):
         'installed_selector_joined', 'production_startup', 'entry_count', 'all_children_reaped',
         'outer_mounts_unchanged', 'same_existing_namespace_through_capture', 'upstream_gc_lifetime_verified',
         'error') if key in expanded}
+    # Older lifecycle sources only emitted plain lists. For a compressed
+    # receipt, count entries using its own source revision's decoder.
+    table = value.get('detail_table', [])
+    if isinstance(table, dict):
+        table = lifecycle._decoded_detail_table(value)
     summary.update(present=True, validated=completed, case_count=len(expanded.get('cases', {})),
-                   detail_entries=len(value.get('detail_table', [])), cases={})
+                   detail_entries=len(table), cases={})
     for name, row in expanded.get('cases', {}).items():
         helper = contract['authority']['consumer_sha256'] if name == 'runtime-mismatch' else contract['mount_helper_sha256']
         if 'installed_helper_sha256' in row:
