@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Exercise child status through the sudo event loop
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `9e9bc3647504102cca7b6264ce8de3ea3606e7b6`](https://github.com/burdettadam/darling/commit/9e9bc3647504102cca7b6264ce8de3ea3606e7b6)
+retains XNU `fa664bdae3589e9de0e979cca8181db1e9803adf` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- `event-children.c` uses unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` utility events and the monitor's
+  SIGCHLD registration and wait options. It requires a SIGSTOP, resume,
+  exit status 37 and ECHILD on a second wait. No command is executed.
+- 20 native runs passed. With the upstream select backend and Darling
+  pselect and wait4 handlers, 24 runs passed normally and 24 with ASan
+  and UBSan. Each replay retried interrupted waits. Both modes rejected
+  wrong exit status and missed stop notifications. An independent host
+  wait confirmed no remaining child after each replay.
+- Both cached Darwin layouts linked and all 16 probe imports had staged
+  providers on base `f810128d7feec690f38f55ed6decb31e05319217`.
+
+Linux supplied fork and signal delivery. The adapter modeled an ordinary
+child without a debugger or a suspended launch. Guest child retirement,
+returning exec, cancellation and retry, installed CLI testing, runtime
+provider review and qualification remain open.
+
 ## 2026-12-14 · Check direct Darwin sudo library dependencies
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
