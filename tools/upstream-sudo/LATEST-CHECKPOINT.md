@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Event timers and clock selection
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No runtime or clock policy changed.
+
+[Darling `da51ae41e5184956cb21cbe53444a4c9f733fde7`](https://github.com/burdettadam/darling/commit/da51ae41e5184956cb21cbe53444a4c9f733fde7)
+keeps XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- `event-timers.c` linked against the target libsudo_util from unchanged
+  sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`. All nine sudo imports
+  matched exports. The probe checks callback order, elapsed time,
+  rescheduling and cancellation. It reports the clock sample separately.
+- In 40 local Linux replays with target-configured event, gettime and
+  Libc code, sysconf(_SC_MONOTONIC_CLOCK) returned -1. Sudo used realtime.
+  All passed through Darling pselect and gettimeofday with both vDSO and
+  syscall paths, including 20 with ASan/UBSan on the host bridge and
+  emulation code. No system clock was changed.
+- Ten native Linux runs passed with a monotonic clock. Three negative
+  controls detected a stale deadline, early firing and missed cancellation.
+
+The Mach-O probe still needs a guest run. Behavior during wall-clock
+changes is unverified. Guest returning exec, cancellation/retry, child
+retirement, installed manifest, credential-provider review and full
+qualification remain open.
+
 ## 2026-12-14 · PTY slave name and device identity
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
