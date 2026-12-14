@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Keep build evidence in tight returning reports
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `ad787383fe293e51b62c96e7cb912be87bc8549e`](https://github.com/burdettadam/darling/commit/ad787383fe293e51b62c96e7cb912be87bc8549e)
+retains XNU `3780d5dc828ff5981409d0b9e8cfa3e43c877c46` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Two of eight local models with mixed retirement delays and five-digit
+  process IDs needed 256009 and 256016 bytes after the previous packing
+  attempts. The new [startup fallback](composefs-backing/startup.py)
+  reserves table space for whole build records ahead of probe lists.
+  It reuses the existing command envelope and leaves decoding unchanged.
+- The two reports now fit in 247277 and 247021 bytes. The other six
+  encodings were byte-identical to their previous versions. All eight
+  crossed a Linux pipe and recovered the exact records and failed status.
+  Two boundary checks accepted 256000 bytes and refused 256001 bytes.
+- The startup and selection recovery suites passed 60 focused tests.
+  The 90 VM inputs now hash to
+  `2dd8b6ec3f4a1a4f632111af680879d6d8668dfeb001170db113ee1671fe9707`.
+
+The last guest run did not return a complete report. Live size, returning
+exec, cancellation and retry, retirement, signal routing, installed CLI
+behavior, provider review and qualification remain open.
+
 ## 2026-12-14 · Test terminal job control after exec retry
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
