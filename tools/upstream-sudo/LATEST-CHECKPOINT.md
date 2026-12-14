@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · PTY status messages on local streams
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only tests and documentation changed.
+
+[Darling `ccd86949ed5e82018def1ce6ff3f5f90678b608d`](https://github.com/burdettadam/darling/commit/ccd86949ed5e82018def1ce6ff3f5f90678b608d)
+pins [XNU `2d20f673652f38d8abe9f8fec1e14201369a4da6`](https://github.com/burdettadam/darling-xnu/commit/2d20f673652f38d8abe9f8fec1e14201369a4da6)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The tty status test now waits for the reader to consume the first word
+  before sending the second, then sends a truncated record and half-closes.
+  Dropping MSG_WAITALL in the host adapter failed the full-record check.
+- Native Linux and Darling socket adapters passed 20 runs per wait backend
+  with select and pselect, both normally and under ASan/UBSan. The resize
+  and device adapters passed their checks. Both Darwin declaration modes
+  linked and each had 39 imports with one matching staged provider each.
+- Local controls compiled upstream sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` PTY and monitor callbacks
+  unchanged with a host socket bridge. Each normal and sanitized run
+  observed 40 wait-all receives including all seven splits of a status
+  record, 14 short reads, EOF, interruptions and a subsequent successful
+  read. Synthetic records exercised no command or policy.
+
+No guest run. Live returning exec, cancellation and retry, child retirement,
+installed CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · Terminal character width translation
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
