@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Native loader startup and packaging
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No authorization or admission changes.
+
+[Darling `7d579830984cbc549b1191eaeee24e2c33ff34ac`](https://github.com/burdettadam/darling/commit/7d579830984cbc549b1191eaeee24e2c33ff34ac)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The three registered socket path tests passed three times on each
+  native loader. Both were staged under temporary directories. Startup
+  stopped before opening a guest image.
+- The [packaging step](initial-macho/build.py) now checks the recorded
+  native libraries for the ELF interpreter and every direct dependency
+  before changing the runtime copy. Removing each required entry in turn
+  stopped packaging in all six cases. Complete inputs produced identical
+  packaged bytes before and after this change.
+- All 22 focused tests passed. Scratch manifests combined the recent
+  loaders with 41 core or 48 CLI library files from earlier local builds.
+
+These were partial staging checks. The full runtime inventory, live guest
+returning exec, cancellation and retry, retirement, installed CLI validation,
+provider review and qualification remain open. No guest or sudo command ran.
+
 ## 2026-12-14 · Loader assembly dependency records
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
