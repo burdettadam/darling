@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Foreground terminal resizing
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No runtime source changed.
+
+[Darling `353eb83411addf94c2468129dfaa65a4a43f34d4`](https://github.com/burdettadam/darling/commit/353eb83411addf94c2468129dfaa65a4a43f34d4)
+pins [XNU `ce6da0eddb504c95e7bb20ca24dbc3535d6204c3`](https://github.com/burdettadam/darling-xnu/commit/ce6da0eddb504c95e7bb20ca24dbc3535d6204c3).
+Server stays at `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Replayed unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  terminal detection and size helpers on Linux with pinned Libc isatty
+  and Darling ioctl handlers. Both ordinary and ASan/UBSan runs passed
+  PTY sizing, partial zero sizes, environment defaults, non-terminals
+  and bad descriptors. The adapter used host fstat and descriptor paths.
+- Extended tty-status-channel to resize the PTY after foreground transfer.
+  The child checks that SIGWINCH interrupts its masked pselect wait and
+  verifies rows, columns and both pixel dimensions. The target linked.
+- All 40 host sessions using Darling pselect, signal masks and terminal
+  handlers passed. Another 40 used the process and device lookup adapter.
+  Controls detected a wrong device, wrong column count and missing signal.
+
+Guest signal delivery, sudo's live PTY monitor, returning exec,
+cancellation/retry, retirement, installed manifest, credential-provider
+review and runtime qualification remain open. No guest or sudo executable
+ran in this cycle.
+
 ## 2026-12-14 · Terminal lookup through devname
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
