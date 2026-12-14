@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · PTY status writes after peer shutdown
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only tests and documentation changed.
+
+[Darling `a3523e489c3819a3820cd74cd9e386658c5a8bd5`](https://github.com/burdettadam/darling/commit/a3523e489c3819a3820cd74cd9e386658c5a8bd5)
+pins [XNU `4ea7f9a079dd9a7b1d029145858f4c086d248996`](https://github.com/burdettadam/darling-xnu/commit/4ea7f9a079dd9a7b1d029145858f4c086d248996)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The tty status test now verifies a reply after the peer closes its write
+  side. After peer exit, select and pselect report write readiness and the
+  send fails with EPIPE while SIGPIPE is ignored. The test restores the
+  previous disposition. Substituting EIO failed the check as expected.
+- Native and Darling socket adapters each passed 20 runs per wait backend
+  normally and under ASan/UBSan. Both Darwin declaration modes linked.
+  Each had 40 imports with a matching staged provider.
+- The local replay used unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` sender callbacks,
+  signal setup and event loop with Darling stream and wait handlers.
+  Four closure cases passed on both backends with default and ignored
+  initial SIGPIPE, normally and under sanitizers. The parent dropped its
+  queued messages on EPIPE. The monitor did not resend a failed status.
+  Reused descriptor numbers carried fresh messages. Signal delivery,
+  duplication and close used host facilities.
+
+No guest run. Live returning exec, cancellation and retry, child retirement,
+installed CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · PTY status messages on local streams
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
