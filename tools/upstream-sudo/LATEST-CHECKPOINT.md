@@ -1,5 +1,35 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Signal masks during handler execution
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No guest or sudo executable ran.
+
+[Darling `2a0e1faa2bbd436a3e650cb29007696e3b9312f4`](https://github.com/burdettadam/darling/commit/2a0e1faa2bbd436a3e650cb29007696e3b9312f4)
+pins [XNU `b12773bf527ca9d7c32008c3b42fe374dd911bac`](https://github.com/burdettadam/darling-xnu/commit/b12773bf527ca9d7c32008c3b42fe374dd911bac).
+Server remains at `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Upstream event.c installs handlers with a full mask. Despite correct
+  query results, the installed mask could defer the signal representing
+  SIGSTOP. Darling now filters SIGKILL and SIGSTOP once at installation
+  for both direct Linux handlers and the saved mask used by sigexc.
+  Signal mapping and default stop handling are unchanged.
+- Host comparisons across five signals and four masks went from ten
+  mismatches to zero. Direct delivery confirmed the fix for SIGCHLD,
+  SIGTTIN and SIGTTOU. The SIGUSR1 and SIGTSTP comparisons used stored
+  state. These checks also passed ten times under sanitizers.
+- The expanded wait-stop-reason test requires a stop before the handler
+  exits. All four new cases failed on the previous code and passed on
+  the fix in ten ordinary and ten sanitized runs with modeled guest
+  delivery. The target binary linked. Live guest delivery remains open.
+- Relinked both kernel and dyld profiles. Unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` rebuilt with the same
+  17 outputs, 46 library inputs and 2,051 matched imports.
+
+Returning exec, cancellation/retry, child retirement, the installed
+manifest, credential-provider review and unmodified sudo runtime
+qualification still require separate evidence.
+
 ## 2026-12-14 · Process signal masks and child notifications
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
