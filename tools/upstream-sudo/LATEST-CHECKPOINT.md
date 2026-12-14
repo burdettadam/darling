@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Darwin CLI and utility bindings
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `34c20459bfa45f79d7eca056d609d7b02e1d38d3`](https://github.com/burdettadam/darling/commit/34c20459bfa45f79d7eca056d609d7b02e1d38d3)
+retains XNU `03709b500b4c7a378671bb6e8fb2ef2093b4a289` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- In both cached layouts of unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`, the new check matched
+  eager and lazy bindings against 222 distinct CLI imports and 131
+  utility imports. The utility names libSystem for 120 and LibreSSL for
+  11. The CLI uses a flat namespace. Every import had a staged export.
+  Each layout rejected 21 missing symbol cases and 15 binding, provider
+  and dependency mismatches.
+- Rebuilt all 49 affected objects in each cached core and CLI profile
+  using the four changed XNU runtime inputs. Relinked both kernel
+  libraries and both loaders in temporary directories. Undefined and
+  globally defined symbol sets were unchanged. Both layouts passed the
+  parser and closefrom link checks with the rebuilt CLI kernel library.
+
+This checks link metadata. No guest or installed sudo was run. Runtime
+provider selection, returning exec, cancellation and retry, child retirement,
+installed CLI testing, provider review and qualification remain open.
+
 ## 2026-12-14 · Hostname and user information dependencies
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
