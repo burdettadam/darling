@@ -213,9 +213,9 @@ class Child:
                 raise RuntimeError('observer left a changed supervisor signal mask')
 
 
-def observe_selected_retry(binary):
+def observe_selected_retry(binary, *flags):
     """Join the selected host caller to an independent kernel return witness."""
-    child = Child(binary, arguments=(binary.parent, '--observe-retry'), observe_exec_returns=True)
+    child = Child(binary, arguments=(binary.parent, '--observe-retry', *flags), observe_exec_returns=True)
     try:
         stages = child.process.stderr
         child.command(b'E')

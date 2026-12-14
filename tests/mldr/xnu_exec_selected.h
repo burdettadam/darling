@@ -10,7 +10,7 @@
 #include "selected_environment.inc"
 
 void selected_pending(uint64_t identity, uint64_t attempt, int image, int environment);
-int selected_cancel(uint64_t identity, uint64_t attempt, int listener);
+int selected_cancel(uint64_t identity, uint64_t attempt, int listener, bool listener_first);
 bool check_retry_stack(size_t argc, char** argv, size_t envc, char** envp);
 
 #define LINUX_SC_PAGESIZE 30
@@ -104,6 +104,7 @@ static bool restore_retry_environment(int fd, size_t argc, char** argv) {
 
 static unsigned binds;
 static bool refuse_bind;
+static bool reverse_retirement;
 static int bound_environment = -1;
 
 static bool slot_matches(int slot, int received, uint32_t flags) {

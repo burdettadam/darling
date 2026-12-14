@@ -142,18 +142,24 @@ def main():
         command += [f"-I{work}", f"-I{xnu_include}", f"-I{root / 'src/external/darlingserver/include'}"]
         command += [str(root / "tests/mldr/xnu_exec_transition.c"), "-o", str(binary)]
         subprocess.run(command, check=True, timeout=30)
+        schedules = ((), ("--reverse-retirement",)) if args.selected_retry else ((),)
         if args.observe_retry:
             controls = root / "tools/upstream-sudo/composefs-backing/test-native-exec-observer.py"
             spec = importlib.util.spec_from_file_location("selected_retry_controls", controls)
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
-            module.observe_selected_retry(binary)
+            for flags in schedules:
+                module.observe_selected_retry(binary, *flags)
             return 0
         if not args.selected_retry:
             result = subprocess.run([str(binary), str(work)], timeout=15)
             if result.returncode:
                 return result.returncode
-        return subprocess.run([str(binary), str(work), "--kernel-retry"], timeout=10).returncode
+        for flags in schedules:
+            result = subprocess.run([str(binary), str(work), "--kernel-retry", *flags], timeout=10)
+            if result.returncode:
+                return result.returncode
+        return 0
 
 
 if __name__ == "__main__":

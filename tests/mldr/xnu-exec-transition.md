@@ -170,12 +170,14 @@ loader and guest entry still require the fixed VM.
 The fixture sets up a single pending attempt and uses the Server's
 `ReadableObject::pin` for its own image reference and, after successful Bind,
 the sealed environment. It observes a readable listener with a closed writer
-before dispatching cancellation. For refused Bind, the listener handler must
-retire the attempt before explicit cancellation returns success. For the
-kernel error, explicit cancellation runs first. Both Server descriptor
-references must close outside the observed locks, and the attempt and its
-cancellation domain must expire. A delayed first-attempt notification then
-runs while the retry is pending and must leave the retry untouched.
+before dispatching cancellation. Two invocations cover both orders for
+each failure. In the first, the listener runs first for refused Bind and
+explicit cancellation runs first for the kernel error. The second reverses
+both orders. The first handler must release the image and any bound
+environment outside the observed locks. The attempt and its cancellation
+domain must expire. When explicit cancellation wins after the kernel
+error, the fixture delays the listener until the retry is pending and
+requires the retry to remain intact.
 
 The C adapter invokes the retirement methods in process. The task, pending
 state, scheduling and RPC responses are controlled. Live Server admission,
@@ -190,7 +192,7 @@ On Linux x86_64 with permission to trace the test's own child, run
 python3 -I -B tests/mldr/run-xnu-exec-transition.py --selected-retry --observe-retry
 ```
 
-The existing native observer follows only the private fixture executable.
+The native observer follows a fresh private fixture child for each order.
 An initial self-exec establishes generation 1. At the first accepted modeled
 Bind, the caller waits for the observer to arm its bounded return window.
 After rollback and cancellation, the parent requires the kernel entry and

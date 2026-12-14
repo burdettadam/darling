@@ -77,7 +77,7 @@ extern "C" void selected_pending(uint64_t identity, uint64_t attempt, int image,
     }
 }
 
-extern "C" int selected_cancel(uint64_t identity, uint64_t attempt, int listener) {
+extern "C" int selected_cancel(uint64_t identity, uint64_t attempt, int listener, bool listenerFirst) {
     require(process && process->_pendingSelectedExec, "cancellation without pending attempt");
     pollfd event{listener, POLLIN | POLLHUP, 0};
     require(poll(&event, 1, 0) == 1 && (event.revents & POLLIN) && (event.revents & POLLHUP),
@@ -90,10 +90,11 @@ extern "C" int selected_cancel(uint64_t identity, uint64_t attempt, int listener
     std::weak_ptr<BlockingCancellationDomain> weakDomain = domain;
     // Exercise both scheduling orders. The C fixture separately checks the
     // precise listener byte and EOF, so leave its native pipe unread.
-    if (environment < 0) {
+    if (listenerFirst) {
         process->noteExecFailed(attempt);
         require(lifetime.expired() && process->_pendingExecAttempts.empty() && closed(image) &&
-            domain->cancellationRequested(), "listener must retire the attempt before explicit cancellation");
+            (environment < 0 || closed(environment)) && domain->cancellationRequested() && !lockedCloses,
+            "listener must retire all references before explicit cancellation");
     }
     const int result = process->cancelExecCheckout(identity, attempt);
     require(!result && lifetime.expired() && process->_pendingExecAttempts.empty() &&
@@ -104,8 +105,16 @@ extern "C" int selected_cancel(uint64_t identity, uint64_t attempt, int listener
     require(weakDomain.expired() && !lockedCloses && closed(image) && (environment < 0 || closed(environment)),
         "retired owners and descriptor release outside locks");
     if (environment < 0) {
-        std::puts("PASS listener-first cancellation is idempotent after refused Bind");
+        if (!listenerFirst) {
+            process->noteExecFailed(attempt);
+            require(!process->_pendingSelectedExec && process->_pendingExecAttempts.empty() && !lockedCloses,
+                "late listener after refused Bind");
+        }
+        std::puts(listenerFirst ? "PASS listener-first cancellation is idempotent after refused Bind" :
+            "PASS explicit cancellation retires the refused Bind before the listener");
         process.reset();
+    } else if (listenerFirst) {
+        std::puts("PASS listener retires both bound descriptors before explicit cancellation and retry");
     } else {
         std::puts("PASS explicit cancellation retires both bound descriptors before retry");
         delayedListener = attempt;

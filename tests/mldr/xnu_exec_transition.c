@@ -358,7 +358,9 @@ static int dserver_rpc_exec_cancel(uint64_t identity, uint64_t attempt) {
     observed.cancel_rpc_after_cleanup = active_count() == 0 && observed.cancel_calls == 1;
     observed.cancel_rpc_without_exec_signal_block = observed.signal_mask == observed.initial_signal_mask;
 #ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
-    return selected_cancel(identity, attempt, server_read);
+    // Original order: listener first on refused Bind, explicit cancel first on E2BIG.
+    bool listener_first = reverse_retirement ? !refuse_bind : refuse_bind;
+    return selected_cancel(identity, attempt, server_read, listener_first);
 #else
     return observed.cancel_rpc_error ? -observed.cancel_rpc_error : 0;
 #endif
@@ -1146,14 +1148,22 @@ int main(int argc, char** argv) {
     alarm(10);
     if (argc > 0 && !strcmp(argv[0], RETRY_LOADER_ARG))
         return check_kernel_retry(argc, argv);
+    bool retry_args = argc == 3;
+#ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
+    if (argc == 4 && !strcmp(argv[3], "--reverse-retirement")) {
+        reverse_retirement = true;
+        retry_args = true;
+    }
+#endif
 #ifdef DARLING_TEST_OBSERVED_RETRY
-    if (argc == 3 && !strcmp(argv[2], "--observe-retry")) {
+    if (retry_args && !strcmp(argv[2], "--observe-retry")) {
         observer_gate(STDOUT_FILENO, 'R', 'E');
-        execl("/proc/self/exe", argv[0], argv[1], "--kernel-retry", (char*)NULL);
+        // argv[3] is either the schedule flag or the original terminator.
+        execl("/proc/self/exe", argv[0], argv[1], "--kernel-retry", argv[3], (char*)NULL);
         setup_failure("start observed predecessor");
     }
 #endif
-    bool retry = argc == 3 && !strcmp(argv[2], "--kernel-retry");
+    bool retry = retry_args && !strcmp(argv[2], "--kernel-retry");
     if (argc != 2 && !retry) { fprintf(stderr, "FAIL expected private fixture directory\n"); return 2; }
     if (snprintf(fixture_path, sizeof(fixture_path), "%s/image", argv[1]) >= (int)sizeof(fixture_path) ||
         snprintf(retired_path, sizeof(retired_path), "%s/retired", argv[1]) >= (int)sizeof(retired_path)) setup_failure("fixture path");
