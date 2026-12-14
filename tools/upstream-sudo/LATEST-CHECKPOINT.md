@@ -1,5 +1,34 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Verify Darwin PTY dependencies and terminal copying
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `f7ae3a8c8cc6d144ccce429e2df5ec2dac661925`](https://github.com/burdettadam/darling/commit/f7ae3a8c8cc6d144ccce429e2df5ec2dac661925)
+retains XNU `a717f0808e7ed39bff787b5f5e5be2ab1bce37e4` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [optional Darwin check](../../tests/mldr/exec-transition.md) now
+  accepts `--pty`. Eight simulated PTY dependency mismatches passed the
+  previous check in each layout. Both layouts now reject all 12 PTY and 12
+  event mismatches and resolve all 18 PTY probe imports.
+- The cached builds based on `f810128d7feec690f38f55ed6decb31e05319217`
+  rebuilt 51 affected XNU and 68 loader objects per profile. Kernel and
+  dyld import and export sets stayed unchanged. Both layouts linked the
+  new probe with the refreshed CLI kernel.
+- Ten ordinary and ten sanitized Linux runs used pinned Darling libc
+  `17773d855960ebfc35169fadb7060c89c46037fa` openpty, terminal handlers
+  and unchanged sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` terminal
+  routines. With one slot free, opening the slave failed with EMFILE and
+  released the master. A two-slot retry succeeded. Copying between private
+  PTYs transferred echo, erase and window size and preserved target speeds.
+
+Linux supplied device paths, descriptor limits and file operations. No guest
+or ownership change was exercised. Live guest receipt size, returning exec,
+exec cancellation and retry, child retirement, installed CLI testing, provider
+review and qualification remain open.
+
 ## 2026-12-14 · Preserve higher terminal rates in the PTY copy path
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
