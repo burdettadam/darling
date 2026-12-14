@@ -153,6 +153,23 @@ empty private include shims. The remaining libc calls and sudo's program
 name handling still use the host configuration. Use a matching checkout
 for this comparison, including when testing a historical loader.
 
+For a separate Darwin link check, keep the unstripped x86-64 sudo build
+and export the same absolute `SUDO_SRC`, `BUILD_DIR`, `DARLING_SRC` and
+`DARLING_PREFIX` used for the build. With Clang and llvm-nm on PATH run
+
+```sh
+python3 -I -B tests/mldr/check-sudo-parser-link.py
+```
+
+This links the fixture with sudo's actual parser, environment hooks,
+hook dispatcher and utility dylib in a temporary directory. It compares
+the local and imported symbols needed by those three objects with the
+unstripped CLI. Omitting the hooks can silently import libc's `getenv`.
+The four fixture functions for interfaces, tracing and garbage collection
+stand in for CLI definitions. The probe uses normal two-level linking.
+The CLI uses a flat namespace, so the comparison cannot establish which
+providers dyld will select. Nothing is installed or executed in the guest.
+
 The driver extracts complete production definitions of main, environment
 handling, setup/registration, both retry functions and native thread teardown.
 It compiles them with the actual `loader.h`, the real 64-bit `stack.c`, the

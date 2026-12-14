@@ -1,13 +1,15 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Host-only consumer of the loader's argument vector. Never link sudo main. */
+/* Parser fixture for host execution and Darwin link checks. Never link sudo main. */
 #include <config.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sudo.h>
 
+#ifndef MLDR_TARGET_SUDO_ARGS
 /* Start empty so initprogname2 takes its normal argv[0] basename fallback. */
 const char *mldr_test_progname = "";
+#endif
 
 /* No interface enumeration, tracing or shell/edit rewrites in these cases. */
 int get_net_ifs(char **addresses) { *addresses = NULL; return 0; }
@@ -19,7 +21,11 @@ bool gc_add(enum sudo_gc_types type, void *value) {
     abort();
 }
 
+#ifdef MLDR_TARGET_SUDO_ARGS
+int main(int argc, char **argv) {
+#else
 int check_sudo_args(int argc, char **argv) {
+#endif
     const char *const names[] = {"sudo", "sudoedit", NULL};
     const char *list_user = NULL;
     struct sudo_settings *settings;
