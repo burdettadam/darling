@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Preserve queued sudo relay output across PTY flow control
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `05ec31b3c97eee2dbd53ba60a647a14682fbd1a2`](https://github.com/burdettadam/darling/commit/05ec31b3c97eee2dbd53ba60a647a14682fbd1a2)
+pins [XNU `3780d5dc828ff5981409d0b9e8cfa3e43c877c46`](https://github.com/burdettadam/darling-xnu/commit/3780d5dc828ff5981409d0b9e8cfa3e43c877c46)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- On a private Linux PTY, Darwin stop and start requests returned ENOTTY.
+  The input flow operations returned a byte count. XNU now maps all four
+  requests to Linux TCXONC. Host controls cover nonblocking output, custom
+  and disabled characters, a pipe and a closed descriptor.
+- The [relay test](event-relay.c) pauses the user terminal while input
+  reaches the command side. A stale writable notification must leave the
+  byte queued until resume. The unchanged sudo callbacks passed 64 local
+  trials through a Darwin libc and XNU adapter, half under ASan/UBSan.
+- Both cached builds relinked the affected kernel and loader objects.
+  Both sudo layouts passed the CLI, visudo, plugin, PTY and event link checks
+  with the refreshed CLI kernel library.
+
+The fixture initiates the pause. No guest or installed CLI ran. Live
+report size, returning exec, cancellation and retry, child retirement,
+signal routing, provider selection and qualification remain open.
+
 ## 2026-12-14 · Check the Darwin visudo executable in both layouts
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
