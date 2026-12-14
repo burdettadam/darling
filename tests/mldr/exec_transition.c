@@ -726,6 +726,11 @@ static void native_retry_control(bool separate) {
                      "native retry preserves source, arguments and guest environment with shared environ");
 }
 
+#ifdef MLDR_TEST_SUDO_ARGS
+/* Used only by the separately compiled sudo environment hooks. */
+char** mldr_test_guest_env;
+#endif
+
 int main(int argc, char** argv) {
     original_environ = environ;
 #ifdef MLDR_TEST_SUDO_ARGS
@@ -734,17 +739,26 @@ int main(int argc, char** argv) {
         char invocation[256];
         require(strlen(argv[1]) < sizeof(invocation), "bounded parser invocation name");
         strcpy(invocation, argv[1]);
-        reset(NULL, false);
+        reset(NULL, true);
+        native_environment[environment_count] = "NATIVE_ONLY=extra";
+        native_environment[environment_count + 1] = NULL;
+        add_environment("LABEL=two words=three");
+        add_environment("EMPTY=");
+        add_environment("LABEL=second");
         invoke_loader(argc, argv);
         require(guest_started && arguments_ok && !strcmp(events, INITIAL_LAUNCH_EVENTS),
                 "ordinary startup reached the host parser boundary");
         unsigned long* words = (unsigned long*)mldr_load_results.stack_top;
         require(words[1] == (unsigned long)(argc - 1), "parser argument count");
         char** args = (char**)&words[2];
-        char** apple = args + argc + mldr_load_results.envc + 1;
+        mldr_test_guest_env = args + argc;
+        require(mldr_load_results.envc <= environment_count &&
+                !mldr_test_guest_env[mldr_load_results.envc], "terminated guest environment");
+        char** apple = mldr_test_guest_env + mldr_load_results.envc + 1;
         require(args[0] && !strcmp(args[0], invocation), "loader preserves the invocation name");
         require(apple[0] && !strcmp(apple[0], "executable_path=/guest/sudo"),
                 "loader executable path is independent of the invocation name");
+        require(getenv("NATIVE_ONLY") && !getenv("LABEL"), "distinct native environment");
         return check_sudo_args(argc - 1, args);
     }
 #endif

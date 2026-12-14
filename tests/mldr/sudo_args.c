@@ -57,8 +57,15 @@ int check_sudo_args(int argc, char **argv) {
     printf("%s%c", directory ? directory : "", 0);
     for (int i = 0; i < count; i++)
         printf("%s%c", args[i], 0);
-    for (size_t i = 0; extra && extra[i]; i++)
+    for (size_t i = 0; extra && extra[i]; i++) {
         printf("%s%c", extra[i], 0);
+        /* Assignments borrow argv entries. Named environment lookups allocate pairs. */
+        int j = 1;
+        while (j < offset && argv[j] != extra[i])
+            j++;
+        if (j == offset)
+            free(extra[i]);
+    }
     free(extra);
     return 0;
 }

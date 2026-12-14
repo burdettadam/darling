@@ -129,6 +129,14 @@ and the exact command arguments. It stops before policy and command execution.
 Interface enumeration and tracing are disabled in the fixture. This exercises
 host libc and leaves guest libc and the installed CLI for guest validation.
 
+The test also compiles upstream `env_hooks.c` and `hooks.c` with no hooks
+registered. The parser's `getenv` reads the environment on the loader stack.
+The fixture renames the environment functions and pointer so the loader
+keeps its own libc environment. Fixed synthetic entries exercise named
+lookups, empty and missing values, duplicate names, assignment order and
+exclusion of a host-only entry. The checks end at the parser's output
+vector and make no claim about policy or the final command environment.
+
 The loader moves the Linux argument strings in place, so the host's original
 program name pointer can end up inside an unrelated argument. The fixture
 compiles upstream `lib/util/progname.c` with a separate, initially empty name

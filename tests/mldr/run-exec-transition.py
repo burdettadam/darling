@@ -61,14 +61,21 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
         directory = root / 'src/external/libc/stdlib/FreeBSD'
         for name in ('getopt.c', 'getopt_long.c'):
             objects.append(compile_object(directory / name, flags))
-    objects.append(compile_object(source / 'src/parse_args.c', includes + rename))
+    # Keep the loader on host libc. Only the parser looks up names through
+    # sudo's own empty hook dispatcher and the environment on the guest stack.
+    getter = ['-Dgetenv=mldr_test_getenv']
+    env_flags = getter + ['-Denviron=mldr_test_guest_env', '-Dsetenv=mldr_test_setenv',
+                          '-Dputenv=mldr_test_putenv', '-Dunsetenv=mldr_test_unsetenv']
+    objects.append(compile_object(source / 'src/env_hooks.c', includes + env_flags))
+    objects.append(compile_object(source / 'src/hooks.c', includes))
+    objects.append(compile_object(source / 'src/parse_args.c', includes + rename + getter))
     binary = work / 'sudo-parser-test'
     subprocess.run(command + helper + ['-DMLDR_TEST_SUDO_ARGS', str(fixture)] + objects +
                    [str(build / 'lib/util/.libs/libsudo_util.a'), '-o', str(binary)], check=True, timeout=30)
 
     def parse(*args, invocation='sudo'):
         result = subprocess.run(['mldr!/guest/sudo', invocation, *args], executable=binary,
-                                stdout=subprocess.PIPE, env={**os.environ, 'LC_ALL': 'C'},
+                                stdout=subprocess.PIPE, env={'LC_ALL': 'C'},
                                 timeout=10, check=True)
         return result.stdout
 
@@ -101,6 +108,12 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
         (('A=1', '--', 'B=2', 'arg'), 'run', 3, '', ('A=1',)),
         (('A=first', '--non-interactive', 'B=two words', *tail), 'noninteractive', 4, '',
          ('A=first', 'B=two words')),
+        (('--preserve-env=LABEL,EMPTY', *tail), 'run', 2, '', ('LABEL=two words=three', 'EMPTY=')),
+        (('--preserve-env=NATIVE_ONLY,MISSING', *tail), 'run', 2, '', ()),
+        (('-n', '--preserve-env=KEEP_TWO,LABEL,KEEP_ONE', '--', *tail), 'noninteractive', 4, '',
+         ('KEEP_TWO=second', 'LABEL=two words=three', 'KEEP_ONE=first')),
+        (('LABEL=manual', '--preserve-env=LABEL', 'A=after', *tail), 'run', 4, '',
+         ('LABEL=manual', 'LABEL=two words=three', 'A=after')),
     ]
     for vector, mode, offset, directory, extra in cases:
         expected = fields('sudo', mode, str(offset), directory, *vector[offset - 1:], *extra)
