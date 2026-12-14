@@ -1,5 +1,34 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Inherited signal dispositions before command exec
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No guest or sudo executable ran.
+
+[Darling `3aa6ab848e16be0eeed597f9d20932326dc32df1`](https://github.com/burdettadam/darling/commit/3aa6ab848e16be0eeed597f9d20932326dc32df1)
+pins [XNU `4f406909a4b8d0964aefe587c8ec19b047033fc5`](https://github.com/burdettadam/darling-xnu/commit/4f406909a4b8d0964aefe587c8ec19b047033fc5).
+Server remains at `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Before the first guest handler install, querying SIGCHLD could miss an
+  inherited ignore. Replacing SIGTTIN or SIGTTOU could return a runtime
+  handler. Both operations now report the same guest action. Signal
+  routing, startup and kernel child-reaping policy are unchanged.
+- A host replay linked unchanged src/signal.c from sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` with Darling sigaction.
+  Three of four initial cases failed. After the fix all 40 ordinary and
+  40 sanitized cases passed, including checks after a real host exec.
+  The adapter modeled terminal startup handlers and sigexc notifications.
+- The expanded spawn test linked. Its action checks passed in 40 host
+  runs covering inherited settings and explicit SETSIGDEF. [POSIX exec](https://man7.org/linux/man-pages/man3/exec.3p.html)
+  permits either result for an inherited SIGCHLD ignore. The test checks
+  consistency and an explicit reset. Actual guest reaping remains open.
+- Rebuilt core and CLI kernel and dyld. Unmodified sudo retained the
+  same 17 outputs, 46 library inputs and 2,051 matched imports.
+
+Guest stop reasons, returning exec, cancellation/retry and retirement
+still need verification. The installed manifest, credential-provider
+review and unmodified sudo runtime qualification remain open.
+
 ## 2026-12-14 · Signal masks during handler execution
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
