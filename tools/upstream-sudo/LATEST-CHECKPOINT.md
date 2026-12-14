@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Selected exec retry and sealed guest environment
+
+[`dd79f0c16c6a9c59a273234d1b07230461190716`](https://github.com/burdettadam/darling/commit/dd79f0c16c6a9c59a273234d1b07230461190716)
+follows `b9286f998cecb16ae62ce0bd00981ecfd1c11162` on the diagnostics branch.
+XNU remains `dc413950e4cabb4b059b0405bc37a1a1995244b7` and Server remains
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`. Only host tests and documentation changed.
+
+The [selected retry profile](../../tests/mldr/xnu-exec-transition.md#selected-ordinary-retry)
+runs the extracted XNU caller with its actual environment capture and memory
+helpers. It distinguishes an early environment-size refusal from a kernel
+`E2BIG` after modeled Bind. A Bind refusal and the kernel return both closed
+the environment descriptor and sent cancellation after cleanup. The same PID
+executed the short retry with a fresh sealed guest value outside the native
+environment. A temporary omitted-close control failed as expected.
+
+All 15 checks passed in each of three regular and three non-PIE ASan/UBSan
+runs. The default caller (167) and loader (209) passed in both modes.
+The separate generated startup transport passed 49 checks.
+
+**NOT_QUALIFIED**. Filesystem selection and Server responses were modeled.
+The fixed VM must establish the guest return, actual cancellation and retry,
+receipt size and cleanup. Unchanged sudo needs end-to-end evidence and review.
+Production sudo and restricted startup remain disabled.
+
 ## 2026-12-13 · Native synchronized file opens
 
 Darling `c4d41ff0094b09c6d3aedf337383f0c2760628d2` updates the XNU pin on
