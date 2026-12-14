@@ -384,7 +384,8 @@ class ExactDetailCompaction(unittest.TestCase):
         # Modeled metadata, not a native receipt. Match probe build/import_tree,
         # run.partition, startup.gc_observation and Probe's stdout_json_at
         # records. Distinct hashes and case roots avoid repetitive-hash filler.
-        self.assertTrue(2 <= object_count <= 32 and 1 <= retired_attempts < 26)
+        # The final unlocked observation can follow 25 delayed observations.
+        self.assertTrue(2 <= object_count <= 32 and 1 <= retired_attempts <= 26)
         original = model()
         digest = lambda label: api.backing.sha256(label.encode())
         image_digests = {name: digest('image-' + name) for name in ('a', 'b')}
@@ -570,6 +571,50 @@ class ExactDetailCompaction(unittest.TestCase):
                 authority.bounded_namespace_result(receipt, api)
             self.assertNotIn('private-text', str(error.exception))
             self.assertLess(len(str(error.exception)), 1024)
+
+    def test_delayed_retirement_leaves_room_for_a_full_returning_result(self):
+        authority = api.load('receipt_authority', HERE / 'authority.py')
+        original = self.source_shaped_receipt(retired_attempts=10)
+        expected = api.encoded(original)
+        startup = api.bounded_startup_result(original)
+        # Model growth from a previous 34,405-byte result in a 246,987-byte
+        # namespace to the full 48 KiB format-15 allowance. No guest replay.
+        receipt = {'startup': startup, 'status': 'failed', 'initial_macho_joined': False,
+                   'initial_macho': {'format': 15, 'padding': ''}, 'padding': ''}
+        initial = receipt['initial_macho']
+        initial['padding'] = 'x' * (34405 - len(api.encoded(initial)))
+        receipt['padding'] = 'y' * (246987 - len(api.encoded(receipt)))
+        initial['padding'] += 'x' * (48 * 1024 - 34405)
+        self.assertEqual(len(api.encoded(receipt)), 256000 + 5734)
+        outer = api.encoded({**receipt, 'startup': original})
+        wire = api.encoded(authority.bounded_namespace_result(receipt, api))
+        self.assertLessEqual(len(wire), 256000)
+        restored = json.loads(wire)
+        partial = restored['startup']
+        self.assertLessEqual(partial['detail_table']['raw_bytes'], api.MAX_RESULT)
+        lists = [row['commands'] for row in partial['cases'].values()]
+        self.assertTrue(any(isinstance(item, list) for item in lists))
+        self.assertTrue(any(isinstance(item, dict) and 'detail_ref' in item for item in lists))
+        api.validate_result(partial)
+        restored['startup'] = api.expanded_details(partial)
+        self.assertEqual(api.encoded(restored['startup']), expected)
+        self.assertEqual(api.encoded(restored), outer)
+
+    def test_last_retirement_observation_fits_before_namespace_assembly(self):
+        original = self.source_shaped_receipt(retired_attempts=26)
+        expected = api.encoded(original)
+        packed = api.bounded_startup_result(original)
+        self.assertLessEqual(len(api.encoded(packed)), api.MAX_RESULT)
+        self.assertLessEqual(packed['detail_table']['raw_bytes'], api.MAX_RESULT)
+        api.validate_result(packed)
+        self.assertEqual(api.encoded(api.expanded_details(packed)), expected)
+        self.assertEqual(api.encoded(original), expected)
+
+    def test_producer_rejects_oversize_even_after_regrouping(self):
+        value = model()
+        value['observations'] = 'x' * api.MAX_RESULT
+        with self.assertRaisesRegex(ValueError, 'startup lifecycle receipt exceeds'):
+            api.bounded_startup_result(value)
 
     def test_namespace_repacking_rejects_changed_source_detail(self):
         authority = api.load('receipt_authority', HERE / 'authority.py')

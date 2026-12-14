@@ -60,6 +60,7 @@ CASES = ('normal', 'helper-failure', 'capture-failure', 'parent-kill', 'namespac
          *FACTORY_ERRORS, *BLOCKED_HELPER_CASES)
 MAX_OUTPUT = 128 * 1024
 MAX_RESULT = 160 * 1024
+MAX_DETAIL_ENTRIES = 4096
 MAX_EXPANDED_DETAILS = 1024 * 1024
 MAX_DETAIL_DEPTH = 64
 ENVIRONMENT = {'PATH': '/usr/bin:/bin', 'LC_ALL': 'C', 'LANG': 'C'}
@@ -95,6 +96,9 @@ def compact_details(value, *, group_commands=False):
             if field in row:
                 visit(row[field])
     chosen = {raw for raw, count in counts.items() if (len(raw) - 24) * count > len(raw) + 110}
+    def entry(raw):
+        return {'sha256': backing.sha256(raw), 'value': originals[raw]}
+
     def pack(selection):
         table, references = [], {}
         def replace(item):
@@ -102,7 +106,7 @@ def compact_details(value, *, group_commands=False):
             if raw in selection:
                 if raw not in references:
                     references[raw] = len(table)
-                    table.append({'sha256': backing.sha256(raw), 'value': originals[raw]})
+                    table.append(entry(raw))
                 return {'detail_ref': references[raw]}
             if isinstance(item, dict):
                 return {key: replace(child) for key, child in item.items()}
@@ -119,11 +123,30 @@ def compact_details(value, *, group_commands=False):
     if group_commands:
         # Unique command lists still share paths and argument structure when
         # compressed together. Store whole lists, never nested references.
-        for row in value['cases'].values():
-            raw = encoded(row.get('commands'))
-            if raw in originals:
-                chosen.add(raw)
-        grouped, _ = pack(chosen)
+        def command_values(field):
+            return originals.keys() & {encoded(row[field]) for row in value['cases'].values() if field in row}
+
+        commands = command_values('commands')
+        grouped, _ = pack(chosen | commands)
+        table = grouped['detail_table']
+        if len(table) > MAX_DETAIL_ENTRIES or len(encoded(table)) > MAX_RESULT:
+            # Repeated retirement observations can make the complete lists
+            # too large before compression. Budget against the existing flat
+            # entries without assuming any shared children will disappear.
+            base, _ = pack(chosen)
+            table = base['detail_table']
+            remaining = MAX_RESULT - len(encoded(table))
+            slots = MAX_DETAIL_ENTRIES - len(table)
+            # Single launch commands can use gaps smaller than a full list.
+            commands.update(command_values('command'))
+            for raw in sorted(commands - chosen, key=lambda item: (-len(item), item)):
+                # The canonical trailing newline budgets the separating comma.
+                cost = len(encoded(entry(raw)))
+                if slots > 0 and cost <= remaining:
+                    chosen.add(raw)
+                    remaining -= cost
+                    slots -= 1
+            grouped, _ = pack(chosen)
         value.update(grouped)
         return value
 
@@ -166,7 +189,7 @@ def compact_detail_table(value, *, budget=MAX_RESULT):
     if previous_size <= budget:
         return value
     table = value.get('detail_table')
-    require(isinstance(table, list) and len(table) <= 4096,
+    require(isinstance(table, list) and len(table) <= MAX_DETAIL_ENTRIES,
             'startup detail table exceeds its bound')
     raw = encoded(table)
     require(len(raw) <= MAX_RESULT, 'startup detail table exceeds its wire bound')
@@ -187,7 +210,7 @@ def fit_startup_details(value, budget):
     original = expanded_details(value)
     candidate = compact_details(dict(original), group_commands=True)
     table = candidate['detail_table']
-    if len(table) > 4096 or len(encoded(table)) > MAX_RESULT:
+    if len(table) > MAX_DETAIL_ENTRIES or len(encoded(table)) > MAX_RESULT:
         return value
     compact_detail_table(candidate, budget=budget)
     if len(encoded(candidate)) > budget:
@@ -195,6 +218,18 @@ def fit_startup_details(value, budget):
     require(encoded(expanded_details(candidate)) == encoded(original),
             'startup command regrouping changed measured evidence')
     return candidate
+
+
+def bounded_startup_result(original):
+    # Keep the measured source until the ordinary encoding fits. The decoder
+    # cannot accept an oversized intermediate receipt as a regrouping input.
+    normal = compact_details(dict(original))
+    compact_detail_table(normal)
+    if len(encoded(normal)) > MAX_RESULT:
+        candidate = fit_startup_details(original, MAX_RESULT)
+        if candidate is not original:
+            return require_result_size(candidate)
+    return require_result_size(normal)
 
 
 def _decoded_detail_table(value):
@@ -283,7 +318,7 @@ def expanded_details(value):
     """Restore exact measured detail before validating or inspecting a receipt."""
     require(isinstance(value, dict), 'startup lifecycle receipt is not an object')
     table = _decoded_detail_table(value)
-    require(isinstance(table, list) and len(table) <= 4096, 'startup detail table exceeds its bound')
+    require(isinstance(table, list) and len(table) <= MAX_DETAIL_ENTRIES, 'startup detail table exceeds its bound')
     sizes, depths, used = [], [], set()
     def measure(item, depth=0, path=(), references=False):
         require(depth <= MAX_DETAIL_DEPTH, 'startup detail nesting exceeds its bound')
@@ -1471,7 +1506,4 @@ def run_cases(root, fixture, uid, gid):
         result.update(status='failed', startup_owner_joined=False, startup_coordinator_joined=False, installed_selector_joined=False,
                       error=type(error).__name__ + ': ' + str(error))
     result['elapsed_ms'] = round((time.monotonic() - started) * 1000, 3)
-    compact_details(result)
-    compact_detail_table(result)
-    require_result_size(result)
-    return result
+    return bounded_startup_result(result)
