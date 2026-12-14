@@ -222,22 +222,24 @@ class ReturningExecModeledControls(unittest.TestCase):
                 with self.assertRaises(OSError):
                     f.os.fstat(pin)
 
+    @staticmethod
+    def actor_for(chunks):
+        actor = object.__new__(f.InitialActor)
+        actor.pending, actor.records = bytearray(), []
+        remaining = iter(chunks)
+        def read(unused_deadline):
+            actor.pending.extend(next(remaining))
+        actor._read = read
+        return actor
+
     def test_live_marker_stage_framing_accepts_coalesced_and_fragmented_reads(self):
-        def actor_for(chunks):
-            actor = object.__new__(f.InitialActor)
-            actor.pending, actor.records = bytearray(), []
-            remaining = iter(chunks)
-            def read(unused_deadline):
-                actor.pending.extend(next(remaining))
-            actor._read = read
-            return actor
         for key, marker in (('bind', f.RETURNING_EXEC_OUTPUT[0]), ('bind_sent', None),
                             ('cancelled', f.RETURNING_EXEC_OUTPUT[1])):
             stage = self.row['returning_exec_controls'][key]
             wire = ((marker + '\n') if marker else '').encode() + c.encoded(stage)
             for chunks in ([wire], [wire[:7], wire[7:len(wire) // 2], wire[len(wire) // 2:]]):
                 with self.subTest(stage=key, fragments=len(chunks)):
-                    actor = actor_for(chunks)
+                    actor = self.actor_for(chunks)
                     self.assertEqual(actor.receive_returning_exec_stage(marker=marker), stage)
                     self.assertFalse(actor.pending)
         stage = c.encoded(self.row['returning_exec_controls']['cancelled'])
@@ -245,7 +247,35 @@ class ReturningExecModeledControls(unittest.TestCase):
         for wire in (stage, (f.RETURNING_EXEC_OUTPUT[0] + '\n').encode() + stage,
                      expected + expected + stage, expected + stage + b'{}\n'):
             with self.subTest(wire=wire), self.assertRaises(ValueError):
-                actor_for([wire]).receive_returning_exec_stage(marker=f.RETURNING_EXEC_OUTPUT[1])
+                self.actor_for([wire]).receive_returning_exec_stage(marker=f.RETURNING_EXEC_OUTPUT[1])
+
+    def test_premature_return_marker_identifies_missing_bind_without_releasing_retry(self):
+        pre, returned = [(line + '\n').encode() for line in f.RETURNING_EXEC_OUTPUT[:2]]
+        for chunks in ([pre, returned], [pre + returned + b'{}\n'], [pre + returned[:12], returned[12:]]):
+            with self.subTest(parts=len(chunks)):
+                actor = self.actor_for(chunks)
+                actor.release_returning_exec = Mock()
+                observer, result = Mock(), {}
+                with self.assertRaisesRegex(ValueError, '^returning exec received RETURN before Bind record$'):
+                    f.observe_returning_exec_controls(actor, observer, self.row['initial_image_memory_handoff'], result)
+                self.assertEqual(actor.last_record, returned.rstrip(b'\n'))
+                self.assertEqual(result['returning_exec_controls'], {})
+                self.assertFalse(actor.records)
+                actor.release_returning_exec.assert_not_called()
+                self.assertFalse(observer.mock_calls)
+
+    def test_known_markers_identify_later_missing_records_without_echoing_payloads(self):
+        pre, returned, post, done = [(line + '\n').encode() for line in f.RETURNING_EXEC_OUTPUT]
+        for wire, marker, expected in ((returned, None, 'RETURN before BindSent'),
+                (returned + post, f.RETURNING_EXEC_OUTPUT[1], 'POST before Cancel'),
+                (returned + done, f.RETURNING_EXEC_OUTPUT[1], 'DONE before Cancel'),
+                (pre + pre, f.RETURNING_EXEC_OUTPUT[0], 'PRE before Bind')):
+            with self.subTest(expected=expected):
+                actor = self.actor_for([wire + b'unrelated output\n'])
+                with self.assertRaisesRegex(ValueError, '^returning exec received ' + expected + ' record$'):
+                    actor.receive_returning_exec_stage(marker=marker)
+                self.assertFalse(actor.records)
+                self.assertEqual(actor.pending, b'unrelated output\n')
 
     def test_final_result_rejects_reused_attempt_or_unretired_predecessor_state(self):
         for path, change in (

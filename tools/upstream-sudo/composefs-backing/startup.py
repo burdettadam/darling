@@ -511,8 +511,11 @@ class Actor:
         require(not remainder, 'startup actor emitted a record before its release gate')
         self.last_record = bytes(raw)
         self.pending.clear()
+        return self._decode_record(raw)
+
+    def _decode_record(self, raw, error='startup actor record is not an object'):
         value = json.loads(raw)
-        require(isinstance(value, dict), 'startup actor record is not an object')
+        require(isinstance(value, dict) and not self.pending, error)
         self.records.append(value)
         return value
 

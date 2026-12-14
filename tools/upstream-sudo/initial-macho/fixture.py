@@ -8,7 +8,6 @@ hashes identify the complete observations, without duplicating build receipts.
 """
 import importlib.util
 import errno
-import json
 import math
 import os
 from pathlib import Path
@@ -85,19 +84,30 @@ def replacement_output(name):
 
 
 class InitialActor(startup.Actor):
+    def _output_line(self, deadline):
+        while b'\n' not in self.pending:
+            self._read(deadline)
+        raw, remainder = self.pending.split(b'\n', 1)
+        self.pending = bytearray(remainder)
+        # Preserve even a rejected line for the bounded Actor.diagnostics excerpt.
+        self.last_record = bytes(raw)
+        return raw
+
     def receive_returning_exec_stage(self, *, marker=None, seconds=10):
         # A pipe read may coalesce the live guest marker and native JSON stage.
         deadline = time.monotonic() + seconds
         if marker is not None:
             require(marker in RETURNING_EXEC_OUTPUT[:2], 'unknown returning exec guest checkpoint')
-            while b'\n' not in self.pending:
-                self._read(deadline)
-            raw, remainder = self.pending.split(b'\n', 1)
-            self.pending = bytearray(remainder)
-            self.last_record = bytes(raw)
-            require(raw.decode('ascii') == marker,
+            require(self._output_line(deadline).decode('ascii') == marker,
                     'returning exec guest marker is missing, repeated or out of order')
-        return self.receive(seconds=max(0, deadline - time.monotonic()))
+        raw = self._output_line(deadline)
+        # A live marker in the JSON position identifies a missing stage. Use
+        # only protocol labels in the error, even when more output is buffered.
+        expected = {RETURNING_EXEC_OUTPUT[0]: 'Bind', None: 'BindSent', RETURNING_EXEC_OUTPUT[1]: 'Cancel'}
+        for name, line in zip(('PRE', 'RETURN', 'POST', 'DONE'), RETURNING_EXEC_OUTPUT):
+            require(raw != line.encode('ascii'), f'returning exec received {name} before {expected[marker]} record')
+        require(not self.pending, 'startup actor emitted a record before its release gate')
+        return self._decode_record(raw)
 
     def release_returning_exec(self, command):
         require(command in (b'B', b'R') and not self.pending,
@@ -112,19 +122,13 @@ class InitialActor(startup.Actor):
                 'only the observed returning-exec prefix may precede replacement output')
         deadline, markers = time.monotonic() + seconds, list(prefix_markers)
         while True:
-            while b'\n' not in self.pending:
-                self._read(deadline)
-            raw, remainder = self.pending.split(b'\n', 1)
-            self.pending = bytearray(remainder)
-            self.last_record = bytes(raw)
+            raw = self._output_line(deadline)
             if len(markers) < len(expected):
                 require(raw.decode('ascii') == expected[len(markers)],
                         'ordinary replacement guest marker is missing, repeated or out of order')
                 markers.append(raw.decode('ascii'))
                 continue
-            value = json.loads(raw)
-            require(isinstance(value, dict) and not self.pending, 'unexpected final ordinary replacement output')
-            self.records.append(value)
+            value = self._decode_record(raw, 'unexpected final ordinary replacement output')
             return value, markers
 
     def receive_execution(self, *, seconds=45, startup_streams=False, regular_file_read=False,
@@ -143,13 +147,7 @@ class InitialActor(startup.Actor):
         deadline, policy, memory, metadata = time.monotonic() + seconds, None, None, None
         streams = files = directories = enumeration = queries = None
         while True:
-            while b'\n' not in self.pending:
-                self._read(deadline)
-            raw, remainder = self.pending.split(b'\n', 1)
-            self.pending = bytearray(remainder)
-            # Keep rejected markers and malformed final JSON recoverable in
-            # Actor.diagnostics, which bounds the retained line's displayed text.
-            self.last_record = bytes(raw)
+            raw = self._output_line(deadline)
             if raw.startswith(b'POLICY_COMMAND '):
                 require(policy is None and memory is None and raw.decode('ascii') == POLICY,
                         'unexpected or repeated initial policy output')
@@ -193,9 +191,7 @@ class InitialActor(startup.Actor):
                         'unexpected, premature or repeated path-query output')
                 queries = raw.decode('ascii')
                 continue
-            value = json.loads(raw)
-            require(isinstance(value, dict) and not self.pending, 'unexpected final initial-image output')
-            self.records.append(value)
+            value = self._decode_record(raw, 'unexpected final initial-image output')
             if path_queries:
                 return value, policy, memory, metadata, streams, files, directories, enumeration, queries
             if directory_enumeration:
