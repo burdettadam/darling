@@ -91,7 +91,8 @@ static uint64_t expected_process, expected_attempt;
 static unsigned char stack_storage[256 * 1024];
 static char argument_storage[256], environment_storage[2048];
 static char* arguments[4];
-static char* original_environment[16];
+static char* test_environment[16];
+static char** original_environment = test_environment;
 static char* native_environment[16];
 static size_t environment_used, environment_count;
 
@@ -372,6 +373,7 @@ static void reset(const char* carrier, bool separate) {
     external_guest_cputype = 0; exec_path_explicit = false;
 #endif
     expected_process = 99; expected_attempt = 7; expected_lifetime = -1; expected_image_fd = -1;
+    original_environment = test_environment;
     environment_used = environment_count = 0;
     add_environment("KEEP_ONE=first");
     add_environment("__mldr_sockpath=/private/controlled.sock");
@@ -385,11 +387,14 @@ static void reset(const char* carrier, bool separate) {
     memcpy(argument_storage + sizeof(first), second, sizeof(second));
     arguments[0] = argument_storage; arguments[1] = argument_storage + sizeof(first); arguments[2] = NULL;
 }
-static void invoke(void) {
+static void invoke_loader(int argc, char** argv) {
     if (setjmp(outcome) == 0) {
-        (void)actual_loader_main(2, arguments, original_environment);
+        (void)actual_loader_main(argc, argv, original_environment);
         require(false, "loader must transfer control or terminate");
     }
+}
+static void invoke(void) {
+    invoke_loader(2, arguments);
 }
 
 static void registration_controls(void) {
@@ -614,7 +619,52 @@ static void termination_controls(void) {
     }
 }
 
-static void retry_child(char** argv) {
+// Linux supplied the contiguous argument strings on the final self-exec.
+// Inspect the actual loader's move and the stack left by start_thread.
+static void retry_startup(int argc, char** argv, bool separate) {
+    if (separate) {
+        require(setenv("NATIVE_ONLY", "extra", 1) == 0 && environ != original_environment,
+                "separate native environ after layout retry");
+    }
+    char descriptor[32];
+    snprintf(descriptor, sizeof(descriptor), "%d", retry_pipe);
+    const char* expected[] = {"--retry-carrier", descriptor, separate ? "separate" : "shared",
+                              "", "two words", "a\tb", "caf\xc3\xa9"};
+    const char* kept[] = {"KEEP_ONE=first", "KEEP_TWO=second", "EXTRA=one", "EMPTY=",
+                          "EXTRA=two words", "UTF8=caf\xc3\xa9"};
+    size_t count = sizeof(expected) / sizeof(expected[0]);
+    size_t entries = sizeof(kept) / sizeof(kept[0]);
+    char* base = argv[0];
+    size_t prefix = strlen(base) + 1;
+    real_retry = mapping_conflict = false;
+    invoke_loader(argc, argv);
+    require(guest_started && arguments_ok && !strcmp(events, MANAGED_LAUNCH_EVENTS) &&
+            !guest_carrier && !native_carrier && !original_carrier && ordinary_env_preserved,
+            "ordinary retry reaches controlled guest entry after completion");
+    unsigned long* words = (unsigned long*)mldr_load_results.stack_top;
+    require(words[1] == count && mldr_load_results.argc == count && mldr_load_results.envc == entries,
+            "post-retry guest vector lengths");
+    char** args = (char**)&words[2];
+    for (size_t i = 0; i < count; ++i) {
+        require(argv[i] == base && args[i] == base && !strcmp(base, expected[i]),
+                "moved argument bytes and guest pointers");
+        base += strlen(expected[i]) + 1;
+    }
+    require(!argv[count] && !args[count], "post-retry argument terminators");
+    for (size_t i = 0; i < prefix; ++i)
+        require(!base[i], "cleared suffix after moving argument strings");
+    char** env = args + count + 1;
+    for (size_t i = 0; i < entries; ++i)
+        require(env[i] && env[i] == original_environment[i] && !strcmp(env[i], kept[i]),
+                "post-retry guest environment order and bytes");
+    require(!env[entries] && !original_environment[entries] && !!getenv("NATIVE_ONLY") == separate,
+            "guest environment ends before any separate native addition");
+}
+
+static void retry_child(int argc, char** argv) {
+    char** inherited = environ;
+    reset(NULL, false);
+    original_environment = environ = inherited;
     real_retry = mapping_conflict = true;
     expected_process = 99; expected_attempt = 7;
     retry_pipe = atoi(argv[2]);
@@ -626,11 +676,14 @@ static void retry_child(char** argv) {
     if (pread(expected_image_fd, bytes, sizeof(bytes), 0) != sizeof(bytes) || memcmp(bytes, "held", sizeof(bytes))) _exit(4);
     struct load_results lr = {.argv = argv};
     ensure_top_range_free(&lr, true, 65536);
-    if (!getenv(LAYOUT_RETRY_ENV) || strcmp(getenv(LAYOUT_RETRY_ENV), "8") || write(retry_pipe, "D", 1) != 1) _exit(5);
+    if (!getenv(LAYOUT_RETRY_ENV) || strcmp(getenv(LAYOUT_RETRY_ENV), "8")) _exit(5);
+    bool separate = !strcmp(argv[3], "separate");
+    retry_startup(argc, argv, separate);
+    if (write(retry_pipe, separate ? "S" : "D", 1) != 1) _exit(5);
     _exit(0);
 }
 
-static void native_retry_control(void) {
+static void native_retry_control(bool separate) {
     environ = original_environ;
     int pipefd[2]; require(pipe(pipefd) == 0, "native retry pipe");
     char name[] = "/tmp/darling-mldr-retry-XXXXXX";
@@ -642,11 +695,17 @@ static void native_retry_control(void) {
     pid_t child = fork(); require(child >= 0, "native retry child");
     if (child == 0) {
         close(pipefd[0]); char descriptor[32]; snprintf(descriptor, sizeof(descriptor), "%d", pipefd[1]);
-        char image_descriptor[32]; snprintf(image_descriptor, sizeof(image_descriptor), "%d", source);
-        if (setenv(DSERVER_EXEC_ENV_NAME, "6:99:7", 1) || setenv(LAYOUT_RETRY_ENV, "7", 1) ||
-            setenv(DSERVER_EXEC_IMAGE_ENV_NAME, image_descriptor, 1)) _exit(6);
-        char* args[] = {"/proc/self/exe", "--retry-carrier", descriptor, NULL};
-        execv(args[0], args); _exit(7);
+        char image[64]; snprintf(image, sizeof(image), DSERVER_EXEC_IMAGE_ENV_NAME "=%d", source);
+        reset("__mldr_exec=6:99:7", false);
+        add_environment("EXTRA=one");
+        add_environment(image);
+        add_environment("EMPTY=");
+        add_environment("EXTRA=two words");
+        add_environment(LAYOUT_RETRY_ENV "=7");
+        add_environment("UTF8=caf\xc3\xa9");
+        char* args[] = {"mldr!/guest/control", "--retry-carrier", descriptor, separate ? "separate" : "shared",
+                        "", "two words", "a\tb", "caf\xc3\xa9", NULL};
+        execv("/proc/self/exe", args); _exit(7);
     }
     close(pipefd[1]);
     char observed[4] = {0}; size_t used = 0; bool blocked = false;
@@ -662,14 +721,20 @@ static void native_retry_control(void) {
     close(pipefd[0]); int status;
     require(waitpid(child, &status, 0) == child, "reap native retry child");
     close(source);
-    CHECK(!blocked && WIFEXITED(status) && WEXITSTATUS(status) == 0 && !strcmp(observed, "HD"),
-          "actual native loader retry preserves the tuple and unlinked readable source and stops at its budget");
+    CHECK(!blocked && WIFEXITED(status) && WEXITSTATUS(status) == 0 && !strcmp(observed, separate ? "HS" : "HD"),
+          separate ? "native retry preserves source, arguments and guest environment with separate environ" :
+                     "native retry preserves source, arguments and guest environment with shared environ");
 }
 
 int main(int argc, char** argv) {
     original_environ = environ;
-    if (argc == 3 && !strcmp(argv[1], "--retry-carrier")) retry_child(argv);
-    registration_controls(); startup_controls(); retry_controls(); image_carrier_controls(); termination_controls(); native_retry_control();
+    if (argc > 1 && !strcmp(argv[1], "--retry-carrier")) {
+        if (argc != 8 || strcmp(argv[0], "mldr!/guest/control")) _exit(4);
+        retry_child(argc, argv);
+    }
+    registration_controls(); startup_controls(); retry_controls(); image_carrier_controls(); termination_controls();
+    native_retry_control(false);
+    native_retry_control(true);
     environ = original_environ;
     printf("loader exec checks=%u failures=%u\n", checks, failures);
     return failures ? 1 : 0;

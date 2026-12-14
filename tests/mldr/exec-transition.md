@@ -134,12 +134,16 @@ maximum-width identities, exercise load/stack/metadata/completion failures,
 and require completion after all successful preparation stages.
 
 Layout and architecture retry controls inspect the actual handoff before
-registration. A separate bounded child performs a **real native exec** through
-the actual layout-retry function, confirms both unchanged carriers and reads
-the inherited unlinked source in the new process, reaches the existing retry
-limit and is reaped. The architecture
-re-exec control intercepts its native exec call; it does not execute an i386
-loader. Mapping and image-validation boundaries are controlled, so these tests
+registration. Two bounded children each perform a **real native exec** through
+the layout-retry function, confirm both unchanged carriers, read the inherited
+unlinked source and reach the retry limit. With the simulated mapping conflict
+cleared, each passes the Linux argument strings through the ordinary loader
+main and stack builder. One uses the original environment array. The other
+adds a native-only entry with setenv. Both check the argument move, cleared
+suffix, empty and UTF-8 strings, repeated environment names and both vector
+terminators at the controlled guest entry point. The parent reaps both.
+The architecture re-exec control intercepts its native exec call without
+running an i386 loader. Mapping and image-validation boundaries are controlled, so these tests
 do not establish Mach-O acceptance or code-signing enforcement themselves.
 
 The descriptor-handoff revision recorded **88 passing checks** (60
