@@ -197,6 +197,25 @@ Use `SUDO_LAYOUT=isolated` for the `/opt/sudo-upstream` build. Swapping
 the two values must fail even when every input comes from the same build.
 Without `SUDO_LAYOUT` the check accepts either consistent layout.
 
+To check the files copied by libtool, point `--stage` at the sudo staging
+root (the build's `DESTDIR`). Set `SUDO_LAYOUT` explicitly. Keep the matching
+build for the Darwin linker in `toolchain`, headers, object files and
+libtool metadata.
+
+```sh
+SUDO_LAYOUT=system python3 -I -B tests/mldr/check-sudo-parser-link.py \
+    --stage "$STAGE_DIR" --pty --events --closefrom
+```
+
+This selects `bin/sudo`, `sbin/visudo`, `libexec/sudo/sudoers.so` and
+`libexec/sudo/libsudo_util.0.dylib` under the staged `/usr` or
+`/opt/sudo-upstream` prefix. All four must be regular files at those
+paths. The probes link against the staged utility. Missing files and
+symlinks below the staging root fail the check. The guest library walk
+still uses `DARLING_PREFIX`. This is a static link diagnostic only.
+Signing receipts, file modes, runtime library selection and guest
+execution require separate checks.
+
 Use `--visudo` to include the unstripped `plugins/sudoers/.libs/visudo`
 from the same build. The check requires an x86-64 two-level executable,
 the syntax and signal handler symbols, and matching utility versions.

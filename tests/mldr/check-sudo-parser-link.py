@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 
 
+PREFIXES = {'isolated': '/opt/sudo-upstream', 'system': '/usr'}
 MONITOR_CHANNEL = {'_send', '_recv', '_socketpair', '_fcntl', '_waitpid', '_sudo_ev_dispatch_v1'}
 EVENT_PROBES = {
     'event-timers': {'_alarm', '_getitimer', '_setitimer', '_sigaction',
@@ -203,7 +204,7 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
         return
 
     # The CLI discovers these entry points by name at run time. Inspect
-    # the uninstalled bundle without asking a loader to run plugin code.
+    # the bundle without asking a loader to run plugin code.
     header = inspect(sudoers, '--private-header')
     if not any(row.startswith('MH_MAGIC_64') and {'X86_64', 'BUNDLE', 'TWOLEVEL'} <= set(row.split())
                for row in header):
@@ -227,7 +228,7 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
 
 
 def check_startup(root, cli, probe, utility, imports, *, stream=None, regression=None, events=(),
-                  pty=None, sudoers=None, visudo=None):
+                  pty=None, sudoers=None, visudo=None, build=None):
     """Check the staged export chain without assuming flat namespace resolution."""
     system = '/usr/lib/libSystem.B.dylib'
     libc = '/usr/lib/system/libsystem_c.dylib'
@@ -347,7 +348,7 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
         check_kernel_bindings(libc_path, kernel, inputs[libc_path], LIBC_EVENT_IMPORTS, 'wait/timer/socket')
         pthread_path = root / pthread.lstrip('/')
         check_kernel_bindings(pthread_path, kernel, symbols(pthread_path, '-u'), {'___sigwait'}, 'sigwait')
-        check_events(inputs, cli, utility, event_imports, linked)
+        check_events(inputs, cli, utility, event_imports, linked, build=build)
     if stream is not None:
         if not {'_sudo_parseln_v2', '_fdopen$DARWIN_EXTSN', '_fclose'} <= stream_imports:
             raise ValueError('expected sudo line reader and Darwin stream imports')
@@ -393,7 +394,7 @@ def check_kernel_bindings(consumer, kernel, imports, required, label):
         raise ValueError(f'unexpected {source} {label} binding')
 
 
-def check_events(inputs, cli, utility, event_imports, providers):
+def check_events(inputs, cli, utility, event_imports, providers, *, build=None):
     # The event backend uses pselect directly. The pinned libc wraps
     # wait4, setitimer, sendto and recvfrom for the CLI and probes.
     if '_pselect$DARWIN_EXTSN' not in inputs[utility]:
@@ -405,8 +406,9 @@ def check_events(inputs, cli, utility, event_imports, providers):
     # utility's debug wrapper and must still use the same status channel.
     if '_fork' not in inputs[utility]:
         raise ValueError('expected utility fork import')
+    objects = build / 'src' if build is not None else cli.parent.parent
     for name in ('exec_monitor.o', 'exec_pty.o'):
-        obj = cli.parent.parent / name
+        obj = objects / name
         missing = (MONITOR_CHANNEL | {'_sudo_debug_fork_v1'}) - (symbols(obj, '-u') & inputs[cli])
         if missing:
             raise ValueError(f'{name} and CLI: missing monitor imports {sorted(missing)}')
@@ -441,12 +443,28 @@ def libtool_identity(archive):
     return field('libdir'), field('dlname')
 
 
+def staged_images(stage, layout):
+    """Inspect the four delivery paths without falling back to build products."""
+    if layout not in PREFIXES:
+        raise ValueError('--stage requires SUDO_LAYOUT=isolated or system')
+    stage = stage.resolve(strict=True)
+    prefix = stage / PREFIXES[layout].lstrip('/')
+    plugins = prefix / 'libexec/sudo'
+    images = (prefix / 'bin/sudo', plugins / 'libsudo_util.0.dylib',
+              plugins / 'sudoers.so', prefix / 'sbin/visudo')
+    for path in images:
+        if path.resolve() != path or not path.is_file():
+            raise ValueError(f'expected a regular staged file at {path}')
+    return images
+
+
 def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=None, events=(),
-                  pty=None, sudoers=None, visudo=None):
-    archive = utility.parent.parent / 'libsudo_util.la'
+                  pty=None, sudoers=None, visudo=None, build=None):
+    # Keep using the build's archives even when the binaries came from DESTDIR.
+    util_dir = build / 'lib/util' if build is not None else utility.parent.parent
+    archive = util_dir / 'libsudo_util.la'
     directory, name = libtool_identity(archive)
-    directories = {'isolated': '/opt/sudo-upstream/libexec/sudo',
-                   'system': '/usr/libexec/sudo'}
+    directories = {key: prefix + '/libexec/sudo' for key, prefix in PREFIXES.items()}
     if directory not in directories.values():
         raise ValueError(f'unexpected sudo utility directory in {archive}')
     if layout is not None:
@@ -457,7 +475,8 @@ def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=N
     if name != utility.name:
         raise ValueError(f'unexpected sudo utility name in {archive}')
     if sudoers is not None:
-        plugin = sudoers.parent.parent / 'sudoers.la'
+        plugin_dir = build / 'plugins/sudoers' if build is not None else sudoers.parent.parent
+        plugin = plugin_dir / 'sudoers.la'
         if libtool_identity(plugin) != (directory, sudoers.name):
             raise ValueError(f'unexpected plugin directory or name in {plugin}')
     expected = directory + '/' + utility.name
@@ -531,6 +550,8 @@ def check_closefrom(build, cli, utility, regression):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--stage', type=Path, metavar='DESTDIR',
+                        help='inspect staged sudo, libsudo_util, sudoers and visudo for SUDO_LAYOUT')
     parser.add_argument('--closefrom', action='store_true',
                         help='also link the upstream closefrom regression and check descriptor imports')
     parser.add_argument('--events', action='store_true',
@@ -538,9 +559,9 @@ def main():
     parser.add_argument('--pty', action='store_true',
                         help='also link the PTY copy and lookup probe and check Darwin terminal dependencies')
     parser.add_argument('--sudoers', action='store_true',
-                        help='also inspect the uninstalled sudoers bundle and its direct bindings')
+                        help='also inspect the sudoers bundle and its direct bindings')
     parser.add_argument('--visudo', action='store_true',
-                        help='also inspect the uninstalled visudo executable and its direct bindings')
+                        help='also inspect the visudo executable and its direct bindings')
     args = parser.parse_args()
     source = Path(os.environ['SUDO_SRC']).resolve(strict=True)
     build = Path(os.environ['BUILD_DIR']).resolve(strict=True)
@@ -550,8 +571,14 @@ def main():
     # The CLI provides getenv itself. Omitting these hook objects can still
     # produce a successful link against the system implementation.
     objects = [build / 'src' / name for name in ('parse_args.o', 'env_hooks.o', 'hooks.o')]
-    utility = build / 'lib/util/.libs/libsudo_util.0.dylib'
-    cli = build / 'src/.libs/sudo'
+    layout = os.environ.get('SUDO_LAYOUT')
+    if args.stage is not None:
+        cli, utility, sudoers, visudo = staged_images(args.stage, layout)
+    else:
+        utility = build / 'lib/util/.libs/libsudo_util.0.dylib'
+        cli = build / 'src/.libs/sudo'
+        sudoers = build / 'plugins/sudoers/.libs/sudoers.so' if args.sudoers else None
+        visudo = build / 'plugins/sudoers/.libs/visudo' if args.visudo else None
 
     def link(output, *inputs):
         subprocess.run([compiler, '-std=gnu11', '-Wall', '-Wextra', '-Werror', *includes,
@@ -597,11 +624,11 @@ def main():
                 raise ValueError('expected ttyname_dev.o to import devname')
             pty = Path(tmp) / 'pty-copy'
             link(pty, '-DMLDR_TARGET_SUDO_TTY', Path(__file__).with_name('sudo_pty.c'), lookup)
-        sudoers = build / 'plugins/sudoers/.libs/sudoers.so' if args.sudoers else None
-        visudo = build / 'plugins/sudoers/.libs/visudo' if args.visudo else None
         options = dict(stream=stream, regression=regression, events=events, pty=pty, sudoers=sudoers, visudo=visudo)
-        check_utility(cli, probe, utility, os.environ.get('SUDO_LAYOUT'), **options)
-        check_startup(root, cli, probe, utility, imports, **options)
+        check_utility(cli, probe, utility, layout, build=build, **options)
+        check_startup(root, cli, probe, utility, imports, build=build, **options)
+        if args.stage is not None:
+            print(f'Darwin {layout} stage: four delivery images checked, link only')
 
 
 if __name__ == '__main__':
