@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Forward queued signals to the replacement process group
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `c8962dfe793ba39c32bdd8cadf2db58644848070`](https://github.com/burdettadam/darling/commit/c8962dfe793ba39c32bdd8cadf2db58644848070)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [monitor probe](event-monitor.c) now exercises the parent write and
+  monitor read callbacks from sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+  After exec the replacement creates a private process group. It reports
+  SIGUSR2 and SIGUSR1 in queue order before release and reaping.
+- 128 selected host retries passed across both retirement orders, half
+  under ASan/UBSan. All 18 reversed, repeated and premature release cases
+  failed with the child reaped. A separate 48 standalone adapter trials
+  used Darling socket, process group, signal, wait and pselect routines.
+- Both Darwin layouts linked the monitor with 65 imports and rejected 32
+  simulated mismatches each. The checker now follows the pthread sigwait
+  and libc killpg dependencies into the staged kernel library.
+
+The host uses Linux signal delivery. No guest or sudo CLI ran. Guest
+signal routing, returning exec, report size, cancellation and retry,
+child retirement, installed CLI testing, runtime provider review and
+qualification remain open.
+
 ## 2026-12-14 · Preserve the exec error when child exit is already queued
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
