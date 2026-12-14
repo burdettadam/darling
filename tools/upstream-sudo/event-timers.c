@@ -116,6 +116,8 @@ check_command_alarm(struct sudo_event_base *base, struct sudo_event *reader,
     const struct timespec limit = { 3, 0 };
     const struct timespec minimum = { 0, 999000000 };
     struct timespec start, end, elapsed;
+    struct timespec earliest, latest, before, after, left = { -1, 0 };
+    const int events = SUDO_EV_READ | SUDO_EV_TIMEOUT;
     struct itimerval pending;
     unsigned int remaining;
 
@@ -128,7 +130,9 @@ check_command_alarm(struct sudo_event_base *base, struct sudo_event *reader,
     CHECK(pending.it_value.tv_sec == 0 && pending.it_value.tv_usec == 0);
 
     state->notified = state->received = false;
+    CHECK(sudo_gettime_mono(&earliest) == 0);
     CHECK(sudo_ev_add(base, reader, &limit, false) == 0);
+    CHECK(sudo_gettime_mono(&latest) == 0);
     CHECK(clock_gettime(ELAPSED_CLOCK, &start) == 0);
     CHECK(alarm(1) == 0);
     CHECK(sudo_ev_loop(base, SUDO_EVLOOP_ONCE) == 0);
@@ -137,6 +141,23 @@ check_command_alarm(struct sudo_event_base *base, struct sudo_event *reader,
     sudo_timespecsub(&end, &start, &elapsed);
     CHECK(sudo_timespeccmp(&elapsed, &minimum, >=));
     CHECK(alarm(0) == 0);
+
+    /* The signal woke the loop. The unread pipe must still have its
+       original deadline. Bound both library clock samples so scheduling
+       delays do not require a fixed tolerance. */
+    CHECK(sudo_gettime_mono(&before) == 0);
+    CHECK(sudo_ev_pending(reader, events, &left) == events);
+    CHECK(sudo_gettime_mono(&after) == 0);
+    CHECK(left.tv_sec >= 0 && left.tv_nsec >= 0 && left.tv_nsec < 1000000000);
+    sudo_timespecadd(&earliest, &limit, &earliest);
+    sudo_timespecadd(&latest, &limit, &latest);
+    sudo_timespecsub(&earliest, &after, &earliest);
+    sudo_timespecsub(&latest, &before, &latest);
+    /* sudo_ev_pending reports zero for an overdue timer. */
+    if (latest.tv_sec < 0)
+        sudo_timespecclear(&latest);
+    CHECK(sudo_timespeccmp(&left, &earliest, >=));
+    CHECK(sudo_timespeccmp(&left, &latest, <=));
 }
 
 static void

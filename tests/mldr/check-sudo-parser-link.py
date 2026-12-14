@@ -10,7 +10,8 @@ import tempfile
 
 MONITOR_CHANNEL = {'_send', '_recv', '_socketpair', '_fcntl', '_waitpid', '_sudo_ev_dispatch_v1'}
 EVENT_PROBES = {
-    'event-timers': {'_alarm', '_getitimer', '_setitimer', '_sigaction'},
+    'event-timers': {'_alarm', '_getitimer', '_setitimer', '_sigaction',
+                     '_sudo_ev_loop_v1', '_sudo_ev_pending_v2'},
     'event-children': {'_waitpid', '_fork', '_raise'},
     'event-monitor': MONITOR_CHANNEL | {'_fork', '_execve', '__NSGetExecutablePath'},
 }
