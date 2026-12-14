@@ -1333,23 +1333,8 @@ def validate_result(value, binding=None, *, counted_read=False):
     require(len(encoded(value)) <= MAX_RESULT, 'actual Server proof exceeds its bounded receipt')
 
 
-@contextmanager
-def cleanup_step(result):
-    """Keep the original case error and the first independent teardown failure."""
-    try:
-        yield
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
-        result['status'] = 'failed'
-        result.setdefault('cleanup_error', type(error).__name__ + ': ' + str(error))
-
-
-def close_case_actor(result, actor):
-    with cleanup_step(result):
-        actor.close()
-        result['all_children_reaped'] = True
-    if not result['all_children_reaped'] and 'actor_diagnostics' not in result:
-        with cleanup_step(result):
-            result['actor_diagnostics'] = actor.diagnostics()
+cleanup_step = startup.cleanup_step
+close_case_actor = startup.close_case_actor
 
 
 def retire_case(result, actor, owners, *, prefix, prefix_pin, case_root, pin, uid, gid):

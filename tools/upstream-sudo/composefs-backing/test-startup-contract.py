@@ -1204,11 +1204,45 @@ class CaseFixtureCleanup(unittest.TestCase):
         self.actor.close.side_effect = ValueError('actor not retired')
         result = self.case('namespace-pin')
         self.assertEqual(result['status'], 'failed')
+        self.assertEqual(result['error'], 'ValueError: interrupted before mount')
+        self.assertEqual(result['cleanup_error'], 'ValueError: actor not retired')
         self.assertIs(result['all_children_reaped'], False)
         self.assertIs(result['startup_owner_joined'], False)
         self.assertIs(result['root_fixture_removed'], False)
         self.cleanup.assert_not_called()
         self.assertEqual(self.events, [('close', 91), ('close', 90)])
+
+    def test_failed_terminal_close_is_not_retried_as_a_success(self):
+        self.actor.close.side_effect = [OSError('terminal close failed'), None]
+        result = self.case()
+        self.assertEqual(result['status'], 'failed')
+        self.assertFalse(result['all_children_reaped'])
+        self.assertEqual(result['cleanup_error'], 'OSError: terminal close failed')
+        self.assertEqual(result['actor_diagnostics'], {'modeled': True})
+        self.actor.close.assert_called_once_with()
+        self.cleanup.assert_not_called()
+
+    def test_namespace_close_failure_is_not_retried_or_treated_as_cleanup(self):
+        self.close.side_effect = [OSError('namespace close failed'), None]
+        self.fixture['generations']['a']['published_manifest'] = '{"entries":[]}'
+        with mock.patch.object(api, 'owner_observation', return_value={}), \
+                mock.patch.object(api, 'validate_owner_final', return_value={}):
+            result = self.case('namespace-pin')
+        self.assertTrue(result['namespace_pin_outlived_all_processes'])
+        self.assertEqual(result['status'], 'failed')
+        self.assertIn('namespace close failed', result['cleanup_error'])
+        self.assertNotIn('namespace_pin_closed', result)
+        self.assertEqual(self.close.call_args_list, [mock.call(91), mock.call(90)])
+        self.cleanup.assert_not_called()
+
+    def test_final_pin_failure_revokes_the_completed_case(self):
+        self.close.side_effect = OSError('root pin close failed')
+        result = self.case()
+        self.assertEqual(result['status'], 'failed')
+        self.assertFalse(result['startup_owner_joined'])
+        self.assertTrue(result['root_fixture_removed'])
+        self.assertEqual(result['cleanup_error'], 'OSError: root pin close failed')
+        self.close.assert_called_once_with(90)
 
     def test_cleanup_failure_revokes_completed_case_join(self):
         self.cleanup.side_effect = ValueError('fixture object bound exceeded')

@@ -16,6 +16,7 @@ import base64
 import binascii
 import ctypes
 from collections import Counter
+from contextlib import contextmanager
 import copy
 import errno
 import fcntl
@@ -1133,6 +1134,25 @@ def restore_installation(inputs):
     inputs['helper'].chmod(0o555)
 
 
+@contextmanager
+def cleanup_step(result):
+    """Keep the original case error and the first independent teardown failure."""
+    try:
+        yield
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        result['status'] = 'failed'
+        result.setdefault('cleanup_error', type(error).__name__ + ': ' + str(error))
+
+
+def close_case_actor(result, actor):
+    with cleanup_step(result):
+        actor.close()
+        result['all_children_reaped'] = True
+    if not result['all_children_reaped'] and 'actor_diagnostics' not in result:
+        with cleanup_step(result):
+            result['actor_diagnostics'] = actor.diagnostics()
+
+
 def _case(root, fixture, uid, gid, name, outer_namespace):
     result = {'name': name, 'status': 'failed', 'commands': [], 'all_children_reaped': False,
               'namespace_retired': False, 'root_fixture_removed': False,
@@ -1140,6 +1160,12 @@ def _case(root, fixture, uid, gid, name, outer_namespace):
               'installed_selector_joined': False,
               'production_startup': False, **backing.UNQUALIFIED}
     actor, namespace_pin, case_root, pin, repository_lock, inputs = None, None, None, None, None, None
+
+    def close_pin(descriptor, flag):
+        with cleanup_step(result):
+            os.close(descriptor)
+            result[flag] = True
+
     try:
         # Every repository and private namespace retires before the next case.
         # Preserve the established cleanup object/byte/depth and identity bounds.
@@ -1245,15 +1271,15 @@ def _case(root, fixture, uid, gid, name, outer_namespace):
                 count = len(json.loads(fixture['generations']['a']['published_manifest'])['entries'])
                 result['observations'] = validate_owner_final(final, count)
                 result['terminal'] = actor.finish(0)
-        actor.close()
+        close_case_actor(result, actor)
         actor = None
+        require(result['all_children_reaped'], 'startup actor teardown failed')
         result['selector']['after'] = selector_observation(inputs['installed'] / 'selection.json')
         validate_selector(result)
-        result['all_children_reaped'] = True
         if repository_lock is not None:
-            os.close(repository_lock)
-            repository_lock = None
-            result['observer_repository_lock_retired'] = True
+            descriptor, repository_lock = repository_lock, None
+            close_pin(descriptor, 'observer_repository_lock_retired')
+            require(result.get('observer_repository_lock_retired') is True, 'repository lock close failed')
         restore_installation(inputs)
         if inputs.get('metadata_original') is not None:
             result.update(repository_metadata_restored=inputs['metadata_restored'],
@@ -1263,9 +1289,9 @@ def _case(root, fixture, uid, gid, name, outer_namespace):
         if namespace_pin is not None:
             result['namespace_only_gc'] = gc_observation(probe, repo, collection_digest, gc_parts, gc_images, retained=True)
             result['namespace_pin_outlived_all_processes'] = True
-            os.close(namespace_pin)
-            namespace_pin = None
-            result['namespace_pin_closed'] = True
+            descriptor, namespace_pin = namespace_pin, None
+            close_pin(descriptor, 'namespace_pin_closed')
+            require(result.get('namespace_pin_closed') is True, 'namespace pin close failed')
         result['retired_gc'] = gc_observation(probe, repo, collection_digest, gc_parts, gc_images, retained=False)
         require(not list(target.iterdir()) and namespace_identity('self') == outer_namespace,
                 'startup mount escaped the instance namespace')
@@ -1280,32 +1306,23 @@ def _case(root, fixture, uid, gid, name, outer_namespace):
     finally:
         try:
             if actor is not None:
-                actor.close()
-                result['all_children_reaped'] = True
-        except (OSError, ValueError, subprocess.SubprocessError) as error:
-            result.update(status='failed', cleanup_error=type(error).__name__ + ': ' + str(error))
-        try:
+                close_case_actor(result, actor)
             if repository_lock is not None:
-                os.close(repository_lock)
-                repository_lock = None
-                result['observer_repository_lock_retired'] = True
+                close_pin(repository_lock, 'observer_repository_lock_retired')
             if namespace_pin is not None:
-                os.close(namespace_pin)
-                namespace_pin = None
-                result['namespace_pin_closed'] = True
-            if case_root is not None:
-                require(pin is not None and 'cleanup_error' not in result,
-                        'startup case fixture cannot retire before its owned resources')
-                if inputs is not None:
-                    restore_installation(inputs)
-                native.cleanup(case_root, pin)
-                require(not case_root.exists(), 'startup case fixture survived bounded cleanup')
-                result['root_fixture_removed'] = True
-        except (OSError, ValueError, subprocess.SubprocessError) as error:
-            result.update(status='failed', cleanup_error=type(error).__name__ + ': ' + str(error))
+                close_pin(namespace_pin, 'namespace_pin_closed')
+            if case_root is not None and 'cleanup_error' not in result:
+                with cleanup_step(result):
+                    require(pin is not None, 'startup case fixture cannot retire before its owned resources')
+                    if inputs is not None:
+                        restore_installation(inputs)
+                    native.cleanup(case_root, pin)
+                    require(not case_root.exists(), 'startup case fixture survived bounded cleanup')
+                    result['root_fixture_removed'] = True
         finally:
             if pin is not None:
-                os.close(pin)
+                with cleanup_step(result):
+                    os.close(pin)
     if result['status'] != 'completed' or result['root_fixture_removed'] is not True:
         result['startup_owner_joined'] = result['startup_coordinator_joined'] = result['installed_selector_joined'] = False
     backing.compact_command_duplicates(result)
