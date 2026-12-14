@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Continue child cleanup after a failed wait
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `41bdfa711d8f3c549059e7348c158002be8955a3`](https://github.com/burdettadam/darling/commit/41bdfa711d8f3c549059e7348c158002be8955a3)
+retains XNU `fa664bdae3589e9de0e979cca8181db1e9803adf` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- A failed launchd wait skipped helper retirement and the final group wait.
+  After reaping the session leader, the controller now attempts each pinned
+  child independently and drains the group. The first failure still prevents
+  a successful cleanup report and fixture removal.
+- A regression with two ordinary Linux children reproduced the skipped
+  helper wait and passed after the change. Separate local runs covered
+  no failure, each wait failing alone, and both failing. All 48 groups
+  with 144 descendants ended with no remaining children or descriptor
+  growth. Each injected failure retained its original error.
+- 183 focused checks passed across startup, server, returning exec,
+  selection recovery, execution receipts and VM contracts.
+
+Linux supplied the processes and the wait failures were injected. Guest
+retirement, live receipt size, returning exec, cancellation and retry,
+installed CLI testing, runtime provider review and qualification remain open.
+
 ## 2026-12-14 · Report incomplete records when actor stdout closes
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
