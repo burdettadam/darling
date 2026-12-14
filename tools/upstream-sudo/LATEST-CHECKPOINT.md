@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check sudo terminal identification across PTY changes
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `12cd67b2c2a1bded3e116050b71ae5c9480573f2`](https://github.com/burdettadam/darling/commit/12cd67b2c2a1bded3e116050b71ae5c9480573f2)
+retains XNU `a717f0808e7ed39bff787b5f5e5be2ab1bce37e4` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [PTY check](../../tests/mldr/exec-transition.md) links the unmodified
+  sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` CLI's ttyname object.
+  Both Darwin layouts resolved 32 probe imports with the refreshed CLI
+  kernel and rejected 22 simulated dependency mismatches each.
+- Both sudo builds and four kernel variants agreed on a 648-byte
+  kinfo_proc with a four-byte terminal device at offset 572.
+- A Linux fixture modeled that layout using XNU process parsing,
+  pinned libc `17773d855960ebfc35169fadb7060c89c46037fa` devname and
+  sudo's lookup routines. Each of the normal and ASan/UBSan runs passed
+  24 sessions, 48 device and path comparisons and 72 detached ENOENT
+  checks. An offset of 568 failed as expected.
+
+Linux provided PTYs and session operations. Darwin validation was link
+and layout only. The live guest receipt size, returning exec, cancellation
+and retry, child retirement, installed CLI testing, provider review and
+qualification remain open.
+
 ## 2026-12-14 · Verify Darwin PTY dependencies and terminal copying
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
