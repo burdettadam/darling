@@ -330,6 +330,39 @@ def check_returning_libraries(runtime, manifest, caller, replacement):
         collect(name, raw, 6)
 
 
+def package_loader(build, stage, runtime_path, output, patchelf, commands):
+    """Inspect the native build and patch only its runtime copy."""
+    built_mldr = build / 'src/startup/mldr/mldr'
+    installed_mldr = stage / 'usr/libexec/darling' / contract.MLDR
+    packaged_mldr = runtime_path / contract.MLDR
+    runtime = native.runtime_inventory({'mldr': built_mldr})
+    needed = native.run([patchelf, '--print-needed', built_mldr]).decode('ascii').splitlines()
+    require(needed and len(needed) <= 32 and all(re.fullmatch('[A-Za-z0-9_.+-]+', name) for name in needed),
+            'unexpected native loader dependency names')
+    # The guest needs both the interpreter and every direct dependency under
+    # their load names. The native inventory can also include transitive inputs.
+    for name in (Path(INTERPRETER).name, *needed):
+        require(name in runtime['libraries'], 'native loader runtime missing: ' + name)
+
+    packaging_command = [patchelf, '--set-interpreter', INTERPRETER,
+                         '--force-rpath', '--set-rpath', LIBRARY_PATH, str(packaged_mldr)]
+    commands.run('package-mldr', packaging_command, timeout=60)
+    require(native.run([patchelf, '--print-interpreter', packaged_mldr]).decode('ascii').strip() == INTERPRETER and
+            native.run([patchelf, '--print-rpath', packaged_mldr]).decode('ascii').strip() == LIBRARY_PATH and
+            native.run([patchelf, '--print-needed', packaged_mldr]).decode('ascii').splitlines() == needed,
+            'packaged native loader interpreter, RPATH or dependencies differ')
+    mldr_stages = {'built': native.regular(built_mldr), 'installed': native.regular(installed_mldr),
+                   'packaged': native.regular(packaged_mldr)}
+    shutil.copyfile(built_mldr, output / 'mldr-native-build')
+    (output / 'mldr-native-build').chmod(0o555)
+    require(native.regular(output / 'mldr-native-build') == mldr_stages['built'], 'host runtime-inspection ELF differs')
+    require(mldr_stages['built'] == mldr_stages['installed'] and mldr_stages['packaged'] != mldr_stages['built'],
+            'native loader packaging stage is not explicit')
+    packaging = {'arguments': packaging_command, 'interpreter': INTERPRETER, 'rpath': LIBRARY_PATH,
+                 'needed': needed, 'runtime_inspection_stage': 'built'}
+    return runtime, mldr_stages, packaging
+
+
 def package_runtime(stage, output):
     installed = stage / 'usr/libexec/darling'
     runtime = output / 'runtime'
@@ -502,27 +535,8 @@ def main():
         for name in contract.image_names(report):
             (output / 'images' / name).chmod(0o444)
         runtime_path, omitted = package_runtime(stage, output)
-        built_mldr = build / 'src/startup/mldr/mldr'
-        installed_mldr = stage / 'usr/libexec/darling' / contract.MLDR
-        packaged_mldr = runtime_path / contract.MLDR
-        runtime = native.runtime_inventory({'mldr': built_mldr})
-        needed = native.run([tools['patchelf']['path'], '--print-needed', built_mldr]).decode('ascii').splitlines()
-        require(needed and len(needed) <= 32 and all(re.fullmatch('[A-Za-z0-9_.+-]+', name) for name in needed),
-                'unexpected native loader dependency names')
-        packaging_command = [tools['patchelf']['path'], '--set-interpreter', INTERPRETER,
-                             '--force-rpath', '--set-rpath', LIBRARY_PATH, str(packaged_mldr)]
-        commands.run('package-mldr', packaging_command, timeout=60)
-        require(native.run([tools['patchelf']['path'], '--print-interpreter', packaged_mldr]).decode('ascii').strip() == INTERPRETER and
-                native.run([tools['patchelf']['path'], '--print-rpath', packaged_mldr]).decode('ascii').strip() == LIBRARY_PATH and
-                native.run([tools['patchelf']['path'], '--print-needed', packaged_mldr]).decode('ascii').splitlines() == needed,
-                'packaged native loader interpreter, RPATH or dependencies differ')
-        mldr_stages = {'built': native.regular(built_mldr), 'installed': native.regular(installed_mldr),
-                       'packaged': native.regular(packaged_mldr)}
-        shutil.copyfile(built_mldr, output / 'mldr-native-build')
-        (output / 'mldr-native-build').chmod(0o555)
-        require(native.regular(output / 'mldr-native-build') == mldr_stages['built'], 'host runtime-inspection ELF differs')
-        require(mldr_stages['built'] == mldr_stages['installed'] and mldr_stages['packaged'] != mldr_stages['built'],
-                'native loader packaging stage is not explicit')
+        runtime, mldr_stages, packaging = package_loader(
+            build, stage, runtime_path, output, tools['patchelf']['path'], commands)
         runtime_manifest = contract.tree_manifest(runtime_path)
         if args.ordinary_returning_exec:
             check_returning_libraries(runtime_path, runtime_manifest, signed_raw, target_raw)
@@ -532,9 +546,7 @@ def main():
         inventory = {'format': 1, 'kind': 'darling-initial-macho-core-inputs', 'sources': sources,
             'tools': tools, 'configuration': list(configuration), 'commands': commands.rows,
             'runtime_components': list(RUNTIME_COMPONENTS), 'omitted_link_inputs': omitted,
-            'mldr_stages': mldr_stages,
-            'elf_packaging': {'arguments': packaging_command, 'interpreter': INTERPRETER, 'rpath': LIBRARY_PATH,
-                             'needed': needed, 'runtime_inspection_stage': 'built'},
+            'mldr_stages': mldr_stages, 'elf_packaging': packaging,
             'policy_caller': {'source': 'tools/upstream-sudo/policy/command.c',
                 'source_file': {key: sources['files']['tools/upstream-sudo/policy/command.c'][key] for key in ('bytes', 'sha256')},
                 'mode': caller_mode, 'defines': list(caller_defines),

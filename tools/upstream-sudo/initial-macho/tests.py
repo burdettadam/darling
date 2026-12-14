@@ -1348,6 +1348,46 @@ class PayloadControls(unittest.TestCase):
         with self.assertRaises(ValueError): c.make_binding(self.core, self.native)
 
 
+class LoaderPackagingControls(unittest.TestCase):
+    def setUp(self):
+        self.builder = load('loader_packaging_controls', HERE / 'build.py')
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.commands = mock.Mock()
+        self.interpreter = Path(self.builder.INTERPRETER).name
+        self.needed = ['libm.so.6', 'libc.so.6']
+
+    def package(self, libraries):
+        native = self.builder.native
+        output = ('\n'.join(self.needed) + '\n').encode()
+        inventory = {'libraries': dict.fromkeys(libraries, {})}
+        replies = [output, self.builder.INTERPRETER.encode(), self.builder.LIBRARY_PATH.encode(), output]
+        with mock.patch.object(native, 'runtime_inventory', return_value=inventory), \
+             mock.patch.object(native, 'run', side_effect=replies):
+            return self.builder.package_loader(self.root, self.root, self.root, self.root, 'patchelf', self.commands)
+
+    def test_missing_interpreter_or_direct_dependency_stops_before_packaging(self):
+        names = [self.interpreter, *self.needed]
+        for missing in names:
+            with self.subTest(missing=missing):
+                with self.assertRaisesRegex(ValueError, 'native loader runtime missing: ' + re.escape(missing)):
+                    self.package((set(names) - {missing}) | {'libextra.so.1'})
+                self.commands.run.assert_not_called()
+
+    def test_transitive_libraries_stay_out_of_direct_dependency_list(self):
+        for name in ('src/startup/mldr/mldr', 'usr/libexec/darling/' + c.MLDR, c.MLDR):
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b'original')
+        self.commands.run.side_effect = lambda *a, **kw: (self.root / c.MLDR).write_bytes(b'packaged')
+        runtime, stages, packaging = self.package([self.interpreter, *self.needed, 'libextra.so.1'])
+        self.assertIn('libextra.so.1', runtime['libraries'])
+        self.assertEqual(packaging['needed'], self.needed)
+        self.assertEqual(stages['packaged'], c.reference(b'packaged'))
+        self.assertEqual((self.root / 'mldr-native-build').read_bytes(), b'original')
+
+
 class ReturningLibraryControls(unittest.TestCase):
     def setUp(self):
         self.builder = load('returning_library_controls', HERE / 'build.py')
