@@ -194,8 +194,12 @@ the local and imported symbols needed by those three objects with the
 unstripped CLI. Omitting the hooks can silently import libc's `getenv`.
 It also checks the utility dylib's install name against libtool's build
 metadata. The CLI and probe must each reference that exact path and the
-same compatibility and current versions as the build's dylib. This checks
-consistency within one build, without looking up any installed files.
+same compatibility and current versions as the build's dylib. The check
+also follows the build prefix's `libSystem.B.dylib` reexports to `libdyld`
+and `libsystem_c`. It checks their install names and export tries for
+the argument, environment and program name slots, the corresponding
+accessors, the name routines and `getopt_long`. Keep those three libraries
+in the build prefix. The check does not use an installed guest filesystem.
 The four fixture functions for interfaces, tracing and garbage collection
 stand in for CLI definitions. The probe uses normal two-level linking.
 The CLI uses a flat namespace, so the comparison cannot establish which

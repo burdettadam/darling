@@ -12,6 +12,41 @@ def symbols(path, flag):
     return set(output.splitlines())
 
 
+def inspect(path, flag):
+    output = subprocess.check_output(['llvm-objdump', '--macho', flag, path],
+                                     text=True, timeout=15)
+    return [line.strip() for line in output.splitlines()[1:]]
+
+
+def check_startup(root, cli, probe, utility):
+    """Check the staged export chain without assuming flat namespace resolution."""
+    system = '/usr/lib/libSystem.B.dylib'
+    providers = {
+        '/usr/lib/system/libdyld.dylib': {'_NXArgc', '_NXArgv', '_environ', '___progname'},
+        '/usr/lib/system/libsystem_c.dylib': {
+            '__NSGetArgc', '__NSGetArgv', '__NSGetEnviron', '__NSGetProgname',
+            '_getprogname', '_setprogname', '_getopt_long'},
+    }
+    for path in (cli, probe, utility):
+        if system not in {row.partition(' (')[0] for row in inspect(path, '--dylibs-used')}:
+            raise ValueError(f'{path.name}: missing reference to {system}')
+    umbrella = root / system.lstrip('/')
+    if inspect(umbrella, '--dylib-id') != [system]:
+        raise ValueError(f'expected umbrella install name {system}')
+    reexports = {row.partition(' (')[0] for row in inspect(umbrella, '--dylibs-used')
+                 if row.endswith(', reexport)')}
+    for name, required in providers.items():
+        path = root / name.lstrip('/')
+        if name not in reexports or inspect(path, '--dylib-id') != [name]:
+            raise ValueError(f'expected libSystem reexport of {name} with matching ID')
+        exports = {row.split()[1] for row in inspect(path, '--exports-trie')
+                   if re.fullmatch(r'0x[0-9a-fA-F]+\s+\S+', row)}
+        missing = required - exports
+        if missing:
+            raise ValueError(f'{name}: missing startup exports {sorted(missing)}')
+    print('Darling libSystem reexports and startup symbols present, link only')
+
+
 def check_utility(cli, probe, utility, layout=None):
     # Read libtool's metadata as data. The build may use either sudo layout.
     archive = utility.parent.parent / 'libsudo_util.la'
@@ -37,11 +72,6 @@ def check_utility(cli, probe, utility, layout=None):
         raise ValueError(f'unexpected sudo utility name in {archive}')
     expected = directory + '/' + utility.name
 
-    def inspect(path, flag):
-        output = subprocess.check_output(['llvm-objdump', '--macho', flag, path],
-                                         text=True, timeout=15)
-        return [line.strip() for line in output.splitlines()[1:]]
-
     def utility_row(path):
         rows = [row for row in inspect(path, '--dylibs-used')
                 if Path(row.partition(' (')[0]).name.startswith('libsudo_util.')]
@@ -66,6 +96,8 @@ def check_link(cli, probe, objects):
     if not required <= needed:
         raise ValueError(f'unexpected parser inputs, missing {sorted(required - needed)}')
     imported = needed & symbols(cli, '-u')
+    if not {'_environ', '_getprogname', '_getopt_long'} <= imported:
+        raise ValueError('expected environment, program name and option imports in the CLI')
     local = needed - imported
     if not {'_getenv', '_process_hooks_getenv'} <= local:
         raise ValueError('expected sudo environment hooks in the CLI')
@@ -100,6 +132,7 @@ def main():
                         f'-Wl,-syslibroot,{root}', '-o', probe], check=True, timeout=30)
         check_link(cli, probe, objects)
         check_utility(cli, probe, utility, os.environ.get('SUDO_LAYOUT'))
+        check_startup(root, cli, probe, utility)
 
 
 if __name__ == '__main__':
