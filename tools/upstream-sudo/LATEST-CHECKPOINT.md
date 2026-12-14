@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Ordinary descriptor inheritance
+
+[Darling `a3451c5e41d98f030ef2df29c31d9efaa216447a`](https://github.com/burdettadam/darling/commit/a3451c5e41d98f030ef2df29c31d9efaa216447a)
+pins [XNU `f3cdcfa8bba42f55992442cebff242625c26805e`](https://github.com/burdettadam/darling-xnu/commit/f3cdcfa8bba42f55992442cebff242625c26805e).
+Server remains `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+Only a standalone XNU regression was added. Production behavior is unchanged.
+
+The new `darling/tests/proc-info-listfds.c` exercises the two-call
+PROC_PIDLISTFDS interface with 65 pipe aliases, a vnode, a socket and
+a closed slot. The host adaptation passed all seven open-wrapper builds
+and rejected a list truncated to 64 entries.
+
+On Linux x86_64, unchanged sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+src/preserve_fds.c and lib/util/closefrom.c were compiled for their Apple
+descriptor paths against the utility archive. The local adapter used the
+pinned public descriptor layout, extracted XNU list helpers and actual
+descriptor operations on the fixture's native route. Across seven builds
+the preserved pipe delivered its byte after a real self-exec. The preserved
+socket retained FD_CLOEXEC, and unpreserved file, pipe and socket aliases
+were absent after replacement. The default replay passed ASan/UBSan.
+The process-info suite passed all 30 controls normally and with non-PIE
+sanitizers after the initial sanitizer startup failed.
+
+Guest libproc, managed descriptor inheritance and unchanged sudo as a
+whole remain unverified. The fixed VM still needs returning-exec,
+cancellation/retry and retirement evidence. Production sudo and privilege
+activation remain disabled pending qualification and maintainer review.
+
 ## 2026-12-13 · Native return observed in the selected caller
 
 [Darling `73db55a2b5485d24e7205b28be76613ac9d3fc37`](https://github.com/burdettadam/darling/commit/73db55a2b5485d24e7205b28be76613ac9d3fc37)
