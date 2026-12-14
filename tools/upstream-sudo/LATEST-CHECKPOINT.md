@@ -1,5 +1,36 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Darwin event backend
+
+[Darling `874b8d1514793c04d3bc869a149d283df47c14d9`](https://github.com/burdettadam/darling/commit/874b8d1514793c04d3bc869a149d283df47c14d9)
+pins [XNU `d94319c1f6269093e150ed0d594d0c19961d6eb2`](https://github.com/burdettadam/darling-xnu/commit/d94319c1f6269093e150ed0d594d0c19961d6eb2).
+Server remains `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+Correction to the earlier object probe. Upstream sudo
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` defaults to event_select.c
+for Darwin. The recipe leaves this default in place. The earlier poll
+probe covered an alternate build. Both branches of the pselect link
+check cross-compiled with the pinned public headers and template
+configurations. The objects import _pselect$1050 or _select$1050.
+The optional devname lookup also compiled. Actual link results and
+the generated target configuration remain open.
+
+Strict compilation found that the shared syscall macro cast only the
+condition of some optional pointer expressions. Grouping each full
+argument fixes the conversion without changing cancellation policy.
+The project normally suppresses this warning. GCC and Clang passed all
+36 native dispatch checks. The unchanged upstream event loop and select
+backend passed 377 checks per path in both ordinary and sanitized Linux
+runs with pipes, PTYs, timers, repeated reads and closure. These used
+host fd sets, Darling wait functions and a controlled syscall bridge.
+Selected retry (18), returning contracts (10) and startup transport (49)
+also passed.
+
+Guest descriptor layout, live cancellation/retry, returning exec,
+retirement and full unchanged sudo qualification still require the
+target runtime. Keep production sudo and privilege activation disabled
+pending qualification and review.
+
 ## 2026-12-14 · Foreground terminal handoff
 
 [Darling `a085e753eb088254c1269dfd2c4715986219735e`](https://github.com/burdettadam/darling/commit/a085e753eb088254c1269dfd2c4715986219735e)
