@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Fresh loader builds and native retry storage
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No authorization or admission changes.
+
+[Darling `b061b86ec7dd98868199e4724cc5d32e22fb296e`](https://github.com/burdettadam/darling/commit/b061b86ec7dd98868199e4724cc5d32e22fb296e)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Fresh core and focused CLI CMake builds compiled all 68 loader objects
+  per configuration and the RPC archive at `2b2644aca32fa0640469596d8534c0060d88f495`.
+  The 372 compiler inputs matched across profiles after normalizing paths.
+  Three assembly objects per build were reproduced byte for byte to
+  supplement missing dependency files. Activation stayed off.
+- The retry fixture failed with a read-only `/tmp`. It now creates and
+  unlinks its source inside the runner's private temporary directory.
+  Each profile passed nine focused CTests. The arm64 Apple vector test
+  skipped on x86-64. The standalone manifest test passed. ASan/UBSan
+  passed 264 loader checks and 30 parser cases with pinned option routines.
+- A scratch inventory paired the new CLI loader with twelve prior build
+  artifacts. All 13 individual content changes and omissions were detected.
+
+No runtime was installed. These focused builds do not cover all components
+or qualify a guest. Guest returning exec, cancellation and retry, retirement,
+installed CLI checks, provider review and qualification remain open.
+
 ## 2026-12-14 · Interpreter names and executable metadata
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
