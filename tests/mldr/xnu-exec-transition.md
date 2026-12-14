@@ -112,10 +112,18 @@ and environment vectors to Linux `execve` on `/proc/self/exe`. The existing
 one listener failure byte followed by EOF and the exact first modeled
 cancellation after signal-mask rollback.
 
+This invocation also passes the extracted caller's mask operations to Linux
+`rt_sigprocmask`. The predecessor starts with the fixture's S2C signal and
+SIGUSR1 blocked in addition to any inherited bits. It checks the full mask
+at each exec and requires the exact original mask at the cancellation call
+and after `E2BIG`. The replacement checks for the inherited SIGUSR1 and all
+three exec blocks before the monitor changes its mask. The internal signal
+numbers are fixture values. This test does not run guest signal handlers.
+
 The same process retries with short arguments and a second modeled attempt.
 The replacement test program checks its PID, argument vector, transition
 and the inherited image's device, inode, read-only access and header bytes.
-The Server peer, errno conversion and signal operations remain controlled.
+The Server peer and errno conversion remain controlled.
 This exercises the ordinary Linux error and retry through the extracted
 caller. Guest cancellation and replacement still require the fixed VM.
 
@@ -285,8 +293,9 @@ The ordinary selected retry and the default test do not require tracing.
 
 ## What the controls observe
 
-The fixture provides controlled RPC, vchroot, errno-conversion, signal-mask,
-platform and native-exec boundaries. Classification reads use a real native
+The fixture controls RPC, vchroot, errno conversion and platform selection.
+Only the kernel retry passes mask changes and exec through to Linux.
+Classification reads use a real native
 read-only regular-file descriptor. Checkout uses a real close-on-exec pipe and
 duplicates its read end to model a server retaining the listener. It separately
 duplicates the supplied image descriptor, preserving native object identity and
@@ -336,10 +345,9 @@ The default controls cover the following behavior.
 
 The errno adapter deliberately returns distinguishable negative values. It
 tests which errors pass through the translation boundary, not Darwin errno
-number mappings. Signal operations are controlled: cases now include pre-existing blocked
-exec-related and unrelated bits, saved-mask restoration, preparation failure and
-restoration failure. This is actual caller logic over a controlled native mask
-boundary, not an executed guest signal-scheduling test. Lifetime writer flags,
+number mappings. The simulated mask cases cover pre-existing blocked
+exec-related and unrelated bits, saved-mask restoration, preparation failure
+and restoration failure. Lifetime writer flags,
 duplication, identity and closure use real native descriptors. The caller keeps
 the borrowed writer's flags unchanged and closes only an owned handoff duplicate
 when native exec returns. Android routing, the real RPC transport, production

@@ -9,6 +9,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
+#include <signal.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdarg.h>
@@ -54,6 +55,11 @@
 #define SIGNAL_S2C 36
 #define SIGNAL_RESTARTABLE_SYNC (SIGNAL_SIGEXC_SUSPEND + 2)
 typedef uint64_t linux_sigset_t;
+static const linux_sigset_t exec_mask = (UINT64_C(1) << (SIGNAL_SIGEXC_SUSPEND - 1)) |
+    (UINT64_C(1) << (SIGNAL_S2C - 1)) |
+    (UINT64_C(1) << (SIGNAL_RESTARTABLE_SYNC - 1));
+static const linux_sigset_t retry_mask = (UINT64_C(1) << (SIGNAL_S2C - 1)) |
+    (UINT64_C(1) << (SIGUSR1 - 1));
 struct linux_sockaddr_un { unsigned short sun_family; char sun_path[108]; };
 
 enum descriptor_kind { IMAGE, PIPE_READ, PIPE_WRITE, LIFETIME_HANDOFF, ENVIRONMENT };
@@ -124,6 +130,17 @@ static void observer_gate(int fd, char stage, char release) {
 static void track(int fd, enum descriptor_kind kind) {
     if (fd < 0 || owned_count == sizeof(owned) / sizeof(owned[0])) setup_failure("track descriptor");
     owned[owned_count++] = (struct descriptor){fd, kind, true};
+}
+
+static linux_sigset_t native_mask(void) {
+    linux_sigset_t mask;
+    if (syscall(__NR_rt_sigprocmask, SIG_BLOCK, NULL, &mask, sizeof(mask)) != 0)
+        setup_failure("read kernel signal mask");
+    return mask;
+}
+
+static linux_sigset_t current_mask(void) {
+    return observed.kernel_retry ? native_mask() : observed.signal_mask;
 }
 
 static struct descriptor* active(int fd) {
@@ -359,7 +376,7 @@ static int dserver_rpc_exec_cancel(uint64_t identity, uint64_t attempt) {
     observed.cancelled_identity = identity;
     observed.cancelled_attempt = attempt;
     observed.cancel_rpc_after_cleanup = active_count() == 0 && observed.cancel_calls == 1;
-    observed.cancel_rpc_without_exec_signal_block = observed.signal_mask == observed.initial_signal_mask;
+    observed.cancel_rpc_without_exec_signal_block = current_mask() == observed.initial_signal_mask;
 #ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
     // Original order: listener first on refused Bind, explicit cancel first on E2BIG.
     bool listener_first = reverse_retirement ? !refuse_bind : refuse_bind;
@@ -451,6 +468,12 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
     }
     if (number == __NR_rt_sigprocmask) {
         if (fourth != sizeof(linux_sigset_t)) setup_failure("signal mask width");
+        if (observed.kernel_retry) {
+            if (first == SIG_BLOCK) ++observed.block_calls;
+            else if (first == SIG_SETMASK) ++observed.signal_restore_calls;
+            else setup_failure("unexpected retry mask operation");
+            return syscall(number, first, second, third, fourth) < 0 ? -errno : 0;
+        }
         uint64_t mask = *(const uint64_t*)second;
         if (first == 0) {
             ++observed.block_calls;
@@ -519,11 +542,14 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
     if (number != __NR_execve) setup_failure("unexpected native syscall");
     ++observed.exec_calls;
     observed.stdin_closed_at_exec = fcntl(STDIN_FILENO, F_GETFD) < 0 && errno == EBADF;
-    observed.signal_mask_at_exec = observed.signal_mask;
+    observed.signal_mask_at_exec = current_mask();
     const char* path = (const char*)first;
     if (strlen(path) >= sizeof(observed.exec_path)) setup_failure("outgoing exec path");
     strcpy(observed.exec_path, path);
     if (observed.kernel_retry) {
+        if (observed.signal_mask_at_exec != (observed.initial_signal_mask | exec_mask) ||
+            observed.block_calls != observed.attempt)
+            setup_failure("exec did not preserve and extend the caller mask");
         // Forward the actual vectors without the diagnostic copy's 512-byte
         // limit. Only this fixture may run, never the classified file.
         const char* const* args = (const char* const*)second;
@@ -855,9 +881,6 @@ static void cancellation_rpc_errors(void) {
 }
 
 static void returned_state_rollback(void) {
-    const uint64_t exec_mask = (UINT64_C(1) << (SIGNAL_SIGEXC_SUSPEND - 1)) |
-        (UINT64_C(1) << (SIGNAL_S2C - 1)) |
-        (UINT64_C(1) << (SIGNAL_RESTARTABLE_SYNC - 1));
     const uint64_t prior_masks[] = {0, UINT64_C(1) << (SIGNAL_SIGEXC_SUSPEND - 1),
         UINT64_C(1) << (SIGNAL_S2C - 1), UINT64_C(1) << (SIGNAL_RESTARTABLE_SYNC - 1),
         exec_mask | (UINT64_C(1) << 11)};
@@ -1077,6 +1100,11 @@ static int kernel_retry(int monitor_fd, bool report_error) {
 #endif
     reset_macho();
     observed.kernel_retry = true;
+    // Only the disposable predecessor changes its mask. Keep one internal
+    // bit and one unrelated bit blocked across the failing call.
+    if (syscall(__NR_rt_sigprocmask, SIG_BLOCK, &retry_mask, NULL, sizeof(retry_mask)) != 0)
+        setup_failure("seed retry signal mask");
+    observed.initial_signal_mask = native_mask();
     observed.identity = 91;
     observed.attempt = 1;
     const char* first[] = {"guest-program", oversized, NULL};
@@ -1084,6 +1112,9 @@ static int kernel_retry(int monitor_fd, bool report_error) {
     free(oversized);
     CHECK(result == -E2BIG - 1000 && observed.exec_calls == 1 && observed.checkout_calls == 1,
         "the actual caller returns the kernel argument-size error through its errno adapter");
+    CHECK((observed.initial_signal_mask & retry_mask) == retry_mask &&
+        observed.cancel_rpc_without_exec_signal_block && native_mask() == observed.initial_signal_mask,
+        "the kernel mask matches the original at cancellation and after E2BIG");
     check_return_cleanup(true, "returned oversized invocation closes all caller-owned descriptors");
     if (monitor_fd >= 0) {
         CHECK(fstat(monitor_fd, &after) == 0 && before.st_dev == after.st_dev &&
@@ -1134,6 +1165,8 @@ static int kernel_retry(int monitor_fd, bool report_error) {
 
 static int check_kernel_retry(int argc, char** argv) {
     char pid[32], identity[64];
+    CHECK((native_mask() & (exec_mask | retry_mask)) == (exec_mask | retry_mask),
+        "the replacement inherits the caller and exec signal blocks");
     if (argc != 7) setup_failure("retry argument count including the loader prefix");
     snprintf(pid, sizeof(pid), "%ld", (long)getpid());
     CHECK(!strcmp(argv[1], "guest-program") && !strcmp(argv[2], pid),
