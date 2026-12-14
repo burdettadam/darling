@@ -21,13 +21,16 @@ delivery = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(delivery)
 
 
-def image(*dependencies):
+def image(*dependencies, kind=2, install_name=None):
     commands = []
-    for name in dependencies:
+    records = [(0xC, name) for name in dependencies]
+    if install_name is not None:
+        records.append((0xD, install_name))
+    for opcode, name in records:
         raw = name.encode() + b'\0'
         size = (24 + len(raw) + 7) & ~7
-        commands.append(struct.pack('<6I', 0xC, size, 24, 0, 0, 0) + raw + b'\0' * (size - 24 - len(raw)))
-    return struct.pack('<8I', 0xFEEDFACF, 0x01000007, 3, 2, len(commands),
+        commands.append(struct.pack('<6I', opcode, size, 24, 0, 0, 0) + raw + b'\0' * (size - 24 - len(raw)))
+    return struct.pack('<8I', 0xFEEDFACF, 0x01000007, 3, kind, len(commands),
                        sum(map(len, commands)), 0, 0) + b''.join(commands)
 
 

@@ -270,6 +270,17 @@ type validation**, not proof of complete program integrity, successful loading,
 set-ID execution or guest credentials. The previously qualified selected sudo
 and plugin bytes retain the existing Mach-O/signing/inventory checks.
 
+After resolving aliases, the archive inspector streams the packages owning
+the guest shell, dyld and 46 required guest libraries a second time. It
+checks each terminal member against its projected metadata and digest,
+reading one image at a time with a 64 MiB per-image inspection limit.
+The `runtime_projection.guest_images` map records the x86_64 Mach-O type,
+install name and distinct dylib loads by guest path. Dylib identities must
+match the guest paths and loads must stay within the required library set.
+The pinned Bash shell must load both libSystem.B and libncurses.5.4.
+These static checks leave symbol resolution, installation and execution
+for separate validation.
+
 Each projected file records its original receipt hash and the packaged hash.
 The receipt lists all differing paths and binds the original receipt digest.
 Rebuilt or stripped native files, and rebuilt guest files, may legitimately

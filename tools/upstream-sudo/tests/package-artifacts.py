@@ -28,6 +28,9 @@ import delivery
 spec = importlib.util.spec_from_file_location('artifact_runner', RECIPE / 'run-package-artifacts.py')
 runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)
+spec = importlib.util.spec_from_file_location('delivery_fixtures', RECIPE / 'tests/delivery.py')
+fixtures = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(fixtures)
 DPKG = sys.argv.pop(1) if len(sys.argv) == 2 else artifacts.DPKG_DEB
 
 
@@ -480,7 +483,14 @@ class CandidateArchives(unittest.TestCase):
             path = 'usr/' + relative
             owner = ('darling-core-native' if path in candidate.NATIVE_FILES else
                      'darling-cli' if relative.endswith('/bin/sh') else 'darling-core')
-            data = self.native_bytes if owner == 'darling-core-native' else ('Guest image fixture: ' + relative).encode()
+            if owner == 'darling-core-native':
+                data = self.native_bytes
+            elif relative.endswith('/bin/sh'):
+                data = fixtures.image('/usr/lib/libSystem.B.dylib', producer.manifest.SHELL_CURSES)
+            elif relative.endswith('/usr/lib/dyld'):
+                data = fixtures.image(kind=7)
+            else:
+                data = fixtures.image(kind=6, install_name=relative.removeprefix('libexec/darling'))
             mode = candidate.NATIVE_FILES.get(path, 0o755 if relative.endswith('/bin/sh') else 0o644)
             target = self.payload(owner, path, data, mode)
             if relative.endswith('/bin/sh'):
@@ -764,11 +774,47 @@ class CandidateArchives(unittest.TestCase):
             with self.subTest(original=original), self.assertRaisesRegex(ValueError, 'receipt|runtime'):
                 candidate.inspect(self.selected, receipt['archives'], original, checksum)
 
+    def test_rebuilt_shell_checked_at_packaged_alias_target(self):
+        shell = self.package / 'usr/libexec/darling/bin/bash'
+        for data, error in (
+                (b'not an image', 'Mach-O'),
+                (fixtures.image(kind=7), 'image type'),
+                (fixtures.image('/usr/lib/libSystem.B.dylib'), 'required library'),
+                (fixtures.image('/usr/lib/extra.dylib'), 'outside the projected runtime')):
+            with self.subTest(error=error):
+                shell.write_bytes(data)
+                self.rebuild('darling-cli')
+                with mock.patch.object(producer, 'load_selection', return_value=self.selected) as load, \
+                        self.assertRaisesRegex(ValueError, error):
+                    artifacts.inspect_artifacts(self.selection, list(self.archive_paths.values()))
+                self.assertEqual(load.call_count, 2)
+
+    def test_packaged_library_requires_matching_install_name(self):
+        path = self.package_roots['darling-core'] / ('usr/libexec/darling' + producer.manifest.SHELL_CURSES)
+        path.write_bytes(fixtures.image(kind=6, install_name='/usr/lib/other.dylib'))
+        self.rebuild('darling-core')
+        with mock.patch.object(producer, 'load_selection', return_value=self.selected), \
+                self.assertRaisesRegex(ValueError, 'install name'):
+            artifacts.inspect_artifacts(self.selection, list(self.archive_paths.values()))
+
+    def test_guest_reinspection_is_bounded_and_bound_to_projected_member(self):
+        archives = self.parsed()['archives']
+        projection = candidate.inspect(self.selected, archives, self.original, self.original_digest)['runtime_projection']
+        with mock.patch.object(artifacts, 'MAX_GUEST_IMAGE', 16), self.assertRaisesRegex(ValueError, 'bound'):
+            artifacts.inspect_guest_images(projection, archives, dpkg=DPKG)
+        projection['files']['libexec/darling/bin/sh']['file']['sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'changed during inspection'):
+            artifacts.inspect_guest_images(projection, archives, dpkg=DPKG)
+
     def test_production_inspector_binds_candidate_and_checks_again_after_bad_archive(self):
         with mock.patch.object(producer, 'load_selection', return_value=self.selected) as load:
             receipt = artifacts.inspect_artifacts(self.selection, list(self.archive_paths.values()))
         self.assertEqual(load.call_count, 2)
         self.assertEqual(receipt['candidate_set']['runtime_projection']['original_receipt_sha256'], self.original_digest)
+        images = receipt['candidate_set']['runtime_projection']['guest_images']
+        self.assertEqual(len(images), 48)
+        self.assertIn(producer.manifest.SHELL_CURSES, images['/bin/sh']['loads'])
+        self.assertEqual(images['/usr/lib/dyld']['filetype'], 7)
         with mock.patch.object(producer, 'load_selection', return_value=self.selected) as load, \
                 self.assertRaisesRegex(ValueError, 'actual amd64'):
             artifacts.inspect_artifacts(self.selection, [self.archive])

@@ -140,7 +140,12 @@ def x86_64_slice(data, path):
 
 def linked_images(path):
     """Read x86_64 load commands from a thin or universal public Mach-O image."""
-    data = x86_64_slice(path.read_bytes(), path)
+    return image_metadata(path.read_bytes(), path)['loads']
+
+
+def image_metadata(contents, path):
+    """Read image type, install name and dylib loads without executing the image."""
+    data = x86_64_slice(contents, path)
     if len(data) < 32 or data[:4] != b'\xcf\xfa\xed\xfe':
         raise ValueError(f'Expected a thin x86_64 Mach-O image: {path}')
     header = struct.unpack_from('<8I', data)
@@ -149,13 +154,14 @@ def linked_images(path):
         raise ValueError(f'Invalid Mach-O header: {path}')
     offset = 32
     dependencies = []
+    install_name = None
     for unused in range(header[4]):
         if offset + 8 > end:
             raise ValueError(f'Truncated Mach-O load command: {path}')
         command, size = struct.unpack_from('<II', data, offset)
         if size < 8 or size % 4 or offset + size > end:
             raise ValueError(f'Invalid Mach-O load command size: {path}')
-        if command in DYLIB_COMMANDS:
+        if command in DYLIB_COMMANDS or command == 0xD:  # LC_ID_DYLIB
             if size < 24:
                 raise ValueError(f'Truncated dylib command: {path}')
             start = struct.unpack_from('<I', data, offset + 8)[0]
@@ -167,11 +173,16 @@ def linked_images(path):
             name = raw.split(b'\0', 1)[0].decode('utf-8')
             if not name:
                 raise ValueError(f'Empty dylib name: {path}')
-            dependencies.append(name)
+            if command == 0xD:
+                if install_name is not None:
+                    raise ValueError(f'Duplicate Mach-O dylib identity: {path}')
+                install_name = name
+            else:
+                dependencies.append(name)
         offset += size
     if offset != end:
         raise ValueError(f'Mach-O load-command count differs from size: {path}')
-    return dependencies
+    return {'filetype': header[3], 'install_name': install_name, 'loads': dependencies}
 
 
 def inspect(stage, runtime, build, services):
