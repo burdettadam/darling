@@ -1,11 +1,48 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Returning-exec receipt transport
+
+[Guest run 49185866843](https://github.com/burdettadam/darling/actions/runs/49185866843)
+**failed** at root `6e2b62858eb4b04ac99ab06dc4a105a67b83a1e0` with Server
+`c5d9d6ae7bf27841139fe92b677a23d32d63535f`. The run used the same tree as
+`ff8a3f9d63ed5efbccd0fccf97ead78c5a4426cb`. Both message tests passed.
+The supervisor reported that the authority namespace receipt exceeded 256,000 bytes.
+The failed run did not retain the full receipt or its exact size. The guest outcome
+inside that receipt remains unknown.
+
+Fixture commit `e6969ca50f872ac01189fe9f90bf5e234d734477` on
+`work/ordinary-namespace-diagnostics-20261213` builds on
+`af6eb2f325081525189d5af422ad36990e9a10b5`. It retains the newer Server pin
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9` and XNU
+`cbe353c67b2b6bb9f2829d68db0a7984a917bc3f`.
+Only on aggregate overflow, the fixture tries storing complete startup command
+lists together in the existing bounded detail table. The decoded startup evidence
+must match the original canonical bytes. Excess size still fails the run.
+
+Local Linux container checks passed with Python 3.11.2 and no elevated privileges.
+
+| Focused check | Passed |
+| --- | ---: |
+| Native exec observer | 19/19 |
+| Namespace failure pipe | 3/3 |
+| Modeled returning exec | 7/7 |
+| Startup contract including the new receipt controls | 62/62 |
+| Selected VM contract tests without guest execution | 7/7 |
+
+Next, check only the returning profile in the fixed Linux 7.3 VM. Record the actual
+namespace size, case outcomes, cleanup and cancellation/retry evidence before
+claiming guest success. The newer Server pin still needs a composed run.
+**Production sudo and restricted startup remain disabled.** Unmodified upstream
+sudo remains **NOT_QUALIFIED** pending end-to-end evidence and review.
+
+## Earlier checkpoints
+
 **Independent credential admission hardening is published on the Server fork and ready for the next composed build.**
 [Server 166ddd6](https://github.com/burdettadam/darlingserver/commit/166ddd6fc84e18695e9f8e2aa28d2a1429a260c9)
 rejects reserved six-ID baselines and a trusted set-ID policy without set-ID metadata.
 The separate [short source-built header run 49186239364](https://github.com/burdettadam/darlingserver/actions/runs/49186239364)
 passed **41 controls**. This does **not** authorize restricted startup; its status remains
-`-EOPNOTSUPP`. It is not part of the already running
+`-EOPNOTSUPP`. It was not part of the failed
 [diagnostic guest run 49185866843](https://github.com/burdettadam/darling/actions/runs/49185866843),
 which is independently pinned to earlier Server `c5d9d6a`.
 See [metadata prerequisite](EXEC-ADMISSION-METADATA-2026-12-13.md).
