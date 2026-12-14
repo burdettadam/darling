@@ -93,8 +93,9 @@ int main(int argc, char **argv) {
 
 
 class Child:
-    def __init__(self, executable, *, attach=True, terminal_refusal=False, observe_exec_returns=False):
-        self.process = subprocess.Popen([str(executable)], stdin=subprocess.PIPE,
+    def __init__(self, executable, *, attach=True, terminal_refusal=False, observe_exec_returns=False,
+                 arguments=()):
+        self.process = subprocess.Popen([str(executable), *arguments], stdin=subprocess.PIPE,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0)
         self.pid = self.process.pid
         self.pidfd = os.pidfd_open(self.pid)
@@ -136,13 +137,14 @@ class Child:
     def command(self, command):
         os.write(self.process.stdin.fileno(), command)
 
-    def output(self, expected, seconds=5):
-        ready = startup.wait_native_readable(self.actor, [self.process.stdout, self.pidfd], seconds)
-        if self.process.stdout not in ready:
-            raise RuntimeError('authored child output deadline or retirement')
-        actual = os.read(self.process.stdout.fileno(), len(expected))
+    def output(self, expected, seconds=5, *, stream=None):
+        stream = self.process.stdout if stream is None else stream
+        ready = startup.wait_native_readable(self.actor, [stream, self.pidfd], seconds)
+        if stream not in ready:
+            raise RuntimeError(f'authored child output deadline or retirement awaiting {expected!r}')
+        actual = os.read(stream.fileno(), len(expected))
         if actual != expected:
-            raise RuntimeError('authored output differs: ' + repr(actual))
+            raise RuntimeError(f'authored output differs: expected {expected!r}, received {actual!r}')
 
     def execute(self):
         self.command(b'E')
@@ -209,6 +211,46 @@ class Child:
                     stream.close()
             if signal.pthread_sigmask(signal.SIG_BLOCK, set()) != self.mask:
                 raise RuntimeError('observer left a changed supervisor signal mask')
+
+
+def observe_selected_retry(binary):
+    """Join the selected host caller to an independent kernel return witness."""
+    child = Child(binary, arguments=(binary.parent, '--observe-retry'), observe_exec_returns=True)
+    try:
+        stages = child.process.stderr
+        child.command(b'E')
+        child.output(b'B', stream=stages)
+        child.capture(1, 0)
+        child.arm_exec_return()
+        child.command(b'B')
+        child.output(b'C', stream=stages)
+        # The caller emits C only after checking cancellation and rollback.
+        # No retry is allowed on a caller report alone.
+        error = child.observer.exec_return_receipt()
+        if (error['child_pid'] != child.pid or error['generation'] != 1 or
+                error['source_identity'] != child.source_identity() or
+                error['exit']['return_value'] != -errno.E2BIG or not error['exit']['is_error'] or
+                child.observer.diagnostics()['events'] != 1):
+            raise RuntimeError('selected caller lacks the original E2BIG return')
+        child.command(b'R')
+        child.output(b'D', stream=stages)
+        child.capture(2, 2)
+        child.sample(2, sequence=2)
+        child.sample(3, sequence=2)
+        receipt = child.observer.receipt()
+        if ([row['generation'] for row in receipt['events']] != [1, 2] or
+                receipt['detach']['generation'] != 2 or
+                child.observer.exec_return_receipt() != error):
+            raise RuntimeError('selected retry lost its return or fresh replacement')
+        child.command(b'Q')
+        results, errors = child.process.communicate(timeout=5)
+        if child.process.returncode != 0 or errors:
+            raise RuntimeError('selected replacement failed after observer detach')
+        print(results.decode('utf-8'), end='')
+        print('PASS selected kernel E2BIG, cancellation, fresh exec and owned detach',
+              'stops=' + str(error['stops_observed']))
+    finally:
+        child.close()
 
 
 class NativeExecControls(unittest.TestCase):

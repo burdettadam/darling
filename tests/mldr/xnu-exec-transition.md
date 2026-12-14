@@ -157,6 +157,27 @@ state, scheduling and RPC responses are controlled. Live Server admission,
 wire acknowledgement, guest image selection and loader execution still
 require a separate guest run.
 
+### Independently observed retry
+
+On Linux x86_64 with permission to trace the test's own child, run
+
+```sh
+python3 -I -B tests/mldr/run-xnu-exec-transition.py --selected-retry --observe-retry
+```
+
+The existing native observer follows only the private fixture executable.
+An initial self-exec establishes generation 1. At the first accepted modeled
+Bind, the caller waits for the observer to arm its bounded return window.
+After rollback and cancellation, the parent requires the kernel entry and
+error exit for that same child's execve before allowing attempt 2. A
+caller-reported E2BIG alone cannot release the retry.
+
+The replacement checks its inherited state before announcing readiness.
+The parent requires a fresh exec event, samples the replacement using
+fixture sequence 2, detaches and checks normal exit. The sequence and
+phase bindings are test inputs. No guest or live Server receipt is issued.
+The ordinary selected retry and the default test do not require tracing.
+
 ## What the controls observe
 
 The fixture provides controlled RPC, vchroot, errno-conversion, signal-mask,

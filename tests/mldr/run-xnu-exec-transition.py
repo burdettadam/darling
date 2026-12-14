@@ -2,6 +2,7 @@
 """Build the actual XNU exec caller with controlled host boundaries."""
 import argparse
 import hashlib
+import importlib.util
 import os
 from pathlib import Path
 import re
@@ -65,7 +66,11 @@ def main():
     parser.add_argument("--sanitize", action="store_true")
     parser.add_argument("--selected-retry", action="store_true",
                         help="exercise the selected ordinary caller and real environment capture")
+    parser.add_argument("--observe-retry", action="store_true",
+                        help="require an independent Linux x86_64 exec return on the selected retry")
     args = parser.parse_args()
+    if args.observe_retry and not args.selected_retry:
+        parser.error("--observe-retry requires --selected-retry")
     root = (args.source_root or Path(__file__).resolve().parents[2]).resolve()
     xnu_include = root / "src/external/xnu/darling/src/libsystem_kernel/emulation/include"
     source = (args.execve_source or root /
@@ -109,6 +114,8 @@ def main():
         ]
         sanitize = ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"] if args.sanitize else []
         command += sanitize
+        if args.observe_retry:
+            command.append("-DDARLING_TEST_OBSERVED_RETRY=1")
         if args.selected_retry:
             if "darling_readonly_prepare_exec(" not in text or "dserver_exec_standard_plan_none" not in text:
                 parser.error("selected retry requires the current caller and Bind contract")
@@ -124,6 +131,13 @@ def main():
         command += [f"-I{work}", f"-I{xnu_include}", f"-I{root / 'src/external/darlingserver/include'}"]
         command += [str(root / "tests/mldr/xnu_exec_transition.c"), "-o", str(binary)]
         subprocess.run(command, check=True, timeout=30)
+        if args.observe_retry:
+            controls = root / "tools/upstream-sudo/composefs-backing/test-native-exec-observer.py"
+            spec = importlib.util.spec_from_file_location("selected_retry_controls", controls)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            module.observe_selected_retry(binary)
+            return 0
         if not args.selected_retry:
             result = subprocess.run([str(binary), str(work)], timeout=15)
             if result.returncode:

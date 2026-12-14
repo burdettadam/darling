@@ -108,6 +108,16 @@ static void setup_failure(const char* message) {
     exit(2);
 }
 
+#ifdef DARLING_TEST_OBSERVED_RETRY
+// Keep normal assertions on stdout. After the initial ready byte the
+// observer uses stderr for single-byte gates and stdin for acknowledgements.
+static void observer_gate(int fd, char stage, char release) {
+    char command;
+    if (write(fd, &stage, 1) != 1 || read(STDIN_FILENO, &command, 1) != 1 || command != release)
+        setup_failure("native observer gate");
+}
+#endif
+
 static void track(int fd, enum descriptor_kind kind) {
     if (fd < 0 || owned_count == sizeof(owned) / sizeof(owned[0])) setup_failure("track descriptor");
     owned[owned_count++] = (struct descriptor){fd, kind, true};
@@ -383,6 +393,9 @@ static int dserver_rpc_exec_startup(uint64_t identity, uint64_t attempt, int ima
     bound_environment = environment_fd;
     selected_pending(identity, attempt, image_fd, refuse_bind ? -1 : environment_fd);
     if (refuse_bind) return -ESTALE;
+#ifdef DARLING_TEST_OBSERVED_RETRY
+    if (attempt == 1) observer_gate(STDERR_FILENO, 'B', 'B');
+#endif
     *version = DSERVER_EXEC_STARTUP_CONTRACT_VERSION;
     *disposition = dserver_exec_startup_ordinary_restore;
     *root_length = sizeof(root) - 1;
@@ -1027,6 +1040,9 @@ static int kernel_retry(void) {
     // Retire only the peer copies. Do not reset caller observations or the image.
     if (close(server_read) || close(server_image)) setup_failure("retire first peer copies");
     server_read = server_image = -1;
+#ifdef DARLING_TEST_OBSERVED_RETRY
+    observer_gate(STDERR_FILENO, 'C', 'R');
+#endif
     observed.attempt = 2;
     char pid[32], identity[64];
     snprintf(pid, sizeof(pid), "%ld", (long)getpid());
@@ -1062,6 +1078,9 @@ static int check_kernel_retry(int argc, char** argv) {
         dserver_exec_environment_from_env((const char* const*)environ, &snapshot, &present) &&
         present && exact_environment(snapshot, retry_environment[0]),
         "the replacement inherits only the fresh sealed guest environment outside native variables");
+#ifdef DARLING_TEST_OBSERVED_RETRY
+    if (!failures) observer_gate(STDERR_FILENO, 'D', 'Q');
+#endif
 #endif
     return failures != 0;
 }
@@ -1071,6 +1090,13 @@ int main(int argc, char** argv) {
     alarm(10);
     if (argc > 0 && !strcmp(argv[0], RETRY_LOADER_ARG))
         return check_kernel_retry(argc, argv);
+#ifdef DARLING_TEST_OBSERVED_RETRY
+    if (argc == 3 && !strcmp(argv[2], "--observe-retry")) {
+        observer_gate(STDOUT_FILENO, 'R', 'E');
+        execl("/proc/self/exe", argv[0], argv[1], "--kernel-retry", (char*)NULL);
+        setup_failure("start observed predecessor");
+    }
+#endif
     bool retry = argc == 3 && !strcmp(argv[2], "--kernel-retry");
     if (argc != 2 && !retry) { fprintf(stderr, "FAIL expected private fixture directory\n"); return 2; }
     if (snprintf(fixture_path, sizeof(fixture_path), "%s/image", argv[1]) >= (int)sizeof(fixture_path) ||
