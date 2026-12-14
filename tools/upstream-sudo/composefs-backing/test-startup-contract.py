@@ -666,10 +666,22 @@ class ExactDetailCompaction(unittest.TestCase):
         self.assertEqual(api.encoded(restored), outer)
 
     def test_full_retirement_and_returning_failure_fit_the_same_namespace(self):
+        # With one more shared object the original flat estimate left too
+        # little space for launch commands, even after their children moved.
+        for count in (5, 6):
+            with self.subTest(objects=count):
+                self.check_full_retirement_namespace(count)
+
+    def check_full_retirement_namespace(self, count):
         authority = api.load('receipt_authority', HERE / 'authority.py')
-        original = self.source_shaped_receipt(retired_attempts=26)
+        original = self.source_shaped_receipt(object_count=count, retired_attempts=26)
+        source = api.encoded(original)
         startup = api.bounded_startup_result(original)
         before = api.encoded(startup)
+        self.assertLessEqual(len(before), api.MAX_RESULT)
+        self.assertLessEqual(startup['detail_table']['raw_bytes'], api.MAX_RESULT)
+        self.assertEqual(api.encoded(api.expanded_details(startup)), source)
+        self.assertEqual(api.encoded(original), source)
         # Keep the historical non-startup, non-initial component bytes.
         other = 243085 - 162019 - 9782
         initial = {'format': 15, 'status': 'failed', 'cleanup_error': 'actor not retired',

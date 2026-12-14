@@ -131,23 +131,24 @@ def compact_details(value, *, group_commands=False):
         grouped, _ = pack(chosen | commands)
         table = grouped['detail_table']
         if len(table) > MAX_DETAIL_ENTRIES or len(encoded(table)) > MAX_RESULT:
-            # Repeated retirement observations can make the complete lists
-            # too large before compression. Budget against the existing flat
-            # entries without assuming any shared children will disappear.
-            base, _ = pack(chosen)
-            table = base['detail_table']
-            remaining = MAX_RESULT - len(encoded(table))
-            slots = MAX_DETAIL_ENTRIES - len(table)
-            # Single launch commands can use gaps smaller than a full list.
-            commands.update(command_values('command'))
-            for raw in sorted(commands - chosen, key=lambda item: (-len(item), item)):
-                # The canonical trailing newline budgets the separating comma.
-                cost = len(encoded(entry(raw)))
-                if slots > 0 and cost <= remaining:
-                    chosen.add(raw)
-                    remaining -= cost
-                    slots -= 1
+            # Grouping complete lists can retire flat entries that were
+            # referenced only inside them. Measure the actual table again
+            # before using the remaining space for single launch commands.
             grouped, _ = pack(chosen)
+            for candidates in (commands, command_values('command')):
+                table = grouped['detail_table']
+                remaining = MAX_RESULT - len(encoded(table))
+                slots = MAX_DETAIL_ENTRIES - len(table)
+                before = len(chosen)
+                for raw in sorted(candidates - chosen, key=lambda item: (-len(item), item)):
+                    # The canonical trailing newline budgets the separating comma.
+                    cost = len(encoded(entry(raw)))
+                    if slots > 0 and cost <= remaining:
+                        chosen.add(raw)
+                        remaining -= cost
+                        slots -= 1
+                if len(chosen) != before:
+                    grouped, _ = pack(chosen)
         value.update(grouped)
         return value
 
