@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Link the parser fixture for Darwin and compare symbols with the unstripped CLI."""
+"""Link Darwin sudo probes and compare symbols with the unstripped CLI."""
+import argparse
 import os
 from pathlib import Path
 import re
@@ -22,7 +23,7 @@ def direct_exports(rows):
     return {row.split()[1] for row in rows if re.fullmatch(r'0x[0-9a-fA-F]+\s+\S+', row)}
 
 
-def check_startup(root, cli, probe, utility, imports):
+def check_startup(root, cli, probe, utility, imports, *, regression=None):
     """Check the staged export chain without assuming flat namespace resolution."""
     system = '/usr/lib/libSystem.B.dylib'
     providers = {
@@ -33,7 +34,12 @@ def check_startup(root, cli, probe, utility, imports):
             '__NSGetArgc', '__NSGetArgv', '__NSGetEnviron', '__NSGetProgname',
             '_getprogname', '_setprogname', '_getopt_long'},
     }
-    for path in (cli, probe, utility):
+    paths = [cli, probe, utility]
+    if regression is not None:
+        paths.append(regression)
+        providers['/usr/lib/system/libsystem_kernel.dylib'].update(
+            {'_pipe', '_fcntl', '_proc_pidinfo', '_getpid', '_dup', '_dup2', '_close'})
+    for path in paths:
         if system not in {row.partition(' (')[0] for row in inspect(path, '--dylibs-used')}:
             raise ValueError(f'{path.name}: missing reference to {system}')
     umbrella = root / system.lstrip('/')
@@ -54,9 +60,10 @@ def check_startup(root, cli, probe, utility, imports):
         available.update(exports)
         if path.name == 'libsystem_c.dylib':
             available.update(platform_aliases(root, path, rows, imports))
+    label = 'probe' if regression is not None else 'parser'
     if imports - available:
-        raise ValueError(f'missing staged parser exports {sorted(imports - available)}')
-    print(f'Darling startup symbols and {len(imports)} parser imports covered, link only')
+        raise ValueError(f'missing staged {label} exports {sorted(imports - available)}')
+    print(f'Darling startup symbols and {len(imports)} {label} imports covered, link only')
 
 
 def platform_aliases(root, libc, rows, imports):
@@ -78,7 +85,7 @@ def platform_aliases(root, libc, rows, imports):
     return {symbol for symbol, target in aliases.items() if target in exports}
 
 
-def check_utility(cli, probe, utility, layout=None):
+def check_utility(cli, probe, utility, layout=None, *, regression=None):
     # Read libtool's metadata as data. The build may use either sudo layout.
     archive = utility.parent.parent / 'libsudo_util.la'
     metadata = archive.read_text()
@@ -114,10 +121,13 @@ def check_utility(cli, probe, utility, layout=None):
         raise ValueError(f'expected utility install name {expected}')
     # --dylibs-used includes the dylib's own ID and version pair.
     reference = utility_row(utility)
-    for path in (cli, probe):
+    for path in (cli, probe, regression):
+        if path is None:
+            continue
         if utility_row(path) != reference:
             raise ValueError(f'{path.name}: utility version differs from {reference}')
-    print(f'Darwin CLI and parser reference {reference}')
+    label = 'probes' if regression is not None else 'parser'
+    print(f'Darwin CLI and {label} reference {reference}')
 
 
 def check_link(cli, probe, objects):
@@ -145,7 +155,33 @@ def check_link(cli, probe, objects):
     return imported
 
 
+def check_closefrom(build, cli, utility, regression):
+    # A linked utility alone cannot distinguish the proc_pidinfo path from
+    # the directory scan or the sequential fallback in sudo_closefrom.
+    test_imports = symbols(regression, '-u')
+    preserve = build / 'src/preserve_fds.o'
+    cleanup = build / 'lib/util/.libs/closefrom.o'
+    if '_closefrom_except' not in (symbols(preserve, '--defined-only') & symbols(cli, '--defined-only')):
+        raise ValueError('expected closefrom_except definition in preservation object and CLI')
+    for obj, binary, required in (
+            (preserve, cli, {'_sudo_closefrom', '_dup', '_dup2', '_fcntl', '_close'}),
+            (cleanup, utility, {'_proc_pidinfo', '_getpid', '_fcntl'})):
+        missing = required - (symbols(obj, '-u') & symbols(binary, '-u'))
+        if missing:
+            raise ValueError(f'{obj.name} and {binary.name}: missing imports {sorted(missing)}')
+    if not {'_sudo_closefrom', '_pipe', '_fcntl'} <= test_imports:
+        raise ValueError('expected upstream closefrom test with Darwin pipe and flag checks')
+    if '_sudo_closefrom' not in direct_exports(inspect(utility, '--exports-trie')):
+        raise ValueError('expected sudo_closefrom export in utility dylib')
+    print('Darwin closefrom regression, CLI preservation and proc_pidinfo imports covered, link only')
+    return test_imports
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--closefrom', action='store_true',
+                        help='also link the upstream closefrom regression and check descriptor imports')
+    args = parser.parse_args()
     source = Path(os.environ['SUDO_SRC']).resolve(strict=True)
     build = Path(os.environ['BUILD_DIR']).resolve(strict=True)
     root = Path(os.environ['DARLING_PREFIX']).resolve(strict=True) / 'libexec/darling'
@@ -156,15 +192,23 @@ def main():
     objects = [build / 'src' / name for name in ('parse_args.o', 'env_hooks.o', 'hooks.o')]
     utility = build / 'lib/util/.libs/libsudo_util.0.dylib'
     cli = build / 'src/.libs/sudo'
+
+    def link(output, *inputs):
+        subprocess.run([compiler, '-std=gnu11', '-Wall', '-Wextra', '-Werror', *includes,
+                        *inputs, utility, f'-Wl,-syslibroot,{root}', '-o', output],
+                       check=True, timeout=30)
+
     with tempfile.TemporaryDirectory() as tmp:
         probe = Path(tmp) / 'parse-only'
-        subprocess.run([compiler, '-std=gnu11', '-Wall', '-Wextra', '-Werror', *includes,
-                        '-DMLDR_TARGET_SUDO_ARGS', Path(__file__).with_name('sudo_args.c'),
-                        *objects, utility,
-                        f'-Wl,-syslibroot,{root}', '-o', probe], check=True, timeout=30)
+        link(probe, '-DMLDR_TARGET_SUDO_ARGS', Path(__file__).with_name('sudo_args.c'), *objects)
         imports = check_link(cli, probe, objects)
-        check_utility(cli, probe, utility, os.environ.get('SUDO_LAYOUT'))
-        check_startup(root, cli, probe, utility, imports)
+        regression = None
+        if args.closefrom:
+            regression = Path(tmp) / 'closefrom_test'
+            link(regression, source / 'lib/util/regress/closefrom/closefrom_test.c')
+            imports.update(check_closefrom(build, cli, utility, regression))
+        check_utility(cli, probe, utility, os.environ.get('SUDO_LAYOUT'), regression=regression)
+        check_startup(root, cli, probe, utility, imports, regression=regression)
 
 
 if __name__ == '__main__':

@@ -209,6 +209,22 @@ stand in for CLI definitions. The probe uses normal two-level linking.
 The CLI uses a flat namespace, so the comparison cannot establish which
 providers dyld will select. Nothing is installed or executed in the guest.
 
+To include sudo's unmodified descriptor cleanup regression, keep
+`src/preserve_fds.o` and `lib/util/.libs/closefrom.o` from the same build.
+
+```sh
+SUDO_LAYOUT=system python3 -I -B tests/mldr/check-sudo-parser-link.py --closefrom
+```
+
+This also links upstream `lib/util/regress/closefrom/closefrom_test.c`
+against the utility dylib. The check compares the preservation and
+cleanup objects with the CLI and utility imports. It requires the
+`proc_pidinfo` path, the utility's `sudo_closefrom` export and the
+descriptor functions in the staged libSystem kernel provider. The probe
+must reference the CLI's utility layout and versions. This covers link
+inputs only. Guest enumeration, flag changes and inheritance still need
+runtime validation.
+
 For interpreter launches the fixture supplies a controlled root through
 the existing RPC stub and links the real interpreter path helper. It checks
 both the guest argument vector and `executable_path` on the stack for
