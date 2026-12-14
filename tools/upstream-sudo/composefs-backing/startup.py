@@ -73,7 +73,7 @@ DETAIL_FIELDS = ('build', 'external_objects', 'command', 'commands', 'instance',
                  'remove_ref', 'live_gc', 'retired_gc', 'namespace_only_gc', 'selector')
 
 
-def compact_details(value):
+def compact_details(value, *, group_commands=False):
     require('detail_table' not in value, 'startup detail table already exists')
     counts, originals = Counter(), {}
     def visit(item):
@@ -116,6 +116,17 @@ def compact_details(value):
                     row[field] = replace(row[field])
         return {**value, 'cases': cases, 'detail_table': table}, references
 
+    if group_commands:
+        # Unique command lists still share paths and argument structure when
+        # compressed together. Store whole lists, never nested references.
+        for row in value['cases'].values():
+            raw = encoded(row.get('commands'))
+            if raw in originals:
+                chosen.add(raw)
+        grouped, _ = pack(chosen)
+        value.update(grouped)
+        return value
+
     best, references = pack(chosen)
     best_size = len(encoded(best))
     considered = set(references)
@@ -149,10 +160,10 @@ def compact_details(value):
     return value
 
 
-def compact_detail_table(value):
+def compact_detail_table(value, *, budget=MAX_RESULT):
     """Use a bounded transport envelope only when the flat receipt is too large."""
     previous_size = len(encoded(value))
-    if previous_size <= MAX_RESULT:
+    if previous_size <= budget:
         return value
     table = value.get('detail_table')
     require(isinstance(table, list) and len(table) <= 4096,
@@ -169,6 +180,21 @@ def compact_detail_table(value):
     if len(encoded(candidate)) < previous_size:
         value['detail_table'] = envelope
     return value
+
+
+def fit_startup_details(value, budget):
+    """Try the existing flat-table format against the remaining namespace budget."""
+    original = expanded_details(value)
+    candidate = compact_details(dict(original), group_commands=True)
+    table = candidate['detail_table']
+    if len(table) > 4096 or len(encoded(table)) > MAX_RESULT:
+        return value
+    compact_detail_table(candidate, budget=budget)
+    if len(encoded(candidate)) > budget:
+        return value
+    require(encoded(expanded_details(candidate)) == encoded(original),
+            'startup command regrouping changed measured evidence')
+    return candidate
 
 
 def _decoded_detail_table(value):

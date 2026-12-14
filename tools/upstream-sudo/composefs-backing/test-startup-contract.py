@@ -539,6 +539,46 @@ class ExactDetailCompaction(unittest.TestCase):
         self.assertEqual(api.expanded_details(flat), original)
         api.validate_result(flat)
 
+    def test_namespace_overflow_regroups_commands_without_changing_evidence(self):
+        authority = api.load('receipt_authority', HERE / 'authority.py')
+        original = self.source_shaped_receipt()
+        startup = api.compact_details(copy.deepcopy(original))
+        api.compact_detail_table(startup, budget=len(api.encoded(startup)) - 1)
+        self.assertIsInstance(startup['detail_table'], dict)
+        # Model a full aggregate. The outer failure and all case outcomes
+        # must survive even when provenance needs a smaller representation.
+        receipt = {'startup': startup, 'status': 'failed', 'initial_macho_joined': False,
+                   'initial_macho': {'status': 'failed'}, 'padding': ''}
+        receipt['padding'] = 'x' * (250 * 1024 - len(api.encoded(receipt)))
+        before = api.encoded(receipt)
+        self.assertEqual(len(before), 256000)
+        self.assertEqual(api.encoded(authority.bounded_namespace_result(receipt, api)), before)
+        receipt['padding'] += 'y' * 8192
+        expected = api.encoded({**receipt, 'startup': original})
+        smaller = authority.bounded_namespace_result(receipt, api)
+        self.assertLessEqual(len(api.encoded(smaller)), 256000)
+        wire = json.loads(api.encoded(smaller))
+        api.validate_result(wire['startup'])
+        wire['startup'] = api.expanded_details(wire['startup'])
+        self.assertEqual(api.encoded(wire), expected)
+
+    def test_namespace_overflow_still_refuses_unrepresentable_results(self):
+        authority = api.load('receipt_authority', HERE / 'authority.py')
+        for extra, length in (({}, 256000), ({'startup': self.receipt()[1]}, 255000)):
+            receipt = {'status': 'failed', 'padding': 'private-text' + 'x' * length, **extra}
+            with self.assertRaisesRegex(ValueError, 'namespace receipt exceeds transport bound') as error:
+                authority.bounded_namespace_result(receipt, api)
+            self.assertNotIn('private-text', str(error.exception))
+            self.assertLess(len(str(error.exception)), 1024)
+
+    def test_namespace_repacking_rejects_changed_source_detail(self):
+        authority = api.load('receipt_authority', HERE / 'authority.py')
+        _, startup = self.receipt()
+        startup['detail_table'][0]['sha256'] = '0' * 64
+        receipt = {'startup': startup, 'padding': 'x' * (256000 - len(api.encoded(startup)))}
+        with self.assertRaisesRegex(ValueError, 'content digest differs'):
+            authority.bounded_namespace_result(receipt, api)
+
     def test_table_transport_fits_the_observed_budget_with_source_shaped_details(self):
         # This is a deterministic transport-budget model, not a replay of the
         # unavailable seventh-run body. Its 16 cases and five-object image lists

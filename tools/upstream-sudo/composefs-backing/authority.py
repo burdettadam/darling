@@ -253,6 +253,20 @@ def observe_actor(initial, roots, uid, gid, *, native_transition=False):
             'no_data_descriptor_before_release': True, 'siblings': siblings}
 
 
+def bounded_namespace_result(result, startup):
+    limit = 250 * 1024
+    size = len(encoded(result))
+    if size > limit and 'startup' in result:
+        # Preserve the exact component receipts and all join outcomes. Only
+        # startup provenance already supported by the decoder can be regrouped.
+        budget = len(encoded(result['startup'])) - (size - limit)
+        if budget > 0:
+            result['startup'] = startup.fit_startup_details(result['startup'], budget)
+            size = len(encoded(result))
+    require(size <= limit, f'authority namespace receipt exceeds transport bound: {size} > {limit} bytes')
+    return result
+
+
 def namespace_run(root, fixture, uid, gid):
     result = {'status': 'failed', 'all_children_reaped': False, 'mounts_removed': False,
               'private_proc_verified': False, 'private_proc_removed': False,
@@ -265,6 +279,7 @@ def namespace_run(root, fixture, uid, gid):
     if 'initial_macho' in fixture:
         result.update(initial_macho_joined=False, macho_initial_execution_qualified=False)
     mounted, inherited, inherited_mount = [], None, None
+    startup = None
     try:
         require('initial_macho' not in fixture or 'server_startup' in fixture,
                 'initial Mach-O namespace requires the actual Server fixture')
@@ -406,8 +421,7 @@ def namespace_run(root, fixture, uid, gid):
         result['macho_initial_execution_qualified'] = result['initial_macho_joined'] and \
             result.get('initial_macho', {}).get('macho_initial_execution_qualified') is True
     backing.compact_command_duplicates(result)
-    require(len(encoded(result)) <= 250 * 1024, 'authority namespace receipt exceeds transport bound')
-    return result
+    return bounded_namespace_result(result, startup)
 
 
 def run(args):
