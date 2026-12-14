@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · PTY slave name and device identity
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. This cycle changed tests only.
+
+[Darling `c9f04f44f57a4094cffd9bb0ff2fdca73113f77c`](https://github.com/burdettadam/darling/commit/c9f04f44f57a4094cffd9bb0ff2fdca73113f77c)
+pins [XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53`](https://github.com/burdettadam/darling-xnu/commit/d26424dfbeadc88a4a484f0470c22b6f129e6a53)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The unchanged sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  get_pty object imports openpty. The compiled Libc openpty object
+  imports ptsname_r. The extended tty-ioctls test compiled and linked
+  as Mach-O with strict warnings against the existing target libraries.
+- With host openpty, pinned Libc ptsname_r and Darling's terminal
+  handler and formatter, 10 normal and 10 ASan/UBSan runs passed.
+  Checks cover slave device identity, terminated names, exact fit,
+  ERANGE for a short buffer and ENOTTY on a pipe without output changes.
+  A separate check passed for 13 simultaneous PTYs and detected
+  deliberately mismatched descriptors.
+
+No runtime defect was reproduced in this subset. Guest openpty and sudo
+were not executed. Installed manifest, guest returning exec, cancellation
+and retry, child retirement, credential-provider review and qualification
+remain open.
+
 ## 2026-12-14 · SDK paths and compiler dependency diagnostics
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
