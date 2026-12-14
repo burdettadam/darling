@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Native asynchronous file status
+
+[Darling `ddccfa1a5a58b20ce69416108bb72095fda2a886`](https://github.com/burdettadam/darling/commit/ddccfa1a5a58b20ce69416108bb72095fda2a886)
+pins [XNU `ae140185d4114966f51d87dda7b6297b87d5dc90`](https://github.com/burdettadam/darling-xnu/commit/ae140185d4114966f51d87dda7b6297b87d5dc90).
+Server remains `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+Native `F_GETFL` omitted `O_ASYNC` and `F_SETFL` discarded it when a caller
+changed `O_NONBLOCK`. The correction preserves status across aliases.
+Managed files and directories still refuse the unsupported flag. The pipe
+controls set no signal recipient and make no claim about signal delivery.
+
+Three native checks failed before the fix. Across seven wrapper profiles,
+569 checks passed in each of the ordinary and ASan/UBSan runs. The selected retry (18), default caller (167) and
+returning contract (10) controls also passed with this pin.
+
+A separate Linux fixture compiled unchanged `lib/util/dup3.c` from sudo
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` with the fallback selected,
+Darwin flag constants and adapters to the XNU wrappers. All four combinations
+of nonblocking and close-on-exec failed on the previous default profile
+and passed across all seven updated profiles.
+
+**NOT_QUALIFIED**. This exercises a single upstream utility on the host.
+The actual guest return, cancellation, retry, cleanup and full unchanged
+sudo qualification remain outstanding. Production sudo and privilege
+activation stay disabled pending review.
+
 ## 2026-12-13 · Measuring a refused namespace receipt
 
 [`53e1c292a921fb0c5b471df0f818edb503c1edf8`](https://github.com/burdettadam/darling/commit/53e1c292a921fb0c5b471df0f818edb503c1edf8)
