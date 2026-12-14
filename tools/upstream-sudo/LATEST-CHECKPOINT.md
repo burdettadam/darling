@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Observe both exec retirement orders under sudo's monitor
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `d38bb965d77ffa6311a767a60065948ca1b29b7b`](https://github.com/burdettadam/darling/commit/d38bb965d77ffa6311a767a60065948ca1b29b7b)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [host driver](../../tests/mldr/xnu-exec-transition.md) now combines
+  `--selected-retry` with `--sudo-monitor`. Both orders of listener failure
+  and explicit cancellation ran with the Server's retirement methods and
+  upstream sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` callbacks.
+  After Linux returned E2BIG the monitor checked the socket was open and
+  empty. The same child retried, restored its environment and checked its
+  stack. The monitor observed EOF before child exit and reaped the child.
+- 38 ordinary and 38 ASan/UBSan executions passed. All 24 injected failures
+  were rejected and reaped across both orders. Controls closed the socket
+  early, sent unexpected errno data, sent the wrong stage or kept a writer
+  open past replacement. Both Darwin layouts linked the standalone monitor.
+
+The fixture drives the retry and models the peer, RPC and scheduling.
+Live returning exec, cancellation and retry, child retirement, guest report
+size, installed CLI testing, provider review and qualification remain open.
+
 ## 2026-12-14 · Check bindings in sudo's guest libraries
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
