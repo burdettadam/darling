@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Child status after a returning exec
+
+Tested [Darling `dc9dfdd81287f2b9908288d8cc15c95950b4239e`](https://github.com/burdettadam/darling/commit/dc9dfdd81287f2b9908288d8cc15c95950b4239e),
+XNU `9b6fa9c0f61cb59559b87ced733377e1d35f39d1` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`. No runtime changes.
+
+An offline Linux replay compiled the unchanged exec_monitor.c callbacks
+and event loop from sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+Darling handled descriptor waits, error-pipe reads, child wait status and
+foreground group queries. Six cases passed 12 times each on select and
+pselect in ordinary and ASan/UBSan builds, for 288 trials. The monitor
+reported normal exit, signal termination and stop/resume, preserved
+ENOENT and E2BIG, and reported the final exit after a successful retry.
+Each trial consumed exactly one error value or EOF and reaped its child.
+
+In 48 of those trials the selected caller fixture checked a real Linux
+E2BIG return, cleanup and a same-PID replacement. A separate run of
+`run-xnu-exec-transition.py --selected-retry --observe-retry` confirmed
+the native return and fresh exec. Signal delivery used host libc. The
+Server peer was modeled. This covers monitor callbacks only. The full
+guest monitor, live cancellation/retry and retirement, linking and
+unchanged sudo qualification remain open. Keep production sudo and
+privilege activation disabled pending qualification and review.
+
 ## 2026-12-14 · Darwin descriptor masks in event waits
 
 [Darling `a9284e11f8700a6c4ba6cb17bf25cba296b209a2`](https://github.com/burdettadam/darling/commit/a9284e11f8700a6c4ba6cb17bf25cba296b209a2)
