@@ -779,6 +779,8 @@ class CandidateArchives(unittest.TestCase):
         for data, error in (
                 (b'not an image', 'Mach-O'),
                 (fixtures.image(kind=7), 'image type'),
+                (fixtures.image('/usr/lib/libSystem.B.dylib', producer.manifest.SHELL_CURSES,
+                                linker_commands=[(0xE, '/other')]), 'dynamic linker'),
                 (fixtures.image('/usr/lib/libSystem.B.dylib'), 'required library'),
                 (fixtures.image('/usr/lib/extra.dylib'), 'outside the projected runtime')):
             with self.subTest(error=error):
@@ -815,6 +817,7 @@ class CandidateArchives(unittest.TestCase):
         self.assertEqual(len(images), 48)
         self.assertIn(producer.manifest.SHELL_CURSES, images['/bin/sh']['loads'])
         self.assertEqual(images['/usr/lib/dyld']['filetype'], 7)
+        self.assertEqual(images['/bin/sh']['dylinker'], images['/usr/lib/dyld']['dylinker_id'])
         with mock.patch.object(producer, 'load_selection', return_value=self.selected) as load, \
                 self.assertRaisesRegex(ValueError, 'actual amd64'):
             artifacts.inspect_artifacts(self.selection, [self.archive])

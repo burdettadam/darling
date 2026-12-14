@@ -21,7 +21,7 @@ delivery = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(delivery)
 
 
-def image(*dependencies, kind=2, install_name=None):
+def image(*dependencies, kind=2, install_name=None, linker_commands=None):
     commands = []
     records = [(0xC, name) for name in dependencies]
     if install_name is not None:
@@ -30,6 +30,12 @@ def image(*dependencies, kind=2, install_name=None):
         raw = name.encode() + b'\0'
         size = (24 + len(raw) + 7) & ~7
         commands.append(struct.pack('<6I', opcode, size, 24, 0, 0, 0) + raw + b'\0' * (size - 24 - len(raw)))
+    if linker_commands is None:
+        linker_commands = {2: [(0xE, '/usr/lib/dyld')], 7: [(0xF, '/usr/lib/dyld')]}.get(kind, [])
+    for opcode, name in linker_commands:
+        raw = name.encode() + b'\0'
+        size = (12 + len(raw) + 7) & ~7
+        commands.append(struct.pack('<3I', opcode, size, 12) + raw.ljust(size - 12, b'\0'))
     return struct.pack('<8I', 0xFEEDFACF, 0x01000007, 3, kind, len(commands),
                        sum(map(len, commands)), 0, 0) + b''.join(commands)
 
@@ -132,6 +138,24 @@ class ImageMetadata(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.read(universal((0x01000007, 3, bytes(changed)), self.slices[0]))
 
+    def test_dynamic_linker_name_is_bounded_by_its_own_command(self):
+        for offset in (8, 32):
+            changed = bytearray(image())
+            struct.pack_into('<I', changed, 40, offset)
+            with self.subTest(offset=offset), self.assertRaisesRegex(ValueError, 'name offset'):
+                self.read(changed)
+        with self.assertRaisesRegex(ValueError, 'Unterminated'):
+            self.read(image()[:44] + b'x' * 20)
+
+    def test_dynamic_linker_must_match_the_role_of_the_selected_slice(self):
+        load, identity = (0xE, delivery.DYLD), (0xF, delivery.DYLD)
+        for kind, commands in ((2, []), (2, [identity]), (2, [load, load]), (2, [load, identity]),
+                               (6, [load]), (7, []), (7, [identity, identity]), (7, [identity, load])):
+            data = image(kind=kind, linker_commands=commands)
+            path = delivery.DYLD if kind == 7 else '/bin/sh' if kind == 2 else '/usr/lib/example.dylib'
+            with self.subTest(kind=kind, commands=commands), self.assertRaisesRegex(ValueError, 'dynamic linker'):
+                delivery.runtime_image(universal((0x01000007, 3, data)), path)
+
 
 class Delivery(unittest.TestCase):
     def setUp(self):
@@ -147,8 +171,9 @@ class Delivery(unittest.TestCase):
         self.write(self.stage, 'etc/sudoers', b'fixture policy\n', 0o440)
         self.write(self.stage, 'etc/sudo.conf', b'fixture configuration\n')
         for module in sorted({row[2] for row in pam_policy.STACK}):
-            self.write(self.runtime, module[1:], image('/usr/lib/libSystem.B.dylib'))
-        self.write(self.runtime, 'usr/lib/libSystem.B.dylib', image())
+            self.write(self.runtime, module[1:], image('/usr/lib/libSystem.B.dylib', kind=8))
+        self.write(self.runtime, 'usr/lib/libSystem.B.dylib', image(kind=6))
+        self.write(self.runtime, 'usr/lib/dyld', image(kind=7))
         self.write(self.build, 'config.h', b'#define HAVE_PAM 1\n')
         pam_policy.stage_policy(self.stage, self.build / 'config.h', self.build / 'pam-policy.json')
         inputs = {'darling': {'commit': 'd' * 40}, 'sudo': {'commit': 'a' * 40},
@@ -189,10 +214,26 @@ class Delivery(unittest.TestCase):
         self.assertFalse(result['guest_execution'])
         self.assertFalse(result['replacement_qualified'])
         self.assertEqual(set(result['dependencies']), {'/usr/bin/sudo', '/usr/sbin/visudo',
-                                                       '/usr/lib/libSystem.B.dylib'} |
+                                                       '/usr/lib/libSystem.B.dylib', '/usr/lib/dyld'} |
                          {row[2] for row in pam_policy.STACK})
+        self.assertEqual(result['dependencies']['/usr/bin/sudo']['dylinker'], '/usr/lib/dyld')
+        loader = result['dependencies']['/usr/lib/dyld']
+        self.assertEqual(loader['dylinker_id'], '/usr/lib/dyld')
+        self.assertEqual(loader['sha256'], delivery.digest(self.runtime / 'usr/lib/dyld'))
         self.assertEqual(result['production_pam']['configured_services'], ['sudo'])
         self.assertEqual(result['dependencies']['/usr/bin/sudo']['sha256'], delivery.digest(self.stage / 'usr/bin/sudo'))
+
+    def test_unavailable_or_mismatched_loader_blocks_delivery(self):
+        loader = self.runtime / 'usr/lib/dyld'
+        loader.unlink()
+        self.assertIn('Missing guest dependency: /usr/lib/dyld', self.inspect()['blockers'])
+        for data in (image(kind=6), image(kind=7, linker_commands=[(0xF, '/usr/lib/other')])):
+            loader.write_bytes(data)
+            self.assertTrue(any('/usr/lib/dyld' in reason for reason in self.inspect()['blockers']))
+        loader.write_bytes(image(kind=7))
+        self.write(self.stage, 'usr/sbin/visudo', image(linker_commands=[(0xE, '/other')]))
+        self.receipt()
+        self.assertIn('Unexpected dynamic linker command: /usr/sbin/visudo', self.inspect()['blockers'])
 
     def test_missing_service_or_dependency_is_a_failure(self):
         for root, name in ((self.stage, 'etc/pam.d/sudo'), (self.runtime, 'usr/lib/pam/pam_opendirectory.so.2'),

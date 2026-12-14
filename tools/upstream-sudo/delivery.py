@@ -22,6 +22,8 @@ import pam_policy
 
 REQUIRED_FILES = ('usr/bin/sudo', 'usr/sbin/visudo', 'etc/sudoers', 'etc/sudo.conf')
 DYLIB_COMMANDS = (0xC, 0x80000018, 0x8000001F, 0x80000023)
+LC_LOAD_DYLINKER, LC_ID_DYLINKER = 0xE, 0xF
+DYLD = '/usr/lib/dyld'
 FAT_FORMATS = {
     b'\xca\xfe\xba\xbe': ('>', False), b'\xbe\xba\xfe\xca': ('<', False),
     b'\xca\xfe\xba\xbf': ('>', True), b'\xbf\xba\xfe\xca': ('<', True),
@@ -144,7 +146,7 @@ def linked_images(path):
 
 
 def image_metadata(contents, path):
-    """Read image type, install name and dylib loads without executing the image."""
+    """Read image type, install name, dynamic linker and dylib load commands."""
     data = x86_64_slice(contents, path)
     if len(data) < 32 or data[:4] != b'\xcf\xfa\xed\xfe':
         raise ValueError(f'Expected a thin x86_64 Mach-O image: {path}')
@@ -155,25 +157,32 @@ def image_metadata(contents, path):
     offset = 32
     dependencies = []
     install_name = None
+    linker = {}
     for unused in range(header[4]):
         if offset + 8 > end:
             raise ValueError(f'Truncated Mach-O load command: {path}')
         command, size = struct.unpack_from('<II', data, offset)
         if size < 8 or size % 4 or offset + size > end:
             raise ValueError(f'Invalid Mach-O load command size: {path}')
-        if command in DYLIB_COMMANDS or command == 0xD:  # LC_ID_DYLIB
-            if size < 24:
-                raise ValueError(f'Truncated dylib command: {path}')
+        is_linker = command in (LC_LOAD_DYLINKER, LC_ID_DYLINKER)
+        if is_linker or command in DYLIB_COMMANDS or command == 0xD:  # LC_ID_DYLIB
+            minimum = 12 if is_linker else 24
+            if size < minimum:
+                raise ValueError(f'Truncated Mach-O name command: {path}')
             start = struct.unpack_from('<I', data, offset + 8)[0]
-            if not 24 <= start < size:
-                raise ValueError(f'Invalid dylib name offset: {path}')
+            if not minimum <= start < size:
+                raise ValueError(f'Invalid Mach-O name offset: {path}')
             raw = data[offset + start:offset + size]
             if b'\0' not in raw:
-                raise ValueError(f'Unterminated dylib name: {path}')
+                raise ValueError(f'Unterminated Mach-O name: {path}')
             name = raw.split(b'\0', 1)[0].decode('utf-8')
             if not name:
-                raise ValueError(f'Empty dylib name: {path}')
-            if command == 0xD:
+                raise ValueError(f'Empty Mach-O name: {path}')
+            if is_linker:
+                if command in linker:
+                    raise ValueError(f'Duplicate dynamic linker command: {path}')
+                linker[command] = name
+            elif command == 0xD:
                 if install_name is not None:
                     raise ValueError(f'Duplicate Mach-O dylib identity: {path}')
                 install_name = name
@@ -182,7 +191,21 @@ def image_metadata(contents, path):
         offset += size
     if offset != end:
         raise ValueError(f'Mach-O load-command count differs from size: {path}')
-    return {'filetype': header[3], 'install_name': install_name, 'loads': dependencies}
+    return {'filetype': header[3], 'install_name': install_name, 'loads': dependencies,
+            'dylinker': linker.get(LC_LOAD_DYLINKER), 'dylinker_id': linker.get(LC_ID_DYLINKER)}
+
+
+def runtime_image(contents, name):
+    """Match the pinned dynamic executables and their loader in the guest namespace."""
+    info = image_metadata(contents, name)
+    executable = info['filetype'] == 2  # MH_EXECUTE
+    loader = info['filetype'] == 7  # MH_DYLINKER
+    if loader != (name == DYLD) or (name.startswith(('/usr/bin/', '/usr/sbin/')) and not executable):
+        raise ValueError(f'Unexpected guest image type: {name}')
+    if (info['dylinker'] != (DYLD if executable else None) or
+            info['dylinker_id'] != (DYLD if loader else None)):
+        raise ValueError(f'Unexpected dynamic linker command: {name}')
+    return info
 
 
 def inspect(stage, runtime, build, services):
@@ -306,9 +329,15 @@ def inspect(stage, runtime, build, services):
             raise ValueError('Dependency closure exceeds the inspection bound')
         try:
             label, path, resolved = virtual_file(roots, name)
-            dependencies = linked_images(path)
+            info = runtime_image(path.read_bytes(), name)
+            dependencies = info['loads']
             receipt['dependencies'][name] = {'source': label, 'path': resolved,
                                              'sha256': digest(path), 'loads': dependencies}
+            if info['dylinker']:
+                receipt['dependencies'][name]['dylinker'] = info['dylinker']
+                pending.append(info['dylinker'])
+            if info['dylinker_id']:
+                receipt['dependencies'][name]['dylinker_id'] = info['dylinker_id']
             for dependency in dependencies:
                 if dependency.startswith('@loader_path/'):
                     dependency = posixpath.normpath(posixpath.dirname(resolved) + '/' + dependency[13:])

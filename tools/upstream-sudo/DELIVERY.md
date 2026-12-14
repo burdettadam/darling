@@ -239,7 +239,13 @@ the universal structures documented in LLVM's public
 it performs no instruction-level inspection. Implementation and fixtures were written for
 this recipe without copied third-party implementation or restricted sources.
 
-`python3 tools/upstream-sudo/tests/delivery.py` runs 19 host tests covering both
+The system-stage dependency walk follows `LC_LOAD_DYLINKER` separately
+from library loads. Each dynamic executable must name `/usr/lib/dyld`.
+The inspector resolves that file inside the guest, records its digest
+and checks its Mach-O type and `LC_ID_DYLINKER`. Duplicate commands or
+commands on the wrong image type block delivery.
+
+`python3 tools/upstream-sudo/tests/delivery.py` runs 22 host tests covering both
 configure layouts, immutable build/signing inputs, dependency and service
 omissions, guest absolute symlinks, mode checks, thin/universal image bounds,
 complete-file hash binding, malformed images, preservation

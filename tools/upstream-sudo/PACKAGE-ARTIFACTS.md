@@ -278,6 +278,9 @@ The `runtime_projection.guest_images` map records the x86_64 Mach-O type,
 install name and distinct dylib loads by guest path. Dylib identities must
 match the guest paths and loads must stay within the required library set.
 The pinned Bash shell must load both libSystem.B and libncurses.5.4.
+Its `dylinker` and the packaged loader's `dylinker_id` must both name
+`/usr/lib/dyld`. The [delivery checks](DELIVERY.md) apply the same rule
+to the staged sudo executables.
 These static checks leave symbol resolution, installation and execution
 for separate validation.
 

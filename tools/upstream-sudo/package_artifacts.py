@@ -96,7 +96,7 @@ def deb_container(path):
 
 
 def guest_image(contents, guest):
-    info = delivery.image_metadata(contents, guest)
+    info = delivery.runtime_image(contents, guest)
     kind = {'/bin/sh': 2, '/usr/lib/dyld': 7}.get(guest, 6)  # MH_EXECUTE, MH_DYLINKER, MH_DYLIB
     if info['filetype'] != kind or info['install_name'] != (guest if kind == 6 else None):
         raise ValueError('Unexpected guest image type or install name: ' + guest)
