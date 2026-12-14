@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Native descriptor pathname errors
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No change to managed path selection.
+
+[Darling `f3a1b83ca50402a5ddf29e16019dabbb85259014`](https://github.com/burdettadam/darling/commit/f3a1b83ca50402a5ddf29e16019dabbb85259014)
+pins [XNU `b45d37031c688dd29cdfea0ffb70bd7542d394b6`](https://github.com/burdettadam/darling-xnu/commit/b45d37031c688dd29cdfea0ffb70bd7542d394b6)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Both Darwin builds of sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  import getcwd. The staged libc and kernel providers cover getcwd and
+  five related pathname and metadata imports, including fcntl$NOCANCEL.
+- With an actual closed directory descriptor the native path helper
+  returned ENOENT. Both F_GETPATH commands previously passed it through.
+  The wrapper now reports EBADF only when a native F_GETFD confirms it.
+  An unavailable path on a still-open descriptor retains ENOENT.
+- All seven wrapper variants passed 674 checks under ASan/UBSan.
+  The local replay with the real resolver functions and a temporary
+  prefix passed 688 checks, including guest-root projection and both
+  error results. Four cached Darwin compile commands built the changed
+  source. These checks did not execute guest libc or sudo.
+
+Live guest returning exec, cancellation and retry, child retirement,
+installed CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · Upstream descriptor cleanup regression
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
