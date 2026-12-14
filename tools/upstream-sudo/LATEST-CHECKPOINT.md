@@ -1,5 +1,38 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Loader and shell build checks for unchanged sudo
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled.
+No installation, signing, staging, daemon startup or guest execution.
+
+- Built mldr, dyld and Darling Server for returning core
+  `8bd9f549e1d72167641b2362a9d08ae3d894b8b9` and focused CLI
+  `a71d67226615dfebb01acd4d9a4be8aac3d7ae64`. Both use the XNU
+  and Server pins below. Both native startup pairs resolved the same nine
+  runtime files including the ELF interpreter.
+- Checked both retained builds of unmodified sudo 1.9.17p2. All eight
+  executables per build requested `/usr/lib/dyld` and had entry points
+  inside executable text. Both dyld images declared that path and had
+  initial instruction pointers in executable text.
+- Each build had 405 library references across the 17 sudo outputs and
+  46 Darling libraries. All install names and compatibility versions
+  matched. For 25 references to libdyld, the recorded current version
+  was 0.0.0 and the final library reported 421.1.0. Each dyld link also
+  emitted eight duplicate-symbol warnings. Live binding remains untested.
+- Added the pinned Bash unit to the local CLI build and built the launcher.
+  All 13 runtime manifest paths had corresponding build outputs and
+  generated install rules, including the planned `sh` link to Bash.
+  The previous 82 Mach-O inputs were unchanged. This does not establish
+  an installed manifest.
+- Eight host tests passed three times each, covering loader paths, target
+  selection, segment mapping, both stack metadata widths, process startup,
+  message reuse and stalled sends. The ARM64-only vector test skipped.
+
+Next check the configured extended pselect path. Guest returning exec,
+cancellation/retry, child retirement, installed runtime verification and
+unchanged sudo qualification remain open. Credential-provider review
+stays with maintainers.
+
 ## 2026-12-14 · Unmodified sudo 1.9.17p2 builds and links locally
 
 **NOT_QUALIFIED**. No guest code ran. Production sudo and privilege
