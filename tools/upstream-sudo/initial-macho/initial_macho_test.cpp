@@ -510,10 +510,21 @@ DeclarationGeneration digest(const char* text) {
     return result;
 }
 void expectByte(int descriptor, char expected, int timeout = 45000) {
-    pollfd pending{descriptor, POLLIN, 0};
-    require(poll(&pending, 1, timeout) == 1 && pending.revents & POLLIN, "bounded startup phase wait");
-    char value = 0;
-    require(read(descriptor, &value, 1) == 1 && value == expected, "exact startup phase");
+    using namespace std::chrono;
+    const auto deadline = steady_clock::now() + milliseconds(timeout);
+    // An interrupted read must recheck readiness within the original wait.
+    for (;;) {
+        pollfd pending{descriptor, POLLIN, 0};
+        const auto remaining = ceil<milliseconds>(deadline - steady_clock::now()).count();
+        const int ready = remaining > 0 ? poll(&pending, 1, static_cast<int>(remaining)) : 0;
+        if (ready < 0 && errno == EINTR) continue;
+        require(ready == 1 && (pending.revents & POLLIN), "bounded startup phase wait");
+        char value = 0;
+        const ssize_t count = read(descriptor, &value, 1);
+        if (count < 0 && errno == EINTR) continue;
+        require(count == 1 && value == expected, "exact startup phase");
+        return;
+    }
 }
 void writeAll(int descriptor, const char* bytes, size_t length) {
     while (length) {

@@ -15,6 +15,12 @@ python3 -I "$server/scripts/generate-rpc-wrappers.py" \
 # each named function is the definition compiled into the native fixture.
 source_file="$here/native-submission-observer.cpp"
 extract="$server/tests/host/extract-static.sh"
+sh "$extract" "$here/initial_macho_test.cpp" require expectByte > "$work/phase.inc"
+"${CXX:-c++}" -std=c++17 -O2 -Wall -Wextra -Werror -pthread -I"$work" \
+    "$here/native_phase_wait_test.cpp" "$@" -UNDEBUG -o "$work/phase"
+timeout 5 "$work/phase"
+echo "Interrupted phase waits passed"
+
 sed -n '/^void observeSent(/,$p' "$source_file" > "$work/definitions.cpp"
 {
     sed -n '/^using namespace DarlingServer;/,/^Observer observer;$/p' "$source_file"
