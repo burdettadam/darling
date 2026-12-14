@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Inspect guest images in Debian archives
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `undefined`](https://github.com/burdettadam/darling/commit/undefined)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [archive inspector](package_artifacts.py) now follows the existing
+  runtime projection to check the x86_64 shell, dyld and guest libraries.
+  It reuses the [delivery parser](delivery.py) and binds the second read
+  to each projected terminal member, including the shell alias.
+- A temporary Debian archive of non-executable guest files from cached
+  builds with refreshed loader objects passed static inspection for 48
+  images and 349 distinct per-image dylib loads. Both staged layouts of
+  unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  passed link checks. No package was installed or selected for use.
+- The clean checkout passed 19 delivery, 12 manifest, seven runtime
+  control and 58 package tests. New cases cover missing shell dependencies,
+  incorrect image types and library names, unknown loads, the per-image
+  limit and a changed member digest.
+
+The last guest run hit the 256000-byte report limit. Live report size,
+returning exec, cancellation and retry, child retirement, signal routing,
+installed CLI and package behavior, runtime provider review and
+qualification remain open.
+
 ## 2026-12-14 · Track the terminal library loaded by the guest shell
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
