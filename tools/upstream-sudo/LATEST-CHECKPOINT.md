@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Interrupted waits and alarm delivery
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only the diagnostic changed.
+
+[Darling `7c004a44b7d01e0bbe7b015ccf24e0bb49d5be34`](https://github.com/burdettadam/darling/commit/7c004a44b7d01e0bbe7b015ccf24e0bb49d5be34)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- `event-timers.c` registers SIGALRM through SUDO_EV_SIGINFO like
+  exec_pty in unchanged sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+  It checks the callback's signal number, read readiness, byte value
+  and removal of the reader's deadline. The target Mach-O link passed.
+- In 60 local replays the target-configured event loop and cancelable
+  Darwin pselect wrapper retried an unrelated interruption with less
+  time left. Each run delivered one alarm and one read. The replay used
+  ordinary descriptors and descriptors 1024 and 1056, both time paths
+  and 30 runs with ASan/UBSan on the host bridge and emulation code.
+- The native Linux probe passed 22 runs. Five negative controls caught
+  a stale deadline, early firing, missed cancellation, missing wakeup
+  and incorrect byte.
+
+Linux signal delivery and host ABI adapters limit these results. Neither
+the guest probe nor the sudo CLI ran. Returning exec, guest cancellation
+and retry, child retirement, installed manifest, credential-provider
+review and full qualification remain open.
+
 ## 2026-12-14 · Event timers and clock selection
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
