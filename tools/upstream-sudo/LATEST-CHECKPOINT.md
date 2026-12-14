@@ -1,5 +1,34 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Fit modeled process records alongside delayed retirement
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `42436c80e8bfe1d6cdfac100b9b19a069bc2ec79`](https://github.com/burdettadam/darling/commit/42436c80e8bfe1d6cdfac100b9b19a069bc2ec79)
+retains XNU `fa664bdae3589e9de0e979cca8181db1e9803adf` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The previous model omitted startup instance records and some terminal
+  and fixture data. Adding those modeled fields reproduced a startup
+  overflow at 24–26 retirement observations per case with seven objects.
+  The hosted run did not retain its full receipt. Its exact cause is unknown.
+- [Startup packing](composefs-backing/startup.py) now uses fixed-order
+  `probe_rows_v1` in the compressed command envelope only if earlier layouts
+  fail. Only exact nine-field records qualify, up to 33 per case. Decoding
+  restores field names before reference, depth and expanded-size checks.
+  Use the corresponding source revision for recovery. All caps are unchanged.
+- Five previously refused models fit and restored byte for byte. With seven
+  objects and 26 observations per case, startup used 92,300 of 163,840 bytes.
+  The namespace including a modeled 48 KiB returning failure used 212,736
+  of 256,000 bytes. Four fitting models remained byte-identical to the prior
+  commit at both stages. All 185 focused local checks passed.
+- Only startup.py and test-startup-contract.py changed in the 90 VM inputs.
+  The new digest is `d65b7c121b16ee418c528ee066f056397ce7d308f4eb6240c00afd0c746fa392`.
+
+Live guest size, returning exec, cancellation and retry, child retirement,
+installed CLI testing, provider review and qualification remain open.
+
 ## 2026-12-14 · Run the ordinary XNU retry under sudo monitor callbacks
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
