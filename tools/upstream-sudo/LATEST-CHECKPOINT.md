@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Required libraries in the returning-exec package
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `05e0a52912177cea6ef68eecb3acc85b7fb41dc1`](https://github.com/burdettadam/darling/commit/05e0a52912177cea6ef68eecb3acc85b7fb41dc1)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The returning-exec builder checks required absolute `/usr/lib/` imports
+  from both images before writing its receipt. A missing dependency now
+  identifies the importing image and library path. Weak imports remain optional.
+- The focused build at `f810128d7feec690f38f55ed6decb31e05319217`
+  supplied 40 libraries, dyld and mldr for a disposable packaging replay.
+  The unsigned caller and replacement reached 340 library references.
+  The complete set passed. A smaller control passed structural checks
+  but lacked required Objective-C and resolver libraries.
+- All 40 individual library omissions were detected. Two failed existing
+  manifest checks and 38 failed the new check. The restored package and
+  all 116 focused tests passed.
+
+This is static build evidence. No full installation, signed guest run or
+sudo execution occurred. Complete source and installed runtime verification,
+guest returning exec, cancellation and retry, child retirement, credential
+provider review and full qualification remain open.
+
 ## 2026-12-14 · Runtime receipt diagnostics and build layout
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
