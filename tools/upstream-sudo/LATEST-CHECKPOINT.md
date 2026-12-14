@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Preserve terminal settings through sudo PTY operations
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `57b7da5a46617acf8b99d3668a0e83a5d3e42a3c`](https://github.com/burdettadam/darling/commit/57b7da5a46617acf8b99d3668a0e83a5d3e42a3c)
+pins [XNU `ea4c1315b4e23bf02557b6c0843da0d0d655289e`](https://github.com/burdettadam/darling-xnu/commit/ea4c1315b4e23bf02557b6c0843da0d0d655289e)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- On Linux PTYs, the previous converter lost output delay and fill flags in
+  255 of 256 combinations on each of read, destination copy and restoration.
+  The offline replay used the unchanged terminal routines from sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`, Darling libc and the
+  XNU ioctl handler. All 256 combinations passed after the fix, including
+  under ASan and UBSan. Direct writes also matched all 256 native values.
+- Linux lacks Darwin NL2 and NL3. Neither aliases NL1. This checks flag
+  preservation only. Physical output timing was not measured.
+- The extended PTY test failed ten checks with the previous handler and
+  passed ten runs each with and without sanitizers after the fix. Both
+  28-check width runs passed. Four Darwin handler objects rebuilt across
+  core and CLI profiles. The PTY test cross-linked in two modes, with one
+  staged provider per import for all 32 imports.
+
+No installed guest sudo ran. Live returning exec, cancellation and retry,
+child retirement, runtime provider review and qualification remain open.
+The 26-observation historical stress case still exceeds the startup limit.
+
 ## 2026-12-14 · Fit more late retirement diagnostics
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
