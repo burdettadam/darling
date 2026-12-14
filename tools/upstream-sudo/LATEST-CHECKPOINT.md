@@ -1,5 +1,28 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Route an alarm through sudo after exec retry
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `6490aa0277221dc4af78289fc2e52bbc6bad6a2f`](https://github.com/burdettadam/darling/commit/6490aa0277221dc4af78289fc2e52bbc6bad6a2f)
+retains XNU `3780d5dc828ff5981409d0b9e8cfa3e43c877c46` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [monitor test](../../tests/mldr/xnu-exec-transition.md#native-sudo-monitor)
+  uses unchanged sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+  A real alarm reaches the PTY parent callback after the fixture retries.
+  The monitor must request one timeout for the live replacement group.
+  A recorder replaces termination so the same child can complete job control.
+- Both modeled retirement orders passed three times each in ordinary and
+  ASan/UBSan builds. The standalone probe rejected a wrong target, a missing
+  record and a duplicate. Both staged Darwin layouts linked with 68 monitor
+  imports checked, including `alarm`.
+- Linux supplies signals and the two callbacks share one process. The Darwin
+  checks are static. Live report size, guest signal routing, returning exec,
+  cancellation and retry, retirement, runtime provider review and installed
+  sudo qualification remain open.
+
 ## 2026-12-14 · Separate returning exec evidence from reported cleanup
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
