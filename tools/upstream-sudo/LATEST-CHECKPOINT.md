@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Working directory lookup beyond PATH_MAX
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Test, documentation and XNU pin only.
+
+[Darling `a583205ef702938c2f2ae6f1b7b4d168bb47c32b`](https://github.com/burdettadam/darling/commit/a583205ef702938c2f2ae6f1b7b4d168bb47c32b)
+pins [XNU `f2fdd469ada5be0e6f24ac3ebe17353eabbd7fbc`](https://github.com/burdettadam/darling-xnu/commit/f2fdd469ada5be0e6f24ac3ebe17353eabbd7fbc)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [working directory test](https://github.com/burdettadam/darling-xnu/blob/f2fdd469ada5be0e6f24ac3ebe17353eabbd7fbc/darling/tests/getcwd-rename.c)
+  now fills sudo's PATH_MAX buffer exactly, then grows the leaf by one
+  byte while it is current. The next lookup must return ERANGE and a
+  larger buffer must recover the entire path. Twenty standalone Linux
+  runs passed. Wrong errno, false success and truncated retry controls
+  were rejected normally and under ASan/UBSan.
+- The host replay compiled the pinned Darling libc getcwd unit with
+  adapters and used Darling's native getdirentries64 for the fallback.
+  A 1,023-byte path fit with its terminator. A 1,024-byte path required
+  the directory walk and a larger buffer. All seven wrapper builds
+  passed normally and under sanitizers. Both Darwin declaration modes
+  linked with 28 imports covered. Managed traversal and guest execution
+  remain unverified.
+
+Live guest returning exec, cancellation and retry, child retirement,
+installed CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · Working directory identity after rename
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
