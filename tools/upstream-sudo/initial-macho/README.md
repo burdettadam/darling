@@ -124,6 +124,13 @@ core build supplied with `--initial-macho-build`; the native fixture also accept
 the same bound `/bin/replacement` image. No new selected-startup authority is
 created by this selection.
 
+Before writing the returning build receipt, the builder follows required
+absolute `/usr/lib/` imports from the caller and replacement through the
+packaged libraries. It reports the importing image and missing path when
+a library is absent. The check follows re-exports, upward dependencies
+and manifest aliases. It skips optional weak imports and leaves dynamic
+path resolution and actual image loading to the guest.
+
 The new guest mode, `caller-ordinary-replacement-returning-exec`, attempts a real
 exec of that valid image with bounded oversized arguments. Acceptance requires
 the exact native execve entry and E2BIG return, authenticated Checkout/Bind for

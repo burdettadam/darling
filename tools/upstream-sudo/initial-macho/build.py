@@ -249,17 +249,27 @@ def compiled_inventory(checkout, build, sources):
             'system_inputs': system, 'generated_include_mappings': mappings}
 
 
-def macho_sections(raw):
+def macho_commands(raw, expected_kind):
     require(len(raw) >= 32, 'short owned Mach-O output')
     magic, cpu, subtype, kind, count, size, flags, reserved = struct.unpack_from('<8I', raw)
-    require(magic == 0xfeedfacf and cpu == 0x01000007 and kind == 2 and count <= 4096 and
-            32 + size <= len(raw), 'owned probe is not a bounded thin x86_64 Mach-O executable')
-    cursor, signature, text = 32, None, None
+    require(magic == 0xfeedfacf and cpu == 0x01000007 and kind == expected_kind and count <= 4096 and
+            32 + size <= len(raw), 'expected bounded thin x86_64 Mach-O of the requested type')
+    cursor, commands = 32, []
     for unused in range(count):
         require(cursor + 8 <= 32 + size, 'truncated owned image load command')
         command, length = struct.unpack_from('<2I', raw, cursor)
         require(length >= 8 and length % 8 == 0 and cursor + length <= 32 + size,
                 'invalid owned image load command')
+        commands.append((command, cursor, length))
+        cursor += length
+    require(cursor == 32 + size, 'Mach-O command table size differs')
+    return size, commands
+
+
+def macho_sections(raw):
+    size, commands = macho_commands(raw, 2)
+    signature, text = None, None
+    for command, cursor, length in commands:
         if command == 0x1d:
             require(length == 16 and signature is None, 'invalid owned code signature command')
             offset, length_bytes = struct.unpack_from('<2I', raw, cursor + 8)
@@ -277,9 +287,47 @@ def macho_sections(raw):
                     require(text is None and length_bytes > 0 and offset >= 32 + size and offset + length_bytes <= len(raw),
                             'invalid owned text section')
                     text = (offset, length_bytes)
-        cursor += length
-    require(cursor == 32 + size and text is not None, 'owned probe lacks exact command table or text')
+    require(text is not None, 'owned probe lacks text')
     return signature, text
+
+
+def check_returning_libraries(runtime, manifest, caller, replacement):
+    """Follow required absolute /usr/lib imports in the returning profile."""
+    entries = contract.validate_manifest(manifest)['entries']
+    pending, seen = [], set()
+
+    def collect(consumer, raw, kind):
+        _, commands = macho_commands(raw, kind)
+        for command, cursor, length in commands:
+            # LC_LOAD_DYLIB, LC_REEXPORT_DYLIB and LC_LOAD_UPWARD_DYLIB.
+            # Weak imports may legitimately be absent.
+            if command not in (0xc, 0x8000001f, 0x80000023):
+                continue
+            require(length >= 24, 'short dylib command in ' + consumer)
+            offset = struct.unpack_from('<I', raw, cursor + 8)[0]
+            require(24 <= offset < length, 'invalid dylib name offset in ' + consumer)
+            end = raw.find(b'\0', cursor + offset, cursor + length)
+            require(end > cursor + offset, 'invalid dylib name in ' + consumer)
+            path = raw[cursor + offset:end].decode('utf-8')
+            if not path.startswith('/usr/lib/'):
+                continue
+            # Resolve only through the already validated, bounded manifest.
+            name = path[1:]
+            while entries.get(name, {}).get('kind') == 'symlink':
+                name = contract.link_target(name, entries[name]['target'])
+            require(entries.get(name, {}).get('kind') == 'file',
+                    f'{consumer} requires missing packaged library {path}')
+            if name not in seen:
+                seen.add(name)
+                pending.append(name)
+
+    collect('returning caller', caller, 2)
+    collect('replacement', replacement, 2)
+    while pending:
+        name = pending.pop()
+        raw = contract.read_regular(runtime / name)
+        require(reference(raw)['sha256'] == entries[name]['sha256'], 'packaged library changed: ' + name)
+        collect(name, raw, 6)
 
 
 def package_runtime(stage, output):
@@ -476,6 +524,8 @@ def main():
         require(mldr_stages['built'] == mldr_stages['installed'] and mldr_stages['packaged'] != mldr_stages['built'],
                 'native loader packaging stage is not explicit')
         runtime_manifest = contract.tree_manifest(runtime_path)
+        if args.ordinary_returning_exec:
+            check_returning_libraries(runtime_path, runtime_manifest, signed_raw, target_raw)
         require(sources == source_inventory(checkout), 'core source changed during compilation or signing')
         compiled = compiled_inventory(checkout, build, sources)
         require(tools == tool_inventory(), 'native build tools changed during core build')

@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import shlex
 import signal
+import struct
 import subprocess
 import sys
 import tempfile
@@ -1345,6 +1346,64 @@ class PayloadControls(unittest.TestCase):
         value = copy.deepcopy(self.core_receipt); value['mldr_stages']['packaged'] = value['mldr_stages']['built']
         self.write(self.core, 'core-build-receipt.json', value)
         with self.assertRaises(ValueError): c.make_binding(self.core, self.native)
+
+
+class ReturningLibraryControls(unittest.TestCase):
+    def setUp(self):
+        self.builder = load('returning_library_controls', HERE / 'build.py')
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.runtime = Path(directory.name)
+        for name in (c.MLDR, 'usr/lib/dyld', 'usr/lib/system/libsystem_kernel.dylib'):
+            path = self.runtime / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b'unreferenced fixture')
+        self.system = self.runtime / 'usr/lib/libSystem.B.dylib'
+        self.system.write_bytes(self.image(6))
+        self.caller = self.image(2, (0xc, '/usr/lib/libSystem.B.dylib'))
+
+    @staticmethod
+    def image(kind, *libraries):
+        commands = bytearray()
+        for code, name in libraries:
+            path = name.encode() + b'\0'
+            path += b'\0' * (-len(path) % 8)
+            commands.extend(struct.pack('<6I', code, 24 + len(path), 24, 0, 0, 0) + path)
+        return struct.pack('<8I', 0xfeedfacf, 0x01000007, 3, kind, len(libraries), len(commands), 0, 0) + commands
+
+    def check(self, replacement):
+        self.builder.check_returning_libraries(self.runtime, c.tree_manifest(self.runtime),
+                                                self.caller, replacement)
+
+    def test_direct_replacement_dependency(self):
+        with self.assertRaisesRegex(ValueError, 'replacement.*libmissing'):
+            self.check(self.image(2, (0xc, '/usr/lib/libmissing.dylib')))
+
+    def test_missing_transitive_library_names_its_consumer(self):
+        for command in (0xc, 0x8000001f, 0x80000023):
+            with self.subTest(command=command):
+                self.system.write_bytes(self.image(6, (command, '/usr/lib/libmissing.dylib')))
+                with self.assertRaisesRegex(ValueError, 'libSystem.B.*libmissing'):
+                    self.check(self.image(2))
+
+    def test_alias_and_library_cycle_with_absent_weak_import(self):
+        self.system.with_name('alias.dylib').symlink_to(self.system.name)
+        self.system.write_bytes(self.image(6, (0x8000001f, '/usr/lib/other.dylib')))
+        self.system.with_name('other.dylib').write_bytes(self.image(
+            6, (0x80000023, '/usr/lib/alias.dylib'), (0x80000018, '/usr/lib/optional.dylib')))
+        self.check(self.caller)
+
+    def test_alias_target_dependencies_are_checked(self):
+        self.system.with_name('alias.dylib').symlink_to('target.dylib')
+        self.system.with_name('target.dylib').write_bytes(self.image(6, (0xc, '/usr/lib/missing.dylib')))
+        with self.assertRaisesRegex(ValueError, 'target.dylib.*missing.dylib'):
+            self.check(self.image(2, (0xc, '/usr/lib/alias.dylib')))
+
+    def test_library_must_still_match_the_manifest(self):
+        manifest = c.tree_manifest(self.runtime)
+        self.system.write_bytes(self.image(6, (0xc, '/usr/lib/changed.dylib')))
+        with self.assertRaisesRegex(ValueError, 'packaged library changed'):
+            self.builder.check_returning_libraries(self.runtime, manifest, self.caller, self.caller)
 
 
 class CoreDependencyControls(unittest.TestCase):
