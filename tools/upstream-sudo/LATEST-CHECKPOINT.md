@@ -1,5 +1,27 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Returning report capacity during delayed cleanup
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No guest run or workflow changes.
+
+[Startup transport `88fa6f76e2ad07c606145f36075e29ca69340cd9`](https://github.com/burdettadam/darling/commit/88fa6f76e2ad07c606145f36075e29ca69340cd9)
+and [recovery counts `3fff651abb13ed8d5da40ad1002b1cbf5665fced`](https://github.com/burdettadam/darling/commit/3fff651abb13ed8d5da40ad1002b1cbf5665fced)
+retain XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The model with 26 retirement observations per case and a full 48 KiB
+  returning result reached 279,808 bytes against a 256,000-byte limit.
+  When ordinary grouping falls short, the producer now compresses remaining
+  inline command lists with the existing bounded codec. Status and cleanup
+  fields remain inline. Recovery counts the decoded evidence entries.
+- All 146 local tests passed. Four local pipe replays preserved canonical
+  evidence and failure status. The delayed full-size replay used 209,352
+  bytes. The previous hosted failure's exact receipt remains unavailable.
+
+Live guest returning exec, cancellation and retry, child retirement, installed
+CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · Child supervision and startup cleanup
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
