@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check bindings in sudo's guest libraries
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `e89d85e99695edb84a90f18f2d0514bea539e581`](https://github.com/burdettadam/darling/commit/e89d85e99695edb84a90f18f2d0514bea539e581)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [Darwin link diagnostic](../../tests/mldr/exec-transition.md) now
+  compares 3,971 undefined symbol entries across 45 staged libraries with
+  bind tables and reexports. It checks named providers and distinguishes
+  weak C++ definitions from missing exports. For libunwind and
+  libsystem_blocks it checks only for reachable flat namespace candidates.
+- Both layouts of upstream sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  passed with `--sudoers` alone and with the PTY, event and closefrom
+  probes. The checker rejected 138 new simulated mismatches and all 174
+  previous graph controls. Each layout rejected 46 existing link changes
+  and six missing-provider cases.
+
+Both layouts used one cached CLI prefix based on
+`f810128d7feec690f38f55ed6decb31e05319217`. No package or guest ran.
+Runtime provider selection, installed CLI testing, guest report size,
+returning exec, cancellation and retry, child retirement and qualification
+remain open.
+
 ## 2026-12-14 · Verify the guest libraries referenced by sudo
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
