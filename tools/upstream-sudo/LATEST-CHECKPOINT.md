@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Distinguish sudo's executable namespace from its imports
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `852eab772e2b10b3facf872a688c6838dd85c78b`](https://github.com/burdettadam/darling/commit/852eab772e2b10b3facf872a688c6838dd85c78b)
+retains XNU `3780d5dc828ff5981409d0b9e8cfa3e43c877c46` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Both layouts of sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  selected `-force_flat_namespace`. Relinking the same objects with the
+  plain flat option left all 222 CLI imports unchanged. The previous
+  [checker](../../tests/mldr/check-sudo-parser-link.py) accepted both
+  alternate images. It now detects the missing `MH_FORCE_FLAT` flag.
+- The diagnostic checks each image's role, namespace, the four CLI
+  environment hook exports and their local dispatchers. Both original
+  signed stages passed with the refreshed CLI kernel library. All 64
+  header and hook controls were rejected as expected.
+- A separate local comparison matched the compatibility versions of all
+  362 library references per layout. As in the earlier builds, 25 libdyld
+  references recorded current version 0.0.0 while the final library
+  reported 421.1.0.
+
+These are static checks for the pinned builds. Actual provider selection,
+installed CLI behavior, guest report size, returning exec, cancellation and
+retry, retirement, signal routing and qualification remain open.
+
 ## 2026-12-14 · Check the staged sudo images in both layouts
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
