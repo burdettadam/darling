@@ -14,11 +14,13 @@
  *   timeout -s KILL 5 ./event-monitor
  *
  * Run unprivileged. Each child targets this probe via /proc/self/exe.
- * The retry belongs to the test child. Sudo's monitor receives only the
- * final outcome. This host test has no managed guest cancellation.
+ * The retry belongs to the test child. The monitor sends its PID and
+ * final outcome to sudo's PTY parent callback in the same test process.
+ * This host test has no managed guest cancellation.
  */
 #include <config.h>
 #include "exec_monitor.c"
+#include "exec_pty.c"
 
 #define CHECK(expr) do { if (!(expr)) { \
     fprintf(stderr, "FAIL line %d, %s\n", __LINE__, #expr); \
@@ -37,6 +39,37 @@ terminate_command(pid_t pid, bool group)
 
 enum scenario { REPORT_ERROR, DIRECT_EXIT, RETRY, CALLER_RETRY };
 
+/* Stopped jobs, tracing, plugins and I/O scheduling are outside these cases. */
+int exec_ptrace_seize(pid_t child) { abort(); }
+int sudo_sigaction(int signo, struct sigaction *sa, struct sigaction *osa) { abort(); }
+void log_suspend(void *v, int signo) { abort(); }
+void log_winchange(struct exec_closure *ec, unsigned int rows, unsigned int cols) { abort(); }
+void add_io_events(struct exec_closure *ec) { abort(); }
+void del_io_events(bool nonblocking) { abort(); }
+
+static struct command_status
+receive_status(int fd, struct command_details *details, pid_t child, bool expect_break)
+{
+    struct exec_closure ec;
+    struct user_details user = { 0 };
+    struct command_status received = { CMD_INVALID, 0 };
+
+    init_exec_closure(&ec, &received, details, &user, getpid(), getpgrp());
+    ec.evbase = sudo_ev_base_alloc();
+    CHECK(ec.evbase != NULL);
+    ec.backchannel_event = sudo_ev_alloc(fd, SUDO_EV_READ | SUDO_EV_PERSIST,
+        backchannel_cb, &ec);
+    CHECK(ec.backchannel_event != NULL);
+    CHECK(sudo_ev_add(ec.evbase, ec.backchannel_event, NULL, false) == 0);
+    CHECK(sudo_ev_dispatch(ec.evbase) == 0);
+    CHECK(ec.cmnd_pid == child);
+    CHECK(sudo_ev_got_exit(ec.evbase) == !expect_break);
+    CHECK(sudo_ev_got_break(ec.evbase) == expect_break);
+    sudo_ev_free(ec.backchannel_event);
+    sudo_ev_base_free(ec.evbase);
+    return received;
+}
+
 struct observation {
     pid_t pid;
     int error;
@@ -54,7 +87,7 @@ observe(int error)
 static void
 run_case(enum scenario scenario, char *large, int (*caller)(int))
 {
-    struct command_details details = { 0 };
+    struct command_details details = { .command = "/proc/self/exe" };
     struct command_status status = { CMD_INVALID, 0 }, received;
     struct monitor_closure mc;
     int channel[2], errors[2], evidence[2];
@@ -113,6 +146,9 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
         _exit(1);
     }
     mc.cmnd_pid = child;
+    struct command_status announced = { CMD_PID, child };
+    CHECK(send_status(channel[0], &announced) == sizeof(announced));
+    CHECK(announced.type == CMD_INVALID);
     if (scenario == RETRY)
         CHECK(close(evidence[1]) == 0);
     CHECK(close(errors[1]) == 0);
@@ -121,7 +157,7 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
     CHECK(!sudo_ev_pending(mc.errsock_event, SUDO_EV_READ, NULL));
     CHECK(send_status(channel[0], &status) == sizeof(status));
     CHECK(status.type == CMD_INVALID);
-    CHECK(recv(channel[1], &received, sizeof(received), MSG_WAITALL) == sizeof(received));
+    received = receive_status(channel[1], &details, child, scenario == REPORT_ERROR);
     if (scenario == REPORT_ERROR) {
         CHECK(received.type == CMD_ERRNO && received.val == E2BIG);
     } else {
@@ -158,6 +194,21 @@ run_sudo_monitor(int (*caller)(int))
     return 0;
 }
 #else
+static void
+check_lost_monitor(void)
+{
+    struct command_details details = { .command = "/proc/self/exe" };
+    struct command_status announced = { CMD_PID, getpid() };
+    int channel[2];
+
+    CHECK(socketpair(AF_UNIX, SOCK_STREAM, 0, channel) == 0);
+    CHECK(send_status(channel[0], &announced) == sizeof(announced));
+    CHECK(close(channel[0]) == 0);
+    struct command_status received = receive_status(channel[1], &details, getpid(), false);
+    CHECK(received.type == CMD_ERRNO && received.val == ECONNRESET);
+    CHECK(close(channel[1]) == 0);
+}
+
 int
 main(int argc, char **argv)
 {
@@ -180,8 +231,9 @@ main(int argc, char **argv)
     run_case(REPORT_ERROR, large, NULL);
     run_case(DIRECT_EXIT, NULL, NULL);
     run_case(RETRY, large, NULL);
+    check_lost_monitor();
     free(large);
-    puts("PASS monitor reported E2BIG, direct exit 37 and same-child retry exit 37");
+    puts("PASS sudo parent received PID, E2BIG, direct and retry exits, and detected monitor EOF");
     return 0;
 }
 #endif

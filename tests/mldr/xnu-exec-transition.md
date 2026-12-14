@@ -134,7 +134,16 @@ into the retry binary. The forked child calls the XNU fixture directly so
 no intermediate exec can close the monitor socket. It checks socket identity
 and FD_CLOEXEC across E2BIG before retrying. Returning from the retry routine
 always fails. The replacement checks its PID, arguments, attempt and image.
-Sudo's native callbacks must finish with the child reaped and exit status zero.
+The monitor announces the child PID, reaps it and sends its final status.
+The fixture runs sudo's PTY parent callback on a separate event base in
+the same host process. It must recover the announced PID and exit status
+zero through the status socket.
+
+The standalone build command in the fixture also exercises a direct
+exit, a reported E2BIG, a successful retry and a monitor that closes
+the socket after announcing the PID. The parent must report ECONNRESET
+in the last case. Job suspension, tracing and plugin callbacks abort
+if reached.
 
 Only the ordinary retry runs in this mode. Linux supplies the kernel and the
 peer is modeled. This does not run the sudo CLI, policy or a guest.
