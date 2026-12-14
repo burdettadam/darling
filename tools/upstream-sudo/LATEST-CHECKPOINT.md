@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Preserve startup diagnostics during delayed retirement
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `627d692c5f1abd656bbb49c2daa6278c60d868ac`](https://github.com/burdettadam/darling/commit/627d692c5f1abd656bbb49c2daa6278c60d868ac)
+retains XNU `8618562e2a8b296193929a5787ab440d71c94150` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- With seven retirement observations in each modeled startup case,
+  grouping publication and instance records left six command lists inline.
+  [Startup packing](composefs-backing/startup.py) now tries the existing
+  command-list envelope on that layout if earlier choices fail. Decoder
+  limits, lifecycle outcomes and qualification checks are unchanged.
+- The [regression](composefs-backing/test-startup-contract.py) reserves full
+  peer budgets and retains a failed returning result. The modeled namespace
+  shrank from 307,041 to 242,516 bytes under the 256,000-byte bound. The
+  expanded receipt matched the original exactly.
+- Across 62 modeled combinations, eight overflows recovered and the other
+  54 encodings remained byte-identical. All 306 focused checks passed.
+  Only startup.py and test-startup-contract.py changed among 90 VM inputs.
+  The digest is `aaafe3df8cff14373c17540dbde6ac4a0348031b6b896efbbe8e7cb0ccdc06e8`.
+
+No guest ran. The last failed run lacked a complete receipt, so its actual
+size and cause remain unknown. Returning exec, cancellation and retry,
+child retirement, installed CLI testing, provider review and qualification
+remain open.
+
 ## 2026-12-14 · Retain terminal case settings through raw mode
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
