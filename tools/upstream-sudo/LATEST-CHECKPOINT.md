@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Fit mixed retirement histories into the guest report
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `9a08287af8fdfab49d88d8a9c76956ea0835a3af`](https://github.com/burdettadam/darling/commit/9a08287af8fdfab49d88d8a9c76956ea0835a3af)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- When retirement takes different numbers of observations across cases,
+  long probe lists can leave too little room for launch arguments in the
+  shared table. [Startup](composefs-backing/startup.py) now tries launch
+  arguments first after the earlier layouts fail. Probe lists can use
+  the existing separate envelope. Decoder limits and checks are unchanged.
+- The [regression](composefs-backing/test-startup-contract.py) reserves
+  full peer budgets and a failed returning result. The modeled report
+  shrank from 312,649 to 251,235 bytes under the 256,000-byte limit.
+  All 307 focused checks passed.
+- Of 72 modeled reports, 21 previously oversized reports fit and the other
+  51 stayed byte-identical. Each expanded back to the original evidence.
+  Only the encoder and regression changed among 90 VM inputs. The digest
+  is `e1d960468b948ede304dff7ef3798b84f5e6d03070c6fa2baf76d22e40c49e88`.
+
+No guest ran. The failed run lacked a complete report, so its actual size
+and the cause of its overflow remain unconfirmed. Guest returning exec,
+cancellation and retry, child retirement, installed CLI testing, runtime
+provider review and qualification remain open.
+
 ## 2026-12-14 · Check the reader deadline after a sudo alarm
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
