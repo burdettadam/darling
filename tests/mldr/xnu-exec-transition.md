@@ -112,6 +112,37 @@ The Server peer, errno conversion and signal operations remain controlled.
 This exercises the ordinary Linux error and retry through the extracted
 caller. Guest cancellation and replacement still require the fixed VM.
 
+## Selected ordinary retry
+
+Run the additional host profile from a checkout with matching XNU and Server
+sources. It builds a separate caller with `DARLING_TEST_PUBLIC_PATH_QUERIES`.
+The default invocation and registered CTest keep the original route.
+
+```sh
+python3 -I -B tests/mldr/run-xnu-exec-transition.py --selected-retry
+```
+
+The test links the actual XNU `exec_environment.c` and `user_memory.c`
+helpers. It uses the existing private classification file and a controlled
+filesystem peer. The modeled Bind checks the attempt, image, standard slots
+and close-on-exec flags, and reads the sealed read-only environment through
+the shared protocol validator. The host adapter supplies the native page
+size, formatting and Linux syscall interface.
+
+- An oversized environment returns `E2BIG` before Checkout. The caller must
+  close its temporary descriptors without sending a cancellation.
+- A refused Bind must retire the environment, notify the listener and
+  cancel the issued attempt without entering native exec.
+- An oversized argument reaches Linux after Bind. The original process
+  must retire its first snapshot and cancel the first attempt before retry.
+  The short invocation runs only the host test binary. It checks the PID,
+  image and second attempt, reads a fresh sealed guest value, and checks
+  that the guest variable is absent from its native environment.
+
+The peer provides fixture image data and modeled responses. This profile
+does not exercise real Server admission, guest image selection, startup in
+the guest loader or the Server's cancellation acknowledgement.
+
 ## What the controls observe
 
 The fixture provides controlled RPC, vchroot, errno-conversion, signal-mask,
@@ -125,13 +156,12 @@ observes local descriptor ownership and the independent retained reader's byte
 and EOF state before fixture teardown. The failure-byte-write control records
 EOF without claiming that cancellation was delivered.
 
-This caller fixture retains its explicit refusal of the selected filesystem
-RPC path while compiling its current Bind signature. The companion
+The default fixture keeps the selected filesystem path disabled. The companion
 `exec_startup_descriptors.c` controls execute the actual loader plan consumer
 with real SCM_RIGHTS, closed slots, pipe EOF and regular-file offset checks;
 they do not simulate a successful guest or privileged execution.
 
-The current 154 assertions retain the descriptor-handoff controls and cover:
+The default controls cover the following behavior.
 
 - Absent, version-1, version-2 or unsupported protocol versions and an oversized returned loader
   path rejected before image opening, listener creation or checkout.

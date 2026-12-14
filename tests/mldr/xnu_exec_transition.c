@@ -38,7 +38,13 @@
 #define FAT_MAGIC 0xcafebabeu
 #define FAT_CIGAM 0xbebafecau
 #define BSD_O_RDONLY O_RDONLY
-#define RETRY_LOADER_ARG "/runtime/mldr!/mapped/guest/program"
+#ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
+#define RETRY_LOADER_PATH "/runtime/usr/libexec/darling/mldr"
+#define RETRY_LOADER_ARG RETRY_LOADER_PATH "!/guest/program"
+#else
+#define RETRY_LOADER_PATH "/runtime/mldr"
+#define RETRY_LOADER_ARG RETRY_LOADER_PATH "!/mapped/guest/program"
+#endif
 #define LINUX_O_CLOEXEC O_CLOEXEC
 #define LINUX_AT_FDCWD AT_FDCWD
 #define SIGNAL_SIGEXC_SUSPEND 35
@@ -47,7 +53,7 @@
 typedef uint64_t linux_sigset_t;
 struct linux_sockaddr_un { unsigned short sun_family; char sun_path[108]; };
 
-enum descriptor_kind { IMAGE, PIPE_READ, PIPE_WRITE, LIFETIME_HANDOFF };
+enum descriptor_kind { IMAGE, PIPE_READ, PIPE_WRITE, LIFETIME_HANDOFF, ENVIRONMENT };
 struct descriptor { int fd; enum descriptor_kind kind; bool open; };
 static struct descriptor owned[16];
 static unsigned owned_count;
@@ -145,7 +151,7 @@ static void reset_image(const void* bytes, size_t length) {
     observed.classified_fd = observed.checkout_image_fd = -1;
     observed.lifetime_duplicate = observed.lifetime_at_exec = -1;
     observed.version = DSERVER_EXEC_PROTOCOL_VERSION;
-    observed.path_length = strlen("/runtime/mldr");
+    observed.path_length = strlen(RETRY_LOADER_PATH);
     observed.identity = UINT64_C(9385764210123456789);
     observed.attempt = UINT64_C(17293822569102704641);
     observed.exec_error = EACCES;
@@ -292,7 +298,7 @@ static int dserver_rpc_mldr_path(char* output, size_t capacity, uint64_t* length
 ) {
     ++observed.path_calls;
     if (observed.path_error) return -observed.path_error;
-    if (snprintf(output, capacity, "/runtime/mldr") >= (int)capacity) setup_failure("loader path capacity");
+    if (snprintf(output, capacity, RETRY_LOADER_PATH) >= (int)capacity) setup_failure("loader path capacity");
     *length = observed.path_length;
 #if XNU_EXEC_PROTOCOL
     *version = observed.version;
@@ -340,13 +346,14 @@ static int dserver_rpc_exec_cancel(uint64_t identity, uint64_t attempt) {
     return observed.cancel_rpc_error ? -observed.cancel_rpc_error : 0;
 }
 
-/* The selected filesystem route is disabled in this ordinary caller fixture.
- * Keep its newly referenced boundaries closed; these adapters provide no
- * selected startup or environment-ownership evidence. */
+#ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
+#include "xnu_exec_selected.h"
+#else
 static int darling_exec_environment_capture(const char* const* environment, int* descriptor) {
     (void)environment; (void)descriptor;
     return -EOPNOTSUPP;
 }
+#endif
 static int dserver_rpc_exec_startup(uint64_t identity, uint64_t attempt, int image_fd,
     int environment_fd, int standard_input, int standard_output, int standard_error,
     uint32_t input_flags, uint32_t output_flags, uint32_t error_flags,
@@ -356,6 +363,28 @@ static int dserver_rpc_exec_startup(uint64_t identity, uint64_t attempt, int ima
     , uint32_t* plan_kind, uint32_t* plan_mask, int* plan_input, int* plan_output, int* plan_error
 #endif
     ) {
+#ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
+    static const char root[] = "/runtime";
+    ++binds;
+    if (identity != observed.identity || attempt != observed.attempt || binds != observed.checkout_calls ||
+        phase != dserver_exec_startup_bind || capacity < sizeof(root) - 1 ||
+        !slot_matches(0, standard_input, input_flags) || !slot_matches(1, standard_output, output_flags) ||
+        !slot_matches(2, standard_error, error_flags) ||
+        image_fd != observed.checkout_image_fd || !original_image(image_fd) ||
+        fcntl(image_fd, F_GETFD) != FD_CLOEXEC || fcntl(environment_fd, F_GETFD) != FD_CLOEXEC ||
+        !exact_environment(environment_fd, attempt == 1 ? first_environment[0] : retry_environment[0]))
+        setup_failure("Bind tuple, image or sealed environment");
+    bound_environment = environment_fd;
+    if (refuse_bind) return -ESTALE;
+    *version = DSERVER_EXEC_STARTUP_CONTRACT_VERSION;
+    *disposition = dserver_exec_startup_ordinary_restore;
+    *root_length = sizeof(root) - 1;
+    memcpy(runtime_root, root, *root_length);
+    *plan_kind = dserver_exec_standard_plan_none;
+    *plan_mask = 0;
+    *plan_input = *plan_output = *plan_error = -1;
+    return 0;
+#else
     (void)identity; (void)attempt; (void)image_fd; (void)environment_fd;
     (void)standard_input; (void)standard_output; (void)standard_error;
     (void)input_flags; (void)output_flags; (void)error_flags;
@@ -365,6 +394,7 @@ static int dserver_rpc_exec_startup(uint64_t identity, uint64_t attempt, int ima
     (void)plan_kind; (void)plan_mask; (void)plan_input; (void)plan_output; (void)plan_error;
 #endif
     return -EOPNOTSUPP;
+#endif
 }
 
 static void _xtrace_execve_inject(const char*** environment) {
@@ -436,6 +466,11 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
                 ++observed.image_setfd_calls;
                 if (observed.image_setfd_error) return -observed.image_setfd_error;
             } else setup_failure("unexpected image descriptor operation");
+#ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
+        } else if ((item && item->kind == ENVIRONMENT && (second == F_GETFD || second == F_SETFD)) ||
+                   (first <= STDERR_FILENO && second == F_GETFD)) {
+            // Use the real native file flags for both the carrier and the standard slots.
+#endif
         } else if ((int)first == fixture_lifetime[1]) {
             if (second == F_GETFD) {
                 ++observed.lifetime_getfd_calls;
@@ -467,10 +502,13 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
         // Forward the actual vectors without the diagnostic copy's 512-byte
         // limit. Only this fixture may run, never the classified file.
         const char* const* args = (const char* const*)second;
-        if (strcmp(path, "/runtime/mldr") || !args || !args[0] ||
+        if (strcmp(path, RETRY_LOADER_PATH) || !args || !args[0] ||
             strcmp(args[0], RETRY_LOADER_ARG) || observed.exec_calls != observed.attempt ||
             observed.exec_calls != observed.checkout_calls || !observed.checkout_managed)
             setup_failure("unexpected retry route");
+#ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
+        observe_selected_exec((const char* const*)third);
+#endif
         execve("/proc/self/exe", (char* const*)second, (char* const*)third);
         return -errno;
     }
@@ -923,23 +961,56 @@ static void retry_identity(char* output, size_t size, const struct stat* image) 
 /* Run in a separate invocation so both calls use the very same predecessor.
  * The real kernel error must make it through sys_execve before any retry. */
 static int kernel_retry(void) {
-    reset_macho();
-    observed.kernel_retry = true;
-    observed.identity = 91;
-    observed.attempt = 1;
     long limit = sysconf(_SC_ARG_MAX);
     if (limit <= 0 || limit > 8 * 1024 * 1024) setup_failure("argument limit");
     size_t length = (size_t)limit + 1;
+#ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
+    if (length < DSERVER_EXEC_ENVIRONMENT_STORAGE_LIMIT) length = DSERVER_EXEC_ENVIRONMENT_STORAGE_LIMIT;
+#endif
     char* oversized = malloc(length + 1);
     if (!oversized) setup_failure("oversized argument");
     memset(oversized, 'x', length);
     oversized[length] = '\0';
+#ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
+    // A capture failure uses the same errno as the later native failure,
+    // but no checkout, Bind, cancellation or native exec may have occurred.
+    reset_macho();
+    const char* too_large[] = {oversized, NULL};
+    CHECK(sys_execve("/guest/program", arguments, too_large) == -E2BIG - 1000 &&
+        !observed.checkout_calls && !binds && !observed.cancel_rpc_calls && !observed.exec_calls,
+        "oversized environment fails before Checkout and cannot count as a native return");
+    check_return_cleanup(false, "failed environment capture releases pre-checkout descriptors");
+
+    reset_macho();
+    observed.attempt = 1;
+    refuse_bind = true;
+    CHECK(sys_execve("/guest/program", arguments, first_environment) == -ESTALE - 1000 &&
+        binds == 1 && !observed.exec_calls && observed.cancel_rpc_calls == 1 &&
+        observed.cancel_rpc_after_cleanup && observed.cancelled_attempt == 1 &&
+        observed.cancelled_identity == observed.identity, "refused Bind cancels before native execution");
+    check_return_cleanup(true, "refused Bind closes the sealed environment and other caller descriptors");
+    CHECK(bound_environment >= 3 && fcntl(bound_environment, F_GETFD) < 0 && errno == EBADF,
+        "refused Bind retires the native environment descriptor");
+    refuse_bind = false;
+    binds = 0;
+#else
+    const char** first_environment = environment;
+    const char** retry_environment = environment;
+#endif
+    reset_macho();
+    observed.kernel_retry = true;
+    observed.identity = 91;
+    observed.attempt = 1;
     const char* first[] = {"guest-program", oversized, NULL};
-    long result = sys_execve("/guest/program", first, environment);
+    long result = sys_execve("/guest/program", first, first_environment);
     free(oversized);
     CHECK(result == -E2BIG - 1000 && observed.exec_calls == 1 && observed.checkout_calls == 1,
         "the actual caller returns the kernel argument-size error through its errno adapter");
     check_return_cleanup(true, "returned oversized invocation closes all caller-owned descriptors");
+#ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
+    CHECK(binds == 1 && fcntl(bound_environment, F_GETFD) < 0 && errno == EBADF,
+        "kernel return retires the first bound environment before retry");
+#endif
     CHECK(observed.cancel_rpc_calls == 1 && observed.cancelled_identity == observed.identity &&
         observed.cancelled_attempt == 1 && observed.cancel_rpc_after_cleanup &&
         observed.cancel_rpc_without_exec_signal_block && observed.signal_restore_calls == 1,
@@ -954,7 +1025,7 @@ static int kernel_retry(void) {
     snprintf(pid, sizeof(pid), "%ld", (long)getpid());
     retry_identity(identity, sizeof(identity), &fixture_identity);
     const char* retry[] = {"guest-program", pid, identity, NULL};
-    (void)sys_execve("/guest/program", retry, environment);
+    (void)sys_execve("/guest/program", retry, retry_environment);
     fprintf(stderr, "FAIL: short retry returned to the predecessor\n");
     return 1;
 }
@@ -978,6 +1049,13 @@ static int check_kernel_retry(int argc, char** argv) {
     CHECK(argc == 4 && !strcmp(argv[3], identity) && (fcntl(image, F_GETFL) & O_ACCMODE) == O_RDONLY &&
         pread(image, &magic, sizeof(magic), 0) == sizeof(magic) && magic == MH_MAGIC_64,
         "the short retry inherits the original read-only classification image");
+#ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
+    int snapshot;
+    CHECK(!getenv("ORDINARY_STAGE") &&
+        dserver_exec_environment_from_env((const char* const*)environ, &snapshot, &present) &&
+        present && exact_environment(snapshot, retry_environment[0]),
+        "the replacement inherits only the fresh sealed guest environment outside native variables");
+#endif
     return failures != 0;
 }
 

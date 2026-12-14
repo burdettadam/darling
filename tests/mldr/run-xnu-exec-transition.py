@@ -37,6 +37,8 @@ def main():
     parser.add_argument("--execve-source", type=Path)
     parser.add_argument("--source-root", type=Path)
     parser.add_argument("--sanitize", action="store_true")
+    parser.add_argument("--selected-retry", action="store_true",
+                        help="exercise the selected ordinary caller and real environment capture")
     args = parser.parse_args()
     root = (args.source_root or Path(__file__).resolve().parents[2]).resolve()
     xnu_include = root / "src/external/xnu/darling/src/libsystem_kernel/emulation/include"
@@ -78,15 +80,27 @@ def main():
             f'-DXNU_EXEC_STANDARD_PLAN={int("dserver_exec_standard_plan_none" in text)}',
             f'-DXNU_EXEC_CLASSIC={int("execve_classic_candidate(" in text)}',
             f'-DXNU_EXEC_AFFINITY={int("exec_affinity_prefs(" in text)}',
-            f"-I{work}", f"-I{xnu_include}", f"-I{root / 'src/external/darlingserver/include'}",
         ]
         if args.sanitize:
             command += ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
+        if args.selected_retry:
+            if "darling_readonly_prepare_exec(" not in text or "dserver_exec_standard_plan_none" not in text:
+                parser.error("selected retry requires the current caller and Bind contract")
+            # Only sysconf is needed from the guest's native library interface.
+            override = work / "override/darling/emulation/linux_premigration"
+            override.mkdir(parents=True)
+            (override / "elfcalls_wrapper.h").write_text("long native_sysconf(int);\n")
+            src = xnu_include.parent / "src"
+            command += ["-DDARLING_TEST_PUBLIC_PATH_QUERIES=1", "-D__simple_snprintf=snprintf",
+                        "-I" + str(work / "override"), str(src / "common/user_memory.c"),
+                        str(src / "xnu_syscall/bsd/helper/misc/exec_environment.c")]
+        command += [f"-I{work}", f"-I{xnu_include}", f"-I{root / 'src/external/darlingserver/include'}"]
         command += [str(root / "tests/mldr/xnu_exec_transition.c"), "-o", str(binary)]
         subprocess.run(command, check=True, timeout=30)
-        result = subprocess.run([str(binary), str(work)], timeout=15)
-        if result.returncode:
-            return result.returncode
+        if not args.selected_retry:
+            result = subprocess.run([str(binary), str(work)], timeout=15)
+            if result.returncode:
+                return result.returncode
         return subprocess.run([str(binary), str(work), "--kernel-retry"], timeout=10).returncode
 
 
