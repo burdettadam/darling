@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Terminal lookup through devname
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. This cycle changed tests only.
+
+[Darling `3cef07f2617b190600cd72ec9ddad6780b1413a1`](https://github.com/burdettadam/darling/commit/3cef07f2617b190600cd72ec9ddad6780b1413a1)
+pins [XNU `e51d177ba0ec441fe6ed3e8acb4c2cf61e0bf0f3`](https://github.com/burdettadam/darling-xnu/commit/e51d177ba0ec441fe6ed3e8acb4c2cf61e0bf0f3).
+Server remains at `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The CLI build of unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  selects HAVE_KINFO_PROC_44BSD and HAVE_DEVNAME. The earlier generic
+  directory search did not cover this combination.
+- Replayed both upstream lookup units with pinned Darling Libc
+  `17773d855960ebfc35169fadb7060c89c46037fa` on Linux. All 24 ordinary
+  and 24 sanitized trials covered detached and attached sessions, exact
+  and short name buffers, and an unknown device. The adapter used real
+  PTYs, the project process parser, and modeled Darwin directory entries,
+  device numbers and process records.
+- The expanded tty-status-channel test checks the controlling device
+  against the open slave and both [devname(3) interfaces](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/devname.3.html).
+  Its target binary linked. All 40 host adapter sessions passed, and both
+  negative controls rejected a mismatched device number.
+
+Neither the guest nor the sudo executable ran. Guest device lookup,
+signal behavior, returning exec, cancellation/retry, retirement, the
+installed manifest, credential-provider review and runtime qualification
+remain open.
+
 ## 2026-12-14 · Inherited signal dispositions before command exec
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
