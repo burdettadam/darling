@@ -163,7 +163,8 @@ for this comparison, including when testing a historical loader.
 
 For a separate Darwin link check, keep the unstripped x86-64 sudo build
 and export the same absolute `SUDO_SRC`, `BUILD_DIR`, `DARLING_SRC` and
-`DARLING_PREFIX` used for the build. With Clang and llvm-nm on PATH run
+`DARLING_PREFIX` used for the build. Keep the generated `libsudo_util.la`
+and put Clang, llvm-nm and llvm-objdump on PATH. Run
 
 ```sh
 python3 -I -B tests/mldr/check-sudo-parser-link.py
@@ -173,6 +174,10 @@ This links the fixture with sudo's actual parser, environment hooks,
 hook dispatcher and utility dylib in a temporary directory. It compares
 the local and imported symbols needed by those three objects with the
 unstripped CLI. Omitting the hooks can silently import libc's `getenv`.
+It also checks the utility dylib's install name against libtool's build
+metadata. The CLI and probe must each reference that exact path and the
+same compatibility and current versions as the build's dylib. This checks
+consistency within one build, without looking up any installed files.
 The four fixture functions for interfaces, tracing and garbage collection
 stand in for CLI definitions. The probe uses normal two-level linking.
 The CLI uses a flat namespace, so the comparison cannot establish which

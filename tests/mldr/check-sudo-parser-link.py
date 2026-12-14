@@ -2,6 +2,7 @@
 """Link the parser fixture for Darwin and compare symbols with the unstripped CLI."""
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 
@@ -9,6 +10,46 @@ import tempfile
 def symbols(path, flag):
     output = subprocess.check_output(['llvm-nm', '-j', flag, path], text=True, timeout=15)
     return set(output.splitlines())
+
+
+def check_utility(cli, probe, utility):
+    # Read libtool's metadata as data. The build may use either sudo layout.
+    archive = utility.parent.parent / 'libsudo_util.la'
+    metadata = archive.read_text()
+
+    def field(key):
+        values = re.findall(rf"^{key}=(.*)$", metadata, re.MULTILINE)
+        if len(values) != 1 or not re.fullmatch(r"'[^']+'", values[0]):
+            raise ValueError(f'expected one quoted {key} in {archive}')
+        return values[0][1:-1]
+
+    directory = field('libdir')
+    if directory not in ('/opt/sudo-upstream/libexec/sudo', '/usr/libexec/sudo'):
+        raise ValueError(f'unexpected sudo utility directory in {archive}')
+    if field('dlname') != utility.name:
+        raise ValueError(f'unexpected sudo utility name in {archive}')
+    expected = directory + '/' + utility.name
+
+    def inspect(path, flag):
+        output = subprocess.check_output(['llvm-objdump', '--macho', flag, path],
+                                         text=True, timeout=15)
+        return [line.strip() for line in output.splitlines()[1:]]
+
+    def utility_row(path):
+        rows = [row for row in inspect(path, '--dylibs-used')
+                if Path(row.partition(' (')[0]).name.startswith('libsudo_util.')]
+        if len(rows) != 1 or not rows[0].startswith(expected + ' (compatibility version '):
+            raise ValueError(f'{path.name}: expected one reference to {expected}')
+        return rows[0]
+
+    if inspect(utility, '--dylib-id') != [expected]:
+        raise ValueError(f'expected utility install name {expected}')
+    # --dylibs-used includes the dylib's own ID and version pair.
+    reference = utility_row(utility)
+    for path in (cli, probe):
+        if utility_row(path) != reference:
+            raise ValueError(f'{path.name}: utility version differs from {reference}')
+    print(f'Darwin CLI and parser reference {reference}')
 
 
 def check_link(cli, probe, objects):
@@ -42,13 +83,16 @@ def main():
     # The CLI provides getenv itself. Omitting these hook objects can still
     # produce a successful link against the system implementation.
     objects = [build / 'src' / name for name in ('parse_args.o', 'env_hooks.o', 'hooks.o')]
+    utility = build / 'lib/util/.libs/libsudo_util.0.dylib'
+    cli = build / 'src/.libs/sudo'
     with tempfile.TemporaryDirectory() as tmp:
         probe = Path(tmp) / 'parse-only'
         subprocess.run([compiler, '-std=gnu11', '-Wall', '-Wextra', '-Werror', *includes,
                         '-DMLDR_TARGET_SUDO_ARGS', Path(__file__).with_name('sudo_args.c'),
-                        *objects, build / 'lib/util/.libs/libsudo_util.0.dylib',
+                        *objects, utility,
                         f'-Wl,-syslibroot,{root}', '-o', probe], check=True, timeout=30)
-        check_link(build / 'src/.libs/sudo', probe, objects)
+        check_link(cli, probe, objects)
+        check_utility(cli, probe, utility)
 
 
 if __name__ == '__main__':
