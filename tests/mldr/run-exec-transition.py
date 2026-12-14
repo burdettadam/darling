@@ -28,6 +28,40 @@ def function(source, name, optional=False):
     raise ValueError('unterminated actual source function: ' + name)
 
 
+def sudo_stream_controls(compiler, fixture, binary, source, library):
+    """Compare regular file and pipe reads with the upstream regression data."""
+    subprocess.run(compiler + [str(fixture), str(library), '-o', str(binary)],
+                   check=True, timeout=30)
+    cases = source / 'lib/util/regress/sudo_parseln'
+    for number in range(1, 7):
+        path = cases / f'test{number}.in'
+        expected = path.with_suffix('.out.ok').read_bytes()
+        with path.open('rb') as stream:
+            for kind, kwargs in [('file', {'stdin': stream}), ('pipe', {'input': path.read_bytes()})]:
+                result = subprocess.run([binary], env={'LC_ALL': 'C'}, stdout=subprocess.PIPE,
+                                        timeout=10, check=True, **kwargs)
+                if result.stdout != expected:
+                    raise ValueError(f'{path.name}: unexpected {kind} line reader output')
+    # Force a continuation beyond the first stdio buffer and EOF without a newline.
+    long_line = b'x' * 16385
+    result = subprocess.run([binary], env={'LC_ALL': 'C'}, input=long_line + b'\\\r\n  tail',
+                            stdout=subprocess.PIPE, timeout=10, check=True)
+    if result.stdout != b'     2\t' + long_line + b'tail\n':
+        raise ValueError('unexpected continued line across buffer boundaries')
+    # Keep the writer open so an empty nonblocking read fails instead of reaching EOF.
+    reader, writer = os.pipe()
+    try:
+        os.set_blocking(reader, False)
+        result = subprocess.run([binary], env={'LC_ALL': 'C'}, stdin=reader,
+                                stdout=subprocess.PIPE, timeout=10)
+        if result.returncode != 5 or result.stdout:
+            raise ValueError('expected a stream read error on an empty nonblocking pipe')
+    finally:
+        os.close(reader)
+        os.close(writer)
+    print('sudo line reader: six file/pipe pairs, long continuation and read error (host only)')
+
+
 def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
     """Feed the ordinary 64-bit stack to a configured host sudo parser only."""
     source, build = (path.resolve(strict=True) for path in args.sudo_parser)
@@ -96,8 +130,11 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
     objects.append(compile_object(source / 'src/hooks.c', includes))
     objects.append(compile_object(source / 'src/parse_args.c', includes + rename + getter))
     binary = work / 'sudo-parser-test'
+    library = build / 'lib/util/.libs/libsudo_util.a'
     subprocess.run(command + helper + ['-DMLDR_TEST_SUDO_ARGS', str(fixture)] + objects +
-                   [str(build / 'lib/util/.libs/libsudo_util.a'), '-o', str(binary)], check=True, timeout=30)
+                   [str(library), '-o', str(binary)], check=True, timeout=30)
+    sudo_stream_controls(compiler + includes, fixture.with_name('sudo_stream.c'),
+                         work / 'sudo-stream-test', source, library)
 
     def parse(*args, invocation='sudo'):
         result = subprocess.run(['mldr!/guest/sudo', invocation, *args], executable=binary,

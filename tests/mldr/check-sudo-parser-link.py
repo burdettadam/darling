@@ -69,7 +69,7 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
           f'{len(inputs[utility])} utility imports, link only')
 
 
-def check_startup(root, cli, probe, utility, imports, *, regression=None):
+def check_startup(root, cli, probe, utility, imports, *, stream=None, regression=None):
     """Check the staged export chain without assuming flat namespace resolution."""
     system = '/usr/lib/libSystem.B.dylib'
     libc = '/usr/lib/system/libsystem_c.dylib'
@@ -85,6 +85,12 @@ def check_startup(root, cli, probe, utility, imports, *, regression=None):
             '_getcwd', '_gethostname', '_sysconf', '_sysctl'},
     }
     paths = [cli, probe, utility]
+    stream_io = {'_read$NOCANCEL', '_close$NOCANCEL', '_fcntl$NOCANCEL'}
+    providers['/usr/lib/system/libsystem_kernel.dylib'].update(stream_io)
+    stream_imports = set()
+    if stream is not None:
+        paths.append(stream)
+        stream_imports = symbols(stream, '-u')
     if regression is not None:
         paths.append(regression)
         providers['/usr/lib/system/libsystem_kernel.dylib'].update(
@@ -109,8 +115,8 @@ def check_startup(root, cli, probe, utility, imports, *, regression=None):
     common = {'_sysconf', '_stat$INODE64', '_fstat$INODE64'}
     for path, required in (
             (cli, common | {hostname, '_getcwd', '_getrlimit', '_sysctl'}),
-            (utility, common | {'_gethostname'}),
-            (root / libc.lstrip('/'), {'___sysctl'})):
+            (utility, common | {'_gethostname', '_fdopen$DARWIN_EXTSN', '_getdelim', '_fclose'}),
+            (root / libc.lstrip('/'), stream_io | {'___sysctl'})):
         inputs[path] = symbols(path, '-u')
         missing = required - inputs[path]
         if missing:
@@ -126,9 +132,15 @@ def check_startup(root, cli, probe, utility, imports, *, regression=None):
             raise ValueError(f'{name}: missing startup exports {sorted(missing)}')
         system_exports.update(exports)
         if name == libc:
-            needed = imports | inputs[cli] | inputs[utility]
+            needed = imports | inputs[cli] | inputs[utility] | stream_imports
             system_exports.update(platform_aliases(root, path, rows, needed))
     check_binary_imports(root, cli, utility, inputs, libraries, system_exports, utility_exports)
+    if stream is not None:
+        if not {'_sudo_parseln_v2', '_fdopen$DARWIN_EXTSN', '_fclose'} <= stream_imports:
+            raise ValueError('expected sudo line reader and Darwin stream imports')
+        check_bindings(stream, stream_imports,
+                       {'libSystem': system_exports, 'libsudo_util': utility_exports})
+        print(f'Darwin sudo line reader: {len(stream_imports)} imports covered, link only')
     available = system_exports | utility_exports
     label = 'probe' if regression is not None else 'parser'
     if imports - available:
@@ -154,7 +166,7 @@ def platform_aliases(root, libc, rows, imports):
     return {symbol for symbol, target in aliases.items() if target in exports}
 
 
-def check_utility(cli, probe, utility, layout=None, *, regression=None):
+def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=None):
     # Read libtool's metadata as data. The build may use either sudo layout.
     archive = utility.parent.parent / 'libsudo_util.la'
     metadata = archive.read_text()
@@ -190,12 +202,12 @@ def check_utility(cli, probe, utility, layout=None, *, regression=None):
         raise ValueError(f'expected utility install name {expected}')
     # --dylibs-used includes the dylib's own ID and version pair.
     reference = utility_row(utility)
-    for path in (cli, probe, regression):
+    for path in (cli, probe, stream, regression):
         if path is None:
             continue
         if utility_row(path) != reference:
             raise ValueError(f'{path.name}: utility version differs from {reference}')
-    label = 'probes' if regression is not None else 'parser'
+    label = 'probes' if stream is not None or regression is not None else 'parser'
     print(f'Darwin CLI and {label} reference {reference}')
 
 
@@ -271,13 +283,15 @@ def main():
         probe = Path(tmp) / 'parse-only'
         link(probe, '-DMLDR_TARGET_SUDO_ARGS', Path(__file__).with_name('sudo_args.c'), *objects)
         imports = check_link(cli, probe, objects)
+        stream = Path(tmp) / 'read-lines'
+        link(stream, Path(__file__).with_name('sudo_stream.c'))
         regression = None
         if args.closefrom:
             regression = Path(tmp) / 'closefrom_test'
             link(regression, source / 'lib/util/regress/closefrom/closefrom_test.c')
             imports.update(check_closefrom(build, cli, utility, regression))
-        check_utility(cli, probe, utility, os.environ.get('SUDO_LAYOUT'), regression=regression)
-        check_startup(root, cli, probe, utility, imports, regression=regression)
+        check_utility(cli, probe, utility, os.environ.get('SUDO_LAYOUT'), stream=stream, regression=regression)
+        check_startup(root, cli, probe, utility, imports, stream=stream, regression=regression)
 
 
 if __name__ == '__main__':

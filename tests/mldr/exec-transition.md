@@ -129,6 +129,15 @@ and the exact command arguments. It stops before policy and command execution.
 Interface enumeration and tracing are disabled in the fixture. This exercises
 host libc and leaves guest libc and the installed CLI for guest validation.
 
+The same command builds `sudo_stream.c` against the upstream utility
+library. It runs the six `lib/util/regress/sudo_parseln` inputs as files
+and pipes, comparing line numbers and output bytes with each upstream
+`.out.ok` file. A separate pipe splits a long continued line across buffers
+and ends without a newline. An empty nonblocking pipe with a live writer
+must report a read error (exit 5). The probe uses `fdopen` on a close-on-exec
+duplicate of stdin and checks that `fclose` retires only the duplicate.
+It reads no system configuration.
+
 The test also compiles upstream `env_hooks.c` and `hooks.c` with no hooks
 registered. The parser's `getenv` reads the environment on the loader stack.
 The fixture renames the environment functions and pointer so the loader
@@ -218,6 +227,11 @@ named library. For example, its `getenv` reference must have a libSystem
 provider even though the CLI also exports `getenv`. CLI imports need at
 least one matching export among the staged dependencies. Counts cover
 unique symbols per binary, so repeated binding sites count once.
+
+The Darwin build also links the stream probe. Its bindings must cover
+`sudo_parseln_v2` and `fdopen$DARWIN_EXTSN` with the same utility and
+system libraries. The checker verifies the utility's `getdelim` import
+and libc's noncancelable read, descriptor control and close imports.
 
 The four fixture functions for interfaces, tracing and garbage collection
 stand in for CLI definitions. The probe uses normal two-level linking.
