@@ -245,6 +245,23 @@ still uses `DARLING_PREFIX`. This is a static link diagnostic only.
 Signing receipts, file modes, runtime library selection and guest
 execution require separate checks.
 
+For a stage containing all six executables from the pinned build, add
+`--all-programs` to the `--stage` command. This also requires the relative
+`bin/sudoedit -> sudo` link produced by upstream's install rule. The four
+additional programs must have the expected unstripped symbols, two-level
+Mach-O headers, direct libraries and utility version. The checker compares
+each bind record with the named provider's exports.
+
+| Additional path under the prefix | Bind providers beyond libSystem and libsudo_util |
+| --- | --- |
+| `bin/cvtsudoers` | None |
+| `bin/sudoreplay` | libz |
+| `sbin/sudo_logsrvd` and `sbin/sudo_sendlog` | libz, libssl and libcrypto |
+
+All four load libcrypto. The diagnostic does not start the programs or
+inspect any session data. Package contents beyond these executables, the
+link, the utility library and the sudoers bundle still need their own checks.
+
 Use `--visudo` to include the unstripped `plugins/sudoers/.libs/visudo`
 from the same build. The check requires an x86-64 two-level executable,
 the syntax and signal handler symbols, and matching utility versions.

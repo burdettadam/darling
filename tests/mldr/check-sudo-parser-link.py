@@ -23,6 +23,14 @@ LIBC_EVENT_IMPORTS = {'___wait4', '_setitimer', '___sendto', '___recvfrom', '___
 LIBC_PTY_IMPORTS = {'_open$NOCANCEL', '_close$NOCANCEL', '_stat$INODE64', '_ioctl'}
 VISUDO_LIBC = {'_execlp', '_getchar', '_getprogname', '_puts', '_sigaction', '_strsignal'}
 VISUDO_KERNEL = {'_chmod', '_rename', '_writev', '__exit'}
+# Additional install-binaries targets in plugins/sudoers and logsrvd.
+# Each unstripped program has its own entry points and provider set.
+STAGE_PROGRAMS = {
+    'cvtsudoers': ('bin', '_convert_sudoers_json', set()),
+    'sudoreplay': ('bin', '_replay_session', {'libz'}),
+    'sudo_logsrvd': ('sbin', '_logsrvd_conf_read', {'libz', 'libssl.48', 'libcrypto.46'}),
+    'sudo_sendlog': ('sbin', '_client_message_completion', {'libz', 'libssl.48', 'libcrypto.46'}),
+}
 PTY_TERMIOS = {'_tcgetattr', '_tcsetattr', '_cfgetispeed', '_cfgetospeed', '_cfsetispeed', '_cfsetospeed'}
 
 
@@ -164,7 +172,7 @@ def check_bindings(path, imports, providers, *, require_all=False, forwarded=(),
 
 
 def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, utility_exports,
-                         *, sudoers=None, visudo=None):
+                         *, sudoers=None, visudo=None, programs=()):
     def staged(name, *consumers):
         path = root / name.lstrip('/')
         if inspect(path, '--dylib-id') != [name]:
@@ -231,10 +239,22 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
     # two-level imports in the configured upstream bundle.
     check_bindings(sudoers, inputs[sudoers], providers, require_all=True)
     print(f'Darwin sudoers bundle: {len(inputs[sudoers])} imports covered, link only')
+    for path in programs:
+        _, entry, additional = STAGE_PROGRAMS[path.name]
+        check_image(path, 'EXECUTE', 'TWOLEVEL', f'a two-level x86-64 {path.name} executable')
+        if not {'_main', entry} <= symbols(path, '--defined-only'):
+            raise ValueError(f'expected unstripped {path.name} entry points')
+        # All four load libcrypto. Only the two logsrvd programs bind to it.
+        expected = common | {extra[key] for key in additional - {'libcrypto.46'}}
+        if libraries[path] != expected:
+            raise ValueError(f'{path.name}: direct dylib differences {sorted(libraries[path] ^ expected)}')
+        required = {'libSystem', 'libsudo_util'} | additional
+        check_bindings(path, inputs[path], {key: providers[key] for key in required}, require_all=True)
+        print(f'Darwin {path.name}: {len(inputs[path])} imports covered, link only')
 
 
 def check_startup(root, cli, probe, utility, imports, *, stream=None, regression=None, events=(),
-                  pty=None, sudoers=None, visudo=None, build=None):
+                  pty=None, sudoers=None, visudo=None, programs=(), build=None):
     """Check the staged export chain without assuming flat namespace resolution."""
     system = '/usr/lib/libSystem.B.dylib'
     libc = '/usr/lib/system/libsystem_c.dylib'
@@ -250,7 +270,7 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
             '_getprogname', '_setprogname', '_getopt_long',
             '_getcwd', '_gethostname', '_sysconf', '_sysctl'},
     }
-    paths = [cli, probe, utility]
+    paths = [cli, probe, utility, *programs]
     if visudo is not None:
         paths.append(visudo)
         providers[libc].update(VISUDO_LIBC)
@@ -296,7 +316,7 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
                  if row.endswith(', reexport)')}
     utility_exports = direct_exports(inspect(utility, '--exports-trie'))
     system_exports = set()
-    inputs = {}
+    inputs = {path: symbols(path, '-u') for path in programs}
     if visudo is not None:
         inputs[visudo] = symbols(visudo, '-u')
         missing = (VISUDO_LIBC | VISUDO_KERNEL | {'_initprogname'}) - inputs[visudo]
@@ -334,10 +354,11 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
         system_exports.update(exports)
         if name == libc:
             needed = imports.union(inputs[cli], inputs[utility], inputs.get(sudoers, set()),
-                                   inputs.get(visudo, set()), stream_imports, pty_imports, *event_imports.values())
+                                   inputs.get(visudo, set()), stream_imports, pty_imports,
+                                   *event_imports.values(), *(inputs[path] for path in programs))
             system_exports.update(platform_aliases(root, path, rows, needed))
     check_binary_imports(root, cli, utility, inputs, libraries, system_exports, utility_exports,
-                         sudoers=sudoers, visudo=visudo)
+                         sudoers=sudoers, visudo=visudo, programs=programs)
     linked = {'libSystem': system_exports, 'libsudo_util': utility_exports}
     libc_path = root / libc.lstrip('/')
     if pty is not None:
@@ -367,6 +388,8 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
     if sudoers is not None:
         utility_name, = inspect(utility, '--dylib-id')
         direct = libraries[cli] | libraries[utility] | libraries[sudoers]
+        for path in programs:
+            direct.update(libraries[path])
         if visudo is not None:
             direct |= libraries[visudo]
         check_guest_libraries(root, direct - {utility_name})
@@ -452,8 +475,8 @@ def libtool_identity(archive):
     return field('libdir'), field('dlname')
 
 
-def staged_images(stage, layout):
-    """Inspect the four delivery paths without falling back to build products."""
+def staged_images(stage, layout, *, all_programs=False):
+    """Inspect the requested delivery paths without falling back to build products."""
     if layout not in PREFIXES:
         raise ValueError('--stage requires SUDO_LAYOUT=isolated or system')
     stage = stage.resolve(strict=True)
@@ -461,14 +484,20 @@ def staged_images(stage, layout):
     plugins = prefix / 'libexec/sudo'
     images = (prefix / 'bin/sudo', plugins / 'libsudo_util.0.dylib',
               plugins / 'sudoers.so', prefix / 'sbin/visudo')
+    if all_programs:
+        images += tuple(prefix / directory / name for name, (directory, _, _) in STAGE_PROGRAMS.items())
     for path in images:
         if path.resolve() != path or not path.is_file():
             raise ValueError(f'expected a regular staged file at {path}')
+    if all_programs:
+        alias = prefix / 'bin/sudoedit'
+        if not alias.is_symlink() or os.readlink(alias) != 'sudo':
+            raise ValueError(f'expected the staged relative link {alias} -> sudo')
     return images
 
 
 def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=None, events=(),
-                  pty=None, sudoers=None, visudo=None, build=None):
+                  pty=None, sudoers=None, visudo=None, programs=(), build=None):
     # Keep using the build's archives even when the binaries came from DESTDIR.
     util_dir = build / 'lib/util' if build is not None else utility.parent.parent
     archive = util_dir / 'libsudo_util.la'
@@ -501,7 +530,7 @@ def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=N
         raise ValueError(f'expected utility install name {expected}')
     # --dylibs-used includes the dylib's own ID and version pair.
     reference = utility_row(utility)
-    for path in (cli, probe, stream, regression, pty, sudoers, visudo, *events):
+    for path in (cli, probe, stream, regression, pty, sudoers, visudo, *events, *programs):
         if path is None:
             continue
         if utility_row(path) != reference:
@@ -562,6 +591,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stage', type=Path, metavar='DESTDIR',
                         help='inspect staged sudo, libsudo_util, sudoers and visudo for SUDO_LAYOUT')
+    parser.add_argument('--all-programs', action='store_true',
+                        help='with --stage also check the four companion executables and sudoedit link')
     parser.add_argument('--closefrom', action='store_true',
                         help='also link the upstream closefrom regression and check descriptor imports')
     parser.add_argument('--events', action='store_true',
@@ -573,6 +604,8 @@ def main():
     parser.add_argument('--visudo', action='store_true',
                         help='also inspect the visudo executable and its direct bindings')
     args = parser.parse_args()
+    if args.all_programs and args.stage is None:
+        parser.error('--all-programs requires --stage')
     source = Path(os.environ['SUDO_SRC']).resolve(strict=True)
     build = Path(os.environ['BUILD_DIR']).resolve(strict=True)
     root = Path(os.environ['DARLING_PREFIX']).resolve(strict=True) / 'libexec/darling'
@@ -583,8 +616,10 @@ def main():
     objects = [build / 'src' / name for name in ('parse_args.o', 'env_hooks.o', 'hooks.o')]
     layout = os.environ.get('SUDO_LAYOUT')
     if args.stage is not None:
-        cli, utility, sudoers, visudo = staged_images(args.stage, layout)
+        cli, utility, sudoers, visudo, *programs = staged_images(
+            args.stage, layout, all_programs=args.all_programs)
     else:
+        programs = ()
         utility = build / 'lib/util/.libs/libsudo_util.0.dylib'
         cli = build / 'src/.libs/sudo'
         sudoers = build / 'plugins/sudoers/.libs/sudoers.so' if args.sudoers else None
@@ -634,11 +669,13 @@ def main():
                 raise ValueError('expected ttyname_dev.o to import devname')
             pty = Path(tmp) / 'pty-copy'
             link(pty, '-DMLDR_TARGET_SUDO_TTY', Path(__file__).with_name('sudo_pty.c'), lookup)
-        options = dict(stream=stream, regression=regression, events=events, pty=pty, sudoers=sudoers, visudo=visudo)
+        options = dict(stream=stream, regression=regression, events=events, pty=pty, sudoers=sudoers,
+                       visudo=visudo, programs=programs)
         check_utility(cli, probe, utility, layout, build=build, **options)
         check_startup(root, cli, probe, utility, imports, build=build, **options)
         if args.stage is not None:
-            print(f'Darwin {layout} stage: four delivery images checked, link only')
+            scope = 'eight images and sudoedit link' if args.all_programs else 'four delivery images'
+            print(f'Darwin {layout} stage: {scope} checked, link only')
 
 
 if __name__ == '__main__':
