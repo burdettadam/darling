@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /*
- * Exercise sudo's private output callbacks and buffer list without changing
+ * Exercise sudo's private PTY callbacks and buffer list without changing
  * sudo or linking a command or policy path. Linux x86_64 host only.
  * Use the same unprivileged native build and environment as event-monitor.c.
  *
@@ -11,7 +11,7 @@
  *     -o event-relay
  *   timeout -s KILL 7 ./event-relay
  *
- * The observers check synthetic output and window changes without loading
+ * The observers check synthetic I/O and window changes without loading
  * an I/O plugin. The test uses its own process group for SIGWINCH.
  */
 #include <config.h>
@@ -114,6 +114,17 @@ enum { PAGE_BYTES = 4096 };
 static unsigned char payload[sizeof(((struct io_buffer *)0)->buf) + 2 * PAGE_BYTES];
 static unsigned char marker[PAGE_BYTES];
 static size_t seen;
+static const unsigned char input[] = { 0x7f, 0xff };
+static size_t consumed;
+
+static bool
+observe_input(const char *buf, unsigned int n, struct io_buffer *iob)
+{
+    (void)iob;
+    CHECK(consumed < sizeof(input) && n == 1 && (unsigned char)*buf == input[consumed]);
+    consumed++;
+    return true;
+}
 
 static bool
 observe_output(const char *buf, unsigned int n, struct io_buffer *iob)
@@ -189,6 +200,57 @@ check_backpressure(int slave, int master, int out[2], struct io_buffer *iob)
     CHECK(!iob->wevent && read(out[0], &extra, 1) == 0);
 }
 
+/* Wait for the line discipline before asking sudo to service both directions. */
+static void
+readable(int fd)
+{
+    const struct timespec timeout = { 1, 0 };
+    fd_set fds;
+    CHECK(fd >= 0 && fd < FD_SETSIZE);
+    FD_ZERO(&fds);
+    FD_SET(fd, &fds);
+    CHECK(pselect(fd + 1, &fds, NULL, NULL, &timeout, NULL) == 1 && FD_ISSET(fd, &fds));
+}
+
+static void
+check_duplex(int slave, int out[2], struct io_buffer *output)
+{
+    struct io_buffer *in = SLIST_NEXT(output, entries);
+    struct exec_closure *ec = output->ec;
+    unsigned char byte;
+
+    /* Like exec_pty, register the input reader only in raw mode. */
+    CHECK(in && !sudo_ev_pending(in->revent, SUDO_EV_READ, NULL));
+    struct termios term;
+    CHECK(tcgetattr(out[1], &term) == 0 && (term.c_lflag & ICANON));
+    ec->term_raw = sudo_term_raw(out[1], 0);
+    CHECK(ec->term_raw && tcgetattr(out[1], &term) == 0 && !(term.c_lflag & ICANON));
+    ec->cmnd_pid = getpid();
+    add_io_events(ec);
+    CHECK(sudo_ev_pending(in->revent, SUDO_EV_READ, NULL));
+    CHECK(write(out[0], &input[0], 1) == 1);
+    step(in);
+    CHECK(consumed == 1 && in->len == 1 && sudo_ev_pending(in->wevent, SUDO_EV_WRITE, NULL));
+
+    /* The PTY leader is now both readable and writable in a single wait. */
+    CHECK(write(slave, payload, 1) == 1);
+    readable(io_fds[SFD_LEADER]);
+    step(output);
+    CHECK(!in->len && seen == 1 && output->len == 1);
+    CHECK(read(slave, &byte, 1) == 1 && byte == input[0]);
+
+    /* Repeat on the user's terminal with the two roles reversed. */
+    CHECK(write(out[0], &input[1], 1) == 1);
+    readable(out[1]);
+    step(in);
+    CHECK(consumed == sizeof(input) && in->len == 1 && !output->len);
+    CHECK(read(out[0], &byte, 1) == 1 && byte == payload[0]);
+    step(in);
+    CHECK(!in->len && read(slave, &byte, 1) == 1 && byte == input[1]);
+    ec->cmnd_pid = -1;
+    seen = 0;
+}
+
 /* With the actual user terminal role, the writer must remain open. */
 static void
 check_user_tty(int slave, int out[2], struct io_buffer *iob)
@@ -200,11 +262,15 @@ check_user_tty(int slave, int out[2], struct io_buffer *iob)
     CHECK(ioctl(out[1], TIOCSCTTY, 0) == 0);
     ec->ppgrp = getpgrp();
     CHECK(tcgetpgrp(out[1]) == ec->ppgrp);
+    check_duplex(slave, out, iob);
     CHECK(write(slave, payload, sizeof(data)) == sizeof(data));
     /* Stop after the read callback. Only sudo's final flush should
        deliver this pending buffer to the user terminal. */
     step(iob);
     CHECK(iob->len > 0 && iob->len == seen && iob->off == 0 && iob->wevent);
+    /* The next foreground program owns this line, even with output queued. */
+    CHECK(write(out[0], "x\n", 2) == 2);
+    readable(out[1]);
     CHECK(close(slave) == 0);
     pty_finish(ec, ec->cstat);
     CHECK(SLIST_EMPTY(&iobufs) && !ec->term_raw && seen == sizeof(data));
@@ -215,6 +281,8 @@ check_user_tty(int slave, int out[2], struct io_buffer *iob)
         got += (size_t)n;
     }
     CHECK(memcmp(data, payload, sizeof(data)) == 0);
+    readable(out[1]);
+    CHECK(read(out[1], data, 2) == 2 && memcmp(data, "x\n", 2) == 0);
 }
 
 static void
@@ -231,6 +299,8 @@ run_relay(bool user_tty)
     seen = 0;
     CHECK(openpty(&master, &slave, NULL, NULL, NULL) == 0);
     CHECK(tcgetattr(slave, &term) == 0);
+    if (user_tty)
+        cfmakeraw(&term);
     term.c_oflag &= ~OPOST;
     CHECK(tcsetattr(slave, TCSANOW, &term) == 0);
     if (user_tty) {
@@ -240,9 +310,6 @@ run_relay(bool user_tty)
         alias = dup(out[1]);
         CHECK(alias != -1 && fcntl(alias, F_SETFD, FD_CLOEXEC) == 0);
         CHECK(tcgetattr(out[1], &saved) == 0 && (saved.c_lflag & ICANON));
-        CHECK(sudo_term_raw(out[1], 0));
-        CHECK(tcgetattr(out[1], &term) == 0 && !(term.c_lflag & ICANON));
-        ec.term_raw = true;
     } else {
         CHECK(pipe(out) == 0 && fcntl(out[1], F_SETPIPE_SZ, PAGE_BYTES) == PAGE_BYTES);
     }
@@ -250,6 +317,8 @@ run_relay(bool user_tty)
     io_fds[SFD_USERTTY] = user_tty ? out[1] : -1;
     ec.evbase = sudo_ev_base_alloc();
     CHECK(ec.evbase != NULL);
+    if (user_tty)
+        io_buf_new(out[1], master, observe_input, read_callback, write_callback, &ec);
     io_buf_new(master, out[1], observe_output, read_callback, write_callback, &ec);
     add_io_events(&ec);
     iob = SLIST_FIRST(&iobufs);
@@ -298,6 +367,6 @@ main(void)
         result = waitpid(child, &status, 0);
     } while (result == -1 && errno == EINTR);
     CHECK(result == child && WIFEXITED(status) && WEXITSTATUS(status) == 0);
-    puts("PASS sudo PTY relay resized, flushed queued output and restored the foreground terminal");
+    puts("PASS sudo PTY relay resized, exchanged input and output, and preserved the next line on cleanup");
     return 0;
 }
