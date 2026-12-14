@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Reclaim unused startup detail space
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. The decoder, size limits and retirement
+checks are unchanged.
+
+[Darling `ef87f89f13c3a71e8952079d76dd5a4d760d5cee`](https://github.com/burdettadam/darling/commit/ef87f89f13c3a71e8952079d76dd5a4d760d5cee)
+retains XNU `4f3ba31ef4f63056a6a449cbe1cc84fc55204f20` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Grouping command lists can remove the last references to shared details.
+  The encoder now remeasures the resulting table before adding individual
+  launch commands. In a six-object model with 26 retirement observations,
+  the grouped receipt fell from 164,250 to 162,931 bytes, below 163,840.
+  It passed exact restoration with a full 48 KiB returning failure.
+- Across 78 models, 52 grouped receipts shrank and 26 stayed the same
+  size. All expanded exactly. A separate pipe replay preserved 255,999
+  and 256,000 bytes unchanged. A 256,001-byte input fit in 212,024 bytes
+  and restored exactly. The focused suites passed 174 test executions.
+- A stress test added modeled retirement delays to historical data.
+  The 22-observation variant fit. The 24- and 26-observation variants
+  still failed closed at the startup limit. This is a remaining transport
+  limitation. The missing hosted receipt has not been reconstructed.
+
+Live guest returning exec, cancellation and retry, child retirement,
+installed CLI testing, provider review and qualification remain open.
+
 ## 2026-12-14 · Namespace child retirement diagnostics
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
