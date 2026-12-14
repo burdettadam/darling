@@ -731,13 +731,21 @@ int main(int argc, char** argv) {
 #ifdef MLDR_TEST_SUDO_ARGS
     if (argc > 1 && !strcmp(argv[0], "mldr!/guest/sudo")) {
         extern int check_sudo_args(int, char**);
+        char invocation[256];
+        require(strlen(argv[1]) < sizeof(invocation), "bounded parser invocation name");
+        strcpy(invocation, argv[1]);
         reset(NULL, false);
         invoke_loader(argc, argv);
         require(guest_started && arguments_ok && !strcmp(events, INITIAL_LAUNCH_EVENTS),
                 "ordinary startup reached the host parser boundary");
         unsigned long* words = (unsigned long*)mldr_load_results.stack_top;
         require(words[1] == (unsigned long)(argc - 1), "parser argument count");
-        return check_sudo_args(argc - 1, (char**)&words[2]);
+        char** args = (char**)&words[2];
+        char** apple = args + argc + mldr_load_results.envc + 1;
+        require(args[0] && !strcmp(args[0], invocation), "loader preserves the invocation name");
+        require(apple[0] && !strcmp(apple[0], "executable_path=/guest/sudo"),
+                "loader executable path is independent of the invocation name");
+        return check_sudo_args(argc - 1, args);
     }
 #endif
     if (argc > 1 && !strcmp(argv[1], "--retry-carrier")) {

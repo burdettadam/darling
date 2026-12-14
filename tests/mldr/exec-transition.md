@@ -129,6 +129,14 @@ and the exact command arguments. It stops before policy and command execution.
 Interface enumeration and tracing are disabled in the fixture. This exercises
 host libc and leaves guest libc and the installed CLI for guest validation.
 
+The loader moves the Linux argument strings in place, so the host's original
+program name pointer can end up inside an unrelated argument. The fixture
+compiles upstream `lib/util/progname.c` with a separate, initially empty name
+slot for the Linux fallback. It checks that the executable metadata stays
+`/guest/sudo` while the first argument retains its exact spelling. Bare and
+absolute `sudo` and `sudoedit` names must select the corresponding help and
+version modes. No editor starts.
+
 To compare the same cases with Darling's option routines, initialize the
 pinned `src/external/libc` checkout and rerun on x86-64 Linux with glibc.
 

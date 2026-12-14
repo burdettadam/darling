@@ -41,6 +41,10 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
         return str(obj)
 
     objects = [compile_object(fixture.with_name('sudo_args.c'), includes)]
+    # The native process still has the loader's libc. Give sudo's fallback
+    # its own program name slot, independent of the relocated Linux strings.
+    objects.append(compile_object(source / 'lib/util/progname.c',
+                                  includes + ['-D__progname=mldr_test_progname']))
     rename = []
     if args.darling_getopt:
         # Bind the parser to these objects even when the host exports the same API.
@@ -62,20 +66,28 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
     subprocess.run(command + helper + ['-DMLDR_TEST_SUDO_ARGS', str(fixture)] + objects +
                    [str(build / 'lib/util/.libs/libsudo_util.a'), '-o', str(binary)], check=True, timeout=30)
 
-    def parse(*args):
-        result = subprocess.run(['mldr!/guest/sudo', 'sudo', *args], executable=binary,
+    def parse(*args, invocation='sudo'):
+        result = subprocess.run(['mldr!/guest/sudo', invocation, *args], executable=binary,
                                 stdout=subprocess.PIPE, env={**os.environ, 'LC_ALL': 'C'},
                                 timeout=10, check=True)
         return result.stdout
 
-    for flag in ('-h', '--help'):
-        output = parse(flag)
-        if b'usage: sudo ' not in output or b'--version' not in output:
-            raise ValueError('missing host parser help for ' + flag)
+    def fields(*values):
+        return b''.join(os.fsencode(value) + b'\0' for value in values)
+
+    names = ('sudo', '/opt/sudo-upstream/bin/sudo', 'sudoedit', '/opt/sudo-upstream/bin/sudoedit')
+    for invocation in names:
+        program = Path(invocation).name
+        for flag in ('-h', '--help'):
+            output = parse(flag, invocation=invocation)
+            if f'usage: {program} '.encode() not in output or b'--version' not in output:
+                raise ValueError(f'wrong help for {invocation} {flag}')
+        for flag in ('-V', '--version'):
+            output = parse(flag, invocation=invocation)
+            if output != fields(program, 'version', '2', ''):
+                raise ValueError(f'wrong version mode for {invocation} {flag}')
     tail = ('/guest/echo', '', 'two words', 'a\tb', 'café', '--version', 'A=literal')
     cases = [
-        (('-V',), 'version', 2, '', ()),
-        (('--version',), 'version', 2, '', ()),
         (tail, 'run', 1, '', ()),
         (('-n', '--', *tail), 'noninteractive', 3, '', ()),
         (('--', 'A=literal', '-h'), 'run', 2, '', ()),
@@ -91,11 +103,11 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
          ('A=first', 'B=two words')),
     ]
     for vector, mode, offset, directory, extra in cases:
-        expected = (mode, str(offset), directory, *vector[offset - 1:], *extra)
-        if parse(*vector) != b''.join(os.fsencode(text) + b'\0' for text in expected):
+        expected = fields('sudo', mode, str(offset), directory, *vector[offset - 1:], *extra)
+        if parse(*vector) != expected:
             raise ValueError(f'host parser mode or vectors differ for {vector!r}')
     provider = 'Darling' if args.darling_getopt else 'host'
-    print(f'loader sudo parser checks={len(cases) + 2} (host only, {provider} getopt_long)')
+    print(f'loader sudo parser checks={len(cases) + 4 * len(names)} (host only, {provider} getopt_long)')
 
 
 def main():

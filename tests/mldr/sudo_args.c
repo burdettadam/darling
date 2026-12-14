@@ -6,6 +6,9 @@
 #include <string.h>
 #include <sudo.h>
 
+/* Start empty so initprogname2 takes its normal argv[0] basename fallback. */
+const char *mldr_test_progname = "";
+
 /* No interface enumeration, tracing or shell/edit rewrites in these cases. */
 int get_net_ifs(char **addresses) { *addresses = NULL; return 0; }
 bool exec_ptrace_intercept_supported(void) { return false; }
@@ -22,7 +25,7 @@ int check_sudo_args(int argc, char **argv) {
     struct sudo_settings *settings;
     char **args, **extra;
     int offset, count;
-    if (argc < 2 || strcmp(argv[0], names[0]) || argv[argc])
+    if (argc < 2 || !argv[0] || argv[argc])
         return 1;
     initprogname2(argv[0], names);
     unsigned int mode = parse_args(argc, argv, "/bin/sh", &offset, &count,
@@ -39,9 +42,10 @@ int check_sudo_args(int argc, char **argv) {
         if (!strcmp(settings[i].name, "cmnd_cwd"))
             directory = settings[i].value;
     }
-    if (!program || strcmp(program, "sudo"))
+    if (!program)
         return 4;
     /* NULs preserve whitespace and distinguish empty arguments. */
+    printf("%s%c", program, 0);
     printf("%s%c%d%c", mode == MODE_VERSION ? "version" :
         mode == MODE_RUN ? "run" : "noninteractive", 0, offset, 0);
     printf("%s%c", directory ? directory : "", 0);
