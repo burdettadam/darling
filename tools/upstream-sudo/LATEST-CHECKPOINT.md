@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Distinguishing terminal stop reasons
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. This cycle changed tests only.
+
+[Darling `dd1e47683bd89aace34a5b2c4710e80fca7621b8`](https://github.com/burdettadam/darling/commit/dd1e47683bd89aace34a5b2c4710e80fca7621b8)
+pins [XNU `4d6b4ac9d3e4ed47c0e72166a178b1e0ff97f85f`](https://github.com/burdettadam/darling-xnu/commit/4d6b4ac9d3e4ed47c0e72166a178b1e0ff97f85f).
+Server remains at `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- `darling/tests/wait-stop-reason.c` checks SIGSTOP and SIGTSTP in
+  separate non-orphan groups. It observes each stop with waitid WNOWAIT,
+  consumes it with waitpid, continues the child and checks its exit.
+- In both ordinary and sanitized host runs, ten native pairs and ten
+  pairs through Darling's waitid and wait4 passed. Both Darling calls
+  returned 17 for SIGSTOP and 18 for SIGTSTP.
+- A separate host model issued SIGSTOP in the default SIGTSTP path.
+  Both calls then returned 17. All 20 negative controls caught the
+  discrepancy. The model exercises just that action from sigexc.c.
+- The target diagnostic linked with warnings treated as errors. Run it
+  in an ordinary guest to check live delivery before changing routing.
+  Neither the guest nor the sudo executable ran in these checks.
+
+Returning exec, cancellation/retry, child retirement, installed manifest,
+credential-provider review and unmodified sudo runtime qualification
+remain open.
+
 ## 2026-12-14 · Non-PTY suspension and terminal handoff
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
