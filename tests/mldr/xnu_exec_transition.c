@@ -111,9 +111,9 @@ static void setup_failure(const char* message) {
     exit(2);
 }
 
-#ifdef DARLING_TEST_OBSERVED_RETRY
-// Keep normal assertions on stdout. After the initial ready byte the
-// observer uses stderr for single-byte gates and stdin for acknowledgements.
+#if defined(DARLING_TEST_OBSERVED_RETRY) || defined(DARLING_TEST_SUDO_MONITOR)
+// Keep normal assertions on stdout. The native observer uses stderr after
+// startup. The sudo monitor supplies a full-duplex socket on stdin.
 static void observer_gate(int fd, char stage, char release) {
     char command;
     if (write(fd, &stage, 1) != 1 || read(STDIN_FILENO, &command, 1) != 1 || command != release)
@@ -1171,6 +1171,8 @@ static int check_kernel_retry(int argc, char** argv) {
     if (read(STDIN_FILENO, &release, 1) != 1 || release != 'Q')
         setup_failure("wait for error socket EOF check");
 #endif
+#elif defined(DARLING_TEST_SUDO_MONITOR)
+    if (!failures) observer_gate(STDIN_FILENO, 'D', 'Q');
 #endif
     return failures != 0;
 }

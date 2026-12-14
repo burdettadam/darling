@@ -93,13 +93,46 @@ observe(int error)
         _exit(3);
 }
 
+/* A stream can deliver a single observation in several reads. */
+static bool
+read_evidence(int fd, void *buf, size_t len)
+{
+    char *p = buf;
+    while (len != 0) {
+        ssize_t n = read(fd, p, len);
+        if (n == -1 && errno == EINTR)
+            continue;
+        if (n <= 0)
+            return false;
+        p += n;
+        len -= (size_t)n;
+    }
+    return true;
+}
+
+static bool
+replacement_ready(int fd, enum scenario scenario, pid_t child)
+{
+    if (scenario == CALLER_RETRY) {
+        char ready;
+        return read_evidence(fd, &ready, 1) && ready == 'D';
+    }
+    struct observation before, after;
+    return read_evidence(fd, &before, sizeof(before)) &&
+        read_evidence(fd, &after, sizeof(after)) &&
+        before.pid == child && before.error == E2BIG &&
+        after.pid == child && after.error == 0;
+}
+
 static void
 run_case(enum scenario scenario, char *large, int (*caller)(int))
 {
     struct command_details details = { .command = probe_path };
     struct command_status status = { CMD_INVALID, 0 }, received;
     struct monitor_closure mc;
+    const bool retry = scenario == RETRY || scenario == CALLER_RETRY;
     int channel[2], errors[2], evidence[2];
+    bool eof_while_live = false;
     pid_t child;
 
     CHECK(socketpair(AF_UNIX, SOCK_STREAM, 0, channel) == 0);
@@ -115,8 +148,8 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
     CHECK(sudo_ev_add(mc.evbase, mc.errsock_event, NULL, false) == 0);
     CHECK(sudo_ev_add(mc.evbase, mc.sigchld_event, NULL, false) == 0);
 
-    if (scenario == RETRY)
-        CHECK(pipe(evidence) == 0);
+    if (retry)
+        CHECK(socketpair(AF_UNIX, SOCK_STREAM, 0, evidence) == 0);
     child = fork();
     CHECK(child != -1);
     if (child == 0) {
@@ -127,16 +160,17 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
         close(channel[0]);
         close(channel[1]);
         close(errors[0]);
+        if (retry) {
+            close(evidence[0]);
+            if (dup2(evidence[1], STDIN_FILENO) == -1 ||
+                    (scenario == RETRY && dup2(evidence[1], STDOUT_FILENO) == -1))
+                _exit(4);
+            close(evidence[1]);
+        }
         if (scenario == CALLER_RETRY) {
             /* Only the replacement image may report success. */
             caller(errors[1]);
             _exit(6);
-        }
-        if (scenario == RETRY) {
-            close(evidence[0]);
-            if (dup2(evidence[1], STDOUT_FILENO) == -1)
-                _exit(4);
-            close(evidence[1]);
         }
         execve(probe_path, args, env);
         error = errno;
@@ -158,9 +192,24 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
     struct command_status announced = { CMD_PID, child };
     CHECK(send_status(channel[0], &announced) == sizeof(announced));
     CHECK(announced.type == CMD_INVALID);
-    if (scenario == RETRY)
-        CHECK(close(evidence[1]) == 0);
     CHECK(close(errors[1]) == 0);
+    if (retry) {
+        CHECK(close(evidence[1]) == 0);
+        bool ready = replacement_ready(evidence[0], scenario, child);
+        /* Let sudo process EOF while the replacement waits for release.
+         * Otherwise exit itself could close a leaked writer. */
+        if (ready) {
+            CHECK(sudo_ev_loop(mc.evbase, SUDO_EVLOOP_ONCE | SUDO_EVLOOP_NONBLOCK) == 0);
+            eof_while_live = !sudo_ev_pending(mc.errsock_event, SUDO_EV_READ, NULL) &&
+                fcntl(errors[0], F_GETFD) == -1 && errno == EBADF &&
+                status.type == CMD_INVALID && mc.cmnd_pid == child &&
+                waitpid(child, NULL, WNOHANG) == 0;
+            CHECK(write(evidence[0], "Q", 1) == 1);
+        } else {
+            /* Fail the release but let the monitor reap the child. */
+            CHECK(shutdown(evidence[0], SHUT_WR) == 0);
+        }
+    }
     CHECK(sudo_ev_dispatch(mc.evbase) == 0);
     CHECK(mc.cmnd_pid == -1 && waitpid(child, NULL, WNOHANG) == -1 && errno == ECHILD);
     CHECK(!sudo_ev_pending(mc.errsock_event, SUDO_EV_READ, NULL));
@@ -176,15 +225,9 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
         else
             CHECK(WEXITSTATUS(received.val) == 37);
     }
-    if (scenario == RETRY) {
-        struct observation before, after;
+    if (retry) {
         char extra;
-
-        CHECK(read(evidence[0], &before, sizeof(before)) == sizeof(before));
-        CHECK(read(evidence[0], &after, sizeof(after)) == sizeof(after));
         CHECK(read(evidence[0], &extra, 1) == 0);
-        CHECK(before.pid == child && before.error == E2BIG);
-        CHECK(after.pid == child && after.error == 0);
         CHECK(close(evidence[0]) == 0);
     }
     sudo_ev_free(mc.sigchld_event);
@@ -192,6 +235,8 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
     sudo_ev_base_free(mc.evbase);
     CHECK(close(channel[0]) == 0);
     CHECK(close(channel[1]) == 0);
+    if (retry)
+        CHECK(eof_while_live);
 }
 
 #ifdef DARLING_TEST_SUDO_MONITOR
@@ -199,6 +244,7 @@ int
 run_sudo_monitor(int (*caller)(int))
 {
     run_case(CALLER_RETRY, NULL, caller);
+    puts("PASS sudo monitor observed error socket EOF before replacement exit");
     puts("PASS sudo monitor reaped the XNU retry child with exit 0");
     return 0;
 }
@@ -225,7 +271,9 @@ main(int argc, char **argv)
     char *large;
 
     if (argc == 2 && strcmp(argv[1], "--retried") == 0) {
+        char release;
         observe(0);
+        CHECK(read(STDIN_FILENO, &release, 1) == 1 && release == 'Q');
         return 37;
     }
     if (argc != 1)
