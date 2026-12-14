@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Preserve the first returning exec failure
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `39f0046036f09af718595db52b3c0cb2c0dda1b7`](https://github.com/burdettadam/darling/commit/39f0046036f09af718595db52b3c0cb2c0dda1b7)
+retains XNU `ea4c1315b4e23bf02557b6c0843da0d0d655289e` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- A repeated dispatch replaced the first error with a generic refusal on
+  both a wrong native errno and a deadline expiry. The returning observer
+  now retains its first bounded error through cleanup. A mismatch names
+  the expected and observed errno without adding syscall arguments.
+- Both regressions failed before the fix and passed afterward. The complete
+  native observer suite passed 20 tests. Ten repeated runs each passed the
+  controller, wrong-errno and deadline checks. All 35 checks in the five
+  returning-only host groups passed locally.
+- An ordinary Linux child actually returned E2BIG. With the modeled Server
+  cancellation acknowledgement missing, the controller withheld retry and
+  emitted no joined return observation. The valid path allowed a fresh exec.
+  Guest markers and Server stages were modeled.
+
+The hosted result remains unavailable. Live guest returning exec, cancellation
+and retry, child retirement, installed sudo testing, runtime provider review
+and qualification remain open.
+
 ## 2026-12-14 · Check alarm cancellation and reuse in the sudo event loop
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
