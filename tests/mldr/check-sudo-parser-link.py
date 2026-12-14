@@ -18,11 +18,17 @@ def inspect(path, flag):
     return [line.strip() for line in output.splitlines()[1:]]
 
 
-def check_startup(root, cli, probe, utility):
+def direct_exports(rows):
+    return {row.split()[1] for row in rows if re.fullmatch(r'0x[0-9a-fA-F]+\s+\S+', row)}
+
+
+def check_startup(root, cli, probe, utility, imports):
     """Check the staged export chain without assuming flat namespace resolution."""
     system = '/usr/lib/libSystem.B.dylib'
     providers = {
         '/usr/lib/system/libdyld.dylib': {'_NXArgc', '_NXArgv', '_environ', '___progname'},
+        '/usr/lib/system/libsystem_malloc.dylib': set(),
+        '/usr/lib/system/libsystem_kernel.dylib': set(),
         '/usr/lib/system/libsystem_c.dylib': {
             '__NSGetArgc', '__NSGetArgv', '__NSGetEnviron', '__NSGetProgname',
             '_getprogname', '_setprogname', '_getopt_long'},
@@ -35,16 +41,41 @@ def check_startup(root, cli, probe, utility):
         raise ValueError(f'expected umbrella install name {system}')
     reexports = {row.partition(' (')[0] for row in inspect(umbrella, '--dylibs-used')
                  if row.endswith(', reexport)')}
+    available = direct_exports(inspect(utility, '--exports-trie'))
     for name, required in providers.items():
         path = root / name.lstrip('/')
         if name not in reexports or inspect(path, '--dylib-id') != [name]:
             raise ValueError(f'expected libSystem reexport of {name} with matching ID')
-        exports = {row.split()[1] for row in inspect(path, '--exports-trie')
-                   if re.fullmatch(r'0x[0-9a-fA-F]+\s+\S+', row)}
+        rows = inspect(path, '--exports-trie')
+        exports = direct_exports(rows)
         missing = required - exports
         if missing:
             raise ValueError(f'{name}: missing startup exports {sorted(missing)}')
-    print('Darling libSystem reexports and startup symbols present, link only')
+        available.update(exports)
+        if path.name == 'libsystem_c.dylib':
+            available.update(platform_aliases(root, path, rows, imports))
+    if imports - available:
+        raise ValueError(f'missing staged parser exports {sorted(imports - available)}')
+    print(f'Darling startup symbols and {len(imports)} parser imports covered, link only')
+
+
+def platform_aliases(root, libc, rows, imports):
+    # In this libc the public string symbols forward to renamed platform
+    # exports. A forwarding record alone cannot satisfy the parser import.
+    aliases = {}
+    for row in rows:
+        match = re.fullmatch(r'\[re-export\]\s+(\S+) \((\S+) from libsystem_platform\)', row)
+        if match and match[1] in imports:
+            aliases[match[1]] = match[2]
+    if not aliases:
+        return set()
+    name = '/usr/lib/system/libsystem_platform.dylib'
+    path = root / name.lstrip('/')
+    dependencies = {row.partition(' (')[0] for row in inspect(libc, '--dylibs-used')}
+    if name not in dependencies or inspect(path, '--dylib-id') != [name]:
+        raise ValueError(f'expected libc dependency on {name} with matching ID')
+    exports = direct_exports(inspect(path, '--exports-trie'))
+    return {symbol for symbol, target in aliases.items() if target in exports}
 
 
 def check_utility(cli, probe, utility, layout=None):
@@ -111,6 +142,7 @@ def check_link(cli, probe, objects):
         raise ValueError(f'parser import differences {sorted(changed)}')
     print(f'Darwin parser and hooks: {len(needed)} references '
           f'({len(local)} local, {len(imported)} imported), link only')
+    return imported
 
 
 def main():
@@ -130,9 +162,9 @@ def main():
                         '-DMLDR_TARGET_SUDO_ARGS', Path(__file__).with_name('sudo_args.c'),
                         *objects, utility,
                         f'-Wl,-syslibroot,{root}', '-o', probe], check=True, timeout=30)
-        check_link(cli, probe, objects)
+        imports = check_link(cli, probe, objects)
         check_utility(cli, probe, utility, os.environ.get('SUDO_LAYOUT'))
-        check_startup(root, cli, probe, utility)
+        check_startup(root, cli, probe, utility, imports)
 
 
 if __name__ == '__main__':

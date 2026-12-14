@@ -198,8 +198,12 @@ same compatibility and current versions as the build's dylib. The check
 also follows the build prefix's `libSystem.B.dylib` reexports to `libdyld`
 and `libsystem_c`. It checks their install names and export tries for
 the argument, environment and program name slots, the corresponding
-accessors, the name routines and `getopt_long`. Keep those three libraries
-in the build prefix. The check does not use an installed guest filesystem.
+accessors, the name routines and `getopt_long`. All parser imports must
+also have an export in the utility dylib or the relevant libSystem providers.
+These include `libsystem_malloc` and `libsystem_kernel`. For libc string
+aliases the checker follows the renamed symbol to `libsystem_platform`.
+Keep those libraries in the build prefix. The check does not use an
+installed guest filesystem.
 The four fixture functions for interfaces, tracing and garbage collection
 stand in for CLI definitions. The probe uses normal two-level linking.
 The CLI uses a flat namespace, so the comparison cannot establish which
