@@ -138,6 +138,22 @@ if (DARLING_EMU_GUESTS)
 			)
 		endif()
 	endif()
+
+	# Clang supplies the ASM depfile flags, but Unix Makefiles may still
+	# scan assembly internally. Keep compiler input records beside the
+	# loader objects as for C, including headers used by .S files.
+	if(CMAKE_GENERATOR STREQUAL "Unix Makefiles" AND CMAKE_ASM_COMPILER_ID STREQUAL "Clang"
+			AND CMAKE_DEPFILE_FLAGS_ASM AND NOT DEFINED CMAKE_ASM_DEPENDS_USE_COMPILER
+			AND CMAKE_C_DEPENDS_USE_COMPILER AND CMAKE_C_DEPFILE_FORMAT STREQUAL "gcc")
+		set(CMAKE_ASM_DEPFILE_FORMAT gcc)
+		set(CMAKE_ASM_DEPENDS_USE_COMPILER TRUE)
+		# Make also needs to revisit objects built before the rule changed.
+		get_target_property(mldr_asm_sources mldr SOURCES)
+		list(FILTER mldr_asm_sources INCLUDE REGEX "[.]S$")
+		if(mldr_asm_sources)
+			set_property(SOURCE ${mldr_asm_sources} APPEND PROPERTY OBJECT_DEPENDS "${CMAKE_CURRENT_LIST_FILE}")
+		endif()
+	endif()
 endif()
 
 target_compile_options(mldr PRIVATE -pthread)
