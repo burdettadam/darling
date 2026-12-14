@@ -1,5 +1,28 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Pass loader arguments to the full Linux sudo programs
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `e1452a6a57ab856045522e32ce86b27ff5db4389`](https://github.com/burdettadam/darling/commit/e1452a6a57ab856045522e32ce86b27ff5db4389)
+retains XNU `3780d5dc828ff5981409d0b9e8cfa3e43c877c46` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [loader test](../../tests/mldr/exec-transition.md#actual-source-controls)
+  accepts `--sudo-host-cli HOST_BUILD`. It passes the loader's argument and
+  environment vectors to uninstalled Linux builds from unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` using Linux execve.
+- In an offline container with no capabilities and no new privileges,
+  sudo refused version mode with exit 1 and empty stdout. Visudo reported
+  1.9.17p2 and grammar 50. Both help forms matched. Each of the ordinary
+  and sanitized loader fixtures passed 15 invocations. Four negative
+  controls rejected a version mismatch, wrong binary, non-ELF file and symlink.
+- Linux rebuilt the process stack and supplied libc. The guest CLI,
+  runtime providers, returning exec, cancellation and retry, retirement,
+  signal routing and live report size still require guest evidence.
+  No command, editor, installation or privileged operation was requested.
+
 ## 2026-12-14 · Reduce time spent packing startup evidence
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
