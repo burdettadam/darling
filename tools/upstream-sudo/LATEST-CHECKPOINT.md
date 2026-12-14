@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Full Darwin links for both PTY probes
+
+Built the CMake `system` target at
+[Darling `8bd9f549e1d72167641b2362a9d08ae3d894b8b9`](https://github.com/burdettadam/darling/commit/8bd9f549e1d72167641b2362a9d08ae3d894b8b9),
+with XNU `393556713bdb4273f48859ae3a3d115b770201de` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`. Used the existing
+ordinary returning-exec build profile on x86_64 Ubuntu 26.04, with
+credential token activation off. Verified 69 top-level and three nested
+Git revisions for this focused build.
+
+Darling's ld64 and the recipe compiler wrapper linked `pty-header.c`
+and XNU's `darling/tests/tty-status-channel.c` as macOS 10.15 Mach-O
+executables against the new libSystem and its 35 re-exported libraries.
+All three header-probe imports and all 28 status-channel imports had
+a unique provider. This includes openpty, both wait backends, terminal
+groups, socket operations, fork and waitpid. Neither link needed an
+unresolved-symbol exception. Repeat links were byte-identical. Omitting
+libsystem_c or libsystem_kernel from separate test roots caused the
+expected link failures.
+
+This supersedes the partial PTY probe link only. The build used a
+temporary library tree and did not install or execute guest programs.
+The unchanged sudo clients still have partial link evidence. Their full
+build, guest returning exec, live cancellation/retry, retirement and
+qualification remain open. **NOT_QUALIFIED**. Production sudo and
+privilege activation remain disabled pending qualification and review.
+
 ## 2026-12-14 · Terminal handoff and local status messages
 
 [Darling `5a1adf289241f1501f24e5fe17f11d8fd385d11c`](https://github.com/burdettadam/darling/commit/5a1adf289241f1501f24e5fe17f11d8fd385d11c)
