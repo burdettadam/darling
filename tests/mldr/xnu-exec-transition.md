@@ -127,13 +127,18 @@ with `lib/util/.libs/libsudo_util.a`. Run as an ordinary user.
 
 ```sh
 python3 -I -B tests/mldr/run-xnu-exec-transition.py --sudo-monitor
+python3 -I -B tests/mldr/run-xnu-exec-transition.py --sudo-monitor --selected-retry
 ```
 
 This optional mode links [the monitor fixture](../../tools/upstream-sudo/event-monitor.c)
 into the retry binary. The forked child calls the XNU fixture directly so
 no intermediate exec can close the monitor socket. It checks socket identity
-and FD_CLOEXEC across E2BIG before retrying. Returning from the retry routine
-always fails. The replacement checks its PID, arguments, attempt and image.
+and FD_CLOEXEC across E2BIG before retrying. After cancellation and cleanup
+the predecessor sends `C` over the separate socket on stdin and waits for
+`R`. Before releasing it, the monitor requires the error event to be
+pending and a nonblocking peek to report an open socket with no data.
+Returning from the retry routine always fails. The replacement checks its
+PID, arguments, attempt and image.
 The monitor announces the child PID. After checking its image, the
 replacement reports readiness over a separate socket on stdin and waits.
 One nonblocking sudo event loop pass must remove the error event and
@@ -151,8 +156,12 @@ check and a monitor that closes the socket after announcing the PID.
 The parent must report ECONNRESET in the last case. Job suspension,
 tracing and plugin callbacks abort if reached.
 
-Only the ordinary retry runs in this mode. Linux supplies the kernel and the
-peer is modeled. This does not run the sudo CLI, policy or a guest.
+Adding `--selected-retry` exercises both retirement orders described below
+under the same monitor. The replacement must restore the sealed environment
+and check the new stack before it reports readiness. The fixture drives the
+retry. It does not imply that sudo retries a failed exec. Linux supplies the
+kernel and the RPC peer is modeled. This does not run the sudo CLI, policy
+or a guest.
 
 ## Selected ordinary retry
 

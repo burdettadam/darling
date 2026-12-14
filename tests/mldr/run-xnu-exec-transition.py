@@ -103,15 +103,13 @@ def main():
                         help="exercise the selected ordinary caller and real environment capture")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--sudo-monitor", action="store_true",
-                      help="run the ordinary retry under native sudo monitor callbacks")
+                      help="run either ordinary retry profile under native sudo monitor callbacks")
     mode.add_argument("--error-socket", action="store_true",
                       help="check exec errno delivery and close-on-exec during selected retry")
     mode.add_argument("--observe-retry", action="store_true",
                       help="require an independent Linux x86_64 exec return on the selected retry")
     args = parser.parse_args()
     if args.sudo_monitor:
-        if args.selected_retry:
-            parser.error("--sudo-monitor requires the ordinary retry")
         if not os.environ.get("SUDO_SRC") or not os.environ.get("SUDO_HOST_BUILD"):
             parser.error("--sudo-monitor requires SUDO_SRC and SUDO_HOST_BUILD")
     if args.observe_retry and not args.selected_retry:

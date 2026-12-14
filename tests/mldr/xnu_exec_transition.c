@@ -1026,6 +1026,10 @@ static void retry_identity(char* output, size_t size, const struct stat* image) 
 /* Run in a separate invocation so both calls use the very same predecessor.
  * The real kernel error must make it through sys_execve before any retry. */
 static int kernel_retry(int monitor_fd) {
+    struct stat before, after;
+    if (monitor_fd >= 0 && (fstat(monitor_fd, &before) || !S_ISSOCK(before.st_mode) ||
+            fcntl(monitor_fd, F_GETFD) != FD_CLOEXEC))
+        setup_failure("initial sudo monitor socket");
     long limit = sysconf(_SC_ARG_MAX);
     if (limit <= 0 || limit > 8 * 1024 * 1024) setup_failure("argument limit");
     size_t length = (size_t)limit + 1;
@@ -1076,10 +1080,6 @@ static int kernel_retry(int monitor_fd) {
     observed.identity = 91;
     observed.attempt = 1;
     const char* first[] = {"guest-program", oversized, NULL};
-    struct stat before, after;
-    if (monitor_fd >= 0 && (fstat(monitor_fd, &before) || !S_ISSOCK(before.st_mode) ||
-            fcntl(monitor_fd, F_GETFD) != FD_CLOEXEC))
-        setup_failure("initial sudo monitor socket");
     long result = sys_execve("/guest/program", first, first_environment);
     free(oversized);
     CHECK(result == -E2BIG - 1000 && observed.exec_calls == 1 && observed.checkout_calls == 1,
@@ -1105,6 +1105,9 @@ static int kernel_retry(int monitor_fd) {
     server_read = server_image = -1;
 #ifdef DARLING_TEST_OBSERVED_RETRY
     observer_gate(STDERR_FILENO, 'C', 'R');
+#elif defined(DARLING_TEST_SUDO_MONITOR)
+    // Keep the predecessor alive until the monitor checks its error socket.
+    observer_gate(STDIN_FILENO, 'C', 'R');
 #elif defined(DARLING_TEST_EXEC_ERROR_SOCKET)
     // Undo the fixture's errno bias only after checking the real kernel return.
     int exec_error = (int)(-result - 1000);
@@ -1171,7 +1174,8 @@ static int check_kernel_retry(int argc, char** argv) {
     if (read(STDIN_FILENO, &release, 1) != 1 || release != 'Q')
         setup_failure("wait for error socket EOF check");
 #endif
-#elif defined(DARLING_TEST_SUDO_MONITOR)
+#endif
+#ifdef DARLING_TEST_SUDO_MONITOR
     if (!failures) observer_gate(STDIN_FILENO, 'D', 'Q');
 #endif
     return failures != 0;

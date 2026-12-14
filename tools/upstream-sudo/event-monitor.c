@@ -132,7 +132,7 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
     struct monitor_closure mc;
     const bool retry = scenario == RETRY || scenario == CALLER_RETRY;
     int channel[2], errors[2], evidence[2];
-    bool eof_while_live = false;
+    bool rollback_verified = false, eof_while_live = false;
     pid_t child;
 
     CHECK(socketpair(AF_UNIX, SOCK_STREAM, 0, channel) == 0);
@@ -195,7 +195,18 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
     CHECK(close(errors[1]) == 0);
     if (retry) {
         CHECK(close(evidence[1]) == 0);
-        bool ready = replacement_ready(evidence[0], scenario, child);
+        if (scenario == CALLER_RETRY) {
+            /* The caller has rolled back E2BIG and retired the attempt.
+             * Require an open, empty socket before allowing another exec. */
+            char stage;
+            rollback_verified = read_evidence(evidence[0], &stage, 1) && stage == 'C' &&
+                sudo_ev_pending(mc.errsock_event, SUDO_EV_READ, NULL) &&
+                recv(errors[0], &stage, 1, MSG_PEEK | MSG_DONTWAIT) == -1 &&
+                (errno == EAGAIN || errno == EWOULDBLOCK) &&
+                write(evidence[0], "R", 1) == 1;
+        }
+        bool ready = (scenario != CALLER_RETRY || rollback_verified) &&
+            replacement_ready(evidence[0], scenario, child);
         /* Let sudo process EOF while the replacement waits for release.
          * Otherwise exit itself could close a leaked writer. */
         if (ready) {
@@ -212,6 +223,8 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
     }
     CHECK(sudo_ev_dispatch(mc.evbase) == 0);
     CHECK(mc.cmnd_pid == -1 && waitpid(child, NULL, WNOHANG) == -1 && errno == ECHILD);
+    if (scenario == CALLER_RETRY)
+        CHECK(rollback_verified);
     CHECK(!sudo_ev_pending(mc.errsock_event, SUDO_EV_READ, NULL));
     CHECK(send_status(channel[0], &status) == sizeof(status));
     CHECK(status.type == CMD_INVALID);
@@ -244,6 +257,7 @@ int
 run_sudo_monitor(int (*caller)(int))
 {
     run_case(CALLER_RETRY, NULL, caller);
+    puts("PASS sudo monitor observed an open, empty error socket after cancellation");
     puts("PASS sudo monitor observed error socket EOF before replacement exit");
     puts("PASS sudo monitor reaped the XNU retry child with exit 0");
     return 0;
