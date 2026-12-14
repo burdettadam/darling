@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Test terminal job control after exec retry
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `3597f1d7df5ce6c9d18f2257405296a3adf1e7cb`](https://github.com/burdettadam/darling/commit/3597f1d7df5ce6c9d18f2257405296a3adf1e7cb)
+keeps the same sudo parent event base from the PID announcement to exit.
+[Darling `b3878c93337224056bb0dce9266e6a789de17bbc`](https://github.com/burdettadam/darling/commit/b3878c93337224056bb0dce9266e6a789de17bbc)
+adds a [private PTY test](../../tests/mldr/xnu-exec-transition.md) for the Linux
+caller. XNU `3780d5dc828ff5981409d0b9e8cfa3e43c877c46` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9` are unchanged.
+
+- A background read stops the replacement with SIGTTIN. Unmodified sudo
+  callbacks from `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` report the
+  stop and resume the reader in the foreground. The fixture requests the
+  return to background and checks both group changes and the final exit.
+- Both retirement orders passed 128 host retries. Another 52 passed through
+  a local Darwin libc and XNU adapter for terminal, wait and group calls.
+  Half of each series ran under ASan/UBSan. All 12 incorrect acknowledgment
+  controls failed as expected after the monitor reaped the child.
+- The standalone monitor passed 24 trials and rejected three bad cases.
+  Both Darwin layouts passed link checks.
+
+The fixture models a raw foreground user terminal. The command PTY and child
+are native Linux resources. Live guest report size, returning exec, cancellation
+and retry, retirement, signal routing, installed CLI behavior, provider review
+and qualification remain open.
+
 ## 2026-12-14 · Preserve queued sudo relay output across PTY flow control
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
