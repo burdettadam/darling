@@ -451,8 +451,8 @@ def server_payload(binding, directory, reader=read_file):
 def server_runtime_matches(binding, directory, runtime, reader=read_file):
     payload = server_payload(binding, directory, reader)
     libraries = json.loads(payload['runtime.json'])['libraries']
-    require(all(runtime.get(name) == entry for name, entry in libraries.items()),
-            'copied runtime does not contain the actual Server library closure')
+    for name, entry in libraries.items():
+        require(runtime.get(name) == entry, 'Copied runtime differs for Server library: ' + name)
     return payload
 
 

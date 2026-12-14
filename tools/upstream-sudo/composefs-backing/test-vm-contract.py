@@ -1264,6 +1264,29 @@ class ContractTests(unittest.TestCase):
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 api.validate_server_binding(binding)
 
+    def test_server_runtime_identifies_missing_or_changed_library_in_shared_package(self):
+        with tempfile.TemporaryDirectory(prefix='server-runtime-contract-') as temporary:
+            directory = Path(temporary)
+            value = contract(True, server_startup=True)
+            name = 'libxml2.so.16'
+            value['runtime_files'][name] = {'source_path': '/usr/lib/' + name,
+                                            'bytes': 123, 'sha256': '3' * 64}
+            server_payload(directory, value)
+            binding = value['server_startup']
+            runtime = copy.deepcopy(value['runtime_files'])
+            runtime['libextra.so'] = {'source_path': '/usr/lib/libextra.so',
+                                      'bytes': 456, 'sha256': '4' * 64}
+            api.server_runtime_matches(binding, directory, runtime)
+            for field in ('missing', 'bytes', 'sha256', 'source_path'):
+                with self.subTest(field=field):
+                    altered = copy.deepcopy(runtime)
+                    if field == 'missing':
+                        del altered[name]
+                    else:
+                        altered[name][field] = runtime['libextra.so'][field]
+                    with self.assertRaisesRegex(ValueError, re.escape(name)):
+                        api.server_runtime_matches(binding, directory, altered)
+
     def test_server_payload_binds_receipt_executables_and_copied_runtime(self):
         with tempfile.TemporaryDirectory(prefix='server-payload-contract-') as temporary:
             directory = Path(temporary)
