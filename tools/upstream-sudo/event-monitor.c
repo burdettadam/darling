@@ -344,6 +344,20 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
 
     CHECK(socketpair(AF_UNIX, SOCK_STREAM, 0, channel) == 0);
     CHECK(socketpair(AF_UNIX, SOCK_STREAM, 0, errors) == 0);
+#ifdef DARLING_TEST_XNU_WAIT
+    /* Put the error event in the second Darwin fd_mask word and both
+     * directions of the retry channel in the third, past a Linux word. */
+    int error_reader = fcntl(errors[0], F_DUPFD_CLOEXEC, 32);
+    CHECK(error_reader >= 32 && error_reader < 64 && close(errors[0]) == 0);
+    errors[0] = error_reader;
+    if (retry) {
+        for (int i = 0; i < 2; ++i) {
+            int endpoint = fcntl(channel[i], F_DUPFD_CLOEXEC, 64);
+            CHECK(endpoint >= 64 && endpoint < 96 && close(channel[i]) == 0);
+            channel[i] = endpoint;
+        }
+    }
+#endif
     CHECK(fcntl(errors[1], F_SETFD, FD_CLOEXEC) == 0);
     init_exec_closure_monitor(&mc, &details, &status, channel[0]);
     mc.evbase = sudo_ev_base_alloc();
@@ -516,6 +530,7 @@ run_sudo_monitor(int (*caller)(int, bool))
     run_case(CALLER_RETRY, NULL, caller);
 #ifdef DARLING_TEST_XNU_WAIT
     puts("PASS XNU wait4 reported the PTY stop, both exits and final ECHILD");
+    puts("PASS XNU pselect delivered sudo read and write events with intact descriptor set boundaries");
 #endif
     CHECK(signal(SIGHUP, SIG_IGN) != SIG_ERR);
     CHECK(close(*follower) == 0 && close(*leader) == 0);

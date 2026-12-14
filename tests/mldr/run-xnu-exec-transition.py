@@ -113,7 +113,8 @@ def monitor_wait_objects(root, work, cc, sanitize):
     (shim / "sys/errno.h").symlink_to(xnu / "bsd/sys/errno.h")
     objects = []
     for unit in ("conversion/process/wait4", "conversion/signal/duct_signals",
-                 "conversion/errno", "xnu_syscall/bsd/impl/process/wait4"):
+                 "conversion/errno", "xnu_syscall/bsd/impl/process/wait4",
+                 "linux_premigration/misc/ioctl", "xnu_syscall/bsd/impl/select/pselect"):
         output = work / (unit.replace("/", "_") + ".o")
         subprocess.run(shlex.split(cc) + sanitize + [
             "-O1", "-g", "-Wall", "-Wextra", "-Werror", "-Wno-override-init",
@@ -132,7 +133,7 @@ def main():
     parser.add_argument("--source-root", type=Path)
     parser.add_argument("--sanitize", action="store_true")
     parser.add_argument("--xnu-wait", action="store_true",
-                        help="route sudo monitor waitpid calls through the XNU wait4 implementation")
+                        help="use XNU wait4 and pselect for child and event waits under sudo's monitor")
     parser.add_argument("--selected-retry", action="store_true",
                         help="exercise the selected ordinary caller and real environment capture")
     mode = parser.add_mutually_exclusive_group()
@@ -233,7 +234,9 @@ def main():
             if args.xnu_wait:
                 wait_flags = ["-Dwaitpid=monitor_waitpid", "-DDARLING_TEST_XNU_WAIT=1"]
                 command += monitor_wait_objects(root, work, args.cc, sanitize)
-                command.append(str(root / "tests/mldr/xnu_monitor_wait.c"))
+                if not args.selected_retry:
+                    command.append(str(xnu_include.parent / "src/common/user_memory.c"))
+                command += [str(root / "tests/mldr/xnu_monitor_wait.c"), "-Wl,--wrap=pselect"]
             subprocess.run(shlex.split(args.cc) + sanitize + [
                 *wait_flags, "-O1", "-g", "-Wall", "-Wextra", "-Werror", "-Wno-unused-parameter",
                 "-Wno-attributes", "-ffunction-sections", "-fdata-sections", define,

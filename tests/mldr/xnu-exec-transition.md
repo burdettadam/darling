@@ -145,8 +145,8 @@ so no intermediate exec can close the monitor socket. Both check socket
 identity and FD_CLOEXEC across E2BIG.
 
 On Linux x86_64, add `--xnu-wait` to route the monitor translation unit's
-`waitpid` calls through [the host adapter](xnu_monitor_wait.c) and the pinned
-XNU `sys_wait4`. The runner compiles the wait options, signal and errno
+`waitpid` calls and sudo's event backend through [the host adapter](xnu_monitor_wait.c)
+and the pinned XNU `sys_wait4` and `sys_pselect`. The runner compiles the wait options, signal and errno
 converters with Darwin constants. Linux `waitid(WNOWAIT)` remains an
 independent observer. For these two direct children the status encodings
 for a SIGTTIN stop and normal exits agree on both systems.
@@ -156,6 +156,16 @@ It requires one exit and a final ECHILD per child. The retry also requires
 two live-child checks and one SIGTTIN stop. This fixture has no tracees,
 thread cancellation or startup suspension. It does not exercise guest
 signal delivery or the live Server. Omit `--xnu-wait` for the libc control.
+
+Use a native sudo build with `HAVE_PSELECT` for this mode. The runner links
+the real event backend with `--wrap=pselect`. The error socket reader
+uses a descriptor from 32 through 63. The retry channel uses two from
+64 through 95. This exercises both complete native words and a final
+32-bit Darwin word requiring private padding. The adapter checks a guard
+after each set, counts the returned bits and rejects unrequested events.
+Both cases must observe the error reader. The retry also requires high
+descriptor reads and writes and an immediate poll. This covers sudo's
+two-set calls with no signal mask or exception set.
 
 The first child reads the foreground startup byte, runs the oversized
 invocation and reports the native errno after rollback. It exits without
