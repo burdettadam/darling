@@ -164,15 +164,26 @@ close its descriptor without reporting an errno. The test checks that
 the child is still running before forwarding signals. This distinguishes
 close-on-exec from a socket that stays open until process exit.
 The replacement puts itself in a private process group and blocks SIGUSR1
-and SIGUSR2 before reporting readiness. The parent verifies that group,
+and SIGUSR2 before reporting readiness. A separate event base runs sudo's
+parent callbacks in the same host process, from the initial PID message
+through the final status. The parent verifies the replacement group,
 queues SIGUSR2 followed by SIGUSR1 and runs sudo's write callback once.
 Each pass through the monitor's read callback must deliver one signal.
 The child reports the number returned by `sigwait` on the separate socket
-before the next pass. Only after both match does the parent release it.
-The monitor then reaps the child and sends its final status.
-The fixture runs sudo's PTY parent callback on a separate event base in
-the same host process. It must recover the announced PID and exit status
-zero through the status socket.
+before the next pass.
+
+In the Linux caller test the monitor creates a private session and a
+controlling PTY. After both signals match, the replacement opens
+`/dev/tty` and attempts a background read. The fixture observes the
+SIGTTIN stop with `waitid(WNOWAIT)`, leaving sudo to collect and forward
+the wait status. The user terminal is modeled as raw and in the foreground.
+The command terminal and process groups are real. Sudo's parent callback
+must queue SIGCONT_FG, and the monitor must put the replacement in the
+foreground before the fixture supplies input. The fixture then requests
+SIGCONT_BG to return the terminal to the monitor. The child verifies both
+SIGCONT deliveries and foreground group IDs before release. The monitor
+reaps the child and the parent must receive exit status zero. This checks
+host job control only. Guest signal delivery remains unqualified.
 
 The standalone build command in the fixture also exercises a direct
 exit, a reported E2BIG, a successful retry with the same pre-exit EOF

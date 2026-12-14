@@ -20,6 +20,10 @@
  * This host test has no managed guest cancellation.
  */
 #include <config.h>
+#ifdef DARLING_TEST_SUDO_MONITOR
+#include <pty.h>
+#include <sys/ioctl.h>
+#endif
 #include "exec_monitor.c"
 #include "exec_pty.c"
 
@@ -36,7 +40,7 @@ static char probe_path[] = "/proc/self/exe";
     exit(1); \
 } } while (0)
 
-/* No controlling terminal or command teardown. */
+/* Only the Linux caller test acquires a private controlling terminal. */
 int io_fds[6];
 void
 terminate_command(pid_t pid, bool group)
@@ -48,13 +52,31 @@ terminate_command(pid_t pid, bool group)
 
 enum scenario { REPORT_ERROR, DIRECT_EXIT, RETRY, CALLER_ERROR, CALLER_RETRY };
 
-/* Stopped jobs, tracing, plugins and I/O scheduling are outside these cases. */
+/* Parent suspension, tracing, plugins and I/O scheduling remain out of scope. */
 int exec_ptrace_seize(pid_t child) { abort(); }
-int sudo_sigaction(int signo, struct sigaction *sa, struct sigaction *osa) { abort(); }
 void log_suspend(void *v, int signo) { abort(); }
 void log_winchange(struct exec_closure *ec, unsigned int rows, unsigned int cols) { abort(); }
-void add_io_events(struct exec_closure *ec) { abort(); }
 void del_io_events(bool nonblocking) { abort(); }
+
+int
+sudo_sigaction(int signo, struct sigaction *sa, struct sigaction *osa)
+{
+#ifdef DARLING_TEST_SUDO_MONITOR
+    if (signo == SIGCONT)
+        return sigaction(signo, sa, osa);
+#endif
+    abort();
+}
+
+void
+add_io_events(struct exec_closure *ec)
+{
+#ifdef DARLING_TEST_SUDO_MONITOR
+    if (ec->foreground && ec->term_raw && !TAILQ_EMPTY(&monitor_messages))
+        return;
+#endif
+    abort();
+}
 
 static void
 init_parent(struct exec_closure *ec, int fd, struct command_details *details, struct command_status *received)
@@ -126,6 +148,76 @@ replacement_ready(int fd, enum scenario scenario, pid_t child)
         after.pid == child && after.error == 0;
 }
 
+#ifdef DARLING_TEST_SUDO_MONITOR
+/* The private monitor is the session leader. The replacement reopens
+ * its controlling tty after exec, with no inherited PTY descriptors. */
+static void
+read_from_background(int fd)
+{
+    sigset_t set;
+    int signo;
+    char byte;
+    int tty = open("/dev/tty", O_RDONLY | O_CLOEXEC);
+    CHECK(tty >= 0 && getsid(0) == getppid() && tcgetpgrp(tty) == getppid());
+    CHECK(signal(SIGTTIN, SIG_DFL) != SIG_ERR);
+    CHECK(signal(SIGCONT, SIG_DFL) != SIG_ERR);
+    CHECK(sigemptyset(&set) == 0 && sigaddset(&set, SIGTTIN) == 0 &&
+        sigprocmask(SIG_UNBLOCK, &set, NULL) == 0);
+    CHECK(sigemptyset(&set) == 0 && sigaddset(&set, SIGCONT) == 0 &&
+        sigprocmask(SIG_BLOCK, &set, NULL) == 0);
+    CHECK(read(tty, &byte, 1) == 1 && byte == 'F');
+    CHECK(sigwait(&set, &signo) == 0 && signo == SIGCONT && tcgetpgrp(tty) == getpgrp());
+    CHECK(write(fd, &byte, 1) == 1);
+    CHECK(sigwait(&set, &signo) == 0 && signo == SIGCONT && tcgetpgrp(tty) == getppid());
+    CHECK(write(fd, "B", 1) == 1 && close(tty) == 0);
+}
+
+static bool
+resume_reader(struct monitor_closure *mc, struct exec_closure *ec, int evidence)
+{
+    const int tty = io_fds[SFD_FOLLOWER];
+    siginfo_t info;
+    sigset_t set, saved;
+    char byte;
+    int rc;
+
+    /* The parent side models an already foreground, raw user terminal.
+     * The command-side PTY and both process groups are real. */
+    ec->foreground = ec->term_raw = true;
+    mc->cmnd_pgrp = mc->cmnd_pid;
+    CHECK(tcgetpgrp(tty) == mc->mon_pgrp && mc->mon_pgrp == getpid());
+    CHECK(write(evidence, "T", 1) == 1);
+    do {
+        rc = waitid(P_PID, mc->cmnd_pid, &info, WSTOPPED | WEXITED | WNOWAIT);
+    } while (rc == -1 && errno == EINTR);
+    CHECK(rc == 0 && info.si_pid == mc->cmnd_pid && info.si_code == CLD_STOPPED &&
+        info.si_status == SIGTTIN);
+    /* Leave waitpid and the stopped status message to sudo. */
+    CHECK(sudo_ev_loop(mc->evbase, SUDO_EVLOOP_ONCE) == 0);
+    CHECK(mc->cstat->type == CMD_INVALID && mc->cmnd_pgrp == mc->cmnd_pid);
+    CHECK(sudo_ev_loop(ec->evbase, SUDO_EVLOOP_ONCE) == 0);
+    struct monitor_message *msg = TAILQ_FIRST(&monitor_messages);
+    CHECK(msg && msg->cstat.type == CMD_SIGNO && msg->cstat.val == SIGCONT_FG);
+    CHECK(sudo_ev_loop(ec->evbase, SUDO_EVLOOP_ONCE) == 0 && TAILQ_EMPTY(&monitor_messages));
+    CHECK(sudo_ev_loop(mc->evbase, SUDO_EVLOOP_ONCE) == 0);
+    CHECK(tcgetpgrp(tty) == mc->cmnd_pid);
+    CHECK(write(io_fds[SFD_LEADER], "F", 1) == 1);
+    bool foreground = read_evidence(evidence, &byte, 1) && byte == 'F';
+
+    /* The monitor must be able to reclaim the tty from the background. */
+    CHECK(sigemptyset(&set) == 0 && sigaddset(&set, SIGTTOU) == 0 &&
+        sigprocmask(SIG_BLOCK, &set, &saved) == 0);
+    schedule_signal(ec, SIGCONT_BG);
+    CHECK(sudo_ev_loop(ec->evbase, SUDO_EVLOOP_ONCE) == 0 && TAILQ_EMPTY(&monitor_messages));
+    CHECK(sudo_ev_loop(mc->evbase, SUDO_EVLOOP_ONCE) == 0);
+    CHECK(sigprocmask(SIG_SETMASK, &saved, NULL) == 0);
+    CHECK(tcgetpgrp(tty) == mc->mon_pgrp);
+    bool background = read_evidence(evidence, &byte, 1) && byte == 'B';
+    CHECK(ec->cstat->type == CMD_INVALID && mc->cstat->type == CMD_INVALID);
+    return foreground && background;
+}
+#endif
+
 /* Only the replacement joins this group. Never signal the invoking group. */
 void
 monitor_replacement(int fd)
@@ -148,6 +240,10 @@ monitor_replacement(int fd)
         CHECK(sigwait(&blocked, &signo) == 0);
         CHECK(write(fd, &signo, sizeof(signo)) == sizeof(signo));
     }
+#ifdef DARLING_TEST_SUDO_MONITOR
+    CHECK(read(fd, &step, 1) == 1 && step == 'T');
+    read_from_background(fd);
+#endif
     CHECK(read(STDIN_FILENO, &step, 1) == 1 && step == 'Q');
 }
 
@@ -180,6 +276,10 @@ forward_signals(struct monitor_closure *mc, struct exec_closure *ec, int parent,
             break;
         }
     }
+#ifdef DARLING_TEST_SUDO_MONITOR
+    if (ok)
+        ok = resume_reader(mc, ec, evidence);
+#endif
     sudo_ev_free(mc->backchannel_event);
     mc->backchannel_event = NULL;
     sudo_ev_free(ec->fwdchannel_event);
@@ -352,7 +452,18 @@ run_sudo_monitor(int (*caller)(int, bool))
 {
     run_case(CALLER_ERROR, NULL, caller);
     puts("PASS sudo parent received XNU E2BIG despite queued child exit");
+    struct termios term;
+    int *leader = &io_fds[SFD_LEADER], *follower = &io_fds[SFD_FOLLOWER];
+    CHECK(setsid() == getpid());
+    CHECK(openpty(leader, follower, NULL, NULL, NULL) == 0);
+    CHECK(fcntl(*leader, F_SETFD, FD_CLOEXEC) == 0 && fcntl(*follower, F_SETFD, FD_CLOEXEC) == 0);
+    CHECK(pty_make_controlling(ttyname(*follower)) && tcgetattr(*follower, &term) == 0);
+    cfmakeraw(&term);
+    CHECK(tcsetattr(*follower, TCSANOW, &term) == 0);
     run_case(CALLER_RETRY, NULL, caller);
+    CHECK(signal(SIGHUP, SIG_IGN) != SIG_ERR);
+    CHECK(close(*follower) == 0 && close(*leader) == 0);
+    puts("PASS sudo resumed a stopped PTY reader and reclaimed the foreground group");
     puts("PASS sudo monitor observed an open, empty error socket after cancellation");
     puts("PASS sudo monitor observed error socket EOF before replacement exit");
     puts("PASS sudo monitor forwarded both queued signals to the replacement group");
