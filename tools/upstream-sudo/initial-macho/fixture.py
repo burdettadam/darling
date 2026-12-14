@@ -59,6 +59,7 @@ CLOSED_STDERR_OUTPUT = (REPLACEMENT_OUTPUT[0], REPLACEMENT_OUTPUT[1] + ' stderr_
 RETURNING_EXEC_OUTPUT = (REPLACEMENT_OUTPUT[0],
     'MACH_ORDINARY_EXEC_RETURN errno=E2BIG same_pid=1 ids=1 taint_clear=1 streams=1',
     *REPLACEMENT_OUTPUT[1:])
+RETURNING_MARKERS = dict(zip(RETURNING_EXEC_OUTPUT, ('PRE', 'RETURN', 'POST', 'DONE')))
 NATIVE_TRUE = ('actual_server_loop', 'original_child_checkin', 'actual_process_thread',
                'guest_root_credentials', 'selected_owner_retained', 'client_reaped', 'registries_retired')
 CASE_TRUE = ('initial_descriptor_contract', 'independent_startup_observed', 'same_uid_sibling_refused',
@@ -84,6 +85,14 @@ def replacement_output(name):
 
 
 class InitialActor(startup.Actor):
+    _last_returning_marker = None
+
+    def diagnostics(self):
+        value = super().diagnostics()
+        if self._last_returning_marker is not None:
+            value['last_returning_marker'] = self._last_returning_marker
+        return value
+
     def _output_line(self, deadline):
         while b'\n' not in self.pending:
             self._read(deadline)
@@ -100,11 +109,14 @@ class InitialActor(startup.Actor):
             require(marker in RETURNING_EXEC_OUTPUT[:2], 'unknown returning exec guest checkpoint')
             require(self._output_line(deadline).decode('ascii') == marker,
                     'returning exec guest marker is missing, repeated or out of order')
+            # A rejected next record replaces last_record before the caller
+            # can save this marker. Keep just its label for failure diagnostics.
+            self._last_returning_marker = RETURNING_MARKERS[marker]
         raw = self._output_line(deadline)
         # A live marker in the JSON position identifies a missing stage. Use
         # only protocol labels in the error, even when more output is buffered.
         expected = {RETURNING_EXEC_OUTPUT[0]: 'Bind', None: 'BindSent', RETURNING_EXEC_OUTPUT[1]: 'Cancel'}
-        for name, line in zip(('PRE', 'RETURN', 'POST', 'DONE'), RETURNING_EXEC_OUTPUT):
+        for line, name in RETURNING_MARKERS.items():
             require(raw != line.encode('ascii'), f'returning exec received {name} before {expected[marker]} record')
         require(not self.pending, 'startup actor emitted a record before its release gate')
         return self._decode_record(raw)
@@ -124,9 +136,12 @@ class InitialActor(startup.Actor):
         while True:
             raw = self._output_line(deadline)
             if len(markers) < len(expected):
-                require(raw.decode('ascii') == expected[len(markers)],
+                marker = expected[len(markers)]
+                require(raw.decode('ascii') == marker,
                         'ordinary replacement guest marker is missing, repeated or out of order')
-                markers.append(raw.decode('ascii'))
+                markers.append(marker)
+                if name == contract.RETURNING_EXEC_CASE:
+                    self._last_returning_marker = RETURNING_MARKERS[marker]
                 continue
             value = self._decode_record(raw, 'unexpected final ordinary replacement output')
             return value, markers

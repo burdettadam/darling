@@ -119,6 +119,7 @@ def failed_rows(complete, raw):
     actor = object.__new__(f.InitialActor)
     actor.error, actor.pending = raw, raw[:4096]
     actor.last_record = c.encoded(row['native'])
+    actor._last_returning_marker = 'DONE'
     actor.records = []
     actor.output_bytes = len(actor.error) + len(actor.pending) + len(actor.last_record)
     actor._native_exec_observer = None
@@ -214,6 +215,7 @@ class ReturningExecModeledControls(unittest.TestCase):
                 rows = failed_rows(self.result, raw)
                 failed = returning_result(self.binding, rows)
                 self.assertLessEqual(len(c.encoded(failed)), 48 * 1024)
+                self.assertEqual(failed['cases'][-1]['actor_diagnostics']['last_returning_marker'], 'DONE')
                 self.assertEqual(failed['status'], 'failed')
                 for key in ('ordinary_returning_exec_observed', 'initial_macho_joined',
                             'macho_initial_execution_qualified'):
@@ -292,9 +294,14 @@ class ReturningExecModeledControls(unittest.TestCase):
     def actor_for(chunks):
         actor = object.__new__(f.InitialActor)
         actor.pending, actor.records = bytearray(), []
+        actor.error, actor.last_record = b'', b''
+        actor._native_exec_observer = None
+        actor.output_bytes = 0
         remaining = iter(chunks)
         def read(unused_deadline):
-            actor.pending.extend(next(remaining))
+            chunk = next(remaining)
+            actor.pending.extend(chunk)
+            actor.output_bytes += len(chunk)
         actor._read = read
         return actor
 
@@ -325,10 +332,35 @@ class ReturningExecModeledControls(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, '^returning exec received RETURN before Bind record$'):
                     f.observe_returning_exec_controls(actor, observer, self.row['initial_image_memory_handoff'], result)
                 self.assertEqual(actor.last_record, returned.rstrip(b'\n'))
+                self.assertEqual(actor.diagnostics()['last_returning_marker'], 'PRE')
                 self.assertEqual(result['returning_exec_controls'], {})
                 self.assertFalse(actor.records)
                 actor.release_returning_exec.assert_not_called()
                 self.assertFalse(observer.mock_calls)
+
+    def test_returning_marker_survives_rejected_control_or_final_record(self):
+        pre, returned, post, done = [(line + '\n').encode() for line in f.RETURNING_EXEC_OUTPUT]
+        rejected = b'invalid record\n'
+        for chunks, label in (([returned, rejected], 'RETURN'), ([post + rejected], 'POST'),
+                              ([post, done + rejected], 'DONE')):
+            with self.subTest(label=label):
+                actor = self.actor_for(chunks)
+                with self.assertRaises(ValueError):
+                    if label == 'RETURN':
+                        actor.receive_returning_exec_stage(marker=f.RETURNING_EXEC_OUTPUT[1])
+                    else:
+                        actor.receive_replacement(name=c.RETURNING_EXEC_CASE,
+                                                  prefix_markers=f.RETURNING_EXEC_OUTPUT[:2])
+                diagnostic = actor.diagnostics()
+                self.assertEqual(diagnostic['last_returning_marker'], label)
+                self.assertEqual(diagnostic['last_record']['text'], 'invalid record')
+                self.assertFalse(actor.records)
+
+        for name, wire in ((c.RETURNING_EXEC_CASE, returned), (c.REPLACEMENT_CASE, pre + rejected)):
+            actor = self.actor_for([wire])
+            with self.assertRaises(ValueError):
+                actor.receive_replacement(name=name)
+            self.assertNotIn('last_returning_marker', actor.diagnostics())
 
     def test_known_markers_identify_later_missing_records_without_echoing_payloads(self):
         pre, returned, post, done = [(line + '\n').encode() for line in f.RETURNING_EXEC_OUTPUT]
