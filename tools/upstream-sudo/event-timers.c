@@ -61,6 +61,29 @@ struct wakeup {
     bool received;
 };
 
+static volatile sig_atomic_t prior_called;
+
+static void
+prior_handler(int signo)
+{
+    prior_called = signo;
+}
+
+static void
+check_restored_handler(void)
+{
+    struct sigaction restored;
+
+    CHECK(sigaction(SIGALRM, NULL, &restored) == 0);
+    CHECK(restored.sa_handler == prior_handler);
+    CHECK((restored.sa_flags & (SA_SIGINFO | SA_RESTART)) == 0);
+    CHECK(sigismember(&restored.sa_mask, SIGUSR2) == 1);
+    CHECK(sigismember(&restored.sa_mask, SIGUSR1) == 0);
+    CHECK(prior_called == 0);
+    CHECK(raise(SIGALRM) == 0 && prior_called == SIGALRM);
+    prior_called = 0;
+}
+
 static void
 on_alarm(int signo, int what, void *closure)
 {
@@ -87,12 +110,21 @@ on_read(int fd, int what, void *closure)
 }
 
 static void
-check_alarm_wakeup(struct sudo_event_base *base)
+check_alarm_wakeup(void)
 {
     const struct itimerval alarm = { .it_value = { 0, 10000 } };
     const struct timespec limit = { 1, 0 };
     struct wakeup state = { 0 };
+    struct sigaction prior = { 0 }, original, active;
+    struct sudo_event_base *base = sudo_ev_base_alloc();
     struct sudo_event *signal_event, *reader;
+
+    CHECK(base != NULL);
+    /* Give the event library a distinct handler and mask to save. */
+    prior.sa_handler = prior_handler;
+    CHECK(sigemptyset(&prior.sa_mask) == 0);
+    CHECK(sigaddset(&prior.sa_mask, SIGUSR2) == 0);
+    CHECK(sigaction(SIGALRM, &prior, &original) == 0);
 
     /* Like exec_pty, use sudo's signal pipe and SIGINFO callback. */
     CHECK(pipe(state.pipefd) == 0);
@@ -107,8 +139,17 @@ check_alarm_wakeup(struct sudo_event_base *base)
     CHECK(sudo_ev_del(base, signal_event) == 0);
     CHECK(sudo_ev_dispatch(base) == 1 && state.received);
     CHECK(sudo_ev_pending(reader, SUDO_EV_TIMEOUT, NULL) == 0);
+    check_restored_handler();
+
+    /* free_exec_closure frees the base while its signal event is registered. */
+    CHECK(sudo_ev_add(base, signal_event, NULL, false) == 0);
+    CHECK(sigaction(SIGALRM, NULL, &active) == 0);
+    CHECK((active.sa_flags & (SA_SIGINFO | SA_RESTART)) == (SA_SIGINFO | SA_RESTART));
+    sudo_ev_base_free(base);
     sudo_ev_free(reader);
     sudo_ev_free(signal_event);
+    check_restored_handler();
+    CHECK(sigaction(SIGALRM, &original, NULL) == 0);
     close(state.pipefd[0]);
     close(state.pipefd[1]);
 }
@@ -163,8 +204,8 @@ main(void)
     sudo_ev_free(a);
     sudo_ev_free(b);
     sudo_ev_free(c);
-    check_alarm_wakeup(base);
     sudo_ev_base_free(base);
-    puts("PASS event timers, alarm notification and read readiness");
+    check_alarm_wakeup();
+    puts("PASS event timers, alarm notification, read readiness and handler restoration");
     return 0;
 }
