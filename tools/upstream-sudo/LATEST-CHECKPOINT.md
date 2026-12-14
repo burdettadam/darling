@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Restore the user terminal while the sudo relay is stopped
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `e6ef99df5d1c4a83292aabdebabdd74c8d699892`](https://github.com/burdettadam/darling/commit/e6ef99df5d1c4a83292aabdebabdd74c8d699892)
+retains XNU `3780d5dc828ff5981409d0b9e8cfa3e43c877c46` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [relay test](event-relay.c) calls unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` in a private process group.
+  A supervisor observes two SIGTSTP stops, checks flushed output and
+  restored terminal flags, and changes the erase character before each
+  SIGCONT. The command PTY must receive each update. The output reader
+  runs in both modes and user input resumes only in the foreground.
+- 128 native trials and 64 more through a local Darling libc and XNU
+  adapter passed. Half of each series used ASan/UBSan. Twelve controls
+  detected a missing foreground handoff, setting change or reader restart.
+
+The fixture supplies the stop reason directly to sudo's PTY suspension
+routine. Linux provides the terminal and signal delivery. No guest or
+installed CLI ran. Live report size, returning exec, cancellation and retry,
+retirement, guest signal routing, provider review and qualification remain open.
+
 ## 2026-12-14 · Keep build evidence in tight returning reports
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
