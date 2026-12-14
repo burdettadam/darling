@@ -96,6 +96,23 @@ class Manifest(unittest.TestCase):
                 path.write_bytes(original)
         self.verify()
 
+    def test_changed_runtime_names_only_affected_required_paths(self):
+        self.create()
+        for name in ('libexec/darling/usr/lib/dyld', 'bin/darlingserver'):
+            (self.prefix / name).write_bytes(b'changed after build')
+        result = self.verify(check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stderr.strip(),
+                         'Runtime hash mismatch for bin/darlingserver, libexec/darling/usr/lib/dyld')
+
+    def test_non_file_receipt_difference_still_fails(self):
+        receipt = self.create()
+        receipt['runtime']['unexpected'] = True
+        self.receipt.write_text(json.dumps(receipt))
+        result = self.verify(check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Source or installed runtime differs', result.stderr)
+
     def test_missing_file_incomplete_receipt_and_path_escape_fail(self):
         receipt = self.create()
         file = self.prefix / module.RUNTIME_FILES[-1]
@@ -178,7 +195,9 @@ class Manifest(unittest.TestCase):
                     target.write_bytes(b'different guest shell target')
                 else:
                     target.unlink()
-                self.assertNotEqual(self.verify(check=False).returncode, 0)
+                result = self.verify(check=False)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(name, result.stderr)
         target.write_bytes(original)
         self.verify()
 

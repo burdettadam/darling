@@ -120,6 +120,10 @@ def main():
             raise ValueError('Receipt omits required runtime files')
         actual = record(args, expected['darling']['commit'], expected['sudo']['commit'], files)
         if actual != expected:
+            changed = [name for name in sorted(RUNTIME_FILES)
+                       if actual['runtime']['files'][name] != files[name]]
+            if changed:
+                raise ValueError('Runtime hash mismatch for ' + ', '.join(changed))
             raise ValueError('Source or installed runtime differs from the build receipt')
         print('Verified source revisions, recursive gitlinks, and installed runtime hashes')
 
