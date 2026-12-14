@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Server cancellation during selected caller retry
+
+[`b6b12b9249c65279f51c67a486f9e936be3c573f`](https://github.com/burdettadam/darling/commit/b6b12b9249c65279f51c67a486f9e936be3c573f)
+follows `782ed438113d8745f2676f75751375aee233ec25` on the diagnostics branch.
+Server remains `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9` and XNU remains
+`dc413950e4cabb4b059b0405bc37a1a1995244b7`. Only tests and documentation changed.
+
+The [selected retry control](../../tests/mldr/xnu-exec-transition.md#selected-ordinary-retry)
+now calls the pinned Server's actual `noteExecFailed` and `cancelExecCheckout`
+methods. Listener-first retirement after refused Bind allowed an idempotent
+cancel. After Linux returned `E2BIG`, explicit cancellation closed the Server's
+image and environment references outside the observed locks. The delayed
+first-attempt callback left the pending retry intact.
+
+Selected (18) and default (167) caller checks passed in both ordinary and
+non-PIE ASan/UBSan runs. Three temporary negative controls caught skipped
+retirement by either method and delivery of the wrong delayed attempt ID.
+Server attempt (289), transport (463) and constructor (61) checks passed.
+
+**NOT_QUALIFIED**. Pending state, scheduling and RPC delivery were modeled
+in process. The fixed VM still needs to show the actual acknowledgement,
+guest return and retry, complete receipt and cleanup. End-to-end unchanged
+sudo evidence and review remain open. Production sudo and restricted startup
+stay disabled.
+
 ## 2026-12-13 · Selected exec retry and sealed guest environment
 
 [`dd79f0c16c6a9c59a273234d1b07230461190716`](https://github.com/burdettadam/darling/commit/dd79f0c16c6a9c59a273234d1b07230461190716)
