@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Inspect the uninstalled sudoers bundle
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `570434eb14a43e600e909a7cc433c26a35165da7`](https://github.com/burdettadam/darling/commit/570434eb14a43e600e909a7cc433c26a35165da7)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [Darwin link diagnostic](../../tests/mldr/exec-transition.md) accepts
+  `--sudoers` for the unmodified sudo build at
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`. It reads the bundle and
+  libtool metadata without loading the plugin. Both layouts matched the
+  three named plugin exports, seven direct library paths and 325 imports
+  across six named providers. libutil is a load-only dependency here.
+- Each layout rejected 46 simulated metadata, event and binding mismatches
+  plus six missing-provider cases where the symbol list also lost imports.
+  The cached profiles based on `f810128d7feec690f38f55ed6decb31e05319217`
+  rebuilt 51 XNU and 68 loader objects each. Kernel and dyld import and
+  export sets were unchanged. Both layouts passed with the refreshed kernel.
+
+This does not verify runtime provider selection or plugin behavior.
+Authorization requires separate review. Guest report size, returning exec,
+cancellation and retry, child retirement, installed CLI testing and
+qualification remain open.
+
 ## 2026-12-14 · Fit mixed retirement histories into the guest report
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
