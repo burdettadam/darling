@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · System-prefix sudo build and layout checks
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No authorization changes.
+
+[Darling `2c6567b55f3c674a195e1889fec5c9279253dae5`](https://github.com/burdettadam/darling/commit/2c6567b55f3c674a195e1889fec5c9279253dae5)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Cross-compiled unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  with the system recipe and the same cached Darling toolchain used for
+  the isolated build. All 17 products agreed on library IDs, load paths,
+  command types and versions after accounting for the prefix difference.
+  The system CLI referenced `/usr/libexec/sudo/libsudo_util.0.dylib`.
+  All 348 references across 43 libraries resolved in scratch copies.
+- The [parser link check](../../tests/mldr/exec-transition.md) previously
+  accepted a complete build from the opposite layout. It now honors an
+  explicit `SUDO_LAYOUT`. Both builds matched all 49 symbol classifications.
+  Ten layout cases, six mixed combinations and twelve earlier negative
+  controls passed.
+
+No install, signing or guest execution took place. Installed CLI behavior,
+guest returning exec, cancellation and retry, child retirement, provider
+review and qualification remain open.
+
 ## 2026-12-14 · Unmodified sudo CLI library paths
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
