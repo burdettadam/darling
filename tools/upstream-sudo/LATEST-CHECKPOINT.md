@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Retain queued diagnostic output on a failed actor record
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `c696f29d0ad92e7a8ca391506b5a7505cda5773d`](https://github.com/burdettadam/darling/commit/c696f29d0ad92e7a8ca391506b5a7505cda5773d)
+retains XNU `a717f0808e7ed39bff787b5f5e5be2ab1bce37e4` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- A local returning-exec replay rejected RETURN before Bind and captured
+  only 4,096 of 4,138 stderr bytes. The [actor](composefs-backing/startup.py)
+  now takes one nonblocking stderr read on request before failure cleanup.
+  Startup, Server and initial Mach-O failures opt in. The same replay kept
+  all 4,138 bytes, the PRE marker and the original refusal.
+- Only already queued bytes within the shared 128 KiB limit are eligible.
+  No observer dispatch, retry release or additional wait occurs. The 8 KiB
+  preview and 48 KiB returning result limits are unchanged.
+- All 288 focused checks passed. In 64 repeated pipe tests no children or
+  additional descriptors remained. Direct and simulated Actions logger
+  replays recovered a 38,159-byte modeled failure exactly.
+- Five of 90 VM inputs changed. The digest is
+  `ec1cdc9fe63042869550cd1dc1cdf5976c68f63f6cff2baf62e2a624bae36846`. The 122
+  Server inputs were unchanged.
+
+Linux supplied the pipes. This did not run a guest. Receipt size, returning
+exec, cancellation and retry, child retirement in the VM, installed CLI
+testing, provider review and qualification remain open.
+
 ## 2026-12-14 · Fit short startup traces alongside full component budgets
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
