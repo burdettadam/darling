@@ -779,33 +779,59 @@ char** mldr_test_guest_env;
 
 int main(int argc, char** argv) {
     original_environ = environ;
-#ifdef MLDR_TEST_SUDO_ARGS
-    if (argc > 1 && !strcmp(argv[0], "mldr!/guest/sudo")) {
-        extern int check_sudo_args(int, char**);
+#if defined(MLDR_TEST_SUDO_ARGS) || defined(MLDR_TEST_SUDO_CLI)
+    bool visudo = false;
+#ifdef MLDR_TEST_SUDO_CLI
+    visudo = argc > 1 && !strcmp(argv[0], "mldr!/guest/visudo");
+#endif
+    if (argc > 1 && (visudo || !strcmp(argv[0], "mldr!/guest/sudo"))) {
         char invocation[256];
-        require(strlen(argv[1]) < sizeof(invocation), "bounded parser invocation name");
+        require(strlen(argv[1]) < sizeof(invocation), "bounded sudo invocation name");
         strcpy(invocation, argv[1]);
         reset(NULL, true);
         native_environment[environment_count] = "NATIVE_ONLY=extra";
         native_environment[environment_count + 1] = NULL;
+#ifdef MLDR_TEST_SUDO_CLI
+        add_environment("LC_ALL=C");
+#else
         add_environment("LABEL=two words=three");
         add_environment("EMPTY=");
         add_environment("LABEL=second");
+#endif
         invoke_loader(argc, argv);
         require(guest_started && arguments_ok && !strcmp(events, INITIAL_LAUNCH_EVENTS),
-                "ordinary startup reached the host parser boundary");
+                "ordinary startup reached the host sudo fixture");
         unsigned long* words = (unsigned long*)mldr_load_results.stack_top;
-        require(words[1] == (unsigned long)(argc - 1), "parser argument count");
+        require(words[1] == (unsigned long)(argc - 1), "sudo argument count");
         char** args = (char**)&words[2];
-        mldr_test_guest_env = args + argc;
+        char** env = args + argc;
         require(mldr_load_results.envc <= environment_count &&
-                !mldr_test_guest_env[mldr_load_results.envc], "terminated guest environment");
-        char** apple = mldr_test_guest_env + mldr_load_results.envc + 1;
+                !env[mldr_load_results.envc], "terminated guest environment");
+        char** apple = env + mldr_load_results.envc + 1;
         require(args[0] && !strcmp(args[0], invocation), "loader preserves the invocation name");
-        require(apple[0] && !strcmp(apple[0], "executable_path=/guest/sudo"),
+        require(apple[0] && !strcmp(apple[0], visudo ? "executable_path=/guest/visudo" : "executable_path=/guest/sudo"),
                 "loader executable path is independent of the invocation name");
         require(getenv("NATIVE_ONLY") && !getenv("LABEL"), "distinct native environment");
+#ifdef MLDR_TEST_SUDO_CLI
+        /* The loader stops at controlled entry. Give the exact vectors to
+         * the uninstalled Linux programs without linking any test doubles. */
+        require(getuid() && geteuid() && prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0) == 1,
+                "native CLI controls require unprivileged no-new-privileges execution");
+        require(argc == 3 && args[1] && !args[2] &&
+                (!strcmp(args[1], "--version") || !strcmp(args[1], "-V") ||
+                 (visudo && (!strcmp(args[1], "--help") || !strcmp(args[1], "-h")))),
+                "only the CLI version and visudo help controls are supported");
+        require(mldr_load_results.envc == 3 && !strcmp(env[0], "KEEP_ONE=first") &&
+                !strcmp(env[1], "KEEP_TWO=second") && !strcmp(env[2], "LC_ALL=C"),
+                "native CLI receives only the synthetic guest environment");
+        execve(visudo ? "./plugins/sudoers/visudo" : "./src/sudo", args, env);
+        perror("execve native CLI");
+        return 127;
+#else
+        extern int check_sudo_args(int, char**);
+        mldr_test_guest_env = env;
         return check_sudo_args(argc - 1, args);
+#endif
     }
 #endif
     if (argc > 1 && !strcmp(argv[1], "--retry-carrier")) {

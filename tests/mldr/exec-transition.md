@@ -116,7 +116,9 @@ outside the checkout. From the Darling root on Linux run
 host_build=$(mktemp -d)
 (
     cd "$host_build" &&
-    "$SUDO_SRC/configure" --disable-poll --disable-shared --prefix="$host_build/unused" &&
+    mkdir empty &&
+    "$SUDO_SRC/configure" --disable-poll --disable-shared --prefix="$host_build/unused" \
+        --sysconfdir="$host_build/empty" &&
     make -C lib/util libsudo_util.la
 ) &&
 python3 -I -B tests/mldr/run-exec-transition.py --sudo-parser "$SUDO_SRC" "$host_build"
@@ -138,7 +140,34 @@ must report a read error (exit 5). The probe uses `fdopen` on a close-on-exec
 duplicate of stdin and checks that `fclose` retires only the duplicate.
 It reads no system configuration.
 
-The test also compiles upstream `env_hooks.c` and `hooks.c` with no hooks
+To check the full Linux programs, use the same fresh build with the empty
+configuration directory. Run as an ordinary user inside an offline container
+with all capabilities dropped and `no-new-privileges` set. Keep the build
+uninstalled and use the pinned source. From the Darling root run
+
+```sh
+(
+    set -e
+    cd "$host_build"
+    for d in lib/eventlog lib/iolog lib/protobuf-c lib/logsrv; do
+        make -C "$d"
+    done
+    make -C plugins/sudoers sudoers.la visudo
+    make -C src sudo
+) &&
+python3 -I -B tests/mldr/run-exec-transition.py --sudo-host-cli "$host_build"
+```
+
+The optional fixture passes the loader's argument and environment vectors
+to the two native executables via Linux `execve`. It checks bare names and
+the `/usr` and `/opt/sudo-upstream` invocation paths. Both version flags
+must produce sudo's no-new-privileges refusal with exit 1 and empty stdout.
+Visudo must return the configured version and grammar version, and its two
+help forms must agree. The test requests no command or editor. Linux
+supplies a fresh process stack and libc. Guest process startup, Darwin dyld
+bindings, installed paths and policy remain outside this check.
+
+The separate `--sudo-parser` test also compiles upstream `env_hooks.c` and `hooks.c` with no hooks
 registered. The parser's `getenv` reads the environment on the loader stack.
 The fixture renames the environment functions and pointer so the loader
 keeps its own libc environment. Fixed synthetic entries exercise named

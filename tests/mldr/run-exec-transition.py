@@ -5,6 +5,7 @@ import argparse
 import os
 import re
 import shlex
+import stat
 import subprocess
 import tempfile
 
@@ -198,6 +199,55 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
     print(f'loader sudo parser checks={checks} (host only, {provider} getopt_long)')
 
 
+def sudo_cli_controls(command, helper, fixture, work, build):
+    """Pass loader vectors to unmodified, uninstalled Linux executables."""
+    build = build.resolve(strict=True)
+    for path in (build / 'src/sudo', build / 'plugins/sudoers/visudo'):
+        info = path.lstat()
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or
+                info.st_mode & (stat.S_ISUID | stat.S_ISGID)):
+            raise ValueError(f'expected a user-owned, non-set-ID build output at {path}')
+        with path.open('rb') as stream:
+            if stream.read(4) != b'\x7fELF':
+                raise ValueError(f'expected a native Linux executable at {path}')
+    version = re.findall(rb'^#define PACKAGE_VERSION "([^"]+)"$', (build / 'config.h').read_bytes(), re.M)
+    if len(version) != 1:
+        raise ValueError('expected one package version in the host configuration')
+    binary = work / 'sudo-cli-test'
+    subprocess.run(command + helper + ['-DMLDR_TEST_SUDO_CLI', str(fixture), '-o', str(binary)],
+                   check=True, timeout=30)
+
+    def run(name, invocation, option):
+        result = subprocess.run(['mldr!/guest/' + name, invocation, option], executable=binary,
+                                cwd=build, env={'LC_ALL': 'C'}, stdin=subprocess.DEVNULL,
+                                capture_output=True, timeout=10)
+        if name == 'sudo':
+            if (result.returncode != 1 or result.stdout or
+                    not result.stderr.startswith(b'sudo: The "no new privileges" flag is set')):
+                raise ValueError(f'expected unprivileged refusal for {invocation} {option}')
+        elif result.returncode or result.stderr:
+            raise ValueError(f'unexpected visudo startup result for {invocation} {option}')
+        return result.stdout, result.stderr
+
+    cases = [('sudo', 'bin', '-V', '--version'),
+             ('visudo', 'sbin', '-V', '--version'),
+             ('visudo', 'sbin', '-h', '--help')]
+    for name, directory, short, long in cases:
+        expected = run(name, name, short)
+        if name == 'visudo' and short == '-V':
+            if not re.fullmatch(rb'visudo version ' + re.escape(version[0]) +
+                                rb'\nvisudo grammar version [0-9]+\n', expected[0]):
+                raise ValueError('unexpected visudo version')
+        if short == '-h' and (b'usage: visudo ' not in expected[0] or b'--version' not in expected[0]):
+            raise ValueError('unexpected visudo help')
+        for prefix in ('/usr', '/opt/sudo-upstream'):
+            invocation = f'{prefix}/{directory}/{name}'
+            for flag in (short, long):
+                if run(name, invocation, flag) != expected:
+                    raise ValueError(f'changed CLI output for {invocation} {flag}')
+    print('loader native CLI: sudo refused, visudo help and version matched both path spellings (Linux only)')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source-root', type=Path, default=Path(__file__).resolve().parents[2])
@@ -205,6 +255,8 @@ def main():
     parser.add_argument('--sanitize', action='store_true')
     parser.add_argument('--sudo-parser', nargs=2, type=Path, metavar=('SOURCE', 'HOST_BUILD'),
                         help='also check a host-configured upstream sudo parser, without running sudo')
+    parser.add_argument('--sudo-host-cli', type=Path, metavar='HOST_BUILD',
+                        help='check uninstalled Linux sudo refusal and visudo help/version under no-new-privileges')
     parser.add_argument('--darling-getopt', action='store_true',
                         help='use Darling libc option and program name routines for --sudo-parser')
     parser.add_argument('--baseline', help='read exact root commit files without moving the checkout')
@@ -290,6 +342,8 @@ def main():
         result = subprocess.run([str(work / 'test')], cwd=work, timeout=20)
         if args.sudo_parser:
             sudo_parser_controls(command, helper, fixture, work, args, sanitize, root)
+        if args.sudo_host_cli:
+            sudo_cli_controls(command, helper, fixture, work, args.sudo_host_cli)
         subprocess.run(command + helper + [str(fixture.with_name('exec_image.c')),
                        str(staged / 'fat_slice.c'), str(staged / 'image_protection.c'),
                        '-o', str(work / 'image-test')], check=True, timeout=30)
