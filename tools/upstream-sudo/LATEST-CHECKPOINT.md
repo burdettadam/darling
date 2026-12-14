@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Reduce startup receipt packing time
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `05d15f00cb5f2f6826784b646632abd09bbd44bd`](https://github.com/burdettadam/darling/commit/05d15f00cb5f2f6826784b646632abd09bbd44bd)
+retains XNU `fa664bdae3589e9de0e979cca8181db1e9803adf` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Startup packing now reuses canonical source encodings within each call.
+  The regression test checks two independently allocated, equal commands.
+  The old encoder serialized each three times. The new one does so once.
+  Candidate measurements, restoration checks and receipt limits are unchanged.
+- Three local models covered 5, 6 and 7 objects per generation with 1, 10
+  and 26 retirement observations respectively. Both receipt stages were
+  byte-identical to the previous encoder in three paired runs per model.
+  Median CPU time for the largest model fell from 3.143 to 0.742 seconds.
+  The startup component occupied 162,152 bytes before namespace packing
+  and 87,112 bytes after it. These are modeled sizes.
+- 176 focused tests passed across startup, server, returning exec, recovery,
+  execution receipts and VM contracts. The VM inventory changed only for
+  startup.py and test-startup-contract.py.
+
+The failed hosted run did not retain its full receipt. Live guest receipt
+size, returning exec, cancellation and retry, child retirement, installed
+CLI testing, runtime provider review and qualification remain open.
+
 ## 2026-12-14 · Exercise child status through the sudo event loop
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
