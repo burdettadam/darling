@@ -1,5 +1,35 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Track the terminal library loaded by the guest shell
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `089cc44b94a1ecf210bda2752cbc4cd6275afe51`](https://github.com/burdettadam/darling/commit/089cc44b94a1ecf210bda2752cbc4cd6275afe51)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [runtime receipt](manifest.py) already covered the shell but omitted
+  `/usr/lib/libncurses.5.4.dylib`. Bash at
+  `24947de540107da49a8e764c30ea53df361f0734` binds six symbols there.
+  The ncurses pin is `8aab5f656c0f7a655180a4a4090d560d4e4f1b5d`.
+  New receipts require that library. Retain older evidence separately.
+- Both layouts of unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  passed [the link check](../../tests/mldr/exec-transition.md#actual-source-controls)
+  with `--stage DESTDIR --all-programs --guest-shell`. Each covered 201
+  shell imports and 4074 undefined symbols across 46 guest libraries.
+  The 45-library check still passed separately. The new mode rejected
+  missing or mismatched images, an escaping shell link, a missing load
+  command and an absent terminal export.
+- The clean checkout passed 12 manifest, seven runtime control and
+  55 package tests. All 52 runtime paths hashed in a temporary tree of
+  non-executable copies from cached builds and refreshed loader objects.
+  No installed receipt or native package qualification was produced.
+
+Guest report size, returning exec, cancellation and retry, child
+retirement, signal delivery, installed CLI behavior, runtime provider
+review and qualification remain open.
+
 ## 2026-12-14 · Cross-check returning report sizes offline
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
