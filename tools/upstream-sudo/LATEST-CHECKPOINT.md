@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Hostname and user information dependencies
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `d81ffcff508347f7e3e32d51415aef73fc1d4810`](https://github.com/burdettadam/darling/commit/d81ffcff508347f7e3e32d51415aef73fc1d4810)
+retains XNU `03709b500b4c7a378671bb6e8fb2ef2093b4a289` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The parser fixture skips user information collection. The link checker
+  now inspects the actual CLI, utility and libc imports separately and
+  checks the expected providers for hostname, working directory, limits,
+  file status and system queries. Both cached Darwin layouts passed with
+  40 parser imports and 47 with the closefrom regression. All 21 simulated
+  missing imports and exports failed at the expected check. This tests
+  staged symbols only. Runtime provider selection remains unverified.
+- An offline host fixture combined the unchanged hostname unit from sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`, the pinned libc unit
+  and Darling's hostname handler with synthetic system data. Seven limit
+  settings each passed lengths 0 through 64 and an injected query error,
+  both normally and under ASan/UBSan. No runtime change was indicated.
+
+Live guest returning exec, cancellation and retry, child retirement,
+installed CLI testing, provider review and qualification remain open.
+
 ## 2026-12-14 · Read-only resource limit reporting
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
