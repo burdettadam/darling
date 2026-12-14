@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Retain all 26 simulated retirement observations
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `9c7ce41b8013ffae30722bafd84a1191e9e4f0da`](https://github.com/burdettadam/darling/commit/9c7ce41b8013ffae30722bafd84a1191e9e4f0da)
+retains XNU `ea4c1315b4e23bf02557b6c0843da0d0d655289e` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- If existing layouts fail, the startup encoder reclaims single-use string
+  entries, assigns shorter indices to frequently used details and groups
+  similarly sized entries for compression. Decoder, wire format, digests,
+  size limits and lifecycle checks are unchanged.
+- The new seven-object regression with precise timings failed on the
+  previous commit. All 175 focused test executions passed with the fix.
+- The historical input with 26 simulated retirement observations per case
+  now fits in 163,471 bytes, down from 166,210. With a modeled 48 KiB
+  returning failure the full namespace took 208,912 bytes and restored
+  exactly. The 22-, 24- and 25-observation layouts stayed byte-identical.
+- Across 24 additional timing and case-order variants, every startup result
+  restored exactly. The largest used 163,692 of 163,840 bytes. Other inputs
+  may still exceed the limit and must fail closed.
+
+The lost hosted result remains unavailable. Live guest returning exec,
+cancellation and retry, child retirement, installed sudo testing, runtime
+provider review and qualification remain open.
+
 ## 2026-12-14 · Preserve terminal settings through sudo PTY operations
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
