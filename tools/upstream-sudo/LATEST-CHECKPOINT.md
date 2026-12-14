@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · PTY output modes and restore
+
+[Darling `3b16de8a14794a1096521f4b98ff3a95ff0a632e`](https://github.com/burdettadam/darling/commit/3b16de8a14794a1096521f4b98ff3a95ff0a632e)
+pins [XNU `519cb3e89f51a6f256dd3dcaeea01d116e8af831`](https://github.com/burdettadam/darling-xnu/commit/519cb3e89f51a6f256dd3dcaeea01d116e8af831).
+Server remains `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+The old conversion lost OCRNL, ONOCR and ONLRET on read and write. Seven
+of eight combinations failed the extended tty-ioctls test. Upstream sudo
+uses these bits both to copy the user terminal to the PTY leader and to
+check for intervening changes before restoring a terminal. The old helper
+lost OCRNL during copy and allowed a later change to be overwritten.
+XNU now translates all three bits in both directions.
+
+On Linux x86_64 the adapted tty-ioctls test and unchanged sudo
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` lib/util/term.c passed 25
+repetitions and an ASan/UBSan run. The two-PTY copy exercised all 32
+combinations with OPOST and ONLCR, window size, control bytes, destination
+tab expansion and four byte-stream checks. Restore left each intervening
+flag change intact and resumed once the settings matched. The selected
+retry checks (18), returning contracts (10) and startup transport (49)
+passed locally.
+
+The harness uses public Darwin layouts, the XNU ioctl handler and local
+adapters for terminal actions and speed accessors. It strips TCSASOFT.
+Guest libc, PTY behavior, returning exec, cancellation/retry and full
+unmodified sudo still need VM evidence. Production sudo and privilege
+activation remain disabled pending qualification and review.
+
 ## 2026-12-13 · Terminal queue selection
 
 [Darling `27af28d90c3818d1a1e298860fbbee63dfaf8985`](https://github.com/burdettadam/darling/commit/27af28d90c3818d1a1e298860fbbee63dfaf8985)
