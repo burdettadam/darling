@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Observe a same-child retry through sudo monitor callbacks
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `9e5ffdfd588dfdb096cebb86652b15cb6f3e6126`](https://github.com/burdettadam/darling/commit/9e5ffdfd588dfdb096cebb86652b15cb6f3e6126)
+retains XNU `fa664bdae3589e9de0e979cca8181db1e9803adf` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- [event-monitor.c](event-monitor.c) retains its two controls and adds a
+  self-exec retry by the same test child. After E2BIG the error socket
+  still had FD_CLOEXEC. A separate pipe reported the original child PID
+  before and after replacement, followed by EOF. Unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` monitor callbacks reported
+  exit 37 and reaped the child once.
+- All 80 native runs and 48 runs with Darling wait, pselect and socket
+  handlers passed, including 24 with ASan and UBSan. Both modes rejected
+  a skipped retry, a direct exit with the expected status, wrong PID,
+  wrong or reversed error records, extra output and a lost error socket.
+  The adapters also rejected changed monitor status and errno.
+
+Linux supplied execve and the test child initiated the retry. Live guest
+return, cancellation and retry, receipt size, child retirement, installed
+CLI testing, provider review and qualification remain open.
+
 ## 2026-12-14 · Preserve the exec error through sudo monitor callbacks
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
