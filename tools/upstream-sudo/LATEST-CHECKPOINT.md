@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Runtime receipt diagnostics and build layout
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `1ee7225ea87c1b427037ddba64102191ce39bbb7`](https://github.com/burdettadam/darling/commit/1ee7225ea87c1b427037ddba64102191ce39bbb7)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Receipt verification now names changed required runtime files in sorted
+  order. All nine manifest tests passed, including simultaneous changes,
+  a changed shell symlink target and unrelated receipt metadata.
+  The receipt format and full comparison are unchanged.
+- A non-executable scratch copy of the focused CLI build at
+  `f810128d7feec690f38f55ed6decb31e05319217` matched all 13 required
+  hashes using the generated install paths. Individual content changes
+  altered only the corresponding digest. All 13 missing paths failed.
+- Across 17 sudo products, 46 Darling libraries, bash and ncurses, 408
+  static library references resolved to 47 paths with matching compatibility
+  versions. Of those paths, 39 under `/usr` and one under `/opt` are
+  outside the 13 required receipt entries.
+
+This checks build products only. No system install, installed receipt or
+guest execution. Complete source inventory, installed runtime validation,
+returning exec, cancellation and retry, child retirement, credential-provider
+review and full qualification remain open.
+
 ## 2026-12-14 · Ordinary loader startup after native layout retry
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
