@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Fit short startup traces alongside full component budgets
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `9d31671a29c26c3d096e0dd52dc166c3b92edcc4`](https://github.com/burdettadam/darling/commit/9d31671a29c26c3d096e0dd52dc166c3b92edcc4)
+retains XNU `a717f0808e7ed39bff787b5f5e5be2ab1bce37e4` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- When short command lists fit the detail table but the full namespace
+  overflowed, the metadata pass repeated the first layout. [Startup
+  packing](composefs-backing/startup.py) now groups instance and publication
+  records on that pass. The wire format, decoder and bounds are unchanged.
+- A six-object model with one retirement observation per case reserved
+  48 KiB for source-FD, 28 KiB for Server and 48 KiB for initial Mach-O.
+  Its namespace shrank from 286,407 to 235,181 bytes under the 256,000-byte
+  limit. Recovery restored the complete modeled failure byte for byte.
+- Six of 36 modeled combinations previously overflowed. All six recovered
+  and the other 30 remained byte-identical. All 186 focused checks passed.
+- Of 90 VM inputs, only startup.py and test-startup-contract.py changed.
+  The digest is `9bf9b8ba8c4586e0091b466a0ffbd9c1ce763af3d4a202523468cdaef97b7d6f`.
+
+The failed hosted run did not preserve its full receipt. These local results
+cannot establish the cause or size of that failure. Live guest receipt size,
+returning exec, cancellation and retry, child retirement, installed CLI
+testing, provider review and qualification remain open.
+
 ## 2026-12-14 · Exercise sudo's PTY output relay through hangup
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
