@@ -258,7 +258,11 @@ class NativeExecObserver:
             number, self._return_pending = self._return_pending, None
             if number == EXECVE_X86_64:
                 result, failed = value
-                require(failed and result == -window['expected_errno'], 'execve error return differs')
+                expected = window['expected_errno']
+                if not failed or result != -expected:
+                    observed = errno.errorcode.get(-result, 'unknown errno') if failed else 'no error'
+                    raise RuntimeError(f'execve error return differs: expected {errno.errorcode[expected]}, '
+                                       f'observed {observed}')
                 window['exit'] = {'wait_status': status, 'stop_index': window['stops'],
                                   'audit_arch': architecture, 'return_value': result, 'is_error': failed}
                 self._set_return_deadline()
@@ -401,6 +405,14 @@ class NativeExecObserver:
                 self._group_stop = False
             self._resume(stopped_signal)
 
+    def _record_failure(self, error):
+        # A later dispatch can only report that the return observer has
+        # already failed. Keep the first cause through unwinding and close.
+        if not self._observe_exec_returns or self._last_error is None:
+            self._last_error = str(error)[:240]
+        if self._return_state == 'armed':
+            self._return_state = 'failed'
+
     def dispatch(self, actor=None, *, holding=False, deadline=None):
         self._thread()
         try:
@@ -426,9 +438,7 @@ class NativeExecObserver:
                 self._status(status, holding)
             return self.active
         except BaseException as error:
-            self._last_error = str(error)[:240]
-            if self._return_state == 'armed':
-                self._return_state = 'failed'
+            self._record_failure(error)
             raise
 
     @contextmanager
@@ -465,9 +475,7 @@ class NativeExecObserver:
             yield generation
         except BaseException as error:
             if self._observe_exec_returns:
-                self._last_error = str(error)[:240]
-                if self._return_state == 'armed':
-                    self._return_state = 'failed'
+                self._record_failure(error)
             raise
         finally:
             if self._attached and self._held and (not self._observe_exec_returns or self._last_error is None):

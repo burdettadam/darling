@@ -497,6 +497,14 @@ class NativeExecControls(unittest.TestCase):
                         fixture.observe_returning_exec_controls(actor, child.observer, initial, result)
                     self.assertEqual(actor.releases, [b'B'])
                     self.assertNotIn('native_exec_return_observation', result)
+                    if failure == 'missing-cancel':
+                        # The native error is real, but cannot stand in for
+                        # the missing Server cancellation acknowledgement.
+                        native = child.observer.exec_return_receipt()
+                        self.assertEqual(native['exit']['return_value'], -errno.E2BIG)
+                        self.assertIs(native['guest_transaction_qualified'], False)
+                    else:
+                        self.assertIn('observed ENOENT', child.observer.diagnostics()['last_error'])
                     continue
                 fixture.observe_returning_exec_controls(actor, child.observer, initial, result)
                 self.assertEqual(actor.releases, [b'B', b'R'])
@@ -511,14 +519,28 @@ class NativeExecControls(unittest.TestCase):
                 self.assertEqual([item['generation'] for item in trace['captures']], [2, 3])
                 fixture.validate_native_exec_return(returned, result['returning_exec_controls'], initial, trace)
 
+    def check_failed_return(self, child, reason):
+        observer = child.observer
+        self.assertEqual(observer.diagnostics()['last_error'], reason)
+        with self.assertRaisesRegex(RuntimeError, 'observer already failed'):
+            observer.dispatch()
+        with self.assertRaisesRegex(RuntimeError, 'no completed execve error-return pair'):
+            observer.exec_return_receipt()
+        observer.close()
+        diagnostic = observer.diagnostics()
+        self.assertEqual(diagnostic['last_error'], reason)
+        self.assertEqual(diagnostic['exec_return_state'], 'failed')
+        self.assertTrue(diagnostic['signal_mask_restored'])
+        self.assertEqual(signal.pthread_sigmask(signal.SIG_BLOCK, set()), child.mask)
+
     def test_exec_return_wrong_real_errno_cannot_complete(self):
         with self.child(observe_exec_returns=True) as child:
             child.execute(); child.capture(1, 0); child.arm_exec_return()
             child.command(b'F')
-            with self.assertRaisesRegex(RuntimeError, 'execve error return differs'):
+            reason = 'execve error return differs: expected E2BIG, observed ENOENT'
+            with self.assertRaisesRegex(RuntimeError, reason):
                 child.output(b'F')
-            with self.assertRaisesRegex(RuntimeError, 'no completed execve error-return pair'):
-                child.observer.exec_return_receipt()
+            self.check_failed_return(child, reason)
 
     def test_exec_return_successful_exec_cannot_supply_error_pair(self):
         with self.child(observe_exec_returns=True) as child:
@@ -534,10 +556,7 @@ class NativeExecControls(unittest.TestCase):
             child.execute(); child.capture(1, 0); child.arm_exec_return(seconds=0.05)
             with self.assertRaisesRegex(RuntimeError, 'exec return window deadline expired'):
                 child.output(b'B', seconds=1)
-            with self.assertRaisesRegex(RuntimeError, 'no completed execve error-return pair'):
-                child.observer.exec_return_receipt()
-            child.observer.close()
-            self.assertEqual(signal.pthread_sigmask(signal.SIG_BLOCK, set()), child.mask)
+            self.check_failed_return(child, 'exec return window deadline expired')
 
     def test_exec_return_abort_retires_child_without_a_pair(self):
         with self.child(observe_exec_returns=True) as child:
