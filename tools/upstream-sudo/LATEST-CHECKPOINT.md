@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Namespace child retirement diagnostics
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. The existing final wait and all retirement
+requirements are unchanged.
+
+[Darling `undefined`](https://github.com/burdettadam/darling/commit/undefined)
+retains XNU `4f3ba31ef4f63056a6a449cbe1cc84fc55204f20` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- A later cleanup error could obscure the final child check. Failed
+  receipts now distinguish `no-status-ready` from `status-collected`.
+  Both outcomes fail retirement. Only these labels can enter the bounded
+  overflow diagnostic. Neither process IDs nor raw wait statuses are added.
+- The new test reproduced both lost observations on the previous commit.
+  It passed after the change. In 75 isolated Linux checks the final wait
+  distinguished a pending child, a child with a collectable exit status and
+  no remaining children. These checks used no guest or mounts.
+- All 162 modeled failure receipts crossed a real pipe and expanded
+  exactly. Of those, 106 initially exceeded 256,000 bytes. The largest
+  final receipt was 255,132 bytes. This combines historical components
+  with modeled observations. It cannot establish the size or cause of
+  the missing receipt from [run 49185866843](https://github.com/burdettadam/darling/actions/runs/49185866843).
+
+Live guest returning exec, cancellation and retry, child retirement,
+installed CLI testing, provider review and qualification remain open.
+
 ## 2026-12-14 · Read-only line streams
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
