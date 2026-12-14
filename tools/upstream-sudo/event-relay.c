@@ -12,7 +12,9 @@
  *   timeout -s KILL 7 ./event-relay
  *
  * The observers check synthetic I/O and window changes without loading
- * an I/O plugin. The test uses its own process group for SIGWINCH.
+ * an I/O plugin. Window changes and job control use a private session.
+ * A second process group exercises suspend_sudo_pty directly, with
+ * this fixture supplying the stop reason in place of a command monitor.
  */
 #include <config.h>
 #include <pty.h>
@@ -20,6 +22,7 @@
 #include <sys/wait.h>
 #include "exec_pty.c"
 #include "exec_iolog.c"
+#include "signal.c"
 
 #define CHECK(expr) do { if (!(expr)) { \
     fprintf(stderr, "FAIL line %d, %s\n", __LINE__, #expr); \
@@ -259,6 +262,79 @@ check_duplex(int slave, int out[2], struct io_buffer *output)
     seen = 0;
 }
 
+/* Act as the shell in our private session. The relay must restore the
+ * user terminal before each stop and check who owns it on each resume. */
+static void
+check_suspend(int slave, int out[2], struct io_buffer *output)
+{
+    struct exec_closure *ec = output->ec;
+    struct io_buffer *in = SLIST_NEXT(output, entries);
+    struct termios user, command, term;
+    sigset_t set, saved;
+    int tty = out[1], status;
+
+    CHECK(getsid(0) == getpid() && tcgetpgrp(tty) == getpid());
+    CHECK(tcgetattr(tty, &user) == 0 && tcgetattr(slave, &command) == 0);
+    /* The supervisor and relay both need to transfer the terminal while
+     * in the background. Only the relay suspends its own process group. */
+    CHECK(sigemptyset(&set) == 0 && sigaddset(&set, SIGTTOU) == 0);
+    CHECK(sigprocmask(SIG_BLOCK, &set, &saved) == 0);
+    pid_t relay = fork();
+    CHECK(relay != -1);
+    if (relay == 0) {
+        alarm(2);
+        CHECK(setpgid(0, 0) == 0 && getpgrp() == getpid());
+        ec->sudo_pid = ec->ppgrp = ec->cmnd_pid = getpid();
+        CHECK(tcsetpgrp(tty, ec->ppgrp) == 0);
+        CHECK(sigdelset(&saved, SIGTSTP) == 0 && sigdelset(&saved, SIGCONT) == 0);
+        CHECK(sigprocmask(SIG_SETMASK, &saved, NULL) == 0);
+        CHECK(check_foreground(ec) == getpid() && ec->foreground);
+        ec->term_raw = sudo_term_raw(tty, 0);
+        CHECK(ec->term_raw && tcgetattr(tty, &term) == 0 && !(term.c_lflag & ICANON));
+        add_io_events(ec);
+        CHECK(sudo_ev_pending(in->revent, SUDO_EV_READ, NULL));
+        for (int pass = 0; pass < 2; pass++) {
+            bool foreground = pass == 1;
+            /* Leave a byte for sudo's nonblocking flush before stopping. */
+            CHECK(write(slave, &payload[pass], 1) == 1);
+            step(output);
+            CHECK(output->len == 1 && !output->off);
+            int resume = suspend_sudo_pty(ec, SIGTSTP);
+            CHECK(resume == (foreground ? SIGCONT_FG : SIGCONT_BG));
+            CHECK(!output->len && !output->off);
+            CHECK(ec->foreground == foreground && ec->term_raw == foreground);
+            CHECK(tcgetattr(tty, &term) == 0 && ((term.c_lflag & ICANON) == 0) == foreground);
+            CHECK(tcgetattr(slave, &term) == 0 && term.c_cc[VERASE] == 8 + pass);
+            add_io_events(ec);
+            CHECK(!!sudo_ev_pending(in->revent, SUDO_EV_READ, NULL) == foreground);
+            CHECK(sudo_ev_pending(output->revent, SUDO_EV_READ, NULL));
+        }
+        CHECK(sudo_term_restore(tty, false));
+        _exit(0);
+    }
+    for (int pass = 0; pass < 2; pass++) {
+        unsigned char byte;
+        CHECK(waitpid(relay, &status, WUNTRACED) == relay);
+        CHECK(WIFSTOPPED(status) && WSTOPSIG(status) == SIGTSTP);
+        readable(out[0]);
+        CHECK(read(out[0], &byte, 1) == 1 && byte == payload[pass]);
+        CHECK(tcgetpgrp(tty) == (pass ? getpid() : relay));
+        CHECK(tcgetattr(tty, &term) == 0 && term.c_lflag == user.c_lflag);
+        if (!pass)
+            CHECK(tcsetpgrp(tty, getpid()) == 0);
+        term.c_cc[VERASE] = 8 + pass;
+        CHECK(tcsetattr(tty, TCSANOW, &term) == 0);
+        if (pass)
+            CHECK(tcsetpgrp(tty, relay) == 0);
+        CHECK(kill(relay, SIGCONT) == 0);
+    }
+    CHECK(waitpid(relay, &status, 0) == relay && WIFEXITED(status) && WEXITSTATUS(status) == 0);
+    CHECK(tcsetpgrp(tty, getpid()) == 0);
+    CHECK(sigprocmask(SIG_SETMASK, &saved, NULL) == 0);
+    CHECK(tcgetattr(tty, &term) == 0 && term.c_lflag == user.c_lflag && term.c_cc[VERASE] == 9);
+    CHECK(tcsetattr(tty, TCSANOW, &user) == 0 && tcsetattr(slave, TCSANOW, &command) == 0);
+}
+
 /* With the actual user terminal role, the writer must remain open. */
 static void
 check_user_tty(int slave, int out[2], struct io_buffer *iob)
@@ -270,6 +346,7 @@ check_user_tty(int slave, int out[2], struct io_buffer *iob)
     CHECK(ioctl(out[1], TIOCSCTTY, 0) == 0);
     ec->ppgrp = getpgrp();
     CHECK(tcgetpgrp(out[1]) == ec->ppgrp);
+    check_suspend(slave, out, iob);
     check_duplex(slave, out, iob);
     CHECK(write(slave, payload, sizeof(data)) == sizeof(data));
     /* Stop after the read callback. Only sudo's final flush should
@@ -375,6 +452,7 @@ main(void)
         result = waitpid(child, &status, 0);
     } while (result == -1 && errno == EINTR);
     CHECK(result == child && WIFEXITED(status) && WEXITSTATUS(status) == 0);
+    puts("PASS sudo PTY relay restored the terminal across background and foreground resumes");
     puts("PASS sudo PTY relay resized, exchanged input and output, and preserved the next line on cleanup");
     return 0;
 }
