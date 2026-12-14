@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Observe monitor EOF while the replacement is live
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `18ee5d0c6df0c7ca081f5708e3a8243538805d9d`](https://github.com/burdettadam/darling/commit/18ee5d0c6df0c7ca081f5708e3a8243538805d9d)
+retains XNU `8618562e2a8b296193929a5787ab440d71c94150` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- A local XNU retry control deliberately held an extra error socket
+  until process exit. The previous monitor test passed. The revised
+  [fixture](event-monitor.c) detected it. Both retry modes now hold the
+  replacement while unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  processes EOF. The test checks descriptor closure and child liveness
+  before release, then checks reaping and the PTY parent's final status.
+- On Linux, 16 [XNU retries](../../tests/mldr/xnu-exec-transition.md#native-sudo-monitor)
+  and 48 translated status trials passed across ordinary and sanitizer
+  builds. Byte-at-a-time observations passed. In 36 standalone fault trials
+  the monitor reaped the child and the test rejected a retained socket,
+  a wrong result or a truncated record.
+- Both cached Darwin layouts linked all 55 monitor imports. No guest ran.
+  The Linux XNU retries used a modeled peer.
+
+Live receipt size, returning exec, cancellation and retry, child retirement
+in the guest, installed CLI testing, runtime provider review and qualification
+remain open.
+
 ## 2026-12-14 · Link the sudo monitor callbacks for Darwin
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
