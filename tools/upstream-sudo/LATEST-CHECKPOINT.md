@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Preserve higher terminal rates in the PTY copy path
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `be23fe9474cca43d5ca7a2e036fcd8d117f22718`](https://github.com/burdettadam/darling/commit/be23fe9474cca43d5ca7a2e036fcd8d117f22718)
+pins [XNU `a717f0808e7ed39bff787b5f5e5be2ab1bce37e4`](https://github.com/burdettadam/darling-xnu/commit/a717f0808e7ed39bff787b5f5e5be2ab1bce37e4)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Linux PTYs exposed twelve fixed rates above 230,400 baud as zero through
+  the old converter. Unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` consequently requested its
+  38,400 fallback. Soft updates preserved the destination speed throughout.
+- A shared mapping now covers all 31 fixed codes, including B0. All 16 PTY
+  rates from 38,400 through 4,000,000 passed reads, sudo copy requests,
+  soft destination preservation, raw mode restoration and direct writes
+  normally and with ASan and UBSan. The 256 output flag combinations passed.
+- The host handler passed 2,885 speed and 28 width checks per build with
+  GCC and Clang, with and without sanitizers. Clang used GCC's sanitizer
+  runtimes. Four Darwin handler objects rebuilt across cached core and CLI
+  profiles based on `f810128d7feec690f38f55ed6decb31e05319217`.
+
+These are numeric termios checks on Linux. Physical serial timing and
+arbitrary device-specific rates were outside the test. Live guest receipt
+size, returning exec, cancellation and retry, child retirement, installed
+CLI testing, provider review and qualification remain open.
+
 ## 2026-12-14 · Read the separate returning result offline
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
