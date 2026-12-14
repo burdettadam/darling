@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Darwin parser link check
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only tests and documentation changed.
+
+[Darling `3b729637d82476f9c1135e80c4aa42bd4b4114f1`](https://github.com/burdettadam/darling/commit/3b729637d82476f9c1135e80c4aa42bd4b4114f1)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [link check](../../tests/mldr/check-sudo-parser-link.py) uses the
+  unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  x86-64 parser, environment hooks, dispatcher and utility dylib.
+  The initial fixture linked without the hooks but imported `getenv`.
+  The actual CLI defines it locally.
+- With both hook objects, the fixture matched the unstripped CLI for
+  all 49 references (9 local and 40 imported). Three negative controls
+  rejected missing hooks or an incorrect comparison binary. All 255 host
+  loader checks and 26 parser cases passed, including ASan/UBSan.
+
+This comparison covers symbol classification. The CLI uses a flat namespace
+and the fixture uses two-level linking. Runtime resolution, guest returning
+exec, cancellation and retry, retirement, installed CLI checks, provider
+review and qualification remain open. No target executable ran.
+
 ## 2026-12-14 · Invocation names on the loader stack
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
