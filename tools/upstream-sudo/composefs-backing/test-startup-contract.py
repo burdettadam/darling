@@ -668,7 +668,8 @@ class ExactDetailCompaction(unittest.TestCase):
     def test_full_retirement_and_returning_failure_fit_the_same_namespace(self):
         # With one more shared object the original flat estimate left too
         # little space for launch commands, even after their children moved.
-        for count in (5, 6):
+        # Seven objects also need publication records grouped before lists.
+        for count in (5, 6, 7):
             with self.subTest(objects=count):
                 self.check_full_retirement_namespace(count)
 

@@ -75,7 +75,7 @@ DETAIL_FIELDS = ('build', 'external_objects', 'command', 'commands', 'instance',
                  'remove_ref', 'live_gc', 'retired_gc', 'namespace_only_gc', 'selector')
 
 
-def compact_details(value, *, group_commands=False):
+def compact_details(value, *, group_commands=False, metadata_first=False):
     require('detail_table' not in value, 'startup detail table already exists')
     counts, originals = Counter(), {}
     def visit(item):
@@ -124,10 +124,12 @@ def compact_details(value, *, group_commands=False):
     if group_commands:
         # Unique command lists still share paths and argument structure when
         # compressed together. Store whole lists, never nested references.
-        def command_values(field):
-            return originals.keys() & {encoded(row[field]) for row in value['cases'].values() if field in row}
+        def field_values(field, rows):
+            return originals.keys() & {encoded(row[field]) for row in rows
+                                       if isinstance(row, dict) and field in row}
 
-        commands = command_values('commands')
+        rows = value['cases'].values()
+        commands = field_values('commands', rows)
         grouped, _ = pack(chosen | commands)
         table = grouped['detail_table']
         if len(table) > MAX_DETAIL_ENTRIES or len(encoded(table)) > MAX_RESULT:
@@ -135,7 +137,14 @@ def compact_details(value, *, group_commands=False):
             # referenced only inside them. Measure the actual table again
             # before using the remaining space for single launch commands.
             grouped, _ = pack(chosen)
-            for candidates in (commands, command_values('command')):
+            groups = [commands, field_values('command', rows)]
+            if metadata_first:
+                # Long probe lists compete with smaller per-case records.
+                # Group those records first so their common structure can
+                # compress together without moving any lifecycle outcomes.
+                selectors = (row.get('selector') for row in rows)
+                groups[:0] = [field_values('instance', rows), field_values('publication', selectors)]
+            for candidates in groups:
                 table = grouped['detail_table']
                 remaining = MAX_RESULT - len(encoded(table))
                 slots = MAX_DETAIL_ENTRIES - len(table)
@@ -229,18 +238,19 @@ def _pack_inline_commands(value):
 def fit_startup_details(value, budget):
     """Try lossless provenance packing against the remaining namespace budget."""
     original = expanded_details(value)
-    candidate = compact_details(dict(original), group_commands=True)
-    table = candidate['detail_table']
-    if len(table) > MAX_DETAIL_ENTRIES or len(encoded(table)) > MAX_RESULT:
-        return value
-    compact_detail_table(candidate, budget=budget)
-    if len(encoded(candidate)) > budget:
-        candidate = _pack_inline_commands(value)
-    if len(encoded(candidate)) > budget:
-        return value
-    require(encoded(expanded_details(candidate)) == encoded(original),
-            'startup command regrouping changed measured evidence')
-    return candidate
+    for metadata_first in (False, True):
+        candidate = compact_details(dict(original), group_commands=True, metadata_first=metadata_first)
+        table = candidate['detail_table']
+        if len(table) > MAX_DETAIL_ENTRIES or len(encoded(table)) > MAX_RESULT:
+            return value
+        compact_detail_table(candidate, budget=budget)
+        if not metadata_first and len(encoded(candidate)) > budget:
+            candidate = _pack_inline_commands(value)
+        if len(encoded(candidate)) <= budget:
+            require(encoded(expanded_details(candidate)) == encoded(original),
+                    'startup command regrouping changed measured evidence')
+            return candidate
+    return value
 
 
 def bounded_startup_result(original):
