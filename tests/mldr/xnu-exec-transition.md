@@ -167,6 +167,24 @@ pointer arrays, their terminators and the following Apple metadata.
 layouts, comparing relocated strings in guest memory. The full guest
 loader and guest entry still require the fixed VM.
 
+### Exec error socket
+
+```sh
+python3 -I -B tests/mldr/run-xnu-exec-transition.py --selected-retry --error-socket
+```
+
+This host control runs both retirement orders with a separate Unix stream
+socket like the one used by sudo's PTY monitor. The parent sends a NUL
+startup byte. After the oversized invocation returns, the caller checks
+that the socket still has `FD_CLOEXEC` and sends the native integer errno
+after removing the fixture's conversion bias. The parent requires exactly
+`E2BIG` and then EOF while the replacement is still alive.
+
+The retry and final release bytes are test synchronization. Sudo normally
+reports the error and exits. This option exercises the existing self-exec
+fixture without starting sudo or a guest. Run it separately from
+`--observe-retry`.
+
 The fixture sets up a single pending attempt and uses the Server's
 `ReadableObject::pin` for its own image reference and, after successful Bind,
 the sealed environment. It observes a readable listener with a closed writer

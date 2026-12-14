@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Build the actual XNU exec caller with controlled host boundaries."""
 import argparse
+import errno
 import hashlib
 import importlib.util
 import os
 from pathlib import Path
 import re
 import shlex
+import socket
+import struct
 import subprocess
 import tempfile
 
@@ -58,6 +61,38 @@ def retirement_objects(root, work, sanitize):
     return [str(work / (src.stem + ".o")) for src in sources]
 
 
+def error_socket_retry(command):
+    """Keep the replacement alive until the parent sees close-on-exec EOF."""
+    monitor, child = socket.socketpair()
+    with monitor, child, subprocess.Popen(command, stdin=subprocess.PIPE,
+                                          pass_fds=(child.fileno(),)) as proc:
+        try:
+            monitor.settimeout(5)
+            proc.stdin.write(struct.pack("@i", child.fileno()))
+            proc.stdin.flush()
+            child.close()
+            monitor.sendall(b"\0")
+            expected = struct.pack("@i", errno.E2BIG)
+            with monitor.makefile("rb") as errors:
+                if errors.read(len(expected)) != expected:
+                    raise RuntimeError("missing or incorrect exec errno before retry")
+                monitor.sendall(b"R")
+                try:
+                    extra = errors.read(1)
+                except socket.timeout as exc:
+                    raise RuntimeError("error socket remained open during retry") from exc
+                if extra or proc.poll() is not None:
+                    raise RuntimeError("expected error socket EOF before replacement exit")
+            proc.stdin.write(b"Q")
+            proc.stdin.flush()
+            if proc.wait(timeout=5):
+                raise RuntimeError("replacement failed after error socket EOF")
+        except BaseException:
+            proc.kill()
+            raise
+    print("PASS: error socket survived E2BIG and closed on successful retry")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cc", default=os.environ.get("CC", "cc"))
@@ -66,11 +101,16 @@ def main():
     parser.add_argument("--sanitize", action="store_true")
     parser.add_argument("--selected-retry", action="store_true",
                         help="exercise the selected ordinary caller and real environment capture")
-    parser.add_argument("--observe-retry", action="store_true",
-                        help="require an independent Linux x86_64 exec return on the selected retry")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--error-socket", action="store_true",
+                      help="check exec errno delivery and close-on-exec during selected retry")
+    mode.add_argument("--observe-retry", action="store_true",
+                      help="require an independent Linux x86_64 exec return on the selected retry")
     args = parser.parse_args()
     if args.observe_retry and not args.selected_retry:
         parser.error("--observe-retry requires --selected-retry")
+    if args.error_socket and not args.selected_retry:
+        parser.error("--error-socket requires --selected-retry")
     root = (args.source_root or Path(__file__).resolve().parents[2]).resolve()
     xnu_include = root / "src/external/xnu/darling/src/libsystem_kernel/emulation/include"
     source = (args.execve_source or root /
@@ -116,6 +156,8 @@ def main():
         command += sanitize
         if args.observe_retry:
             command.append("-DDARLING_TEST_OBSERVED_RETRY=1")
+        if args.error_socket:
+            command.append("-DDARLING_TEST_EXEC_ERROR_SOCKET=1")
         if args.selected_retry:
             if "darling_readonly_prepare_exec(" not in text or "dserver_exec_standard_plan_none" not in text:
                 parser.error("selected retry requires the current caller and Bind contract")
@@ -156,7 +198,11 @@ def main():
             if result.returncode:
                 return result.returncode
         for flags in schedules:
-            result = subprocess.run([str(binary), str(work), "--kernel-retry", *flags], timeout=10)
+            retry = [str(binary), str(work), "--kernel-retry", *flags]
+            if args.error_socket:
+                error_socket_retry(retry)
+                continue
+            result = subprocess.run(retry, timeout=10)
             if result.returncode:
                 return result.returncode
         return 0

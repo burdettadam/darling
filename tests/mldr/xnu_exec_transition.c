@@ -15,6 +15,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef DARLING_TEST_EXEC_ERROR_SOCKET
+#include <sys/socket.h>
+#endif
 #include <sys/syscall.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -1059,6 +1062,15 @@ static int kernel_retry(void) {
     const char** first_environment = environment;
     const char** retry_environment = environment;
 #endif
+#ifdef DARLING_TEST_EXEC_ERROR_SOCKET
+    // The parent passes an independent monitor endpoint outside the guest vectors.
+    int error_socket;
+    char start;
+    if (read(STDIN_FILENO, &error_socket, sizeof(error_socket)) != sizeof(error_socket) ||
+        error_socket < 3 || fcntl(error_socket, F_SETFD, FD_CLOEXEC) ||
+        recv(error_socket, &start, 1, 0) != 1 || start != '\0')
+        setup_failure("exec error socket startup");
+#endif
     reset_macho();
     observed.kernel_retry = true;
     observed.identity = 91;
@@ -1084,6 +1096,13 @@ static int kernel_retry(void) {
     server_read = server_image = -1;
 #ifdef DARLING_TEST_OBSERVED_RETRY
     observer_gate(STDERR_FILENO, 'C', 'R');
+#elif defined(DARLING_TEST_EXEC_ERROR_SOCKET)
+    // Undo the fixture's errno bias only after checking the real kernel return.
+    int exec_error = (int)(-result - 1000);
+    if (fcntl(error_socket, F_GETFD) != FD_CLOEXEC ||
+        send(error_socket, &exec_error, sizeof(exec_error), 0) != sizeof(exec_error) ||
+        recv(error_socket, &start, 1, 0) != 1 || start != 'R')
+        setup_failure("exec error socket after rollback");
 #endif
     observed.attempt = 2;
     char pid[32], identity[64];
@@ -1138,6 +1157,10 @@ static int check_kernel_retry(int argc, char** argv) {
         "the replacement inherits only the fresh sealed guest environment outside native variables");
 #ifdef DARLING_TEST_OBSERVED_RETRY
     if (!failures) observer_gate(STDERR_FILENO, 'D', 'Q');
+#elif defined(DARLING_TEST_EXEC_ERROR_SOCKET)
+    char release;
+    if (read(STDIN_FILENO, &release, 1) != 1 || release != 'Q')
+        setup_failure("wait for error socket EOF check");
 #endif
 #endif
     return failures != 0;
