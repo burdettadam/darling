@@ -184,6 +184,16 @@ def compact_details(value, *, group_commands=False):
     return value
 
 
+def _compressed_list(raw):
+    require(len(raw) <= MAX_RESULT, 'startup detail table exceeds its wire bound')
+    try:
+        packed = zlib.compress(raw)
+    except zlib.error as error:
+        raise ValueError('startup detail compression failed') from error
+    return {'format': 1, 'encoding': 'zlib-base64', 'raw_bytes': len(raw),
+            'sha256': backing.sha256(raw), 'data': base64.b64encode(packed).decode('ascii')}
+
+
 def compact_detail_table(value, *, budget=MAX_RESULT):
     """Use a bounded transport envelope only when the flat receipt is too large."""
     previous_size = len(encoded(value))
@@ -192,28 +202,39 @@ def compact_detail_table(value, *, budget=MAX_RESULT):
     table = value.get('detail_table')
     require(isinstance(table, list) and len(table) <= MAX_DETAIL_ENTRIES,
             'startup detail table exceeds its bound')
-    raw = encoded(table)
-    require(len(raw) <= MAX_RESULT, 'startup detail table exceeds its wire bound')
-    try:
-        packed = zlib.compress(raw)
-    except zlib.error as error:
-        raise ValueError('startup detail compression failed') from error
-    envelope = {'format': 1, 'encoding': 'zlib-base64', 'raw_bytes': len(raw),
-        'sha256': backing.sha256(raw), 'data': base64.b64encode(packed).decode('ascii')}
+    envelope = _compressed_list(encoded(table))
     candidate = {**value, 'detail_table': envelope}
     if len(encoded(candidate)) < previous_size:
         value['detail_table'] = envelope
     return value
 
 
+def _pack_inline_commands(value):
+    # Late retirement can fill the flat table before all command lists fit.
+    # Keep the table unchanged. Only move the remaining inline lists, which
+    # can still contain references to the same flat provenance entries.
+    if 'detail_table' not in value or 'command_lists' in value:
+        return value
+    cases = {name: dict(row) for name, row in value['cases'].items()}
+    lists = []
+    for name in CASES:
+        if name in cases and isinstance(cases[name].get('commands'), list):
+            lists.append([name, cases[name].pop('commands')])
+    if not lists:
+        return value
+    return {**value, 'cases': cases, 'command_lists': _compressed_list(encoded(lists))}
+
+
 def fit_startup_details(value, budget):
-    """Try the existing flat-table format against the remaining namespace budget."""
+    """Try lossless provenance packing against the remaining namespace budget."""
     original = expanded_details(value)
     candidate = compact_details(dict(original), group_commands=True)
     table = candidate['detail_table']
     if len(table) > MAX_DETAIL_ENTRIES or len(encoded(table)) > MAX_RESULT:
         return value
     compact_detail_table(candidate, budget=budget)
+    if len(encoded(candidate)) > budget:
+        candidate = _pack_inline_commands(value)
     if len(encoded(candidate)) > budget:
         return value
     require(encoded(expanded_details(candidate)) == encoded(original),
@@ -237,7 +258,11 @@ def _decoded_detail_table(value):
     table = value.get('detail_table', [])
     if not isinstance(table, dict):
         return table
-    require(set(table) == {'format', 'encoding', 'raw_bytes', 'sha256', 'data'} and
+    return _decoded_list(value, table)
+
+
+def _decoded_list(value, table):
+    require(isinstance(table, dict) and set(table) == {'format', 'encoding', 'raw_bytes', 'sha256', 'data'} and
             type(table['format']) is int and table['format'] == 1 and
             table['encoding'] == 'zlib-base64' and
             type(table['raw_bytes']) is int and 0 < table['raw_bytes'] <= MAX_RESULT and
@@ -260,8 +285,8 @@ def _decoded_detail_table(value):
         require(backing.sha256(raw) == table['sha256'], 'startup compressed detail digest differs')
 
         # Reject excessive container nesting before the JSON parser allocates
-        # its object tree. The two wrapper levels are the table and entry;
-        # the existing exact value/entry depth checks still run below.
+        # its object tree. Allow two wrapper levels for the list and entry.
+        # The exact depth checks run again on the reconstructed structure.
         depth, quoted, escaped = 0, False, False
         for byte in raw:
             if quoted:
@@ -315,9 +340,34 @@ def require_result_size(value):
     return value
 
 
+def _restore_inline_commands(value):
+    require('detail_table' in value and isinstance(value.get('cases'), dict) and
+            all(isinstance(row, dict) for row in value['cases'].values()),
+            'startup command lists lack a compact case table')
+    lists = _decoded_list(value, value['command_lists'])
+    require(0 < len(lists) <= len(CASES), 'invalid startup command list count')
+    cases = {name: dict(row) for name, row in value['cases'].items()}
+    for pair in lists:
+        require(isinstance(pair, list) and len(pair) == 2, 'invalid startup command list entry')
+        name, commands = pair
+        require(name in CASES and name in cases and 'commands' not in cases[name] and
+                isinstance(commands, list), 'invalid or repeated startup command list')
+        cases[name]['commands'] = commands
+    names = [name for name, commands in lists]
+    require(names == sorted(names, key=CASES.index), 'startup command list order differs')
+    restored = dict(value, cases=cases)
+    del restored['command_lists']
+    # Enforce the original wire bound before decoding the flat table. Its
+    # reference, depth and allocation checks apply to every restored list.
+    require(len(encoded(restored)) <= MAX_RESULT, 'restored startup commands exceed their wire bound')
+    return restored
+
+
 def expanded_details(value):
     """Restore exact measured detail before validating or inspecting a receipt."""
     require(isinstance(value, dict), 'startup lifecycle receipt is not an object')
+    if 'command_lists' in value:
+        value = _restore_inline_commands(value)
     table = _decoded_detail_table(value)
     require(isinstance(table, list) and len(table) <= MAX_DETAIL_ENTRIES, 'startup detail table exceeds its bound')
     sizes, depths, used = [], [], set()

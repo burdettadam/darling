@@ -56,6 +56,14 @@ the exact negative native selector outcomes, strict source-FD controls, original
 authority and sibling denials, cleanup and stable source/runtime inventories.
 Broader qualifications and unchanged sudo admission remain false.
 
+When delayed retirement fills the startup detail table and the aggregate
+still exceeds its budget, the producer can store the remaining inline
+command lists in `command_lists`. Only command lists move. Case status,
+cleanup and qualification stay inline. The frozen decoder checks the
+compressed list digest and restores each named list once in case order.
+The compact receipt must fit 160 KiB both before and after restoring the
+lists. The same flat table, reference and allocation checks then apply.
+
 All seven transported guest outputs are compared with their original transport
 lengths and hashes, both in the extracted work tree and the compact preserved
 files. Identical inventories are deduplicated only under the original extractor's

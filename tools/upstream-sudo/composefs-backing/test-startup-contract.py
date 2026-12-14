@@ -631,6 +631,70 @@ class ExactDetailCompaction(unittest.TestCase):
         self.assertEqual(api.encoded(restored['startup']), expected)
         self.assertEqual(api.encoded(restored), outer)
 
+    def test_full_retirement_and_returning_failure_fit_the_same_namespace(self):
+        authority = api.load('receipt_authority', HERE / 'authority.py')
+        original = self.source_shaped_receipt(retired_attempts=26)
+        startup = api.bounded_startup_result(original)
+        before = api.encoded(startup)
+        # Keep the historical non-startup, non-initial component bytes.
+        other = 243085 - 162019 - 9782
+        initial = {'format': 15, 'status': 'failed', 'cleanup_error': 'actor not retired',
+                   'all_children_reaped': False, 'padding': ''}
+        initial['padding'] = 'x' * (48 * 1024 - len(api.encoded(initial)))
+        receipt = {'status': 'failed', 'initial_macho_joined': False, 'all_children_reaped': False,
+                   'initial_macho': initial, 'startup': startup, 'padding': ''}
+        receipt['padding'] = 'y' * (other + len(before) + len(api.encoded(initial)) - len(api.encoded(receipt)))
+        self.assertGreater(len(api.encoded(receipt)), 250 * 1024)
+        expected = api.encoded({**receipt, 'startup': original})
+        wire = api.encoded(authority.bounded_namespace_result(receipt, api))
+        self.assertLessEqual(len(wire), 250 * 1024)
+        self.assertEqual(api.encoded(startup), before)
+        restored = json.loads(wire)
+        api.validate_result(restored['startup'])
+        restored['startup'] = api.expanded_details(restored['startup'])
+        self.assertEqual(api.encoded(restored), expected)
+
+    def test_inline_command_lists_restore_only_their_own_provenance(self):
+        names = api.CASES[:2]
+        base = {'status': 'failed', 'detail_table': [], 'cases': {
+            name: {'status': 'failed', 'cleanup_error': 'actor not retired'} for name in names}}
+        commands = [{'label': 'probe', 'elapsed_ms': 0.1}]
+        pairs = [[name, commands] for name in names]
+        packed = dict(base, command_lists=self.transport_envelope(pairs))
+        restored = api.expanded_details(packed)
+        self.assertEqual(restored, {'status': 'failed', 'cases': {
+            name: dict(row, commands=commands) for name, row in base['cases'].items()}})
+        for invalid in ([], ['invalid'], [pairs[0], pairs[0]], pairs[::-1],
+                        [['unknown', commands]], [[api.CASES[2], commands]],
+                        [[names[0], {'status': 'completed'}]], [[names[0], [{'detail_ref': 0}]]],
+                        [[names[0], [{'detail_table': []}]]]):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                api.expanded_details(dict(base, command_lists=self.transport_envelope(invalid)))
+        collision = copy.deepcopy(packed)
+        collision['cases'][names[0]]['commands'] = []
+        with self.assertRaisesRegex(ValueError, 'repeated'):
+            api.expanded_details(collision)
+        with self.assertRaisesRegex(ValueError, 'digest'):
+            api.expanded_details(dict(base, command_lists=dict(packed['command_lists'], sha256='0' * 64)))
+
+    def test_inline_command_bounds_precede_table_expansion(self):
+        commands = [['normal', [{'label': 'x' * 4096}]]]
+        packed = {'cases': {'normal': {}}, 'command_lists': self.transport_envelope(commands),
+                  'detail_table': self.transport_envelope([])}
+        with mock.patch.object(api.zlib, 'decompressobj') as inflate, self.assertRaisesRegex(ValueError, 'wire bound'):
+            api.expanded_details(dict(packed, padding='x' * api.MAX_RESULT))
+        inflate.assert_not_called()
+        with mock.patch.object(api, '_decoded_detail_table') as table, self.assertRaisesRegex(ValueError, 'wire bound'):
+            api.expanded_details(dict(packed, padding='x' * (api.MAX_RESULT - 2048)))
+        table.assert_not_called()
+        text = 'x' * 4096
+        packed['detail_table'] = self.transport_envelope([
+            {'sha256': api.backing.sha256(api.encoded(text)), 'value': text}])
+        packed['command_lists'] = self.transport_envelope([['normal', [{'detail_ref': 0}] * 300]])
+        with mock.patch.object(api.copy, 'deepcopy') as copying, self.assertRaisesRegex(ValueError, 'allocation bound'):
+            api.expanded_details(packed)
+        copying.assert_not_called()
+
     def test_last_retirement_observation_fits_before_namespace_assembly(self):
         original = self.source_shaped_receipt(retired_attempts=26)
         expected = api.encoded(original)
