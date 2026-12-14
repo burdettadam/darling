@@ -239,6 +239,11 @@ def compile_equivalence(checkout, build, *, initial_macho=False):
     return result
 
 
+# Only group ordinary path characters. Escapes and Make syntax still go
+# through the same checks, including when embedded in a long filename.
+_MAKE_PATH_RUN = re.compile(r'[A-Za-z0-9_./+-]+')
+
+
 def make_dependencies(raw):
     """Read the literal Make rules emitted by native compilers and linkers.
 
@@ -308,6 +313,11 @@ def make_dependencies(raw):
                 rules += 1
             targets, words = None, []
         else:
+            literal = _MAKE_PATH_RUN.match(raw, index)
+            if literal:
+                word.append(literal[0])
+                index = literal.end()
+                continue
             word.append(character)
         index += 1
     require(targets is None and not words and not word, 'unterminated Make dependency continuation')

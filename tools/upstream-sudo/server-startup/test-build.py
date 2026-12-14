@@ -298,6 +298,15 @@ class MakeDependencyRules(unittest.TestCase):
             'a b', 'hash#name', 'dollar$name', "quote'name", 'double"quote',
             'back\\slash', 'slash\\ space', 'colon:name'])
 
+    def test_long_path_keeps_embedded_escapes_and_rule_boundaries(self):
+        prefix = '../build.sdk/include-2/libc++/' * 16
+        raw = f'obj: {prefix}a\\ b.h {prefix}c$$d.h \\\n {prefix}e\\#f.h# comment\nnext: tail.h\n'
+        self.assertEqual(build.make_dependencies(raw),
+                         [prefix + 'a b.h', prefix + 'c$d.h', prefix + 'e#f.h', 'tail.h'])
+        for operator in (';', '|', '=', '$(VAR)', ':'):
+            with self.subTest(operator=operator), self.assertRaises(RuntimeError):
+                build.make_dependencies(f'obj: {prefix}a{operator}b.h\n')
+
     def test_unsupported_or_malformed_make_syntax_refused(self):
         for raw in ('', 'no-rule\n', 'out: $(HEADERS)\n', 'out: ${HEADERS}\n',
                     'out: input | order-only\n', 'out: input ; recipe\n',
