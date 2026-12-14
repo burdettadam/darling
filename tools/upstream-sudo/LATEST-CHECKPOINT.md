@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Compiler input checks for the returning build
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. This change affects build diagnostics only.
+
+[Darling `05f0a276138e31f921b923f9b6388d75600b44dc`](https://github.com/burdettadam/darling/commit/05f0a276138e31f921b923f9b6388d75600b44dc)
+uses the existing XNU `5acb7f779ba2c328bb303a930e114100f3690bf2` and
+Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The shared Make dependency reader groups ordinary filename characters.
+  Escapes and unsupported operators still use the original checks.
+  All 3,082 dependency files from the previous core rebuild produced the
+  same 535,511 ordered references. One paired local comparison measured
+  5.33 and 0.57 CPU seconds for parsing alone.
+- All 50,000 generated examples agreed on output or refusal. The 44 Server
+  build tests, five inventory and profile checks, ten modeled returning
+  tests and five VM contract checks passed.
+- Replayed compiled_inventory against the read-only build. Verified 6,587
+  project inputs against Git blobs. The 5,220 generated and 736 system
+  records also matched. The serialized subset was identical in both runs.
+  No generated include aliases appeared in this build.
+
+The checkout still lacks 106 recursive repository entries. This subset
+cannot establish a complete source inventory or the size of its envelope.
+Installed manifests, a live returning receipt, cancellation/retry, child
+retirement, provider review and runtime qualification remain open. Neither
+the guest nor the sudo executable ran.
+
 ## 2026-12-14 · Returning build and loader dependency check
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled.
