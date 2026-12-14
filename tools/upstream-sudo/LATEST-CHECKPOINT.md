@@ -1,5 +1,28 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Child supervision and startup cleanup
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No guest or production changes.
+
+[Actor supervision `dfa0e19063bf7d4e20e15ce640b9c0af4429b6cf`](https://github.com/burdettadam/darling/commit/dfa0e19063bf7d4e20e15ce640b9c0af4429b6cf)
+and [case cleanup `6508398e35e1b0c870cf4cefdeff3a8ff707844f`](https://github.com/burdettadam/darling/commit/6508398e35e1b0c870cf4cefdeff3a8ff707844f)
+retain XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The startup supervisor reserves its selector before spawning. A failure
+  unregistering the observer no longer skips child retirement. Independent
+  handles are released even when closing the selector fails.
+- Startup and Server cases share the same cleanup helpers. A repeated
+  close cannot hide an earlier failure. Failed descriptor closes are
+  recorded once and uncertain retirement prevents fixture removal.
+- Local tests passed for startup (74), Server contracts (48), returning
+  exec (10), native observation (20) and workflow contracts (5). Tests
+  used private host children and simulated errors without guest mounts.
+
+Live guest returning exec, cancellation and retry, child retirement, installed
+CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · Returning exec cancellation order
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
