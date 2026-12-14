@@ -1,5 +1,34 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Returning-exec receipt size under delayed retirement
+
+[`6c85896b4be3324a7e58537b929b38abc6674fd1`](https://github.com/burdettadam/darling/commit/6c85896b4be3324a7e58537b929b38abc6674fd1)
+follows `1781d6b905fecbdd859df20ccf84e99d5460f5b6` on the diagnostics branch.
+Server remains `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9` and XNU remains
+`de7db76c9817088cacd5787ac19515fd405365b5`.
+
+Repeated lock observations can push the grouped command lists past the raw
+detail table limit. The fixture now groups a subset when necessary, including
+at the startup boundary before namespace assembly. It compares the expanded
+canonical bytes before using the alternative encoding. The 163,840-byte
+startup and table limits, 4,096 entries and 256,000-byte namespace cap remain
+unchanged. Unrepresentable results still fail.
+
+- With ten modeled observations per case, the former full table required
+  179,315 bytes. The new table used 157,661 bytes. A modeled namespace with a
+  48 KiB returning result shrank from 261,734 to 218,137 bytes.
+- With 25 delayed observations followed by release, the modeled startup
+  receipt shrank from 199,861 to 159,372 bytes. This measures startup alone.
+- Linux checks passed for startup (65), namespace failure handling (3),
+  returning exec (10) and selected VM contracts (8). Two additional pipe
+  round trips preserved the failed outcomes and exact expanded content.
+
+These models do not establish what happened inside the failed guest run
+[49185866843](https://github.com/burdettadam/darling/actions/runs/49185866843).
+The fixed VM still needs to report the actual size, returning exec, cancellation,
+fresh retry and cleanup. **NOT_QUALIFIED**. Production sudo and restricted
+startup remain disabled pending end-to-end unchanged sudo evidence and review.
+
 ## 2026-12-13 · Deferred returning BindSent on Linux
 
 [`2a168109a3096a7176df03569e6d449ff4944c46`](https://github.com/burdettadam/darling/commit/2a168109a3096a7176df03569e6d449ff4944c46)
