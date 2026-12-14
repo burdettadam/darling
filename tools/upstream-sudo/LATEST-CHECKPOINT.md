@@ -1,5 +1,40 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Preserve inherited terminal ignores during startup
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `8b2e6a75afc74bfd0ee573bb87bfc3deb55ee6f9`](https://github.com/burdettadam/darling/commit/8b2e6a75afc74bfd0ee573bb87bfc3deb55ee6f9)
+pins [XNU `30033bed669996b9aa287847ddac3f8bb0390702`](https://github.com/burdettadam/darling-xnu/commit/30033bed669996b9aa287847ddac3f8bb0390702).
+Server remains at `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- During dyld startup Darling replaced inherited SIGTTIN and SIGTTOU
+  ignores. For these two signals it now leaves a kernel ignore in place
+  as required by [POSIX exec](https://man7.org/linux/man-pages/man3/exec.3p.html).
+  Default dispositions and query failures retain the existing handler.
+- The private PTY test now checks an unblocked ignore after self-exec
+  and exercises [background reads](https://man7.org/linux/man-pages/man3/read.3p.html)
+  and [foreground handoff](https://man7.org/linux/man-pages/man3/tcsetpgrp.3p.html).
+  A Linux replay of the terminal startup loop and Darling sigaction
+  reproduced both failures and the standalone monitor failure before
+  the fix. All three passed in 12 ordinary and 10 sanitized runs after
+  the fix. All 48 inheritance, reset and query failure combinations passed.
+- The replay used real PTYs, a stub exception handler and unmodified
+  sudo callbacks from `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+  The full Linux fixture still fails its separate closed-slave test
+  because a master read returns EIO where the guest expects EOF.
+- The expanded test linked for Darwin. Both build profiles relinked
+  libsystem_kernel and dyld. Both layouts passed staged link checks
+  for all six programs, the sudoedit link, libsudo_util and sudoers.so.
+- The pinned checkout passed 174 Python tests, 751 descriptor checks,
+  six BindSent cases, host monitor and PTY relay checks. Replaying from
+  Git confirmed the before and after results three more times.
+
+Actual guest startup, signal delivery, live report size, returning exec,
+cancellation and retry, child retirement, installed CLI behavior and
+provider review remain open.
+
 ## 2026-12-14 · Check terminal signal inheritance across direct exec
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
