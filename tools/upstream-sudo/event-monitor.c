@@ -52,7 +52,7 @@ terminate_command(pid_t pid, bool group)
     timeout_target = 0;
 }
 
-enum scenario { REPORT_ERROR, DIRECT_EXIT, RETRY, CALLER_ERROR, CALLER_RETRY };
+enum scenario { REPORT_ERROR, IGNORE_TTIN, IGNORE_TTOU, RETRY, CALLER_ERROR, CALLER_RETRY };
 
 /* Parent suspension, tracing, plugins and I/O scheduling remain out of scope. */
 int exec_ptrace_seize(pid_t child) { abort(); }
@@ -360,13 +360,21 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
     child = fork();
     CHECK(child != -1);
     if (child == 0) {
-        char *args[] = { "event-monitor", scenario == DIRECT_EXIT ? "--child" : large, NULL };
+        char *args[] = { "event-monitor", large, NULL };
         char *env[] = { NULL };
         int error;
 
         close(channel[0]);
         close(channel[1]);
         close(errors[0]);
+        if (scenario == IGNORE_TTIN || scenario == IGNORE_TTOU) {
+            /* Give the replacement a known pair regardless of the shell. */
+            bool input = scenario == IGNORE_TTIN;
+            if (signal(SIGTTIN, input ? SIG_IGN : SIG_DFL) == SIG_ERR ||
+                signal(SIGTTOU, input ? SIG_DFL : SIG_IGN) == SIG_ERR)
+                _exit(8);
+            args[1] = input ? "--ignore-ttin" : "--ignore-ttou";
+        }
         if (retry) {
             close(evidence[0]);
             if (dup2(evidence[1], STDIN_FILENO) == -1 ||
@@ -541,8 +549,18 @@ main(int argc, char **argv)
         monitor_replacement(STDOUT_FILENO);
         return 37;
     }
+    if (argc == 2 && (strcmp(argv[1], "--ignore-ttin") == 0 ||
+                     strcmp(argv[1], "--ignore-ttou") == 0)) {
+        struct sigaction in, out;
+        bool input = strcmp(argv[1], "--ignore-ttin") == 0;
+        CHECK(sigaction(SIGTTIN, NULL, &in) == 0);
+        CHECK(sigaction(SIGTTOU, NULL, &out) == 0);
+        CHECK(in.sa_handler == (input ? SIG_IGN : SIG_DFL));
+        CHECK(out.sa_handler == (input ? SIG_DFL : SIG_IGN));
+        return 37;
+    }
     if (argc != 1)
-        return argc == 2 && strcmp(argv[1], "--child") == 0 ? 37 : 2;
+        return 2;
 
 #ifdef __APPLE__
     uint32_t size = sizeof(probe_path);
@@ -555,7 +573,9 @@ main(int argc, char **argv)
     memset(large, 'x', (size_t)limit);
     large[limit] = '\0';
     run_case(REPORT_ERROR, large, NULL);
-    run_case(DIRECT_EXIT, NULL, NULL);
+    run_case(IGNORE_TTIN, NULL, NULL);
+    run_case(IGNORE_TTOU, NULL, NULL);
+    puts("PASS direct exec preserved opposite SIGTTIN and SIGTTOU dispositions");
     run_case(RETRY, large, NULL);
     check_lost_monitor();
     free(large);

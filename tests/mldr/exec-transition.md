@@ -417,6 +417,11 @@ callbacks survive dead stripping while the command entry points are absent.
 The probe and the CLI's `exec_pty.o` must both import `alarm`.
 The Darwin probe uses
 `_NSGetExecutablePath` for self-exec and requires an absolute path.
+In two direct self-execs the standalone monitor child ignores one of
+`SIGTTIN` and `SIGTTOU` and defaults the other. Each replacement checks
+both dispositions before changing either. The monitor must report exit
+37 for both combinations. This tests inheritance independently of the
+PTY reader, which explicitly resets its own signal disposition.
 The checker only links and inspects the probe. Signal delivery, retry
 and child retirement still require guest execution.
 
