@@ -1347,6 +1347,67 @@ class PayloadControls(unittest.TestCase):
         with self.assertRaises(ValueError): c.make_binding(self.core, self.native)
 
 
+class CoreDependencyControls(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name).resolve()
+        self.checkout, self.build = root / 'source tree', root / 'build'
+        self.builder = load('initial_dependency_controls', HERE / 'build.py')
+        self.files = {}
+        for name in ('src/startup/mldr/mldr.c', 'src/startup/mldr/initial_image.c',
+                     'src/startup/mldr/loader.c', 'src/dyld/start.c', 'src/libsystem_kernel/start.c',
+                     'include/header.h'):
+            path = self.checkout / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(name)
+            self.files[name] = {'kind': 'file', **c.reference(path.read_bytes())}
+        self.depfile = self.build / 'lib/CMakeFiles/caller.dir/caller.o.d'
+        self.depfile.parent.mkdir(parents=True)
+        self.prefix = str(self.checkout).replace(' ', r'\ ').replace('#', r'\#').replace('$', '$$')
+        self.inputs = ' '.join(f'{self.prefix}/{key}' for key in self.files if key.endswith('.c'))
+
+    def inventory(self):
+        return self.builder.compiled_inventory(self.checkout, self.build, {'files': self.files})
+
+    def test_source_and_build_aliases_share_the_tracked_header(self):
+        (self.checkout / 'SDK').symlink_to('include', target_is_directory=True)
+        (self.build / 'lib/SDK').symlink_to(self.checkout / 'SDK', target_is_directory=True)
+        header = self.build / 'lib/generated.h'
+        header.write_bytes(b'generated')
+        self.depfile.write_text(f'caller.o: {self.inputs} {self.prefix}/SDK/header.h SDK/header.h generated.h\n')
+        result = self.inventory()
+        self.assertEqual(result['generated_include_mappings'], {'lib/SDK/header.h': 'include/header.h'})
+        self.assertEqual(set(result['compiled_project_inputs']), set(self.files))
+        self.assertEqual(result['generated_inputs'], {
+            'lib/generated.h': c.reference(header.read_bytes()),
+            str(self.depfile.relative_to(self.build)): c.reference(self.depfile.read_bytes())})
+
+    def test_missing_or_untracked_header_names_its_dependency_file(self):
+        (self.build / 'lib/SDK').symlink_to(self.checkout / 'include', target_is_directory=True)
+        self.depfile.write_text(f'caller.o: {self.inputs} SDK/other.h\n')
+        with self.assertRaisesRegex(RuntimeError, r'caller\.o\.d.*other\.h') as caught:
+            self.inventory()
+        self.assertIsInstance(caught.exception.__cause__, FileNotFoundError)
+        (self.checkout / 'include/other.h').write_bytes(b'untracked')
+        with self.assertRaisesRegex(RuntimeError, r'caller\.o\.d.*outside frozen tracked source'):
+            self.inventory()
+
+    def test_custom_command_allows_absolute_inputs_without_guessing_a_directory(self):
+        self.depfile = self.build / 'lib/custom.d'
+        self.depfile.write_text(f'custom: {self.inputs}\n')
+        self.inventory()
+        self.depfile.write_text(f'custom: {self.inputs} local.h\n')
+        with self.assertRaisesRegex(RuntimeError, r'lib/custom\.d.*unknown dependency working directory'):
+            self.inventory()
+
+    def test_malformed_rule_names_the_record_without_printing_its_contents(self):
+        self.depfile.write_text('caller.o: $(UNEXPANDED_INPUT)\n')
+        with self.assertRaisesRegex(RuntimeError, r'lib/CMakeFiles/caller\.dir/caller\.o\.d.*variables') as caught:
+            self.inventory()
+        self.assertNotIn('UNEXPANDED_INPUT', str(caught.exception))
+
+
 class CoreInventoryControls(unittest.TestCase):
     @staticmethod
     def value():

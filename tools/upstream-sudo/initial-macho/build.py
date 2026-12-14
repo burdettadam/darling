@@ -201,7 +201,8 @@ def compiled_inventory(checkout, build, sources):
     project, generated, system, mappings = {}, {}, {}, {}
     depfiles = sorted(build.rglob('*.d'))
     require(depfiles, 'core compiler dependency files are absent')
-    for depfile in depfiles:
+
+    def record_dependencies(depfile):
         raw = contract.read_regular(depfile, contract.MAX_INVENTORY)
         for spelling in native.make_dependencies(raw.decode('utf-8')):
             path = Path(spelling)
@@ -226,6 +227,15 @@ def compiled_inventory(checkout, build, sources):
                 require(state.st_uid == 0 and not state.st_mode & 0o022, 'unprotected core system input')
                 system[str(resolved)] = native.regular(resolved, MAX_SOURCE_FILE)
         generated[str(depfile.relative_to(build))] = reference(raw)
+
+    for depfile in depfiles:
+        try:
+            record_dependencies(depfile)
+        except (OSError, RuntimeError, ValueError) as error:
+            # Keep the failing CMake target visible in build-result.json.
+            name = depfile.relative_to(build).as_posix()
+            raise RuntimeError(f'core dependency file {name!r}: {error}') from error
+
     for pattern in ('CMakeCache.txt', 'compile_commands.json', '**/link.txt', '**/flags.make',
                     '**/build.make', '**/DependInfo.cmake', 'build-mig'):
         for path in sorted(build.glob(pattern)):
