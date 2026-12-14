@@ -75,15 +75,20 @@ DETAIL_FIELDS = ('build', 'external_objects', 'command', 'commands', 'instance',
                  'remove_ref', 'live_gc', 'retired_gc', 'namespace_only_gc', 'selector')
 
 
-def compact_details(value, *, group_commands=False, metadata_first=False):
+def compact_details(value, *, grouping=None):
     require('detail_table' not in value, 'startup detail table already exists')
+    prioritize = grouping == 'frequency'
+    # Only the last pass considers shorter strings and paths that can
+    # still save space under the 24-byte reference estimate below.
+    minimum_size = 25 if prioritize else 32
+    uses = Counter()
     counts, originals = Counter(), {}
     def visit(item):
         if isinstance(item, (dict, list, str)):
             if isinstance(item, dict):
                 require('detail_ref' not in item, 'reserved startup detail reference in source data')
             raw = encoded(item)
-            if len(raw) >= 32:
+            if len(raw) >= minimum_size:
                 counts[raw] += 1
                 originals.setdefault(raw, item)
         if isinstance(item, dict):
@@ -100,11 +105,15 @@ def compact_details(value, *, group_commands=False, metadata_first=False):
     def entry(raw):
         return {'sha256': backing.sha256(raw), 'value': originals[raw]}
 
-    def pack(selection):
-        table, references = [], {}
+    def pack(selection, order=()):
+        table = [entry(raw) for raw in order]
+        references = {raw: index for index, raw in enumerate(order)}
+        uses.clear()
         def replace(item):
             raw = encoded(item)
             if raw in selection:
+                if prioritize:
+                    uses[raw] += 1
                 if raw not in references:
                     references[raw] = len(table)
                     table.append(entry(raw))
@@ -121,7 +130,7 @@ def compact_details(value, *, group_commands=False, metadata_first=False):
                     row[field] = replace(row[field])
         return {**value, 'cases': cases, 'detail_table': table}, references
 
-    if group_commands:
+    if grouping:
         # Unique command lists still share paths and argument structure when
         # compressed together. Store whole lists, never nested references.
         def field_values(field, rows):
@@ -137,14 +146,23 @@ def compact_details(value, *, group_commands=False, metadata_first=False):
             # referenced only inside them. Measure the actual table again
             # before using the remaining space for single launch commands.
             grouped, _ = pack(chosen)
-            groups = [commands, field_values('command', rows)]
-            if metadata_first:
+            launches = field_values('command', rows)
+            groups = [commands, launches]
+            if grouping in ('metadata', 'frequency'):
                 # Long probe lists compete with smaller per-case records.
                 # Group those records first so their common structure can
                 # compress together without moving any lifecycle outcomes.
                 selectors = (row.get('selector') for row in rows)
                 groups[:0] = [field_values('instance', rows), field_values('publication', selectors)]
             for candidates in groups:
+                if prioritize and candidates is launches:
+                    # A path shared with a whole command list may now have
+                    # just one inline use. Reclaim its digest and table slot.
+                    singles = {raw for raw, count in uses.items()
+                               if count == 1 and isinstance(originals[raw], str)}
+                    if singles:
+                        chosen.difference_update(singles)
+                        grouped, _ = pack(chosen)
                 table = grouped['detail_table']
                 remaining = MAX_RESULT - len(encoded(table))
                 slots = MAX_DETAIL_ENTRIES - len(table)
@@ -158,6 +176,12 @@ def compact_details(value, *, group_commands=False, metadata_first=False):
                         slots -= 1
                 if len(chosen) != before:
                     grouped, _ = pack(chosen)
+            if prioritize:
+                # Give frequent references the shortest decimal indices.
+                # Within each width, keep similar sizes close for zlib.
+                ranked = sorted(uses, key=uses.get, reverse=True)
+                ordered = sorted(enumerate(ranked), key=lambda pair: (len(str(pair[0])), len(pair[1])))
+                grouped, _ = pack(chosen, [raw for _, raw in ordered])
         value.update(grouped)
         return value
 
@@ -194,17 +218,17 @@ def compact_details(value, *, group_commands=False, metadata_first=False):
     return value
 
 
-def _compressed_list(raw):
+def _compressed_list(raw, *, level=zlib.Z_DEFAULT_COMPRESSION):
     require(len(raw) <= MAX_RESULT, 'startup detail table exceeds its wire bound')
     try:
-        packed = zlib.compress(raw)
+        packed = zlib.compress(raw, level)
     except zlib.error as error:
         raise ValueError('startup detail compression failed') from error
     return {'format': 1, 'encoding': 'zlib-base64', 'raw_bytes': len(raw),
             'sha256': backing.sha256(raw), 'data': base64.b64encode(packed).decode('ascii')}
 
 
-def compact_detail_table(value, *, budget=MAX_RESULT):
+def compact_detail_table(value, *, budget=MAX_RESULT, level=zlib.Z_DEFAULT_COMPRESSION):
     """Use a bounded transport envelope only when the flat receipt is too large."""
     previous_size = len(encoded(value))
     if previous_size <= budget:
@@ -212,7 +236,7 @@ def compact_detail_table(value, *, budget=MAX_RESULT):
     table = value.get('detail_table')
     require(isinstance(table, list) and len(table) <= MAX_DETAIL_ENTRIES,
             'startup detail table exceeds its bound')
-    envelope = _compressed_list(encoded(table))
+    envelope = _compressed_list(encoded(table), level=level)
     candidate = {**value, 'detail_table': envelope}
     if len(encoded(candidate)) < previous_size:
         value['detail_table'] = envelope
@@ -238,13 +262,14 @@ def _pack_inline_commands(value):
 def fit_startup_details(value, budget):
     """Try lossless provenance packing against the remaining namespace budget."""
     original = expanded_details(value)
-    for metadata_first in (False, True):
-        candidate = compact_details(dict(original), group_commands=True, metadata_first=metadata_first)
+    for grouping in ('commands', 'metadata', 'frequency'):
+        candidate = compact_details(dict(original), grouping=grouping)
         table = candidate['detail_table']
         if len(table) > MAX_DETAIL_ENTRIES or len(encoded(table)) > MAX_RESULT:
             return value
-        compact_detail_table(candidate, budget=budget)
-        if not metadata_first and len(encoded(candidate)) > budget:
+        level = zlib.Z_BEST_COMPRESSION if grouping == 'frequency' else zlib.Z_DEFAULT_COMPRESSION
+        compact_detail_table(candidate, budget=budget, level=level)
+        if grouping == 'commands' and len(encoded(candidate)) > budget:
             candidate = _pack_inline_commands(value)
         if len(encoded(candidate)) <= budget:
             require(encoded(expanded_details(candidate)) == encoded(original),

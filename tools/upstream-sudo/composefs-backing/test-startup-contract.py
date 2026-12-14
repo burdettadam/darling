@@ -673,9 +673,16 @@ class ExactDetailCompaction(unittest.TestCase):
             with self.subTest(objects=count):
                 self.check_full_retirement_namespace(count)
 
-    def check_full_retirement_namespace(self, count):
+    def test_frequent_probe_details_fit_with_millisecond_fractions(self):
+        self.check_full_retirement_namespace(7, precise_timings=True)
+
+    def check_full_retirement_namespace(self, count, *, precise_timings=False):
         authority = api.load('receipt_authority', HERE / 'authority.py')
         original = self.source_shaped_receipt(object_count=count, retired_attempts=26)
+        if precise_timings:
+            for index, row in enumerate(original['cases'].values()):
+                for number, command in enumerate(row['commands']):
+                    command['elapsed_ms'] = round(4.003 + index * 0.057 + number / 100, 3)
         source = api.encoded(original)
         startup = api.bounded_startup_result(original)
         before = api.encoded(startup)
