@@ -164,9 +164,9 @@ class Child:
             finally:
                 os.close(descriptor)
 
-    def sample(self, phase):
+    def sample(self, phase, *, sequence=1):
         binding = {'phase': phase, 'child_pid': self.pid, 'process_identity': 91,
-                   'image_sequence': 1, 'attempt': 1}
+                   'image_sequence': sequence, 'attempt': sequence}
         generation = self.observer.replacement_generation(binding)
         with self.observer.held_sample(expected_generation=generation):
             os.stat('/proc/' + str(self.pid) + '/fd/0')
@@ -404,6 +404,70 @@ class NativeExecControls(unittest.TestCase):
             self.assertEqual([row['generation'] for row in child.observer.receipt()['events']], [1, 2])
             self.assertEqual(child.observer.exec_return_receipt(), receipt)
             self.assertEqual(signal.pthread_sigmask(signal.SIG_BLOCK, set()), child.mask)
+
+    def test_exec_return_controller_joins_real_error_and_retry(self):
+        # Only the Server stages and guest markers are modeled. The ordinary
+        # child must actually return E2BIG before the cancellation record, and
+        # the controller's retry release is the only way to exec again.
+        model = startup.load('returning_controls', HERE.parent / 'initial-macho/test-returning-exec.py')
+        fixture = model.f
+
+        class ControllerActor(fixture.InitialActor):
+            def __init__(self, child, stages, fail_command):
+                self.child, self.fail_command = child, fail_command
+                self.pending, self.records, self.releases = bytearray(), [], []
+                self.stages = iter(stages.items())
+
+            def _read(self, deadline):
+                key, stage = next(self.stages)
+                if key == 'cancelled':
+                    self.child.output(b'B', seconds=max(0, deadline - time.monotonic()))
+                markers = dict(zip(('bind', 'cancelled'), fixture.RETURNING_EXEC_OUTPUT[:2]))
+                if key in markers:
+                    self.pending.extend((markers[key] + '\n').encode())
+                self.pending.extend(model.c.encoded(stage))
+
+            def release_returning_exec(self, command):
+                self.releases.append(command)
+                if command == b'B':
+                    self.child.command(self.fail_command)
+                elif command == b'R':
+                    self.child.execute()
+
+        for failure in (None, 'wrong-errno', 'missing-cancel'):
+            with self.subTest(failure=failure), self.child(observe_exec_returns=True) as child:
+                child.execute()
+                child.execute()  # Initial capture need not be generation one.
+                child.capture(1, 0)
+                initial = {'actor_pid': os.getpid(), 'child_pid': child.pid,
+                           'outer_actor_pid': os.getpid(), 'outer_child_pid': child.pid,
+                           'supervisor_pid': os.getpid(), 'source_identity': child.source_identity(),
+                           'source_executable': child.reference, 'request': {'process_identity': 91}}
+                stages = model.controls(initial)
+                if failure == 'missing-cancel':
+                    stages['cancelled']['cancel_replies'] = 0
+                actor = ControllerActor(child, stages, b'F' if failure == 'wrong-errno' else b'B')
+                result = {}
+                if failure:
+                    error = (RuntimeError, 'execve error return differs') if failure == 'wrong-errno' else (
+                        ValueError, 'returning exec control lost')
+                    with self.assertRaisesRegex(*error):
+                        fixture.observe_returning_exec_controls(actor, child.observer, initial, result)
+                    self.assertEqual(actor.releases, [b'B'])
+                    self.assertNotIn('native_exec_return_observation', result)
+                    continue
+                fixture.observe_returning_exec_controls(actor, child.observer, initial, result)
+                self.assertEqual(actor.releases, [b'B', b'R'])
+                child.capture(2, 2)
+                child.sample(2, sequence=2)
+                child.sample(3, sequence=2)
+                trace = child.observer.receipt()
+                returned = result['native_exec_return_observation']
+                self.assertEqual(returned, child.observer.exec_return_receipt())
+                self.assertIs(returned['guest_transaction_qualified'], False)
+                self.assertTrue(trace['signal_mask_restored'])
+                self.assertEqual([item['generation'] for item in trace['captures']], [2, 3])
+                fixture.validate_native_exec_return(returned, result['returning_exec_controls'], initial, trace)
 
     def test_exec_return_wrong_real_errno_cannot_complete(self):
         with self.child(observe_exec_returns=True) as child:
