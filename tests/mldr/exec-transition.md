@@ -143,7 +143,9 @@ compiles upstream `lib/util/progname.c` with a separate, initially empty name
 slot for the Linux fallback. It checks that the executable metadata stays
 `/guest/sudo` while the first argument retains its exact spelling. Bare and
 absolute `sudo` and `sudoedit` names must select the corresponding help and
-version modes. No editor starts.
+version modes. Both system and isolated paths are covered. Libtool's
+`lt-sudoedit` prefix is stripped and an unknown name defaults to `sudo`.
+No editor starts.
 
 To compare the same cases with Darling's option routines, initialize the
 pinned `src/external/libc` checkout and rerun on x86-64 Linux with glibc.
@@ -157,8 +159,11 @@ This builds the checkout's `getopt.c` and `getopt_long.c` for the host.
 The test renames the option functions and globals in both the parser
 and its providers so missing objects cause link errors. Only those two
 provider units use the Apple and Darling defines, host declarations and
-empty private include shims. The remaining libc calls and sudo's program
-name handling still use the host configuration. Use a matching checkout
+empty private include shims. An invalid option must report the same program
+name in the option diagnostic and sudo's usage line. The adapter uses sudo's
+program name and the linked utility's warning reporter because Linux
+`warnx` can still see the relocated name. This does not test Darwin's
+`warnx`. Use a matching checkout
 for this comparison, including when testing a historical loader.
 
 For a separate Darwin link check, keep the unstripped x86-64 sudo build

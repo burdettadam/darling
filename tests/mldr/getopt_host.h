@@ -16,7 +16,8 @@
 #endif
 
 extern int optreset;
-extern char *program_invocation_short_name;
+/* The host libc name may point inside an argument after loader relocation. */
+extern const char *sudo_getprogname(void);
 static inline const char *_getprogname(void) {
-    return program_invocation_short_name;
+    return sudo_getprogname();
 }

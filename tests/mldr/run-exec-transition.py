@@ -56,7 +56,9 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
         shim.mkdir()
         for name in ('namespace.h', 'un-namespace.h', 'libc_private.h'):
             (shim / name).touch()
-        flags = rename + ['-D__APPLE__', '-DDARLING', '-I' + str(shim),
+        # Linux warnx still uses the original, now relocated, process name.
+        # Use the linked sudo utility's reporter only in these option units.
+        flags = rename + ['-Dwarnx=sudo_warnx_nodebug_v1', '-D__APPLE__', '-DDARLING', '-I' + str(shim),
                           '-include', str(fixture.with_name('getopt_host.h'))]
         directory = root / 'src/external/libc/stdlib/FreeBSD'
         for name in ('getopt.c', 'getopt_long.c'):
@@ -82,9 +84,10 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
     def fields(*values):
         return b''.join(os.fsencode(value) + b'\0' for value in values)
 
-    names = ('sudo', '/opt/sudo-upstream/bin/sudo', 'sudoedit', '/opt/sudo-upstream/bin/sudoedit')
-    for invocation in names:
-        program = Path(invocation).name
+    invocations = {prefix + name: name for name in ('sudo', 'sudoedit')
+                   for prefix in ('', '/opt/sudo-upstream/bin/', '/usr/bin/')}
+    invocations.update({'/usr/bin/lt-sudoedit': 'sudoedit', '/usr/bin/unknown': 'sudo'})
+    for invocation, program in invocations.items():
         for flag in ('-h', '--help'):
             output = parse(flag, invocation=invocation)
             if f'usage: {program} '.encode() not in output or b'--version' not in output:
@@ -93,6 +96,16 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
             output = parse(flag, invocation=invocation)
             if output != fields(program, 'version', '2', ''):
                 raise ValueError(f'wrong version mode for {invocation} {flag}')
+        if args.darling_getopt:
+            # libc's option diagnostic and sudo's own usage must agree after
+            # the loader moves argv and sudo normalizes its program name.
+            invalid = subprocess.run(['mldr!/guest/sudo', invocation, '-Z'], executable=binary,
+                                     capture_output=True, env={'LC_ALL': 'C'}, timeout=10)
+            lines = invalid.stderr.splitlines()
+            if (invalid.returncode != 1 or invalid.stdout or len(lines) < 2 or
+                    lines[0] != f'{program}: invalid option -- Z'.encode() or
+                    not lines[1].startswith(f'usage: {program} '.encode())):
+                raise ValueError(f'wrong invalid-option diagnostic for {invocation}: {lines[:2]!r}')
     tail = ('/guest/echo', '', 'two words', 'a\tb', 'café', '--version', 'A=literal')
     cases = [
         (tail, 'run', 1, '', ()),
@@ -120,7 +133,8 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
         if parse(*vector) != expected:
             raise ValueError(f'host parser mode or vectors differ for {vector!r}')
     provider = 'Darling' if args.darling_getopt else 'host'
-    print(f'loader sudo parser checks={len(cases) + 4 * len(names)} (host only, {provider} getopt_long)')
+    checks = len(cases) + (5 if args.darling_getopt else 4) * len(invocations)
+    print(f'loader sudo parser checks={checks} (host only, {provider} getopt_long)')
 
 
 def main():
