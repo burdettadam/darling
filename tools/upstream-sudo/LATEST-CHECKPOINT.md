@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Report incomplete records when actor stdout closes
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `6bbc97c6251af25acdf38f92a88fe060c6cf5745`](https://github.com/burdettadam/darling/commit/6bbc97c6251af25acdf38f92a88fe060c6cf5745)
+retains XNU `fa664bdae3589e9de0e979cca8181db1e9803adf` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- A child that closed stdout while keeping stderr open previously caused
+  the controller to report a deadline on both empty and partial records.
+  Startup and initial Mach-O now share the line wait. It reports early
+  stdout closure while retaining partial bytes and the last guest marker.
+  Terminal draining still collects late stderr after a complete record.
+- All 30 local pipe cases across Bind, BindSent and Cancel rejected the
+  incomplete stage and reaped the child. The longest observed wait was
+  9.48 ms on this host. All 182 focused checks passed, including normal
+  framing, cleanup, observer retries and receipt validation.
+- The 90-file VM inventory changed only for the two controllers and their
+  regression tests. The 122-file server inventory was unchanged.
+
+These were Linux child processes and modeled records. Live guest receipt
+size, returning exec, cancellation and retry, child retirement, installed
+CLI testing, runtime provider review and qualification remain open.
+
 ## 2026-12-14 · Reduce startup receipt packing time
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
