@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Darwin startup slots and parser exports
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only tests and documentation changed.
+
+[Startup slots `d75bfa199524abfe1420f7052c9bbf00fd356c35`](https://github.com/burdettadam/darling/commit/d75bfa199524abfe1420f7052c9bbf00fd356c35),
+[Darwin exports `0bdda97c670dec0284094edc547b76a93c5c7f64`](https://github.com/burdettadam/darling/commit/0bdda97c670dec0284094edc547b76a93c5c7f64)
+and [forwarded symbols `6b23d3f4f2804817ac7e6719046a651f4a98d081`](https://github.com/burdettadam/darling/commit/6b23d3f4f2804817ac7e6719046a651f4a98d081)
+retain XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The host parser now uses the dynamic startup accessors from Darling libc
+  `17773d855960ebfc35169fadb7060c89c46037fa`. They share the
+  loader's argument and environment vectors with sudo's hooks. A copied
+  environment slot failed even when it held the same pointer.
+- Unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  passed 46 Linux parser cases and 54 Darling cases on the host. All 54
+  passed again under ASan/UBSan. Four runs passed the 80 exec, 32 image,
+  82 descriptor and 42 + 28 stack checks.
+- System and isolated Darwin builds each had 9 local references and 40
+  imports in the parser and hooks. Staged libraries covered all 40, including
+  five libc aliases backed by `libsystem_platform`. Twelve modeled metadata
+  omissions and a swapped layout were rejected.
+
+The host fixture supplies the startup slots. Link checks cannot establish
+guest dyld selection. Live returning exec, cancellation and retry, child
+retirement, installed CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · Program names after loader relocation
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
