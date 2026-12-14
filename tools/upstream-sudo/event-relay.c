@@ -232,12 +232,20 @@ check_duplex(int slave, int out[2], struct io_buffer *output)
     step(in);
     CHECK(consumed == 1 && in->len == 1 && sudo_ev_pending(in->wevent, SUDO_EV_WRITE, NULL));
 
-    /* The PTY leader is now both readable and writable in a single wait. */
+    /* A paused user terminal must still let the command receive input.
+       The PTY leader is both readable and writable in a single wait. */
+    CHECK(tcflow(out[1], TCOOFF) == 0);
     CHECK(write(slave, payload, 1) == 1);
     readable(io_fds[SFD_LEADER]);
     step(output);
     CHECK(!in->len && seen == 1 && output->len == 1);
     CHECK(read(slave, &byte, 1) == 1 && byte == input[0]);
+
+    /* A stale writable notification must keep the byte queued until resume. */
+    CHECK(sudo_ev_pending(output->wevent, SUDO_EV_WRITE, NULL));
+    write_callback(out[1], SUDO_EV_WRITE, output);
+    CHECK(!output->off && output->len == 1 && sudo_ev_pending(output->wevent, SUDO_EV_WRITE, NULL));
+    CHECK(tcflow(out[1], TCOON) == 0);
 
     /* Repeat on the user's terminal with the two roles reversed. */
     CHECK(write(out[0], &input[1], 1) == 1);
