@@ -146,7 +146,10 @@ def compact_details(value, *, grouping=None):
         commands = field_values('commands', rows)
         grouped, _ = pack(chosen | commands)
         table = grouped['detail_table']
-        if len(table) > MAX_DETAIL_ENTRIES or len(encoded(table)) > MAX_RESULT:
+        # The metadata pass runs only after command grouping missed the
+        # namespace budget. Even short lists can fit this table while the
+        # inline instance and publication records still overflow the receipt.
+        if grouping == 'metadata' or len(table) > MAX_DETAIL_ENTRIES or len(encoded(table)) > MAX_RESULT:
             # Grouping complete lists can retire flat entries that were
             # referenced only inside them. Measure the actual table again
             # before using the remaining space for single launch commands.

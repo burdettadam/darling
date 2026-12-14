@@ -738,8 +738,15 @@ class ExactDetailCompaction(unittest.TestCase):
     def test_retirement_with_process_records_fits_both_transports(self):
         self.check_full_retirement_namespace(7, precise_timings=True, processes=True)
 
+    def test_short_command_lists_leave_room_for_peer_receipts(self):
+        original = self.source_shaped_receipt(object_count=6, retired_attempts=1)
+        for index, row in enumerate(original['cases'].values()):
+            self.add_process_records(row, index)
+        # Keep the historical outer fields and reserve the full source-FD
+        # and Server budgets alongside the 48 KiB initial Mach-O failure.
+        self.check_namespace_roundtrip(original, other=27708 + (48 + 28) * 1024, expect_overflow=True)
+
     def check_full_retirement_namespace(self, count, *, precise_timings=False, processes=False):
-        authority = api.load('receipt_authority', HERE / 'authority.py')
         original = self.source_shaped_receipt(object_count=count, retired_attempts=26)
         if processes:
             for index, row in enumerate(original['cases'].values()):
@@ -748,6 +755,11 @@ class ExactDetailCompaction(unittest.TestCase):
             for index, row in enumerate(original['cases'].values()):
                 for number, command in enumerate(row['commands']):
                     command['elapsed_ms'] = round(4.003 + index * 0.057 + number / 100, 3)
+        # Keep the historical non-startup, non-initial component bytes.
+        self.check_namespace_roundtrip(original, other=243085 - 162019 - 9782, expect_overflow=not processes)
+
+    def check_namespace_roundtrip(self, original, *, other, expect_overflow):
+        authority = api.load('receipt_authority', HERE / 'authority.py')
         source = api.encoded(original)
         startup = api.bounded_startup_result(original)
         before = api.encoded(startup)
@@ -755,15 +767,13 @@ class ExactDetailCompaction(unittest.TestCase):
         self.assertLessEqual(startup['detail_table']['raw_bytes'], api.MAX_RESULT)
         self.assertEqual(api.encoded(api.expanded_details(startup)), source)
         self.assertEqual(api.encoded(original), source)
-        # Keep the historical non-startup, non-initial component bytes.
-        other = 243085 - 162019 - 9782
         initial = {'format': 15, 'status': 'failed', 'cleanup_error': 'actor not retired',
                    'all_children_reaped': False, 'padding': ''}
         initial['padding'] = 'x' * (48 * 1024 - len(api.encoded(initial)))
         receipt = {'status': 'failed', 'initial_macho_joined': False, 'all_children_reaped': False,
                    'initial_macho': initial, 'startup': startup, 'padding': ''}
         receipt['padding'] = 'y' * (other + len(before) + len(api.encoded(initial)) - len(api.encoded(receipt)))
-        if not processes:
+        if expect_overflow:
             self.assertGreater(len(api.encoded(receipt)), 250 * 1024)
         expected = api.encoded({**receipt, 'startup': original})
         wire = api.encoded(authority.bounded_namespace_result(receipt, api))
