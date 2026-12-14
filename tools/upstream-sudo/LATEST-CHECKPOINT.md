@@ -5,7 +5,7 @@
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
 pending qualification and maintainer review.
 
-[Darling `undefined`](https://github.com/burdettadam/darling/commit/undefined)
+[Darling `e9a6f58feebf0626297e634408fb334537d42642`](https://github.com/burdettadam/darling/commit/e9a6f58feebf0626297e634408fb334537d42642)
 retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
 `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
 
