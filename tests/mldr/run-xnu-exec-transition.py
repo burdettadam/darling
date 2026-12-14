@@ -128,7 +128,7 @@ def main():
             if not system_root:
                 raise ValueError("missing source-tree SYSTEM_ROOT declaration")
             (work / "darling-config.h").write_text(system_root[0] + "\n")
-            command += ["-iquote", str(loader), str(loader / "initial_image.c"),
+            command += ["-iquote", str(loader), str(loader / "initial_image.c"), str(loader / "exec_target.c"),
                         str(root / "tests/mldr/stack_metadata.c")]
             # Only sysconf is needed from the guest's native library interface.
             override = work / "override/darling/emulation/linux_premigration"

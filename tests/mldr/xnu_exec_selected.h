@@ -5,6 +5,7 @@
 #include <common/user_memory.h>
 #include <xnu_syscall/bsd/helper/misc/exec_environment.h>
 #include <darlingserver/readonly-filesystem-protocol.h>
+#include "exec_target.h"
 #include "initial_image.h"
 #include "selected_environment.inc"
 

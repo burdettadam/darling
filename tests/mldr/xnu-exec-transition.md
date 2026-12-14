@@ -157,9 +157,11 @@ comparing the restored strings, their order and the final null pointer
 with the retry vector. It also checks that the native environment remains
 separate.
 
-The host fixture skips the loader prefix in the received argument array
-and passes those arguments and the restored environment to the actual
-64-bit stack builder. The stack checks cover the argument count, both
+The replacement calls mldr's `mldr_remove_loader_argument` on the Linux
+startup vector. It checks each relocated pointer and string, the argument
+terminator and the cleared suffix before passing the relocated vector and
+restored environment to the actual 64-bit stack builder. The stack checks
+cover the argument count, both
 pointer arrays, their terminators and the following Apple metadata.
 `run-exec-transition.py` also exercises these checks for the 32-bit
 layouts, comparing relocated strings in guest memory. The full guest

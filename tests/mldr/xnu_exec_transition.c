@@ -1116,9 +1116,21 @@ static int check_kernel_retry(int argc, char** argv) {
         pread(image, &magic, sizeof(magic), 0) == sizeof(magic) && magic == MH_MAGIC_64,
         "the short retry inherits the original read-only classification image");
 #ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
+    char* cursor = argv[0];
+    size_t guest_argc = mldr_remove_loader_argument((size_t)argc, argv);
+    const char* expected[] = {"guest-program", pid, identity, "", "two words", "caf\xc3\xa9"};
+    bool moved = guest_argc == sizeof(expected) / sizeof(*expected);
+    for (size_t i = 0; moved && i < guest_argc; ++i) {
+        moved = argv[i] == cursor && !strcmp(cursor, expected[i]);
+        cursor += strlen(expected[i]) + 1;
+    }
+    static const char cleared[sizeof(RETRY_LOADER_ARG)];
+    CHECK(moved && !argv[guest_argc] && !memcmp(cursor, cleared, sizeof(cleared)),
+        "loader relocation preserves retry strings and pointers and clears the suffix");
+    if (failures) return 1;
     int snapshot;
     CHECK(dserver_exec_environment_from_env((const char* const*)environ, &snapshot, &present) &&
-        present && restore_retry_environment(snapshot, (size_t)argc - 1, argv + 1),
+        present && restore_retry_environment(snapshot, guest_argc, argv),
         "the loader restores the ordered retry vector and builds the host test stack after closing the snapshot");
     CHECK(guest_entries_absent((const char* const*)environ),
         "the replacement inherits only the fresh sealed guest environment outside native variables");
