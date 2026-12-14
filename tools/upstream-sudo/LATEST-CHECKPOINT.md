@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Read-only line streams
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Test changes only. No system configuration
+or policy was loaded.
+
+[Darling `0888d384f9e4302001c1b999f758501959f82717`](https://github.com/burdettadam/darling/commit/0888d384f9e4302001c1b999f758501959f82717)
+retains XNU `4f3ba31ef4f63056a6a449cbe1cc84fc55204f20` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The unmodified line test from sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` matched all six upstream
+  outputs on Linux. The new stream probe matched them on files and
+  pipes, joined a long continued line and distinguished a nonblocking
+  read error from EOF. All 14 cases passed in four host parser runs,
+  including ASan/UBSan. Both cached Darwin layouts linked the 13 probe
+  imports and rejected 15 missing stream dependencies each.
+- A separate Linux fixture compiled the pinned sudo line reader with
+  Darling libc's flags, fdopen, getdelim, refill and stdio units.
+  Three regular-file wrapper profiles passed 180 cases in total and
+  repeated them under ASan/UBSan. The fixture supplied a stream layout,
+  buffer allocation, locking stubs and controlled read-only transport.
+  This does not verify the installed libc ABI or guest I/O.
+
+Live guest returning exec, cancellation and retry, child retirement,
+installed CLI testing, provider review and qualification remain open.
+
 ## 2026-12-14 · Startup with missing standard descriptors
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
