@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Interpreter names and executable metadata
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No changes to authorization or admission.
+
+- [Loader fix `2b20759c0ee7fbb9f109f303c2ab580eb2ae824b`](https://github.com/burdettadam/darling/commit/2b20759c0ee7fbb9f109f303c2ab580eb2ae824b)
+  shares host path translation between interpreter arguments and stack
+  metadata. A sibling directory with a similar name keeps its full path
+  under `SYSTEM_ROOT`. Trailing root separators no longer remove the
+  leading slash. Already guest-supplied executable metadata stays unchanged.
+- [Loader tests `36c5214f380c4fc7ed42c6a42b3881ae01340db6`](https://github.com/burdettadam/darling/commit/36c5214f380c4fc7ed42c6a42b3881ae01340db6)
+  check both fields on the stack using the real interpreter helper. The
+  prior sources failed four standalone and six loader checks.
+  XNU remains `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+  `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+- Passed 13 interpreter and 9 target checks, 264 loader checks, 30 sudo
+  parser cases, 187 default caller checks, 28 selected retry checks and
+  29 with the observer. The loader and parser passed ASan/UBSan. Core
+  and CLI loaders relinked using three rebuilt objects in each build.
+
+These are host results. Guest returning exec, cancellation and retry,
+child retirement, installed CLI checks, provider review and qualification
+remain open. No guest, interpreter or sudo command ran.
+
 ## 2026-12-14 · Empty guest arguments and native retry
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
