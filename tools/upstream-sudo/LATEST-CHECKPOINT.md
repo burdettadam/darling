@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Loader assembly dependency records
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No changes to authorization or admission.
+
+[Darling `a29f332ffb0a6547c4314941c9945dc211d3b00d`](https://github.com/burdettadam/darling/commit/a29f332ffb0a6547c4314941c9945dc211d3b00d)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Clang with Unix Makefiles generated compiler dependency files for only
+  65 of 68 loader objects. The loader's CMake rules now use Clang's
+  existing dependency flags for assembly when compiler tracking is enabled
+  for C and CMake has left the assembly setting unspecified.
+- Both incremental builds generated all three missing records. Each
+  assembly object and both loaders stayed byte-identical. A second build
+  compiled zero loader objects. The 372 compiler inputs matched the prior
+  supplemental inventory apart from the generated commit identifier.
+- Nine CTests passed per configuration. The arm64 Apple vector test skipped
+  on x86-64. All 18 focused inventory and library tests passed. An isolated
+  inventory test read the three records and rejected an untracked source.
+
+These checks cover loader inputs. The complete runtime inventory, guest
+returning exec, cancellation and retry, retirement, installed CLI checks,
+provider review and qualification remain open. No guest or sudo command ran.
+
 ## 2026-12-14 · Fresh loader builds and native retry storage
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
