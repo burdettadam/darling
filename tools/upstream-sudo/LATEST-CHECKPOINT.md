@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Terminal character width translation
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `4bb3eb077bf9855ebeb5bc43a5be1acf518e460d`](https://github.com/burdettadam/darling/commit/4bb3eb077bf9855ebeb5bc43a5be1acf518e460d)
+pins [XNU `bcc745b3318b8eaf1da068ddc0b2f45ee98ac3d1`](https://github.com/burdettadam/darling-xnu/commit/bcc745b3318b8eaf1da068ddc0b2f45ee98ac3d1)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The old converter widened CS6 and CS7 to CS8 on reads and ordinary writes.
+  Decode CSIZE as one field in both directions. Soft writes retain the
+  destination's control word. No changes to sudo or error handling.
+- On Linux x86-64, run `sh darling/tests/tty-settings/run-host.sh` in XNU.
+  The previous handler failed 8 of 28 checks. GCC, Clang and GCC ASan/UBSan
+  passed all 28 after the fix. The local Clang ASan runtime was unavailable.
+- On a Linux PTY, six of twelve explicit requests previously sent the wrong
+  width. All twelve now match at the ioctl boundary. Twelve soft writes
+  retained CS8. The PTY normalizes widths, so this does not establish
+  six- or seven-bit hardware support. Linux libc reported EINVAL for CS6
+  and CS7 even though the underlying ioctl succeeded.
+- Unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  terminal copy, raw and restore controls passed normally and under GCC
+  ASan/UBSan. The host tty suite passed ten runs per mode. Both Darwin
+  emulation variants compiled.
+
+Guest returning exec, cancellation and retry, child retirement, installed
+CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · Terminal tab delays during raw mode and restore
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
