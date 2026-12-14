@@ -161,8 +161,13 @@ matching checkout even when testing a historical loader. The test renames
 the option functions and globals in the parser and its providers so missing
 objects cause link errors.
 
-The name routines use a private `_NSGetProgname` slot. The fixture checks
-the basename before sudo's `initprogname2` selects an allowed name. A
+The fixture also builds the dynamic path of libc's `sys/crt_externs.c`.
+It supplies the loader's argument count, argument vector, environment
+and a private name slot through that unit's `ProgramVars` type. The four
+accessors must return the original slots. In particular, the environment
+must start immediately after the argument terminator and share the slot
+read by sudo's environment hooks. The fixture supplies no Mach-O header.
+It checks the basename before sudo's `initprogname2` selects an allowed name. A
 test stub returns `ENOENT` for the modeled `KERN_PROCNAME` notification
 without calling the host kernel. An invalid option must report the same
 program name in the diagnostic and sudo's usage line. The adapter uses

@@ -69,6 +69,12 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
                           '-Dgetprogname=sudo_getprogname', '-Dsetprogname=sudo_setprogname',
                           '-include', header]
         (shim / 'crt_externs.h').touch()
+        (shim / 'mach-o').mkdir()
+        (shim / 'mach-o/dyld.h').touch()
+        crt_flags = ['-D__APPLE__', '-DDARLING', '-D__DYNAMIC__',
+                     '-D__unused=__attribute__((unused))', '-I' + str(shim),
+                     '-iquote', str(root / 'src/external/libc/sys')]
+        objects.append(compile_object(fixture.with_name('program_vars_host.c'), crt_flags))
         (shim / 'sys').mkdir()
         (shim / 'sys/sysctl.h').touch()
         name_flags = ['-D__APPLE__', '-DDARLING', '-D__weak_reference(a,b)=',

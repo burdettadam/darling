@@ -9,6 +9,7 @@
 #define KERN_PROCNAME 62
 
 char **_NSGetProgname(void);
+int mldr_test_program_vars(int *, char ***);
 const char *sudo_getprogname(void);
 void sudo_setprogname(const char *);
 int mldr_test_name_sysctl(int *, unsigned int, void *, size_t *, void *, size_t);

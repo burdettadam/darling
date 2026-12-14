@@ -10,11 +10,6 @@
 #include <errno.h>
 #include "progname_host.h"
 
-static char *guest_name;
-char **_NSGetProgname(void) {
-    return &guest_name;
-}
-
 /* The selected Darling kernel table has no KERN_PROCNAME entry. */
 int mldr_test_name_sysctl(int *mib, unsigned int count, void *old, size_t *oldlen,
     void *value, size_t length) {
@@ -53,7 +48,9 @@ int check_sudo_args(int argc, char **argv) {
     if (argc < 2 || !argv[0] || argv[argc])
         return 1;
 #ifdef MLDR_DARLING_PROGNAME
-    /* Model a populated guest libc slot before sudo normalizes the name. */
+    if (!mldr_test_program_vars(&argc, &argv))
+        return 6;
+    /* Populate the guest libc slot before sudo normalizes the name. */
     setprogname(argv[0]);
     const char *slash = strrchr(argv[0], '/');
     const char *program_name = getprogname();
