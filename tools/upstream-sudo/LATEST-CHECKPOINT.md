@@ -1,5 +1,34 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Preserve socketpair output at the guest descriptor limit
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `2014236615ea39e406893ef6f792310ab7e77510`](https://github.com/burdettadam/darling/commit/2014236615ea39e406893ef6f792310ab7e77510)
+pins [XNU `b3606a9073c684183a7b0406013ff164da3db60b`](https://github.com/burdettadam/darling-xnu/commit/b3606a9073c684183a7b0406013ff164da3db60b)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` uses
+  local stream pairs for PTY status and exec errors. With fewer than two
+  guest slots available, the old wrapper reported EMFILE but changed
+  both output integers. The new wrapper checks both ends first and
+  reuses the counted copy used by pipe. A failed copy closes both ends.
+  A partial transfer can already have written a prefix.
+- All 751 descriptor checks in seven Linux host profiles and 39 counted
+  memory checks passed. In 24 ordinary and 24 ASan/UBSan trials, Linux
+  and modeled guest limits preserved the output array on EMFILE. Invalid
+  output and exact-limit retries left both slots reusable. The sudo
+  monitor status and retry checks passed in the same runs.
+- The cached core and CLI profiles based on
+  `f810128d7feec690f38f55ed6decb31e05319217` rebuilt 51 XNU and
+  68 loader objects each. Both Darwin layouts linked against the refreshed
+  CLI kernel. The kernel and dyld import and export sets stayed unchanged.
+
+No guest or installed CLI ran. Live receipt size, returning exec,
+cancellation and retry, child retirement, runtime provider review,
+installed CLI testing and qualification remain open.
+
 ## 2026-12-14 · Observe monitor EOF while the replacement is live
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
