@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Managed relative paths
+
+Root `1894571214f18c8bce8e28bfc0884a62c76a2dd1` advances only the XNU pin
+from `cbe353c67b2b6bb9f2829d68db0a7984a917bc3f` to
+[`7dd19df74fd0fad9a5a7c369fd69edfef4f705ba`](https://github.com/burdettadam/darling-xnu/commit/7dd19df74fd0fad9a5a7c369fd69edfef4f705ba)
+on `work/ordinary-dirfd-20261213`. Server remains at
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+Host controls reproduced two errors. Relative managed `openat` and both
+`fstatat` layouts treated Linux's `-100` as Darwin's current directory.
+Plain `open` could also pass a native thread descriptor to a managed lookup.
+The wrappers now share the path-query rule for Darwin `AT_FDCWD` (`-2`).
+Absolute paths still ignore the descriptor. The `fsctl` metadata check
+translates its implicit cwd marker and retains explicit descriptor checks.
+
+All 589 counted Linux x86-64 host checks passed with the pinned Server.
+These covered open wrappers (418 across seven variants), path queries (75),
+working directories (34) and recorded stat (62). Both native stat controls,
+two include-order checks and six fortified compilation checks also passed.
+Existing compiler warnings remain in unchanged fcntl and vchroot sources.
+
+**NOT_QUALIFIED**. Production sudo and restricted startup remain disabled.
+The fixed VM still needs the returning-exec run with both current gitlinks,
+the actual namespace receipt size and complete cleanup evidence. Track
+cancellation and retry separately. No guest or unmodified sudo ran here.
+
 ## 2026-12-13 · Guest fixture cleanup
 
 Commit `4b57234e8c2a79cf2041eadbeb2f9d11b64259ec` follows
