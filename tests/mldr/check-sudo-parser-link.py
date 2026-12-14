@@ -13,6 +13,8 @@ EVENT_PROBES = {
     'event-children': {'_waitpid', '_fork', '_raise'},
 }
 LIBC_EVENT_IMPORTS = {'___wait4', '_setitimer'}
+LIBC_PTY_IMPORTS = {'_open$NOCANCEL', '_close$NOCANCEL', '_stat$INODE64', '_ioctl'}
+PTY_TERMIOS = {'_tcgetattr', '_tcsetattr', '_cfgetispeed', '_cfgetospeed', '_cfsetispeed', '_cfsetospeed'}
 
 
 def symbols(path, flag):
@@ -93,7 +95,7 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
           f'{len(inputs[utility])} utility imports, link only')
 
 
-def check_startup(root, cli, probe, utility, imports, *, stream=None, regression=None, events=()):
+def check_startup(root, cli, probe, utility, imports, *, stream=None, regression=None, events=(), pty=None):
     """Check the staged export chain without assuming flat namespace resolution."""
     system = '/usr/lib/libSystem.B.dylib'
     libc = '/usr/lib/system/libsystem_c.dylib'
@@ -125,6 +127,12 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
         paths.extend(events)
         providers[libc].update({'_waitpid', '_alarm'})
         providers[kernel].update(LIBC_EVENT_IMPORTS, {'_getitimer', '_pselect$DARWIN_EXTSN'})
+    pty_imports = set()
+    if pty is not None:
+        paths.append(pty)
+        pty_imports = symbols(pty, '-u')
+        providers[libc].update(PTY_TERMIOS, {'_openpty', '_posix_openpt', '_grantpt', '_unlockpt', '_ptsname_r'})
+        providers[kernel].update(LIBC_PTY_IMPORTS)
     libraries = {path: dependencies(path) for path in paths}
     for path in paths:
         if system not in libraries[path]:
@@ -162,17 +170,26 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
             raise ValueError(f'{name}: missing startup exports {sorted(missing)}')
         system_exports.update(exports)
         if name == libc:
-            needed = imports.union(inputs[cli], inputs[utility], stream_imports, *event_imports.values())
+            needed = imports.union(inputs[cli], inputs[utility], stream_imports, pty_imports, *event_imports.values())
             system_exports.update(platform_aliases(root, path, rows, needed))
     check_binary_imports(root, cli, utility, inputs, libraries, system_exports, utility_exports)
+    linked = {'libSystem': system_exports, 'libsudo_util': utility_exports}
+    libc_path = root / libc.lstrip('/')
+    if pty is not None:
+        check_kernel_bindings(libc_path, kernel, inputs[libc_path], LIBC_PTY_IMPORTS, 'PTY')
+        if not {'_openpty', '_sudo_term_copy_v1'} <= inputs[cli] or not PTY_TERMIOS <= inputs[utility]:
+            raise ValueError('expected CLI openpty and utility terminal imports')
+        if not (PTY_TERMIOS | {'_openpty', '_sudo_term_copy_v1', '_ioctl', '_close'}) <= pty_imports:
+            raise ValueError('missing Darwin PTY probe imports')
+        check_bindings(pty, pty_imports, linked)
+        print(f'Darwin PTY copy: {len(pty_imports)} imports covered, link only')
     if events:
-        check_events(root / libc.lstrip('/'), kernel, inputs, cli, utility, event_imports,
-                     {'libSystem': system_exports, 'libsudo_util': utility_exports})
+        check_kernel_bindings(libc_path, kernel, inputs[libc_path], LIBC_EVENT_IMPORTS, 'wait or timer')
+        check_events(inputs, cli, utility, event_imports, linked)
     if stream is not None:
         if not {'_sudo_parseln_v2', '_fdopen$DARWIN_EXTSN', '_fclose'} <= stream_imports:
             raise ValueError('expected sudo line reader and Darwin stream imports')
-        check_bindings(stream, stream_imports,
-                       {'libSystem': system_exports, 'libsudo_util': utility_exports})
+        check_bindings(stream, stream_imports, linked)
         print(f'Darwin sudo line reader: {len(stream_imports)} imports covered, link only')
     available = system_exports | utility_exports
     label = 'probe' if regression is not None else 'parser'
@@ -199,14 +216,17 @@ def platform_aliases(root, libc, rows, imports):
     return {symbol for symbol, target in aliases.items() if target in exports}
 
 
-def check_events(libc, kernel, inputs, cli, utility, event_imports, providers):
+def check_kernel_bindings(libc, kernel, imports, required, label):
+    if kernel not in dependencies(libc) or not required <= imports:
+        raise ValueError(f'expected libc {label} imports from libsystem_kernel')
+    actual = {(library, symbol) for library, symbol in bindings(libc) if symbol in required}
+    if actual != {('libsystem_kernel', symbol) for symbol in required}:
+        raise ValueError(f'unexpected libc {label} binding')
+
+
+def check_events(inputs, cli, utility, event_imports, providers):
     # The event backend uses pselect directly. The pinned libc implements
     # waitpid and alarm through the kernel's cancelable wait4 and setitimer.
-    if kernel not in dependencies(libc) or not LIBC_EVENT_IMPORTS <= inputs[libc]:
-        raise ValueError('expected libc wait and timer imports from libsystem_kernel')
-    actual = {(library, symbol) for library, symbol in bindings(libc) if symbol in LIBC_EVENT_IMPORTS}
-    if actual != {('libsystem_kernel', symbol) for symbol in LIBC_EVENT_IMPORTS}:
-        raise ValueError('unexpected libc wait or timer binding')
     if '_pselect$DARWIN_EXTSN' not in inputs[utility]:
         raise ValueError('expected Darwin pselect event backend')
     common = {'_sudo_ev_alloc_v2', '_sudo_ev_add_v2'}
@@ -220,7 +240,7 @@ def check_events(libc, kernel, inputs, cli, utility, event_imports, providers):
         print(f'Darwin {path.name}: {len(symbols_used)} imports covered, link only')
 
 
-def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=None, events=()):
+def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=None, events=(), pty=None):
     # Read libtool's metadata as data. The build may use either sudo layout.
     archive = utility.parent.parent / 'libsudo_util.la'
     metadata = archive.read_text()
@@ -256,7 +276,7 @@ def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=N
         raise ValueError(f'expected utility install name {expected}')
     # --dylibs-used includes the dylib's own ID and version pair.
     reference = utility_row(utility)
-    for path in (cli, probe, stream, regression, *events):
+    for path in (cli, probe, stream, regression, pty, *events):
         if path is None:
             continue
         if utility_row(path) != reference:
@@ -318,6 +338,8 @@ def main():
                         help='also link the upstream closefrom regression and check descriptor imports')
     parser.add_argument('--events', action='store_true',
                         help='also link the timer and child probes and check Darwin event dependencies')
+    parser.add_argument('--pty', action='store_true',
+                        help='also link the PTY copy probe and check Darwin terminal dependencies')
     args = parser.parse_args()
     source = Path(os.environ['SUDO_SRC']).resolve(strict=True)
     build = Path(os.environ['BUILD_DIR']).resolve(strict=True)
@@ -353,9 +375,15 @@ def main():
                 output = Path(tmp) / name
                 link(output, directory / (name + '.c'))
                 events.append(output)
-        check_utility(cli, probe, utility, os.environ.get('SUDO_LAYOUT'), stream=stream,
-                      regression=regression, events=events)
-        check_startup(root, cli, probe, utility, imports, stream=stream, regression=regression, events=events)
+        pty = None
+        if args.pty:
+            if '_openpty' not in symbols(build / 'src/get_pty.o', '-u'):
+                raise ValueError('expected sudo get_pty.o to import openpty')
+            pty = Path(tmp) / 'pty-copy'
+            link(pty, Path(__file__).with_name('sudo_pty.c'))
+        options = dict(stream=stream, regression=regression, events=events, pty=pty)
+        check_utility(cli, probe, utility, os.environ.get('SUDO_LAYOUT'), **options)
+        check_startup(root, cli, probe, utility, imports, **options)
 
 
 if __name__ == '__main__':

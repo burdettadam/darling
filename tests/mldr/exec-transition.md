@@ -254,6 +254,25 @@ must reference the CLI's utility layout and versions. This covers link
 inputs only. Guest enumeration, flag changes and inheritance still need
 runtime validation.
 
+To check ordinary terminal allocation and copying, add `--pty`.
+
+```sh
+SUDO_LAYOUT=system python3 -I -B tests/mldr/check-sudo-parser-link.py --pty
+```
+
+The checker requires `get_pty.o` and the CLI to import `openpty` and
+checks the staged libc exports for PTY allocation and terminal settings.
+It verifies libc's kernel bindings for noncancelable open and close,
+stat and ioctl, then checks the bindings of [sudo_pty.c](sudo_pty.c)
+against the same utility and system libraries as the other probes.
+This option also works with `--events` and `--closefrom`.
+
+The probe uses two private PTY pairs. It copies the first slave's
+settings and window size through the second master with `sudo_term_copy`,
+then reads the second slave. Where `TCSASOFT` is available it checks that
+the destination speeds are preserved. It does no account lookup or
+ownership change. The Darwin check only links this probe.
+
 To include the command alarm and child status probes, add `--events`.
 It works with either layout and can run alongside `--closefrom`.
 
