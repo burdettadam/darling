@@ -1,5 +1,28 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Inspect all six staged sudo executables
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `f0b2799c89cc641e2bde37ba805c5c30151afa6c`](https://github.com/burdettadam/darling/commit/f0b2799c89cc641e2bde37ba805c5c30151afa6c)
+retains XNU `3780d5dc828ff5981409d0b9e8cfa3e43c877c46` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [link diagnostic](../../tests/mldr/exec-transition.md#actual-source-controls)
+  now accepts `--stage DESTDIR --all-programs`. It also checks the upstream
+  `sudoedit -> sudo` link and 821 additional imports across cvtsudoers,
+  sudoreplay, sudo_logsrvd and sudo_sendlog per layout.
+- System and isolated layouts of unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` passed with eight staged
+  Mach-O images and 45 guest dylibs each. Each layout rejected 21 invalid
+  trees, two swapped programs and four programs from the other layout.
+  The original four-image mode passed on partial stages.
+- These checks used temporary non-executable copies and a cached Darwin
+  build. They leave package preparation, installed guest execution, runtime
+  providers and qualification open. Live report size, returning exec,
+  cancellation and retry, child retirement and guest signals remain unverified.
+
 ## 2026-12-14 · Pass loader arguments to the full Linux sudo programs
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
