@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check the Darwin visudo executable in both layouts
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `1db69972609c8e1d1e46250bda40f26a33e4e709`](https://github.com/burdettadam/darling/commit/1db69972609c8e1d1e46250bda40f26a33e4e709)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [link diagnostic](../../tests/mldr/exec-transition.md) now accepts
+  `--visudo`. With `--sudoers` it covers the three system delivery images
+  and libsudo_util. Both layouts of unchanged sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` passed with 162 visudo
+  imports, 45 reachable guest libraries and 36 rejected changes per layout.
+- A separate host test exercised visudo's signal handlers with an empty
+  file list. Each of the native and XNU writev paths passed 80 checks of
+  the message and exit status plus four closed-stderr checks. No editor,
+  policy file, plugin or installed CLI was used.
+
+Both layouts used the cached CLI prefix based on
+`f810128d7feec690f38f55ed6decb31e05319217`. Live guest report size,
+returning exec, cancellation and retry, child retirement, signal routing,
+runtime provider selection, installed CLI tests and qualification remain open.
+
 ## 2026-12-14 · Fit delayed retirement records in a failed namespace report
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
