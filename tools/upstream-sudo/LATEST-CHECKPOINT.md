@@ -1,5 +1,28 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Noncanonical terminal read settings
+
+[Darling `2759045613b8b169b7be2fd330a8586aa04b2ff6`](https://github.com/burdettadam/darling/commit/2759045613b8b169b7be2fd330a8586aa04b2ff6)
+pins [XNU `e4870ffa97a62ed11be0e8379854ec274325d9f6`](https://github.com/burdettadam/darling-xnu/commit/e4870ffa97a62ed11be0e8379854ec274325d9f6).
+Server remains `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+The terminal conversion mapped numeric `VMIN` and `VTIME` through the
+disabled-character conversion. A zero timeout read back as 255, causing
+the raw-mode check in unchanged sudo to reject a raw PTY. Both fields now
+retain all byte values. Disabled special characters keep their conversion.
+
+An isolated Linux x86_64 PTY replay used unchanged `lib/util/term.c` from
+sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`, the public Darwin
+termios layout and adapters to the XNU ioctl handler. Nine checks failed
+on the prior helper. All 1,032 passed in ordinary and ASan/UBSan runs,
+including raw-mode detection, cbreak and restoration. The six new
+`tty-ioctls.c` cases were exercised through the adapter. Selected retry
+(18), returning contracts (10) and startup transport (49) passed.
+
+**NOT_QUALIFIED**. The actual guest terminal path, return, cancellation,
+retry, cleanup and full unchanged sudo validation remain open. Production
+sudo and privilege activation stay disabled pending qualification and review.
+
 ## 2026-12-13 · Selected retry and native build checks
 
 [Darling `dec1e24580979dac50461c97fcc64f66f7574aa8`](https://github.com/burdettadam/darling/commit/dec1e24580979dac50461c97fcc64f66f7574aa8)
