@@ -1,5 +1,36 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Saved signal masks and repeated suspension
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No guest or sudo executable ran.
+
+[Darling `f24379f091b1789aefc8a3fa7adf0e39f7ace7e3`](https://github.com/burdettadam/darling/commit/f24379f091b1789aefc8a3fa7adf0e39f7ace7e3)
+pins [XNU `03f8fcf9d787385557628e8a0d54c7d1722665df`](https://github.com/burdettadam/darling-xnu/commit/03f8fcf9d787385557628e8a0d54c7d1722665df).
+Server remains at `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Sudo's event loop saves and restores handlers with sigaction. A host
+  probe of Darling's syscall found that replacing SIGCHLD, SIGTTIN or
+  SIGTTOU exposed a SIGSTOP bit and dropped Darwin-only mask bits.
+  Query and replacement now report the same saved Darwin mask. Handler
+  installation and signal routing are unchanged.
+- The probe passed for five signals and two masks in one ordinary and
+  ten sanitized runs. The expanded signal-state-report test linked for
+  the target. A separate sigprocmask check still reported SIGSTOP.
+- A host replay of upstream non-PTY handling checked four alternating
+  stops per command plus terminal handoffs. An initial sanitized run
+  failed a strict empty-pipe check. In 480 follow-up trials, three had
+  one unread SIGCHLD byte after dispatch. All command results, handler
+  restoration, child reaping and descriptor cleanup checks passed.
+  This replay used Linux sigaction. The syscall probe tested the fix.
+- Relinked core and CLI kernel and dyld and rebuilt unchanged sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`. The same 17 outputs
+  retained all 2,051 matched imports across 46 library inputs.
+
+Guest stop reasons, returning exec, cancellation/retry and retirement
+still need verification. The installed manifest, credential-provider
+review and unmodified sudo runtime qualification remain outstanding.
+
 ## 2026-12-14 · Distinguishing terminal stop reasons
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
