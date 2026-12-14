@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Last matched returning-exec marker
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No changes to admission, retry release,
+workflow selection or successful receipt validation.
+
+[Darling `e4bf6add12d52a101b80eff9cce5cd0646630df1`](https://github.com/burdettadam/darling/commit/e4bf6add12d52a101b80eff9cce5cd0646630df1)
+retains XNU `4ea7f9a079dd9a7b1d029145858f4c086d248996` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The returning fixture now keeps the last matched guest marker label
+  separately from the rejected line. This distinguishes a missing control
+  or final record from a missing guest marker. Only failure diagnostics
+  include the label. Ordinary replacement diagnostics stay unchanged.
+- All 92 focused tests passed, including bounded failure export and cleanup.
+  A replay combined a modeled PRE with the retained rejected RETURN from
+  [run 49116889495](https://github.com/burdettadam/darling/actions/runs/49116889495).
+  All 131 read patterns preserved PRE and the rejected line digest.
+  None advanced to observation or released retry.
+- This replay does not reconstruct the later size failure in
+  [run 49185866843](https://github.com/burdettadam/darling/actions/runs/49185866843).
+  No hosted run was started.
+
+Live guest returning exec, cancellation and retry, child retirement,
+installed CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · Exec error socket lifetime
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
