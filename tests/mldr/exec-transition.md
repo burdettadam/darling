@@ -254,7 +254,7 @@ must reference the CLI's utility layout and versions. This covers link
 inputs only. Guest enumeration, flag changes and inheritance still need
 runtime validation.
 
-To check ordinary terminal allocation and copying, add `--pty`.
+To check terminal allocation, copying and controlling terminal lookup, add `--pty`.
 
 ```sh
 SUDO_LAYOUT=system python3 -I -B tests/mldr/check-sudo-parser-link.py --pty
@@ -270,8 +270,15 @@ This option also works with `--events` and `--closefrom`.
 The probe uses two private PTY pairs. It copies the first slave's
 settings and window size through the second master with `sudo_term_copy`,
 then reads the second slave. Where `TCSASOFT` is available it checks that
-the destination speeds are preserved. It does no account lookup or
-ownership change. The Darwin check only links this probe.
+the destination speeds are preserved.
+
+With `--pty` the checker links the CLI's `ttyname.o` into the probe and
+checks the process lookup and utility device name imports. At runtime a
+child starts a new session, attaches and detaches each slave in turn,
+and leaves standard descriptors unchanged. It compares the device number
+and path from sudo's `get_process_ttyname` with `fstat` and `openpty`,
+and expects `ENOENT` whenever detached. The probe does no account lookup
+or ownership change. The Darwin check only links this probe.
 
 To include the command alarm and child status probes, add `--events`.
 It works with either layout and can run alongside `--closefrom`.

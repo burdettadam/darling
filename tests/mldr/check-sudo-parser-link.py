@@ -131,8 +131,9 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
     if pty is not None:
         paths.append(pty)
         pty_imports = symbols(pty, '-u')
-        providers[libc].update(PTY_TERMIOS, {'_openpty', '_posix_openpt', '_grantpt', '_unlockpt', '_ptsname_r'})
-        providers[kernel].update(LIBC_PTY_IMPORTS)
+        providers[libc].update(PTY_TERMIOS, {'_openpty', '_posix_openpt', '_grantpt', '_unlockpt',
+                                             '_ptsname_r', '_devname', '_fork', '_signal', '_waitpid'})
+        providers[kernel].update(LIBC_PTY_IMPORTS, {'_setsid', '_getpid'})
     libraries = {path: dependencies(path) for path in paths}
     for path in paths:
         if system not in libraries[path]:
@@ -177,9 +178,11 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
     libc_path = root / libc.lstrip('/')
     if pty is not None:
         check_kernel_bindings(libc_path, kernel, inputs[libc_path], LIBC_PTY_IMPORTS, 'PTY')
-        if not {'_openpty', '_sudo_term_copy_v1'} <= inputs[cli] or not PTY_TERMIOS <= inputs[utility]:
-            raise ValueError('expected CLI openpty and utility terminal imports')
-        if not (PTY_TERMIOS | {'_openpty', '_sudo_term_copy_v1', '_ioctl', '_close'}) <= pty_imports:
+        common_pty = {'_openpty', '_sudo_term_copy_v1', '_sudo_ttyname_dev_v1', '_sysctl', '_getpid'}
+        if not common_pty <= inputs[cli] or not (PTY_TERMIOS | {'_devname'}) <= inputs[utility]:
+            raise ValueError('expected CLI and utility terminal imports')
+        child = {'_ioctl', '_close', '_fstat$INODE64', '_fork', '_setsid', '_waitpid'}
+        if not (PTY_TERMIOS | common_pty | child) <= pty_imports:
             raise ValueError('missing Darwin PTY probe imports')
         check_bindings(pty, pty_imports, linked)
         print(f'Darwin PTY copy: {len(pty_imports)} imports covered, link only')
@@ -339,7 +342,7 @@ def main():
     parser.add_argument('--events', action='store_true',
                         help='also link the timer and child probes and check Darwin event dependencies')
     parser.add_argument('--pty', action='store_true',
-                        help='also link the PTY copy probe and check Darwin terminal dependencies')
+                        help='also link the PTY copy and lookup probe and check Darwin terminal dependencies')
     args = parser.parse_args()
     source = Path(os.environ['SUDO_SRC']).resolve(strict=True)
     build = Path(os.environ['BUILD_DIR']).resolve(strict=True)
@@ -379,8 +382,15 @@ def main():
         if args.pty:
             if '_openpty' not in symbols(build / 'src/get_pty.o', '-u'):
                 raise ValueError('expected sudo get_pty.o to import openpty')
+            lookup = build / 'src/ttyname.o'
+            if '_get_process_ttyname' not in (symbols(lookup, '--defined-only') & symbols(cli, '--defined-only')):
+                raise ValueError('expected get_process_ttyname in ttyname.o and CLI')
+            if not {'_sysctl', '_getpid', '_sudo_ttyname_dev_v1'} <= symbols(lookup, '-u'):
+                raise ValueError('expected Darwin process lookup in ttyname.o')
+            if '_devname' not in symbols(build / 'lib/util/.libs/ttyname_dev.o', '-u'):
+                raise ValueError('expected ttyname_dev.o to import devname')
             pty = Path(tmp) / 'pty-copy'
-            link(pty, Path(__file__).with_name('sudo_pty.c'))
+            link(pty, '-DMLDR_TARGET_SUDO_TTY', Path(__file__).with_name('sudo_pty.c'), lookup)
         options = dict(stream=stream, regression=regression, events=events, pty=pty)
         check_utility(cli, probe, utility, os.environ.get('SUDO_LAYOUT'), **options)
         check_startup(root, cli, probe, utility, imports, **options)
