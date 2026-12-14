@@ -35,7 +35,7 @@ terminate_command(pid_t pid, bool group)
     abort();
 }
 
-enum scenario { REPORT_ERROR, DIRECT_EXIT, RETRY };
+enum scenario { REPORT_ERROR, DIRECT_EXIT, RETRY, CALLER_RETRY };
 
 struct observation {
     pid_t pid;
@@ -52,7 +52,7 @@ observe(int error)
 }
 
 static void
-run_case(enum scenario scenario, char *large)
+run_case(enum scenario scenario, char *large, int (*caller)(int))
 {
     struct command_details details = { 0 };
     struct command_status status = { CMD_INVALID, 0 }, received;
@@ -85,6 +85,11 @@ run_case(enum scenario scenario, char *large)
         close(channel[0]);
         close(channel[1]);
         close(errors[0]);
+        if (scenario == CALLER_RETRY) {
+            /* Only the replacement image may report success. */
+            caller(errors[1]);
+            _exit(6);
+        }
         if (scenario == RETRY) {
             close(evidence[0]);
             if (dup2(evidence[1], STDOUT_FILENO) == -1)
@@ -121,7 +126,10 @@ run_case(enum scenario scenario, char *large)
         CHECK(received.type == CMD_ERRNO && received.val == E2BIG);
     } else {
         CHECK(received.type == CMD_WSTATUS && WIFEXITED(received.val));
-        CHECK(WEXITSTATUS(received.val) == 37);
+        if (scenario == CALLER_RETRY)
+            CHECK(WEXITSTATUS(received.val) == 0);
+        else
+            CHECK(WEXITSTATUS(received.val) == 37);
     }
     if (scenario == RETRY) {
         struct observation before, after;
@@ -141,6 +149,15 @@ run_case(enum scenario scenario, char *large)
     CHECK(close(channel[1]) == 0);
 }
 
+#ifdef DARLING_TEST_SUDO_MONITOR
+int
+run_sudo_monitor(int (*caller)(int))
+{
+    run_case(CALLER_RETRY, NULL, caller);
+    puts("PASS sudo monitor reaped the XNU retry child with exit 0");
+    return 0;
+}
+#else
 int
 main(int argc, char **argv)
 {
@@ -160,10 +177,11 @@ main(int argc, char **argv)
     CHECK(large != NULL);
     memset(large, 'x', (size_t)limit);
     large[limit] = '\0';
-    run_case(REPORT_ERROR, large);
-    run_case(DIRECT_EXIT, NULL);
-    run_case(RETRY, large);
+    run_case(REPORT_ERROR, large, NULL);
+    run_case(DIRECT_EXIT, NULL, NULL);
+    run_case(RETRY, large, NULL);
     free(large);
     puts("PASS monitor reported E2BIG, direct exit 37 and same-child retry exit 37");
     return 0;
 }
+#endif

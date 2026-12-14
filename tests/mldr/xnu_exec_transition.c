@@ -1025,7 +1025,7 @@ static void retry_identity(char* output, size_t size, const struct stat* image) 
 
 /* Run in a separate invocation so both calls use the very same predecessor.
  * The real kernel error must make it through sys_execve before any retry. */
-static int kernel_retry(void) {
+static int kernel_retry(int monitor_fd) {
     long limit = sysconf(_SC_ARG_MAX);
     if (limit <= 0 || limit > 8 * 1024 * 1024) setup_failure("argument limit");
     size_t length = (size_t)limit + 1;
@@ -1076,11 +1076,20 @@ static int kernel_retry(void) {
     observed.identity = 91;
     observed.attempt = 1;
     const char* first[] = {"guest-program", oversized, NULL};
+    struct stat before, after;
+    if (monitor_fd >= 0 && (fstat(monitor_fd, &before) || !S_ISSOCK(before.st_mode) ||
+            fcntl(monitor_fd, F_GETFD) != FD_CLOEXEC))
+        setup_failure("initial sudo monitor socket");
     long result = sys_execve("/guest/program", first, first_environment);
     free(oversized);
     CHECK(result == -E2BIG - 1000 && observed.exec_calls == 1 && observed.checkout_calls == 1,
         "the actual caller returns the kernel argument-size error through its errno adapter");
     check_return_cleanup(true, "returned oversized invocation closes all caller-owned descriptors");
+    if (monitor_fd >= 0) {
+        CHECK(fstat(monitor_fd, &after) == 0 && before.st_dev == after.st_dev &&
+            before.st_ino == after.st_ino && fcntl(monitor_fd, F_GETFD) == FD_CLOEXEC,
+            "the original sudo monitor socket survives the failed exec with close-on-exec");
+    }
 #ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
     CHECK(binds == 1 && fcntl(bound_environment, F_GETFD) < 0 && errno == EBADF,
         "kernel return retires the first bound environment before retry");
@@ -1190,7 +1199,12 @@ int main(int argc, char** argv) {
     if (argc != 2 && !retry) { fprintf(stderr, "FAIL expected private fixture directory\n"); return 2; }
     if (snprintf(fixture_path, sizeof(fixture_path), "%s/image", argv[1]) >= (int)sizeof(fixture_path) ||
         snprintf(retired_path, sizeof(retired_path), "%s/retired", argv[1]) >= (int)sizeof(retired_path)) setup_failure("fixture path");
-    if (retry) return kernel_retry();
+#ifdef DARLING_TEST_SUDO_MONITOR
+    extern int run_sudo_monitor(int (*caller)(int));
+    if (retry) return run_sudo_monitor(kernel_retry);
+#else
+    if (retry) return kernel_retry(-1);
+#endif
     version_and_path_rejection();
     managed_carrier_and_error();
     checkout_and_format_failures();

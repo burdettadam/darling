@@ -102,11 +102,18 @@ def main():
     parser.add_argument("--selected-retry", action="store_true",
                         help="exercise the selected ordinary caller and real environment capture")
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--sudo-monitor", action="store_true",
+                      help="run the ordinary retry under native sudo monitor callbacks")
     mode.add_argument("--error-socket", action="store_true",
                       help="check exec errno delivery and close-on-exec during selected retry")
     mode.add_argument("--observe-retry", action="store_true",
                       help="require an independent Linux x86_64 exec return on the selected retry")
     args = parser.parse_args()
+    if args.sudo_monitor:
+        if args.selected_retry:
+            parser.error("--sudo-monitor requires the ordinary retry")
+        if not os.environ.get("SUDO_SRC") or not os.environ.get("SUDO_HOST_BUILD"):
+            parser.error("--sudo-monitor requires SUDO_SRC and SUDO_HOST_BUILD")
     if args.observe_retry and not args.selected_retry:
         parser.error("--observe-retry requires --selected-retry")
     if args.error_socket and not args.selected_retry:
@@ -182,7 +189,22 @@ def main():
                         str(src / "xnu_syscall/bsd/helper/misc/exec_environment.c")]
             command += retirement_objects(root, work, sanitize) + ["-Wl,--wrap=close", "-pthread", "-lstdc++"]
         command += [f"-I{work}", f"-I{xnu_include}", f"-I{root / 'src/external/darlingserver/include'}"]
-        command += [str(root / "tests/mldr/xnu_exec_transition.c"), "-o", str(binary)]
+        command.append(str(root / "tests/mldr/xnu_exec_transition.c"))
+        if args.sudo_monitor:
+            sudo = Path(os.environ["SUDO_SRC"]).resolve()
+            build = Path(os.environ["SUDO_HOST_BUILD"]).resolve()
+            monitor = work / "monitor.o"
+            define = "-DDARLING_TEST_SUDO_MONITOR=1"
+            subprocess.run(shlex.split(args.cc) + sanitize + [
+                "-O1", "-g", "-Wall", "-Wextra", "-Werror", "-Wno-unused-parameter",
+                "-Wno-attributes", "-ffunction-sections", "-fdata-sections", define,
+                f"-I{sudo / 'include'}", f"-I{build}", f"-I{build / 'src'}",
+                f"-I{sudo / 'src'}", f"-I{sudo / 'lib/util'}",
+                "-c", str(root / "tools/upstream-sudo/event-monitor.c"), "-o", str(monitor),
+            ], check=True, timeout=30)
+            command += [define, str(monitor), "-Wl,--gc-sections",
+                        str(build / "lib/util/.libs/libsudo_util.a"), "-lutil", "-ldl", "-lcrypto"]
+        command += ["-o", str(binary)]
         subprocess.run(command, check=True, timeout=30)
         schedules = ((), ("--reverse-retirement",)) if args.selected_retry else ((),)
         if args.observe_retry:
@@ -193,7 +215,7 @@ def main():
             for flags in schedules:
                 module.observe_selected_retry(binary, *flags)
             return 0
-        if not args.selected_retry:
+        if not args.selected_retry and not args.sudo_monitor:
             result = subprocess.run([str(binary), str(work)], timeout=15)
             if result.returncode:
                 return result.returncode

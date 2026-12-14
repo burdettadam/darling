@@ -119,6 +119,26 @@ The Server peer, errno conversion and signal operations remain controlled.
 This exercises the ordinary Linux error and retry through the extracted
 caller. Guest cancellation and replacement still require the fixed VM.
 
+### Native sudo monitor
+
+On Linux, set `SUDO_SRC` to the pinned unmodified sudo tree and
+`SUDO_HOST_BUILD` to its native `--disable-poll --disable-shared` build
+with `lib/util/.libs/libsudo_util.a`. Run as an ordinary user.
+
+```sh
+python3 -I -B tests/mldr/run-xnu-exec-transition.py --sudo-monitor
+```
+
+This optional mode links [the monitor fixture](../../tools/upstream-sudo/event-monitor.c)
+into the retry binary. The forked child calls the XNU fixture directly so
+no intermediate exec can close the monitor socket. It checks socket identity
+and FD_CLOEXEC across E2BIG before retrying. Returning from the retry routine
+always fails. The replacement checks its PID, arguments, attempt and image.
+Sudo's native callbacks must finish with the child reaped and exit status zero.
+
+Only the ordinary retry runs in this mode. Linux supplies the kernel and the
+peer is modeled. This does not run the sudo CLI, policy or a guest.
+
 ## Selected ordinary retry
 
 Run the additional host profile from a checkout with matching XNU and Server
