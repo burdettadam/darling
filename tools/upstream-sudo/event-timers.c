@@ -8,9 +8,11 @@
  * Run with the matching library and an external timeout (e.g. 5 seconds).
  */
 #include <config.h>
+#include <signal.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/time.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -51,6 +53,64 @@ on_timeout(int fd, int what, void *closure)
     /* Allow 1 ms for rounding between the event and elapsed clocks. */
     sudo_timespecsub(&expected->delay, &tolerance, &minimum);
     CHECK(sudo_timespeccmp(&elapsed, &minimum, >=));
+}
+
+struct wakeup {
+    int pipefd[2];
+    bool notified;
+    bool received;
+};
+
+static void
+on_alarm(int signo, int what, void *closure)
+{
+    struct sudo_ev_siginfo_container *sc = closure;
+    struct wakeup *state = sc->closure;
+
+    CHECK(signo == SIGALRM && what == SUDO_EV_SIGINFO);
+    CHECK(sc->siginfo && sc->siginfo->si_signo == SIGALRM);
+    CHECK(!state->notified);
+    state->notified = true;
+    CHECK(write(state->pipefd[1], "R", 1) == 1);
+}
+
+static void
+on_read(int fd, int what, void *closure)
+{
+    struct wakeup *state = closure;
+    char byte;
+
+    CHECK(fd == state->pipefd[0] && what == SUDO_EV_READ);
+    CHECK(state->notified && !state->received);
+    CHECK(read(fd, &byte, 1) == 1 && byte == 'R');
+    state->received = true;
+}
+
+static void
+check_alarm_wakeup(struct sudo_event_base *base)
+{
+    const struct itimerval alarm = { .it_value = { 0, 10000 } };
+    const struct timespec limit = { 1, 0 };
+    struct wakeup state = { 0 };
+    struct sudo_event *signal_event, *reader;
+
+    /* Like exec_pty, use sudo's signal pipe and SIGINFO callback. */
+    CHECK(pipe(state.pipefd) == 0);
+    reader = sudo_ev_alloc(state.pipefd[0], SUDO_EV_READ, on_read, &state);
+    signal_event = sudo_ev_alloc(SIGALRM, SUDO_EV_SIGINFO, on_alarm, &state);
+    CHECK(reader && signal_event);
+    CHECK(sudo_ev_add(base, reader, &limit, false) == 0);
+    CHECK(sudo_ev_add(base, signal_event, NULL, false) == 0);
+    CHECK(setitimer(ITIMER_REAL, &alarm, NULL) == 0);
+    CHECK(sudo_ev_loop(base, SUDO_EVLOOP_ONCE) == 0);
+    CHECK(state.notified && !state.received);
+    CHECK(sudo_ev_del(base, signal_event) == 0);
+    CHECK(sudo_ev_dispatch(base) == 1 && state.received);
+    CHECK(sudo_ev_pending(reader, SUDO_EV_TIMEOUT, NULL) == 0);
+    sudo_ev_free(reader);
+    sudo_ev_free(signal_event);
+    close(state.pipefd[0]);
+    close(state.pipefd[1]);
 }
 
 static void
@@ -103,7 +163,8 @@ main(void)
     sudo_ev_free(a);
     sudo_ev_free(b);
     sudo_ev_free(c);
+    check_alarm_wakeup(base);
     sudo_ev_base_free(base);
-    puts("PASS event timer order, rescheduling and cancellation");
+    puts("PASS event timers, alarm notification and read readiness");
     return 0;
 }
