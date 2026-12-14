@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Exercise sudo's PTY output relay through hangup
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `54f4f1372d58772de985bb7c994ea3e811d354c1`](https://github.com/burdettadam/darling/commit/54f4f1372d58772de985bb7c994ea3e811d354c1)
+retains XNU `a717f0808e7ed39bff787b5f5e5be2ab1bce37e4` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- [event-relay.c](event-relay.c) uses unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` exec_pty.c and exec_iolog.c
+  callbacks. It checks synthetic bytes in place of a plugin. The documented
+  standalone build passed, as did 24 native Linux trials.
+- With a 4 KiB pipe, the reader paused at 64 KiB, resumed after draining
+  and preserved the last 8 KiB across hangup. With two private PTYs, the
+  user terminal stayed open and its flags and control characters restored.
+- A local Linux adapter ran XNU read, write and pselect with the Darwin
+  descriptor layout. All 24 ordinary and 24 ASan/UBSan trials passed.
+  Each observed 16 partial writes, three EAGAIN returns and two PTY
+  hangups translated to EOF. Early EOF, an incorrect short write count
+  and a corrupted byte each failed the expected assertion.
+
+Linux provided PTYs, terminal settings and pipes. No guest, installed CLI,
+policy or authorization path ran. Live guest receipt size, returning exec,
+cancellation and retry, child retirement, installed CLI testing, provider
+review and qualification remain open.
+
 ## 2026-12-14 · Check sudo terminal identification across PTY changes
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
