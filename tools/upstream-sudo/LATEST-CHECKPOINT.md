@@ -1,5 +1,34 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Partial Darwin link of sudo's event loop and monitor
+
+Tested [Darling `55c7cb13177e1f5ac2682803d1b1d72a0853099d`](https://github.com/burdettadam/darling/commit/55c7cb13177e1f5ac2682803d1b1d72a0853099d),
+XNU `a5f9fe2a20de4ba47c4db8305101bc732561cb62` and unchanged sudo
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`. No runtime changes.
+
+With controlled configuration headers and the recipe compiler wrapper,
+compiled upstream event, event_select, exec_monitor, dup3 and pipe2 for
+both wait backends. Each Mach-O test client bound 13 selected imports
+to partial kernel and libc libraries built from the pinned sources.
+These include `_select$1050` or `_pselect$1050`, pipe, read, write,
+signal masking and waitpid. The libc waitpid wrapper bound to
+`___wait4` in the kernel library. Removing the wait backend, read,
+sigprocmask, pipe, waitpid or wait4 provider in turn produced the
+expected link error in all six tests per backend.
+
+Separately checked 20 compiled BSD table relocations against their
+handlers. The static platform objects supply memcpy and strcmp, and
+the regular platform symbols match libc's aliases. The pinned libc
+object supplies strcspn.
+
+The diagnostic link permits a fixed list of unresolved symbols,
+leaving 37 imports per client outside the check. The partial
+libraries also have external dependencies. Dispatch was checked at the
+object level. No product was installed or run. A full link against the
+installed runtime, guest returning exec, cancellation/retry, retirement
+and unchanged sudo qualification remain open. **NOT_QUALIFIED**.
+Production sudo and privilege activation remain disabled pending review.
+
 ## 2026-12-14 · Darwin object checks for emulation and the loader
 
 [Darling `872f68e3dababe056d9a2700333aa769a223c441`](https://github.com/burdettadam/darling/commit/872f68e3dababe056d9a2700333aa769a223c441)
