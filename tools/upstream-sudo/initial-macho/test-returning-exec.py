@@ -282,6 +282,7 @@ class ReturningExecModeledControls(unittest.TestCase):
             self.assertFalse(result['root_fixture_removed'])
             self.assertFalse(result['prefix_fixture_removed'])
             replacement.close.assert_called_once()
+            actor.diagnostics.assert_called_once_with(collect_stderr=True)
             actor.close.assert_called_once()
             prefix.assert_not_called()
             root.assert_not_called()

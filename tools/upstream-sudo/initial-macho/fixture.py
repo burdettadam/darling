@@ -87,8 +87,8 @@ def replacement_output(name):
 class InitialActor(startup.Actor):
     _last_returning_marker = None
 
-    def diagnostics(self):
-        value = super().diagnostics()
+    def diagnostics(self, *, collect_stderr=False):
+        value = super().diagnostics(collect_stderr=collect_stderr)
         if self._last_returning_marker is not None:
             value['last_returning_marker'] = self._last_returning_marker
         return value
@@ -1365,7 +1365,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError) as error:
         result['error'] = type(error).__name__ + ': ' + str(error)
         if actor is not None:
-            result['actor_diagnostics'] = actor.diagnostics()
+            result['actor_diagnostics'] = actor.diagnostics(collect_stderr=True)
     finally:
         owners = (memory_owner, None if replacement_close_attempted else replacement_owner)
         cleanup = server.retire_case(result, actor, owners, prefix=prefix, prefix_pin=prefix_pin,

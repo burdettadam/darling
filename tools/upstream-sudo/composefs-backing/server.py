@@ -1464,7 +1464,7 @@ def run_case(root, fixture, uid, gid, *, memory_proc_root=None):
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         result.update(error=type(error).__name__ + ': ' + str(error))
         if actor is not None:
-            result['actor_diagnostics'] = actor.diagnostics()
+            result['actor_diagnostics'] = actor.diagnostics(collect_stderr=True)
     finally:
         cleanup = retire_case(result, actor, (memory_owner,), prefix=prefix, prefix_pin=prefix_pin,
                               case_root=case_root, pin=pin, uid=uid, gid=gid)

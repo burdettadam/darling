@@ -781,7 +781,22 @@ class Actor:
         return {'pid': self.launchd_pid, 'reaped': True, 'adopted_by_observer': adopted,
                 'returncode': exitcode}
 
-    def diagnostics(self):
+    def diagnostics(self, *, collect_stderr=False):
+        # A refused stdout record can end the selector loop with a native
+        # failure message still queued. Take one nonblocking read before
+        # teardown, without dispatching any more protocol or observer work.
+        remaining = MAX_OUTPUT - self.output_bytes
+        if collect_stderr and remaining > 0:
+            try:
+                fd = self.process.stderr.fileno()
+                if not os.get_blocking(fd):
+                    block = os.read(fd, remaining)
+                    self.error.extend(block)
+                    self.output_bytes += len(block)
+            except (OSError, ValueError):
+                # An empty or closed pipe must not replace the case error.
+                pass
+
         def bounded(raw):
             raw = bytes(raw)
             return {'bytes': len(raw), 'sha256': backing.sha256(raw),
@@ -1451,7 +1466,7 @@ def _case(root, fixture, uid, gid, name, outer_namespace):
         if isinstance(error, selector_author.SelectionError):
             result['selector_publication_failure'] = error.receipt
         if actor is not None:
-            result['actor_diagnostics'] = actor.diagnostics()
+            result['actor_diagnostics'] = actor.diagnostics(collect_stderr=True)
     finally:
         try:
             if actor is not None:

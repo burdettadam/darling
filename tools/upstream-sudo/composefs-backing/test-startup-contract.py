@@ -1345,6 +1345,46 @@ class BoundedProtocol(unittest.TestCase):
         finally:
             actor.close()
 
+    def test_refusal_collects_queued_stderr_without_resuming_protocol(self):
+        actor = self.launch("import os; os.write(2,b'native failure'); "
+                            "os.write(1,b'invalid\\n'); os.read(0,1)")
+        try:
+            # Both pipes are ready. Model a short stderr read in the same
+            # selector pass as the malformed stdout record.
+            self.assertTrue(api.select.select([actor.process.stdout], [], [], 2)[0])
+            read, stderr = os.read, actor.process.stderr.fileno()
+            with mock.patch.object(api.os, 'read', side_effect=lambda fd, n: read(fd, 6 if fd == stderr else n)):
+                with self.assertRaises(json.JSONDecodeError):
+                    actor.receive(seconds=2)
+            self.assertEqual(actor.diagnostics()['stderr']['text'], 'native')
+            with mock.patch.object(actor.selector, 'select', side_effect=AssertionError):
+                snapshot = actor.diagnostics(collect_stderr=True)
+                self.assertEqual(actor.diagnostics(collect_stderr=True), snapshot)
+            self.assertEqual(snapshot['stderr']['sha256'], api.backing.sha256(b'native failure'))
+            self.assertEqual(snapshot['output_bytes_observed'], len(b'native failureinvalid\n'))
+            self.assertEqual(snapshot['last_record']['text'], 'invalid')
+            self.assertEqual(snapshot['records_received'], 0)
+            self.assertIsNone(actor.process.poll())
+        finally:
+            actor.close()
+        self.assertEqual(actor.diagnostics(collect_stderr=True), snapshot)
+
+    def test_failure_read_respects_shared_output_limit_and_read_errors(self):
+        actor = self.launch("import os; os.write(2,b'abcdef'); os.read(0,1)")
+        try:
+            self.assertTrue(api.select.select([actor.process.stderr], [], [], 2)[0])
+            actor.output_bytes = api.MAX_OUTPUT - 3
+            before = actor.diagnostics()
+            with mock.patch.object(api.os, 'read', side_effect=OSError('unavailable')):
+                self.assertEqual(actor.diagnostics(collect_stderr=True), before)
+            snapshot = actor.diagnostics(collect_stderr=True)
+            self.assertEqual(snapshot['output_bytes_observed'], api.MAX_OUTPUT)
+            self.assertEqual(snapshot['stderr']['text'], 'abc')
+            self.assertEqual(actor.diagnostics(collect_stderr=True), snapshot)
+            self.assertEqual(os.read(actor.process.stderr.fileno(), 3), b'def')
+        finally:
+            actor.close()
+
     def test_actor_does_not_inherit_directory_or_namespace_pins(self):
         with tempfile.TemporaryDirectory() as directory:
             pins = [os.open(directory, os.O_RDONLY | os.O_DIRECTORY),
