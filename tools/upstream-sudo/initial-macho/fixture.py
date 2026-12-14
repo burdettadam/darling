@@ -1529,6 +1529,48 @@ def validate_result(result, binding=None):
     return result
 
 
+def _bound_returning_excerpts(result):
+    """Share the remaining failed format-15 export space among diagnostic previews."""
+    excess = len(encoded(result)) - MAX_CLOSED_STDERR_RESULT
+    if excess <= 0:
+        return
+
+    empty = len(encoded(''))
+
+    def cost(text):
+        # Account for canonical JSON escapes, excluding quotes and the final LF.
+        return len(encoded(text)) - empty
+
+    previews = []
+    for row in result['cases']:
+        if row['status'] != 'failed':
+            continue
+        actor = row.get('actor_diagnostics', {})
+        for item in (actor.get('stderr'), actor.get('pending_stdout'), actor.get('last_record'),
+                     row.get('server_diagnostic')):
+            if item and item.get('text'):
+                previews.append((cost(item['text']), item))
+
+    # Keep small previews whole first. Preserve every full byte count and
+    # digest. If structured evidence alone is too large, export still fails.
+    remaining = max(0, sum(size for size, _ in previews) - excess)
+    previews.sort(key=lambda pair: pair[0])
+    for index, (size, item) in enumerate(previews):
+        share = remaining // (len(previews) - index)
+        if size > share:
+            text = item['text']
+            low, high = 0, len(text)
+            while low < high:
+                mid = (low + high + 1) // 2
+                if cost(text[:mid]) <= share:
+                    low = mid
+                else:
+                    high = mid - 1
+            item.update(text=text[:low], truncated=True)
+            size = cost(item['text'])
+        remaining -= size
+
+
 def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replacement=False,
               ordinary_replacement_closed_stderr=False, ordinary_context_lifecycle=False,
               ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False, ordinary_returning_exec=False):
@@ -1608,4 +1650,6 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
         result['ordinary_returning_exec_observed'] = passed
     if passed:
         validate_result(result, binding)
+    elif ordinary_returning_exec:
+        _bound_returning_excerpts(result)
     return result

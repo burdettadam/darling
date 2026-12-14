@@ -750,8 +750,7 @@ class ContractTests(unittest.TestCase):
             directory_enumeration=True, path_queries=True, ordinary_replacement=True, ordinary_returning_exec=True)
         complete = modeled.complete_result(binding)
         modeled.f.validate_result(complete, binding)
-        expected = api.encoded(complete)
-        self.assertLessEqual(len(expected), 48 * 1024)
+        self.assertLessEqual(len(api.encoded(complete)), 48 * 1024)
         # A test-only override permits this same control against a frozen old
         # workflow. It does not alter workflow selection or runtime inputs.
         workflow_path = Path(os.environ.get('MANAGED_EXEC_DIAGNOSTIC_WORKFLOW_SOURCE',
@@ -761,9 +760,16 @@ class ContractTests(unittest.TestCase):
         diagnostics = textwrap.dedent(workflow.split(start, 1)[1].split('\n          PY', 1)[0])
         marker = '::group::Complete returning initial Mach-O result\n'
         oversized = {**complete, 'logger_model_padding': 'x' * (48 * 1024)}
+        failed = modeled.returning_result(binding, modeled.failed_rows(complete, b'x' * 8192))
+        too_large = modeled.failed_rows(complete, b'x' * 8192)
+        too_large[-1]['error'] = 'x' * (48 * 1024)
+        irreducible = modeled.returning_result(binding, too_large)
         for label, profile, initial in (('complete', 'returning', complete),
+                ('late-failure', 'returning', failed),
+                ('irreducible', 'returning', irreducible),
                 ('oversized', 'returning', oversized), ('ordinary-unchanged', 'ordinary', complete)):
             with self.subTest(label=label), tempfile.TemporaryDirectory() as directory:
+                expected = api.encoded(initial)
                 work = Path(directory)
                 native = work / 'composefs-vm-123-1/guest/native.json'
                 native.parent.mkdir(parents=True)
@@ -788,7 +794,7 @@ class ContractTests(unittest.TestCase):
                 group = output.split(marker, 1)[1].split('::endgroup::', 1)[0]
                 rows = [line for line in group.splitlines(keepends=True) if line.startswith('{')]
                 self.assertNotIn('[truncated;', group)
-                if label == 'oversized':
+                if label in ('oversized', 'irreducible'):
                     self.assertEqual(len(rows), 1)
                     self.assertEqual(json.loads(rows[0]), {
                         'full_initial_result_unavailable': 'initial result exceeds 48 KiB export bound'})

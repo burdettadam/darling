@@ -110,6 +110,30 @@ def complete_result(binding):
     return value
 
 
+def failed_rows(complete, raw):
+    rows = copy.deepcopy(complete['cases'])
+    row = rows[-1]
+    row.update(status='failed', error='ValueError: unexpected terminal output',
+               cleanup_error='OSError: root cleanup failed', namespace_retired=False,
+               root_fixture_removed=False, payload_unchanged=False)
+    actor = object.__new__(f.InitialActor)
+    actor.error, actor.pending = raw, raw[:4096]
+    actor.last_record = c.encoded(row['native'])
+    actor.records = []
+    actor.output_bytes = len(actor.error) + len(actor.pending) + len(actor.last_record)
+    actor._native_exec_observer = None
+    row['actor_diagnostics'] = actor.diagnostics()
+    row['server_diagnostic'] = {**c.reference(raw), 'text': raw[:4096].decode('utf-8', 'replace'),
+                                'truncated': len(raw) > 4096}
+    return rows
+
+
+def returning_result(binding, rows):
+    with patch.object(f, 'run_case', side_effect=copy.deepcopy(rows)):
+        return f.run_cases('/unused', {'initial_macho': binding}, 1001, 1001,
+                           ordinary_replacement=True, ordinary_returning_exec=True)
+
+
 class ScriptedController:
     """Scripted Python collaborators, never an emulation of Server or ptrace."""
     def __init__(self, stages, receipt):
@@ -178,6 +202,48 @@ class ReturningExecModeledControls(unittest.TestCase):
         actor.records = []
         self.assertEqual(actor.receive_replacement(name=c.RETURNING_EXEC_CASE,
             prefix_markers=f.RETURNING_EXEC_OUTPUT[:2]), (native, list(f.RETURNING_EXEC_OUTPUT)))
+
+    def test_late_failure_keeps_structured_evidence_within_export_bound(self):
+        def previews(row):
+            yield row['server_diagnostic']
+            for key in ('stderr', 'pending_stdout', 'last_record'):
+                yield row['actor_diagnostics'][key]
+
+        for raw in (b'x' * 8192, b'\x80' * 8192, b'\0' * 8192, 'large "line"\n🌎'.encode() * 512):
+            with self.subTest(prefix=raw[:8]):
+                rows = failed_rows(self.result, raw)
+                failed = returning_result(self.binding, rows)
+                self.assertLessEqual(len(c.encoded(failed)), 48 * 1024)
+                self.assertEqual(failed['status'], 'failed')
+                for key in ('ordinary_returning_exec_observed', 'initial_macho_joined',
+                            'macho_initial_execution_qualified'):
+                    self.assertIs(failed[key], False)
+                with self.assertRaises(ValueError):
+                    f.validate_result(failed, self.binding)
+                for original, actual in zip(previews(rows[-1]), previews(failed['cases'][-1])):
+                    self.assertTrue(actual['text'])
+                    self.assertLess(len(actual['text']), len(original['text']))
+                    self.assertTrue(original['text'].startswith(actual['text']))
+                    original.update(text=actual['text'], truncated=True)
+                self.assertEqual(failed['cases'], rows)
+
+    def test_irreducible_failure_preserves_errors_even_when_export_must_refuse(self):
+        rows = failed_rows(self.result, b'x' * 8192)
+        rows[-1]['error'] = 'x' * f.MAX_CLOSED_STDERR_RESULT
+        failed = returning_result(self.binding, rows)
+        self.assertGreater(len(c.encoded(failed)), f.MAX_CLOSED_STDERR_RESULT)
+        self.assertEqual(failed['status'], 'failed')
+        for key in ('error', 'cleanup_error', 'returning_exec_controls', 'native_exec_return_observation'):
+            self.assertEqual(failed['cases'][-1][key], rows[-1][key])
+        self.assertFalse(failed['ordinary_returning_exec_observed'])
+
+    def test_small_failure_and_completed_receipts_are_unchanged(self):
+        self.assertEqual(returning_result(self.binding, self.result['cases']), self.result)
+        rows = failed_rows(self.result, b'short')
+        rows[-1]['actor_diagnostics']['last_record'] = rows[-1]['actor_diagnostics']['stderr'].copy()
+        failed = returning_result(self.binding, rows)
+        self.assertLess(len(c.encoded(failed)), 48 * 1024)
+        self.assertEqual(failed['cases'], rows)
 
     def test_failed_receive_survives_owner_close_error_and_retires_actor_and_pins(self):
         # Stop at the first receive, using only private temporary directories.
