@@ -155,6 +155,9 @@ def source_state(profiles):
                        "gen/bsdsyscalls/___setreuid.S", "gen/bsdsyscalls/___setregid.S",
                        "darling/tests/getattrlist-basic-metadata.c",
                        "bsd/sys/errno.h", "bsd/sys/syslimits.h"]
+        if "exec" in profiles:
+            scopes[XNU] += ["darling/src/libsystem_kernel/emulation/src/common/user_memory.c",
+                            "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/exec_environment.c"]
     result = {}
     for relative, selected in scopes.items():
         repository = ROOT / relative
@@ -306,6 +309,9 @@ def cases(profiles, tools, sanitize):
             cc, str(ROOT / SERVER), cxx)
         add("mldr_xnu_exec_transition", "tests/mldr/run-xnu-exec-transition.py",
             "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
+        add("mldr_xnu_selected_retry", "tests/mldr/run-xnu-exec-transition.py",
+            "--selected-retry", "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []),
+            environment={"CXX_FOR_BUILD": shlex.quote(cxx)})
         add("mldr_exec_transition", "tests/mldr/run-exec-transition.py",
             "--cc", shlex.quote(cc), *(["--sanitize"] if sanitize else []))
     if "packages" in profiles:

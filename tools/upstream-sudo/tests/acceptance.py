@@ -200,17 +200,29 @@ class LedgerControls(unittest.TestCase):
         runner = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(runner)
         tools = {'python': {'path': '/native/python with spaces'}, 'sh': {'path': '/bin/sh'},
+                 'cc': {'path': '/native/c compiler'}, 'cxx': {'path': '/native/c++ compiler'},
                  'cmake': {'path': '/native/cmake with spaces'},
                  'clang': {'path': '/native/clang with spaces'}}
         metadata_names = {'installed_library_metadata', 'framework_install_ownership', 'setcap_installation_staging',
                           'guest_cctools_metadata', 'guest_runtime_support_metadata', 'guest_resource_metadata'}
         generation_name = 'darlingserver_image_generation_authority'
+        with mock.patch.object(runner, 'git', return_value=b''):
+            scopes = runner.source_state(('exec',))[runner.XNU]['scopes']
+        for source in ('common/user_memory.c', 'xnu_syscall/bsd/helper/misc/exec_environment.c'):
+            self.assertIn('darling/src/libsystem_kernel/emulation/src/' + source, scopes)
         for sanitize in (False, True):
             with self.subTest(sanitize=sanitize):
                 cases = runner.cases(runner.PROFILES, tools, sanitize)
-                self.assertEqual(len(cases), 57)
-                self.assertEqual(len({case['name'] for case in cases}), 57)
+                self.assertEqual(len(cases), 58)
+                self.assertEqual(len({case['name'] for case in cases}), 58)
                 by_name = {case['name']: case for case in cases}
+                retry = by_name['mldr_xnu_selected_retry']
+                self.assertIn(retry, runner.cases(('exec',), tools, sanitize))
+                self.assertEqual(retry['driver'], 'tests/mldr/run-xnu-exec-transition.py')
+                self.assertEqual(retry['command'][4:], [
+                    '--selected-retry', '--cc', "'/native/c compiler'", *(['--sanitize'] if sanitize else [])])
+                self.assertEqual(retry['environment'], {'CXX_FOR_BUILD': "'/native/c++ compiler'"})
+                self.assertNotIn('--selected-retry', by_name['mldr_xnu_exec_transition']['command'])
                 for name in metadata_names | {generation_name}:
                     case = by_name[name]
                     self.assertEqual(case['command'][:3], ['/native/python with spaces', '-I', '-B'])
@@ -229,6 +241,7 @@ class LedgerControls(unittest.TestCase):
                 self.assertTrue(metadata_names <= metadata)
                 self.assertNotIn(generation_name, metadata)
                 self.assertIn(generation_name, filesystem)
+                self.assertNotIn('mldr_xnu_selected_retry', metadata | filesystem)
                 process = by_name['darlingserver_process_filesystem']
                 self.assertEqual(process['driver'], runner.SERVER + '/tests/run-process-filesystem.sh')
                 self.assertEqual(process['environment'], {'PROCESS_FILESYSTEM_SANITIZE': '1' if sanitize else '0'})
