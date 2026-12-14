@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Retain terminal case settings through raw mode
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `deb3f4414edcebfd66275f19ea3a5e4a564d1ae3`](https://github.com/burdettadam/darling/commit/deb3f4414edcebfd66275f19ea3a5e4a564d1ae3)
+pins [XNU `8618562e2a8b296193929a5787ab440d71c94150`](https://github.com/burdettadam/darling-xnu/commit/8618562e2a8b296193929a5787ab440d71c94150)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- On two Linux PTYs, unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  used Darling libc and XNU terminal handling via a host adapter. Before
+  the fix, 56 of 64 case flag combinations lost destination settings on
+  copy and 56 lost source settings after raw mode and restore. Input case
+  changed in 32 trials and output case changed in 32.
+- Soft updates now retain IUCLC, OLCUC and XCASE from the destination.
+  All 64 combinations passed normally and under ASan/UBSan, including
+  actual input and output checks. The full replacement path is unchanged.
+- XNU's `darling/tests/tty-settings/run-host.sh` passed 48 case flag,
+  28 width and 2,885 speed checks plus device tests with GCC and Clang,
+  both normally and under sanitizers. Four Darwin handler builds passed.
+  Existing PTY rate, tab delay and output flag regressions passed.
+
+No installed CLI or guest ran. Live receipt size, returning exec,
+cancellation and retry, child retirement, runtime provider review,
+installed CLI testing and qualification remain open.
+
 ## 2026-12-14 · Check sudo's parent and monitor status exchange
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
