@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Pipe allocation and guest register handoff
+
+[Darling `135f297fa6d32ebab014d43cc378622399a74e42`](https://github.com/burdettadam/darling/commit/135f297fa6d32ebab014d43cc378622399a74e42)
+pins [XNU `8996919d5ee4b1a907375812a28afd0318277d04`](https://github.com/burdettadam/darling-xnu/commit/8996919d5ee4b1a907375812a28afd0318277d04).
+Server remains `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+The previous wrapper exposed closed descriptor numbers on a guest limit
+refusal. A stack-protected x86_64 build also lost the writer register.
+The fix checks both ends before counted delivery and separates the register
+handoff from allocation. Failed delivery retires both ends. A short copy
+can still write a prefix. Successful delivery requires the existing
+same-process counted memory helper.
+
+Local Linux x86_64 checks passed across seven profiles (632 ordinary and
+632 ASan/UBSan), counted memory (39), selected retry (18), startup transport
+(49) and returning contracts (10). A separate 744-check run includes the
+632 wrapper checks. It compiled unchanged `lib/util/pipe2.c` from sudo
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` with its fallback selected,
+Darwin constants and host adapters. The previous default wrapper failed
+the caller's limit test. All updated profiles passed refusal, retry, flag,
+poll, read, write, hangup and close controls.
+
+**NOT_QUALIFIED**. The host checks cover x86_64 only. The guest stub, live
+return, cancellation, retry and cleanup still require validation. Production sudo
+and privilege activation stay disabled pending full qualification and review.
+
 ## 2026-12-13 · Native asynchronous file status
 
 [Darling `ddccfa1a5a58b20ce69416108bb72095fda2a886`](https://github.com/burdettadam/darling/commit/ddccfa1a5a58b20ce69416108bb72095fda2a886)
