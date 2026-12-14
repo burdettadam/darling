@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · SDK paths and compiler dependency diagnostics
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No runtime source changed.
+
+[Darling `2233e9f858fae9cac5dcf3819a94e6bddd2fff79`](https://github.com/burdettadam/darling/commit/2233e9f858fae9cac5dcf3819a94e6bddd2fff79)
+keeps XNU `5acb7f779ba2c328bb303a930e114100f3690bf2` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The returning build's generated include map was correctly empty.
+  All 1,207 SDK paths whose spelling changed during resolution originated
+  in the checkout. Across the project, 1,962 paths traversed symlinks.
+  All 1,047 distinct links matched their Git blobs. No path under the
+  build directory resolved to a project source.
+- Core inventory failures now identify the build-relative dependency
+  file and retain the original cause. Three new cases reproduced missing
+  context. A separate CMake/Clang test mapped one generated directory to
+  its tracked header and reported both the missing header and its .d file
+  when the header was moved.
+- All 32 selected inventory, profile, returning and VM contract tests
+  passed. The compiler-input subset for the 3,082 dependency files
+  retained its previous digest.
+
+The complete source inventory and installed manifest remain unverified.
+No guest or sudo executable ran. Live returning exec, cancellation/retry,
+child retirement, credential-provider review and qualification remain open.
+
 ## 2026-12-14 · Compiler input checks for the returning build
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
