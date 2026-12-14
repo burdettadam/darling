@@ -95,6 +95,13 @@ created with mode 0600 under the driver's private directory. Each case removes
 its prior files; the rename control also unlinks the original while its open
 references remain live. The classification data is never executed.
 
+The ordinary controls reuse the same argument and environment arrays after a
+modeled missing path, then return `E2BIG` at the native boundary. They check
+the loader prefix and the original guest argument bytes, including an empty
+argument, spaces, a tab and UTF-8. The ordinary route preserves empty values
+and repeated environment names in order. Both returns must leave the caller's
+arrays untouched. The selected route tests its sealed environment separately.
+
 ## Linux argument-size failure and retry
 
 After the ordinary controls pass, the driver runs the same host program with

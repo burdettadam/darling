@@ -688,6 +688,46 @@ static void checkout_and_format_failures(void) {
     }
 }
 
+static void returned_vectors(void) {
+    const char* const expected_args[] = {"custom name", "", "two words", "x\ty", "--", "caf\xc3\xa9", NULL};
+    const char* const expected_env[] = {"DUP=first", "EMPTY=", "SPACES=a b", "DUP=second", NULL};
+    const char* args[sizeof(expected_args) / sizeof(*expected_args)];
+    const char* env[sizeof(expected_env) / sizeof(*expected_env)];
+    memcpy(args, expected_args, sizeof(args));
+    memcpy(env, expected_env, sizeof(env));
+
+    reset_macho();
+    observed.expand_error = ENOENT;
+    CHECK(sys_execve("/guest/program", args, env) == -ENOENT - 1000 &&
+        !observed.checkout_calls && !observed.exec_calls && observed.conversion_calls == 1,
+        "a missing path returns before native exec");
+    CHECK(!memcmp(args, expected_args, sizeof(args)) && !memcmp(env, expected_env, sizeof(env)),
+        "early failure leaves both caller vectors intact");
+    check_return_cleanup(false, "a missing path leaves no caller-owned descriptors");
+
+    reset_macho();
+    observed.exec_error = E2BIG;
+    CHECK(sys_execve("/guest/program", args, env) == -E2BIG - 1000 &&
+        observed.exec_calls == 1 && observed.conversion_calls == 1,
+        "a late argument-size error returns after one native attempt");
+    CHECK(observed.argc == sizeof(args) / sizeof(*args) && !strcmp(observed.argv[0], RETRY_LOADER_ARG),
+        "the managed route prepends exactly one loader argument");
+    for (unsigned i = 0; expected_args[i]; ++i)
+        CHECK(!strcmp(observed.argv[i + 1], expected_args[i]), "guest argument bytes and order survive routing");
+    /* Only the ordinary route appends guest entries after the loader metadata. */
+    const unsigned count = sizeof(env) / sizeof(*env) - 1;
+    CHECK(observed.envc >= count && env_count("DUP=") == 2 && env_count("EMPTY=") == 1 && env_count("SPACES=") == 1,
+        "the ordinary route retains each guest environment entry exactly once");
+    if (observed.envc >= count) {
+        for (unsigned i = 0; i < count; ++i)
+            CHECK(!strcmp(observed.env[observed.envc - count + i], expected_env[i]),
+                "empty values, spaces and repeated environment names retain their order");
+    }
+    CHECK(!memcmp(args, expected_args, sizeof(args)) && !memcmp(env, expected_env, sizeof(env)),
+        "late failure leaves both caller vectors intact");
+    check_return_cleanup(true, "argument-size failure releases caller-owned descriptors");
+}
+
 static void early_errors(void) {
     reset_macho(); observed.expand_error = ENOENT;
     CHECK(sys_execve("/guest/program", arguments, environment) == -ENOENT - 1000 && observed.open_calls == 0 && observed.checkout_calls == 0,
@@ -1106,6 +1146,7 @@ int main(int argc, char** argv) {
     managed_carrier_and_error();
     checkout_and_format_failures();
     early_errors();
+    returned_vectors();
     script_native_and_borrowed_state();
 #if XNU_EXEC_AFFINITY
     affinity_forwarding();
