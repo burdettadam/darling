@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Admitted pipe inheritance in the host fixture
+
+[Darling `a8f463f61ec32dfbe974319c93297767b56edf6c`](https://github.com/burdettadam/darling/commit/a8f463f61ec32dfbe974319c93297767b56edf6c)
+pins [XNU `5d298872f36e838f8d46ab3bfd51bc015369129e`](https://github.com/burdettadam/darling-xnu/commit/5d298872f36e838f8d46ab3bfd51bc015369129e).
+Server remains `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+The change extends the existing host test and its documentation.
+
+The owned-pipe test now duplicates a registered pipe in a private child,
+marks the writer close-on-exec and restores the reader to standard input.
+After Linux self-exec the reader must receive the queued byte and EOF.
+An unrelated pipe must remain unadmitted. All 636 wrapper checks passed
+across seven builds. Leaving a writer open in a negative control failed
+the EOF assertion.
+
+A separate Linux x86_64 replay used unchanged sudo
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` preserve_fds.c and closefrom.c
+with the Apple code paths and the prior local descriptor-list adapter.
+All four selected builds preserved the intended pipe across self-exec
+and rejected an unregistered pipe. The three public-read builds also
+checked a restored regular-file alias before exec and its close-on-exec
+retirement. These checks passed again with ASan/UBSan instrumentation.
+
+The admission peer and regular-file leases are controlled. Actual Server
+admission, guest inheritance, returning exec, cancellation/retry and
+retirement still require VM evidence. Production sudo and privilege
+activation remain disabled pending full qualification and review.
+
 ## 2026-12-13 · Ordinary descriptor inheritance
 
 [Darling `a3451c5e41d98f030ef2df29c31d9efaa216447a`](https://github.com/burdettadam/darling/commit/a3451c5e41d98f030ef2df29c31d9efaa216447a)
