@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Cross-check returning report sizes offline
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `a2cc811328dc4423456ea36d02149855c39278d7`](https://github.com/burdettadam/darling/commit/a2cc811328dc4423456ea36d02149855c39278d7)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- [The offline reader](composefs-backing/recover-server.md#read-the-managed-exec-returning-diagnostic)
+  accepts `--check-sizes` alongside `--check-stages`. It matches both
+  log groups to one native report reference and checks all five case
+  sizes. It reports remaining bytes separately for the initial result
+  and namespace. Only the original file can confirm namespace sizes.
+- The pinned checkout passed 103 focused tests. Local workflow logger
+  output and the processed log model agreed with the native fixture
+  at 256000 namespace bytes. A simulated 256001-byte report and a changed
+  case size were rejected before writing output. All six stage prefixes
+  still classified correctly. The 90 VM and 122 Server inputs are unchanged.
+- The latest guest failure lacks a complete export. Its actual size,
+  returning exec, cancellation and retry, child retirement, guest signals,
+  installed CLI behavior and runtime provider review remain open.
+  No workflow or transport limit changed.
+
 ## 2026-12-14 · Distinguish PTY EOF from a relay error
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
