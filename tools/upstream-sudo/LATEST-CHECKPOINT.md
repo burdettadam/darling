@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check terminal signal inheritance across direct exec
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `8edd94a5f539ec42e8c57812c120169fe8baebe7`](https://github.com/burdettadam/darling/commit/8edd94a5f539ec42e8c57812c120169fe8baebe7)
+retains XNU `3780d5dc828ff5981409d0b9e8cfa3e43c877c46` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The standalone [monitor probe](event-monitor.c) sets opposite default
+  and ignored actions for SIGTTIN and SIGTTOU in two children. Each
+  replacement checks both before changing either. The unmodified sudo
+  monitor and parent callbacks must carry both exit statuses.
+- With sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`, 13 Linux
+  runs and 13 ASan/UBSan probe runs passed. Deliberately resetting
+  each ignored action in the replacement failed at the expected check.
+  A clean replay from Git passed the standalone monitor and both
+  XNU retry variants, including both cancellation orderings.
+  Both staged Darwin layouts resolved the monitor's 69 imports.
+- Guest execution remains open. Check whether startup in
+  `darling_sigexc_self` replaces either inherited ignore before the
+  first query. No signal routing, authorization or runtime code changed.
+  Guest report size, returning exec, cancellation and retry, child
+  retirement, installed CLI and runtime providers still need review.
+
 ## 2026-12-14 · Inspect all six staged sudo executables
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
