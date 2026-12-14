@@ -136,9 +136,12 @@ int dserver_rpc_exec_complete(uint64_t process, uint64_t attempt) {
         strstr(events, IMAGE_SETUP_EVENTS) != NULL;
     return complete_error;
 }
+static const char* test_root;
 int dserver_rpc_vchroot_path(char* buffer, uint64_t capacity, uint64_t* length) {
     event('R'); arguments_ok &= buffer && capacity == 4096 && length;
-    *length = 0;
+    *length = test_root ? strlen(test_root) : 0;
+    if (*length >= capacity) return -ENAMETOOLONG;
+    if (*length) memcpy(buffer, test_root, *length + 1);
     return 0;
 }
 int dserver_rpc_set_dyld_info(uint64_t address, uint64_t length) {
@@ -358,6 +361,7 @@ static void add_environment(const char* text) {
     original_environment[environment_count] = NULL;
 }
 static void reset(const char* carrier, bool separate) {
+    test_root = NULL;
     memset(&mldr_load_results, 0, sizeof(mldr_load_results));
     memset(&__dserver_socket_address_data, 0, sizeof(__dserver_socket_address_data));
     memset(stack_storage, 0, sizeof(stack_storage));
@@ -446,7 +450,38 @@ static void registration_controls(void) {
 #endif
 }
 
+static void interpreter_case(const char* root, const char* path, const char* expected) {
+    reset(NULL, false);
+    test_root = root;
+    char storage[256] = "mldr";
+    require(strlen(path) < sizeof(storage) - sizeof("mldr") - sizeof("two words"),
+            "bounded interpreter arguments");
+    char* interpreter = storage + sizeof("mldr");
+    char* arg = interpreter + strlen(path) + 1;
+    strcpy(interpreter, path);
+    strcpy(arg, "two words");
+    char* vector[] = {storage, interpreter, arg, NULL};
+    invoke_loader(3, vector);
+    require(guest_started && arguments_ok && !strcmp(events, INITIAL_LAUNCH_EVENTS),
+            "interpreter reaches the guest stack");
+    unsigned long* words = (unsigned long*)mldr_load_results.stack_top;
+    char** guest = (char**)&words[2];
+    char** apple = guest + 3 + mldr_load_results.envc + 1;
+    const char key[] = "executable_path=";
+    CHECK(words[1] == 2 && guest[0] && !strcmp(guest[0], expected) &&
+          guest[1] && !strcmp(guest[1], "two words") && !guest[2] &&
+          guest[3] && !strcmp(guest[3], "KEEP_ONE=first"),
+          "interpreter argv uses the guest spelling and preserves the argument tail");
+    CHECK(apple[0] && !strncmp(apple[0], key, sizeof(key) - 1) &&
+          !strcmp(apple[0] + sizeof(key) - 1, expected),
+          "interpreter executable metadata uses the guest spelling");
+}
+
 static void startup_controls(void) {
+    interpreter_case("/runtime", "/runtime/bin/sh", "/bin/sh");
+    interpreter_case("/runtime/", "/runtime/bin/sh", "/bin/sh");
+    interpreter_case("/runtime", "/runtime-tools/bin/sh", SYSTEM_ROOT "/runtime-tools/bin/sh");
+    interpreter_case("/", "/bin/sh", "/bin/sh");
     const char* token = "__mldr_exec=6:99:7";
     reset(NULL, false); invoke();
     CHECK(guest_started && !strcmp(events, INITIAL_LAUNCH_EVENTS) && !complete_calls && arguments_ok,

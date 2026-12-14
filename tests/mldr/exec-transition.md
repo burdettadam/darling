@@ -178,6 +178,12 @@ stand in for CLI definitions. The probe uses normal two-level linking.
 The CLI uses a flat namespace, so the comparison cannot establish which
 providers dyld will select. Nothing is installed or executed in the guest.
 
+For interpreter launches the fixture supplies a controlled root through
+the existing RPC stub and links the real interpreter path helper. It checks
+both the guest argument vector and `executable_path` on the stack for
+a child directory, a root ending in a slash, a sibling with the same text
+prefix and the filesystem root. No interpreter is executed.
+
 The driver extracts complete production definitions of main, environment
 handling, setup/registration, both retry functions and native thread teardown.
 It compiles them with the actual `loader.h`, the real 64-bit `stack.c`, the
