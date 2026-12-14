@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Distinguish PTY EOF from a relay error
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `06d58e83e24a90f12399bd8874310603fc5bc909`](https://github.com/burdettadam/darling/commit/06d58e83e24a90f12399bd8874310603fc5bc909)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The previous Linux replay used host read directly. Darling already
+  converts a closed PTY master's EIO to EOF. The new
+  [relay test](../../tests/mldr/xnu-exec-transition.md#native-sudo-relay-with-darling-reads)
+  links the existing XNU read, ioctl and errno paths into both fixtures.
+- Sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` retires a reader
+  on either EOF or a fatal error. The probe now requires an actual EOF
+  after native EIO on the same master, then verifies the queued bytes.
+  Removing EOF conversion failed both fixtures. Broadening it to all
+  EIO broke five background reads. Losing the EAGAIN observation also
+  failed the relay check.
+- All 14 terminal cases and the relay passed with GCC, GCC ASan/UBSan
+  and Clang. The Clang sanitizer runtime was unavailable locally.
+  The standalone relay and both host monitor variants also passed.
+
+The adapter uses Linux signals and self-exec. Guest report size, signal
+delivery, returning exec, cancellation and retry, child retirement,
+installed CLI execution, provider review and qualification remain open.
+
 ## 2026-12-14 · Preserve inherited terminal ignores during startup
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
