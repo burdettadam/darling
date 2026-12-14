@@ -337,18 +337,24 @@ static int dserver_rpc_checkout(int read_fd, bool managed
     return observed.checkout_error ? -observed.checkout_error : 0;
 }
 
+#ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
+#include "xnu_exec_selected.h"
+#endif
+
 static int dserver_rpc_exec_cancel(uint64_t identity, uint64_t attempt) {
     ++observed.cancel_rpc_calls;
     observed.cancelled_identity = identity;
     observed.cancelled_attempt = attempt;
     observed.cancel_rpc_after_cleanup = active_count() == 0 && observed.cancel_calls == 1;
     observed.cancel_rpc_without_exec_signal_block = observed.signal_mask == observed.initial_signal_mask;
+#ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
+    return selected_cancel(identity, attempt, server_read);
+#else
     return observed.cancel_rpc_error ? -observed.cancel_rpc_error : 0;
+#endif
 }
 
-#ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
-#include "xnu_exec_selected.h"
-#else
+#ifndef DARLING_TEST_PUBLIC_PATH_QUERIES
 static int darling_exec_environment_capture(const char* const* environment, int* descriptor) {
     (void)environment; (void)descriptor;
     return -EOPNOTSUPP;
@@ -375,6 +381,7 @@ static int dserver_rpc_exec_startup(uint64_t identity, uint64_t attempt, int ima
         !exact_environment(environment_fd, attempt == 1 ? first_environment[0] : retry_environment[0]))
         setup_failure("Bind tuple, image or sealed environment");
     bound_environment = environment_fd;
+    selected_pending(identity, attempt, image_fd, refuse_bind ? -1 : environment_fd);
     if (refuse_bind) return -ESTALE;
     *version = DSERVER_EXEC_STARTUP_CONTRACT_VERSION;
     *disposition = dserver_exec_startup_ordinary_restore;

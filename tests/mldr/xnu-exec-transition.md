@@ -123,8 +123,11 @@ python3 -I -B tests/mldr/run-xnu-exec-transition.py --selected-retry
 ```
 
 The test links the actual XNU `exec_environment.c` and `user_memory.c`
-helpers. It uses the existing private classification file and a controlled
-filesystem peer. The modeled Bind checks the attempt, image, standard slots
+helpers. It also compiles the pinned Server's `Process::cancelExecCheckout`
+and `Process::noteExecFailed` with the Server's existing host Process fixture.
+This profile needs a C++17 host compiler (`CXX_FOR_BUILD`, default `c++`) and
+the Linux linker close wrapper. It uses the private classification file and
+a controlled filesystem peer. The modeled Bind checks the attempt, image, standard slots
 and close-on-exec flags, and reads the sealed read-only environment through
 the shared protocol validator. The host adapter supplies the native page
 size, formatting and Linux syscall interface.
@@ -139,9 +142,20 @@ size, formatting and Linux syscall interface.
   image and second attempt, reads a fresh sealed guest value, and checks
   that the guest variable is absent from its native environment.
 
-The peer provides fixture image data and modeled responses. This profile
-does not exercise real Server admission, guest image selection, startup in
-the guest loader or the Server's cancellation acknowledgement.
+The fixture sets up a single pending attempt and uses the Server's
+`ReadableObject::pin` for its own image reference and, after successful Bind,
+the sealed environment. It observes a readable listener with a closed writer
+before dispatching cancellation. For refused Bind, the listener handler must
+retire the attempt before explicit cancellation returns success. For the
+kernel error, explicit cancellation runs first. Both Server descriptor
+references must close outside the observed locks, and the attempt and its
+cancellation domain must expire. A delayed first-attempt notification then
+runs while the retry is pending and must leave the retry untouched.
+
+The C adapter invokes the retirement methods in process. The task, pending
+state, scheduling and RPC responses are controlled. Live Server admission,
+wire acknowledgement, guest image selection and loader execution still
+require a separate guest run.
 
 ## What the controls observe
 

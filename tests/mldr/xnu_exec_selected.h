@@ -1,10 +1,13 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
  * Test-only selected filesystem peer for xnu_exec_transition.c. The caller
  * and sealed environment capture are real. Image preparation and Bind are
- * modeled, with no Server, installed filesystem or guest loader. */
+ * modeled. The Server retirement methods run in the linked host fixture. */
 #include <common/user_memory.h>
 #include <xnu_syscall/bsd/helper/misc/exec_environment.h>
 #include <darlingserver/readonly-filesystem-protocol.h>
+
+void selected_pending(uint64_t identity, uint64_t attempt, int image, int environment);
+int selected_cancel(uint64_t identity, uint64_t attempt, int listener);
 
 #define LINUX_SC_PAGESIZE 30
 long native_sysconf(int name) {

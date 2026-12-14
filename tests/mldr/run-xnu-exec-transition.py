@@ -31,6 +31,32 @@ def extract(text, path, names):
     return "".join(output)
 
 
+def retirement_objects(root, work, sanitize):
+    """Use the pinned Server's existing host Process fixture and extractor."""
+    server = root / "src/external/darlingserver"
+    host = server / "tests/host"
+    subprocess.run(["python3", "-I", "-B", server / "scripts/generate-rpc-wrappers.py",
+                    work / "generated/darlingserver/rpc.h", work / "rpc.internal.h", work / "rpc.c",
+                    "darlingserver/rpc.h"], check=True, timeout=30)
+    with (work / "declarations.inc").open("wb") as output:
+        subprocess.run(["python3", "-I", "-B", host / "process-filesystem-declarations.py",
+                        server / "internal-include/darlingserver/process.hpp"], stdout=output, check=True, timeout=5)
+    with (work / "retirement.inc").open("wb") as output:
+        subprocess.run(["sh", host / "extract-static.sh", server / "src/process.cpp",
+                        "DarlingServer::Process::cancelExecCheckout", "DarlingServer::Process::noteExecFailed"],
+                       stdout=output, check=True, timeout=5)
+    sources = [root / "tests/mldr/xnu_exec_retirement.cpp"]
+    sources += [server / "src" / name for name in ("readable-object.cpp", "filesystem-object.cpp", "utility.cpp")]
+    compiler = shlex.split(os.environ.get("CXX_FOR_BUILD", "c++"))
+    subprocess.run(compiler + ["-std=c++17", "-g", "-O1", "-Wall", "-Wextra", "-Werror",
+        "-Wno-attributes", "-Wno-missing-field-initializers", "-pthread", "-I.", "-isystem", "generated",
+        "-I", host / "process-filesystem-stubs", "-I", host / "credentials-stubs",
+        "-I", server / "duct-tape/include", "-I", server / "include", "-I", server / "internal-include",
+        '-DPROCESS_FILESYSTEM_DECLARATIONS="declarations.inc"', "-c"] + sanitize + sources,
+        cwd=work, check=True, timeout=30)
+    return [str(work / (src.stem + ".o")) for src in sources]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cc", default=os.environ.get("CC", "cc"))
@@ -81,8 +107,8 @@ def main():
             f'-DXNU_EXEC_CLASSIC={int("execve_classic_candidate(" in text)}',
             f'-DXNU_EXEC_AFFINITY={int("exec_affinity_prefs(" in text)}',
         ]
-        if args.sanitize:
-            command += ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
+        sanitize = ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"] if args.sanitize else []
+        command += sanitize
         if args.selected_retry:
             if "darling_readonly_prepare_exec(" not in text or "dserver_exec_standard_plan_none" not in text:
                 parser.error("selected retry requires the current caller and Bind contract")
@@ -94,6 +120,7 @@ def main():
             command += ["-DDARLING_TEST_PUBLIC_PATH_QUERIES=1", "-D__simple_snprintf=snprintf",
                         "-I" + str(work / "override"), str(src / "common/user_memory.c"),
                         str(src / "xnu_syscall/bsd/helper/misc/exec_environment.c")]
+            command += retirement_objects(root, work, sanitize) + ["-Wl,--wrap=close", "-pthread", "-lstdc++"]
         command += [f"-I{work}", f"-I{xnu_include}", f"-I{root / 'src/external/darlingserver/include'}"]
         command += [str(root / "tests/mldr/xnu_exec_transition.c"), "-o", str(binary)]
         subprocess.run(command, check=True, timeout=30)
