@@ -17,7 +17,7 @@ EVENT_PROBES = {
                      '_sudo_ev_loop_v1', '_sudo_ev_pending_v2'},
     'event-children': {'_waitpid', '_fork', '_raise'},
     'event-monitor': MONITOR_CHANNEL | {'_fork', '_execve', '__NSGetExecutablePath',
-                                      '_setpgid', '_getpgid', '_killpg', '_sigwait'},
+                                      '_setpgid', '_getpgid', '_killpg', '_sigwait', '_alarm'},
 }
 LIBC_EVENT_IMPORTS = {'___wait4', '_setitimer', '___sendto', '___recvfrom', '___kill'}
 LIBC_PTY_IMPORTS = {'_open$NOCANCEL', '_close$NOCANCEL', '_stat$INODE64', '_ioctl'}
@@ -415,7 +415,10 @@ def check_events(inputs, cli, utility, event_imports, providers, *, build=None):
     objects = build / 'src' if build is not None else cli.parent.parent
     for name in ('exec_monitor.o', 'exec_pty.o'):
         obj = objects / name
-        missing = (MONITOR_CHANNEL | {'_sudo_debug_fork_v1'}) - (symbols(obj, '-u') & inputs[cli])
+        required = MONITOR_CHANNEL | {'_sudo_debug_fork_v1'}
+        if name == 'exec_pty.o':
+            required.add('_alarm')
+        missing = required - (symbols(obj, '-u') & inputs[cli])
         if missing:
             raise ValueError(f'{name} and CLI: missing monitor imports {sorted(missing)}')
     for path, symbols_used in event_imports.items():
@@ -429,7 +432,7 @@ def check_events(inputs, cli, utility, event_imports, providers, *, build=None):
 def check_monitor(probe):
     definitions = symbols(probe, '--defined-only')
     callbacks = {'_mon_errsock_cb', '_mon_signal_cb', '_backchannel_cb',
-                 '_fwdchannel_cb', '_mon_backchannel_cb'}
+                 '_fwdchannel_cb', '_mon_backchannel_cb', '_signal_cb_pty'}
     if not callbacks <= definitions:
         raise ValueError(f'missing monitor callbacks {sorted(callbacks - definitions)}')
     if definitions & {'_exec_monitor', '_exec_cmnd_pty', '_exec_pty'}:

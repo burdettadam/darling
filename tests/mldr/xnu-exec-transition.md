@@ -165,15 +165,24 @@ the child is still running before forwarding signals. This distinguishes
 close-on-exec from a socket that stays open until process exit.
 The replacement puts itself in a private process group and blocks SIGUSR1
 and SIGUSR2 before reporting readiness. A separate event base runs sudo's
-parent callbacks in the same host process, from the initial PID message
+parent socket callbacks in the same host process, from the initial PID message
 through the final status. The parent verifies the replacement group,
 queues SIGUSR2 followed by SIGUSR1 and runs sudo's write callback once.
 Each pass through the monitor's read callback must deliver one signal.
 The child reports the number returned by `sigwait` on the separate socket
 before the next pass.
 
+With the replacement still waiting, a one-second alarm drives sudo's
+`signal_cb_pty`. The utility supports one signal base per process, so this
+parent callback shares the monitor's signal base with SIGCHLD. The parent
+must queue one SIGALRM and forward it over the status socket. A recorder
+in place of `terminate_command` checks the request targets the live
+replacement group. The child continues into the next check. This tests
+timeout routing only. The Linux runner keeps its independent deadline
+while the fixture borrows the process alarm and restores the time left.
+
 In the Linux caller test the monitor creates a private session and a
-controlling PTY. After both signals match, the replacement opens
+controlling PTY. After the timeout check, the replacement opens
 `/dev/tty` and attempts a background read. The fixture observes the
 SIGTTIN stop with `waitid(WNOWAIT)`, leaving sudo to collect and forward
 the wait status. The user terminal is modeled as raw and in the foreground.

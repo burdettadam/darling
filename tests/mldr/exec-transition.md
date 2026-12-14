@@ -366,9 +366,10 @@ verifies libc's `___kill` and libsystem_pthread's `___sigwait` kernel bindings.
 
 The monitor probe compiles the private callbacks from the configured
 sudo source. The checker verifies that the monitor's error, signal and
-backchannel callbacks and the PTY parent's status and forwarding callbacks
-survive dead stripping
-while the command entry points are absent. The Darwin probe uses
+backchannel callbacks and the PTY parent's status, signal and forwarding
+callbacks survive dead stripping while the command entry points are absent.
+The probe and the CLI's `exec_pty.o` must both import `alarm`.
+The Darwin probe uses
 `_NSGetExecutablePath` for self-exec and requires an absolute path.
 The checker only links and inspects the probe. Signal delivery, retry
 and child retirement still require guest execution.

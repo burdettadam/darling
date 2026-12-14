@@ -42,18 +42,21 @@ static char probe_path[] = "/proc/self/exe";
 
 /* Only the Linux caller test acquires a private controlling terminal. */
 int io_fds[6];
+static pid_t timeout_target;
+
 void
 terminate_command(pid_t pid, bool group)
 {
-    (void)pid;
-    (void)group;
-    abort();
+    /* Only record the timeout request. Never terminate the test child. */
+    CHECK(group && pid > 1 && timeout_target == pid);
+    timeout_target = 0;
 }
 
 enum scenario { REPORT_ERROR, DIRECT_EXIT, RETRY, CALLER_ERROR, CALLER_RETRY };
 
 /* Parent suspension, tracing, plugins and I/O scheduling remain out of scope. */
 int exec_ptrace_seize(pid_t child) { abort(); }
+bool exec_ptrace_stopped(pid_t child, int status, void *intercept) { abort(); }
 void log_suspend(void *v, int signo) { abort(); }
 void log_winchange(struct exec_closure *ec, unsigned int rows, unsigned int cols) { abort(); }
 void del_io_events(bool nonblocking) { abort(); }
@@ -248,6 +251,42 @@ monitor_replacement(int fd)
 }
 
 static bool
+check_timeout(struct monitor_closure *mc, struct exec_closure *ec)
+{
+    /* libsudo_util has one signal base per process. Share the monitor's
+     * signal base with the parent callback so SIGCHLD stays registered.
+     * The parent and monitor still use separate socket event loops. */
+    ec->sigalrm_event = sudo_ev_alloc(SIGALRM, SUDO_EV_SIGINFO, signal_cb_pty, ec);
+    CHECK(ec->sigalrm_event != NULL);
+    CHECK(sudo_ev_add(mc->evbase, ec->sigalrm_event, NULL, false) == 0);
+    CHECK(TAILQ_EMPTY(&monitor_messages) && timeout_target == 0);
+    /* The combined XNU fixture also has a process alarm. Its runner
+     * enforces an independent deadline throughout the callback test. */
+    unsigned int watchdog = alarm(1);
+#ifdef DARLING_TEST_SUDO_MONITOR
+    CHECK(watchdog > 1 && watchdog <= 10);
+#else
+    CHECK(watchdog == 0);
+#endif
+    CHECK(sudo_ev_loop(mc->evbase, SUDO_EVLOOP_ONCE) == 0);
+    CHECK(alarm(0) == 0);
+    sudo_ev_free(ec->sigalrm_event);
+    ec->sigalrm_event = NULL;
+    if (watchdog)
+        CHECK(alarm(watchdog - 1) == 0);
+
+    struct monitor_message *msg = TAILQ_FIRST(&monitor_messages);
+    CHECK(msg && msg->cstat.type == CMD_SIGNO && msg->cstat.val == SIGALRM);
+    CHECK(TAILQ_NEXT(msg, entries) == NULL);
+    CHECK(sudo_ev_loop(ec->evbase, SUDO_EVLOOP_ONCE) == 0 && TAILQ_EMPTY(&monitor_messages));
+    timeout_target = ec->cmnd_pid;
+    CHECK(sudo_ev_loop(mc->evbase, SUDO_EVLOOP_ONCE | SUDO_EVLOOP_NONBLOCK) == 0);
+    return timeout_target == 0 && mc->cmnd_pid == ec->cmnd_pid &&
+        mc->cstat->type == CMD_INVALID && ec->cstat->type == CMD_INVALID &&
+        waitpid(mc->cmnd_pid, NULL, WNOHANG) == 0;
+}
+
+static bool
 forward_signals(struct monitor_closure *mc, struct exec_closure *ec, int parent, int evidence)
 {
     const int signals[] = { SIGUSR2, SIGUSR1 };
@@ -276,6 +315,8 @@ forward_signals(struct monitor_closure *mc, struct exec_closure *ec, int parent,
             break;
         }
     }
+    if (ok)
+        ok = check_timeout(mc, ec);
 #ifdef DARLING_TEST_SUDO_MONITOR
     if (ok)
         ok = resume_reader(mc, ec, evidence);
@@ -467,6 +508,7 @@ run_sudo_monitor(int (*caller)(int, bool))
     puts("PASS sudo monitor observed an open, empty error socket after cancellation");
     puts("PASS sudo monitor observed error socket EOF before replacement exit");
     puts("PASS sudo monitor forwarded both queued signals to the replacement group");
+    puts("PASS sudo alarm requested a timeout for the live replacement group");
     puts("PASS sudo monitor reaped the XNU retry child with exit 0");
     return 0;
 }
