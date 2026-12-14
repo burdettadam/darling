@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Argument and environment vectors on the loader stack
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only host tests and documentation changed.
+
+[Darling `6bde79d09f93e39cd33d31bd1c9278ee7170cb48`](https://github.com/burdettadam/darling/commit/6bde79d09f93e39cd33d31bd1c9278ee7170cb48)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- After a Linux self-exec, the selected fixture skips the loader prefix
+  and feeds the six remaining arguments and five restored environment
+  entries to setup_stack64. It checks both arrays, their terminators
+  and the following Apple metadata.
+- All 70 stack checks passed across five layouts, including relocated
+  strings in the 32-bit cases. Four negative controls per layout detected
+  incorrect argument and environment entries and missing terminators.
+- Default and selected XNU runs passed 187 and 27 checks, both normally
+  and under ASan/UBSan. The observed run passed 28 checks, including
+  the kernel E2BIG return and fresh exec after modeled cancellation.
+
+No guest, live Server or sudo CLI ran. Guest returning exec, cancellation
+and retry, child retirement, installed manifest, credential-provider
+review and full qualification remain open.
+
 ## 2026-12-14 · Sealed guest environment across an exec retry
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
