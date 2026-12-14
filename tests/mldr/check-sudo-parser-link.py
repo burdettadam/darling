@@ -12,7 +12,7 @@ def symbols(path, flag):
     return set(output.splitlines())
 
 
-def check_utility(cli, probe, utility):
+def check_utility(cli, probe, utility, layout=None):
     # Read libtool's metadata as data. The build may use either sudo layout.
     archive = utility.parent.parent / 'libsudo_util.la'
     metadata = archive.read_text()
@@ -24,8 +24,15 @@ def check_utility(cli, probe, utility):
         return values[0][1:-1]
 
     directory = field('libdir')
-    if directory not in ('/opt/sudo-upstream/libexec/sudo', '/usr/libexec/sudo'):
+    directories = {'isolated': '/opt/sudo-upstream/libexec/sudo',
+                   'system': '/usr/libexec/sudo'}
+    if directory not in directories.values():
         raise ValueError(f'unexpected sudo utility directory in {archive}')
+    if layout is not None:
+        if layout not in directories:
+            raise ValueError('SUDO_LAYOUT must be isolated or system')
+        if directory != directories[layout]:
+            raise ValueError(f'SUDO_LAYOUT={layout} expects {directories[layout]}, found {directory}')
     if field('dlname') != utility.name:
         raise ValueError(f'unexpected sudo utility name in {archive}')
     expected = directory + '/' + utility.name
@@ -92,7 +99,7 @@ def main():
                         *objects, utility,
                         f'-Wl,-syslibroot,{root}', '-o', probe], check=True, timeout=30)
         check_link(cli, probe, objects)
-        check_utility(cli, probe, utility)
+        check_utility(cli, probe, utility, os.environ.get('SUDO_LAYOUT'))
 
 
 if __name__ == '__main__':

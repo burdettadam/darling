@@ -164,11 +164,16 @@ for this comparison, including when testing a historical loader.
 For a separate Darwin link check, keep the unstripped x86-64 sudo build
 and export the same absolute `SUDO_SRC`, `BUILD_DIR`, `DARLING_SRC` and
 `DARLING_PREFIX` used for the build. Keep the generated `libsudo_util.la`
-and put Clang, llvm-nm and llvm-objdump on PATH. Run
+and put Clang, llvm-nm and llvm-objdump on PATH. For the normal system
+paths run
 
 ```sh
-python3 -I -B tests/mldr/check-sudo-parser-link.py
+SUDO_LAYOUT=system python3 -I -B tests/mldr/check-sudo-parser-link.py
 ```
+
+Use `SUDO_LAYOUT=isolated` for the `/opt/sudo-upstream` build. Swapping
+the two values must fail even when every input comes from the same build.
+Without `SUDO_LAYOUT` the check accepts either consistent layout.
 
 This links the fixture with sudo's actual parser, environment hooks,
 hook dispatcher and utility dylib in a temporary directory. It compares
