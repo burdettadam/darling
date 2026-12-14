@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Invocation names on the loader stack
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only host tests and documentation changed.
+
+[Darling `9c0ff8177d9f89adefe6ad38353f1861f811a9de`](https://github.com/burdettadam/darling/commit/9c0ff8177d9f89adefe6ad38353f1861f811a9de)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Moving the Linux argument strings left the host program name pointing
+  into an option. In the [loader test](../../tests/mldr/exec-transition.md)
+  this caused `sudoedit --help` to select sudo usage. The unchanged sudo
+  program name utility now uses a private fallback slot in this test.
+- All 255 loader checks and 26 parser cases passed locally, including
+  bare and absolute sudo and sudoedit names with short and long help and
+  version options. The test checks the invocation and executable path
+  separately. Controls caught a stale name and changes to either path.
+- The pinned Darling getter also passed with a controlled name slot.
+  Target startup and the target setter remain untested.
+
+No guest, policy, editor or command ran. Guest returning exec, cancellation
+and retry, child retirement, installed CLI checks, provider review and
+qualification remain open.
+
 ## 2026-12-14 · Darling option parsing with unmodified sudo
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
