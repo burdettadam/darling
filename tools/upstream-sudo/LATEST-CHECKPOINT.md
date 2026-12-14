@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Exercise sudo's event loop through Darling pselect
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `50f028d5c3199163e6eb20cd09a7ea40f90a23f2`](https://github.com/burdettadam/darling/commit/50f028d5c3199163e6eb20cd09a7ea40f90a23f2)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Both cached Darwin builds of unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` import
+  `_pselect$DARWIN_EXTSN` in the event backend and utility library.
+- The [monitor test](../../tests/mldr/xnu-exec-transition.md) now
+  exercises the pinned XNU pselect and wait4 paths together under
+  `--xnu-wait`. The error and retry sockets cross the 32-bit and 64-bit
+  descriptor boundaries. The adapter verifies read and write readiness,
+  event counts and the memory immediately after each Darwin set.
+- Seven Linux host runs passed from Git. Two used libc and five used
+  the XNU adapters, including both selected retirement orders under
+  ASan and UBSan. Removing pselect interception or altering either
+  guard in temporary controls caused the expected failure.
+
+The host test has no live guest or production privilege path. Guest report
+size, returning exec, cancellation and retry, retirement, signal delivery,
+installed CLI and package behavior, provider review and qualification
+remain open.
+
 ## 2026-12-14 · Observe child status through Darling wait4
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
