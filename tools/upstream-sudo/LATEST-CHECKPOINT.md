@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Run the ordinary XNU retry under sudo monitor callbacks
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `c12000028ac73af99d6f803fc3a560c871422930`](https://github.com/burdettadam/darling/commit/c12000028ac73af99d6f803fc3a560c871422930)
+retains XNU `fa664bdae3589e9de0e979cca8181db1e9803adf` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [optional host test](../../tests/mldr/xnu-exec-transition.md#native-sudo-monitor)
+  links the XNU caller fixture and unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` monitor callbacks.
+  The original error socket retained its identity and FD_CLOEXEC across
+  E2BIG. The same child retried, verified its new arguments and image,
+  and was reaped with exit zero.
+- All 16 repeated runs passed, eight with ASan and UBSan. The test rejected
+  a closed socket, cleared flag, swapped socket, skipped retry and wrong
+  exit status. The default caller, selected error socket, standalone monitor
+  and 24 standalone monitor runs with Darling wait and socket handlers passed.
+
+Linux supplied the kernel and the peer was modeled. Live guest return,
+cancellation and retry, receipt size, child retirement, installed CLI testing,
+provider review and qualification remain open.
+
 ## 2026-12-14 · Observe a same-child retry through sudo monitor callbacks
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
