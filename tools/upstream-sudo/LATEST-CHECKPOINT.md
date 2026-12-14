@@ -1,5 +1,27 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Unmodified sudo CLI library paths
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No authorization changes.
+
+[Darling `4b8fba03eb03f5eca83624ab1aca30be6917c5c6`](https://github.com/burdettadam/darling/commit/4b8fba03eb03f5eca83624ab1aca30be6917c5c6)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [parser link test](../../tests/mldr/check-sudo-parser-link.py)
+  matched all 49 symbol classifications for the isolated build of sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`. The CLI, probe and
+  utility library agreed on the versioned install path and both version
+  fields. Twelve negative controls caught metadata or reference mismatches.
+- Following the CLI's four direct loads through scratch copies found
+  348 references to 43 libraries. All paths and compatibility versions
+  matched without the unversioned utility alias. This covers recorded
+  Mach-O dependencies only. No guest program ran.
+
+The system layout, installed CLI, guest returning exec, cancellation and
+retry, child retirement, provider review and qualification remain open.
+
 ## 2026-12-14 · Native loader startup and packaging
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
