@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Native synchronized file opens
+
+Darling `c4d41ff0094b09c6d3aedf337383f0c2760628d2` updates the XNU pin on
+the diagnostics branch. Server stays at `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+The two commits are on `burdettadam/darling-xnu` branch `work/ordinary-dirfd-20261213`.
+
+- [`a480ed0fd9007732f0dc5649c31ada32c326d66f`](https://github.com/burdettadam/darling-xnu/commit/a480ed0fd9007732f0dc5649c31ada32c326d66f)
+  preserves `O_SYNC` and `O_DSYNC` through native open and `F_GETFL`.
+  Linux includes the data-only bit in full synchronization. Requests for
+  both therefore report full synchronization. Managed regular-file opens
+  continue to reject both options before acquiring a lease.
+- [`dc413950e4cabb4b059b0405bc37a1a1995244b7`](https://github.com/burdettadam/darling-xnu/commit/dc413950e4cabb4b059b0405bc37a1a1995244b7)
+  is the new pin. It enables the same Darwin errno declarations for the
+  cwd/stat test as the other recorded-stat controls.
+
+Six native checks failed before the conversion fix. All 536 wrapper checks
+passed in ordinary and non-PIE ASan/UBSan builds across seven configurations.
+The tests used owned Linux memory files and checked the kernel flags, aliases
+and changes to shared mutable flags. They do not establish storage durability.
+The related pathname (110), held statfs (6), exec preparation (19), directory
+descriptor (70) and cwd/stat probe (66) checks passed.
+
+**NOT_QUALIFIED**. No guest or sudo execution occurred. The fixed VM still
+needs to establish the actual receipt size, returning exec, cancellation,
+fresh retry and cleanup. Production sudo and restricted startup stay disabled
+pending end-to-end unchanged sudo evidence and review.
+
 ## 2026-12-13 · Returning-exec receipt size under delayed retirement
 
 [`6c85896b4be3324a7e58537b929b38abc6674fd1`](https://github.com/burdettadam/darling/commit/6c85896b4be3324a7e58537b929b38abc6674fd1)
