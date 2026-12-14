@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Empty guest arguments and native retry
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No admission or authorization changes.
+
+- [Loader fix `4b52e238056f19b1fc0b2825da256d50d840616b`](https://github.com/burdettadam/darling/commit/4b52e238056f19b1fc0b2825da256d50d840616b)
+  keeps the original string address when a target in the loader name has
+  no guest arguments. UBSan caught a null pointer in the previous move.
+  The regression checks the cleared prefix, empty guest vector and first
+  environment entry on the stack.
+- [Retry test `dda2e1f40b259db63d2989640e3e797ff0afa554`](https://github.com/burdettadam/darling/commit/dda2e1f40b259db63d2989640e3e797ff0afa554)
+  uses the same relocation helper after Linux returns E2BIG and a short
+  retry replaces the process. An altered suffix failed the new check.
+  XNU remains `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+  `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+- Passed 9 target checks, 256 loader checks, 30 sudo parser cases, 187
+  default caller checks, 28 selected retry checks and 29 with the observer.
+  ASan/UBSan passed for the loader, parser and unobserved caller suites.
+  Both core and CLI loaders relinked with the two rebuilt objects and
+  the remaining objects from the earlier local builds.
+
+Image preparation and Bind remain modeled. Live guest returning exec,
+cancellation and retry, child retirement, installed CLI validation, provider
+review and qualification remain open. No guest or sudo command ran.
+
 ## 2026-12-14 · Environment lookups on the loader stack
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
