@@ -1,5 +1,28 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Environment lookups on the loader stack
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only tests and documentation changed.
+
+[Darling `ca9d68d32f7218576d30da41eb37eaf34bdf5c90`](https://github.com/burdettadam/darling/commit/ca9d68d32f7218576d30da41eb37eaf34bdf5c90)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [host test](../../tests/mldr/exec-transition.md#actual-source-controls)
+  compiles the unchanged sudo environment hooks and dispatcher at
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`. A synthetic
+  guest-only value exposed the previous host lookup. The parser now reads
+  the environment on the loader stack through private test symbols.
+- All 255 loader checks and 30 parser cases passed, including ASan/UBSan.
+  Controls detected host lookup, a host-only entry copied to the guest,
+  and an omitted empty variable. The Darwin link check still matched 49
+  references. No hooks were registered.
+
+This tests parser output before policy or execution. Guest returning exec,
+cancellation and retry, retirement, installed CLI checks, provider review
+and qualification remain open. No target executable ran.
+
 ## 2026-12-14 · Darwin parser link check
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
