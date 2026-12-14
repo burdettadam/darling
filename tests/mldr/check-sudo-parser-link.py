@@ -23,6 +23,52 @@ def direct_exports(rows):
     return {row.split()[1] for row in rows if re.fullmatch(r'0x[0-9a-fA-F]+\s+\S+', row)}
 
 
+def dependencies(path):
+    return {row.partition(' (')[0] for row in inspect(path, '--dylibs-used')}
+
+
+def check_bindings(path, imports, providers):
+    """Compare classic Mach-O bind records with nm and the named export sets."""
+    bound = set()
+    for flag, width in (('--bind', 7), ('--lazy-bind', 5)):
+        for row in inspect(path, flag):
+            if not row or row in ('Bind table:', 'Lazy bind table:') or row.startswith('segment '):
+                continue
+            # Require even weak imports in this pinned build to have a provider.
+            fields = row.removesuffix(' (weak_import)').split()
+            if len(fields) != width or not re.fullmatch(r'0x[0-9a-fA-F]+', fields[2]):
+                raise ValueError(f'{path.name}: unexpected {flag} record {row}')
+            library, symbol = fields[-2:]
+            if library not in providers or symbol not in providers[library]:
+                raise ValueError(f'{path.name}: no staged export for {symbol} in {library}')
+            bound.add(symbol)
+    if bound != imports:
+        raise ValueError(f'{path.name}: bind/import differences {sorted(bound ^ imports)}')
+
+
+def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, utility_exports):
+    def staged(name, *consumers):
+        path = root / name.lstrip('/')
+        if inspect(path, '--dylib-id') != [name]:
+            raise ValueError(f'expected install name {name}')
+        for consumer in consumers:
+            if name not in libraries[consumer]:
+                raise ValueError(f'{consumer.name}: missing reference to {name}')
+        return direct_exports(inspect(path, '--exports-trie'))
+
+    crypto = staged('/usr/lib/libcrypto.46.dylib', cli, utility)
+    util = staged('/usr/lib/libutil1.0.dylib', cli)
+    # The CLI exports its own environment hook. The utility still has a
+    # two-level libSystem reference and must be checked independently.
+    if '_getenv' not in direct_exports(inspect(cli, '--exports-trie')):
+        raise ValueError('expected CLI export of _getenv')
+    check_bindings(utility, inputs[utility], {'libSystem': system_exports, 'libcrypto.46': crypto})
+    check_bindings(cli, inputs[cli], {
+        'flat-namespace': system_exports | utility_exports | crypto | util})
+    print(f'Darwin bind tables cover {len(inputs[cli])} CLI and '
+          f'{len(inputs[utility])} utility imports, link only')
+
+
 def check_startup(root, cli, probe, utility, imports, *, regression=None):
     """Check the staged export chain without assuming flat namespace resolution."""
     system = '/usr/lib/libSystem.B.dylib'
@@ -30,6 +76,7 @@ def check_startup(root, cli, probe, utility, imports, *, regression=None):
     providers = {
         '/usr/lib/system/libdyld.dylib': {'_NXArgc', '_NXArgv', '_environ', '___progname'},
         '/usr/lib/system/libsystem_malloc.dylib': set(),
+        '/usr/lib/system/libsystem_info.dylib': set(),
         '/usr/lib/system/libsystem_kernel.dylib': {
             '___sysctl', '_getrlimit', '_stat$INODE64', '_fstat$INODE64'},
         libc: {
@@ -42,26 +89,30 @@ def check_startup(root, cli, probe, utility, imports, *, regression=None):
         paths.append(regression)
         providers['/usr/lib/system/libsystem_kernel.dylib'].update(
             {'_pipe', '_fcntl', '_proc_pidinfo', '_getpid', '_dup', '_dup2', '_close'})
+    libraries = {path: dependencies(path) for path in paths}
     for path in paths:
-        if system not in {row.partition(' (')[0] for row in inspect(path, '--dylibs-used')}:
+        if system not in libraries[path]:
             raise ValueError(f'{path.name}: missing reference to {system}')
     umbrella = root / system.lstrip('/')
     if inspect(umbrella, '--dylib-id') != [system]:
         raise ValueError(f'expected umbrella install name {system}')
     reexports = {row.partition(' (')[0] for row in inspect(umbrella, '--dylibs-used')
                  if row.endswith(', reexport)')}
-    available = direct_exports(inspect(utility, '--exports-trie'))
+    utility_exports = direct_exports(inspect(utility, '--exports-trie'))
+    system_exports = set()
+    inputs = {}
     # The parser probe does not collect user information. Check these
     # imports on the actual binaries before merging the provider sets.
     hostname = '_sudo_gethostname_v1'
-    if hostname not in available:
+    if hostname not in utility_exports:
         raise ValueError(f'{utility.name}: missing export {hostname}')
     common = {'_sysconf', '_stat$INODE64', '_fstat$INODE64'}
     for path, required in (
             (cli, common | {hostname, '_getcwd', '_getrlimit', '_sysctl'}),
             (utility, common | {'_gethostname'}),
             (root / libc.lstrip('/'), {'___sysctl'})):
-        missing = required - symbols(path, '-u')
+        inputs[path] = symbols(path, '-u')
+        missing = required - inputs[path]
         if missing:
             raise ValueError(f'{path.name}: missing startup imports {sorted(missing)}')
     for name, required in providers.items():
@@ -73,9 +124,12 @@ def check_startup(root, cli, probe, utility, imports, *, regression=None):
         missing = required - exports
         if missing:
             raise ValueError(f'{name}: missing startup exports {sorted(missing)}')
-        available.update(exports)
+        system_exports.update(exports)
         if name == libc:
-            available.update(platform_aliases(root, path, rows, imports))
+            needed = imports | inputs[cli] | inputs[utility]
+            system_exports.update(platform_aliases(root, path, rows, needed))
+    check_binary_imports(root, cli, utility, inputs, libraries, system_exports, utility_exports)
+    available = system_exports | utility_exports
     label = 'probe' if regression is not None else 'parser'
     if imports - available:
         raise ValueError(f'missing staged {label} exports {sorted(imports - available)}')
@@ -84,7 +138,7 @@ def check_startup(root, cli, probe, utility, imports, *, regression=None):
 
 def platform_aliases(root, libc, rows, imports):
     # In this libc the public string symbols forward to renamed platform
-    # exports. A forwarding record alone cannot satisfy the parser import.
+    # exports. A forwarding record alone cannot satisfy the import.
     aliases = {}
     for row in rows:
         match = re.fullmatch(r'\[re-export\]\s+(\S+) \((\S+) from libsystem_platform\)', row)
@@ -94,8 +148,7 @@ def platform_aliases(root, libc, rows, imports):
         return set()
     name = '/usr/lib/system/libsystem_platform.dylib'
     path = root / name.lstrip('/')
-    dependencies = {row.partition(' (')[0] for row in inspect(libc, '--dylibs-used')}
-    if name not in dependencies or inspect(path, '--dylib-id') != [name]:
+    if name not in dependencies(libc) or inspect(path, '--dylib-id') != [name]:
         raise ValueError(f'expected libc dependency on {name} with matching ID')
     exports = direct_exports(inspect(path, '--exports-trie'))
     return {symbol for symbol, target in aliases.items() if target in exports}

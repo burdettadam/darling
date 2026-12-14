@@ -208,8 +208,17 @@ import and matching utility export, the utility's `gethostname` import,
 and libc's `__sysctl` import from the kernel interface. It checks the
 staged exports for those symbols, `sysctl`, `sysconf`, `getcwd`,
 `getrlimit` and the 64-bit inode variants of `stat` and `fstat`.
-Keep those libraries in the build prefix. The check does not use an
-installed guest filesystem.
+
+Keep those libraries, `libsystem_info.dylib`, `libutil1.0.dylib` and
+`libcrypto.46.dylib` in the build prefix. The checker compares distinct
+symbols from the classic eager and lazy Mach-O bind tables with
+`llvm-nm -ju` for each binary. It checks each record, including weak
+imports in this build. The utility must find each symbol through its
+named library. For example, its `getenv` reference must have a libSystem
+provider even though the CLI also exports `getenv`. CLI imports need at
+least one matching export among the staged dependencies. Counts cover
+unique symbols per binary, so repeated binding sites count once.
+
 The four fixture functions for interfaces, tracing and garbage collection
 stand in for CLI definitions. The probe uses normal two-level linking.
 The CLI uses a flat namespace, so the comparison cannot establish which
