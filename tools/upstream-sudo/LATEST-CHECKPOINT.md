@@ -1,5 +1,28 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Ordinary loader startup after native layout retry
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only host tests and documentation changed.
+
+[Darling `6bbfae67b8309d93e369086d7b4086efaaa51471`](https://github.com/burdettadam/darling/commit/6bbfae67b8309d93e369086d7b4086efaaa51471)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Two Linux children each re-executed through the layout retry path.
+  The extracted loader main removed its prefix and moved seven arguments.
+  Both children preserved six ordered environment entries on the guest
+  stack. A native-only addition stayed out of the guest environment.
+- Normal and ASan/UBSan runs each passed 71 loader execution, 32 image,
+  82 descriptor and 70 stack metadata checks. Both environment cases
+  detected a changed argument, a duplicated environment entry, an
+  uncleared suffix and either missing vector terminator.
+
+The fixture controls registration, mapping and image loading. It rejects
+selected startup and stops at guest entry. No guest or sudo CLI ran.
+Guest returning exec, cancellation and retry, child retirement, installed
+manifest, credential-provider review and full qualification remain open.
+
 ## 2026-12-14 · Argument and environment vectors on the loader stack
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
