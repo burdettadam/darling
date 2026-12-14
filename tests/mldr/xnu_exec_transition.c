@@ -388,7 +388,7 @@ static int dserver_rpc_exec_startup(uint64_t identity, uint64_t attempt, int ima
         !slot_matches(2, standard_error, error_flags) ||
         image_fd != observed.checkout_image_fd || !original_image(image_fd) ||
         fcntl(image_fd, F_GETFD) != FD_CLOEXEC || fcntl(environment_fd, F_GETFD) != FD_CLOEXEC ||
-        !exact_environment(environment_fd, attempt == 1 ? first_environment[0] : retry_environment[0]))
+        !exact_environment(environment_fd, attempt == 1 ? first_environment : retry_environment))
         setup_failure("Bind tuple, image or sealed environment");
     bound_environment = environment_fd;
     selected_pending(identity, attempt, image_fd, refuse_bind ? -1 : environment_fd);
@@ -1114,9 +1114,10 @@ static int check_kernel_retry(int argc, char** argv) {
         "the short retry inherits the original read-only classification image");
 #ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
     int snapshot;
-    CHECK(!getenv("ORDINARY_STAGE") &&
-        dserver_exec_environment_from_env((const char* const*)environ, &snapshot, &present) &&
-        present && exact_environment(snapshot, retry_environment[0]),
+    CHECK(dserver_exec_environment_from_env((const char* const*)environ, &snapshot, &present) &&
+        present && restore_retry_environment(snapshot),
+        "the loader restores the ordered retry vector after closing the snapshot");
+    CHECK(guest_entries_absent((const char* const*)environ),
         "the replacement inherits only the fresh sealed guest environment outside native variables");
 #ifdef DARLING_TEST_OBSERVED_RETRY
     if (!failures) observer_gate(STDERR_FILENO, 'D', 'Q');

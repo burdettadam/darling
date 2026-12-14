@@ -119,6 +119,11 @@ def main():
         if args.selected_retry:
             if "darling_readonly_prepare_exec(" not in text or "dserver_exec_standard_plan_none" not in text:
                 parser.error("selected retry requires the current caller and Bind contract")
+            loader = root / "src/startup/mldr"
+            mldr = loader / "mldr.c"
+            (work / "selected_environment.inc").write_text(
+                extract(mldr.read_text(), mldr, ("read_selected_environment",)))
+            command += ["-iquote", str(loader), str(loader / "initial_image.c")]
             # Only sysconf is needed from the guest's native library interface.
             override = work / "override/darling/emulation/linux_premigration"
             override.mkdir(parents=True)

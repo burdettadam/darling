@@ -146,8 +146,16 @@ size, formatting and Linux syscall interface.
 - An oversized argument reaches Linux after Bind. The original process
   must retire its first snapshot and cancel the first attempt before retry.
   The short invocation runs only the host test binary. It checks the PID,
-  image and second attempt, reads a fresh sealed guest value, and checks
-  that the guest variable is absent from its native environment.
+  image and second attempt. Each Bind checks the full sealed snapshot,
+  including empty values, whitespace and repeated names in order. Neither
+  native exec receives the guest entries as environment variables.
+
+The replacement uses the extracted `read_selected_environment` from
+`src/startup/mldr/mldr.c` and the seal validator from `initial_image.c`.
+It closes the snapshot before comparing the restored strings, their order
+and the final null pointer with the retry vector. It also checks that the
+native environment remains separate. This exercises the loader's reader
+in a host process. The full guest loader still requires the fixed VM.
 
 The fixture sets up a single pending attempt and uses the Server's
 `ReadableObject::pin` for its own image reference and, after successful Bind,

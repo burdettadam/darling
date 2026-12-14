@@ -5,6 +5,8 @@
 #include <common/user_memory.h>
 #include <xnu_syscall/bsd/helper/misc/exec_environment.h>
 #include <darlingserver/readonly-filesystem-protocol.h>
+#include "initial_image.h"
+#include "selected_environment.inc"
 
 void selected_pending(uint64_t identity, uint64_t attempt, int image, int environment);
 int selected_cancel(uint64_t identity, uint64_t attempt, int listener);
@@ -45,18 +47,56 @@ static int capture_owned_environment(const char* const* environment, int* descri
 }
 #define darling_exec_environment_capture capture_owned_environment
 
-static const char* first_environment[] = {"ORDINARY_STAGE=first", NULL};
-static const char* retry_environment[] = {"ORDINARY_STAGE=retry", NULL};
+static const char* first_environment[] = {
+    "ORDINARY_STAGE=first", "ORDINARY_DUP=one", "ORDINARY_EMPTY=",
+    "ORDINARY_TEXT=two words", "ORDINARY_DUP=two", NULL
+};
+static const char* retry_environment[] = {
+    "ORDINARY_STAGE=retry", "ORDINARY_DUP=two", "ORDINARY_TEXT=a\tb",
+    "ORDINARY_EMPTY=", "ORDINARY_DUP=one", NULL
+};
 
-static bool exact_environment(int fd, const char* expected) {
+static bool exact_environment(int fd, const char* const* expected) {
     uint8_t bytes[128];
-    ssize_t count = pread(fd, bytes, sizeof(bytes), 0);
+    struct stat st;
     dserver_exec_environment_layout_t layout;
-    return fd >= 3 && count > 0 && (fcntl(fd, F_GETFL) & O_ACCMODE) == O_RDONLY &&
-        fcntl(fd, F_GET_SEALS) == (F_SEAL_SEAL | F_SEAL_GROW | F_SEAL_SHRINK | F_SEAL_WRITE) &&
-        dserver_exec_environment_validate(bytes, (size_t)count, &layout) &&
-        layout.count == 1 && layout.string_bytes == strlen(expected) + 1 &&
-        !memcmp(bytes + DSERVER_EXEC_ENVIRONMENT_HEADER_SIZE, expected, layout.string_bytes);
+    if (fd < 3 || (fcntl(fd, F_GETFL) & O_ACCMODE) != O_RDONLY ||
+        fcntl(fd, F_GET_SEALS) != (F_SEAL_SEAL | F_SEAL_GROW | F_SEAL_SHRINK | F_SEAL_WRITE) ||
+        fstat(fd, &st) || st.st_size <= 0 || st.st_size > (off_t)sizeof(bytes) ||
+        pread(fd, bytes, (size_t)st.st_size, 0) != st.st_size ||
+        !dserver_exec_environment_validate(bytes, (size_t)st.st_size, &layout))
+        return false;
+
+    /* The validator checked the entry count and final terminator. */
+    const char* entry = (const char*)bytes + DSERVER_EXEC_ENVIRONMENT_HEADER_SIZE;
+    for (uint32_t i = 0; i < layout.count; ++i) {
+        if (!expected[i] || strcmp(entry, expected[i])) return false;
+        entry += strlen(entry) + 1;
+    }
+    return expected[layout.count] == NULL;
+}
+
+static bool guest_entries_absent(const char* const* env) {
+    for (; *env; ++env)
+        if (!strncmp(*env, "ORDINARY_", sizeof("ORDINARY_") - 1)) return false;
+    return true;
+}
+
+/* Like mldr, release the inherited descriptor before using the guest strings. */
+static bool restore_retry_environment(int fd) {
+    char** restored = NULL;
+    size_t count = 0;
+    if (fd < 3) return false;
+    bool decoded = exact_environment(fd, retry_environment) &&
+        read_selected_environment(fd, &restored, &count) == 0;
+    int closed = close(fd);
+    if (!decoded || !restored || restored == environ) return false;
+    bool matches = closed == 0 && count == sizeof(retry_environment) / sizeof(*retry_environment) - 1 &&
+        restored[count] == NULL;
+    for (size_t i = 0; matches && i < count; ++i)
+        matches = restored[i] && !strcmp(restored[i], retry_environment[i]);
+    free(restored);
+    return matches;
 }
 
 static unsigned binds;
@@ -77,7 +117,5 @@ static void observe_selected_exec(const char* const* env) {
         !dserver_exec_environment_from_env(env, &fd, &present) || !present ||
         fd != bound_environment || fcntl(fd, F_GETFD) != 0)
         setup_failure("selected execution must follow Bind and inherit its environment");
-    for (; *env; ++env)
-        if (!strncmp(*env, "ORDINARY_STAGE=", sizeof("ORDINARY_STAGE=") - 1))
-            setup_failure("guest entry reached native environment");
+    if (!guest_entries_absent(env)) setup_failure("guest entry reached native environment");
 }
