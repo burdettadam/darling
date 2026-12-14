@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Sealed guest environment across an exec retry
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only host tests and documentation changed.
+
+[Darling `5b04fe6574e7c5df288738a3740a484aee21ad7f`](https://github.com/burdettadam/darling/commit/5b04fe6574e7c5df288738a3740a484aee21ad7f)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Each modeled Bind checks a distinct five-entry snapshot. After a host
+  self-exec, the replacement uses mldr's actual environment reader and
+  seal validator. It checks the empty value, whitespace, duplicate names,
+  order and terminator after closing the snapshot. Both attempts keep
+  the guest entries out of the native environment.
+- The default caller passed 186 checks and the selected retry passed 19,
+  both normally and with ASan/UBSan. The observed retry passed 20 checks
+  including a real kernel E2BIG return and fresh exec after modeled
+  cancellation. Four negative controls caught a stale snapshot, exchanged
+  duplicate entries, altered whitespace and a native guest marker.
+
+No guest, live Server or sudo CLI ran. Guest returning exec, cancellation
+and retry, child retirement, installed manifest, credential-provider review
+and full qualification remain open.
+
 ## 2026-12-14 · Argument preservation on returning exec errors
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
