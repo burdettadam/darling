@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Upstream sudo parser on loader stack arguments
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only host tests and documentation changed.
+
+[Darling `b806d27f9361b66909a4df06bc4a0f4493fe1288`](https://github.com/burdettadam/darling/commit/b806d27f9361b66909a4df06bc4a0f4493fe1288)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The optional [loader test](../../tests/mldr/exec-transition.md#actual-source-controls)
+  sends the 64-bit stack arguments to unmodified `parse_args.c` from sudo
+  1.9.17p2 at `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+- Ten cases passed normally and with ASan/UBSan, covering help, version
+  mode, option and assignment boundaries, directory arguments, empty
+  strings, spaces, tabs and UTF-8. Five negative controls detected changes
+  to the program name, version flag, empty argument, directory or assignment.
+  The 255 existing loader checks passed.
+- The target parser object imports `getopt_long`, `getprogname`, `optarg`
+  and `optind`. The linked target records `libsystem_c` for all four.
+
+The parser test uses Linux libc, a host-configured static sudo utility
+library and controlled loader entry. It stops before policy or command
+execution. Target libc behavior, installed CLI, guest returning exec,
+cancellation and retry, child retirement, credential provider review
+and full qualification remain open.
+
 ## 2026-12-14 · Native Server and loader packaging
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
