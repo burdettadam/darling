@@ -962,5 +962,75 @@ class ServerRecovery(unittest.TestCase):
             recovery.ci_checks((raw + phase).encode(), args)
 
 
+class ReturningDiagnostic(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.reader = recovery.load('returning_diagnostic_control', HERE / 'read-returning-result.py')
+        cls.contract = cls.reader.c
+
+    def setUp(self):
+        names = (*self.contract.CASES, self.contract.REPLACEMENT_CASE, self.contract.RETURNING_EXEC_CASE)
+        rows = [{'name': name, 'status': 'completed'} for name in names]
+        rows[-1].update(status='failed', actor_diagnostics={'last_returning_marker': 'RETURN'},
+                        error='private error text')
+        self.result = {'format': 15, 'status': 'failed', 'case_count': 5, 'cases': rows}
+        self.native = self.contract.encoded({'authority': {'initial_macho': self.result}})
+
+    def group(self, *, payload=None, native=None, **changes):
+        raw = self.contract.encoded(self.result) if payload is None else payload
+        report = self.native if native is None else native
+        header = {'format': 1, 'scope': 'diagnostic-only', 'json_path': ['authority', 'initial_macho'],
+                  'native_report_bytes': len(report), 'native_report_sha256': recovery.sha(report),
+                  'initial_result_bytes': len(raw), 'initial_result_sha256': recovery.sha(raw), **changes}
+        return b'##[group]Complete returning initial Mach-O result\n' + self.contract.encoded(header) + raw + \
+            b'##[endgroup]\n'
+
+    def test_exact_diagnostic_survives_actions_prefix_and_direct_logger_markers(self):
+        group = self.group()
+        processed = b''.join(b'2026-12-14T01:02:03.456Z ' + line + b'\r\n' for line in group.splitlines())
+        token = b'a' * 32
+        direct = group.replace(b'##[group]', b'::group::').replace(b'\n', b'\n::stop-commands::' + token + b'\n', 1)
+        direct = direct.replace(b'##[endgroup]', b'::' + token + b'::\n::endgroup::')
+        for source, native in ((processed, None), (direct, self.native)):
+            raw, summary = self.reader.read_result(source, native)
+            self.assertEqual(raw, self.contract.encoded(self.result))
+            self.assertEqual(summary['scope'], 'diagnostic-only')
+            self.assertEqual(summary['reported_status'], 'failed')
+            self.assertEqual(summary['reported_last_marker'], 'RETURN')
+            self.assertIs(summary['native_report_matched'], native is not None)
+            self.assertNotIn('private error text', json.dumps(summary))
+        with self.assertRaises(ValueError):
+            self.reader.read_result(direct.replace(token, b'b' * 32, 1))
+
+    def test_partial_changed_and_wrong_profile_groups_are_refused(self):
+        group = self.group()
+        payload = self.contract.encoded(self.result)
+        for bad in (b'', group + group, group.split(b'##[endgroup]')[0],
+                    group.replace(payload, b'{"full_initial_result_unavailable":"private"}\n'),
+                    self.group(format=True), self.group(scope='accepted'), self.group(initial_result_bytes=1),
+                    self.group(initial_result_sha256='a' * 64), self.group(native_report_bytes=2 * 1024**2 + 1),
+                    self.group(payload=payload.replace(b'{', b'{"format":15,', 1)),
+                    self.group(payload=payload.replace(b':15,', b':14,')),
+                    self.group(payload=payload.replace(b'returning-exec', b'closed-stderr'))):
+            with self.assertRaises(ValueError):
+                self.reader.read_result(bad)
+        other = self.contract.encoded({'authority': {'initial_macho': {}}})
+        with self.assertRaisesRegex(ValueError, 'native report differs'):
+            self.reader.read_result(group, other)
+        with self.assertRaisesRegex(ValueError, 'different initial result'):
+            self.reader.read_result(self.group(native=other), other)
+
+    def test_exact_result_limit_and_unrecognized_marker(self):
+        self.result['cases'][-1]['actor_diagnostics']['last_returning_marker'] = 'private'
+        self.result['padding'] = ''
+        self.result['padding'] = 'x' * (48 * 1024 - len(self.contract.encoded(self.result)))
+        raw, summary = self.reader.read_result(self.group())
+        self.assertEqual(len(raw), 48 * 1024)
+        self.assertIsNone(summary['reported_last_marker'])
+        self.result['padding'] += 'x'
+        with self.assertRaisesRegex(ValueError, 'oversized'):
+            self.reader.read_result(self.group())
+
+
 if __name__ == '__main__':
     unittest.main()

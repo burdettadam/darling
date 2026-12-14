@@ -7,6 +7,35 @@ build and continuation. Format 3 continues to use `recover-selection.py`.
 Neither recovery driver fetches logs, builds code, executes a native fixture,
 mounts a filesystem, modifies a Git repository or publishes evidence.
 
+## Read the managed-exec returning diagnostic
+
+The returning profile exports the format-15 initial result separately from
+the excerpt of the native report. From this directory, read one decoded
+job log stored outside the repository.
+
+```sh
+python3 -I -B read-returning-result.py --raw-log /private/job.log
+```
+
+The reader prints the reported status of each case, the last recognized
+returning marker if recorded, and the size and SHA-256 of the canonical
+result. It checks a single complete diagnostic group, the 48 KiB limit,
+the header and the five case names in order. The reported statuses are
+claims from the log. A successful read establishes no guest or sudo
+qualification.
+
+- Add `--native-report /private/native.json` only with the complete original
+  file. The reader checks its size and SHA-256 against the header and compares
+  its initial result with the export. Without this file,
+  `native_report_matched` stays false.
+- Add `--output /private/initial-result.json` to preserve the exact result in
+  a new file. The reader refuses to overwrite a file. Keep the result private.
+- Missing, unavailable, duplicated or truncated groups fail. An excerpt
+  cannot reconstruct a missing result. The two hashes in a log alone cannot
+  establish its provenance.
+
+## Verify a native Server continuation
+
 ```sh
 python3 -I -B tools/upstream-sudo/composefs-backing/recover-server.py \
   --raw-log /absolute/recovery/run-RUN-job-JOB.log \
