@@ -1,5 +1,38 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Non-PTY child retirement and waitid status
+
+**NOT_QUALIFIED**. No guest or sudo executable ran. Production sudo and
+privilege activation remain disabled pending qualification and review.
+
+[Darling `52a780582f5f2df0cf544d4cba17d041c977d2d8`](https://github.com/burdettadam/darling/commit/52a780582f5f2df0cf544d4cba17d041c977d2d8)
+pins [XNU `a6f4ac4c48c11b415dd898e82363c907025ebd68`](https://github.com/burdettadam/darling-xnu/commit/a6f4ac4c48c11b415dd898e82363c907025ebd68).
+Server remains at `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The non-PTY monitor uses waitpid with a wildcard PID. An independent
+  waitid observation before reaping exposed a mismatch. Both waitid
+  variants reported Linux signal numbers 10 and 12 where waitpid reported
+  Darwin 30 and 31. They now share SIGCHLD's status conversion. An exit
+  code of 10 stays 10. The x86_64 target's Linux siginfo record measured
+  136 bytes before the header fix and 128 after it.
+- Ten sanitized host runs checked both signals, ordinary exit, stop,
+  continue and ECHILD. The expanded guest waitid test linked. Direct
+  syscall calls in this test still emit SDK deprecation warnings.
+- Ordinary and sanitized host replays each passed 60 non-PTY trials with
+  upstream event registration, callbacks and cleanup. Each trial reaped
+  a sibling and the command, preserved the command result and checked
+  handler and descriptor cleanup. Each run included 12 selected retries.
+  Signal delivery and the absence of traced children were modeled in the
+  host adapter. No privileged startup was involved.
+- Relinked kernel and dyld for the cached core and CLI profiles. Rebuilt
+  unchanged sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+  All 17 outputs retained their dependencies and 2,051 matched imports.
+  The probe used waitid as an observer. Sudo itself still uses waitpid.
+
+Guest returning exec, cancellation/retry, child retirement and live signal
+delivery need separate evidence. The installed manifest, credential-provider
+review and unmodified sudo runtime qualification remain outstanding.
+
 ## 2026-12-14 · Preserve SIGINFO across signal translation
 
 **NOT_QUALIFIED**. No guest or sudo executable ran. Production sudo and
