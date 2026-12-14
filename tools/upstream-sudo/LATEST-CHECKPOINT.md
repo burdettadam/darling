@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Restoring alarm handlers during sudo cleanup
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only the diagnostic changed.
+
+[Darling `e013106fe58385bda72bbc9924d5bc45b72eadb4`](https://github.com/burdettadam/darling/commit/e013106fe58385bda72bbc9924d5bc45b72eadb4)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- `event-timers.c` checks that the prior SIGALRM handler, mask and flags
+  return after explicit event removal and after freeing the base first,
+  as in free_exec_closure in sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+  The restored handler received a signal in both cases.
+- The target Mach-O link passed. All 60 target-configured Linux replays
+  passed through pinned Libc, libplatform and Darling sys_sigaction,
+  including 30 with ASan/UBSan on the emulation and host bridge.
+  A separate replay delivered two one-second alarms using pinned alarm().
+- Ten native Linux runs passed. Eight negative controls detected the
+  expected failures, including a changed mask, ignored signal and
+  missing registration.
+
+Linux delivered signals through a test adapter. Guest signal dispatch,
+the signal trampoline and the sudo CLI remain unverified. Returning exec,
+guest cancellation/retry, child retirement, the installed manifest,
+credential-provider review and qualification remain open.
+
 ## 2026-12-14 · Interrupted waits and alarm delivery
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
