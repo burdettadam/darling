@@ -2,6 +2,7 @@
 """Check lifecycle evidence and bounded protocol handling without native mounts."""
 import copy
 import ctypes
+import errno
 import importlib.util
 import json
 import os
@@ -407,8 +408,12 @@ class ExactDetailCompaction(unittest.TestCase):
         # run.partition, startup.gc_observation and Probe's stdout_json_at
         # records. Distinct hashes and case roots avoid repetitive-hash filler.
         # The final unlocked observation can follow 25 delayed observations.
-        self.assertTrue(2 <= object_count <= 32 and 1 <= retired_attempts <= 26)
+        self.assertTrue(2 <= object_count <= 32)
         original = model()
+        if isinstance(retired_attempts, int):
+            retired_attempts = [retired_attempts] * len(original['cases'])
+        self.assertEqual(len(retired_attempts), len(original['cases']))
+        self.assertTrue(all(1 <= count <= 26 for count in retired_attempts))
         digest = lambda label: api.backing.sha256(label.encode())
         image_digests = {name: digest('image-' + name) for name in ('a', 'b')}
         shared = [digest('shared-' + str(index)) for index in range(object_count - 1)]
@@ -462,7 +467,7 @@ class ExactDetailCompaction(unittest.TestCase):
                 if field not in row:
                     continue
                 retained = field != 'retired_gc'
-                attempts = [True] * (retired_attempts - 1) + [False] if not retained else [True]
+                attempts = [True] if retained else [True] * (retired_attempts[index] - 1) + [False]
                 locks = [{'schema': 1, 'command': 'object-lock', 'ok': True,
                     'digest': selected, 'locked': locked} for locked in attempts]
                 collected = {'schema': 1, 'command': 'gc', 'ok': True, 'objects_removed': 0 if retained else 1,
@@ -746,8 +751,8 @@ class ExactDetailCompaction(unittest.TestCase):
         # and Server budgets alongside the 48 KiB initial Mach-O failure.
         self.check_namespace_roundtrip(original, other=27708 + (48 + 28) * 1024, expect_overflow=True)
 
-    def test_partly_grouped_commands_fit_alongside_publication_records(self):
-        original = self.source_shaped_receipt(object_count=6, retired_attempts=7)
+    def publication_receipt(self, retired_attempts):
+        original = self.source_shaped_receipt(object_count=6, retired_attempts=retired_attempts)
         for index, row in enumerate(original['cases'].values()):
             self.add_process_records(row, index)
             # Match publish_native's per-installation pending name. Keep the
@@ -755,6 +760,35 @@ class ExactDetailCompaction(unittest.TestCase):
             suffix = api.backing.sha256(row['name'].encode())[:32]
             row['selector']['publication'].update(format=1, kind='darling-composefs-selection-result',
                 pending_name='.selection-pending-' + suffix)
+        return original
+
+    def test_partly_grouped_commands_fit_alongside_publication_records(self):
+        original = self.publication_receipt(7)
+        self.check_namespace_roundtrip(original, other=27708 + (48 + 28) * 1024, expect_overflow=True)
+
+    def test_mixed_retirement_preserves_launch_and_probe_commands(self):
+        # Different lock histories compete with the launch argument vectors
+        # for the flat table. Reserve both peer budgets and the failed return.
+        original = self.publication_receipt(range(27 - len(api.CASES), 27))
+        for index, row in enumerate(original['cases'].values()):
+            for number, command in enumerate(row['commands']):
+                command['elapsed_ms'] = round(4.003 + index * 0.057 + number / 100, 3)
+            if 'ready' not in row:
+                continue
+            instance = row['instance']
+            credentials = instance['launchd_credentials']
+            row['owner'].update(independent_credentials=credentials, launchd_credentials=credentials,
+                pidfd_processes=dict.fromkeys(('8', '9'), row['initial']['launchd_pid']),
+                launchd_descriptors=instance['launchd_descriptors'],
+                same_uid_sibling={'denials': dict.fromkeys(('direct_tree', 'direct_payload',
+                    'broker_root_fd', 'broker_proc_root'), errno.EACCES),
+                    'identity': dict(credentials, dumpable=0, securebits=0, bounding_capabilities=0)})
+            row['ready'].update(ready=True, startup_owner=True, native_transition=True,
+                typed_handoff_completed=True, startup_owner_consumed=True, launchd_waiting=True,
+                host_pid=row['initial']['host_pid'], dumpable=0, retained_descriptors=1,
+                root_fds=[10], root_fd=10, protocol_fds=row['initial']['protocol_fds'],
+                startup_directory_fds=row['initial']['startup_directory_fds'],
+                child_guard_fds=[8], startup_process_fds=[9])
         self.check_namespace_roundtrip(original, other=27708 + (48 + 28) * 1024, expect_overflow=True)
 
     def check_full_retirement_namespace(self, count, *, precise_timings=False, processes=False):

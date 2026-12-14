@@ -77,8 +77,8 @@ DETAIL_FIELDS = ('build', 'external_objects', 'command', 'commands', 'instance',
 
 def compact_details(value, *, grouping=None):
     require('detail_table' not in value, 'startup detail table already exists')
-    prioritize = grouping == 'frequency'
-    # Only the last pass considers shorter strings and paths that can
+    prioritize = grouping in ('frequency', 'launches')
+    # Only the final passes consider shorter strings and paths that can
     # still save space under the 24-byte reference estimate below.
     minimum_size = 25 if prioritize else 32
     uses = Counter()
@@ -155,8 +155,8 @@ def compact_details(value, *, grouping=None):
             # before using the remaining space for single launch commands.
             grouped, _ = pack(chosen)
             launches = field_values('command', rows)
-            groups = [commands, launches]
-            if grouping in ('metadata', 'frequency'):
+            groups = [launches, commands] if grouping == 'launches' else [commands, launches]
+            if grouping == 'metadata' or prioritize:
                 # Long probe lists compete with smaller per-case records.
                 # Group those records first so their common structure can
                 # compress together without moving any lifecycle outcomes.
@@ -292,26 +292,28 @@ def _pack_inline_commands(value, *, probe_rows=False):
 
 def _startup_layouts(value, original, budget):
     metadata = None
-    for grouping in ('commands', 'metadata', 'frequency'):
+    for grouping in ('commands', 'metadata', 'frequency', 'launches'):
         candidate = compact_details(dict(original), grouping=grouping)
         table = candidate['detail_table']
         if len(table) > MAX_DETAIL_ENTRIES or len(encoded(table)) > MAX_RESULT:
             return
-        level = zlib.Z_BEST_COMPRESSION if grouping == 'frequency' else zlib.Z_DEFAULT_COMPRESSION
+        prioritize = grouping in ('frequency', 'launches')
+        level = zlib.Z_BEST_COMPRESSION if prioritize else zlib.Z_DEFAULT_COMPRESSION
         compact_detail_table(candidate, budget=budget, level=level)
         if grouping == 'commands' and len(encoded(candidate)) > budget:
             candidate = _pack_inline_commands(value)
         if grouping == 'metadata':
             metadata = candidate
-        if grouping == 'frequency' and len(encoded(candidate)) > budget:
-            # Keep every probe value and omit only repeated field names.
+        if prioritize and len(encoded(candidate)) > budget:
+            # Mixed retirement delays can fill the table with probe lists.
+            # Only those lists have a second envelope, so the last attempt
+            # reserves table space for launch arguments before probe lists.
             candidate = _pack_inline_commands(candidate, probe_rows=True)
         yield candidate
-    # Grouping instance and publication records can push some command
-    # lists back inline. Try those lists last to preserve existing encodings.
-    # The decoder restores this intermediate layout before expanding details.
-    if metadata is not None and len(encoded(metadata)) <= MAX_RESULT:
-        yield _pack_inline_commands(metadata)
+        # Preserve the existing fallback for partly grouped lists before
+        # trying a different order for the limited flat table.
+        if grouping == 'frequency' and len(encoded(metadata)) <= MAX_RESULT:
+            yield _pack_inline_commands(metadata)
 
 
 def fit_startup_details(value, budget):
