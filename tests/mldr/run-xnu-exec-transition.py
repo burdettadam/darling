@@ -93,12 +93,46 @@ def error_socket_retry(command):
     print("PASS: error socket survived E2BIG and closed on successful retry")
 
 
+def monitor_wait_objects(root, work, cc, sanitize):
+    """Compile the pinned wait path with Darwin constants, separate from host libc."""
+    xnu = root / "src/external/xnu"
+    src = xnu / "darling/src/libsystem_kernel/emulation/src"
+    shim = work / "wait-include"
+    headers = shim / "darling/emulation"
+    for name in ("linux_premigration/signal/sigexc.h", "other/mach/lkm.h"):
+        (headers / name).parent.mkdir(parents=True, exist_ok=True)
+        (headers / name).touch()
+    (shim / "darlingserver").mkdir()
+    (shim / "darlingserver/rpc.h").write_text(
+        "#include <stdbool.h>\nint dserver_rpc_stopped_at_start(int, bool *);\n")
+    (shim / "sys").mkdir()
+    signals = (xnu / "bsd/sys/signal.h").read_text()
+    constants = re.findall(r"^#define\s+SIG[A-Z0-9]+\s+[0-9]+\b", signals, re.M)
+    (shim / "sys/signal.h").write_text("typedef unsigned int sigset_t;\n" +
+        "\n".join(constants) + "\n#define SIGIOT SIGABRT\n")
+    (shim / "sys/errno.h").symlink_to(xnu / "bsd/sys/errno.h")
+    objects = []
+    for unit in ("conversion/process/wait4", "conversion/signal/duct_signals",
+                 "conversion/errno", "xnu_syscall/bsd/impl/process/wait4"):
+        output = work / (unit.replace("/", "_") + ".o")
+        subprocess.run(shlex.split(cc) + sanitize + [
+            "-O1", "-g", "-Wall", "-Wextra", "-Werror", "-Wno-override-init",
+            "-Wno-sign-compare", "-Wno-attributes", "-Ulinux", "-D__DARWIN_UNIX03=1",
+            "-D__DARWIN_C_LEVEL=200809L", f"-I{shim}", f"-I{work}",
+            "-c", str(src / (unit + ".c")), "-o", str(output),
+        ], check=True, timeout=15)
+        objects.append(str(output))
+    return objects
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cc", default=os.environ.get("CC", "cc"))
     parser.add_argument("--execve-source", type=Path)
     parser.add_argument("--source-root", type=Path)
     parser.add_argument("--sanitize", action="store_true")
+    parser.add_argument("--xnu-wait", action="store_true",
+                        help="route sudo monitor waitpid calls through the XNU wait4 implementation")
     parser.add_argument("--selected-retry", action="store_true",
                         help="exercise the selected ordinary caller and real environment capture")
     mode = parser.add_mutually_exclusive_group()
@@ -109,6 +143,8 @@ def main():
     mode.add_argument("--observe-retry", action="store_true",
                       help="require an independent Linux x86_64 exec return on the selected retry")
     args = parser.parse_args()
+    if args.xnu_wait and not args.sudo_monitor:
+        parser.error("--xnu-wait requires --sudo-monitor")
     if args.sudo_monitor:
         if not os.environ.get("SUDO_SRC") or not os.environ.get("SUDO_HOST_BUILD"):
             parser.error("--sudo-monitor requires SUDO_SRC and SUDO_HOST_BUILD")
@@ -193,8 +229,13 @@ def main():
             build = Path(os.environ["SUDO_HOST_BUILD"]).resolve()
             monitor = work / "monitor.o"
             define = "-DDARLING_TEST_SUDO_MONITOR=1"
+            wait_flags = []
+            if args.xnu_wait:
+                wait_flags = ["-Dwaitpid=monitor_waitpid", "-DDARLING_TEST_XNU_WAIT=1"]
+                command += monitor_wait_objects(root, work, args.cc, sanitize)
+                command.append(str(root / "tests/mldr/xnu_monitor_wait.c"))
             subprocess.run(shlex.split(args.cc) + sanitize + [
-                "-O1", "-g", "-Wall", "-Wextra", "-Werror", "-Wno-unused-parameter",
+                *wait_flags, "-O1", "-g", "-Wall", "-Wextra", "-Werror", "-Wno-unused-parameter",
                 "-Wno-attributes", "-ffunction-sections", "-fdata-sections", define,
                 f"-I{sudo / 'include'}", f"-I{build}", f"-I{build / 'src'}",
                 f"-I{sudo / 'src'}", f"-I{sudo / 'lib/util'}",

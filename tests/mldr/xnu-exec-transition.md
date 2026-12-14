@@ -136,12 +136,26 @@ with `lib/util/.libs/libsudo_util.a`. Run as an ordinary user.
 ```sh
 python3 -I -B tests/mldr/run-xnu-exec-transition.py --sudo-monitor
 python3 -I -B tests/mldr/run-xnu-exec-transition.py --sudo-monitor --selected-retry
+python3 -I -B tests/mldr/run-xnu-exec-transition.py --sudo-monitor --selected-retry --xnu-wait
 ```
 
 This optional mode links [the monitor fixture](../../tools/upstream-sudo/event-monitor.c)
 into the retry binary. Two separate children call the XNU fixture directly
 so no intermediate exec can close the monitor socket. Both check socket
 identity and FD_CLOEXEC across E2BIG.
+
+On Linux x86_64, add `--xnu-wait` to route the monitor translation unit's
+`waitpid` calls through [the host adapter](xnu_monitor_wait.c) and the pinned
+XNU `sys_wait4`. The runner compiles the wait options, signal and errno
+converters with Darwin constants. Linux `waitid(WNOWAIT)` remains an
+independent observer. For these two direct children the status encodings
+for a SIGTTIN stop and normal exits agree on both systems.
+
+The adapter checks the native return against the XNU result on every wait.
+It requires one exit and a final ECHILD per child. The retry also requires
+two live-child checks and one SIGTTIN stop. This fixture has no tracees,
+thread cancellation or startup suspension. It does not exercise guest
+signal delivery or the live Server. Omit `--xnu-wait` for the libc control.
 
 The first child reads the foreground startup byte, runs the oversized
 invocation and reports the native errno after rollback. It exits without

@@ -464,6 +464,10 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
     }
     CHECK(sudo_ev_dispatch(mc.evbase) == 0);
     CHECK(mc.cmnd_pid == -1 && waitpid(child, NULL, WNOHANG) == -1 && errno == ECHILD);
+#ifdef DARLING_TEST_XNU_WAIT
+    extern bool monitor_wait_verified(pid_t, bool);
+    CHECK(monitor_wait_verified(child, scenario == CALLER_RETRY));
+#endif
     if (scenario == CALLER_ERROR)
         CHECK(error_exit_verified);
     if (scenario == CALLER_RETRY)
@@ -510,6 +514,9 @@ run_sudo_monitor(int (*caller)(int, bool))
     cfmakeraw(&term);
     CHECK(tcsetattr(*follower, TCSANOW, &term) == 0);
     run_case(CALLER_RETRY, NULL, caller);
+#ifdef DARLING_TEST_XNU_WAIT
+    puts("PASS XNU wait4 reported the PTY stop, both exits and final ECHILD");
+#endif
     CHECK(signal(SIGHUP, SIG_IGN) != SIG_ERR);
     CHECK(close(*follower) == 0 && close(*leader) == 0);
     puts("PASS sudo resumed a stopped PTY reader and reclaimed the foreground group");
