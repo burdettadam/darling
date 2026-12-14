@@ -28,16 +28,36 @@ def function(source, name, optional=False):
     raise ValueError('unterminated actual source function: ' + name)
 
 
-def sudo_parser_controls(command, helper, fixture, work, cc, sanitize, paths):
+def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
     """Feed the ordinary 64-bit stack to a configured host sudo parser only."""
-    source, build = (path.resolve(strict=True) for path in paths)
+    source, build = (path.resolve(strict=True) for path in args.sudo_parser)
     includes = ['-I' + str(path) for path in (source / 'include', build, build / 'src', source / 'src')]
-    objects = []
-    for path in (source / 'src/parse_args.c', fixture.with_name('sudo_args.c')):
+    compiler = shlex.split(args.cc) + ['-std=gnu11', '-g', '-O1'] + sanitize
+
+    def compile_object(path, flags):
         obj = work / (path.stem + '.o')
-        subprocess.run(shlex.split(cc) + ['-std=gnu11', '-g', '-O1'] + sanitize + includes +
+        subprocess.run(compiler + flags +
                        ['-c', str(path), '-o', str(obj)], check=True, timeout=30)
-        objects.append(str(obj))
+        return str(obj)
+
+    objects = [compile_object(fixture.with_name('sudo_args.c'), includes)]
+    rename = []
+    if args.darling_getopt:
+        # Bind the parser to these objects even when the host exports the same API.
+        if '#define HAVE_GETOPT_LONG 1' not in (build / 'config.h').read_text().splitlines():
+            raise ValueError('the sudo host build must use system getopt_long')
+        names = ('getopt', 'getopt_long', 'getopt_long_only', 'optarg', 'opterr', 'optind', 'optopt', 'optreset')
+        rename = [f'-D{name}=mldr_test_{name}' for name in names]
+        shim = work / 'getopt-include'
+        shim.mkdir()
+        for name in ('namespace.h', 'un-namespace.h', 'libc_private.h'):
+            (shim / name).touch()
+        flags = rename + ['-D__APPLE__', '-DDARLING', '-I' + str(shim),
+                          '-include', str(fixture.with_name('getopt_host.h'))]
+        directory = root / 'src/external/libc/stdlib/FreeBSD'
+        for name in ('getopt.c', 'getopt_long.c'):
+            objects.append(compile_object(directory / name, flags))
+    objects.append(compile_object(source / 'src/parse_args.c', includes + rename))
     binary = work / 'sudo-parser-test'
     subprocess.run(command + helper + ['-DMLDR_TEST_SUDO_ARGS', str(fixture)] + objects +
                    [str(build / 'lib/util/.libs/libsudo_util.a'), '-o', str(binary)], check=True, timeout=30)
@@ -61,14 +81,21 @@ def sudo_parser_controls(command, helper, fixture, work, cc, sanitize, paths):
         (('--', 'A=literal', '-h'), 'run', 2, '', ()),
         (('-D', '/guest/test dir', *tail), 'run', 3, '/guest/test dir', ()),
         (('--chdir=/guest/test dir', *tail), 'run', 2, '/guest/test dir', ()),
+        (('-nD/guest/test dir', *tail), 'noninteractive', 2, '/guest/test dir', ()),
+        (('A=first', '-nD', '/guest/test dir', 'A=second', '--', '--help'),
+         'noninteractive', 6, '/guest/test dir', ('A=first', 'A=second')),
+        (('--chdir', '/guest/test dir', 'EMPTY=', '--', '-n', '-V'), 'run', 5,
+         '/guest/test dir', ('EMPTY=',)),
+        (('A=1', '--', 'B=2', 'arg'), 'run', 3, '', ('A=1',)),
         (('A=first', '--non-interactive', 'B=two words', *tail), 'noninteractive', 4, '',
          ('A=first', 'B=two words')),
     ]
-    for args, mode, offset, directory, extra in cases:
-        expected = (mode, str(offset), directory, *args[offset - 1:], *extra)
-        if parse(*args) != b''.join(os.fsencode(text) + b'\0' for text in expected):
-            raise ValueError(f'host parser mode or vectors differ for {args!r}')
-    print(f'loader sudo parser checks={len(cases) + 2} (host only)')
+    for vector, mode, offset, directory, extra in cases:
+        expected = (mode, str(offset), directory, *vector[offset - 1:], *extra)
+        if parse(*vector) != b''.join(os.fsencode(text) + b'\0' for text in expected):
+            raise ValueError(f'host parser mode or vectors differ for {vector!r}')
+    provider = 'Darling' if args.darling_getopt else 'host'
+    print(f'loader sudo parser checks={len(cases) + 2} (host only, {provider} getopt_long)')
 
 
 def main():
@@ -78,8 +105,12 @@ def main():
     parser.add_argument('--sanitize', action='store_true')
     parser.add_argument('--sudo-parser', nargs=2, type=Path, metavar=('SOURCE', 'HOST_BUILD'),
                         help='also check a host-configured upstream sudo parser, without running sudo')
+    parser.add_argument('--darling-getopt', action='store_true',
+                        help='use the checked-out Darling libc option routines for --sudo-parser')
     parser.add_argument('--baseline', help='read exact root commit files without moving the checkout')
     args = parser.parse_args()
+    if args.darling_getopt and not args.sudo_parser:
+        parser.error('--darling-getopt requires --sudo-parser')
     root = args.source_root.resolve()
     fixture = Path(__file__).with_name('exec_transition.c')
 
@@ -154,7 +185,7 @@ def main():
         subprocess.run(command + helper + [str(fixture), '-o', str(work / 'test')], check=True, timeout=30)
         result = subprocess.run([str(work / 'test')], timeout=20)
         if args.sudo_parser:
-            sudo_parser_controls(command, helper, fixture, work, args.cc, sanitize, args.sudo_parser)
+            sudo_parser_controls(command, helper, fixture, work, args, sanitize, root)
         subprocess.run(command + helper + [str(fixture.with_name('exec_image.c')),
                        str(staged / 'fat_slice.c'), str(staged / 'image_protection.c'),
                        '-o', str(work / 'image-test')], check=True, timeout=30)

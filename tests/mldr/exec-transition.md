@@ -129,6 +129,22 @@ and the exact command arguments. It stops before policy and command execution.
 Interface enumeration and tracing are disabled in the fixture. This exercises
 host libc and leaves guest libc and the installed CLI for guest validation.
 
+To compare the same cases with Darling's option routines, initialize the
+pinned `src/external/libc` checkout and rerun on x86-64 Linux with glibc.
+
+```sh
+python3 -I -B tests/mldr/run-exec-transition.py \
+    --sudo-parser "$SUDO_SRC" "$host_build" --darling-getopt
+```
+
+This builds the checkout's `getopt.c` and `getopt_long.c` for the host.
+The test renames the option functions and globals in both the parser
+and its providers so missing objects cause link errors. Only those two
+provider units use the Apple and Darling defines, host declarations and
+empty private include shims. The remaining libc calls and sudo's program
+name handling still use the host configuration. Use a matching checkout
+for this comparison, including when testing a historical loader.
+
 The driver extracts complete production definitions of main, environment
 handling, setup/registration, both retry functions and native thread teardown.
 It compiles them with the actual `loader.h`, the real 64-bit `stack.c`, the
