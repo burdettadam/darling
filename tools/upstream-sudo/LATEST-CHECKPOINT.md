@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check alarm cancellation and reuse in the sudo event loop
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. This cycle changed only the diagnostic.
+
+[Darling `64a70b49ffa8957b9ea3ebd32a3ddf1865e4ffb0`](https://github.com/burdettadam/darling/commit/64a70b49ffa8957b9ea3ebd32a3ddf1865e4ffb0)
+retains XNU `ea4c1315b4e23bf02557b6c0843da0d0d655289e` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The event timer probe now cancels a pending alarm, verifies the remaining
+  time and disarmed state, and schedules a one-second alarm through the same
+  signal registration. Both exec_pty and exec_nopty in unchanged sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` import alarm.
+- The Mach-O link matched one staged provider for each of 26 imports.
+  Twelve Linux replays passed with the target-configured event loop,
+  pinned libc alarm, Darling timers and pselect, including six runs with
+  ASan and UBSan on the host adapter and emulation code. The native Linux
+  probe passed. Six negative controls caught lost remaining time, skipped
+  cancellation, early or absent alarms, a wrong byte and stale state.
+
+Linux delivered signals through a test adapter. The guest signal trampoline
+and installed sudo remain unverified. This exercises timer cancellation only.
+Live guest returning exec, exec cancellation and retry, child retirement,
+runtime provider review and qualification remain open.
+
 ## 2026-12-14 · Retain all 26 simulated retirement observations
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
