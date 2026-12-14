@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Record the guest zlib loaded by sudoers
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `ca431dc48cfb55ceb25510f688da3d907f0017c3`](https://github.com/burdettadam/darling/commit/ca431dc48cfb55ceb25510f688da3d907f0017c3)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Both builds of unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  reference `/usr/lib/libz.1.dylib` from `sudoers.so`. The previous runtime
+  receipt missed changes to that file. [The manifest](manifest.py) now
+  requires its hash. Receipts omitting the file fail current verification.
+- A temporary prefix assembled from cached build outputs contained all
+  14 required paths. The CLI, utility and sudoers bundle directly referenced
+  six distinct guest libraries outside sudo. Each change affected only its
+  own hash. Removing any of the six failed the read, and restoring the
+  original bytes restored the complete hash set.
+- All 10 manifest, seven live-runtime fixture and 55 package artifact tests
+  passed. Additional controls rejected a changed zlib, an incomplete input
+  receipt and a copy present only in an excluded GUI package.
+
+This local staging exercise does not establish an installed runtime or a
+complete transitive dependency set. Guest report size, returning exec,
+cancellation and retry, child retirement, installed CLI testing, provider
+review and qualification remain open.
+
 ## 2026-12-14 · Inspect the uninstalled sudoers bundle
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
