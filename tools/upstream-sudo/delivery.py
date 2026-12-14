@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Inspect a signed system-layout stage or rehearse its files in a temporary tree.
+"""Check guest startup files, inspect a signed system stage or rehearse its files.
 
-Neither command installs into the supplied runtime or starts a guest. File
-rehearsal is host evidence only; the receipt always leaves runtime unqualified.
+All commands run on the host and leave the supplied runtime unchanged.
+The receipt always leaves runtime unqualified.
 """
 import argparse
 import hashlib
@@ -17,6 +17,8 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
+if __name__ == '__main__':
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pam_policy
 
 
@@ -24,6 +26,9 @@ REQUIRED_FILES = ('usr/bin/sudo', 'usr/sbin/visudo', 'etc/sudoers', 'etc/sudo.co
 DYLIB_COMMANDS = (0xC, 0x80000018, 0x8000001F, 0x80000023)
 LC_LOAD_DYLINKER, LC_ID_DYLINKER = 0xE, 0xF
 DYLD = '/usr/lib/dyld'
+# contracts/run-contract.sh launches the shell. The normal delivery runner
+# starts the existing prefix with id before the system stage is applied.
+STARTUP_COMMANDS = ('/bin/sh', '/usr/bin/id')
 FAT_FORMATS = {
     b'\xca\xfe\xba\xbe': ('>', False), b'\xbe\xba\xfe\xca': ('<', False),
     b'\xca\xfe\xba\xbf': ('>', True), b'\xbf\xba\xfe\xca': ('<', True),
@@ -98,6 +103,9 @@ def virtual_file(roots, name):
             path, resolved = resolve_in_root(root, name)
             return label, path, resolved
         except FileNotFoundError:
+            if len(roots) == 1:
+                # Keep the missing symlink target for runtime-only diagnostics.
+                raise
             pass
     raise FileNotFoundError(f'Missing guest dependency: {name}')
 
@@ -212,7 +220,7 @@ def inspect(stage, runtime, build, services):
     files = inventory(stage)
     blockers = []
     receipt = {'format': 1, 'kind': 'sudo-system-delivery', 'guest_execution': False,
-               'replacement_qualified': False, 'files': files, 'dependencies': {},
+               'replacement_qualified': False, 'files': files,
                'pam_services': {}, 'blockers': blockers}
     configuration = json.loads((build / 'build-configuration.json').read_text())
     if configuration.get('format') != 1 or configuration.get('layout') != 'system':
@@ -319,6 +327,24 @@ def inspect(stage, runtime, build, services):
         except (OSError, ValueError) as error:
             blockers.append(str(error))
 
+    receipt['dependencies'] = inspect_dependencies(roots, pending, blockers)
+    startup = inspect_startup(runtime)
+    receipt['startup_dependencies'] = startup['dependencies']
+    blockers.extend('Guest startup: ' + reason for reason in startup['blockers'])
+    return receipt
+
+
+def inspect_startup(runtime):
+    """Inspect the pre-install commands without consulting any staged files."""
+    blockers = []
+    dependencies = inspect_dependencies([('runtime', runtime)], STARTUP_COMMANDS, blockers)
+    return {'format': 1, 'kind': 'sudo-guest-startup-inputs', 'guest_execution': False,
+            'replacement_qualified': False, 'dependencies': dependencies, 'blockers': blockers}
+
+
+def inspect_dependencies(roots, names, blockers):
+    pending = list(names)
+    records = {}
     seen = set()
     while pending:
         name = pending.pop(0)
@@ -330,14 +356,19 @@ def inspect(stage, runtime, build, services):
         try:
             label, path, resolved = virtual_file(roots, name)
             info = runtime_image(path.read_bytes(), name)
+            if name in STARTUP_COMMANDS:
+                if info['filetype'] != 2:
+                    raise ValueError(f'Expected a guest executable: {name}')
+                if not path.stat().st_mode & 0o111:
+                    raise ValueError(f'Guest command has no execute bits: {name}')
             dependencies = info['loads']
-            receipt['dependencies'][name] = {'source': label, 'path': resolved,
-                                             'sha256': digest(path), 'loads': dependencies}
+            records[name] = {'source': label, 'path': resolved, 'sha256': digest(path),
+                             'loads': dependencies}
             if info['dylinker']:
-                receipt['dependencies'][name]['dylinker'] = info['dylinker']
+                records[name]['dylinker'] = info['dylinker']
                 pending.append(info['dylinker'])
             if info['dylinker_id']:
-                receipt['dependencies'][name]['dylinker_id'] = info['dylinker_id']
+                records[name]['dylinker_id'] = info['dylinker_id']
             for dependency in dependencies:
                 if dependency.startswith('@loader_path/'):
                     dependency = posixpath.normpath(posixpath.dirname(resolved) + '/' + dependency[13:])
@@ -345,8 +376,8 @@ def inspect(stage, runtime, build, services):
                     raise ValueError(f'Unresolved contextual dependency {dependency} in {name}')
                 pending.append(dependency)
         except (OSError, ValueError, UnicodeError) as error:
-            blockers.append(str(error))
-    return receipt
+            blockers.append(f'{name}: {error}' if name in STARTUP_COMMANDS else str(error))
+    return records
 
 
 def copy_object(source, target):
@@ -432,15 +463,21 @@ def rehearse(stage):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('inspect', 'rehearse-files'))
-    parser.add_argument('--stage', type=Path, required=True)
+    parser.add_argument('command', choices=('inspect', 'inspect-startup', 'rehearse-files'))
+    parser.add_argument('--stage', type=Path)
     parser.add_argument('--runtime-root', type=Path)
     parser.add_argument('--build', type=Path)
     parser.add_argument('--pam-service', action='append', default=[])
     args = parser.parse_args()
-    if not args.stage.is_dir():
+    if args.command == 'inspect-startup':
+        if not args.runtime_root or not args.runtime_root.is_dir():
+            parser.error('inspect-startup requires an existing --runtime-root')
+        if args.stage or args.build or args.pam_service:
+            parser.error('inspect-startup accepts only --runtime-root')
+        receipt = inspect_startup(args.runtime_root.resolve())
+    elif not args.stage or not args.stage.is_dir():
         parser.error('--stage must be an existing stage directory')
-    if args.command == 'inspect':
+    elif args.command == 'inspect':
         if args.build is None or args.runtime_root is None:
             parser.error('inspect requires --build and --runtime-root')
         receipt = inspect(args.stage.resolve(), args.runtime_root.resolve(), args.build.resolve(),

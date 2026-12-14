@@ -31,6 +31,24 @@ python3 tools/upstream-sudo/delivery.py rehearse-files \
   --stage "$SUDO_DARLING_EXPERIMENT/sudo-system-stage"
 ```
 
+Before building a system stage, inspect the commands that start the
+existing guest prefix with the following host-only check.
+
+```sh
+python3 -I -B tools/upstream-sudo/delivery.py inspect-startup \
+  --runtime-root "$DARLING_ROOT"
+```
+
+The [contract runner](contracts/run-contract.sh) uses `/bin/sh`, and
+[normal delivery](run-delivery-runtime.py) starts each prefix with
+`/usr/bin/id`. Both commands must be present in the installed guest tree
+with execute bits, together with their loader and transitive libraries.
+The check resolves guest links within that tree, reports missing inputs
+and returns nonzero on failure. It never runs either command. The full
+inspection records this separate inventory in `startup_dependencies`
+so files in the later sudo stage cannot mask a missing startup input.
+The standalone check does not establish guest execution or qualification.
+
 `inspect` emits a JSON receipt and returns nonzero when required delivery
 inputs are absent. It checks normal paths and modes, every staged signed Mach-O
 image, installed guest files from the input receipt, and the transitive load
@@ -245,13 +263,13 @@ The inspector resolves that file inside the guest, records its digest
 and checks its Mach-O type and `LC_ID_DYLINKER`. Duplicate commands or
 commands on the wrong image type block delivery.
 
-`python3 tools/upstream-sudo/tests/delivery.py` runs 22 host tests covering both
+`python3 tools/upstream-sudo/tests/delivery.py` runs 26 host tests covering both
 configure layouts, immutable build/signing inputs, dependency and service
 omissions, guest absolute symlinks, mode checks, thin/universal image bounds,
 complete-file hash binding, malformed images, preservation
 and rollback. Their synthetic images and PAM files are test data only.
 
-The registered `upstream_sudo_delivery_transaction` runs 23 additional host and
+The registered `upstream_sudo_delivery_transaction` runs 24 additional host and
 CTest-discovery controls, including original inode/hardlink/xattr restoration,
 interrupted installation, preservation after edits, and all 24 reused normal-path
 cases for each scenario. Inventory controls reject coherently rewritten signed

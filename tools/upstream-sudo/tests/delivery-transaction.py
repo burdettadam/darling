@@ -402,6 +402,19 @@ class SystemInventoryBinding(unittest.TestCase):
         self.assertTrue(state['no_effects'])
         self.assertFalse((self.runtime / 'usr/bin/sudo').exists())
 
+    def test_guest_startup_changes_invalidate_the_sealed_inventory(self):
+        for name in ('usr/bin/id', 'bin/bash', 'usr/lib/libncurses.5.4.dylib'):
+            with self.subTest(name=name):
+                path = self.runtime / name
+                before = path.read_bytes()
+                try:
+                    path.write_bytes(before + b'changed build')
+                    self.assertEqual(self.fixture.inspect()['blockers'], [])
+                    with self.assertRaisesRegex(ValueError, 'sealed delivery inventory'):
+                        self.verify()
+                finally:
+                    path.write_bytes(before)
+
     def test_dependency_drift_after_prepare_is_rejected_before_any_apply(self):
         self.invoke('prepare')
         dependency = self.runtime / 'usr/lib/pam/pam_opendirectory.so.2'

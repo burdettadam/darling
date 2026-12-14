@@ -174,6 +174,11 @@ class Delivery(unittest.TestCase):
             self.write(self.runtime, module[1:], image('/usr/lib/libSystem.B.dylib', kind=8))
         self.write(self.runtime, 'usr/lib/libSystem.B.dylib', image(kind=6))
         self.write(self.runtime, 'usr/lib/dyld', image(kind=7))
+        self.write(self.runtime, 'bin/bash', image('/usr/lib/libSystem.B.dylib',
+                                                 '/usr/lib/libncurses.5.4.dylib'), 0o755)
+        (self.runtime / 'bin/sh').symlink_to('bash')
+        self.write(self.runtime, 'usr/bin/id', image('/usr/lib/libSystem.B.dylib'), 0o755)
+        self.write(self.runtime, 'usr/lib/libncurses.5.4.dylib', image(kind=6))
         self.write(self.build, 'config.h', b'#define HAVE_PAM 1\n')
         pam_policy.stage_policy(self.stage, self.build / 'config.h', self.build / 'pam-policy.json')
         inputs = {'darling': {'commit': 'd' * 40}, 'sudo': {'commit': 'a' * 40},
@@ -222,6 +227,52 @@ class Delivery(unittest.TestCase):
         self.assertEqual(loader['sha256'], delivery.digest(self.runtime / 'usr/lib/dyld'))
         self.assertEqual(result['production_pam']['configured_services'], ['sudo'])
         self.assertEqual(result['dependencies']['/usr/bin/sudo']['sha256'], delivery.digest(self.stage / 'usr/bin/sudo'))
+
+    def test_startup_inputs_include_the_resolved_shell_loader_and_id(self):
+        startup = delivery.inspect_startup(self.runtime)
+        self.assertFalse(startup['guest_execution'] or startup['replacement_qualified'])
+        self.assertEqual(startup['blockers'], [])
+        files = startup['dependencies']
+        self.assertEqual(self.inspect()['startup_dependencies'], files)
+        self.assertEqual(set(files), {'/bin/sh', '/usr/bin/id', '/usr/lib/libSystem.B.dylib',
+                                     '/usr/lib/libncurses.5.4.dylib', '/usr/lib/dyld'})
+        self.assertEqual(files['/bin/sh']['path'], '/bin/bash')
+        self.assertEqual(files['/usr/bin/id']['sha256'], delivery.digest(self.runtime / 'usr/bin/id'))
+
+    def test_missing_startup_inputs_cannot_be_supplied_by_the_later_stage(self):
+        for name in ('bin/bash', 'usr/bin/id', 'usr/lib/libncurses.5.4.dylib'):
+            with self.subTest(name=name):
+                runtime, staged = self.runtime / name, self.stage / name
+                staged.parent.mkdir(exist_ok=True, parents=True)
+                runtime.rename(staged)
+                try:
+                    startup = delivery.inspect_startup(self.runtime)
+                    self.assertTrue(any(name in reason for reason in startup['blockers']))
+                finally:
+                    staged.rename(runtime)
+        (self.runtime / 'usr/bin/id').unlink()
+        self.assertTrue(any('Guest startup:' in reason and '/usr/bin/id' in reason
+                            for reason in self.inspect()['blockers']))
+
+    def test_startup_rejects_a_library_or_non_executable_command(self):
+        for data, mode in ((image(kind=6), 0o755), (image(), 0o644)):
+            with self.subTest(mode=mode):
+                self.write(self.runtime, 'usr/bin/id', data, mode)
+                self.assertTrue(any('/usr/bin/id' in problem for problem in self.inspect()['blockers']))
+
+    def test_runtime_only_cli_reports_missing_command_without_a_stage(self):
+        command = [sys.executable, '-I', '-B', str(RECIPE / 'delivery.py'),
+                   'inspect-startup', '--runtime-root', str(self.runtime)]
+        def run(*args):
+            return subprocess.run([*command, *args], capture_output=True, text=True, timeout=10)
+        result = run()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), delivery.inspect_startup(self.runtime))
+        (self.runtime / 'usr/bin/id').unlink()
+        result = run()
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn('/usr/bin/id', json.loads(result.stdout)['blockers'][0])
+        self.assertEqual(run('--stage', str(self.stage)).returncode, 2)
 
     def test_unavailable_or_mismatched_loader_blocks_delivery(self):
         loader = self.runtime / 'usr/lib/dyld'
