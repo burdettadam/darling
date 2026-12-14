@@ -56,8 +56,21 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
                 raise ValueError(f'{consumer.name}: missing reference to {name}')
         return direct_exports(inspect(path, '--exports-trie'))
 
-    crypto = staged('/usr/lib/libcrypto.46.dylib', cli, utility)
-    util = staged('/usr/lib/libutil1.0.dylib', cli)
+    crypto_name = '/usr/lib/libcrypto.46.dylib'
+    util_name = '/usr/lib/libutil1.0.dylib'
+    crypto = staged(crypto_name, cli, utility)
+    util = staged(util_name, cli)
+
+    # A load command can require a library even without a bind record.
+    # Pin the direct inputs covered by this diagnostic. --dylibs-used
+    # includes the utility's own ID, checked by check_utility for each layout.
+    utility_name, = inspect(utility, '--dylib-id')
+    common = {utility_name, crypto_name, '/usr/lib/libSystem.B.dylib'}
+    for path, expected in ((cli, common | {util_name}), (utility, common)):
+        changes = libraries[path] ^ expected
+        if changes:
+            raise ValueError(f'{path.name}: direct dylib differences {sorted(changes)}')
+
     # The CLI exports its own environment hook. The utility still has a
     # two-level libSystem reference and must be checked independently.
     if '_getenv' not in direct_exports(inspect(cli, '--exports-trie')):
