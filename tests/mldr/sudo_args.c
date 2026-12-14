@@ -6,7 +6,26 @@
 #include <string.h>
 #include <sudo.h>
 
-#ifndef MLDR_TARGET_SUDO_ARGS
+#ifdef MLDR_DARLING_PROGNAME
+#include <errno.h>
+#include "progname_host.h"
+
+static char *guest_name;
+char **_NSGetProgname(void) {
+    return &guest_name;
+}
+
+/* The selected Darling kernel table has no KERN_PROCNAME entry. */
+int mldr_test_name_sysctl(int *mib, unsigned int count, void *old, size_t *oldlen,
+    void *value, size_t length) {
+    (void)oldlen;
+    if (count != 2 || mib[0] != CTL_KERN || mib[1] != KERN_PROCNAME ||
+        old || !value || length > MAXCOMLEN * 2)
+        abort();
+    errno = ENOENT;
+    return -1;
+}
+#elif !defined(MLDR_TARGET_SUDO_ARGS)
 /* Start empty so initprogname2 takes its normal argv[0] basename fallback. */
 const char *mldr_test_progname = "";
 #endif
@@ -33,6 +52,14 @@ int check_sudo_args(int argc, char **argv) {
     int offset, count;
     if (argc < 2 || !argv[0] || argv[argc])
         return 1;
+#ifdef MLDR_DARLING_PROGNAME
+    /* Model a populated guest libc slot before sudo normalizes the name. */
+    setprogname(argv[0]);
+    const char *slash = strrchr(argv[0], '/');
+    const char *program_name = getprogname();
+    if (!program_name || strcmp(program_name, slash ? slash + 1 : argv[0]))
+        return 5;
+#endif
     initprogname2(argv[0], names);
     unsigned int mode = parse_args(argc, argv, "/bin/sh", &offset, &count,
         &args, &settings, &extra, &list_user);

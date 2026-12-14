@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Linux host declarations for the two standalone Darling libc option units. */
+/* Linux host declarations for Darling libc option and program name units. */
 #include <sys/cdefs.h>
 #include <err.h>
 #include <getopt.h>
@@ -18,6 +18,4 @@
 extern int optreset;
 /* The host libc name may point inside an argument after loader relocation. */
 extern const char *sudo_getprogname(void);
-static inline const char *_getprogname(void) {
-    return sudo_getprogname();
-}
+#define _getprogname sudo_getprogname

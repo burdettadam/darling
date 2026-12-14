@@ -40,15 +40,14 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
                        ['-c', str(path), '-o', str(obj)], check=True, timeout=30)
         return str(obj)
 
-    objects = [compile_object(fixture.with_name('sudo_args.c'), includes)]
-    # The native process still has the loader's libc. Give sudo's fallback
-    # its own program name slot, independent of the relocated Linux strings.
-    objects.append(compile_object(source / 'lib/util/progname.c',
-                                  includes + ['-D__progname=mldr_test_progname']))
+    driver_flags = ['-DMLDR_DARLING_PROGNAME'] if args.darling_getopt else []
+    objects = [compile_object(fixture.with_name('sudo_args.c'), includes + driver_flags)]
+    progname_flags = ['-D__progname=mldr_test_progname']
     rename = []
     if args.darling_getopt:
         # Bind the parser to these objects even when the host exports the same API.
-        if '#define HAVE_GETOPT_LONG 1' not in (build / 'config.h').read_text().splitlines():
+        config = (build / 'config.h').read_text().splitlines()
+        if '#define HAVE_GETOPT_LONG 1' not in config:
             raise ValueError('the sudo host build must use system getopt_long')
         names = ('getopt', 'getopt_long', 'getopt_long_only', 'optarg', 'opterr', 'optind', 'optopt', 'optreset')
         rename = [f'-D{name}=mldr_test_{name}' for name in names]
@@ -63,6 +62,25 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
         directory = root / 'src/external/libc/stdlib/FreeBSD'
         for name in ('getopt.c', 'getopt_long.c'):
             objects.append(compile_object(directory / name, flags))
+        # Build sudo's target get/set path against the pinned libc units.
+        # Keep their symbols private to the host sudo utility interface.
+        header = str(fixture.with_name('progname_host.h'))
+        progname_flags = ['-DHAVE_GETPROGNAME=1', '-DHAVE_SETPROGNAME=1',
+                          '-Dgetprogname=sudo_getprogname', '-Dsetprogname=sudo_setprogname',
+                          '-include', header]
+        (shim / 'crt_externs.h').touch()
+        (shim / 'sys').mkdir()
+        (shim / 'sys/sysctl.h').touch()
+        name_flags = ['-D__APPLE__', '-DDARLING', '-D__weak_reference(a,b)=',
+                      '-Dsetprogname=sudo_setprogname', '-Dsysctl=mldr_test_name_sysctl',
+                      '-I' + str(shim), '-include', str(fixture.with_name('getopt_host.h')),
+                      '-include', header]
+        if '#define HAVE_STRLCPY 1' not in config:
+            name_flags.append('-Dstrlcpy=sudo_strlcpy')
+        directory = root / 'src/external/libc/gen/FreeBSD'
+        for name in ('getprogname.c', 'setprogname.c'):
+            objects.append(compile_object(directory / name, name_flags))
+    objects.append(compile_object(source / 'lib/util/progname.c', includes + progname_flags))
     # Keep the loader on host libc. Only the parser looks up names through
     # sudo's own empty hook dispatcher and the environment on the guest stack.
     getter = ['-Dgetenv=mldr_test_getenv']
@@ -145,7 +163,7 @@ def main():
     parser.add_argument('--sudo-parser', nargs=2, type=Path, metavar=('SOURCE', 'HOST_BUILD'),
                         help='also check a host-configured upstream sudo parser, without running sudo')
     parser.add_argument('--darling-getopt', action='store_true',
-                        help='use the checked-out Darling libc option routines for --sudo-parser')
+                        help='use Darling libc option and program name routines for --sudo-parser')
     parser.add_argument('--baseline', help='read exact root commit files without moving the checkout')
     args = parser.parse_args()
     if args.darling_getopt and not args.sudo_parser:

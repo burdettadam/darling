@@ -147,7 +147,7 @@ version modes. Both system and isolated paths are covered. Libtool's
 `lt-sudoedit` prefix is stripped and an unknown name defaults to `sudo`.
 No editor starts.
 
-To compare the same cases with Darling's option routines, initialize the
+To compare with Darling's option and program name routines, initialize the
 pinned `src/external/libc` checkout and rerun on x86-64 Linux with glibc.
 
 ```sh
@@ -155,16 +155,19 @@ python3 -I -B tests/mldr/run-exec-transition.py \
     --sudo-parser "$SUDO_SRC" "$host_build" --darling-getopt
 ```
 
-This builds the checkout's `getopt.c` and `getopt_long.c` for the host.
-The test renames the option functions and globals in both the parser
-and its providers so missing objects cause link errors. Only those two
-provider units use the Apple and Darling defines, host declarations and
-empty private include shims. An invalid option must report the same program
-name in the option diagnostic and sudo's usage line. The adapter uses sudo's
-program name and the linked utility's warning reporter because Linux
-`warnx` can still see the relocated name. This does not test Darwin's
-`warnx`. Use a matching checkout
-for this comparison, including when testing a historical loader.
+This builds the checkout's `getopt.c`, `getopt_long.c`, `getprogname.c` and
+`setprogname.c` with host declarations and private include shims. Use a
+matching checkout even when testing a historical loader. The test renames
+the option functions and globals in the parser and its providers so missing
+objects cause link errors.
+
+The name routines use a private `_NSGetProgname` slot. The fixture checks
+the basename before sudo's `initprogname2` selects an allowed name. A
+test stub returns `ENOENT` for the modeled `KERN_PROCNAME` notification
+without calling the host kernel. An invalid option must report the same
+program name in the diagnostic and sudo's usage line. The adapter uses
+sudo's warning reporter because Linux `warnx` can still see the relocated
+name. Guest startup, kernel behavior and Darwin's `warnx` remain untested.
 
 For a separate Darwin link check, keep the unstripped x86-64 sudo build
 and export the same absolute `SUDO_SRC`, `BUILD_DIR`, `DARLING_SRC` and
