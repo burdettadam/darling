@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Startup with missing standard descriptors
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Test and documentation changes only.
+
+[Darling `77c03fd366241f86f250ed21fac4c1be6236a87c`](https://github.com/burdettadam/darling/commit/77c03fd366241f86f250ed21fac4c1be6236a87c)
+pins [XNU `4f3ba31ef4f63056a6a449cbe1cc84fc55204f20`](https://github.com/burdettadam/darling-xnu/commit/4f3ba31ef4f63056a6a449cbe1cc84fc55204f20)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- An offline replay used the unchanged `fix_fds` body from sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`. All eight combinations
+  of open and closed standard streams passed twice per child in seven
+  Darling wrapper configurations, normally and under ASan/UBSan.
+  Missing streams became read/write null descriptors. Preserved pipes
+  retained their data paths and close-on-exec flags. A second call
+  needed no additional opens or duplications.
+- The [dup2 regression](https://github.com/burdettadam/darling-xnu/blob/4f3ba31ef4f63056a6a449cbe1cc84fc55204f20/darling/tests/dup2-same-fd.c)
+  now checks all seven repair cases. It passed 20 ordinary and 20
+  sanitized Linux runs. A simulated failure of same-slot duplication
+  rejected all seven. Both Darwin declaration modes linked with 18
+  matched imports each.
+
+The replay uses native descriptors with controlled path and transport
+fixtures. Live guest returning exec, cancellation and retry, child
+retirement, installed CLI testing, provider review and qualification
+remain open.
+
 ## 2026-12-14 · Darwin CLI and utility bindings
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
