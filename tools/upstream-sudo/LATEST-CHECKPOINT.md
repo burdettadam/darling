@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Verify the guest libraries referenced by sudo
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `01f97987464d880ab2587d77781187fb777ea96b`](https://github.com/burdettadam/darling/commit/01f97987464d880ab2587d77781187fb777ea96b)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Both layouts of unchanged sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  referenced six direct guest libraries. Following Mach-O load commands
+  through the cached CLI build reached 45. The [receipt](manifest.py)
+  now requires all 45 among 51 paths. Earlier receipts missing any of
+  them fail current verification.
+- Individually changing and deleting each of the 45 libraries in a
+  temporary prefix exposed 37 omissions before the fix and none after it.
+  The [link diagnostic](../../tests/mldr/exec-transition.md) checked
+  both layouts with `--sudoers` alone and with the other probes. It
+  rejected 174 simulated file, install name and dependency mismatches.
+- All 11 manifest, seven live runtime fixture and 55 package tests passed.
+  A separate control rejected libsystem_info present only in a GUI package.
+
+The staged CLI profile was based on `f810128d7feec690f38f55ed6decb31e05319217`.
+This checks static dependencies. Dynamically opened libraries, runtime
+provider selection, actual package contents and installed CLI execution
+remain unverified. Guest report size, returning exec, cancellation and
+retry, child retirement and qualification remain open.
+
 ## 2026-12-14 · Check both directions of sudo's terminal relay
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
