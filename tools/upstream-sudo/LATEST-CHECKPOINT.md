@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Separate returning exec evidence from reported cleanup
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `42d39b45fcb249a77b0617f297c7628dbd49071d`](https://github.com/burdettadam/darling/commit/42d39b45fcb249a77b0617f297c7628dbd49071d)
+retains XNU `3780d5dc828ff5981409d0b9e8cfa3e43c877c46` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [offline reader](composefs-backing/recover-server.md) now accepts
+  `--check-stages` on Linux. It checks Bind, BindSent, cancellation,
+  native E2BIG return and retry records in order using the existing
+  format-15 validators. Later stages stay unchecked after a gap.
+  Reported status, last marker and retirement remain separate.
+- Seven reader tests passed. The CLI distinguished all six modeled
+  prefixes, preserved the exact result in a private file and refused
+  overwrite, a mismatched native report and an incomplete group.
+  All 36 tests in the returning workflow's five host checks passed locally.
+
+The last guest run did not export a complete result. This reader cannot
+restore missing evidence. Live report size, returning exec, cancellation
+and retry, retirement, signal routing, runtime provider selection, installed
+sudo behavior and qualification remain open.
+
 ## 2026-12-14 · Distinguish sudo's executable namespace from its imports
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
