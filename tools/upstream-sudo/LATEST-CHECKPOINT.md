@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Returning-exec controller and marker diagnostics
+
+On `work/ordinary-namespace-diagnostics-20261213`, following
+`ac4fd9fbbcc1dec720e01260acc51e411a2a6428`, both pins in the managed paths entry remain unchanged.
+
+- `80c1541417e4d3db2c26cf050ddaf450db09efa5` exercises the returning controller with
+  the existing ordinary ELF child on Linux x86-64. The child returned
+  `E2BIG` on generation 2 and executed again on generation 3. The return
+  receipt was unchanged after detach. A different real errno or a missing
+  modeled cancellation reply prevented retry. Guest markers and Server
+  stages are modeled. No guest cancellation is established by this test.
+- `37c485d452f4550a3df3f583ea4ffe0f7673a35a` identifies a guest marker arriving
+  in place of a Bind, BindSent or Cancel record. A premature RETURN previously
+  surfaced as a generic JSON error. The error now names the marker and
+  missing stage using fixed labels. No record is accepted on that path.
+
+All 245 local tests passed across returning controls (10), native observer (20),
+startup (62), initial Mach-O (97), selected VM contracts (5), Server fixture (48)
+and namespace failure pipes (3). Five extra runs of the combined control passed.
+No workflow or guest run was requested. The fixed VM still needs evidence of
+the actual returning exec, cancellation, fresh retry, receipt size and cleanup.
+Production sudo and restricted startup remain disabled. Unmodified upstream
+sudo remains **NOT_QUALIFIED** pending end-to-end evidence and review.
+
 ## 2026-12-13 · Managed relative paths
 
 Root `1894571214f18c8bce8e28bfc0884a62c76a2dd1` advances only the XNU pin
