@@ -294,7 +294,15 @@ and libc's noncancelable read, descriptor control and close imports.
 
 The four fixture functions for interfaces, tracing and garbage collection
 stand in for CLI definitions. The probe uses normal two-level linking.
-The CLI uses a flat namespace, so the comparison cannot establish which
+Both pinned sudo builds selected `-force_flat_namespace`. An executable
+linked with the plain `-flat_namespace` fallback can have identical imports.
+Darling's dyld reads `MH_FORCE_FLAT` separately after linking the main image,
+so the diagnostic requires that flag on the CLI for this build profile.
+The utility, visudo and sudoers use two-level linking.
+
+The checker requires direct CLI exports of `getenv`, `putenv`, `setenv`
+and `unsetenv`. It checks the matching hook dispatchers in the parser
+inputs, the CLI and the probe. These static checks cannot establish which
 providers dyld will select. Nothing is installed or executed in the guest.
 
 To include sudo's unmodified descriptor cleanup regression, keep

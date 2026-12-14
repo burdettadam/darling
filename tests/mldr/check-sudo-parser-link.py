@@ -10,6 +10,7 @@ import tempfile
 
 
 PREFIXES = {'isolated': '/opt/sudo-upstream', 'system': '/usr'}
+ENV_HOOKS = {'_getenv', '_putenv', '_setenv', '_unsetenv'}
 MONITOR_CHANNEL = {'_send', '_recv', '_socketpair', '_fcntl', '_waitpid', '_sudo_ev_dispatch_v1'}
 EVENT_PROBES = {
     'event-timers': {'_alarm', '_getitimer', '_setitimer', '_sigaction',
@@ -42,6 +43,13 @@ def direct_exports(rows):
 
 def dependencies(path):
     return {row.partition(' (')[0] for row in inspect(path, '--dylibs-used')}
+
+
+def check_image(path, kind, namespace, description):
+    headers = [set(row.split()) for row in inspect(path, '--private-header') if row.startswith('MH_MAGIC_64')]
+    if (len(headers) != 1 or not {'X86_64', kind} <= headers[0] or
+            headers[0] & {'FORCE_FLAT', 'TWOLEVEL'} != {namespace}):
+        raise ValueError(f'expected {description} in {path}')
 
 
 def check_guest_libraries(root, direct):
@@ -181,19 +189,20 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
         if changes:
             raise ValueError(f'{path.name}: direct dylib differences {sorted(changes)}')
 
-    # The CLI exports its own environment hook. The utility still has a
-    # two-level libSystem reference and must be checked independently.
-    if '_getenv' not in direct_exports(inspect(cli, '--exports-trie')):
-        raise ValueError('expected CLI export of _getenv')
+    # Plain -flat_namespace can produce the same CLI imports. Both pinned
+    # builds selected -force_flat_namespace for the environment hooks.
+    check_image(cli, 'EXECUTE', 'FORCE_FLAT', 'an x86-64 sudo executable with FORCE_FLAT')
+    check_image(utility, 'DYLIB', 'TWOLEVEL', 'a two-level x86-64 sudo utility dylib')
+    missing = ENV_HOOKS - direct_exports(inspect(cli, '--exports-trie'))
+    if missing:
+        raise ValueError(f'expected CLI export of {", ".join(sorted(missing))}')
     check_bindings(utility, inputs[utility], {'libSystem': system_exports, 'libcrypto.46': crypto})
     check_bindings(cli, inputs[cli], {
         'flat-namespace': system_exports | utility_exports | crypto | util})
     print(f'Darwin bind tables cover {len(inputs[cli])} CLI and '
           f'{len(inputs[utility])} utility imports, link only')
     if visudo is not None:
-        headers = [row.split() for row in inspect(visudo, '--private-header') if row.startswith('MH_MAGIC_64')]
-        if len(headers) != 1 or not {'X86_64', 'EXECUTE', 'TWOLEVEL'} <= set(headers[0]):
-            raise ValueError('expected a two-level x86-64 visudo executable')
+        check_image(visudo, 'EXECUTE', 'TWOLEVEL', 'a two-level x86-64 visudo executable')
         if libraries[visudo] != common:
             raise ValueError(f'visudo: direct dylib differences {sorted(libraries[visudo] ^ common)}')
         # The executable loads libcrypto but binds only to these two providers.
@@ -205,10 +214,7 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
 
     # The CLI discovers these entry points by name at run time. Inspect
     # the bundle without asking a loader to run plugin code.
-    header = inspect(sudoers, '--private-header')
-    if not any(row.startswith('MH_MAGIC_64') and {'X86_64', 'BUNDLE', 'TWOLEVEL'} <= set(row.split())
-               for row in header):
-        raise ValueError('expected a two-level x86-64 sudoers bundle')
+    check_image(sudoers, 'BUNDLE', 'TWOLEVEL', 'a two-level x86-64 sudoers bundle')
     entry_points = {'_sudoers_policy', '_sudoers_io', '_sudoers_audit'}
     missing = entry_points - direct_exports(inspect(sudoers, '--exports-trie'))
     if missing:
@@ -504,18 +510,19 @@ def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=N
 def check_link(cli, probe, objects):
     # Check both sides explicitly. A missing symbol must not count as local.
     needed = set().union(*(symbols(obj, '-u') for obj in objects))
-    required = {'_getopt_long', '_getprogname', '_getenv', '_process_hooks_getenv'}
+    dispatchers = {'_process_hooks' + name for name in ENV_HOOKS}
+    required = {'_getopt_long', '_getprogname', '_getenv'} | dispatchers
     if not required <= needed:
         raise ValueError(f'unexpected parser inputs, missing {sorted(required - needed)}')
     imported = needed & symbols(cli, '-u')
     if not {'_environ', '_getprogname', '_getopt_long'} <= imported:
         raise ValueError('expected environment, program name and option imports in the CLI')
     local = needed - imported
-    if not {'_getenv', '_process_hooks_getenv'} <= local:
+    if not ({'_getenv'} | dispatchers) <= local:
         raise ValueError('expected sudo environment hooks in the CLI')
     for path in (cli, probe):
         definitions = symbols(path, '--defined-only')
-        missing = (local | {'_parse_args', '_main'}) - definitions
+        missing = (local | ENV_HOOKS | {'_parse_args', '_main'}) - definitions
         if missing:
             raise ValueError(f'{path.name}: missing definitions {sorted(missing)}')
     changed = imported ^ (needed & symbols(probe, '-u'))
