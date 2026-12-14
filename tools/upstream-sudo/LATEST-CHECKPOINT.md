@@ -1,5 +1,37 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Extended pselect interruption and retry
+
+**NOT_QUALIFIED**. No guest code ran. Production sudo and privilege
+activation remain disabled pending qualification and maintainer review.
+
+[Darling `ed3821f046d593d501a5ffb5272ccab92761fe71`](https://github.com/burdettadam/darling/commit/ed3821f046d593d501a5ffb5272ccab92761fe71)
+pins [XNU `65d7451e8733e8fcbdc37e37357c1e19129abf31`](https://github.com/burdettadam/darling-xnu/commit/65d7451e8733e8fcbdc37e37357c1e19129abf31).
+Only the host test changed in XNU. Server remains at
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- `darling/tests/select-masks/run-host.sh` now covers descriptors 1024
+  and 1056 with 33 and 34 Darwin words. A bounded wait times out, a real
+  timer signal interrupts the next wait, and a pipe byte makes the retry
+  ready. The test checks the caller's timeout, adjacent word, interrupted
+  copyout and cancellation dispatch counts.
+- GCC and Clang each passed six ordinary and six ASan/UBSan runs.
+  Each run included 72 queued waits, six extended waits and two injected
+  errors. Both GCC variants also passed after pinning.
+- The controlled host replay used unchanged event and monitor sources
+  from sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`. Ordinary and sanitized
+  runs each passed 72 monitor cases including 12 selected retries.
+  In two additional cases per run the upstream loop delivered a timeout,
+  retried after EINTR and delivered the read callback once.
+- A cross-linked public API probe and the retained sudo event object both
+  imported `_pselect$DARWIN_EXTSN` and weak `___darwin_check_fd_set_overflow`.
+  The host replay models the descriptor check and calls Darling's syscall
+  implementation. Live public wrapper behavior still needs guest evidence.
+
+The installed manifest, guest returning exec, cancellation/retry, child
+retirement and unchanged sudo runtime qualification remain outstanding.
+Credential-provider review remains separate.
+
 ## 2026-12-14 · Loader and shell build checks for unchanged sudo
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled.
