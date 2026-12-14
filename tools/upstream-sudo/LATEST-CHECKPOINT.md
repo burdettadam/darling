@@ -1,5 +1,34 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Preserve terminal control settings during soft updates
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `ebc68bd5b70e492f19037bbb6aaf1ec818d92ff8`](https://github.com/burdettadam/darling/commit/ebc68bd5b70e492f19037bbb6aaf1ec818d92ff8)
+pins [XNU `3f91f8977343085d6c169be69effdcb1884f598b`](https://github.com/burdettadam/darling-xnu/commit/3f91f8977343085d6c169be69effdcb1884f598b).
+Server stays at `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Replayed unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  with pinned Libc termios and Darling ioctl handlers on Linux. Before
+  the fix sudo_term_copy changed the destination speed from 9600 to 19200.
+  All three actions failed the new tty-ioctls check.
+- Darling now honors [TCSASOFT](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/tcsetattr.3.html)
+  by retaining the destination control word when CIGNORE is set. A failed
+  read returns its error without a write. Ordinary setters still change
+  control flags and speed.
+- The same copy replay retained 9600. All four raw-mode combinations
+  restored software settings and preserved subsequent control changes in
+  ordinary and ASan/UBSan runs. The full host tty-ioctls adapter passed
+  ten runs per mode. Interrupted reads produced no writes.
+- Rebuilt regular and dyld kernel objects, kernel libraries and loaders for
+  both configurations. The target regression linked. Only the kernel changed
+  among 46 CLI inputs. All 17 sudo outputs retained their imports and links.
+
+No guest or sudo executable ran. Guest PTY behavior, returning exec,
+cancellation/retry, retirement, the installed manifest, credential-provider
+review and runtime qualification remain open.
+
 ## 2026-12-14 · Foreground terminal resizing
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
