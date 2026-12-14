@@ -1,5 +1,28 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Terminal queue selection
+
+[Darling `27af28d90c3818d1a1e298860fbbee63dfaf8985`](https://github.com/burdettadam/darling/commit/27af28d90c3818d1a1e298860fbbee63dfaf8985)
+pins [XNU `1864440d1d647d6f90cabff9eacaf805e6d490f2`](https://github.com/burdettadam/darling-xnu/commit/1864440d1d647d6f90cabff9eacaf805e6d490f2).
+Server remains `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+A zero `TIOCFLUSH` mask returned `EINVAL` and left input pending. It now
+flushes both queues as documented in `tty(4)`. The helper builds with the
+five previous warnings treated as errors. The PTY test checks packet
+notifications and pending input for all four supported masks.
+
+In an isolated Linux x86_64 adapter the full `tty-ioctls.c` test and 55
+additional checks passed 25 times and under ASan/UBSan. The additional
+checks cover unsupported-mask refusal and the separate drain and flush
+requests from unchanged sudo `lib/util/term.c` at
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`. Terminal readback (1,032),
+selected retry (18), returning contracts (10) and startup transport (49)
+also passed.
+
+**NOT_QUALIFIED**. The guest PTY path, actual return, cancellation, retry,
+cleanup and full unmodified sudo validation remain open. Production sudo
+and privilege activation stay disabled pending qualification and review.
+
 ## 2026-12-13 · Noncanonical terminal read settings
 
 [Darling `2759045613b8b169b7be2fd330a8586aa04b2ff6`](https://github.com/burdettadam/darling/commit/2759045613b8b169b7be2fd330a8586aa04b2ff6)
