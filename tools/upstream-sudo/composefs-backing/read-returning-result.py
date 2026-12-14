@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read the managed-exec returning diagnostic. This never qualifies a guest run."""
 import argparse
+import functools
 import importlib.util
 import json
 import os
@@ -71,7 +72,66 @@ def returning_marker(row):
     return None, None
 
 
-def read_result(raw, native=None):
+@functools.lru_cache(maxsize=1)
+def returning_fixture():
+    # The default reader does not need the Linux fixture or its wait macros.
+    require(sys.platform == 'linux', 'returning stage checks require Linux')
+    return recovery.load('returning_record_checks', HERE.parent / 'initial-macho/fixture.py')
+
+
+def returning_checks(row):
+    """Check one ordered prefix of saved records without running a guest."""
+    fixture = returning_fixture()
+    checks = dict.fromkeys(('bind', 'bind_sent', 'cancelled', 'native_return', 'retry'), 'not_checked')
+    initial = row.get('initial_image_memory_handoff')
+    controls = row.get('returning_exec_controls', {})
+    markers = row.get('replacement_output')
+    stage = 'bind'
+    try:
+        if not isinstance(controls, dict):
+            raise ValueError('invalid control records')
+        for stage, phase in (('bind', 'returning-exec-bind'), ('bind_sent', 'returning-exec-bind-sent'),
+                             ('cancelled', 'returning-exec-cancelled')):
+            if stage not in controls:
+                checks[stage] = 'missing'
+                return checks
+            if stage == 'cancelled':
+                if markers[:2] != list(c.RETURNING_EXEC_OUTPUT[:2]):
+                    raise ValueError('missing return marker')
+                fixture.validate_returning_exec_controls(controls, initial)
+            else:
+                if stage == 'bind' and (not isinstance(markers, list) or
+                                        markers[:1] != list(c.RETURNING_EXEC_OUTPUT[:1])):
+                    raise ValueError('missing initial marker')
+                record = fixture.validate_returning_exec_stage(controls[stage], phase, initial)
+                if stage == 'bind_sent' and record['thread_identity'] != controls['bind']['thread_identity']:
+                    raise ValueError('different thread')
+            checks[stage] = 'matched'
+
+        stage = 'native_return'
+        if 'native_exec_return_observation' not in row:
+            checks[stage] = 'missing'
+            return checks
+        fixture.validate_native_exec_return(row['native_exec_return_observation'], controls, initial)
+        checks[stage] = 'matched'
+
+        stage = 'retry'
+        if 'native' not in row or 'native_exec_observation' not in row:
+            checks[stage] = 'missing'
+            return checks
+        native = row['native']
+        fixture.validate_native_replacement(native, markers, name=c.RETURNING_EXEC_CASE, ordinary_returning_exec=True)
+        fixture.validate_native_exec_observation(row['native_exec_observation'], native, initial,
+            row['replacement_image_memory_transport'], row['replacement_standard_slots'])
+        fixture.validate_returning_exec_row(row)
+        checks[stage] = 'matched'
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError, OverflowError):
+        # Keep malformed field values, identities and validator excerpts private.
+        checks[stage] = 'inconsistent'
+    return checks
+
+
+def read_result(raw, native=None, *, check_stages=False):
     header, payload = diagnostic_lines(raw)
     result = c.canonical_object(payload)
     report = {'bytes': header.get('native_report_bytes'), 'sha256': header.get('native_report_sha256')}
@@ -103,14 +163,17 @@ def read_result(raw, native=None):
     returning = cases[-1]
     marker, source = returning_marker(returning)
     retirement = ('all_children_reaped', 'namespace_retired', 'prefix_fixture_removed', 'root_fixture_removed')
-    return payload, {'scope': 'diagnostic-only', 'native_report_matched': native is not None,
-                     'initial_result': c.reference(payload), 'reported_status': result['status'],
-                     'reported_last_marker': marker, 'marker_source': source,
-                     'case_errors': [row['name'] for row in cases if 'error' in row],
-                     'cleanup_errors': [row['name'] for row in cases if 'cleanup_error' in row],
-                     'returning_retirement': {key: returning[key] if type(returning.get(key)) is bool else None
-                                              for key in retirement},
-                     'case_status': {row['name']: row['status'] for row in cases}}
+    summary = {'scope': 'diagnostic-only', 'native_report_matched': native is not None,
+               'initial_result': c.reference(payload), 'reported_status': result['status'],
+               'reported_last_marker': marker, 'marker_source': source,
+               'case_errors': [row['name'] for row in cases if 'error' in row],
+               'cleanup_errors': [row['name'] for row in cases if 'cleanup_error' in row],
+               'returning_retirement': {key: returning[key] if type(returning.get(key)) is bool else None
+                                        for key in retirement},
+               'case_status': {row['name']: row['status'] for row in cases}}
+    if check_stages:
+        summary['returning_checks'] = returning_checks(returning)
+    return payload, summary
 
 
 def bounded_read(path, limit):
@@ -124,11 +187,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--raw-log', type=Path, required=True)
     parser.add_argument('--native-report', type=Path)
+    parser.add_argument('--check-stages', action='store_true',
+                        help='check saved control, native return and retry records in order on Linux')
     parser.add_argument('--output', type=Path, help='preserve exact result bytes in a new private file')
     args = parser.parse_args()
     raw = bounded_read(args.raw_log, 128 * 1024**2)
     native = bounded_read(args.native_report, NATIVE_LIMIT) if args.native_report else None
-    payload, summary = read_result(raw, native)
+    payload, summary = read_result(raw, native, check_stages=args.check_stages)
     if args.output:
         with open(args.output, 'xb', opener=lambda path, flags: os.open(path, flags, 0o600)) as stream:
             stream.write(payload)

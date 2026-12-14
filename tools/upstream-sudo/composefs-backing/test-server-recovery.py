@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -1050,6 +1051,81 @@ class ReturningDiagnostic(unittest.TestCase):
             'all_children_reaped': True, 'namespace_retired': True,
             'prefix_fixture_removed': True, 'root_fixture_removed': False})
         self.assertNotIn('private', json.dumps(summary))
+
+    @unittest.skipUnless(sys.platform == 'linux', 'uses Linux returning fixture validators')
+    def test_returning_checks_stop_at_the_first_gap_even_with_done(self):
+        row = self.result['cases'][-1]
+        row['actor_diagnostics']['last_returning_marker'] = 'DONE'
+        row['native'] = {'returning_exec_observation': {'retry_released': True}}
+        self.assertNotIn('returning_checks', self.reader.read_result(self.group())[1])
+        for controls, expected in (({}, 'missing'), (None, 'inconsistent'),
+                                   ({'bind': {'phase': 'private'}}, 'inconsistent')):
+            row['returning_exec_controls'] = controls
+            raw, summary = self.reader.read_result(self.group(), check_stages=True)
+            self.assertEqual(raw, self.contract.encoded(self.result))
+            self.assertEqual(summary['reported_last_marker'], 'DONE')
+            self.assertEqual(summary['returning_checks'], {
+                'bind': expected, 'bind_sent': 'not_checked', 'cancelled': 'not_checked',
+                'native_return': 'not_checked', 'retry': 'not_checked'})
+            self.assertNotIn('private', json.dumps(summary))
+
+    @unittest.skipUnless(sys.platform == 'linux', 'uses Linux returning fixture validators')
+    def test_returning_checks_reuse_the_format15_witnesses(self):
+        model = recovery.load('returning_checks_model', HERE.parent / 'initial-macho/test-returning-exec.py')
+        payload = model.helpers.PayloadControls(methodName='runTest')
+        payload.setUp()
+        self.addCleanup(payload.tearDown)
+        binding = payload.streams_binding(regular_file_read=True, directory_descriptions=True,
+            directory_enumeration=True, path_queries=True, ordinary_replacement=True, ordinary_returning_exec=True)
+        complete = model.complete_result(binding)
+        stages = ('bind', 'bind_sent', 'cancelled', 'native_return', 'retry')
+
+        def check(first=None, state='inconsistent'):
+            native = self.contract.encoded({'authority': {'initial_macho': self.result}})
+            raw, summary = self.reader.read_result(self.group(native=native), native, check_stages=True)
+            self.assertEqual(raw, self.contract.encoded(self.result))
+            self.assertEqual(summary['scope'], 'diagnostic-only')
+            expected = dict.fromkeys(stages, 'matched')
+            if first:
+                expected[first] = state
+                expected.update(dict.fromkeys(stages[stages.index(first) + 1:], 'not_checked'))
+            self.assertEqual(summary['returning_checks'], expected)
+            self.assertNotIn('private', json.dumps(summary))
+            return summary
+
+        self.result = copy.deepcopy(complete)
+        check()
+        self.result['status'] = 'failed'
+        self.result['cases'][-1].update(status='failed', cleanup_error='private', root_fixture_removed=False)
+        late = check()
+        self.assertEqual(late['reported_status'], 'failed')
+        self.assertIs(late['returning_retirement']['root_fixture_removed'], False)
+        for stage, path, value in (
+                ('bind', 'replacement_output', []),
+                ('bind', 'replacement_output', None),
+                ('bind', 'returning_exec_controls.bind.phase', 'private'),
+                ('bind_sent', 'returning_exec_controls.bind_sent.thread_identity', 19),
+                ('cancelled', 'replacement_output', list(self.contract.RETURNING_EXEC_OUTPUT[:1])),
+                ('cancelled', 'returning_exec_controls.cancelled.cancel_replies', 0),
+                ('native_return', 'native_exec_return_observation.exit.return_value', -1),
+                ('retry', 'native.returning_exec_observation.attempt_b.attempt', 1),
+                ('retry', 'native_exec_observation.captures', [])):
+            with self.subTest(field=path):
+                self.result = copy.deepcopy(complete)
+                target = self.result['cases'][-1]
+                *parents, field = path.split('.')
+                for key in parents:
+                    target = target[key]
+                target[field] = value
+                check(stage)
+        for stage, field in (('bind_sent', 'bind_sent'), ('cancelled', 'cancelled'),
+                             ('native_return', 'native_exec_return_observation'), ('retry', 'native')):
+            with self.subTest(missing=field):
+                self.result = copy.deepcopy(complete)
+                row = self.result['cases'][-1]
+                target = row['returning_exec_controls'] if field in stages[:3] else row
+                del target[field]
+                check(stage, 'missing')
 
     def test_marker_fallback_requires_an_exact_ordered_prefix(self):
         row = self.result['cases'][-1]

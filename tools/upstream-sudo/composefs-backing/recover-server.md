@@ -33,6 +33,19 @@ qualification.
 - `returning_retirement` reports the returning case's child, namespace and
   fixture cleanup flags. Missing or nonboolean fields appear as `null`.
   A reported `DONE` marker does not establish successful cleanup.
+- On Linux, add `--check-stages` for a separate `returning_checks` summary.
+  This uses the existing format-15 fixture validators on saved records.
+  It starts no actor. The order is `bind`, `bind_sent`, `cancelled`,
+  `native_return`, then `retry`. Bind and cancellation require their
+  saved guest markers. The native return needs an ordered syscall pair
+  reporting E2BIG. The retry must agree with the native observations,
+  including the new attempt and later generation.
+- A `matched` entry means the records agree for that check. A `missing`
+  entry identifies an absent stage record. Malformed or conflicting
+  evidence gives `inconsistent`. After the first gap, later entries say
+  `not_checked`. Read these alongside the reported status and cleanup
+  flags. A late failure can retain five matching records. The exit code
+  still reports whether the diagnostic could be read.
 - Add `--native-report /private/native.json` only with the complete original
   file. The reader checks its size and SHA-256 against the header and compares
   its initial result with the export. Without this file,
