@@ -891,6 +891,80 @@ class BoundedProtocol(unittest.TestCase):
     def launch(self, body):
         return api.Actor([sys.executable, '-I', '-B', '-c', body], instance=False)
 
+    def test_selector_failure_does_not_start_an_unsupervised_actor(self):
+        with mock.patch.object(api.selectors, 'DefaultSelector', side_effect=OSError('selector unavailable')), \
+                mock.patch.object(api.subprocess, 'Popen') as spawn:
+            with self.assertRaisesRegex(OSError, 'selector unavailable'):
+                self.launch('pass')
+            spawn.assert_not_called()
+
+    def test_failed_spawn_closes_the_reserved_selector(self):
+        selector = mock.Mock()
+        with mock.patch.object(api.selectors, 'DefaultSelector', return_value=selector), \
+                mock.patch.object(api.subprocess, 'Popen', side_effect=OSError('spawn failed')):
+            with self.assertRaisesRegex(OSError, 'spawn failed'):
+                self.launch('pass')
+        selector.close.assert_called_once_with()
+
+    def test_failed_observer_retirement_still_reaps_the_actor(self):
+        actor = self.launch("import time; time.sleep(30)")
+        actor._native_exec_observer = mock.Mock(active=False)
+        actor._native_exec_key = actor.process.stdout
+        try:
+            with mock.patch.object(actor.selector, 'unregister', side_effect=OSError('unregister failed')):
+                with self.assertRaisesRegex(OSError, 'unregister failed'):
+                    actor.close()
+            self.assertTrue(actor.reaped)
+            self.assertEqual(actor.process.returncode, -signal.SIGKILL)
+            with self.assertRaises(ChildProcessError):
+                os.waitpid(actor.pid, os.WNOHANG)
+            with self.assertRaisesRegex(OSError, 'unregister failed'):
+                actor.close()
+            actor._native_exec_observer.close.assert_called_once_with()
+        finally:
+            if actor.process.returncode is None:
+                actor.process.kill()
+                actor.process.wait(timeout=5)
+
+    def test_secondary_close_error_cannot_replace_observer_failure(self):
+        actor = self.launch("import time; time.sleep(30)")
+        actor._native_exec_observer = mock.Mock(active=False)
+        actor._native_exec_observer.close.side_effect = ValueError('observer close failed')
+        descriptor, real_close = actor.pidfd, os.close
+
+        def close(fd):
+            real_close(fd)
+            if fd == descriptor:
+                raise OSError('pidfd close failed')
+
+        with mock.patch.object(api.os, 'close', side_effect=close) as release:
+            for _ in range(2):
+                with self.assertRaisesRegex(ValueError, 'observer close failed'):
+                    actor.close()
+        self.assertEqual(release.call_args_list.count(mock.call(descriptor)), 1)
+        self.assertTrue(actor.reaped)
+        self.assertTrue(actor.process.stderr.closed)
+
+    def test_selector_close_failure_does_not_strand_handles(self):
+        actor = self.launch("import time; time.sleep(30)")
+        descriptor = actor.pidfd
+        try:
+            with mock.patch.object(actor.selector, 'close', side_effect=OSError('selector close failed')):
+                with self.assertRaisesRegex(OSError, 'selector close failed'):
+                    actor.close()
+            self.assertTrue(actor.reaped)
+            self.assertIsNone(actor.pidfd)
+            with self.assertRaises(OSError):
+                os.fstat(descriptor)
+            self.assertTrue(all(stream.closed for stream in
+                                (actor.process.stdin, actor.process.stdout, actor.process.stderr)))
+        finally:
+            actor.selector.close()
+            if actor.pidfd is not None:
+                os.close(actor.pidfd)
+            for stream in (actor.process.stdin, actor.process.stdout, actor.process.stderr):
+                stream.close()
+
     def test_staged_exchange_and_terminal_reap(self):
         actor = self.launch("import os; os.write(1,b'{\"phase\":\"instance\"}\\n'); "
             "assert os.read(0,1)==b'M'; os.write(1,b'{\"phase\":\"mounted\"}\\n')")

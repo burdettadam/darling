@@ -448,16 +448,22 @@ class Actor:
             inherited += (replacement_memory_socket.fileno(),)
             environment = {**environment,
                 'DARLING_REPLACEMENT_MEMORY_OWNER_FD': str(replacement_memory_socket.fileno())}
-        self.process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE, env=environment, cwd='/', close_fds=True, bufsize=0,
-            start_new_session=True, preexec_fn=_enter_instance if instance else None, pass_fds=inherited)
+        # Reserve the event loop before a child can outlive failed setup.
+        self.selector = selectors.DefaultSelector()
+        try:
+            self.process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE, env=environment, cwd='/', close_fds=True, bufsize=0,
+                start_new_session=True, preexec_fn=_enter_instance if instance else None, pass_fds=inherited)
+        except BaseException:
+            self.selector.close()
+            raise
         self.pid = self.process.pid
         self.pidfd = None
         self.launchd_pid = None
         self.launchd_pidfd = None
         self.helper_pid = self.helper_pidfd = None
         self.helper_reaped = False
-        self.selector = selectors.DefaultSelector()
+        self._close_error = None
         self.pending = bytearray()
         self.last_record = b''
         self.error = bytearray()
@@ -639,17 +645,25 @@ class Actor:
         return value
 
     def close(self):
+        # A second close from a caller's finally block must not turn a failed
+        # retirement into evidence that the fixture is safe to remove.
+        if self._close_error is not None:
+            raise self._close_error
+
+        def release(operation, *args):
+            try:
+                operation(*args)
+            except Exception as error:
+                if self._close_error is None:
+                    self._close_error = error
+
         # An invalid helper receipt can follow a successful mount. Kill the
         # entire still-owned instance group before reaping its leader; cleanup
         # never assumes that an unsuccessful receipt means no mount occurred.
-        observer_error = None
         try:
             if self._native_exec_observer is not None:
-                try:
-                    self._native_exec_observer.close()
-                except Exception as error:
-                    observer_error = error
-                self._retire_native_exec_service()
+                release(self._native_exec_observer.close)
+                release(self._retire_native_exec_service)
             if not self.reaped:
                 try:
                     os.killpg(self.pid, signal.SIGKILL)
@@ -680,17 +694,21 @@ class Actor:
                 if pid == 0:
                     require(time.monotonic() < deadline, 'instance descendants did not retire')
                     time.sleep(0.01)
+        except Exception as error:
+            if self._close_error is None:
+                self._close_error = error
         finally:
-            self.selector.close()
-            for descriptor in (self.pidfd, self.launchd_pidfd, self.helper_pidfd):
-                if descriptor is not None:
-                    os.close(descriptor)
+            release(self.selector.close)
+            descriptors = self.pidfd, self.launchd_pidfd, self.helper_pidfd
             self.pidfd = self.launchd_pidfd = self.helper_pidfd = None
+            for descriptor in descriptors:
+                if descriptor is not None:
+                    release(os.close, descriptor)
             for stream in (self.process.stdin, self.process.stdout, self.process.stderr):
                 if stream is not None:
-                    stream.close()
-        if observer_error is not None:
-            raise observer_error
+                    release(stream.close)
+        if self._close_error is not None:
+            raise self._close_error
 
 
 def ordinary_credentials(pid, uid, gid):
