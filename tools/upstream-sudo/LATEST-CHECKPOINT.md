@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Darling option parsing with unmodified sudo
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only host tests and documentation changed.
+
+[Darling `ba912623c61a2134d0efdfcce28597cfec36e341`](https://github.com/burdettadam/darling/commit/ba912623c61a2134d0efdfcce28597cfec36e341)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [loader test](../../tests/mldr/exec-transition.md#actual-source-controls)
+  accepts `--darling-getopt` with `--sudo-parser`. It builds the option
+  routines from libc `17773d855960ebfc35169fadb7060c89c46037fa`
+  for Linux and links them to the unchanged sudo parser at
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+- The host and Darling providers passed all 14 cases. The Darling tests
+  passed with GCC, Clang and ASan/UBSan. All 255 loader checks passed.
+  Removing either option object stopped the link. Host and target headers
+  agreed on the x86-64 option structure layout and argument constants.
+
+No option mismatch was observed. The remaining libc interfaces and program
+name handling use host support. The installed CLI, guest returning exec,
+cancellation and retry, child retirement, credential provider review and
+full qualification remain open. No guest, policy or command ran.
+
 ## 2026-12-14 · Upstream sudo parser on loader stack arguments
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
