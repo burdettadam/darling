@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check startup commands before applying the sudo stage
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `b9d9ba1e9c3037e480875143d6e929a0c1e511dc`](https://github.com/burdettadam/darling/commit/b9d9ba1e9c3037e480875143d6e929a0c1e511dc)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- [Normal delivery](run-delivery-runtime.py) uses [the contract runner](contracts/run-contract.sh)
+  to start the existing prefix with `/bin/sh` and `/usr/bin/id` before
+  applying the stage. A synthetic inspection previously passed without
+  either program. [The inspector](DELIVERY.md) now records the runtime-only
+  startup dependencies and provides a standalone `inspect-startup` check.
+- The clean checkout passed 146 host tests. Missing or changed startup
+  inputs, a non-executable command and an incorrect image type were
+  detected. A temporary copy of focused CLI outputs resolved 43 paths
+  from the shell. The check reported the missing `/usr/bin/id` as expected.
+- The focused cache omitted `shell_cmds`. Check a complete CLI containing
+  the current pin `0898ceef526c0275cba3a893c21547f5979af88d` before
+  drawing conclusions about the installed package. No guest program ran.
+
+Unmodified sudo stays at `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+Live report size, returning exec, cancellation and retry, child retirement,
+signal delivery, CLI and package execution, provider review and
+qualification remain open.
+
 ## 2026-12-14 · Check the dynamic loader requested by sudo and its shell
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
