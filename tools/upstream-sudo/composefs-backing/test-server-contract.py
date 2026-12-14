@@ -512,6 +512,80 @@ class AdmitStandardSlotObservation(unittest.TestCase):
                     self.assertEqual(owner.parent.fileno(), -1); self.assertIsNone(owner.source_fd)
 
 
+class CaseRetirement(unittest.TestCase):
+    def test_failed_actor_close_keeps_first_error_and_releases_both_pins(self):
+        result = {'status': 'failed', 'error': 'earlier failure', 'all_children_reaped': False}
+        actor = Mock()
+        actor.close.side_effect = ValueError('actor still live')
+        actor.diagnostics.return_value = {'records_received': 2}
+        with patch.object(api, 'cleanup_prefix') as prefix, patch.object(api.native, 'cleanup') as root, \
+                patch.object(api.os, 'close', side_effect=[OSError('first pin failed'), None]) as close:
+            api.retire_case(result, actor, (), prefix=Mock(), prefix_pin=81, case_root=Mock(), pin=80,
+                            uid=1001, gid=1001)
+        actor.close.assert_called_once()
+        prefix.assert_not_called()
+        root.assert_not_called()
+        self.assertEqual([c.args for c in close.call_args_list], [(80,), (81,)])
+        self.assertEqual(result, {'status': 'failed', 'error': 'earlier failure',
+                                  'actor_diagnostics': {'records_received': 2},
+                                  'all_children_reaped': False, 'cleanup_error': 'ValueError: actor still live'})
+
+    def test_late_pin_failure_revokes_completion_without_discarding_prefix_record(self):
+        result = {'status': 'completed', 'all_children_reaped': True}
+        prefix, root = Mock(), Mock()
+        prefix.exists.return_value = root.exists.return_value = False
+        evidence = {'exact_root_retired': True}
+        with patch.object(api, 'cleanup_prefix', return_value=evidence) as remove_prefix, \
+                patch.object(api.native, 'cleanup') as remove_root, \
+                patch.object(api.os, 'close', side_effect=[None, OSError('pin failed')]):
+            observed = api.retire_case(result, None, (), prefix=prefix, prefix_pin=81,
+                                       case_root=root, pin=80, uid=1001, gid=1001)
+        remove_prefix.assert_called_once_with(prefix, 81, 1001, 1001)
+        remove_root.assert_called_once_with(root, 80)
+        self.assertIs(observed, evidence)
+        self.assertEqual(result['status'], 'failed')
+        self.assertEqual(result['cleanup_error'], 'OSError: pin failed')
+        self.assertTrue(result['prefix_fixture_removed'] and result['root_fixture_removed'])
+
+    def test_channel_close_failure_still_closes_sibling_and_source(self):
+        owner = api.InitialImageMemoryOwner.__new__(api.InitialImageMemoryOwner)
+        owner.parent, owner.child, owner.source_fd = Mock(), Mock(), 80
+        owner.parent.close.side_effect = OSError('parent failed')
+        with patch.object(api.os, 'close') as close, self.assertRaisesRegex(OSError, 'parent failed'):
+            owner.close()
+        owner.child.close.assert_called_once()
+        close.assert_called_once_with(80)
+        self.assertIsNone(owner.source_fd)
+
+    def test_surviving_prefix_prevents_removal_of_the_case_root(self):
+        result = {'status': 'completed', 'all_children_reaped': True}
+        prefix = Mock()
+        prefix.exists.return_value = True
+        with patch.object(api, 'cleanup_prefix'), patch.object(api.native, 'cleanup') as root, \
+                patch.object(api.os, 'close') as close:
+            api.retire_case(result, None, (), prefix=prefix, prefix_pin=81,
+                            case_root=Mock(), pin=80, uid=1001, gid=1001)
+        self.assertEqual(result['status'], 'failed')
+        self.assertFalse(result['prefix_fixture_removed'])
+        self.assertIn('prefix survived', result['cleanup_error'])
+        root.assert_not_called()
+        self.assertEqual(close.call_count, 2)
+
+    def test_source_close_failure_cannot_retry_the_same_descriptor(self):
+        owner = api.InitialImageMemoryOwner.__new__(api.InitialImageMemoryOwner)
+        owner.parent, owner.child, owner.source_fd = Mock(), Mock(), 80
+        owner.used, owner.proof = False, None
+        owner._request = Mock(side_effect=ValueError('stopped before transfer'))
+        with patch.object(api.os, 'close', side_effect=OSError('source close failed')) as close:
+            with self.assertRaisesRegex(OSError, 'source close failed'):
+                owner.capture(SimpleNamespace(launchd_pidfd=50))
+            owner.parent.close.assert_called_once()
+            owner.close()
+            close.assert_called_once_with(80)
+        self.assertIsNone(owner.source_fd)
+        self.assertIsNone(owner.proof)
+
+
 class ActualServerEvidence(unittest.TestCase):
     def test_startup_null_inventory_observes_the_real_native_resource(self):
         descriptor = api.os.open('/dev/null', api.os.O_RDWR | api.os.O_CLOEXEC)

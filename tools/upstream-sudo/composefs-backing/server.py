@@ -8,7 +8,7 @@ It does not execute launchd, a Mach-O guest,
 public Darwin filesystem syscalls, or the production main executable.
 """
 import array
-from contextlib import contextmanager, nullcontext
+from contextlib import ExitStack, contextmanager, nullcontext
 import errno
 import fcntl
 import hashlib
@@ -311,8 +311,10 @@ class FixtureMemoryOwner:
         self.proof.update(actor_channel_retired=True, actor_memory_retired=True)
 
     def close(self):
-        self.parent.close()
-        self.child.close()
+        try:
+            self.parent.close()
+        finally:
+            self.child.close()
 
 
 class InitialImageMemoryOwner(FixtureMemoryOwner):
@@ -482,11 +484,11 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
                                              ordinary_credentials, identity, private_readonly)
             return self.proof
         finally:
-            for descriptor in (memory, self.source_fd):
-                if descriptor is not None:
-                    os.close(descriptor)
-            self.source_fd = None
-            self.parent.close()
+            with ExitStack() as release:
+                release.callback(self.parent.close)
+                release.callback(self._close_source)
+                if memory is not None:
+                    release.callback(os.close, memory)
             if self.proof is not None:
                 self.proof.update(supervisor_memory_retired=True, supervisor_source_retired=True,
                                   supervisor_channel_retired=True)
@@ -519,11 +521,17 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
                 continue
         self.proof['actor_memory_retired'] = True
 
-    def close(self):
-        super().close()
+    def _close_source(self):
         if self.source_fd is not None:
-            os.close(self.source_fd)
-            self.source_fd = None
+            # Final cleanup must not retry a numeric descriptor after a close error.
+            descriptor, self.source_fd = self.source_fd, None
+            os.close(descriptor)
+
+    def close(self):
+        try:
+            super().close()
+        finally:
+            self._close_source()
 
 
 class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
@@ -1325,6 +1333,53 @@ def validate_result(value, binding=None, *, counted_read=False):
     require(len(encoded(value)) <= MAX_RESULT, 'actual Server proof exceeds its bounded receipt')
 
 
+@contextmanager
+def cleanup_step(result):
+    """Keep the original case error and the first independent teardown failure."""
+    try:
+        yield
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        result['status'] = 'failed'
+        result.setdefault('cleanup_error', type(error).__name__ + ': ' + str(error))
+
+
+def close_case_actor(result, actor):
+    with cleanup_step(result):
+        actor.close()
+        result['all_children_reaped'] = True
+    if not result['all_children_reaped'] and 'actor_diagnostics' not in result:
+        with cleanup_step(result):
+            result['actor_diagnostics'] = actor.diagnostics()
+
+
+def retire_case(result, actor, owners, *, prefix, prefix_pin, case_root, pin, uid, gid):
+    """Release independent handles, but never remove trees after uncertain retirement."""
+    cleanup = None
+    try:
+        for owner in owners:
+            if owner is not None:
+                with cleanup_step(result):
+                    owner.close()
+        if actor is not None:
+            close_case_actor(result, actor)
+        if 'cleanup_error' not in result:
+            with cleanup_step(result):
+                if prefix is not None and prefix_pin is not None:
+                    cleanup = cleanup_prefix(prefix, prefix_pin, uid, gid)
+                    result['prefix_fixture_removed'] = not prefix.exists()
+                    require(result['prefix_fixture_removed'], 'writable prefix survived bounded cleanup')
+                if case_root is not None and pin is not None:
+                    native.cleanup(case_root, pin)
+                    result['root_fixture_removed'] = not case_root.exists()
+                    require(result['root_fixture_removed'], 'fixture root survived bounded cleanup')
+    finally:
+        for descriptor in (pin, prefix_pin):
+            if descriptor is not None:
+                with cleanup_step(result):
+                    os.close(descriptor)
+    return cleanup
+
+
 def run_case(root, fixture, uid, gid, *, memory_proc_root=None):
     result = {'kind': 'darling-composefs-actual-native-server', 'name': 'server-normal', 'status': 'failed',
         'server_startup_joined': False, 'all_children_reaped': False, 'namespace_retired': False,
@@ -1402,9 +1457,10 @@ def run_case(root, fixture, uid, gid, *, memory_proc_root=None):
             memory_owner.observe_retirement(actor)
         actor.kill_parent()
         result['terminal'] = actor.finish(-signal.SIGKILL)
-        actor.close()
+        close_case_actor(result, actor)
         actor = None
-        result.update(all_children_reaped=True, supervisor_teardown_observed=True)
+        require(result['all_children_reaped'], 'actual Server actor teardown failed')
+        result['supervisor_teardown_observed'] = True
         result['selector']['after'] = startup.selector_observation(inputs['installed'] / 'selection.json')
         startup.validate_selector(result, invocation='--installed')
         result['retired_gc'] = startup.gc_observation(probe, inputs['repo'], image['digest'], inputs['parts'],
@@ -1425,28 +1481,10 @@ def run_case(root, fixture, uid, gid, *, memory_proc_root=None):
         if actor is not None:
             result['actor_diagnostics'] = actor.diagnostics()
     finally:
-        if memory_owner is not None:
-            memory_owner.close()
-        try:
-            if actor is not None:
-                actor.close()
-                result['all_children_reaped'] = True
-        except (OSError, ValueError, subprocess.SubprocessError) as error:
-            result.update(status='failed', cleanup_error=type(error).__name__ + ': ' + str(error))
-        try:
-            require('cleanup_error' not in result, 'actual Server resources have not retired before fixture cleanup')
-            if prefix is not None and prefix_pin is not None:
-                result['prefix_cleanup'] = cleanup_prefix(prefix, prefix_pin, uid, gid)
-                result['prefix_fixture_removed'] = not prefix.exists()
-            if case_root is not None and pin is not None:
-                native.cleanup(case_root, pin)
-                result['root_fixture_removed'] = not case_root.exists()
-        except (OSError, ValueError, subprocess.SubprocessError) as error:
-            result.update(status='failed', cleanup_error=type(error).__name__ + ': ' + str(error))
-        finally:
-            for descriptor in (pin, prefix_pin):
-                if descriptor is not None:
-                    os.close(descriptor)
+        cleanup = retire_case(result, actor, (memory_owner,), prefix=prefix, prefix_pin=prefix_pin,
+                              case_root=case_root, pin=pin, uid=uid, gid=gid)
+        if cleanup is not None:
+            result['prefix_cleanup'] = cleanup
     result['server_startup_joined'] = result['status'] == 'completed' and result['root_fixture_removed'] and \
         result['prefix_fixture_removed'] and result['all_children_reaped']
     backing.compact_command_duplicates(result)

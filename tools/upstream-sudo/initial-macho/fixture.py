@@ -1132,7 +1132,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
     if replacement:
         result['replacement_image'] = binding['images'][contract.REPLACEMENT_IMAGE]
     actor = case_root = pin = prefix = prefix_pin = memory_owner = replacement_owner = native_exec_observer = None
-    cleanup = None
+    replacement_close_attempted = False
     commands = []
     try:
         require(uid == gid == 1001 and root.parent == Path('/root'), 'unexpected initial Mach-O fixture context')
@@ -1298,9 +1298,14 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
         actor.kill_parent(); terminal = actor.finish(-signal.SIGKILL)
         if closed_stderr:
             result['actor_output_bytes'] = actor.output_bytes
-        actor.close(); actor = None
+        server.close_case_actor(result, actor)
+        actor = None
+        require(result['all_children_reaped'], 'initial Mach-O actor teardown failed')
         if replacement_owner is not None:
-            replacement_owner.close()
+            replacement_close_attempted = True
+            with server.cleanup_step(result):
+                replacement_owner.close()
+            require('cleanup_error' not in result, 'replacement owner teardown failed')
             validate_replacement_memory_transport(result['replacement_image_memory_transport'],
                 result['external'], result['initial_image_memory_handoff'])
             if replacement:
@@ -1332,7 +1337,6 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                     'independent stderr differs from the retired startup channel')
         result['terminal'] = {'returncode': terminal['returncode'], 'stderr': reference(stderr.encode()),
                               'child_reaped': True, 'parent_reaped': True}
-        result['all_children_reaped'] = True
         inputs['selector']['after'] = startup.selector_observation(inputs['installed'] / 'selection.json')
         selector_row = {'name': 'normal', 'selector': inputs['selector'],
             'fixture': {'path': str(case_root)}, 'independently_selected_digest': inputs['image']['digest'],
@@ -1353,31 +1357,18 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
         if actor is not None:
             result['actor_diagnostics'] = actor.diagnostics()
     finally:
-        if memory_owner is not None:
-            memory_owner.close()
+        owners = (memory_owner, None if replacement_close_attempted else replacement_owner)
+        cleanup = server.retire_case(result, actor, owners, prefix=prefix, prefix_pin=prefix_pin,
+                                     case_root=case_root, pin=pin, uid=uid, gid=gid)
         if replacement_owner is not None:
-            replacement_owner.close()
             if replacement_owner.proof is not None:
                 result['replacement_image_memory_transport'] = replacement_owner.proof
             if replacement and (replacement_owner.standard_slots is not None or
                                 replacement_owner.confirmed_standard_slots is not None):
                 result['replacement_standard_slots'] = {'admit': replacement_owner.standard_slots,
                     'confirm': replacement_owner.confirmed_standard_slots}
-        try:
-            if actor is not None:
-                actor.close(); result['all_children_reaped'] = True
-            if prefix is not None and prefix_pin is not None:
-                cleanup = server.cleanup_prefix(prefix, prefix_pin, uid, gid)
-                result['prefix_cleanup'] = reference(encoded(cleanup))
-                result['prefix_fixture_removed'] = not prefix.exists()
-            if case_root is not None and pin is not None:
-                native.cleanup(case_root, pin); result['root_fixture_removed'] = not case_root.exists()
-        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
-            result.update(status='failed', cleanup_error=type(error).__name__ + ': ' + str(error))
-        finally:
-            for descriptor in (pin, prefix_pin):
-                if descriptor is not None:
-                    os.close(descriptor)
+        if cleanup is not None:
+            result['prefix_cleanup'] = reference(encoded(cleanup))
         # Cleanup already bounds and verifies this exact retired Server log.
         # Keep its excerpt for failed cases, including later cleanup failures.
         if result['status'] == 'failed' and cleanup is not None and cleanup['server_diagnostic'] is not None:

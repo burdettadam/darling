@@ -7,7 +7,9 @@ import importlib.util
 import json
 from pathlib import Path
 import signal
+import tempfile
 import unittest
+from unittest.mock import Mock, patch
 
 
 HERE = Path(__file__).resolve().parent
@@ -176,6 +178,49 @@ class ReturningExecModeledControls(unittest.TestCase):
         actor.records = []
         self.assertEqual(actor.receive_replacement(name=c.RETURNING_EXEC_CASE,
             prefix_markers=f.RETURNING_EXEC_OUTPUT[:2]), (native, list(f.RETURNING_EXEC_OUTPUT)))
+
+    def test_failed_receive_survives_owner_close_error_and_retires_actor_and_pins(self):
+        # Stop at the first receive, using only private temporary directories.
+        owner, replacement, actor = Mock(), Mock(), Mock()
+        owner.close.side_effect = OSError('owner close failed')
+        replacement.proof = replacement.standard_slots = replacement.confirmed_standard_slots = None
+        actor.receive.side_effect = ValueError('first receive failed')
+        actor.diagnostics.return_value = {'records_received': 0}
+        inputs = {'selection': {'generation_id': 'b' * 32, 'manifest_sha256': 'c' * 64},
+                  'image': {'digest': 'a' * 64}, 'generation': 'g', 'image_path': 'i',
+                  'target': 't', 'installed': 'd'}
+        fixture = {'initial_macho': self.binding, 'probe': 'unused',
+                   'runtime': {'loader': 'unused', 'library_path': 'unused'}}
+        mkdir, real_open = tempfile.mkdtemp, f.os.open
+        pins = []
+        def open_pin(*args):
+            pins.append(real_open(*args))
+            return pins[-1]
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(f.contract, 'verify_payload'), \
+                patch.object(f.tempfile, 'mkdtemp', side_effect=lambda **kw: mkdir(dir=directory)), \
+                patch.object(f.os, 'open', side_effect=open_pin), patch.object(f.os, 'fchown'), \
+                patch.object(f.startup, 'installation_fixture', return_value=inputs), \
+                patch.object(f.server, 'InitialImageMemoryOwner', return_value=owner), \
+                patch.object(f.server, 'ReplacementImageMemoryOwner', return_value=replacement), \
+                patch.object(f, 'InitialActor', return_value=actor), \
+                patch.object(f.server, 'cleanup_prefix') as prefix, patch.object(f.native, 'cleanup') as root:
+            result = f.run_case(Path('/root/modeled'), fixture, 1001, 1001, c.RETURNING_EXEC_CASE,
+                                memory_proc_root=99, replacement_memory=True)
+            self.assertEqual(result['error'], 'ValueError: first receive failed')
+            self.assertIn('owner close failed', result['cleanup_error'])
+            self.assertEqual(result['status'], 'failed')
+            self.assertTrue(result['all_children_reaped'])
+            self.assertFalse(result['root_fixture_removed'])
+            self.assertFalse(result['prefix_fixture_removed'])
+            replacement.close.assert_called_once()
+            actor.close.assert_called_once()
+            prefix.assert_not_called()
+            root.assert_not_called()
+            self.assertEqual(len(pins), 2)
+            for pin in pins:
+                with self.assertRaises(OSError):
+                    f.os.fstat(pin)
 
     def test_live_marker_stage_framing_accepts_coalesced_and_fragmented_reads(self):
         def actor_for(chunks):
