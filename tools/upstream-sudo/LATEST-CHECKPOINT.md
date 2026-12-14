@@ -1,5 +1,34 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Controlling terminal identity
+
+[Darling `1eac10887273093629675c75df22999c62f23c42`](https://github.com/burdettadam/darling/commit/1eac10887273093629675c75df22999c62f23c42)
+pins [XNU `c0c989111fca9d0e0667e1f352cdd6f24607a534`](https://github.com/burdettadam/darling-xnu/commit/c0c989111fca9d0e0667e1f352cdd6f24607a534).
+Server remains `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+A process query returned Linux tty_nr while stat returned a Darwin device
+number. This prevented terminal lookup by device. KERN_PROC_PID now uses
+the existing stat converter, including signed tty_nr values, and reports
+NODEV for a detached process. KERN_PROC_TTY compares the guest device.
+The seven new process-info checks failed on the previous pin. All 37
+passed normally and with ASan/UBSan after the fix.
+
+An offline Linux x86_64 fixture compiled upstream sudo
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` src/ttyname.c and
+lib/util/ttyname_dev.c unchanged. With the BSD process-query path and
+generic device lookup, it reproduced the missing PTY name on the old pin.
+After the fix it detected the detached session and resolved the exact
+slave path in 24 ordinary and 24 sanitized trials across eight PTYs.
+The test used real kernel process records and PTYs with a controlled
+Server peer, a sysctl adapter and stat device conversion. It does not
+prove guest libc or the target configure selection. Selected retry (18),
+returning contracts (10) and startup transport (49) passed.
+
+Live guest returning exec, cancellation/retry and retirement still need
+the approved VM. Full CLI linking, unchanged sudo qualification and
+maintainer review remain outstanding. Production sudo and privilege
+activation stay disabled.
+
 ## 2026-12-14 · Admitted pipe inheritance in the host fixture
 
 [Darling `a8f463f61ec32dfbe974319c93297767b56edf6c`](https://github.com/burdettadam/darling/commit/a8f463f61ec32dfbe974319c93297767b56edf6c)
