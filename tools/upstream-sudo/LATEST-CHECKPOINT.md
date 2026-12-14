@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Preserve the exec error when child exit is already queued
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `b6b01b501cadbb99721463928964f9ee63d5771e`](https://github.com/burdettadam/darling/commit/b6b01b501cadbb99721463928964f9ee63d5771e)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [host monitor test](../../tests/mldr/xnu-exec-transition.md) now
+  runs a separate child that reports Linux E2BIG after XNU rollback and
+  exits without retrying. The fixture observes exit without reaping.
+  With both events ready, upstream sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`'s monitor callbacks reaped
+  the child and the parent callback received the original errno.
+- Both selected retirement orders passed across 128 no-retry cases and
+  128 separate retries. Half used ASan/UBSan. All 24 error-reporting and
+  24 retry faults were rejected with the child reaped. Both Darwin layouts
+  linked the standalone monitor.
+
+The host fixture supplies the child protocol, scheduling and RPC peer.
+No sudo CLI or guest was run. Guest report size, returning exec, live
+cancellation and retry, child retirement, installed CLI tests, runtime
+provider review and qualification remain open.
+
 ## 2026-12-14 · Observe both exec retirement orders under sudo's monitor
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
