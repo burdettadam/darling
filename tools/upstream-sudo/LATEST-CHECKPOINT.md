@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Foreground terminal handoff
+
+[Darling `a085e753eb088254c1269dfd2c4715986219735e`](https://github.com/burdettadam/darling/commit/a085e753eb088254c1269dfd2c4715986219735e)
+pins [XNU `952e7e70259dc51857732e7c3eb10c601f0dd56b`](https://github.com/burdettadam/darling-xnu/commit/952e7e70259dc51857732e7c3eb10c601f0dd56b).
+Server remains `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+During a PTY handoff, tcgetpgrp followed the foreground job while both
+process queries reported group zero. The public sysctl.h and proc_info.h
+records distinguish the process group from the tty group. Both queries
+now share the device and foreground group conversion. The full BSD
+record also refreshes the terminal flags from the same stat sample.
+
+Seven checks failed on the old pin. All 49 process checks now pass in
+ordinary and ASan/UBSan builds, including detachment between reads.
+An unprivileged Linux fixture checked the initial group, transfer to a
+child and restoration in 24 ordinary and 24 sanitized trials across eight
+PTYs. Both process queries agreed with the terminal ioctl and native
+tcgetpgrp at all 144 observations. The previous unchanged sudo lookup
+units still resolved the exact slave path. Selected retry (18), returning
+contracts (10) and startup transport (49) passed.
+
+The fixture uses real PTYs and a modeled Server peer. It exercises
+terminal diagnostics and lookup only. Running the unchanged sudo monitor,
+guest returning exec, cancellation/retry, retirement and qualification
+remain outstanding. Keep production sudo and privilege activation
+disabled pending qualification and review.
+
 ## 2026-12-14 · Controlling terminal identity
 
 [Darling `1eac10887273093629675c75df22999c62f23c42`](https://github.com/burdettadam/darling/commit/1eac10887273093629675c75df22999c62f23c42)
