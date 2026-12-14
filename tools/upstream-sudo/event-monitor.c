@@ -56,27 +56,29 @@ void log_winchange(struct exec_closure *ec, unsigned int rows, unsigned int cols
 void add_io_events(struct exec_closure *ec) { abort(); }
 void del_io_events(bool nonblocking) { abort(); }
 
-static struct command_status
-receive_status(int fd, struct command_details *details, pid_t child, bool expect_break)
+static void
+init_parent(struct exec_closure *ec, int fd, struct command_details *details, struct command_status *received)
 {
-    struct exec_closure ec;
     struct user_details user = { 0 };
-    struct command_status received = { CMD_INVALID, 0 };
 
-    init_exec_closure(&ec, &received, details, &user, getpid(), getpgrp());
-    ec.evbase = sudo_ev_base_alloc();
-    CHECK(ec.evbase != NULL);
-    ec.backchannel_event = sudo_ev_alloc(fd, SUDO_EV_READ | SUDO_EV_PERSIST,
-        backchannel_cb, &ec);
-    CHECK(ec.backchannel_event != NULL);
-    CHECK(sudo_ev_add(ec.evbase, ec.backchannel_event, NULL, false) == 0);
-    CHECK(sudo_ev_dispatch(ec.evbase) == 0);
-    CHECK(ec.cmnd_pid == child);
-    CHECK(sudo_ev_got_exit(ec.evbase) == !expect_break);
-    CHECK(sudo_ev_got_break(ec.evbase) == expect_break);
-    sudo_ev_free(ec.backchannel_event);
-    sudo_ev_base_free(ec.evbase);
-    return received;
+    init_exec_closure(ec, received, details, &user, getpid(), getpgrp());
+    ec->evbase = sudo_ev_base_alloc();
+    CHECK(ec->evbase != NULL);
+    ec->backchannel_event = sudo_ev_alloc(fd, SUDO_EV_READ | SUDO_EV_PERSIST,
+        backchannel_cb, ec);
+    CHECK(ec->backchannel_event != NULL);
+    CHECK(sudo_ev_add(ec->evbase, ec->backchannel_event, NULL, false) == 0);
+}
+
+static void
+receive_status(struct exec_closure *ec, pid_t child, bool expect_break)
+{
+    CHECK(sudo_ev_dispatch(ec->evbase) == 0);
+    CHECK(ec->cmnd_pid == child);
+    CHECK(sudo_ev_got_exit(ec->evbase) == !expect_break);
+    CHECK(sudo_ev_got_break(ec->evbase) == expect_break);
+    sudo_ev_free(ec->backchannel_event);
+    sudo_ev_base_free(ec->evbase);
 }
 
 struct observation {
@@ -150,29 +152,25 @@ monitor_replacement(int fd)
 }
 
 static bool
-forward_signals(struct monitor_closure *mc, int parent, int evidence)
+forward_signals(struct monitor_closure *mc, struct exec_closure *ec, int parent, int evidence)
 {
-    struct exec_closure ec;
-    struct command_details details = *mc->details;
-    struct command_status status = { CMD_INVALID, 0 };
-    struct user_details user = { 0 };
     const int signals[] = { SIGUSR2, SIGUSR1 };
     bool ok = true;
 
     CHECK(mc->cmnd_pid > 1 && mc->cmnd_pid != getpgrp() &&
         getpgid(mc->cmnd_pid) == mc->cmnd_pid);
-    init_exec_closure(&ec, &status, &details, &user, getpid(), getpgrp());
-    ec.evbase = sudo_ev_base_alloc();
-    CHECK(ec.evbase != NULL && TAILQ_EMPTY(&monitor_messages));
-    ec.fwdchannel_event = sudo_ev_alloc(parent, SUDO_EV_WRITE, fwdchannel_cb, &ec);
+    /* Consume the PID before any stop or exit status on this channel. */
+    CHECK(sudo_ev_loop(ec->evbase, SUDO_EVLOOP_ONCE) == 0);
+    CHECK(ec->cmnd_pid == mc->cmnd_pid && TAILQ_EMPTY(&monitor_messages));
+    ec->fwdchannel_event = sudo_ev_alloc(parent, SUDO_EV_WRITE, fwdchannel_cb, ec);
     mc->backchannel_event = sudo_ev_alloc(mc->backchannel, SUDO_EV_READ | SUDO_EV_PERSIST,
         mon_backchannel_cb, mc);
-    CHECK(ec.fwdchannel_event && mc->backchannel_event);
+    CHECK(ec->fwdchannel_event && mc->backchannel_event);
     CHECK(sudo_ev_add(mc->evbase, mc->backchannel_event, NULL, false) == 0);
-    schedule_signal(&ec, signals[0]);
-    schedule_signal(&ec, signals[1]);
-    CHECK(sudo_ev_loop(ec.evbase, SUDO_EVLOOP_ONCE) == 0);
-    CHECK(TAILQ_EMPTY(&monitor_messages) && status.type == CMD_INVALID);
+    schedule_signal(ec, signals[0]);
+    schedule_signal(ec, signals[1]);
+    CHECK(sudo_ev_loop(ec->evbase, SUDO_EVLOOP_ONCE) == 0);
+    CHECK(TAILQ_EMPTY(&monitor_messages) && ec->cstat->type == CMD_INVALID);
     for (int i = 0; i < 2; i++) {
         int delivered;
         if (sudo_ev_loop(mc->evbase, SUDO_EVLOOP_ONCE | SUDO_EVLOOP_NONBLOCK) != 0 ||
@@ -184,8 +182,8 @@ forward_signals(struct monitor_closure *mc, int parent, int evidence)
     }
     sudo_ev_free(mc->backchannel_event);
     mc->backchannel_event = NULL;
-    sudo_ev_free(ec.fwdchannel_event);
-    sudo_ev_base_free(ec.evbase);
+    sudo_ev_free(ec->fwdchannel_event);
+    ec->fwdchannel_event = NULL;
     return ok;
 }
 
@@ -193,7 +191,8 @@ static void
 run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
 {
     struct command_details details = { .command = probe_path };
-    struct command_status status = { CMD_INVALID, 0 }, received;
+    struct command_status status = { CMD_INVALID, 0 }, received = { CMD_INVALID, 0 };
+    struct exec_closure ec;
     struct monitor_closure mc;
     const bool retry = scenario == RETRY || scenario == CALLER_RETRY;
     const bool report = scenario == REPORT_ERROR || scenario == CALLER_ERROR;
@@ -263,6 +262,7 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
         _exit(1);
     }
     mc.cmnd_pid = child;
+    init_parent(&ec, channel[1], &details, &received);
     struct command_status announced = { CMD_PID, child };
     CHECK(send_status(channel[0], &announced) == sizeof(announced));
     CHECK(announced.type == CMD_INVALID);
@@ -304,7 +304,7 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
                 status.type == CMD_INVALID && mc.cmnd_pid == child &&
                 waitpid(child, NULL, WNOHANG) == 0;
             if (eof_while_live)
-                forwarded = forward_signals(&mc, channel[1], evidence[0]);
+                forwarded = forward_signals(&mc, &ec, channel[1], evidence[0]);
         }
         if (forwarded) {
             CHECK(write(evidence[0], "Q", 1) == 1);
@@ -324,7 +324,7 @@ run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
     CHECK(!sudo_ev_pending(mc.errsock_event, SUDO_EV_READ, NULL));
     CHECK(send_status(channel[0], &status) == sizeof(status));
     CHECK(status.type == CMD_INVALID);
-    received = receive_status(channel[1], &details, child, report);
+    receive_status(&ec, child, report);
     if (report) {
         CHECK(received.type == CMD_ERRNO && received.val == E2BIG);
     } else {
@@ -370,7 +370,10 @@ check_lost_monitor(void)
     CHECK(socketpair(AF_UNIX, SOCK_STREAM, 0, channel) == 0);
     CHECK(send_status(channel[0], &announced) == sizeof(announced));
     CHECK(close(channel[0]) == 0);
-    struct command_status received = receive_status(channel[1], &details, getpid(), false);
+    struct exec_closure ec;
+    struct command_status received = { CMD_INVALID, 0 };
+    init_parent(&ec, channel[1], &details, &received);
+    receive_status(&ec, getpid(), false);
     CHECK(received.type == CMD_ERRNO && received.val == ECONNRESET);
     CHECK(close(channel[1]) == 0);
 }
