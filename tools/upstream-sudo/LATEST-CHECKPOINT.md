@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Read-only resource limit reporting
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Limit enforcement and policy are unchanged.
+
+[Darling `d64a0e097a37c268c7bb0bcdb7f871d688970d03`](https://github.com/burdettadam/darling/commit/d64a0e097a37c268c7bb0bcdb7f871d688970d03)
+pins [XNU `03709b500b4c7a378671bb6e8fb2ef2093b4a289`](https://github.com/burdettadam/darling-xnu/commit/03709b500b4c7a378671bb6e8fb2ef2093b4a289)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [resource limit test](https://github.com/burdettadam/darling-xnu/blob/03709b500b4c7a378671bb6e8fb2ef2093b4a289/darling/tests/getrlimit-report.c)
+  detected 176 bytes for the old x86-64 emulation record against Darwin's
+  16 bytes. Removing unused padding preserves the two field offsets.
+  No incorrect limit value was observed. The new pair passed 32-bit and
+  64-bit layout checks. All 24 cached Darwin consumer builds compiled
+  with the changed header. Both test links resolved eight imports.
+- The offline host fixture compared nine read-only queries in both flag
+  modes across three descriptor profiles. The unchanged serializer from
+  sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` produced ten
+  expected strings including the RSS alias and rejected a short array.
+  Normal and ASan/UBSan runs passed. The fixture supplied saved values
+  directly from the query results. It did not set limits or execute sudo
+  main, a policy or a guest.
+
+Live guest returning exec, cancellation and retry, child retirement,
+installed CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · Working directory lookup beyond PATH_MAX
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
