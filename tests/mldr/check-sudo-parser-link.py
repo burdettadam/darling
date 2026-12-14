@@ -45,7 +45,7 @@ def check_guest_libraries(root, direct):
     manifest = Path(__file__).resolve().parents[2] / 'tools/upstream-sudo/manifest.py'
     expected = set(runpy.run_path(str(manifest))['GUEST_DYLIBS'])
     pending = set(direct)
-    seen = set()
+    images = {}
     while pending:
         name = pending.pop()
         if name not in expected:
@@ -53,11 +53,71 @@ def check_guest_libraries(root, direct):
         path = root / name.lstrip('/')
         if not path.is_file() or inspect(path, '--dylib-id') != [name]:
             raise ValueError(f'missing or mismatched guest library: {name}')
-        seen.add(name)
-        pending.update(dependencies(path) - seen)
-    if expected != seen:
-        raise ValueError(f'unreachable runtime libraries: {sorted(expected - seen)}')
-    print(f'Darwin runtime manifest covers {len(seen)} guest dylibs, link only')
+        images[name] = inspect(path, '--dylibs-used')
+        pending.update({row.partition(' (')[0] for row in images[name]} - images.keys())
+    if expected != images.keys():
+        raise ValueError(f'unreachable runtime libraries: {sorted(expected - images.keys())}')
+    print(f'Darwin runtime manifest covers {len(images)} guest dylibs, link only')
+    check_guest_bindings(root, images)
+
+
+def check_guest_bindings(root, images):
+    """Check classic bindings in the pinned guest dylibs without loading them."""
+    paths = {name: root / name.lstrip('/') for name in sorted(images)}
+    # llvm-objdump shortens libSystem.B to libSystem and libresolv.9 to
+    # libresolv, but retains multi-digit suffixes such as libcrypto.46.
+    names = {name: re.sub(r'\.[A-Z0-9]$', '', path.stem) for name, path in paths.items()}
+    if len(set(names.values())) != len(paths):
+        raise ValueError('ambiguous guest provider names')
+    local, loads, whole, aliases = {}, {}, {}, {}
+    for name, path in paths.items():
+        rows = inspect(path, '--exports-trie')
+        # libutil binds C++ operators exported as weak definitions by libc++abi.
+        local[name] = direct_exports(rows) | {
+            row.split()[1] for row in rows if re.fullmatch(r'0x[0-9a-fA-F]+\s+\S+ \[weak_def\]', row)}
+        deps = images[name]
+        loads[name] = {names[dep]: dep for row in deps if (dep := row.partition(' (')[0]) != name}
+        whole[name] = {row.partition(' (')[0] for row in deps if row.endswith(', reexport)')}
+        aliases[name] = {}
+        for row in rows:
+            if not row.startswith('[re-export]'):
+                continue
+            match = re.fullmatch(r'\[re-export\]\s+(\S+) \((?:(\S+) )?from (\S+)\)', row)
+            if not match or match[3] not in loads[name]:
+                raise ValueError(f'{name}: unexpected reexport {row}')
+            aliases[name][match[1]] = (loads[name][match[3]], match[2] or match[1])
+
+    # libc forwards renamed platform symbols and libxpc forwards liblaunch
+    # by name. Require a definition before crediting either kind of alias.
+    exports = {}
+    for name in paths:
+        for provider, target in aliases[name].values():
+            if target not in local[provider]:
+                raise ValueError(f'{name}: missing reexport target {target} in {provider}')
+        exports[name] = local[name] | set(aliases[name])
+    visible = {name: exports[name].union(*(exports[dep] for dep in whole[name])) for name in paths}
+    count = 0
+    for name, path in paths.items():
+        headers = [row.split() for row in inspect(path, '--private-header') if row.startswith('MH_MAGIC_64')]
+        if len(headers) != 1 or not {'X86_64', 'DYLIB'} <= set(headers[0]):
+            raise ValueError(f'{name}: expected an x86-64 guest dylib')
+        if 'TWOLEVEL' in headers[0]:
+            providers = {key: visible[dep] for key, dep in loads[name].items()}
+            providers['this-image'] = visible[name]
+        else:
+            # Check only for a candidate in this image's dependency graph.
+            # This cannot predict which definition the loader will select.
+            reachable, pending = set(), {name}
+            while pending:
+                dep = pending.pop()
+                reachable.add(dep)
+                pending.update(set(loads[dep].values()) - reachable)
+            providers = {'flat-namespace': set.union(*(exports[dep] for dep in reachable))}
+        imports = symbols(path, '-u')
+        forwarded = {target for _, target in aliases[name].values()}
+        check_bindings(path, imports, providers, forwarded=forwarded, local=local[name])
+        count += len(imports)
+    print(f'Darwin guest libraries: {count} undefined symbols checked, link only')
 
 
 def bindings(path):
@@ -72,17 +132,21 @@ def bindings(path):
             yield fields[-2], fields[-1]
 
 
-def check_bindings(path, imports, providers, *, require_all=False):
+def check_bindings(path, imports, providers, *, require_all=False, forwarded=(), local=()):
     """Compare classic Mach-O bind records with nm and the named export sets."""
     bound = set()
+    self_bound = set()
     used = set()
     for library, symbol in bindings(path):
         if library not in providers or symbol not in providers[library]:
             raise ValueError(f'{path.name}: no staged export for {symbol} in {library}')
         bound.add(symbol)
+        if library in ('this-image', 'flat-namespace') and symbol in local:
+            self_bound.add(symbol)
         used.add(library)
-    if bound != imports:
-        raise ValueError(f'{path.name}: bind/import differences {sorted(bound ^ imports)}')
+    differences = (imports - bound).difference(forwarded) | (bound - imports - self_bound)
+    if differences:
+        raise ValueError(f'{path.name}: bind/import differences {sorted(differences)}')
     if require_all and used != providers.keys():
         raise ValueError(f'{path.name}: missing bindings to {sorted(providers.keys() - used)}')
 
@@ -146,8 +210,6 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
     # libutil is a load command only. All six other dependencies supply
     # two-level imports in the configured upstream bundle.
     check_bindings(sudoers, inputs[sudoers], providers, require_all=True)
-    direct = libraries[cli] | libraries[utility] | libraries[sudoers]
-    check_guest_libraries(root, direct - {utility_name})
     print(f'Darwin sudoers bundle: {len(inputs[sudoers])} imports covered, link only')
 
 
@@ -264,6 +326,10 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
     label = 'probe' if regression is not None else 'parser'
     if imports - available:
         raise ValueError(f'missing staged {label} exports {sorted(imports - available)}')
+    if sudoers is not None:
+        utility_name, = inspect(utility, '--dylib-id')
+        direct = libraries[cli] | libraries[utility] | libraries[sudoers]
+        check_guest_libraries(root, direct - {utility_name})
     print(f'Darling startup, user information and {len(imports)} {label} imports covered, link only')
 
 

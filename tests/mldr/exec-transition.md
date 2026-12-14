@@ -209,6 +209,16 @@ The check follows load commands from all three binaries through the staged
 guest libraries and compares their install names with the required list in
 [`manifest.py`](../../tools/upstream-sudo/manifest.py). A missing image,
 an unexpected install name or an unreachable entry fails the comparison.
+
+For these guest dylibs the check compares the classic bind and lazy bind
+tables with undefined symbols and exported definitions. Two-level bindings
+need a matching loaded provider or a definition visible through the image
+itself. The check follows whole-library reexports in this build and checks
+the targets of libc and libxpc forwarding records. It recognizes weak C++
+definitions used by libutil. For flat namespace images it checks only for
+a candidate in the image's dependency graph. Multiple possible providers
+can still exist at run time.
+
 This reads the bundle without loading it. It cannot establish runtime
 provider selection, plugin behavior, authorization or qualification.
 
