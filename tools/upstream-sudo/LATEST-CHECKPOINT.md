@@ -1,5 +1,37 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Returning build and loader dependency check
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled.
+This checkpoint records a focused local rebuild. No runtime source changed.
+
+Tested [Darling `f810128d7feec690f38f55ed6decb31e05319217`](https://github.com/burdettadam/darling/commit/f810128d7feec690f38f55ed6decb31e05319217)
+with XNU `5acb7f779ba2c328bb303a930e114100f3690bf2`, Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9` and unmodified sudo
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+
+- Rebuilt both configurations from the pinned sources. CMake dependency
+  files traced nine changed runtime inputs to ten objects per variant,
+  including two extra signal-header consumers. The final kernels and
+  loaders differed in file hash from the manual links. Their named Mach-O
+  sections, imports and exports matched. Use the CMake outputs for follow-up.
+- The local libSystem-only check missed libobjc.A and libresolv.9. For a
+  focused core build include `--target system system_loader mldr darlingserver
+  objc resolv-darwin`. This added both libraries plus libc++ and libc++abi.
+  The hosted build already selects `all`. No workflow change is needed.
+- Linked the ordinary returning caller and replacement. Verified 342 core
+  and 405 CLI dependencies with no missing names or compatibility-version
+  differences. All 17 sudo outputs retained their imports and library links.
+  The generated install rules matched 43 core paths and 13 CLI manifest paths.
+- Eight native tests passed three times each. One ARM64-only test skipped.
+  Ten modeled returning tests, five VM contract tests and six native send
+  scenarios passed.
+
+Both source trees are partial. No installation, signing, guest launch or
+sudo execution occurred. The complete source and installed manifests, live
+returning receipt, cancellation/retry, child retirement, credential-provider
+review and runtime qualification remain open.
+
 ## 2026-12-14 · File locking and offset restoration
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
