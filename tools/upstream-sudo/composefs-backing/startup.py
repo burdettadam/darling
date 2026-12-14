@@ -83,6 +83,10 @@ def compact_details(value, *, grouping=None):
     minimum_size = 25 if prioritize else 32
     uses = Counter()
     counts, originals = Counter(), {}
+    # All trials walk the same live, unmodified source tree. Keep its
+    # canonical keys local to this call. Equal objects still share an entry
+    # by encoded value, and every occurrence still contributes to counts.
+    detail_keys = {}
     def visit(item):
         if isinstance(item, (dict, list, str)):
             if isinstance(item, dict):
@@ -90,7 +94,8 @@ def compact_details(value, *, grouping=None):
             raw = encoded(item)
             if len(raw) >= minimum_size:
                 counts[raw] += 1
-                originals.setdefault(raw, item)
+                original = originals.setdefault(raw, item)
+                detail_keys[id(item)] = detail_keys.get(id(original), raw)
         if isinstance(item, dict):
             for child in item.values():
                 visit(child)
@@ -110,8 +115,8 @@ def compact_details(value, *, grouping=None):
         references = {raw: index for index, raw in enumerate(order)}
         uses.clear()
         def replace(item):
-            raw = encoded(item)
-            if raw in selection:
+            raw = detail_keys.get(id(item))
+            if raw is not None and raw in selection:
                 if prioritize:
                     uses[raw] += 1
                 if raw not in references:

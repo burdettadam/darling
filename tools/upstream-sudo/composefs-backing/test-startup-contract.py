@@ -372,6 +372,27 @@ class InstalledSelectorEvidence(unittest.TestCase):
 
 
 class ExactDetailCompaction(unittest.TestCase):
+    def test_packing_trials_reuse_source_encodings(self):
+        first = {'argv': ['probe', 'x' * 240], 'ok': True}
+        second = copy.deepcopy(first)
+        source = {'cases': {'normal': {'commands': [first, second, {'ok': False}]}}}
+        expected = api.encoded(source)
+        encode = api.encoded
+        calls = []
+
+        def counted(item):
+            if item is first or item is second:
+                calls.append(id(item))
+            return encode(item)
+
+        with mock.patch.object(api, 'encoded', counted):
+            packed = api.compact_details(dict(source))
+        self.assertCountEqual(calls, [id(first), id(second)])
+        commands = packed['cases']['normal']['commands']
+        self.assertEqual(commands[:2], [{'detail_ref': 0}, {'detail_ref': 0}])
+        self.assertEqual(api.encoded(api.expanded_details(packed)), expected)
+        self.assertEqual(api.encoded(source), expected)
+
     def transport_envelope(self, table=None, *, raw=None, packed=None):
         if raw is None:
             raw = api.encoded(table)
