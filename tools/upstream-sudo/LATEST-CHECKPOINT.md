@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check the staged sudo images in both layouts
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `6b13406daea66a82258e97de300f1e01ba27ac24`](https://github.com/burdettadam/darling/commit/6b13406daea66a82258e97de300f1e01ba27ac24)
+retains XNU `3780d5dc828ff5981409d0b9e8cfa3e43c877c46` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [Darwin link diagnostic](../../tests/mldr/exec-transition.md)
+  accepts `--stage DESTDIR` with explicit `SUDO_LAYOUT`. It reads sudo,
+  libsudo_util, sudoers and visudo from their staged paths. The build
+  still supplies the toolchain, objects, headers and libtool metadata.
+- Upstream sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` supplied
+  both layouts. Temporary, non-executable libtool copies passed before
+  and after ad hoc signing. The signed checks also passed with all four
+  build binaries absent from the diagnostic build directory.
+- Both signed layouts passed with the refreshed CLI kernel library.
+  The checker covered 222 CLI, 131 utility, 325 plugin and 162 visudo
+  imports per layout and 3971 undefined symbols across 45 guest libraries.
+  It rejected missing files, symlinks and cross-layout substitutions.
+
+These were static checks on four files per layout. No installation or
+guest execution occurred. Full package and runtime provider checks, live
+report size, returning exec, cancellation and retry, retirement, signal
+routing, installed CLI behavior and qualification remain open.
+
 ## 2026-12-14 · Restore the user terminal while the sudo relay is stopped
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
