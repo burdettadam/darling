@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Flush queued PTY output through sudo cleanup
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `6e9313a90643791235841d6e5f30c62f83240782`](https://github.com/burdettadam/darling/commit/6e9313a90643791235841d6e5f30c62f83240782)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- [The relay probe](event-relay.c) now calls unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`'s `pty_finish` with output
+  queued. In a private foreground session it checks all 512 bytes, the
+  saved terminal settings, blocking mode on both copies of the terminal
+  descriptor and the duplicate's independent close-on-exec flag.
+- 48 native and 24 ordinary plus 24 ASan/UBSan host adapter trials passed.
+  The adapter exercised XNU descriptor flags, terminal requests, read,
+  write and pselect. Signals and the controlling terminal used Linux.
+  Six cleanup controls caught stale flags, missing close-on-exec, failed
+  terminal restoration, failed foreground lookup, corrupted output and
+  missing output. All four resize controls also caught the injected faults.
+
+No command, plugin or guest was run by the relay. Live guest report size,
+returning exec, cancellation and retry, child retirement, installed CLI
+testing, provider review and qualification remain open.
+
 ## 2026-12-14 · Check live window changes on the sudo PTY relay
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
