@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check lifecycle evidence and bounded protocol handling without native mounts."""
 import copy
+import ctypes
 import importlib.util
 import json
 import os
@@ -1064,6 +1065,48 @@ class BoundedProtocol(unittest.TestCase):
             if actor.process.returncode is None:
                 actor.process.kill()
                 actor.process.wait(timeout=5)
+
+    def test_failed_launchd_wait_still_reaps_helper_and_instance_group(self):
+        # Adopt the two ordinary children when their session leader exits,
+        # as the namespace supervisor would. Restore the runner's setting.
+        libc = ctypes.CDLL(None)
+        previous = ctypes.c_int()
+        self.assertEqual(libc.prctl(37, ctypes.byref(previous), 0, 0, 0), 0)  # PR_GET_CHILD_SUBREAPER
+        self.assertEqual(libc.prctl(36, 1, 0, 0, 0), 0)  # PR_SET_CHILD_SUBREAPER
+        self.addCleanup(lambda: self.assertEqual(libc.prctl(36, previous.value, 0, 0, 0), 0))
+        actor = self.launch("import json, os, time\n"
+                            "children = []\n"
+                            "for _ in range(2):\n"
+                            "    pid = os.fork()\n"
+                            "    if not pid:\n"
+                            "        time.sleep(10); os._exit(0)\n"
+                            "    children.append(pid)\n"
+                            "print(json.dumps({'children': children}), flush=True)\n"
+                            "time.sleep(10)")
+        try:
+            launchd, helper = actor.receive(seconds=2)['children']
+            actor.bind_launchd(launchd)
+            actor.helper_pidfd, actor.helper_pid = os.pidfd_open(helper), helper
+            result = {'status': 'completed', 'all_children_reaped': False}
+            with mock.patch.object(actor, '_reap_launchd', side_effect=OSError('launchd wait failed')):
+                api.close_case_actor(result, actor)
+                with self.assertRaisesRegex(OSError, 'launchd wait failed'):
+                    actor.close()
+            self.assertEqual(result['cleanup_error'], 'OSError: launchd wait failed')
+            self.assertEqual(result['status'], 'failed')
+            self.assertFalse(result['all_children_reaped'])
+            self.assertTrue(actor.helper_reaped)
+            with self.assertRaises(ChildProcessError):
+                os.waitpid(-actor.pid, os.WNOHANG)
+        finally:
+            if actor.pidfd is not None:
+                actor.close()
+            # Collect any children left behind by a regression.
+            while True:
+                try:
+                    os.waitpid(-actor.pid, 0)
+                except ChildProcessError:
+                    break
 
     def test_secondary_close_error_cannot_replace_observer_failure(self):
         actor = self.launch("import time; time.sleep(30)")

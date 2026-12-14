@@ -758,6 +758,13 @@ class Actor:
                 if self._close_error is None:
                     self._close_error = error
 
+        def retire_child(pidfd, reap):
+            try:
+                signal.pidfd_send_signal(pidfd, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            reap(time.monotonic() + 5)
+
         # An invalid helper receipt can follow a successful mount. Kill the
         # entire still-owned instance group before reaping its leader; cleanup
         # never assumes that an unsuccessful receipt means no mount occurred.
@@ -772,18 +779,12 @@ class Actor:
                     pass
                 self.process.wait(timeout=5)
                 self.reaped = True
+            # After the leader is reaped, a failed child wait must not skip
+            # its sibling or the group drain. Keep the first failure sticky.
             if self.launchd_pidfd is not None and not self.launchd_reaped:
-                try:
-                    signal.pidfd_send_signal(self.launchd_pidfd, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                self._reap_launchd(time.monotonic() + 5)
+                release(retire_child, self.launchd_pidfd, self._reap_launchd)
             if self.helper_pidfd is not None and not self.helper_reaped:
-                try:
-                    signal.pidfd_send_signal(self.helper_pidfd, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                self._reap_helper(time.monotonic() + 5)
+                release(retire_child, self.helper_pidfd, self._reap_helper)
             # Covers an invalid/absent initial record, before a child PID could
             # be trusted. The per-instance session is private to this actor.
             deadline = time.monotonic() + 5
