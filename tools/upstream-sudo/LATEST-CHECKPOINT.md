@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Descriptor path and record-lock compatibility
+
+Root `73b75dc0f4cea304d7389916446d855a613e43d1` advances only XNU on the
+diagnostics branch. Server remains `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+The XNU commits are on `work/ordinary-dirfd-20261213`.
+
+- [`92a63a63ef7fb23571d83df38b218779ff70b025`](https://github.com/burdettadam/darling-xnu/commit/92a63a63ef7fb23571d83df38b218779ff70b025)
+  routes Darwin `F_GETPATH_NOFIRMLINK` through the existing path operation.
+  Neither current filesystem model has a separate firmlink layer. Managed
+  regular files and pipes still have no native path fallback.
+- [`de7db76c9817088cacd5787ac19515fd405365b5`](https://github.com/burdettadam/darling-xnu/commit/de7db76c9817088cacd5787ac19515fd405365b5)
+  is the new pin. It removes the wrapper fixture's integer conversion
+  warning exception. Native `F_GETLK` reports conflict details or changes
+  only the lock type when unblocked. Setters leave the input record alone.
+
+All 449 wrapper checks passed in ordinary and non-PIE ASan/UBSan builds.
+Another 3,114 checks passed for directory descriptors (70), path queries (75),
+cwd (34), directory-relative paths (52) and attribute metadata (2,883).
+Native lock comparisons used a real child. Path callbacks in the wrapper
+fixture were controlled. No guest or sudo execution occurred.
+
+**NOT_QUALIFIED**. Production sudo and restricted startup remain disabled.
+Outstanding work includes guest returning exec, cancellation and fresh retry,
+namespace receipt size, cleanup and end-to-end unchanged sudo review.
+
 ## 2026-12-13 · Kernel return through the XNU caller
 
 [`2441b14adabc13caf12abbb615bb85069932a30c`](https://github.com/burdettadam/darling/commit/2441b14adabc13caf12abbb615bb85069932a30c)
