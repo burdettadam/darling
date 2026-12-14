@@ -1,5 +1,36 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Unmodified sudo 1.9.17p2 builds and links locally
+
+**NOT_QUALIFIED**. No guest code ran. Production sudo and privilege
+activation remain disabled pending qualification and maintainer review.
+
+- Tested [Darling `a71d67226615dfebb01acd4d9a4be8aac3d7ae64`](https://github.com/burdettadam/darling/commit/a71d67226615dfebb01acd4d9a4be8aac3d7ae64)
+  with XNU `393556713bdb4273f48859ae3a3d115b770201de` and
+  Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+- Unchanged upstream sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` built
+  twice from clean out-of-source directories with the existing isolated
+  configure recipe. The focused CLI build used 46 local Darling libraries,
+  including libutil, PAM, LibreSSL 3.3.6 and zlib. Credential activation
+  was off. This was a build-tree check. No installation or staging.
+- Both builds produced 17 x86_64 Mach-O images targeting macOS 10.15,
+  with matching dependencies and import names. Sixteen were byte-identical.
+  Each front end embeds its own LibreSSL configure path.
+- All 2,051 imports had at least one matching export. Static matching
+  cannot determine live bindings. The front end selected the upstream
+  flat-namespace option. Overlapping credential exports need separate
+  maintainer review before any qualification decision.
+- The configured event loop imports `_pselect$DARWIN_EXTSN`. The earlier
+  controlled build used `_pselect$1050`. The PTY status probe linked
+  against both ABI variants using the default flags and, separately,
+  `-D_DARWIN_C_SOURCE=1`.
+
+Discard the earlier incomplete library run. Missing libresolv changed
+a linker feature check. The two retained builds include final resolver
+and Objective-C libraries. A complete installed runtime and verified
+manifest, guest returning exec, cancellation/retry, child retirement and
+unchanged sudo runtime qualification remain outstanding.
+
 ## 2026-12-14 · Full Darwin links for both PTY probes
 
 Built the CMake `system` target at
