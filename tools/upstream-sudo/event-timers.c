@@ -110,6 +110,36 @@ on_read(int fd, int what, void *closure)
 }
 
 static void
+check_command_alarm(struct sudo_event_base *base, struct sudo_event *reader,
+    struct wakeup *state)
+{
+    const struct timespec limit = { 3, 0 };
+    const struct timespec minimum = { 0, 999000000 };
+    struct timespec start, end, elapsed;
+    struct itimerval pending;
+    unsigned int remaining;
+
+    /* Exercise libc alarm() as used by exec_pty and exec_nopty. Cancel a
+       pending alarm before reusing the same signal event for a new one. */
+    CHECK(alarm(30) == 0);
+    remaining = alarm(0);
+    CHECK(remaining > 0 && remaining <= 30);
+    CHECK(getitimer(ITIMER_REAL, &pending) == 0);
+    CHECK(pending.it_value.tv_sec == 0 && pending.it_value.tv_usec == 0);
+
+    state->notified = state->received = false;
+    CHECK(sudo_ev_add(base, reader, &limit, false) == 0);
+    CHECK(clock_gettime(ELAPSED_CLOCK, &start) == 0);
+    CHECK(alarm(1) == 0);
+    CHECK(sudo_ev_loop(base, SUDO_EVLOOP_ONCE) == 0);
+    CHECK(state->notified && !state->received);
+    CHECK(clock_gettime(ELAPSED_CLOCK, &end) == 0);
+    sudo_timespecsub(&end, &start, &elapsed);
+    CHECK(sudo_timespeccmp(&elapsed, &minimum, >=));
+    CHECK(alarm(0) == 0);
+}
+
+static void
 check_alarm_wakeup(void)
 {
     const struct itimerval alarm = { .it_value = { 0, 10000 } };
@@ -136,6 +166,9 @@ check_alarm_wakeup(void)
     CHECK(setitimer(ITIMER_REAL, &alarm, NULL) == 0);
     CHECK(sudo_ev_loop(base, SUDO_EVLOOP_ONCE) == 0);
     CHECK(state.notified && !state.received);
+    CHECK(sudo_ev_loop(base, SUDO_EVLOOP_ONCE) == 0);
+    CHECK(state.received && sudo_ev_pending(reader, SUDO_EV_TIMEOUT, NULL) == 0);
+    check_command_alarm(base, reader, &state);
     CHECK(sudo_ev_del(base, signal_event) == 0);
     CHECK(sudo_ev_dispatch(base) == 1 && state.received);
     CHECK(sudo_ev_pending(reader, SUDO_EV_TIMEOUT, NULL) == 0);
