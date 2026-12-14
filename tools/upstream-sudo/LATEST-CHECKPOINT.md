@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Read the separate returning result offline
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `c3870eb337cbf1e2d2ff7100ef7e0b39a1a4c0ac`](https://github.com/burdettadam/darling/commit/c3870eb337cbf1e2d2ff7100ef7e0b39a1a4c0ac)
+retains XNU `fa664bdae3589e9de0e979cca8181db1e9803adf` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [offline reader](composefs-backing/recover-server.md#read-the-managed-exec-returning-diagnostic)
+  checks one complete format-15 diagnostic against its size, hash and case
+  order. It can compare the complete native report when available. Only
+  the log's reported statuses, recognized marker and result reference are
+  summarized. Existing workflow and qualification checks are unchanged.
+- All 72 focused checks passed. The workflow logger ran locally on modeled
+  native reports exceeding its excerpt limit. Direct and simulated Actions
+  logs restored the 44,289-byte success and 49,149-byte failure results
+  exactly. The reader refused duplicate groups and existing output files.
+- Offline startup recovery restored 16 modeled cases and 238 detail entries
+  from the previous 92,300-byte sample. Both digest mutations were rejected.
+
+The earlier failed hosted run has no full result to recover. Live guest
+size, returning exec, cancellation and retry, child retirement, installed CLI
+testing, provider review and qualification remain open.
+
 ## 2026-12-14 · Fit modeled process records alongside delayed retirement
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
