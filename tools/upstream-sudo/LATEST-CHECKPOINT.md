@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Exec error socket lifetime
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only tests and documentation changed.
+
+[Darling `5568c41fcdc90cc20ba587b519bec62856a4f5aa`](https://github.com/burdettadam/darling/commit/5568c41fcdc90cc20ba587b519bec62856a4f5aa)
+retains XNU `4ea7f9a079dd9a7b1d029145858f4c086d248996` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- A local replay of unmodified sudo 1.9.17p2
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` PTY monitor callbacks
+  used Darling socket, terminal and wait handlers. Matching sudo's signal
+  masking across fork and event registration fixed an early-exit race in
+  the replay. Foreground and background self-exec, ENOENT and E2BIG passed
+  40 cases each on select and pselect, then again under ASan/UBSan.
+- The separate `--selected-retry --error-socket` host test received E2BIG
+  after rollback, then EOF before the replacement exited. Both retirement
+  orders passed normally and under ASan/UBSan. Clearing close-on-exec in a
+  disposable copy failed as expected. The default and selected baselines
+  passed. Invalid flag combinations were rejected.
+- The monitor used a test child. The separate retry used a modeled peer.
+  Neither ran sudo main, policy or an installed guest command.
+
+Live guest returning exec, cancellation and retry, child retirement,
+installed CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · PTY status writes after peer shutdown
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
