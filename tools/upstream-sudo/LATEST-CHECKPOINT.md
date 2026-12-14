@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Terminal tab delays during raw mode and restore
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `ed9e0dcec3d1c24b1eadb5ec6069dddfa3d78141`](https://github.com/burdettadam/darling/commit/ed9e0dcec3d1c24b1eadb5ec6069dddfa3d78141)
+pins [XNU `7157f5d570cb8609c854342955c7803a60c4de10`](https://github.com/burdettadam/darling-xnu/commit/7157f5d570cb8609c854342955c7803a60c4de10)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- A Linux PTY replay with unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` terminal routines and
+  Darling libc `17773d855960ebfc35169fadb7060c89c46037fa` restored
+  TAB1 and TAB2 as TAB3. Linux encodes expansion using both delay bits.
+  The XNU emulation now translates each setting in both directions.
+- All four settings survived raw mode and restore. With output processing
+  enabled, only TAB3 expanded a leading tab. Copy and restore checks passed
+  normally and under ASan/UBSan. The expanded tty test covered 32 output
+  flag combinations and passed ten host runs per mode. Both Darwin emulation
+  objects compiled and the tty test linked with both declaration modes.
+- Both sudo layouts import `setlocale`. A temporary core locale staging
+  matched 418 files and 824 links with no dangling links. All six
+  `en_US.UTF-8` categories were present. Guest locale behavior is untested.
+
+Live guest returning exec, cancellation and retry, child retirement, installed
+CLI validation, provider review and full qualification remain open.
+
 ## 2026-12-14 · Darwin startup slots and parser exports
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
