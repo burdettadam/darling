@@ -19,6 +19,8 @@ EVENT_PROBES = {
 }
 LIBC_EVENT_IMPORTS = {'___wait4', '_setitimer', '___sendto', '___recvfrom', '___kill'}
 LIBC_PTY_IMPORTS = {'_open$NOCANCEL', '_close$NOCANCEL', '_stat$INODE64', '_ioctl'}
+VISUDO_LIBC = {'_execlp', '_getchar', '_getprogname', '_puts', '_sigaction', '_strsignal'}
+VISUDO_KERNEL = {'_chmod', '_rename', '_writev', '__exit'}
 PTY_TERMIOS = {'_tcgetattr', '_tcsetattr', '_cfgetispeed', '_cfgetospeed', '_cfsetispeed', '_cfsetospeed'}
 
 
@@ -153,7 +155,7 @@ def check_bindings(path, imports, providers, *, require_all=False, forwarded=(),
 
 
 def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, utility_exports,
-                         *, sudoers=None):
+                         *, sudoers=None, visudo=None):
     def staged(name, *consumers):
         path = root / name.lstrip('/')
         if inspect(path, '--dylib-id') != [name]:
@@ -187,6 +189,16 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
         'flat-namespace': system_exports | utility_exports | crypto | util})
     print(f'Darwin bind tables cover {len(inputs[cli])} CLI and '
           f'{len(inputs[utility])} utility imports, link only')
+    if visudo is not None:
+        headers = [row.split() for row in inspect(visudo, '--private-header') if row.startswith('MH_MAGIC_64')]
+        if len(headers) != 1 or not {'X86_64', 'EXECUTE', 'TWOLEVEL'} <= set(headers[0]):
+            raise ValueError('expected a two-level x86-64 visudo executable')
+        if libraries[visudo] != common:
+            raise ValueError(f'visudo: direct dylib differences {sorted(libraries[visudo] ^ common)}')
+        # The executable loads libcrypto but binds only to these two providers.
+        providers = {'libSystem': system_exports, 'libsudo_util': utility_exports}
+        check_bindings(visudo, inputs[visudo], providers, require_all=True)
+        print(f'Darwin visudo: {len(inputs[visudo])} imports covered, link only')
     if sudoers is None:
         return
 
@@ -215,7 +227,7 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
 
 
 def check_startup(root, cli, probe, utility, imports, *, stream=None, regression=None, events=(),
-                  pty=None, sudoers=None):
+                  pty=None, sudoers=None, visudo=None):
     """Check the staged export chain without assuming flat namespace resolution."""
     system = '/usr/lib/libSystem.B.dylib'
     libc = '/usr/lib/system/libsystem_c.dylib'
@@ -232,6 +244,10 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
             '_getcwd', '_gethostname', '_sysconf', '_sysctl'},
     }
     paths = [cli, probe, utility]
+    if visudo is not None:
+        paths.append(visudo)
+        providers[libc].update(VISUDO_LIBC)
+        providers[kernel].update(VISUDO_KERNEL)
     if sudoers is not None:
         paths.append(sudoers)
         providers['/usr/lib/system/libsystem_asl.dylib'] = {'_openlog', '_syslog$DARWIN_EXTSN'}
@@ -274,6 +290,15 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
     utility_exports = direct_exports(inspect(utility, '--exports-trie'))
     system_exports = set()
     inputs = {}
+    if visudo is not None:
+        inputs[visudo] = symbols(visudo, '-u')
+        missing = (VISUDO_LIBC | VISUDO_KERNEL | {'_initprogname'}) - inputs[visudo]
+        if missing:
+            raise ValueError(f'missing visudo imports {sorted(missing)}')
+        if '_initprogname' not in utility_exports:
+            raise ValueError('missing utility initprogname export')
+        if not {'_main', '_check_syntax', '_setup_signals', '_quit'} <= symbols(visudo, '--defined-only'):
+            raise ValueError('expected unstripped visudo entry points')
     if sudoers is not None:
         inputs[sudoers] = symbols(sudoers, '-u')
     # The parser probe does not collect user information. Check these
@@ -302,10 +327,10 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
         system_exports.update(exports)
         if name == libc:
             needed = imports.union(inputs[cli], inputs[utility], inputs.get(sudoers, set()),
-                                   stream_imports, pty_imports, *event_imports.values())
+                                   inputs.get(visudo, set()), stream_imports, pty_imports, *event_imports.values())
             system_exports.update(platform_aliases(root, path, rows, needed))
     check_binary_imports(root, cli, utility, inputs, libraries, system_exports, utility_exports,
-                         sudoers=sudoers)
+                         sudoers=sudoers, visudo=visudo)
     linked = {'libSystem': system_exports, 'libsudo_util': utility_exports}
     libc_path = root / libc.lstrip('/')
     if pty is not None:
@@ -335,6 +360,8 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
     if sudoers is not None:
         utility_name, = inspect(utility, '--dylib-id')
         direct = libraries[cli] | libraries[utility] | libraries[sudoers]
+        if visudo is not None:
+            direct |= libraries[visudo]
         check_guest_libraries(root, direct - {utility_name})
     print(f'Darling startup, user information and {len(imports)} {label} imports covered, link only')
 
@@ -415,7 +442,7 @@ def libtool_identity(archive):
 
 
 def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=None, events=(),
-                  pty=None, sudoers=None):
+                  pty=None, sudoers=None, visudo=None):
     archive = utility.parent.parent / 'libsudo_util.la'
     directory, name = libtool_identity(archive)
     directories = {'isolated': '/opt/sudo-upstream/libexec/sudo',
@@ -446,7 +473,7 @@ def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=N
         raise ValueError(f'expected utility install name {expected}')
     # --dylibs-used includes the dylib's own ID and version pair.
     reference = utility_row(utility)
-    for path in (cli, probe, stream, regression, pty, sudoers, *events):
+    for path in (cli, probe, stream, regression, pty, sudoers, visudo, *events):
         if path is None:
             continue
         if utility_row(path) != reference:
@@ -512,6 +539,8 @@ def main():
                         help='also link the PTY copy and lookup probe and check Darwin terminal dependencies')
     parser.add_argument('--sudoers', action='store_true',
                         help='also inspect the uninstalled sudoers bundle and its direct bindings')
+    parser.add_argument('--visudo', action='store_true',
+                        help='also inspect the uninstalled visudo executable and its direct bindings')
     args = parser.parse_args()
     source = Path(os.environ['SUDO_SRC']).resolve(strict=True)
     build = Path(os.environ['BUILD_DIR']).resolve(strict=True)
@@ -569,7 +598,8 @@ def main():
             pty = Path(tmp) / 'pty-copy'
             link(pty, '-DMLDR_TARGET_SUDO_TTY', Path(__file__).with_name('sudo_pty.c'), lookup)
         sudoers = build / 'plugins/sudoers/.libs/sudoers.so' if args.sudoers else None
-        options = dict(stream=stream, regression=regression, events=events, pty=pty, sudoers=sudoers)
+        visudo = build / 'plugins/sudoers/.libs/visudo' if args.visudo else None
+        options = dict(stream=stream, regression=regression, events=events, pty=pty, sudoers=sudoers, visudo=visudo)
         check_utility(cli, probe, utility, os.environ.get('SUDO_LAYOUT'), **options)
         check_startup(root, cli, probe, utility, imports, **options)
 

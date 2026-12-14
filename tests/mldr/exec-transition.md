@@ -197,6 +197,21 @@ Use `SUDO_LAYOUT=isolated` for the `/opt/sudo-upstream` build. Swapping
 the two values must fail even when every input comes from the same build.
 Without `SUDO_LAYOUT` the check accepts either consistent layout.
 
+Use `--visudo` to include the unstripped `plugins/sudoers/.libs/visudo`
+from the same build. The check requires an x86-64 two-level executable,
+the syntax and signal handler symbols, and matching utility versions.
+It verifies imports against libSystem and libsudo_util and checks the
+load-only reference to libcrypto. In particular, the signal diagnostic
+uses libc's `strsignal` and the kernel interface's `writev`. Combine the
+two checks to include all three delivery images in the library walk.
+
+```sh
+SUDO_LAYOUT=system python3 -I -B tests/mldr/check-sudo-parser-link.py --visudo --sudoers
+```
+
+The diagnostic reads Mach-O metadata. It does not launch visudo, open
+a policy file or run an editor.
+
 Add `--sudoers` to inspect the uninstalled x86-64 Mach-O bundle. Keep
 `plugins/sudoers/sudoers.la` and `plugins/sudoers/.libs/sudoers.so` from
 the same build. The check compares the libtool directory and utility
@@ -205,7 +220,7 @@ version with the CLI, and requires the three named entry points used by
 the load-only libutil dependency. The bundle's two-level bindings must
 match exports from libSystem, libsudo_util, libcrypto, libssl, libpam and
 libz. Keep the staged dylibs, including libsystem_asl, in the prefix.
-The check follows load commands from all three binaries through the staged
+The check follows load commands from the selected binaries through the staged
 guest libraries and compares their install names with the required list in
 [`manifest.py`](../../tools/upstream-sudo/manifest.py). A missing image,
 an unexpected install name or an unreachable entry fails the comparison.
