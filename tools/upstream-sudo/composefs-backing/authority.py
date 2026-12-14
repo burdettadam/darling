@@ -273,6 +273,9 @@ def bounded_namespace_result(result, startup):
             'prior_status': status if status in ('completed', 'blocked', 'failed') else None,
             'component_bytes': {key: len(encoded(result[key])) if key in result else None for key in components},
             **{key: result[key] if type(result.get(key)) is bool else None for key in flags}}
+        child_state = result.get('unexpected_child_state')
+        if type(child_state) is str and child_state in ('no-status-ready', 'status-collected'):
+            context['unexpected_child_state'] = child_state
         raise ValueError(f'authority namespace receipt exceeds transport bound: {size} > {limit} bytes; '
                          'diagnostics=' + encoded(context).decode('ascii').rstrip('\n'))
     return result
@@ -396,10 +399,13 @@ def namespace_run(root, fixture, uid, gid):
                 result.update(status='failed', cleanup_error=str(error))
         result['mounts_removed'] = not mounted
         try:
-            os.waitpid(-1, os.WNOHANG)
+            pid, _ = os.waitpid(-1, os.WNOHANG)
         except ChildProcessError:
             result['all_children_reaped'] = True
         if not result['all_children_reaped']:
+            # Either return means retirement was incomplete before this check.
+            # Keep the observation even if procfs teardown replaces cleanup_error.
+            result['unexpected_child_state'] = 'no-status-ready' if pid == 0 else 'status-collected'
             result.update(status='failed', cleanup_error='namespace retained an unexpected child')
         if inherited is not None:
             try:

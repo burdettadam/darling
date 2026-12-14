@@ -575,13 +575,47 @@ class ExactDetailCompaction(unittest.TestCase):
             self.assertEqual(context['component_bytes']['startup'],
                              len(api.encoded(extra['startup'])) if extra else None)
 
+    def test_namespace_child_state_survives_later_cleanup_failure_and_overflow(self):
+        authority = api.load('receipt_authority', HERE / 'authority.py')
+        fixture = {'probe': None, 'runtime': None, 'server_startup': {}, 'initial_macho': {}}
+        for waited, expected in (((0, 0), 'no-status-ready'), ((42, 0), 'status-collected'),
+                                 (ChildProcessError(), None)):
+            with self.subTest(expected=expected), \
+                    mock.patch.object(authority, 'os') as system, \
+                    mock.patch.object(authority.backing, 'private_proc', return_value=(90, 91)), \
+                    mock.patch.object(authority.backing, 'Probe', side_effect=ValueError('fixture failed')), \
+                    mock.patch.object(authority.native, 'LIBC') as libc:
+                system.waitpid.side_effect = [waited]
+                libc.umount2.side_effect = OSError('cleanup refused')
+                result = authority.namespace_run(Path('/unused'), fixture, 1001, 1001)
+                system.waitpid.assert_called_once_with(-1, system.WNOHANG)
+                system.close.assert_called_once_with(90)
+                self.assertEqual(result['status'], 'failed')
+                self.assertEqual(result['error'], 'ValueError: fixture failed')
+                self.assertEqual(result['cleanup_error'], 'private procfs: cleanup refused')
+                self.assertIs(result['all_children_reaped'], expected is None)
+                self.assertFalse(result['initial_macho_joined'])
+                self.assertEqual('unexpected_child_state' in result, expected is not None)
+                self.assertEqual(result.get('unexpected_child_state'), expected)
+
+                result['initial_macho'] = {'error': 'x' * 256000}
+                with self.assertRaisesRegex(ValueError, 'namespace receipt exceeds') as error:
+                    authority.bounded_namespace_result(result, None)
+                frame = authority.native.namespace_failure_frame(error.exception)
+                self.assertFalse(frame['truncated'])
+                self.assertNotIn('cleanup refused', frame['error'])
+                context = json.loads(frame['error'].split('diagnostics=', 1)[1])
+                self.assertEqual('unexpected_child_state' in context, expected is not None)
+                self.assertEqual(context.get('unexpected_child_state'), expected)
+
     def test_namespace_overflow_frame_retains_only_bounded_measurements(self):
         authority = api.load('receipt_authority', HERE / 'authority.py')
         native = authority.native
         receipt = {'initial_macho': {'error': 'private-text' * 24000},
                    'server_startup': {}, 'source_fd_contract': {'path': 'private-text'},
                    'all_children_reaped': True, 'mounts_removed': False, 'private_proc_removed': 1,
-                   'initial_macho_joined': 'private-text', 'cleanup_error': 'private-text'}
+                   'initial_macho_joined': 'private-text', 'cleanup_error': 'private-text',
+                   'unexpected_child_state': 'private-text'}
         for status in ('completed', 'failed', 'blocked', 'private-text'):
             receipt['status'] = status
             with self.assertRaises(ValueError) as error:
