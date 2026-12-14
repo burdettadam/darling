@@ -84,7 +84,10 @@ def main():
             command += ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
         command += [str(root / "tests/mldr/xnu_exec_transition.c"), "-o", str(binary)]
         subprocess.run(command, check=True, timeout=30)
-        return subprocess.run([str(binary), str(work)], timeout=15).returncode
+        result = subprocess.run([str(binary), str(work)], timeout=15)
+        if result.returncode:
+            return result.returncode
+        return subprocess.run([str(binary), str(work), "--kernel-retry"], timeout=10).returncode
 
 
 if __name__ == "__main__":

@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
  * Actual XNU sys_execve/helpers with controlled RPC, vchroot, errno and native
  * exec boundaries. Image reads, cancellation pipes and descriptor flags use
- * native objects. No native exec, guest launch or credential commit is run.
+ * native objects. Only the kernel retry control executes this test binary
+ * again. No guest launch or credential commit is run.
  */
 #define _GNU_SOURCE
 #include <ctype.h>
@@ -37,6 +38,7 @@
 #define FAT_MAGIC 0xcafebabeu
 #define FAT_CIGAM 0xbebafecau
 #define BSD_O_RDONLY O_RDONLY
+#define RETRY_LOADER_ARG "/runtime/mldr!/mapped/guest/program"
 #define LINUX_O_CLOEXEC O_CLOEXEC
 #define LINUX_AT_FDCWD AT_FDCWD
 #define SIGNAL_SIGEXC_SUSPEND 35
@@ -84,6 +86,7 @@ static struct {
     unsigned affinity_calls;
     unsigned path_calls, expand_calls, open_calls, read_calls, pipe_calls;
     unsigned checkout_calls, exec_calls, cancel_calls, block_calls, unblock_calls;
+    bool kernel_retry;
     unsigned xtrace_calls, conversion_calls, bad_close_calls;
     bool checkout_managed, pipe_cloexec, read_closed_at_exec, writer_cloexec_at_exec;
     bool lifetime_open_at_exec, lifetime_inheritable_at_exec, lifetime_same_at_exec;
@@ -460,6 +463,17 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
     const char* path = (const char*)first;
     if (strlen(path) >= sizeof(observed.exec_path)) setup_failure("outgoing exec path");
     strcpy(observed.exec_path, path);
+    if (observed.kernel_retry) {
+        // Forward the actual vectors without the diagnostic copy's 512-byte
+        // limit. Only this fixture may run, never the classified file.
+        const char* const* args = (const char* const*)second;
+        if (strcmp(path, "/runtime/mldr") || !args || !args[0] ||
+            strcmp(args[0], RETRY_LOADER_ARG) || observed.exec_calls != observed.attempt ||
+            observed.exec_calls != observed.checkout_calls || !observed.checkout_managed)
+            setup_failure("unexpected retry route");
+        execve("/proc/self/exe", (char* const*)second, (char* const*)third);
+        return -errno;
+    }
     capture_vector(observed.argv, 16, &observed.argc, (const char* const*)second);
     capture_vector(observed.env, 24, &observed.envc, (const char* const*)third);
     observed.read_closed_at_exec = true;
@@ -902,12 +916,81 @@ static void private_carrier_refusals(void) {
     }
 }
 
+static void retry_identity(char* output, size_t size, const struct stat* image) {
+    snprintf(output, size, "%llu:%llu", (unsigned long long)image->st_dev, (unsigned long long)image->st_ino);
+}
+
+/* Run in a separate invocation so both calls use the very same predecessor.
+ * The real kernel error must make it through sys_execve before any retry. */
+static int kernel_retry(void) {
+    reset_macho();
+    observed.kernel_retry = true;
+    observed.identity = 91;
+    observed.attempt = 1;
+    long limit = sysconf(_SC_ARG_MAX);
+    if (limit <= 0 || limit > 8 * 1024 * 1024) setup_failure("argument limit");
+    size_t length = (size_t)limit + 1;
+    char* oversized = malloc(length + 1);
+    if (!oversized) setup_failure("oversized argument");
+    memset(oversized, 'x', length);
+    oversized[length] = '\0';
+    const char* first[] = {"guest-program", oversized, NULL};
+    long result = sys_execve("/guest/program", first, environment);
+    free(oversized);
+    CHECK(result == -E2BIG - 1000 && observed.exec_calls == 1 && observed.checkout_calls == 1,
+        "the actual caller returns the kernel argument-size error through its errno adapter");
+    check_return_cleanup(true, "returned oversized invocation closes all caller-owned descriptors");
+    CHECK(observed.cancel_rpc_calls == 1 && observed.cancelled_identity == observed.identity &&
+        observed.cancelled_attempt == 1 && observed.cancel_rpc_after_cleanup &&
+        observed.cancel_rpc_without_exec_signal_block && observed.signal_restore_calls == 1,
+        "the modeled peer sees cancellation for attempt one after caller rollback");
+    if (failures) return 1;
+
+    // Retire only the peer copies. Do not reset caller observations or the image.
+    if (close(server_read) || close(server_image)) setup_failure("retire first peer copies");
+    server_read = server_image = -1;
+    observed.attempt = 2;
+    char pid[32], identity[64];
+    snprintf(pid, sizeof(pid), "%ld", (long)getpid());
+    retry_identity(identity, sizeof(identity), &fixture_identity);
+    const char* retry[] = {"guest-program", pid, identity, NULL};
+    (void)sys_execve("/guest/program", retry, environment);
+    fprintf(stderr, "FAIL: short retry returned to the predecessor\n");
+    return 1;
+}
+
+static int check_kernel_retry(int argc, char** argv) {
+    char pid[32], identity[64];
+    snprintf(pid, sizeof(pid), "%ld", (long)getpid());
+    CHECK(argc == 4 && !strcmp(argv[1], "guest-program") && !strcmp(argv[2], pid),
+        "short retry reaches the host test image with the same pid and fresh arguments");
+    dserver_exec_transition_t transition;
+    bool present;
+    CHECK(dserver_exec_transition_from_env((const char* const*)environ, &transition, &present) &&
+        present && transition.process_identity == 91 && transition.attempt == 2,
+        "the replacement sees only the fresh modeled attempt");
+    int image;
+    struct stat st;
+    if (!dserver_exec_image_from_env((const char* const*)environ, &image, &present) ||
+        !present || fstat(image, &st) != 0) setup_failure("retry image handoff");
+    retry_identity(identity, sizeof(identity), &st);
+    uint32_t magic;
+    CHECK(argc == 4 && !strcmp(argv[3], identity) && (fcntl(image, F_GETFL) & O_ACCMODE) == O_RDONLY &&
+        pread(image, &magic, sizeof(magic), 0) == sizeof(magic) && magic == MH_MAGIC_64,
+        "the short retry inherits the original read-only classification image");
+    return failures != 0;
+}
+
 int main(int argc, char** argv) {
     setvbuf(stdout, NULL, _IOLBF, 0);
     alarm(10);
-    if (argc != 2) { fprintf(stderr, "FAIL expected private fixture directory\n"); return 2; }
+    if (argc > 0 && !strcmp(argv[0], RETRY_LOADER_ARG))
+        return check_kernel_retry(argc, argv);
+    bool retry = argc == 3 && !strcmp(argv[2], "--kernel-retry");
+    if (argc != 2 && !retry) { fprintf(stderr, "FAIL expected private fixture directory\n"); return 2; }
     if (snprintf(fixture_path, sizeof(fixture_path), "%s/image", argv[1]) >= (int)sizeof(fixture_path) ||
         snprintf(retired_path, sizeof(retired_path), "%s/retired", argv[1]) >= (int)sizeof(retired_path)) setup_failure("fixture path");
+    if (retry) return kernel_retry();
     version_and_path_rejection();
     managed_carrier_and_error();
     checkout_and_format_failures();

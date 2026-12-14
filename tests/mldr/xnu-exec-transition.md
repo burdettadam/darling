@@ -88,11 +88,29 @@ ASAN_OPTIONS=detect_leaks=0 python3 -B tests/mldr/run-xnu-exec-transition.py --c
 ```
 
 The registered CTest is `mldr_xnu_exec_transition`. Its outer deadline is 60
-seconds; the driver bounds compilation to 30 seconds and execution to 15,
-and the native fixture also arms a ten-second alarm. Temporary image data is
+seconds. The driver bounds compilation to 30 seconds, the original controls
+to 15 and the separate kernel retry invocation to 10. The native fixture
+also arms a ten-second alarm. Temporary image data is
 created with mode 0600 under the driver's private directory. Each case removes
 its prior files; the rename control also unlinks the original while its open
-references remain live. No binary image is executed.
+references remain live. The classification data is never executed.
+
+## Linux argument-size failure and retry
+
+After the ordinary controls pass, the driver runs the same host program with
+`--kernel-retry`. Only this invocation forwards the caller's complete argument
+and environment vectors to Linux `execve` on `/proc/self/exe`. The existing
+512-byte diagnostic slots stay bounded. An argument longer than the host's
+`_SC_ARG_MAX` must produce `E2BIG`. The test requires caller descriptor cleanup,
+one listener failure byte followed by EOF and the exact first modeled
+cancellation after signal-mask rollback.
+
+The same process retries with short arguments and a second modeled attempt.
+The replacement test program checks its PID, argument vector, transition
+and the inherited image's device, inode, read-only access and header bytes.
+The Server peer, errno conversion and signal operations remain controlled.
+This exercises the ordinary Linux error and retry through the extracted
+caller. Guest cancellation and replacement still require the fixed VM.
 
 ## What the controls observe
 
@@ -154,18 +172,18 @@ restoration failure. This is actual caller logic over a controlled native mask
 boundary, not an executed guest signal-scheduling test. Lifetime writer flags,
 duplication, identity and closure use real native descriptors. The caller keeps
 the borrowed writer's flags unchanged and closes only an owned handoff duplicate
-when native exec returns. Android routing, the real RPC transport, successful native
-exec, loader startup, credential commits and guest runtime behavior are outside
+when native exec returns. Android routing, the real RPC transport, production
+loader startup, credential commits and guest runtime behavior are outside
 this fixture. Those remain separate tests and acceptance requirements.
 
-The current caller passes all **142 controls** with the ordinary GCC build.
+The earlier rollback comparison passed all **142 controls** with the ordinary GCC build.
 The pre-increment caller from XNU
 `539e2b986b55c1e9a6f389de0f0c9252424745a7` executes the same 142 controls with
 **24 failing assertions**, exposing absent acknowledgement, mask rollback and
 borrowed-writer preservation. This is the unchanged historical caller body
 compiled with the current shared header and fixture adapters, not a historical
-matched-runtime execution. Native exec, successful replacement and guest
-credential effects remain outside this control.
+matched-runtime execution. That historical comparison did not run native
+exec or establish guest credential effects.
 
 ## Historical comparison
 
