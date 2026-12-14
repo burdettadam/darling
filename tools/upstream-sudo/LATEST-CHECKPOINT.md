@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Preserve the exec error through sudo monitor callbacks
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `fa67dcd834866184f806e29f0f8d8b0651e587c1`](https://github.com/burdettadam/darling/commit/fa67dcd834866184f806e29f0f8d8b0651e587c1)
+retains XNU `fa664bdae3589e9de0e979cca8181db1e9803adf` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- [event-monitor.c](event-monitor.c) exercises the unchanged error socket,
+  SIGCHLD and status callbacks from sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` with its utility event loop.
+  A Linux child attempted an oversized self-exec. The monitor preserved
+  E2BIG after child exit. A separate child executed the probe and reported
+  exit status 37. Both cases required ECHILD on a second wait.
+- 80 native runs passed. Another 24 passed with Darling pselect, wait4
+  and stream socket handlers, plus 24 under ASan and UBSan. Each adapted
+  run retried interrupted waits. Both modes rejected a substituted error
+  number and an incorrect exit status.
+
+Linux supplied fork, execve and signal delivery. The second case used
+a fresh monitor. Same-process guest return, cancellation and retry,
+guest receipt size and retirement, installed CLI testing, runtime provider
+review and qualification remain open.
+
 ## 2026-12-14 · Check sudo event dependencies against the refreshed kernel
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
