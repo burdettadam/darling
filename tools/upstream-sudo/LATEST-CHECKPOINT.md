@@ -1,5 +1,28 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Reduce time spent packing startup evidence
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `e9cbdd425e92f8053e5f8dd24a4ec490cc38d41e`](https://github.com/burdettadam/darling/commit/e9cbdd425e92f8053e5f8dd24a4ec490cc38d41e)
+retains XNU `3780d5dc828ff5981409d0b9e8cfa3e43c877c46` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- [Startup](composefs-backing/startup.py) now measures flat table choices
+  from canonical subtree lengths and reference indices. It constructs the
+  chosen report once and checks the predicted size against the actual bytes.
+  The regression with 101 repeated leaves went from 203 full encodings to two.
+- All 93 startup and six selection recovery tests passed. The previous
+  and current encoders agreed byte for byte on 200 nested examples and 44
+  modeled failed reports sent through a Linux pipe. Median local startup
+  packing time fell from 503 ms to 131 ms across those 44 comparisons.
+  The largest report used 255978 of 256000 bytes. Limits are unchanged.
+- Only the startup module and its tests changed among the 90 VM inputs.
+  The 90-file inventory digest is `c2816bf122a68d141010b5319ddb70c66d9524b4565d23e1b2bd0e6e758f7519`.
+  Live report size, returning exec, cancellation and retry, child retirement,
+  guest signals, runtime provider review and installed sudo remain open.
+
 ## 2026-12-14 · Route an alarm through sudo after exec retry
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
