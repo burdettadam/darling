@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Terminal handoff and local status messages
+
+[Darling `5a1adf289241f1501f24e5fe17f11d8fd385d11c`](https://github.com/burdettadam/darling/commit/5a1adf289241f1501f24e5fe17f11d8fd385d11c)
+pins [XNU `393556713bdb4273f48859ae3a3d115b770201de`](https://github.com/burdettadam/darling-xnu/commit/393556713bdb4273f48859ae3a3d115b770201de)
+with Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`. Only a
+standalone regression was added to XNU. No runtime or CI changes.
+
+`darling/tests/tty-status-channel.c` creates a private PTY and a local
+stream socket pair. It checks foreground handoff and restoration,
+descriptor flags, empty and readable sockets, status transfer, EOF and
+child reaping. Both select and pselect passed 20 times each on Linux
+in ordinary and sanitized builds. The Darwin object compiled cleanly.
+A partial link bound 14 imports and left 13 outside the test.
+
+For unchanged sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`,
+the two partial clients now include the terminal utility. Each bound
+28 imports and left 32 outside the test. All 14 missing-provider checks
+per backend failed on the expected symbol. Separately checked 29 BSD
+dispatch table entries. The host replay of monitor callbacks with
+Darling socket and terminal handlers passed 288 trials across both
+backends and both builds, including 48 selected retry cases.
+
+These checks used controlled configurations, a host syscall bridge and
+modeled Server responses. Full linking, execution in the guest, returning
+exec, live cancellation/retry and retirement remain open. Production
+sudo and privilege activation stay disabled pending qualification and
+review. **NOT_QUALIFIED**.
+
 ## 2026-12-14 · Partial Darwin link of sudo's event loop and monitor
 
 Tested [Darling `55c7cb13177e1f5ac2682803d1b1d72a0853099d`](https://github.com/burdettadam/darling/commit/55c7cb13177e1f5ac2682803d1b1d72a0853099d),
