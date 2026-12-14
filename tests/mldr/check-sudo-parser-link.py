@@ -4,6 +4,7 @@ import argparse
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import tempfile
 
@@ -37,6 +38,26 @@ def direct_exports(rows):
 
 def dependencies(path):
     return {row.partition(' (')[0] for row in inspect(path, '--dylibs-used')}
+
+
+def check_guest_libraries(root, direct):
+    """Follow the staged guest load commands, including cycles and reexports."""
+    manifest = Path(__file__).resolve().parents[2] / 'tools/upstream-sudo/manifest.py'
+    expected = set(runpy.run_path(str(manifest))['GUEST_DYLIBS'])
+    pending = set(direct)
+    seen = set()
+    while pending:
+        name = pending.pop()
+        if name not in expected:
+            raise ValueError(f'guest dependency missing from runtime manifest: {name}')
+        path = root / name.lstrip('/')
+        if not path.is_file() or inspect(path, '--dylib-id') != [name]:
+            raise ValueError(f'missing or mismatched guest library: {name}')
+        seen.add(name)
+        pending.update(dependencies(path) - seen)
+    if expected != seen:
+        raise ValueError(f'unreachable runtime libraries: {sorted(expected - seen)}')
+    print(f'Darwin runtime manifest covers {len(seen)} guest dylibs, link only')
 
 
 def bindings(path):
@@ -125,6 +146,8 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
     # libutil is a load command only. All six other dependencies supply
     # two-level imports in the configured upstream bundle.
     check_bindings(sudoers, inputs[sudoers], providers, require_all=True)
+    direct = libraries[cli] | libraries[utility] | libraries[sudoers]
+    check_guest_libraries(root, direct - {utility_name})
     print(f'Darwin sudoers bundle: {len(inputs[sudoers])} imports covered, link only')
 
 

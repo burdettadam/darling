@@ -205,6 +205,10 @@ version with the CLI, and requires the three named entry points used by
 the load-only libutil dependency. The bundle's two-level bindings must
 match exports from libSystem, libsudo_util, libcrypto, libssl, libpam and
 libz. Keep the staged dylibs, including libsystem_asl, in the prefix.
+The check follows load commands from all three binaries through the staged
+guest libraries and compares their install names with the required list in
+[`manifest.py`](../../tools/upstream-sudo/manifest.py). A missing image,
+an unexpected install name or an unreachable entry fails the comparison.
 This reads the bundle without loading it. It cannot establish runtime
 provider selection, plugin behavior, authorization or qualification.
 

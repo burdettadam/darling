@@ -156,6 +156,12 @@ class Manifest(unittest.TestCase):
         # sudoers.so loads this exact guest install name in both layouts.
         self.check_required_image('libexec/darling/usr/lib/libz.1.dylib')
 
+    def test_transitive_guest_images_are_required(self):
+        # libSystem reexports libdyld. libutil also loads the C++ runtime.
+        for path in ('system/libdyld.dylib', 'libc++.1.dylib'):
+            with self.subTest(path=path):
+                self.check_required_image('libexec/darling/usr/lib/' + path)
+
     def check_required_image(self, name):
         image = self.prefix / name
         image.parent.mkdir(parents=True, exist_ok=True)

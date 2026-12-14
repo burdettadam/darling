@@ -51,9 +51,12 @@ python3 tools/upstream-sudo/manifest.py create \
 
 The JSON receipt records both source commits, all recursive Darling gitlinks,
 and SHA-256 hashes of the native launcher/server/loader, guest shell, dyld,
-libSystem, kernel, libc, libutil, PAM, zlib, matching TLS libraries and linker.
-Both sudo layouts load `/usr/lib/libz.1.dylib` through `sudoers.so`. Earlier
-receipts that omit this guest library are incomplete for a new qualification.
+linker and the 45 guest libraries referenced directly or transitively by
+sudo, libsudo_util and sudoers.so in the pinned CLI build. The
+[Darwin link diagnostic](../../tests/mldr/exec-transition.md) checks this
+list with `--sudoers`. It covers static load commands. Runtime selection
+and libraries opened dynamically still need separate evidence. Earlier
+receipts missing any required path are incomplete for a new qualification.
 The shell is recorded at its installed `/bin/sh` path, hashing the in-prefix target
 when that path is a symlink. Creating it requires clean,
 initialized sources at the expected pins and every required installed file.
