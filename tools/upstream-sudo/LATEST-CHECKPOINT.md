@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check the reader deadline after a sudo alarm
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `ded683c2243e6b3e3ee9cc9b6c16fa5fbda6ef8b`](https://github.com/burdettadam/darling/commit/ded683c2243e6b3e3ee9cc9b6c16fa5fbda6ef8b)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- With unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`,
+  the timer probe now checks that the reader still has its original
+  deadline after SIGALRM. It brackets event registration and the
+  remaining-time query with sudo's clock before consuming the pipe byte.
+- Native Linux and six host bridge cases passed both normally and with
+  ASan/UBSan on the harness. The bridge used cached Darwin objects,
+  syscall and vDSO clocks, and descriptor settings 0, 1024 and 1056.
+  Four private controls detected a dropped reader, a reset deadline,
+  an early deadline and invalid nanoseconds.
+- Both Darwin layouts linked with all 26 timer imports covered, including
+  the loop and pending-event calls. No upstream sudo source changed.
+
+Guest execution, receipt size, returning exec, cancellation and retry,
+child retirement, runtime provider review, installed CLI testing and
+qualification remain open.
+
 ## 2026-12-14 · Preserve socketpair output at the guest descriptor limit
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
