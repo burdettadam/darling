@@ -1,5 +1,28 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check direct Darwin sudo library dependencies
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `a3d3e739093c73b292121d14b485bea68618ed05`](https://github.com/burdettadam/darling/commit/a3d3e739093c73b292121d14b485bea68618ed05)
+retains XNU `fa664bdae3589e9de0e979cca8181db1e9803adf` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The parser link diagnostic now checks the set of direct library names
+  for the CLI and utility independently. Simulating an extra library with
+  no symbol bindings in llvm-objdump output passed all four cases before
+  the change. The diagnostic now rejects all four.
+- Cached Darwin builds of unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` passed both isolated and system
+  layout checks with and without the closefrom probe. The checker covered
+  222 CLI and 131 utility imports. All 36 existing negative controls passed.
+  The cached staging base was `f810128d7feec690f38f55ed6decb31e05319217`.
+
+These are static checks. Live guest returning exec, cancellation and retry,
+child retirement, installed CLI testing, runtime provider review and
+qualification remain open.
+
 ## 2026-12-14 · Report terminal dimensions for console device names
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
