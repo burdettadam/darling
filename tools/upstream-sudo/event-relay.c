@@ -38,6 +38,14 @@ int sudo_debug_instance = SUDO_DEBUG_INSTANCE_INITIALIZER;
 struct plugin_container_list io_plugins = TAILQ_HEAD_INITIALIZER(io_plugins);
 
 bool
+utmp_logout(const char *line, int status)
+{
+    (void)line;
+    (void)status;
+    abort();
+}
+
+bool
 audit_error(const char *name, unsigned int type, const char *message, char * const info[])
 {
     (void)name;
@@ -73,22 +81,9 @@ check_resize(int slave, struct exec_closure *ec)
     siginfo_t info;
     struct winsize actual;
 
-    /* Never send SIGWINCH to a caller's process group. A new session
-       also keeps kernel notifications from a controlling tty separate. */
-    pid_t child = fork();
-    CHECK(child != -1);
-    if (child != 0) {
-        int status;
-        pid_t result;
-        do {
-            result = waitpid(child, &status, 0);
-        } while (result == -1 && errno == EINTR);
-        CHECK(result == child && WIFEXITED(status) && WEXITSTATUS(status) == 0);
-        return;
-    }
-    alarm(3);
-    ec->cmnd_pid = setsid();
-    CHECK(ec->cmnd_pid > 1 && ec->cmnd_pid == getpid());
+    /* No controlling tty until after the explicit SIGWINCH checks. */
+    ec->cmnd_pid = getpgrp();
+    CHECK(ec->cmnd_pid > 1 && ec->cmnd_pid == getpid() && getsid(0) == getpid());
     CHECK(signal(SIGWINCH, SIG_DFL) != SIG_ERR);
     CHECK(sigemptyset(&signals) == 0 && sigaddset(&signals, SIGWINCH) == 0);
     CHECK(sigprocmask(SIG_BLOCK, &signals, &saved) == 0);
@@ -112,7 +107,7 @@ check_resize(int slave, struct exec_closure *ec)
     }
     TAILQ_REMOVE(&io_plugins, &observer, entries);
     CHECK(sigprocmask(SIG_SETMASK, &saved, NULL) == 0);
-    _exit(0);
+    ec->cmnd_pid = -1;
 }
 
 enum { PAGE_BYTES = 4096 };
@@ -200,12 +195,20 @@ check_user_tty(int slave, int out[2], struct io_buffer *iob)
 {
     unsigned char data[512];
     size_t got = 0;
+    struct exec_closure *ec = iob->ec;
 
+    CHECK(ioctl(out[1], TIOCSCTTY, 0) == 0);
+    ec->ppgrp = getpgrp();
+    CHECK(tcgetpgrp(out[1]) == ec->ppgrp);
     CHECK(write(slave, payload, sizeof(data)) == sizeof(data));
+    /* Stop after the read callback. Only sudo's final flush should
+       deliver this pending buffer to the user terminal. */
+    step(iob);
+    CHECK(iob->len > 0 && iob->len == seen && iob->off == 0 && iob->wevent);
     CHECK(close(slave) == 0);
-    while (iob->revent || iob->wevent)
-        step(iob);
-    CHECK(seen == sizeof(data));
+    pty_finish(ec, ec->cstat);
+    CHECK(SLIST_EMPTY(&iobufs) && !ec->term_raw && seen == sizeof(data));
+    CHECK(ec->cstat->type == CMD_INVALID);
     while (got < sizeof(data)) {
         ssize_t n = read(out[0], data + got, sizeof(data) - got);
         CHECK(n > 0);
@@ -218,9 +221,11 @@ static void
 run_relay(bool user_tty)
 {
     struct command_status status = { CMD_INVALID, 0 };
-    struct exec_closure ec = { .cmnd_pid = -1, .cstat = &status };
+    struct command_details details = { 0 };
+    struct exec_closure ec = { .cmnd_pid = -1, .cstat = &status, .details = &details };
     struct io_buffer *iob;
     int master, slave, out[2];
+    int saved_flags = 0, alias = -1;
     struct termios term, saved;
 
     seen = 0;
@@ -230,6 +235,10 @@ run_relay(bool user_tty)
     CHECK(tcsetattr(slave, TCSANOW, &term) == 0);
     if (user_tty) {
         CHECK(openpty(&out[0], &out[1], NULL, NULL, NULL) == 0);
+        saved_flags = fcntl(out[1], F_GETFL);
+        CHECK(saved_flags != -1 && !(saved_flags & O_NONBLOCK));
+        alias = dup(out[1]);
+        CHECK(alias != -1 && fcntl(alias, F_SETFD, FD_CLOEXEC) == 0);
         CHECK(tcgetattr(out[1], &saved) == 0 && (saved.c_lflag & ICANON));
         CHECK(sudo_term_raw(out[1], 0));
         CHECK(tcgetattr(out[1], &term) == 0 && !(term.c_lflag & ICANON));
@@ -246,9 +255,11 @@ run_relay(bool user_tty)
     iob = SLIST_FIRST(&iobufs);
     CHECK(iob != NULL);
     if (user_tty) {
+        CHECK(fcntl(alias, F_GETFL) == (saved_flags | O_NONBLOCK));
         check_resize(slave, &ec);
         check_user_tty(slave, out, iob);
-        CHECK(sudo_term_restore(out[1], false));
+        CHECK(fcntl(out[1], F_GETFL) == saved_flags && fcntl(alias, F_GETFL) == saved_flags);
+        CHECK(fcntl(alias, F_GETFD) == FD_CLOEXEC && close(alias) == 0);
         CHECK(tcgetattr(out[1], &term) == 0);
         CHECK(term.c_iflag == saved.c_iflag && term.c_oflag == saved.c_oflag);
         CHECK(term.c_lflag == saved.c_lflag && term.c_cflag == saved.c_cflag);
@@ -256,10 +267,9 @@ run_relay(bool user_tty)
         CHECK(close(out[1]) == 0);
     } else {
         check_backpressure(slave, master, out, iob);
+        free_io_bufs();
     }
     CHECK(close(out[0]) == 0);
-    SLIST_REMOVE_HEAD(&iobufs, entries);
-    free(iob);
     sudo_ev_base_free(ec.evbase);
 }
 
@@ -271,7 +281,23 @@ main(void)
     for (size_t i = 0; i < sizeof(payload); i++)
         payload[i] = (unsigned char)(i * 31 + i / PAGE_BYTES);
     run_relay(false);
-    run_relay(true);
-    puts("PASS sudo PTY relay resized, resumed, drained after EOF and retained the user terminal");
+    /* Give the relay its own session for SIGWINCH and foreground cleanup.
+       Closing the private controlling terminal can generate SIGHUP. */
+    pid_t child = fork();
+    CHECK(child != -1);
+    if (child == 0) {
+        alarm(3);
+        CHECK(setsid() == getpid());
+        CHECK(signal(SIGHUP, SIG_IGN) != SIG_ERR);
+        run_relay(true);
+        _exit(0);
+    }
+    int status;
+    pid_t result;
+    do {
+        result = waitpid(child, &status, 0);
+    } while (result == -1 && errno == EINTR);
+    CHECK(result == child && WIFEXITED(status) && WEXITSTATUS(status) == 0);
+    puts("PASS sudo PTY relay resized, flushed queued output and restored the foreground terminal");
     return 0;
 }
