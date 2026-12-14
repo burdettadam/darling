@@ -1,5 +1,35 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Preserve native phase deadlines across signal interruptions
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `fadca263bd14031c7ba5e2631e6382f24e35e0b5`](https://github.com/burdettadam/darling/commit/fadca263bd14031c7ba5e2631e6382f24e35e0b5)
+retains XNU `a717f0808e7ed39bff787b5f5e5be2ab1bce37e4` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- A real signal interrupted the native phase wait and left the expected B
+  byte unread. [The fixture](initial-macho/initial_macho_test.cpp) now
+  retries interrupted poll and read calls against one monotonic deadline.
+  The original byte checks, release order and time limits remain in place.
+- [Host controls](initial-macho/test-native-returning-send.sh) exercised
+  interrupted B and R releases, wrong input, EOF, deadline exhaustion and
+  six BindSent scenarios with GCC, Clang and ASan/UBSan. A silent pipe
+  timed out after 120 ms despite 12 signal interruptions.
+- Five local controller trials used the native wait helper and Linux pipes
+  with a real E2BIG and same-child retry. Five wrong errors and five missing
+  cancellations each prevented retry. The Server stages were modeled.
+- All 305 focused checks passed. The changed translation unit compiled and
+  linked with cached native objects. Only initial_macho_test.cpp changed
+  among 90 VM inputs. The digest is
+  `49fac94a414be2d9438ab47e786c6e24ea61515a271f416a909181822d839f09`.
+
+No guest or installed sudo ran. The earlier hosted failure cannot be attributed
+to an interrupted wait. Live receipt size, returning exec, cancellation and
+retry, child retirement, installed CLI testing, provider review and
+qualification remain open.
+
 ## 2026-12-14 · Retain queued diagnostic output on a failed actor record
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
