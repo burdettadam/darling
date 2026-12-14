@@ -746,6 +746,17 @@ class ExactDetailCompaction(unittest.TestCase):
         # and Server budgets alongside the 48 KiB initial Mach-O failure.
         self.check_namespace_roundtrip(original, other=27708 + (48 + 28) * 1024, expect_overflow=True)
 
+    def test_partly_grouped_commands_fit_alongside_publication_records(self):
+        original = self.source_shaped_receipt(object_count=6, retired_attempts=7)
+        for index, row in enumerate(original['cases'].values()):
+            self.add_process_records(row, index)
+            # Match publish_native's per-installation pending name. Keep the
+            # entire publication receipt alongside the retirement probes.
+            suffix = api.backing.sha256(row['name'].encode())[:32]
+            row['selector']['publication'].update(format=1, kind='darling-composefs-selection-result',
+                pending_name='.selection-pending-' + suffix)
+        self.check_namespace_roundtrip(original, other=27708 + (48 + 28) * 1024, expect_overflow=True)
+
     def check_full_retirement_namespace(self, count, *, precise_timings=False, processes=False):
         original = self.source_shaped_receipt(object_count=count, retired_attempts=26)
         if processes:

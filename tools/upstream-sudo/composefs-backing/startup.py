@@ -290,22 +290,34 @@ def _pack_inline_commands(value, *, probe_rows=False):
     return {**value, 'cases': cases, 'command_lists': _compressed_list(raw)}
 
 
-def fit_startup_details(value, budget):
-    """Try lossless provenance packing against the remaining namespace budget."""
-    original = expanded_details(value)
+def _startup_layouts(value, original, budget):
+    metadata = None
     for grouping in ('commands', 'metadata', 'frequency'):
         candidate = compact_details(dict(original), grouping=grouping)
         table = candidate['detail_table']
         if len(table) > MAX_DETAIL_ENTRIES or len(encoded(table)) > MAX_RESULT:
-            return value
+            return
         level = zlib.Z_BEST_COMPRESSION if grouping == 'frequency' else zlib.Z_DEFAULT_COMPRESSION
         compact_detail_table(candidate, budget=budget, level=level)
         if grouping == 'commands' and len(encoded(candidate)) > budget:
             candidate = _pack_inline_commands(value)
+        if grouping == 'metadata':
+            metadata = candidate
         if grouping == 'frequency' and len(encoded(candidate)) > budget:
-            # Last resort when even the intermediate inline records are too
-            # large. Keep every probe value and omit only repeated field names.
+            # Keep every probe value and omit only repeated field names.
             candidate = _pack_inline_commands(candidate, probe_rows=True)
+        yield candidate
+    # Grouping instance and publication records can push some command
+    # lists back inline. Try those lists last to preserve existing encodings.
+    # The decoder restores this intermediate layout before expanding details.
+    if metadata is not None and len(encoded(metadata)) <= MAX_RESULT:
+        yield _pack_inline_commands(metadata)
+
+
+def fit_startup_details(value, budget):
+    """Try lossless provenance packing against the remaining namespace budget."""
+    original = expanded_details(value)
+    for candidate in _startup_layouts(value, original, budget):
         if len(encoded(candidate)) <= budget:
             require(encoded(expanded_details(candidate)) == encoded(original),
                     'startup command regrouping changed measured evidence')
