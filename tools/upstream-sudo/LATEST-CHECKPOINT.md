@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Darwin descriptor masks in event waits
+
+[Darling `a9284e11f8700a6c4ba6cb17bf25cba296b209a2`](https://github.com/burdettadam/darling/commit/a9284e11f8700a6c4ba6cb17bf25cba296b209a2)
+pins [XNU `9b6fa9c0f61cb59559b87ced733377e1d35f39d1`](https://github.com/burdettadam/darling-xnu/commit/9b6fa9c0f61cb59559b87ced733377e1d35f39d1).
+Server remains `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+Darwin defines fd_mask as 32 bits. The upstream select backend allocates
+its sets in those units. On Linux x86_64, rounding the guest transfer to
+a native word changed the next queued request. Sixteen of 64 pipe waits
+lost readiness on the previous pin. The adapter now keeps native padding
+private and reuses counted transfers for the additional staging.
+
+Run `sh darling/tests/select-masks/run-host.sh` in XNU on Linux x86_64
+with descriptor 1024 available. All 64 waits, interruption and short
+input passed normally and under ASan/UBSan. The existing PTY hangup
+test also passed in both modes. Counted memory (39), read dispatch (36),
+selected retry (18), returning contracts (10) and startup transport (49)
+passed locally.
+
+The unchanged sudo event loop now has a Linux replay using Darwin's
+public descriptor macros and 32-bit allocations. Both select and pselect
+passed 393 checks each in ordinary and sanitized runs. The fixture uses
+a controlled syscall bridge and host libc. Target linking, live guest
+event handling, returning exec, cancellation/retry, retirement and full
+qualification remain open. Production sudo and privilege activation
+stay disabled pending qualification and review.
+
 ## 2026-12-14 · Darwin event backend
 
 [Darling `874b8d1514793c04d3bc869a149d283df47c14d9`](https://github.com/burdettadam/darling/commit/874b8d1514793c04d3bc869a149d283df47c14d9)
