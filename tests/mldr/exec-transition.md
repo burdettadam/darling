@@ -202,6 +202,12 @@ accessors, the name routines and `getopt_long`. All parser imports must
 also have an export in the utility dylib or the relevant libSystem providers.
 These include `libsystem_malloc` and `libsystem_kernel`. For libc string
 aliases the checker follows the renamed symbol to `libsystem_platform`.
+The parser skips user information collection, so the checker also inspects
+the CLI and utility directly. It requires the CLI's `sudo_gethostname_v1`
+import and matching utility export, the utility's `gethostname` import,
+and libc's `__sysctl` import from the kernel interface. It checks the
+staged exports for those symbols, `sysctl`, `sysconf`, `getcwd`,
+`getrlimit` and the 64-bit inode variants of `stat` and `fstat`.
 Keep those libraries in the build prefix. The check does not use an
 installed guest filesystem.
 The four fixture functions for interfaces, tracing and garbage collection

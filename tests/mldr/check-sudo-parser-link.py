@@ -26,13 +26,16 @@ def direct_exports(rows):
 def check_startup(root, cli, probe, utility, imports, *, regression=None):
     """Check the staged export chain without assuming flat namespace resolution."""
     system = '/usr/lib/libSystem.B.dylib'
+    libc = '/usr/lib/system/libsystem_c.dylib'
     providers = {
         '/usr/lib/system/libdyld.dylib': {'_NXArgc', '_NXArgv', '_environ', '___progname'},
         '/usr/lib/system/libsystem_malloc.dylib': set(),
-        '/usr/lib/system/libsystem_kernel.dylib': set(),
-        '/usr/lib/system/libsystem_c.dylib': {
+        '/usr/lib/system/libsystem_kernel.dylib': {
+            '___sysctl', '_getrlimit', '_stat$INODE64', '_fstat$INODE64'},
+        libc: {
             '__NSGetArgc', '__NSGetArgv', '__NSGetEnviron', '__NSGetProgname',
-            '_getprogname', '_setprogname', '_getopt_long'},
+            '_getprogname', '_setprogname', '_getopt_long',
+            '_getcwd', '_gethostname', '_sysconf', '_sysctl'},
     }
     paths = [cli, probe, utility]
     if regression is not None:
@@ -48,6 +51,19 @@ def check_startup(root, cli, probe, utility, imports, *, regression=None):
     reexports = {row.partition(' (')[0] for row in inspect(umbrella, '--dylibs-used')
                  if row.endswith(', reexport)')}
     available = direct_exports(inspect(utility, '--exports-trie'))
+    # The parser probe does not collect user information. Check these
+    # imports on the actual binaries before merging the provider sets.
+    hostname = '_sudo_gethostname_v1'
+    if hostname not in available:
+        raise ValueError(f'{utility.name}: missing export {hostname}')
+    common = {'_sysconf', '_stat$INODE64', '_fstat$INODE64'}
+    for path, required in (
+            (cli, common | {hostname, '_getcwd', '_getrlimit', '_sysctl'}),
+            (utility, common | {'_gethostname'}),
+            (root / libc.lstrip('/'), {'___sysctl'})):
+        missing = required - symbols(path, '-u')
+        if missing:
+            raise ValueError(f'{path.name}: missing startup imports {sorted(missing)}')
     for name, required in providers.items():
         path = root / name.lstrip('/')
         if name not in reexports or inspect(path, '--dylib-id') != [name]:
@@ -58,12 +74,12 @@ def check_startup(root, cli, probe, utility, imports, *, regression=None):
         if missing:
             raise ValueError(f'{name}: missing startup exports {sorted(missing)}')
         available.update(exports)
-        if path.name == 'libsystem_c.dylib':
+        if name == libc:
             available.update(platform_aliases(root, path, rows, imports))
     label = 'probe' if regression is not None else 'parser'
     if imports - available:
         raise ValueError(f'missing staged {label} exports {sorted(imports - available)}')
-    print(f'Darling startup symbols and {len(imports)} {label} imports covered, link only')
+    print(f'Darling startup, user information and {len(imports)} {label} imports covered, link only')
 
 
 def platform_aliases(root, libc, rows, imports):
