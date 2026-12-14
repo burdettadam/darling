@@ -1,5 +1,35 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Process signal masks and child notifications
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. No guest or sudo executable ran.
+
+[Darling `98109a197a1e54d6045fad8741c896b56db41f15`](https://github.com/burdettadam/darling/commit/98109a197a1e54d6045fad8741c896b56db41f15)
+pins [XNU `7186cb26402a8a2e6c68b276659fbae6e7fa2754`](https://github.com/burdettadam/darling-xnu/commit/7186cb26402a8a2e6c68b276659fbae6e7fa2754).
+Server remains at `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Sudo blocks a full signal set during non-PTY startup and event handling.
+  Darling's sigprocmask could block and report the Linux stand-in for
+  SIGSTOP. It now shares sigaction's filter for SIGKILL and SIGSTOP on
+  input and output. The underlying signal mapping is unchanged.
+- Seven host mask discrepancies fell to zero. Ten ordinary and ten
+  sanitized runs checked native and reported masks, pending delivery,
+  and restoration. The expanded target sigpending test linked.
+- Host replays passed 240 ordinary and 480 instrumented sanitized trials.
+  A separate sanitized run failed a pipe-count assertion. In 96 controlled
+  terminal handoffs, waiting for exit before the next waitpid let one
+  callback collect both stop and exit after one pipe read. All 96 verified
+  status, reaping and cleanup. Two reads are not guaranteed. The earlier
+  failure lacked detailed counts and its cause remains unconfirmed.
+- Rebuilt both kernel and dyld profiles and unchanged sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`. All 17 outputs retained
+  the same 2,051 matched imports across 46 library inputs.
+
+Guest stop reasons, returning exec, cancellation/retry and retirement
+still need verification. The installed manifest, credential-provider
+review and unmodified sudo runtime qualification remain open.
+
 ## 2026-12-14 · Saved signal masks and repeated suspension
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
