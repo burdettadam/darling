@@ -258,7 +258,7 @@ PROBE_FIELDS = ('label', 'argv', 'returncode', 'stderr', 'terminal_observed',
 MAX_PROBE_ROWS = 2 + 2 * 2 + 26 + 1
 
 
-def _pack_inline_commands(value, *, probe_rows=False):
+def _pack_inline_commands(value, *, probe_rows=False, retry_budget=None):
     # Late retirement can fill the flat table before all command lists fit.
     # Keep the table unchanged. Only move the remaining inline lists, which
     # can still contain references to the same flat provenance entries.
@@ -287,7 +287,14 @@ def _pack_inline_commands(value, *, probe_rows=False):
     raw = encoded(lists)
     if len(raw) > MAX_RESULT:
         return value
-    return {**value, 'cases': cases, 'command_lists': _compressed_list(raw)}
+    packed = {**value, 'cases': cases, 'command_lists': _compressed_list(raw)}
+    # Mixed retirement histories can leave most probe rows in this second
+    # envelope. Retry only after the last ordinary layout misses the budget.
+    if retry_budget is not None and len(encoded(packed)) > retry_budget:
+        smaller = _compressed_list(raw, level=zlib.Z_BEST_COMPRESSION)
+        if len(smaller['data']) < len(packed['command_lists']['data']):
+            packed['command_lists'] = smaller
+    return packed
 
 
 def _startup_layouts(value, original, budget):
@@ -308,7 +315,8 @@ def _startup_layouts(value, original, budget):
             # Mixed retirement delays can fill the table with probe lists.
             # Only those lists have a second envelope, so the last attempt
             # reserves table space for launch arguments before probe lists.
-            candidate = _pack_inline_commands(candidate, probe_rows=True)
+            candidate = _pack_inline_commands(candidate, probe_rows=True,
+                retry_budget=budget if grouping == 'launches' else None)
         yield candidate
         # Preserve the existing fallback for partly grouped lists before
         # trying a different order for the limited flat table.

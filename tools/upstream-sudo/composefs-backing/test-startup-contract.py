@@ -791,6 +791,21 @@ class ExactDetailCompaction(unittest.TestCase):
                 child_guard_fds=[8], startup_process_fds=[9])
         self.check_namespace_roundtrip(original, other=27708 + (48 + 28) * 1024, expect_overflow=True)
 
+    def test_final_probe_envelope_fits_a_tight_namespace(self):
+        original = self.publication_receipt(range(27 - len(api.CASES), 27))
+        for index, row in enumerate(original['cases'].values()):
+            for number, command in enumerate(row['commands']):
+                command['elapsed_ms'] = round(10.003 + index * 0.057 + number / 100, 3)
+        # Measure the last layout with the ordinary command compressor.
+        # Reserve one more byte for failure details than that layout permits.
+        launch = api.compact_details(dict(original), grouping='launches')
+        api.compact_detail_table(launch, budget=0, level=api.zlib.Z_BEST_COMPRESSION)
+        ordinary = api._pack_inline_commands(launch, probe_rows=True)
+        self.assertIn('command_lists', ordinary)
+        size = len(api.encoded(ordinary))
+        self.assertEqual(api._pack_inline_commands(launch, probe_rows=True, retry_budget=size), ordinary)
+        self.check_namespace_roundtrip(original, other=250 * 1024 - 48 * 1024 - (size - 1), expect_overflow=True)
+
     def check_full_retirement_namespace(self, count, *, precise_timings=False, processes=False):
         original = self.source_shaped_receipt(object_count=count, retired_attempts=26)
         if processes:
