@@ -10,6 +10,7 @@
 
 void selected_pending(uint64_t identity, uint64_t attempt, int image, int environment);
 int selected_cancel(uint64_t identity, uint64_t attempt, int listener);
+bool check_retry_stack(size_t argc, char** argv, size_t envc, char** envp);
 
 #define LINUX_SC_PAGESIZE 30
 long native_sysconf(int name) {
@@ -83,7 +84,7 @@ static bool guest_entries_absent(const char* const* env) {
 }
 
 /* Like mldr, release the inherited descriptor before using the guest strings. */
-static bool restore_retry_environment(int fd) {
+static bool restore_retry_environment(int fd, size_t argc, char** argv) {
     char** restored = NULL;
     size_t count = 0;
     if (fd < 3) return false;
@@ -95,6 +96,7 @@ static bool restore_retry_environment(int fd) {
         restored[count] == NULL;
     for (size_t i = 0; matches && i < count; ++i)
         matches = restored[i] && !strcmp(restored[i], retry_environment[i]);
+    if (matches) matches = check_retry_stack(argc, argv, count, restored);
     free(restored);
     return matches;
 }

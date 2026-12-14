@@ -66,16 +66,36 @@ static uintptr_t stack_word(const void* stack, size_t index, bool big_endian) {
 #endif
 }
 
-static void run_case(bool emulated, bool dylinker, bool big_endian) {
+static bool vector_matches(const void* stack, size_t cursor, bool big_endian,
+        char* const* original, size_t count, uintptr_t limit) {
+    for (size_t i = 0; i < count; ++i) {
+        uintptr_t pointer = stack_word(stack, cursor + i, big_endian);
+#if MLDR_METADATA_32
+        /* The guest needs its own low-address copy, including each NUL. */
+        size_t length = strlen(original[i]) + 1;
+        if (pointer < (uintptr_t)stack || pointer >= limit || length > limit - pointer ||
+            memcmp((const void*)pointer, original[i], length)) return false;
+#else
+        (void)limit;
+        if (pointer != (uintptr_t)original[i]) return false;
+#endif
+    }
+    return stack_word(stack, cursor + count, big_endian) == 0;
+}
+
+static void run_case(bool emulated, bool dylinker, bool big_endian, struct load_results input) {
     const size_t size = 1 << 20;
     void* memory = mmap((void*)0x30000000, size, PROT_READ | PROT_WRITE,
         MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (memory == MAP_FAILED || (MLDR_METADATA_32 && (uintptr_t)memory + size > UINT32_MAX)) abort();
     memset(memory, 0xa5, size);
-    char* arguments[] = {"guest", NULL};
-    char* environment[] = {"KEY=value", NULL};
+    /* setup_stack32 relocates strings by rewriting the pointer arrays. */
+    char* arguments[input.argc + 1];
+    char* environment[input.envc + 1];
+    memcpy(arguments, input.argv, sizeof(arguments));
+    memcpy(environment, input.envp, sizeof(environment));
     struct load_results lr = {.stack_top = (uintptr_t)memory + size, .stack_map_size = size,
-        .argv = arguments, .argc = 1, .envp = environment, .envc = 1, .kernfd = 19,
+        .argv = arguments, .argc = input.argc, .envp = environment, .envc = input.envc, .kernfd = 19,
         .mh = 0x1234, .has_dylinker = dylinker, .exec_path_is_guest = true,
         .root_path = "/private/runtime", .root_path_length = 16};
 #if MLDR_METADATA_32
@@ -95,8 +115,14 @@ static void run_case(bool emulated, bool dylinker, bool big_endian) {
 #endif
     const void* stack = (const void*)(uintptr_t)lr.stack_top;
     size_t first = !MLDR_METADATA_32 && emulated && !dylinker ? 0 : 1;
-    CHECK(stack_word(stack, first, big_endian) == 1, "argument count follows the selected Mach header layout");
-    size_t cursor = first + 1 + 2 + 2;
+    CHECK(stack_word(stack, first, big_endian) == input.argc, "argument count follows the selected Mach header layout");
+    size_t cursor = first + 1;
+    CHECK(vector_matches(stack, cursor, big_endian, input.argv, input.argc, (uintptr_t)memory + size),
+        "argument order and terminator survive stack construction");
+    cursor += input.argc + 1;
+    CHECK(vector_matches(stack, cursor, big_endian, input.envp, input.envc, (uintptr_t)memory + size),
+        "environment order and terminator survive stack construction");
+    cursor += input.envc + 1;
     size_t count = 0, sizes = 0, tsds = 0, paths = 0;
     bool size_matches = false, tsd_matches = false;
     uintptr_t pointer;
@@ -128,15 +154,32 @@ static void run_case(bool emulated, bool dylinker, bool big_endian) {
     munmap(memory, size);
 }
 
-int main(void) {
-#if MLDR_METADATA_32
-    run_case(true, true, false);
-    run_case(true, true, true);
+#ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
+bool check_retry_stack(size_t argc, char** argv, size_t envc, char** envp) {
+    run_case(false, true, false, (struct load_results){.argc = argc, .argv = argv, .envc = envc, .envp = envp});
+    return failures == 0;
+}
 #else
-    run_case(false, true, false);
-    run_case(true, true, false);
-    run_case(true, false, false);
+static void run_layouts(struct load_results input) {
+#if MLDR_METADATA_32
+    run_case(true, true, false, input);
+    run_case(true, true, true, input);
+#else
+    run_case(false, true, false, input);
+    run_case(true, true, false, input);
+    run_case(true, false, false, input);
 #endif
+}
+
+int main(void) {
+    char* basic_args[] = {"guest", NULL};
+    char* basic_env[] = {"KEY=value", NULL};
+    char* args[] = {"guest name", "", "two words", "a\tb", "caf\xc3\xa9", NULL};
+    char* env[] = {"DUP=one", "EMPTY=", "TEXT=a b", "DUP=two", NULL};
+    run_layouts((struct load_results){.argc = 1, .argv = basic_args, .envc = 1, .envp = basic_env});
+    run_layouts((struct load_results){.argc = sizeof(args) / sizeof(*args) - 1, .argv = args,
+        .envc = sizeof(env) / sizeof(*env) - 1, .envp = env});
     printf("stack metadata checks=%u failures=%u\n", checks, failures);
     return failures ? 1 : 0;
 }
+#endif

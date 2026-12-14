@@ -123,7 +123,13 @@ def main():
             mldr = loader / "mldr.c"
             (work / "selected_environment.inc").write_text(
                 extract(mldr.read_text(), mldr, ("read_selected_environment",)))
-            command += ["-iquote", str(loader), str(loader / "initial_image.c")]
+            config = (root / "src/include/darling-config.h.in").read_text()
+            system_root = re.search(r"(?m)^#define SYSTEM_ROOT .+$", config)
+            if not system_root:
+                raise ValueError("missing source-tree SYSTEM_ROOT declaration")
+            (work / "darling-config.h").write_text(system_root[0] + "\n")
+            command += ["-iquote", str(loader), str(loader / "initial_image.c"),
+                        str(root / "tests/mldr/stack_metadata.c")]
             # Only sysconf is needed from the guest's native library interface.
             override = work / "override/darling/emulation/linux_premigration"
             override.mkdir(parents=True)

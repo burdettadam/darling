@@ -1087,7 +1087,7 @@ static int kernel_retry(void) {
     char pid[32], identity[64];
     snprintf(pid, sizeof(pid), "%ld", (long)getpid());
     retry_identity(identity, sizeof(identity), &fixture_identity);
-    const char* retry[] = {"guest-program", pid, identity, NULL};
+    const char* retry[] = {"guest-program", pid, identity, "", "two words", "caf\xc3\xa9", NULL};
     (void)sys_execve("/guest/program", retry, retry_environment);
     fprintf(stderr, "FAIL: short retry returned to the predecessor\n");
     return 1;
@@ -1095,9 +1095,12 @@ static int kernel_retry(void) {
 
 static int check_kernel_retry(int argc, char** argv) {
     char pid[32], identity[64];
+    if (argc != 7) setup_failure("retry argument count including the loader prefix");
     snprintf(pid, sizeof(pid), "%ld", (long)getpid());
-    CHECK(argc == 4 && !strcmp(argv[1], "guest-program") && !strcmp(argv[2], pid),
+    CHECK(!strcmp(argv[1], "guest-program") && !strcmp(argv[2], pid),
         "short retry reaches the host test image with the same pid and fresh arguments");
+    CHECK(!strcmp(argv[4], "") && !strcmp(argv[5], "two words") && !strcmp(argv[6], "caf\xc3\xa9"),
+        "empty, spaced and UTF-8 arguments reach the replacement intact");
     dserver_exec_transition_t transition;
     bool present;
     CHECK(dserver_exec_transition_from_env((const char* const*)environ, &transition, &present) &&
@@ -1109,14 +1112,14 @@ static int check_kernel_retry(int argc, char** argv) {
         !present || fstat(image, &st) != 0) setup_failure("retry image handoff");
     retry_identity(identity, sizeof(identity), &st);
     uint32_t magic;
-    CHECK(argc == 4 && !strcmp(argv[3], identity) && (fcntl(image, F_GETFL) & O_ACCMODE) == O_RDONLY &&
+    CHECK(!strcmp(argv[3], identity) && (fcntl(image, F_GETFL) & O_ACCMODE) == O_RDONLY &&
         pread(image, &magic, sizeof(magic), 0) == sizeof(magic) && magic == MH_MAGIC_64,
         "the short retry inherits the original read-only classification image");
 #ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
     int snapshot;
     CHECK(dserver_exec_environment_from_env((const char* const*)environ, &snapshot, &present) &&
-        present && restore_retry_environment(snapshot),
-        "the loader restores the ordered retry vector after closing the snapshot");
+        present && restore_retry_environment(snapshot, (size_t)argc - 1, argv + 1),
+        "the loader restores the ordered retry vector and builds the host test stack after closing the snapshot");
     CHECK(guest_entries_absent((const char* const*)environ),
         "the replacement inherits only the fresh sealed guest environment outside native variables");
 #ifdef DARLING_TEST_OBSERVED_RETRY

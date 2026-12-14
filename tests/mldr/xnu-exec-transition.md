@@ -150,12 +150,20 @@ size, formatting and Linux syscall interface.
   including empty values, whitespace and repeated names in order. Neither
   native exec receives the guest entries as environment variables.
 
-The replacement uses the extracted `read_selected_environment` from
-`src/startup/mldr/mldr.c` and the seal validator from `initial_image.c`.
-It closes the snapshot before comparing the restored strings, their order
-and the final null pointer with the retry vector. It also checks that the
-native environment remains separate. This exercises the loader's reader
-in a host process. The full guest loader still requires the fixed VM.
+The replacement checks empty, spaced and UTF-8 arguments. It uses the
+extracted `read_selected_environment` from `src/startup/mldr/mldr.c` and
+the seal validator from `initial_image.c`. It closes the snapshot before
+comparing the restored strings, their order and the final null pointer
+with the retry vector. It also checks that the native environment remains
+separate.
+
+The host fixture skips the loader prefix in the received argument array
+and passes those arguments and the restored environment to the actual
+64-bit stack builder. The stack checks cover the argument count, both
+pointer arrays, their terminators and the following Apple metadata.
+`run-exec-transition.py` also exercises these checks for the 32-bit
+layouts, comparing relocated strings in guest memory. The full guest
+loader and guest entry still require the fixed VM.
 
 The fixture sets up a single pending attempt and uses the Server's
 `ReadableObject::pin` for its own image reference and, after successful Bind,
