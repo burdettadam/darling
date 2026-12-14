@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Fit more late retirement diagnostics
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `7791b8e87a39fd386a6a49faea974691a6b68e3b`](https://github.com/burdettadam/darling/commit/7791b8e87a39fd386a6a49faea974691a6b68e3b)
+retains XNU `4f3ba31ef4f63056a6a449cbe1cc84fc55204f20` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- When the existing layouts cannot fit, the encoder tries grouping instance
+  and selector publication records before long command lists. It uses the
+  same flat references, decoder, size limits and exact restoration check.
+- All 174 focused test executions passed, including the extended seven-object
+  model with 26 retirement checks and a 48 KiB returning failure.
+- A separate local replay used historical data with a simulated clock and
+  probe responses in the retirement loop. With 24 and 25 observations per
+  case, startup fell from 164,897 and 168,567 bytes to 159,332 and 162,440.
+  Both namespaces restored exactly with a modeled 48 KiB failure. The
+  22-observation encoding stayed unchanged. At 26 observations the fallback
+  still needs 166,210 bytes and the 163,840-byte limit rejects the result.
+  These simulations do not recover the missing hosted receipt.
+
+Live guest returning exec, cancellation and retry, child retirement,
+installed CLI testing, provider review and qualification remain open.
+
 ## 2026-12-14 · Reclaim unused startup detail space
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
