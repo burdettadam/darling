@@ -114,10 +114,24 @@ extern "C" int selected_cancel(uint64_t identity, uint64_t attempt, int listener
             "PASS explicit cancellation retires the refused Bind before the listener");
         process.reset();
     } else if (listenerFirst) {
-        std::puts("PASS listener retires both bound descriptors before explicit cancellation and retry");
+        std::puts("PASS listener retires both bound descriptors before explicit cancellation");
     } else {
-        std::puts("PASS explicit cancellation retires both bound descriptors before retry");
+        std::puts("PASS explicit cancellation retires both bound descriptors before the listener");
         delayedListener = attempt;
     }
     return result;
+}
+
+// The error-reporting child exits instead of publishing a second attempt.
+extern "C" void selected_finish_failure(uint64_t attempt) {
+    require(process && process->_lastExecAttempt == attempt &&
+        (!delayedListener || delayedListener == attempt), "unexpected terminal attempt");
+    if (delayedListener) {
+        process->noteExecFailed(delayedListener);
+        delayedListener = 0;
+    }
+    require(!process->_pendingSelectedExec && process->_pendingExecAttempts.empty() &&
+        !process->_execImageSequence && !lockedCloses, "pending state after terminal exec failure");
+    process.reset();
+    std::puts("PASS terminal failure retires the selected attempt without a retry");
 }

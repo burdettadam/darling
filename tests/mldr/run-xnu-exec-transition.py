@@ -103,7 +103,7 @@ def main():
                         help="exercise the selected ordinary caller and real environment capture")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--sudo-monitor", action="store_true",
-                      help="run either ordinary retry profile under native sudo monitor callbacks")
+                      help="check terminal exec failure and a separate retry under sudo monitor callbacks")
     mode.add_argument("--error-socket", action="store_true",
                       help="check exec errno delivery and close-on-exec during selected retry")
     mode.add_argument("--observe-retry", action="store_true",

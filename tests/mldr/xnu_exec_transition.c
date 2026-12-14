@@ -1025,7 +1025,7 @@ static void retry_identity(char* output, size_t size, const struct stat* image) 
 
 /* Run in a separate invocation so both calls use the very same predecessor.
  * The real kernel error must make it through sys_execve before any retry. */
-static int kernel_retry(int monitor_fd) {
+static int kernel_retry(int monitor_fd, bool report_error) {
     struct stat before, after;
     if (monitor_fd >= 0 && (fstat(monitor_fd, &before) || !S_ISSOCK(before.st_mode) ||
             fcntl(monitor_fd, F_GETFD) != FD_CLOEXEC))
@@ -1092,7 +1092,7 @@ static int kernel_retry(int monitor_fd) {
     }
 #ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
     CHECK(binds == 1 && fcntl(bound_environment, F_GETFD) < 0 && errno == EBADF,
-        "kernel return retires the first bound environment before retry");
+        "kernel return retires the first bound environment");
 #endif
     CHECK(observed.cancel_rpc_calls == 1 && observed.cancelled_identity == observed.identity &&
         observed.cancelled_attempt == 1 && observed.cancel_rpc_after_cleanup &&
@@ -1103,14 +1103,20 @@ static int kernel_retry(int monitor_fd) {
     // Retire only the peer copies. Do not reset caller observations or the image.
     if (close(server_read) || close(server_image)) setup_failure("retire first peer copies");
     server_read = server_image = -1;
+    // Undo the fixture bias on the checked result, not errno left by cleanup.
+    int exec_error = (int)(-result - 1000);
+    if (report_error) {
+#ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
+        selected_finish_failure(observed.attempt);
+#endif
+        return exec_error;
+    }
 #ifdef DARLING_TEST_OBSERVED_RETRY
     observer_gate(STDERR_FILENO, 'C', 'R');
 #elif defined(DARLING_TEST_SUDO_MONITOR)
     // Keep the predecessor alive until the monitor checks its error socket.
     observer_gate(STDIN_FILENO, 'C', 'R');
 #elif defined(DARLING_TEST_EXEC_ERROR_SOCKET)
-    // Undo the fixture's errno bias only after checking the real kernel return.
-    int exec_error = (int)(-result - 1000);
     if (fcntl(error_socket, F_GETFD) != FD_CLOEXEC ||
         send(error_socket, &exec_error, sizeof(exec_error), 0) != sizeof(exec_error) ||
         recv(error_socket, &start, 1, 0) != 1 || start != 'R')
@@ -1206,10 +1212,10 @@ int main(int argc, char** argv) {
     if (snprintf(fixture_path, sizeof(fixture_path), "%s/image", argv[1]) >= (int)sizeof(fixture_path) ||
         snprintf(retired_path, sizeof(retired_path), "%s/retired", argv[1]) >= (int)sizeof(retired_path)) setup_failure("fixture path");
 #ifdef DARLING_TEST_SUDO_MONITOR
-    extern int run_sudo_monitor(int (*caller)(int));
+    extern int run_sudo_monitor(int (*caller)(int, bool));
     if (retry) return run_sudo_monitor(kernel_retry);
 #else
-    if (retry) return kernel_retry(-1);
+    if (retry) return kernel_retry(-1, false);
 #endif
     version_and_path_rejection();
     managed_carrier_and_error();

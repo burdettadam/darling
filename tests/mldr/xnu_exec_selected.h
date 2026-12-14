@@ -11,6 +11,7 @@
 
 void selected_pending(uint64_t identity, uint64_t attempt, int image, int environment);
 int selected_cancel(uint64_t identity, uint64_t attempt, int listener, bool listener_first);
+void selected_finish_failure(uint64_t attempt);
 bool check_retry_stack(size_t argc, char** argv, size_t envc, char** envp);
 
 #define LINUX_SC_PAGESIZE 30

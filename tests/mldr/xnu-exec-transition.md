@@ -131,13 +131,23 @@ python3 -I -B tests/mldr/run-xnu-exec-transition.py --sudo-monitor --selected-re
 ```
 
 This optional mode links [the monitor fixture](../../tools/upstream-sudo/event-monitor.c)
-into the retry binary. The forked child calls the XNU fixture directly so
-no intermediate exec can close the monitor socket. It checks socket identity
-and FD_CLOEXEC across E2BIG before retrying. After cancellation and cleanup
+into the retry binary. Two separate children call the XNU fixture directly
+so no intermediate exec can close the monitor socket. Both check socket
+identity and FD_CLOEXEC across E2BIG.
+
+The first child reads the foreground startup byte, runs the oversized
+invocation and reports the native errno after rollback. It exits without
+retrying. In the selected profile, any delayed failure notification must
+leave no pending attempt. The host waits for exit with `waitid(WNOWAIT)`
+before dispatch so both the error and the exit are ready. Sudo's monitor
+must reap the child and the parent callback must receive `CMD_ERRNO` with
+`E2BIG` even though the exit status is also available.
+
+The second child exercises the retry. After cancellation and cleanup
 the predecessor sends `C` over the separate socket on stdin and waits for
 `R`. Before releasing it, the monitor requires the error event to be
 pending and a nonblocking peek to report an open socket with no data.
-Returning from the retry routine always fails. The replacement checks its
+Returning from this retry always fails. The replacement checks its
 PID, arguments, attempt and image.
 The monitor announces the child PID. After checking its image, the
 replacement reports readiness over a separate socket on stdin and waits.

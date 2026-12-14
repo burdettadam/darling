@@ -46,7 +46,7 @@ terminate_command(pid_t pid, bool group)
     abort();
 }
 
-enum scenario { REPORT_ERROR, DIRECT_EXIT, RETRY, CALLER_RETRY };
+enum scenario { REPORT_ERROR, DIRECT_EXIT, RETRY, CALLER_ERROR, CALLER_RETRY };
 
 /* Stopped jobs, tracing, plugins and I/O scheduling are outside these cases. */
 int exec_ptrace_seize(pid_t child) { abort(); }
@@ -125,14 +125,15 @@ replacement_ready(int fd, enum scenario scenario, pid_t child)
 }
 
 static void
-run_case(enum scenario scenario, char *large, int (*caller)(int))
+run_case(enum scenario scenario, char *large, int (*caller)(int, bool))
 {
     struct command_details details = { .command = probe_path };
     struct command_status status = { CMD_INVALID, 0 }, received;
     struct monitor_closure mc;
     const bool retry = scenario == RETRY || scenario == CALLER_RETRY;
+    const bool report = scenario == REPORT_ERROR || scenario == CALLER_ERROR;
     int channel[2], errors[2], evidence[2];
-    bool rollback_verified = false, eof_while_live = false;
+    bool rollback_verified = false, eof_while_live = false, error_exit_verified = false;
     pid_t child;
 
     CHECK(socketpair(AF_UNIX, SOCK_STREAM, 0, channel) == 0);
@@ -169,11 +170,18 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
         }
         if (scenario == CALLER_RETRY) {
             /* Only the replacement image may report success. */
-            caller(errors[1]);
+            caller(errors[1], false);
             _exit(6);
         }
-        execve(probe_path, args, env);
-        error = errno;
+        if (scenario == CALLER_ERROR) {
+            char start;
+            if (recv(errors[1], &start, 1, 0) != 1 || start != '\0')
+                _exit(7);
+            error = caller(errors[1], true);
+        } else {
+            execve(probe_path, args, env);
+            error = errno;
+        }
         if (scenario == RETRY && error == E2BIG) {
             /* The failed exec must leave the monitor's error socket live.
              * A successful replacement closes it without sending errno. */
@@ -193,6 +201,20 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
     CHECK(send_status(channel[0], &announced) == sizeof(announced));
     CHECK(announced.type == CMD_INVALID);
     CHECK(close(errors[1]) == 0);
+#ifdef DARLING_TEST_SUDO_MONITOR
+    if (scenario == CALLER_ERROR) {
+        /* Queue both events. Leave the actual reap to sudo, and require
+         * the native errno to take precedence over the child's exit. */
+        siginfo_t info = { 0 };
+        int rc;
+        CHECK(send(errors[0], "", 1, 0) == 1);
+        do {
+            rc = waitid(P_PID, child, &info, WEXITED | WNOWAIT);
+        } while (rc == -1 && errno == EINTR);
+        error_exit_verified = rc == 0 && info.si_pid == child &&
+            info.si_code == CLD_EXITED && info.si_status == 1;
+    }
+#endif
     if (retry) {
         CHECK(close(evidence[1]) == 0);
         if (scenario == CALLER_RETRY) {
@@ -223,13 +245,15 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
     }
     CHECK(sudo_ev_dispatch(mc.evbase) == 0);
     CHECK(mc.cmnd_pid == -1 && waitpid(child, NULL, WNOHANG) == -1 && errno == ECHILD);
+    if (scenario == CALLER_ERROR)
+        CHECK(error_exit_verified);
     if (scenario == CALLER_RETRY)
         CHECK(rollback_verified);
     CHECK(!sudo_ev_pending(mc.errsock_event, SUDO_EV_READ, NULL));
     CHECK(send_status(channel[0], &status) == sizeof(status));
     CHECK(status.type == CMD_INVALID);
-    received = receive_status(channel[1], &details, child, scenario == REPORT_ERROR);
-    if (scenario == REPORT_ERROR) {
+    received = receive_status(channel[1], &details, child, report);
+    if (report) {
         CHECK(received.type == CMD_ERRNO && received.val == E2BIG);
     } else {
         CHECK(received.type == CMD_WSTATUS && WIFEXITED(received.val));
@@ -254,8 +278,10 @@ run_case(enum scenario scenario, char *large, int (*caller)(int))
 
 #ifdef DARLING_TEST_SUDO_MONITOR
 int
-run_sudo_monitor(int (*caller)(int))
+run_sudo_monitor(int (*caller)(int, bool))
 {
+    run_case(CALLER_ERROR, NULL, caller);
+    puts("PASS sudo parent received XNU E2BIG despite queued child exit");
     run_case(CALLER_RETRY, NULL, caller);
     puts("PASS sudo monitor observed an open, empty error socket after cancellation");
     puts("PASS sudo monitor observed error socket EOF before replacement exit");
