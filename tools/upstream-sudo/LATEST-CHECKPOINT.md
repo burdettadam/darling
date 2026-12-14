@@ -1,5 +1,15 @@
 # Latest sudo development checkpoint
 
+**Independent credential admission hardening is published on the Server fork and ready for the next composed build.**
+[Server 166ddd6](https://github.com/burdettadam/darlingserver/commit/166ddd6fc84e18695e9f8e2aa28d2a1429a260c9)
+rejects reserved six-ID baselines and a trusted set-ID policy without set-ID metadata.
+The separate [short source-built header run 49186239364](https://github.com/burdettadam/darlingserver/actions/runs/49186239364)
+passed **41 controls**. This does **not** authorize restricted startup; its status remains
+`-EOPNOTSUPP`. It is not part of the already running
+[diagnostic guest run 49185866843](https://github.com/burdettadam/darling/actions/runs/49185866843),
+which is independently pinned to earlier Server `c5d9d6a`.
+See [metadata prerequisite](EXEC-ADMISSION-METADATA-2026-12-13.md).
+
 **The isolated-namespace failure transport now preserves bounded child exceptions and exit status.** The short hosted [run 49178330695](https://github.com/burdettadam/darling/actions/runs/49178330695) passed 19 native exec observer controls and three new real-pipe failure controls against root [5901b5b](https://github.com/burdettadam/darling/commit/5901b5b28c2005936f71d9e9006dae15e2f7ce56).
 
 The immediately preceding [guest run 49170728349](https://github.com/burdettadam/darling/actions/runs/49170728349) at root `43a8fcda` / Server `c5d9d6a` passed source checkout, targeted host controls, the production build, and both message-queue CTests, but **failed inside the VM**. It emitted `ValueError: ordinary actor closed its protocol early` before a completed namespace/initial-Mach-O result was retained. The prior exception-swallowing boundary did not supply the child failure or exit status. No completed returning-exec, cancellation or retry witness can be inferred.
