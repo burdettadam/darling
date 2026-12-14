@@ -732,7 +732,7 @@ static void retry_child(int argc, char** argv) {
 static void native_retry_control(bool separate) {
     environ = original_environ;
     int pipefd[2]; require(pipe(pipefd) == 0, "native retry pipe");
-    char name[] = "/tmp/darling-mldr-retry-XXXXXX";
+    char name[] = "darling-mldr-retry-XXXXXX";
     int writer = mkstemp(name); require(writer >= 0, "native retry source");
     require(write(writer, "held", 4) == 4, "native retry source bytes");
     int source = open(name, O_RDONLY);

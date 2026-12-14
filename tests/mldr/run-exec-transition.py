@@ -211,7 +211,8 @@ def main():
         if external_emulator:
             helper += [str(staged / 'emu/emu_external.c'), str(staged / 'exec_target.c')]
         subprocess.run(command + helper + [str(fixture), '-o', str(work / 'test')], check=True, timeout=30)
-        result = subprocess.run([str(work / 'test')], timeout=20)
+        # Keep the retry source beside the fixture in the private temporary directory.
+        result = subprocess.run([str(work / 'test')], cwd=work, timeout=20)
         if args.sudo_parser:
             sudo_parser_controls(command, helper, fixture, work, args, sanitize, root)
         subprocess.run(command + helper + [str(fixture.with_name('exec_image.c')),
