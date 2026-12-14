@@ -263,7 +263,18 @@ def bounded_namespace_result(result, startup):
         if budget > 0:
             result['startup'] = startup.fit_startup_details(result['startup'], budget)
             size = len(encoded(result))
-    require(size <= limit, f'authority namespace receipt exceeds transport bound: {size} > {limit} bytes')
+    if size > limit:
+        # A refused receipt cannot reach the parent. Keep only fixed fields
+        # and standalone canonical sizes in the 1024-byte child failure frame.
+        status = result.get('status')
+        components = ('startup', 'source_fd_contract', 'server_startup', 'initial_macho')
+        flags = ('initial_macho_joined', 'all_children_reaped', 'mounts_removed', 'private_proc_removed')
+        context = {
+            'prior_status': status if status in ('completed', 'blocked', 'failed') else None,
+            'component_bytes': {key: len(encoded(result[key])) if key in result else None for key in components},
+            **{key: result[key] if type(result.get(key)) is bool else None for key in flags}}
+        raise ValueError(f'authority namespace receipt exceeds transport bound: {size} > {limit} bytes; '
+                         'diagnostics=' + encoded(context).decode('ascii').rstrip('\n'))
     return result
 
 

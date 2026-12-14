@@ -571,6 +571,37 @@ class ExactDetailCompaction(unittest.TestCase):
                 authority.bounded_namespace_result(receipt, api)
             self.assertNotIn('private-text', str(error.exception))
             self.assertLess(len(str(error.exception)), 1024)
+            context = json.loads(str(error.exception).split('diagnostics=', 1)[1])
+            self.assertEqual(context['component_bytes']['startup'],
+                             len(api.encoded(extra['startup'])) if extra else None)
+
+    def test_namespace_overflow_frame_retains_only_bounded_measurements(self):
+        authority = api.load('receipt_authority', HERE / 'authority.py')
+        native = authority.native
+        receipt = {'initial_macho': {'error': 'private-text' * 24000},
+                   'server_startup': {}, 'source_fd_contract': {'path': 'private-text'},
+                   'all_children_reaped': True, 'mounts_removed': False, 'private_proc_removed': 1,
+                   'initial_macho_joined': 'private-text', 'cleanup_error': 'private-text'}
+        for status in ('completed', 'failed', 'blocked', 'private-text'):
+            receipt['status'] = status
+            with self.assertRaises(ValueError) as error:
+                authority.bounded_namespace_result(receipt, None)
+            frame = native.namespace_failure_frame(error.exception)
+            self.assertFalse(frame['truncated'])
+            self.assertNotIn('private-text', frame['error'])
+            self.assertIn(f'{len(api.encoded(receipt))} > 256000 bytes', frame['error'])
+            self.assertIn('diagnostics=', frame['error'])
+            self.assertEqual(json.loads(frame['error'].split('diagnostics=', 1)[1]), {
+                'prior_status': status if status != 'private-text' else None,
+                'component_bytes': {'startup': None, **{
+                    key: len(api.encoded(receipt[key]))
+                    for key in ('initial_macho', 'server_startup', 'source_fd_contract')}},
+                'all_children_reaped': True, 'mounts_removed': False,
+                'private_proc_removed': None, 'initial_macho_joined': None})
+            with self.assertRaisesRegex(ValueError, 'namespace supervisor failed'):
+                native.checked_namespace_result(frame, 1)
+            with self.assertRaisesRegex(ValueError, 'failure frame cannot qualify'):
+                native.checked_namespace_result(frame, 0)
 
     def test_delayed_retirement_leaves_room_for_a_full_returning_result(self):
         authority = api.load('receipt_authority', HERE / 'authority.py')
