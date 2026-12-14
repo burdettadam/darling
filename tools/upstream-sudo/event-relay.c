@@ -11,6 +11,8 @@
  *     -o event-relay
  *   timeout -s KILL 7 ./event-relay
  *
+ * Use sh test-event-relay.sh to route reads through Darling as well.
+ *
  * The observers check synthetic I/O and window changes without loading
  * an I/O plugin. Window changes and job control use a private session.
  * A second process group exercises suspend_sudo_pty directly, with
@@ -183,8 +185,15 @@ static void
 check_backpressure(int slave, int master, int out[2], struct io_buffer *iob)
 {
     unsigned char extra;
+#ifdef DARLING_TEST_RELAY_READ
+    extern int relay_again_fd, relay_eof_fd;
+    relay_again_fd = -1;
+#endif
 
     read_callback(master, SUDO_EV_READ, iob);
+#ifdef DARLING_TEST_RELAY_READ
+    CHECK(relay_again_fd == master);
+#endif
     CHECK(iob->len == 0 && iob->revent && sudo_ev_pending(iob->revent, SUDO_EV_READ, NULL));
     CHECK(write(out[1], marker, PAGE_BYTES) == PAGE_BYTES);
     feed(slave, iob, sizeof(iob->buf));
@@ -196,11 +205,21 @@ check_backpressure(int slave, int master, int out[2], struct io_buffer *iob)
     CHECK(write(out[1], marker, PAGE_BYTES) == PAGE_BYTES);
     feed(slave, iob, sizeof(payload));
     CHECK(close(slave) == 0);
+#ifdef DARLING_TEST_RELAY_READ
+    relay_eof_fd = -1;
+#endif
     step(iob);
+#ifdef DARLING_TEST_RELAY_READ
+    /* A fatal read error also retires the event. Require actual EOF. */
+    CHECK(relay_eof_fd == master);
+#endif
     CHECK(!iob->revent && iob->wevent && iob->len == 2 * PAGE_BYTES);
     CHECK(fcntl(master, F_GETFD) == -1 && errno == EBADF);
     drain_output(out[0], iob, sizeof(iob->buf));
     CHECK(!iob->wevent && read(out[0], &extra, 1) == 0);
+#ifdef DARLING_TEST_RELAY_READ
+    puts("PASS Darling returned EAGAIN then PTY EOF and sudo drained pending output");
+#endif
 }
 
 /* Wait for the line discipline before asking sudo to service both directions. */

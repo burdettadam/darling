@@ -207,6 +207,30 @@ retry. It does not imply that sudo retries a failed exec. Linux supplies the
 kernel and the RPC peer is modeled. This does not run the sudo CLI, policy
 or a guest.
 
+### Native sudo relay with Darling reads
+
+On Linux x86_64, use the same unprivileged account and native sudo build
+as the monitor above. The script uses the pinned XNU checkout under
+`src/external/xnu`. Set `XNU_SRC` for a separate checkout of that revision.
+
+```sh
+sh tools/upstream-sudo/test-event-relay.sh
+CC=gcc RELAY_SANITIZE=1 sh tools/upstream-sudo/test-event-relay.sh
+```
+
+The [read adapter](../../tools/upstream-sudo/event-relay-read.c) links
+Darling's `sys_read`, ioctl wrapper and errno conversion into the XNU
+terminal test and the [sudo relay](../../tools/upstream-sudo/event-relay.c).
+The terminal test checks both directions of PTY closure and requires
+background reads with ignored or blocked SIGTTIN to keep returning EIO.
+The relay checks a nonblocking read on an empty master, then closes the
+slave with output queued. Sudo retires the reader on either EOF or a fatal
+error, so the test also requires a native EIO, a successful master query
+and a zero return from Darling on that descriptor before the queue drains.
+
+Signal delivery and self-exec use Linux. The adapter assumes no pending
+thread cancellation or BPF devices. These checks leave guest execution open.
+
 ## Selected ordinary retry
 
 Run the additional host profile from a checkout with matching XNU and Server
