@@ -1,5 +1,35 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Deferred returning BindSent on Linux
+
+[`2a168109a3096a7176df03569e6d449ff4944c46`](https://github.com/burdettadam/darling/commit/2a168109a3096a7176df03569e6d449ff4944c46)
+adds a host regression test after `65e9654580244b3ff13a6a77051fe0cb0a6703f9`.
+Server stays at `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9` and XNU at
+`de7db76c9817088cacd5787ac19515fd405365b5`. No runtime code changed.
+
+From the Darling root with the pinned Server checkout, run
+
+```sh
+sh tools/upstream-sudo/initial-macho/test-native-returning-send.sh
+```
+
+The test extracts the fixture's send wrapper, route validation, snapshot
+and dispatch functions. It uses generated RPC layouts and a Linux Unix-domain
+datagram socket. A failed send and an accepted prefix that excludes Bind
+produce no notification. A complete Bind arrives byte for byte and triggers
+one callback on polling. A rejected callback, expired owner, duplicate reply,
+invalid envelope and missing gate each leave a terminal failure.
+
+All six cases passed in regular and non-PIE ASan/UBSan builds. Temporary
+controls caught a missing wrapper and a liveness read during send. Server
+attempt (289), transport (463) and constructor (61) checks also passed.
+
+The test starts with a selected route and controlled owners. It cannot verify
+request selection, actual Server lock scheduling or guest behavior.
+**NOT_QUALIFIED**. Production sudo and restricted startup remain disabled.
+The fixed VM still needs to establish returning exec, cancellation, retry,
+receipt size and cleanup. Unmodified sudo needs end-to-end evidence and review.
+
 ## 2026-12-13 · Descriptor path and record-lock compatibility
 
 Root `73b75dc0f4cea304d7389916446d855a613e43d1` advances only XNU on the
