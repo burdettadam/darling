@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Verify the Linux signal mask across exec failure and retry
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `88efe7a2e8ff6321e84c20a0f568e207bf63f9dc`](https://github.com/burdettadam/darling/commit/88efe7a2e8ff6321e84c20a0f568e207bf63f9dc)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [XNU caller test](../../tests/mldr/xnu-exec-transition.md) now uses
+  Linux mask operations for the kernel retry. It checks the full mask at
+  exec, cancellation and return from E2BIG, then checks the inherited
+  signal blocks on entry to the replacement.
+- Both retirement orders passed across 128 terminal failures and 128 short
+  retries under the sudo monitor, half under ASan/UBSan. All 24 controls
+  omitting block or restore or dropping a pre-existing bit were rejected.
+- A separate local adapter ran 48 monitor trials with Darling sigprocmask,
+  sigpending and sigwait. Each forwarded signal was pending before its wait
+  and consumed afterward with the mask intact. The pinned sudo source
+  remained at `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+
+The internal signal numbers are fixture values. No guest or sudo CLI ran.
+Guest report size, signal routing, returning exec, cancellation and retry,
+child retirement, installed CLI testing, runtime provider review and
+qualification remain open.
+
 ## 2026-12-14 · Forward queued signals to the replacement process group
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
