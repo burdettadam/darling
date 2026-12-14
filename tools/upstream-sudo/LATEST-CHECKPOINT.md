@@ -1,5 +1,42 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Preserve SIGINFO across signal translation
+
+**NOT_QUALIFIED**. No guest or sudo executable ran. Production sudo and
+privilege activation remain disabled pending qualification and review.
+
+[Darling `325811e76ef2882f16c646e9da3c51449a76249c`](https://github.com/burdettadam/darling/commit/325811e76ef2882f16c646e9da3c51449a76249c)
+pins [XNU `277d78c9eadbd034f41abf7702c3ea1babc89b75`](https://github.com/burdettadam/darling-xnu/commit/277d78c9eadbd034f41abf7702c3ea1babc89b75).
+Server remains at `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Upstream sudo registers SIGINFO in its non-PTY execution path. Darling
+  already mapped it to Linux SIGPWR. The reverse conversion omitted it.
+  The expanded sigpending test reproduced the missing pending bit before
+  the fix. The same controlled Linux test passed ten ordinary and ten
+  sanitized runs after the fix. The sigprocmask argument now also compiles
+  with strict pointer conversion checks.
+- Each of two host runs (ordinary and ASan/UBSan) passed 12 queued and
+  timed signal pairs through unchanged sudo event sources. Two queued
+  signals coalesced to one callback. A signal during pselect interrupted
+  the wait and reached the next callback. The pipe drained to EAGAIN,
+  masks were restored and descriptors closed. These tests use host
+  signal registration with an adapter and Darling's conversion routines.
+- The older pipe fixture sometimes observed child exit before its EOF
+  callback (5/180 with the change, 6/180 before). All missed cases had
+  correct status and an empty pipe. Retain that limitation. A closer
+  replay used the monitor's close-on-exec stream socket pair, foreground
+  handshake and a real helper exec before stopping. It passed all 540
+  targeted trials and 72 monitor cases per ordinary and sanitized run.
+- Relinked the kernel library and dyld from cached core and CLI builds
+  with the two changed units. Rebuilt unchanged sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` against the updated CLI library.
+  All 17 outputs retained the same dependencies and 2,051 matched imports.
+  The updated sigpending probe linked. Runtime binding is unverified.
+
+Guest signal delivery, returning exec, cancellation/retry, child retirement,
+an installed manifest and unchanged sudo qualification remain open.
+Overlapping credential providers still require separate maintainer review.
+
 ## 2026-12-14 · Extended pselect interruption and retry
 
 **NOT_QUALIFIED**. No guest code ran. Production sudo and privilege
