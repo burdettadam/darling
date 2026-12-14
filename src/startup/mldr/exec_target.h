@@ -20,6 +20,8 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #ifndef _MLDR_EXEC_TARGET_H_
 #define _MLDR_EXEC_TARGET_H_
 
+#include <stddef.h>
+
 enum mldr_exec_target_source
 {
 	MLDR_TARGET_NONE = 0, // no program path was given
@@ -35,5 +37,9 @@ enum mldr_exec_target_source
  * is NULL (with *source MLDR_TARGET_NONE) when no path is available.
  */
 const char* mldr_exec_target(int argc, char* const* argv, const char* env_path, enum mldr_exec_target_source* source);
+
+/* Remove the loader name from Linux's contiguous, writable startup arguments.
+ * Copy any target path pointing into argv first. Returns the guest argc. */
+size_t mldr_remove_loader_argument(size_t argc, char** argv);
 
 #endif

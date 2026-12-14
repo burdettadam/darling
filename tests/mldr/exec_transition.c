@@ -451,6 +451,17 @@ static void startup_controls(void) {
     reset(NULL, false); invoke();
     CHECK(guest_started && !strcmp(events, INITIAL_LAUNCH_EVENTS) && !complete_calls && arguments_ok,
           "initial launch keeps legacy registration and never completes an exec attempt");
+    reset(NULL, false);
+    static const char cleared[sizeof(argument_storage)];
+    size_t prefix = strlen(arguments[0]) + 1;
+    arguments[1] = NULL;
+    invoke_loader(1, arguments);
+    unsigned long* empty = (unsigned long*)mldr_load_results.stack_top;
+    CHECK(guest_started && arguments_ok && !strcmp(events, INITIAL_LAUNCH_EVENTS) &&
+          mldr_load_results.argc == 0 && !arguments[0] && ordinary_env_preserved &&
+          !memcmp(argument_storage, cleared, prefix) && empty && !empty[1] && !empty[2] &&
+          empty[3] && !strcmp((char*)empty[3], "KEEP_ONE=first"),
+          "a target in the loader name can have a terminated empty guest argument vector");
     reset(token, false); invoke();
     CHECK(guest_started && !strcmp(events, MANAGED_LAUNCH_EVENTS) && complete_calls == 1 && !legacy_calls && arguments_ok,
           "managed completion follows loading, real stack construction and per-image metadata");

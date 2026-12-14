@@ -43,3 +43,26 @@ const char* mldr_exec_target(int argc, char* const* argv, const char* env_path, 
 	*source = MLDR_TARGET_NONE;
 	return NULL;
 }
+
+size_t mldr_remove_loader_argument(size_t argc, char** argv)
+{
+	if (argc == 0)
+		return 0;
+
+	// Linux also reads the original string area for the process command line.
+	// Save its base before terminating the vector, even with no guest arguments.
+	char* base = argv[0];
+	size_t prefix = strlen(base) + 1;
+	char* first = argv[1];
+	size_t bytes = 0;
+	--argc;
+	for (size_t i = 0; i < argc; ++i) {
+		argv[i] = base + bytes;
+		bytes += strlen(argv[i + 1]) + 1;
+	}
+	argv[argc] = NULL;
+	if (bytes)
+		memmove(base, first, bytes);
+	memset(base + bytes, 0, prefix);
+	return argc;
+}

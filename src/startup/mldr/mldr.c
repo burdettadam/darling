@@ -225,9 +225,6 @@ int main(int argc, char** argv, char** envp)
 	char* filename;
 	const char* target;
 	enum mldr_exec_target_source target_source;
-	size_t arg_strings_total_size_after = 0;
-	size_t orig_argv0_len = 0;
-	const char* orig_argv1 = NULL;
 	const char* exec_path_env;
 	const char* external_guest;
 	cpu_type_t forced_arch;
@@ -301,26 +298,7 @@ int main(int argc, char** argv, char** envp)
 	}
 #endif
 
-	// adjust argv (remove mldr's argv[0])
-	// NOTE: this code assumes that the current argv array points to contiguous strings.
-	//       this is not necessarily true, although AFAIK this is always true on Linux.
-	// also note: we do it this way (moving the string contents in addition to the pointers)
-	//            so that Linux sees our modified argv array without having to use PR_SET_MM_ARG_START
-	//            and PR_SET_MM_ARG_END (since those require CAP_SYS_RESOURCE)
-
-	--mldr_load_results.argc;
-
-	orig_argv0_len = strlen(mldr_load_results.argv[0]) + 1;
-	orig_argv1 = mldr_load_results.argv[1];
-
-	for (size_t i = 0; i < mldr_load_results.argc; ++i) {
-		mldr_load_results.argv[i] = mldr_load_results.argv[0] + arg_strings_total_size_after;
-		arg_strings_total_size_after += strlen(mldr_load_results.argv[i + 1]) + 1;
-	}
-	mldr_load_results.argv[mldr_load_results.argc] = NULL;
-
-	memmove(mldr_load_results.argv[0], orig_argv1, arg_strings_total_size_after);
-	memset(mldr_load_results.argv[0] + arg_strings_total_size_after, 0, orig_argv0_len);
+	mldr_load_results.argc = mldr_remove_loader_argument(mldr_load_results.argc, mldr_load_results.argv);
 
 	if (!exec_path_explicit) {
 		vchroot_unexpand_interpreter(&mldr_load_results);
