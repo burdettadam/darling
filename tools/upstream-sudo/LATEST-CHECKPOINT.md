@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Argument preservation on returning exec errors
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only host tests and documentation changed.
+
+[Darling `0e6dbedb5cdf0ce1d5fb8e38102e9bd92aa979e1`](https://github.com/burdettadam/darling/commit/0e6dbedb5cdf0ce1d5fb8e38102e9bd92aa979e1)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The ordinary XNU caller fixture now reuses both input arrays after
+  ENOENT and checks the outgoing vectors before a modeled E2BIG return.
+  All 179 checks passed normally and with ASan/UBSan. The selected retry
+  and observer variants compiled. Neither retry ran in this cycle.
+- Separate local replays linked the same 19 checks to unchanged
+  sudo_execve from sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+  Both native Linux and target-configured callers returned -1 with
+  errno 2 for ENOENT and 7 for E2BIG. The final execution
+  boundary was simulated. No command or guest image ran.
+- Four negative controls detected changed argument bytes, reordered
+  duplicate environment names, caller vector mutation and incorrect errno.
+
+The selected environment uses a separate sealed snapshot. Live guest
+returning exec, cancellation/retry, child retirement, installed manifest,
+credential-provider review and full qualification remain open.
+
 ## 2026-12-14 · Restoring alarm handlers during sudo cleanup
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
