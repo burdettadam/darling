@@ -541,6 +541,7 @@ class CandidateArchives(unittest.TestCase):
         self.assertIn('libc6 (>= 2.34)', [item['text'] for item in closure['external_dependencies']])
         projection = receipt['runtime_projection']
         self.assertEqual(set(projection['files']), set(producer.manifest.RUNTIME_FILES))
+        self.assertIn('libexec/darling/usr/lib/libz.1.dylib', projection['files'])
         self.assertTrue(projection['all_files_match_original'])
         self.assertEqual(projection['differing_paths'], [])
         for name, mode in candidate.NATIVE_FILES.items():

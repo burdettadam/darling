@@ -26,6 +26,7 @@ RUNTIME_FILES = (
     'libexec/darling/usr/lib/libpam.2.dylib',
     'libexec/darling/usr/lib/libssl.48.dylib',
     'libexec/darling/usr/lib/libcrypto.46.dylib',
+    'libexec/darling/usr/lib/libz.1.dylib',
     'libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld',
 )
 

@@ -150,26 +150,36 @@ class Manifest(unittest.TestCase):
         self.assertIn(str(shell), result.stderr)
 
     def test_guest_shell_changes_and_receipt_omission_are_rejected(self):
-        name = 'libexec/darling/bin/sh'
-        shell = self.prefix / name
-        shell.parent.mkdir(parents=True, exist_ok=True)
-        original = b'installed guest shell'
-        shell.write_bytes(original)
+        self.check_required_image('libexec/darling/bin/sh')
+
+    def test_sudoers_zlib_changes_and_receipt_omission_are_rejected(self):
+        # sudoers.so loads this exact guest install name in both layouts.
+        self.check_required_image('libexec/darling/usr/lib/libz.1.dylib')
+
+    def check_required_image(self, name):
+        image = self.prefix / name
+        image.parent.mkdir(parents=True, exist_ok=True)
+        original = b'installed guest image'
+        image.write_bytes(original)
         receipt = self.create()
+        self.assertEqual(receipt['runtime']['files'].get(name), hashlib.sha256(original).hexdigest())
         for change in ('replace', 'remove', 'omit from receipt'):
-            shell.write_bytes(original)
+            image.write_bytes(original)
             self.receipt.write_text(json.dumps(receipt))
             with self.subTest(change=change):
                 if change == 'replace':
-                    shell.write_bytes(b'different guest shell')
+                    image.write_bytes(b'different guest image')
                 elif change == 'remove':
-                    shell.unlink()
+                    image.unlink()
                 else:
                     incomplete = json.loads(json.dumps(receipt))
-                    incomplete['runtime']['files'].pop(name, None)
+                    del incomplete['runtime']['files'][name]
                     self.receipt.write_text(json.dumps(incomplete))
-                self.assertNotEqual(self.verify(check=False).returncode, 0)
-        shell.write_bytes(original)
+                result = self.verify(check=False)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('omits required runtime files' if change == 'omit from receipt' else name,
+                              result.stderr)
+        image.write_bytes(original)
         self.receipt.write_text(json.dumps(receipt))
         self.verify()
 

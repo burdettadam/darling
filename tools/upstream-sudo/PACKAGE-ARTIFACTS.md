@@ -225,7 +225,7 @@ dependencies, native install or simulated dependency success is introduced.
 ## Separate archive-derived runtime expectation
 
 The inspector projects every path in the immutable original runtime receipt,
-including all 13 mandatory `manifest.RUNTIME_FILES`, through the **selected CLI
+including all mandatory paths in `manifest.RUNTIME_FILES`, through the **selected CLI
 subset only**. This differs from the existing selected-sudo ownership checks,
 which continue to inspect the complete supplied collection for competing sudo
 payloads and parent aliases. Excluded GUI variants cannot substitute a runtime
@@ -240,6 +240,7 @@ are absent; source rules alone are not archive evidence.
 | `bin/darling`, `bin/darlingserver`, guest `usr/libexec/darling/mldr`, developer `DarlingCLT/usr/bin/ld` | `core_native` / `darling-core-native` |
 | Guest `bin/sh` | `system` / `darling-system` |
 | Guest `usr/lib/dyld`, `libSystem.B.dylib`, `system/libsystem_kernel.dylib`, `system/libsystem_c.dylib` | `core` / `darling-core` |
+| Guest `usr/lib/libz.1.dylib` loaded by `sudoers.so` | `core` / `darling-core` |
 | Guest `usr/lib/libutil1.0.dylib` | `cli` / `darling-cli` |
 | Guest `usr/lib/libssl.48.dylib`, `libcrypto.46.dylib` | TLS library stack under `system` and `cli`; exact owner recorded from the emitted archives |
 | Guest `usr/lib/libpam.2.dylib` | `cli_gui_common` / `darling-cli-gui-common` |
