@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Program names after loader relocation
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Only host tests and documentation changed.
+
+[Diagnostic checks `08286a67eab1bfc5a26adb6717d367353d46419c`](https://github.com/burdettadam/darling/commit/08286a67eab1bfc5a26adb6717d367353d46419c)
+and [name checks `a9e9caf037e044e8b7314fdb8fe1e85f476a7095`](https://github.com/burdettadam/darling/commit/a9e9caf037e044e8b7314fdb8fe1e85f476a7095)
+retain XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Linux `warnx` could read a stale name after argument relocation. The
+  host fixture routes option warnings through sudo's utility reporter.
+  Eight invocation spellings cover help, version and invalid options.
+- Unmodified sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  passed 46 Linux parser cases. With option and name routines from Darling
+  libc `17773d855960ebfc35169fadb7060c89c46037fa`, all 54 passed
+  with Clang and again under ASan/UBSan. A wrong basename was rejected.
+  All four runs passed 80 exec, 32 image, 82 descriptor and 42 + 28 stack
+  checks. Both Darwin layouts resolved 49 parser and hook references each.
+- A private name slot and simulated notification leave guest startup and
+  Darwin warning output unverified. The Darwin checks were link only.
+
+Guest returning exec, cancellation and retry, child retirement, installed
+CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · Late returning-exec failure diagnostics
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
