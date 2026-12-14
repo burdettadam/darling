@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Report terminal dimensions for console device names
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `e72ca40b6cfe96ae8d3346a641eb3640deff0c6b`](https://github.com/burdettadam/darling/commit/e72ca40b6cfe96ae8d3346a641eb3640deff0c6b)
+pins [XNU `fa664bdae3589e9de0e979cca8181db1e9803adf`](https://github.com/burdettadam/darling-xnu/commit/fa664bdae3589e9de0e979cca8181db1e9803adf)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- With modeled console and PTY multiplexer names, four of six Linux PTY
+  cases returned the environment fallback of 51 rows and 124 columns.
+  FIODTYPE now checks the open descriptor with TCGETS for otherwise
+  unclassified device paths. It does not reopen paths or change access.
+- All six cases read the measured 33 rows and 99 columns after the fix,
+  normally and with ASan and UBSan. The replay used unchanged sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` terminal and size routines,
+  pinned libc isatty and Darling ioctl handlers. Nonterminal and invalid
+  descriptors kept their expected behavior.
+- The device type and 28 width checks passed with GCC and Clang, normally
+  and under sanitizers. All four kernel and loader objects rebuilt across
+  the two Darwin profiles with unchanged import and export sets.
+
+Actual guest console naming and installed sudo remain unverified. Live
+guest returning exec, cancellation and retry, child retirement, runtime
+provider review and qualification remain open.
+
 ## 2026-12-14 · Preserve the first returning exec failure
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
