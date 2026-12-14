@@ -507,6 +507,8 @@ def wait_native_readable(actor, descriptors, seconds):
 
 class Actor:
     """Bounded staged protocol with exact-process signalling and group cleanup."""
+    _stdout_eof = False
+
     def __init__(self, command, *, instance=True, memory_owner_socket=None, initial_image_memory=False,
                  replacement_memory_socket=None):
         require(type(initial_image_memory) is bool and (not initial_image_memory or memory_owner_socket is not None),
@@ -595,6 +597,8 @@ class Actor:
                 continue
             block = os.read(key.fileobj.fileno(), 4096)
             if not block:
+                if key.data == 'stdout':
+                    self._stdout_eof = True
                 self.selector.unregister(key.fileobj)
                 continue
             self.output_bytes += len(block)
@@ -636,10 +640,15 @@ class Actor:
         self.selector.register(owner.parent, selectors.EVENT_READ, owner)
         self._replacement_memory_owner = owner
 
-    def receive(self, *, seconds=20):
-        deadline = time.monotonic() + seconds
+    def _wait_for_line(self, deadline):
+        # Stderr and observer channels can outlive stdout. They cannot
+        # complete a missing record, but finish() still needs to drain them.
         while b'\n' not in self.pending:
+            require(not self._stdout_eof, 'startup actor stdout closed before a complete record')
             self._read(deadline)
+
+    def receive(self, *, seconds=20):
+        self._wait_for_line(time.monotonic() + seconds)
         raw, remainder = self.pending.split(b'\n', 1)
         require(not remainder, 'startup actor emitted a record before its release gate')
         self.last_record = bytes(raw)

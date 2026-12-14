@@ -94,8 +94,7 @@ class InitialActor(startup.Actor):
         return value
 
     def _output_line(self, deadline):
-        while b'\n' not in self.pending:
-            self._read(deadline)
+        self._wait_for_line(deadline)
         raw, remainder = self.pending.split(b'\n', 1)
         self.pending = bytearray(remainder)
         # Preserve even a rejected line for the bounded Actor.diagnostics excerpt.

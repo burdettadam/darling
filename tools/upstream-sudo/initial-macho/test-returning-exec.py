@@ -300,10 +300,21 @@ class ReturningExecModeledControls(unittest.TestCase):
         remaining = iter(chunks)
         def read(unused_deadline):
             chunk = next(remaining)
+            if not chunk:
+                actor._stdout_eof = True
             actor.pending.extend(chunk)
             actor.output_bytes += len(chunk)
         actor._read = read
         return actor
+
+    def test_stdout_eof_after_return_keeps_marker_and_incomplete_stage(self):
+        marker = f.RETURNING_EXEC_OUTPUT[1]
+        actor = self.actor_for([(marker + '\n').encode() + b'{"partial":', b''])
+        with self.assertRaisesRegex(ValueError, 'stdout closed before a complete record'):
+            actor.receive_returning_exec_stage(marker=marker)
+        self.assertEqual(actor.diagnostics()['last_returning_marker'], 'RETURN')
+        self.assertEqual(actor.pending, b'{"partial":')
+        self.assertEqual(actor.records, [])
 
     def test_live_marker_stage_framing_accepts_coalesced_and_fragmented_reads(self):
         for key, marker in (('bind', f.RETURNING_EXEC_OUTPUT[0]), ('bind_sent', None),

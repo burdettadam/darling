@@ -1156,6 +1156,31 @@ class BoundedProtocol(unittest.TestCase):
             actor.close()
         self.assertTrue(actor.reaped)
 
+    def test_stdout_eof_ends_record_wait_even_with_stderr_open(self):
+        for fragment in (b'', b'{"phase":'):
+            with self.subTest(fragment=fragment):
+                actor = self.launch(f"import os; os.write(1, {fragment!r}); os.close(1); os.read(0,1)")
+                try:
+                    with self.assertRaisesRegex(ValueError, 'stdout closed before a complete record'):
+                        actor.receive(seconds=1)
+                    self.assertEqual(actor.pending, fragment)
+                    self.assertEqual(actor.records, [])
+                    self.assertIsNone(actor.process.poll())
+                finally:
+                    actor.close()
+                self.assertTrue(actor.reaped)
+
+    def test_terminal_drain_accepts_stdout_eof_before_stderr(self):
+        actor = self.launch("import os; os.write(1,b'{}\\n'); os.close(1); "
+                            "os.read(0,1); os.write(2,b'final note')")
+        try:
+            self.assertEqual(actor.receive(seconds=2), {})
+            actor.release(b'G')
+            self.assertEqual(actor.finish(0, seconds=2)['stderr'], 'final note')
+        finally:
+            actor.close()
+        self.assertTrue(actor.reaped)
+
     def test_deadline_kills_and_reaps_unresponsive_actor(self):
         actor = self.launch("import time; time.sleep(30)")
         try:
