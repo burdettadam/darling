@@ -1,5 +1,34 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Native return observed in the selected caller
+
+[Darling `73db55a2b5485d24e7205b28be76613ac9d3fc37`](https://github.com/burdettadam/darling/commit/73db55a2b5485d24e7205b28be76613ac9d3fc37)
+keeps XNU `519cb3e89f51a6f256dd3dcaeea01d116e8af831` and
+Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+```sh
+python3 -I -B tests/mldr/run-xnu-exec-transition.py --selected-retry --observe-retry
+```
+
+The opt-in Linux x86_64 test joins the selected XNU caller and in-process
+Server retirement methods to the existing native observer. On an owned
+fixture child it requires the kernel execve entry and E2BIG exit on the
+original generation, checked rollback and cancellation, a second exec
+in the same process, fresh inherited state, observer detach and normal
+exit. The default path is unchanged.
+
+Three local repetitions and one ASan/UBSan run each observed 16 stops in
+the return window. Independent negative controls rejected a reported
+E2BIG without a syscall, omitted cancellation and a failed replacement.
+The native observer suite (20), default caller (160), ordinary selected
+retry (18), returning contracts (10) and startup transport (49) passed.
+
+Bind, RPC, phase bindings and image selection remain controlled. No new
+guest run exists. The fixed VM still needs a complete bounded receipt
+covering actual returning exec, cancellation, retry and retirement.
+Production sudo and privilege activation remain disabled pending full
+unmodified sudo qualification and maintainer review.
+
 ## 2026-12-13 · PTY output modes and restore
 
 [Darling `3b16de8a14794a1096521f4b98ff3a95ff0a632e`](https://github.com/burdettadam/darling/commit/3b16de8a14794a1096521f4b98ff3a95ff0a632e)
