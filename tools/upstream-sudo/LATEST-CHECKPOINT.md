@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Native Server and loader packaging
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `c9bc10c584be2235eb1fe6b0bf450141674c94cc`](https://github.com/burdettadam/darling/commit/c9bc10c584be2235eb1fe6b0bf450141674c94cc)
+retains XNU `d26424dfbeadc88a4a484f0470c22b6f129e6a53` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The Server runtime check now identifies the first library that differs.
+  Six focused tests passed. An inert test using the measured inventory
+  named the correct library in 36 cases covering absence and changed
+  size, digest or source path.
+- Built darlingserver, server-startup-test and initial-macho-test from
+  `6a72caf6086a0ba6fe2521dd937836ef7e2c0b15` offline. The compiler settings matched
+  across 46 shared production sources. Checked 301 dependency files.
+- Combined those three targets with the original native loader from
+  `f810128d7feec690f38f55ed6decb31e05319217`. The packaging helper
+  copied nine libraries totaling 15,324,512 bytes. Original and stripped
+  Server inputs and reversed input order produced identical file inventories.
+
+This covers the Server and loader subset. The full VM probe and consumer,
+native link evidence, complete installation, guest returning exec,
+cancellation and retry, child retirement, credential provider review
+and sudo qualification remain open. No guest or sudo execution occurred.
+
 ## 2026-12-14 · Required libraries in the returning-exec package
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
