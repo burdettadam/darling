@@ -254,6 +254,20 @@ must reference the CLI's utility layout and versions. This covers link
 inputs only. Guest enumeration, flag changes and inheritance still need
 runtime validation.
 
+To include the command alarm and child status probes, add `--events`.
+It works with either layout and can run alongside `--closefrom`.
+
+```sh
+SUDO_LAYOUT=system python3 -I -B tests/mldr/check-sudo-parser-link.py --events --closefrom
+```
+
+The checker links `event-timers.c` and `event-children.c` against the same
+utility as the CLI and checks every probe binding. It verifies the utility's
+Darwin `pselect` import and checks that the staged libc imports `___wait4`
+and `_setitimer` from the kernel library for this build's `waitpid` and
+`alarm` paths. Signal delivery, retry and child retirement still require
+guest execution.
+
 For interpreter launches the fixture supplies a controlled root through
 the existing RPC stub and links the real interpreter path helper. It checks
 both the guest argument vector and `executable_path` on the stack for

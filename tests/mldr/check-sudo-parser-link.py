@@ -8,6 +8,13 @@ import subprocess
 import tempfile
 
 
+EVENT_PROBES = {
+    'event-timers': {'_alarm', '_getitimer', '_setitimer', '_sigaction'},
+    'event-children': {'_waitpid', '_fork', '_raise'},
+}
+LIBC_EVENT_IMPORTS = {'___wait4', '_setitimer'}
+
+
 def symbols(path, flag):
     output = subprocess.check_output(['llvm-nm', '-j', flag, path], text=True, timeout=15)
     return set(output.splitlines())
@@ -27,9 +34,7 @@ def dependencies(path):
     return {row.partition(' (')[0] for row in inspect(path, '--dylibs-used')}
 
 
-def check_bindings(path, imports, providers):
-    """Compare classic Mach-O bind records with nm and the named export sets."""
-    bound = set()
+def bindings(path):
     for flag, width in (('--bind', 7), ('--lazy-bind', 5)):
         for row in inspect(path, flag):
             if not row or row in ('Bind table:', 'Lazy bind table:') or row.startswith('segment '):
@@ -38,10 +43,16 @@ def check_bindings(path, imports, providers):
             fields = row.removesuffix(' (weak_import)').split()
             if len(fields) != width or not re.fullmatch(r'0x[0-9a-fA-F]+', fields[2]):
                 raise ValueError(f'{path.name}: unexpected {flag} record {row}')
-            library, symbol = fields[-2:]
-            if library not in providers or symbol not in providers[library]:
-                raise ValueError(f'{path.name}: no staged export for {symbol} in {library}')
-            bound.add(symbol)
+            yield fields[-2], fields[-1]
+
+
+def check_bindings(path, imports, providers):
+    """Compare classic Mach-O bind records with nm and the named export sets."""
+    bound = set()
+    for library, symbol in bindings(path):
+        if library not in providers or symbol not in providers[library]:
+            raise ValueError(f'{path.name}: no staged export for {symbol} in {library}')
+        bound.add(symbol)
     if bound != imports:
         raise ValueError(f'{path.name}: bind/import differences {sorted(bound ^ imports)}')
 
@@ -82,15 +93,16 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
           f'{len(inputs[utility])} utility imports, link only')
 
 
-def check_startup(root, cli, probe, utility, imports, *, stream=None, regression=None):
+def check_startup(root, cli, probe, utility, imports, *, stream=None, regression=None, events=()):
     """Check the staged export chain without assuming flat namespace resolution."""
     system = '/usr/lib/libSystem.B.dylib'
     libc = '/usr/lib/system/libsystem_c.dylib'
+    kernel = '/usr/lib/system/libsystem_kernel.dylib'
     providers = {
         '/usr/lib/system/libdyld.dylib': {'_NXArgc', '_NXArgv', '_environ', '___progname'},
         '/usr/lib/system/libsystem_malloc.dylib': set(),
         '/usr/lib/system/libsystem_info.dylib': set(),
-        '/usr/lib/system/libsystem_kernel.dylib': {
+        kernel: {
             '___sysctl', '_getrlimit', '_stat$INODE64', '_fstat$INODE64'},
         libc: {
             '__NSGetArgc', '__NSGetArgv', '__NSGetEnviron', '__NSGetProgname',
@@ -99,15 +111,20 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
     }
     paths = [cli, probe, utility]
     stream_io = {'_read$NOCANCEL', '_close$NOCANCEL', '_fcntl$NOCANCEL'}
-    providers['/usr/lib/system/libsystem_kernel.dylib'].update(stream_io)
+    providers[kernel].update(stream_io)
     stream_imports = set()
     if stream is not None:
         paths.append(stream)
         stream_imports = symbols(stream, '-u')
     if regression is not None:
         paths.append(regression)
-        providers['/usr/lib/system/libsystem_kernel.dylib'].update(
+        providers[kernel].update(
             {'_pipe', '_fcntl', '_proc_pidinfo', '_getpid', '_dup', '_dup2', '_close'})
+    event_imports = {path: symbols(path, '-u') for path in events}
+    if events:
+        paths.extend(events)
+        providers[libc].update({'_waitpid', '_alarm'})
+        providers[kernel].update(LIBC_EVENT_IMPORTS, {'_getitimer', '_pselect$DARWIN_EXTSN'})
     libraries = {path: dependencies(path) for path in paths}
     for path in paths:
         if system not in libraries[path]:
@@ -145,9 +162,12 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
             raise ValueError(f'{name}: missing startup exports {sorted(missing)}')
         system_exports.update(exports)
         if name == libc:
-            needed = imports | inputs[cli] | inputs[utility] | stream_imports
+            needed = imports.union(inputs[cli], inputs[utility], stream_imports, *event_imports.values())
             system_exports.update(platform_aliases(root, path, rows, needed))
     check_binary_imports(root, cli, utility, inputs, libraries, system_exports, utility_exports)
+    if events:
+        check_events(root / libc.lstrip('/'), kernel, inputs, cli, utility, event_imports,
+                     {'libSystem': system_exports, 'libsudo_util': utility_exports})
     if stream is not None:
         if not {'_sudo_parseln_v2', '_fdopen$DARWIN_EXTSN', '_fclose'} <= stream_imports:
             raise ValueError('expected sudo line reader and Darwin stream imports')
@@ -179,7 +199,28 @@ def platform_aliases(root, libc, rows, imports):
     return {symbol for symbol, target in aliases.items() if target in exports}
 
 
-def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=None):
+def check_events(libc, kernel, inputs, cli, utility, event_imports, providers):
+    # The event backend uses pselect directly. The pinned libc implements
+    # waitpid and alarm through the kernel's cancelable wait4 and setitimer.
+    if kernel not in dependencies(libc) or not LIBC_EVENT_IMPORTS <= inputs[libc]:
+        raise ValueError('expected libc wait and timer imports from libsystem_kernel')
+    actual = {(library, symbol) for library, symbol in bindings(libc) if symbol in LIBC_EVENT_IMPORTS}
+    if actual != {('libsystem_kernel', symbol) for symbol in LIBC_EVENT_IMPORTS}:
+        raise ValueError('unexpected libc wait or timer binding')
+    if '_pselect$DARWIN_EXTSN' not in inputs[utility]:
+        raise ValueError('expected Darwin pselect event backend')
+    common = {'_sudo_ev_alloc_v2', '_sudo_ev_add_v2'}
+    if not (common | {'_waitpid', '_alarm'}) <= inputs[cli]:
+        raise ValueError('expected CLI event, child and alarm imports')
+    for path, symbols_used in event_imports.items():
+        missing = (common | EVENT_PROBES[path.name]) - symbols_used
+        if missing:
+            raise ValueError(f'{path.name}: missing event imports {sorted(missing)}')
+        check_bindings(path, symbols_used, providers)
+        print(f'Darwin {path.name}: {len(symbols_used)} imports covered, link only')
+
+
+def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=None, events=()):
     # Read libtool's metadata as data. The build may use either sudo layout.
     archive = utility.parent.parent / 'libsudo_util.la'
     metadata = archive.read_text()
@@ -215,7 +256,7 @@ def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=N
         raise ValueError(f'expected utility install name {expected}')
     # --dylibs-used includes the dylib's own ID and version pair.
     reference = utility_row(utility)
-    for path in (cli, probe, stream, regression):
+    for path in (cli, probe, stream, regression, *events):
         if path is None:
             continue
         if utility_row(path) != reference:
@@ -275,6 +316,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--closefrom', action='store_true',
                         help='also link the upstream closefrom regression and check descriptor imports')
+    parser.add_argument('--events', action='store_true',
+                        help='also link the timer and child probes and check Darwin event dependencies')
     args = parser.parse_args()
     source = Path(os.environ['SUDO_SRC']).resolve(strict=True)
     build = Path(os.environ['BUILD_DIR']).resolve(strict=True)
@@ -303,8 +346,16 @@ def main():
             regression = Path(tmp) / 'closefrom_test'
             link(regression, source / 'lib/util/regress/closefrom/closefrom_test.c')
             imports.update(check_closefrom(build, cli, utility, regression))
-        check_utility(cli, probe, utility, os.environ.get('SUDO_LAYOUT'), stream=stream, regression=regression)
-        check_startup(root, cli, probe, utility, imports, stream=stream, regression=regression)
+        events = []
+        if args.events:
+            directory = Path(__file__).resolve().parents[2] / 'tools/upstream-sudo'
+            for name in EVENT_PROBES:
+                output = Path(tmp) / name
+                link(output, directory / (name + '.c'))
+                events.append(output)
+        check_utility(cli, probe, utility, os.environ.get('SUDO_LAYOUT'), stream=stream,
+                      regression=regression, events=events)
+        check_startup(root, cli, probe, utility, imports, stream=stream, regression=regression, events=events)
 
 
 if __name__ == '__main__':
