@@ -728,6 +728,18 @@ static void native_retry_control(bool separate) {
 
 int main(int argc, char** argv) {
     original_environ = environ;
+#ifdef MLDR_TEST_SUDO_ARGS
+    if (argc > 1 && !strcmp(argv[0], "mldr!/guest/sudo")) {
+        extern int check_sudo_args(int, char**);
+        reset(NULL, false);
+        invoke_loader(argc, argv);
+        require(guest_started && arguments_ok && !strcmp(events, INITIAL_LAUNCH_EVENTS),
+                "ordinary startup reached the host parser boundary");
+        unsigned long* words = (unsigned long*)mldr_load_results.stack_top;
+        require(words[1] == (unsigned long)(argc - 1), "parser argument count");
+        return check_sudo_args(argc - 1, (char**)&words[2]);
+    }
+#endif
     if (argc > 1 && !strcmp(argv[1], "--retry-carrier")) {
         if (argc != 8 || strcmp(argv[0], "mldr!/guest/control")) _exit(4);
         retry_child(argc, argv);

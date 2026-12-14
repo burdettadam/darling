@@ -28,11 +28,56 @@ def function(source, name, optional=False):
     raise ValueError('unterminated actual source function: ' + name)
 
 
+def sudo_parser_controls(command, helper, fixture, work, cc, sanitize, paths):
+    """Feed the ordinary 64-bit stack to a configured host sudo parser only."""
+    source, build = (path.resolve(strict=True) for path in paths)
+    includes = ['-I' + str(path) for path in (source / 'include', build, build / 'src', source / 'src')]
+    objects = []
+    for path in (source / 'src/parse_args.c', fixture.with_name('sudo_args.c')):
+        obj = work / (path.stem + '.o')
+        subprocess.run(shlex.split(cc) + ['-std=gnu11', '-g', '-O1'] + sanitize + includes +
+                       ['-c', str(path), '-o', str(obj)], check=True, timeout=30)
+        objects.append(str(obj))
+    binary = work / 'sudo-parser-test'
+    subprocess.run(command + helper + ['-DMLDR_TEST_SUDO_ARGS', str(fixture)] + objects +
+                   [str(build / 'lib/util/.libs/libsudo_util.a'), '-o', str(binary)], check=True, timeout=30)
+
+    def parse(*args):
+        result = subprocess.run(['mldr!/guest/sudo', 'sudo', *args], executable=binary,
+                                stdout=subprocess.PIPE, env={**os.environ, 'LC_ALL': 'C'},
+                                timeout=10, check=True)
+        return result.stdout
+
+    for flag in ('-h', '--help'):
+        output = parse(flag)
+        if b'usage: sudo ' not in output or b'--version' not in output:
+            raise ValueError('missing host parser help for ' + flag)
+    tail = ('/guest/echo', '', 'two words', 'a\tb', 'café', '--version', 'A=literal')
+    cases = [
+        (('-V',), 'version', 2, '', ()),
+        (('--version',), 'version', 2, '', ()),
+        (tail, 'run', 1, '', ()),
+        (('-n', '--', *tail), 'noninteractive', 3, '', ()),
+        (('--', 'A=literal', '-h'), 'run', 2, '', ()),
+        (('-D', '/guest/test dir', *tail), 'run', 3, '/guest/test dir', ()),
+        (('--chdir=/guest/test dir', *tail), 'run', 2, '/guest/test dir', ()),
+        (('A=first', '--non-interactive', 'B=two words', *tail), 'noninteractive', 4, '',
+         ('A=first', 'B=two words')),
+    ]
+    for args, mode, offset, directory, extra in cases:
+        expected = (mode, str(offset), directory, *args[offset - 1:], *extra)
+        if parse(*args) != b''.join(os.fsencode(text) + b'\0' for text in expected):
+            raise ValueError(f'host parser mode or vectors differ for {args!r}')
+    print(f'loader sudo parser checks={len(cases) + 2} (host only)')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source-root', type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument('--cc', default=os.environ.get('CC_FOR_BUILD', 'cc'))
     parser.add_argument('--sanitize', action='store_true')
+    parser.add_argument('--sudo-parser', nargs=2, type=Path, metavar=('SOURCE', 'HOST_BUILD'),
+                        help='also check a host-configured upstream sudo parser, without running sudo')
     parser.add_argument('--baseline', help='read exact root commit files without moving the checkout')
     args = parser.parse_args()
     root = args.source_root.resolve()
@@ -100,13 +145,16 @@ def main():
                    '-DMLDR_HAS_INITIAL_IMAGE=' + ('1' if initial_image else '0'),
                    '-DMLDR_HAS_EXTERNAL_EMULATOR=' + ('1' if external_emulator else '0'),
                    '-DMLDR_HAS_PTRAUTH_RESULT=' + ('1' if ptrauth_result else '0')]
-        if args.sanitize:
-            command += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer', '-fno-sanitize-recover=undefined']
+        sanitize = (['-fsanitize=address,undefined', '-fno-omit-frame-pointer', '-fno-sanitize-recover=undefined']
+                    if args.sanitize else [])
+        command += sanitize
         helper = [str(staged / 'initial_image.c')] if initial_image else []
         if external_emulator:
             helper += [str(staged / 'emu/emu_external.c'), str(staged / 'exec_target.c')]
         subprocess.run(command + helper + [str(fixture), '-o', str(work / 'test')], check=True, timeout=30)
         result = subprocess.run([str(work / 'test')], timeout=20)
+        if args.sudo_parser:
+            sudo_parser_controls(command, helper, fixture, work, args.cc, sanitize, args.sudo_parser)
         subprocess.run(command + helper + [str(fixture.with_name('exec_image.c')),
                        str(staged / 'fat_slice.c'), str(staged / 'image_protection.c'),
                        '-o', str(work / 'image-test')], check=True, timeout=30)

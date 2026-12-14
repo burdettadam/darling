@@ -1,0 +1,54 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Host-only consumer of the loader's argument vector. Never link sudo main. */
+#include <config.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sudo.h>
+
+/* No interface enumeration, tracing or shell/edit rewrites in these cases. */
+int get_net_ifs(char **addresses) { *addresses = NULL; return 0; }
+bool exec_ptrace_intercept_supported(void) { return false; }
+bool exec_ptrace_subcmds_supported(void) { return false; }
+bool gc_add(enum sudo_gc_types type, void *value) {
+    (void)type;
+    (void)value;
+    abort();
+}
+
+int check_sudo_args(int argc, char **argv) {
+    const char *const names[] = {"sudo", "sudoedit", NULL};
+    const char *list_user = NULL;
+    struct sudo_settings *settings;
+    char **args, **extra;
+    int offset, count;
+    if (argc < 2 || strcmp(argv[0], names[0]) || argv[argc])
+        return 1;
+    initprogname2(argv[0], names);
+    unsigned int mode = parse_args(argc, argv, "/bin/sh", &offset, &count,
+        &args, &settings, &extra, &list_user);
+    if (mode != MODE_VERSION && mode != MODE_RUN && mode != (MODE_RUN | MODE_NONINTERACTIVE))
+        return 2;
+    if (offset < 1 || offset > argc || count != argc - offset ||
+        args != argv + offset || args[count] || list_user)
+        return 3;
+    const char *program = NULL, *directory = NULL;
+    for (size_t i = 0; settings[i].name; i++) {
+        if (!strcmp(settings[i].name, "progname"))
+            program = settings[i].value;
+        if (!strcmp(settings[i].name, "cmnd_cwd"))
+            directory = settings[i].value;
+    }
+    if (!program || strcmp(program, "sudo"))
+        return 4;
+    /* NULs preserve whitespace and distinguish empty arguments. */
+    printf("%s%c%d%c", mode == MODE_VERSION ? "version" :
+        mode == MODE_RUN ? "run" : "noninteractive", 0, offset, 0);
+    printf("%s%c", directory ? directory : "", 0);
+    for (int i = 0; i < count; i++)
+        printf("%s%c", args[i], 0);
+    for (size_t i = 0; extra && extra[i]; i++)
+        printf("%s%c", extra[i], 0);
+    free(extra);
+    return 0;
+}

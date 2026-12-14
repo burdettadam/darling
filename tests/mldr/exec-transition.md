@@ -108,6 +108,27 @@ ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 \
     python3 -B tests/mldr/run-exec-transition.py --sanitize
 ```
 
+For optional upstream sudo argument checks, set `SUDO_SRC` to an absolute
+path to the pinned unmodified sudo source. Use a fresh host build directory
+outside the checkout. From the Darling root on Linux run
+
+```sh
+host_build=$(mktemp -d)
+(
+    cd "$host_build" &&
+    "$SUDO_SRC/configure" --disable-poll --disable-shared --prefix="$host_build/unused" &&
+    make -C lib/util libsudo_util.la
+) &&
+python3 -I -B tests/mldr/run-exec-transition.py --sudo-parser "$SUDO_SRC" "$host_build"
+```
+
+The optional binary passes the actual loader stack to upstream `parse_args.c`
+with the host configuration and static utility library. It checks help,
+version mode, option boundaries, directory values, environment assignments
+and the exact command arguments. It stops before policy and command execution.
+Interface enumeration and tracing are disabled in the fixture. This exercises
+host libc and leaves guest libc and the installed CLI for guest validation.
+
 The driver extracts complete production definitions of main, environment
 handling, setup/registration, both retry functions and native thread teardown.
 It compiles them with the actual `loader.h`, the real 64-bit `stack.c`, the
