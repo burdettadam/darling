@@ -52,9 +52,11 @@ python3 tools/upstream-sudo/manifest.py create \
 The JSON receipt records both source commits, all recursive Darling gitlinks,
 and SHA-256 hashes of the native launcher/server/loader, guest shell, dyld,
 linker and the 45 guest libraries referenced directly or transitively by
-sudo, libsudo_util and sudoers.so in the pinned CLI build. The
-[Darwin link diagnostic](../../tests/mldr/exec-transition.md) checks this
-list with `--sudoers`. It covers static load commands. Runtime selection
+sudo, libsudo_util and sudoers.so in the pinned CLI build. It also records
+`/usr/lib/libncurses.5.4.dylib`, which the guest shell needs in addition
+to libSystem. Run the [Darwin link diagnostic](../../tests/mldr/exec-transition.md)
+with `--sudoers` to check the 45 libraries. Add `--guest-shell` to include
+the shell and ncurses in the load and binding checks. Runtime selection
 and libraries opened dynamically still need separate evidence. Earlier
 receipts missing any required path are incomplete for a new qualification.
 The shell is recorded at its installed `/bin/sh` path, hashing the in-prefix target

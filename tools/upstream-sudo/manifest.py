@@ -64,6 +64,9 @@ GUEST_DYLIBS = (
     '/usr/lib/system/libxpc.dylib',
 )
 
+# The pinned /bin/sh also loads libSystem (above) and this terminal library.
+SHELL_CURSES = '/usr/lib/libncurses.5.4.dylib'
+
 RUNTIME_FILES = (
     'bin/darling',
     'bin/darlingserver',
@@ -71,6 +74,7 @@ RUNTIME_FILES = (
     'libexec/darling/usr/libexec/darling/mldr',
     'libexec/darling/usr/lib/dyld',
     *('libexec/darling' + name for name in GUEST_DYLIBS),
+    'libexec/darling' + SHELL_CURSES,
     'libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld',
 )
 

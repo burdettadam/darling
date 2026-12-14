@@ -60,11 +60,22 @@ def check_image(path, kind, namespace, description):
         raise ValueError(f'expected {description} in {path}')
 
 
-def check_guest_libraries(root, direct):
+def check_guest_libraries(root, direct, *, guest_shell=False):
     """Follow the staged guest load commands, including cycles and reexports."""
     manifest = Path(__file__).resolve().parents[2] / 'tools/upstream-sudo/manifest.py'
-    expected = set(runpy.run_path(str(manifest))['GUEST_DYLIBS'])
+    runtime = runpy.run_path(str(manifest))
+    expected = set(runtime['GUEST_DYLIBS'])
     pending = set(direct)
+    if guest_shell:
+        shell = root / 'bin/sh'
+        system, curses = '/usr/lib/libSystem.B.dylib', runtime['SHELL_CURSES']
+        if not shell.is_file() or root.resolve() not in shell.resolve().parents:
+            raise ValueError('expected /bin/sh inside the guest runtime')
+        check_image(shell, 'EXECUTE', 'TWOLEVEL', 'a two-level x86-64 guest shell')
+        if dependencies(shell) != {system, curses}:
+            raise ValueError('unexpected guest shell dependencies')
+        expected.add(curses)
+        pending.update((system, curses))
     images = {}
     while pending:
         name = pending.pop()
@@ -78,7 +89,12 @@ def check_guest_libraries(root, direct):
     if expected != images.keys():
         raise ValueError(f'unreachable runtime libraries: {sorted(expected - images.keys())}')
     print(f'Darwin runtime manifest covers {len(images)} guest dylibs, link only')
-    check_guest_bindings(root, images)
+    visible = check_guest_bindings(root, images)
+    if guest_shell:
+        imports = symbols(shell, '-u')
+        check_bindings(shell, imports, {'libSystem': visible[system], 'libncurses': visible[curses]},
+                       require_all=True)
+        print(f'Darwin guest shell: {len(imports)} imports covered, link only')
 
 
 def check_guest_bindings(root, images):
@@ -138,6 +154,7 @@ def check_guest_bindings(root, images):
         check_bindings(path, imports, providers, forwarded=forwarded, local=local[name])
         count += len(imports)
     print(f'Darwin guest libraries: {count} undefined symbols checked, link only')
+    return visible
 
 
 def bindings(path):
@@ -254,7 +271,7 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
 
 
 def check_startup(root, cli, probe, utility, imports, *, stream=None, regression=None, events=(),
-                  pty=None, sudoers=None, visudo=None, programs=(), build=None):
+                  pty=None, sudoers=None, visudo=None, programs=(), build=None, guest_shell=False):
     """Check the staged export chain without assuming flat namespace resolution."""
     system = '/usr/lib/libSystem.B.dylib'
     libc = '/usr/lib/system/libsystem_c.dylib'
@@ -392,7 +409,7 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
             direct.update(libraries[path])
         if visudo is not None:
             direct |= libraries[visudo]
-        check_guest_libraries(root, direct - {utility_name})
+        check_guest_libraries(root, direct - {utility_name}, guest_shell=guest_shell)
     print(f'Darling startup, user information and {len(imports)} {label} imports covered, link only')
 
 
@@ -593,6 +610,8 @@ def main():
                         help='inspect staged sudo, libsudo_util, sudoers and visudo for SUDO_LAYOUT')
     parser.add_argument('--all-programs', action='store_true',
                         help='with --stage also check the four companion executables and sudoedit link')
+    parser.add_argument('--guest-shell', action='store_true',
+                        help='with --sudoers or --stage also check the guest /bin/sh and its libraries')
     parser.add_argument('--closefrom', action='store_true',
                         help='also link the upstream closefrom regression and check descriptor imports')
     parser.add_argument('--events', action='store_true',
@@ -606,6 +625,8 @@ def main():
     args = parser.parse_args()
     if args.all_programs and args.stage is None:
         parser.error('--all-programs requires --stage')
+    if args.guest_shell and not (args.sudoers or args.stage is not None):
+        parser.error('--guest-shell requires --sudoers or --stage')
     source = Path(os.environ['SUDO_SRC']).resolve(strict=True)
     build = Path(os.environ['BUILD_DIR']).resolve(strict=True)
     root = Path(os.environ['DARLING_PREFIX']).resolve(strict=True) / 'libexec/darling'
@@ -672,7 +693,7 @@ def main():
         options = dict(stream=stream, regression=regression, events=events, pty=pty, sudoers=sudoers,
                        visudo=visudo, programs=programs)
         check_utility(cli, probe, utility, layout, build=build, **options)
-        check_startup(root, cli, probe, utility, imports, build=build, **options)
+        check_startup(root, cli, probe, utility, imports, build=build, guest_shell=args.guest_shell, **options)
         if args.stage is not None:
             scope = 'eight images and sudoedit link' if args.all_programs else 'four delivery images'
             print(f'Darwin {layout} stage: {scope} checked, link only')

@@ -242,6 +242,7 @@ are absent; source rules alone are not archive evidence.
 | Guest `usr/lib/dyld`, `libSystem.B.dylib`, and the 35 required `usr/lib/system/` libraries listed in [manifest.py](manifest.py) | `core` / `darling-core` |
 | Guest `usr/lib/libc++.1.dylib`, `libc++abi.dylib`, `libobjc.A.dylib`, `libresolv.9.dylib` | `core` / `darling-core` |
 | Guest `usr/lib/libz.1.dylib` loaded by `sudoers.so` | `core` / `darling-core` |
+| Guest `usr/lib/libncurses.5.4.dylib` loaded by `bin/sh` | `core` / `darling-core` |
 | Guest `usr/lib/libutil1.0.dylib` | `cli` / `darling-cli` |
 | Guest `usr/lib/libssl.48.dylib`, `libcrypto.46.dylib` | TLS library stack under `system` and `cli`; exact owner recorded from the emitted archives |
 | Guest `usr/lib/libpam.2.dylib` | `cli_gui_common` / `darling-cli-gui-common` |

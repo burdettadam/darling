@@ -152,6 +152,9 @@ class Manifest(unittest.TestCase):
     def test_guest_shell_changes_and_receipt_omission_are_rejected(self):
         self.check_required_image('libexec/darling/bin/sh')
 
+    def test_shell_library_is_required_even_when_sudo_does_not_load_it(self):
+        self.check_required_image('libexec/darling/usr/lib/libncurses.5.4.dylib')
+
     def test_sudoers_zlib_changes_and_receipt_omission_are_rejected(self):
         # sudoers.so loads this exact guest install name in both layouts.
         self.check_required_image('libexec/darling/usr/lib/libz.1.dylib')

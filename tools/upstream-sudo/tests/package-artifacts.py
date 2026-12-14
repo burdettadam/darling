@@ -542,6 +542,7 @@ class CandidateArchives(unittest.TestCase):
         projection = receipt['runtime_projection']
         self.assertEqual(set(projection['files']), set(producer.manifest.RUNTIME_FILES))
         self.assertIn('libexec/darling/usr/lib/libz.1.dylib', projection['files'])
+        self.assertIn('libexec/darling/usr/lib/libncurses.5.4.dylib', projection['files'])
         self.assertIn('libexec/darling/usr/lib/system/libsystem_info.dylib', projection['files'])
         self.assertIn('libexec/darling/usr/lib/libc++abi.dylib', projection['files'])
         self.assertTrue(projection['all_files_match_original'])

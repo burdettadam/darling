@@ -290,6 +290,14 @@ guest libraries and compares their install names with the required list in
 [`manifest.py`](../../tools/upstream-sudo/manifest.py). A missing image,
 an unexpected install name or an unreachable entry fails the comparison.
 
+Add `--guest-shell` to `--sudoers` or `--stage` to inspect the pinned
+`/bin/sh` in the Darling prefix as well. Its resolved file must stay in
+the guest tree. The shell loads libSystem and libncurses.5.4, and the
+check requires its bindings to both providers. This extends the walk
+from 45 to 46 guest libraries. A library-only build can still check
+sudo without this option. A new runtime receipt always requires the
+shell and its terminal library.
+
 For these guest dylibs the check compares the classic bind and lazy bind
 tables with undefined symbols and exported definitions. Two-level bindings
 need a matching loaded provider or a definition visible through the image
