@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · File locking and offset restoration
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review. No runtime source changed.
+
+[Darling `7550c8439d4159edea39d59ca5f3ef62fa5e6322`](https://github.com/burdettadam/darling/commit/7550c8439d4159edea39d59ca5f3ef62fa5e6322)
+pins [XNU `5acb7f779ba2c328bb303a930e114100f3690bf2`](https://github.com/burdettadam/darling-xnu/commit/5acb7f779ba2c328bb303a930e114100f3690bf2).
+Server stays at `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The target build of unchanged sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+  selects HAVE_LOCKF. A probe linked against its libsudo_util. The same
+  probe passed Linux replays with pinned Libc lockf, upstream locking.c
+  and Darling fcntl and lseek wrappers in two configurations, ordinary
+  and ASan/UBSan. Coverage included lock contention above 8 GiB,
+  interruption, retry, offset restoration, closed descriptors and PTYs.
+- Extended the readonly-open fixture. A child checks the lock's absolute
+  range independently, including an adjacent request and retry after
+  unlock. Managed files still refuse all three lock commands before a
+  native call. All 660 checks across seven configurations passed. Both
+  sanitizer controls detected a one-byte overlap.
+
+The replay used host processes and signal delivery. An interrupted record
+lock does not establish guest exec cancellation or retry. Guest returning
+exec, child retirement, installed manifest, credential-provider review
+and runtime qualification remain open. Neither the guest nor the sudo
+executable ran.
+
 ## 2026-12-14 · Preserve terminal control settings during soft updates
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
