@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Kernel return through the XNU caller
+
+[`2441b14adabc13caf12abbb615bb85069932a30c`](https://github.com/burdettadam/darling/commit/2441b14adabc13caf12abbb615bb85069932a30c)
+follows `290ab02beadaa517dda9a34c6647b12c3d119bf8` on the diagnostics branch.
+XNU remains at `7dd19df74fd0fad9a5a7c369fd69edfef4f705ba` and Server at
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+The [host caller test](../../tests/mldr/xnu-exec-transition.md) now passes
+the extracted caller's actual argument and environment vectors to Linux
+for an oversized invocation and a short retry. After `E2BIG`, the caller
+closed its descriptors and sent the expected cancellation to the modeled
+peer. The test binary executed again with the same PID, fresh arguments,
+the second modeled attempt and the original read-only image descriptor
+object. The guest loader and real Server were outside this test.
+
+The caller passed 167 checks per run, three ordinary and three with
+ASan/UBSan. The loader passed 209 checks in each mode. Local sanitizer
+runs used non-PIE test binaries after intermittent default sanitizer
+startup failures also affected an empty program. Recipe manifest (7)
+and acceptance ledger (76) fixture tests passed. The recipe still pins
+sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+
+**NOT_QUALIFIED**. Production sudo and restricted startup remain disabled.
+No new sudo build or guest run occurred. The fixed VM must still establish
+the guest return, Server cancellation, fresh retry, receipt size and cleanup.
+End-to-end unmodified sudo qualification and maintainer review remain open.
+
 ## 2026-12-13 · Returning-exec controller and marker diagnostics
 
 On `work/ordinary-namespace-diagnostics-20261213`, following
