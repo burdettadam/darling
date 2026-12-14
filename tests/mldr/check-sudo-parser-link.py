@@ -51,18 +51,23 @@ def bindings(path):
             yield fields[-2], fields[-1]
 
 
-def check_bindings(path, imports, providers):
+def check_bindings(path, imports, providers, *, require_all=False):
     """Compare classic Mach-O bind records with nm and the named export sets."""
     bound = set()
+    used = set()
     for library, symbol in bindings(path):
         if library not in providers or symbol not in providers[library]:
             raise ValueError(f'{path.name}: no staged export for {symbol} in {library}')
         bound.add(symbol)
+        used.add(library)
     if bound != imports:
         raise ValueError(f'{path.name}: bind/import differences {sorted(bound ^ imports)}')
+    if require_all and used != providers.keys():
+        raise ValueError(f'{path.name}: missing bindings to {sorted(providers.keys() - used)}')
 
 
-def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, utility_exports):
+def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, utility_exports,
+                         *, sudoers=None):
     def staged(name, *consumers):
         path = root / name.lstrip('/')
         if inspect(path, '--dylib-id') != [name]:
@@ -96,9 +101,35 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
         'flat-namespace': system_exports | utility_exports | crypto | util})
     print(f'Darwin bind tables cover {len(inputs[cli])} CLI and '
           f'{len(inputs[utility])} utility imports, link only')
+    if sudoers is None:
+        return
+
+    # The CLI discovers these entry points by name at run time. Inspect
+    # the uninstalled bundle without asking a loader to run plugin code.
+    header = inspect(sudoers, '--private-header')
+    if not any(row.startswith('MH_MAGIC_64') and {'X86_64', 'BUNDLE', 'TWOLEVEL'} <= set(row.split())
+               for row in header):
+        raise ValueError('expected a two-level x86-64 sudoers bundle')
+    entry_points = {'_sudoers_policy', '_sudoers_io', '_sudoers_audit'}
+    missing = entry_points - direct_exports(inspect(sudoers, '--exports-trie'))
+    if missing:
+        raise ValueError(f'{sudoers.name}: missing plugin exports {sorted(missing)}')
+    extra = {'libssl.48': '/usr/lib/libssl.48.dylib', 'libpam': '/usr/lib/libpam.2.dylib',
+             'libz': '/usr/lib/libz.1.dylib'}
+    changes = libraries[sudoers] ^ (common | {util_name} | set(extra.values()))
+    if changes:
+        raise ValueError(f'{sudoers.name}: direct dylib differences {sorted(changes)}')
+    providers = {key: staged(name, sudoers) for key, name in extra.items()}
+    providers.update({'libcrypto.46': crypto, 'libSystem': system_exports,
+                      'libsudo_util': utility_exports})
+    # libutil is a load command only. All six other dependencies supply
+    # two-level imports in the configured upstream bundle.
+    check_bindings(sudoers, inputs[sudoers], providers, require_all=True)
+    print(f'Darwin sudoers bundle: {len(inputs[sudoers])} imports covered, link only')
 
 
-def check_startup(root, cli, probe, utility, imports, *, stream=None, regression=None, events=(), pty=None):
+def check_startup(root, cli, probe, utility, imports, *, stream=None, regression=None, events=(),
+                  pty=None, sudoers=None):
     """Check the staged export chain without assuming flat namespace resolution."""
     system = '/usr/lib/libSystem.B.dylib'
     libc = '/usr/lib/system/libsystem_c.dylib'
@@ -115,6 +146,9 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
             '_getcwd', '_gethostname', '_sysconf', '_sysctl'},
     }
     paths = [cli, probe, utility]
+    if sudoers is not None:
+        paths.append(sudoers)
+        providers['/usr/lib/system/libsystem_asl.dylib'] = {'_openlog', '_syslog$DARWIN_EXTSN'}
     stream_io = {'_read$NOCANCEL', '_close$NOCANCEL', '_fcntl$NOCANCEL'}
     providers[kernel].update(stream_io)
     stream_imports = set()
@@ -151,6 +185,8 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
     utility_exports = direct_exports(inspect(utility, '--exports-trie'))
     system_exports = set()
     inputs = {}
+    if sudoers is not None:
+        inputs[sudoers] = symbols(sudoers, '-u')
     # The parser probe does not collect user information. Check these
     # imports on the actual binaries before merging the provider sets.
     hostname = '_sudo_gethostname_v1'
@@ -176,9 +212,11 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
             raise ValueError(f'{name}: missing startup exports {sorted(missing)}')
         system_exports.update(exports)
         if name == libc:
-            needed = imports.union(inputs[cli], inputs[utility], stream_imports, pty_imports, *event_imports.values())
+            needed = imports.union(inputs[cli], inputs[utility], inputs.get(sudoers, set()),
+                                   stream_imports, pty_imports, *event_imports.values())
             system_exports.update(platform_aliases(root, path, rows, needed))
-    check_binary_imports(root, cli, utility, inputs, libraries, system_exports, utility_exports)
+    check_binary_imports(root, cli, utility, inputs, libraries, system_exports, utility_exports,
+                         sudoers=sudoers)
     linked = {'libSystem': system_exports, 'libsudo_util': utility_exports}
     libc_path = root / libc.lstrip('/')
     if pty is not None:
@@ -266,9 +304,8 @@ def check_monitor(probe):
         raise ValueError('monitor probe retained command execution paths')
 
 
-def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=None, events=(), pty=None):
-    # Read libtool's metadata as data. The build may use either sudo layout.
-    archive = utility.parent.parent / 'libsudo_util.la'
+def libtool_identity(archive):
+    # Read libtool's metadata as data.
     metadata = archive.read_text()
 
     def field(key):
@@ -277,7 +314,13 @@ def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=N
             raise ValueError(f'expected one quoted {key} in {archive}')
         return values[0][1:-1]
 
-    directory = field('libdir')
+    return field('libdir'), field('dlname')
+
+
+def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=None, events=(),
+                  pty=None, sudoers=None):
+    archive = utility.parent.parent / 'libsudo_util.la'
+    directory, name = libtool_identity(archive)
     directories = {'isolated': '/opt/sudo-upstream/libexec/sudo',
                    'system': '/usr/libexec/sudo'}
     if directory not in directories.values():
@@ -287,8 +330,12 @@ def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=N
             raise ValueError('SUDO_LAYOUT must be isolated or system')
         if directory != directories[layout]:
             raise ValueError(f'SUDO_LAYOUT={layout} expects {directories[layout]}, found {directory}')
-    if field('dlname') != utility.name:
+    if name != utility.name:
         raise ValueError(f'unexpected sudo utility name in {archive}')
+    if sudoers is not None:
+        plugin = sudoers.parent.parent / 'sudoers.la'
+        if libtool_identity(plugin) != (directory, sudoers.name):
+            raise ValueError(f'unexpected plugin directory or name in {plugin}')
     expected = directory + '/' + utility.name
 
     def utility_row(path):
@@ -302,7 +349,7 @@ def check_utility(cli, probe, utility, layout=None, *, stream=None, regression=N
         raise ValueError(f'expected utility install name {expected}')
     # --dylibs-used includes the dylib's own ID and version pair.
     reference = utility_row(utility)
-    for path in (cli, probe, stream, regression, pty, *events):
+    for path in (cli, probe, stream, regression, pty, sudoers, *events):
         if path is None:
             continue
         if utility_row(path) != reference:
@@ -366,6 +413,8 @@ def main():
                         help='also link timer, child and monitor probes and check Darwin event dependencies')
     parser.add_argument('--pty', action='store_true',
                         help='also link the PTY copy and lookup probe and check Darwin terminal dependencies')
+    parser.add_argument('--sudoers', action='store_true',
+                        help='also inspect the uninstalled sudoers bundle and its direct bindings')
     args = parser.parse_args()
     source = Path(os.environ['SUDO_SRC']).resolve(strict=True)
     build = Path(os.environ['BUILD_DIR']).resolve(strict=True)
@@ -422,7 +471,8 @@ def main():
                 raise ValueError('expected ttyname_dev.o to import devname')
             pty = Path(tmp) / 'pty-copy'
             link(pty, '-DMLDR_TARGET_SUDO_TTY', Path(__file__).with_name('sudo_pty.c'), lookup)
-        options = dict(stream=stream, regression=regression, events=events, pty=pty)
+        sudoers = build / 'plugins/sudoers/.libs/sudoers.so' if args.sudoers else None
+        options = dict(stream=stream, regression=regression, events=events, pty=pty, sudoers=sudoers)
         check_utility(cli, probe, utility, os.environ.get('SUDO_LAYOUT'), **options)
         check_startup(root, cli, probe, utility, imports, **options)
 

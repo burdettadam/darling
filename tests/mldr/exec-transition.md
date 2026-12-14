@@ -197,6 +197,17 @@ Use `SUDO_LAYOUT=isolated` for the `/opt/sudo-upstream` build. Swapping
 the two values must fail even when every input comes from the same build.
 Without `SUDO_LAYOUT` the check accepts either consistent layout.
 
+Add `--sudoers` to inspect the uninstalled x86-64 Mach-O bundle. Keep
+`plugins/sudoers/sudoers.la` and `plugins/sudoers/.libs/sudoers.so` from
+the same build. The check compares the libtool directory and utility
+version with the CLI, and requires the three named entry points used by
+`src/load_plugins.c`. It checks all seven direct library paths, including
+the load-only libutil dependency. The bundle's two-level bindings must
+match exports from libSystem, libsudo_util, libcrypto, libssl, libpam and
+libz. Keep the staged dylibs, including libsystem_asl, in the prefix.
+This reads the bundle without loading it. It cannot establish runtime
+provider selection, plugin behavior, authorization or qualification.
+
 This links the fixture with sudo's actual parser, environment hooks,
 hook dispatcher and utility dylib in a temporary directory. It compares
 the local and imported symbols needed by those three objects with the
