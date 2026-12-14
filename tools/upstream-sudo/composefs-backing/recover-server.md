@@ -33,6 +33,16 @@ qualification.
 - `returning_retirement` reports the returning case's child, namespace and
   fixture cleanup flags. Missing or nonboolean fields appear as `null`.
   A reported `DONE` marker does not establish successful cleanup.
+- Add `--check-sizes` when the log also contains one complete
+  `Initial Mach-O case summaries` group. The reader checks the report
+  reference, profile, transport limits and each case's name, status and
+  canonical size against the export. `receipt_sizes` reports case sizes
+  and bytes left under the 48 KiB initial and 250 KiB namespace limits.
+  Only the pre-parent size counts toward the namespace limit. A missing
+  parent observation leaves that measurement and its remaining bytes
+  `null`. Without `--native-report` the namespace sizes are claims from
+  the log. With it, the reader recomputes both namespace measurements.
+  A size mismatch stops the read before writing an output file.
 - On Linux, add `--check-stages` for a separate `returning_checks` summary.
   This uses the existing format-15 fixture validators on saved records.
   It starts no actor. The order is `bind`, `bind_sent`, `cancelled`,

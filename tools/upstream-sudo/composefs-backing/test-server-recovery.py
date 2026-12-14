@@ -1003,6 +1003,67 @@ class ReturningDiagnostic(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.reader.read_result(direct.replace(token, b'b' * 32, 1))
 
+    def measurement_group(self, native, *, before=None, after=None, **changes):
+        encode = self.contract.encoded
+        authority = json.loads(native)['authority']
+        sizes = {'format': 1, 'namespace_before_parent_bytes': before,
+                 'namespace_after_parent_bytes': len(encode(authority)) if after is None else after,
+                 'namespace_producer_limit_bytes': 256000, 'namespace_pipe_limit_bytes': 262144,
+                 'initial_result_bytes': len(encode(self.result)), 'initial_result_limit_bytes': 49152,
+                 'outer_file_limit_bytes': 2097152}
+        header = {'profile': 'returning', 'case_count': 5, 'initial_result_format': 15,
+                  'native_report_bytes': len(native), 'native_report_sha256': recovery.sha(native),
+                  'receipt_boundaries': sizes, **changes}
+        projection = [dict(name=row['name'], status=row['status'], receipt_bytes=len(encode(row)),
+                           error='private error text') for row in self.result['cases']]
+        return b'##[group]Initial Mach-O case summaries\n' + encode(header) + \
+            b''.join(map(encode, projection)) + b'##[endgroup]\n'
+
+    def test_receipt_measurements_at_both_limits_and_without_parent_evidence(self):
+        encode = self.contract.encoded
+        self.result['padding'] = ''
+        self.result['padding'] = 'x' * (49152 - len(encode(self.result)))
+        namespace = {'initial_macho': self.result, 'padding': ''}
+        namespace['padding'] = 'x' * (256000 - len(encode(namespace)))
+        for parent in (True, False, None):
+            authority = dict(namespace)
+            if parent is not None:
+                authority['namespace_reaped'] = parent
+            native = encode({'authority': authority})
+            before = 256000 if parent else None
+            log = self.measurement_group(native, before=before) + self.group(native=native)
+            for report in (None, native):
+                raw, summary = self.reader.read_result(log, report, check_sizes=True)
+                self.assertEqual(raw, encode(self.result))
+                sizes = summary['receipt_sizes']
+                self.assertEqual(sizes['namespace_before_parent_bytes'], before)
+                self.assertEqual(sizes['namespace_remaining_bytes'], 0 if parent else None)
+                self.assertEqual(sizes['initial_remaining_bytes'], 0)
+                self.assertEqual(sizes['case_bytes'],
+                    {row['name']: len(encode(row)) for row in self.result['cases']})
+                self.assertNotIn('private', json.dumps(summary))
+
+    def test_receipt_measurements_require_matching_groups_and_native_sizes(self):
+        group = self.measurement_group(self.native)
+        export = self.group()
+        self.assertNotIn('receipt_sizes', self.reader.read_result(export)[1])
+        for bad in (b'', group * 2, group.split(b'##[endgroup]')[0],
+                    self.measurement_group(self.native, native_report_sha256='a' * 64),
+                    self.measurement_group(self.native, profile='ordinary'),
+                    self.measurement_group(self.native, before=1),
+                    group.replace(b'256000', b'256001'),
+                    group.replace(b'"format":1', b'"format":true'),
+                    group.replace(b'"receipt_bytes":', b'"receipt_bytes":1,"receipt_bytes":', 1),
+                    group.replace(b'"receipt_bytes":', b'"receipt_bytes":1,"other":', 1),
+                    group.replace(b'"signed"', b'"unsigned"', 1),
+                    group.replace(b'"completed"', b'"failed"', 1)):
+            with self.subTest(length=len(bad)), self.assertRaises(ValueError):
+                self.reader.read_result(bad + export, check_sizes=True)
+        # A plausible measurement from the log must also match the original file.
+        different = self.measurement_group(self.native, after=len(self.native) - 1)
+        with self.assertRaisesRegex(ValueError, 'native report'):
+            self.reader.read_result(different + export, self.native, check_sizes=True)
+
     def test_partial_changed_and_wrong_profile_groups_are_refused(self):
         group = self.group()
         payload = self.contract.encoded(self.result)

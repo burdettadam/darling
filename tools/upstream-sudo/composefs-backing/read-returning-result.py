@@ -16,6 +16,8 @@ recovery = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(recovery)
 c = recovery.c
 GROUP = 'Complete returning initial Mach-O result'
+SUMMARY_GROUP = 'Initial Mach-O case summaries'
+NAMESPACE_LIMIT = 250 * 1024
 RESULT_LIMIT = 48 * 1024
 NATIVE_LIMIT = 2 * 1024**2
 
@@ -29,15 +31,14 @@ def require(condition, message):
         raise DiagnosticError(message)
 
 
-def diagnostic_lines(raw):
+def diagnostic_group(lines, title, maximum):
     # The runner consumes stop-commands markers. Direct logger output still
     # contains the pair. Never splice lines across missing or repeated groups.
-    lines = recovery.helper.transport_log(raw).splitlines()
-    starts = [i for i, line in enumerate(lines) if line in ('::group::' + GROUP, '##[group]' + GROUP)]
+    starts = [i for i, line in enumerate(lines) if line in ('::group::' + title, '##[group]' + title)]
     require(len(starts) == 1, 'expected exactly one complete returning diagnostic group')
     start = starts[0] + 1
     group = []
-    for line in lines[start:start + 5]:
+    for line in lines[start:start + maximum + 3]:
         if line in ('::endgroup::', '##[endgroup]'):
             break
         group.append(line)
@@ -47,12 +48,63 @@ def diagnostic_lines(raw):
         match = re.fullmatch(r'::stop-commands::([0-9a-f]{32})', group[0])
         require(match and group[-1] == '::' + match[1] + '::', 'returning diagnostic markers differ')
         group = group[1:-1]
+    require(0 < len(group) <= maximum, 'unexpected returning diagnostic group length')
+    return group
+
+
+def diagnostic_lines(lines):
+    group = diagnostic_group(lines, GROUP, 2)
     require(len(group) in (1, 2) and len(group[0]) <= 8192, 'unexpected returning diagnostic header')
     header = json.loads(group[0], object_pairs_hook=c.unique_object)
     require(isinstance(header, dict), 'invalid returning diagnostic header')
     require('full_initial_result_unavailable' not in header, 'workflow could not export the returning result')
     require(len(group) == 2 and len(group[1]) < RESULT_LIMIT, 'missing or oversized returning result')
     return header, (group[1] + '\n').encode('ascii')
+
+
+def receipt_sizes(lines, report, payload, cases, authority):
+    """Compare the workflow's bounded projections with the exact format-15 export."""
+    group = diagnostic_group(lines, SUMMARY_GROUP, 1 + len(cases))
+    require(len(group) == 1 + len(cases) and len(group[0]) <= 8192 and
+            all(len(line.encode('ascii')) <= 16384 for line in group[1:]),
+            'incomplete or oversized returning case summaries')
+    header, *rows = [json.loads(line, object_pairs_hook=c.unique_object) for line in group]
+    require(isinstance(header, dict) and header.get('profile') == 'returning' and
+            type(header.get('initial_result_format')) is int and header['initial_result_format'] == 15 and
+            type(header.get('case_count')) is int and header['case_count'] == len(cases) and
+            type(header.get('native_report_bytes')) is int and header['native_report_bytes'] == report['bytes'] and
+            header.get('native_report_sha256') == report['sha256'],
+            'case summaries differ from the returning report header')
+    sizes = header.get('receipt_boundaries')
+    expected = {'format': 1, 'namespace_producer_limit_bytes': NAMESPACE_LIMIT,
+                'namespace_pipe_limit_bytes': 256 * 1024, 'initial_result_bytes': len(payload),
+                'initial_result_limit_bytes': RESULT_LIMIT, 'outer_file_limit_bytes': NATIVE_LIMIT}
+    require(isinstance(sizes, dict) and all(type(sizes.get(k)) is int and sizes[k] == v
+            for k, v in expected.items()), 'unexpected returning receipt measurements')
+    before = sizes.get('namespace_before_parent_bytes')
+    after = sizes.get('namespace_after_parent_bytes')
+    # The parent only adds namespace_reaped to the nonempty receipt.
+    added = len(b',"namespace_reaped":true')
+    minimum = len(payload) + len(b'{"initial_macho":}')
+    require('namespace_before_parent_bytes' in sizes and type(after) is int and
+            minimum <= after <= report['bytes'] and
+            (before is None or (type(before) is int and minimum <= before <= NAMESPACE_LIMIT and
+                                before + added == after)), 'inconsistent namespace measurements')
+    if authority is not None:
+        namespace = {k: v for k, v in authority.items() if k != 'namespace_reaped'}
+        measured = len(c.encoded(namespace)) if authority.get('namespace_reaped') is True else None
+        require(after == len(c.encoded(authority)) and before == measured,
+                'namespace measurements differ from the native report')
+    case_bytes = {}
+    for row, case in zip(rows, cases):
+        size = len(c.encoded(case))
+        require(isinstance(row, dict) and row.get('name') == case['name'] and
+                row.get('status') == case['status'] and type(row.get('receipt_bytes')) is int and
+                row['receipt_bytes'] == size, 'case summary differs from the returning result')
+        case_bytes[case['name']] = size
+    return {'case_bytes': case_bytes, 'initial_remaining_bytes': RESULT_LIMIT - len(payload),
+            'namespace_before_parent_bytes': before, 'namespace_after_parent_bytes': after,
+            'namespace_remaining_bytes': NAMESPACE_LIMIT - before if before is not None else None}
 
 
 def returning_marker(row):
@@ -131,8 +183,9 @@ def returning_checks(row):
     return checks
 
 
-def read_result(raw, native=None, *, check_stages=False):
-    header, payload = diagnostic_lines(raw)
+def read_result(raw, native=None, *, check_stages=False, check_sizes=False):
+    lines = recovery.helper.transport_log(raw).splitlines()
+    header, payload = diagnostic_lines(lines)
     result = c.canonical_object(payload)
     report = {'bytes': header.get('native_report_bytes'), 'sha256': header.get('native_report_sha256')}
     c.validate_reference(report, NATIVE_LIMIT)
@@ -142,6 +195,7 @@ def read_result(raw, native=None, *, check_stages=False):
                 'native_report_bytes': report['bytes'], 'native_report_sha256': report['sha256'],
                 'initial_result_bytes': len(payload), 'initial_result_sha256': c.reference(payload)['sha256']},
             'returning result differs from its diagnostic header')
+    authority = None
     if native is not None:
         require(c.reference(native) == report, 'native report differs from its diagnostic header')
         document = json.loads(native, object_pairs_hook=c.unique_object)
@@ -173,6 +227,8 @@ def read_result(raw, native=None, *, check_stages=False):
                'case_status': {row['name']: row['status'] for row in cases}}
     if check_stages:
         summary['returning_checks'] = returning_checks(returning)
+    if check_sizes:
+        summary['receipt_sizes'] = receipt_sizes(lines, report, payload, cases, authority)
     return payload, summary
 
 
@@ -187,13 +243,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--raw-log', type=Path, required=True)
     parser.add_argument('--native-report', type=Path)
+    parser.add_argument('--check-sizes', action='store_true',
+                        help='match the case summary group and report remaining namespace and result bytes')
     parser.add_argument('--check-stages', action='store_true',
                         help='check saved control, native return and retry records in order on Linux')
     parser.add_argument('--output', type=Path, help='preserve exact result bytes in a new private file')
     args = parser.parse_args()
     raw = bounded_read(args.raw_log, 128 * 1024**2)
     native = bounded_read(args.native_report, NATIVE_LIMIT) if args.native_report else None
-    payload, summary = read_result(raw, native, check_stages=args.check_stages)
+    payload, summary = read_result(raw, native, check_stages=args.check_stages, check_sizes=args.check_sizes)
     if args.output:
         with open(args.output, 'xb', opener=lambda path, flags: os.open(path, flags, 0o600)) as stream:
             stream.write(payload)
