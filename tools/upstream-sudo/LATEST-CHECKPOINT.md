@@ -1,5 +1,35 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Selected retry and native build checks
+
+[Darling `dec1e24580979dac50461c97fcc64f66f7574aa8`](https://github.com/burdettadam/darling/commit/dec1e24580979dac50461c97fcc64f66f7574aa8)
+follows `082de1dbf9dc706bc49e4f7f2ba5f49670ec07c4`. XNU remains
+`8996919d5ee4b1a907375812a28afd0318277d04` and Server remains
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+The local `exec` profile now runs [selected retry](../../tests/mldr/xnu-exec-transition.md#selected-ordinary-retry)
+separately from the default caller. Its input inventory covers the two
+additional XNU sources. Both entries passed through the local runner
+(18 and 167 checks respectively) normally and with ASan/UBSan. The
+acceptance suite passed 76 tests.
+
+A minimal Linux CMake parent configured the pinned Server in Release mode
+with `DSERVER_HOST_TESTS_IN_ALL=OFF`. Both requested targets compiled
+explicitly and passed the returning workflow's exact CTest filters for
+`darlingserver_message_recv_reuse` and `darlingserver_message_send_stall`.
+This covered the Server subdirectory only.
+
+An isolated x86_64 test built the utility library from unchanged sudo
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`. Its event loop dispatched
+a timer and two self-signals, then closed both pipe ends. Seven profiles
+passed 660 checks including 632 existing wrapper checks. The test selected
+the poll and pipe2 fallback paths and adapted their I/O to XNU. Signal
+delivery and timing came from Linux.
+
+**NOT_QUALIFIED**. The full guest build, return, cancellation, retry,
+cleanup and end-to-end unchanged sudo evidence remain outstanding.
+Production sudo and privilege activation stay disabled pending review.
+
 ## 2026-12-13 · Pipe allocation and guest register handoff
 
 [Darling `135f297fa6d32ebab014d43cc378622399a74e42`](https://github.com/burdettadam/darling/commit/135f297fa6d32ebab014d43cc378622399a74e42)
