@@ -1,5 +1,22 @@
 # Latest sudo development checkpoint
 
+## 2026-12-13 · Guest fixture cleanup
+
+Commit `4b57234e8c2a79cf2041eadbeb2f9d11b64259ec` follows
+`110189c09f52e4975b1d3140c9f5f263296f91bf` on the same diagnostics branch.
+An injected receive failure followed by a close error previously lost the case
+result. The Server and initial Mach-O fixtures now keep the case error and first
+teardown error separately. They attempt independent closes, skip tree removal
+after resource retirement fails, and reject incomplete cleanup. This local fault
+model is separate from the observed guest receipt overflow below.
+
+All 101 focused Linux checks passed. These covered the Server fixture (48),
+returning-exec model (8), selected initial Mach-O controls (8), startup cleanup (8),
+native observer (19), failure pipe (3) and selected VM contracts (7).
+No guest ran in this cycle. Both gitlinks below remain unchanged. The next
+validation is the single returning profile in the fixed VM. Production sudo
+remains disabled and unmodified upstream sudo remains **NOT_QUALIFIED**.
+
 ## 2026-12-13 · Returning-exec receipt transport
 
 [Guest run 49185866843](https://github.com/burdettadam/darling/actions/runs/49185866843)
