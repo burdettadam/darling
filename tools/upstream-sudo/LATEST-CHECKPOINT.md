@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check the dynamic loader requested by sudo and its shell
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `7182e7dc54949bee24346c5072cf83855f902928`](https://github.com/burdettadam/darling/commit/7182e7dc54949bee24346c5072cf83855f902928)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [loader](../../src/startup/mldr/loader.c) reads `LC_LOAD_DYLINKER`.
+  The [delivery inspector](delivery.py) now follows that command separately
+  from library imports, records the loader digest and verifies the
+  `LC_ID_DYLINKER` identity. The [package inspector](package_artifacts.py)
+  reuses the check for the guest shell and dyld.
+- Both staged layouts of unmodified sudo
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` passed link checks.
+  Each had six executables requesting `/usr/lib/dyld`. The temporary
+  48-image guest archive had the same shell request and loader identity.
+  All 14 in-memory alternate paths were rejected.
+- The clean checkout passed 141 host tests across delivery, manifests,
+  runtime inputs, package artifacts, transactions and runtime reporting.
+  Static checks used cached build products with refreshed loader objects.
+  No installation or guest execution took place.
+
+Live report size, guest returning exec, cancellation and retry, retirement,
+signal delivery, installed CLI and package behavior, provider review and
+qualification remain open.
+
 ## 2026-12-14 · Exercise sudo's event loop through Darling pselect
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
