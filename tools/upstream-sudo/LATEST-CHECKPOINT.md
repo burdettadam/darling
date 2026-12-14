@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Working directory identity after rename
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review. Test, documentation and XNU pin only.
+
+[Darling `595ee0461a8cee6ccd84369ee6603dbe33d18a68`](https://github.com/burdettadam/darling/commit/595ee0461a8cee6ccd84369ee6603dbe33d18a68)
+pins [XNU `4d125690a0b64281bac845e67d49125af9cb6f29`](https://github.com/burdettadam/darling-xnu/commit/4d125690a0b64281bac845e67d49125af9cb6f29)
+and retains Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- [getcwd-rename.c](https://github.com/burdettadam/darling-xnu/blob/4d125690a0b64281bac845e67d49125af9cb6f29/darling/tests/getcwd-rename.c)
+  checks the physical directory after symlink traversal, rename, reuse of
+  the old name and fchdir. It checks the PATH_MAX lookup used by sudo,
+  exact storage and ERANGE with one byte less. Twenty standalone Linux
+  runs passed. Stale names, wrong identities and incorrect short-buffer
+  errors failed deliberately, normally and under ASan/UBSan.
+- In a separate local replay the pinned Darling libc getcwd unit
+  (`17773d855960ebfc35169fadb7060c89c46037fa`) ran with host adapters,
+  real native wrapper functions and a temporary prefix. All seven builds
+  passed normally and under sanitizers. The directory scan fallback was
+  unused. Both Darwin declaration modes linked with all 26 test imports
+  covered by staged providers. No guest, policy or installed sudo ran.
+
+Live guest returning exec, cancellation and retry, child retirement,
+installed CLI validation, provider review and qualification remain open.
+
 ## 2026-12-14 · Native descriptor pathname errors
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
