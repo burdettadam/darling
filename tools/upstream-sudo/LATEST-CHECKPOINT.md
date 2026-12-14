@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Distinguish returning exec progress from cleanup errors
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and review.
+
+[Darling `a28b46f277290f6e5c17ee48c5ae67a402845d50`](https://github.com/burdettadam/darling/commit/a28b46f277290f6e5c17ee48c5ae67a402845d50)
+retains XNU `b3606a9073c684183a7b0406013ff164da3db60b`
+and Server `166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [offline reader](composefs-backing/read-returning-result.py) now
+  reports case errors and cleanup errors separately. If the actor marker
+  is absent, an exact ordered prefix of the fixture output can identify
+  the last marker. A modeled late cleanup failure now shows `DONE` while
+  preserving the failed status. The summary omits private error text.
+- All 309 focused local tests and all 38 recovery tests passed, with five
+  tests in both runs. Four synthetic reports round-tripped byte for byte
+  through the workflow logger in eight local replays. Only the shared
+  contract and fixture changed among 90 VM inputs, yielding SHA-256
+  `2b01d9f7892976cf453445b1d87fdf609354c86425416b0e981b21b3b41fb318`.
+
+Live guest report size, returning exec, cancellation and retry, child
+retirement, installed CLI tests, provider review and qualification remain
+open. Diagnostic markers cannot establish guest success.
+
 ## 2026-12-14 · Flush queued PTY output through sudo cleanup
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
