@@ -7,6 +7,7 @@ qualification. The command-line path always revalidates the live selection.
 """
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -31,6 +32,11 @@ MAX_UNPACKED = 16 * 1024 ** 3
 MAX_CONTROL = 4 * 1024 ** 2
 MAX_GUEST_IMAGE = 64 * 1024 ** 2
 GUEST_LIBRARIES = delivery.GUEST_LIBRARIES
+CATALOG_PREFIX = 'usr/share/darling/guest-metadata/'
+spec = importlib.util.spec_from_file_location('darling_metadata_payloads',
+    Path(__file__).resolve().parents[2] / 'cmake/guest-metadata-payloads.py')
+metadata = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(metadata)
 
 
 def digest(path):
@@ -105,7 +111,7 @@ def guest_image(contents, guest):
     return dict(info, loads=sorted(loads))
 
 
-def tar_entries(path, command, *, dpkg=DPKG_DEB, timeout=300, guest_paths=None):
+def tar_entries(path, command, *, dpkg=DPKG_DEB, timeout=300, guest_paths=None, catalogs=None):
     entries, contents = {}, {}
     expired = threading.Event()
     with tempfile.TemporaryFile() as errors:
@@ -137,6 +143,15 @@ def tar_entries(path, command, *, dpkg=DPKG_DEB, timeout=300, guest_paths=None):
                     if any('xattr' in key.lower() or 'acl' in key.lower() for key in item.pax_headers):
                         raise ValueError('Unreviewed archive ACL or extended attributes')
                     value = {'uid': item.uid, 'gid': item.gid, 'mode': item.mode}
+                    catalog = catalogs is not None and name.startswith(CATALOG_PREFIX)
+                    if catalog:
+                        filename = name[len(CATALOG_PREFIX):]
+                        if (not item.isfile() or not filename.endswith('.json') or
+                                not metadata.component_valid(filename[:-5])):
+                            raise ValueError('Unexpected packaged guest catalog entry: ' + name)
+                        if (len(catalogs) >= metadata.MAX_CATALOGS or
+                                item.size + sum(map(len, catalogs.values())) > metadata.MAX_METADATA_BYTES):
+                            raise ValueError('Packaged guest catalogs exceed installer bounds')
                     if item.isdir():
                         value['kind'] = 'directory'
                     elif item.issym():
@@ -161,7 +176,7 @@ def tar_entries(path, command, *, dpkg=DPKG_DEB, timeout=300, guest_paths=None):
                             checksum.update(block)
                             count += len(block)
                             header.extend(block[:max(0, 64 - len(header))])
-                            if capture or guest:
+                            if capture or guest or catalog:
                                 captured.extend(block)
                         if count != item.size:
                             raise ValueError('Truncated archive file: ' + name)
@@ -170,6 +185,8 @@ def tar_entries(path, command, *, dpkg=DPKG_DEB, timeout=300, guest_paths=None):
                             value['header64'] = header.hex()
                         if capture:
                             contents[name] = bytes(captured)
+                        if catalog:
+                            catalogs[str(path), filename] = bytes(captured)
                         if guest:
                             contents[name] = guest_image(bytes(captured), guest)
                     else:
@@ -238,7 +255,7 @@ def deb_fields(data):
     return fields
 
 
-def inspect_deb(path, *, dpkg=DPKG_DEB):
+def inspect_deb(path, *, dpkg=DPKG_DEB, catalogs=None):
     regular(path)
     checksum, size = digest(path), path.stat().st_size
     deb_container(path)
@@ -258,7 +275,7 @@ def inspect_deb(path, *, dpkg=DPKG_DEB):
         if name in configurations:
             raise ValueError('Duplicate Debian conffile declaration')
         configurations.append(name)
-    payload, unused = tar_entries(path, '--fsys-tarfile', dpkg=dpkg)
+    payload, unused = tar_entries(path, '--fsys-tarfile', dpkg=dpkg, catalogs=catalogs)
     if digest(path) != checksum or path.stat().st_size != size:
         raise ValueError('Archive changed during native inspection')
     return {'path': str(path), 'sha256': checksum, 'size': size,
@@ -297,11 +314,11 @@ def selected_directories(selected, by_package):
     return checked
 
 
-def inspect_payloads(selected, archives, *, dpkg=DPKG_DEB):
+def inspect_payloads(selected, archives, *, dpkg=DPKG_DEB, catalogs=None):
     """Format/content checks; production callers additionally verify selection."""
     if not archives or len(set(archives)) != len(archives):
         raise ValueError('An explicit unique archive set is required')
-    parsed = [inspect_deb(path, dpkg=dpkg) for path in sorted(archives)]
+    parsed = [inspect_deb(path, dpkg=dpkg, catalogs=catalogs) for path in sorted(archives)]
     by_package = {}
     for archive in parsed:
         name = archive['control']['package']
@@ -371,17 +388,43 @@ def inspect_guest_images(projection, archives, *, dpkg=DPKG_DEB):
     return images
 
 
+def inspect_guest_declarations(selected, archives, closure, catalogs):
+    """Check explicit guest intent separately from native archive ownership."""
+    packages = {item['package'] for item in closure['packages']}
+    included = {item['path']: item['control']['package'] for item in archives
+                if item['control']['package'] in packages}
+    sources = {}
+    for (path, filename), data in catalogs.items():
+        if path not in included:
+            continue
+        if filename in sources:
+            raise ValueError('Competing packaged guest catalogs: ' + filename)
+        if (filename == 'cli.json') != (included[path] == 'darling-cli'):
+            raise ValueError('Wrong package for guest catalog: ' + filename)
+        sources[filename] = data
+    entries = metadata.parse_declarations(sorted(sources.items()))
+    for name, item in selected['files'].items():
+        path = PurePosixPath(selected['destinations'][name]).relative_to('usr/libexec/darling').as_posix()
+        expected = dict(path=path, type=item['kind'], uid=0, gid=0, mode=format(item['mode'], '04o'))
+        if item['kind'] == 'symlink':
+            expected['target'] = item['target']
+        if entries.get(path) != expected:
+            raise ValueError('Missing or mismatched selected guest declaration: ' + path)
+
+
 def inspect_artifacts(selection_path, archives):
     regular(selection_path)
     selected = producer.load_selection(selection_path)
     selection_digest = digest(selection_path)
     try:
-        receipt = inspect_payloads(selected, archives)
+        catalogs = {}
+        receipt = inspect_payloads(selected, archives, catalogs=catalogs)
         original_path = regular(Path(selected['work']) / 'runtime-inputs.json')
         original_digest = digest(original_path)
         receipt['candidate_set'] = candidate.inspect(selected, receipt['archives'],
             json.loads(original_path.read_text()), original_digest)
         projection = receipt['candidate_set']['runtime_projection']
+        inspect_guest_declarations(selected, receipt['archives'], receipt['candidate_set']['cli_closure'], catalogs)
         projection['guest_images'] = inspect_guest_images(projection, receipt['archives'])
         if digest(original_path) != original_digest:
             raise ValueError('Original runtime receipt changed during archive inspection')

@@ -119,13 +119,23 @@ def manifest_entries(data):
     return result
 
 
-def declarations(catalogs, parent):
-    entries = {}
+def verified_catalogs(catalogs, parent):
     budget = MAX_METADATA_BYTES
     for filename, expected in catalogs.items():
         data = read_regular(parent, filename, budget)
         budget -= len(data)
         require(hashlib.sha256(data).hexdigest() == expected, filename + ' digest mismatch')
+        yield filename, data
+
+
+def declarations(catalogs, parent):
+    return parse_declarations(verified_catalogs(catalogs, parent))
+
+
+def parse_declarations(contents):
+    """Parse bounded catalog bytes from the installer or a native package stream."""
+    entries = {}
+    for filename, data in contents:
         catalog = json.loads(data.decode('ascii'), object_pairs_hook=unique_pairs, parse_int=unsigned_integer)
         require(isinstance(catalog, dict) and set(catalog) == {
             'format', 'kind', 'component', 'coverage', 'runtime_admitted', 'entries'},

@@ -511,6 +511,17 @@ class CandidateArchives(unittest.TestCase):
         self.original_digest = artifacts.digest(self.original_path)
         self.selected['runtime_receipt_sha256'] = self.original_digest
         self.selection.write_text(json.dumps(self.selected))
+        entries = []
+        for name, item in self.selected['files'].items():
+            path = self.selected['destinations'][name].removeprefix('usr/libexec/darling/')
+            entry = dict(path=path, type=item['kind'], uid=0, gid=0, mode=format(item['mode'], '04o'))
+            if item['kind'] == 'symlink':
+                entry['target'] = item['target']
+            entries.append(entry)
+        self.catalog = dict(format=1, kind='darling-guest-metadata-declarations', component='cli',
+                            coverage='partial', runtime_admitted=False, entries=entries)
+        self.catalog_path = self.payload('darling-cli', 'usr/share/darling/guest-metadata/cli.json',
+                                         json.dumps(self.catalog).encode())
         for name in self.package_roots:
             self.rebuild(name)
 
@@ -860,6 +871,23 @@ class CandidateArchives(unittest.TestCase):
         projection['files']['libexec/darling/bin/sh']['file']['sha256'] = '0' * 64
         with self.assertRaisesRegex(ValueError, 'changed during inspection'):
             artifacts.inspect_guest_images(projection, archives, dpkg=DPKG)
+
+    def test_native_payload_cannot_substitute_for_selected_guest_declarations(self):
+        for path, change in [('usr/bin/sudo', {'mode': '0755'}), ('private/etc/sudoers', {'uid': 501}),
+                             ('usr/bin/sudoedit', {'target': 'other'}), ('usr', {'gid': 20}),
+                             ('private/etc/sudoers', None)]:
+            with self.subTest(path=path, change=change):
+                catalog = copy.deepcopy(self.catalog)
+                item = next(row for row in catalog['entries'] if row['path'] == path)
+                if change:
+                    item.update(change)
+                else:
+                    catalog['entries'].remove(item)
+                self.catalog_path.write_text(json.dumps(catalog))
+                self.rebuild('darling-cli')
+                with mock.patch.object(producer, 'load_selection', return_value=self.selected), \
+                        self.assertRaisesRegex(ValueError, 'guest declaration.*' + path):
+                    artifacts.inspect_artifacts(self.selection, list(self.archive_paths.values()))
 
     def test_production_inspector_binds_candidate_and_checks_again_after_bad_archive(self):
         with mock.patch.object(producer, 'load_selection', return_value=self.selected) as load:

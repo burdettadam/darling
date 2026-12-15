@@ -164,6 +164,16 @@ The inspector supports the unsigned Debian 2.0 format emitted by the existing
 extracting archive members or executing maintainer scripts. It imposes native
 decoder timeouts and member/control/uncompressed-size bounds.
 
+The production inspector also reads component catalogs from the same data
+streams, with the installer's aggregate catalog count and byte limits. Only
+the CLI dependency closure contributes guest declarations. The shared installer
+parser rejects duplicate physical paths across components. Each selected
+object, including shared directories, must have an explicit declaration for
+its physical destination with the intended guest UID/GID 0/0, stage type,
+mode and literal link target where applicable. Native archive ownership cannot
+fill in a missing guest record. This checks packaging intent only. The normal
+prefix still needs independent guest ownership and access validation.
+
 The receipt records every decoded member's type, numeric UID/GID, mode, content
 hash or symlink target, plus control fields, dependency metadata, conffiles and
 the complete archive's digest/size. It requires:
