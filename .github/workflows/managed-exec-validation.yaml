@@ -93,10 +93,12 @@ jobs:
           # retry. Back off only the affected batch, within SOURCE_TIMEOUT.
           checkout_batch() {
             local errors delay
+            local -a retry=()
             errors=$(mktemp)
             trap 'rm -f "$errors"' EXIT
             for delay in 3 9 0; do
-              if git --literal-pathspecs submodule update --init --recursive --depth 1 --jobs 1 -- "$@" 2>"$errors"; then
+              if git --literal-pathspecs submodule update --init --recursive --depth 1 --jobs 1 \
+                  "${retry[@]}" -- "$@" 2>"$errors"; then
                 cat "$errors" >&2
                 exit 0
               fi
@@ -105,6 +107,9 @@ jobs:
                 exit 1
               fi
               echo "Retrying submodule batch after DNS failure in ${delay}s" >&2
+              # Git can leave a clone at the pinned HEAD without checking
+              # out its files. Re-materialize only this batch on the fresh runner.
+              retry=(--checkout --force)
               sleep "$delay"
             done
           }
