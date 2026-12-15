@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Report namespace overflow when the returning result is absent
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `ba0e01a01177cd73950e9cc54eb411f5ad764b1c`](https://github.com/burdettadam/darling/commit/ba0e01a01177cd73950e9cc54eb411f5ad764b1c)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`. Unmodified sudo stays at
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+
+- When a namespace refusal prevents export, the [returning reader](composefs-backing/recover-server.md)
+  with `--check-sizes` now reports the original size, the smallest attempt
+  if recorded and the excess. It requires a complete failed native report.
+  The command still fails and writes no result.
+- In three local replays through the workflow logger, 256000 bytes fit
+  and 256001 failed after regrouping. All six reads of these refusals
+  reported one byte over, with and without a supplied native report.
+  Timestamped controls without regrouping reported only the original
+  size and excess. All 108 focused tests passed from Git.
+- In 64 additional shutdown models, reports of 250383 to 255898 bytes
+  crossed the Linux pipe, restored the exact evidence and stayed failed.
+  Both limits and all 90 VM and 122 Server inputs stayed unchanged.
+
+Run 49185866843 recorded no exact namespace size. No new guest ran.
+Live returning exec, cancellation and retry, retirement, signal delivery,
+installed CLI and package tests, ownership and provider review remain open.
+
 ## 2026-12-14 · Verify sudo closefrom bindings and sparse descriptor cleanup
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
