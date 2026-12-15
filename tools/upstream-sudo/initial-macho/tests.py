@@ -1394,37 +1394,84 @@ class ReturningLibraryControls(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.runtime = Path(directory.name)
-        for name in (c.MLDR, 'usr/lib/dyld', 'usr/lib/system/libsystem_kernel.dylib'):
+        for name in (c.MLDR, 'usr/lib/system/libsystem_kernel.dylib'):
             path = self.runtime / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(b'unreferenced fixture')
+        self.loader = self.runtime / 'usr/lib/dyld'
+        self.loader.write_bytes(self.image(7, (0xf, '/usr/lib/dyld')))
         self.system = self.runtime / 'usr/lib/libSystem.B.dylib'
         self.system.write_bytes(self.image(6))
-        self.caller = self.image(2, (0xc, '/usr/lib/libSystem.B.dylib'))
+        self.linker = (0xe, '/usr/lib/dyld')
+        self.caller = self.image(2, self.linker, (0xc, '/usr/lib/libSystem.B.dylib'))
 
     @staticmethod
     def image(kind, *libraries):
         commands = bytearray()
         for code, name in libraries:
             path = name.encode() + b'\0'
-            path += b'\0' * (-len(path) % 8)
-            commands.extend(struct.pack('<6I', code, 24 + len(path), 24, 0, 0, 0) + path)
+            offset = 12 if code in (0xe, 0xf) else 24
+            path += b'\0' * (-(offset + len(path)) % 8)
+            commands.extend(struct.pack('<3I', code, offset + len(path), offset).ljust(offset, b'\0') + path)
         return struct.pack('<8I', 0xfeedfacf, 0x01000007, 3, kind, len(libraries), len(commands), 0, 0) + commands
 
     def check(self, replacement):
         self.builder.check_returning_libraries(self.runtime, c.tree_manifest(self.runtime),
                                                 self.caller, replacement)
 
+    def test_both_executables_require_the_packaged_loader(self):
+        for commands in ((), (self.linker, self.linker), ((0xf, '/usr/lib/dyld'),), ((0xe, '/other'),)):
+            with self.subTest(commands=commands):
+                invalid = self.image(2, *commands)
+                with self.assertRaisesRegex(ValueError, 'replacement.*linker'):
+                    self.check(invalid)
+                with self.assertRaisesRegex(ValueError, 'returning caller.*linker'):
+                    self.builder.check_returning_libraries(self.runtime, c.tree_manifest(self.runtime),
+                                                          invalid, self.caller)
+
+    def test_loader_identity_and_manifest_must_agree(self):
+        manifest = c.tree_manifest(self.runtime)
+        self.loader.write_bytes(self.image(7, (0xf, '/elsewhere')))
+        with self.assertRaisesRegex(ValueError, 'changed.*dyld'):
+            self.builder.check_returning_libraries(self.runtime, manifest, self.caller, self.caller)
+        identity = (0xf, '/usr/lib/dyld')
+        for commands in ((), ((0xf, '/other'),), (identity, identity), (identity, self.linker)):
+            self.loader.write_bytes(self.image(7, *commands))
+            with self.subTest(commands=commands), self.assertRaisesRegex(ValueError, 'dyld.*linker'):
+                self.check(self.caller)
+        self.loader.write_bytes(self.caller)
+        with self.assertRaisesRegex(ValueError, 'requested type'):
+            self.check(self.caller)
+
+    def test_linker_name_must_be_inside_its_own_command(self):
+        for offset in (8, 32):
+            bad = bytearray(self.caller)
+            struct.pack_into('<I', bad, 40, offset)
+            with self.subTest(offset=offset), self.assertRaisesRegex(ValueError, 'linker'):
+                self.check(bytes(bad))
+        command = self.image(2, self.linker)
+        with self.assertRaisesRegex(ValueError, 'linker'):
+            self.check(command.rstrip(b'\0').ljust(len(command), b'x'))
+
+    def test_loader_imports_are_followed_and_libraries_cannot_request_a_loader(self):
+        self.loader.write_bytes(self.image(7, (0xf, '/usr/lib/dyld'), (0xc, '/usr/lib/missing.dylib')))
+        with self.assertRaisesRegex(ValueError, 'dyld.*missing.dylib'):
+            self.check(self.caller)
+        self.loader.write_bytes(self.image(7, (0xf, '/usr/lib/dyld')))
+        self.system.write_bytes(self.image(6, self.linker))
+        with self.assertRaisesRegex(ValueError, 'libSystem.B.*linker'):
+            self.check(self.caller)
+
     def test_direct_replacement_dependency(self):
         with self.assertRaisesRegex(ValueError, 'replacement.*libmissing'):
-            self.check(self.image(2, (0xc, '/usr/lib/libmissing.dylib')))
+            self.check(self.image(2, self.linker, (0xc, '/usr/lib/libmissing.dylib')))
 
     def test_missing_transitive_library_names_its_consumer(self):
         for command in (0xc, 0x8000001f, 0x80000023):
             with self.subTest(command=command):
                 self.system.write_bytes(self.image(6, (command, '/usr/lib/libmissing.dylib')))
                 with self.assertRaisesRegex(ValueError, 'libSystem.B.*libmissing'):
-                    self.check(self.image(2))
+                    self.check(self.image(2, self.linker))
 
     def test_alias_and_library_cycle_with_absent_weak_import(self):
         self.system.with_name('alias.dylib').symlink_to(self.system.name)
@@ -1437,7 +1484,7 @@ class ReturningLibraryControls(unittest.TestCase):
         self.system.with_name('alias.dylib').symlink_to('target.dylib')
         self.system.with_name('target.dylib').write_bytes(self.image(6, (0xc, '/usr/lib/missing.dylib')))
         with self.assertRaisesRegex(ValueError, 'target.dylib.*missing.dylib'):
-            self.check(self.image(2, (0xc, '/usr/lib/alias.dylib')))
+            self.check(self.image(2, self.linker, (0xc, '/usr/lib/alias.dylib')))
 
     def test_library_must_still_match_the_manifest(self):
         manifest = c.tree_manifest(self.runtime)

@@ -292,13 +292,30 @@ def macho_sections(raw):
 
 
 def check_returning_libraries(runtime, manifest, caller, replacement):
-    """Follow required absolute /usr/lib imports in the returning profile."""
+    """Check the dynamic linker and required absolute /usr/lib imports."""
     entries = contract.validate_manifest(manifest)['entries']
     pending, seen = [], set()
+    loader = 'usr/lib/dyld'
+    linker_name = ('/' + loader).encode('ascii') + b'\0'
+
+    def packaged(name):
+        raw = contract.read_regular(runtime / name)
+        require(reference(raw)['sha256'] == entries[name]['sha256'], 'packaged library changed: ' + name)
+        return raw
 
     def collect(consumer, raw, kind):
         _, commands = macho_commands(raw, kind)
+        # Both executables must request the packaged dyld. Only dyld
+        # identifies itself, and libraries carry neither linker command.
+        expected = {2: 0xe, 7: 0xf}.get(kind)  # LC_LOAD_DYLINKER, LC_ID_DYLINKER
         for command, cursor, length in commands:
+            if command in (0xe, 0xf):
+                require(command == expected and length >= 12, consumer + ': unexpected dynamic linker command')
+                offset = struct.unpack_from('<I', raw, cursor + 8)[0]
+                require(12 <= offset < length and raw.startswith(linker_name, cursor + offset, cursor + length),
+                        consumer + ': invalid dynamic linker name')
+                expected = None
+                continue
             # LC_LOAD_DYLIB, LC_REEXPORT_DYLIB and LC_LOAD_UPWARD_DYLIB.
             # Weak imports may legitimately be absent.
             if command not in (0xc, 0x8000001f, 0x80000023):
@@ -320,14 +337,14 @@ def check_returning_libraries(runtime, manifest, caller, replacement):
             if name not in seen:
                 seen.add(name)
                 pending.append(name)
+        require(expected is None, consumer + ': missing dynamic linker command')
 
     collect('returning caller', caller, 2)
     collect('replacement', replacement, 2)
+    collect(loader, packaged(loader), 7)
     while pending:
         name = pending.pop()
-        raw = contract.read_regular(runtime / name)
-        require(reference(raw)['sha256'] == entries[name]['sha256'], 'packaged library changed: ' + name)
-        collect(name, raw, 6)
+        collect(name, packaged(name), 6)
 
 
 def package_loader(build, stage, runtime_path, output, patchelf, commands):

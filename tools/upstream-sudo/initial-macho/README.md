@@ -124,10 +124,13 @@ core build supplied with `--initial-macho-build`; the native fixture also accept
 the same bound `/bin/replacement` image. No new selected-startup authority is
 created by this selection.
 
-Before writing the returning build receipt, the builder follows required
-absolute `/usr/lib/` imports from the caller and replacement through the
-packaged libraries. It reports the importing image and missing path when
-a library is absent. The check follows re-exports, upward dependencies
+Before writing the returning build receipt, the builder checks that both
+executables request `/usr/lib/dyld` exactly once. It matches the packaged
+loader to the runtime manifest and checks its Mach-O type and linker ID.
+It follows required absolute `/usr/lib/` imports from the caller,
+replacement and loader through the packaged libraries. It reports the
+importing image and missing path when a library is absent. The check
+follows re-exports, upward dependencies
 and manifest aliases. It skips optional weak imports and leaves dynamic
 path resolution and actual image loading to the guest.
 
