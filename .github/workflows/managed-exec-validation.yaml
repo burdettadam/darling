@@ -152,7 +152,8 @@ jobs:
             run_check returning-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
             run_check namespace-failure-transport python3 -I -B tools/upstream-sudo/erofs-backing/test-native-namespace-failure.py
             run_check vm-setup python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
-              ContractTests.test_managed_exec_download_join RuntimeTests
+              ContractTests.test_managed_exec_download_join RuntimeTests \
+              ContractTests.test_initial_server_build_rechecks_the_same_optional_source_profile
             run_check returning-reply-link python3 -I -B tools/upstream-sudo/server-startup/test-build.py \
               NativeSubmissionLink NativeDeallocationLink CMakeScopeModel.test_three_links_use_the_same_compiled_object
             run_check returning-reply-recovery python3 -I -B tools/upstream-sudo/composefs-backing/test-server-recovery.py \

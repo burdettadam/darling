@@ -433,7 +433,7 @@ def native_deallocation_link(checkout, build, production, fixture):
             'calls': calls, 'inspections': inspections}
 
 
-def native_submission_link(checkout, build, production, fixture, *, shared_objects=False):
+def native_submission_link(checkout, build, production, fixture, *, shared_objects):
     """Bind fixture interposition to actual Process, RPC and transport objects.
 
     Only our source-built Linux ELF objects/executables are inspected. Each

@@ -728,7 +728,8 @@ class NativeSubmissionLink(unittest.TestCase):
         return str(path)
 
     def verify(self):
-        return build.native_submission_link(self.root, self.directory, self.production, self.fixture)
+        return build.native_submission_link(self.root, self.directory, self.production, self.fixture,
+                                            shared_objects=False)
 
     def rebuild_sources(self, texts):
         for name, text in texts.items():
