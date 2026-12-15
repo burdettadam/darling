@@ -60,22 +60,26 @@ def check_image(path, kind, namespace, description):
         raise ValueError(f'expected {description} in {path}')
 
 
-def check_guest_libraries(root, direct, *, guest_shell=False):
+def check_guest_libraries(root, direct, *, guest_shell=False, guest_startup=False):
     """Follow the staged guest load commands, including cycles and reexports."""
     manifest = Path(__file__).resolve().parents[2] / 'tools/upstream-sudo/manifest.py'
     runtime = runpy.run_path(str(manifest))
     expected = set(runtime['GUEST_DYLIBS'])
     pending = set(direct)
-    if guest_shell:
-        shell = root / 'bin/sh'
-        system, curses = '/usr/lib/libSystem.B.dylib', runtime['SHELL_CURSES']
-        if not shell.is_file() or root.resolve() not in shell.resolve().parents:
-            raise ValueError('expected /bin/sh inside the guest runtime')
-        check_image(shell, 'EXECUTE', 'TWOLEVEL', 'a two-level x86-64 guest shell')
-        if dependencies(shell) != {system, curses}:
-            raise ValueError('unexpected guest shell dependencies')
-        expected.add(curses)
-        pending.update((system, curses))
+    programs = {}
+    for name, libraries in runtime['STARTUP_LIBRARIES'].items():
+        if not guest_startup and not (guest_shell and name == '/bin/sh'):
+            continue
+        program = root / name.lstrip('/')
+        label = 'guest shell' if name == '/bin/sh' else 'guest id'
+        if not program.is_file() or root.resolve() not in program.resolve().parents:
+            raise ValueError(f'expected {name} inside the guest runtime')
+        check_image(program, 'EXECUTE', 'TWOLEVEL', f'a two-level x86-64 {label}')
+        if dependencies(program) != set(libraries):
+            raise ValueError(f'unexpected {label} dependencies')
+        expected.update(libraries)
+        pending.update(libraries)
+        programs[program] = (label, libraries)
     images = {}
     while pending:
         name = pending.pop()
@@ -90,11 +94,11 @@ def check_guest_libraries(root, direct, *, guest_shell=False):
         raise ValueError(f'unreachable runtime libraries: {sorted(expected - images.keys())}')
     print(f'Darwin runtime manifest covers {len(images)} guest dylibs, link only')
     visible = check_guest_bindings(root, images)
-    if guest_shell:
-        imports = symbols(shell, '-u')
-        check_bindings(shell, imports, {'libSystem': visible[system], 'libncurses': visible[curses]},
-                       require_all=True)
-        print(f'Darwin guest shell: {len(imports)} imports covered, link only')
+    for program, (label, libraries) in programs.items():
+        imports = symbols(program, '-u')
+        providers = {Path(lib).name.split('.')[0]: visible[lib] for lib in libraries}
+        check_bindings(program, imports, providers, require_all=True)
+        print(f'Darwin {label}: {len(imports)} imports covered, link only')
 
 
 def check_guest_bindings(root, images):
@@ -271,7 +275,8 @@ def check_binary_imports(root, cli, utility, inputs, libraries, system_exports, 
 
 
 def check_startup(root, cli, probe, utility, imports, *, stream=None, regression=None, events=(),
-                  pty=None, sudoers=None, visudo=None, programs=(), build=None, guest_shell=False):
+                  pty=None, sudoers=None, visudo=None, programs=(), build=None, guest_shell=False,
+                  guest_startup=False):
     """Check the staged export chain without assuming flat namespace resolution."""
     system = '/usr/lib/libSystem.B.dylib'
     libc = '/usr/lib/system/libsystem_c.dylib'
@@ -409,7 +414,8 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
             direct.update(libraries[path])
         if visudo is not None:
             direct |= libraries[visudo]
-        check_guest_libraries(root, direct - {utility_name}, guest_shell=guest_shell)
+        check_guest_libraries(root, direct - {utility_name}, guest_shell=guest_shell,
+                              guest_startup=guest_startup)
     print(f'Darling startup, user information and {len(imports)} {label} imports covered, link only')
 
 
@@ -612,6 +618,8 @@ def main():
                         help='with --stage also check the four companion executables and sudoedit link')
     parser.add_argument('--guest-shell', action='store_true',
                         help='with --sudoers or --stage also check the guest /bin/sh and its libraries')
+    parser.add_argument('--guest-startup', action='store_true',
+                        help='with --sudoers or --stage check both /bin/sh and /usr/bin/id')
     parser.add_argument('--closefrom', action='store_true',
                         help='also link the upstream closefrom regression and check descriptor imports')
     parser.add_argument('--events', action='store_true',
@@ -627,6 +635,8 @@ def main():
         parser.error('--all-programs requires --stage')
     if args.guest_shell and not (args.sudoers or args.stage is not None):
         parser.error('--guest-shell requires --sudoers or --stage')
+    if args.guest_startup and not (args.sudoers or args.stage is not None):
+        parser.error('--guest-startup requires --sudoers or --stage')
     source = Path(os.environ['SUDO_SRC']).resolve(strict=True)
     build = Path(os.environ['BUILD_DIR']).resolve(strict=True)
     root = Path(os.environ['DARLING_PREFIX']).resolve(strict=True) / 'libexec/darling'
@@ -693,7 +703,8 @@ def main():
         options = dict(stream=stream, regression=regression, events=events, pty=pty, sudoers=sudoers,
                        visudo=visudo, programs=programs)
         check_utility(cli, probe, utility, layout, build=build, **options)
-        check_startup(root, cli, probe, utility, imports, build=build, guest_shell=args.guest_shell, **options)
+        check_startup(root, cli, probe, utility, imports, build=build, guest_shell=args.guest_shell,
+                      guest_startup=args.guest_startup, **options)
         if args.stage is not None:
             scope = 'eight images and sudoedit link' if args.all_programs else 'four delivery images'
             print(f'Darwin {layout} stage: {scope} checked, link only')

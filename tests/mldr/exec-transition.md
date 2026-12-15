@@ -295,8 +295,10 @@ Add `--guest-shell` to `--sudoers` or `--stage` to inspect the pinned
 the guest tree. The shell loads libSystem and libncurses.5.4, and the
 check requires its bindings to both providers. This extends the walk
 from 45 to 46 guest libraries. A library-only build can still check
-sudo without this option. A new runtime receipt always requires the
-shell and its terminal library.
+sudo without this option. Use `--guest-startup` with `--sudoers` or
+`--stage` for both the shell and the pinned `shell_cmds` executable
+`/usr/bin/id`. The latter must bind its imports through libSystem.
+New runtime receipts require both commands and the terminal library.
 
 For these guest dylibs the check compares the classic bind and lazy bind
 tables with undefined symbols and exported definitions. Two-level bindings

@@ -97,14 +97,14 @@ def deb_container(path):
 
 def guest_image(contents, guest):
     info = delivery.runtime_image(contents, guest)
-    kind = {'/bin/sh': 2, '/usr/lib/dyld': 7}.get(guest, 6)  # MH_EXECUTE, MH_DYLINKER, MH_DYLIB
+    kind = 2 if guest in manifest.STARTUP_LIBRARIES else 7 if guest == delivery.DYLD else 6
     if info['filetype'] != kind or info['install_name'] != (guest if kind == 6 else None):
         raise ValueError('Unexpected guest image type or install name: ' + guest)
     loads = set(info['loads'])
     if loads.difference(GUEST_LIBRARIES):
         raise ValueError('Guest library outside the projected runtime: ' + guest)
-    if guest == '/bin/sh' and not {manifest.SHELL_CURSES, '/usr/lib/libSystem.B.dylib'} <= loads:
-        raise ValueError('Guest shell lacks a required library load')
+    if not loads.issuperset(manifest.STARTUP_LIBRARIES.get(guest, ())):
+        raise ValueError('Guest command lacks a required library load: ' + guest)
     return dict(info, loads=sorted(loads))
 
 
@@ -351,8 +351,10 @@ def inspect_guest_images(projection, archives, *, dpkg=DPKG_DEB):
     """Revisit only archives owning resolved guest files, including shell aliases."""
     packages = {archive['control']['package']: archive for archive in archives}
     targets = {}
-    for guest in ('/bin/sh', '/usr/lib/dyld', *GUEST_LIBRARIES):
+    for guest in (*manifest.STARTUP_LIBRARIES, delivery.DYLD, *GUEST_LIBRARIES):
         item = projection['files']['libexec/darling' + guest]
+        if guest in manifest.STARTUP_LIBRARIES and not item['file']['mode'] & 0o111:
+            raise ValueError('Packaged guest command has no execute bits: ' + guest)
         paths = targets.setdefault(item['package'], {})
         name = item['resolved_path'].lstrip('/')
         if name in paths:

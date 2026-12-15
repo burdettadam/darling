@@ -67,10 +67,17 @@ GUEST_DYLIBS = (
 # The pinned /bin/sh also loads libSystem (above) and this terminal library.
 SHELL_CURSES = '/usr/lib/libncurses.5.4.dylib'
 
+# The normal delivery runner starts the existing prefix with these commands
+# before applying the system stage. The pinned id links only to libSystem.
+STARTUP_LIBRARIES = {
+    '/bin/sh': ('/usr/lib/libSystem.B.dylib', SHELL_CURSES),
+    '/usr/bin/id': ('/usr/lib/libSystem.B.dylib',),
+}
+
 RUNTIME_FILES = (
     'bin/darling',
     'bin/darlingserver',
-    'libexec/darling/bin/sh',
+    *('libexec/darling' + name for name in STARTUP_LIBRARIES),
     'libexec/darling/usr/libexec/darling/mldr',
     'libexec/darling/usr/lib/dyld',
     *('libexec/darling' + name for name in GUEST_DYLIBS),

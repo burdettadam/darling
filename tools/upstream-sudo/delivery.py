@@ -20,15 +20,13 @@ sys.dont_write_bytecode = True
 if __name__ == '__main__':
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pam_policy
+from manifest import STARTUP_LIBRARIES
 
 
 REQUIRED_FILES = ('usr/bin/sudo', 'usr/sbin/visudo', 'etc/sudoers', 'etc/sudo.conf')
 DYLIB_COMMANDS = (0xC, 0x80000018, 0x8000001F, 0x80000023)
 LC_LOAD_DYLINKER, LC_ID_DYLINKER = 0xE, 0xF
 DYLD = '/usr/lib/dyld'
-# contracts/run-contract.sh launches the shell. The normal delivery runner
-# starts the existing prefix with id before the system stage is applied.
-STARTUP_COMMANDS = ('/bin/sh', '/usr/bin/id')
 FAT_FORMATS = {
     b'\xca\xfe\xba\xbe': ('>', False), b'\xbe\xba\xfe\xca': ('<', False),
     b'\xca\xfe\xba\xbf': ('>', True), b'\xbf\xba\xfe\xca': ('<', True),
@@ -337,7 +335,7 @@ def inspect(stage, runtime, build, services):
 def inspect_startup(runtime):
     """Inspect the pre-install commands without consulting any staged files."""
     blockers = []
-    dependencies = inspect_dependencies([('runtime', runtime)], STARTUP_COMMANDS, blockers)
+    dependencies = inspect_dependencies([('runtime', runtime)], STARTUP_LIBRARIES, blockers)
     return {'format': 1, 'kind': 'sudo-guest-startup-inputs', 'guest_execution': False,
             'replacement_qualified': False, 'dependencies': dependencies, 'blockers': blockers}
 
@@ -356,7 +354,7 @@ def inspect_dependencies(roots, names, blockers):
         try:
             label, path, resolved = virtual_file(roots, name)
             info = runtime_image(path.read_bytes(), name)
-            if name in STARTUP_COMMANDS:
+            if name in STARTUP_LIBRARIES:
                 if info['filetype'] != 2:
                     raise ValueError(f'Expected a guest executable: {name}')
                 if not path.stat().st_mode & 0o111:
@@ -376,7 +374,7 @@ def inspect_dependencies(roots, names, blockers):
                     raise ValueError(f'Unresolved contextual dependency {dependency} in {name}')
                 pending.append(dependency)
         except (OSError, ValueError, UnicodeError) as error:
-            blockers.append(f'{name}: {error}' if name in STARTUP_COMMANDS else str(error))
+            blockers.append(f'{name}: {error}' if name in STARTUP_LIBRARIES else str(error))
     return records
 
 
