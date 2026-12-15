@@ -396,6 +396,13 @@ include_directories(AFTER
 	${CMAKE_BINARY_DIR}/${DARLING_SDK_RELATIVE_PATH}/usr/include/libxml2
 )
 
+# FindPkgConfig can return /usr/include alongside the dbus-1.0 directories.
+# Keep that host root implicit so CMake omits it from Darwin compile lines.
+# An explicit -I/usr/include makes SDK probes find glibc headers even with
+# -nostdinc. The package-specific and Clang resource directories stay explicit.
+set(CMAKE_C_IMPLICIT_INCLUDE_DIRECTORIES /usr/include)
+set(CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES /usr/include)
+
 # These are static libraries and are added before the component subdirectories
 # so components can link against them as real CMake targets. They are added here,
 # after the Darwin compile flags above are set, so their objects use the SDK target.
