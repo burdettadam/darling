@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run the bounded Composefs investigation using the frozen EROFS VM transport."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import importlib.util
 import json
@@ -1119,6 +1120,15 @@ def verify_guest(work, contract, transport, observation):
     return report, native
 
 
+def build_server_and_download(work, commands, pins, server_command):
+    # Both tasks use independent directories. Never extract or stage inputs
+    # until both the build and the complete signed download have succeeded.
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        downloads = pool.submit(shared.download_inputs, work, commands, pins)
+        commands.run('build actual native Server and startup fixture on host', server_command, 920)
+        return downloads.result()
+
+
 def run(args):
     report = {'format': 1, 'kind': 'darling-composefs-linux73-host-run', 'status': 'blocked',
               'vm_launched': False, 'native_launched': False, **UNQUALIFIED}
@@ -1177,6 +1187,7 @@ def run(args):
         require(report['initial_free_disk_bytes'] >= 12 * 1024**3, 'VM requires at least 12 GiB free runner disk')
         require(stat.S_ISCHR(Path('/dev/kvm').stat().st_mode) and os.access('/dev/kvm', os.R_OK | os.W_OK),
                 'KVM is unavailable to the ordinary runner user')
+        pins = json.loads(read_file(EROFS / 'vm-kernel.json'))
         consumer, server_binding, server_sources, initial_binding = None, None, None, None
         if authority_mode:
             consumer = work / 'authority-consumer'
@@ -1196,7 +1207,7 @@ def run(args):
                  '--output', str(work / SERVER_PAYLOAD)]
             if initial_mode:
                 server_command.append('--initial-macho')
-            commands.run('build actual native Server and startup fixture on host', server_command, 920)
+            report['upstream_inputs'] = build_server_and_download(work, commands, pins, server_command)
             server_binding = verify_server_build(checkout, work, server_sources, initial_macho=initial_mode)
         additional = tuple(work / SERVER_PAYLOAD / name for name in SERVER_BINARIES) if server_mode else ()
         if initial_mode:
@@ -1237,8 +1248,8 @@ def run(args):
                 'binary': {'bytes': len(retained_raw), 'sha256': sha256(retained_raw)},
                 'elf': static_helper_elf(retained_raw), 'kernel_parameter': RETAINED_MEMORY_PARAMETER,
                 'runtime_qualified': False}
-        pins = json.loads(read_file(EROFS / 'vm-kernel.json'))
-        report['upstream_inputs'] = shared.download_inputs(work, commands, pins)
+        if not server_mode:
+            report['upstream_inputs'] = shared.download_inputs(work, commands, pins)
         extracted = work / 'kernel-extract'
         extracted.mkdir(mode=0o700)
         for package in ('kernel-image.deb', 'kernel-modules.deb'):
