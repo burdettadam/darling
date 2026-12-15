@@ -1,5 +1,33 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Verify guest libraries before sudo delivery
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `0a3bce778695773b6d415f4eace7f1991c861dac`](https://github.com/burdettadam/darling/commit/0a3bce778695773b6d415f4eace7f1991c861dac)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`. Unmodified sudo stays at
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+
+- [Startup and delivery inspection](DELIVERY.md) now use the package
+  check for image type and install name. The previous startup check
+  counted all 46 dependencies with libSystem substituted for ncurses
+  or cat substituted for libsystem_kernel. Both substitutions now fail.
+  A symlink to a matching library still passes.
+- Both Darwin layouts passed link checks for eight images and sudoedit.
+  The temporary archive covered 51 images and 352 loads. All 153 focused
+  host tests passed from Git.
+- The older full CLI inventory at `c91f648f8e7427407c8f36ced06da10fe126c350`
+  contained 52 of today's 53 guest-tree paths. It predates
+  libsystem_eligibility. Both focused builds staged that library under
+  the core component in temporary directories and matched its install name.
+
+No guest or package manager transaction ran. A current full CLI build,
+live report size, returning exec, cancellation and retry, retirement,
+signal delivery, installed package tests, ownership and provider review
+remain open.
+
 ## 2026-12-14 · Report namespace overflow when the returning result is absent
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
