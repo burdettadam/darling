@@ -4,6 +4,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import shutil
 import struct
 import subprocess
 import sys
@@ -347,6 +348,52 @@ class Delivery(unittest.TestCase):
             with self.subTest(mode=mode):
                 self.write(self.runtime, 'usr/bin/id', data, mode)
                 self.assertTrue(any('/usr/bin/id' in problem for problem in self.inspect()['blockers']))
+
+    def test_copied_startup_detects_stale_library_with_identical_timestamp(self):
+        copy = self.root / 'copy'
+        shutil.copytree(self.runtime, copy, symlinks=True)
+        command = [sys.executable, '-I', '-B', str(RECIPE / 'delivery.py'), 'inspect-startup',
+                   '--runtime-root', str(self.runtime), '--copied-runtime-root', str(copy)]
+        clean = subprocess.run(command, capture_output=True)
+        self.assertEqual(clean.returncode, 0, clean.stderr)
+        receipt = json.loads(clean.stdout)
+        self.assertFalse(receipt['guest_execution'] or receipt['replacement_qualified'])
+        self.assertIn('/bin/sh', receipt['copied_runtime'])
+        same = subprocess.run(command[:-1] + [str(self.runtime)], capture_output=True)
+        self.assertEqual(same.returncode, 2)
+        self.assertIn(b'must be separate', same.stderr)
+        name = 'usr/lib/libSystem.B.dylib'
+        old = copy / name
+        old.write_bytes(old.read_bytes() + b'old')
+        os.utime(old, (0, 0))
+        os.utime(self.runtime / name, (0, 0))
+        result = subprocess.run(command, capture_output=True)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn('Copied runtime bytes differ: /' + name, json.loads(result.stdout)['blockers'])
+        self.assertTrue(old.read_bytes().endswith(b'old'))
+
+    def test_copy_checks_runtime_and_startup_inputs_without_requiring_staged_files(self):
+        copy = self.root / 'copy'
+        shutil.copytree(self.runtime, copy, symlinks=True)
+        receipt = self.inspect()
+        delivery.check_copied_runtime(receipt, copy)
+        self.assertEqual(receipt['blockers'], [])
+        self.assertNotIn('/usr/bin/sudo', receipt['copied_runtime'])
+        for name, item in receipt['dependencies'].items():
+            if item['source'] == 'runtime':
+                self.assertEqual(receipt['copied_runtime'][name]['sha256'], item['sha256'])
+        self.assertIn('/' + SERVICE, receipt['copied_runtime'])
+        # The same bytes behind another guest target do not identify the installed alias.
+        shutil.copy2(copy / 'bin/bash', copy / 'bin/other')
+        (copy / 'bin/sh').unlink()
+        (copy / 'bin/sh').symlink_to('/bin/other')
+        (copy / 'usr/bin/id').chmod(0o644)
+        (copy / SERVICE).unlink()
+        changed = self.inspect()
+        delivery.check_copied_runtime(changed, copy)
+        self.assertIn('Copied runtime target differs: /bin/sh', changed['blockers'])
+        self.assertIn('Copied command has no execute bits: /usr/bin/id', changed['blockers'])
+        self.assertTrue(any(SERVICE in item for item in changed['blockers']))
 
     def test_runtime_only_cli_reports_missing_command_without_a_stage(self):
         command = [sys.executable, '-I', '-B', str(RECIPE / 'delivery.py'),
