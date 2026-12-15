@@ -604,11 +604,12 @@ def verify_server_build(checkout, work, expected_sources, expected=None, *, init
         # inventories without either proof remain handled by offline recovery.
         # Repeat both bounded native ELF inspections before staging and after
         # VM execution; hash equality alone cannot stand in for those joins.
-        for key, label, inspect in (
-                ('native_deallocation_link', 'native deallocation', adapter.native_deallocation_link),
-                ('native_submission_link', 'native submission', adapter.native_submission_link)):
+        for key, label, inspect, options in (
+                ('native_deallocation_link', 'native deallocation', adapter.native_deallocation_link, {}),
+                ('native_submission_link', 'native submission', adapter.native_submission_link,
+                 {'shared_objects': True})):
             try:
-                require(inspect(checkout, build, Path(targets['production']), path) == initial[key],
+                require(inspect(checkout, build, Path(targets['production']), path, **options) == initial[key],
                         label + ' link observations changed')
             except RuntimeError as error:
                 raise ValueError(label + ' link recheck refused: ' + str(error)) from error

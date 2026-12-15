@@ -1151,7 +1151,7 @@ class ContractTests(unittest.TestCase):
             link_proofs = {
                 'native_deallocation_link': {'format': 1, 'mechanism': 'gnu-ld-wrap-free',
                                             'offline-recheck-model': True},
-                'native_submission_link': {'format': 1, 'mechanism': 'gnu-ld-wrap-submission-rpc',
+                'native_submission_link': {'format': 3, 'mechanism': 'gnu-ld-wrap-submission-rpc',
                                           'offline-recheck-model': True}}
             link_profiles = (
                 ('native_deallocation_link', 'native-deallocation-link.json', 'native deallocation', 16 * 1024),
@@ -1189,6 +1189,9 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(api.verify_server_build(checkout, work, sources, expected,
                                                         initial_macho=True), expected)
                 for key, _, _, _ in link_profiles:
+                    options = {'shared_objects': True} if key == 'native_submission_link' else {}
+                    self.assertEqual([call.kwargs for call in getattr(builder, key).call_args_list],
+                                     [options, options])
                     self.assertEqual([call.args for call in getattr(builder, key).call_args_list],
                         [(checkout, build_dir, Path(targets['production']), Path(targets['initial_fixture']))] * 2)
                 for key, _, label, _ in link_profiles:
