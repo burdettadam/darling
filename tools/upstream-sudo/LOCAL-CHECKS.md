@@ -5,7 +5,9 @@
 From a root checkout on Linux, run `bash tools/upstream-sudo/initial-macho/check-fast.sh`.
 It needs Bash, GNU timeout, Python 3, Git and a host C/C++ toolchain. It runs four
 groups of host tests without fetching submodules, installing a guest or building
-the production core. A failed suite stops its group. All groups must pass.
+the production core. Two workers alternate through the discovered packing
+tests. The other workers run the loader tests and the remaining suites.
+Every suite runs and all must pass.
 
 On the public fork's `work/sudo-managed-exec` branch, use `[ci exec-fast]` in
 the push's head commit message to request just these checks. Omit CI skip
@@ -13,8 +15,9 @@ markers. The fast workflow uses the existing approval environment and a separate
 concurrency group. It cannot qualify a guest run. Keep the native observer
 and full VM checks for changes that need them.
 
-Full validation installs packages while fetching the recursive source tree
-once Git LFS is available. Four workers update disjoint batches of top-level
+Full validation installs build dependencies directly from `debian/control`
+using APT and checks them with `dpkg-checkbuilddeps`. Fetching the recursive
+source tree overlaps installation once Git LFS is available. Four workers update disjoint batches of top-level
 gitlinks at their recorded revisions, keeping each nested tree together. The
 final recursive LFS pass and tree checks still run after all workers finish.
 The core builder reads all tracked inputs before and after compilation using
@@ -23,6 +26,16 @@ checks each distinct absolute prerequisite spelling once per scan. Aliases
 and relative paths in different build directories stay distinct. Inconsistent
 worker records fail the build. Look for `Core` timings in the build step log.
 The Release build omits per-rule progress messages and keeps diagnostics.
+To measure compiler cost, include `[ci compile-profile]` with
+`[ci returning-exec]` on the same push. The optional launcher reports the
+15 busiest targets by total compiler CPU time in the core step log. Elapsed
+times sum overlapping invocations, so use the step duration for wall time.
+The launcher adds overhead and is off by default.
+
+Every payload check reads and hashes the inventory. Within one Python
+process, identical bytes reuse the last validated inventory's profile fields.
+The full inventory remains available for recovery. No state crosses runs.
+
 The returning profile schedules the two selected message queue tests in the
 same build as the core. CTest still runs each contract separately.
 VM input downloads, the authority fixture build and the native Server build

@@ -501,12 +501,34 @@ def write(path, value, maximum=contract.MAX_INVENTORY):
     return write_raw(path, encoded(value), maximum)
 
 
+def profile_options(log):
+    launcher = f'/bin/bash;{HERE / "time-compile.sh"};{log};$<TARGET_PROPERTY:NAME>'
+    return tuple(f'-DCMAKE_{lang}_COMPILER_LAUNCHER={launcher}' for lang in ('C', 'CXX', 'OBJC', 'OBJCXX'))
+
+
+def report_compile_times(log):
+    totals = {}
+    for line in contract.read_regular(log, 8 * 1024**2).decode('ascii').splitlines():
+        require(re.fullmatch(r'[a-zA-Z0-9_.+-]+(?: [0-9]+\.[0-9]{3}){3}', line),
+                'invalid compiler timing record')
+        target, wall, user, system = line.split()
+        row = totals.setdefault(target, [0, 0.0, 0.0])
+        row[0] += 1
+        row[1] += float(user) + float(system)
+        row[2] += float(wall)
+    require(totals, 'no compiler timings recorded')
+    print(f'Compiler profile: {sum(row[0] for row in totals.values())} invocations across {len(totals)} targets')
+    for target, (count, cpu, wall) in sorted(totals.items(), key=lambda item: -item[1][1])[:15]:
+        print(f'Compile target {target}: {count} calls, {cpu:.2f} CPU s, {wall:.2f} summed elapsed s', flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--checkout', type=Path, required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=4)
+    parser.add_argument('--profile-compiles', action='store_true', help='report aggregate compiler CPU by target')
     parser.add_argument('--startup-pipe-streams', action='store_true',
                         help='build the separately bound initial owned-pipe guest profile')
     parser.add_argument('--regular-file-read', action='store_true',
@@ -583,10 +605,17 @@ def main():
         require(tools['clang']['path'] == '/usr/bin/clang' and tools['clang++']['path'] == '/usr/bin/clang++',
                 'core build requires the explicit system Clang toolchain')
         build, stage = work / 'build', work / 'stage'
+        if args.profile_compiles:
+            compile_log = work / 'compile-times.log'
+            configuration += profile_options(compile_log)
         commands.run('configure', ['cmake', '-S', checkout, '-B', build, *configuration], timeout=900)
+        if args.profile_compiles:
+            compile_log.write_bytes(b'')  # Exclude configuration probes.
         # One Make graph lets the returning profile schedule both message
         # tests alongside the core under the same job limit.
         commands.run('build', ['cmake', '--build', build, '--parallel', args.jobs], timeout=7200)
+        if args.profile_compiles:
+            report_compile_times(compile_log)
         install_environment = {**ENVIRONMENT, 'DESTDIR': str(stage)}
         commands.run('install', ['cmake', '--install', build], environment=install_environment, timeout=900)
         # Prove staging retained the exact built loader/kernel/dyld, instead of

@@ -70,12 +70,14 @@ jobs:
           # Package operations stay serialized. Only the source worker writes
           # the checkout. Join both workers even when one fails.
           bash -euo pipefail <<'PACKAGES' &
-          sudo -n apt-get install -y --no-install-recommends devscripts equivs \
+          sudo -n apt-get install -y --no-install-recommends dpkg-dev \
             erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev libjitterentropy3-dev qemu-system-x86 qemu-utils \
             gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
-          mkdir -p "$RUNNER_TEMP/managed-exec-dependencies"
-          cd "$RUNNER_TEMP/managed-exec-dependencies"
-          sudo -n mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control"
+          # Let APT resolve the checked-in control file directly. No dummy
+          # package or buildinfo generation is needed on this fresh runner.
+          cd "$GITHUB_WORKSPACE"
+          sudo -n apt-get -y --no-install-recommends --no-remove build-dep ./
+          dpkg-checkbuilddeps debian/control
           sudo -n apt-get clean
           rustup toolchain install 1.100.1 --profile minimal
           test -c /dev/kvm
@@ -244,6 +246,8 @@ jobs:
 
       - name: Build production core and ordinary replacement fixture
         id: core
+        env:
+          PROFILE_COMPILES: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[ci compile-profile]') }}
         timeout-minutes: ${{ matrix.profile == 'returning' && 25 || 140 }}
         run: |
           set -euo pipefail
@@ -256,6 +260,9 @@ jobs:
             returning) lifetime_options=(--ordinary-returning-exec) ; core_seconds=1440 ;;
             *) exit 64 ;;
           esac
+          if [[ "$PROFILE_COMPILES" == true ]]; then
+            lifetime_options+=(--profile-compiles)
+          fi
           timeout -s KILL "$core_seconds" python3 -I -B tools/upstream-sudo/initial-macho/build.py \
             --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
             --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 \

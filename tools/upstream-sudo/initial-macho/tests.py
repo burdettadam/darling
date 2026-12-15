@@ -112,6 +112,28 @@ class PayloadControls(unittest.TestCase):
         self.assertEqual(self.binding['core_inventory'], c.reference(raw))
         self.assertEqual((self.stage() / 'core-build-inventory.json').read_bytes(), raw)
 
+    def test_reuse_requires_identical_inventory_and_rechecks_receipts(self):
+        c._profile_bytes.cache_clear()
+        self.addCleanup(c._profile_bytes.cache_clear)
+        with mock.patch.object(c, 'decode_core_inventory', wraps=c.decode_core_inventory) as decode:
+            staged = self.stage()
+            c.verify_payload(self.binding, staged)
+            self.assertEqual(decode.call_count, 1)
+            path = staged / 'core-build-inventory.json'
+            path.chmod(0o644)
+            changed = c.pack_core_inventory(dict(self.core_inventory, ordinary_replacement=True))
+            path.write_bytes(changed)
+            path.chmod(0o444)
+            with self.assertRaisesRegex(ValueError, 'receipt differs'):
+                c.verify_payload(self.binding, staged)
+            altered = dict(self.binding, core_inventory=c.reference(changed))
+            (staged / 'binding.json').chmod(0o644)
+            self.write(staged, 'binding.json', altered)
+            (staged / 'binding.json').chmod(0o444)
+            with self.assertRaisesRegex(ValueError, 'unrequested.*replacement'):
+                c.verify_payload(altered, staged)
+            self.assertEqual(decode.call_count, 2)
+
     def streams_binding(self, *, regular_file_read=False, directory_descriptions=False, directory_enumeration=False,
                         path_queries=False, ordinary_replacement=False, ordinary_replacement_closed_stderr=False,
                         ordinary_context_lifecycle=False, predecessor_native_destruction=False,
@@ -1493,6 +1515,21 @@ class ReturningLibraryControls(unittest.TestCase):
         self.system.write_bytes(self.image(6, (0xc, '/usr/lib/changed.dylib')))
         with self.assertRaisesRegex(ValueError, 'packaged library changed'):
             self.builder.check_returning_libraries(self.runtime, manifest, self.caller, self.caller)
+
+
+class CompilerTimingControls(unittest.TestCase):
+    def test_launcher_preserves_failure_and_groups_by_target(self):
+        builder = load('initial_timing_controls', HERE / 'build.py')
+        with tempfile.TemporaryDirectory() as directory:
+            log = Path(directory) / 'times.log'
+            for status in (0, 7):
+                run = subprocess.run(['/bin/bash', HERE / 'time-compile.sh', log, 'model',
+                                      '/bin/sh', '-c', 'echo diagnostic >&2; exit "$1"', 'test', str(status)],
+                                     env=builder.ENVIRONMENT, capture_output=True)
+                self.assertEqual((run.returncode, run.stderr), (status, b'diagnostic\n'))
+            with mock.patch('builtins.print') as output:
+                builder.report_compile_times(log)
+                self.assertIn('Compile target model: 2 calls', output.call_args.args[0])
 
 
 class CoreDependencyControls(unittest.TestCase):
