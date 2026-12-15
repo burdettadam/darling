@@ -382,6 +382,8 @@ def check_startup(root, cli, probe, utility, imports, *, stream=None, regression
     check_binary_imports(root, cli, utility, inputs, libraries, system_exports, utility_exports,
                          sudoers=sudoers, visudo=visudo, programs=programs)
     linked = {'libSystem': system_exports, 'libsudo_util': utility_exports}
+    if regression is not None:
+        check_bindings(regression, symbols(regression, '-u'), linked, require_all=True)
     libc_path = root / libc.lstrip('/')
     if pty is not None:
         check_kernel_bindings(libc_path, kernel, inputs[libc_path], LIBC_PTY_IMPORTS, 'PTY')

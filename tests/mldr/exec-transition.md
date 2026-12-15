@@ -373,9 +373,10 @@ against the utility dylib. The check compares the preservation and
 cleanup objects with the CLI and utility imports. It requires the
 `proc_pidinfo` path, the utility's `sudo_closefrom` export and the
 descriptor functions in the staged libSystem kernel provider. The probe
-must reference the CLI's utility layout and versions. This covers link
-inputs only. Guest enumeration, flag changes and inheritance still need
-runtime validation.
+must reference the CLI's utility layout and versions. Its regular and
+lazy bind records must cover its own imports and name the correct
+providers in libSystem and libsudo_util. Guest enumeration, flag changes
+and inheritance still need runtime validation.
 
 To check terminal allocation, copying and controlling terminal lookup, add `--pty`.
 
