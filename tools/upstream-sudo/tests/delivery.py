@@ -372,11 +372,29 @@ class Delivery(unittest.TestCase):
         self.assertIn('Copied runtime bytes differ: /' + name, json.loads(result.stdout)['blockers'])
         self.assertTrue(old.read_bytes().endswith(b'old'))
 
+    def test_copied_inputs_must_be_independent_of_all_installed_inputs(self):
+        copy = self.root / 'copy'
+        shutil.copytree(self.runtime, copy, symlinks=True)
+        command = [sys.executable, '-I', '-B', str(RECIPE / 'delivery.py'), 'inspect-startup',
+                   '--runtime-root', str(self.runtime), '--copied-runtime-root', str(copy)]
+        # The fixture commands have identical bytes. Links within the prefix are fine.
+        alias = copy / 'bin/stat'
+        alias.unlink()
+        os.link(copy / 'bin/cat', alias)
+        self.assertEqual(subprocess.run(command, capture_output=True).returncode, 0)
+        alias.unlink()
+        os.link(self.runtime / 'bin/cat', alias)
+        result = subprocess.run(command, capture_output=True)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn('Copied runtime shares an installed file: /usr/bin/stat',
+                      json.loads(result.stdout)['blockers'])
+        self.assertTrue(alias.samefile(self.runtime / 'bin/cat'))
+
     def test_copy_checks_runtime_and_startup_inputs_without_requiring_staged_files(self):
         copy = self.root / 'copy'
         shutil.copytree(self.runtime, copy, symlinks=True)
         receipt = self.inspect()
-        delivery.check_copied_runtime(receipt, copy)
+        delivery.check_copied_runtime(receipt, copy, self.runtime)
         self.assertEqual(receipt['blockers'], [])
         self.assertNotIn('/usr/bin/sudo', receipt['copied_runtime'])
         for name, item in receipt['dependencies'].items():
@@ -390,7 +408,7 @@ class Delivery(unittest.TestCase):
         (copy / 'usr/bin/id').chmod(0o644)
         (copy / SERVICE).unlink()
         changed = self.inspect()
-        delivery.check_copied_runtime(changed, copy)
+        delivery.check_copied_runtime(changed, copy, self.runtime)
         self.assertIn('Copied runtime target differs: /bin/sh', changed['blockers'])
         self.assertIn('Copied command has no execute bits: /usr/bin/id', changed['blockers'])
         self.assertTrue(any(SERVICE in item for item in changed['blockers']))

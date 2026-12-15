@@ -46,7 +46,12 @@ including the shellspawn job, and checks command execute bits. The full
 inspection also covers installed dependencies of the staged commands.
 Files supplied by the separate stage are excluded from this comparison.
 
-Use independent, quiescent trees. Reproducible images can give different
+Use independent, quiescent trees. The comparison rejects a prefix input
+that shares a device and inode with any checked installation input, even
+under another name. Hard links within one tree are allowed. This checks
+only the selected dependencies, not every file in the two trees.
+
+Reproducible images can give different
 library versions identical modification times, so a successful refresh
 or launch alone cannot confirm which bytes reached the prefix. A mismatch
 blocks the check and leaves the existing files intact. This comparison

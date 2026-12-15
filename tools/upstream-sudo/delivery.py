@@ -350,7 +350,7 @@ def inspect_startup(runtime):
             'replacement_qualified': False, 'dependencies': dependencies, 'blockers': blockers}
 
 
-def check_copied_runtime(receipt, root):
+def check_copied_runtime(receipt, root, installed):
     """Compare a stopped NonRoot prefix against the installed runtime inputs."""
     expected = {}
     blockers = receipt['blockers']
@@ -363,17 +363,31 @@ def check_copied_runtime(receipt, root):
     if receipt['shellspawn_plist']:
         expected[SHELLSPAWN_PLIST] = receipt['shellspawn_plist']
 
+    # Different directories, matching bytes and even different guest paths
+    # can still refer to one file. Allow aliases within each tree.
+    installed_files = set()
+    for name in sorted(expected):
+        try:
+            path, _ = resolve_in_root(installed, name)
+            info = path.stat()
+            installed_files.add((info.st_dev, info.st_ino))
+        except (OSError, ValueError) as error:
+            blockers.append(f'Installed runtime {name}: {error}')
+
     observed = receipt['copied_runtime'] = {}
     for name, item in sorted(expected.items()):
         try:
             path, resolved = resolve_in_root(root, name)
+            info = path.stat()
+            if (info.st_dev, info.st_ino) in installed_files:
+                blockers.append('Copied runtime shares an installed file: ' + name)
             checksum = digest(path)
             observed[name] = {'path': resolved, 'sha256': checksum}
             if resolved != item['path']:
                 blockers.append('Copied runtime target differs: ' + name)
             if checksum != item['sha256']:
                 blockers.append('Copied runtime bytes differ: ' + name)
-            if name in STARTUP_LIBRARIES and not path.stat().st_mode & 0o111:
+            if name in STARTUP_LIBRARIES and not info.st_mode & 0o111:
                 blockers.append('Copied command has no execute bits: ' + name)
         except (OSError, ValueError) as error:
             blockers.append(f'Copied runtime {name}: {error}')
@@ -543,7 +557,7 @@ def main():
     else:
         receipt = rehearse(args.stage.resolve())
     if args.copied_runtime_root:
-        check_copied_runtime(receipt, copied)
+        check_copied_runtime(receipt, copied, installed)
     print(json.dumps(receipt, indent=2, sort_keys=True))
     return int(bool(receipt.get('blockers')))
 

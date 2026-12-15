@@ -36,7 +36,7 @@ def prepare(runtime, prefix, library, previous):
         item = receipt['dependencies'].get(library)
         require(item and library.startswith('/usr/lib/') and library.endswith('.dylib')
                 and item['path'] == library, 'expected a physical startup library')
-        delivery.check_copied_runtime(receipt, prefix)
+        delivery.check_copied_runtime(receipt, prefix, runtime)
         require(receipt['blockers'] == ['Copied runtime bytes differ: ' + library],
                 'expected only one stale startup library')
         with publisher.opened(previous, publisher.READ) as source:
