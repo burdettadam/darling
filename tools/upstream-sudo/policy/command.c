@@ -54,6 +54,8 @@
 #endif
 
 #ifdef DARLING_POLICY_PUBLIC_DIRECTORY
+#include <stdint.h>
+#include <sys/attr.h>
 #include <sys/param.h>
 #endif
 
@@ -622,6 +624,29 @@ static int same_selected_stat(const struct stat *left, const struct stat *right)
         left->st_size == right->st_size;
 }
 
+/* Darwin sys/attr.h packs fixed attributes in bit order on four-byte
+ * boundaries. The 64-bit file ID follows five 32-bit words. */
+static int selected_attributes_match(const char *path, int fd, const struct stat *state)
+{
+    struct attrlist request = { .bitmapcount = ATTR_BIT_MAP_COUNT,
+        .commonattr = ATTR_CMN_DEVID | ATTR_CMN_OWNERID | ATTR_CMN_GRPID |
+            ATTR_CMN_ACCESSMASK | ATTR_CMN_FILEID };
+    uint32_t by_path[7] = {0}, by_fd[7] = {0};
+    if (getattrlist(path, &request, by_path, sizeof(by_path), 0) ||
+            fgetattrlist(fd, &request, by_fd, sizeof(by_fd), 0))
+        return 0;
+    uint64_t file_id;
+    memcpy(&file_id, &by_path[5], sizeof(file_id));
+    if (by_path[0] != sizeof(by_path) || memcmp(by_path, by_fd, sizeof(by_path)) ||
+            by_path[1] != (uint32_t)state->st_dev || by_path[2] != state->st_uid ||
+            by_path[3] != state->st_gid || (by_path[4] & 07777) != (state->st_mode & 07777) ||
+            file_id != state->st_ino) {
+        errno = EIO;
+        return 0;
+    }
+    return 1;
+}
+
 static int selected_cwd_is(const char *expected)
 {
     char path[MAXPATHLEN];
@@ -721,6 +746,8 @@ static int directory_command(void)
         read(file, contents, sizeof(contents)) == (ssize_t)(sizeof(file_contents) - 1) &&
         !memcmp(contents, file_contents, sizeof(file_contents) - 1),
         "relative openat retains the expected regular file and bytes");
+    DIR_REQUIRE(selected_attributes_match("/private/config", file, &regular_stat),
+        "regular file ownership and identity across stat and attribute calls");
     DIR_REQUIRE(fstatat(alias, "config", &result, 0) == 0 &&
         same_selected_stat(&regular_stat, &result) &&
         fstatat(AT_FDCWD, "config", &result, 0) == 0 &&
@@ -1776,6 +1803,30 @@ static int ordinary_replacement_returning_exec_command(void)
         return replacement_failure("returning-exec initial identity");
     if (replacement_read(input, sizeof(input)) != 0 || memcmp(input, expected, sizeof(input)) != 0)
         return replacement_failure("returning-exec initial input");
+    /* This profile enters directly, without running directory_command.
+     * Check the fixture's distinct recorded IDs before the first marker. */
+    const char *config = "/private/config";
+    int file = open(config, O_RDONLY | O_CLOEXEC);
+    if (file < 0)
+        return replacement_failure("returning-exec open metadata fixture");
+    struct stat pathname, descriptor_state;
+    const char *failure = NULL;
+    if (stat(config, &pathname) || fstat(file, &descriptor_state))
+        failure = "returning-exec stat metadata fixture";
+    else if (!same_selected_stat(&pathname, &descriptor_state) ||
+            pathname.st_mode != S_IFREG || pathname.st_dev != 301 || !pathname.st_ino ||
+            pathname.st_uid != 999 || pathname.st_gid != 888) {
+        errno = EIO;
+        failure = "returning-exec recorded identity and ownership";
+    } else if (!selected_attributes_match(config, file, &pathname))
+        failure = "returning-exec recorded file attributes";
+    int saved = errno;
+    if (close(file) && !failure)
+        return replacement_failure("returning-exec close metadata fixture");
+    if (failure) {
+        errno = saved;
+        return replacement_failure(failure);
+    }
     for (int descriptor = 0; descriptor < 3; ++descriptor) {
         descriptor_flags[descriptor] = fcntl(descriptor, F_GETFD);
         status_flags[descriptor] = fcntl(descriptor, F_GETFL);
