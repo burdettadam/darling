@@ -795,6 +795,8 @@ darling_add_unit(libcxxabi external/libcxxabi)
 darling_add_unit(libcxx external/libcxx)
 
 darling_add_unit(libdispatch external/libdispatch)
+include(darling_runtime_file_metadata)
+darling_declare_runtime_file_metadata()
 add_subdirectory(external/cctools)
 include(darling_cctools_metadata)
 darling_declare_guest_cctools_metadata()

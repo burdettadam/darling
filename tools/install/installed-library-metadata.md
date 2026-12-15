@@ -85,6 +85,20 @@ reference CLI selection. The xtrace file remains conditional on x86_64.
 Adjacent xcselect programs, developer shims and the xtrace script are separate
 installation outputs and are not implicitly covered by a library call.
 
+## Runtime files installed by existing build units
+
+The [runtime file declarations](../../cmake/darling_runtime_file_metadata.cmake)
+cover the loader, selected library outputs, native CLT linker and basic command
+paths used by the CLI. The original producers still install the bytes and
+choose native modes. Their guest policy follows the existing library and
+executable convention of 0:0/0755. The two literal symlinks use 0:0/0777.
+Each declaration follows the installing component and build unit. Skipped or
+imported units supply no new declarations. A cross build does not install the
+native CLT linker through the local cctools-port rule.
+
+These records extend the partial catalogs. They do not select a runtime
+generation, grant access or describe files copied into a separate test prefix.
+
 ## Verification and limits
 
 `tests/installed-library-metadata.py` uses the real producer installation blocks,

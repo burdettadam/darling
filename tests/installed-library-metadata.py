@@ -511,6 +511,57 @@ class InstalledLibraryMetadata(unittest.TestCase):
                     destination = self.fixture.install(project, 'core')
                     self.assertTrue((destination / 'libexec/darling/usr/lib/native/libdbus.dylib').is_file())
 
+    def test_runtime_declarations_follow_installing_units(self):
+        source = (ROOT / 'src/CMakeLists.txt').read_text()
+        hook = ('include(darling_runtime_file_metadata)\n'
+                'darling_declare_runtime_file_metadata()\n')
+        self.assertIn('darling_add_unit(libdispatch external/libdispatch)\n' + hook, source)
+        # The external producers install the native files. Supply only their
+        # target names here to exercise the actual component declaration hook.
+        targets = ('system_loader system bsm.0 edit icucore ncurses objc resolv-darwin z '
+                   'commonCrypto compiler_rt system_copyfile corecrypto system_dyld keymgr '
+                   'removefile system_asl system_blocks system_c system_configuration '
+                   'system_coretls system_darwin system_eligibility system_info system_kernel '
+                   'system_malloc system_notify platform system_pthread system_trace unwind xpc')
+        base = 'set(DARLING_BUILD_MACHO ON)\nset(DARLING_CROSS_BUILD ON)\n'
+        project = self.configure(base + 'foreach(t IN ITEMS ' + targets +
+                                 ' cxxabi cxx libdispatch_shared)\nadd_custom_target(${t})\nendforeach()\n' + hook)
+        entries = self.fixture.catalog(project.build)
+        self.assertEqual(len(entries), 35)
+        self.assertTrue({'usr/lib/dyld', 'usr/lib/libSystem.B.dylib',
+                         'usr/lib/system/libsystem_kernel.dylib'} <= entries.keys())
+        for path, entry in entries.items():
+            self.assertEqual(entry, {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'})
+        partial = self.configure(base + 'set(DARLING_SKIP_UNITS core libcxx)\n'
+                                 'set(DARLING_PREBUILT_UNITS libcxxabi)\n'
+                                 'add_custom_target(libdispatch_shared)\n' + hook)
+        self.assertEqual(set(self.fixture.catalog(partial.build)), {'usr/lib/system/libdispatch.dylib'})
+        components = ('set(COMPONENT_system ON)\nset(COMPONENT_cli ON)\n'
+                      'set(DARLING_SKIP_UNITS core libcxx libcxxabi libdispatch)\n'
+                      'foreach(t IN ITEMS bash stat id cat util crypto46 ssl48 pam.2)\n'
+                      'add_custom_target(${t})\nendforeach()\n')
+        selected = self.configure(base + components + 'set(DARLING_CROSS_BUILD OFF)\n'
+                                  'set(APPLE_TARGET_TRIPLET_PRIMARY fixture)\nadd_custom_target(fixture-ld)\n' + hook)
+        self.assertEqual(set(self.fixture.catalog(selected.build, 'core_native')),
+                         {'Library/Developer/DarlingCLT/usr/bin/ld'})
+        system = self.fixture.catalog(selected.build, 'system')
+        cli = self.fixture.catalog(selected.build, 'cli')
+        self.assertEqual(set(system), {'bin/bash', 'bin/sh', 'usr/lib/libcrypto.46.dylib', 'usr/lib/libssl.48.dylib'})
+        self.assertEqual(set(cli), {'bin/cat', 'bin/stat', 'usr/bin/stat', 'usr/bin/id', 'usr/lib/libutil1.0.dylib'})
+        self.assertEqual(system['bin/sh']['target'], 'bash')
+        self.assertEqual(cli['usr/bin/stat']['target'], '../../bin/stat')
+        self.assertEqual(set(self.fixture.catalog(selected.build, 'cli_gui_common')), {'usr/lib/libpam.2.dylib'})
+        imported = self.configure(base + components + 'set(DARLING_PREBUILT_UNITS bash file_cmds)\n' + hook)
+        self.assertEqual(set(self.fixture.catalog(imported.build, 'system')),
+                         {'usr/lib/libcrypto.46.dylib', 'usr/lib/libssl.48.dylib'})
+        self.assertEqual(set(self.fixture.catalog(imported.build, 'cli')), {'bin/cat', 'usr/bin/id', 'usr/lib/libutil1.0.dylib'})
+        gui = self.configure(base + 'set(DARLING_SKIP_UNITS core libcxx libcxxabi libdispatch)\n'
+                             'set(COMPONENT_dev_gui_common ON)\nadd_custom_target(pam.2)\n' + hook)
+        self.assertEqual(set(self.fixture.catalog(gui.build, 'cli_gui_common')), {'usr/lib/libpam.2.dylib'})
+        self.configure(base + hook, expect=False, error_prefix='missing selected target system_loader')
+        native = self.configure('set(DARLING_BUILD_MACHO OFF)\n' + hook)
+        self.assertFalse(list((native.build / 'guest-metadata').glob('*.json')))
+
     def test_imported_core_does_not_declare_an_uninstalled_dnssd_client(self):
         if DNSSD_PRODUCER != 'external/mDNSResponder':
             self.skipTest('archived predecessor has no imported Bonjour producer')
