@@ -375,6 +375,20 @@ def macho_sections(raw):
     return signature, text
 
 
+def returning_library_records(stage, manifest):
+    """Select the real install records before packing the returning test receipt."""
+    core = json.loads(contract.read_regular(stage / 'usr/share/darling/guest-metadata/core.json'))
+    require(core.get('component') == 'core' and core.get('runtime_admitted') is False and
+            core.get('kind') == 'darling-guest-metadata-declarations',
+            'expected installed core declarations')
+    rows = sorted((e for e in core['entries'] if e['path'] in contract.SYSTEM_PATHS),
+                  key=lambda e: e['path'])
+    name = contract.SYSTEM_LIBRARY
+    raw = contract.read_regular(stage / 'usr/libexec/darling' / name)
+    record = manifest['entries'][name]
+    return contract.installed_library(rows, raw, {k: record[k] for k in ('bytes', 'sha256')})[0]
+
+
 def check_returning_libraries(runtime, manifest, caller, replacement):
     """Check the dynamic linker and required absolute /usr/lib imports."""
     entries = contract.validate_manifest(manifest)['entries']
@@ -679,6 +693,7 @@ def main():
         runtime_manifest = contract.tree_manifest(runtime_path)
         if args.ordinary_returning_exec:
             check_returning_libraries(runtime_path, runtime_manifest, signed_raw, target_raw)
+            report['installed_library'] = returning_library_records(stage, runtime_manifest)
         recheck_start = time.monotonic()
         require(sources == source_inventory(checkout, jobs=args.jobs), 'core source changed during compilation or signing')
         print(f'Core source recheck took {time.monotonic() - recheck_start:.2f}s', flush=True)

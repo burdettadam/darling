@@ -1788,6 +1788,34 @@ static int ordinary_replacement_command(int closed_stderr)
 #endif
 
 #ifdef DARLING_POLICY_RETURNING_EXEC
+static int returning_file(const char *path, uid_t uid, gid_t gid, mode_t mode, ino_t *identity)
+{
+    int file = open(path, O_RDONLY | O_CLOEXEC);
+    if (file < 0)
+        return replacement_failure(path);
+    struct stat pathname, descriptor;
+    const char *failure = NULL;
+    if (stat(path, &pathname) || fstat(file, &descriptor))
+        failure = "returning-exec stat metadata fixture";
+    else if (!same_selected_stat(&pathname, &descriptor) || pathname.st_dev != 301 ||
+            !pathname.st_ino || pathname.st_mode != (S_IFREG | mode) ||
+            pathname.st_uid != uid || pathname.st_gid != gid || pathname.st_size <= 0) {
+        errno = EIO;
+        failure = "returning-exec recorded identity and ownership";
+    } else if (!selected_attributes_match(path, file, &pathname))
+        failure = "returning-exec recorded file attributes";
+    int saved = errno;
+    if (close(file) && !failure)
+        return replacement_failure("returning-exec close metadata fixture");
+    if (failure) {
+        fprintf(stderr, "Metadata path %s\n", path);
+        errno = saved;
+        return replacement_failure(failure);
+    }
+    *identity = pathname.st_ino;
+    return 0;
+}
+
 static int ordinary_replacement_returning_exec_command(void)
 {
     static const char expected[] = "Darling startup input\n";
@@ -1803,29 +1831,15 @@ static int ordinary_replacement_returning_exec_command(void)
         return replacement_failure("returning-exec initial identity");
     if (replacement_read(input, sizeof(input)) != 0 || memcmp(input, expected, sizeof(input)) != 0)
         return replacement_failure("returning-exec initial input");
-    /* This profile enters directly, without running directory_command.
-     * Check the fixture's distinct recorded IDs before the first marker. */
-    const char *config = "/private/config";
-    int file = open(config, O_RDONLY | O_CLOEXEC);
-    if (file < 0)
-        return replacement_failure("returning-exec open metadata fixture");
-    struct stat pathname, descriptor_state;
-    const char *failure = NULL;
-    if (stat(config, &pathname) || fstat(file, &descriptor_state))
-        failure = "returning-exec stat metadata fixture";
-    else if (!same_selected_stat(&pathname, &descriptor_state) ||
-            pathname.st_mode != S_IFREG || pathname.st_dev != 301 || !pathname.st_ino ||
-            pathname.st_uid != 999 || pathname.st_gid != 888) {
+    /* Check both the distinct synthetic owner and the installed core library
+     * through all four guest APIs before the first marker. */
+    ino_t config_id, library_id;
+    if (returning_file("/private/config", 999, 888, 0, &config_id) ||
+            returning_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, &library_id))
+        return 1;
+    if (library_id == config_id) {
         errno = EIO;
-        failure = "returning-exec recorded identity and ownership";
-    } else if (!selected_attributes_match(config, file, &pathname))
-        failure = "returning-exec recorded file attributes";
-    int saved = errno;
-    if (close(file) && !failure)
-        return replacement_failure("returning-exec close metadata fixture");
-    if (failure) {
-        errno = saved;
-        return replacement_failure(failure);
+        return replacement_failure("returning-exec distinct installed file");
     }
     for (int descriptor = 0; descriptor < 3; ++descriptor) {
         descriptor_flags[descriptor] = fcntl(descriptor, F_GETFD);

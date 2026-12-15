@@ -16,6 +16,8 @@ HERE = Path(__file__).resolve().parent
 MODULE = 'tools/upstream-sudo/initial-macho'
 PAYLOAD = Path('/opt/initial-macho')
 MLDR = 'usr/libexec/darling/mldr'
+SYSTEM_LIBRARY = 'usr/lib/libSystem.B.dylib'
+SYSTEM_PATHS = ('usr', 'usr/lib', SYSTEM_LIBRARY)
 CASES = ('signed', 'unsigned', 'tampered')
 REPLACEMENT_CASE = 'ordinary-replacement'
 CLOSED_STDERR_CASE = 'ordinary-replacement-closed-stderr'
@@ -76,6 +78,17 @@ def replacement_target_profile(*, closed_stderr=False):
         result['modes'] = [result.pop('mode'), 'replacement-post-closed-stderr']
         result['defines'].append('-DDARLING_POLICY_REPLACEMENT_CLOSED_STDERR=1')
     return result
+
+
+def installed_library(rows, raw, expected):
+    """Accept just the fixed core declarations and the manifest-bound file."""
+    required = [{'path': path, 'type': 'file' if path == SYSTEM_LIBRARY else 'directory',
+                 'uid': 0, 'gid': 0, 'mode': '0755'} for path in SYSTEM_PATHS]
+    # Serialized comparison distinguishes a boolean or floating-point ID from zero.
+    require(encoded(rows) == encoded(required), 'installed core ownership declarations differ')
+    require(isinstance(raw, bytes) and 0 < len(raw) <= MAX_FILE and reference(raw) == expected,
+            'installed library differs from the bound runtime')
+    return rows, raw
 
 
 def read_regular(path, maximum=MAX_FILE):

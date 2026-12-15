@@ -98,6 +98,16 @@ qualification remains outside this bounded case.
 
 ### Returning native exec cancellation and retry
 
+Before PRE the caller checks the existing `/private/config` fixture and the
+installed `/usr/lib/libSystem.B.dylib` on the selected read-only device. The
+core install catalog supplies exactly three records for the library and its
+parents. The build receipt binds those records, and the runtime manifest
+binds the library bytes. The test uses the existing publication and projection
+path. Native backing permissions stay 0444. The guest must report the
+declared 0/0 and 0755 through stat, fstat, getattrlist and fgetattrlist,
+with a distinct file ID from the 999/888 control. This covers a dependency of
+upstream sudo. It confers no authority on user copies or production startup.
+
 The separate `--ordinary-returning-exec` profile requires ordinary replacement
 and all earlier composed path-query flags. It uses binding format 13 and result
 format 15, retaining the existing 48 KiB/five-case bound: signed, unsigned,

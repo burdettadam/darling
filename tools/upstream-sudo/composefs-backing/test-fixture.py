@@ -13,6 +13,32 @@ spec.loader.exec_module(run)
 
 
 class AuthoredPolicy(unittest.TestCase):
+    def test_returning_library_uses_only_the_installed_core_subset(self):
+        api = run.vm.initial_macho_api()
+        raw = b'bounded library test content'
+        rows = [run.fixture_module.shared.spec.entry(path, kind, 0, 0, '0755')
+                for path, kind in [('usr', 'directory'), ('usr/lib', 'directory'),
+                                   ('usr/lib/libSystem.B.dylib', 'file')]]
+        profile = dict(authority=True, regular_file_read=True, directory_enumeration=True,
+                       path_queries=True, replacement_image=b'x' * 40)
+        library = api.installed_library(rows, raw, api.reference(raw))
+        for generation in ('a', 'b'):
+            baseline = run.fixture_module.authored(b'task', generation, **profile)
+            policy, contents, expected = run.fixture_module.authored(
+                b'task', generation, **profile, installed_library=library)
+            self.assertEqual([e for e in policy['entries'] if e not in baseline[0]['entries']], rows)
+            self.assertEqual(contents, {**baseline[1], api.SYSTEM_LIBRARY: raw})
+            self.assertEqual({p: expected[p] for p in baseline[2]}, baseline[2])
+            self.assertEqual(expected[api.SYSTEM_LIBRARY]['native_mode'], '0444')
+        for bad in (rows[:-1], rows + rows[:1], [*rows[:2], dict(rows[2], uid=False)],
+                    [*rows[:2], dict(rows[2], mode='4755')], [*rows[:2], dict(rows[2], path='../lib')]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                api.installed_library(bad, raw, api.reference(raw))
+        with self.assertRaises(ValueError):
+            api.installed_library(rows, raw + b'!', api.reference(raw))
+        with self.assertRaises(ValueError):
+            run.fixture_module.authored(b'task', 'a', installed_library=library)
+
     def test_ordinary_replacement_adds_only_bound_bytes_and_authored_ordinary_metadata(self):
         fixture = run.fixture_module
         profile = dict(authority=True, regular_file_read=True, directory_enumeration=True, path_queries=True)
