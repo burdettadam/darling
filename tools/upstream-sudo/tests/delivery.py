@@ -177,7 +177,9 @@ class Delivery(unittest.TestCase):
         self.write(self.runtime, 'bin/bash', image('/usr/lib/libSystem.B.dylib',
                                                  '/usr/lib/libncurses.5.4.dylib'), 0o755)
         (self.runtime / 'bin/sh').symlink_to('bash')
-        self.write(self.runtime, 'usr/bin/id', image('/usr/lib/libSystem.B.dylib'), 0o755)
+        for name in ('usr/bin/id', 'bin/cat', 'bin/stat'):
+            self.write(self.runtime, name, image('/usr/lib/libSystem.B.dylib'), 0o755)
+        (self.runtime / 'usr/bin/stat').symlink_to('../../bin/stat')
         self.write(self.runtime, 'usr/lib/libncurses.5.4.dylib', image(kind=6))
         self.write(self.build, 'config.h', b'#define HAVE_PAM 1\n')
         pam_policy.stage_policy(self.stage, self.build / 'config.h', self.build / 'pam-policy.json')
@@ -234,13 +236,15 @@ class Delivery(unittest.TestCase):
         self.assertEqual(startup['blockers'], [])
         files = startup['dependencies']
         self.assertEqual(self.inspect()['startup_dependencies'], files)
-        self.assertEqual(set(files), {'/bin/sh', '/usr/bin/id', '/usr/lib/libSystem.B.dylib',
+        self.assertEqual(set(files), {'/bin/sh', '/usr/bin/id', '/bin/cat', '/usr/bin/stat',
+                                     '/usr/lib/libSystem.B.dylib',
                                      '/usr/lib/libncurses.5.4.dylib', '/usr/lib/dyld'})
         self.assertEqual(files['/bin/sh']['path'], '/bin/bash')
+        self.assertEqual(files['/usr/bin/stat']['path'], '/bin/stat')
         self.assertEqual(files['/usr/bin/id']['sha256'], delivery.digest(self.runtime / 'usr/bin/id'))
 
     def test_missing_startup_inputs_cannot_be_supplied_by_the_later_stage(self):
-        for name in ('bin/bash', 'usr/bin/id', 'usr/lib/libncurses.5.4.dylib'):
+        for name in ('bin/bash', 'usr/bin/id', 'bin/cat', 'bin/stat', 'usr/lib/libncurses.5.4.dylib'):
             with self.subTest(name=name):
                 runtime, staged = self.runtime / name, self.stage / name
                 staged.parent.mkdir(exist_ok=True, parents=True)
@@ -253,6 +257,18 @@ class Delivery(unittest.TestCase):
         (self.runtime / 'usr/bin/id').unlink()
         self.assertTrue(any('Guest startup:' in reason and '/usr/bin/id' in reason
                             for reason in self.inspect()['blockers']))
+
+    def test_state_commands_require_libsystem_and_execute_bits(self):
+        for name, target in (('/bin/cat', 'bin/cat'), ('/usr/bin/stat', 'bin/stat')):
+            for mode, data, reason in ((0o755, image(), 'required library'),
+                                       (0o644, image('/usr/lib/libSystem.B.dylib'), 'execute bits')):
+                with self.subTest(name=name, mode=mode):
+                    self.write(self.runtime, target, data, mode)
+                    problems = delivery.inspect_startup(self.runtime)['blockers']
+                    self.assertEqual(len(problems), 1)
+                    self.assertIn(name, problems[0])
+                    self.assertIn(reason, problems[0])
+            self.write(self.runtime, target, image('/usr/lib/libSystem.B.dylib'), 0o755)
 
     def test_startup_rejects_a_library_or_non_executable_command(self):
         for data, mode in ((image(kind=6), 0o755), (image(), 0o644)):

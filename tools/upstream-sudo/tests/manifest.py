@@ -155,6 +155,12 @@ class Manifest(unittest.TestCase):
     def test_guest_id_changes_and_receipt_omission_are_rejected(self):
         self.check_required_image('libexec/darling/usr/bin/id')
 
+    def test_guest_cat_changes_and_receipt_omission_are_rejected(self):
+        self.check_required_image('libexec/darling/bin/cat')
+
+    def test_guest_stat_changes_and_receipt_omission_are_rejected(self):
+        self.check_required_image('libexec/darling/usr/bin/stat')
+
     def test_shell_library_is_required_even_when_sudo_does_not_load_it(self):
         self.check_required_image('libexec/darling/usr/lib/libncurses.5.4.dylib')
 

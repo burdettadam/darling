@@ -71,7 +71,7 @@ def check_guest_libraries(root, direct, *, guest_shell=False, guest_startup=Fals
         if not guest_startup and not (guest_shell and name == '/bin/sh'):
             continue
         program = root / name.lstrip('/')
-        label = 'guest shell' if name == '/bin/sh' else 'guest id'
+        label = 'guest shell' if name == '/bin/sh' else f'guest {program.name}'
         if not program.is_file() or root.resolve() not in program.resolve().parents:
             raise ValueError(f'expected {name} inside the guest runtime')
         check_image(program, 'EXECUTE', 'TWOLEVEL', f'a two-level x86-64 {label}')
@@ -619,7 +619,7 @@ def main():
     parser.add_argument('--guest-shell', action='store_true',
                         help='with --sudoers or --stage also check the guest /bin/sh and its libraries')
     parser.add_argument('--guest-startup', action='store_true',
-                        help='with --sudoers or --stage check both /bin/sh and /usr/bin/id')
+                        help='with --sudoers or --stage check all guest startup commands')
     parser.add_argument('--closefrom', action='store_true',
                         help='also link the upstream closefrom regression and check descriptor imports')
     parser.add_argument('--events', action='store_true',

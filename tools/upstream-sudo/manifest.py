@@ -68,10 +68,13 @@ GUEST_DYLIBS = (
 SHELL_CURSES = '/usr/lib/libncurses.5.4.dylib'
 
 # The normal delivery runner starts the existing prefix with these commands
-# before applying the system stage. The pinned id links only to libSystem.
+# before applying the system stage. STATE_READ uses cat and stat to record
+# the state that must survive the upgrade and rollback.
 STARTUP_LIBRARIES = {
     '/bin/sh': ('/usr/lib/libSystem.B.dylib', SHELL_CURSES),
     '/usr/bin/id': ('/usr/lib/libSystem.B.dylib',),
+    '/bin/cat': ('/usr/lib/libSystem.B.dylib',),
+    '/usr/bin/stat': ('/usr/lib/libSystem.B.dylib',),
 }
 
 RUNTIME_FILES = (

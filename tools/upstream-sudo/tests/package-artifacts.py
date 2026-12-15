@@ -481,14 +481,14 @@ class CandidateArchives(unittest.TestCase):
         files = {}
         for relative in producer.manifest.RUNTIME_FILES:
             path = 'usr/' + relative
-            command = relative.endswith(('/bin/sh', '/usr/bin/id'))
+            command = relative.removeprefix('libexec/darling') in producer.manifest.STARTUP_LIBRARIES
             owner = ('darling-core-native' if path in candidate.NATIVE_FILES else
                      'darling-cli' if command else 'darling-core')
             if owner == 'darling-core-native':
                 data = self.native_bytes
             elif relative.endswith('/bin/sh'):
                 data = fixtures.image('/usr/lib/libSystem.B.dylib', producer.manifest.SHELL_CURSES)
-            elif relative.endswith('/usr/bin/id'):
+            elif command:
                 data = fixtures.image('/usr/lib/libSystem.B.dylib')
             elif relative.endswith('/usr/lib/dyld'):
                 data = fixtures.image(kind=7)
@@ -499,6 +499,9 @@ class CandidateArchives(unittest.TestCase):
             if relative.endswith('/bin/sh'):
                 target.rename(target.with_name('bash'))
                 target.symlink_to('bash')
+            elif relative.endswith('/usr/bin/stat'):
+                target.rename(self.package / 'usr/libexec/darling/bin/stat')
+                target.symlink_to('../../bin/stat')
             files[relative] = hashlib.sha256(data).hexdigest()
         self.original = {'format': 1, 'darling': {'commit': 'a' * 40, 'submodules': {}},
                          'sudo': {'commit': producer.acceptance.SUDO_COMMIT}, 'runtime': {'files': files}}
@@ -831,8 +834,12 @@ class CandidateArchives(unittest.TestCase):
         self.assertEqual(load.call_count, 2)
         self.assertEqual(receipt['candidate_set']['runtime_projection']['original_receipt_sha256'], self.original_digest)
         images = receipt['candidate_set']['runtime_projection']['guest_images']
-        self.assertEqual(len(images), 49)
-        self.assertEqual(images['/usr/bin/id']['loads'], ['/usr/lib/libSystem.B.dylib'])
+        self.assertEqual(len(images), 51)
+        for command in ('/usr/bin/id', '/bin/cat', '/usr/bin/stat'):
+            self.assertEqual(images[command]['loads'], ['/usr/lib/libSystem.B.dylib'])
+        files = receipt['candidate_set']['runtime_projection']['files']
+        self.assertEqual(files['libexec/darling/usr/bin/stat']['resolved_path'],
+                         '/usr/libexec/darling/bin/stat')
         self.assertIn(producer.manifest.SHELL_CURSES, images['/bin/sh']['loads'])
         self.assertEqual(images['/usr/lib/dyld']['filetype'], 7)
         self.assertEqual(images['/bin/sh']['dylinker'], images['/usr/lib/dyld']['dylinker_id'])

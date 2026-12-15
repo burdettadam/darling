@@ -23,7 +23,7 @@ Darling revision needs its own build and guest qualification.
 Use matching, clean Darling sources and an installation built from those exact
 sources, including recursively pinned submodules. Build/install the complete
 `cli` component closure for a source-built runtime: `core` alone omits libutil,
-PAM, the shell, `id` and LibreSSL. The source-tree SDK supplies public headers. The
+PAM, the shell, `id`, `cat`, `stat` and LibreSSL. The source-tree SDK supplies public headers. The
 installed guest tree supplies libraries and Darling's ld64. The libutil header
 must expose its existing PTY declarations; this recipe applies no source patch.
 
@@ -50,15 +50,16 @@ python3 tools/upstream-sudo/manifest.py create \
 ```
 
 The JSON receipt records both source commits, all recursive Darling gitlinks,
-and SHA-256 hashes of the native launcher/server/loader, guest shell, `/usr/bin/id`, dyld,
+and SHA-256 hashes of the native launcher/server/loader, guest startup commands, dyld,
 linker and the 45 guest libraries referenced directly or transitively by
 sudo, libsudo_util and sudoers.so in the pinned CLI build. It also records
 `/usr/lib/libncurses.5.4.dylib`, which the guest shell needs in addition
 to libSystem. Run the [Darwin link diagnostic](../../tests/mldr/exec-transition.md)
 with `--sudoers` to check the 45 libraries. Add `--guest-shell` to include
 the shell and ncurses in the load and binding checks. Use `--guest-startup`
-to cover both the shell and the `id` command that starts each prefix.
-The CLI build needs the `shell_cmds` component for `id`. Runtime selection
+to cover the shell, `id` for prefix startup, and `cat` and `stat` for the
+prefix state check. The CLI build needs `shell_cmds`, `text_cmds` and
+`file_cmds` for these three utilities. Runtime selection
 and libraries opened dynamically still need separate evidence. Earlier
 receipts missing any required path are incomplete for a new qualification.
 The shell is recorded at its installed `/bin/sh` path, hashing the in-prefix target

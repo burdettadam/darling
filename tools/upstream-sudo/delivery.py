@@ -340,6 +340,11 @@ def inspect_startup(runtime):
             'replacement_qualified': False, 'dependencies': dependencies, 'blockers': blockers}
 
 
+def check_startup_loads(name, loads):
+    if not set(loads).issuperset(STARTUP_LIBRARIES.get(name, ())):
+        raise ValueError('Guest command lacks a required library load: ' + name)
+
+
 def inspect_dependencies(roots, names, blockers):
     pending = list(names)
     records = {}
@@ -359,6 +364,7 @@ def inspect_dependencies(roots, names, blockers):
                     raise ValueError(f'Expected a guest executable: {name}')
                 if not path.stat().st_mode & 0o111:
                     raise ValueError(f'Guest command has no execute bits: {name}')
+                check_startup_loads(name, info['loads'])
             dependencies = info['loads']
             records[name] = {'source': label, 'path': resolved, 'sha256': digest(path),
                              'loads': dependencies}

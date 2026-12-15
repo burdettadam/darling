@@ -41,10 +41,12 @@ python3 -I -B tools/upstream-sudo/delivery.py inspect-startup \
 
 The [contract runner](contracts/run-contract.sh) uses `/bin/sh`, and
 [normal delivery](run-delivery-runtime.py) starts each prefix with
-`/usr/bin/id`. Both commands must be present in the installed guest tree
-with execute bits, together with their loader and transitive libraries.
+`/usr/bin/id`. Before applying the system stage, the runner reads the
+existing prefix state with `/bin/cat` and `/usr/bin/stat`. All four commands
+must have execute bits and load libSystem.B. The installed guest tree must
+also contain the loader and transitive libraries.
 The check resolves guest links within that tree, reports missing inputs
-and returns nonzero on failure. It never runs either command. The full
+and returns nonzero on failure. It never runs these commands. The full
 inspection records this separate inventory in `startup_dependencies`
 so files in the later sudo stage cannot mask a missing startup input.
 The standalone check does not establish guest execution or qualification.

@@ -103,8 +103,7 @@ def guest_image(contents, guest):
     loads = set(info['loads'])
     if loads.difference(GUEST_LIBRARIES):
         raise ValueError('Guest library outside the projected runtime: ' + guest)
-    if not loads.issuperset(manifest.STARTUP_LIBRARIES.get(guest, ())):
-        raise ValueError('Guest command lacks a required library load: ' + guest)
+    delivery.check_startup_loads(guest, loads)
     return dict(info, loads=sorted(loads))
 
 

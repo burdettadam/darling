@@ -240,6 +240,8 @@ are absent; source rules alone are not archive evidence.
 | `bin/darling`, `bin/darlingserver`, guest `usr/libexec/darling/mldr`, developer `DarlingCLT/usr/bin/ld` | `core_native` / `darling-core-native` |
 | Guest `bin/sh` | `system` / `darling-system` |
 | Guest `usr/bin/id` from `shell_cmds` | `cli` / `darling-cli` |
+| Guest `bin/cat` from `text_cmds` | `cli` / `darling-cli` |
+| Guest `usr/bin/stat` linking to `../../bin/stat` from `file_cmds` | `cli` / `darling-cli` |
 | Guest `usr/lib/dyld`, `libSystem.B.dylib`, and the 35 required `usr/lib/system/` libraries listed in [manifest.py](manifest.py) | `core` / `darling-core` |
 | Guest `usr/lib/libc++.1.dylib`, `libc++abi.dylib`, `libobjc.A.dylib`, `libresolv.9.dylib` | `core` / `darling-core` |
 | Guest `usr/lib/libz.1.dylib` loaded by `sudoers.so` | `core` / `darling-core` |
@@ -272,13 +274,13 @@ set-ID execution or guest credentials. The previously qualified selected sudo
 and plugin bytes retain the existing Mach-O/signing/inventory checks.
 
 After resolving aliases, the archive inspector streams the packages owning
-the guest shell, `id`, dyld and 46 required guest libraries a second time. It
+the four guest startup commands, dyld and 46 required guest libraries a second time. It
 checks each terminal member against its projected metadata and digest,
 reading one image at a time with a 64 MiB per-image inspection limit.
 The `runtime_projection.guest_images` map records the x86_64 Mach-O type,
 install name and distinct dylib loads by guest path. Dylib identities must
 match the guest paths and loads must stay within the required library set.
-The shell and `id` must have execute bits and load libSystem.B.
+The shell, `id`, `cat` and `stat` must have execute bits and load libSystem.B.
 The pinned Bash shell also needs libncurses.5.4.
 Both executables' `dylinker` and the packaged loader's `dylinker_id` must name
 `/usr/lib/dyld`. The [delivery checks](DELIVERY.md) apply the same rule
