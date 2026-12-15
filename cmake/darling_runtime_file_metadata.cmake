@@ -51,8 +51,7 @@ function(darling_declare_sudo_documentation)
         sudo_logsrvd.conf.5 sudo_plugin.5 sudoers.5 sudoers_timestamp.5)
     _darling_runtime_data(cli usr/share/man/man8 sudo.8 sudo_logsrvd.8 sudo_sendlog.8
         sudoreplay.8 visudo.8)
-    darling_declare_guest_metadata(PATH usr/share/man/man8/sudoedit.8 TYPE symlink
-        TARGET sudo.8 UID 0 GID 0 MODE 0777 COMPONENT cli)
+    _darling_cli_link(usr/share/man/man8/sudoedit.8 sudo.8)
 endfunction()
 
 function(darling_declare_runtime_data_metadata)
@@ -138,6 +137,27 @@ endfunction()
 function(_darling_cli_link path target)
     darling_declare_guest_metadata(PATH "${path}" TYPE symlink TARGET "${target}"
         UID 0 GID 0 MODE 0777 COMPONENT cli)
+endfunction()
+
+# For installed executables without individual CMake targets.
+function(_darling_cli_executable_files)
+    foreach(path IN LISTS ARGN)
+        darling_declare_guest_metadata(PATH "${path}" TYPE file UID 0 GID 0 MODE 0755 COMPONENT cli)
+    endforeach()
+endfunction()
+
+function(darling_declare_sudo_runtime_metadata)
+    # Only the ordinary utilities and libraries of the selected package.
+    # The privileged entry points, active configuration and state stay separate.
+    set(libdir usr/libexec/sudo)
+    _darling_runtime_dirs(cli "${libdir}")
+    _darling_cli_executable_files(usr/bin/cvtsudoers usr/bin/sudoreplay usr/sbin/visudo
+        usr/sbin/sudo_logsrvd usr/sbin/sudo_sendlog "${libdir}/libsudo_util.0.dylib")
+    _darling_cli_link("${libdir}/libsudo_util.dylib" libsudo_util.0.dylib)
+    _darling_runtime_data(cli "${libdir}" libsudo_util.la)
+    foreach(module IN ITEMS audit_json group_file sudo_intercept sudo_noexec sudoers system_group)
+        _darling_runtime_data(cli "${libdir}" "${module}.la" "${module}.so")
+    endforeach()
 endfunction()
 
 function(darling_declare_runtime_file_metadata)
@@ -228,10 +248,7 @@ function(darling_declare_runtime_file_metadata)
             _darling_cli_link(usr/bin/whoami id)
         endif()
         if(NOT "file_cmds" IN_LIST DARLING_PREBUILT_UNITS AND NOT "file_cmds" IN_LIST DARLING_SKIP_UNITS)
-            # The producer installs these scripts without executable build targets.
-            foreach(path IN ITEMS bin/zdiff bin/zmore bin/znew bin/zforce bin/gzexe usr/bin/base64 bin/shar)
-                darling_declare_guest_metadata(PATH "${path}" TYPE file UID 0 GID 0 MODE 0755 COMPONENT cli)
-            endforeach()
+            _darling_cli_executable_files(bin/zdiff bin/zmore bin/znew bin/zforce bin/gzexe usr/bin/base64 bin/shar)
             _darling_cli_link(usr/bin/chgrp ../sbin/chown)
             _darling_cli_link(bin/unlink rm)
             _darling_cli_link(bin/readlink stat)

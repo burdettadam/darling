@@ -13,6 +13,7 @@ if (COMPONENT_cli)
 	elseif(DARLING_SUDO_PROVIDER STREQUAL "qualified-stage")
 		include(darling_runtime_file_metadata)
 		darling_declare_sudo_documentation()
+		darling_declare_sudo_runtime_metadata()
 	endif()
 	# the signature layout is written by the host tool's source: compiled in as a library with CommonCrypto for SHA-256
 	add_darling_executable(codesign

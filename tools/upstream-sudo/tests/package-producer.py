@@ -449,9 +449,10 @@ class CMakeProvider(unittest.TestCase):
         self.assertFalse((self.root / 'calls').exists())
         entries = self.catalog()
         self.assertEqual(entries['usr/bin/sudo']['mode'], '0755')
+        self.assertEqual(len(entries), 9)
         self.assertFalse(any(p.startswith(('usr/share/', 'usr/include/')) for p in entries))
 
-    def test_selected_package_declares_only_public_resources_beside_the_existing_tools(self):
+    def test_selected_package_declares_ordinary_tools_libraries_and_public_resources(self):
         result = self.configure('-DDARLING_SUDO_PROVIDER=qualified-stage')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         entries = self.catalog()
@@ -459,6 +460,25 @@ class CMakeProvider(unittest.TestCase):
             entries.pop('usr/bin/' + name)
         for name in ('softwareupdate', 'spctl', 'system_profiler'):
             entries.pop('usr/sbin/' + name)
+        self.assertNotIn('usr/bin/sudo', entries)
+        self.assertNotIn('usr/bin/sudoedit', entries)
+        self.assertFalse(any(path.startswith('private/') for path in entries))
+        libdir = 'usr/libexec/sudo'
+        expected = {libdir: ('directory', '0755'),
+                    libdir + '/libsudo_util.dylib': ('symlink', '0777'),
+                    libdir + '/libsudo_util.la': ('file', '0644')}
+        for path in ('usr/bin/cvtsudoers', 'usr/bin/sudoreplay', 'usr/sbin/visudo',
+                     'usr/sbin/sudo_logsrvd', 'usr/sbin/sudo_sendlog', libdir + '/libsudo_util.0.dylib'):
+            expected[path] = ('file', '0755')
+        for module in ('audit_json', 'group_file', 'sudo_intercept', 'sudo_noexec', 'sudoers', 'system_group'):
+            for suffix in ('.la', '.so'):
+                expected[libdir + '/' + module + suffix] = ('file', '0644')
+        self.assertEqual(entries.keys() & expected.keys(), expected.keys())
+        self.assertEqual(entries[libdir + '/libsudo_util.dylib']['target'], 'libsudo_util.0.dylib')
+        for path, (kind, mode) in expected.items():
+            entry = entries.pop(path)
+            self.assertEqual((entry['type'], entry['mode'], entry['uid'], entry['gid']),
+                             (kind, mode, 0, 0), path)
         self.assertEqual(len(entries), 33)
         self.assertEqual({p for p, e in entries.items() if e['type'] == 'directory'},
                          {'usr/share/doc/sudo', 'usr/share/examples', 'usr/share/examples/sudo'})
