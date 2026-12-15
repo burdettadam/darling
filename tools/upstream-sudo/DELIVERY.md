@@ -45,8 +45,11 @@ The [contract runner](contracts/run-contract.sh) uses `/bin/sh`, and
 existing prefix state with `/bin/cat` and `/usr/bin/stat`. All four commands
 must have execute bits and load libSystem.B. The installed guest tree must
 also contain the loader and transitive libraries.
-The check resolves guest links within that tree, reports missing inputs
-and returns nonzero on failure. It never runs these commands. The full
+The check resolves guest links within that tree and uses the package
+inspector's image checks for commands, dyld and pinned guest libraries.
+Each such library must be a Mach-O dylib with the requested install name,
+including those loaded through other libraries. Missing or mismatched
+inputs produce a nonzero exit. The check never runs these commands. The full
 inspection records this separate inventory in `startup_dependencies`
 so files in the later sudo stage cannot mask a missing startup input.
 The standalone check does not establish guest execution or qualification.

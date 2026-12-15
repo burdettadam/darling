@@ -20,13 +20,14 @@ sys.dont_write_bytecode = True
 if __name__ == '__main__':
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pam_policy
-from manifest import STARTUP_LIBRARIES
+from manifest import GUEST_DYLIBS, SHELL_CURSES, STARTUP_LIBRARIES
 
 
 REQUIRED_FILES = ('usr/bin/sudo', 'usr/sbin/visudo', 'etc/sudoers', 'etc/sudo.conf')
 DYLIB_COMMANDS = (0xC, 0x80000018, 0x8000001F, 0x80000023)
 LC_LOAD_DYLINKER, LC_ID_DYLINKER = 0xE, 0xF
 DYLD = '/usr/lib/dyld'
+GUEST_LIBRARIES = (*GUEST_DYLIBS, SHELL_CURSES)
 FAT_FORMATS = {
     b'\xca\xfe\xba\xbe': ('>', False), b'\xbe\xba\xfe\xca': ('<', False),
     b'\xca\xfe\xba\xbf': ('>', True), b'\xbf\xba\xfe\xca': ('<', True),
@@ -340,6 +341,13 @@ def inspect_startup(runtime):
             'replacement_qualified': False, 'dependencies': dependencies, 'blockers': blockers}
 
 
+def check_guest_identity(name, info):
+    """Check the requested guest path, including when it resolves through a link."""
+    kind = 2 if name in STARTUP_LIBRARIES else 7 if name == DYLD else 6
+    if info['filetype'] != kind or info['install_name'] != (name if kind == 6 else None):
+        raise ValueError('Unexpected guest image type or install name: ' + name)
+
+
 def check_startup_loads(name, loads):
     if not set(loads).issuperset(STARTUP_LIBRARIES.get(name, ())):
         raise ValueError('Guest command lacks a required library load: ' + name)
@@ -359,9 +367,9 @@ def inspect_dependencies(roots, names, blockers):
         try:
             label, path, resolved = virtual_file(roots, name)
             info = runtime_image(path.read_bytes(), name)
+            if name in GUEST_LIBRARIES or name in STARTUP_LIBRARIES or name == DYLD:
+                check_guest_identity(name, info)
             if name in STARTUP_LIBRARIES:
-                if info['filetype'] != 2:
-                    raise ValueError(f'Expected a guest executable: {name}')
                 if not path.stat().st_mode & 0o111:
                     raise ValueError(f'Guest command has no execute bits: {name}')
                 check_startup_loads(name, info['loads'])

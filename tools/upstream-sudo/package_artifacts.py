@@ -30,7 +30,7 @@ MAX_MEMBERS = 1000000
 MAX_UNPACKED = 16 * 1024 ** 3
 MAX_CONTROL = 4 * 1024 ** 2
 MAX_GUEST_IMAGE = 64 * 1024 ** 2
-GUEST_LIBRARIES = (*manifest.GUEST_DYLIBS, manifest.SHELL_CURSES)
+GUEST_LIBRARIES = delivery.GUEST_LIBRARIES
 
 
 def digest(path):
@@ -97,9 +97,7 @@ def deb_container(path):
 
 def guest_image(contents, guest):
     info = delivery.runtime_image(contents, guest)
-    kind = 2 if guest in manifest.STARTUP_LIBRARIES else 7 if guest == delivery.DYLD else 6
-    if info['filetype'] != kind or info['install_name'] != (guest if kind == 6 else None):
-        raise ValueError('Unexpected guest image type or install name: ' + guest)
+    delivery.check_guest_identity(guest, info)
     loads = set(info['loads'])
     if loads.difference(GUEST_LIBRARIES):
         raise ValueError('Guest library outside the projected runtime: ' + guest)

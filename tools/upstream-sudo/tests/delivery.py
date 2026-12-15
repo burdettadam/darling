@@ -172,7 +172,8 @@ class Delivery(unittest.TestCase):
         self.write(self.stage, 'etc/sudo.conf', b'fixture configuration\n')
         for module in sorted({row[2] for row in pam_policy.STACK}):
             self.write(self.runtime, module[1:], image('/usr/lib/libSystem.B.dylib', kind=8))
-        self.write(self.runtime, 'usr/lib/libSystem.B.dylib', image(kind=6))
+        system = '/usr/lib/libSystem.B.dylib'
+        self.write(self.runtime, system[1:], image(kind=6, install_name=system))
         self.write(self.runtime, 'usr/lib/dyld', image(kind=7))
         self.write(self.runtime, 'bin/bash', image('/usr/lib/libSystem.B.dylib',
                                                  '/usr/lib/libncurses.5.4.dylib'), 0o755)
@@ -180,7 +181,8 @@ class Delivery(unittest.TestCase):
         for name in ('usr/bin/id', 'bin/cat', 'bin/stat'):
             self.write(self.runtime, name, image('/usr/lib/libSystem.B.dylib'), 0o755)
         (self.runtime / 'usr/bin/stat').symlink_to('../../bin/stat')
-        self.write(self.runtime, 'usr/lib/libncurses.5.4.dylib', image(kind=6))
+        curses = '/usr/lib/libncurses.5.4.dylib'
+        self.write(self.runtime, curses[1:], image(kind=6, install_name=curses))
         self.write(self.build, 'config.h', b'#define HAVE_PAM 1\n')
         pam_policy.stage_policy(self.stage, self.build / 'config.h', self.build / 'pam-policy.json')
         inputs = {'darling': {'commit': 'd' * 40}, 'sudo': {'commit': 'a' * 40},
@@ -269,6 +271,31 @@ class Delivery(unittest.TestCase):
                     self.assertIn(name, problems[0])
                     self.assertIn(reason, problems[0])
             self.write(self.runtime, target, image('/usr/lib/libSystem.B.dylib'), 0o755)
+
+    def test_startup_requires_matching_direct_and_transitive_library_images(self):
+        system = '/usr/lib/libSystem.B.dylib'
+        kernel = '/usr/lib/system/libsystem_kernel.dylib'
+        curses = '/usr/lib/libncurses.5.4.dylib'
+        self.write(self.runtime, system[1:], image(kernel, kind=6, install_name=system))
+        target = self.write(self.runtime, 'usr/lib/system/kernel.dylib', image(kind=6, install_name=kernel))
+        (self.runtime / kernel[1:]).symlink_to(target.name)
+        valid = self.inspect()
+        self.assertEqual(valid['blockers'], [])
+        for section in ('startup_dependencies', 'dependencies'):
+            self.assertEqual(valid[section][kernel]['path'], '/usr/lib/system/kernel.dylib')
+        for name, data in ((curses, image(kind=6, install_name=system)),
+                           (kernel, image(system)), (kernel, image(kind=6))):
+            with self.subTest(name=name):
+                path = self.runtime / name[1:]
+                previous = path.read_bytes()
+                path.write_bytes(data)
+                try:
+                    for result in (delivery.inspect_startup(self.runtime), self.inspect()):
+                        self.assertNotIn(name, result['dependencies'])
+                        self.assertTrue(any('install name' in reason and name in reason
+                                            for reason in result['blockers']))
+                finally:
+                    path.write_bytes(previous)
 
     def test_startup_rejects_a_library_or_non_executable_command(self):
         for data, mode in ((image(kind=6), 0o755), (image(), 0o644)):
@@ -370,7 +397,8 @@ class Delivery(unittest.TestCase):
             self.inspect()
 
     def test_universal_dependency_receipt_hashes_the_complete_file(self):
-        contents = universal((0x01000007, 3, image()), (0x0100000C, 3, b'unselected slice'))
+        library = image(kind=6, install_name='/usr/lib/libSystem.B.dylib')
+        contents = universal((0x01000007, 3, library), (0x0100000C, 3, b'unselected slice'))
         path = self.write(self.runtime, 'usr/lib/libSystem.B.dylib', contents)
         result = self.inspect()
         self.assertEqual(result['blockers'], [])
@@ -386,7 +414,8 @@ class Delivery(unittest.TestCase):
 
     def test_unresolved_context_and_malformed_images_block_delivery(self):
         path = self.runtime / 'usr/lib/libSystem.B.dylib'
-        for data in (image('@rpath/missing.dylib'), b'not an image',
+        missing = image('@rpath/missing.dylib', kind=6, install_name='/usr/lib/libSystem.B.dylib')
+        for data in (missing, b'not an image',
                      struct.pack('<8I', 0xFEEDFACF, 0x01000007, 3, 2, 1, 8, 0, 0) + struct.pack('<II', 12, 0)):
             path.write_bytes(data)
             self.assertTrue(self.inspect()['blockers'])
