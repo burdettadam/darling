@@ -246,6 +246,28 @@ class ResultsControls(unittest.TestCase):
         paths, unused = producer.metadata_expectations({'files': []}, self.inventory)
         self.assertIn('/etc/sudo.conf', paths)
 
+    def test_stat_diagnostics_distinguish_fields_and_incomplete_output(self):
+        path = self.work / 'delivery-runtime/existing/results/base-metadata.txt'
+        original = path.read_bytes()
+        first, second, rest = original.split(b'\n', 2)
+        self.assertEqual(first, b'0:0:100644')
+        self.assertEqual(second, b'0:0:104755')
+        for data, reason in (
+                (b'1000:1000:100644\n' + second + b'\n' + rest, 'stat row 1 differs in UID, GID'),
+                (first + b'\n0:0:100755\n' + rest, 'stat row 2 differs in mode'),
+                (rest, f'expected {len(original.splitlines())} stat rows, received {len(rest.splitlines())}'),
+                (original[:-1], 'stat output lacks its final newline'),
+                (b'private\xff\x00\n' + second + b'\n' + rest, 'malformed stat row 1'),
+                (original.replace(b'\n', b'\r\n'), 'malformed stat row 1')):
+            with self.subTest(reason=reason):
+                path.write_bytes(data)
+                report, junit = self.produce()
+                self.assertEqual(report['status'], 'failed')
+                message = f'Required guest owner/mode observations did not match: existing/base ({reason})'
+                self.assertEqual(report['problems'], [message])
+                parsed = ET.fromstring(ET.tostring(junit))
+                self.assertTrue(any(node.text == message for node in parsed.findall('.//failure')))
+
 
 class RunnerControls(unittest.TestCase):
     def setUp(self):
