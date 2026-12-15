@@ -3,6 +3,7 @@
 #include <sys/cdefs.h>
 #include <err.h>
 #include <getopt.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -19,3 +20,7 @@ extern int optreset;
 /* The host libc name may point inside an argument after loader relocation. */
 extern const char *sudo_getprogname(void);
 #define _getprogname sudo_getprogname
+
+/* BSD error routines used internally by the pinned err.c. */
+void verrc(int, int, const char *, va_list) __attribute__((noreturn));
+void vwarnc(int, const char *, va_list);

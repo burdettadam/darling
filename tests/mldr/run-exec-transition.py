@@ -88,11 +88,11 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
         rename = [f'-D{name}=mldr_test_{name}' for name in names]
         shim = work / 'getopt-include'
         shim.mkdir()
-        for name in ('namespace.h', 'un-namespace.h', 'libc_private.h'):
+        for name in ('namespace.h', 'un-namespace.h', 'libc_private.h', 'vis.h'):
             (shim / name).touch()
-        # Linux warnx still uses the original, now relocated, process name.
-        # Use the linked sudo utility's reporter only in these option units.
-        flags = rename + ['-Dwarnx=sudo_warnx_nodebug_v1', '-D__APPLE__', '-DDARLING', '-I' + str(shim),
+        # Use Darling's warnx for both the relocated program name and the
+        # visible rendering of control characters in invalid option names.
+        flags = rename + ['-Dwarnx=mldr_test_warnx', '-D__APPLE__', '-DDARLING', '-I' + str(shim),
                           '-include', str(fixture.with_name('getopt_host.h'))]
         directory = root / 'src/external/libc/stdlib/FreeBSD'
         for name in ('getopt.c', 'getopt_long.c'):
@@ -119,6 +119,11 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
         if '#define HAVE_STRLCPY 1' not in config:
             name_flags.append('-Dstrlcpy=sudo_strlcpy')
         directory = root / 'src/external/libc/gen/FreeBSD'
+        reporters = ('_err', 'verr', 'errc', 'verrc', 'errx', 'verrx', '_warn', 'vwarn', 'warnc', 'vwarnc',
+                     'vwarnx', 'err_set_file', 'err_set_exit')
+        error_flags = [f'-D{name}=mldr_test_{name}' for name in reporters]
+        error_flags += ['-D_GNU_SOURCE', '-D__private_extern__=', '-D__weak_reference(a,b)=']
+        objects.append(compile_object(directory / 'err.c', flags + error_flags))
         for name in ('getprogname.c', 'setprogname.c'):
             objects.append(compile_object(directory / name, name_flags))
     objects.append(compile_object(source / 'lib/util/progname.c', includes + progname_flags))
@@ -149,6 +154,13 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
     invocations = {prefix + name: name for name in ('sudo', 'sudoedit')
                    for prefix in ('', '/opt/sudo-upstream/bin/', '/usr/bin/')}
     invocations.update({'/usr/bin/lt-sudoedit': 'sudoedit', '/usr/bin/unknown': 'sudo'})
+    invalid_options = {
+        '-Z': 'invalid option -- Z',
+        '--chdir': "option `--chdir' requires an argument",
+        '--version=yes': "option `--version' doesn't allow an argument",
+        '--test\rname': r"unrecognized option `--test\rname'",
+        '--test\x01name': r"unrecognized option `--test\001name'",
+    } if args.darling_getopt else {}
     for invocation, program in invocations.items():
         for flag in ('-h', '--help'):
             output = parse(flag, invocation=invocation)
@@ -158,14 +170,14 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
             output = parse(flag, invocation=invocation)
             if output != fields(program, 'version', '2', ''):
                 raise ValueError(f'wrong version mode for {invocation} {flag}')
-        if args.darling_getopt:
+        for flag, message in invalid_options.items():
             # libc's option diagnostic and sudo's own usage must agree after
             # the loader moves argv and sudo normalizes its program name.
-            invalid = subprocess.run(['mldr!/guest/sudo', invocation, '-Z'], executable=binary,
+            invalid = subprocess.run(['mldr!/guest/sudo', invocation, flag], executable=binary,
                                      capture_output=True, env={'LC_ALL': 'C'}, timeout=10)
             lines = invalid.stderr.splitlines()
             if (invalid.returncode != 1 or invalid.stdout or len(lines) < 2 or
-                    lines[0] != f'{program}: invalid option -- Z'.encode() or
+                    lines[0] != f'{program}: {message}'.encode() or
                     not lines[1].startswith(f'usage: {program} '.encode())):
                 raise ValueError(f'wrong invalid-option diagnostic for {invocation}: {lines[:2]!r}')
     tail = ('/guest/echo', '', 'two words', 'a\tb', 'café', '--version', 'A=literal')
@@ -195,7 +207,7 @@ def sudo_parser_controls(command, helper, fixture, work, args, sanitize, root):
         if parse(*vector) != expected:
             raise ValueError(f'host parser mode or vectors differ for {vector!r}')
     provider = 'Darling' if args.darling_getopt else 'host'
-    checks = len(cases) + (5 if args.darling_getopt else 4) * len(invocations)
+    checks = len(cases) + (4 + len(invalid_options)) * len(invocations)
     print(f'loader sudo parser checks={checks} (host only, {provider} getopt_long)')
 
 

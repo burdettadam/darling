@@ -193,8 +193,8 @@ python3 -I -B tests/mldr/run-exec-transition.py \
     --sudo-parser "$SUDO_SRC" "$host_build" --darling-getopt
 ```
 
-This builds the checkout's `getopt.c`, `getopt_long.c`, `getprogname.c` and
-`setprogname.c` with host declarations and private include shims. Use a
+This builds the checkout's `getopt.c`, `getopt_long.c`, `err.c`,
+`getprogname.c` and `setprogname.c` with host declarations and private include shims. Use a
 matching checkout even when testing a historical loader. The test renames
 the option functions and globals in the parser and its providers so missing
 objects cause link errors.
@@ -207,10 +207,11 @@ must start immediately after the argument terminator and share the slot
 read by sudo's environment hooks. The fixture supplies no Mach-O header.
 It checks the basename before sudo's `initprogname2` selects an allowed name. A
 test stub returns `ENOENT` for the modeled `KERN_PROCNAME` notification
-without calling the host kernel. An invalid option must report the same
-program name in the diagnostic and sudo's usage line. The adapter uses
-sudo's warning reporter because Linux `warnx` can still see the relocated
-name. Guest startup, kernel behavior and Darwin's `warnx` remain untested.
+without calling the host kernel. Darling's `warnx` and sudo's usage line
+must agree on the program name for unknown options, missing arguments
+and unexpected values. The checks also require visible escapes for a
+carriage return and byte 0x01 in long option names. Formatting uses host
+stdio. Guest startup and kernel behavior still require separate checks.
 
 For a separate Darwin link check, keep the unstripped x86-64 sudo build
 and export the same absolute `SUDO_SRC`, `BUILD_DIR`, `DARLING_SRC` and
