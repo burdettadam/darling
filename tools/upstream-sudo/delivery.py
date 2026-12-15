@@ -20,7 +20,7 @@ sys.dont_write_bytecode = True
 if __name__ == '__main__':
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pam_policy
-from manifest import GUEST_LIBRARIES, STARTUP_LIBRARIES
+from manifest import GUEST_LIBRARIES, SHELLSPAWN_PLIST, STARTUP_LIBRARIES, check_shellspawn_plist
 
 
 REQUIRED_FILES = ('usr/bin/sudo', 'usr/sbin/visudo', 'etc/sudoers', 'etc/sudo.conf')
@@ -328,6 +328,7 @@ def inspect(stage, runtime, build, services):
     receipt['dependencies'] = inspect_dependencies(roots, pending, blockers)
     startup = inspect_startup(runtime)
     receipt['startup_dependencies'] = startup['dependencies']
+    receipt['shellspawn_plist'] = startup['shellspawn_plist']
     blockers.extend('Guest startup: ' + reason for reason in startup['blockers'])
     return receipt
 
@@ -336,7 +337,16 @@ def inspect_startup(runtime):
     """Inspect the pre-install commands without consulting any staged files."""
     blockers = []
     dependencies = inspect_dependencies([('runtime', runtime)], STARTUP_LIBRARIES, blockers)
+    service = None
+    try:
+        path, resolved = resolve_in_root(runtime, SHELLSPAWN_PLIST)
+        checksum = digest(path)
+        check_shellspawn_plist(checksum)
+        service = {'path': resolved, 'sha256': checksum}
+    except (OSError, ValueError) as error:
+        blockers.append(f'{SHELLSPAWN_PLIST}: {error}')
     return {'format': 1, 'kind': 'sudo-guest-startup-inputs', 'guest_execution': False,
+            'shellspawn_plist': service,
             'replacement_qualified': False, 'dependencies': dependencies, 'blockers': blockers}
 
 

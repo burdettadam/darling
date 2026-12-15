@@ -115,12 +115,13 @@ def source_state(profiles):
                         ".github/workflows/managed-volume-backend.yaml",
                         ".github/workflows/native-generation-fid.yaml", ".gitmodules"]
     if "packages" in profiles:
+        scopes["."].append("src/shellspawn/org.darlinghq.shellspawn.plist")
         scopes["."] += ["tools/upstream-sudo/" + name for name in (
             "CMakeLists.txt", "package_lifecycle.py", "prepare-package-lifecycle.py",
             "tests/package-lifecycle.py", "tests/package-artifacts.py", "tests/package-baseline.py",
             "run-package-artifacts.py", "package_artifacts.py", "package_baseline.py",
             "package_candidate.py", "package_producer.py", "acceptance.py", "manifest.py",
-            "delivery.py", "delivery-transaction.py", "pam_policy.py",
+            "delivery.py", "tests/delivery.py", "delivery-transaction.py", "pam_policy.py",
             "package-baseline/official-20260608.json")]
     if {"filesystem", "exec"} & set(profiles):
         scopes[SERVER] = ["CMakeLists.txt", "include", "internal-include", "src", "tests",

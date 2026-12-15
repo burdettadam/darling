@@ -297,11 +297,11 @@ the guest tree. The shell loads libSystem and libncurses.5.4, and the
 check requires its bindings to both providers. This extends the walk
 from 45 to 46 guest libraries. A library-only build can still check
 sudo without this option. Use `--guest-startup` with `--sudoers` or
-`--stage` for `/sbin/launchd`, `/usr/libexec/shellspawn`, the shell,
-`/usr/bin/id`, `/bin/cat` and `/usr/bin/stat`. Launchd also binds to
-libbsm.0, bringing the total to 47 guest libraries. Shellspawn and the
-three utilities must bind their imports through libSystem. Runtime
-receipts require all six programs and both startup-specific libraries.
+`--stage` for `/sbin/launchd`, `/bin/launchctl`, `/usr/libexec/shellspawn`, the
+shell, `/usr/bin/id`, `/bin/cat` and `/usr/bin/stat`. Launchd also binds to
+libbsm.0. Launchctl adds libedit.3 and CoreFoundation, which loads ICU,
+bringing the total to 50 guest libraries. Shellspawn and the three
+utilities must bind their imports through libSystem.
 
 For these guest dylibs the check compares the classic bind and lazy bind
 tables with undefined symbols and exported definitions. Two-level bindings

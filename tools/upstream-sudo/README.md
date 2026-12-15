@@ -58,8 +58,9 @@ sudo, libsudo_util and sudoers.so in the pinned CLI build. It also records
 Run the [Darwin link diagnostic](../../tests/mldr/exec-transition.md)
 with `--sudoers` to check the 45 libraries. Add `--guest-shell` to include
 the shell and ncurses in the load and binding checks. Use `--guest-startup`
-to cover launchd, shellspawn, the shell, `id` for prefix startup, and `cat` and `stat` for the
-prefix state check. The CLI build needs `shell_cmds`, `text_cmds` and
+to cover launchd, launchctl, shellspawn, the shell, `id` for prefix startup, and
+`cat` and `stat` for the prefix state check. The receipt also records the shellspawn
+job definition. The CLI build needs `shell_cmds`, `text_cmds` and
 `file_cmds` for these three utilities. Runtime selection
 and libraries opened dynamically still need separate evidence. Earlier
 receipts missing any required path are incomplete for a new qualification.

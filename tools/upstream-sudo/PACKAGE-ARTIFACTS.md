@@ -274,15 +274,16 @@ set-ID execution or guest credentials. The previously qualified selected sudo
 and plugin bytes retain the existing Mach-O/signing/inventory checks.
 
 After resolving aliases, the archive inspector streams the packages owning
-the four guest startup commands, dyld and 46 required guest libraries a second time. It
+the seven guest startup commands, dyld and 50 required guest libraries a second time. It
 checks each terminal member against its projected metadata and digest,
 reading one image at a time with a 64 MiB per-image inspection limit.
 The `runtime_projection.guest_images` map records the x86_64 Mach-O type,
 install name and distinct dylib loads by guest path. Dylib identities must
 match the guest paths and loads must stay within the required library set.
-The shell, `id`, `cat` and `stat` must have execute bits and load libSystem.B.
-The pinned Bash shell also needs libncurses.5.4.
-Both executables' `dylinker` and the packaged loader's `dylinker_id` must name
+All seven commands must have execute bits and their required library loads.
+The original receipt and the package must both match the shellspawn job
+definition installed verbatim from the source tree.
+Each executable's `dylinker` and the packaged loader's `dylinker_id` must name
 `/usr/lib/dyld`. The [delivery checks](DELIVERY.md) apply the same rule
 to the staged sudo executables.
 These static checks leave symbol resolution, installation and execution

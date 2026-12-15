@@ -73,6 +73,9 @@ SHELL_CURSES = '/usr/lib/libncurses.5.4.dylib'
 # prefix state that must survive the upgrade and rollback.
 STARTUP_LIBRARIES = {
     '/sbin/launchd': ('/usr/lib/libSystem.B.dylib', '/usr/lib/libbsm.0.dylib'),
+    '/bin/launchctl': ('/usr/lib/system/libxpc.dylib',
+                       '/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation',
+                       '/usr/lib/libedit.3.dylib', '/usr/lib/libSystem.B.dylib'),
     '/usr/libexec/shellspawn': ('/usr/lib/libSystem.B.dylib',),
     '/bin/sh': ('/usr/lib/libSystem.B.dylib', SHELL_CURSES),
     '/usr/bin/id': ('/usr/lib/libSystem.B.dylib',),
@@ -80,18 +83,31 @@ STARTUP_LIBRARIES = {
     '/usr/bin/stat': ('/usr/lib/libSystem.B.dylib',),
 }
 
-# Keep startup-only libraries out of the sudo-only link check.
-GUEST_LIBRARIES = tuple(dict.fromkeys(chain(GUEST_DYLIBS, *STARTUP_LIBRARIES.values())))
+# CoreFoundation loads ICU transitively. Keep startup-only libraries out of
+# the sudo-only link check and out of launchctl's direct load list.
+GUEST_LIBRARIES = tuple(dict.fromkeys(chain(GUEST_DYLIBS, *STARTUP_LIBRARIES.values(),
+                                          ('/usr/lib/libicucore.A.dylib',))))
+
+# src/shellspawn installs this job verbatim alongside the executable.
+SHELLSPAWN_SOURCE = Path(__file__).resolve().parents[2] / 'src/shellspawn/org.darlinghq.shellspawn.plist'
+SHELLSPAWN_PLIST = '/System/Library/LaunchDaemons/' + SHELLSPAWN_SOURCE.name
 
 RUNTIME_FILES = (
     'bin/darling',
     'bin/darlingserver',
+    'libexec/darling' + SHELLSPAWN_PLIST,
     *('libexec/darling' + name for name in STARTUP_LIBRARIES),
     'libexec/darling/usr/libexec/darling/mldr',
     'libexec/darling/usr/lib/dyld',
     *('libexec/darling' + name for name in GUEST_LIBRARIES),
     'libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld',
 )
+
+
+def check_shellspawn_plist(sha256, *other_hashes):
+    expected = hashlib.sha256(SHELLSPAWN_SOURCE.read_bytes()).hexdigest()
+    if any(value != expected for value in (sha256, *other_hashes)):
+        raise ValueError('Guest service differs from the source definition: ' + SHELLSPAWN_PLIST)
 
 
 def git(directory, *args):
