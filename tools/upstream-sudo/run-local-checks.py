@@ -87,6 +87,14 @@ def source_state(profiles):
         scopes["."] += ["src/frameworks/CoreServices/src/" + name + "/Info.plist" for name in (
             "CarbonCore", "DictionaryServices", "Metadata", "SearchKit")]
     if "metadata" in profiles:
+        scopes["."] += ["src/frameworks/JavaVM/CMakeLists.txt",
+                        "src/frameworks/JavaRuntimeSupport/CMakeLists.txt"]
+        for module in ("shell_cmds", "file_cmds", "text_cmds", "misc_cmds"):
+            scopes["src/external/" + module] = ["CMakeLists.txt"]
+        scopes["src/external/network_cmds"] = ["ping.tproj/CMakeLists.txt", "netstat.tproj/CMakeLists.txt"]
+        scopes["src/external/system_cmds"] = ["vifs.tproj/CMakeLists.txt", "trace.tproj/CMakeLists.txt"]
+        scopes["src/external/passwordserver_sasl"] = ["CMakeLists.txt"]
+        scopes["src/external/usertemplate"] = ["CMakeLists.txt", "makefile", "Non_localized"]
         # The cctools fixture retains these actual producer and manual inputs.
         # Tiny host outputs exercise installation, not cctools implementation.
         scopes[CCTOOLS] = ["CMakeLists.txt", "misc/CMakeLists.txt", "otool/CMakeLists.txt",
@@ -99,10 +107,11 @@ def source_state(profiles):
         for family, module in (("vim", "vim"), ("zsh-shared", "zsh"),
                                ("libc-locales", "libc"), ("curl-manuals", "curl"),
                                ("groff-static", "groff"), ("file-magic", "file"),
-                               ("pcre-manuals", "pcre")):
+                               ("pcre-manuals", "pcre"), ("system-resources", "files")):
             inventory = json.loads((ROOT / "cmake/resource-source-inventories" / (family + ".json")).read_text())
             scopes["src/external/" + module] = sorted({
                 entry["path"] for entry in inventory["trees"] + inventory["inputs"]})
+        scopes["src/external/files"] += ["hierarchy", "hierarchy.not_sim", "private"]
     if "exec" in profiles:
         scopes["."] += ["tests/mldr", "src/startup/mldr", "src/include/darling-config.h.in",
                         "src/libsimple/include", "src/libsimple/src/lock.c",
@@ -115,12 +124,13 @@ def source_state(profiles):
                         ".github/workflows/managed-volume-backend.yaml",
                         ".github/workflows/native-generation-fid.yaml", ".gitmodules"]
     if "packages" in profiles:
+        scopes["."].append("src/shellspawn/org.darlinghq.shellspawn.plist")
         scopes["."] += ["tools/upstream-sudo/" + name for name in (
             "CMakeLists.txt", "package_lifecycle.py", "prepare-package-lifecycle.py",
             "tests/package-lifecycle.py", "tests/package-artifacts.py", "tests/package-baseline.py",
             "run-package-artifacts.py", "package_artifacts.py", "package_baseline.py",
             "package_candidate.py", "package_producer.py", "acceptance.py", "manifest.py",
-            "delivery.py", "delivery-transaction.py", "pam_policy.py",
+            "delivery.py", "tests/delivery.py", "delivery-transaction.py", "pam_policy.py",
             "package-baseline/official-20260608.json")]
     if {"filesystem", "exec"} & set(profiles):
         scopes[SERVER] = ["CMakeLists.txt", "include", "internal-include", "src", "tests",

@@ -15,6 +15,8 @@ from unittest import mock
 sys.dont_write_bytecode = True
 RECIPE = Path(__file__).resolve().parents[1]
 ROOT = RECIPE.parents[1]
+sys.path.insert(0, str(ROOT / 'tests'))
+from debian_staging import check_core_support, copy_core_support
 sys.path.insert(0, str(RECIPE))
 import package_producer as producer
 import delivery
@@ -318,6 +320,8 @@ class NativeInstallLoops(unittest.TestCase):
         return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
 
     def debian_install(self, target='indep'):
+        if target == 'indep':
+            copy_core_support(ROOT, self.root)
         return subprocess.run(['make', '-f', str(ROOT / 'debian/rules'),
                                'override_dh_auto_install-' + target],
                               cwd=self.root, env=self.env, text=True, capture_output=True)
@@ -357,6 +361,7 @@ class NativeInstallLoops(unittest.TestCase):
         components = self.component_list(text, 'DARLING_COMPONENTS', debian=True)
         suffixes = self.component_list(text, 'PACKAGE_SUFFIXES', debian=True)
         self.assert_destinations(components, suffixes, self.root / 'debian/tmp')
+        check_core_support(self, ROOT, self.root / 'debian/tmp/core-support')
         result = self.debian_install('arch')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assert_destinations(components + ['core_native'], suffixes + ['core-native'],
@@ -383,6 +388,7 @@ class NativeInstallLoops(unittest.TestCase):
                 result = install()
                 self.assertNotEqual(result.returncode, 0)
                 calls = self.calls()
+                self.assertTrue(calls, result.stdout + result.stderr)
                 self.assertEqual(calls[-1]['component'], 'cli')
                 self.assertNotIn('ffi', [call['component'] for call in calls])
                 (self.root / 'installs.jsonl').unlink()
@@ -398,6 +404,7 @@ class CMakeProvider(unittest.TestCase):
         for name in ('cmake', 'src/tools', 'tools/upstream-sudo'):
             (self.source / name).mkdir(parents=True)
         for name in ('cmake/darling_sudo_provider.cmake', 'cmake/darling_guest_metadata.cmake',
+                     'cmake/darling_runtime_file_metadata.cmake',
                      'src/tools/CMakeLists.txt',
                      'tools/upstream-sudo/install-package.cmake.in'):
             shutil.copyfile(ROOT / name, self.source / name)
@@ -410,6 +417,7 @@ class CMakeProvider(unittest.TestCase):
             'sys.exit(1 if (root/"reject").exists() else 0)\n')
         (self.source / 'CMakeLists.txt').write_text(
             'cmake_minimum_required(VERSION 3.13)\nproject(provider C)\n'
+            'set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")\n'
             'include("${CMAKE_SOURCE_DIR}/cmake/darling_guest_metadata.cmake")\n'
             'set(COMPONENT_cli ON)\nset(COMPONENT_gui OFF)\n'
             'set(DARLING_ARCHS x86_64 CACHE STRING "Fixture architecture")\n'
@@ -418,6 +426,7 @@ class CMakeProvider(unittest.TestCase):
             'file(WRITE "${CMAKE_BINARY_DIR}/${name}.c" "int main(void) { return 0; }\\n")\n'
             'add_executable(${name} "${CMAKE_BINARY_DIR}/${name}.c")\nendfunction()\n'
             'add_subdirectory(src/tools)\n'
+            'darling_install_guest_metadata_declarations()\n'
             'if(TARGET sudo)\nfile(WRITE "${CMAKE_BINARY_DIR}/producer" "shim")\n'
             'else()\nfile(WRITE "${CMAKE_BINARY_DIR}/producer" "qualified-stage")\nendif()\n')
 
@@ -427,11 +436,101 @@ class CMakeProvider(unittest.TestCase):
             '-DDARLING_SUDO_SOURCE_SHA=' + 'd' * 40, '-DDARLING_SUDO_RUN_ID=fixture:1', *extra],
             text=True, capture_output=True)
 
+    def catalog(self):
+        data = json.loads((self.build / 'guest-metadata/cli.json').read_text())
+        self.assertEqual(data['coverage'], 'partial')
+        self.assertIs(data['runtime_admitted'], False)
+        return {entry['path']: entry for entry in data['entries']}
+
     def test_default_keeps_the_shim_without_invoking_qualification(self):
         result = self.configure()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual((self.build / 'producer').read_text(), 'shim')
         self.assertFalse((self.root / 'calls').exists())
+        entries = self.catalog()
+        self.assertEqual(entries['usr/bin/sudo']['mode'], '0755')
+        self.assertEqual(len(entries), 9)
+        self.assertFalse(any(p.startswith(('usr/share/', 'usr/include/')) for p in entries))
+
+    def test_full_installation_composes_only_the_selected_provider_ownership(self):
+        # Compose the installation as src does, after the ordinary tools.
+        project = self.source / 'CMakeLists.txt'
+        project.write_text(project.read_text().replace(
+            'darling_install_guest_metadata_declarations()',
+            'include(darling_runtime_file_metadata)\n'
+            'darling_declare_sudo_installation_metadata(src/tools)\n'
+            'darling_install_guest_metadata_declarations()'))
+        result = self.configure('-DDARLING_SUDO_PROVIDER=qualified-stage')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        entries = self.catalog()
+        expected = {
+            'usr/bin/sudo': ('file', '4755'), 'usr/bin/sudoedit': ('symlink', '0777'),
+            'private/etc/pam.d/sudo': ('file', '0644'),
+            'private/etc/sudo.conf': ('file', '0644'),
+            'private/etc/sudo_logsrvd.conf': ('file', '0644'),
+            'private/etc/sudoers': ('file', '0440'),
+            'private/etc/sudoers.dist': ('file', '0440'),
+            'private/etc/sudoers.d': ('directory', '0750'),
+            'private/var/db/sudo': ('directory', '0711'),
+            'private/var/db/sudo/lectured': ('directory', '0700'),
+            'private/var/run/sudo': ('directory', '0711'),
+        }
+        self.assertEqual(len(entries), 8 + 54 + len(expected))
+        self.assertEqual(entries['usr/bin/sudoedit']['target'], 'sudo')
+        for path, (kind, mode) in expected.items():
+            entry = entries[path]
+            self.assertEqual((entry['type'], entry['mode'], entry['uid'], entry['gid']),
+                             (kind, mode, 0, 0), path)
+        result = self.configure('-DDARLING_SUDO_PROVIDER=shim')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        entries = self.catalog()
+        self.assertEqual(set(entries) & set(expected), {'usr/bin/sudo'})
+        self.assertEqual(entries['usr/bin/sudo']['mode'], '0755')
+        self.assertEqual(len(entries), 9)
+
+    def test_selected_package_declares_ordinary_tools_libraries_and_public_resources(self):
+        result = self.configure('-DDARLING_SUDO_PROVIDER=qualified-stage')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        entries = self.catalog()
+        for name in ('sw_vers', 'codesign', 'dsmemberutil', 'darpath', 'derq'):
+            entries.pop('usr/bin/' + name)
+        for name in ('softwareupdate', 'spctl', 'system_profiler'):
+            entries.pop('usr/sbin/' + name)
+        self.assertNotIn('usr/bin/sudo', entries)
+        self.assertNotIn('usr/bin/sudoedit', entries)
+        self.assertFalse(any(path.startswith('private/') for path in entries))
+        libdir = 'usr/libexec/sudo'
+        expected = {libdir: ('directory', '0755'),
+                    libdir + '/libsudo_util.dylib': ('symlink', '0777'),
+                    libdir + '/libsudo_util.la': ('file', '0644')}
+        for path in ('usr/bin/cvtsudoers', 'usr/bin/sudoreplay', 'usr/sbin/visudo',
+                     'usr/sbin/sudo_logsrvd', 'usr/sbin/sudo_sendlog', libdir + '/libsudo_util.0.dylib'):
+            expected[path] = ('file', '0755')
+        for module in ('audit_json', 'group_file', 'sudo_intercept', 'sudo_noexec', 'sudoers', 'system_group'):
+            for suffix in ('.la', '.so'):
+                expected[libdir + '/' + module + suffix] = ('file', '0644')
+        self.assertEqual(entries.keys() & expected.keys(), expected.keys())
+        self.assertEqual(entries[libdir + '/libsudo_util.dylib']['target'], 'libsudo_util.0.dylib')
+        for path, (kind, mode) in expected.items():
+            entry = entries.pop(path)
+            self.assertEqual((entry['type'], entry['mode'], entry['uid'], entry['gid']),
+                             (kind, mode, 0, 0), path)
+        self.assertEqual(len(entries), 33)
+        self.assertEqual({p for p, e in entries.items() if e['type'] == 'directory'},
+                         {'usr/share/doc/sudo', 'usr/share/examples', 'usr/share/examples/sudo'})
+        link = 'usr/share/man/man8/sudoedit.8'
+        self.assertEqual(entries[link]['target'], 'sudo.8')
+        self.assertEqual(entries['usr/share/man/man8/sudo.8']['type'], 'file')
+        self.assertEqual(entries['usr/include/sudo_plugin.h']['type'], 'file')
+        self.assertEqual(entries['usr/share/examples/sudo/sudoers']['type'], 'file')
+        for path, entry in entries.items():
+            if entry['type'] != 'directory':
+                self.assertTrue(path.startswith(('usr/share/doc/sudo/', 'usr/share/examples/sudo/', 'usr/share/man/'))
+                                or path == 'usr/include/sudo_plugin.h', path)
+            self.assertEqual((entry['uid'], entry['gid']), (0, 0))
+            self.assertEqual(entry['mode'], {'directory': '0755', 'file': '0644', 'symlink': '0777'}[entry['type']])
+            if entry['type'] == 'symlink':
+                self.assertEqual(path, link)
 
     def test_qualified_selection_removes_shim_and_installs_through_same_cli_component(self):
         result = self.configure('-DDARLING_SUDO_PROVIDER=qualified-stage')

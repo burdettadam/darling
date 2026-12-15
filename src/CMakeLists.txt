@@ -396,6 +396,13 @@ include_directories(AFTER
 	${CMAKE_BINARY_DIR}/${DARLING_SDK_RELATIVE_PATH}/usr/include/libxml2
 )
 
+# FindPkgConfig can return /usr/include alongside the dbus-1.0 directories.
+# Keep that host root implicit so CMake omits it from Darwin compile lines.
+# An explicit -I/usr/include makes SDK probes find glibc headers even with
+# -nostdinc. The package-specific and Clang resource directories stay explicit.
+set(CMAKE_C_IMPLICIT_INCLUDE_DIRECTORIES /usr/include)
+set(CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES /usr/include)
+
 # These are static libraries and are added before the component subdirectories
 # so components can link against them as real CMake targets. They are added here,
 # after the Darwin compile flags above are set, so their objects use the SDK target.
@@ -788,6 +795,9 @@ darling_add_unit(libcxxabi external/libcxxabi)
 darling_add_unit(libcxx external/libcxx)
 
 darling_add_unit(libdispatch external/libdispatch)
+include(darling_runtime_file_metadata)
+darling_declare_runtime_file_metadata()
+darling_declare_sudo_installation_metadata(tools)
 add_subdirectory(external/cctools)
 include(darling_cctools_metadata)
 darling_declare_guest_cctools_metadata()
@@ -825,6 +835,15 @@ if ((COMPONENT_jsc OR COMPONENT_webkit) AND (DARLING_ARCHS_64BIT OR NOT DARLING_
 
 	darling_add_unit(jsc external/WebKit/darling)
 endif()
+
+darling_declare_external_program_metadata()
+darling_declare_runtime_data_metadata()
+include(darling_runtime_library_metadata)
+darling_declare_runtime_library_metadata()
+include(darling_manual_metadata)
+darling_declare_manual_metadata()
+include(darling_system_file_metadata)
+darling_declare_system_file_metadata()
 
 # The units' descriptions, once every directory has been added. What libsystem_kernel publishes (for CoreServices
 # and prefsd) is part of the description of the core unit.

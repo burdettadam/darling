@@ -39,14 +39,17 @@ python3 -I -B tools/upstream-sudo/delivery.py inspect-startup \
   --runtime-root "$DARLING_ROOT"
 ```
 
-DarlingServer starts `/sbin/launchd`, and the launcher waits for
-`/usr/libexec/shellspawn` before sending a command. The
+DarlingServer starts `/sbin/launchd`, which runs `/bin/launchctl` to bootstrap
+services. The launcher waits for `/usr/libexec/shellspawn` before sending a
+command. The installed `org.darlinghq.shellspawn.plist` must match the job
+definition in `src/shellspawn` before staging. The
 [contract runner](contracts/run-contract.sh) uses `/bin/sh`, and
 [normal delivery](run-delivery-runtime.py) starts each prefix with
 `/usr/bin/id`. Before applying the system stage, the runner reads the
-existing prefix state with `/bin/cat` and `/usr/bin/stat`. All six programs
+existing prefix state with `/bin/cat` and `/usr/bin/stat`. All seven programs
 must have execute bits and load libSystem.B. The check also requires libbsm.0
-for launchd and libncurses.5.4 for the shell. The installed guest tree must
+for launchd, libxpc, CoreFoundation and libedit.3 for launchctl, and
+libncurses.5.4 for the shell. The installed guest tree must
 also contain the loader and transitive libraries.
 The check resolves guest links within that tree and uses the package
 inspector's image checks for commands, dyld and pinned guest libraries.

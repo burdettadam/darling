@@ -13,6 +13,8 @@ import unittest
 
 sys.dont_write_bytecode = True
 RECIPE = Path(__file__).resolve().parents[1]
+SERVICE = 'System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist'
+SOURCE = RECIPE.parents[1] / 'src/shellspawn/org.darlinghq.shellspawn.plist'
 sys.path.insert(0, str(RECIPE))
 import pam_policy
 
@@ -181,6 +183,15 @@ class Delivery(unittest.TestCase):
         bsm = '/usr/lib/libbsm.0.dylib'
         self.write(self.runtime, bsm[1:], image(system, kind=6, install_name=bsm))
         self.write(self.runtime, 'sbin/launchd', image(system, bsm), 0o755)
+        xpc = '/usr/lib/system/libxpc.dylib'
+        edit = '/usr/lib/libedit.3.dylib'
+        cf = '/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation'
+        icu = '/usr/lib/libicucore.A.dylib'
+        for name in (xpc, edit, icu):
+            self.write(self.runtime, name[1:], image(system, kind=6, install_name=name))
+        self.write(self.runtime, cf[1:], image(system, icu, kind=6, install_name=cf))
+        self.write(self.runtime, 'bin/launchctl', image(xpc, cf, edit, system), 0o755)
+        self.write(self.runtime, SERVICE, SOURCE.read_bytes())
         for name in ('usr/libexec/shellspawn', 'usr/bin/id', 'bin/cat', 'bin/stat'):
             self.write(self.runtime, name, image('/usr/lib/libSystem.B.dylib'), 0o755)
         (self.runtime / 'usr/bin/stat').symlink_to('../../bin/stat')
@@ -243,6 +254,9 @@ class Delivery(unittest.TestCase):
         self.assertEqual(self.inspect()['startup_dependencies'], files)
         self.assertEqual(set(files), {'/bin/sh', '/usr/bin/id', '/bin/cat', '/usr/bin/stat',
                                      '/sbin/launchd', '/usr/libexec/shellspawn', '/usr/lib/libbsm.0.dylib',
+                                     '/bin/launchctl', '/usr/lib/system/libxpc.dylib', '/usr/lib/libedit.3.dylib',
+                                     '/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation',
+                                     '/usr/lib/libicucore.A.dylib',
                                      '/usr/lib/libSystem.B.dylib',
                                      '/usr/lib/libncurses.5.4.dylib', '/usr/lib/dyld'})
         self.assertEqual(files['/bin/sh']['path'], '/bin/bash')
@@ -251,6 +265,7 @@ class Delivery(unittest.TestCase):
 
     def test_missing_startup_inputs_cannot_be_supplied_by_the_later_stage(self):
         for name in ('sbin/launchd', 'usr/libexec/shellspawn', 'usr/lib/libbsm.0.dylib',
+                     'bin/launchctl', 'usr/lib/libicucore.A.dylib',
                      'bin/bash', 'usr/bin/id', 'bin/cat', 'bin/stat', 'usr/lib/libncurses.5.4.dylib'):
             with self.subTest(name=name):
                 runtime, staged = self.runtime / name, self.stage / name
@@ -264,6 +279,21 @@ class Delivery(unittest.TestCase):
         (self.runtime / 'usr/bin/id').unlink()
         self.assertTrue(any('Guest startup:' in reason and '/usr/bin/id' in reason
                             for reason in self.inspect()['blockers']))
+
+    def test_shellspawn_service_must_match_before_staging(self):
+        service = self.runtime / SERVICE
+        self.assertEqual(self.inspect()['shellspawn_plist']['sha256'], delivery.digest(SOURCE))
+        self.write(self.stage, SERVICE, SOURCE.read_bytes())
+        service.unlink()
+        for state in ('missing', 'changed', 'missing parent'):
+            with self.subTest(state=state):
+                if state == 'changed':
+                    service.write_bytes(SOURCE.read_bytes().replace(b'/usr/libexec/shellspawn', b'/bin/sh'))
+                elif state == 'missing parent':
+                    service.parent.rename(self.runtime / 'removed-jobs')
+                for result in (delivery.inspect_startup(self.runtime), self.inspect()):
+                    self.assertTrue(any(SERVICE in reason for reason in result['blockers']))
+                    self.assertIsNone(result['shellspawn_plist'])
 
     def test_launchd_requires_bsm_and_its_matching_install_name(self):
         system = '/usr/lib/libSystem.B.dylib'

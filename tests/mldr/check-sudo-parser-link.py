@@ -60,11 +60,17 @@ def check_image(path, kind, namespace, description):
         raise ValueError(f'expected {description} in {path}')
 
 
+def provider_name(library):
+    # llvm-objdump shortens libSystem.B and libncurses.5.4 to libSystem
+    # and libncurses, but retains multi-digit versions such as libcrypto.46.
+    return re.sub(r'(?:\.[A-Z0-9])+$', '', Path(library).stem)
+
+
 def check_guest_libraries(root, direct, *, guest_shell=False, guest_startup=False):
     """Follow the staged guest load commands, including cycles and reexports."""
     manifest = Path(__file__).resolve().parents[2] / 'tools/upstream-sudo/manifest.py'
     runtime = runpy.run_path(str(manifest))
-    expected = set(runtime['GUEST_DYLIBS'])
+    expected = set(runtime['GUEST_LIBRARIES' if guest_startup else 'GUEST_DYLIBS'])
     pending = set(direct)
     programs = {}
     for name, libraries in runtime['STARTUP_LIBRARIES'].items():
@@ -96,7 +102,7 @@ def check_guest_libraries(root, direct, *, guest_shell=False, guest_startup=Fals
     visible = check_guest_bindings(root, images)
     for program, (label, libraries) in programs.items():
         imports = symbols(program, '-u')
-        providers = {Path(lib).name.split('.')[0]: visible[lib] for lib in libraries}
+        providers = {provider_name(lib): visible[lib] for lib in libraries}
         check_bindings(program, imports, providers, require_all=True)
         print(f'Darwin {label}: {len(imports)} imports covered, link only')
 
@@ -104,9 +110,7 @@ def check_guest_libraries(root, direct, *, guest_shell=False, guest_startup=Fals
 def check_guest_bindings(root, images):
     """Check classic bindings in the pinned guest dylibs without loading them."""
     paths = {name: root / name.lstrip('/') for name in sorted(images)}
-    # llvm-objdump shortens libSystem.B to libSystem and libresolv.9 to
-    # libresolv, but retains multi-digit suffixes such as libcrypto.46.
-    names = {name: re.sub(r'\.[A-Z0-9]$', '', path.stem) for name, path in paths.items()}
+    names = {name: provider_name(path) for name, path in paths.items()}
     if len(set(names.values())) != len(paths):
         raise ValueError('ambiguous guest provider names')
     local, loads, whole, aliases = {}, {}, {}, {}

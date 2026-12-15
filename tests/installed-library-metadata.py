@@ -4,6 +4,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import plistlib
 import re
 import shutil
 import stat
@@ -510,6 +511,339 @@ class InstalledLibraryMetadata(unittest.TestCase):
                     self.fixture.build(project)
                     destination = self.fixture.install(project, 'core')
                     self.assertTrue((destination / 'libexec/darling/usr/lib/native/libdbus.dylib').is_file())
+
+    def test_runtime_declarations_follow_installing_units(self):
+        source = (ROOT / 'src/CMakeLists.txt').read_text()
+        hook = ('include(darling_runtime_file_metadata)\n'
+                'darling_declare_runtime_file_metadata()\n')
+        self.assertIn('darling_add_unit(libdispatch external/libdispatch)\n' + hook, source)
+        # The external producers install the native files. Supply only their
+        # target names here to exercise the actual component declaration hook.
+        core_targets = ('system_loader system coretls bsm.0 edit icucore ncurses objc resolv-darwin z '
+                   'commonCrypto compiler_rt system_copyfile corecrypto system_dyld keymgr '
+                   'removefile system_asl system_blocks system_c system_configuration '
+                   'system_coretls system_darwin system_eligibility system_info system_kernel '
+                   'system_malloc system_notify platform system_pthread system_trace unwind xpc')
+        base = 'set(DARLING_BUILD_MACHO ON)\nset(DARLING_CROSS_BUILD ON)\n'
+        project = self.configure(base + 'foreach(t IN ITEMS ' + core_targets +
+                                 ' cxxabi cxx libdispatch_shared)\nadd_custom_target(${t})\nendforeach()\n' + hook)
+        entries = self.fixture.catalog(project.build)
+        self.assertEqual(len(entries), 36)
+        self.assertTrue({'usr/lib/dyld', 'usr/lib/libSystem.B.dylib', 'usr/lib/libcoretls.dylib',
+                         'usr/lib/system/libsystem_kernel.dylib'} <= entries.keys())
+        for path, entry in entries.items():
+            self.assertEqual(entry, {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'})
+        partial = self.configure(base + 'set(DARLING_SKIP_UNITS core libcxx)\n'
+                                 'set(DARLING_PREBUILT_UNITS libcxxabi)\n'
+                                 'add_custom_target(libdispatch_shared)\n' + hook)
+        self.assertEqual(set(self.fixture.catalog(partial.build)), {'usr/lib/system/libdispatch.dylib'})
+        # Cross-check ordinary target names against the four pinned installers.
+        # Renamed programs, scripts and literal aliases are separate contracts.
+        programs = {
+            'shell_cmds': {'bin/test'},
+            'text_cmds': set(),
+            'file_cmds': {'usr/bin/install', 'bin/zdiff', 'bin/zmore', 'bin/znew',
+                          'bin/zforce', 'bin/gzexe', 'usr/bin/base64', 'bin/shar'},
+            'misc_cmds': set(),
+        }
+        targets = {'test-bin', 'install-bin'}
+        for unit, paths in programs.items():
+            producer = (ROOT / 'src/external' / unit / 'CMakeLists.txt').read_text()
+            for call in commands(producer, 'install'):
+                if not call.startswith('install(TARGETS '):
+                    continue
+                names, destination = call[len('install(TARGETS '):-1].split('DESTINATION', 1)
+                directory = destination.split()[0]
+                self.assertTrue(directory.startswith('libexec/darling/'))
+                targets.update(names.split())
+                paths.update(directory[len('libexec/darling/'):] + '/' + name for name in names.split())
+        shell_links = {'usr/bin/od': 'hexdump', 'usr/bin/groups': 'id', 'usr/bin/whoami': 'id'}
+        file_links = {'usr/bin/chgrp': '../sbin/chown', 'bin/unlink': 'rm', 'bin/readlink': 'stat',
+                      'usr/bin/stat': '../../bin/stat', 'usr/bin/gunzip': 'gzip', 'usr/bin/gzcat': 'gzip',
+                      'usr/bin/zcat': 'gzip', 'usr/bin/zcmp': 'zdiff', 'usr/bin/zmore': 'zless'}
+        readonly = ('akm env group krb5 launchd localauthentication mount nologin ntlm '
+                    'opendirectory rootok sacl self smartcard tid uwtmp').split()
+        modules = {'pam_' + name: '0444' for name in readonly}
+        modules.update(pam_deny='0644', pam_permit='0644')
+        shared = {'energytrace': 'libenergytrace', 'libkxld': 'system/libkxld',
+                  'sqlite3': 'libsqlite3.0', 'xar': 'libxar.1', 'xml2': 'libxml2.2', 'pam.2': 'libpam.2'}
+        common_targets = ('foreach(t IN ITEMS ' + ' '.join([*shared, *modules]) + ')\n'
+                          'add_custom_target(${t})\nendforeach()\n')
+        components = (common_targets + 'set(COMPONENT_system ON)\nset(COMPONENT_cli ON)\n'
+                      'set(DARLING_SKIP_UNITS core libcxx libcxxabi libdispatch)\n'
+                      'foreach(t IN ITEMS bash util crypto46 ssl48 bz2 lzma ' + ' '.join(sorted(targets)) + ')\n'
+                      'add_custom_target(${t})\nendforeach()\n')
+        selected = self.configure(base + components + 'set(DARLING_CROSS_BUILD OFF)\n'
+                                  'set(APPLE_TARGET_TRIPLET_PRIMARY fixture)\nadd_custom_target(fixture-ld)\n' + hook)
+        self.assertEqual(set(self.fixture.catalog(selected.build, 'core_native')),
+                         {'Library/Developer/DarlingCLT/usr/bin/ld'})
+        system = self.fixture.catalog(selected.build, 'system')
+        cli = self.fixture.catalog(selected.build, 'cli')
+        system_libs = {'usr/lib/libcrypto.46.dylib', 'usr/lib/libssl.48.dylib',
+                       'usr/lib/libbz2.1.0.dylib', 'usr/lib/liblzma.5.dylib'}
+        self.assertEqual(set(system), system_libs | {'bin/bash', 'bin/sh'})
+        files = {'usr/lib/libutil1.0.dylib'}.union(*programs.values())
+        self.assertEqual(set(cli), files.union(shell_links, file_links))
+        for path in files:
+            self.assertEqual(cli[path], {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'})
+        for path, target in {**shell_links, **file_links}.items():
+            self.assertEqual(cli[path], {'path': path, 'type': 'symlink', 'target': target,
+                                         'uid': 0, 'gid': 0, 'mode': '0777'})
+        self.assertEqual(system['bin/sh']['target'], 'bash')
+        self.assertEqual(cli['usr/bin/stat']['target'], '../../bin/stat')
+        common = self.fixture.catalog(selected.build, 'cli_gui_common')
+        libraries = {'usr/lib/' + name + '.dylib' for name in shared.values()}
+        plugins = {'usr/lib/pam/' + name + '.so.2': mode for name, mode in modules.items()}
+        self.assertEqual(set(common), libraries | set(plugins) | {'usr/lib/pam'})
+        for path, entry in common.items():
+            self.assertEqual(entry, {'type': 'directory' if path == 'usr/lib/pam' else 'file',
+                                     'path': path, 'uid': 0, 'gid': 0, 'mode': plugins.get(path, '0755')})
+        imported = self.configure(base + components + 'set(DARLING_PREBUILT_UNITS bash file_cmds security)\n' + hook)
+        self.assertEqual(set(self.fixture.catalog(imported.build, 'system')), system_libs)
+        self.assertEqual(set(self.fixture.catalog(imported.build, 'cli_gui_common')),
+                         libraries - {'usr/lib/libpam.2.dylib'})
+        self.assertEqual(set(self.fixture.catalog(imported.build, 'cli')),
+                         (files - programs['file_cmds']).union(shell_links))
+        skipped = self.configure(base + components + 'list(APPEND DARLING_SKIP_UNITS shell_cmds text_cmds misc_cmds)\n'
+                                 + hook)
+        self.assertEqual(set(self.fixture.catalog(skipped.build, 'cli')),
+                         programs['file_cmds'].union(file_links, {'usr/lib/libutil1.0.dylib'}))
+        gui = self.configure(base + common_targets + 'set(DARLING_SKIP_UNITS libcxx libcxxabi libdispatch)\n'
+                             'set(COMPONENT_dev_gui_common ON)\nforeach(t IN ITEMS coretls_cfhelpers ' + core_targets + ')\n'
+                             'add_custom_target(${t})\nendforeach()\n' + hook)
+        self.assertEqual(set(self.fixture.catalog(gui.build, 'cli_gui_common')),
+                         set(common) | {'usr/lib/libcoretls_cfhelpers.dylib'})
+        self.configure(base + hook, expect=False, error_prefix='missing selected target system_loader')
+        native = self.configure('set(DARLING_BUILD_MACHO OFF)\n' + hook)
+        self.assertFalse(list((native.build / 'guest-metadata').glob('*.json')))
+
+    def test_external_programs_require_the_selected_installer_and_target(self):
+        hook = 'darling_declare_external_program_metadata()\n'
+        self.assertIn(hook, (ROOT / 'src/CMakeLists.txt').read_text())
+        body = ('include(darling_runtime_file_metadata)\n'
+                'foreach(module IN ITEMS basic_cmds awk sqlite bzip2)\n'
+                'file(MAKE_DIRECTORY external/${module})\n'
+                'file(WRITE external/${module}/CMakeLists.txt "")\n'
+                'add_subdirectory(external/${module})\nendforeach()\n'
+                'foreach(t IN ITEMS mesg uudecode uuencode write awkexe)\n'
+                'add_custom_target(${t})\nendforeach()\n'
+                # A target exported by a prebuilt unit has no local installer.
+                'add_executable(nc IMPORTED)\n')
+        enabled = self.configure(body + 'add_custom_target(sqlite)\nadd_custom_target(bzip2)\n' + hook)
+        cli = self.fixture.catalog(enabled.build, 'cli')
+        self.assertEqual(set(cli), {'usr/bin/awk', 'usr/bin/mesg', 'usr/bin/uudecode',
+                                    'usr/bin/uuencode', 'usr/bin/write'})
+        groups = ROOT / 'src/external/files/System/Library/DirectoryServices/DefaultLocalDB/Default/groups'
+        tty = plistlib.loads((groups / 'tty.plist').read_bytes())
+        self.assertIn('tty', tty['name'])
+        self.assertEqual(tty['gid'], ['4'])
+        self.assertEqual(cli['usr/bin/write'], {'path': 'usr/bin/write', 'type': 'file',
+                                               'uid': 0, 'gid': 4, 'mode': '2755'})
+        for path, entry in cli.items():
+            if path != 'usr/bin/write':
+                self.assertEqual((entry['uid'], entry['gid'], entry['mode']), (0, 0, '0755'))
+        self.configure(body.replace('uuencode write awkexe', 'uuencode awkexe') + hook,
+                       expect=False, error_prefix='missing selected target write')
+        for component, path in [('system', 'bin/bzip2'), ('cli_gui_common', 'usr/bin/sqlite3')]:
+            self.assertEqual(self.fixture.catalog(enabled.build, component), {
+                path: {'path': path, 'uid': 0, 'gid': 0, 'type': 'file', 'mode': '0755'}})
+        partial = self.configure(body + 'set(DARLING_NO_EXECUTABLES ON)\n' + hook)
+        self.assertEqual(self.fixture.catalog(partial.build, 'cli'), cli)
+        for component in ('system', 'cli_gui_common'):
+            self.assertFalse((partial.build / 'guest-metadata' / (component + '.json')).exists())
+        self.configure(body + 'add_custom_target(bzip2)\n' + hook, expect=False,
+                       error_prefix='missing selected target sqlite')
+
+    def test_selected_runtime_libraries_keep_physical_paths_and_literal_links(self):
+        hook = ('darling_declare_runtime_data_metadata()\ninclude(darling_runtime_library_metadata)\n'
+                'darling_declare_runtime_library_metadata()\n')
+        self.assertIn(hook, (ROOT / 'src/CMakeLists.txt').read_text())
+        body = ('include(darling_runtime_file_metadata)\n'
+                'foreach(module IN ITEMS libsystem bzip2 libiconv tcsh icu/darling)\n'
+                'file(MAKE_DIRECTORY external/${module})\n'
+                'file(WRITE external/${module}/CMakeLists.txt "")\n'
+                'add_subdirectory(external/${module})\nendforeach()\n'
+                'add_custom_target(iconv)\n')
+        self.configure(body + hook, expect=False, error_prefix='missing selected target charset')
+        body += 'add_custom_target(charset)\n'
+        selected = self.configure(body + hook)
+        core = self.fixture.catalog(selected.build)
+        system = self.fixture.catalog(selected.build, 'system')
+        self.assertEqual(core['usr/lib/libc.dylib']['target'], 'libSystem.dylib')
+        self.assertEqual(core['usr/lib/libSystem.dylib']['target'], 'libSystem.B.dylib')
+        self.assertEqual(system['usr/bin/bzcat']['target'], '../../bin/bzip2')
+        self.assertEqual(system['usr/lib/libiconv.dylib']['target'], 'libiconv.2.dylib')
+        self.assertEqual(system['usr/lib/libiconv.2.dylib']['mode'], '0755')
+        self.assertEqual(system['usr/lib/charset.alias']['mode'], '0644')
+        self.assertEqual(system['usr/share/local/ru_UA/LC_MESSAGES/tcsh.cat']['mode'], '0644')
+        self.assertEqual(core['usr/share/icu/icudt78l.dat']['mode'], '0644')
+        self.assertNotIn('usr/share/icu/icudt78b.dat', core)
+        self.assertNotIn('usr/lib/swift', system)
+        partial = self.configure(body + 'set(DARLING_NO_EXECUTABLES ON)\n' + hook)
+        self.assertEqual(core.keys() - self.fixture.catalog(partial.build).keys(),
+                         {'usr/share/icu', 'usr/share/icu/icudt78l.dat'})
+        self.assertEqual(system.keys() - self.fixture.catalog(partial.build, 'system').keys(),
+                         {'usr/bin/bzip2', 'usr/bin/bzcat', 'usr/bin/bunzip2'})
+
+    def test_component_installers_preserve_commands_and_loadable_modules(self):
+        # Leave install rules and plugin output names intact. Only the compiled
+        # Mach-O payloads are replaced with small native files for this fixture.
+        external = ROOT / 'src/external'
+        body = ('set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME cli)\n'
+                'file(WRITE "${CMAKE_BINARY_DIR}/main.c" "int main(void) { return 0; }\\n")\n')
+        for unit, name in (('network_cmds', 'netstat'), ('network_cmds', 'ping'),
+                           ('system_cmds', 'trace'), ('system_cmds', 'vifs')):
+            source = (external / unit / (name + '.tproj') / 'CMakeLists.txt').read_text()
+            body += 'add_executable(' + name + ' "${CMAKE_BINARY_DIR}/main.c")\n'
+            body += ''.join(call + '\n' for call in commands(source, 'install') if 'TARGETS' in call)
+        producer = (external / 'passwordserver_sasl/CMakeLists.txt').read_text()
+        start = producer.index('function(add_sasl_plugin ')
+        plugin_rules = producer[start:producer.index('endfunction()', start) + len('endfunction()')]
+        plugin_rules += '\n' + '\n'.join(commands(producer, 'add_sasl_plugin')) + '\n'
+        plugin_rules += '\n'.join(call for call in commands(producer, 'InstallSymlink')
+                                  if '/usr/lib/sasl2/' in call)
+        body += ('add_library(system INTERFACE)\nadd_custom_target(sasl)\n'
+                 'function(add_darling_bundle target)\n'
+                 'add_library(${target} SHARED "${CMAKE_BINARY_DIR}/fixture.c")\nendfunction()\n'
+                 'file(MAKE_DIRECTORY external/passwordserver_sasl)\n'
+                 'file(WRITE external/passwordserver_sasl/CMakeLists.txt ' + literal(plugin_rules) + ')\n'
+                 'add_subdirectory(external/passwordserver_sasl)\n'
+                 'include(darling_runtime_library_metadata)\ndarling_declare_runtime_library_metadata()\n')
+        project = self.configure(body)
+        self.fixture.build(project)
+        stage = self.fixture.install(project, 'cli')
+        tree = stage / 'libexec/darling'
+        for path in ('sbin/ping', 'usr/sbin/netstat', 'usr/sbin/vifs', 'usr/bin/trace'):
+            self.assertTrue((tree / path).is_file(), path)
+        for path in ('sbin/netstat', 'usr/sbin/trace'):
+            self.assertFalse(os.path.lexists(tree / path), path)
+        plugins = tree / 'usr/lib/sasl2'
+        catalog = self.fixture.catalog(stage, 'cli', installed=True)
+        declared = {key for key in catalog if key.startswith('usr/lib/sasl2/')}
+        self.assertEqual({str(p.relative_to(tree)) for p in plugins.iterdir()}, declared)
+        for key in declared:
+            entry = catalog[key]
+            self.assertTrue((tree / key).is_file(), key)
+            self.assertEqual((tree / key).is_symlink(), entry['type'] == 'symlink', key)
+        alias = plugins / 'libgssapiv2.2.so'
+        self.assertEqual(os.readlink(alias), 'libgssapiv2.2.0.18.so')
+        self.assertTrue(alias.samefile(plugins / 'libgssapiv2.2.0.18.so'))
+        self.assertFalse((plugins / 'libcrammd5.2.so').is_symlink())
+
+    def test_shared_user_template_matches_installed_tree(self):
+        self.assertIn('darling_declare_system_file_metadata()', SOURCE_BUILD)
+        producer = SOURCE_ROOT / 'src/external/usertemplate'
+        self.assertIn('chown -R root:admin', (producer / 'makefile').read_text())
+        admin = (SOURCE_ROOT / 'src/external/files/System/Library/DirectoryServices'
+                 / 'DefaultLocalDB/Default/groups/admin.plist')
+        self.assertEqual(plistlib.loads(admin.read_bytes())['gid'], ['80'])
+        project = self.configure(
+            'file(COPY ' + literal(producer / 'CMakeLists.txt') + ' ' + literal(producer / 'Non_localized') +
+            ' DESTINATION "${CMAKE_CURRENT_SOURCE_DIR}/external/usertemplate")\n'
+            'add_subdirectory(external/usertemplate)\n'
+            'include(darling_system_file_metadata)\ndarling_declare_system_file_metadata()\n')
+        stage = self.fixture.install(project, 'core')
+        catalog = self.fixture.catalog(stage, 'core', installed=True)
+        tree = stage / 'libexec/darling'
+        template = tree / 'System/Library/User Template'
+        installed = [template, *template.rglob('*')]
+        self.assertEqual(len(installed), 53)
+        self.assertEqual(set(catalog), {str(p.relative_to(tree)) for p in installed})
+        for path in installed:
+            entry = catalog[str(path.relative_to(tree))]
+            self.assertFalse(path.is_symlink())
+            self.assertEqual((entry['uid'], entry['gid']), (0, 80))
+            if path.is_dir():
+                self.assertEqual((entry['type'], entry['mode']), ('directory', '0755'))
+            else:
+                self.assertEqual((entry['type'], entry['mode']), ('file', '0644'))
+                original = producer / 'Non_localized' / path.relative_to(template)
+                self.assertEqual(path.read_bytes(), original.read_bytes())
+
+    def test_desktop_install_uses_only_desktop_var_trees(self):
+        producer = SOURCE_ROOT / 'src/external/files'
+        desktop = set()
+        for name in ('hierarchy', 'hierarchy.not_sim', 'hierarchy.osx'):
+            for line in (producer / name).read_text().splitlines():
+                fields = line.split('\t')
+                if len(fields) == 4:
+                    desktop.add(fields[-1].rstrip('/'))
+        project = self.configure(
+            'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME system)\n'
+            'add_subdirectory(' + literal(producer) + ' files)\n'
+            'include(darling_guest_metadata)\n' + self.declaration('private', component='system'))
+        tree = self.fixture.install(project, 'system') / 'libexec/darling'
+        for name in ('private/var/mobile', 'private/var/frontrow', 'private/var/db/sysdiagnose'):
+            self.assertTrue((producer / name / 'Makefile').is_file())
+            self.assertFalse(any(p == name or p.startswith(name + '/') for p in desktop))
+            self.assertFalse(os.path.lexists(tree / name), name)
+        for name in ('private/var/root', 'private/var/db/appinstalld', 'private/var/db/diskimagesiod',
+                     'private/var/db/installcoordinationd', 'private/var/db/CVMS'):
+            self.assertIn(name, desktop)
+            self.assertTrue((tree / name).is_dir(), name)
+        for name in ('private/var/root/.forward', 'private/var/root/Library/.localized'):
+            self.assertEqual((tree / name).read_bytes(), (producer / name).read_bytes())
+
+    def test_system_files_follow_selected_producers_and_desktop_hierarchy(self):
+        project = self.configure(
+            'foreach(unit IN ITEMS files libtrace openpam system_cmds openssh crontabs)\n'
+            'file(MAKE_DIRECTORY external/${unit})\n'
+            'file(WRITE external/${unit}/CMakeLists.txt "")\n'
+            'add_subdirectory(external/${unit})\nendforeach()\n'
+            'file(MAKE_DIRECTORY external/man frameworks/DiskArbitration)\n'
+            'file(WRITE frameworks/CMakeLists.txt "")\nadd_subdirectory(frameworks)\n'
+            'include(darling_system_file_metadata)\ndarling_declare_system_file_metadata()\n')
+        core, system, common, cli = (self.fixture.catalog(project.build, component)
+                                     for component in ('core', 'system', 'cli_gui_common', 'cli'))
+        self.assertIn('private/etc/asl', core)
+        self.assertIn('private/etc/asl/com.apple.install', system)
+        self.assertIn('private/etc/pam.d', common)
+        self.assertIn('private/etc/pam.d/login', cli)
+        self.assertIn('private/etc/pam.d/sshd', cli)
+        self.assertEqual(cli['usr/bin/pagesize']['mode'], '0755')
+        self.assertEqual(system['usr/sbin/periodic']['mode'], '0644')
+        self.assertNotIn('usr/bin/apropos', cli)
+        self.assertNotIn('usr/libexec/diskarbitrationd', common)
+        self.assertNotIn('usr/bin/write', cli)
+        self.assertNotIn('private/var/db/sysdiagnose', system)
+        self.assertFalse(any(p.startswith(('private/var/mobile', 'private/var/frontrow')) for p in system))
+        files = SOURCE_ROOT / 'src/external/files'
+        hierarchy = {}
+        for name in ('hierarchy.osx', 'hierarchy.not_sim'):
+            for line in (files / name).read_text().splitlines():
+                fields = line.split()
+                if len(fields) == 4:
+                    hierarchy[fields[3]] = fields[:3]
+        for path in ('private/var/db/appinstalld', 'private/var/db/installcoordinationd',
+                     'private/var/db/diskimagesiod', 'private/var/root/Library',
+                     'private/var/root/Library/Preferences'):
+            mode, user, group = hierarchy[path]
+            entry = system[path]
+            self.assertEqual((entry['type'], entry['mode'], entry['uid'], entry['gid']),
+                             ('directory', mode, 0 if user == 'root' else int(user),
+                              0 if group == 'wheel' else int(group)))
+
+    def test_zsh_module_targets_and_swift_prebuilt_alias(self):
+        source = (ROOT / 'src/external/zsh/CMakeLists.txt').read_text()
+        modules = set()
+        for call in commands(source, 'install'):
+            if '${ZSH_MODULE_DIR}' in call:
+                modules.update(re.findall(r'\bzmod_\w+', call))
+        self.assertEqual(len(modules), 35)
+        body = ('include(darling_runtime_library_metadata)\n'
+                'foreach(module IN ITEMS swift zsh)\n'
+                'file(MAKE_DIRECTORY external/${module})\n'
+                'file(WRITE external/${module}/CMakeLists.txt "")\n'
+                'add_subdirectory(external/${module})\nendforeach()\n'
+                'foreach(t IN ITEMS swift_errno swiftWebKit ' + ' '.join(sorted(modules)) + ')\n'
+                'add_custom_target(${t})\nendforeach()\ndarling_declare_runtime_library_metadata()\n')
+        system = self.fixture.catalog(self.configure(body).build, 'system')
+        self.assertEqual(len(system), 40 + 43)
+        for subpath in ('param/private.so', 'net/tcp.so', 'net/socket.so', 'zle.so'):
+            self.assertEqual(system['usr/lib/zsh/5.7.1/zsh/' + subpath]['mode'], '0644')
+        self.assertEqual(system['usr/lib/swift/libswiftCompatibilitySpan.dylib']['target'], 'libswiftCore.dylib')
+        self.assertEqual(system['usr/lib/swift/libswiftCore.dylib']['type'], 'file')
+        self.assertEqual(system['usr/lib/swift/libswiftWebKit.dylib']['mode'], '0755')
 
     def test_imported_core_does_not_declare_an_uninstalled_dnssd_client(self):
         if DNSSD_PRODUCER != 'external/mDNSResponder':

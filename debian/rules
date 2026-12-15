@@ -135,6 +135,14 @@ endif
 %:
 	dh $@ --builddirectory=debbuild $(DH_PACKAGES)
 
+# Stage supplemental programs outside the component trees for both build paths.
+# dh_install with an explicit source directory cannot read the source checkout.
+override_dh_auto_install-indep: stage-core-support
+.PHONY: stage-core-support
+stage-core-support:
+	install -D -m 0755 tools/shutdown-user.sh debian/tmp/core-support/shutdown-user.sh
+	install -m 0644 tools/debian/finalize-guest-metadata.py cmake/guest-metadata-payloads.py debian/tmp/core-support/
+
 # DARLING_PREBUILT_TREES: a directory with one tree per install component (core, system, cli ... and
 # core_native), already built and installed, which the CI of the build units fills. The steps that
 # build and install are then replaced by copying the trees to where the install steps put them;

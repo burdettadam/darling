@@ -152,8 +152,16 @@ class Manifest(unittest.TestCase):
     def test_guest_shell_changes_and_receipt_omission_are_rejected(self):
         self.check_required_image('libexec/darling/bin/sh')
 
+    def test_shellspawn_service_changes_and_receipt_omission_are_rejected(self):
+        self.check_required_image('libexec/darling/System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist')
+
     def test_launchd_changes_and_receipt_omission_are_rejected(self):
         self.check_required_image('libexec/darling/sbin/launchd')
+
+    def test_launchctl_and_transitive_icu_are_required(self):
+        for name in ('bin/launchctl', 'usr/lib/libicucore.A.dylib'):
+            with self.subTest(name=name):
+                self.check_required_image('libexec/darling/' + name)
 
     def test_shellspawn_changes_and_receipt_omission_are_rejected(self):
         self.check_required_image('libexec/darling/usr/libexec/shellspawn')

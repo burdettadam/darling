@@ -16,6 +16,7 @@ add_framework(JavaRuntimeSupport
 	FAT
 	CURRENT_VERSION
 	PARENT "JavaVM"
+	PARENT_MANAGED
 	VERSION ${FRAMEWORK_VERSION}
 
 	SOURCES
@@ -38,5 +39,8 @@ add_framework(JavaRuntimeSupport
 )
 
 # Newer JDKs load this framework from the top-level Frameworks directory.
+darling_declare_guest_metadata(PATH System/Library/Frameworks/JavaRuntimeSupport.framework
+    TYPE symlink UID 0 GID 0 MODE 0777 COMPONENT cli_gui_common
+    TARGET JavaVM.framework/Frameworks/JavaRuntimeSupport.framework)
 InstallSymlink(JavaVM.framework/Frameworks/JavaRuntimeSupport.framework
     ${CMAKE_INSTALL_PREFIX}/libexec/darling/System/Library/Frameworks/JavaRuntimeSupport.framework)
