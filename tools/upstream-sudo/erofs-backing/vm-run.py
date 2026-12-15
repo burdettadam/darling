@@ -15,6 +15,7 @@ import stat
 import subprocess
 import sys
 import time
+import threading
 
 
 HERE = Path(__file__).resolve().parent
@@ -115,19 +116,23 @@ def mount_snapshot():
 class Commands:
     def __init__(self, work):
         self.work, self.receipts = work, []
+        self.log_lock = threading.Lock()
         self.logs = work / 'commands'
         self.logs.mkdir(mode=0o700)
 
     def run(self, label, argv, seconds, *, allowed=(0,), watched=(), restores_work_owner=False):
-        number = len(self.receipts)
-        work_before = self.work.lstat() if restores_work_owner else None
-        output, error = (self.logs / (str(number).zfill(2) + suffix)
-                         for suffix in ('.stdout', '.stderr'))
-        receipt = {'label': label, 'argv': [str(value) for value in argv],
-                   'timeout_seconds': seconds, 'process_reaped': False,
-                   'stdout': str(output.relative_to(self.work)),
-                   'stderr': str(error.relative_to(self.work))}
-        self.receipts.append(receipt)
+        # Downloads and native compilation may overlap. Reserve each pair of
+        # output names and its receipt together, then release before spawning.
+        with self.log_lock:
+            number = len(self.receipts)
+            work_before = self.work.lstat() if restores_work_owner else None
+            output, error = (self.logs / (str(number).zfill(2) + suffix)
+                             for suffix in ('.stdout', '.stderr'))
+            receipt = {'label': label, 'argv': [str(value) for value in argv],
+                       'timeout_seconds': seconds, 'process_reaped': False,
+                       'stdout': str(output.relative_to(self.work)),
+                       'stderr': str(error.relative_to(self.work))}
+            self.receipts.append(receipt)
         print('VM phase: ' + label, flush=True)
         process = None
         start = time.monotonic()

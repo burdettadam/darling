@@ -411,7 +411,7 @@ def native_submission_evidence(value, inventory, initial):
     """Validate source-bound link observations, without claiming runtime refusal."""
     fields(value, ('format', 'mechanism', 'wrapped_symbols', 'tool', 'binaries', 'link_commands',
                    'sources', 'objects', 'calls', 'reply_entry_routes', 'inspections'), 'native submission link')
-    require(type(value['format']) is int and value['format'] == 2 and
+    require(type(value['format']) is int and value['format'] in (2, 3) and
             value['mechanism'] == 'gnu-ld-wrap-submission-rpc' and
             value['wrapped_symbols'] == SUBMISSION_SYMBOLS,
             'native submission link version, mechanism or symbols differ')
@@ -457,6 +457,11 @@ def native_submission_evidence(value, inventory, initial):
                    'message': [SUBMISSION_SYMBOLS['reply']], 'server': [SUBMISSION_SYMBOLS['request']]}
     object_names = tuple(label + '-' + name for label in ('production', 'fixture') for name in definitions) + ('observer',)
     fields(value['objects'], object_names, 'native submission objects')
+    shared = value['format'] == 3
+    if shared:
+        for name in definitions:
+            require(value['objects']['production-' + name] == value['objects']['fixture-' + name],
+                    'shared Server object differs: ' + name)
     paths = set()
     for label, row in value['objects'].items():
         fields(row, ('path', 'bytes', 'sha256', 'relocations', 'definitions'), 'native submission object')
@@ -470,6 +475,8 @@ def native_submission_evidence(value, inventory, initial):
         else:
             kind, name = label.split('-', 1)
             target = 'darlingserver' if kind == 'production' else 'initial-macho-test'
+            if shared:
+                target = 'server_common'
             source_object = name + '.cpp.o'
             expected_definitions, expected_relocations = list(definitions[name]), relocations[name]
             if name == 'call' and value['reply_entry_routes'][kind]['outlined'] is not None:
@@ -477,11 +484,13 @@ def native_submission_evidence(value, inventory, initial):
         # CMake can encode an out-of-directory source using either absolute
         # components or __ components. Bind the exact target and source name;
         # the source-bound live inspector resolves compile_commands.json.
-        require(path not in paths and parts[-1] == source_object and
+        # Only the matching production/fixture pair can reuse a path in v3.
+        owner = (path, label.split('-', 1)[0]) if shared else path
+        require(owner not in paths and parts[-1] == source_object and
                 sum(parts[index:index + 2] == ('CMakeFiles', target + '.dir')
                     for index in range(len(parts) - 1)) == 1 and row['definitions'] == expected_definitions,
                 'native submission object target, source or definitions differ: ' + label)
-        paths.add(path)
+        paths.add(owner)
         fields(row['relocations'], expected_relocations, 'native submission external relocations')
         require(all(type(count) is int and 0 < count <= 65536 for count in row['relocations'].values()),
                 'native submission external relocation count differs')

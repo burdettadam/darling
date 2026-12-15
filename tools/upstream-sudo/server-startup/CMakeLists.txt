@@ -82,12 +82,11 @@ endforeach()
 if(NOT excluded_main EQUAL 1)
     message(FATAL_ERROR "Production main source was not uniquely identified")
 endif()
-add_executable(server-startup-test ${fixture_sources}
-    "${server_source}/tests/host/server_startup_test.cpp")
-# Derive effective production settings, including directory definitions that
-# get_target_property(COMPILE_DEFINITIONS) does not expose. The builder compares
-# every shared TU's generated compiler command before compiling either target.
 include("${CMAKE_CURRENT_SOURCE_DIR}/NativeTarget.cmake")
+share_native_sources(darlingserver src/darlingserver.cpp ${fixture_sources})
+add_dependencies(server_common generate_dserver_rpc_wrappers rtsig_h)
+add_executable(server-startup-test $<TARGET_OBJECTS:server_common>
+    "${server_source}/tests/host/server_startup_test.cpp")
 inherit_native_target(server-startup-test darlingserver)
 add_dependencies(server-startup-test generate_dserver_rpc_wrappers rtsig_h)
 
@@ -126,7 +125,7 @@ set(initial_fixture_json "")
 if(DARLING_INITIAL_MACHO_FIXTURE)
     set(initial_entry "${DARLING_CHECKOUT}/tools/upstream-sudo/initial-macho/initial_macho_test.cpp")
     set(mldr_source "${DARLING_CHECKOUT}/src/startup/mldr")
-    add_executable(initial-macho-test ${fixture_sources} "${initial_entry}")
+    add_executable(initial-macho-test $<TARGET_OBJECTS:server_common> "${initial_entry}")
     inherit_native_target(initial-macho-test darlingserver)
     add_dependencies(initial-macho-test generate_dserver_rpc_wrappers rtsig_h)
     # The real loader provides guest RPC. Only its source-descriptor validator
