@@ -53,6 +53,40 @@ blocks the check and leaves the existing files intact. This comparison
 does not establish ownership, qualify execution or apply to overlay upper
 directories that only contain changes.
 
+### Rehearse a single stale library refresh
+
+Use only a disposable, stopped NonRoot copy in an isolated Linux workspace.
+The ordinary user must be able to run the full process check. If procfs
+denies inspection, stop there. Keep the prefix and both installations
+quiescent for the entire operation, with no concurrent launcher or writers.
+Keep an independent backup of the test prefix.
+
+When the only startup mismatch is a physical dylib under `/usr/lib`, supply
+its file from the previous installation and the current installed runtime.
+Run the command from the checkout.
+
+```sh
+python3 -I -B tools/upstream-sudo/prepare-copied-library.py \
+  --runtime-root "$DARLING_ROOT" --copied-runtime-root "$DPREFIX" \
+  --library /usr/lib/system/libsystem_kernel.dylib \
+  --previous-library "$OLD_DARLING_ROOT/usr/lib/system/libsystem_kernel.dylib"
+```
+
+Use absolute physical paths. The helper compares bytes with the supplied
+previous file, checks equal timestamps and modes against the current library,
+and refuses linked files, extended attributes or an existing backup. It moves
+the old file to the reported backup name in the same directory. **The library
+is now absent.** Normal NonRoot startup copies it from the installation.
+After shutdown, repeat the copied-runtime inspection and retain the backup.
+If startup fails, keep the stopped prefix for inspection. Restore the backup
+only to an absent original name. A failed directory sync can follow a
+successful rename, so inspect both names before retrying.
+
+This is an offline test operation. It grants no ownership or execution
+authority. Run its dedicated check with
+`python3 -I -B tools/upstream-sudo/tests/prepare-copied-library.py` in an
+isolated ordinary-user Linux process namespace.
+
 DarlingServer starts `/sbin/launchd`, which runs `/bin/launchctl` to bootstrap
 services. The launcher waits for `/usr/libexec/shellspawn` before sending a
 command. The installed `org.darlinghq.shellspawn.plist` must match the job
