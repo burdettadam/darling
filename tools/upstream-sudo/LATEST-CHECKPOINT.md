@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Verify the guest id command before sudo startup
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `9ffd672e6532ef84b8d2fb4e2dc1e7fc65798f5b`](https://github.com/burdettadam/darling/commit/9ffd672e6532ef84b8d2fb4e2dc1e7fc65798f5b)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- Runtime receipts and package inspection now check both startup commands,
+  `/bin/sh` and `/usr/bin/id`. The link diagnostic checks both with
+  `--guest-startup` and still supports shell-only checks.
+- A focused build used unchanged `id/id.c` (blob
+  `30031a00e55a6b4e47c0de70300612ca212aa06d`) from the existing
+  `shell_cmds` pin `0898ceef526c0275cba3a893c21547f5979af88d`.
+  Both staged layouts resolved 29 id imports and 201 shell imports.
+  Static inspection verified 53 runtime hashes, 44 startup dependencies
+  and 49 guest images in a temporary package. No guest program ran.
+- The clean checkout passed 148 focused host tests. A complete CLI build
+  and installed package still need verification.
+
+Unmodified sudo stays at `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+Live report size, returning exec, cancellation and retry, child retirement,
+signal delivery, provider review and qualification remain open.
+
 ## 2026-12-14 · Check startup commands before applying the sudo stage
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
