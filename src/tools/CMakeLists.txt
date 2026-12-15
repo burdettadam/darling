@@ -14,6 +14,9 @@ if (COMPONENT_cli)
 		include(darling_runtime_file_metadata)
 		darling_declare_sudo_documentation()
 		darling_declare_sudo_runtime_metadata()
+		# Only the provider that passed selection can contribute ownership
+		# declarations when the full installation is composed.
+		set_property(DIRECTORY PROPERTY DARLING_SUDO_STAGE_SELECTED TRUE)
 	endif()
 	# the signature layout is written by the host tool's source: compiled in as a library with CommonCrypto for SHA-256
 	add_darling_executable(codesign

@@ -164,6 +164,32 @@ function(darling_declare_sudo_runtime_metadata)
     endforeach()
 endfunction()
 
+function(darling_declare_sudo_installation_metadata producer)
+    # A cache preference alone does not identify a selected installer.
+    get_property(selected DIRECTORY "${producer}" PROPERTY DARLING_SUDO_STAGE_SELECTED)
+    if(NOT selected)
+        return()
+    endif()
+
+    # Upstream system layout, with etc and var under their physical guest
+    # paths. These entries describe the initial install, never live state.
+    darling_declare_guest_metadata(PATH usr/bin/sudo TYPE file UID 0 GID 0 MODE 4755 COMPONENT cli)
+    _darling_cli_link(usr/bin/sudoedit sudo)
+    _darling_runtime_data(cli private/etc pam.d/sudo sudo.conf sudo_logsrvd.conf)
+    foreach(name IN ITEMS sudoers sudoers.dist)
+        darling_declare_guest_metadata(PATH "private/etc/${name}" TYPE file
+            UID 0 GID 0 MODE 0440 COMPONENT cli)
+    endforeach()
+    darling_declare_guest_metadata(PATH private/etc/sudoers.d TYPE directory
+        UID 0 GID 0 MODE 0750 COMPONENT cli)
+    foreach(path IN ITEMS private/var/db/sudo private/var/run/sudo)
+        darling_declare_guest_metadata(PATH "${path}" TYPE directory
+            UID 0 GID 0 MODE 0711 COMPONENT cli)
+    endforeach()
+    darling_declare_guest_metadata(PATH private/var/db/sudo/lectured TYPE directory
+        UID 0 GID 0 MODE 0700 COMPONENT cli)
+endfunction()
+
 function(darling_declare_runtime_file_metadata)
     if(NOT DARLING_BUILD_MACHO)
         return()

@@ -452,6 +452,42 @@ class CMakeProvider(unittest.TestCase):
         self.assertEqual(len(entries), 9)
         self.assertFalse(any(p.startswith(('usr/share/', 'usr/include/')) for p in entries))
 
+    def test_full_installation_composes_only_the_selected_provider_ownership(self):
+        # Compose the installation as src does, after the ordinary tools.
+        project = self.source / 'CMakeLists.txt'
+        project.write_text(project.read_text().replace(
+            'darling_install_guest_metadata_declarations()',
+            'include(darling_runtime_file_metadata)\n'
+            'darling_declare_sudo_installation_metadata(src/tools)\n'
+            'darling_install_guest_metadata_declarations()'))
+        result = self.configure('-DDARLING_SUDO_PROVIDER=qualified-stage')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        entries = self.catalog()
+        expected = {
+            'usr/bin/sudo': ('file', '4755'), 'usr/bin/sudoedit': ('symlink', '0777'),
+            'private/etc/pam.d/sudo': ('file', '0644'),
+            'private/etc/sudo.conf': ('file', '0644'),
+            'private/etc/sudo_logsrvd.conf': ('file', '0644'),
+            'private/etc/sudoers': ('file', '0440'),
+            'private/etc/sudoers.dist': ('file', '0440'),
+            'private/etc/sudoers.d': ('directory', '0750'),
+            'private/var/db/sudo': ('directory', '0711'),
+            'private/var/db/sudo/lectured': ('directory', '0700'),
+            'private/var/run/sudo': ('directory', '0711'),
+        }
+        self.assertEqual(len(entries), 8 + 54 + len(expected))
+        self.assertEqual(entries['usr/bin/sudoedit']['target'], 'sudo')
+        for path, (kind, mode) in expected.items():
+            entry = entries[path]
+            self.assertEqual((entry['type'], entry['mode'], entry['uid'], entry['gid']),
+                             (kind, mode, 0, 0), path)
+        result = self.configure('-DDARLING_SUDO_PROVIDER=shim')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        entries = self.catalog()
+        self.assertEqual(set(entries) & set(expected), {'usr/bin/sudo'})
+        self.assertEqual(entries['usr/bin/sudo']['mode'], '0755')
+        self.assertEqual(len(entries), 9)
+
     def test_selected_package_declares_ordinary_tools_libraries_and_public_resources(self):
         result = self.configure('-DDARLING_SUDO_PROVIDER=qualified-stage')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
