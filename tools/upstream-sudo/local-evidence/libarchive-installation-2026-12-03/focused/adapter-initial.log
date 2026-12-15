@@ -1,0 +1,13 @@
+test_archive_headers_require_exact_selection_and_policy (__main__.GuestInstallArchive.test_archive_headers_require_exact_selection_and_policy) ... ok
+test_corruption_and_truncated_payload_refuse_before_install (__main__.GuestInstallArchive.test_corruption_and_truncated_payload_refuse_before_install) ... ok
+test_destination_symlinks_and_wrong_kinds_refuse (__main__.GuestInstallArchive.test_destination_symlinks_and_wrong_kinds_refuse) ... ok
+test_generated_plan_rejects_policy_and_path_mistakes (__main__.GuestInstallArchive.test_generated_plan_rejects_policy_and_path_mistakes) ... ok
+test_generated_selection_and_adjacent_files (__main__.GuestInstallArchive.test_generated_selection_and_adjacent_files) ... ok
+test_pax_guest_headers_and_native_snapshot_are_separate (__main__.GuestInstallArchive.test_pax_guest_headers_and_native_snapshot_are_separate) ... ok
+test_safe_writes_break_old_native_hardlinks_and_manifest_is_success_only (__main__.GuestInstallArchive.test_safe_writes_break_old_native_hardlinks_and_manifest_is_success_only) ... ok
+test_selected_sources_must_be_bounded_regular_files (__main__.GuestInstallArchive.test_selected_sources_must_be_bounded_regular_files) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.851s
+
+OK

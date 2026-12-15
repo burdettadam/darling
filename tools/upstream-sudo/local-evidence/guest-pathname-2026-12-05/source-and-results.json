@@ -1,0 +1,86 @@
+{
+  "baseline_commit": "2c536a0321dc5a6cbb997212bccdaee1666d585c",
+  "files": {
+    "darling/src/libsystem_kernel/emulation/include/common/user_memory.h": {
+      "bytes": 2750,
+      "sha256": "247b8a4d9feb73e531161e40f9f4b692c21d92c13a6f33266f670cad3efb408d"
+    },
+    "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/helper/misc/readonly_descriptor.h": {
+      "bytes": 5269,
+      "sha256": "aec6cee6e428e17fadcc37fc335eaf9035b1b6a7fe3cd81644c322499f8c6fb8"
+    },
+    "darling/src/libsystem_kernel/emulation/src/common/user_memory.c": {
+      "bytes": 2999,
+      "sha256": "71a4c260b65255a5b4c8216d3258d2291047a150f20d41bed68b12933eb30eef"
+    },
+    "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/readonly_descriptor.c": {
+      "bytes": 12380,
+      "sha256": "3611b07753423a8b977b8b6fce5d13fdea06b9ffed92323b95e3b828545971c6"
+    },
+    "darling/tests/readonly-descriptor/README.md": {
+      "bytes": 14190,
+      "sha256": "640b61a15f3c571b85dbdc36fecf46db81bc1d4b375da3af16e62b724ca48678"
+    },
+    "darling/tests/readonly-descriptor/host.c": {
+      "bytes": 39801,
+      "sha256": "279836cebc8af7b67ad68c9f1330c28e137a00d6de2e4993d4899e70bd223e60"
+    },
+    "darling/tests/user-memory/README.md": {
+      "bytes": 7681,
+      "sha256": "2c0ad999901b3bfdca12ce5b76cd217dfafc05f30d174b48d5e57a72bf4105cd"
+    },
+    "darling/tests/user-memory/host.c": {
+      "bytes": 13834,
+      "sha256": "01bd35b907734c510ad09334cd51fecf825028dd5a596bde9a23f01bef6a3f74"
+    }
+  },
+  "comparisons": {
+    "memory": {
+      "baseline_summary": "counted user memory: 30 checks, 18 failures",
+      "candidate_summary": "counted user memory: 39 checks, 24 failures",
+      "baseline_failures_retained": true,
+      "new_failures": [
+        "FAIL: string ending at a guard boundary succeeds without a cross-page request (errno 1)",
+        "FAIL: unterminated readable prefix faults on its next page without retry or rollback (errno 1)",
+        "FAIL: empty string at the final readable byte does not require the following page (errno 1)",
+        "FAIL: a string spanning accessible pages uses separate bounded reads (errno 1)",
+        "FAIL: capacity includes the required terminator and accepts it at the exact limit (errno 1)",
+        "FAIL: a real short copy succeeds only with a terminator and never retries the missing suffix (errno 1)"
+      ]
+    },
+    "adapter": {
+      "baseline_summary": "dormant readonly adapter: 114 checks, 8 failures",
+      "candidate_summary": "dormant readonly adapter: 126 checks, 17 failures",
+      "baseline_failures_retained": true,
+      "new_failures": [
+        "FAIL: guest open snapshots a guard-boundary path before RPC mutation and shares CLOEXEC adoption (errno 1)",
+        "FAIL: faulted, incomplete, empty, relative or over-capacity guest paths refuse before any RPC or adoption (errno 1)",
+        "FAIL: faulted, incomplete, empty, relative or over-capacity guest paths refuse before any RPC or adoption (errno 1)",
+        "FAIL: faulted, incomplete, empty, relative or over-capacity guest paths refuse before any RPC or adoption (errno 1)",
+        "FAIL: faulted, incomplete, empty, relative or over-capacity guest paths refuse before any RPC or adoption (errno 1)",
+        "FAIL: faulted, incomplete, empty, relative or over-capacity guest paths refuse before any RPC or adoption (errno 1)",
+        "FAIL: faulted, incomplete, empty, relative or over-capacity guest paths refuse before any RPC or adoption (errno 1)",
+        "FAIL: guest path terminator at the private capacity boundary is admitted intact (errno 1)",
+        "FAIL: guest path final-symlink refusal preserves outputs without adoption (errno 1)"
+      ]
+    }
+  },
+  "unchanged_boundaries": {
+    "darling/src/libsystem_kernel/emulation/src/linux_premigration/resources/dserver-rpc-defs.c": {
+      "unchanged": true,
+      "sha256": "222063a51cb3bf8e7a1444e5dc027306aff6196657d08976af0ed1eb66f68347"
+    },
+    "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/read.c": {
+      "unchanged": true,
+      "sha256": "3d4837bd016946d5fcdf9dc3ec12df2c641b412dd8682e253b75de9ba6e9d7ad"
+    },
+    "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/pread.c": {
+      "unchanged": true,
+      "sha256": "3bdbe8820b1e1202a3cf54edb3cdf08a8d4bb2e714acf348d7066a267529d434"
+    },
+    "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/fcntl/openat.c": {
+      "unchanged": true,
+      "sha256": "c35dec45dab8979043cc8da94736c61c9d005ddfe280a704f58acbf54990641d"
+    }
+  }
+}

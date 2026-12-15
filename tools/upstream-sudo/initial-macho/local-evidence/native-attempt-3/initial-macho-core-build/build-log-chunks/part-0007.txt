@@ -1,0 +1,602 @@
+lding C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/wscanf.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/parityti2.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/popcountdi2.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/stat/common.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/popcountsi2.c.o
+[ 36%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/wsetup.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/popcountti2.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/conversion/errno.c.o
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/conversion/errno.c:59:22: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+   59 |         [LINUX_ENETRESET] = ENETRESET,
+      |                             ^~~~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/errno.h:169:25: note: expanded from macro 'ENETRESET'
+  169 | #define ENETRESET       52              /* Network dropped connection on reset */
+      |                         ^~
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/conversion/errno.c:52:20: note: previous initialization is here
+   52 |         [LINUX_ENOTSUP] = ENOTSUP,
+      |                           ^~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/errno.h:146:25: note: expanded from macro 'ENOTSUP'
+  146 | #define ENOTSUP         45              /* Operation not supported */
+      |                         ^~
+1 warning generated.
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/clock_gettime.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/powidf2.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/powisf2.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/clock_nanosleep.c.o
+[ 36%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/powitf2.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/epoll_create.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/powixf2.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/epoll_create1.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/subdf3.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/epoll_ctl.c.o
+[ 36%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/subsf3.c.o
+[ 36%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/epoll_wait.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/subvdi3.c.o
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/eventfd.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/subvsi3.c.o
+In file included from /home/runner/work/darling/darling/src/external/dyld/dyld3/APIs.cpp:56:
+In file included from /home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.h:36:
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/eventfd_read.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/subvti3.c.o
+/home/runner/work/darling/darling/src/external/dyld/dyld3/APIs.cpp:1098:52: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1098 |     BLOCK_ACCCESSIBLE_ARRAY(char, underscoredName, strlen(symbolName)+2);
+      |                                                    ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/APIs.cpp:1098:59: note: function parameter 'symbolName' with unknown value cannot be used in a constant expression
+ 1098 |     BLOCK_ACCCESSIBLE_ARRAY(char, underscoredName, strlen(symbolName)+2);
+      |                                                           ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/APIs.cpp:1086:48: note: declared here
+ 1086 | void* dlsym_internal(void* handle, const char* symbolName, void* callerAddress)
+      |                                                ^
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/darling-nanosleep.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/subtf3.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/trampoline_setup.c.o
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/eventfd_write.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/truncdfhf2.c.o
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/fanotify.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/truncdfsf2.c.o
+[ 37%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_errno.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/truncsfhf2.c.o
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/file_handle.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/ucmpdi2.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/ucmpti2.c.o
+[ 37%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_float.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/udivdi3.c.o
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/for-iosurface.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/udivmoddi4.c.o
+2 warnings generated.
+[ 37%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/APIs_macOS.cpp.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/udivmodsi4.c.o
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/for-libelfloader.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/udivmodti4.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/udivsi3.c.o
+[ 37%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_hexdump.c.o
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/for-libkqueue.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/udivti3.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/umoddi3.c.o
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/for-platform-identity.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/umodsi3.c.o
+[ 37%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_int.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/umodti3.c.o
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/for-sandbox.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/atomic_flag_clear.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/atomic_flag_clear_explicit.c.o
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/for-sysconfig.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/atomic_flag_test_and_set.c.o
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/host-pid.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/atomic_flag_test_and_set_explicit.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/atomic_signal_fence.c.o
+[ 37%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_quote.c.o
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/for-xtrace.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/atomic_thread_fence.c.o
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/futex.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/emutls.c.o
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/inotify_add_watch.c.o
+[ 37%] Building C object src/external/compiler-rt/lib/builtins/CMakeFiles/compiler_rt_x86_64.dir/gcc_personality_v0.c.o
+[ 37%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_str.c.o
+[ 37%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/inotify_init.c.o
+[ 37%] Built target compiler_rt_x86_64
+[ 38%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/ClosureBuilder.cpp.o
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/inotify_init1.c.o
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/inotify_rm_watch.c.o
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/mremap.c.o
+[ 38%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_time.c.o
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/nanosleep.c.o
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/nanosleep.c:8:30: warning: declaration of 'struct timespec' will not be visible outside of this function [-Wvisibility]
+    8 | int __linux_nanosleep(struct timespec* ts, struct timespec* rem)
+      |                              ^
+1 warning generated.
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/sched_yield.c.o
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/signalfd.c.o
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/sysinfo.c.o
+[ 38%] Building C object src/external/libc/stdio/CMakeFiles/libc-stdio.dir/FreeBSD/xprintf_vis.c.o
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/syslog.c.o
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/timerfd_create.c.o
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/timerfd_gettime.c.o
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/timerfd_settime.c.o
+[ 38%] Built target libc-stdio
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/ext/uname.c.o
+[ 38%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/Closure.cpp.o
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/misc/ioctl.c.o
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/resources/dserver-rpc-defs.c.o
+In file included from /home/runner/work/darling/darling/src/external/dyld/dyld3/Closure.cpp:37:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccdigest.h:32:33: warning: 'transparent_union' attribute ignored [-Wignored-attributes]
+   32 | } ccdigest_ctx_t __attribute__((transparent_union));
+      |                                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccdigest.h:54:35: warning: 'transparent_union' attribute ignored [-Wignored-attributes]
+   54 | } ccdigest_state_t __attribute__((transparent_union));
+      |                                   ^
+[ 38%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/signal/sig_restorer.S.o
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/signal/sigexc.c.o
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/elfcalls_wrapper.c.o
+[ 38%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/mach_exc_xtrace_mig.dir/src/other/signal/mach_excXtraceMig.c.o
+[ 39%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/linux-syscall.S.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/name_equivalence.c.o
+[ 39%] Linking C shared library libmach_exc_xtrace_mig.dylib
+[ 39%] Built target mach_exc_xtrace_mig
+[ 39%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/ClosureFileSystemPhysical.cpp.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/linux_premigration/vchroot_userspace.c.o
+In file included from /home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:40:
+In file included from /home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.h:36:
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+In file included from /home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:48:
+/home/runner/work/darling/darling/src/external/dyld/include/objc-shared-cache.h:1549:15: warning: first argument in call to 'bzero' is a pointer to non-trivially copyable type 'perfect_hash' [-Wnontrivial-memcall]
+ 1549 |         bzero(&result, sizeof(result));
+      |               ^
+/home/runner/work/darling/darling/src/external/dyld/include/objc-shared-cache.h:1549:15: note: explicitly cast the pointer to silence this warning
+ 1549 |         bzero(&result, sizeof(result));
+      |               ^
+      |               (void*)
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/other/mach/lkm.c.o
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:846:30: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  846 |                 char msgCopy[strlen(msg)+4];
+      |                              ^~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:846:37: note: read of non-constexpr variable 'msg' is not allowed in a constant expression
+  846 |                 char msgCopy[strlen(msg)+4];
+      |                                     ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:844:29: note: declared here
+  844 |                 const char* msg = _diag.errorMessage();
+      |                             ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1088:60: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1088 |             BLOCK_ACCCESSIBLE_ARRAY(uint32_t, initOffsets, initCount);
+      |                                                            ^~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1088:60: note: read of non-const variable 'initCount' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1081:22: note: declared here
+ 1081 |     __block unsigned initCount = 0;
+      |                      ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1113:60: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1113 |             BLOCK_ACCCESSIBLE_ARRAY(uint32_t, termOffsets, termCount);
+      |                                                            ^~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1113:60: note: read of non-const variable 'termCount' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1108:26: note: declared here
+ 1108 |         __block unsigned termCount = 0;
+      |                          ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1138:64: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1138 |         BLOCK_ACCCESSIBLE_ARRAY(Image::DyldCacheSegment, segs, segCount);
+      |                                                                ^~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1138:64: note: initializer of 'segCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1135:20: note: declared here
+ 1135 |     const uint32_t segCount = mh->segmentCount();
+      |                    ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1150:60: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1150 |         BLOCK_ACCCESSIBLE_ARRAY(Image::DiskSegment, dsegs, segCount*3); // room for padding
+      |                                                            ^~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1150:60: note: initializer of 'segCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1135:20: note: declared here
+ 1135 |     const uint32_t segCount = mh->segmentCount();
+      |                    ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1208:67: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1208 |         BLOCK_ACCCESSIBLE_ARRAY(InterposingTuple, resolvedTuples, tupleCount);
+      |                                                                   ^~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1208:67: note: initializer of 'tupleCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1206:24: note: declared here
+ 1206 |         const uint32_t tupleCount = (uint32_t)(sectVmSize/entrySize);
+      |                        ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1276:9: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1276 |         STACK_ALLOC_ARRAY(InterposingTuple, goodTuples, tupleCount);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1276:9: note: initializer of 'tupleCount' is not a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:59: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                                           ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1206:24: note: declared here
+ 1206 |         const uint32_t tupleCount = (uint32_t)(sectVmSize/entrySize);
+      |                        ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1286:9: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1286 |         STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, goodTuples.count());
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1286:68: note: non-constexpr function 'count' cannot be used in a constant expression
+ 1286 |         STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, goodTuples.count());
+      |                                                                    ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:63:21: note: declared here
+   63 |     uintptr_t       count() const                { return _usedCount; }
+      |                     ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1793:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1793 |     InitInfo initInfos[_loadedImages.count()];
+      |                        ^~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1793:24: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1818:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1818 |     STACK_ALLOC_ARRAY(uint32_t, indexOfImagesWithInits, _loadedImages.count());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1818:57: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 1818 |     STACK_ALLOC_ARRAY(uint32_t, indexOfImagesWithInits, _loadedImages.count());
+      |                                                         ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1841:23: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1841 |     ImageNum initNums[indexOfImagesWithInits.count()];
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:1841:46: note: non-constexpr function 'count' cannot be used in a constant expression
+ 1841 |     ImageNum initNums[indexOfImagesWithInits.count()];
+      |                                              ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:63:21: note: declared here
+   63 |     uintptr_t       count() const                { return _usedCount; }
+      |                     ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:2815:31: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2815 |                 void *clslist[count];
+      |                               ^~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:2815:31: note: read of non-const variable 'count' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:2795:22: note: declared here
+ 2795 |             uint32_t count = objcClassOpt->getClassHeaderAndIndex(className, cls, hi, index);
+      |                      ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:2816:30: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2816 |                 void *hilist[count];
+      |                              ^~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:2816:30: note: read of non-const variable 'count' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:2795:22: note: declared here
+ 2795 |             uint32_t count = objcClassOpt->getClassHeaderAndIndex(className, cls, hi, index);
+      |                      ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:2965:31: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2965 |                 void *clslist[count];
+      |                               ^~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:2965:31: note: read of non-const variable 'count' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:2957:22: note: declared here
+ 2957 |             uint32_t count = objcProtocolOpt->getClassAndHeader(protocolName, cls, hi);
+      |                      ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:2966:30: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2966 |                 void *hilist[count];
+      |                              ^~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:2966:30: note: read of non-const variable 'count' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:2957:22: note: declared here
+ 2957 |             uint32_t count = objcProtocolOpt->getClassAndHeader(protocolName, cls, hi);
+      |                      ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:3206:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3206 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:3206:45: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 3206 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |                                             ^
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/restartable.c.o
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:3269:17: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3269 |                 STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, _dyldCache->patchableExportCount(imageIndex));
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:3269:65: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 3269 |                 STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, _dyldCache->patchableExportCount(imageIndex));
+      |                                                                 ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:3504:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3504 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:3504:45: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 3504 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |                                             ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:3568:17: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3568 |                 STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, _dyldCache->patchableExportCount(imageIndex));
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:3568:65: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 3568 |                 STACK_ALLOC_ARRAY(Closure::PatchEntry, patches, _dyldCache->patchableExportCount(imageIndex));
+      |                                                                 ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:3679:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 3679 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:3679:45: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+ 3679 |     STACK_ALLOC_ARRAY(ImageWriter, writers, _loadedImages.count());
+      |                                             ^
+In file included from /home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:40:
+In file included from /home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.h:36:
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureBuilder.cpp:2010:20: note: in instantiation of member function 'dyld3::MultiMap<const char *, dyld3::closure::Image::ObjCClassImageOffset, dyld3::closure::ClosureBuilder::HashCString, dyld3::closure::ClosureBuilder::EqualCString>::forEachEntry' requested here
+ 2010 |     seenClassesMap.forEachEntry(^(const char *const &key, const Image::ObjCClassImageOffset **values,
+      |                    ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/objc_bp_assist.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/other/signal/mach_excUser.c.o
+[ 39%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/xtrace-hooks.S.o
+[ 39%] Generating src/other/signal/excUser.c, src/other/signal/exc.h, src/other/signal/excServer.c, src/other/signal/excServer.h, src/other/signal/excXtraceMig.c
+2 warnings generated.
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/bsd_syscall_table.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/clock_xtrace_mig.dir/mach/clockXtraceMig.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/exc_xtrace_mig.dir/src/other/signal/excXtraceMig.c.o
+[ 39%] Linking C shared library libclock_xtrace_mig.dylib
+[ 39%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/bsd_syscall.S.o
+[ 39%] Built target clock_xtrace_mig
+[ 39%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/ClosureWriter.cpp.o
+[ 39%] Linking C shared library libexc_xtrace_mig.dylib
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/bpf/bpf_device.c.o
+[ 39%] Built target exc_xtrace_mig
+[ 39%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/Diagnostics.cpp.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/bpf/bpf_program.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/stat/guest_mount.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/stat/mount_options.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/ioctl/termios.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/ioctl/filio.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/ioctl/socket.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/common_at.c.o
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureWriter.cpp:617:15: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  617 |     char temp[len+8];
+      |               ^~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureWriter.cpp:617:15: note: read of non-const variable 'len' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/ClosureWriter.cpp:616:14: note: declared here
+  616 |     unsigned len = (unsigned)strlen(envVar);
+      |              ^
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/readline.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/fdpath.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/fstore_passthrough.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/nofile_limit.c.o
+1 warning generated.
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/clock_priv_xtrace_mig.dir/mach/clock_privXtraceMig.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/ownership.c.o
+[ 39%] Linking C shared library libclock_priv_xtrace_mig.dylib
+[ 39%] Built target clock_priv_xtrace_mig
+[ 39%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/shared-cache/DyldSharedCache.cpp.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/file_metadata.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/readonly_descriptor.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/posix_ipc_name.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/host_platform.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/platform_identity.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/clock_reply_xtrace_mig.dir/mach/clock_replyXtraceMig.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_hw.c.o
+[ 39%] Linking C shared library libclock_reply_xtrace_mig.dylib
+[ 39%] Built target clock_reply_xtrace_mig
+[ 39%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/libdyldEntryVector.cpp.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_kern.c.o
+23 warnings generated.
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/host_priv_xtrace_mig.dir/mach/host_privXtraceMig.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_machdep.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_net.c.o
+[ 39%] Linking C shared library libhost_priv_xtrace_mig.dylib
+[ 39%] Built target host_priv_xtrace_mig
+[ 39%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/Loading.cpp.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_proc.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_security.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_sysctl.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_unspec.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c.o
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c:65:6: warning: call to undeclared function 'strcmp'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   65 |         if (strcmp(end, "kB") != 0)
+      |             ^
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c:191:5: warning: call to undeclared function 'memcpy'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  191 |     memcpy(old, &usage, sizeof(usage));
+      |     ^
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/sysctl_vm.c:251:2: warning: call to undeclared function 'memcpy'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  251 |         memcpy(old, &result, sizeof(result));
+      |         ^
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/host_security_xtrace_mig.dir/mach/host_securityXtraceMig.c.o
+3 warnings generated.
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/network/duct.c.o
+[ 39%] Linking C shared library libhost_security_xtrace_mig.dylib
+[ 39%] Built target host_security_xtrace_mig
+[ 39%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/Logging.cpp.o
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Logging.cpp:148:22: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  148 |             char key[keyLen+1];
+      |                      ^~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Logging.cpp:148:22: note: initializer of 'keyLen' is not a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Logging.cpp:147:26: note: declared here
+  147 |             const size_t keyLen = equals-keyEqualsValue;
+      |                          ^
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/network/nosigpipe.c.o
+1 warning generated.
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/helper/network/sockopt_extra.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/lock_set_xtrace_mig.dir/mach/lock_setXtraceMig.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/mach_host_xtrace_mig.dir/mach/mach_hostXtraceMig.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/audit_addr.c.o
+[ 39%] Linking C shared library liblock_set_xtrace_mig.dylib
+[ 39%] Built target lock_set_xtrace_mig
+[ 39%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/MachOAnalyzer.cpp.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/auditon.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/audit.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/audit_session_join.c.o
+[ 39%] Linking C shared library libmach_host_xtrace_mig.dylib
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/audit_session_port.c.o
+[ 39%] Built target mach_host_xtrace_mig
+[ 39%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/MachOAnalyzerSet.cpp.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/audit/audit_session_self.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_create.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_ctl.c.o
+In file included from /home/runner/work/darling/darling/src/external/dyld/dyld3/Loading.cpp:57:
+In file included from /home/runner/work/darling/darling/src/external/dyld/src/dyld2.h:31:
+In file included from /home/runner/work/darling/darling/src/external/dyld/src/ImageLoader.h:54:
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:302:34: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  302 |             const ValueT* values[valuesCount];
+      |                                  ^~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:302:34: note: read of non-const variable 'valuesCount' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Map.h:292:22: note: declared here
+  292 |             uint64_t valuesCount = 1;
+      |                      ^
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_register.c.o
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Loading.cpp:196:5: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  196 |     STACK_ALLOC_ARRAY(ImageOverride, overrides, _existingImages.maxCount() + _newImages.maxCount() + 512);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:302:39: note: expanded from macro 'STACK_ALLOC_ARRAY'
+  302 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Loading.cpp:196:49: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+  196 |     STACK_ALLOC_ARRAY(ImageOverride, overrides, _existingImages.maxCount() + _newImages.maxCount() + 512);
+      |                                                 ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Loading.cpp:368:9: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  368 |         STACK_ALLOC_OVERFLOW_SAFE_ARRAY(DOFInfo, dofImages, _newImages.count());
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:309:39: note: expanded from macro 'STACK_ALLOC_OVERFLOW_SAFE_ARRAY'
+  309 |     uintptr_t __##_name##_array_alloc[1 + ((sizeof(_type)*(_count))/sizeof(uintptr_t))]; \
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Loading.cpp:368:61: note: implicit use of 'this' pointer is only allowed within the evaluation of a call to a 'constexpr' member function
+  368 |         STACK_ALLOC_OVERFLOW_SAFE_ARRAY(DOFInfo, dofImages, _newImages.count());
+      |                                                             ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Loading.cpp:722:24: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  722 |         uint8_t buffer[sizeof(dof_ioctl_data_t) + dofs.count()*sizeof(dof_helper_t)];
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Loading.cpp:722:51: note: function parameter 'dofs' with unknown value cannot be used in a constant expression
+  722 |         uint8_t buffer[sizeof(dof_ioctl_data_t) + dofs.count()*sizeof(dof_helper_t)];
+      |                                                   ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Loading.cpp:711:49: note: declared here
+  711 | void Loader::registerDOFs(const Array<DOFInfo>& dofs)
+      |                                                 ^
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/bsdthread_terminate.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/disable_threadsignal.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_canceled.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_chdir.c.o
+/home/runner/work/darling/darling/src/external/dyld/dyld3/MachOAnalyzer.cpp:1454:56: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1454 |     BLOCK_ACCCESSIBLE_ARRAY(SegmentInfo, segmentsInfo, leInfo.layout.lastSegIndex+1);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/MachOAnalyzer.cpp:1454:56: note: read of non-constexpr variable 'leInfo' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/MachOAnalyzer.cpp:1449:18: note: declared here
+ 1449 |     LinkEditInfo leInfo;
+      |                  ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/MachOAnalyzer.cpp:1932:56: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 1932 |     BLOCK_ACCCESSIBLE_ARRAY(SegmentInfo, segmentsInfo, leInfo.layout.lastSegIndex+1);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/MachOAnalyzer.cpp:1932:56: note: read of non-constexpr variable 'leInfo' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/MachOAnalyzer.cpp:1927:18: note: declared here
+ 1927 |     LinkEditInfo leInfo;
+      |                  ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/MachOAnalyzer.cpp:2326:56: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2326 |     BLOCK_ACCCESSIBLE_ARRAY(SegmentInfo, segmentsInfo, leInfo.layout.lastSegIndex+1);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/MachOAnalyzer.cpp:2326:56: note: read of non-constexpr variable 'leInfo' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/MachOAnalyzer.cpp:2321:18: note: declared here
+ 2321 |     LinkEditInfo leInfo;
+      |                  ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/MachOAnalyzer.cpp:2589:56: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2589 |     BLOCK_ACCCESSIBLE_ARRAY(SegmentInfo, segmentsInfo, leInfo.layout.lastSegIndex+1);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/MachOAnalyzer.cpp:2589:56: note: read of non-constexpr variable 'leInfo' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/MachOAnalyzer.cpp:2584:18: note: declared here
+ 2584 |     LinkEditInfo leInfo;
+      |                  ^
+/home/runner/work/darling/darling/src/external/dyld/dyld3/MachOAnalyzer.cpp:2714:56: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+ 2714 |     BLOCK_ACCCESSIBLE_ARRAY(SegmentInfo, segmentsInfo, leInfo.layout.lastSegIndex+1);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/Array.h:317:35: note: expanded from macro 'BLOCK_ACCCESSIBLE_ARRAY'
+  317 |     _type __##_name##_array_alloc[_count]; \
+      |                                   ^~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/MachOAnalyzer.cpp:2714:56: note: read of non-constexpr variable 'leInfo' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/MachOAnalyzer.cpp:2709:18: note: declared here
+ 2709 |     LinkEditInfo leInfo;
+      |                  ^
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_fchdir.c.o
+4 warnings generated.
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/mach_port_xtrace_mig.dir/mach/mach_portXtraceMig.c.o
+[ 39%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_kill.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/pthread_markcancel.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/workq_kernreturn.c.o
+[ 40%] Linking C shared library libmach_port_xtrace_mig.dylib
+In file included from /home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/bsdthread/workq_kernreturn.c:21:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/xnu_syscall/mach/impl/mach_traps.h:8:42: warning: redefinition of typedef 'voucher_mach_msg_state_t' is a C11 feature [-Wtypedef-redefinition]
+    8 | typedef struct voucher_mach_msg_state_s *voucher_mach_msg_state_t;
+      |                                          ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/mach.h:158:42: note: previous definition is here
+  158 | typedef struct voucher_mach_msg_state_s *voucher_mach_msg_state_t;
+      |                                          ^
+[ 40%] Built target mach_port_xtrace_mig
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/bsdthread/workq_open.c.o
+1 warning generated.
+[ 40%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/MachOFile.cpp.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/conf/fpathconf.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/conf/pathconf.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/dirent/getdirentries.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/fcntl/fcntl.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/fcntl/open.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/fcntl/openat.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/guarded/change_fdguard_np.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/guarded/guarded_close_np.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/guarded/guarded_kqueue_np.c.o
+[ 40%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/MachOLoaded.cpp.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/guarded/guarded_open_np.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/hfs/stub.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/ioctl/ioctl.c.o
+In file included from /home/runner/work/darling/darling/src/external/dyld/dyld3/MachOLoaded.cpp:38:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccdigest.h:32:33: warning: 'transparent_union' attribute ignored [-Wignored-attributes]
+   32 | } ccdigest_ctx_t __attribute__((transparent_union));
+      |                                 ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/corecrypto/ccdigest.h:54:35: warning: 'transparent_union' attribute ignored [-Wignored-attributes]
+   54 | } ccdigest_state_t __attribute__((transparent_union));
+      |                                   ^
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/kqueue/kevent.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/kqueue/kevent64.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/kqueue/kevent_qos.c.o
+5 warnings generated.
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/mach_voucher_xtrace_mig.dir/mach/mach_voucherXtraceMig.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/kqueue/kqueue.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/abort_with_payload.c.o
+[ 40%] Linking C shared library libmach_voucher_xtrace_mig.dylib
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/mremap_encrypted.c.o
+[ 40%] Built target mach_voucher_xtrace_mig
+[ 40%] Building CXX object src/external/dyld/CMakeFiles/system_dyld_obj.dir/dyld3/PathOverrides.cpp.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/clonefile.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/csops.c.o
+[ 40%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation_dyld.dir/src/xnu_syscall/bsd/impl/misc/csrctl.c.o
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:109:17: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  109 |     char buffer[allocSize];
+      |                 ^~~~~~~~~
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:109:17: note: read of non-const variable 'allocSize' is not allowed in a constant expression
+/home/runner/work/darling/darling/src/external/dyld/dyld3/PathOverrides.cpp:108:12: note: declared here
+  108 |     size_t allocSize = strlen(key)

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Inspect a signed system-layout stage or rehearse its files in a temporary tree.
+"""Check guest startup files, inspect a signed system stage or rehearse its files.
 
-Neither command installs into the supplied runtime or starts a guest. File
-rehearsal is host evidence only; the receipt always leaves runtime unqualified.
+All commands run on the host and leave the supplied runtime unchanged.
+The receipt always leaves runtime unqualified.
 """
 import argparse
 import hashlib
@@ -17,11 +17,16 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
+if __name__ == '__main__':
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pam_policy
+from manifest import GUEST_LIBRARIES, SHELLSPAWN_PLIST, STARTUP_LIBRARIES, check_shellspawn_plist
 
 
 REQUIRED_FILES = ('usr/bin/sudo', 'usr/sbin/visudo', 'etc/sudoers', 'etc/sudo.conf')
 DYLIB_COMMANDS = (0xC, 0x80000018, 0x8000001F, 0x80000023)
+LC_LOAD_DYLINKER, LC_ID_DYLINKER = 0xE, 0xF
+DYLD = '/usr/lib/dyld'
 FAT_FORMATS = {
     b'\xca\xfe\xba\xbe': ('>', False), b'\xbe\xba\xfe\xca': ('<', False),
     b'\xca\xfe\xba\xbf': ('>', True), b'\xbf\xba\xfe\xca': ('<', True),
@@ -96,6 +101,9 @@ def virtual_file(roots, name):
             path, resolved = resolve_in_root(root, name)
             return label, path, resolved
         except FileNotFoundError:
+            if len(roots) == 1:
+                # Keep the missing symlink target for runtime-only diagnostics.
+                raise
             pass
     raise FileNotFoundError(f'Missing guest dependency: {name}')
 
@@ -140,7 +148,12 @@ def x86_64_slice(data, path):
 
 def linked_images(path):
     """Read x86_64 load commands from a thin or universal public Mach-O image."""
-    data = x86_64_slice(path.read_bytes(), path)
+    return image_metadata(path.read_bytes(), path)['loads']
+
+
+def image_metadata(contents, path):
+    """Read image type, install name, dynamic linker and dylib load commands."""
+    data = x86_64_slice(contents, path)
     if len(data) < 32 or data[:4] != b'\xcf\xfa\xed\xfe':
         raise ValueError(f'Expected a thin x86_64 Mach-O image: {path}')
     header = struct.unpack_from('<8I', data)
@@ -149,36 +162,63 @@ def linked_images(path):
         raise ValueError(f'Invalid Mach-O header: {path}')
     offset = 32
     dependencies = []
+    install_name = None
+    linker = {}
     for unused in range(header[4]):
         if offset + 8 > end:
             raise ValueError(f'Truncated Mach-O load command: {path}')
         command, size = struct.unpack_from('<II', data, offset)
         if size < 8 or size % 4 or offset + size > end:
             raise ValueError(f'Invalid Mach-O load command size: {path}')
-        if command in DYLIB_COMMANDS:
-            if size < 24:
-                raise ValueError(f'Truncated dylib command: {path}')
+        is_linker = command in (LC_LOAD_DYLINKER, LC_ID_DYLINKER)
+        if is_linker or command in DYLIB_COMMANDS or command == 0xD:  # LC_ID_DYLIB
+            minimum = 12 if is_linker else 24
+            if size < minimum:
+                raise ValueError(f'Truncated Mach-O name command: {path}')
             start = struct.unpack_from('<I', data, offset + 8)[0]
-            if not 24 <= start < size:
-                raise ValueError(f'Invalid dylib name offset: {path}')
+            if not minimum <= start < size:
+                raise ValueError(f'Invalid Mach-O name offset: {path}')
             raw = data[offset + start:offset + size]
             if b'\0' not in raw:
-                raise ValueError(f'Unterminated dylib name: {path}')
+                raise ValueError(f'Unterminated Mach-O name: {path}')
             name = raw.split(b'\0', 1)[0].decode('utf-8')
             if not name:
-                raise ValueError(f'Empty dylib name: {path}')
-            dependencies.append(name)
+                raise ValueError(f'Empty Mach-O name: {path}')
+            if is_linker:
+                if command in linker:
+                    raise ValueError(f'Duplicate dynamic linker command: {path}')
+                linker[command] = name
+            elif command == 0xD:
+                if install_name is not None:
+                    raise ValueError(f'Duplicate Mach-O dylib identity: {path}')
+                install_name = name
+            else:
+                dependencies.append(name)
         offset += size
     if offset != end:
         raise ValueError(f'Mach-O load-command count differs from size: {path}')
-    return dependencies
+    return {'filetype': header[3], 'install_name': install_name, 'loads': dependencies,
+            'dylinker': linker.get(LC_LOAD_DYLINKER), 'dylinker_id': linker.get(LC_ID_DYLINKER)}
+
+
+def runtime_image(contents, name):
+    """Match the pinned dynamic executables and their loader in the guest namespace."""
+    info = image_metadata(contents, name)
+    executable = info['filetype'] == 2  # MH_EXECUTE
+    loader = info['filetype'] == 7  # MH_DYLINKER
+    if loader != (name == DYLD) or (name.startswith(('/usr/bin/', '/usr/sbin/')) and not executable):
+        raise ValueError(f'Unexpected guest image type: {name}')
+    if (info['dylinker'] != (DYLD if executable else None) or
+            info['dylinker_id'] != (DYLD if loader else None)):
+        raise ValueError(f'Unexpected dynamic linker command: {name}')
+    return info
 
 
 def inspect(stage, runtime, build, services):
     files = inventory(stage)
     blockers = []
     receipt = {'format': 1, 'kind': 'sudo-system-delivery', 'guest_execution': False,
-               'replacement_qualified': False, 'files': files, 'dependencies': {},
+               'replacement_qualified': False, 'files': files,
                'pam_services': {}, 'blockers': blockers}
     configuration = json.loads((build / 'build-configuration.json').read_text())
     if configuration.get('format') != 1 or configuration.get('layout') != 'system':
@@ -285,6 +325,46 @@ def inspect(stage, runtime, build, services):
         except (OSError, ValueError) as error:
             blockers.append(str(error))
 
+    receipt['dependencies'] = inspect_dependencies(roots, pending, blockers)
+    startup = inspect_startup(runtime)
+    receipt['startup_dependencies'] = startup['dependencies']
+    receipt['shellspawn_plist'] = startup['shellspawn_plist']
+    blockers.extend('Guest startup: ' + reason for reason in startup['blockers'])
+    return receipt
+
+
+def inspect_startup(runtime):
+    """Inspect the pre-install commands without consulting any staged files."""
+    blockers = []
+    dependencies = inspect_dependencies([('runtime', runtime)], STARTUP_LIBRARIES, blockers)
+    service = None
+    try:
+        path, resolved = resolve_in_root(runtime, SHELLSPAWN_PLIST)
+        checksum = digest(path)
+        check_shellspawn_plist(checksum)
+        service = {'path': resolved, 'sha256': checksum}
+    except (OSError, ValueError) as error:
+        blockers.append(f'{SHELLSPAWN_PLIST}: {error}')
+    return {'format': 1, 'kind': 'sudo-guest-startup-inputs', 'guest_execution': False,
+            'shellspawn_plist': service,
+            'replacement_qualified': False, 'dependencies': dependencies, 'blockers': blockers}
+
+
+def check_guest_identity(name, info):
+    """Check the requested guest path, including when it resolves through a link."""
+    kind = 2 if name in STARTUP_LIBRARIES else 7 if name == DYLD else 6
+    if info['filetype'] != kind or info['install_name'] != (name if kind == 6 else None):
+        raise ValueError('Unexpected guest image type or install name: ' + name)
+
+
+def check_startup_loads(name, loads):
+    if not set(loads).issuperset(STARTUP_LIBRARIES.get(name, ())):
+        raise ValueError('Guest command lacks a required library load: ' + name)
+
+
+def inspect_dependencies(roots, names, blockers):
+    pending = list(names)
+    records = {}
     seen = set()
     while pending:
         name = pending.pop(0)
@@ -295,9 +375,21 @@ def inspect(stage, runtime, build, services):
             raise ValueError('Dependency closure exceeds the inspection bound')
         try:
             label, path, resolved = virtual_file(roots, name)
-            dependencies = linked_images(path)
-            receipt['dependencies'][name] = {'source': label, 'path': resolved,
-                                             'sha256': digest(path), 'loads': dependencies}
+            info = runtime_image(path.read_bytes(), name)
+            if name in GUEST_LIBRARIES or name in STARTUP_LIBRARIES or name == DYLD:
+                check_guest_identity(name, info)
+            if name in STARTUP_LIBRARIES:
+                if not path.stat().st_mode & 0o111:
+                    raise ValueError(f'Guest command has no execute bits: {name}')
+                check_startup_loads(name, info['loads'])
+            dependencies = info['loads']
+            records[name] = {'source': label, 'path': resolved, 'sha256': digest(path),
+                             'loads': dependencies}
+            if info['dylinker']:
+                records[name]['dylinker'] = info['dylinker']
+                pending.append(info['dylinker'])
+            if info['dylinker_id']:
+                records[name]['dylinker_id'] = info['dylinker_id']
             for dependency in dependencies:
                 if dependency.startswith('@loader_path/'):
                     dependency = posixpath.normpath(posixpath.dirname(resolved) + '/' + dependency[13:])
@@ -305,8 +397,8 @@ def inspect(stage, runtime, build, services):
                     raise ValueError(f'Unresolved contextual dependency {dependency} in {name}')
                 pending.append(dependency)
         except (OSError, ValueError, UnicodeError) as error:
-            blockers.append(str(error))
-    return receipt
+            blockers.append(f'{name}: {error}' if name in STARTUP_LIBRARIES else str(error))
+    return records
 
 
 def copy_object(source, target):
@@ -392,15 +484,21 @@ def rehearse(stage):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('inspect', 'rehearse-files'))
-    parser.add_argument('--stage', type=Path, required=True)
+    parser.add_argument('command', choices=('inspect', 'inspect-startup', 'rehearse-files'))
+    parser.add_argument('--stage', type=Path)
     parser.add_argument('--runtime-root', type=Path)
     parser.add_argument('--build', type=Path)
     parser.add_argument('--pam-service', action='append', default=[])
     args = parser.parse_args()
-    if not args.stage.is_dir():
+    if args.command == 'inspect-startup':
+        if not args.runtime_root or not args.runtime_root.is_dir():
+            parser.error('inspect-startup requires an existing --runtime-root')
+        if args.stage or args.build or args.pam_service:
+            parser.error('inspect-startup accepts only --runtime-root')
+        receipt = inspect_startup(args.runtime_root.resolve())
+    elif not args.stage or not args.stage.is_dir():
         parser.error('--stage must be an existing stage directory')
-    if args.command == 'inspect':
+    elif args.command == 'inspect':
         if args.build is None or args.runtime_root is None:
             parser.error('inspect requires --build and --runtime-root')
         receipt = inspect(args.stage.resolve(), args.runtime_root.resolve(), args.build.resolve(),

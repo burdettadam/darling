@@ -1,0 +1,16 @@
+{
+  "chunk_count": 69,
+  "decoded_characters": 3270101,
+  "head_sha": "a7bcbc42cdd1ec2a6c9fdee29c39be570b5f7b7c",
+  "job_id": 145591692638,
+  "leading_utf8_bom": true,
+  "line_count": 4041,
+  "log_bytes": 3270187,
+  "log_fetch_count": 1,
+  "log_representation": "UTF-8 encoding of returned decoded log string; leading BOM preserved",
+  "log_sha256": "2c14b8f2ddfe2f03c5b6f4ca218418e08e322adf88f6dd98b7f4685b34b64dc2",
+  "log_tool": "github_fetch_workflow_job_logs",
+  "repository": "burdettadam/darling",
+  "run_attempt": 1,
+  "run_id": 47493625695
+}

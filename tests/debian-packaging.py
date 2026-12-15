@@ -86,6 +86,30 @@ class Packaging(unittest.TestCase):
         payload = self.root / 'debian/darling-core-native/usr/share/darling-fixture/core_native'
         self.assertTrue(payload.is_file(), 'dh_install omitted the native payload')
 
+    def test_normal_core_metadata_programs_and_triggers_reach_package(self):
+        # Exercise real debhelper source selection, including the supplemental
+        # files outside component staging and the normal maintainer hooks.
+        sources = ('tools/shutdown-user.sh', 'tools/debian/finalize-guest-metadata.py',
+                   'cmake/guest-metadata-payloads.py')
+        for name in sources:
+            target = self.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, target)
+        self.install_script()
+        result = self.make('override_dh_auto_install-indep')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        result = self.run_command('dh_install', '-pdarling-core', '--sourcedir=debian/tmp')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        package = self.root / 'debian/darling-core'
+        for name in sources:
+            target = package / 'usr/lib/darling' / Path(name).name
+            self.assertEqual(target.read_bytes(), (ROOT / name).read_bytes())
+        result = self.run_command('dh_installdeb', '-pdarling-core')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        for name in ('postinst', 'prerm', 'postrm', 'triggers'):
+            self.assertEqual((package / 'DEBIAN' / name).read_bytes(),
+                             (ROOT / ('debian/darling-core.' + name)).read_bytes())
+
     def test_only_the_native_package_is_architecture_specific(self):
         packages = {}
         for stanza in (self.root / 'debian/control').read_text().split('\n\n'):

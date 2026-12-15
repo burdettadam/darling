@@ -1,0 +1,15 @@
+{
+  "inputs": [
+    "src/diskutil/CMakeLists.txt",
+    "src/diskutil/diskutil",
+    "src/ditto/CMakeLists.txt",
+    "src/unxip/CMakeLists.txt",
+    "src/unxip/unxip",
+    "src/xtrace/CMakeLists.txt",
+    "src/xtrace/xtrace"
+  ],
+  "already_bound": [
+    "src/xtrace/CMakeLists.txt"
+  ],
+  "owner": "root agent; this unit does not edit runner or registries"
+}

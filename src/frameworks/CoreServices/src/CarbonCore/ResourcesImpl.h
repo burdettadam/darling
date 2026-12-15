@@ -49,6 +49,9 @@ public:
 		~ResourceData();
 
 		Handle getHandle();
+		// Fills the handle again if it was emptied (EmptyHandle) or made empty by SetResLoad(false)
+		void load();
+		void flipLoadedData();
 		void releaseHandle(bool freeMemory);
 		void dataChanged();
 private:
@@ -70,11 +73,14 @@ private:
 	ResourceData* dataByHandle(Handle h);
 	std::unordered_map<Handle, ResourceData*>& handleMap() { return m_handleMap; }
 
+	const std::string& file() const { return m_file; }
+
 	void save();
 	void add(ResType type, ResID id, const char* name, Handle data);
 	void remove(Handle data);
 
 	static void setCreateHandles(bool create);
+	static bool createHandles();
 private:
 	void loadResources();
 	void loadResources(const uint8_t* mem, size_t length);

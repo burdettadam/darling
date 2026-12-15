@@ -1,0 +1,133 @@
+{
+  "normal_source": "/workspace/scratch/77906fa79d60/normal-cli-source",
+  "normal_build": "/workspace/scratch/77906fa79d60/normal-cli-build",
+  "jobs": 2,
+  "reserve_bytes": 3221225472,
+  "commands": [
+    {
+      "name": "01-configure",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/77906fa79d60/normal-cli-source",
+        "-B",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "-DHOST_CC:FILEPATH=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "02-native-targets",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--parallel",
+        "2",
+        "--target",
+        "darlingserver",
+        "mldr"
+      ],
+      "timeout_seconds": 900
+    },
+    {
+      "name": "03-guest-library-targets",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--parallel",
+        "2",
+        "--target",
+        "system_kernel",
+        "system_info",
+        "system_dnssd"
+      ],
+      "timeout_seconds": 1500
+    },
+    {
+      "name": "04-focused-test-targets",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--parallel",
+        "2",
+        "--target",
+        "mldr_exec_policy_test",
+        "dserver_blocking_offload_test",
+        "dserver_microthread_migration_test",
+        "dserver_process_info_test",
+        "dserver_credential_pairs_test"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "05-selected-registration",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--show-only=json-v1",
+        "-R",
+        "^(mldr_exec_policy|mldr_exec_transition|mldr_xnu_exec_transition|darlingserver_blocking_offload|darlingserver_microthread_migration|darlingserver_process_info|xnu_process_info_credentials|darlingserver_credential_pairs|xnu_credential_pairs_client|darlingserver_exec_attempts|darlingserver_exec_protocol_transport)$"
+      ],
+      "timeout_seconds": 30
+    },
+    {
+      "name": "06-focused-ctests",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--output-on-failure",
+        "--no-tests=error",
+        "--stop-on-failure",
+        "--timeout",
+        "120",
+        "--parallel",
+        "2",
+        "-R",
+        "^(mldr_exec_policy|mldr_exec_transition|mldr_xnu_exec_transition|darlingserver_blocking_offload|darlingserver_microthread_migration|darlingserver_process_info|xnu_process_info_credentials|darlingserver_credential_pairs|xnu_credential_pairs_client|darlingserver_exec_attempts|darlingserver_exec_protocol_transport)$",
+        "--output-junit",
+        "/workspace/scratch/79e0bb195ad2/main-merge-normal/attempt-1/focused-tests.xml"
+      ],
+      "timeout_seconds": 450
+    }
+  ],
+  "tests": [
+    "mldr_exec_policy",
+    "mldr_exec_transition",
+    "mldr_xnu_exec_transition",
+    "darlingserver_blocking_offload",
+    "darlingserver_microthread_migration",
+    "darlingserver_process_info",
+    "xnu_process_info_credentials",
+    "darlingserver_credential_pairs",
+    "xnu_credential_pairs_client",
+    "darlingserver_exec_attempts",
+    "darlingserver_exec_protocol_transport"
+  ],
+  "test_targets": [
+    "mldr_exec_policy_test",
+    "dserver_blocking_offload_test",
+    "dserver_microthread_migration_test",
+    "dserver_process_info_test",
+    "dserver_credential_pairs_test"
+  ],
+  "excluded_providers": [
+    "src/external/WebKit",
+    "src/external/iokitd",
+    "src/external/metal",
+    "src/external/swift"
+  ],
+  "exclusions": [
+    "No full CLI build or install",
+    "No guest/hosted runs",
+    "No broad log validation or old-log audit",
+    "No native StackPool failure handling or held libkqueue receipt validation",
+    "No protected/startup rerun: corresponding actual startup and reader files unchanged in the server merge"
+  ],
+  "configuration_note": "Reuse normal CMake cache and compilers; bind HOST_CC explicitly so paired XNU CTests use the same normal Clang.",
+  "source_note": "The runner does not change source checkouts. Every initialized selected provider must exactly match the frozen root Gitlink."
+}

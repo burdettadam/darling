@@ -1,0 +1,535 @@
+{
+  "inventory_scope": "Unit-owned files and direct resolver/new-fixture inputs, plus focused existing fixture files. This does not inventory all transitive compiler or system headers, or all production sources compiled by the existing drivers. Matching component revisions are recorded separately.",
+  "before": [
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/CMakeLists.txt",
+      "role": "unit-owned",
+      "bytes": 22615,
+      "sha256": "2d0fb874cef856c79e0c092379e3d756d2bd6af4a5d3f089ae62cffe5073f885"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/include/linux_premigration/vchroot_expand.h",
+      "role": "unit-owned",
+      "bytes": 2067,
+      "sha256": "6f4f437041caae098c08abb340d0ea8cc95a1d2e3c1a5f354aaed229c5187ea2"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/linux_premigration/name_equivalence.c",
+      "role": "focused-fixture-input",
+      "bytes": 6762,
+      "sha256": "3b04af81f9710d08718cdce7a8a00923cfabc0d35296cf41fff0c483132ed098"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/linux_premigration/name_equivalence.h",
+      "role": "focused-fixture-input",
+      "bytes": 469,
+      "sha256": "b489b314b15a9397b37a295b8da9f0651b1f7ff4f72f0c68be05de08798cefcd"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/linux_premigration/unicode_decomposition.h",
+      "role": "focused-fixture-input",
+      "bytes": 81060,
+      "sha256": "831adf1e7c1f01734a2809777700b58d2db59d9f8828de739afa95a12295347f"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/linux_premigration/vchroot_userspace.c",
+      "role": "unit-owned",
+      "bytes": 46228,
+      "sha256": "eaaf1672902aeb82e0a83698f6c00632cbfbdbd7a34ccfb8c143d362cc821d25"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/metadata-mutations/CMakeLists.txt",
+      "role": "focused-fixture-input",
+      "bytes": 940,
+      "sha256": "0e5149e60920f134dfce8e7ca46b2a45ddfbb1e9857f8a907a56780c08191cc2"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/metadata-mutations/README.md",
+      "role": "focused-fixture-input",
+      "bytes": 6147,
+      "sha256": "8d909900256b3205070c3298d039de2873dd36c4c3f04520d2bcedb33417d490"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/metadata-mutations/host.c",
+      "role": "unit-owned",
+      "bytes": 30495,
+      "sha256": "898d1f6faf7216784049b4be8bb4ccbc3a284e0002b74427d74074f51718dae7"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/metadata-mutations/run-host.py",
+      "role": "focused-fixture-input",
+      "bytes": 6266,
+      "sha256": "59456351b4504dacb8f4f28e1400025308e76d11a812b0bf6a749948cd431ec2"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/ownership-inputs/CMakeLists.txt",
+      "role": "focused-fixture-input",
+      "bytes": 915,
+      "sha256": "612bb31dc7d13af719ee72f42bbae57561a765adbd73f600448a747c0ad83dbb"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/ownership-inputs/README.md",
+      "role": "focused-fixture-input",
+      "bytes": 11380,
+      "sha256": "f5de1fe600d603fd6d20cf6026ef8b868ee878cd76a7a14e3ed48ef581c92485"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/ownership-inputs/include/os/tsd.h",
+      "role": "focused-fixture-input",
+      "bytes": 151,
+      "sha256": "958490b07ca405ce19991e5e3e11335027fde471e2e467969b3be2a88bdda260"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/ownership-inputs/include/pthread/tsd_private.h",
+      "role": "focused-fixture-input",
+      "bytes": 250,
+      "sha256": "829f89100da15e2750a6e2b0608ab2f8612ac3118b9f861014e3d4cd9743c798"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/ownership-inputs/inputs.c",
+      "role": "focused-fixture-input",
+      "bytes": 16397,
+      "sha256": "d9455c43d7dd6fcd7c9e26ebe3e7b803f6895f6ad4905570774baa5942d9c6ed"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/ownership-inputs/resolver.c",
+      "role": "focused-fixture-input",
+      "bytes": 350,
+      "sha256": "f8c5b7aa9e87861d5a11609890b1ecee77a8fe8feb81869173b7cdad4769631f"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/ownership-inputs/run-host.sh",
+      "role": "focused-fixture-input",
+      "bytes": 2451,
+      "sha256": "49caba654fa4febd8d9129628d7f92402dfff89e263492e6b5c146b767f41a2a"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/shared-path-operations/CMakeLists.txt",
+      "role": "focused-fixture-input",
+      "bytes": 961,
+      "sha256": "f99eb45b2ed59b29b49a524b18cedc6235765174f510d0685112c7c19def5715"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/shared-path-operations/README.md",
+      "role": "focused-fixture-input",
+      "bytes": 6650,
+      "sha256": "999c4e3346ea8f5a9a07c3005bc4534923092213c64fd686a74607c7fa1bca87"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/shared-path-operations/host.c",
+      "role": "focused-fixture-input",
+      "bytes": 12167,
+      "sha256": "07cd975c7194c8140319af1745ce6a21d1d7a3599cce6151ec9e4c1907411e24"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/shared-path-operations/mount-controls.c",
+      "role": "focused-fixture-input",
+      "bytes": 2535,
+      "sha256": "ad854cc64e35e7a0c47eb4ebfbb9b182719763da373d112f30e1cc3646a26190"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/shared-path-operations/mount-source.py",
+      "role": "focused-fixture-input",
+      "bytes": 1419,
+      "sha256": "094d255fc5f3923a5b86c6562274b84a1465b675d944c199d7ff0dac9ead3241"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/shared-path-operations/run-host.sh",
+      "role": "focused-fixture-input",
+      "bytes": 2495,
+      "sha256": "63e49c63411e6536277773258be4d4bcfc9499949f947b7b1bf4a60387dc457d"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-ancestors/CMakeLists.txt",
+      "role": "unit-owned",
+      "bytes": 762,
+      "sha256": "327c0cef58e063a6350050db1defedc65ad29bbfee1b4fff2f688f5319c6f959"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-ancestors/README.md",
+      "role": "unit-owned",
+      "bytes": 7161,
+      "sha256": "9c5b32331075ff00b6864cc7b6b194fce4e75355b3ce4220ce00a6a7fdc9ea31"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-ancestors/host.c",
+      "role": "unit-owned",
+      "bytes": 17081,
+      "sha256": "b4a6dc0834343528cf2c9b3eff6772994d8638f81559eeadb394fa0f78747617"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-ancestors/run-host.py",
+      "role": "unit-owned",
+      "bytes": 2845,
+      "sha256": "4d59a66611555a5283198764d87f369cd1524e2a3bc6f3b847b842d6f4ebedc5"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-fastpath-equiv.c",
+      "role": "focused-fixture-input",
+      "bytes": 20853,
+      "sha256": "f3df7ba8cd2998907aa85a5877c88d161ae67795553f7de77aba517badd8f957"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-object/CMakeLists.txt",
+      "role": "focused-fixture-input",
+      "bytes": 762,
+      "sha256": "ac03bf0ce08180b70f5788c11362b6b19e1f265f84c4616bf749db81df3ad7f9"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-object/README.md",
+      "role": "unit-owned",
+      "bytes": 14523,
+      "sha256": "d3ad4d94665848e0414aa4b6650ab9dbaa7a644d80a501685e3f3a94e74712f9"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-object/guest-stat.h",
+      "role": "focused-fixture-input",
+      "bytes": 1124,
+      "sha256": "c04bf4b65f8626fa9183332014376b8e1dcfc508b616406919a1ec4027dc9055"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-object/host.c",
+      "role": "focused-fixture-input",
+      "bytes": 24623,
+      "sha256": "5108fafc501bf7af088960c1418d30300fecc70e67f8de171da3d2890c74b361"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-object/run-host.py",
+      "role": "focused-fixture-input",
+      "bytes": 7421,
+      "sha256": "e8b853a556db20f6ec3be20f673082fed8464c4b2c2bcb0a8d8d67d0e86da567"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot/CMakeLists.txt",
+      "role": "focused-fixture-input",
+      "bytes": 415,
+      "sha256": "788b770bdbec31f54c16d871b076105d5d02e95e4d6fdc6234411376b98d0773"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot/run-host.sh",
+      "role": "focused-fixture-input",
+      "bytes": 588,
+      "sha256": "41a97cb253f536cf3c222816bd53a4a3df3b3f184d0c3954cd6ce33d03f9cb2a"
+    }
+  ],
+  "after": [
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/CMakeLists.txt",
+      "role": "unit-owned",
+      "bytes": 22615,
+      "sha256": "2d0fb874cef856c79e0c092379e3d756d2bd6af4a5d3f089ae62cffe5073f885"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/include/linux_premigration/vchroot_expand.h",
+      "role": "unit-owned",
+      "bytes": 2067,
+      "sha256": "6f4f437041caae098c08abb340d0ea8cc95a1d2e3c1a5f354aaed229c5187ea2"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/linux_premigration/name_equivalence.c",
+      "role": "focused-fixture-input",
+      "bytes": 6762,
+      "sha256": "3b04af81f9710d08718cdce7a8a00923cfabc0d35296cf41fff0c483132ed098"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/linux_premigration/name_equivalence.h",
+      "role": "focused-fixture-input",
+      "bytes": 469,
+      "sha256": "b489b314b15a9397b37a295b8da9f0651b1f7ff4f72f0c68be05de08798cefcd"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/linux_premigration/unicode_decomposition.h",
+      "role": "focused-fixture-input",
+      "bytes": 81060,
+      "sha256": "831adf1e7c1f01734a2809777700b58d2db59d9f8828de739afa95a12295347f"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/linux_premigration/vchroot_userspace.c",
+      "role": "unit-owned",
+      "bytes": 46228,
+      "sha256": "eaaf1672902aeb82e0a83698f6c00632cbfbdbd7a34ccfb8c143d362cc821d25"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/metadata-mutations/CMakeLists.txt",
+      "role": "focused-fixture-input",
+      "bytes": 940,
+      "sha256": "0e5149e60920f134dfce8e7ca46b2a45ddfbb1e9857f8a907a56780c08191cc2"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/metadata-mutations/README.md",
+      "role": "focused-fixture-input",
+      "bytes": 6147,
+      "sha256": "8d909900256b3205070c3298d039de2873dd36c4c3f04520d2bcedb33417d490"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/metadata-mutations/host.c",
+      "role": "unit-owned",
+      "bytes": 30495,
+      "sha256": "898d1f6faf7216784049b4be8bb4ccbc3a284e0002b74427d74074f51718dae7"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/metadata-mutations/run-host.py",
+      "role": "focused-fixture-input",
+      "bytes": 6266,
+      "sha256": "59456351b4504dacb8f4f28e1400025308e76d11a812b0bf6a749948cd431ec2"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/ownership-inputs/CMakeLists.txt",
+      "role": "focused-fixture-input",
+      "bytes": 915,
+      "sha256": "612bb31dc7d13af719ee72f42bbae57561a765adbd73f600448a747c0ad83dbb"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/ownership-inputs/README.md",
+      "role": "focused-fixture-input",
+      "bytes": 11380,
+      "sha256": "f5de1fe600d603fd6d20cf6026ef8b868ee878cd76a7a14e3ed48ef581c92485"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/ownership-inputs/include/os/tsd.h",
+      "role": "focused-fixture-input",
+      "bytes": 151,
+      "sha256": "958490b07ca405ce19991e5e3e11335027fde471e2e467969b3be2a88bdda260"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/ownership-inputs/include/pthread/tsd_private.h",
+      "role": "focused-fixture-input",
+      "bytes": 250,
+      "sha256": "829f89100da15e2750a6e2b0608ab2f8612ac3118b9f861014e3d4cd9743c798"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/ownership-inputs/inputs.c",
+      "role": "focused-fixture-input",
+      "bytes": 16397,
+      "sha256": "d9455c43d7dd6fcd7c9e26ebe3e7b803f6895f6ad4905570774baa5942d9c6ed"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/ownership-inputs/resolver.c",
+      "role": "focused-fixture-input",
+      "bytes": 350,
+      "sha256": "f8c5b7aa9e87861d5a11609890b1ecee77a8fe8feb81869173b7cdad4769631f"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/ownership-inputs/run-host.sh",
+      "role": "focused-fixture-input",
+      "bytes": 2451,
+      "sha256": "49caba654fa4febd8d9129628d7f92402dfff89e263492e6b5c146b767f41a2a"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/shared-path-operations/CMakeLists.txt",
+      "role": "focused-fixture-input",
+      "bytes": 961,
+      "sha256": "f99eb45b2ed59b29b49a524b18cedc6235765174f510d0685112c7c19def5715"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/shared-path-operations/README.md",
+      "role": "focused-fixture-input",
+      "bytes": 6650,
+      "sha256": "999c4e3346ea8f5a9a07c3005bc4534923092213c64fd686a74607c7fa1bca87"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/shared-path-operations/host.c",
+      "role": "focused-fixture-input",
+      "bytes": 12167,
+      "sha256": "07cd975c7194c8140319af1745ce6a21d1d7a3599cce6151ec9e4c1907411e24"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/shared-path-operations/mount-controls.c",
+      "role": "focused-fixture-input",
+      "bytes": 2535,
+      "sha256": "ad854cc64e35e7a0c47eb4ebfbb9b182719763da373d112f30e1cc3646a26190"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/shared-path-operations/mount-source.py",
+      "role": "focused-fixture-input",
+      "bytes": 1419,
+      "sha256": "094d255fc5f3923a5b86c6562274b84a1465b675d944c199d7ff0dac9ead3241"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/shared-path-operations/run-host.sh",
+      "role": "focused-fixture-input",
+      "bytes": 2495,
+      "sha256": "63e49c63411e6536277773258be4d4bcfc9499949f947b7b1bf4a60387dc457d"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-ancestors/CMakeLists.txt",
+      "role": "unit-owned",
+      "bytes": 762,
+      "sha256": "327c0cef58e063a6350050db1defedc65ad29bbfee1b4fff2f688f5319c6f959"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-ancestors/README.md",
+      "role": "unit-owned",
+      "bytes": 7161,
+      "sha256": "9c5b32331075ff00b6864cc7b6b194fce4e75355b3ce4220ce00a6a7fdc9ea31"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-ancestors/host.c",
+      "role": "unit-owned",
+      "bytes": 17081,
+      "sha256": "b4a6dc0834343528cf2c9b3eff6772994d8638f81559eeadb394fa0f78747617"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-ancestors/run-host.py",
+      "role": "unit-owned",
+      "bytes": 2845,
+      "sha256": "4d59a66611555a5283198764d87f369cd1524e2a3bc6f3b847b842d6f4ebedc5"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-fastpath-equiv.c",
+      "role": "focused-fixture-input",
+      "bytes": 20853,
+      "sha256": "f3df7ba8cd2998907aa85a5877c88d161ae67795553f7de77aba517badd8f957"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-object/CMakeLists.txt",
+      "role": "focused-fixture-input",
+      "bytes": 762,
+      "sha256": "ac03bf0ce08180b70f5788c11362b6b19e1f265f84c4616bf749db81df3ad7f9"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-object/README.md",
+      "role": "unit-owned",
+      "bytes": 14523,
+      "sha256": "d3ad4d94665848e0414aa4b6650ab9dbaa7a644d80a501685e3f3a94e74712f9"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-object/guest-stat.h",
+      "role": "focused-fixture-input",
+      "bytes": 1124,
+      "sha256": "c04bf4b65f8626fa9183332014376b8e1dcfc508b616406919a1ec4027dc9055"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-object/host.c",
+      "role": "focused-fixture-input",
+      "bytes": 24623,
+      "sha256": "5108fafc501bf7af088960c1418d30300fecc70e67f8de171da3d2890c74b361"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot-object/run-host.py",
+      "role": "focused-fixture-input",
+      "bytes": 7421,
+      "sha256": "e8b853a556db20f6ec3be20f673082fed8464c4b2c2bcb0a8d8d67d0e86da567"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot/CMakeLists.txt",
+      "role": "focused-fixture-input",
+      "bytes": 415,
+      "sha256": "788b770bdbec31f54c16d871b076105d5d02e95e4d6fdc6234411376b98d0773"
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/tests/vchroot/run-host.sh",
+      "role": "focused-fixture-input",
+      "bytes": 588,
+      "sha256": "41a97cb253f536cf3c222816bd53a4a3df3b3f184d0c3954cd6ce33d03f9cb2a"
+    }
+  ],
+  "source_stable": true,
+  "baseline_production_sources": [
+    {
+      "repository": "xnu",
+      "revision": "25f43c3bf5ae3bbc837f00470883e3bafe9e48b1",
+      "path": "darling/src/libsystem_kernel/emulation/include/linux_premigration/vchroot_expand.h",
+      "bytes": 1799,
+      "sha256": "0e1645082a931cb51830d5234810c140ddb6c8336c41c93d09c6d6f1308f63d4"
+    },
+    {
+      "repository": "xnu",
+      "revision": "25f43c3bf5ae3bbc837f00470883e3bafe9e48b1",
+      "path": "darling/src/libsystem_kernel/emulation/src/linux_premigration/vchroot_userspace.c",
+      "bytes": 37719,
+      "sha256": "30997b2a3c4bcab00a58241b966f7974fcc37bb2705c7b95290ed689aeb35ca7"
+    },
+    {
+      "repository": "xnu",
+      "revision": "25f43c3bf5ae3bbc837f00470883e3bafe9e48b1",
+      "path": "darling/src/libsystem_kernel/emulation/src/linux_premigration/name_equivalence.c",
+      "bytes": 6762,
+      "sha256": "3b04af81f9710d08718cdce7a8a00923cfabc0d35296cf41fff0c483132ed098"
+    },
+    {
+      "repository": "xnu",
+      "revision": "25f43c3bf5ae3bbc837f00470883e3bafe9e48b1",
+      "path": "darling/src/libsystem_kernel/emulation/src/linux_premigration/name_equivalence.h",
+      "bytes": 469,
+      "sha256": "b489b314b15a9397b37a295b8da9f0651b1f7ff4f72f0c68be05de08798cefcd"
+    },
+    {
+      "repository": "xnu",
+      "revision": "25f43c3bf5ae3bbc837f00470883e3bafe9e48b1",
+      "path": "darling/src/libsystem_kernel/emulation/src/linux_premigration/unicode_decomposition.h",
+      "bytes": 81060,
+      "sha256": "831adf1e7c1f01734a2809777700b58d2db59d9f8828de739afa95a12295347f"
+    }
+  ]
+}

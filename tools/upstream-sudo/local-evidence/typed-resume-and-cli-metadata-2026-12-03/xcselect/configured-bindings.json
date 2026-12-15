@@ -1,0 +1,3219 @@
+{
+  "root_predecessor": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "mapping": {
+    "path": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-map-1d8f70d.json",
+    "sha256": "71bb86673fc0f6d227870d348be6c57f5542ec739d9637e88ac920b6fa339843"
+  },
+  "inventory": {
+    "path": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/configured-inventory-1d8f70d.json",
+    "sha256": "0893b172639e612e64bb9b76c2c3309f7722bad2286e8f07662d5ec2141041a9",
+    "root_head": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+    "profile": {
+      "COMPONENTS": "cli",
+      "selected_families": [
+        "cli",
+        "system",
+        "core"
+      ],
+      "architecture": "x86_64",
+      "build_type": "Release",
+      "install_prefix": "/usr",
+      "SWIFT_TOOLCHAIN": false,
+      "ENABLE_METAL": false
+    }
+  },
+  "selected_regular_paths": [
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/xcrun",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/xcrun",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "xcrun::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 23,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/xcode-select",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/xcode-select",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "xcode-select::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 23,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "file",
+      "destination": "/usr/libexec/darling/usr/libexec/darling/clt_install.py",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/xcselect/clt_install.py",
+      "source_exists": true,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": null,
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 24,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/BuildStrings",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/BuildStrings",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "BuildStrings_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/CpMac",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/CpMac",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "CpMac_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/DeRez",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/DeRez",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "DeRez_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/GetFileInfo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/GetFileInfo",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "GetFileInfo_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/MergePef",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/MergePef",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "MergePef_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/MvMac",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/MvMac",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "MvMac_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/ResMerger",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/ResMerger",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ResMerger_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/Rez",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/Rez",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "Rez_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/RezDet",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/RezDet",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "RezDet_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/RezWack",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/RezWack",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "RezWack_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/SetFile",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/SetFile",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "SetFile_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/SplitForks",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/SplitForks",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "SplitForks_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/UnRezWack",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/UnRezWack",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "UnRezWack_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/ar",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/ar",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ar_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/as",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/as",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "as_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/asa",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/asa",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "asa_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/bison",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/bison",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "bison_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/clang",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/clang",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "clang_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/clang++",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/clang++",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "clang++_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/cmpdylib",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/cmpdylib",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "cmpdylib_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/codesign_allocate",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/codesign_allocate",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "codesign_allocate_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/cpp",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/cpp",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "cpp_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/ctags",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/ctags",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ctags_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/ctf_insert",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/ctf_insert",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ctf_insert_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/dsymutil",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/dsymutil",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "dsymutil_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/dwarfdump",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/dwarfdump",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "dwarfdump_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/flex",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/flex",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "flex_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/flex++",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/flex++",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "flex++_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/g++",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/g++",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "g++_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/gatherheaderdoc",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/gatherheaderdoc",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "gatherheaderdoc_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/gcc",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/gcc",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "gcc_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/gcov",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/gcov",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "gcov_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/git",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/git",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "git_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/git-cvsserver",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/git-cvsserver",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "git-cvsserver_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/git-receive-pack",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/git-receive-pack",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "git-receive-pack_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/git-shell",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/git-shell",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "git-shell_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/git-upload-archive",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/git-upload-archive",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "git-upload-archive_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/git-upload-pack",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/git-upload-pack",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "git-upload-pack_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/gm4",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/gm4",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "gm4_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/gnumake",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/gnumake",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "gnumake_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/gperf",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/gperf",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "gperf_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/hdxml2manxml",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/hdxml2manxml",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "hdxml2manxml_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/headerdoc2html",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/headerdoc2html",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "headerdoc2html_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/indent",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/indent",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "indent_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/install_name_tool",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/install_name_tool",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "install_name_tool_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/ld",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/ld",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ld_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/lex",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/lex",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "lex_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/libtool",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/libtool",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "libtool_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/lipo",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/lipo",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "lipo_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/lldb",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/lldb",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "lldb_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/llvm-g++",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/llvm-g++",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "llvm-g++_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/llvm-gcc",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/llvm-gcc",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "llvm-gcc_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/lorder",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/lorder",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "lorder_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/m4",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/m4",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "m4_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/make",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/make",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "make_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/mig",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/mig",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "mig_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/mkdep",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/mkdep",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "mkdep_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/nasm",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/nasm",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "nasm_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/ndisasm",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/ndisasm",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ndisasm_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/nm",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/nm",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "nm_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/nmedit",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/nmedit",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "nmedit_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/objdump",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/objdump",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "objdump_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/otool",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/otool",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "otool_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/pagestuff",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/pagestuff",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "pagestuff_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/ranlib",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/ranlib",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ranlib_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/rebase",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/rebase",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "rebase_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/redo_prebinding",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/redo_prebinding",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "redo_prebinding_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/resolveLinks",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/resolveLinks",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "resolveLinks_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/rpcgen",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/rpcgen",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "rpcgen_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/segedit",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/segedit",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "segedit_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/size",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/size",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "size_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/strings",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/strings",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "strings_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/strip",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/strip",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "strip_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/svn",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/svn",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "svn_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/svnadmin",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/svnadmin",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "svnadmin_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/svndumpfilter",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/svndumpfilter",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "svndumpfilter_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/svnlook",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/svnlook",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "svnlook_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/svnserve",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/svnserve",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "svnserve_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/svnsync",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/svnsync",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "svnsync_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/svnversion",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/svnversion",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "svnversion_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/swift",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/swift",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "swift_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/swiftc",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/swiftc",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "swiftc_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/unifdef",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/unifdef",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "unifdef_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/unifdefall",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/unifdefall",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "unifdefall_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/xml2man",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/xml2man",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "xml2man_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/yacc",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/yacc",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "yacc_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 47,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/agvtool",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/agvtool",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "agvtool_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 62,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/desdp",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/desdp",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "desdp_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 62,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/genstrings",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/genstrings",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "genstrings_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 62,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/ibtool",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/ibtool",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ibtool_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 62,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/ictool",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/ictool",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "ictool_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 62,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/instruments",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/instruments",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "instruments_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 62,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/iprofiler",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/iprofiler",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "iprofiler_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 62,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/opendiff",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/opendiff",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "opendiff_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 62,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/sdef",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/sdef",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "sdef_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 62,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/sdp",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/sdp",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "sdp_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 62,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/xcodebuild",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/xcodebuild",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "xcodebuild_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 62,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/xcscontrol",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/xcscontrol",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "xcscontrol_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 62,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/xcsdiagnose",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/xcsdiagnose",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "xcsdiagnose_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 62,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "component": "cli",
+      "type": "target",
+      "destination": "/usr/libexec/darling/usr/bin/xed",
+      "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/xed",
+      "source_exists": false,
+      "optional": false,
+      "excludes_all": false,
+      "target_id": "xed_shim::@2287a301f78ebabc9807",
+      "origin": [
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 36,
+          "command": "install"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 41,
+          "command": "add_shim"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt",
+          "line": 62,
+          "command": "add_shims"
+        },
+        {
+          "file": "src/xcselect/CMakeLists.txt"
+        }
+      ]
+    }
+  ],
+  "expected_records": {
+    "file": "expected-xcselect-records.json",
+    "sha256": "e77aa365bbac03e72ca75185e2908cf53afd0b091b21d4d03d185a03f46abc5a",
+    "records": 105,
+    "regular_files": 103,
+    "literal_links": 2
+  },
+  "shim_groups": {
+    "0": [
+      "BuildStrings",
+      "CpMac",
+      "DeRez",
+      "GetFileInfo",
+      "MergePef",
+      "MvMac",
+      "ResMerger",
+      "Rez",
+      "RezDet",
+      "RezWack",
+      "SetFile",
+      "SplitForks",
+      "UnRezWack",
+      "ar",
+      "as",
+      "asa",
+      "bison",
+      "clang",
+      "clang++",
+      "cmpdylib",
+      "codesign_allocate",
+      "cpp",
+      "ctags",
+      "ctf_insert",
+      "dsymutil",
+      "dwarfdump",
+      "flex",
+      "flex++",
+      "g++",
+      "gatherheaderdoc",
+      "gcc",
+      "gcov",
+      "git",
+      "git-cvsserver",
+      "git-receive-pack",
+      "git-shell",
+      "git-upload-archive",
+      "git-upload-pack",
+      "gm4",
+      "gnumake",
+      "gperf",
+      "hdxml2manxml",
+      "headerdoc2html",
+      "indent",
+      "install_name_tool",
+      "ld",
+      "lex",
+      "libtool",
+      "lipo",
+      "lldb",
+      "llvm-g++",
+      "llvm-gcc",
+      "lorder",
+      "m4",
+      "make",
+      "mig",
+      "mkdep",
+      "nasm",
+      "ndisasm",
+      "nm",
+      "nmedit",
+      "objdump",
+      "otool",
+      "pagestuff",
+      "ranlib",
+      "rebase",
+      "redo_prebinding",
+      "resolveLinks",
+      "rpcgen",
+      "segedit",
+      "size",
+      "strings",
+      "strip",
+      "svn",
+      "svnadmin",
+      "svndumpfilter",
+      "svnlook",
+      "svnserve",
+      "svnsync",
+      "svnversion",
+      "swift",
+      "swiftc",
+      "unifdef",
+      "unifdefall",
+      "xml2man",
+      "yacc"
+    ],
+    "1": [
+      "agvtool",
+      "desdp",
+      "genstrings",
+      "ibtool",
+      "ictool",
+      "instruments",
+      "iprofiler",
+      "opendiff",
+      "sdef",
+      "sdp",
+      "xcodebuild",
+      "xcscontrol",
+      "xcsdiagnose",
+      "xed"
+    ]
+  },
+  "generated_install_script": {
+    "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/xcselect/cmake_install.cmake",
+    "saved": "configured-cmake_install.cmake",
+    "bytes": 98139,
+    "sha256": "ba5053dacf74128842ad62e16002cb065a850fac316eca552f6dc9fb2d8e302d"
+  },
+  "existing_core_ancestors": [
+    "usr",
+    "usr/bin",
+    "usr/libexec",
+    "usr/libexec/darling"
+  ],
+  "literal_aliases": {
+    "usr/bin/cc": "clang",
+    "usr/bin/c++": "clang++"
+  },
+  "unchanged_already_authored_library": "usr/lib/libxcselect.dylib",
+  "developer_clt_changes": false,
+  "limits": "Configured installation/source binding; no native tool execution or complete normal image claim."
+}

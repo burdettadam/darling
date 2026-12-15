@@ -1,0 +1,14 @@
+{
+  "driver": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+  "preceding_invocation": [
+    "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+    "-std=c++17",
+    "-x",
+    "c++",
+    "-",
+    "-o",
+    "/workspace/scratch/38e1d250c8b3/native-capture-run-47282784141/baseline-cxx"
+  ],
+  "returncode": 1,
+  "meaning": "Actual standard-library C++ link fails when the driver invocation is resolved to clang; no native transition was launched."
+}

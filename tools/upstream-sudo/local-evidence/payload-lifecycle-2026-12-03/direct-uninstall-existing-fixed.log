@@ -1,0 +1,15 @@
+PASS [stuck]: exit 1, 5 shutdown attempts
+PASS [unrelated]: exit 0, 0 shutdown attempts
+PASS [stops]: exit 0, 1 shutdown attempts
+PASS [many]: exit 0, 7 shutdown attempts
+PASS [flap]: exit 1, 5 shutdown attempts
+PASS [mixed]: exit 1, 6 shutdown attempts
+PASS [prefix]: exit 0, 1 shutdown attempts
+PASS [badprefix]: exit 1, 5 shutdown attempts
+PASS [uninstall]: exit 1, nothing removed after a failed shutdown
+PASS [nonroot]: exit 0, 1 darling calls, 0 sudo calls
+PASS [rootless]: exit 0, 1 darling calls, 0 sudo calls
+PASS [otheruser]: exit 0, 0 darling calls, 0 sudo calls
+PASS [escalate]: exit 0, 0 darling calls, 1 sudo calls
+PASS [uninstall-rootless]: exit 0, nothing escalated, 5 removals
+PASS: shutdown-user.sh stops after bounded attempts and only counts a container's launchd

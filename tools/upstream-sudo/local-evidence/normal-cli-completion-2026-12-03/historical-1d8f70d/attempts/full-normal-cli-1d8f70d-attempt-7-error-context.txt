@@ -1,0 +1,36 @@
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_codesigning/CMakeFiles/security_codesigning.dir/lib/SecRequirement.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/KeyItem.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_codesigning/CMakeFiles/security_codesigning.dir/lib/SecStaticCode.cpp.o
+[ 21%] Building C object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/LegacyAPICounts.m.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_codesigning/CMakeFiles/security_codesigning.dir/lib/sigblob.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/Password.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_codesigning/CMakeFiles/security_codesigning.dir/lib/signer.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/Policies.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/security/OSX/libsecurity_codesigning/lib/signer.cpp:47:10: fatal error: 'IOKit/storage/IOStorageDeviceCharacteristics.h' file not found
+   47 | #include <IOKit/storage/IOStorageDeviceCharacteristics.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+gmake[2]: *** [src/external/security/OSX/libsecurity_codesigning/CMakeFiles/security_codesigning.dir/build.make:1143: src/external/security/OSX/libsecurity_codesigning/CMakeFiles/security_codesigning.dir/lib/signer.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:56522: src/external/security/OSX/libsecurity_codesigning/CMakeFiles/security_codesigning.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/PolicyCursor.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/PrimaryKey.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecAccess.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecACL.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecBase.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecCertificate.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecCFTypes.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecExport.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecExternalRep.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecFDERecoveryAsymmetricCrypto.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecIdentity.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecIdentitySearch.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecImport.cpp.o
+[ 21%] Building C object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecImportExport.c.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecImportExportAgg.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecImportExportCrypto.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecImportExportOpenSSH.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecImportExportPem.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecImportExportPkcs8.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecImportExportUtils.cpp.o
+[ 21%] Building CXX object src/external/security/OSX/libsecurity_keychain/CMakeFiles/security_keychain.dir/lib/SecItem.cpp.o

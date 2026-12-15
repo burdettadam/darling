@@ -1,0 +1,14 @@
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_stack_pool_test.dir/host/stack_pool_test.cpp.o
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_stack_pool_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/stack-pool.cpp.o
+[100%] Linking CXX executable dserver_stack_pool_test
+[100%] Built target dserver_stack_pool_test
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_logging_test.dir/host/logging_test.cpp.o
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_logging_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/logging.cpp.o
+[100%] Linking CXX executable dserver_logging_test
+[100%] Built target dserver_logging_test
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_workqueue_prepared_test.dir/host/workqueue_prepared_test.cpp.o
+[100%] Linking CXX executable dserver_workqueue_prepared_test
+[100%] Built target dserver_workqueue_prepared_test
+[100%] Building CXX object server-tests/CMakeFiles/dserver_workqueue_inline_test.dir/host/workqueue_inline_test.cpp.o
+[100%] Linking CXX executable dserver_workqueue_inline_test
+[100%] Built target dserver_workqueue_inline_test

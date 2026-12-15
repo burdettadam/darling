@@ -1,0 +1,31 @@
+{
+  "root": "520b10261e047e182bbf3ffaa1f8f75a7c6e73c6",
+  "server": "7bdf81a3d0cbd0938647a30b3c190e592275ce30",
+  "source_clean": true,
+  "files": [
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/darlingserver/tests/CMakeLists.txt",
+      "saved": "original-tests-CMakeLists.txt",
+      "bytes": 40485,
+      "sha256": "b8529c83755dccf813a1b95635cdea879bc656b5a8f3b245e7014f82cbeccbdd"
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/flags.make",
+      "saved": "original-target-flags.make",
+      "bytes": 4284,
+      "sha256": "6dd7ff8036fd23d6c5c5837f942da003cc46d667c459b7a1db5851cc949aafa3"
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/tests/CMakeFiles/dserver_process_filesystem_test.dir/build.make",
+      "saved": "original-target-build.make",
+      "bytes": 55211,
+      "sha256": "6866367ce45c01288de1dee9b0535c75083c8759c62fdaae51b11779127c8e56"
+    },
+    {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/include/darlingserver/rpc.h",
+      "saved": "original-rpc-public.h",
+      "bytes": 139648,
+      "sha256": "2874871bd8dde020cdc674a80cae1dd39d978e27892a20df0771d83fb5c4a922"
+    }
+  ]
+}

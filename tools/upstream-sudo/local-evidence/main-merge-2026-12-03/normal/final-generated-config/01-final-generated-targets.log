@@ -1,0 +1,130 @@
+[  0%] Built target rtsig
+[  0%] Built target libsimple_darlingserver
+[  0%] Built target generate_dserver_rpc_wrappers
+[  0%] Built target darlingserver_dc_codesign
+[  0%] Built target migcom
+[  0%] Built target rtsig_h
+[  0%] Built target migexe
+[  0%] Built target kernel_mig_generate
+[100%] Built target darlingserver_duct_tape
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/darlingserver.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/server.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/call.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/logging.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/thread.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/kqchan.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/async-writer.cpp.o
+[100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/run-mode.cpp.o
+[100%] Linking CXX executable darlingserver
+[100%] Built target darlingserver
+Built target generate_dserver_rpc_wrappers
+Built target rtsig
+Built target rtsig_h
+Built target mldr_dserver_rpc
+Building C object src/startup/mldr/CMakeFiles/mldr.dir/mldr.c.o
+Building C object src/startup/mldr/CMakeFiles/mldr.dir/interpreter_path.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/mldr.c:548:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:240:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  240 |                 if (__put_user((user_long_t) lr->argv[i], argv++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:14: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                            ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:240:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  240 |                 if (__put_user((user_long_t) lr->argv[i], argv++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:32: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                                              ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:261:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  261 |                 if (__put_user((user_long_t) lr->envp[i], envp++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:14: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                            ^~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:261:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  261 |                 if (__put_user((user_long_t) lr->envp[i], envp++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/startup/mldr/stack.c:47:32: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                                              ^~~~~
+4 warnings generated.
+Linking C executable mldr
+Built target mldr
+[  0%] Built target stuff
+[  0%] Built target x86_64-apple-darwin20-ld
+[  0%] Built target adhoc-sign
+[  0%] Built target migcom
+[  0%] Built target x86_64-apple-darwin20-ar
+[  0%] Built target ranlib
+[  0%] Built target migexe
+[  0%] Built target generate_dserver_rpc_wrappers
+[  0%] Built target rtsig
+[  0%] Built target libsyscall_generate_mig_internal_headers
+[  0%] Built target libc-x86_64
+[  0%] Built target libsyscall_generate_mig_headers
+[  0%] Built target libc-stdio_legacy
+[  0%] Built target libc-compat_legacy
+[  0%] Built target libc-stdlib_legacy
+[  0%] Built target libc-stdtime_legacy
+[  0%] Built target libc-gen_legacy
+[  0%] Built target libc-string_legacy
+[  0%] Built target libc-gdtoa_legacy
+[  0%] Built target libc-regex_legacy
+[  0%] Built target libc-locale_legacy
+[  0%] Built target libc-net_legacy
+[  0%] Built target libc-i386
+[  0%] Built target lipo
+[  0%] Built target rtsig_h
+[  0%] Built target libsimple_darling
+[  0%] Built target system_malloc_obj
+[  0%] Built target kqueue
+[  0%] Built target libsyscall_64
+[ 18%] Built target emulation
+[ 18%] Built target libsyscall_pre1050
+[ 18%] Built target libsyscall_dynamic
+[ 18%] Built target system_pthread_obj
+[ 18%] Built target platform_obj
+[ 18%] Built target platform_x86_64
+[ 18%] Built target libc-db
+[ 18%] Built target libc-compat
+[ 18%] Built target libc-compat_cancelable
+[ 18%] Built target libc-emulated
+[ 54%] Built target libsyscall
+[ 54%] Built target libc-gdtoa
+[ 54%] Built target libc-gen_cancelable
+[ 54%] Built target libc-gen_noinode64
+[ 63%] Built target libc-gen
+[ 63%] Built target libc-gen_extsn
+[ 63%] Built target libc-gen_pre1050
+[ 63%] Built target libc-gmon
+[ 63%] Built target libc-os
+[ 63%] Built target libc-uuid
+[ 63%] Built target libc-util
+[ 63%] Built target libc-stdtime
+[ 72%] Built target libc-string
+[ 72%] Built target libc-sys
+[ 72%] Built target libc-sys_noinode64
+[ 72%] Built target libc-stdlib_cancelable
+[ 72%] Built target libc-stdlib
+[ 72%] Built target libc-stdlib_extsn
+[ 72%] Built target libc-stdio_extsn
+[ 72%] Built target libc-secure
+[ 72%] Built target libc-regex
+[ 72%] Built target libc-posix1e
+[ 81%] Built target libc-stdio
+[ 81%] Built target libc-nls
+[ 81%] Built target libc-net_cancelable
+[ 81%] Built target libc-net
+[ 81%] Built target libc-darwin
+[ 90%] Built target libc-locale
+[100%] Built target system_dyld_obj
+[100%] Built target compiler_rt_x86_64
+[100%] Built target system_malloc_firstpass
+[100%] Built target system_pthread_firstpass
+[100%] Built target platform_firstpass
+[100%] Built target system_dyld_firstpass
+[100%] Built target compiler_rt_firstpass
+[100%] Built target system_c_firstpass
+[100%] Linking C shared library libsystem_kernel.dylib
+[100%] Built target system_kernel

@@ -1,0 +1,145 @@
+diff --git a/cmake/darling_library_directories.cmake b/cmake/darling_library_directories.cmake
+index 2444053b5..e6152605f 100644
+--- a/cmake/darling_library_directories.cmake
++++ b/cmake/darling_library_directories.cmake
+@@ -14,22 +14,13 @@ function(darling_install_guest_library_directories)
+     # Core MIG producers also install under usr/lib/darling/xtrace-mig, even
+     # when the CLI xtrace library is not selected. Core therefore owns its
+     # shared parent. The generated MIG children remain a separate authoring gap.
+-    foreach(path usr/lib usr/lib/system usr/lib/darling)
++    # The core mDNSResponder daemon requires the dbus wrapper in usr/lib/native.
++    # GUI wrappers share that directory when their components are selected.
++    foreach(path usr/lib usr/lib/system usr/lib/darling usr/lib/native)
+         darling_declare_guest_metadata(PATH "${path}" TYPE directory
+             UID 0 GID 0 MODE 0755 COMPONENT core)
+         install(DIRECTORY DESTINATION "libexec/darling/${path}"
+             DIRECTORY_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+             COMPONENT core)
+     endforeach()
+-
+-    # This is the same selection as the dbus wrapper in src/native. It also
+-    # supplies the shared parent for the GUI wrappers when their components
+-    # are selected through the normal component dependency parser.
+-    if(COMPONENT_cli OR COMPONENT_dev_gui_common OR COMPONENT_iokitd)
+-        darling_declare_guest_metadata(PATH usr/lib/native TYPE directory
+-            UID 0 GID 0 MODE 0755 COMPONENT cli_gui_common)
+-        install(DIRECTORY DESTINATION libexec/darling/usr/lib/native
+-            DIRECTORY_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+-            COMPONENT cli_gui_common)
+-    endif()
+ endfunction()
+diff --git a/src/native/CMakeLists.txt b/src/native/CMakeLists.txt
+index c899599e8..c3194d846 100644
+--- a/src/native/CMakeLists.txt
++++ b/src/native/CMakeLists.txt
+@@ -3,18 +3,15 @@ project(native)
+ include(wrap_elf)
+ find_package(PkgConfig QUIET)
+ 
+-# libdbus is used by CLI-side components too: LaunchServices and usernoted
+-# (both in cli_gui_common) and iokitd talk to the host through this wrapper.
++# libdbus is used by the core mDNSResponder daemon, which links this wrapper.
++# LaunchServices, usernoted and iokitd also talk to the host through it.
+ # Components load it through the shared loader in src/libdarlingdbus.
+ # OPTIONAL, because a host without libdbus-1 (a minimal server or cloud VM image) must still run them: the
+ # wrapper opened the library on the first call and aborted when it was missing, so iokitd died at startup
+ # and clients waited indefinitely for IOKit. darling_dbus_available() reports whether the host library
+ # loaded; the loader and iokitd check it before calling anything.
+-if (COMPONENT_cli OR COMPONENT_dev_gui_common OR COMPONENT_iokitd)
+-	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "cli_gui_common")
+-
+-	wrap_elf(dbus libdbus-1.so OPTIONAL darling_dbus_available)
+-endif()
++set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "core")
++wrap_elf(dbus libdbus-1.so OPTIONAL darling_dbus_available)
+ 
+ if (COMPONENT_gui)
+ 	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "gui")
+diff --git a/tests/installed-library-metadata.py b/tests/installed-library-metadata.py
+index 93df6bdd9..d700645ae 100644
+--- a/tests/installed-library-metadata.py
++++ b/tests/installed-library-metadata.py
+@@ -226,10 +226,13 @@ class InstalledLibraryMetadata(unittest.TestCase):
+                         body += command + '\n'
+             if producer == 'xtrace':
+                 body += 'endif()\n'
+-        if cli and macho:
+-            native = (ROOT / 'src/native/CMakeLists.txt').read_text()
+-            dbus_call = next(command for command in commands(native, 'wrap_elf') if command.startswith('wrap_elf(dbus '))
+-            body += 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME cli_gui_common)\n' + dbus_call + '\n'
++        if macho:
++            native = (SOURCE_ROOT / 'src/native/CMakeLists.txt').read_text()
++            # Keep the actual component selection and install owner. Extracting
++            # just the call hid a missing core wrapper from this fixture.
++            start = native.index('# libdbus ')
++            end = native.index('if (COMPONENT_gui)', start)
++            body += native[start:end] + '\n'
+         # An intermediate/library-only build target must not acquire a declaration.
+         body += 'add_darling_library(uninstalled_firstpass)\n'
+         return body
+@@ -240,14 +243,12 @@ class InstalledLibraryMetadata(unittest.TestCase):
+             path = directory + '/' + name
+             result[component][path] = {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'}
+         path = 'usr/lib/native/libdbus.dylib'
+-        result['cli_gui_common'][path] = {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'}
++        result['core'][path] = {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'}
+         for component, (path, target) in ALIASES.items():
+             result[component][path] = {'path': path, 'type': 'symlink', 'uid': 0, 'gid': 0,
+                                        'mode': '0777', 'target': target}
+-        for component, paths in (('core', ('usr/lib', 'usr/lib/system', 'usr/lib/darling')),
+-                                 ('cli_gui_common', ('usr/lib/native',))):
+-            for path in paths:
+-                result[component][path] = {'path': path, 'type': 'directory', 'uid': 0, 'gid': 0, 'mode': '0755'}
++        for path in ('usr/lib', 'usr/lib/system', 'usr/lib/darling', 'usr/lib/native'):
++            result['core'][path] = {'path': path, 'type': 'directory', 'uid': 0, 'gid': 0, 'mode': '0755'}
+         return result
+ 
+     def test_actual_producer_installs_preserve_payloads_components_and_explicit_policy(self):
+@@ -296,7 +297,7 @@ class InstalledLibraryMetadata(unittest.TestCase):
+                             self.assertTrue(stat.S_ISDIR(observed.st_mode))
+                 metadata = destination / 'share/darling/guest-metadata'
+                 self.assertEqual({p.stem for p in metadata.glob('*.json')}, selected)
+-                counts = {'core': 58, 'cli': 5, 'cli_gui_common': 12}
++                counts = {'core': 60, 'cli': 5, 'cli_gui_common': 10}
+                 for owner in selected:
+                     entries = self.fixture.catalog(destination, owner, installed=True)
+                     self.assertEqual(len(entries), counts[owner])
+@@ -465,14 +466,11 @@ class InstalledLibraryMetadata(unittest.TestCase):
+                 project = self.configure(body)
+                 destination = self.fixture.install(project)
+                 catalogs = {p.stem for p in (destination / 'share/darling/guest-metadata').glob('*.json')}
+-                expected = set() if not macho else ({'core'} if component == 'core' else {'core', 'cli_gui_common'})
++                expected = {'core'} if macho else set()
+                 self.assertEqual(catalogs, expected)
+                 if macho:
+                     core = self.fixture.catalog(destination, 'core', installed=True)
+-                    self.assertEqual(set(core), {'usr/lib', 'usr/lib/system', 'usr/lib/darling'})
+-                    if 'cli_gui_common' in catalogs:
+-                        native = self.fixture.catalog(destination, 'cli_gui_common', installed=True)
+-                        self.assertEqual(set(native), {'usr/lib/native'})
++                    self.assertEqual(set(core), {'usr/lib', 'usr/lib/system', 'usr/lib/darling', 'usr/lib/native'})
+                     for owner in catalogs:
+                         for path, entry in self.fixture.catalog(destination, owner, installed=True).items():
+                             self.assertEqual((entry['uid'], entry['gid'], entry['mode']), (0, 0, '0755'))
+@@ -487,7 +485,7 @@ class InstalledLibraryMetadata(unittest.TestCase):
+                 self.configure(setup + body, expect=False)
+ 
+     def test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries(self):
+-        for cli, x86, macho, count in ((False, True, True, 58), (True, False, True, 74), (True, True, False, 42)):
++        for cli, x86, macho, count in ((False, True, True, 60), (True, False, True, 74), (True, True, False, 42)):
+             with self.subTest(cli=cli, x86=x86, macho=macho):
+                 project = self.configure(self.composition(cli=cli, x86=x86, macho=macho))
+                 all_entries = {}
+@@ -495,7 +493,11 @@ class InstalledLibraryMetadata(unittest.TestCase):
+                     all_entries.update(self.fixture.catalog(project.build, catalog.stem))
+                 self.assertEqual(len(all_entries), count)
+                 self.assertEqual('usr/lib/darling/libxtrace.dylib' in all_entries, cli and x86 and macho)
+-                self.assertEqual('usr/lib/native/libdbus.dylib' in all_entries, cli and macho)
++                self.assertEqual('usr/lib/native/libdbus.dylib' in all_entries, macho)
++                if macho and not cli:
++                    self.fixture.build(project)
++                    destination = self.fixture.install(project, 'core')
++                    self.assertTrue((destination / 'libexec/darling/usr/lib/native/libdbus.dylib').is_file())
+ 
+     def test_imported_core_does_not_declare_an_uninstalled_dnssd_client(self):
+         if DNSSD_PRODUCER != 'external/mDNSResponder':

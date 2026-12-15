@@ -1,0 +1,10 @@
+{
+  "kind": "unprivileged-dpkg-root-ownership-unavailable",
+  "uid": 1000,
+  "archive_root_owner_group": true,
+  "setup_exit_code": 1,
+  "trigger_behavior_executed": false,
+  "observed_error": "error setting ownership of '/tmp/darling-trigger-review-o_1yumvk/root/usr.dpkg-new': Invalid argument",
+  "temporary_root_removed": true,
+  "note": "Initial setup failed before the installed v1 state; this is not an awaited-trigger outcome."
+}

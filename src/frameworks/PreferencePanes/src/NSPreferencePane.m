@@ -19,6 +19,22 @@
 
 #import <PreferencePanes/NSPreferencePane.h>
 
+// This file is compiled with ARC where the compiler is clang (see CMakeLists.txt). The ppc slice is built by GCC, which has
+// no ARC: it takes the references with explicit retain and release, with the same ownership.
+#if defined(__clang__)
+#if __has_feature(objc_arc)
+#define PREFPANE_ARC 1
+#endif
+#endif
+
+#ifdef PREFPANE_ARC
+#define PREFPANE_SET(variable, value) variable = (value)
+#define PREFPANE_NEW(expression) (expression)
+#else
+#define PREFPANE_SET(variable, value) do { id prefpane_new = [(value) retain]; [variable release]; variable = prefpane_new; } while (0)
+#define PREFPANE_NEW(expression) [(expression) autorelease]
+#endif
+
 NSString * const NSPreferencePaneDoUnselectNotification = @"NSPreferencePaneDoUnselectNotification";
 NSString * const NSPreferencePaneCancelUnselectNotification = @"NSPreferencePaneCancelUnselectNotification";
 NSString * const NSPreferencePaneSwitchToPaneNotification = @"NSPreferencePaneSwitchToPaneNotification";
@@ -32,16 +48,28 @@ NSString * const NSPrefPaneHelpMenuAnchorKey = @"anchor";
 // The nib name used when the bundle's Info.plist has no NSMainNibFile.
 static NSString * const kDefaultMainNibName = @"Main";
 
+// This file is compiled with ARC (see CMakeLists.txt), so the instance variables of the
+// pane are strong in its ivar layout.
+//
+// QUIRK: the instance variables of a pane are strong references. A value stored with
+// object_setIvar() is retained by the pane, and the old value released; for a class
+// with manually managed instance variables object_setIvar() does not retain, and a nib
+// connects an outlet that has no setter with the same ownership. So after a nib connects
+// _window, _initialKeyView, _firstKeyView and _lastKeyView, the pane owns a reference
+// to each, which it gives up when it is freed.
+// Evidence: black-box observation (tier 2) on macOS 10.14.4 (x86_64 and i386) and
+// 26.7.3: object_setIvar() on a pane raises the retain count of the value and storing
+// nil lowers it again, unlike on a plain NSObject subclass; with the pane as the nib
+// owner all four outlet objects have one reference more than with a plain owner of the
+// same layout, while an owner class compiled with ARC gets the same extra reference.
+// The pane responds to none of set_window:, set_initialKeyView:, set_firstKeyView:
+// and set_lastKeyView:, and nib loading calls no setValue:forKey: on it.
+// Test: test_quirk_nib_outlets_are_retained_by_the_pane (tests/src/preferencepanes.m),
+// tests/src/nib_outlet_ownership.m
+
 @implementation NSPreferencePane
 
-- (instancetype)initWithBundle:(NSBundle *)bundle
-{
-	if ((self = [super init])) {
-		_bundle = [bundle retain];
-	}
-	return self;
-}
-
+#ifndef PREFPANE_ARC
 - (void)dealloc
 {
 	[_window release];
@@ -51,7 +79,18 @@ static NSString * const kDefaultMainNibName = @"Main";
 	[_mainView release];
 	[_bundle release];
 	[_reserved1 release];
+	[_reserved2 release];
+	[_reserved3 release];
 	[super dealloc];
+}
+#endif
+
+- (instancetype)initWithBundle:(NSBundle *)bundle
+{
+	if ((self = [super init])) {
+		PREFPANE_SET(_bundle, bundle);
+	}
+	return self;
 }
 
 - (NSBundle *)bundle
@@ -81,7 +120,7 @@ static NSString * const kDefaultMainNibName = @"Main";
 		NSLog(@"[NSPreferencePane loadMainView]: Could not load nib at \"%@\"", path);
 		// the declared result is nonnull: an empty view stands in for the missing one,
 		// while the main view stays unset and nothing is assigned
-		return [[[NSView alloc] init] autorelease];
+		return PREFPANE_NEW([[NSView alloc] init]);
 	}
 
 	[self assignMainView];
@@ -101,12 +140,11 @@ static NSString * const kDefaultMainNibName = @"Main";
 	}
 
 	// take the content view out of the window; the window then has no use
-	NSView *content = [[[_window contentView] retain] autorelease];
+	NSView *content = [_window contentView];
 	[content removeFromSuperview];
 	[self setMainView:content];
 
-	[_window release];
-	_window = nil;
+	PREFPANE_SET(_window, nil);
 }
 
 - (void)willSelect
@@ -115,8 +153,7 @@ static NSString * const kDefaultMainNibName = @"Main";
 
 - (void)didSelect
 {
-	[_reserved1 release];
-	_reserved1 = [[NSNumber numberWithBool:YES] retain];
+	PREFPANE_SET(_reserved1, [NSNumber numberWithBool:YES]);
 }
 
 - (NSPreferencePaneUnselectReply)shouldUnselect
@@ -135,8 +172,7 @@ static NSString * const kDefaultMainNibName = @"Main";
 
 - (void)didUnselect
 {
-	[_reserved1 release];
-	_reserved1 = nil;
+	PREFPANE_SET(_reserved1, nil);
 }
 
 - (NSView *)mainView
@@ -146,11 +182,7 @@ static NSString * const kDefaultMainNibName = @"Main";
 
 - (void)setMainView:(NSView *)view
 {
-	if (view == _mainView)
-		return;
-	[view retain];
-	[_mainView release];
-	_mainView = view;
+	PREFPANE_SET(_mainView, view);
 }
 
 - (NSView *)initialKeyView
@@ -160,11 +192,7 @@ static NSString * const kDefaultMainNibName = @"Main";
 
 - (void)setInitialKeyView:(NSView *)view
 {
-	if (view == _initialKeyView)
-		return;
-	[view retain];
-	[_initialKeyView release];
-	_initialKeyView = view;
+	PREFPANE_SET(_initialKeyView, view);
 }
 
 - (NSView *)firstKeyView
@@ -174,11 +202,7 @@ static NSString * const kDefaultMainNibName = @"Main";
 
 - (void)setFirstKeyView:(NSView *)view
 {
-	if (view == _firstKeyView)
-		return;
-	[view retain];
-	[_firstKeyView release];
-	_firstKeyView = view;
+	PREFPANE_SET(_firstKeyView, view);
 }
 
 - (NSView *)lastKeyView
@@ -188,11 +212,7 @@ static NSString * const kDefaultMainNibName = @"Main";
 
 - (void)setLastKeyView:(NSView *)view
 {
-	if (view == _lastKeyView)
-		return;
-	[view retain];
-	[_lastKeyView release];
-	_lastKeyView = view;
+	PREFPANE_SET(_lastKeyView, view);
 }
 
 - (BOOL)autoSaveTextFields

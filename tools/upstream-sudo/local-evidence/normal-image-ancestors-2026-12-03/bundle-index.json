@@ -1,0 +1,186 @@
+{
+  "file_count": 35,
+  "files": [
+    {
+      "bytes": 25334,
+      "path": "baseline-2ca800ab/CMakeLists.txt",
+      "sha256": "f7e892962b4323a7e08f3ae231eeb21dce50d8a459c4092b190c9d36dc93493d"
+    },
+    {
+      "bytes": 2509,
+      "path": "baseline-2ca800ab/cmake/InstallSymlink.cmake",
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+    },
+    {
+      "bytes": 11149,
+      "path": "baseline-2ca800ab/cmake/darling_complete_image.cmake",
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "bytes": 18619,
+      "path": "baseline-2ca800ab/cmake/darling_guest_metadata.cmake",
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    {
+      "bytes": 2594,
+      "path": "baseline-2ca800ab/cmake/darling_sudo_provider.cmake",
+      "sha256": "dcaaad0491fe35131b065ee3513cea96bec33276e55c00426b918ac7de4b1b0e"
+    },
+    {
+      "bytes": 15160,
+      "path": "baseline-2ca800ab/cmake/guest-metadata-payloads.py",
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "bytes": 2290,
+      "path": "baseline-2ca800ab/source-manifest.json",
+      "sha256": "0042cf655619d06857be83a78f51997c6aa2020a8538d69ca19a1043ccdf9879"
+    },
+    {
+      "bytes": 9811,
+      "path": "baseline-2ca800ab/src/startup/mldr/CMakeLists.txt",
+      "sha256": "83b29d9c3516625dccfcdcd5541ffce8fcb758f6dbdeef5e17e079bab6e11f9b"
+    },
+    {
+      "bytes": 1721,
+      "path": "baseline-2ca800ab/src/tools/CMakeLists.txt",
+      "sha256": "ffbbab677ac302ca9b9f6b08a46d741117deb88e8a6dcedb255eafd3e00019cd"
+    },
+    {
+      "bytes": 46922,
+      "path": "baseline-2ca800ab/tests/guest-metadata-declarations.py",
+      "sha256": "e101b08cd32ea8cb280860eb05fd8b3090c56a7e94d6f8092db00a9f5b9170d2"
+    },
+    {
+      "bytes": 164851,
+      "path": "baseline-2ca800ab/tools/install/complete-image-coverage-2026-12-03.json",
+      "sha256": "165951bf54a872aa18b0cd6fe48d5edaba86a7d55a5f925b3ceb758cadee4be8"
+    },
+    {
+      "bytes": 19230,
+      "path": "baseline-2ca800ab/tools/install/complete-image-coverage-2026-12-03.md",
+      "sha256": "bc31e10d206e6b27075b05bab9c12c06d0e60381f5b635bcbc35545482f06c9c"
+    },
+    {
+      "bytes": 18161,
+      "path": "baseline-2ca800ab/tools/install/complete-image-envelope.py",
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "bytes": 49227,
+      "path": "baseline-2ca800ab/tools/install/publish-image-generation.py",
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    },
+    {
+      "bytes": 1066,
+      "path": "baseline-discrimination-detail.json",
+      "sha256": "25b6940a1424af3e6a930019e6bdda0a7093ae5033c96ff1d38c02c402e38811"
+    },
+    {
+      "bytes": 756,
+      "path": "baseline-discrimination.json",
+      "sha256": "329c981fb58230847739d30ed2652776de4e7ee067bd67d576566ee01bb0f70e"
+    },
+    {
+      "bytes": 9134,
+      "path": "baseline-discrimination.log",
+      "sha256": "d4b934681cb4ec158a25516a5c2e6af81ca77b4792aec4de1a94a7367bfc27d6"
+    },
+    {
+      "bytes": 622,
+      "path": "baseline-original-core-layout.json",
+      "sha256": "0bd8450b404042de1d333afd4ae742a76343951c85654397d3e540ea836edf99"
+    },
+    {
+      "bytes": 255,
+      "path": "baseline-original-core-layout.log",
+      "sha256": "c84ad6886058e433343e98b544d9ab333969b9894c75348af74a22383feca9a3"
+    },
+    {
+      "bytes": 978,
+      "path": "corrected-focused.log",
+      "sha256": "b1f70278fb55682353883cdf0110552caeaf7e4eb55efbb4b9f56093ef6aed4a"
+    },
+    {
+      "bytes": 440,
+      "path": "current-declaration-driver.json",
+      "sha256": "56fe10d5aecb8af76fd20e122b696e9ee240c8b5815294092d695ac0a62dc533"
+    },
+    {
+      "bytes": 7396,
+      "path": "current-declaration-driver.log",
+      "sha256": "eb5aa67cc9ace08bda124e73b6d4043c38f7dc8d317a013557f27d0234b94ac7"
+    },
+    {
+      "bytes": 3043,
+      "path": "frozen-files.json",
+      "sha256": "f92e6357959b18fcb36858eb32d02e18687d4d6ed464d3cedb6df7d6d8d510e2"
+    },
+    {
+      "bytes": 7948,
+      "path": "independent-review.json",
+      "sha256": "c6f4e5b77ab831d8965c18995a8f39ca4d72b25a7663650130393a0f6c6b11ed"
+    },
+    {
+      "bytes": 5801,
+      "path": "index.json",
+      "sha256": "8a531cfcc747c231a2baaec029a4c649303fa5e8965160bc5ef448e0511b1f2f"
+    },
+    {
+      "bytes": 26125,
+      "path": "initial-fixture-policy/CMakeLists.txt",
+      "sha256": "d0d990949e827a52b3c01a2f3ddf501db9fed536324bd26d6b6f9b9c8c3222b7"
+    },
+    {
+      "bytes": 623,
+      "path": "initial-fixture-policy/source-manifest.json",
+      "sha256": "82aaf8636392c0b5146fc437d5e3285cc4ebbacba24790e85f890713d88d38fb"
+    },
+    {
+      "bytes": 56413,
+      "path": "initial-fixture-policy/tests/guest-metadata-declarations.py",
+      "sha256": "b3951a4a5622d01305a57e1745b408d5dcf6272167a8b9d81ecde310d4d2b03d"
+    },
+    {
+      "bytes": 2797,
+      "path": "initial-focused.log",
+      "sha256": "cdf182faaaf55681fa94b35407476ab2346dc7020f3bba5dcf9c43428c3ce9e8"
+    },
+    {
+      "bytes": 2971,
+      "path": "receipt.json",
+      "sha256": "06188f34e99d7bf463bef05e820c27329e43ca53e9d248d45f4c06e4eb92fbe9"
+    },
+    {
+      "bytes": 2997,
+      "path": "result.md",
+      "sha256": "a2bf124db1b005f4f3b1467e90ad41ccaccfc5c4b7ae58527acbafc5e12418cd"
+    },
+    {
+      "bytes": 1855,
+      "path": "run-baseline-comparison.py",
+      "sha256": "f46480bdffd4845e5798a541528909129f7bf576ddd538b0c46985b8b6f834fd"
+    },
+    {
+      "bytes": 2725,
+      "path": "source-after.json",
+      "sha256": "29ade1d68d30cdb7bbf909988e2abbde1618248466a9c55189d29c2e73d4da50"
+    },
+    {
+      "bytes": 2725,
+      "path": "source-before.json",
+      "sha256": "29ade1d68d30cdb7bbf909988e2abbde1618248466a9c55189d29c2e73d4da50"
+    },
+    {
+      "bytes": 1426,
+      "path": "tool-observations-after.json",
+      "sha256": "06e155df21bbef7a28e62abc8a1bd0018bbaff0e888b020c9f65bef8fcf9e7d0"
+    }
+  ],
+  "format": 1,
+  "full_image_qualified": false,
+  "kind": "reviewed-normal-image-ancestor-evidence",
+  "runtime_qualified": false,
+  "source_index_sha256": "8a531cfcc747c231a2baaec029a4c649303fa5e8965160bc5ef448e0511b1f2f",
+  "total_bytes": 525674
+}

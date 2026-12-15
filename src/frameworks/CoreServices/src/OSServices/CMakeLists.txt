@@ -11,11 +11,22 @@ add_framework(OSServices
 	CURRENT_VERSION
 	VERSION ${SUBFRAMEWORK_VERSION}
 	PARENT "CoreServices"
+	PARENT_MANAGED
+	PARENT_COMPONENT cli_gui_common
 
 	SOURCES
 		Power.c
+		OTUtils.c
+		OTEngine.c
+		OTEndpoint.c
+		OTInet.c
+		OTOptions.c
 
 	DEPENDENCIES
 		CoreFoundation
 		system
 )
+
+if (DARLING_PPC)
+	darling_ppc_framework(OSServices PARENT CoreServices SOURCES Power.c OTUtils.c OTEngine.c OTEndpoint.c OTInet.c OTOptions.c LIBRARIES CoreFoundation)
+endif ()

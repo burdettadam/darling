@@ -1,0 +1,24 @@
+{
+  "kind": "literal-staged-install-manifest-correction",
+  "baseline_source": "54aea069b91efd5da26c3b2333dd5c8b957a4b96",
+  "implementation": "5b68636df2907580eb34749c35e9a4b3bd4777a1",
+  "baseline": "three subtest failures: unmatched opening/closing brackets and final backslash",
+  "final": "all seven selected guest-install tests pass",
+  "original_logs": {
+    "baseline-regression.log": {
+      "bytes": 4410,
+      "sha256": "c75153eaed540186945298f941f06264ee9355f900e03fc00df3202898da7053"
+    },
+    "fixed-regression.log": {
+      "bytes": 98,
+      "sha256": "8c1200a50ba7f869320530812240e41fa3b28d3d74488cd4e085eb0ab0bbcdc0"
+    },
+    "fixed-suite.log": {
+      "bytes": 105,
+      "sha256": "380a7b7beb4cf7e0f1a2811c1757fabd9fb40b76db1f4f223ca2a05fa95f32cb"
+    }
+  },
+  "native_root_execution": false,
+  "guest_execution": false,
+  "sudo_qualified": false
+}

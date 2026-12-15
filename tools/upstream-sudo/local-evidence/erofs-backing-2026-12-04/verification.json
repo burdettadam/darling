@@ -1,0 +1,46 @@
+{
+  "all_eleven_investigation_inputs_unchanged_after_diagnostic_run": true,
+  "attempts": [
+    {
+      "all_nine_log_groups_match_files": true,
+      "attempt": 1,
+      "erofs_actor_executed": false,
+      "native_cleanup_observed": true,
+      "native_stderr_matches_controller_hash": true,
+      "native_stdout_matches_controller_hash": false,
+      "projection_fid_groups": 9,
+      "projection_is_read_only_filesystem": false,
+      "projection_paths": 10,
+      "projection_sample_reads": 33,
+      "retained_projection_directory_descriptors": 1,
+      "retrieved_log_and_file_hashes_match": true,
+      "source_and_tools_stable": true,
+      "source_commit": "7f023225c3f5a2f0c0a66202259ca3bb1eb162e6",
+      "source_files_verified": 11,
+      "wider_qualification_fields_all_false": true
+    },
+    {
+      "all_nine_log_groups_match_files": true,
+      "attempt": 2,
+      "erofs_actor_executed": false,
+      "native_cleanup_observed": true,
+      "native_stderr_matches_controller_hash": true,
+      "native_stdout_matches_controller_hash": true,
+      "projection_fid_groups": 9,
+      "projection_is_read_only_filesystem": false,
+      "projection_paths": 10,
+      "projection_sample_reads": 33,
+      "retained_projection_directory_descriptors": 1,
+      "retrieved_log_and_file_hashes_match": true,
+      "source_and_tools_stable": true,
+      "source_commit": "ce979c8b2045280715424b7e2c823fb409e74aff",
+      "source_files_verified": 11,
+      "wider_qualification_fields_all_false": true
+    }
+  ],
+  "date": "2026-12-04",
+  "kind": "darling-erofs-evidence-verification",
+  "no_further_native_job_executed": true,
+  "status": "verified-with-preserved-attempt-1-log-redaction",
+  "timezone": "America/Denver"
+}

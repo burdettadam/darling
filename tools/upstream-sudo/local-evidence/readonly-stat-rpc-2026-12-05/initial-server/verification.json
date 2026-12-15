@@ -1,0 +1,107 @@
+{
+  "run": 47589847808,
+  "attempt": 1,
+  "job": 145893398608,
+  "root": "d5c86bbbb236861631851cf1414d223cbe7cb1a0",
+  "root_tree": "7ef6ad3d72ac6c023e8b95e8fabc4c7c0298d3b0",
+  "server": "fe5d626c9a07748803c6d7cc2602d70c005d875f",
+  "xnu_gitlink": "c8a8e2ba315c7420d62d1ca58a2e7f717c877de6",
+  "conclusion": "failure",
+  "checks": {
+    "description": [
+      294,
+      294
+    ],
+    "process": [
+      394,
+      394
+    ],
+    "authority": [
+      141,
+      141
+    ],
+    "records": [
+      83,
+      83
+    ],
+    "account": [
+      2,
+      2
+    ],
+    "path_bound": [
+      30,
+      30
+    ],
+    "independent_resume": [
+      1,
+      1
+    ],
+    "generated_wire": [
+      390,
+      394
+    ]
+  },
+  "failures": [
+    "three legacy capability-mask expectations",
+    "one truncated-reply expected BAD_MESSAGE instead of COMM_ERROR"
+  ],
+  "decoded_log_utf8_bytes": 178027,
+  "job_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Materialize selected Server source",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Prepare native compiler dependencies",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actual shared-description accounting controls",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run existing Process publication controls",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actual backing-stat authority controls",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run generated bounded RPC protocol and dispatch controls",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Record bounded native outcome",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "corrected_server": "fc29c53268c02e11755b32c2b25292573508653d"
+}

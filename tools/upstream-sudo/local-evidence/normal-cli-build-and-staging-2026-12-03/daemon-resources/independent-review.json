@@ -1,0 +1,181 @@
+{
+  "blocking_findings": [],
+  "evidence_files": {
+    "baseline-source.json": {
+      "bytes": 10193,
+      "sha256": "608e4ec54ca8c840b504d495519bb22b13c23789ed5698d406bb1d1da5d4c6c0"
+    },
+    "configured-bindings.json": {
+      "bytes": 11329,
+      "sha256": "575b35190270f2ed86dd31ee0e355e5ed4c6c3f9e36f1115d12e75b0807bcea8"
+    },
+    "current.json": {
+      "bytes": 15636,
+      "sha256": "4283e46b1afa54c7a803c016eb0fe92761dc9e4ae601e0f5026639a52af30299"
+    },
+    "current.log": {
+      "bytes": 9230,
+      "sha256": "62a93d3f7ee95d98b11767a31860fc5c02ec36338154550d81bde8099a3fb7c1"
+    },
+    "predecessor-control-source.json": {
+      "bytes": 456,
+      "sha256": "d4179917564fe257eaf5516aa88b38d9659548b1ca0bd2f0df3d6fd688b8a996"
+    },
+    "predecessor-native.json": {
+      "bytes": 24653,
+      "sha256": "8c1f70c0270ac78745305bc900835a5aa1f61ba69de26b41be1f9b7a77c3b835"
+    },
+    "predecessor.json": {
+      "bytes": 15768,
+      "sha256": "3ae4ed28b3fa874bcc17056e3eea527bad12b636178d8c7afe7788a428b8029c"
+    },
+    "predecessor.log": {
+      "bytes": 3804,
+      "sha256": "e0d22ff8e03a021ff8784c2e3a9c0ca7d70b1a0aa7a02a7f6c68e0548ca6de76"
+    },
+    "source-coverage.json": {
+      "bytes": 2525,
+      "sha256": "64f9c7471513f1f07792ec0733fe79046d74767b64cc79c3920e5ab04a34cf7b"
+    }
+  },
+  "findings": [
+    "The four producer changes author exactly eight regular-file records: core owns darling-prefsd plus its plist; cli_gui_common owns runningboardd/usernoted/mediaremoted plus their plists.",
+    "Explicit install components match real src/CMakeLists selection: core default at line266 and prefsd at422; common block begins542 with cli OR dev_gui_common and includes the other three producers. No selected producer is newly enabled.",
+    "Target names, physical destinations and all four launch Program/ProgramArguments entries agree. Repository plist bytes are unchanged and remain the actual payload inputs.",
+    "Each record explicitly uses guest UID0/GID0; executables0755 and plist data0644. Native install permissions state the same existing executable/data defaults, without deriving guest values from native stat state.",
+    "Existing core ownership covers usr, usr/libexec, System, System/Library and System/Library/LaunchDaemons. No new ancestor declaration or deduplication is introduced. Common-only complete selection and duplicate file/ancestor controls refuse.",
+    "The five new methods retain actual install/declaration tails and exact plist bytes. They disclose their native executable build substitutions, verify selected/excluded components, copied byte equality, ordinary owner/modes after0600 inputs, and later envelope refusal for unknown/changed payloads.",
+    "The bounded complete fixture has50entries/8regular files and retains all false qualification flags; it does not claim normal whole-image closure.",
+    "All50 existing test methods are unchanged by AST comparison; the driver now has55methods.",
+    "The daemon runner change only adds four paired producer/resource source lines. All8 new inputs are explicitly covered; existing recursive cmake/tools scope covers imported helpers and contract producers. Parent may independently add later setcap registration."
+  ],
+  "kind": "independent-four-daemon-install-metadata-review",
+  "limits": [
+    "Review is read-only source/evidence verification; no test suite was rerun and no repository or runner file was edited.",
+    "Frozen runner snapshot e2955b720f59101e1718624fc1e23e5b7cc29c67493d535a2805f693d57edf8b is the reviewed daemon addition; later parent setcap harness edits are separate.",
+    "Native stand-ins validate installation contracts, not daemon implementation, guest execution, whole normal CLI installation or sudo/runtime qualification.",
+    "No held units, restricted sources, real capability changes, service actions, hosted CI or upstream actions were used."
+  ],
+  "owned_sources": [
+    {
+      "bytes": 1508,
+      "path": "src/prefsd/CMakeLists.txt",
+      "sha256": "e062492daae20eb0ce36a3658af47c1289d7f70d4657140b254946bb7b2c3660"
+    },
+    {
+      "bytes": 814,
+      "path": "src/runningboardd/CMakeLists.txt",
+      "sha256": "fe881e77730ea1fac57ec623282c9270fc6265636f0ed2bf4c371cc258017eb9"
+    },
+    {
+      "bytes": 1071,
+      "path": "src/usernoted/CMakeLists.txt",
+      "sha256": "66b0ab2893184b639e7349a2b5c972ab2ca109978f54cf2a432e6b6f8ace42df"
+    },
+    {
+      "bytes": 1098,
+      "path": "src/mediaremoted/CMakeLists.txt",
+      "sha256": "fdc4cbc35aeead2df2d7daa35a3122eb9d374c9e33d8e8072b697c1067bfe66f"
+    },
+    {
+      "bytes": 80724,
+      "path": "tests/guest-metadata-declarations.py",
+      "sha256": "ba907a6aa2a5772a607483d3778075b2e2db2e457e14755df4346a1944ddb8f8"
+    },
+    {
+      "bytes": 2359,
+      "path": "tools/install/daemon-resource-metadata.md",
+      "sha256": "10fccf29706759e147794fe99b0f968ca67c7c52d908b8ada51db18b2af16a0b"
+    },
+    {
+      "bytes": 27477,
+      "path": "tools/upstream-sudo/run-local-checks.py",
+      "sha256": "e2955b720f59101e1718624fc1e23e5b7cc29c67493d535a2805f693d57edf8b"
+    }
+  ],
+  "predecessor": "a42a3ddc9310b538eb83234e76d61830bbd91387",
+  "reviewed_selection_sources": [
+    {
+      "bytes": 27145,
+      "path": "CMakeLists.txt",
+      "sha256": "f4a991fe8af315dea51c0efb499905e3ca6a7df19691074b9fc164609129bc81"
+    },
+    {
+      "bytes": 26089,
+      "path": "src/CMakeLists.txt",
+      "sha256": "e31618bd83768f6a74531d572f9a139762bb3974a467e2dfc73a365f461d8322"
+    }
+  ],
+  "status": "APPROVED",
+  "verified_evidence": {
+    "baseline": {
+      "all_archived_bytes_match": true,
+      "exact_git_blobs": 44,
+      "git_predecessor": "a42a3ddc9310b538eb83234e76d61830bbd91387"
+    },
+    "configured_inventory": {
+      "all8producer_resource_inputs_independently_verified_identical_between_inventory_root_and_a42": true,
+      "all_hashes_match": true,
+      "explicit_path_bindings": 8,
+      "generated_script_copies": 4,
+      "root": "8abd51e0f474023d78476c03df3f203709f35a96"
+    },
+    "current": {
+      "all_saved_source_hashes_match": true,
+      "log_hash_matches": true,
+      "methods_failed": 0,
+      "methods_passed": 55,
+      "source_inputs": 45,
+      "source_stable": true,
+      "unittest_seconds": 20.81
+    },
+    "predecessor_discrimination": {
+      "expected_failures": 3,
+      "only_overlay": "expanded current tests/guest-metadata-declarations.py",
+      "production_bytes_exact_predecessor": true,
+      "selected_methods": 3,
+      "source_inputs": 44,
+      "source_stable": true,
+      "specific_failures": [
+        "missing cli_gui_common catalog",
+        "core42entries instead of44",
+        "complete selected common component has no generated catalog"
+      ],
+      "unittest_seconds": 1.048
+    },
+    "predecessor_native_observation": {
+      "all_command_log_hashes_match": true,
+      "declared_full_fixture_entries": 42,
+      "exact_undeclared_files": 8,
+      "input_modes_before_install": "0600",
+      "native_gid": 1000,
+      "native_modes": [
+        "0755",
+        "0644"
+      ],
+      "native_uid": 1000,
+      "physical_full_fixture_entries": 50,
+      "private_installs": [
+        null,
+        "core",
+        "cli_gui_common"
+      ],
+      "source_stable": true,
+      "status": "PASS"
+    },
+    "source_coverage": {
+      "covered_inputs": 45,
+      "required_added_inputs": [
+        "src/prefsd/CMakeLists.txt",
+        "src/prefsd/org.darlinghq.prefsd.plist",
+        "src/runningboardd/CMakeLists.txt",
+        "src/runningboardd/com.apple.runningboard.plist",
+        "src/usernoted/CMakeLists.txt",
+        "src/usernoted/com.apple.usernoted.plist",
+        "src/mediaremoted/CMakeLists.txt",
+        "src/mediaremoted/com.apple.mediaremoted.plist"
+      ],
+      "uncovered": []
+    }
+  }
+}

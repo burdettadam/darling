@@ -1,0 +1,104 @@
+{
+  "binary_hashes_preserved": false,
+  "ci_checks": {
+    "build": {
+      "command": "python3 -I -B tools/upstream-sudo/server-startup/test-build.py",
+      "elapsed_seconds": 4.379,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 24
+    },
+    "coordinator": {
+      "assertions": 71,
+      "command": "timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-composefs-coordinator.sh",
+      "failed": 0,
+      "passed": 71,
+      "scope": "Ordinary fixed-exec/child mechanics with a test-only static executable and model capture refusal."
+    },
+    "dependency": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-dependency-contract.py",
+      "elapsed_seconds": 0.196,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 11
+    },
+    "server": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py",
+      "elapsed_seconds": 0.016,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 11
+    },
+    "source-fd": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-source-fd-contract.py",
+      "elapsed_seconds": 0.313,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 19
+    },
+    "startup": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py",
+      "elapsed_seconds": 2.079,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 48
+    },
+    "startup-filesystem": {
+      "assertions": 18,
+      "command": "timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-filesystem.sh",
+      "failed": 0,
+      "passed": 18,
+      "scope": "Ordinary owner/legacy/refusal controls; no successful protected capture is fabricated."
+    },
+    "vm": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py",
+      "elapsed_seconds": 2.401,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 27
+    }
+  },
+  "compiler_equivalence": {
+    "compile_commands": {
+      "bytes": 1111726,
+      "sha256": "244cd0cd8b5519bd4f44761e8bef075fde0e0102c9c0551647a99dc7cc439c2c"
+    },
+    "fixture_sources": 39,
+    "production_sources": 39,
+    "shared_sources": 38
+  },
+  "darwin_guest_qualified": false,
+  "executed_root": "5cb64d81630a136e3b977768013c412c3e43cc2a",
+  "failure": "dependency file /home/runner/work/_temp/composefs-vm-47466736424-1/server-startup-build/build/src/external/darlingserver/duct-tape/xnu/osfmk/UserNotification/UNDReplyUser.c.d: unknown dependency working directory",
+  "failure_stage": "post-build MIG dependency inventory",
+  "fixture_target_built_in_log": true,
+  "format": 1,
+  "host_report": {
+    "bytes": 1089,
+    "sha256": "5a44a611d7f1eaf5020a6e914cf50be9d600fabfa228954cf2ff9fda95ac94eb"
+  },
+  "job_id": 145505293758,
+  "job_log": {
+    "bytes": 196850,
+    "sha256": "f29b124bac7075df73904c6f7f710e8b14abb35cc2beefcabb1e481fb495a167"
+  },
+  "launchd_qualified": false,
+  "native_server_executed": false,
+  "next_correction": "Require a demonstrated working directory only for relative prerequisites; absolute MIG custom-command prerequisites do not need one.",
+  "production_server_target_built_in_log": true,
+  "public_guest_syscalls": false,
+  "root_tree": "51bf71f31ba67daa0c5bb09913705e65a789a93b",
+  "run_id": 47466736424,
+  "runtime_manifest": {
+    "bytes": 1719,
+    "sha256": "cb7173a79ddba1f88e679f64070aa2c9eb8c9444cf06afd91bc1e469b21a5b4a"
+  },
+  "server_gitlink": "6cea720693d667e5ec55ab7be7a8c2b06beb0db1",
+  "status": "failed-before-vm",
+  "sudo_qualified": false,
+  "vm_started": false,
+  "workflow_metadata": {
+    "bytes": 2514,
+    "sha256": "1ee85b76a59a3899e6137eff6212456c9c383379dd26312ca54d4b7dcc045093"
+  }
+}

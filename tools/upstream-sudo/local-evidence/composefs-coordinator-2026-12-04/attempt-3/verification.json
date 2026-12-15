@@ -1,0 +1,3718 @@
+{
+  "actors": {
+    "actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "no_data_descriptor_before_release": true,
+      "observations": {
+        "checks": 466,
+        "cross_generation_refused": true,
+        "descriptors_retired": true,
+        "entry_counts": [
+          12,
+          12
+        ],
+        "explicit_guest_policy_enforced": true,
+        "idle_backing_descriptors": 2,
+        "native_fid_collision_observed": true,
+        "old_description_lifetime": true,
+        "policy_only_isolation": true,
+        "runtime_admitted": false,
+        "shared_paths_and_descriptions": true
+      },
+      "retained_descriptors": 2,
+      "same_uid_siblings": 2,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        },
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    },
+    "capture_drop_actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "no_data_descriptor_before_release": true,
+      "observations": {
+        "checks": 273,
+        "descriptors_retired": true,
+        "entry_count": 12,
+        "explicit_guest_policy_enforced": true,
+        "idle_backing_descriptors": 1,
+        "native_transition_completed": true,
+        "production_startup": false,
+        "runtime_admitted": false,
+        "shared_paths_and_descriptions": true,
+        "signal_mask_restored": true
+      },
+      "retained_descriptors": 1,
+      "same_uid_siblings": 1,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    },
+    "confinement_loss_actor": {
+      "all_actor_and_sibling_processes_reaped": true,
+      "dumpable": 0,
+      "independent_credentials": {
+        "capabilities": {
+          "CapAmb": 0,
+          "CapEff": 0,
+          "CapInh": 0,
+          "CapPrm": 0
+        },
+        "gids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ],
+        "groups": [
+          1001
+        ],
+        "no_new_privileges": 1,
+        "uids": [
+          1001,
+          1001,
+          1001,
+          1001
+        ]
+      },
+      "no_data_descriptor_before_release": true,
+      "observations": {
+        "checks": 205,
+        "confinement_loss_refused": true,
+        "descriptors_retired": true,
+        "runtime_admitted": false,
+        "sticky_withdrawal": true
+      },
+      "retained_descriptors": 2,
+      "same_uid_siblings": 2,
+      "sibling_denials": [
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        },
+        {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      ]
+    }
+  },
+  "all_component_gates_passed": true,
+  "authority_source_digest": "e61c4120cfa4bc6b1fa95f0f4ebf69f6dd6d5e174214e0739db433ff001a56fc",
+  "binaries_preserved": false,
+  "ci_contract_checks": {
+    "coordinator": {
+      "assertions": 71,
+      "command": "timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-composefs-coordinator.sh",
+      "failed": 0,
+      "passed": 71,
+      "scope": "Ordinary fixed-exec/child mechanics with a test-only static executable and model capture refusal."
+    },
+    "dependency": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-dependency-contract.py",
+      "elapsed_seconds": 0.179,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 11
+    },
+    "source-fd": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-source-fd-contract.py",
+      "elapsed_seconds": 0.562,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 19
+    },
+    "startup": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py",
+      "elapsed_seconds": 0.176,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 33
+    },
+    "vm": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py",
+      "elapsed_seconds": 2.076,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 23
+    }
+  },
+  "cleanup": {
+    "host": {
+      "host_mounts_unchanged": true,
+      "preparation_cleanup_observed": true,
+      "qemu_process_reaped": true
+    },
+    "namespace": {
+      "all_children_reaped": true,
+      "mounts_removed": true,
+      "namespace_reaped": true,
+      "private_proc_removed": true,
+      "private_proc_verified": true
+    },
+    "native": {
+      "all_children_reaped": true,
+      "outer_mounts_unchanged": true,
+      "private_proc_removed": true,
+      "private_proc_verified": true,
+      "root_fixture_removed": true
+    }
+  },
+  "consumer_sha256": "4119d4b8b8b647b6d03086e937ea774479260cfbb2e9a8220ba5db87f45b1f95",
+  "dependency_patch": {
+    "changed_paths": [
+      "crates/composefs/src/mount.rs"
+    ],
+    "contract_sha256": "e5ec9e8bc924ef39f8faf88cf2aaab2c0951bde28faf15a2583762d5a301429a",
+    "patch_sha256": "1bf1400544a9b124b9024654d87e04a6e51c4ea04cb85873d2b1c3c0056cc5d9",
+    "patched_tree": "635675f725ce05ad24f6f2accbbbc851db17720f",
+    "resolved_composefs": {
+      "composefs": {
+        "features": [],
+        "manifest": "crates/composefs/Cargo.toml",
+        "source": null,
+        "version": "0.10.1"
+      },
+      "composefs-ioctls": {
+        "features": [],
+        "manifest": "crates/composefs-ioctls/Cargo.toml",
+        "source": null,
+        "version": "0.10.1"
+      }
+    },
+    "source_bytes": 3641398,
+    "source_digest": "3499b00d2f86d75be386ad61a3da9c00995cde39d5ab15de07949d9f27adb8f9",
+    "tracked_files": 295,
+    "upstream_revision": "9e20e108876790b34500e24607a76ff2e5377fc5",
+    "upstream_tree": "7f3394f71441abec6b9d810093943064969cb8b5"
+  },
+  "format": 1,
+  "frozen_validator_checks": {
+    "actor_validated": true,
+    "capture_drop_actor_validated": true,
+    "confinement_loss_actor_validated": true,
+    "contract_validated": true,
+    "cross_layer_bindings_validated": true,
+    "cross_layer_outcomes_agree": true,
+    "full_guest_receipt_validated": true,
+    "full_guest_validator_error": null,
+    "native_receipt_validated": true,
+    "native_receipt_validator_error": null,
+    "native_validator_refusal_preserved": false,
+    "source_membership_validated": true,
+    "startup_lifecycle_validated": true
+  },
+  "full_job_log_bytes": 1153243,
+  "full_job_log_preserved_in_evidence": false,
+  "full_job_log_sha256": "20b81b401f467ca0a45e7a7ac60192df0048b19d8a33cee58ca0b75bbd293417",
+  "guest_stdout_and_stderr_match_report": true,
+  "guest_transport_reconciliation": [
+    {
+      "bytes": 20669,
+      "guest_file": "guest-report.json",
+      "preserved_as": "guest/guest-report.json",
+      "sha256": "7c320abe7aeb61fcd7bee6016a47a8b1f3155b074a865b785e8c9fdcba5afc0b",
+      "transport_match": true
+    },
+    {
+      "bytes": 204220,
+      "guest_file": "native.json",
+      "preserved_as": "guest/native.json",
+      "sha256": "92e06ca4e26a8e4b5e74e00577d85ecf4bd7021f5ba3b10c7216ef1838afbf6f",
+      "transport_match": true
+    },
+    {
+      "bytes": 0,
+      "guest_file": "native.stderr",
+      "preserved_as": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transport_match": true
+    },
+    {
+      "bytes": 18123,
+      "guest_file": "sources-after.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "33d2c32ec059c9ffce48b5b937787ae972ba54f980a04ea3579126cd131ae15a",
+      "transport_match": true
+    },
+    {
+      "bytes": 18123,
+      "guest_file": "sources-before.json",
+      "preserved_as": "sources-before.json",
+      "sha256": "33d2c32ec059c9ffce48b5b937787ae972ba54f980a04ea3579126cd131ae15a",
+      "transport_match": true
+    },
+    {
+      "bytes": 2620,
+      "guest_file": "tools-after.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0",
+      "transport_match": true
+    },
+    {
+      "bytes": 2620,
+      "guest_file": "tools-before.json",
+      "preserved_as": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0",
+      "transport_match": true
+    }
+  ],
+  "helper_binary_proof_scope": "Hash-bound build and protected staging/VM readback receipts; binaries are not copied into recovered evidence.",
+  "helper_build": {
+    "abi": "DSCM1",
+    "elf": {
+      "class": "ELF64",
+      "interpreter": false,
+      "machine": "x86-64",
+      "needed": [],
+      "type": "static-pie"
+    },
+    "openssl_link": {
+      "command": [
+        "/usr/bin/pkg-config",
+        "--static",
+        "--libs",
+        "openssl"
+      ],
+      "rustc_args": [
+        "-l",
+        "static:+verbatim=libssl.a",
+        "-l",
+        "static:+verbatim=libcrypto.a",
+        "-l",
+        "static:+verbatim=libjitterentropy.a",
+        "-l",
+        "static:+verbatim=libz.a",
+        "-l",
+        "static:+verbatim=libzstd.a",
+        "-l",
+        "static:+verbatim=libdl.a",
+        "-l",
+        "static:+verbatim=libpthread.a"
+      ],
+      "stdout": "-lssl -lcrypto -l:libjitterentropy.a -lz -lzstd -ldl -pthread\n",
+      "stdout_sha256": "7c6f041b8e2f05e2670afd7c8c0bc362698e1e240188c0b83de67ac07c21b984"
+    },
+    "openssl_static": "1",
+    "repository_fd": 3,
+    "rustflags": "-C target-feature=+crt-static",
+    "target": "x86_64-unknown-linux-gnu",
+    "target_fd": 4
+  },
+  "inventory_comparison": "Exact original UTF-8 JSON bytes and final newline compared in the decoded GitHub job log.",
+  "inventory_deduplication": [
+    {
+      "bytes": 18123,
+      "identical_originals": [
+        "sources-after.json",
+        "guest/sources-before.json",
+        "guest/sources-after.json"
+      ],
+      "preserved": "sources-before.json"
+    },
+    {
+      "bytes": 6479,
+      "identical_originals": [
+        "tools-after.json"
+      ],
+      "preserved": "tools-before.json"
+    },
+    {
+      "bytes": 2620,
+      "identical_originals": [
+        "guest/tools-after.json"
+      ],
+      "preserved": "guest/tools-before.json"
+    }
+  ],
+  "kind": "darling-composefs-coordinator-recovery-verification",
+  "mount_helper_sha256": "2a2ca3f17bf3b8f1e9342dd2f14c74fe87ebca8e1b07fbaf52c41a335920f3df",
+  "outcomes_by_layer": {
+    "guest": {
+      "authority_joined": true,
+      "capture_drop_joined": true,
+      "source_fd_contract_joined": true,
+      "startup_coordinator_joined": true,
+      "startup_owner_joined": true
+    },
+    "host": {
+      "authority_joined": true,
+      "capture_drop_joined": true,
+      "source_fd_contract_joined": true,
+      "startup_coordinator_joined": true,
+      "startup_owner_joined": true
+    },
+    "namespace": {
+      "authority_joined": true,
+      "capture_drop_joined": true,
+      "source_fd_contract_joined": true,
+      "startup_coordinator_joined": true,
+      "startup_owner_joined": true
+    },
+    "native": {
+      "authority_joined": true,
+      "capture_drop_joined": true,
+      "source_fd_contract_joined": true,
+      "startup_coordinator_joined": true,
+      "startup_owner_joined": true
+    }
+  },
+  "payload_sha256": "9cdeeac90d60dea59e51fbfe024da43cf0014b42ddec1a8d4ba83bd9310054d1",
+  "preserved_files": [
+    {
+      "bytes": 2505,
+      "path": "build-report.json",
+      "sha256": "08b513ce5eac389e3d5536db6e170bbe721f93ca586057018ca5f240d3dcc341"
+    },
+    {
+      "bytes": 20669,
+      "path": "guest/guest-report.json",
+      "sha256": "7c320abe7aeb61fcd7bee6016a47a8b1f3155b074a865b785e8c9fdcba5afc0b"
+    },
+    {
+      "bytes": 204220,
+      "path": "guest/native.json",
+      "sha256": "92e06ca4e26a8e4b5e74e00577d85ecf4bd7021f5ba3b10c7216ef1838afbf6f"
+    },
+    {
+      "bytes": 0,
+      "path": "guest/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2620,
+      "path": "guest/tools-before.json",
+      "sha256": "913bc9c0e43660b6ff7cf5b208341362362736ffa5afe3984458d5d6eea8f9e0"
+    },
+    {
+      "bytes": 23083,
+      "path": "guest-input.json",
+      "sha256": "cb1bffac00c556f95d2e95bfa957ee7ae1a60e23a2dcf12758a50e187cd754b0"
+    },
+    {
+      "bytes": 97,
+      "path": "probe-runtime.json",
+      "sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3"
+    },
+    {
+      "bytes": 21550,
+      "path": "report.json",
+      "sha256": "f17d08436c77ebf9c22345d43f80e8e255c54c769d59b056d91debf3f41436cf"
+    },
+    {
+      "bytes": 18123,
+      "path": "sources-before.json",
+      "sha256": "33d2c32ec059c9ffce48b5b937787ae972ba54f980a04ea3579126cd131ae15a"
+    },
+    {
+      "bytes": 6479,
+      "path": "tools-before.json",
+      "sha256": "9ca64c59632797ce9ebecb2a1eb9c9d067362c29b66cbfd694f20bcb5a762963"
+    },
+    {
+      "bytes": 2494,
+      "path": "workflow.json",
+      "sha256": "9e1959a414e7a9d49141b4579aaad473da3d64e8daf88a3f91c363a6e4954d0f"
+    }
+  ],
+  "probe_runtime_sha256": "91f84542457c7a3d09c624fd15f3a413c2c4deee2c5312bb24e9f5cf354167d3",
+  "probe_sha256": "6d82451a80350e47c16bb1469c1c9f342953141a3f3caaba6b4a6e785b7d32af",
+  "qualification_flags": {
+    "continuous_integrity_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_root_authority_qualified": false,
+    "migration_qualified": false,
+    "overlay_copy_up_qualified": false,
+    "package_lifecycle_qualified": false,
+    "power_loss_recovery_qualified": false,
+    "production_backing_qualified": false,
+    "runtime_admitted": false,
+    "trusted_selection_qualified": false
+  },
+  "recovery_tools_sha256": {
+    "recover-composefs-attempt3.py": "4800e4aa9bb92876e40e31df2ab26a4ea8e06b740751a883faae0dfae633d0af",
+    "verify-composefs-coordinator.py": "d88578ffc9cb07af1397049160955382bcd0f6202c9fe916d3631de31201f39d",
+    "verify-startup-recovery.py": "bb102314bc14fb945d79bb8a1730d18a3dc0c38139648ff52abc47db98b77390"
+  },
+  "recovery_verification": "passed",
+  "root_commit": "fa2260ddbcc55441c7781faa43981c7432ae8d05",
+  "root_server_gitlink_matches": true,
+  "root_tree": "34d35a679bbc63ad7245d0ba2f4e102b79544e76",
+  "runtime_outcome": "completed",
+  "same_uid_sibling_denials": {
+    "original_authority_and_capture_drop": 20,
+    "startup": 12,
+    "total": 32
+  },
+  "scope": {
+    "actual_launchd_descendants_qualified": false,
+    "authenticated_guest_routing_qualified": false,
+    "cold_or_first_access_qualified": false,
+    "default_compatibility_native_path_qualified": false,
+    "full_server_construction_qualified": false,
+    "installed_production_helper_qualified": false,
+    "native_refusals_use_test_only_syscall_injection": true,
+    "production_selection_enabled": false,
+    "sudo_qualification": "NOT_QUALIFIED"
+  },
+  "server_commit": "5e95d19dac4b1ca26f1ad5a79169e048d6d853ef",
+  "server_tree": "4ab74d24b9172bde12d3cea75846ca6c4bf614a4",
+  "source_digest": "d70fbf2330fcad9dbbdc248bcac677cd0cb7deaefeec4edea9a09a2b80065805",
+  "source_fd_contract": {
+    "cases": {
+      "EINVAL": {
+        "after_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "before_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "helper": {
+          "errno": 22,
+          "ok": false,
+          "protocol": "DSCM1",
+          "record": "DSCM1 ERR 22\n"
+        },
+        "image_lock_released": true,
+        "injected_errno": 22,
+        "mounts_unchanged": true,
+        "name": "EINVAL",
+        "status": "completed",
+        "target_after": {
+          "identity": [
+            64768,
+            131275
+          ],
+          "mount_id": 29
+        },
+        "target_before": {
+          "identity": [
+            64768,
+            131275
+          ],
+          "mount_id": 29
+        },
+        "target_empty": true,
+        "target_unchanged": true,
+        "terminal": {
+          "returncode": 2,
+          "terminal_observed": true
+        },
+        "trace": {
+          "bytes": 3188,
+          "filesystem_context_closed": true,
+          "filesystem_context_fd": 8,
+          "image_descriptor_closed": true,
+          "inherited_directories_closed": true,
+          "injected_errno": 22,
+          "injected_name": "EINVAL",
+          "mount_creation_or_attachment_observed": false,
+          "proc_path_fallback_observed": false,
+          "sha256": "04a30441f3c276b64686794699c384f235f5794bb228dd21547e6207645b5a4f",
+          "source_fd": 6,
+          "source_fd_rejection_observed": true
+        }
+      },
+      "EIO": {
+        "after_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "before_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "helper": {
+          "errno": 5,
+          "ok": false,
+          "protocol": "DSCM1",
+          "record": "DSCM1 ERR 5\n"
+        },
+        "image_lock_released": true,
+        "injected_errno": 5,
+        "mounts_unchanged": true,
+        "name": "EIO",
+        "status": "completed",
+        "target_after": {
+          "identity": [
+            64768,
+            131279
+          ],
+          "mount_id": 29
+        },
+        "target_before": {
+          "identity": [
+            64768,
+            131279
+          ],
+          "mount_id": 29
+        },
+        "target_empty": true,
+        "target_unchanged": true,
+        "terminal": {
+          "returncode": 2,
+          "terminal_observed": true
+        },
+        "trace": {
+          "bytes": 3187,
+          "filesystem_context_closed": true,
+          "filesystem_context_fd": 8,
+          "image_descriptor_closed": true,
+          "inherited_directories_closed": true,
+          "injected_errno": 5,
+          "injected_name": "EIO",
+          "mount_creation_or_attachment_observed": false,
+          "proc_path_fallback_observed": false,
+          "sha256": "cf8ea5ad4fca5c7fd8ecad608e5c1de3a4c1939e36779dda3cfbdf85005f515f",
+          "source_fd": 6,
+          "source_fd_rejection_observed": true
+        }
+      },
+      "EOPNOTSUPP": {
+        "after_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "before_lock": {
+          "command": "object-lock",
+          "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "locked": false,
+          "ok": true,
+          "schema": 1
+        },
+        "helper": {
+          "errno": 95,
+          "ok": false,
+          "protocol": "DSCM1",
+          "record": "DSCM1 ERR 95\n"
+        },
+        "image_lock_released": true,
+        "injected_errno": 95,
+        "mounts_unchanged": true,
+        "name": "EOPNOTSUPP",
+        "status": "completed",
+        "target_after": {
+          "identity": [
+            64768,
+            131277
+          ],
+          "mount_id": 29
+        },
+        "target_before": {
+          "identity": [
+            64768,
+            131277
+          ],
+          "mount_id": 29
+        },
+        "target_empty": true,
+        "target_unchanged": true,
+        "terminal": {
+          "returncode": 2,
+          "terminal_observed": true
+        },
+        "trace": {
+          "bytes": 3199,
+          "filesystem_context_closed": true,
+          "filesystem_context_fd": 8,
+          "image_descriptor_closed": true,
+          "inherited_directories_closed": true,
+          "injected_errno": 95,
+          "injected_name": "EOPNOTSUPP",
+          "mount_creation_or_attachment_observed": false,
+          "proc_path_fallback_observed": false,
+          "sha256": "97375a02269c8d99fa93be36b69d2e1bda7ff66e71aa60ba015b7d4168134631",
+          "source_fd": 6,
+          "source_fd_rejection_observed": true
+        }
+      }
+    },
+    "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+    "helper_binary_checked_before_after": true,
+    "installed_helper_qualified": false,
+    "mount_helper_sha256": "2a2ca3f17bf3b8f1e9342dd2f14c74fe87ebca8e1b07fbaf52c41a335920f3df",
+    "present": true,
+    "production_startup": false,
+    "profile": {
+      "command": "profile",
+      "composefs_commit": "9e20e108876790b34500e24607a76ff2e5377fc5",
+      "composefs_optional_features": [],
+      "composefs_version": "0.10.1",
+      "content_verity": "require",
+      "erofs_source_fd_required": true,
+      "fsverity_algorithm": "fsverity-sha256-12",
+      "fsverity_block_size": 4096,
+      "hardlinks": "tracked",
+      "image_format": "v1",
+      "integrity_policy": "explicit-enabled",
+      "ok": true,
+      "pre_6_15": false,
+      "proc_source_fallback": false,
+      "production_activation": false,
+      "rhel9": false,
+      "schema": 1,
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "source_fd_contract_joined": true,
+    "status": "completed",
+    "validated": true
+  },
+  "source_hashes_match_commits": true,
+  "source_input_counts": {
+    "root": 49,
+    "server": 86
+  },
+  "stable_inputs": {
+    "guest": {
+      "authority_source_stable": true,
+      "consumer_stable": true,
+      "kernel_artifacts_stable": true,
+      "mount_helper_stable": true,
+      "runtime_stable": true,
+      "source_stable": true,
+      "tools_stable": true
+    },
+    "host": {
+      "authority_source_stable": true,
+      "base_and_boot_artifacts_stable": true,
+      "consumer_stable": true,
+      "mount_helper_stable": true,
+      "source_stable": true,
+      "tools_stable": true
+    }
+  },
+  "startup": {
+    "all_children_reaped": true,
+    "case_count": 11,
+    "cases": {
+      "capture-failure": {
+        "all_children_reaped": true,
+        "capture_entered": true,
+        "collection_subject_digest": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+        "collection_subject_generation": "b",
+        "fixture": {
+          "gid": 0,
+          "identity": [
+            64768,
+            131285
+          ],
+          "mode": 448,
+          "object_limit": 256,
+          "path": "/root/darling-image-control-cba23oq0",
+          "total_byte_limit": 67108864,
+          "uid": 0
+        },
+        "independently_selected_digest": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+        "installed_helper_sha256": "2a2ca3f17bf3b8f1e9342dd2f14c74fe87ebca8e1b07fbaf52c41a335920f3df",
+        "instance": {
+          "child_pid_namespace_init": true,
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "flags": {},
+            "targets": {
+              "0": "pipe:[7575]",
+              "1": "pipe:[7576]",
+              "2": "pipe:[7577]",
+              "4": "socket:[6097]"
+            }
+          },
+          "launchd_waiting_before_mount": true,
+          "namespace": {
+            "device": 7,
+            "inode": 4026532159
+          },
+          "owner_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 2199023255551,
+              "CapInh": 0,
+              "CapPrm": 2199023255551
+            },
+            "gids": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "groups": [],
+            "no_new_privileges": 0,
+            "uids": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "owner_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              9,
+              10
+            ],
+            "flags": {
+              "10": 2686976,
+              "9": 2686976
+            },
+            "targets": {
+              "0": "pipe:[7575]",
+              "1": "pipe:[7576]",
+              "10": "/root/darling-image-control-cba23oq0/legacy-prefix",
+              "2": "pipe:[7577]",
+              "3": "socket:[6096]",
+              "9": "/root/darling-image-control-fpdveoye/a/projection"
+            }
+          },
+          "real_startup_directories": true,
+          "shared_master_topology_reproduced": false,
+          "slave_transition_in_existing_instance": true
+        },
+        "mounted_image_policy_mismatch": true,
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "post_mutation_failure_terminal": true,
+        "preserved_generation": "a",
+        "production_startup": false,
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": false,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selected_images": {
+          "a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65"
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": true,
+            "pid": 77,
+            "reaped": true,
+            "returncode": -9
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 71,
+          "stderr": "Cannot complete protected generation startup: Stale file handle\n",
+          "stdout_records": 1,
+          "terminal_stdout_empty": true
+        }
+      },
+      "helper-failure": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "failure": {
+          "errno": 22,
+          "stage": "helper",
+          "terminal_status": 71
+        },
+        "fixture": {
+          "gid": 0,
+          "identity": [
+            64768,
+            131285
+          ],
+          "mode": 448,
+          "object_limit": 256,
+          "path": "/root/darling-image-control-npvosym3",
+          "total_byte_limit": 67108864,
+          "uid": 0
+        },
+        "helper_failure_refused": true,
+        "helper_failure_uses_real_binary": true,
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installed_helper_sha256": "2a2ca3f17bf3b8f1e9342dd2f14c74fe87ebca8e1b07fbaf52c41a335920f3df",
+        "instance": {
+          "child_pid_namespace_init": true,
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "flags": {},
+            "targets": {
+              "0": "pipe:[7537]",
+              "1": "pipe:[7538]",
+              "2": "pipe:[7539]",
+              "4": "socket:[6050]"
+            }
+          },
+          "launchd_waiting_before_mount": true,
+          "namespace": {
+            "device": 7,
+            "inode": 4026532159
+          },
+          "owner_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 2199023255551,
+              "CapInh": 0,
+              "CapPrm": 2199023255551
+            },
+            "gids": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "groups": [],
+            "no_new_privileges": 0,
+            "uids": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "owner_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              9,
+              10
+            ],
+            "flags": {
+              "10": 2686976,
+              "9": 2686976
+            },
+            "targets": {
+              "0": "pipe:[7537]",
+              "1": "pipe:[7538]",
+              "10": "/root/darling-image-control-npvosym3/legacy-prefix",
+              "2": "pipe:[7539]",
+              "3": "socket:[6049]",
+              "9": "/root/darling-image-control-fpdveoye/a/projection"
+            }
+          },
+          "real_startup_directories": true,
+          "shared_master_topology_reproduced": false,
+          "slave_transition_in_existing_instance": true
+        },
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "production_startup": false,
+        "readiness_published": false,
+        "repository_metadata_restored": true,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selected_images": {
+          "a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65"
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 65,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 71,
+          "stderr": "Cannot complete protected Composefs startup: helper: Invalid argument (errno=22)\n",
+          "stdout_records": 1,
+          "terminal_stdout_empty": true
+        }
+      },
+      "helper-parent-kill": {
+        "all_children_reaped": true,
+        "blocked_helper": {
+          "blocked_on_real_repository_lock": true,
+          "credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 2199023255551,
+              "CapInh": 0,
+              "CapPrm": 2199023255551
+            },
+            "gids": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "groups": [],
+            "no_new_privileges": 0,
+            "uids": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "flags": {},
+            "targets": {
+              "0": "/dev/null",
+              "1": "pipe:[7935]",
+              "2": "pipe:[7936]",
+              "3": "/root/darling-image-control-paedyijz/installed/repo",
+              "4": "/root/darling-image-control-paedyijz/installed/mount",
+              "5": "/root/darling-image-control-paedyijz/installed/repo"
+            }
+          },
+          "executable_identity": [
+            64768,
+            131296
+          ],
+          "executable_sha256": "2a2ca3f17bf3b8f1e9342dd2f14c74fe87ebca8e1b07fbaf52c41a335920f3df",
+          "fixed_abi_only": true,
+          "inheritable_and_ambient_capabilities_empty": true,
+          "legacy_and_control_references_not_inherited": true,
+          "namespace_unchanged": true,
+          "pid": 180,
+          "syscall": "73 0x5 0x1 0x88000 0x0 0x0 0x0 0x7ffff8b31980 0x7608aa86206c"
+        },
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "fixture": {
+          "gid": 0,
+          "identity": [
+            64768,
+            131285
+          ],
+          "mode": 448,
+          "object_limit": 256,
+          "path": "/root/darling-image-control-paedyijz",
+          "total_byte_limit": 67108864,
+          "uid": 0
+        },
+        "helper_parent_death_observed": true,
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installed_helper_sha256": "2a2ca3f17bf3b8f1e9342dd2f14c74fe87ebca8e1b07fbaf52c41a335920f3df",
+        "instance": {
+          "child_pid_namespace_init": true,
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "flags": {},
+            "targets": {
+              "0": "pipe:[8583]",
+              "1": "pipe:[8584]",
+              "2": "pipe:[8585]",
+              "4": "socket:[7925]"
+            }
+          },
+          "launchd_waiting_before_mount": true,
+          "namespace": {
+            "device": 7,
+            "inode": 4026532159
+          },
+          "owner_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 2199023255551,
+              "CapInh": 0,
+              "CapPrm": 2199023255551
+            },
+            "gids": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "groups": [],
+            "no_new_privileges": 0,
+            "uids": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "owner_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              9,
+              10
+            ],
+            "flags": {
+              "10": 2686976,
+              "9": 2686976
+            },
+            "targets": {
+              "0": "pipe:[8583]",
+              "1": "pipe:[8584]",
+              "10": "/root/darling-image-control-paedyijz/legacy-prefix",
+              "2": "pipe:[8585]",
+              "3": "socket:[7924]",
+              "9": "/root/darling-image-control-fpdveoye/a/projection"
+            }
+          },
+          "real_startup_directories": true,
+          "shared_master_topology_reproduced": false,
+          "slave_transition_in_existing_instance": true
+        },
+        "namespace_retired": true,
+        "observer_repository_lock_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "production_startup": false,
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selected_images": {
+          "a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65"
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": true,
+            "pid": 179,
+            "reaped": true,
+            "returncode": -9
+          },
+          "observed_helper": {
+            "adopted_by_observer": true,
+            "pid": 180,
+            "reaped": true,
+            "returncode": -9
+          },
+          "parent_reaped": true,
+          "returncode": -9,
+          "stderr": "",
+          "stdout_records": 1,
+          "terminal_stdout_empty": true
+        }
+      },
+      "helper-timeout": {
+        "all_children_reaped": true,
+        "blocked_helper": {
+          "blocked_on_real_repository_lock": true,
+          "credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 2199023255551,
+              "CapInh": 0,
+              "CapPrm": 2199023255551
+            },
+            "gids": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "groups": [],
+            "no_new_privileges": 0,
+            "uids": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "flags": {},
+            "targets": {
+              "0": "/dev/null",
+              "1": "pipe:[7893]",
+              "2": "pipe:[7894]",
+              "3": "/root/darling-image-control-jexglwzf/installed/repo",
+              "4": "/root/darling-image-control-jexglwzf/installed/mount",
+              "5": "/root/darling-image-control-jexglwzf/installed/repo"
+            }
+          },
+          "executable_identity": [
+            64768,
+            131296
+          ],
+          "executable_sha256": "2a2ca3f17bf3b8f1e9342dd2f14c74fe87ebca8e1b07fbaf52c41a335920f3df",
+          "fixed_abi_only": true,
+          "inheritable_and_ambient_capabilities_empty": true,
+          "legacy_and_control_references_not_inherited": true,
+          "namespace_unchanged": true,
+          "pid": 167,
+          "syscall": "73 0x5 0x1 0x88000 0x0 0x0 0x0 0x7ffeb6135920 0x7f82f246206c"
+        },
+        "bounded_helper_timeout_observed": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "failure": {
+          "errno": 110,
+          "stage": "helper",
+          "terminal_status": 71
+        },
+        "fixture": {
+          "gid": 0,
+          "identity": [
+            64768,
+            131285
+          ],
+          "mode": 448,
+          "object_limit": 256,
+          "path": "/root/darling-image-control-jexglwzf",
+          "total_byte_limit": 67108864,
+          "uid": 0
+        },
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installed_helper_sha256": "2a2ca3f17bf3b8f1e9342dd2f14c74fe87ebca8e1b07fbaf52c41a335920f3df",
+        "instance": {
+          "child_pid_namespace_init": true,
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "flags": {},
+            "targets": {
+              "0": "pipe:[8527]",
+              "1": "pipe:[8528]",
+              "2": "pipe:[8529]",
+              "4": "socket:[7883]"
+            }
+          },
+          "launchd_waiting_before_mount": true,
+          "namespace": {
+            "device": 7,
+            "inode": 4026532159
+          },
+          "owner_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 2199023255551,
+              "CapInh": 0,
+              "CapPrm": 2199023255551
+            },
+            "gids": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "groups": [],
+            "no_new_privileges": 0,
+            "uids": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "owner_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              9,
+              10
+            ],
+            "flags": {
+              "10": 2686976,
+              "9": 2686976
+            },
+            "targets": {
+              "0": "pipe:[8527]",
+              "1": "pipe:[8528]",
+              "10": "/root/darling-image-control-jexglwzf/legacy-prefix",
+              "2": "pipe:[8529]",
+              "3": "socket:[7882]",
+              "9": "/root/darling-image-control-fpdveoye/a/projection"
+            }
+          },
+          "real_startup_directories": true,
+          "shared_master_topology_reproduced": false,
+          "slave_transition_in_existing_instance": true
+        },
+        "namespace_retired": true,
+        "observer_repository_lock_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "production_startup": false,
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selected_images": {
+          "a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65"
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 166,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": {
+            "adopted_by_observer": false,
+            "pid": 167,
+            "reaped": true,
+            "returncode": null
+          },
+          "parent_reaped": true,
+          "returncode": 71,
+          "stderr": "Cannot complete protected Composefs startup: helper: Connection timed out (errno=110)\n",
+          "stdout_records": 1,
+          "terminal_stdout_empty": true
+        }
+      },
+      "namespace-pin": {
+        "all_children_reaped": true,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "fixture": {
+          "gid": 0,
+          "identity": [
+            64768,
+            131285
+          ],
+          "mode": 448,
+          "object_limit": 256,
+          "path": "/root/darling-image-control-3_wkdzdi",
+          "total_byte_limit": 67108864,
+          "uid": 0
+        },
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installed_helper_sha256": "2a2ca3f17bf3b8f1e9342dd2f14c74fe87ebca8e1b07fbaf52c41a335920f3df",
+        "instance": {
+          "child_pid_namespace_init": true,
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "flags": {},
+            "targets": {
+              "0": "pipe:[7670]",
+              "1": "pipe:[7671]",
+              "2": "pipe:[7672]",
+              "4": "socket:[8280]"
+            }
+          },
+          "launchd_waiting_before_mount": true,
+          "namespace": {
+            "device": 7,
+            "inode": 4026532159
+          },
+          "owner_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 2199023255551,
+              "CapInh": 0,
+              "CapPrm": 2199023255551
+            },
+            "gids": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "groups": [],
+            "no_new_privileges": 0,
+            "uids": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "owner_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              9,
+              10
+            ],
+            "flags": {
+              "10": 2686976,
+              "9": 2686976
+            },
+            "targets": {
+              "0": "pipe:[7670]",
+              "1": "pipe:[7671]",
+              "10": "/root/darling-image-control-3_wkdzdi/legacy-prefix",
+              "2": "pipe:[7672]",
+              "3": "socket:[8279]",
+              "9": "/root/darling-image-control-fpdveoye/a/projection"
+            }
+          },
+          "real_startup_directories": true,
+          "shared_master_topology_reproduced": false,
+          "slave_transition_in_existing_instance": true
+        },
+        "live_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": true,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": true,
+              "registration": true
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": true,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": true,
+          "selected_unique_retained": true
+        },
+        "namespace_only_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": true,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": true,
+              "registration": true
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": true,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": true,
+          "selected_unique_retained": true
+        },
+        "namespace_pin_closed": true,
+        "namespace_pin_outlived_all_processes": true,
+        "namespace_retired": true,
+        "observations": {
+          "checks": 270,
+          "child_reaped": true,
+          "child_status": 0,
+          "coordinator_ready_guard_completed": true,
+          "descriptors_retired": true,
+          "entry_count": 12,
+          "explicit_guest_policy_enforced": true,
+          "idle_backing_descriptors": 1,
+          "instance_mount_namespace_preserved": true,
+          "launchd_access_denied": true,
+          "native_transition_completed": true,
+          "production_startup": false,
+          "real_startup_directories_preserved": true,
+          "runtime_admitted": false,
+          "shared_paths_and_descriptions": true,
+          "signal_mask_restored": true,
+          "startup_coordinator_joined": true,
+          "startup_owner_consumed": true,
+          "typed_handoff_completed": true
+        },
+        "outside_mountpoint_empty": true,
+        "owner": {
+          "descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              9,
+              10,
+              32
+            ],
+            "flags": {
+              "10": 2686976,
+              "32": 2818048,
+              "4": 524290,
+              "9": 2686976
+            },
+            "targets": {
+              "0": "pipe:[7670]",
+              "1": "pipe:[7671]",
+              "10": "/root/darling-image-control-3_wkdzdi/legacy-prefix",
+              "2": "pipe:[7672]",
+              "3": "socket:[8279]",
+              "32": "/root/darling-image-control-3_wkdzdi/installed/mount",
+              "4": "anon_inode:[pidfd]",
+              "9": "/root/darling-image-control-fpdveoye/a/projection"
+            }
+          },
+          "independent_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "flags": {},
+            "targets": {
+              "0": "pipe:[7670]",
+              "1": "pipe:[7671]",
+              "2": "pipe:[7672]",
+              "4": "socket:[8280]"
+            }
+          },
+          "namespace_unchanged": true,
+          "no_data_descriptor_before_release": true,
+          "ready_child_guard_retained": true,
+          "real_startup_directories_preserved": true,
+          "same_uid_sibling": {
+            "independent_credentials": {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "gids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "groups": [
+                1001
+              ],
+              "no_new_privileges": 1,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            },
+            "initial": {
+              "host_pid": 106,
+              "ready": true
+            },
+            "observations": {
+              "denials": {
+                "broker_proc_root": 13,
+                "broker_root_fd": 13,
+                "direct_payload": 13,
+                "direct_tree": 13
+              },
+              "identity": {
+                "bounding_capabilities": 2199023255551,
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "dumpable": 0,
+                "gids": [
+                  1001,
+                  1001,
+                  1001,
+                  1001
+                ],
+                "groups": [
+                  1001
+                ],
+                "no_new_privileges": 1,
+                "securebits": 0,
+                "uids": [
+                  1001,
+                  1001,
+                  1001,
+                  1001
+                ]
+              }
+            },
+            "reaped": true,
+            "sibling": null
+          }
+        },
+        "preserved_generation": "b",
+        "production_startup": false,
+        "ready": {
+          "child_guard_fds": [
+            4
+          ],
+          "dumpable": 0,
+          "host_pid": 103,
+          "launchd_pid": 104,
+          "launchd_waiting": true,
+          "native_transition": true,
+          "protocol_fds": [
+            3
+          ],
+          "ready": true,
+          "retained_descriptors": 1,
+          "root_fd": 32,
+          "root_fds": [
+            32
+          ],
+          "startup_coordinator_joined": true,
+          "startup_directory_fds": [
+            9,
+            10
+          ],
+          "startup_owner": true,
+          "startup_owner_consumed": true,
+          "strict_helper_policy_enforced": true,
+          "typed_handoff_completed": true
+        },
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selected_images": {
+          "a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65"
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 104,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 0,
+          "stderr": "",
+          "stdout_records": 3,
+          "terminal_stdout_empty": true
+        }
+      },
+      "normal": {
+        "all_children_reaped": true,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "fixture": {
+          "gid": 0,
+          "identity": [
+            64768,
+            131285
+          ],
+          "mode": 448,
+          "object_limit": 256,
+          "path": "/root/darling-image-control-0oz7zv63",
+          "total_byte_limit": 67108864,
+          "uid": 0
+        },
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installed_helper_sha256": "2a2ca3f17bf3b8f1e9342dd2f14c74fe87ebca8e1b07fbaf52c41a335920f3df",
+        "instance": {
+          "child_pid_namespace_init": true,
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "flags": {},
+            "targets": {
+              "0": "pipe:[5977]",
+              "1": "pipe:[5978]",
+              "2": "pipe:[5979]",
+              "4": "socket:[7465]"
+            }
+          },
+          "launchd_waiting_before_mount": true,
+          "namespace": {
+            "device": 7,
+            "inode": 4026532159
+          },
+          "owner_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 2199023255551,
+              "CapInh": 0,
+              "CapPrm": 2199023255551
+            },
+            "gids": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "groups": [],
+            "no_new_privileges": 0,
+            "uids": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "owner_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              9,
+              10
+            ],
+            "flags": {
+              "10": 2686976,
+              "9": 2686976
+            },
+            "targets": {
+              "0": "pipe:[5977]",
+              "1": "pipe:[5978]",
+              "10": "/root/darling-image-control-0oz7zv63/legacy-prefix",
+              "2": "pipe:[5979]",
+              "3": "socket:[7464]",
+              "9": "/root/darling-image-control-fpdveoye/a/projection"
+            }
+          },
+          "real_startup_directories": true,
+          "shared_master_topology_reproduced": false,
+          "slave_transition_in_existing_instance": true
+        },
+        "live_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": true,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": true,
+              "registration": true
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": true,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": true,
+          "selected_unique_retained": true
+        },
+        "namespace_retired": true,
+        "observations": {
+          "checks": 270,
+          "child_reaped": true,
+          "child_status": 0,
+          "coordinator_ready_guard_completed": true,
+          "descriptors_retired": true,
+          "entry_count": 12,
+          "explicit_guest_policy_enforced": true,
+          "idle_backing_descriptors": 1,
+          "instance_mount_namespace_preserved": true,
+          "launchd_access_denied": true,
+          "native_transition_completed": true,
+          "production_startup": false,
+          "real_startup_directories_preserved": true,
+          "runtime_admitted": false,
+          "shared_paths_and_descriptions": true,
+          "signal_mask_restored": true,
+          "startup_coordinator_joined": true,
+          "startup_owner_consumed": true,
+          "typed_handoff_completed": true
+        },
+        "outside_mountpoint_empty": true,
+        "owner": {
+          "descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              9,
+              10,
+              32
+            ],
+            "flags": {
+              "10": 2686976,
+              "32": 2818048,
+              "4": 524290,
+              "9": 2686976
+            },
+            "targets": {
+              "0": "pipe:[5977]",
+              "1": "pipe:[5978]",
+              "10": "/root/darling-image-control-0oz7zv63/legacy-prefix",
+              "2": "pipe:[5979]",
+              "3": "socket:[7464]",
+              "32": "/root/darling-image-control-0oz7zv63/installed/mount",
+              "4": "anon_inode:[pidfd]",
+              "9": "/root/darling-image-control-fpdveoye/a/projection"
+            }
+          },
+          "independent_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "flags": {},
+            "targets": {
+              "0": "pipe:[5977]",
+              "1": "pipe:[5978]",
+              "2": "pipe:[5979]",
+              "4": "socket:[7465]"
+            }
+          },
+          "namespace_unchanged": true,
+          "no_data_descriptor_before_release": true,
+          "ready_child_guard_retained": true,
+          "real_startup_directories_preserved": true,
+          "same_uid_sibling": {
+            "independent_credentials": {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "gids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "groups": [
+                1001
+              ],
+              "no_new_privileges": 1,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            },
+            "initial": {
+              "host_pid": 52,
+              "ready": true
+            },
+            "observations": {
+              "denials": {
+                "broker_proc_root": 13,
+                "broker_root_fd": 13,
+                "direct_payload": 13,
+                "direct_tree": 13
+              },
+              "identity": {
+                "bounding_capabilities": 2199023255551,
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "dumpable": 0,
+                "gids": [
+                  1001,
+                  1001,
+                  1001,
+                  1001
+                ],
+                "groups": [
+                  1001
+                ],
+                "no_new_privileges": 1,
+                "securebits": 0,
+                "uids": [
+                  1001,
+                  1001,
+                  1001,
+                  1001
+                ]
+              }
+            },
+            "reaped": true,
+            "sibling": null
+          }
+        },
+        "preserved_generation": "b",
+        "production_startup": false,
+        "ready": {
+          "child_guard_fds": [
+            4
+          ],
+          "dumpable": 0,
+          "host_pid": 49,
+          "launchd_pid": 50,
+          "launchd_waiting": true,
+          "native_transition": true,
+          "protocol_fds": [
+            3
+          ],
+          "ready": true,
+          "retained_descriptors": 1,
+          "root_fd": 32,
+          "root_fds": [
+            32
+          ],
+          "startup_coordinator_joined": true,
+          "startup_directory_fds": [
+            9,
+            10
+          ],
+          "startup_owner": true,
+          "startup_owner_consumed": true,
+          "strict_helper_policy_enforced": true,
+          "typed_handoff_completed": true
+        },
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selected_images": {
+          "a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65"
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 50,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 0,
+          "stderr": "",
+          "stdout_records": 3,
+          "terminal_stdout_empty": true
+        }
+      },
+      "parent-kill": {
+        "abrupt_parent_death_observed": true,
+        "all_children_reaped": true,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "fixture": {
+          "gid": 0,
+          "identity": [
+            64768,
+            131285
+          ],
+          "mode": 448,
+          "object_limit": 256,
+          "path": "/root/darling-image-control-6pkos3e2",
+          "total_byte_limit": 67108864,
+          "uid": 0
+        },
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installed_helper_sha256": "2a2ca3f17bf3b8f1e9342dd2f14c74fe87ebca8e1b07fbaf52c41a335920f3df",
+        "instance": {
+          "child_pid_namespace_init": true,
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "flags": {},
+            "targets": {
+              "0": "pipe:[7620]",
+              "1": "pipe:[7621]",
+              "2": "pipe:[7622]",
+              "4": "socket:[8193]"
+            }
+          },
+          "launchd_waiting_before_mount": true,
+          "namespace": {
+            "device": 7,
+            "inode": 4026532159
+          },
+          "owner_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 2199023255551,
+              "CapInh": 0,
+              "CapPrm": 2199023255551
+            },
+            "gids": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "groups": [],
+            "no_new_privileges": 0,
+            "uids": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "owner_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              9,
+              10
+            ],
+            "flags": {
+              "10": 2686976,
+              "9": 2686976
+            },
+            "targets": {
+              "0": "pipe:[7620]",
+              "1": "pipe:[7621]",
+              "10": "/root/darling-image-control-6pkos3e2/legacy-prefix",
+              "2": "pipe:[7622]",
+              "3": "socket:[6144]",
+              "9": "/root/darling-image-control-fpdveoye/a/projection"
+            }
+          },
+          "real_startup_directories": true,
+          "shared_master_topology_reproduced": false,
+          "slave_transition_in_existing_instance": true
+        },
+        "live_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": true,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": true,
+              "registration": true
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": true,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": true,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": true,
+          "selected_unique_retained": true
+        },
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "owner": {
+          "descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              9,
+              10,
+              32
+            ],
+            "flags": {
+              "10": 2686976,
+              "32": 2818048,
+              "4": 524290,
+              "9": 2686976
+            },
+            "targets": {
+              "0": "pipe:[7620]",
+              "1": "pipe:[7621]",
+              "10": "/root/darling-image-control-6pkos3e2/legacy-prefix",
+              "2": "pipe:[7622]",
+              "3": "socket:[6144]",
+              "32": "/root/darling-image-control-6pkos3e2/installed/mount",
+              "4": "anon_inode:[pidfd]",
+              "9": "/root/darling-image-control-fpdveoye/a/projection"
+            }
+          },
+          "independent_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "flags": {},
+            "targets": {
+              "0": "pipe:[7620]",
+              "1": "pipe:[7621]",
+              "2": "pipe:[7622]",
+              "4": "socket:[8193]"
+            }
+          },
+          "namespace_unchanged": true,
+          "no_data_descriptor_before_release": true,
+          "ready_child_guard_retained": true,
+          "real_startup_directories_preserved": true,
+          "same_uid_sibling": {
+            "independent_credentials": {
+              "capabilities": {
+                "CapAmb": 0,
+                "CapEff": 0,
+                "CapInh": 0,
+                "CapPrm": 0
+              },
+              "gids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "groups": [
+                1001
+              ],
+              "no_new_privileges": 1,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ]
+            },
+            "initial": {
+              "host_pid": 91,
+              "ready": true
+            },
+            "observations": {
+              "denials": {
+                "broker_proc_root": 13,
+                "broker_root_fd": 13,
+                "direct_payload": 13,
+                "direct_tree": 13
+              },
+              "identity": {
+                "bounding_capabilities": 2199023255551,
+                "capabilities": {
+                  "CapAmb": 0,
+                  "CapEff": 0,
+                  "CapInh": 0,
+                  "CapPrm": 0
+                },
+                "dumpable": 0,
+                "gids": [
+                  1001,
+                  1001,
+                  1001,
+                  1001
+                ],
+                "groups": [
+                  1001
+                ],
+                "no_new_privileges": 1,
+                "securebits": 0,
+                "uids": [
+                  1001,
+                  1001,
+                  1001,
+                  1001
+                ]
+              }
+            },
+            "reaped": true,
+            "sibling": null
+          }
+        },
+        "preserved_generation": "b",
+        "production_startup": false,
+        "ready": {
+          "child_guard_fds": [
+            4
+          ],
+          "dumpable": 0,
+          "host_pid": 88,
+          "launchd_pid": 89,
+          "launchd_waiting": true,
+          "native_transition": true,
+          "protocol_fds": [
+            3
+          ],
+          "ready": true,
+          "retained_descriptors": 1,
+          "root_fd": 32,
+          "root_fds": [
+            32
+          ],
+          "startup_coordinator_joined": true,
+          "startup_directory_fds": [
+            9,
+            10
+          ],
+          "startup_owner": true,
+          "startup_owner_consumed": true,
+          "strict_helper_policy_enforced": true,
+          "typed_handoff_completed": true
+        },
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selected_images": {
+          "a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65"
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": true,
+            "pid": 89,
+            "reaped": true,
+            "returncode": -9
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": -9,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      },
+      "runtime-mismatch": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "fixture": {
+          "gid": 0,
+          "identity": [
+            64768,
+            131285
+          ],
+          "mode": 448,
+          "object_limit": 256,
+          "path": "/root/darling-image-control-v_txdjej",
+          "total_byte_limit": 67108864,
+          "uid": 0
+        },
+        "helper_started": false,
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installation_refusal": {
+          "capture_entered": false,
+          "child_reaped": true,
+          "error": -8,
+          "helper_started": false,
+          "phase": "installation-refused",
+          "startup_coordinator_joined": true
+        },
+        "installation_refused": true,
+        "installed_helper_sha256": "4119d4b8b8b647b6d03086e937ea774479260cfbb2e9a8220ba5db87f45b1f95",
+        "instance": {
+          "child_pid_namespace_init": true,
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "flags": {},
+            "targets": {
+              "0": "pipe:[7806]",
+              "1": "pipe:[7807]",
+              "2": "pipe:[7808]",
+              "4": "socket:[8454]"
+            }
+          },
+          "launchd_waiting_before_mount": true,
+          "namespace": {
+            "device": 7,
+            "inode": 4026532159
+          },
+          "owner_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 2199023255551,
+              "CapInh": 0,
+              "CapPrm": 2199023255551
+            },
+            "gids": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "groups": [],
+            "no_new_privileges": 0,
+            "uids": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "owner_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              9,
+              10
+            ],
+            "flags": {
+              "10": 2686976,
+              "9": 2686976
+            },
+            "targets": {
+              "0": "pipe:[7806]",
+              "1": "pipe:[7807]",
+              "10": "/root/darling-image-control-v_txdjej/legacy-prefix",
+              "2": "pipe:[7808]",
+              "3": "socket:[8453]",
+              "9": "/root/darling-image-control-fpdveoye/a/projection"
+            }
+          },
+          "real_startup_directories": true,
+          "shared_master_topology_reproduced": false,
+          "slave_transition_in_existing_instance": true
+        },
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "production_startup": false,
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selected_images": {
+          "a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65"
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 143,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 72,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      },
+      "selection-mismatch": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "fixture": {
+          "gid": 0,
+          "identity": [
+            64768,
+            131285
+          ],
+          "mode": 448,
+          "object_limit": 256,
+          "path": "/root/darling-image-control-me6j9pdp",
+          "total_byte_limit": 67108864,
+          "uid": 0
+        },
+        "helper_started": false,
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installation_refusal": {
+          "capture_entered": false,
+          "child_reaped": true,
+          "error": -22,
+          "helper_started": false,
+          "phase": "installation-refused",
+          "startup_coordinator_joined": true
+        },
+        "installation_refused": true,
+        "installed_helper_sha256": "2a2ca3f17bf3b8f1e9342dd2f14c74fe87ebca8e1b07fbaf52c41a335920f3df",
+        "instance": {
+          "child_pid_namespace_init": true,
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "flags": {},
+            "targets": {
+              "0": "pipe:[8486]",
+              "1": "pipe:[8487]",
+              "2": "pipe:[8488]",
+              "4": "socket:[7852]"
+            }
+          },
+          "launchd_waiting_before_mount": true,
+          "namespace": {
+            "device": 7,
+            "inode": 4026532159
+          },
+          "owner_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 2199023255551,
+              "CapInh": 0,
+              "CapPrm": 2199023255551
+            },
+            "gids": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "groups": [],
+            "no_new_privileges": 0,
+            "uids": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "owner_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              9,
+              10
+            ],
+            "flags": {
+              "10": 2686976,
+              "9": 2686976
+            },
+            "targets": {
+              "0": "pipe:[8486]",
+              "1": "pipe:[8487]",
+              "10": "/root/darling-image-control-me6j9pdp/legacy-prefix",
+              "2": "pipe:[8488]",
+              "3": "socket:[7851]",
+              "9": "/root/darling-image-control-fpdveoye/a/projection"
+            }
+          },
+          "real_startup_directories": true,
+          "shared_master_topology_reproduced": false,
+          "slave_transition_in_existing_instance": true
+        },
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "production_startup": false,
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selected_images": {
+          "a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65"
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 155,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 72,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      },
+      "unprotected-ancestry": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "fixture": {
+          "gid": 0,
+          "identity": [
+            64768,
+            131285
+          ],
+          "mode": 448,
+          "object_limit": 256,
+          "path": "/root/darling-image-control-a4cguoa1",
+          "total_byte_limit": 67108864,
+          "uid": 0
+        },
+        "helper_started": false,
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installation_refusal": {
+          "capture_entered": false,
+          "child_reaped": true,
+          "error": -1,
+          "helper_started": false,
+          "phase": "installation-refused",
+          "startup_coordinator_joined": true
+        },
+        "installation_refused": true,
+        "installed_helper_sha256": "2a2ca3f17bf3b8f1e9342dd2f14c74fe87ebca8e1b07fbaf52c41a335920f3df",
+        "instance": {
+          "child_pid_namespace_init": true,
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "flags": {},
+            "targets": {
+              "0": "pipe:[7772]",
+              "1": "pipe:[7773]",
+              "2": "pipe:[7774]",
+              "4": "socket:[8410]"
+            }
+          },
+          "launchd_waiting_before_mount": true,
+          "namespace": {
+            "device": 7,
+            "inode": 4026532159
+          },
+          "owner_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 2199023255551,
+              "CapInh": 0,
+              "CapPrm": 2199023255551
+            },
+            "gids": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "groups": [],
+            "no_new_privileges": 0,
+            "uids": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "owner_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              9,
+              10
+            ],
+            "flags": {
+              "10": 2686976,
+              "9": 2686976
+            },
+            "targets": {
+              "0": "pipe:[7772]",
+              "1": "pipe:[7773]",
+              "10": "/root/darling-image-control-a4cguoa1/legacy-prefix",
+              "2": "pipe:[7774]",
+              "3": "socket:[8409]",
+              "9": "/root/darling-image-control-fpdveoye/a/projection"
+            }
+          },
+          "real_startup_directories": true,
+          "shared_master_topology_reproduced": false,
+          "slave_transition_in_existing_instance": true
+        },
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "production_startup": false,
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selected_images": {
+          "a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65"
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 132,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 72,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      },
+      "unprotected-helper": {
+        "all_children_reaped": true,
+        "capture_entered": false,
+        "collection_subject_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "collection_subject_generation": "a",
+        "fixture": {
+          "gid": 0,
+          "identity": [
+            64768,
+            131285
+          ],
+          "mode": 448,
+          "object_limit": 256,
+          "path": "/root/darling-image-control-fcxkigis",
+          "total_byte_limit": 67108864,
+          "uid": 0
+        },
+        "helper_started": false,
+        "independently_selected_digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+        "installation_refusal": {
+          "capture_entered": false,
+          "child_reaped": true,
+          "error": -1,
+          "helper_started": false,
+          "phase": "installation-refused",
+          "startup_coordinator_joined": true
+        },
+        "installation_refused": true,
+        "installed_helper_sha256": "2a2ca3f17bf3b8f1e9342dd2f14c74fe87ebca8e1b07fbaf52c41a335920f3df",
+        "instance": {
+          "child_pid_namespace_init": true,
+          "launchd_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 0,
+              "CapInh": 0,
+              "CapPrm": 0
+            },
+            "gids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "groups": [
+              1001
+            ],
+            "no_new_privileges": 1,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ]
+          },
+          "launchd_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "flags": {},
+            "targets": {
+              "0": "pipe:[8369]",
+              "1": "pipe:[8370]",
+              "2": "pipe:[8371]",
+              "4": "socket:[7735]"
+            }
+          },
+          "launchd_waiting_before_mount": true,
+          "namespace": {
+            "device": 7,
+            "inode": 4026532159
+          },
+          "owner_credentials": {
+            "capabilities": {
+              "CapAmb": 0,
+              "CapEff": 2199023255551,
+              "CapInh": 0,
+              "CapPrm": 2199023255551
+            },
+            "gids": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "groups": [],
+            "no_new_privileges": 0,
+            "uids": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "owner_descriptors": {
+            "descriptors": [
+              0,
+              1,
+              2,
+              3,
+              9,
+              10
+            ],
+            "flags": {
+              "10": 2686976,
+              "9": 2686976
+            },
+            "targets": {
+              "0": "pipe:[8369]",
+              "1": "pipe:[8370]",
+              "10": "/root/darling-image-control-fcxkigis/legacy-prefix",
+              "2": "pipe:[8371]",
+              "3": "socket:[7734]",
+              "9": "/root/darling-image-control-fpdveoye/a/projection"
+            }
+          },
+          "real_startup_directories": true,
+          "shared_master_topology_reproduced": false,
+          "slave_transition_in_existing_instance": true
+        },
+        "namespace_retired": true,
+        "outside_mountpoint_empty": true,
+        "preserved_generation": "b",
+        "production_startup": false,
+        "readiness_published": false,
+        "retired_gc": {
+          "image_lock": {
+            "command": "object-lock",
+            "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+            "locked": false,
+            "ok": true,
+            "schema": 1
+          },
+          "image_presence": {
+            "a": {
+              "object": false,
+              "registration": false
+            },
+            "b": {
+              "object": true,
+              "registration": true
+            }
+          },
+          "lock_observations": [
+            {
+              "command": "object-lock",
+              "digest": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+              "locked": false,
+              "ok": true,
+              "schema": 1
+            }
+          ],
+          "observer_outside_instance": true,
+          "presence": {
+            "22446ea831e0f5336a8df3e61330b43c8f6f341d97a76c812c2a4967b4d35a7e": true,
+            "5b57bd0924cbf293cffeb9e26da9fe52df2e958fbd75693cc3a1a1c8386c3362": true,
+            "5d414f8baf8a0836ebf33e740298e620987a9f936f6c57d70ece7c4f4fa14aa6": false,
+            "e47b75c899dd45c3a56ed99db5f2aefaa2ba6c8819318d9622cb8bfd96971bfb": true
+          },
+          "remaining_generation_preserved": true,
+          "selected_image_retained": false,
+          "selected_unique_retained": false
+        },
+        "root_fixture_removed": true,
+        "selected_images": {
+          "a": "d1e20b5e341dbac69d8282c3e85bfbb7533b8ffff1a1e095f2087f2abc68355d",
+          "b": "c073088f83d3cdf8cb694efa50d5face5ee776b2a4a96d7558f32dad07f87c65"
+        },
+        "startup_coordinator_joined": true,
+        "startup_owner_joined": true,
+        "status": "completed",
+        "terminal": {
+          "launchd": {
+            "adopted_by_observer": false,
+            "pid": 121,
+            "reaped": true,
+            "returncode": null
+          },
+          "observed_helper": null,
+          "parent_reaped": true,
+          "returncode": 72,
+          "stderr": "",
+          "stdout_records": 2,
+          "terminal_stdout_empty": true
+        }
+      }
+    },
+    "entry_count": 12,
+    "outer_mounts_unchanged": true,
+    "present": true,
+    "production_startup": false,
+    "same_existing_namespace_through_capture": true,
+    "startup_coordinator_joined": true,
+    "startup_owner_joined": true,
+    "status": "completed",
+    "upstream_gc_lifetime_verified": true,
+    "validated": true
+  },
+  "statuses": {
+    "guest": "completed",
+    "host": "completed",
+    "native": "completed"
+  },
+  "unobserved_inventories": [],
+  "workflow_attempt": 1,
+  "workflow_job": 145443420826,
+  "workflow_run": 47448337650,
+  "wrong_image_actor": {
+    "child_reaped": true,
+    "production_startup": false,
+    "returncode": 71,
+    "runtime_admitted": false,
+    "stderr": "Cannot complete protected generation startup: Stale file handle\n",
+    "stdout": "",
+    "wrong_image_digest": true
+  }
+}

@@ -1,0 +1,664 @@
+name: Managed exec validation on Linux 7.3
+
+on:
+  push:
+    branches: [work/sudo-managed-exec]
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Existing three-profile validation or only returning exec
+        required: true
+        default: all
+        type: choice
+        options: [all, returning]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Native lifetime (${{ matrix.profile }})
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/work/sudo-managed-exec' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' &&
+        (contains(github.event.head_commit.message, '[ci managed-exec]') ||
+         contains(github.event.head_commit.message, '[ci returning-exec]'))))
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: ${{ fromJSON(((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci returning-exec]'))) && '["returning"]' || '["ordinary","inverse","refusal"]') }}
+    env:
+      MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
+    # The latest same-platform five-case jobs took 24-30 minutes. This focused
+    # attempt has a 45-minute ceiling; existing profile limits are unchanged.
+    timeout-minutes: ${{ matrix.profile == 'returning' && 45 || 240 }}
+    # Only admitted jobs enter this group; an ordinary unmarked push must not
+    # cancel an explicitly requested validation already in progress.
+    # Each matrix profile has its own group so sibling jobs cannot cancel it.
+    concurrency:
+      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Prepare dependencies and recursive sources in parallel
+        id: prepare
+        timeout-minutes: ${{ matrix.profile == 'returning' && 10 || 20 }}
+        env:
+          SOURCE_TIMEOUT: ${{ matrix.profile == 'returning' && '8m' || '15m' }}
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          # Leave room for source, build, staging and the VM's 12 GiB floor.
+          free_kib=$(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}')
+          echo "Free before setup: $free_kib KiB"
+          if (( free_kib < 48 * 1024 * 1024 )); then
+            sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
+          fi
+          sudo -n apt-get update
+          if ! git lfs version; then
+            sudo -n apt-get install -y --no-install-recommends git-lfs
+          fi
+
+          # Package operations stay serialized. Only the source worker writes
+          # the checkout. Join both workers even when one fails.
+          bash -euo pipefail <<'PACKAGES' &
+          sudo -n apt-get install -y --no-install-recommends devscripts equivs \
+            erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev libjitterentropy3-dev qemu-system-x86 qemu-utils \
+            gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
+          mkdir -p "$RUNNER_TEMP/managed-exec-dependencies"
+          cd "$RUNNER_TEMP/managed-exec-dependencies"
+          sudo -n mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control"
+          sudo -n apt-get clean
+          rustup toolchain install 1.100.1 --profile minimal
+          test -c /dev/kvm
+          sudo -n setfacl -m "u:$(id -u):rw" /dev/kvm
+          PACKAGES
+          packages_pid=$!
+
+          timeout -k 5s "$SOURCE_TIMEOUT" bash -euo pipefail <<'SOURCES' &
+          unset GIT_LFS_SKIP_SMUDGE
+          python3 tools/configure-submodule-remotes.py
+          # Initialize the parent config once before workers select pinned
+          # revisions. Keep each recursive tree in one worker, including LFS.
+          git submodule init
+          # A brief runner DNS outage can exhaust Git's immediate clone
+          # retry. Back off only the affected batch, within SOURCE_TIMEOUT.
+          checkout_batch() {
+            local errors delay
+            local -a retry=()
+            errors=$(mktemp)
+            trap 'rm -f "$errors"' EXIT
+            for delay in 3 9 0; do
+              if git --literal-pathspecs submodule update --init --recursive --depth 1 --jobs 1 \
+                  "${retry[@]}" -- "$@" 2>"$errors"; then
+                cat "$errors" >&2
+                exit 0
+              fi
+              cat "$errors" >&2
+              if (( delay == 0 )) || ! grep -Fq 'Could not resolve host: github.com' "$errors"; then
+                exit 1
+              fi
+              echo "Retrying submodule batch after DNS failure in ${delay}s" >&2
+              # Git can leave a clone at the pinned HEAD without checking
+              # out its files. Re-materialize only this batch on the fresh runner.
+              retry=(--checkout --force)
+              sleep "$delay"
+            done
+          }
+          export -f checkout_batch
+          git ls-files --stage -z | python3 -c '
+          import sys
+          for row in sys.stdin.buffer.read().split(b"\0"):
+              if row.startswith(b"160000 "):
+                  sys.stdout.buffer.write(row.split(b"\t", 1)[1] + b"\0")
+          ' | xargs -0 -r -n 6 -P 4 bash -eu -c 'checkout_batch "$@"' checkout-batch
+          git lfs pull
+          git submodule foreach --recursive 'git lfs install --local && git lfs pull'
+          git submodule status --recursive
+          git diff --exit-code
+          git diff --cached --exit-code
+          SOURCES
+          sources_pid=$!
+
+          failed=0
+          for phase in dependencies sources; do
+            pid=$packages_pid
+            if [[ "$phase" == sources ]]; then pid=$sources_pid; fi
+            if wait "$pid"; then
+              echo "$phase=success" >> "$GITHUB_OUTPUT"
+            else
+              echo "::error::$phase failed (exit $?)"
+              echo "$phase=failure" >> "$GITHUB_OUTPUT"
+              failed=1
+            fi
+          done
+          exit "$failed"
+
+      - name: Run focused Server XNU and loader contracts
+        id: focused
+        if: matrix.profile == 'ordinary' || matrix.profile == 'returning'
+        timeout-minutes: ${{ matrix.profile == 'returning' && 3 || 20 }}
+        run: |
+          set -euo pipefail
+          host_logs="$RUNNER_TEMP/managed-exec-host"
+          server_source="$GITHUB_WORKSPACE/src/external/darlingserver"
+          xnu_tests="$GITHUB_WORKSPACE/src/external/xnu/darling/tests"
+          mkdir -p "$host_logs"
+          failed=0
+          check_seconds=180
+          run_check() {
+            local label="$1" status=0 token
+            shift
+            printf 'COMMAND %s:' "$label"
+            printf ' %q' "$@"
+            printf '\n'
+            if timeout -s KILL "$check_seconds" "$@" > "$host_logs/$label.log" 2>&1; then
+              status=0
+            else
+              status=$?
+              failed=1
+            fi
+            printf '%s\t%s\n' "$label" "$status" >> "$host_logs/results.tsv"
+            token="$(cat /proc/sys/kernel/random/uuid)"
+            printf '::group::%s (exit %s; last 32 KiB)\n::stop-commands::%s\n' "$label" "$status" "$token"
+            tail -c 32768 "$host_logs/$label.log"
+            printf '\n::%s::\n::endgroup::\n' "$token"
+          }
+          if [[ "$MANAGED_EXEC_PROFILE" == returning ]]; then
+            check_seconds=60
+            run_check returning-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
+            run_check namespace-failure-transport python3 -I -B tools/upstream-sudo/erofs-backing/test-native-namespace-failure.py
+            run_check vm-setup python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
+              ContractTests.test_managed_exec_download_join RuntimeTests \
+              ContractTests.test_initial_server_build_rechecks_the_same_optional_source_profile
+            run_check returning-reply-link python3 -I -B tools/upstream-sudo/server-startup/test-build.py \
+              NativeSubmissionLink NativeDeallocationLink CMakeScopeModel.test_three_links_use_the_same_compiled_object
+            run_check returning-reply-recovery python3 -I -B tools/upstream-sudo/composefs-backing/test-server-recovery.py \
+              ServerRecovery.test_shared_object_receipt_requires_matching_pairs \
+              ServerRecovery.test_native_submission_proof_requires_exact_sources_objects_and_real_routes \
+              ServerRecovery.test_native_reply_entry_accepts_only_the_exact_generated_helper_hop
+            run_check native-exec-return python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py \
+              NativeExecControls.test_exec_return_e2big_pair_preserves_signals_and_fresh_exec \
+              NativeExecControls.test_exec_return_wrong_real_errno_cannot_complete \
+              NativeExecControls.test_exec_return_successful_exec_cannot_supply_error_pair \
+              NativeExecControls.test_exec_return_missing_pair_deadline_wakes_blocked_child_wait \
+              NativeExecControls.test_exec_return_abort_retires_child_without_a_pair
+            exit "$failed"
+          fi
+          run_check initial-macho-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+          run_check returning-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
+          run_check native-deallocation-observer sh tools/upstream-sudo/initial-macho/test-native-deallocation.sh
+          run_check server-startup-build python3 -I -B tools/upstream-sudo/server-startup/test-build.py
+          run_check build-diagnostics python3 -I -B tools/upstream-sudo/tests/build-diagnostics.py
+          run_check vm-contract python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
+          run_check startup-receipt python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py ExactDetailCompaction
+          run_check native-exec-observer python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py
+          run_check admit-standard-slot-observation python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py \
+            AdmitStandardSlotObservation
+          run_check memory-owner-channel python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py \
+            ActualServerEvidence.test_initial_owner_channel_retirement_requires_actual_peer_eof \
+            ActualServerEvidence.test_replacement_channel_native_eof_retires_without_another_capture \
+            ActualServerEvidence.test_replacement_eof_keeps_exact_flags_controls_and_initial_refusal \
+            ActualServerEvidence.test_memory_owner_request_binds_the_actual_sender_and_retires_unexpected_fds
+          run_check server-executable-preparation sh "$server_source/tests/run-executable-preparation.sh"
+          run_check server-native-work sh "$server_source/tests/run-native-work.sh"
+          run_check server-retained-image-transport sh "$server_source/tests/run-retained-image-transport.sh"
+          run_check server-filesystem-path-queries sh "$server_source/tests/run-filesystem-path-queries.sh"
+          run_check server-filesystem-authority sh "$server_source/tests/run-filesystem-authority.sh"
+          run_check server-exec-attempts sh "$server_source/tests/run-exec-attempts.sh"
+          run_check server-exec-protocol sh "$server_source/tests/run-exec-protocol-transport.sh"
+          run_check server-filesystem-protocol sh "$server_source/tests/run-readonly-filesystem-protocol.sh"
+          run_check server-fork-completion env SANITIZE=undefined \
+            bash "$server_source/tests/run-host.sh" fork_completion
+          run_check server-blocking-offload bash "$server_source/tests/run-host.sh" blocking_offload
+          run_check server-region-lookup env SANITIZE=undefined \
+            bash "$server_source/tests/run-host.sh" process_region_lookup
+          run_check server-ordinary-lifetime env SANITIZE=undefined \
+            bash "$server_source/tests/run-host.sh" ordinary_lifetime
+          run_check server-ordinary-lifetime-scheduler bash "$server_source/tests/run-host.sh" ordinary_lifetime_scheduler
+          run_check server-process-filesystem env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
+            sh "$server_source/tests/run-process-filesystem.sh"
+          run_check server-open-description env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
+            sh "$server_source/tests/run-open-file-description.sh"
+          run_check xnu-exec-prepare sh "$xnu_tests/readonly-descriptor/run-host.sh" "$server_source" cc exec-prepare
+          run_check xnu-readonly-descriptor sh "$xnu_tests/readonly-descriptor/run-host.sh" "$server_source" cc all
+          run_check xnu-rpc-receive-s2c sh "$xnu_tests/rpc-receive-s2c/run-host.sh" "$server_source"
+          run_check xnu-user-memory sh "$xnu_tests/user-memory/run-host.sh" cc
+          run_check xnu-elfcalls-selected-root python3 -I -B "$xnu_tests/elfcalls-selected-root/run-host.py" \
+            --root "$GITHUB_WORKSPACE"
+          run_check mldr-exec-transition python3 -I -B tests/mldr/run-exec-transition.py \
+            --source-root "$GITHUB_WORKSPACE" --cc /usr/bin/clang
+          run_check mldr-startup-transport python3 -I -B tests/mldr/run-startup-transport.py \
+            --source-root "$GITHUB_WORKSPACE" --cc /usr/bin/clang
+          run_check xnu-exec-transition python3 -I -B tests/mldr/run-xnu-exec-transition.py \
+            --cc /usr/bin/clang
+          exit "$failed"
+
+      - name: Build production core and ordinary replacement fixture
+        id: core
+        timeout-minutes: ${{ matrix.profile == 'returning' && 25 || 140 }}
+        run: |
+          set -euo pipefail
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          core_seconds=8100
+          case "$MANAGED_EXEC_PROFILE" in
+            ordinary) lifetime_options=(--ordinary-replacement-closed-stderr --ordinary-context-lifecycle) ;;
+            inverse) lifetime_options=(--ordinary-inverse-lifetime) ;;
+            refusal) lifetime_options=(--ordinary-replacement-refusal) ;;
+            returning) lifetime_options=(--ordinary-returning-exec) ; core_seconds=1440 ;;
+            *) exit 64 ;;
+          esac
+          timeout -s KILL "$core_seconds" python3 -I -B tools/upstream-sudo/initial-macho/build.py \
+            --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
+            --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 \
+            --startup-pipe-streams --regular-file-read --directory-descriptions \
+            --directory-enumeration --path-queries --ordinary-replacement \
+            "${lifetime_options[@]}" </dev/null
+
+      - name: Run native message queue contracts from the production build
+        id: native_host
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          host_logs="$RUNNER_TEMP/managed-exec-host"
+          mkdir -p "$host_logs"
+          failed=0
+          # Run each exact name separately: a missing registration must fail,
+          # even when the other contract is present. No socket refusal is a skip.
+          for topic in message_recv_reuse message_send_stall; do
+            label="server-$topic"
+            status=0
+            if timeout -s KILL 45 ctest --test-dir "$RUNNER_TEMP/initial-macho-core-build/build" \
+                --no-tests=error --output-on-failure --timeout 30 \
+                -R "^darlingserver_${topic}$" > "$host_logs/$label.log" 2>&1; then
+              status=0
+            else
+              status=$?
+              failed=1
+            fi
+            printf '%s\t%s\n' "$label" "$status" >> "$host_logs/results.tsv"
+            token="$(cat /proc/sys/kernel/random/uuid)"
+            printf '::group::%s (exit %s; last 32 KiB)\n::stop-commands::%s\n' "$label" "$status" "$token"
+            tail -c 32768 "$host_logs/$label.log"
+            printf '\n::%s::\n::endgroup::\n' "$token"
+          done
+          exit "$failed"
+
+      - name: Run initial Mach-O and ordinary replacement cases in the fixed VM
+        id: baseline
+        timeout-minutes: ${{ matrix.profile == 'returning' && 20 || 55 }}
+        run: |
+          set -euo pipefail
+          composefs_cargo="$(rustup which --toolchain 1.100.1 cargo)"
+          composefs_rustc="$(rustup which --toolchain 1.100.1 rustc)"
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          vm_seconds=3000
+          if [[ "$MANAGED_EXEC_PROFILE" == returning ]]; then vm_seconds=1140; fi
+          timeout -s KILL "$vm_seconds" python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
+            --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
+            --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
+            --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
+
+      - name: Preserve bounded diagnostics and qualification limits
+        if: always()
+        timeout-minutes: 5
+        env:
+          DEPENDENCIES_OUTCOME: ${{ steps.prepare.outputs.dependencies || steps.prepare.outcome }}
+          SOURCES_OUTCOME: ${{ steps.prepare.outputs.sources || 'skipped' }}
+          FOCUSED_OUTCOME: ${{ steps.focused.outcome }}
+          CORE_OUTCOME: ${{ steps.core.outcome }}
+          NATIVE_HOST_OUTCOME: ${{ steps.native_host.outcome }}
+          BASELINE_OUTCOME: ${{ steps.baseline.outcome }}
+        run: |
+          set -euo pipefail
+          python3 -I -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import runpy
+          import uuid
+
+          temporary = Path(os.environ['RUNNER_TEMP'])
+          core = temporary / 'initial-macho-core-build'
+          vm = temporary / ('composefs-vm-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
+          profile = os.environ.get('MANAGED_EXEC_PROFILE', 'ordinary')
+          summary = ['# Managed exec validation: ' + profile, '', 'Source: `' + os.environ['GITHUB_SHA'] + '`.', '',
+                     '| Stage | Outcome |', '| --- | --- |']
+          for name in ('dependencies', 'sources', 'focused', 'core', 'native_host', 'baseline'):
+              outcome = os.environ.get(name.upper() + '_OUTCOME', '')
+              if outcome not in ('success', 'failure', 'cancelled', 'skipped'):
+                  outcome = 'unavailable'
+              summary.append('| ' + name + ' | ' + outcome + ' |')
+          if profile == 'inverse':
+              scope = ('This separately bound profile runs the signed, unsigned and tampered initial controls, '
+                       'then ordinary replacement with current native objects freed before the retained predecessors. '
+                       'Its receipt also requires eventual Process/Thread weak-owner expiration. '
+                       'The ordinary profile runs the shared focused suite in this same workflow run. ')
+          elif profile == 'refusal':
+              scope = ('This separately bound profile retains the initial signing controls and a normal ordinary '
+                       'replacement, then exercises one current replacement-capture submission refusal. '
+                       'Its receipt joins the real refused submission, authenticated RPC reply, loader exit '
+                       'and terminal owner/channel retirement. This is a fixture-only admission seal. ')
+          elif profile == 'returning':
+              scope = ('This single profile retains the initial signing controls and the normal ordinary '
+                       'replacement, then checks one native execve E2BIG return, exact selected-attempt '
+                       'cancellation, continued predecessor use and a fresh ordinary replacement. '
+                       'The small host controls cover receipt handling and the native observer separately; '
+                       'only the actual guest case can establish the composed transaction. ')
+          else:
+              scope = ('This retains the initial Mach-O path-query baseline and the original ordinary '
+                      'replacement case and the explicitly selected closed-stderr replacement, with owned '
+                      'Task/Thread reference-release and exact predecessor deallocation observations in both ordinary cases. '
+                      'A passing selected lifecycle receipt establishes the bounded handoff, owned-reference checks '
+                      'and completed native predecessor frees for those cases. Its phase identifies the first sample '
+                      'of both frees. ')
+          summary += ['', scope + 'Retirement of all old work, Mach observers, restricted startup, selected native fork, '
+                      'broader exec coverage and unmodified sudo remain separate gates. Production selection remains off.',
+                      '', 'No caches or artifact uploads are used. Bounded log excerpts follow in this step; '
+                      'each focused control also has a bounded log group in its execution step.']
+          # The builder already measures commands. Publish only short, known
+          # timing fields, including when a later step failed.
+          timings = core / 'commands.json'
+          if timings.is_file() and not timings.is_symlink():
+              try:
+                  with timings.open('rb') as stream:
+                      rows = json.loads(stream.read(65536))
+                  for row in rows if isinstance(rows, list) else ():
+                      if not isinstance(row, dict):
+                          continue
+                      stage, seconds = row.get('stage'), row.get('elapsed_seconds')
+                      if stage in ('configure', 'build', 'install') and type(seconds) in (float, int) and 0 <= seconds <= 8100:
+                          summary.append(f'- Core {stage}: {seconds:.1f} s')
+              except (OSError, ValueError):
+                  pass
+          Path(os.environ['GITHUB_STEP_SUMMARY']).write_text('\n'.join(summary) + '\n')
+
+          # Project small per-case receipts before the bounded raw report excerpt.
+          # Missing/invalid input is diagnostic only; original stage outcomes stand.
+          def canonical_bytes(value):
+              return len((json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode())
+
+          def receipt_boundaries(authority, initial):
+              # The parent adds exactly this member after receiving the namespace
+              # message. Report its encoded size separately, never as raw evidence.
+              namespace = {key: value for key, value in authority.items() if key != 'namespace_reaped'}
+              return {
+                  'format': 1,
+                  'namespace_before_parent_bytes': canonical_bytes(namespace)
+                      if authority.get('namespace_reaped') is True else None,
+                  'namespace_after_parent_bytes': canonical_bytes(authority),
+                  'namespace_producer_limit_bytes': 250 * 1024,
+                  'namespace_pipe_limit_bytes': 256 * 1024,
+                  'initial_result_bytes': canonical_bytes(initial),
+                  'initial_result_limit_bytes': {2: 24 * 1024, 3: 24 * 1024, 4: 24 * 1024,
+                      5: 24 * 1024, 6: 24 * 1024, 7: 24 * 1024, 8: 32 * 1024,
+                      9: 32 * 1024, 10: 48 * 1024, 11: 48 * 1024, 12: 48 * 1024,
+                       13: 32 * 1024, 14: 48 * 1024, 15: 48 * 1024}.get(initial.get('format')),
+                  'guest_stream_limit_bytes': 16 * 1024,
+                  'actor_combined_output_limit_bytes': 128 * 1024,
+                  'outer_file_limit_bytes': 2 * 1024 * 1024,
+                  'diagnostic_read_limit_bytes': 1024 * 1024,
+              }
+
+          def returning_receipt(value):
+              # Preserve complete bounded records, including explicit null for
+              # malformed/oversized input. Diagnostic output is not acceptance.
+              return value if isinstance(value, dict) and canonical_bytes(value) <= 4096 else None
+
+          def standard_slot_summary(observation, phase=None):
+              if not isinstance(observation, dict):
+                  return None
+              rows = observation.get('slots')
+              if phase is not None and (
+                  type(observation.get('format')) is not int or observation['format'] != 3 or
+                  type(observation.get('phase')) is not int or observation['phase'] != phase or
+                  observation.get('scope') != 'replacement-' + ('admit' if phase == 2 else 'confirm') + '-standard-slots' or
+                  not isinstance(rows, list) or len(rows) != 3 or
+                  any(not isinstance(row, dict) or type(row.get('present')) is not int or
+                      row['present'] not in (0, 1) for row in rows)
+              ):
+                  return None
+              detail = json.dumps(observation, sort_keys=True, separators=(',', ':')).encode()
+              return {
+                  'observation_sha256': hashlib.sha256(detail).hexdigest(),
+                  'slot_presence': [row.get('present') if isinstance(row, dict) and
+                                    type(row.get('present')) is int and row['present'] in (0, 1)
+                                    else None for row in rows]
+                                    if isinstance(rows, list) and len(rows) == 3 else None,
+                  **{field: observation[field] if type(observation.get(field)) is bool else None
+                     for field in ('quiescence_qualified', 'restricted_startup_qualified')},
+              }
+
+          def native_exec_summary(observation):
+              # Keep this bounded terminal proof complete: its exact event,
+              # source and child joins must survive the aggregate log tail.
+              if isinstance(observation, dict) and type(observation.get('format')) is int and (
+                  observation['format'] == 2 and
+                  observation.get('scope') == 'ordinary-fixture-native-exec-refusal'
+              ):
+                  detail = json.dumps(observation, sort_keys=True, separators=(',', ':')).encode()
+                  if len(detail) > 4096:
+                      return None
+                  return {'observation_sha256': hashlib.sha256(detail).hexdigest(),
+                          'format': 2, 'detail': observation}
+              if not isinstance(observation, dict) or type(observation.get('format')) is not int or (
+                  observation['format'] != 1 or observation.get('scope') != 'ordinary-fixture-native-exec'
+              ):
+                  return None
+              events, captures, samples = (observation.get(key) for key in ('events', 'captures', 'samples'))
+              detached = observation.get('detach')
+              sample_fields = ('phase', 'generation', 'wait_status')
+              detach_fields = (*sample_fields, 'result')
+              detail = json.dumps(observation, sort_keys=True, separators=(',', ':')).encode()
+              return {
+                  'observation_sha256': hashlib.sha256(detail).hexdigest(),
+                  'event_count': len(events) if isinstance(events, list) and 2 <= len(events) <= 18 and
+                      all(isinstance(row, dict) and all(type(row.get(key)) is int for key in
+                          ('generation', 'child_pid', 'former_tid', 'wait_status')) for row in events) else None,
+                  'capture_generations': [row['generation'] for row in captures]
+                      if isinstance(captures, list) and len(captures) == 2 and
+                      all(isinstance(row, dict) and type(row.get('generation')) is int for row in captures) else None,
+                  'samples': [{key: row[key] for key in sample_fields} for row in samples]
+                      if isinstance(samples, list) and len(samples) == 2 and all(isinstance(row, dict) and
+                          all(type(row.get(key)) is int for key in sample_fields) for row in samples) else None,
+                  'detach': {key: detached[key] for key in detach_fields} if isinstance(detached, dict) and
+                      all(type(detached.get(key)) is int for key in detach_fields) else None,
+                  **{field: observation[field] if type(observation.get(field)) is bool else None for field in
+                     ('signal_mask_restored', 'restricted_startup_qualified', 'continuous_quiescence_qualified',
+                      'mach_observer_retirement_qualified')},
+              }
+
+          native_path = vm / 'guest/native.json'
+          if native_path.is_file() and not native_path.is_symlink():
+              token = uuid.uuid4().hex
+              print('::group::Initial Mach-O case summaries')
+              print('::stop-commands::' + token)
+              try:
+                  with native_path.open('rb') as stream:
+                      raw_native = stream.read(1024 * 1024 + 1)
+                  if len(raw_native) > 1024 * 1024:
+                      raise ValueError('native report exceeds diagnostic read bound')
+                  native_report = json.loads(raw_native)
+                  authority_report = native_report.get('authority')
+                  if not isinstance(authority_report, dict):
+                      raise ValueError('authority report is unavailable')
+                  initial_report = authority_report.get('initial_macho')
+                  if not isinstance(initial_report, dict):
+                      raise ValueError('initial report is unavailable')
+                  cases = initial_report.get('cases')
+                  if not isinstance(cases, list) or len(cases) > 8:
+                      raise ValueError('initial case list is missing or exceeds diagnostic bound')
+                  print(json.dumps({'native_report_bytes': len(raw_native),
+                                    'native_report_sha256': hashlib.sha256(raw_native).hexdigest(),
+                                    'profile': profile,
+                                    'initial_result_format': initial_report.get('format'),
+                                    'case_count': len(cases),
+                                    'receipt_boundaries': receipt_boundaries(authority_report, initial_report)}, sort_keys=True))
+                  for case in cases:
+                      if not isinstance(case, dict):
+                          raise ValueError('initial case is not an object')
+                      fields = ('name', 'status', 'error', 'cleanup_error', 'all_children_reaped',
+                                'namespace_retired', 'prefix_fixture_removed', 'root_fixture_removed',
+                                'initial_descriptor_contract', 'payload_unchanged')
+                      item = {key: case[key] for key in fields if key in case}
+                      item['receipt_bytes'] = canonical_bytes(case)
+                      actor_output = case.get('actor_output_bytes')
+                      if type(actor_output) is not int:
+                          diagnostics = case.get('actor_diagnostics')
+                          actor_output = diagnostics.get('output_bytes_observed') if isinstance(diagnostics, dict) else None
+                      item['actor_output_bytes'] = actor_output if type(actor_output) is int else None
+                      # Native scalars include checks, signing, retirement and scoped qualification.
+                      observed = case.get('native', {})
+                      if isinstance(observed, dict):
+                          item['native'] = {key: value for key, value in observed.items()
+                                            if type(value) in (bool, int, str, type(None))}
+                          for field in ('initial_image_memory', 'startup_streams', 'ordinary_replacement',
+                                        'submission_observation'):
+                              if isinstance(observed.get(field), dict):
+                                  item['native'][field] = observed[field]
+                          if 'returning_exec_observation' in observed:
+                              item['native']['returning_exec_observation'] = returning_receipt(
+                                  observed['returning_exec_observation'])
+                      for field in ('returning_exec_controls', 'native_exec_return_observation'):
+                          if field in case:
+                              item[field] = returning_receipt(case[field])
+                      transport = case.get('replacement_image_memory_transport', {})
+                      if isinstance(transport, dict) and type(transport.get('capture_count')) is int:
+                          item['replacement_capture_count'] = transport['capture_count']
+                          proof_fields = ('format', 'scope', 'actor_pid', 'child_pid', 'process_identity',
+                                          'capture_count', 'last_capture', 'actor_channel_eof', 'supervisor_memory_retired',
+                                          'supervisor_source_retired', 'supervisor_channel_retired',
+                                          'runtime_qualified')
+                          proof = {key: transport[key] for key in proof_fields if key in transport and
+                                   type(transport[key]) in (bool, int, str, type(None))}
+                          for field in ('source_executable', 'last_capture'):
+                              if isinstance(transport.get(field), dict):
+                                  proof[field] = transport[field]
+                          if isinstance(transport.get('source_identity'), list):
+                              proof['source_identity'] = transport['source_identity']
+                          item['replacement_image_memory_transport'] = proof
+                      # Keep a compact independent observation even if native.json
+                      # exceeds the separate head/tail log limit. This is not a
+                      # qualification or a reconstruction of the guest receipt.
+                      observation = case.get('replacement_standard_slots')
+                      if 'replacement_standard_slots' in case:
+                          if isinstance(observation, dict) and (
+                              'admit' in observation or 'confirm' in observation or 'slots' not in observation
+                          ):
+                              # Always show both phases. Null means unavailable or
+                              # malformed, never an inferred successful observation.
+                              item['replacement_standard_slots'] = {
+                                  name: standard_slot_summary(observation.get(name), phase)
+                                  for name, phase in (('admit', 2), ('confirm', 3))}
+                          else:
+                              item['replacement_standard_slots'] = standard_slot_summary(observation)
+                      if 'native_exec_observation' in case:
+                          item['native_exec_observation'] = native_exec_summary(case['native_exec_observation'])
+                      diagnostics = case.get('actor_diagnostics', {})
+                      stderr = diagnostics.get('stderr') if isinstance(diagnostics, dict) else None
+                      for field, diagnostic in (('guest_stderr', stderr),
+                                                ('server_diagnostic', case.get('server_diagnostic'))):
+                          if isinstance(diagnostic, dict) and isinstance(diagnostic.get('text'), str):
+                              item[field] = {key: diagnostic[key] for key in ('bytes', 'sha256')
+                                             if key in diagnostic}
+                              item[field].update(text=diagnostic['text'][:2048],
+                                  truncated=diagnostic.get('truncated') is True or len(diagnostic['text']) > 2048)
+                      encoded = json.dumps(item, sort_keys=True)
+                      print_limit = 16384 if profile == 'returning' else 8192
+                      if len(encoded.encode()) > print_limit:
+                          raise ValueError('projected case exceeds diagnostic print bound')
+                      print(encoded)
+              except (OSError, ValueError, TypeError, AttributeError) as error:
+                  print(json.dumps({'case_summary_unavailable': str(error)[:1024]}))
+              print('::' + token + '::')
+              print('::endgroup::')
+
+          # Preserve this complete bounded result even when its enclosing native
+          # report exceeds the separate head/tail or case-summary read limits.
+          # This is a diagnostic copy, not another acceptance or qualification.
+          if profile == 'returning':
+              token = uuid.uuid4().hex
+              print('::group::Complete returning initial Mach-O result')
+              print('::stop-commands::' + token)
+              try:
+                  if not native_path.is_file() or native_path.is_symlink():
+                      raise ValueError('native report is unavailable')
+                  with native_path.open('rb') as stream:
+                      raw_native = stream.read(2 * 1024 * 1024 + 1)
+                  if len(raw_native) > 2 * 1024 * 1024:
+                      raise ValueError('native report exceeds 2 MiB producer bound')
+                  initial_report = json.loads(raw_native)['authority']['initial_macho']
+                  if not isinstance(initial_report, dict) or type(initial_report.get('format')) is not int or initial_report['format'] != 15:
+                      raise ValueError('returning initial result format is unavailable')
+                  raw_result = (json.dumps(initial_report, sort_keys=True, separators=(',', ':'),
+                                           allow_nan=False) + '\n').encode()
+                  if len(raw_result) > 48 * 1024:
+                      raise ValueError('initial result exceeds 48 KiB export bound')
+                  print(json.dumps({'format': 1, 'scope': 'diagnostic-only',
+                      'json_path': ['authority', 'initial_macho'],
+                      'native_report_bytes': len(raw_native),
+                      'native_report_sha256': hashlib.sha256(raw_native).hexdigest(),
+                      'initial_result_bytes': len(raw_result),
+                      'initial_result_sha256': hashlib.sha256(raw_result).hexdigest()}, sort_keys=True))
+                  print(raw_result.decode('utf-8'), end='')
+              except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+                  print(json.dumps({'full_initial_result_unavailable': str(error)[:1024]}))
+              print('::' + token + '::')
+              print('::endgroup::')
+
+          paths = [temporary / 'managed-exec-host/results.tsv', core / 'build-result.json',
+                   temporary / 'initial-macho-core/core-build-receipt.json',
+                   vm / 'server-startup-build/build/native-deallocation-link.json',
+                    vm / 'server-startup-build/build/native-submission-link.json',
+                   vm / 'report.json', vm / 'guest/guest-report.json', vm / 'guest/native.json',
+                   vm / 'guest/native.stderr', vm / 'commands.json', vm / 'build-report.json',
+                   vm / 'prepare-report.json', vm / 'serial.log']
+          paths += sorted(core.glob('*.log'))
+          paths += sorted((vm / 'server-startup-build').glob('*.log'))
+          paths += sorted(vm.glob('prepare-*.log'))
+          paths += sorted((vm / 'commands').glob('*'))[-8:]
+          # At most 32 files, each at most 64 KiB of head/tail diagnostics.
+          # Large inventories are deliberately omitted; truncation is explicit.
+          shown = 0
+          for path in paths:
+              if shown == 32 or not path.is_file() or path.is_symlink():
+                  continue
+              shown += 1
+              if path == core / 'build.log' and os.environ.get('CORE_OUTCOME') == 'failure':
+                  # A parallel build can hide its first error outside head/tail.
+                  # Scan the original log, but print at most 32 KiB of windows.
+                  token = uuid.uuid4().hex
+                  print('::group::' + str(path.relative_to(temporary)) + ' error windows')
+                  print('::stop-commands::' + token)
+                  try:
+                      helper = Path(os.environ['GITHUB_WORKSPACE']) / 'tools/upstream-sudo/build-diagnostics.py'
+                      render = runpy.run_path(str(helper))['render_build_diagnostics']
+                      print(render(path), end='')
+                  except (OSError, ValueError) as error:
+                      print('Build error windows unavailable: ' + str(error))
+                  print('::' + token + '::')
+                  print('::endgroup::')
+              with path.open('rb') as stream:
+                  size = os.fstat(stream.fileno()).st_size
+                  if size <= 65536:
+                      raw = stream.read(65536)
+                  else:
+                      raw = stream.read(32768) + b'\n[truncated; final 32 KiB follows]\n'
+                      stream.seek(-32768, 2)
+                      raw += stream.read(32768)
+              token = uuid.uuid4().hex
+              print('::group::' + str(path.relative_to(temporary)) + ' (' + str(size) + ' bytes)')
+              print('::stop-commands::' + token)
+              print(raw.decode('utf-8', 'replace'))
+              print('::' + token + '::')
+              print('::endgroup::')
+          PY

@@ -1,0 +1,230 @@
+{
+  "acceptance/sources-after.json": {
+    "bytes": 772584,
+    "parts": [
+      {
+        "bytes": 159980,
+        "offset": 0,
+        "path": "segments/acceptance__sources-after.json.part-001.txt",
+        "sha256": "8682374d253ced234f0023dfb669e8597b6679c63cac249805e4759be47ecd30"
+      },
+      {
+        "bytes": 159947,
+        "offset": 159980,
+        "path": "segments/acceptance__sources-after.json.part-002.txt",
+        "sha256": "cca93a66802e0a905150a9903c83feff4a9da97e8c2719456257afae0d075e96"
+      },
+      {
+        "bytes": 159975,
+        "offset": 319927,
+        "path": "segments/acceptance__sources-after.json.part-003.txt",
+        "sha256": "7feb810ed44169df89b37a4f5841a7efa7c033ed93192b96a028bc28dd9aec5e"
+      },
+      {
+        "bytes": 159991,
+        "offset": 479902,
+        "path": "segments/acceptance__sources-after.json.part-004.txt",
+        "sha256": "c01fb3ff14ac05b97b3e7c3def8e481f9bb7b1b7428dc11cb21757977db17eee"
+      },
+      {
+        "bytes": 132691,
+        "offset": 639893,
+        "path": "segments/acceptance__sources-after.json.part-005.txt",
+        "sha256": "68872edfb4aecac8e2cfa8f3b3db926881c480a95bddc230008c6bb9501fd474"
+      }
+    ],
+    "reassembly": "Concatenate part bytes in listed order with no separators.",
+    "sha256": "7da97891d03b471143df7bfa12e538ee5991d704321297822b585d948ca2d43e"
+  },
+  "acceptance/sources-before.json": {
+    "bytes": 772584,
+    "parts": [
+      {
+        "bytes": 159980,
+        "offset": 0,
+        "path": "segments/acceptance__sources-before.json.part-001.txt",
+        "sha256": "8682374d253ced234f0023dfb669e8597b6679c63cac249805e4759be47ecd30"
+      },
+      {
+        "bytes": 159947,
+        "offset": 159980,
+        "path": "segments/acceptance__sources-before.json.part-002.txt",
+        "sha256": "cca93a66802e0a905150a9903c83feff4a9da97e8c2719456257afae0d075e96"
+      },
+      {
+        "bytes": 159975,
+        "offset": 319927,
+        "path": "segments/acceptance__sources-before.json.part-003.txt",
+        "sha256": "7feb810ed44169df89b37a4f5841a7efa7c033ed93192b96a028bc28dd9aec5e"
+      },
+      {
+        "bytes": 159991,
+        "offset": 479902,
+        "path": "segments/acceptance__sources-before.json.part-004.txt",
+        "sha256": "c01fb3ff14ac05b97b3e7c3def8e481f9bb7b1b7428dc11cb21757977db17eee"
+      },
+      {
+        "bytes": 132691,
+        "offset": 639893,
+        "path": "segments/acceptance__sources-before.json.part-005.txt",
+        "sha256": "68872edfb4aecac8e2cfa8f3b3db926881c480a95bddc230008c6bb9501fd474"
+      }
+    ],
+    "reassembly": "Concatenate part bytes in listed order with no separators.",
+    "sha256": "7da97891d03b471143df7bfa12e538ee5991d704321297822b585d948ca2d43e"
+  },
+  "combined/sources-after.json": {
+    "bytes": 772584,
+    "parts": [
+      {
+        "bytes": 160000,
+        "offset": 0,
+        "path": "segments/combined__sources-after.json.part-001.txt",
+        "sha256": "d516270c972b818652a989bd8e67afc820a2bc1422f95ed0339f22768785190c"
+      },
+      {
+        "bytes": 159984,
+        "offset": 160000,
+        "path": "segments/combined__sources-after.json.part-002.txt",
+        "sha256": "d969253902d204c468b868fcc2819f3e71689d36ccd50b0a32e3c13c67437ec0"
+      },
+      {
+        "bytes": 159972,
+        "offset": 319984,
+        "path": "segments/combined__sources-after.json.part-003.txt",
+        "sha256": "baa17ab603041670190c8aaa6baa1f6c8faa85d1f792571e79cd6c7ce8e6ea3f"
+      },
+      {
+        "bytes": 159992,
+        "offset": 479956,
+        "path": "segments/combined__sources-after.json.part-004.txt",
+        "sha256": "1f464b3e0e81cd945e9678c0f65abf007cc7899708086376901513b6491b35df"
+      },
+      {
+        "bytes": 132636,
+        "offset": 639948,
+        "path": "segments/combined__sources-after.json.part-005.txt",
+        "sha256": "4ed0f6660f32e224e47d8917fb54f6016704fadd304904d1579782c436f5216e"
+      }
+    ],
+    "reassembly": "Concatenate part bytes in listed order with no separators.",
+    "sha256": "ba6815f824cc0a3977c7c174067f78d79946ca6da2b978b3c50361a6bc1f561d"
+  },
+  "combined/sources-before.json": {
+    "bytes": 772584,
+    "parts": [
+      {
+        "bytes": 160000,
+        "offset": 0,
+        "path": "segments/combined__sources-before.json.part-001.txt",
+        "sha256": "d516270c972b818652a989bd8e67afc820a2bc1422f95ed0339f22768785190c"
+      },
+      {
+        "bytes": 159984,
+        "offset": 160000,
+        "path": "segments/combined__sources-before.json.part-002.txt",
+        "sha256": "d969253902d204c468b868fcc2819f3e71689d36ccd50b0a32e3c13c67437ec0"
+      },
+      {
+        "bytes": 159972,
+        "offset": 319984,
+        "path": "segments/combined__sources-before.json.part-003.txt",
+        "sha256": "baa17ab603041670190c8aaa6baa1f6c8faa85d1f792571e79cd6c7ce8e6ea3f"
+      },
+      {
+        "bytes": 159992,
+        "offset": 479956,
+        "path": "segments/combined__sources-before.json.part-004.txt",
+        "sha256": "1f464b3e0e81cd945e9678c0f65abf007cc7899708086376901513b6491b35df"
+      },
+      {
+        "bytes": 132636,
+        "offset": 639948,
+        "path": "segments/combined__sources-before.json.part-005.txt",
+        "sha256": "4ed0f6660f32e224e47d8917fb54f6016704fadd304904d1579782c436f5216e"
+      }
+    ],
+    "reassembly": "Concatenate part bytes in listed order with no separators.",
+    "sha256": "ba6815f824cc0a3977c7c174067f78d79946ca6da2b978b3c50361a6bc1f561d"
+  },
+  "source-bindings/combined-and-acceptance.json": {
+    "bytes": 965321,
+    "parts": [
+      {
+        "bytes": 159981,
+        "offset": 0,
+        "path": "segments/source-bindings__combined-and-acceptance.json.part-001.txt",
+        "sha256": "f4a238394665cc538435d8bc2255aaf4d5ac5123334a590ed179eaefdc54ac78"
+      },
+      {
+        "bytes": 159981,
+        "offset": 159981,
+        "path": "segments/source-bindings__combined-and-acceptance.json.part-002.txt",
+        "sha256": "7a3f83684014c6b1f48c6fbded0edce4db05fe80d0761c7dfc1154e1c357727c"
+      },
+      {
+        "bytes": 159948,
+        "offset": 319962,
+        "path": "segments/source-bindings__combined-and-acceptance.json.part-003.txt",
+        "sha256": "c6edeff38a05e6bad2485efe5ddd3f0c3cffae21cd28adaff95336fc585424e4"
+      },
+      {
+        "bytes": 159987,
+        "offset": 479910,
+        "path": "segments/source-bindings__combined-and-acceptance.json.part-004.txt",
+        "sha256": "49a72453f3c694d42a5954bd2ce07005c93b4a674fa0f76675334b9a65abc2ea"
+      },
+      {
+        "bytes": 159988,
+        "offset": 639897,
+        "path": "segments/source-bindings__combined-and-acceptance.json.part-005.txt",
+        "sha256": "ac3f744988f444d156b1854b57374dba8f9b715b481c211c47211c46abdc2d2a"
+      },
+      {
+        "bytes": 159979,
+        "offset": 799885,
+        "path": "segments/source-bindings__combined-and-acceptance.json.part-006.txt",
+        "sha256": "7751832a0d769b0991dad970f2939d97a9c3132b0e6b5f71832c69316e8f1231"
+      },
+      {
+        "bytes": 5457,
+        "offset": 959864,
+        "path": "segments/source-bindings__combined-and-acceptance.json.part-007.txt",
+        "sha256": "a3b1eb4d4c0c4b5628bf81506134183a8a35559f5b824602af8917dfdf3dcd95"
+      }
+    ],
+    "reassembly": "Concatenate part bytes in listed order with no separators.",
+    "sha256": "31a3b585f25628c04cc970b197ea9ffaeb3b32112fafb54572e2695922288915"
+  },
+  "source-overlays/5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b.txt": {
+    "bytes": 565281,
+    "parts": [
+      {
+        "bytes": 159994,
+        "offset": 0,
+        "path": "segments/source-overlays__5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b.txt.part-001.txt",
+        "sha256": "59dfbf36c93b7f0249e9500aa3d54795bf768731219e2d3159e7fa9237a162b2"
+      },
+      {
+        "bytes": 159993,
+        "offset": 159994,
+        "path": "segments/source-overlays__5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b.txt.part-002.txt",
+        "sha256": "3fb010b76f89fcf64e2084e40ef3bee58c67843458fbe0b9fa8b1a7bd47e3cee"
+      },
+      {
+        "bytes": 159969,
+        "offset": 319987,
+        "path": "segments/source-overlays__5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b.txt.part-003.txt",
+        "sha256": "fb9b9d508ddc41c9e40d8d11dd82b3377f05b976d582e53514f0c1722bb13e7f"
+      },
+      {
+        "bytes": 85325,
+        "offset": 479956,
+        "path": "segments/source-overlays__5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b.txt.part-004.txt",
+        "sha256": "58bf0f5985b1b295934dc3d63b6ea07656327f9f3da3b5efcd604e4a0e58135d"
+      }
+    ],
+    "reassembly": "Concatenate part bytes in listed order with no separators.",
+    "sha256": "5fc6740efe7f231d5df238a467ced699255068edc5819c9c700b8291727ca22b"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "files": {
+    "cmake/FindSetcap.cmake": {
+      "bytes": 235,
+      "sha256": "72b83d0daed3a940eb3cf58e50a43a9cedaab21f6b0e0fc42c1893d983eb012b"
+    },
+    "cmake/setcap.cmake": {
+      "bytes": 342,
+      "sha256": "38218d414dbdb52f997a38ee876cbca7340b53b0dccdab7a3146553cb0216892"
+    },
+    "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt": {
+      "bytes": 743,
+      "sha256": "8bba713860e34fb5edbac74b0252a1763902ddc505c5f4e7906939c28aa2dc58"
+    }
+  },
+  "root_predecessor": "a42a3ddc9310b538eb83234e76d61830bbd91387"
+}

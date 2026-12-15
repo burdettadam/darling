@@ -1,0 +1,94 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 683,
+      "sha256": "0ea2380ce59385f347003bdd8247d42d55047b0ea557f2c443dddc375deca910"
+    },
+    {
+      "path": "configure-1.json",
+      "bytes": 2503,
+      "sha256": "947c54056c5f8750392891e289d505f294ac619d8eab3a40c8cb25c4918fdc5a"
+    },
+    {
+      "path": "configure-1.log",
+      "bytes": 1243,
+      "sha256": "fd612ccc5ed932fcb2089e57bf7f2fe73388e92bad7e4b43176f12cdf8a0c7f3"
+    },
+    {
+      "path": "configure-normal-cli.py",
+      "bytes": 2693,
+      "sha256": "a6c8773580e75b27162db63e1554619960c261eb6789f25f5da7e59379109e14"
+    },
+    {
+      "path": "configured-catalogs/cli.json",
+      "bytes": 11304,
+      "sha256": "9f7a226ce3ab722bd9c1111dffdc7b580d12d8119c0e6c8aa1aea707c118249a"
+    },
+    {
+      "path": "configured-catalogs/cli_gui_common.json",
+      "bytes": 53760,
+      "sha256": "190b3b3bc35be685d8968e7fa4cc1dbce246c0a56b703ecfe664b86ce9f425ea"
+    },
+    {
+      "path": "configured-catalogs/core.json",
+      "bytes": 14627,
+      "sha256": "23d5b43d1bf699ba376863e3dbe5e8e9315f24e7678c70dd1e0d9dfa0c0877e5"
+    },
+    {
+      "path": "configured-catalogs/core_native.json",
+      "bytes": 397,
+      "sha256": "70c1a3fd921759a46e977c6d7d11b6860a1ea72e144f329dbbcd9cd6acabd336"
+    },
+    {
+      "path": "configured-catalogs/system.json",
+      "bytes": 2637,
+      "sha256": "b1b96ee0e2b635eae0439e1e758952baa4c660cee05ad137a12675650b709645"
+    },
+    {
+      "path": "configured-summary.json",
+      "bytes": 2942,
+      "sha256": "d8ddb2011f5f8da75d5d71488012a27c9d21d0539f53e420e1ff5f92cba0466f"
+    },
+    {
+      "path": "full-normal-cli-57d514c-attempt-1-error-context.txt",
+      "bytes": 3585,
+      "sha256": "8176e8931fdf22be08341d8ac8731e4751cb3f22d02bc822431432ceca2526e3"
+    },
+    {
+      "path": "full-normal-cli-57d514c-attempt-1-progress.jsonl",
+      "bytes": 596,
+      "sha256": "66067601410e025e5a10defd17e45e4dbb0ec0894354f1fa34fb390477b506f1"
+    },
+    {
+      "path": "full-normal-cli-57d514c-attempt-1.json",
+      "bytes": 3177,
+      "sha256": "4a45e1bbf1e4a0e83cac3b0d9c907c0d41a5c9f0f8807d2f2eece3a8252efa73"
+    },
+    {
+      "path": "full-normal-cli-57d514c-attempt-1.log",
+      "bytes": 13382,
+      "sha256": "b559de6106b9794fb79c706ea5185ed32ec1e4327259e5e1adef0248446c9fd0"
+    },
+    {
+      "path": "monitor-normal-cli-build-v2.py",
+      "bytes": 9851,
+      "sha256": "40e88e37716875f3da416433e875acdde4c354ef8a0059dfd998976517def4b4"
+    },
+    {
+      "path": "source-pins-57d514c.json",
+      "bytes": 39747,
+      "sha256": "691a649262d00e418abd10a4686b4a8ef5fa5986cbf832dcc3b1d555e6300e80"
+    },
+    {
+      "path": "source-switch.json",
+      "bytes": 802,
+      "sha256": "4ab5b778f43a230bcf9cd3ae1ad94b0032161ad4708fbb5c58b328cb64b0d2dd"
+    }
+  ],
+  "source_unchanged": true,
+  "full_build_passed": false,
+  "staged_installation": false,
+  "guest_execution": false,
+  "all_text_files_below160000bytes": true
+}

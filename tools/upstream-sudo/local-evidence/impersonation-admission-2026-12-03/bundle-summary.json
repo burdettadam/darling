@@ -1,0 +1,36 @@
+{
+  "component": "Scoped Thread native-reference admission and three server MachPort callers",
+  "server_repository": "burdettadam/darlingserver",
+  "server_branch": "work/sudo-runtime-foundations",
+  "server_commit": "5fe02e1f8ee25f76b2b8cd4d40672e728da06459",
+  "server_tree": "80c37037b772410605085132cf8a663309d45817",
+  "baseline_revision": "24af312792548551006c1666fb56f2e4a1174b6a",
+  "root_checkpoint_observed_when_packaging": "08b6e661d3515dffcf9c8e8f8591ee8bf8a61dfc",
+  "root_composition": "Separate parent checkpoint; this evidence bundle does not claim that the current root composition has been rerun",
+  "snapshot_counts": {
+    "final_frozen": 20,
+    "final_with_declared_source_and_control_support": 44,
+    "exact_unpublished_pre_review": 20,
+    "selected_published_baseline_sources": 18
+  },
+  "snapshot_policy": "Final source bytes are read from published 5fe02e1f, not the mutable working tree. Pre-review 20 files match original freeze. Baseline 18 sources byte-match24af Git objects. Support copies are limited to the declared native/generated dependencies; no binaries, build directories or held-work drafts are copied.",
+  "material_failures": {
+    "published_baseline_core_final": "2 passed /18 failed; original 17-control all-failure log also retained",
+    "exact_unpublished_core_final": "18 passed /2 failed; observer child1 and disposed-slot terminate child73",
+    "published_baseline_caller": "12 passed /14 failed; one new helper row not applicable",
+    "first_sanitizer_attempts": "LeakSanitizer fatal under ptrace; raw current/baseline MachPort and registration logs retained, successful standalone comparisons are UBSan",
+    "first_server_syntax": "Missing existing generated DARLING_GUEST_METADATA_PATH define; raw failure and corrected command retained"
+  },
+  "classification": "The three preparation-allocation points are new architecture coverage, not an old allocation-defect reproduction. Injected caller admission statuses are integration controls. The exact unpublished disposed-slot termination is separate from 24af old terminal-admission failure.",
+  "remaining_boundaries": [
+    "Host production-body components with real WorkQueue, ucontext target execution and native locks; native reference and cleanup dispatch, surrounding Process/Call/Registry, StackPool/logging and borrower TLS setup are explicit seams in the core driver.",
+    "MachPort driver compiles actual three caller bodies, shared-memory helpers and memory-operation completion helpers. Message/outbox, registry/memory/native ports and Thread admission are seams; real Thread admission is independently covered by core driver.",
+    "No linked server/native port integration, guest or package qualification. No Process-event/libkqueue or held native StackPool follow-on bodies changed or newly qualified.",
+    "Ordinary active-call wake allocation, public undefer, broad Process/channel teardown and selected-task birth/death/exec coordination remain separate.",
+    "No transactional rollback is promised for arbitrary native callbacks that throw after side effects; scope restores native ownership/context and caller output state.",
+    "Native synchronization failure during final cleanup and nonlocal stack escape remain fatal/unsupported boundaries."
+  ],
+  "final_freeze_sha256": "8a0cb5f91fe72268746721ddfc1ce52991c535769717ae6648eedf3759748c73",
+  "component_receipt_sha256": "015a7b9022d97a66b6363c4e1c50cf5a6f0dc8b59af1d8967ab7ce1ae4c78920",
+  "index": "SHA256-BYTES.json (covers every other bundle file plus the companion root report; index deliberately excludes itself)"
+}

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/4f20db6481f9/normal-image-ancestor-evidence/run-baseline-comparison.py",
+    "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py",
+    "/workspace/scratch/4f20db6481f9/normal-image-ancestor-evidence/baseline-2ca800ab",
+    "/workspace/scratch/4f20db6481f9/normal-image-ancestor-evidence/baseline-discrimination-detail.json"
+  ],
+  "label": "baseline-discrimination",
+  "log_bytes": 9134,
+  "log_sha256": "d4b934681cb4ec158a25516a5c2e6af81ca77b4792aec4de1a94a7367bfc27d6",
+  "methods_run": 5,
+  "returncode": 0,
+  "seconds": 2.918489,
+  "started_utc": "2026-12-03T15:15:23.569738+00:00"
+}

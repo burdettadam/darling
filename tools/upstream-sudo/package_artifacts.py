@@ -22,11 +22,15 @@ import threading
 sys.dont_write_bytecode = True
 import package_producer as producer
 import package_candidate as candidate
+import delivery
+import manifest
 
 DPKG_DEB = '/usr/bin/dpkg-deb'
 MAX_MEMBERS = 1000000
 MAX_UNPACKED = 16 * 1024 ** 3
 MAX_CONTROL = 4 * 1024 ** 2
+MAX_GUEST_IMAGE = 64 * 1024 ** 2
+GUEST_LIBRARIES = delivery.GUEST_LIBRARIES
 
 
 def digest(path):
@@ -91,7 +95,17 @@ def deb_container(path):
         raise ValueError('Expected one control and one data tar in an unsigned Debian 2.0 archive')
 
 
-def tar_entries(path, command, *, dpkg=DPKG_DEB, timeout=300):
+def guest_image(contents, guest):
+    info = delivery.runtime_image(contents, guest)
+    delivery.check_guest_identity(guest, info)
+    loads = set(info['loads'])
+    if loads.difference(GUEST_LIBRARIES):
+        raise ValueError('Guest library outside the projected runtime: ' + guest)
+    delivery.check_startup_loads(guest, loads)
+    return dict(info, loads=sorted(loads))
+
+
+def tar_entries(path, command, *, dpkg=DPKG_DEB, timeout=300, guest_paths=None):
     entries, contents = {}, {}
     expired = threading.Event()
     with tempfile.TemporaryFile() as errors:
@@ -137,6 +151,9 @@ def tar_entries(path, command, *, dpkg=DPKG_DEB, timeout=300):
                             raise ValueError('Archive uncompressed size exceeds inspection bound')
                         checksum, count, captured, header = hashlib.sha256(), 0, bytearray(), bytearray()
                         capture = command == '--ctrl-tarfile' and name in ('control', 'conffiles')
+                        guest = guest_paths.get(name) if guest_paths else None
+                        if guest and item.size > MAX_GUEST_IMAGE:
+                            raise ValueError('Guest image exceeds inspection bound: ' + name)
                         if capture and item.size > MAX_CONTROL:
                             raise ValueError('Package control file exceeds inspection bound')
                         stream = archive.extractfile(item)
@@ -144,7 +161,7 @@ def tar_entries(path, command, *, dpkg=DPKG_DEB, timeout=300):
                             checksum.update(block)
                             count += len(block)
                             header.extend(block[:max(0, 64 - len(header))])
-                            if capture:
+                            if capture or guest:
                                 captured.extend(block)
                         if count != item.size:
                             raise ValueError('Truncated archive file: ' + name)
@@ -153,6 +170,8 @@ def tar_entries(path, command, *, dpkg=DPKG_DEB, timeout=300):
                             value['header64'] = header.hex()
                         if capture:
                             contents[name] = bytes(captured)
+                        if guest:
+                            contents[name] = guest_image(bytes(captured), guest)
                     else:
                         raise ValueError('Unsupported special archive member: ' + name)
                     entries[name] = value
@@ -325,6 +344,33 @@ def inspect_payloads(selected, archives, *, dpkg=DPKG_DEB):
             'guest_architecture': 'x86_64', 'package_architecture': 'all'}
 
 
+def inspect_guest_images(projection, archives, *, dpkg=DPKG_DEB):
+    """Revisit only archives owning resolved guest files, including shell aliases."""
+    packages = {archive['control']['package']: archive for archive in archives}
+    targets = {}
+    for guest in (*manifest.STARTUP_LIBRARIES, delivery.DYLD, *GUEST_LIBRARIES):
+        item = projection['files']['libexec/darling' + guest]
+        if guest in manifest.STARTUP_LIBRARIES and not item['file']['mode'] & 0o111:
+            raise ValueError('Packaged guest command has no execute bits: ' + guest)
+        paths = targets.setdefault(item['package'], {})
+        name = item['resolved_path'].lstrip('/')
+        if name in paths:
+            raise ValueError('Distinct guest images share a packaged file: ' + name)
+        paths[name] = guest
+    images = {}
+    for owner, paths in targets.items():
+        archive = packages[owner]
+        members, metadata = tar_entries(regular(Path(archive['path'])), '--fsys-tarfile',
+                                        dpkg=dpkg, guest_paths=paths)
+        for name, guest in paths.items():
+            item = projection['files']['libexec/darling' + guest]
+            if (name not in metadata or members[name] != item['file'] or
+                    archive['sha256'] != item['archive_sha256']):
+                raise ValueError('Packaged guest image changed during inspection: ' + guest)
+            images[guest] = metadata[name]
+    return images
+
+
 def inspect_artifacts(selection_path, archives):
     regular(selection_path)
     selected = producer.load_selection(selection_path)
@@ -335,6 +381,8 @@ def inspect_artifacts(selection_path, archives):
         original_digest = digest(original_path)
         receipt['candidate_set'] = candidate.inspect(selected, receipt['archives'],
             json.loads(original_path.read_text()), original_digest)
+        projection = receipt['candidate_set']['runtime_projection']
+        projection['guest_images'] = inspect_guest_images(projection, receipt['archives'])
         if digest(original_path) != original_digest:
             raise ValueError('Original runtime receipt changed during archive inspection')
     finally:

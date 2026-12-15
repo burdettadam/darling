@@ -1,0 +1,52 @@
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/fork-credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/fork-reservation.hpp:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/fork_completion_test.cpp:4:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/types.h:79:28: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      |                            ^
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/fork-credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/fork-reservation.hpp:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/fork-reservation.cpp:1:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/types.h:79:28: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      |                            ^
+PASS a new operation is pending, unbound and unsignalled
+PASS completion notification is nonblocking and closes on exec
+PASS another Process or no Process cannot observe issuer completion
+PASS an equal Process address with different ownership is not the issuer
+PASS a retained reference to the exact issuer can observe completion
+PASS a rejected descriptor receives no installation handle or completion signal
+PASS consumption spends authority but does not claim installed child state
+PASS consumption still transfers the original credential snapshot
+PASS issuer completion survives snapshot transfer and release
+PASS explicit installation publishes and notifies this operation
+PASS the issuer observes the complete terminal installation result
+PASS repeated completion and reservation replay cannot replace installed state
+PASS last-writer closure does not rewrite an installed result
+PASS invalid failure codes preserve the unfinished installation handle
+PASS moving a handle transfers its one completion right
+PASS explicit construction failure stays failed after all handles are destroyed
+PASS construction unwinding cancels and notifies an unfinished operation
+PASS construction failure does not restore spent authority
+PASS move assignment cancels the displaced operation without completing its replacement
+PASS self-move preserves the owned operation and completion reaches the replacement record
+PASS out-of-order completion cannot wake another operation with the same reported PID
+PASS a late failure is confined to its original operation
+PASS competing consumption produces exactly one unfinished installation handle
+PASS only the successful consumer can finish the recorded operation
+PASS a retained writer prevents premature abandonment or completion
+PASS last-writer abandonment notifies and releases the snapshot outside its mutex
+PASS abandonment has one terminal non-installation result
+PASS reusing an expired issuer's exact address does not rebind its completion authority
+PASS a retained child completion can finish after the issuer disappears
+PASS a moved installation handle retains its record after the reservation wrapper is released
+PASS readiness alone is not proof of installation
+PASS nonblocking notification failure is returned to the installing caller
+PASS notification failure preserves the installation outcome without claiming notified success
+PASS a repeated completion cannot hide a failed notification
+PASS factory controls exercise each allocation failure before a successful creation
+PASS failed factory allocations release captured references and endpoints while preserving the caller's descriptor
+PASS a missing issuer is rejected before publishing client authority
+OK (37 checks, 0 failures)

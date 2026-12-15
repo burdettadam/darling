@@ -1,0 +1,106 @@
+{
+  "kind": "execution-recorded-before-run",
+  "started_utc": "2026-12-03T19:18:53.954870+00:00",
+  "argv": [
+    "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+    "--test-dir",
+    "/workspace/scratch/b727ada4b839/open-file-description/cmake-normal-parent-build",
+    "-R",
+    "^darlingserver_(process_filesystem|open_file_description)$",
+    "--output-on-failure"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+  "environment_overrides": {
+    "PATH": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin:/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin:/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "LD_LIBRARY_PATH": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/x86_64-linux-gnu:/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib",
+    "PKG_CONFIG_PATH": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/x86_64-linux-gnu/pkgconfig:/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/share/pkgconfig",
+    "PKG_CONFIG_SYSROOT_DIR": "/workspace/scratch/77906fa79d60/native-prerequisites/root",
+    "BISON_PKGDATADIR": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/share/bison",
+    "M4": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin/m4",
+    "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+    "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+    "DSERVER_IMAGE_PUBLISHER_ROOT": "/workspace/scratch/8c7f57c41726/darling"
+  },
+  "relevant_environment": {
+    "PATH": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin:/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin:/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "LD_LIBRARY_PATH": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/x86_64-linux-gnu:/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib",
+    "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+    "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+    "ASAN_OPTIONS": null,
+    "UBSAN_OPTIONS": null,
+    "PROCESS_FILESYSTEM_SANITIZE": null,
+    "OPEN_DESCRIPTION_SANITIZE": null,
+    "DSERVER_IMAGE_PUBLISHER_ROOT": "/workspace/scratch/8c7f57c41726/darling",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "TZ": null,
+    "TMPDIR": "/tmp",
+    "PKG_CONFIG_PATH": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/x86_64-linux-gnu/pkgconfig:/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/share/pkgconfig",
+    "PKG_CONFIG_SYSROOT_DIR": "/workspace/scratch/77906fa79d60/native-prerequisites/root"
+  },
+  "environment_scope": "Explicit overrides and build/test-affecting variables; unrelated environment secrets are neither read into this receipt nor exposed.",
+  "timeout_seconds": 240,
+  "repository_head": "e71d4d8961414a502c8034f5d9ea3185465753c5",
+  "repository_status": " M CMakeLists.txt\n M internal-include/darlingserver/filesystem-authority.hpp\n M internal-include/darlingserver/filesystem-process-state.hpp\n M internal-include/darlingserver/process.hpp\n M src/filesystem-authority.cpp\n M src/process-filesystem.cpp\n M tests/CMakeLists.txt\n M tests/host/process_filesystem_test.cpp\n M tests/process-filesystem.md\n M tests/run-process-filesystem.sh\n?? internal-include/darlingserver/filesystem-open-description.hpp\n?? src/filesystem-open-description.cpp\n?? tests/host/open_file_description_test.cpp\n?? tests/open-file-description.md\n?? tests/run-open-file-description.sh\n",
+  "recorder_sha256": "a7d08cc6e60580d9478cd81473ee7a284ff15fabad9fd8906c534b5c1946ffdc",
+  "toolchain": {
+    "cc": {
+      "path": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+      "resolved_path": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+      "sha256": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+      "version_output": "Debian clang version 19.1.7 (3+b1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin\n",
+      "version_returncode": 0
+    },
+    "c++": {
+      "path": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+      "resolved_path": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+      "sha256": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+      "version_output": "Debian clang version 19.1.7 (3+b1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin\n",
+      "version_returncode": 0
+    },
+    "ld": {
+      "path": "/usr/bin/ld",
+      "resolved_path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+      "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "version_output": "GNU ld (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n",
+      "version_returncode": 0
+    },
+    "python3": {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "resolved_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "version_output": "Python 3.12.16\n",
+      "version_returncode": 0
+    },
+    "ctest": {
+      "path": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+      "resolved_path": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+      "sha256": "4757644d13a4460c2d46f591ff0693d7c66e73f01b92519850ef4b00cd21554e",
+      "version_output": "ctest version 3.31.6\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+      "version_returncode": 0
+    }
+  },
+  "source_files_before": 2530,
+  "source_objects": "../source-objects/<sha256>",
+  "source_snapshot_before_execution": true,
+  "additional_inputs": [
+    "/workspace/scratch/b727ada4b839/open-file-description/run-cmake-gate.py",
+    "/workspace/scratch/b727ada4b839/open-file-description/cmake-normal-parent-fixture/CMakeLists.txt",
+    "/workspace/scratch/b727ada4b839/open-file-description/cmake-normal-parent-fixture/construction.json",
+    "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/configure-1.json",
+    "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/include/darlingserver/rpc.h",
+    "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/internal-include/darlingserver/rpc.internal.h",
+    "/workspace/scratch/b727ada4b839/open-file-description/cmake-normal-parent-build/CMakeCache.txt",
+    "/workspace/scratch/b727ada4b839/open-file-description/cmake-normal-parent-build/compile_commands.json",
+    "/workspace/scratch/b727ada4b839/open-file-description/cmake-normal-parent-build/server-tests/CMakeFiles/dserver_process_filesystem_test.dir/flags.make",
+    "/workspace/scratch/b727ada4b839/open-file-description/cmake-normal-parent-build/server-tests/CMakeFiles/dserver_open_file_description_test.dir/flags.make",
+    "/workspace/scratch/b727ada4b839/open-file-description/cmake-normal-parent-build/server-tests/dserver_process_filesystem_test",
+    "/workspace/scratch/b727ada4b839/open-file-description/cmake-normal-parent-build/server-tests/dserver_open_file_description_test",
+    "/workspace/scratch/b727ada4b839/open-file-description/cmake-normal-parent-build/server-tests/CTestTestfile.cmake"
+  ],
+  "elapsed_seconds": 0.516446,
+  "returncode": 0,
+  "finished_utc": "2026-12-03T19:18:54.481709+00:00",
+  "source_stable": true,
+  "output_sha256": "66f3c7c8ee15610c748303d49339cb043140217b424632d13fbd3a730060af3c"
+}

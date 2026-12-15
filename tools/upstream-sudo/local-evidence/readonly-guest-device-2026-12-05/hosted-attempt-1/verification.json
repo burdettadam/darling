@@ -1,0 +1,49 @@
+{
+  "workflow_run": 47582815916,
+  "attempt": 1,
+  "job_id": 145870956247,
+  "root_commit": "037fca281e0a5d4005c112d94c557bd2a02831e2",
+  "root_tree": "261cff2ae1332eae102a6f106d6c00681bb8694a",
+  "server_commit": "a11f30a2c02ccb5746e94988071a1d699af54f6d",
+  "xnu_gitlink": "b0d3a1ddac51b385d4db54188b3d3bf49b6c8029",
+  "xnu_materialized": false,
+  "counts": {
+    "description": [
+      286,
+      286
+    ],
+    "process": [
+      394,
+      394
+    ],
+    "records": [
+      83,
+      83
+    ],
+    "account": [
+      2,
+      2
+    ],
+    "authority": [
+      138,
+      138
+    ],
+    "path_bound": [
+      30,
+      30
+    ],
+    "independent_resume": [
+      1,
+      1
+    ]
+  },
+  "source_selection_verified": true,
+  "tracked_sources_unchanged": true,
+  "conclusion": "success",
+  "decoded_log_utf8_bytes": 130314,
+  "scope": "native read-only development records and typed published-generation Process fixture; no mounted Composefs or Mach-O guest",
+  "device_namespace_allocator_qualified": false,
+  "guest_stat_qualified": false,
+  "public_routing_qualified": false,
+  "sudo_qualified": false
+}

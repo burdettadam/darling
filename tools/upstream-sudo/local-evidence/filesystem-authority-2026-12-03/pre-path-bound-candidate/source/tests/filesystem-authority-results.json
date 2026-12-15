@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "scope": "Development-only managed native subtree component; no production activation, trusted-generation admission, guest/package/backend qualification or crash-recovery claim",
+  "source_stable_run": {
+    "schema": 1,
+    "scope": "Development-only ordinary native managed-subtree component; no production, guest, package or mounted-backend qualification",
+    "started_utc": "2026-12-03T12:15:11.162022+00:00",
+    "elapsed_seconds": 18.1,
+    "command": [
+      "sh",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-filesystem-authority.sh"
+    ],
+    "environment_overrides": {
+      "TMPDIR": "/workspace/scratch/4f20db6481f9",
+      "FILESYSTEM_AUTHORITY_SANITIZE": "0"
+    },
+    "returncode": 0,
+    "control_counts": {
+      "records": 47,
+      "actual_body_accounting": 2,
+      "native_authority": 124,
+      "fresh_executable_resume": 1
+    },
+    "source_stable": true,
+    "new_files_sha256": {
+      "internal-include/darlingserver/filesystem-authority.hpp": "348270179ea4229b1c99bdaaa248f586ea19a73e854aeca2d594207e3f3d70d8",
+      "internal-include/darlingserver/filesystem-records.hpp": "71bac8b0744bae1526f4e08f66749a47e3d1439d0f430f47c2e36fee6216094c",
+      "src/filesystem-authority.cpp": "9e1bf6cb02a7d74191a8bd93d9347d6f01f2e3ef984a9afcd2d8dbb82396edf3",
+      "src/filesystem-records.cpp": "814964fd49bc542ee4b98a68e69307ff21676820c4e82bcb49859ec5c451b820",
+      "tests/filesystem-authority.md": "22139d77ef536558c49d900a488b30d392e119925c0cf9f9d136a1964abc1fad",
+      "tests/host/filesystem_authority_support.hpp": "43552c20065de85f1395472c3320ac083837d049c4abf4b7732fe7e8e9fdf578",
+      "tests/host/filesystem_records_test.cpp": "7a7e9a144c33b05d885fdc64155617eedab1eed20ddfbfa809df707563e57b58",
+      "tests/host/filesystem_account_test.cpp": "afe698e30ccb335e4dde35861633b5f223b54a9f412cfcf7793111ffa5dad8df",
+      "tests/host/filesystem_authority_test.cpp": "b614a1a99a5112cf0653da89c7655434289c39df6a55f3540cb0442315e6f299",
+      "tests/run-filesystem-authority.sh": "e8f34127d8b8565abafffb08808e8d93d7888dcbf91ec1da29a22bbc7614363f"
+    },
+    "existing_dependency_sha256": {
+      "internal-include/darlingserver/utility.hpp": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5",
+      "src/utility.cpp": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095"
+    },
+    "server_base_commit": "24af312792548551006c1666fb56f2e4a1174b6a",
+    "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+    "uname": "Linux 6.18.64 x86_64 GNU/Linux",
+    "log_sha256": "2a2afdf5720240e649aa42a87eb2ed0593415c4f3beed29699b5353edaddbe30",
+    "native_handle_receipts": [
+      "NATIVE_HANDLE: subject=. type=1 bytes=8 live_mount=266",
+      "NATIVE_HANDLE: subject=regular type=1 bytes=8 live_mount=266",
+      "NATIVE_HANDLE: subject=symlink type=1 bytes=8 live_mount=266"
+    ]
+  },
+  "supporting_evidence": {
+    "ordinary_log": {
+      "file": "final-controls.log",
+      "sha256": "2a2afdf5720240e649aa42a87eb2ed0593415c4f3beed29699b5353edaddbe30"
+    },
+    "asan_ubsan": {
+      "file": "asan-ubsan-controls.log",
+      "sha256": "611ea73fbc1e6a57c724cd2b1acf1685c5c683f6bbac94152ecd473453f18d50",
+      "exit_status": 0,
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0",
+        "FILESYSTEM_AUTHORITY_SANITIZE": "1"
+      },
+      "controls_passed": 174,
+      "limit": "Actual ASan and UBSan only. LeakSanitizer unavailable under traced execution."
+    },
+    "leak_sanitizer_unavailable": {
+      "file": "sanitized-controls.log",
+      "sha256": "fce252a98471cc6ee028161c5a71c5be8b5846bb71e8c7127ad66b2241aae0b6",
+      "exit_status": 1,
+      "observation": "LeakSanitizer fatal: does not work under ptrace; no leak-pass claim."
+    },
+    "unpublished_draft_account": {
+      "receipt": "unpublished-account-draft/discriminating-control.json",
+      "sha256": "84a7abe57c34804f496efd692fe7e21dbae11918f03c772b8073c1267b804671",
+      "draft_source_sha256": "66262ff1f90e80d56d2c3de1f3d66d5ec2e481f9487411df6f478f5c71f4db83",
+      "draft_control_exit_status": 1,
+      "draft_controls_passed": 0,
+      "draft_controls_total": 2,
+      "corrected_control_exit_status": 0,
+      "corrected_controls_passed": 2,
+      "scope": "Exact production-body replay of an unpublished in-progress draft; synthetic opaque keys test ordering only, not native identity"
+    }
+  },
+  "hosted_native_contract_preserved": {
+    "source": "9729c2a19a191e4065b97828339d4b5dbf9f03db",
+    "run": "47093639026:1",
+    "job": "144208765685",
+    "required_features_passed": 25,
+    "required_features_total": 27,
+    "remaining_failures": [
+      "native_modes_and_owners_preserved_across_remount",
+      "native_object_metadata_matches_fixed_operations"
+    ],
+    "component_claim": "Logical accounting does not change or waive either existing native requirement."
+  },
+  "publication_state": "New isolated source/test files only; no shared CMake/run-host registration or startup changes in this unit."
+}

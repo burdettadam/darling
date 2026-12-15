@@ -1,0 +1,280 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "tests/guest-metadata-declarations.py",
+    "-v"
+  ],
+  "CMAKE": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+  "started_utc": "2026-12-03T16:01:45.944194+00:00",
+  "seconds": 17.668,
+  "returncode": 0,
+  "source_before": [
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 26125,
+      "sha256": "d0d990949e827a52b3c01a2f3ddf501db9fed536324bd26d6b6f9b9c8c3222b7"
+    },
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "bytes": 69969,
+      "sha256": "7b3696da0aa8df01e0c8d832b189506f3a893c8c535d7773fc7457b5ab996972"
+    },
+    {
+      "path": "cmake/darling_guest_metadata.cmake",
+      "bytes": 18619,
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    {
+      "path": "cmake/guest-metadata-payloads.py",
+      "bytes": 15160,
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "path": "cmake/darling_complete_image.cmake",
+      "bytes": 11149,
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "path": "cmake/InstallSymlink.cmake",
+      "bytes": 2509,
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+    },
+    {
+      "path": "tools/install/complete-image-envelope.py",
+      "bytes": 18161,
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "path": "tools/install/publish-image-generation.py",
+      "bytes": 49227,
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    },
+    {
+      "path": "src/startup/CMakeLists.txt",
+      "bytes": 13584,
+      "sha256": "4b982c6ac951263e19ad194d87488c19e6fc8cfa4f9480ebe784470445cea2de"
+    },
+    {
+      "path": "src/startup/binfmt/darling-host.conf.in",
+      "bytes": 1474,
+      "sha256": "432c235f2d2bd7b2e051c6c0e331cd51ea5b7f9a9621adf48ebfb6448cfeece6"
+    },
+    {
+      "path": "src/PlistBuddy/CMakeLists.txt",
+      "bytes": 517,
+      "sha256": "fcb8a9334302e150bbcc1dec4b969d76aa195f200e39425323dfab1faa7dd478"
+    },
+    {
+      "path": "src/PlistBuddy/PlistBuddy.8",
+      "bytes": 3780,
+      "sha256": "5dbb9c74dcac4992a6773f5fdb0e007845207718d85e059791041775352500e1"
+    },
+    {
+      "path": "src/eventmonitor/CMakeLists.txt",
+      "bytes": 700,
+      "sha256": "50569d9a6216c17e6e971f600383dc7861ac9fd4466bfd7750546a4a22c668f7"
+    },
+    {
+      "path": "src/eventmonitor/org.darlinghq.eventmonitor.plist",
+      "bytes": 618,
+      "sha256": "a51178c35695cf9f16fa5e9797bea180bbfb9d926b6110efdbcb9dca188e1b85"
+    },
+    {
+      "path": "src/launchd/CMakeLists.txt",
+      "bytes": 1180,
+      "sha256": "e716db5f9d32dc6e5b23f813809b01b8552544b8f8d70ff640910e52dfb9bfbc"
+    },
+    {
+      "path": "src/launchd/man/launchctl.1",
+      "bytes": 9716,
+      "sha256": "2672d49176e670443dc390cad563b1cb56b30f8a02469fac6c52dff2d313d8eb"
+    },
+    {
+      "path": "src/launchd/man/launchd.8",
+      "bytes": 2426,
+      "sha256": "2074a878e3c59cc05c2bf34be2d365adf6e10f8b49adc68ea23d68eb62c630e3"
+    },
+    {
+      "path": "cmake/darling_framework.cmake",
+      "bytes": 16093,
+      "sha256": "44710ffc6c2aa004e579293b36c3308da5dd520a235190950b5bb1587fe225a0"
+    },
+    {
+      "path": "cmake/darling_sudo_provider.cmake",
+      "bytes": 2594,
+      "sha256": "dcaaad0491fe35131b065ee3513cea96bec33276e55c00426b918ac7de4b1b0e"
+    },
+    {
+      "path": "src/tools/CMakeLists.txt",
+      "bytes": 1721,
+      "sha256": "ffbbab677ac302ca9b9f6b08a46d741117deb88e8a6dcedb255eafd3e00019cd"
+    },
+    {
+      "path": "src/startup/mldr/CMakeLists.txt",
+      "bytes": 9811,
+      "sha256": "83b29d9c3516625dccfcdcd5541ffce8fcb758f6dbdeef5e17e079bab6e11f9b"
+    },
+    {
+      "path": "src/launchd/src/CMakeLists.txt",
+      "bytes": 1529,
+      "sha256": "9f199f9be51af8d8f3d833fe01b21d6799ed3387caa819f2754424d4156911ea"
+    },
+    {
+      "path": "src/launchd/support/CMakeLists.txt",
+      "bytes": 1095,
+      "sha256": "1d106d3ee738f88aa7f650a3021b1d902ecc5f81430645056ef9c1b3eb01ffff"
+    },
+    {
+      "path": "src/shellspawn/CMakeLists.txt",
+      "bytes": 717,
+      "sha256": "14ed7eef185e1d0a03a22689229e322e6cff0752731db2b6dc2b9a4adffd6e31"
+    },
+    {
+      "path": "src/vchroot/CMakeLists.txt",
+      "bytes": 333,
+      "sha256": "1dd1f79d58bf1426ff0496ef1452d9107f1a7026cf3fdd3f628dc180a88a8b2d"
+    },
+    {
+      "path": "src/shellspawn/org.darlinghq.shellspawn.plist",
+      "bytes": 578,
+      "sha256": "f7936f3f5363ae308412b868353ccd053d5abfdd0ad4a9d91de2486b94fad8f6"
+    }
+  ],
+  "source_after": [
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 26125,
+      "sha256": "d0d990949e827a52b3c01a2f3ddf501db9fed536324bd26d6b6f9b9c8c3222b7"
+    },
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "bytes": 69969,
+      "sha256": "7b3696da0aa8df01e0c8d832b189506f3a893c8c535d7773fc7457b5ab996972"
+    },
+    {
+      "path": "cmake/darling_guest_metadata.cmake",
+      "bytes": 18619,
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    {
+      "path": "cmake/guest-metadata-payloads.py",
+      "bytes": 15160,
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "path": "cmake/darling_complete_image.cmake",
+      "bytes": 11149,
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "path": "cmake/InstallSymlink.cmake",
+      "bytes": 2509,
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+    },
+    {
+      "path": "tools/install/complete-image-envelope.py",
+      "bytes": 18161,
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "path": "tools/install/publish-image-generation.py",
+      "bytes": 49227,
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    },
+    {
+      "path": "src/startup/CMakeLists.txt",
+      "bytes": 13584,
+      "sha256": "4b982c6ac951263e19ad194d87488c19e6fc8cfa4f9480ebe784470445cea2de"
+    },
+    {
+      "path": "src/startup/binfmt/darling-host.conf.in",
+      "bytes": 1474,
+      "sha256": "432c235f2d2bd7b2e051c6c0e331cd51ea5b7f9a9621adf48ebfb6448cfeece6"
+    },
+    {
+      "path": "src/PlistBuddy/CMakeLists.txt",
+      "bytes": 517,
+      "sha256": "fcb8a9334302e150bbcc1dec4b969d76aa195f200e39425323dfab1faa7dd478"
+    },
+    {
+      "path": "src/PlistBuddy/PlistBuddy.8",
+      "bytes": 3780,
+      "sha256": "5dbb9c74dcac4992a6773f5fdb0e007845207718d85e059791041775352500e1"
+    },
+    {
+      "path": "src/eventmonitor/CMakeLists.txt",
+      "bytes": 700,
+      "sha256": "50569d9a6216c17e6e971f600383dc7861ac9fd4466bfd7750546a4a22c668f7"
+    },
+    {
+      "path": "src/eventmonitor/org.darlinghq.eventmonitor.plist",
+      "bytes": 618,
+      "sha256": "a51178c35695cf9f16fa5e9797bea180bbfb9d926b6110efdbcb9dca188e1b85"
+    },
+    {
+      "path": "src/launchd/CMakeLists.txt",
+      "bytes": 1180,
+      "sha256": "e716db5f9d32dc6e5b23f813809b01b8552544b8f8d70ff640910e52dfb9bfbc"
+    },
+    {
+      "path": "src/launchd/man/launchctl.1",
+      "bytes": 9716,
+      "sha256": "2672d49176e670443dc390cad563b1cb56b30f8a02469fac6c52dff2d313d8eb"
+    },
+    {
+      "path": "src/launchd/man/launchd.8",
+      "bytes": 2426,
+      "sha256": "2074a878e3c59cc05c2bf34be2d365adf6e10f8b49adc68ea23d68eb62c630e3"
+    },
+    {
+      "path": "cmake/darling_framework.cmake",
+      "bytes": 16093,
+      "sha256": "44710ffc6c2aa004e579293b36c3308da5dd520a235190950b5bb1587fe225a0"
+    },
+    {
+      "path": "cmake/darling_sudo_provider.cmake",
+      "bytes": 2594,
+      "sha256": "dcaaad0491fe35131b065ee3513cea96bec33276e55c00426b918ac7de4b1b0e"
+    },
+    {
+      "path": "src/tools/CMakeLists.txt",
+      "bytes": 1721,
+      "sha256": "ffbbab677ac302ca9b9f6b08a46d741117deb88e8a6dcedb255eafd3e00019cd"
+    },
+    {
+      "path": "src/startup/mldr/CMakeLists.txt",
+      "bytes": 9811,
+      "sha256": "83b29d9c3516625dccfcdcd5541ffce8fcb758f6dbdeef5e17e079bab6e11f9b"
+    },
+    {
+      "path": "src/launchd/src/CMakeLists.txt",
+      "bytes": 1529,
+      "sha256": "9f199f9be51af8d8f3d833fe01b21d6799ed3387caa819f2754424d4156911ea"
+    },
+    {
+      "path": "src/launchd/support/CMakeLists.txt",
+      "bytes": 1095,
+      "sha256": "1d106d3ee738f88aa7f650a3021b1d902ecc5f81430645056ef9c1b3eb01ffff"
+    },
+    {
+      "path": "src/shellspawn/CMakeLists.txt",
+      "bytes": 717,
+      "sha256": "14ed7eef185e1d0a03a22689229e322e6cff0752731db2b6dc2b9a4adffd6e31"
+    },
+    {
+      "path": "src/vchroot/CMakeLists.txt",
+      "bytes": 333,
+      "sha256": "1dd1f79d58bf1426ff0496ef1452d9107f1a7026cf3fdd3f628dc180a88a8b2d"
+    },
+    {
+      "path": "src/shellspawn/org.darlinghq.shellspawn.plist",
+      "bytes": 578,
+      "sha256": "f7936f3f5363ae308412b868353ccd053d5abfdd0ad4a9d91de2486b94fad8f6"
+    }
+  ],
+  "log_sha256": "9b619b7cda88f0bbc7696d7b805686ac03e64be7ea5104fe4fb381800fd46270",
+  "uid": 1000,
+  "euid": 1000
+}

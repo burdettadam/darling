@@ -1,0 +1,90 @@
+{
+  "kind": "independent-parent-review-of-install-authoring",
+  "reviewer": "/root",
+  "reviewed_utc": "2026-12-03T16:08:55.717186+00:00",
+  "predecessor": "b8da1e428ec46a0588d311445be9c7593b5fba38",
+  "decision": "approved_for_fork_composition",
+  "blocking_findings": [],
+  "files": [
+    {
+      "path": "cmake/darling_framework.cmake",
+      "bytes": 16093,
+      "sha256": "44710ffc6c2aa004e579293b36c3308da5dd520a235190950b5bb1587fe225a0"
+    },
+    {
+      "path": "tests/framework-resource-metadata.py",
+      "bytes": 20505,
+      "sha256": "2298b28d49e9e0f065d5f05e5ed773941a27f7551efe03a490682439f6c4ce37"
+    },
+    {
+      "path": "tools/install/framework-resource-metadata.md",
+      "bytes": 6355,
+      "sha256": "d90791b57284a25a9383527f231b3b468adadfb30221fea6b8c0937236e93a17"
+    },
+    {
+      "path": "src/startup/CMakeLists.txt",
+      "bytes": 13584,
+      "sha256": "4b982c6ac951263e19ad194d87488c19e6fc8cfa4f9480ebe784470445cea2de"
+    },
+    {
+      "path": "src/PlistBuddy/CMakeLists.txt",
+      "bytes": 517,
+      "sha256": "fcb8a9334302e150bbcc1dec4b969d76aa195f200e39425323dfab1faa7dd478"
+    },
+    {
+      "path": "src/eventmonitor/CMakeLists.txt",
+      "bytes": 700,
+      "sha256": "50569d9a6216c17e6e971f600383dc7861ac9fd4466bfd7750546a4a22c668f7"
+    },
+    {
+      "path": "src/launchd/CMakeLists.txt",
+      "bytes": 1180,
+      "sha256": "e716db5f9d32dc6e5b23f813809b01b8552544b8f8d70ff640910e52dfb9bfbc"
+    },
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "bytes": 69969,
+      "sha256": "7b3696da0aa8df01e0c8d832b189506f3a893c8c535d7773fc7457b5ab996972"
+    },
+    {
+      "path": "tools/install/direct-tool-metadata-policy.md",
+      "bytes": 6693,
+      "sha256": "3c378e85086ea08f8f1599734620c9ee4d5e440b156d503e6f9ba62b485f7d7e"
+    }
+  ],
+  "integrity_checks": [
+    {
+      "evidence": "direct-install-metadata-evidence",
+      "verified_files": 71,
+      "index_sha256": "6a30438e678ec5a9b706c5e4ce5a1882b6515d896aafea0b089c904e7418339f"
+    },
+    {
+      "evidence": "framework-resource-metadata-evidence",
+      "verified_files": 20,
+      "index_sha256": "3b22f3baf640fa730167f68b22c6dccadb9d2a40b5d5eea84fa1ed8e5b6e6ac6"
+    }
+  ],
+  "source_review": [
+    "Four producer component tags match src/CMakeLists selection; host-only installs are not placed in guest declarations.",
+    "Guest IDs/modes are explicit installation policy, independent of native input modes and installer identity.",
+    "Manual-page and launch directory ancestors have one core owner; child-only selection retains missing-ancestor refusal.",
+    "Framework resource destinations are validated before lexical parent enumeration; local parent reuse does not weaken global duplicate ownership checks.",
+    "Source symlinks retain literal targets, including dangling links; generated regular inputs must still satisfy payload type/content checks.",
+    "NO_INSTALL suppresses new declarations and directory install rules; both framework families preserve their original binary/current-version layout.",
+    "Resource installation quoting preserves source/destination spaces.",
+    "New root CTest registration is configured/enumerated independently; no complete root build is claimed."
+  ],
+  "observed_evidence": {
+    "direct_controls": 5,
+    "declaration_driver": 50,
+    "framework_driver": 13,
+    "direct_baseline_failed_methods": 5,
+    "framework_baseline_unsuccessful_methods": 11,
+    "historical_fixture_failures_preserved": true
+  },
+  "limits": [
+    "Only the indexed source-bound executions are claimed; combined fresh48-driver run is separate.",
+    "Normal image remains incomplete; no runtime admission or native-root execution.",
+    "Shared parent-framework objects and other install producers remain separate authoring work."
+  ]
+}

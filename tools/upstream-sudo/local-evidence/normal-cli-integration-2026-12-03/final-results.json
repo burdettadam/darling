@@ -1,0 +1,497 @@
+{
+  "schema": "darling.normal-cli-final-integration/v1",
+  "root": "e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5",
+  "root_tree": "33a6d11068ae60bdcdd873de454690c92743273c",
+  "server": "784117e35ef90fc66fadfd5258495ccf94efb86e",
+  "server_tree": "faadd202c4a8c5d946d1c4834629c53022878a69",
+  "xnu": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb",
+  "profile": {
+    "components": "cli",
+    "architecture": "x86_64",
+    "build_type": "Release",
+    "prefix": "/usr",
+    "swift": false,
+    "metal": false
+  },
+  "configuration": {
+    "status": "passed",
+    "seconds": 23.853,
+    "source_unchanged": true
+  },
+  "build": {
+    "status": "passed",
+    "seconds": 83.435,
+    "jobs": 2,
+    "reserve_bytes": 3221225472,
+    "max_seconds": 1200,
+    "source_unchanged": true,
+    "log_sha256": "f90f660400e5c3363b995267d09ddc3fd1ac045c16edea0a9ee40926b51d19f5",
+    "incremental": true
+  },
+  "install": {
+    "status": "passed",
+    "seconds": 8.854,
+    "source_unchanged": true,
+    "log_sha256": "10049ec9d2b50669525cbef8615c9de8467118a1cefa24219c7a3ed384873b6f",
+    "cmake_warning_count": 0
+  },
+  "namespace": {
+    "entries": 11847,
+    "types": {
+      "directory": 993,
+      "file": 9578,
+      "symlink": 1276
+    },
+    "declared_paths": 9691,
+    "undeclared_paths": 2156,
+    "declarations_absent_from_stage": 0,
+    "duplicate_declarations": 0,
+    "shape_mismatches": 0,
+    "unique_native_objects_including_root": 11848,
+    "hardlink_alias_groups": 0,
+    "regular_file_logical_bytes": 269552627,
+    "image_entry_limit": 16384,
+    "authority_object_limit": 16385,
+    "fits_image_entry_limit": true,
+    "fits_authority_object_limit": true
+  },
+  "catalogs": [
+    {
+      "name": "cli.json",
+      "component": "cli",
+      "sha256": "d2bddbd7c7ef35871b1659a508069f53e1b040dd94e4de1dde4ba5d0cedfbf26",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 1416
+    },
+    {
+      "name": "cli_gui_common.json",
+      "component": "cli_gui_common",
+      "sha256": "5fa8507faa28ba648480ccf0a13a159303fd5915025ed539acc41e68857c2219",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 388
+    },
+    {
+      "name": "cli_python_common.json",
+      "component": "cli_python_common",
+      "sha256": "848cb14e0e28106d37135a7625a59aaf8c0b96a72227fc9c207a0e3551551131",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 2017
+    },
+    {
+      "name": "core.json",
+      "component": "core",
+      "sha256": "4fdeac8305046894bfec9c4bdc386271e9d4775ba1ba0606fbbd84641b91fadf",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 4589
+    },
+    {
+      "name": "core_native.json",
+      "component": "core_native",
+      "sha256": "70c1a3fd921759a46e977c6d7d11b6860a1ea72e144f329dbbcd9cd6acabd336",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 3
+    },
+    {
+      "name": "system.json",
+      "component": "system",
+      "sha256": "fe9f21c2692aae3de780f18b399b8a55ed49e4293497ec53a1a1aafd4b089fad",
+      "coverage": "partial",
+      "runtime_admitted": false,
+      "entries": 1278
+    }
+  ],
+  "authored_delta_from_a7eac2a": {
+    "before": 9640,
+    "after": 9691,
+    "added": 51,
+    "removed": 0,
+    "changed_existing": 0,
+    "pcre_only": true
+  },
+  "payloads": {
+    "regular_files": 7859,
+    "sha256": "ddd986efe0a291f8344f8547f842a7162e436db3888dd887030c7d077d374900"
+  },
+  "native_server": {
+    "bytes": 2971424,
+    "sha256": "9d3f4afdba431c7f85aa68325c5ccfa626528af14e0e6febacd7887d9afd2ea0",
+    "matches_build_output": true,
+    "executed": false
+  },
+  "guest_stage_delta_from_a7eac2a": {
+    "added_paths": 0,
+    "removed_paths": 0,
+    "changed_paths": [
+      {
+        "path": "usr/lib/dyld",
+        "before": {
+          "type": "file",
+          "size": 1831552,
+          "sha256": "79082a0786c04d0499d8fd8fab46a1958a74b77e8808596170bf29f17f9281ea",
+          "native_mode": "0755",
+          "native_uid": 1000,
+          "native_gid": 1000
+        },
+        "after": {
+          "type": "file",
+          "size": 1831552,
+          "sha256": "0514b28fcd6fd2307c0c45dd4cbcf5d0a11f97805ef0e3b23226d1ba86a5f509",
+          "native_mode": "0755",
+          "native_uid": 1000,
+          "native_gid": 1000
+        }
+      },
+      {
+        "path": "usr/lib/system/libsystem_kernel.dylib",
+        "before": {
+          "type": "file",
+          "size": 1236848,
+          "sha256": "f461996078987c9458830edaa0b8ebf69af6e70fc16692b2b15c8f2aec63cec3",
+          "native_mode": "0644",
+          "native_uid": 1000,
+          "native_gid": 1000
+        },
+        "after": {
+          "type": "file",
+          "size": 1236848,
+          "sha256": "bea7885710c98e2c162e7ccc5c373d3353e0caa4bd70bab8aed304a45ff4a31f",
+          "native_mode": "0644",
+          "native_uid": 1000,
+          "native_gid": 1000
+        }
+      }
+    ]
+  },
+  "ctest": {
+    "status": "passed",
+    "registered_tests": 9,
+    "tests": [
+      "darlingserver_ordinary_lifetime",
+      "darlingserver_exec_attempts",
+      "darlingserver_process_filesystem",
+      "darlingserver_open_file_description",
+      "darlingserver_fork_snapshot",
+      "darlingserver_fork_reservation",
+      "darlingserver_fork_completion",
+      "guest_resource_metadata",
+      "guest_metadata_declarations"
+    ],
+    "ctest_reported_seconds": 37.41,
+    "runner_seconds": 38.975,
+    "jobs": 2,
+    "source_unchanged": true,
+    "log_sha256": "858e4a32de029dcef1e20ff423e066168733872f67a373e01a61a33a6117b77a",
+    "suite_results": [
+      {
+        "name": "guest_resource_metadata",
+        "status": "passed",
+        "pass_lines": 0,
+        "python_tests": 11,
+        "python_seconds": 31.308
+      },
+      {
+        "name": "darlingserver_fork_reservation",
+        "status": "passed",
+        "pass_lines": 28
+      },
+      {
+        "name": "darlingserver_fork_completion",
+        "status": "passed",
+        "pass_lines": 37
+      },
+      {
+        "name": "darlingserver_fork_snapshot",
+        "status": "passed",
+        "pass_lines": 17
+      },
+      {
+        "name": "darlingserver_ordinary_lifetime",
+        "status": "passed",
+        "pass_lines": 9,
+        "reported_checks": 9,
+        "reported_failures": 0
+      },
+      {
+        "name": "darlingserver_process_filesystem",
+        "status": "passed",
+        "pass_lines": 280
+      },
+      {
+        "name": "darlingserver_open_file_description",
+        "status": "passed",
+        "pass_lines": 218
+      },
+      {
+        "name": "darlingserver_exec_attempts",
+        "status": "passed",
+        "pass_lines": 147
+      },
+      {
+        "name": "guest_metadata_declarations",
+        "status": "passed",
+        "pass_lines": 0,
+        "python_tests": 71,
+        "python_seconds": 37.261
+      }
+    ]
+  },
+  "preservation": {
+    "exact_clean_selected_repositories": 147,
+    "source_unchanged": true,
+    "old_evidence_files_unchanged": 79,
+    "historical_stages": [
+      {
+        "source": "a7eac2a",
+        "entries": 11847,
+        "exact_namespace_and_payloads_unchanged": true,
+        "baseline_sha256": "094b8df404d357a4041e9c7c1a05e10cdb34be91dada2673e82bda74898442bd"
+      },
+      {
+        "source": "c91f648",
+        "entries": 11847,
+        "exact_namespace_and_payloads_unchanged": true,
+        "baseline_sha256": "a5abd1cfdef683c009e2a64effca19fcf039c877a4013d3d9a0b0dce307021d6"
+      }
+    ],
+    "pcre_worktree_removed": true,
+    "pcre_branch_and_evidence_retained": true,
+    "free_bytes_after_ctest": 4256247808,
+    "main_root_source_modified": false
+  },
+  "remaining_producer_resolution": {
+    "one-producer": 1972,
+    "unresolved": 182,
+    "multiple-producers": 2
+  },
+  "largest_remaining_producers": [
+    {
+      "component": "system",
+      "file": "src/external/files/CMakeLists.txt",
+      "paths": 353
+    },
+    {
+      "component": "system",
+      "file": "src/external/openssl_certificates/CMakeLists.txt",
+      "paths": 307
+    },
+    {
+      "component": "cli",
+      "file": "src/external/shell_cmds/CMakeLists.txt",
+      "paths": 101
+    },
+    {
+      "component": "cli",
+      "file": "src/external/misc_cmds/CMakeLists.txt",
+      "paths": 71
+    },
+    {
+      "component": "cli",
+      "file": "src/external/file_cmds/CMakeLists.txt",
+      "paths": 69
+    },
+    {
+      "component": "cli",
+      "file": "src/external/text_cmds/CMakeLists.txt",
+      "paths": 66
+    },
+    {
+      "component": "system",
+      "file": "src/external/liblzma/CMakeLists.txt",
+      "paths": 64
+    },
+    {
+      "component": "cli",
+      "file": "src/external/libpcap/CMakeLists.txt",
+      "paths": 59
+    },
+    {
+      "component": "system",
+      "file": "src/external/zsh/CMakeLists.txt",
+      "paths": 54
+    },
+    {
+      "component": "core",
+      "file": "src/external/usertemplate/CMakeLists.txt",
+      "paths": 53
+    },
+    {
+      "component": "system",
+      "file": "src/external/swift/prebuilt_install.cmake",
+      "paths": 40
+    },
+    {
+      "component": "cli",
+      "file": "src/external/adv_cmds/CMakeLists.txt",
+      "paths": 28
+    }
+  ],
+  "configured_graph": {
+    "configured_targets": 1213,
+    "default_all_targets": 1211,
+    "artifact_entries": 4676,
+    "unique_artifact_paths": 4676,
+    "present_artifact_paths": 4676,
+    "compile_entries": 15174
+  },
+  "prior_failed_lanes": [
+    {
+      "root": "8b6bd96cd5c6d9024bc7ce11aee82f3d00243784",
+      "server": "39f22ce6af250c0d472cb68c26cae3b26670d8d3",
+      "target": "dserver_ordinary_lifetime_test",
+      "seconds": 10.904,
+      "source_unchanged": true,
+      "full_failure_log_sha256": "0999ea1733c14717d49213c0e97bd3b6faa69b090190ca8d30f9087714adb842"
+    },
+    {
+      "root": "8775f60fefe2e5f5c682db25b74eb49ffd65fac4",
+      "server": "851ce5df2307289d3b3b0cf3a71e359110e6017e",
+      "target": "dserver_process_filesystem_test",
+      "seconds": 16.947,
+      "source_unchanged": true,
+      "full_failure_log_sha256": "38048c861701e17a743c1d1f3e276d0f95adf6bbbde578a390a37cae0365fdcc"
+    }
+  ],
+  "full_evidence": [
+    {
+      "file": "configure-1.json",
+      "bytes": 2503,
+      "sha256": "838d35d0216f44a3106e8c3becfcdb5d92a11510c6f15929429bdab20974880f"
+    },
+    {
+      "file": "configure-1.log",
+      "bytes": 1244,
+      "sha256": "98ea4c8bdb87744c19d9b568377100c7a0c4f4552499d3006d59085641919e7b"
+    },
+    {
+      "file": "source-switch.json",
+      "bytes": 128595,
+      "sha256": "b59140c97118fe7286f3e2774c8badbbf43407fa980cf8b49b8fd56640618435"
+    },
+    {
+      "file": "source-pins-e65a6e6.json",
+      "bytes": 39465,
+      "sha256": "63a5090ed071a3fc2c35dce6891aad74ce333ab43e6a73002bae3f4bad1dd5bd"
+    },
+    {
+      "file": "source-pins-after.json",
+      "bytes": 39493,
+      "sha256": "1c43915b930a8025b4ec692fb3c9a123be5fc371b6e7aa70326a2428bee64826"
+    },
+    {
+      "file": "full-normal-cli-e65a6e6-attempt-1.json",
+      "bytes": 3352,
+      "sha256": "42a4758fe0cbc970beeebcca823acb1b113441d881ecb830787c944848865bc1"
+    },
+    {
+      "file": "full-normal-cli-e65a6e6-attempt-1.log",
+      "bytes": 112272,
+      "sha256": "f90f660400e5c3363b995267d09ddc3fd1ac045c16edea0a9ee40926b51d19f5"
+    },
+    {
+      "file": "stage-normal-cli-e65a6e6-attempt-1.json",
+      "bytes": 2198,
+      "sha256": "7da5c9149b7ab0ab4048a258e3d09035ddb5033c15057a8d722e02a4e9858302"
+    },
+    {
+      "file": "stage-normal-cli-e65a6e6-attempt-1.log",
+      "bytes": 1794039,
+      "sha256": "10049ec9d2b50669525cbef8615c9de8467118a1cefa24219c7a3ed384873b6f"
+    },
+    {
+      "file": "staged-namespace-e65a6e6.json",
+      "bytes": 4230839,
+      "sha256": "f6da18547e13c22018077cb571eb607b41326b7fc6a584f7a1aa19d2fa3228b1"
+    },
+    {
+      "file": "configured-inventory-e65a6e6.json",
+      "bytes": 4560019,
+      "sha256": "1a22feaa4576d33e46e3848334e8893d97c930e338969263e7cab48c629d82e3"
+    },
+    {
+      "file": "configured-file-api-e65a6e6.tar.gz",
+      "bytes": 5228310,
+      "sha256": "9df56fde0ecf6ec1e026353e94f99016a376a2ab1fe1b477c147b467b1a1ce7a"
+    },
+    {
+      "file": "staged-distribution-e65a6e6-summary.json",
+      "bytes": 139531,
+      "sha256": "bc42b695b50c8aea3b64c4f432ee3fd992e7e79c384c923d5ecc9dd8f2499c98"
+    },
+    {
+      "file": "staged-distribution-e65a6e6-provenance.json",
+      "bytes": 1110128,
+      "sha256": "8135612d9f860a9b2fe4fb42e55c5d7431adf07172742e00f8b1815405353388"
+    },
+    {
+      "file": "stage-delta-from-a7eac2a.json",
+      "bytes": 1287,
+      "sha256": "340b22e8ee63e1306774661f63867c4f5ee26222576374c4971296b24d6469e3"
+    },
+    {
+      "file": "authored-delta-from-a7eac2a.json",
+      "bytes": 8698,
+      "sha256": "e5bc8621fc34eeac127585be534d29b45a3e5133d4aaedfa21407999d23b83fd"
+    },
+    {
+      "file": "affected-ctest.json",
+      "bytes": 4946,
+      "sha256": "2884fdf2e6db72b1fce2122b2e6649c8f7c2b20385138a80735bb2038d9e2bf3"
+    },
+    {
+      "file": "affected-ctest.log",
+      "bytes": 1321,
+      "sha256": "858e4a32de029dcef1e20ff423e066168733872f67a373e01a61a33a6117b77a"
+    },
+    {
+      "file": "affected-ctest.xml",
+      "bytes": 9888,
+      "sha256": "3297b14cdc34d039f8a428511e83fe8f6cd554e3d8b430cfb326c1e91a860f9b"
+    },
+    {
+      "file": "ctest-LastTest.log",
+      "bytes": 66558,
+      "sha256": "72d17d5181ce596c488566857ecf50f92a0a07d7d8c044873d84dcdc311198af"
+    },
+    {
+      "file": "affected-ctest-registration.json",
+      "bytes": 8665,
+      "sha256": "3bb5fc0478564e5d674d4f060867bc5f1bf4464c92fc27be35c3fb4e0f1e7f03"
+    },
+    {
+      "file": "affected-ctest-check-counts.json",
+      "bytes": 1309,
+      "sha256": "f5e960292ccc60cc5572c6da1df772fec1053ed1692b13c7bbde7dc604598828"
+    },
+    {
+      "file": "historical-preservation-rechecked.json",
+      "bytes": 1690,
+      "sha256": "1e830dbd9e5704eadcc8a5caa75f7fb7b493917b33da415513145977a6b4f015"
+    },
+    {
+      "file": "post-stage-preservation-and-pins.json",
+      "bytes": 1946,
+      "sha256": "2d2c8d9be54b2a94503040233651248c13919abec3e16c0b6b4ebe645782a744"
+    },
+    {
+      "file": "pcre-worktree-reclamation.json",
+      "bytes": 814,
+      "sha256": "2777c4e529f086213842772c6af282bb33231fe6bbe502bb0e4efeca55e942c2"
+    }
+  ],
+  "limits": [
+    "Incremental native build reused the existing historical normal build directory after exact source/pin alignment; this is not a clean-room build.",
+    "Private DESTDIR staging and host fixtures only: no host installation, installed server activation, guest command execution or upstream sudo acceptance was performed.",
+    "Guest metadata remains partial; 2156 measured guest paths still lack authored declarations. Catalogs remain partial and runtime_admitted=false.",
+    "Namespace checks compare existence, object type and literal link target; observed native ownership does not define guest ownership policy.",
+    "Both prior integration build failures remain preserved with complete logs; only the final exact tuple has the passing native build and nine-suite gate.",
+    "The separate upstream-sudo baseline remains 9 passed, 10 failed, 5 not run and NOT_QUALIFIED."
+  ],
+  "system_installation": false,
+  "guest_execution": false,
+  "runtime_qualified": false
+}

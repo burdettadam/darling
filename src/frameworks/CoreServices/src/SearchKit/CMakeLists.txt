@@ -11,6 +11,8 @@ add_framework(SearchKit
 	CURRENT_VERSION
 	VERSION ${SUBFRAMEWORK_VERSION}
 	PARENT "CoreServices"
+	PARENT_MANAGED
+	PARENT_COMPONENT cli_gui_common
 
 	SOURCES
 		SKAnalysis.c
@@ -23,3 +25,7 @@ add_framework(SearchKit
 		CoreFoundation
 		system
 )
+
+if (DARLING_PPC)
+	darling_ppc_framework(SearchKit PARENT CoreServices SOURCES SKAnalysis.c SKIndex.c SKSummary.c LIBRARIES CoreFoundation)
+endif ()

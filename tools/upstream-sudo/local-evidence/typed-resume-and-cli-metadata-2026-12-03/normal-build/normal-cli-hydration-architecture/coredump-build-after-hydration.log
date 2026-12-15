@@ -1,0 +1,29 @@
+Change Dir: '/workspace/scratch/77906fa79d60/normal-cli-build'
+
+Run Build Command(s): /workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile -j2 darling-coredump
+/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -P /workspace/scratch/77906fa79d60/normal-cli-build/CMakeFiles/VerifyGlobs.cmake
+/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -S/workspace/scratch/77906fa79d60/normal-cli-source -B/workspace/scratch/77906fa79d60/normal-cli-build --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/gmake  -f CMakeFiles/Makefile2 darling-coredump
+gmake[1]: Entering directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -P /workspace/scratch/77906fa79d60/normal-cli-build/CMakeFiles/VerifyGlobs.cmake
+/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -S/workspace/scratch/77906fa79d60/normal-cli-source -B/workspace/scratch/77906fa79d60/normal-cli-build --check-build-system CMakeFiles/Makefile.cmake 0
+/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -E cmake_progress_start /workspace/scratch/77906fa79d60/normal-cli-build/CMakeFiles 0
+/usr/bin/gmake  -f CMakeFiles/Makefile2 src/hosttools/CMakeFiles/darling-coredump.dir/all
+gmake[2]: Entering directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+/usr/bin/gmake  -f src/hosttools/CMakeFiles/darling-coredump.dir/build.make src/hosttools/CMakeFiles/darling-coredump.dir/depend
+gmake[3]: Entering directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+cd /workspace/scratch/77906fa79d60/normal-cli-build && /workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -E cmake_depends "Unix Makefiles" /workspace/scratch/77906fa79d60/normal-cli-source /workspace/scratch/77906fa79d60/normal-cli-source/src/hosttools /workspace/scratch/77906fa79d60/normal-cli-build /workspace/scratch/77906fa79d60/normal-cli-build/src/hosttools /workspace/scratch/77906fa79d60/normal-cli-build/src/hosttools/CMakeFiles/darling-coredump.dir/DependInfo.cmake "--color="
+gmake[3]: Leaving directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+/usr/bin/gmake  -f src/hosttools/CMakeFiles/darling-coredump.dir/build.make src/hosttools/CMakeFiles/darling-coredump.dir/build
+gmake[3]: Entering directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+Building CXX object src/hosttools/CMakeFiles/darling-coredump.dir/src/coredump/main.cpp.o
+cd /workspace/scratch/77906fa79d60/normal-cli-build/src/hosttools && /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++ -DDARLING -I/workspace/scratch/77906fa79d60/normal-cli-build/src/include -I/workspace/scratch/77906fa79d60/normal-cli-source/src/include -I/workspace/scratch/77906fa79d60/normal-cli-source/src/hosttools/include -I/workspace/scratch/77906fa79d60/normal-cli-source/src/hosttools/../startup/mldr/include -isystem /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib/clang/19/include -Wno-nullability-completeness -Wno-deprecated-declarations -Wno-availability -Wno-expansion-to-defined -Wno-elaborated-enum-base -Wno-undef-prefix -Wno-error=implicit-function-declaration -Wno-error=implicit-int -Wno-error=int-conversion -Wno-error=incompatible-function-pointer-types -O3  -std=c++17 -MD -MT src/hosttools/CMakeFiles/darling-coredump.dir/src/coredump/main.cpp.o -MF CMakeFiles/darling-coredump.dir/src/coredump/main.cpp.o.d -o CMakeFiles/darling-coredump.dir/src/coredump/main.cpp.o -c /workspace/scratch/77906fa79d60/normal-cli-source/src/hosttools/src/coredump/main.cpp
+Linking CXX executable darling-coredump
+cd /workspace/scratch/77906fa79d60/normal-cli-build/src/hosttools && /workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -E cmake_link_script CMakeFiles/darling-coredump.dir/link.txt --verbose=1
+/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++  -Wno-nullability-completeness -Wno-deprecated-declarations -Wno-availability -Wno-expansion-to-defined -Wno-elaborated-enum-base -Wno-undef-prefix -Wno-error=implicit-function-declaration -Wno-error=implicit-int -Wno-error=int-conversion -Wno-error=incompatible-function-pointer-types -O3  "CMakeFiles/darling-coredump.dir/src/coredump/main.cpp.o" -o darling-coredump
+gmake[3]: Leaving directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+Built target darling-coredump
+gmake[2]: Leaving directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -E cmake_progress_start /workspace/scratch/77906fa79d60/normal-cli-build/CMakeFiles 0
+gmake[1]: Leaving directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+

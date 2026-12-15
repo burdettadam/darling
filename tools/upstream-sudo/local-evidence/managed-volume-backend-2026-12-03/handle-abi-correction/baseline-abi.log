@@ -1,0 +1,14 @@
+test_capture_handle_obeys_native_abi_request_bound_without_retry (abi_replay_baseline.NativeHelperControls.test_capture_handle_obeys_native_abi_request_bound_without_retry) ... FAIL
+
+======================================================================
+FAIL: test_capture_handle_obeys_native_abi_request_bound_without_retry (abi_replay_baseline.NativeHelperControls.test_capture_handle_obeys_native_abi_request_bound_without_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/managed-volume-backend/tests.py", line 859, in test_capture_handle_obeys_native_abi_request_bound_without_retry
+    self.assertEqual(value['errno'], 0, value)
+AssertionError: 22 != 0 : {'calls': 1, 'flags': 4096, 'requested_bytes': 256, 'abi_max_handle_bytes': 128, 'record_cap_bytes': 256, 'errno': 22, 'bytes': 0, 'reported_bytes': 256}
+
+----------------------------------------------------------------------
+Ran 1 test in 1.457s
+
+FAILED (failures=1)

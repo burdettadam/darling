@@ -12,6 +12,8 @@ add_framework(DictionaryServices
 	CURRENT_VERSION
 	VERSION ${SUBFRAMEWORK_VERSION}
 	PARENT "CoreServices"
+	PARENT_MANAGED
+	PARENT_COMPONENT cli_gui_common
 
 	SOURCES
 		Dictionaries.c
@@ -23,3 +25,7 @@ add_framework(DictionaryServices
 		CoreFoundation
 		system
 )
+
+if (DARLING_PPC)
+	darling_ppc_framework(DictionaryServices PARENT CoreServices SOURCES Dictionaries.c DictionaryServices.c LIBRARIES CoreFoundation)
+endif ()

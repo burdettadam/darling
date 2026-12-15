@@ -259,8 +259,9 @@ OSStatus AudioConverter::create(const AudioStreamBasicDescription* inSourceForma
 
 	(*out)->m_decoder = cIn = avcodec_alloc_context3(codecIn);
 	
-	// Raw samples have no header of their own to tell the decoder how many channels there are
-	if (inSourceFormat->mFormatID == kAudioFormatLinearPCM || inSourceFormat->mFormatID == kAudioFormatULaw || inSourceFormat->mFormatID == kAudioFormatALaw)
+	// Raw samples, and the MACE packets, have no header of their own to tell the decoder how many channels there are
+	if (inSourceFormat->mFormatID == kAudioFormatLinearPCM || inSourceFormat->mFormatID == kAudioFormatULaw || inSourceFormat->mFormatID == kAudioFormatALaw
+		|| inSourceFormat->mFormatID == kAudioFormatMACE3 || inSourceFormat->mFormatID == kAudioFormatMACE6)
 	{
 #warning "TODO: Remove deprecated 'channels' once we no longer support older distros" 
 #if LIBAVCODEC_VERSION_MAJOR >= 61
@@ -587,6 +588,7 @@ OSStatus AudioConverter::fillComplex(AudioConverterComplexInputDataProc dataProc
 	UInt32* ioOutputDataPacketSize, AudioBufferList *outOutputData, AudioStreamPacketDescription* outPacketDescription)
 {
 	AVFrame* srcaudio;
+	OSStatus inputStatus = noErr;
 
 	if (m_pcm)
 		return m_pcm->fillComplex(AudioConverterRef(this), dataProc, opaque, ioOutputDataPacketSize, outOutputData, outPacketDescription);
@@ -609,6 +611,15 @@ OSStatus AudioConverter::fillComplex(AudioConverterComplexInputDataProc dataProc
 	avcodec_get_frame_defaults(srcaudio);
 #endif
 	
+	// Signed 16-bit or float 32-bit, packed, interleaved: the form the resampler already produces (in the byte order of the
+	// library; big-endian output is that with the bytes of each sample swapped, as the big-endian PCM encoder does)
+	const bool directPCM = m_destinationFormat.mFormatID == kAudioFormatLinearPCM
+		&& !(m_destinationFormat.mFormatFlags & kAudioFormatFlagIsNonInterleaved)
+		&& (m_destinationFormat.mFormatFlags & kAudioFormatFlagIsPacked)
+		&& m_destinationFormat.mBytesPerFrame == m_destinationFormat.mChannelsPerFrame * m_destinationFormat.mBitsPerChannel / 8
+		&& ((m_destinationFormat.mBitsPerChannel == 16 && (m_destinationFormat.mFormatFlags & kAudioFormatFlagIsSignedInteger))
+			|| (m_destinationFormat.mBitsPerChannel == 32 && (m_destinationFormat.mFormatFlags & kAudioFormatFlagIsFloat)));
+
 	try
 	{
 		for (uint32_t i = 0; i < outOutputData->mNumberBuffers; i++)
@@ -639,6 +650,42 @@ OSStatus AudioConverter::fillComplex(AudioConverterComplexInputDataProc dataProc
 						av_packet_unref(&m_avpktOut);
 					}
 				}
+				else if (directPCM)
+				{
+					// Packed native-endian PCM needs no encoder, so decoded samples are handed out as they come
+					// instead of in blocks of ENCODER_FRAME_SAMPLES, and a client that streams (an input proc that
+					// has no data for now returns its own error) gets every sample decoded so far.
+					const size_t frameBytes = m_destinationFormat.mBytesPerFrame;
+					const size_t avail = m_audioFramePrebuf.size() / frameBytes * frameBytes;
+					const size_t room = (origSize - newSize) / frameBytes * frameBytes;
+
+					if (room == 0)
+						goto end;
+					if (avail > 0)
+					{
+						const size_t n = std::min(avail, room);
+						memcpy(((char*) outOutputData->mBuffers[i].mData) + newSize, m_audioFramePrebuf.data(), n);
+						if (m_destinationFormat.mFormatFlags & kAudioFormatFlagIsBigEndian)
+						{
+							const size_t sampleBytes = m_destinationFormat.mBitsPerChannel / 8;
+							char* p = ((char*) outOutputData->mBuffers[i].mData) + newSize;
+							for (size_t at = 0; at < n; at += sampleBytes)
+								std::reverse(p + at, p + at + sampleBytes);
+						}
+						m_audioFramePrebuf.consume(n);
+						newSize += n;
+					}
+					else if (m_inputEnded)
+						goto end;
+					else
+					{
+						inputStatus = feedDecoder(dataProc, opaque, srcaudio);
+						if (inputStatus != noErr)
+							goto end;
+						if (m_inputEnded)
+							drainDecoder();
+					}
+				}
 				else
 				{
 					while (!feedEncoder())
@@ -648,11 +695,13 @@ OSStatus AudioConverter::fillComplex(AudioConverterComplexInputDataProc dataProc
 							if (m_encoderDraining)
 								goto end;
 						}
-						else if (!feedDecoder(dataProc, opaque, srcaudio))
+						else
 						{
-							if (!m_inputEnded)
+							inputStatus = feedDecoder(dataProc, opaque, srcaudio);
+							if (inputStatus != noErr)
 								goto end;
-							drainDecoder();
+							if (m_inputEnded)
+								drainDecoder();
 						}
 					}
 				}
@@ -689,10 +738,10 @@ end:
 		return err;
 	}
 	
-	return noErr;
+	return inputStatus;
 }
 
-bool AudioConverter::feedDecoder(AudioConverterComplexInputDataProc dataProc, void* opaque, AVFrame* srcaudio)
+OSStatus AudioConverter::feedDecoder(AudioConverterComplexInputDataProc dataProc, void* opaque, AVFrame* srcaudio)
 {
 	int gotFrame, err;
 	
@@ -706,13 +755,13 @@ bool AudioConverter::feedDecoder(AudioConverterComplexInputDataProc dataProc, vo
 
 			// The documentation says that this may be a temporary condition
 			if (err != noErr)
-				return false;
+				return err;
 
 			if (!m_avpkt.size) // numDataPackets cannot be trusted
 			{
 				// A successful call without any data is the end of the stream
 				m_inputEnded = true;
-				return false;
+				return noErr;
 			}
 		}
 
@@ -774,7 +823,7 @@ bool AudioConverter::feedDecoder(AudioConverterComplexInputDataProc dataProc, vo
 	}
 	while (!gotFrame);
 
-	return true;
+	return noErr;
 }
 
 // Gets whatever the decoder was still holding back into the resampler

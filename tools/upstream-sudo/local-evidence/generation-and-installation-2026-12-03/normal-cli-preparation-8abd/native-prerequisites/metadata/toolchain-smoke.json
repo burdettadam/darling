@@ -1,0 +1,78 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "Debian clang version 19.1.7 (3+b1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/smoke.c",
+        "-o",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/native-smoke"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/native-smoke"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "-target",
+        "x86_64-apple-macos11",
+        "-c",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/smoke.c",
+        "-o",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/darwin-smoke.o"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/llvm-readobj",
+        "--file-headers",
+        "/workspace/scratch/77906fa79d60/native-prerequisites/darwin-smoke.o"
+      ],
+      "exit_code": 0,
+      "output": "\nFile: /workspace/scratch/77906fa79d60/native-prerequisites/darwin-smoke.o\nFormat: Mach-O 64-bit x86-64\nArch: x86_64\nAddressSize: 64bit\nMachHeader {\n  Magic: Magic64 (0xFEEDFACF)\n  CpuType: X86-64 (0x1000007)\n  CpuSubType: CPU_SUBTYPE_X86_64_ALL (0x3)\n  FileType: Relocatable (0x1)\n  NumOfLoadCommands: 4\n  SizeOfLoadCommands: 440\n  Flags [ (0x2000)\n    MH_SUBSECTIONS_VIA_SYMBOLS (0x2000)\n  ]\n  Reserved: 0x0\n}\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin/bison",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "bison (GNU Bison) 3.8.2\nWritten by Robert Corbett and Richard Stallman.\n\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin/flex",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "flex 2.6.4\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/llvm-config",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "19.1.7\n"
+    }
+  ],
+  "native_uid": 1000,
+  "guest_execution": false,
+  "production_build": false
+}

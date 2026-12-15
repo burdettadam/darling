@@ -1,0 +1,30 @@
+{
+  "receipt.json": {
+    "bytes": 2482,
+    "sha256": "5d361071fabbde390d64b4de5aa093856b71ef2b1fac17036ab28dc28bf19634"
+  },
+  "configure.log": {
+    "bytes": 1688,
+    "sha256": "268653bcf37b704e2709ebf9e361830bd4c84f7b914814571ba7fa8a0da1de6e"
+  },
+  "xz-resource-archive.log": {
+    "bytes": 126,
+    "sha256": "6d4e6a28814052600850e897df914b243dba6eb11d9117d030f718d3ff2bb17f"
+  },
+  "focused-ctests.log": {
+    "bytes": 458,
+    "sha256": "3866539410cb4ce1fea272245f1fa7a0d0c2339b228441733702d7c41c18c782"
+  },
+  "focused-tests.xml": {
+    "bytes": 1989,
+    "sha256": "47fbd2148ef6d4a6e0ae7ec71f663f71494926ced1e867fade06e5551a36a10b"
+  },
+  "selected-install.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "selected-install.json": {
+    "bytes": 1295,
+    "sha256": "e0b21ad0dd9b6ad061e9390de1e2da214928a01b8e51ef4e2b790bfab7932715"
+  }
+}

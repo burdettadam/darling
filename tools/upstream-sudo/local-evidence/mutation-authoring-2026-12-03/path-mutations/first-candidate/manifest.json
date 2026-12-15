@@ -1,0 +1,26 @@
+[
+  {
+    "path": "internal-include/darlingserver/filesystem-authority.hpp",
+    "sha256": "2709e00198a865578ba87974a3a80ad4ff31353610619f82ff6310bd6f62715c"
+  },
+  {
+    "path": "internal-include/darlingserver/filesystem-path-resolver.hpp",
+    "sha256": "580d8062a6cc66c63466a299a9383654c8e8465e968def6bda0056dac51ec600"
+  },
+  {
+    "path": "src/filesystem-authority.cpp",
+    "sha256": "a726cf670735067af05e25268a100a536d0bc991d7b6fb6e181f168d85dcdff7"
+  },
+  {
+    "path": "src/filesystem-path-resolver.cpp",
+    "sha256": "717019a81f89e2ba4ff9134174e27e2f3a96dd2e51dcf971c7f60be7f31b303f"
+  },
+  {
+    "path": "tests/host/filesystem_path_mutation_test.cpp",
+    "sha256": "3971bc6ebce902703b48a12b368f2abb9a9c3ade02f2a07bd62a23475a5f7d29"
+  },
+  {
+    "path": "tests/run-filesystem-path-mutations.sh",
+    "sha256": "775b42cf0b1e36bb193d1c432370c0dceb38f2aa5a0a34fe22d14b4c40c65351"
+  }
+]

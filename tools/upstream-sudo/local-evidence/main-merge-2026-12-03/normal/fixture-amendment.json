@@ -1,0 +1,58 @@
+{
+  "old_root": "9957dfe4971b103d5b8deac6d2ad1c4b7480194e",
+  "fixture": "tests/mldr/xnu_exec_transition.c",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling",
+        "update-ref",
+        "refs/normal-main-merge/2026-12-04/root-pre-fixture",
+        "9957dfe4971b103d5b8deac6d2ad1c4b7480194e",
+        "0000000000000000000000000000000000000000"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-normal/fixture-preserve-checkpoint.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 0.004
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling",
+        "add",
+        "--",
+        "tests/mldr/xnu_exec_transition.c"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-normal/fixture-stage-only.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 0.064
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling",
+        "commit",
+        "--amend",
+        "--no-edit"
+      ],
+      "stdout_stderr": "/workspace/scratch/79e0bb195ad2/main-merge-normal/fixture-amend-local-merge.log",
+      "log_sha256": "3ab5fd54eda224b86ca030138ffb3d80a2f8e49a748c8490834f5efb972aeb72",
+      "exit_code": 0,
+      "seconds": 0.065
+    }
+  ],
+  "state": "complete",
+  "ordered_parents": [
+    "db8e943651d6d0407481b6401b5c73d8870c0de5",
+    "1afb443bc60b6fdcc67ec8afbbdad891d7226462"
+  ],
+  "new_root": "d750c6a7ea0fa76b92c2755592706051ebfa4a07",
+  "new_tree": "78a15720050441c9520cdcca604930854c7f9135",
+  "fixture_sha256": "a14d0d2a1a198bb99770f7f2ff9952ce74511014914c50d818c05d7ea430d810",
+  "production_gitlinks_unchanged": true
+}

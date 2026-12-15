@@ -1,0 +1,13 @@
+{
+  "scope": "Exact text-only copies of local authored evidence. No native binaries or build directories.",
+  "source_directory": "/workspace/scratch/4f20db6481f9/filesystem-component-evidence",
+  "copied_files": 54,
+  "copied_bytes": 356845,
+  "excluded_native_binaries": [
+    "path-bound-correction/corrected-control",
+    "path-bound-correction/exact-unpublished-candidate-control",
+    "unpublished-account-draft/corrected-control",
+    "unpublished-account-draft/unpublished-draft-control"
+  ],
+  "copy_hashes_verified": true
+}

@@ -96,6 +96,23 @@ class Manifest(unittest.TestCase):
                 path.write_bytes(original)
         self.verify()
 
+    def test_changed_runtime_names_only_affected_required_paths(self):
+        self.create()
+        for name in ('libexec/darling/usr/lib/dyld', 'bin/darlingserver'):
+            (self.prefix / name).write_bytes(b'changed after build')
+        result = self.verify(check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stderr.strip(),
+                         'Runtime hash mismatch for bin/darlingserver, libexec/darling/usr/lib/dyld')
+
+    def test_non_file_receipt_difference_still_fails(self):
+        receipt = self.create()
+        receipt['runtime']['unexpected'] = True
+        self.receipt.write_text(json.dumps(receipt))
+        result = self.verify(check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Source or installed runtime differs', result.stderr)
+
     def test_missing_file_incomplete_receipt_and_path_escape_fail(self):
         receipt = self.create()
         file = self.prefix / module.RUNTIME_FILES[-1]
@@ -133,26 +150,71 @@ class Manifest(unittest.TestCase):
         self.assertIn(str(shell), result.stderr)
 
     def test_guest_shell_changes_and_receipt_omission_are_rejected(self):
-        name = 'libexec/darling/bin/sh'
-        shell = self.prefix / name
-        shell.parent.mkdir(parents=True, exist_ok=True)
-        original = b'installed guest shell'
-        shell.write_bytes(original)
+        self.check_required_image('libexec/darling/bin/sh')
+
+    def test_shellspawn_service_changes_and_receipt_omission_are_rejected(self):
+        self.check_required_image('libexec/darling/System/Library/LaunchDaemons/org.darlinghq.shellspawn.plist')
+
+    def test_launchd_changes_and_receipt_omission_are_rejected(self):
+        self.check_required_image('libexec/darling/sbin/launchd')
+
+    def test_launchctl_and_transitive_icu_are_required(self):
+        for name in ('bin/launchctl', 'usr/lib/libicucore.A.dylib'):
+            with self.subTest(name=name):
+                self.check_required_image('libexec/darling/' + name)
+
+    def test_shellspawn_changes_and_receipt_omission_are_rejected(self):
+        self.check_required_image('libexec/darling/usr/libexec/shellspawn')
+
+    def test_launchd_library_is_required_even_when_sudo_does_not_load_it(self):
+        self.check_required_image('libexec/darling/usr/lib/libbsm.0.dylib')
+
+    def test_guest_id_changes_and_receipt_omission_are_rejected(self):
+        self.check_required_image('libexec/darling/usr/bin/id')
+
+    def test_guest_cat_changes_and_receipt_omission_are_rejected(self):
+        self.check_required_image('libexec/darling/bin/cat')
+
+    def test_guest_stat_changes_and_receipt_omission_are_rejected(self):
+        self.check_required_image('libexec/darling/usr/bin/stat')
+
+    def test_shell_library_is_required_even_when_sudo_does_not_load_it(self):
+        self.check_required_image('libexec/darling/usr/lib/libncurses.5.4.dylib')
+
+    def test_sudoers_zlib_changes_and_receipt_omission_are_rejected(self):
+        # sudoers.so loads this exact guest install name in both layouts.
+        self.check_required_image('libexec/darling/usr/lib/libz.1.dylib')
+
+    def test_transitive_guest_images_are_required(self):
+        # libSystem reexports libdyld. libutil also loads the C++ runtime.
+        for path in ('system/libdyld.dylib', 'libc++.1.dylib'):
+            with self.subTest(path=path):
+                self.check_required_image('libexec/darling/usr/lib/' + path)
+
+    def check_required_image(self, name):
+        image = self.prefix / name
+        image.parent.mkdir(parents=True, exist_ok=True)
+        original = b'installed guest image'
+        image.write_bytes(original)
         receipt = self.create()
+        self.assertEqual(receipt['runtime']['files'].get(name), hashlib.sha256(original).hexdigest())
         for change in ('replace', 'remove', 'omit from receipt'):
-            shell.write_bytes(original)
+            image.write_bytes(original)
             self.receipt.write_text(json.dumps(receipt))
             with self.subTest(change=change):
                 if change == 'replace':
-                    shell.write_bytes(b'different guest shell')
+                    image.write_bytes(b'different guest image')
                 elif change == 'remove':
-                    shell.unlink()
+                    image.unlink()
                 else:
                     incomplete = json.loads(json.dumps(receipt))
-                    incomplete['runtime']['files'].pop(name, None)
+                    del incomplete['runtime']['files'][name]
                     self.receipt.write_text(json.dumps(incomplete))
-                self.assertNotEqual(self.verify(check=False).returncode, 0)
-        shell.write_bytes(original)
+                result = self.verify(check=False)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('omits required runtime files' if change == 'omit from receipt' else name,
+                              result.stderr)
+        image.write_bytes(original)
         self.receipt.write_text(json.dumps(receipt))
         self.verify()
 
@@ -178,7 +240,9 @@ class Manifest(unittest.TestCase):
                     target.write_bytes(b'different guest shell target')
                 else:
                     target.unlink()
-                self.assertNotEqual(self.verify(check=False).returncode, 0)
+                result = self.verify(check=False)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(name, result.stderr)
         target.write_bytes(original)
         self.verify()
 

@@ -1,0 +1,52 @@
+--- a/src/diskutil/CMakeLists.txt
++++ b/src/diskutil/CMakeLists.txt
+@@ -5,4 +5,7 @@
+ 		OWNER_READ OWNER_WRITE OWNER_EXECUTE
+ 		GROUP_READ GROUP_EXECUTE
+ 		WORLD_READ WORLD_EXECUTE
++	COMPONENT cli
+ )
++darling_declare_guest_metadata(PATH usr/sbin/diskutil TYPE file
++	UID 0 GID 0 MODE 0755 COMPONENT cli)
+--- a/src/ditto/CMakeLists.txt
++++ b/src/ditto/CMakeLists.txt
+@@ -6,4 +6,8 @@
+ )
+ target_link_libraries(ditto archive)
+ 
+-install(TARGETS ditto DESTINATION libexec/darling/usr/bin)
++install(TARGETS ditto DESTINATION libexec/darling/usr/bin
++	PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
++	COMPONENT cli)
++darling_declare_guest_metadata(PATH usr/bin/ditto TYPE file
++	UID 0 GID 0 MODE 0755 COMPONENT cli)
+--- a/src/unxip/CMakeLists.txt
++++ b/src/unxip/CMakeLists.txt
+@@ -5,6 +5,14 @@
+ add_darling_executable(xip_extract_cpio xip_extract_cpio.c)
+ target_link_libraries(xip_extract_cpio system lzma xar)
+ 
+-install(TARGETS xip_extract_cpio DESTINATION libexec/darling/usr/libexec)
+-install(PROGRAMS unxip DESTINATION libexec/darling/usr/bin)
++install(TARGETS xip_extract_cpio DESTINATION libexec/darling/usr/libexec
++	PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
++	COMPONENT cli)
++darling_declare_guest_metadata(PATH usr/libexec/xip_extract_cpio TYPE file
++	UID 0 GID 0 MODE 0755 COMPONENT cli)
++install(PROGRAMS unxip DESTINATION libexec/darling/usr/bin
++	PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
++	COMPONENT cli)
++darling_declare_guest_metadata(PATH usr/bin/unxip TYPE file
++	UID 0 GID 0 MODE 0755 COMPONENT cli)
+ 
+--- a/src/xtrace/CMakeLists.txt
++++ b/src/xtrace/CMakeLists.txt
+@@ -38,5 +38,8 @@
+ 	    OWNER_READ OWNER_WRITE OWNER_EXECUTE
+ 	    GROUP_READ GROUP_EXECUTE
+ 	    WORLD_READ WORLD_EXECUTE
++	    COMPONENT cli
+ 	)
++	darling_declare_guest_metadata(PATH usr/bin/xtrace TYPE file
++		UID 0 GID 0 MODE 0755 COMPONENT cli)
+ endif (TARGET_x86_64)

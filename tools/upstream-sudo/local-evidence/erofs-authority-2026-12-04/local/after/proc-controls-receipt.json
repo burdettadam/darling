@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "tools/upstream-sudo/erofs-backing/vm-controls.py"
+  ],
+  "cwd": "/workspace/scratch/38e1d250c8b3/darling",
+  "exit_code": 0,
+  "log": "/workspace/scratch/38e1d250c8b3/erofs-authority-after/proc-controls.log",
+  "log_sha256": "fde3a303dfe4bc2e7730280d1529859694fe3a1c5dca1ec0f54086fd71efcca0",
+  "native_capture_executed": false,
+  "ordinary_proc_view_observed": true,
+  "private_proc_mount_executed": false,
+  "publication_performed": false,
+  "source_sha256": {
+    "VM-README.md": "4060e7c2ca3aa4cf191245a1fb7e1c3e567d4acda92f5a5dacb10e639e162961",
+    "authority.py": "317da2430a3558a1651767d88732d1a12814fcfdff53b5654fd0e6f7fa28563e",
+    "vm-controls.py": "b94c827fc962ba728e735352d59df6d5dfe804caced0b4c9e0534201bf770254",
+    "vm-guest.py": "a2f9cdfb42d22cc6838141acdc12037a7327c3d4760cdd83244d05607bde67a2",
+    "vm-run.py": "940cb169e538893c6f9857d70150b0ede63dcaf0fe39b5e9f5b2d03b2be3c34b"
+  }
+}

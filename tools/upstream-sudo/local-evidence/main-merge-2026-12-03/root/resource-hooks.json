@@ -1,0 +1,14 @@
+{
+  "name": "resource-hooks",
+  "argv": [
+    "python3",
+    "-B",
+    "tests/guest-resource-metadata.py",
+    "ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6557_entries",
+    "ResourceMetadata.test_system_resources_preserve_native_outputs_and_restrictive_template_policy",
+    "ResourceMetadata.test_vim_caller_component_and_disabled_family_selection"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 25.153,
+  "log_sha256": "052d341a5273b37ba4e6abe75ff91b0f514d066ce4ff36542a4ce209988a08be"
+}

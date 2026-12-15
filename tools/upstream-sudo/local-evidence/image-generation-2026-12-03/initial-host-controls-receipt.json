@@ -1,0 +1,25 @@
+{
+  "after": {
+    "tests/image-generation.py": "45bc0b1937192cb3ef7f7d99e5ba90ccf3d167f8b40f7adbaa2718c5fdc0bb64",
+    "tools/install/publish-image-generation.py": "d668bba1d467e7b954b03e8d0cb09a3007486bed8924c181ee06ce773a0e8155"
+  },
+  "before": {
+    "tests/image-generation.py": "45bc0b1937192cb3ef7f7d99e5ba90ccf3d167f8b40f7adbaa2718c5fdc0bb64",
+    "tools/install/publish-image-generation.py": "d668bba1d467e7b954b03e8d0cb09a3007486bed8924c181ee06ce773a0e8155"
+  },
+  "command": [
+    "/usr/bin/timeout",
+    "-s",
+    "KILL",
+    "60",
+    "python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py"
+  ],
+  "elapsed_seconds": 0.466,
+  "log_sha256": "11c838906e01a3e0883ee5576bd731eb78ddea1b3b83551da231420ff979d175",
+  "native_root_publication_executed": false,
+  "source_unchanged": true,
+  "status": 0
+}

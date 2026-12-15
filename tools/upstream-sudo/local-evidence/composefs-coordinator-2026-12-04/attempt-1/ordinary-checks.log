@@ -1,0 +1,122 @@
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 3.269s
+
+OK
+.................................
+----------------------------------------------------------------------
+Ran 33 tests in 0.163s
+
+OK
+test_resolves_only_exact_path_packages_without_features (__main__.CargoResolutionTests.test_resolves_only_exact_path_packages_without_features) ... ok
+test_actual_index_and_every_working_input_are_bound (__main__.GitBindingTests.test_actual_index_and_every_working_input_are_bound) ... ok
+test_altered_untouched_source_refuses (__main__.GitBindingTests.test_altered_untouched_source_refuses) ... ok
+test_extra_staged_source_refuses (__main__.GitBindingTests.test_extra_staged_source_refuses) ... ok
+test_ignored_configuration_also_refuses (__main__.GitBindingTests.test_ignored_configuration_also_refuses) ... ok
+test_skip_worktree_flag_cannot_hide_changed_bytes (__main__.GitBindingTests.test_skip_worktree_flag_cannot_hide_changed_bytes) ... ok
+test_symlink_substitution_refuses_without_reading_target (__main__.GitBindingTests.test_symlink_substitution_refuses_without_reading_target) ... ok
+test_untracked_cargo_configuration_refuses (__main__.GitBindingTests.test_untracked_cargo_configuration_refuses) ... ok
+test_changed_pin_policy_membership_or_patch_refuses (__main__.PatchContractTests.test_changed_pin_policy_membership_or_patch_refuses) ... ok
+test_published_patch_and_exact_change_membership (__main__.PatchContractTests.test_published_patch_and_exact_change_membership) ... ok
+test_receipt_requires_literal_policy_and_exact_patch_bytes (__main__.PatchContractTests.test_receipt_requires_literal_policy_and_exact_patch_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.261s
+
+OK
+test_case_failure_retains_evidence_and_revokes_the_aggregate_join (__main__.CleanupOwnership.test_case_failure_retains_evidence_and_revokes_the_aggregate_join) ... ok
+test_helper_replacement_after_fault_cases_revokes_the_component_join (__main__.CleanupOwnership.test_helper_replacement_after_fault_cases_revokes_the_component_join) ... ok
+test_trace_parser_refusal_retains_bounded_diagnostics_after_fixture_removal (__main__.CleanupOwnership.test_trace_parser_refusal_retains_bounded_diagnostics_after_fixture_removal) ... ok
+test_unexpected_attachment_is_owned_before_invalid_response_validation (__main__.CleanupOwnership.test_unexpected_attachment_is_owned_before_invalid_response_validation) ... ok
+test_unexpected_attachment_is_owned_even_when_helper_protocol_raises (__main__.CleanupOwnership.test_unexpected_attachment_is_owned_even_when_helper_protocol_raises) ... ok
+test_wrong_helper_bytes_refuse_before_the_first_native_case (__main__.CleanupOwnership.test_wrong_helper_bytes_refuse_before_the_first_native_case) ... ok
+test_strace_injects_the_second_fsconfig_and_preserves_the_first (__main__.NativeInjectionTooling.test_strace_injects_the_second_fsconfig_and_preserves_the_first) ... ok
+test_any_wider_qualification_or_false_component_join_is_rejected (__main__.ReceiptContract.test_any_wider_qualification_or_false_component_join_is_rejected) ... ok
+test_complete_modeled_receipt_retains_only_the_component_join (__main__.ReceiptContract.test_complete_modeled_receipt_retains_only_the_component_join) ... ok
+test_profile_requires_literal_strictness_and_disabled_feature_fallbacks (__main__.ReceiptContract.test_profile_requires_literal_strictness_and_disabled_feature_fallbacks) ... ok
+test_success_flags_do_not_replace_syscall_target_or_lock_evidence (__main__.ReceiptContract.test_success_flags_do_not_replace_syscall_target_or_lock_evidence) ... ok
+test_success_wrong_errno_missing_case_and_nonterminal_refusal_are_rejected (__main__.ReceiptContract.test_success_wrong_errno_missing_case_and_nonterminal_refusal_are_rejected) ... ok
+test_closed_reused_or_cross_process_context_cannot_authorize_the_fault (__main__.TraceContract.test_closed_reused_or_cross_process_context_cannot_authorize_the_fault) ... ok
+test_fallback_and_every_mount_creation_or_attachment_operation_are_refused (__main__.TraceContract.test_fallback_and_every_mount_creation_or_attachment_operation_are_refused) ... ok
+test_fixed_directory_slots_must_retire_after_the_fault (__main__.TraceContract.test_fixed_directory_slots_must_retire_after_the_fault) ... ok
+test_ordinal_without_exact_injected_source_operation_is_refused (__main__.TraceContract.test_ordinal_without_exact_injected_source_operation_is_refused) ... ok
+test_rejected_image_needs_a_live_observed_lock_and_both_closes (__main__.TraceContract.test_rejected_image_needs_a_live_observed_lock_and_both_closes) ... ok
+test_three_source_errors_preserve_the_expected_errno_and_close_ownership (__main__.TraceContract.test_three_source_errors_preserve_the_expected_errno_and_close_ownership) ... ok
+test_unfinished_malformed_oversized_and_extra_fault_traces_are_refused (__main__.TraceContract.test_unfinished_malformed_oversized_and_extra_fault_traces_are_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.432s
+
+OK
+PASS: static process helper path supplied by test harness
+PASS: coordinator local controls use ordinary native IDs
+PASS: empty production selection does not mutate credentials, child or capture
+PASS: complete independent selection validates
+PASS: malformed installation path refuses before any input opens
+PASS: malformed installation path refuses before any input opens
+PASS: malformed installation path refuses before any input opens
+PASS: malformed installation path refuses before any input opens
+PASS: malformed installation path refuses before any input opens
+PASS: malformed installation path refuses before any input opens
+PASS: malformed installation path refuses before any input opens
+PASS: missing independent volume identity refuses before input opens
+PASS: unsorted native groups refuse
+PASS: duplicate native groups refuse
+PASS: ordinary process cannot manufacture a protected installation request or repair confinement
+PASS: strict helper receipt binds the complete independently selected digest
+PASS: trailing receipt output refuses
+PASS: helper error receipt preserves a native errno
+PASS: malformed errno receipt refuses
+PASS: malformed errno receipt refuses
+PASS: malformed errno receipt refuses
+PASS: malformed errno receipt refuses
+PASS: malformed errno receipt refuses
+PASS: actual static fixture passes bounded ELF and execution-property checks
+PASS: set-user-ID executable cannot clear helper parent-death ownership
+PASS: set-group-ID executable cannot clear helper parent-death ownership
+PASS: restore plain static fixture execution properties
+PASS: dynamic runtime dependency cannot enter fixed helper execution
+PASS: create single-link malformed ELF fixture
+PASS: executable malformed fixture mode
+PASS: bounded ELF rejects excessive program headers
+PASS: retire malformed ELF pathname after validation
+PASS: open ordinary directory process fixtures
+PASS: seed ambient executable configuration that must be scrubbed
+PASS: real fixed exec scrubs descriptors/environment and reaps bounded helper receipt outcome
+PASS: helper has been reaped before any capture can start
+PASS: real fixed exec scrubs descriptors/environment and reaps bounded helper receipt outcome
+PASS: helper has been reaped before any capture can start
+PASS: real fixed exec scrubs descriptors/environment and reaps bounded helper receipt outcome
+PASS: helper has been reaped before any capture can start
+PASS: real fixed exec scrubs descriptors/environment and reaps bounded helper receipt outcome
+PASS: helper has been reaped before any capture can start
+PASS: real fixed exec scrubs descriptors/environment and reaps bounded helper receipt outcome
+PASS: helper has been reaped before any capture can start
+PASS: actual helper deadline kills and reaps a stalled helper
+PASS: timeout leaves no waitable helper
+PASS: create real startup readiness socket
+PASS: fork real waiting startup child
+PASS: observe independent ordinary supplementary groups
+PASS: bind expected complete child supplementary groups
+PASS: observe expected native namespace identities
+PASS: actual waiting child binds final native IDs, groups, zero capabilities and namespaces
+PASS: different child UID refuses before a native parent drop could make retirement fail
+PASS: waiting child in a different mount namespace refuses
+PASS: network stream cannot replace fixed local startup readiness socket
+PASS: guard adopts only a live direct child
+PASS: occupied child guard refuses replacement
+PASS: fixed readiness byte transfers child ownership and retires its pidfd
+PASS: reap child after readiness ownership transfers
+PASS: waiting child receives exact fixed ready byte
+PASS: create real startup readiness socket
+PASS: fork real waiting startup child
+PASS: adopt child for unwind cleanup
+PASS: guard destructor kills and reaps an unreleased child
+PASS: create real startup readiness socket
+PASS: fork real waiting startup child
+PASS: adopt child for readiness failure
+PASS: make final startup readiness fail without a SIGPIPE
+PASS: failed readiness retires child instead of transferring ownership
+PASS: failed readiness leaves no unreaped child
+PASS: local mechanics cannot manufacture captured filesystem authority
+71 coordinator checks passed

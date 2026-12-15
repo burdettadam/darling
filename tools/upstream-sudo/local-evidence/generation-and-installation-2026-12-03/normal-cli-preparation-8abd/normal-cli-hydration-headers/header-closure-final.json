@@ -1,0 +1,519 @@
+{
+  "scope": "Four sparse SDK header providers and their materialized tracked header/symlink targets; not optional source builds or all transitive include directives.",
+  "root_head": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "repositories": [
+    {
+      "repository": "src/external/openjdk",
+      "expected_pin": "5a541c1844a9508e48b3addaf2d38775683abb38",
+      "head": "5a541c1844a9508e48b3addaf2d38775683abb38",
+      "clean": true,
+      "status": "",
+      "sparse_patterns": [
+        "/darling/include/",
+        "/include/",
+        "/.gitmodules",
+        "/.gitattributes",
+        "/LICENSE*",
+        "/COPYING*",
+        "/README*",
+        "/apple/JavaNativeFoundation/JavaNativeFoundation/JNFThread.h",
+        "/apple/JavaNativeFoundation/JavaNativeFoundation/JNFAssert.h",
+        "/apple/JavaNativeFoundation/JavaNativeFoundation/JNFException.h",
+        "/apple/JavaNativeFoundation/JavaNativeFoundation/JNFJObjectWrapper.h",
+        "/apple/JavaNativeFoundation/JavaNativeFoundation/JNFPath.h",
+        "/apple/JavaNativeFoundation/JavaNativeFoundation/JNFNumber.h",
+        "/apple/JavaNativeFoundation/JavaNativeFoundation/JNFAutoreleasePool.h",
+        "/apple/JavaNativeFoundation/JavaNativeFoundation/JNFDate.h",
+        "/apple/JavaNativeFoundation/JavaNativeFoundation/JNFTypeCoercion.h",
+        "/apple/JavaNativeFoundation/JavaNativeFoundation/JNFJNI.h",
+        "/apple/JavaNativeFoundation/JavaNativeFoundation/JNFRunLoop.h",
+        "/apple/JavaNativeFoundation/JavaNativeFoundation/JavaNativeFoundation.h",
+        "/apple/JavaNativeFoundation/JavaNativeFoundation/JNFRunnable.h",
+        "/apple/JavaNativeFoundation/JavaNativeFoundation/JNFObject.h",
+        "/apple/JavaNativeFoundation/JavaNativeFoundation/JNFString.h"
+      ],
+      "materialized_regular_files": 17,
+      "materialized_symlinks": 15,
+      "missing_links": [],
+      "escaping_links": [],
+      "lfs_pointers": [],
+      "lfs_filter_paths": [],
+      "links": [
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFThread.h",
+          "target": "../../../apple/JavaNativeFoundation/JavaNativeFoundation/JNFThread.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk/apple/JavaNativeFoundation/JavaNativeFoundation/JNFThread.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFAssert.h",
+          "target": "../../../apple/JavaNativeFoundation/JavaNativeFoundation/JNFAssert.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk/apple/JavaNativeFoundation/JavaNativeFoundation/JNFAssert.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFException.h",
+          "target": "../../../apple/JavaNativeFoundation/JavaNativeFoundation/JNFException.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk/apple/JavaNativeFoundation/JavaNativeFoundation/JNFException.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFJObjectWrapper.h",
+          "target": "../../../apple/JavaNativeFoundation/JavaNativeFoundation/JNFJObjectWrapper.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk/apple/JavaNativeFoundation/JavaNativeFoundation/JNFJObjectWrapper.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFPath.h",
+          "target": "../../../apple/JavaNativeFoundation/JavaNativeFoundation/JNFPath.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk/apple/JavaNativeFoundation/JavaNativeFoundation/JNFPath.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFNumber.h",
+          "target": "../../../apple/JavaNativeFoundation/JavaNativeFoundation/JNFNumber.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk/apple/JavaNativeFoundation/JavaNativeFoundation/JNFNumber.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFAutoreleasePool.h",
+          "target": "../../../apple/JavaNativeFoundation/JavaNativeFoundation/JNFAutoreleasePool.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk/apple/JavaNativeFoundation/JavaNativeFoundation/JNFAutoreleasePool.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFDate.h",
+          "target": "../../../apple/JavaNativeFoundation/JavaNativeFoundation/JNFDate.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk/apple/JavaNativeFoundation/JavaNativeFoundation/JNFDate.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFTypeCoercion.h",
+          "target": "../../../apple/JavaNativeFoundation/JavaNativeFoundation/JNFTypeCoercion.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk/apple/JavaNativeFoundation/JavaNativeFoundation/JNFTypeCoercion.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFJNI.h",
+          "target": "../../../apple/JavaNativeFoundation/JavaNativeFoundation/JNFJNI.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk/apple/JavaNativeFoundation/JavaNativeFoundation/JNFJNI.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFRunLoop.h",
+          "target": "../../../apple/JavaNativeFoundation/JavaNativeFoundation/JNFRunLoop.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk/apple/JavaNativeFoundation/JavaNativeFoundation/JNFRunLoop.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JavaNativeFoundation.h",
+          "target": "../../../apple/JavaNativeFoundation/JavaNativeFoundation/JavaNativeFoundation.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk/apple/JavaNativeFoundation/JavaNativeFoundation/JavaNativeFoundation.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFRunnable.h",
+          "target": "../../../apple/JavaNativeFoundation/JavaNativeFoundation/JNFRunnable.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk/apple/JavaNativeFoundation/JavaNativeFoundation/JNFRunnable.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFObject.h",
+          "target": "../../../apple/JavaNativeFoundation/JavaNativeFoundation/JNFObject.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk/apple/JavaNativeFoundation/JavaNativeFoundation/JNFObject.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaNativeFoundation/JNFString.h",
+          "target": "../../../apple/JavaNativeFoundation/JavaNativeFoundation/JNFString.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openjdk/apple/JavaNativeFoundation/JavaNativeFoundation/JNFString.h",
+          "within_repository": true
+        }
+      ]
+    },
+    {
+      "repository": "src/external/WebKit",
+      "expected_pin": "d591fe58916d3264ea699b1dab511754a1d6c448",
+      "head": "d591fe58916d3264ea699b1dab511754a1d6c448",
+      "clean": true,
+      "status": "",
+      "sparse_patterns": [
+        "/darling/include/",
+        "/include/",
+        "/.gitmodules",
+        "/.gitattributes",
+        "/LICENSE*",
+        "/COPYING*",
+        "/README*",
+        "/Source/JavaScriptCore/API/JSValue.h",
+        "/Source/JavaScriptCore/API/JSObjectRef.h",
+        "/Source/JavaScriptCore/API/JSExport.h",
+        "/Source/JavaScriptCore/API/JSTypedArray.h",
+        "/Source/JavaScriptCore/API/JSContext.h",
+        "/Source/JavaScriptCore/API/JSVirtualMachine.h",
+        "/Source/JavaScriptCore/API/JavaScriptCore.h",
+        "/Source/JavaScriptCore/API/WebKitAvailability.h",
+        "/Source/JavaScriptCore/API/JSBase.h",
+        "/Source/JavaScriptCore/API/JSStringRefCF.h",
+        "/Source/JavaScriptCore/API/JSStringRef.h",
+        "/Source/JavaScriptCore/API/JavaScript.h",
+        "/Source/JavaScriptCore/API/JSValueRef.h",
+        "/Source/JavaScriptCore/API/JSContextRef.h",
+        "/Source/JavaScriptCore/API/JSManagedValue.h"
+      ],
+      "materialized_regular_files": 231,
+      "materialized_symlinks": 15,
+      "missing_links": [],
+      "escaping_links": [],
+      "lfs_pointers": [],
+      "lfs_filter_paths": [],
+      "links": [
+        {
+          "path": "darling/include/JavaScriptCore/JSValue.h",
+          "target": "../../../Source/JavaScriptCore/API/JSValue.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit/Source/JavaScriptCore/API/JSValue.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSObjectRef.h",
+          "target": "../../../Source/JavaScriptCore/API/JSObjectRef.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit/Source/JavaScriptCore/API/JSObjectRef.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSExport.h",
+          "target": "../../../Source/JavaScriptCore/API/JSExport.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit/Source/JavaScriptCore/API/JSExport.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSTypedArray.h",
+          "target": "../../../Source/JavaScriptCore/API/JSTypedArray.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit/Source/JavaScriptCore/API/JSTypedArray.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSContext.h",
+          "target": "../../../Source/JavaScriptCore/API/JSContext.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit/Source/JavaScriptCore/API/JSContext.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSVirtualMachine.h",
+          "target": "../../../Source/JavaScriptCore/API/JSVirtualMachine.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit/Source/JavaScriptCore/API/JSVirtualMachine.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JavaScriptCore.h",
+          "target": "../../../Source/JavaScriptCore/API/JavaScriptCore.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit/Source/JavaScriptCore/API/JavaScriptCore.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/WebKitAvailability.h",
+          "target": "../../../Source/JavaScriptCore/API/WebKitAvailability.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit/Source/JavaScriptCore/API/WebKitAvailability.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSBase.h",
+          "target": "../../../Source/JavaScriptCore/API/JSBase.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit/Source/JavaScriptCore/API/JSBase.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSStringRefCF.h",
+          "target": "../../../Source/JavaScriptCore/API/JSStringRefCF.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit/Source/JavaScriptCore/API/JSStringRefCF.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSStringRef.h",
+          "target": "../../../Source/JavaScriptCore/API/JSStringRef.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit/Source/JavaScriptCore/API/JSStringRef.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JavaScript.h",
+          "target": "../../../Source/JavaScriptCore/API/JavaScript.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit/Source/JavaScriptCore/API/JavaScript.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSValueRef.h",
+          "target": "../../../Source/JavaScriptCore/API/JSValueRef.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit/Source/JavaScriptCore/API/JSValueRef.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSContextRef.h",
+          "target": "../../../Source/JavaScriptCore/API/JSContextRef.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit/Source/JavaScriptCore/API/JSContextRef.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/JavaScriptCore/JSManagedValue.h",
+          "target": "../../../Source/JavaScriptCore/API/JSManagedValue.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/WebKit/Source/JavaScriptCore/API/JSManagedValue.h",
+          "within_repository": true
+        }
+      ]
+    },
+    {
+      "repository": "src/external/metal",
+      "expected_pin": "aa0bdbcbfa4362cd32732696f67ae070485d4cbb",
+      "head": "aa0bdbcbfa4362cd32732696f67ae070485d4cbb",
+      "clean": true,
+      "status": "",
+      "sparse_patterns": [
+        "/darling/include/",
+        "/include/",
+        "/.gitmodules",
+        "/.gitattributes",
+        "/LICENSE*",
+        "/COPYING*",
+        "/README*"
+      ],
+      "materialized_regular_files": 60,
+      "materialized_symlinks": 0,
+      "missing_links": [],
+      "escaping_links": [],
+      "lfs_pointers": [],
+      "lfs_filter_paths": [],
+      "links": []
+    },
+    {
+      "repository": "src/external/ruby",
+      "expected_pin": "95af737d07d76446432bb15cbf3ec43c7ff7289f",
+      "head": "95af737d07d76446432bb15cbf3ec43c7ff7289f",
+      "clean": true,
+      "status": "",
+      "sparse_patterns": [
+        "/darling/include/",
+        "/include/",
+        "/.gitmodules",
+        "/.gitattributes",
+        "/LICENSE*",
+        "/COPYING*",
+        "/README*",
+        "/darling/framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby.h",
+        "/darling/framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby",
+        "/gen/.ext/include/universal-darwin19/ruby/config.h",
+        "/ruby/include/",
+        "/ruby/COPYING",
+        "/ruby/BSDL",
+        "/ruby/.gitattributes"
+      ],
+      "materialized_regular_files": 31,
+      "materialized_symlinks": 24,
+      "missing_links": [],
+      "escaping_links": [],
+      "lfs_pointers": [],
+      "lfs_filter_paths": [],
+      "links": [
+        {
+          "path": "darling/include/ruby/ruby.h",
+          "target": "../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/missing.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/missing.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/missing.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/oniguruma.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/oniguruma.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/oniguruma.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/win32.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/win32.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/win32.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/io.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/io.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/io.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/backward.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/backward.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/backward.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/thread.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/thread.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/thread.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/regex.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/regex.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/regex.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/vm.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/vm.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/vm.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/re.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/re.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/re.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/onigmo.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/onigmo.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/onigmo.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/st.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/st.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/st.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/intern.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/intern.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/intern.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/version.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/version.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/version.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/thread_native.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/thread_native.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/thread_native.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/encoding.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/encoding.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/encoding.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/ruby.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/ruby.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/ruby.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/debug.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/debug.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/debug.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/defines.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/defines.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/defines.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/config.h",
+          "target": "../../../../gen/.ext/include/universal-darwin19/ruby/config.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/gen/.ext/include/universal-darwin19/ruby/config.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/subst.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/subst.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/subst.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/include/ruby/ruby/util.h",
+          "target": "../../../framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby/util.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby/util.h",
+          "within_repository": true
+        },
+        {
+          "path": "darling/framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby",
+          "target": "../../../../../../../../ruby/include/ruby/",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby",
+          "within_repository": true
+        },
+        {
+          "path": "darling/framework_sdk/Ruby.framework/Versions/2.6/usr/include/ruby-2.6.0/ruby.h",
+          "target": "../../../../../../../../ruby/include/ruby.h",
+          "exists": true,
+          "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/ruby/ruby/include/ruby.h",
+          "within_repository": true
+        }
+      ]
+    }
+  ],
+  "success": true,
+  "system_installation": false,
+  "guest_execution": false
+}

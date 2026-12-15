@@ -1,0 +1,13 @@
+{
+  "install_log_sha256": "712da2380f0cda662f6f8b19b925c301c2a3ca5c99c81de0e078feb949b01c2c",
+  "cmp0012_warnings": 0,
+  "cmake_warning_headers": [],
+  "metadata_payload_summary": [
+    "Guest metadata payloads: recorded 296 regular files; SHA256 e734bb65188d2e682975e36a7366e9e15781a9f5fc7433b9b122d634798ec96c"
+  ],
+  "native_owner_counts": {
+    "1000:1000": 11848
+  },
+  "full_build_warning_count": 214,
+  "warning_scope": "Full build completed with existing linker warnings; no diagnostic suppression was added."
+}

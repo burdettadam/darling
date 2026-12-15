@@ -1,0 +1,22 @@
+{
+  "checks": [
+    [
+      "guest-resource-metadata.py",
+      "ResourceMetadata",
+      "test_actual_producers_keep_native_outputs_and_complete_6558_entries"
+    ],
+    [
+      "guest-metadata-declarations.py",
+      "GuestMetadataDeclarations",
+      "test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary"
+    ],
+    [
+      "guest-command-manual-metadata.py",
+      "CommandManualMetadata",
+      "test_complete_fixture_rejects_extra_changed_and_retargeted_outputs"
+    ]
+  ],
+  "returncode": 1,
+  "seconds": 21.705844088006415,
+  "sha256": "8fccd431b6e43642d725bb667329134ef2d9e502d28cf20fa9641fc3370bba8b"
+}

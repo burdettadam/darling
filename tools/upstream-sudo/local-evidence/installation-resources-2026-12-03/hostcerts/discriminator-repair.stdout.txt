@@ -1,0 +1,6 @@
+test_complete_payload_binding_rejects_backup_and_namespace_changes (__main__.HostcertsMetadata.test_complete_payload_binding_rejects_backup_and_namespace_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.993s
+
+OK

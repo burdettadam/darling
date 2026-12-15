@@ -1,0 +1,663 @@
+ble test_astc_image
+[ 14%] Built target dserver_call_refused_pending_test
+[ 14%] Building C object src/texturecodec-tests/CMakeFiles/test_astc_partition.dir/test_astc_partition.c.o
+[ 14%] Built target test_astc_image
+[ 14%] Building C object src/texturecodec-tests/CMakeFiles/test_fuzz.dir/test_fuzz.c.o
+[ 14%] Linking C executable test_astc_partition
+[ 14%] Linking C executable test_astc_ise
+[ 14%] Built target test_astc_partition
+[ 14%] Building C object src/texturecodec-tests/CMakeFiles/test_vectors.dir/test_vectors.c.o
+[ 14%] Built target test_astc_ise
+[ 14%] Building C object src/startup/mldr/CMakeFiles/mldr_dserver_rpc.dir/__/__/external/darlingserver/src/rpc.c.o
+[ 14%] Linking C executable test_fuzz
+[ 14%] Linking C executable test_vectors
+[ 14%] Built target test_fuzz
+[ 14%] Building C object src/startup/mldr/CMakeFiles/mldr_layout_retry_test.dir/__/__/__/tests/mldr/layout_retry.c.o
+[ 14%] Built target test_vectors
+[ 14%] Building C object src/libdarlingdbus/CMakeFiles/darling_dbus_loader.dir/darling_dbus.c.o
+[ 14%] Linking C static library libdarling_dbus_loader.a
+In file included from /home/runner/work/darling/darling/tests/mldr/layout_retry.c:52:
+In file included from /home/runner/work/darling/darling/src/startup/mldr/mldr.c:555:
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:240:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  240 |                 if (__put_user((user_long_t) lr->argv[i], argv++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:47:14: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                            ^~~~~
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:240:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  240 |                 if (__put_user((user_long_t) lr->argv[i], argv++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:47:32: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                                              ^~~~~
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:261:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  261 |                 if (__put_user((user_long_t) lr->envp[i], envp++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:47:14: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                            ^~~~~
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:261:18: warning: cast to smaller integer type 'unsigned int' from 'char *' [-Wpointer-to-int-cast]
+  261 |                 if (__put_user((user_long_t) lr->envp[i], envp++))
+      |                     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/startup/mldr/stack.c:47:32: note: expanded from macro '__put_user'
+   47 |                 __typeof__(value) _tmpval = (value); \
+      |                                              ^~~~~
+[ 14%] Built target darling_dbus_loader
+[ 14%] Building C object src/libtexturecodec/CMakeFiles/darling_texturecodec.dir/src/astc_block.c.o
+[ 14%] Building C object src/libtexturecodec/CMakeFiles/darling_texturecodec.dir/src/astc_decode.c.o
+4 warnings generated.
+[ 14%] Linking C executable mldr_layout_retry_test
+[ 14%] Building C object src/libtexturecodec/CMakeFiles/darling_texturecodec.dir/src/astc_endpoint.c.o
+[ 14%] Built target mldr_layout_retry_test
+[ 14%] Building C object src/libtexturecodec/CMakeFiles/darling_texturecodec.dir/src/astc_file.c.o
+[ 14%] Building C object src/libtexturecodec/CMakeFiles/darling_texturecodec.dir/src/astc_ise.c.o
+[ 14%] Building C object src/libsimple-darling/CMakeFiles/libsimple_darling.dir/src/lock.c.o
+[ 14%] Linking C static library liblibsimple_darling.a
+[ 14%] Built target libsimple_darling
+[ 14%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/filter.c.o
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/filter.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/private.h:45:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/../linux/platform.h:46:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+1 warning generated.
+[ 14%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/kevent.c.o
+[ 14%] Building C object src/libtexturecodec/CMakeFiles/darling_texturecodec.dir/src/astc_partition.c.o
+[ 14%] Linking CXX executable dserver_call_body_validation_test
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/kevent.c:30:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/private.h:45:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/../linux/platform.h:46:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/common/kevent.c:457:9: warning: label followed by a declaration is a C23 extension [-Wc23-extensions]
+  457 |         const struct timespec* wait_ts = ts;
+      |         ^
+[ 14%] Linking C static library libdarling_texturecodec.a
+[ 14%] Built target darling_texturecodec
+[ 14%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/knote.c.o
+[ 14%] Built target dserver_call_body_validation_test
+[ 14%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/kqueue.c.o
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/knote.c:22:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/private.h:45:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/../linux/platform.h:46:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+2 warnings generated.
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/kqueue.c:25:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/private.h:45:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/../linux/platform.h:46:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+[ 14%] Generating mach/mach_port-x86_64-_unused_internal_user.c, mach/mach_port-x86_64-_internal.h, mach/mach_port-x86_64-_unused_internal_server.c, mach/mach_port-x86_64-_unused_internal_server.h, mach/mach_port-x86_64-_unused_xtrace2.c
+1 warning generated.
+[ 14%] Generating mach/clock_unused_user.c, mach/clock.h, mach/clock_unused_server.c, mach/clock_unused_server.h, mach/clockXtraceMig.c
+[ 14%] Generating mach/mach_vm-x86_64-_unused_internal_user.c, mach/mach_vm-x86_64-_internal.h, mach/mach_vm-x86_64-_unused_internal_server.c, mach/mach_vm-x86_64-_unused_internal_server.h, mach/mach_vm-x86_64-_unused_xtrace2.c
+1 warning generated.
+[ 14%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/map.c.o
+[ 14%] Generating mach/clock_priv_unused_user.c, mach/clock_priv.h, mach/clock_priv_unused_server.c, mach/clock_priv_unused_server.h, mach/clock_privXtraceMig.c
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/map.c:17:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/private.h:45:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/../linux/platform.h:46:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+[ 14%] Generating mach/thread_act-x86_64-_unused_internal_user.c, mach/thread_act-x86_64-_internal.h, mach/thread_act-x86_64-_unused_internal_server.c, mach/thread_act-x86_64-_unused_internal_server.h, mach/thread_act-x86_64-_unused_xtrace2.c
+[ 15%] Generating mach/clock_reply_unused_user.c, mach/clock_reply.h, mach/clock_reply_unused_server.c, mach/clock_reply_unused_server.h, mach/clock_replyXtraceMig.c
+1 warning generated.
+[ 15%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/common/memorystatus.c.o
+[ 15%] Generating mach/vm_map-x86_64-_unused_internal_user.c, mach/vm_map-x86_64-_internal.h, mach/vm_map-x86_64-_unused_internal_server.c, mach/vm_map-x86_64-_unused_internal_server.h, mach/vm_map-x86_64-_unused_xtrace2.c
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/memorystatus.c:30:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/private.h:45:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/common/../linux/platform.h:46:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+1 warning generated.
+[ 15%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/fs.c.o
+[ 15%] Generating mach/exc_unused_user.c, mach/exc.h, mach/exc_unused_server.c, mach/exc_unused_server.h, mach/excXtraceMig.c
+[ 15%] Built target libsyscall_generate_mig_internal_headers
+[ 15%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/machport.c.o
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/fs.c:32:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/private.h:45:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/../linux/platform.h:46:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+1 warning generated.
+[ 15%] Generating mach/host_priv_unused_user.c, mach/host_priv.h, mach/host_priv_unused_server.c, mach/host_priv_unused_server.h, mach/host_privXtraceMig.c
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/machport.c:36:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/private.h:44:
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/../posix/platform.h:42:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: note: previous definition is here
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+[ 15%] Generating src/other/signal/mach_excUser.c, src/other/signal/mach_exc.h, src/other/signal/mach_excServer.c, src/other/signal/mach_excServer.h, src/other/signal/mach_excXtraceMig.c
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/machport.c:673:2: warning: misleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]
+  673 |         return (0);
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/machport.c:671:5: note: previous statement is here
+  671 |     if (mp_has_work(kn))
+      |     ^
+[ 15%] Generating mach/host_security_unused_user.c, mach/host_security.h, mach/host_security_unused_server.c, mach/host_security_unused_server.h, mach/host_securityXtraceMig.c
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/common/guarded/table.c.o
+[ 15%] Generating mach/lock_set_unused_user.c, mach/lock_set.h, mach/lock_set_unused_server.c, mach/lock_set_unused_server.h, mach/lock_setXtraceMig.c
+2 warnings generated.
+[ 15%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/platform.c.o
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/common/base.c.o
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/platform.c:21:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/../common/private.h:45:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/../common/../linux/platform.h:46:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/../common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/common/simple.c.o
+[ 15%] Generating mach/mach_host_unused_user.c, mach/mach_host.h, mach/mach_host_unused_server.c, mach/mach_host_unused_server.h, mach/mach_hostXtraceMig.c
+1 warning generated.
+[ 15%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/proc.c.o
+[ 15%] Generating mach/mach_port_unused_user.c, mach/mach_port.h, mach/mach_port_unused_server.c, mach/mach_port_unused_server.h, mach/mach_portXtraceMig.c
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/proc.c:30:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/private.h:44:
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/../posix/platform.h:42:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: note: previous definition is here
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+1 warning generated.
+[ 15%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/read.c.o
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/common/user_memory.c.o
+[ 15%] Generating mach/mach_voucher_unused_user.c, mach/mach_voucher.h, mach/mach_voucher_unused_server.c, mach/mach_voucher_unused_server.h, mach/mach_voucherXtraceMig.c
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/conversion/fcntl/open.c.o
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/read.c:33:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/private.h:44:
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/../posix/platform.h:42:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: note: previous definition is here
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/conversion/network/cmsg.c.o
+[ 15%] Generating mach/memory_entry_unused_user.c, mach/memory_entry.h, mach/memory_entry_unused_server.c, mach/memory_entry_unused_server.h, mach/memory_entryXtraceMig.c
+1 warning generated.
+[ 15%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/signal.c.o
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/signal.c:19:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/private.h:45:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/../linux/platform.h:46:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+[ 15%] Generating mach/processor_unused_user.c, mach/processor.h, mach/processor_unused_server.c, mach/processor_unused_server.h, mach/processorXtraceMig.c
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/conversion/network/duct.c.o
+1 warning generated.
+[ 15%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/timer.c.o
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/conversion/network/getsockopt.c.o
+[ 15%] Generating mach/processor_set_unused_user.c, mach/processor_set.h, mach/processor_set_unused_server.c, mach/processor_set_unused_server.h, mach/processor_setXtraceMig.c
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/timer.c:17:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/private.h:45:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/../linux/platform.h:46:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/conversion/network/recvmsg.c.o
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/conversion/process/wait4.c.o
+[ 15%] Generating mach/task_unused_user.c, mach/task.h, mach/task_unused_server.c, mach/task_unused_server.h, mach/taskXtraceMig.c
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/conversion/signal/duct_signals.c.o
+1 warning generated.
+[ 15%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/user.c.o
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/conversion/signal/sigaction.c.o
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/user.c:30:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/private.h:45:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/../linux/platform.h:46:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+[ 15%] Generating mach/thread_act_unused_user.c, mach/thread_act.h, mach/thread_act_unused_server.c, mach/thread_act_unused_server.h, mach/thread_actXtraceMig.c
+1 warning generated.
+[ 15%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/vnode.c.o
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/conversion/stat/common.c.o
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/vnode.c:17:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/private.h:45:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/../linux/platform.h:46:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+[ 15%] Generating mach/vm_map_unused_user.c, mach/vm_map.h, mach/vm_map_unused_server.c, mach/vm_map_unused_server.h, mach/vm_mapXtraceMig.c
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/conversion/errno.c.o
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/conversion/errno.c:59:22: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+   59 |         [LINUX_ENETRESET] = ENETRESET,
+      |                             ^~~~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/errno.h:169:25: note: expanded from macro 'ENETRESET'
+  169 | #define ENETRESET       52              /* Network dropped connection on reset */
+      |                         ^~
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/conversion/errno.c:52:20: note: previous initialization is here
+   52 |         [LINUX_ENOTSUP] = ENOTSUP,
+      |                           ^~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/errno.h:146:25: note: expanded from macro 'ENOTSUP'
+  146 | #define ENOTSUP         45              /* Operation not supported */
+      |                         ^~
+1 warning generated.
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/clock_gettime.c.o
+1 warning generated.
+[ 15%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/linux/write.c.o
+[ 15%] Generating mach/mach_vm_unused_user.c, mach/mach_vm.h, mach/mach_vm_unused_server.c, mach/mach_vm_unused_server.h, mach/mach_vmXtraceMig.c
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/clock_nanosleep.c.o
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/write.c:35:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/linux/private.h:44:
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/../posix/platform.h:42:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: note: previous definition is here
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/write.c:129:2: warning: misleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]
+  129 |         kn->kn_epollfd = filter_epfd(filt);
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/write.c:127:5: note: previous statement is here
+  127 |     if (kn->kev.flags & EV_CLEAR)
+      |     ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/write.c:148:2: warning: misleading indentation; statement is not part of the previous 'else' [-Wmisleading-indentation]
+  148 |         if (epoll_ctl(kn->kn_epollfd, EPOLL_CTL_ADD, kn->kdata.kn_dupfd, &ev) < 0) {
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/write.c:143:5: note: previous statement is here
+  143 |     else
+      |     ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/write.c:167:2: warning: misleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]
+  167 |         kn->kn_epollfd = filter_epfd(filt);
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/linux/write.c:165:5: note: previous statement is here
+  165 |     if (kn->kev.flags & EV_CLEAR)
+      |     ^
+[ 15%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/epoll_create.c.o
+4 warnings generated.
+[ 15%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/posix/platform.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/epoll_create1.c.o
+[ 16%] Generating mach/mach_eventlink_unused_user.c, mach/mach_eventlink.h, mach/mach_eventlink_unused_server.c, mach/mach_eventlink_unused_server.h, mach/mach_eventlinkXtraceMig.c
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/epoll_ctl.c.o
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/posix/platform.c:17:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/posix/../common/private.h:45:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/posix/../common/../linux/platform.h:46:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/posix/../common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/epoll_wait.c.o
+1 warning generated.
+[ 16%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/darling/kq_alloc.c.o
+[ 16%] Generating mach/servers/netname_unused_user.c, mach/servers/netname.h, mach/servers/netname_unused_server.c, mach/servers/netname_unused_server.h, mach/servers/netnameXtraceMig.c
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/eventfd.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/eventfd_read.c.o
+[ 16%] Building C object src/external/libkqueue/CMakeFiles/kqueue.dir/src/darling/listenregistry.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/darling-nanosleep.c.o
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/darling/listenregistry.c:4:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/darling/listenregistry.h:4:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/darling/../common/private.h:45:
+In file included from /home/runner/work/darling/darling/src/external/libkqueue/src/darling/../common/../linux/platform.h:46:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/darling/emulation/common/base.h:4:9: warning: 'VISIBLE' macro redefined [-Wmacro-redefined]
+    4 | #define VISIBLE __attribute__ ((visibility ("default")))
+      |         ^
+/home/runner/work/darling/darling/src/external/libkqueue/src/darling/../common/../posix/platform.h:42:9: note: previous definition is here
+   42 | #define VISIBLE         __attribute__((visibility("default")))
+      |         ^
+1 warning generated.
+[ 16%] Built target kqueue
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/eventfd_write.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/fanotify.c.o
+[ 16%] Built target libsyscall_generate_mig_headers
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/file_handle.c.o
+[ 16%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/bitarray.c.o
+[ 16%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/pthread_atfork.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/bitarray.c:31:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/for-iosurface.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/bitarray.c:31:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_atfork.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/for-libelfloader.c.o
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread_atfork.c:63:21: warning: incompatible integer to pointer conversion assigning to 'struct pthread_atfork_entry *' from 'mach_vm_address_t' (aka 'unsigned long long') [-Wint-conversion]
+   63 |                                 globals->atfork = storage;
+      |                                                 ^ ~~~~~~~
+2 warnings generated.
+[ 16%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/pthread.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/for-libkqueue.c.o
+2 warnings generated.
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/for-platform-identity.c.o
+[ 16%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/frozen_malloc.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:52:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:563:20: warning: incompatible pointer to integer conversion initializing 'mach_vm_address_t' (aka 'unsigned long long') with an expression of type 'void *' [-Wint-conversion]
+  563 |         mach_vm_address_t allocaddr = NULL;
+      |                           ^           ~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:603:12: warning: incompatible pointer to integer conversion assigning to 'mach_vm_address_t' (aka 'unsigned long long') from 'void *' [-Wint-conversion]
+  603 |         allocaddr = mmap(NULL, allocsize, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
+      |                   ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:604:16: warning: comparison between pointer and integer ('mach_vm_address_t' (aka 'unsigned long long') and 'void *') [-Wpointer-integer-compare]
+  604 |         if (allocaddr == (void*)-1) {
+      |             ~~~~~~~~~ ^  ~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:653:16: warning: incompatible integer to pointer conversion passing 'mach_vm_address_t' (aka 'unsigned long long') to parameter of type 'void *' [-Wint-conversion]
+  653 |                 if (mprotect(allocaddr, guardsize, PROT_NONE) == -1) {
+      |                              ^~~~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/mman.h:263:24: note: passing argument to parameter here
+  263 | int     mprotect(void *, size_t, int) __DARWIN_ALIAS(mprotect);
+      |                        ^
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:672:52: warning: incompatible integer to pointer conversion passing 'mach_vm_address_t' (aka 'unsigned long long') to parameter of type 'void *' [-Wint-conversion]
+  672 |         _pthread_struct_init(t, attrs, *stack, stacksize, allocaddr, allocsize);
+      |                                                           ^~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:205:40: note: passing argument to parameter 'freeaddr' here
+  205 |                 void *stack, size_t stacksize, void *freeaddr, size_t freesize);
+      |                                                      ^
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:687:46: warning: incompatible pointer to integer conversion passing 'void *' to parameter of type 'mach_vm_address_t' (aka 'unsigned long long') [-Wint-conversion]
+  687 |                 ret = mach_vm_deallocate(mach_task_self(), t->freeaddr, t->freesize);
+      |                                                            ^~~~~~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/mach_vm.h:117:20: note: passing argument to parameter 'address' here
+  117 |         mach_vm_address_t address,
+      |                           ^
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:776:12: warning: incompatible pointer to integer conversion assigning to 'uintptr_t' (aka 'unsigned long') from 'void *' [-Wint-conversion]
+  776 |                 freeaddr = t->stackaddr - pthread_get_stacksize_np(t);
+      |                          ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/for-sandbox.c.o
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:1890:13: warning: incompatible integer to pointer conversion assigning to 'void *' from 'unsigned long' [-Wint-conversion]
+ 1890 |         *stackaddr = _pthread_strtoul(s, &s, 16);
+      |                    ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:1896:13: warning: incompatible integer to pointer conversion assigning to 'void *' from 'unsigned long' [-Wint-conversion]
+ 1896 |         *allocaddr = _pthread_strtoul(s + 1, &s, 16);
+      |                    ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:2164:68: warning: incompatible integer to pointer conversion passing 'pthread_priority_t' (aka 'unsigned long') to parameter of type 'void *' [-Wint-conversion]
+ 2164 |                 _pthread_setspecific_direct(_PTHREAD_TSD_SLOT_PTHREAD_QOS_CLASS, pp);
+      |                                                                                  ^~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread/tsd_private.h:315:56: note: passing argument to parameter 'val' here
+  315 | _pthread_setspecific_direct(unsigned long slot, void * val)
+      |                                                        ^
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:2238:17: warning: incompatible integer to pointer conversion passing 'uintptr_t' (aka 'unsigned long') to parameter of type 'int32_t *' (aka 'int *') [-Wint-conversion]
+ 2238 |                         (void*)data, (uintptr_t)sizeof(*data), data->dispatch_queue_offset);
+      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/src/external/libpthread/src/imports_internal.h:66:272: note: passing argument to parameter here
+   66 | extern int      __bsdthread_register(void (*)(pthread_t, mach_port_t, void *(*)(void *), void *, size_t, unsigned int), void (*)(pthread_t, mach_port_t, void *, void *, int), int,void (*)(pthread_t, mach_port_t, void *(*)(void *), void *, size_t, unsigned int), int32_t *,__uint64_t);
+      |                                                                                                                                                                                                                                                                                ^
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:2302:5: warning: incompatible integer to pointer conversion passing 'pthread_priority_compact_t' (aka 'unsigned int') to parameter of type 'void *' [-Wint-conversion]
+ 2302 |                                 _pthread_priority_make_from_thread_qos(THREAD_QOS_USER_INITIATED, 0, 0));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread/tsd_private.h:315:56: note: passing argument to parameter 'val' here
+  315 | _pthread_setspecific_direct(unsigned long slot, void * val)
+      |                                                        ^
+/home/runner/work/darling/darling/src/external/libpthread/src/pthread.c:2557:15: warning: incompatible integer to pointer conversion initializing 'pthread_workqueue_function2_t' (aka 'void (*)(unsigned long)') with an expression of type 'uint64_t' (aka 'unsigned long long') [-Wint-conversion]
+ 2557 |                 .workq_cb = (uint64_t)(pthread_workqueue_function2_t)worker_func,
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/for-sysconfig.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/frozen_malloc.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/frozen_malloc.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/host-pid.c.o
+2 warnings generated.
+[ 16%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/legacy_malloc.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/for-xtrace.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/futex.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/inotify_add_watch.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/legacy_malloc.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+14 warnings generated.
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/legacy_malloc.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 16%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/pthread_cond.c.o
+2 warnings generated.
+[ 16%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/magazine_large.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/inotify_init.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/inotify_init1.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/inotify_rm_watch.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_cond.c:52:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/magazine_large.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/mremap.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/magazine_large.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/nanosleep.c.o
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_large.c:49:62: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+   49 |                 _simple_sprintf(b, "Large allocator active blocks - total %y:\n",
+      |                                                                           ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_large.c:54:48: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+   54 |                                 _simple_sprintf(b, "   Slot %5d: %p, size %y", index,
+      |                                                                           ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_large.c:55:31: warning: data argument not used by format string [-Wformat-extra-args]
+   54 |                                 _simple_sprintf(b, "   Slot %5d: %p, size %y", index,
+      |                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                                 (void *)range->address, range->size);
+      |                                                                         ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_large.c:64:28: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+   64 |                                         "\tMax cached size:\t%y\n",
+      |                                                              ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_large.c:66:6: warning: data argument not used by format string [-Wformat-extra-args]
+   63 |                         _simple_sprintf(b, "\nLarge allocator death row cache, %d entries\n"
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   64 |                                         "\tMax cached size:\t%y\n",
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   65 |                                         mapped_szone->large_cache_depth,
+   66 |                                         (uint64_t)mapped_szone->large_cache_entry_limit);
+      |                                         ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_large.c:67:44: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+   67 |                         _simple_sprintf(b, "\tCurrent size:\t\t%y\n\tReserve size:\t\t%y\n"
+      |                                                                ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_large.c:67:67: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+   67 |                         _simple_sprintf(b, "\tCurrent size:\t\t%y\n\tReserve size:\t\t%y\n"
+      |                                                                                       ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_large.c:68:28: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+   68 |                                         "\tReserve limit:\t\t%y\n",
+      |                                                              ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_large.c:70:6: warning: data argument not used by format string [-Wformat-extra-args]
+   67 |                         _simple_sprintf(b, "\tCurrent size:\t\t%y\n\tReserve size:\t\t%y\n"
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   68 |                                         "\tReserve limit:\t\t%y\n",
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                         mapped_szone->large_entry_cache_bytes,
+   70 |                                         mapped_szone->large_entry_cache_reserve_bytes,
+      |                                         ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_large.c:74:48: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+   74 |                                 _simple_sprintf(b, "   Slot %5d: %p, size %y", index,
+      |                                                                           ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_large.c:75:31: warning: data argument not used by format string [-Wformat-extra-args]
+   74 |                                 _simple_sprintf(b, "   Slot %5d: %p, size %y", index,
+      |                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   75 |                                                 (void *)range->address, range->size);
+      |                                                                         ^
+/home/runner/work/darling/darling/src/external/xnu/darling/src/libsystem_kernel/emulation/src/linux_premigration/ext/nanosleep.c:8:30: warning: declaration of 'struct timespec' will not be visible outside of this function [-Wvisibility]
+    8 | int __linux_nanosleep(struct timespec* ts, struct timespec* rem)
+      |                              ^
+1 warning generated.
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/sched_yield.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/signalfd.c.o
+1 warning generated.
+[ 16%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/pthread_cwd.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/sysinfo.c.o
+13 warnings generated.
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/syslog.c.o
+[ 16%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/magazine_malloc.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/timerfd_create.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_cwd.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/timerfd_gettime.c.o
+1 warning generated.
+[ 16%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/pthread_dependency.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/magazine_malloc.c:38:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/timerfd_settime.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/magazine_malloc.c:38:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/ext/uname.c.o
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/misc/ioctl.c.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_dependency.c:25:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/resources/dserver-rpc-defs.c.o
+1 warning generated.
+[ 16%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/pthread_mutex.c.o
+[ 16%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/signal/sig_restorer.S.o
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_mutex.c:54:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+[ 16%] Building C object src/external/xnu/darling/src/libsystem_kernel/emulation/CMakeFiles/emulation.dir/src/linux_premigration/signal/sigexc.c.o
+2 warnings generated.
+[ 16%] Building C object src/external/libmalloc/CMakeFiles/system_malloc_obj.dir/src/magazine_small.c.o
+1 warning generated.
+[ 16%] Building C object src/external/libpthread/src/CMakeFiles/system_pthread_obj.dir/pthread_rwlock.c.o
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/magazine_small.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:61:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/magazine_small.c:24:
+In file included from /home/runner/work/darling/darling/src/external/libmalloc/src/internal.h:110:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/pthread_rwlock.c:59:
+In file included from /home/runner/work/darling/darling/src/external/libpthread/src/internal.h:77:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:184:9: warning: '_os_set_crash_log_message_dynamic' macro redefined [-Wmacro-redefined]
+  184 | #define _os_set_crash_log_message_dynamic(msg) CRSetCrashLogMessage(msg)
+      |         ^
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/crashlog_private.h:33:9: note: previous definition is here
+   33 | #define _os_set_crash_log_message_dynamic(msg) ((void)(msg))
+      |         ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_small.c:2330:29: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2330 |                                         _simple_sprintf(b, "%s%y[%d]; ", (slot == free_slots - 1) ?
+      |                                                               ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_small.c:2332:8: warning: data argument not used by format string [-Wformat-extra-args]
+ 2330 |                                         _simple_sprintf(b, "%s%y[%d]; ", (slot == free_slots - 1) ?
+      |                                                            ~~~~~~~~~~~~
+ 2331 |                                                         ">=" : "", (slot + 1) * SMALL_QUANTUM,
+ 2332 |                                                         small_free_list_count(task, reader, printer,
+      |                                                         ^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_small.c:2408:48: warning: invalid conversion specifier 'y' [-Wformat-invalid-specifier]
+ 2408 |                 _simple_sprintf(b, "Small region %p [%p-%p, %y] \t", region, (void *)start,
+      |                                                             ~^
+/home/runner/work/darling/darling/src/external/libmalloc/src/magazine_small.c:2409:36: warning: data argument not used by format string [-Wformat-extra-args]
+ 2408 |                 _simple_sprintf(b, "Small region %p [%p-%p, %y] \t", region, (void *)start,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2409 |                                 SMALL_REGION_HEAP_END(region), (int)SMALL_REGION_SIZE);
+      |                 

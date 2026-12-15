@@ -1,0 +1,47 @@
+{
+  "baseline": "/tmp/darling-process-fd-baseline.6482z_ra",
+  "note": "Unchanged published production bodies; the current fixtures and real FD library are used. Historical constructor signature adaptation only; no production body rewrite.",
+  "results": [
+    {
+      "SANITIZE": "undefined",
+      "checks": 26,
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "process_fork_architecture",
+        "/tmp/darling-process-fd-baseline.6482z_ra"
+      ],
+      "failed_assertions": 2,
+      "log": "/workspace/scratch/8c7f57c41726/process-fd-baseline-process_fork_architecture.log",
+      "log_sha256": "22f59a20854c4918c698bdb614feaf2a6d0df7db4c1946be2779617c76ee64da",
+      "seconds": 2.931,
+      "status": 1,
+      "tail": [
+        "PASS queued cleanup releases both the retained task and Process after a construction failure",
+        "FAILED (2 failures)"
+      ],
+      "topic": "process_fork_architecture"
+    },
+    {
+      "SANITIZE": "undefined",
+      "checks": 12,
+      "command": [
+        "sh",
+        "tests/run-host.sh",
+        "call_fork_checkin",
+        "/tmp/darling-process-fd-baseline.6482z_ra"
+      ],
+      "failed_assertions": 1,
+      "log": "/workspace/scratch/8c7f57c41726/process-fd-baseline-call_fork_checkin.log",
+      "log_sha256": "d5f085f653705b8514db6b5ca45dd5e6b1fb59a44ec2556a2928f5c896dc6fd1",
+      "seconds": 3.084,
+      "status": 1,
+      "tail": [
+        "PASS all failure paths preserve the independent native pipe endpoints",
+        "FAILED (1 failures)"
+      ],
+      "topic": "call_fork_checkin"
+    }
+  ],
+  "revision": "32965c9cfba4bb11ce6ad562119355622b7e70fd"
+}

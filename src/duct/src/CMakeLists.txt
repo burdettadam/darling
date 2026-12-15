@@ -10,7 +10,7 @@ set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -nostdlib -Wl,-bind_
 
 SET(duct_sources
 	commpage.c libnotify.c numcpus.c
-	CRGetCrashLogMessage.c acl.c dns_sd.c
+	CRGetCrashLogMessage.c acl.c
 	sa_dst_compare.c os_log.c)
 
 set(DYLIB_INSTALL_NAME "/usr/lib/system/libsystem_duct.dylib")
@@ -26,4 +26,5 @@ add_circular(system_duct FAT
 add_darling_static_library(system_duct_static SOURCES ${duct_sources})
 make_fat(system_duct_static)
 
-install(TARGETS system_duct DESTINATION libexec/darling/usr/lib/system)
+darling_install_guest_dylib(TARGET system_duct NAME libsystem_duct.dylib
+	DESTINATION usr/lib/system COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

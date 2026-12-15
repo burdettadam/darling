@@ -1,0 +1,11 @@
+{
+  "predecessor": "a42a3ddc9310b538eb83234e76d61830bbd91387",
+  "source_root": "/workspace/scratch/77906fa79d60/daemon-resource-metadata-evidence/predecessor-control-source",
+  "production_inputs": "Exact archived predecessor blobs; only the expanded regression driver is overlaid.",
+  "overlays": [
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "sha256": "ba907a6aa2a5772a607483d3778075b2e2db2e457e14755df4346a1944ddb8f8"
+    }
+  ]
+}

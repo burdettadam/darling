@@ -1,0 +1,56 @@
+[
+  {
+    "bytes": 11149,
+    "path": "cmake/darling_complete_image.cmake",
+    "role": "authored",
+    "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+  },
+  {
+    "bytes": 18161,
+    "path": "tools/install/complete-image-envelope.py",
+    "role": "authored",
+    "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+  },
+  {
+    "bytes": 24171,
+    "path": "tests/complete-image-envelope.py",
+    "role": "authored",
+    "sha256": "b7e504717757be98ecaf8e387f3f6f2c605a56f28eebee4847544154ac515796"
+  },
+  {
+    "bytes": 11800,
+    "path": "tools/install/complete-image-envelope.md",
+    "role": "authored",
+    "sha256": "7dda71a510d31abb23ceb30ce340e88691ec71b702d433e986a2d38ff53e1944"
+  },
+  {
+    "bytes": 164851,
+    "path": "tools/install/complete-image-coverage-2026-12-03.json",
+    "role": "authored",
+    "sha256": "165951bf54a872aa18b0cd6fe48d5edaba86a7d55a5f925b3ceb758cadee4be8"
+  },
+  {
+    "bytes": 19230,
+    "path": "tools/install/complete-image-coverage-2026-12-03.md",
+    "role": "authored",
+    "sha256": "bc31e10d206e6b27075b05bab9c12c06d0e60381f5b635bcbc35545482f06c9c"
+  },
+  {
+    "bytes": 18619,
+    "path": "cmake/darling_guest_metadata.cmake",
+    "role": "existing-dependency",
+    "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+  },
+  {
+    "bytes": 15160,
+    "path": "cmake/guest-metadata-payloads.py",
+    "role": "existing-dependency",
+    "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+  },
+  {
+    "bytes": 49227,
+    "path": "tools/install/publish-image-generation.py",
+    "role": "existing-dependency",
+    "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+  }
+]

@@ -1,0 +1,1654 @@
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/sha/sha_dgst.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rc2/rc2ofb64.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ripemd/rmd_dgst.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/sha/sha_one.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/sha/sha1_one.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/sha/sha1dgst.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ripemd/rmd_one.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_ameth.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/sha/sha256.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_asn1.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_chk.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_crpt.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_depr.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/sha/sha512.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_eay.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_err.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_gen.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_lib.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_none.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_oaep.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_pk1.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_pmeth.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_prn.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_pss.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_saos.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_sign.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/stack/stack.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_ssl.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/rsa/rsa_x931.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/sha/sha1_one.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/sha/sha1dgst.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/ts/ts_asn1.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/sha/sha256.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/ts/ts_conf.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/ts/ts_err.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/ts/ts_lib.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/ts/ts_req_print.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/ts/ts_req_utils.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/ts/ts_rsp_print.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/ts/ts_rsp_sign.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/ts/ts_rsp_utils.c.o
+[ 69%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/sha/sha512.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/ts/ts_rsp_verify.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/ts/ts_verify_ctx.c.o
+[ 69%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/txt_db/txt_db.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/ui/ui_err.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/ui/ui_lib.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/ui/ui_util.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/stack/stack.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/whrlpool/wp_dgst.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/by_dir.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ts/ts_asn1.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/by_file.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ts/ts_conf.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/by_mem.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ts/ts_err.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x_all.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ts/ts_lib.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ts/ts_req_print.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_att.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ts/ts_req_utils.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_cmp.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ts/ts_rsp_print.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ts/ts_rsp_sign.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_d2.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_def.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_err.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ts/ts_rsp_utils.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_ext.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ts/ts_rsp_verify.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_lu.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ts/ts_verify_ctx.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_obj.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/txt_db/txt_db.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_r2x.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ui/ui_err.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_req.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ui/ui_lib.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_set.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ui/ui_util.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_trs.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/whrlpool/wp_dgst.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/by_dir.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_txt.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_v3.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/by_file.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_vfy.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/by_mem.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x_all.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_att.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509_vpm.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_cmp.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509cset.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_d2.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509name.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_def.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509rset.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_err.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509spki.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_ext.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509/x509type.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_lu.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/pcy_cache.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/pcy_data.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_obj.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/pcy_lib.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_r2x.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/pcy_map.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_req.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/pcy_node.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_set.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/pcy_tree.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_trs.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_akey.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_txt.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_v3.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_akeya.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_alt.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_vfy.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_bcons.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_bitst.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509_vpm.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_conf.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509cset.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_cpols.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509name.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_crld.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509rset.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509spki.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_enum.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509/x509type.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_extku.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_genn.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_ia5.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/pcy_cache.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_info.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_int.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/pcy_data.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/pcy_lib.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_lib.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/pcy_map.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_ncons.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/pcy_node.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_ocsp.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_pci.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_pcia.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/pcy_tree.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_akey.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_pcons.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_akeya.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_pku.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_alt.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_pmaps.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_bcons.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_prn.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_bitst.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_purp.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_conf.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_cpols.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_skey.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_sxnet.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_crld.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3_utl.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_enum.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_extku.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/x509v3/v3err.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/bio/b_posix.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_genn.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_ia5.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/bio/bss_log.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_info.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_int.c.o
+[ 70%] Building C object src/external/libressl-2.2.9/CMakeFiles/crypto35.dir/crypto/ui/ui_openssl.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_lib.c.o
+[ 70%] Linking C shared library libcrypto.35.dylib
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_ncons.c.o
+[ 70%] Built target crypto35
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/aes/aes_cbc.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_ocsp.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/aes/aes_core.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_pci.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/camellia/camellia.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_pcia.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/camellia/cmll_cbc.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/rc4/rc4_enc.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/rc4/rc4_skey.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_pcons.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/whrlpool/wp_block.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_pku.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/cpt_err.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_pmaps.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_prn.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/cryptlib.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_purp.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/cversion.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ex_data.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/malloc-wrapper.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/mem_clr.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/mem_dbg.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/o_init.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/o_str.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/o_time.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_skey.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_sxnet.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/aes/aes_cfb.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/aes/aes_ctr.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3_utl.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/aes/aes_ecb.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/aes/aes_ige.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/aes/aes_misc.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/aes/aes_ofb.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/aes/aes_wrap.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/x509v3/v3err.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/bio/b_posix.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/bio/bss_log.c.o
+[ 70%] Building C object src/external/libressl-2.5.5/CMakeFiles/crypto41.dir/crypto/ui/ui_openssl.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_bitstr.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_bool.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_bytes.c.o
+[ 70%] Linking C shared library libcrypto.41.dylib
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_d2i_fp.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_digest.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_dup.c.o
+[ 70%] Built target crypto41
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_enum.c.o
+[ 70%] Building C object src/external/sqlite/CMakeFiles/sqlite.dir/shell.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_i2d_fp.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_int.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_mbstr.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_object.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_octet.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_print.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_set.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_sign.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_strex.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_strnid.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_time.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_type.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_utf8.c.o
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/a_verify.c.o
+[ 70%] Linking C executable sqlite3
+[ 70%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/ameth_lib.c.o
+[ 70%] Built target sqlite
+[ 70%] Building C object src/external/openpam/CMakeFiles/pam.1.dir/compat/pam_shim.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/asn_mime.c.o
+[ 71%] Linking C shared library libpam.1.dylib
+[ 71%] Built target pam.1
+[ 71%] Building C object src/external/openpam/CMakeFiles/pam_deny.dir/openpam/modules/pam_deny/pam_deny.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/asn_moid.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/asn_pack.c.o
+[ 71%] Linking C shared library pam_deny.so.2
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/asn1_err.c.o
+[ 71%] Built target pam_deny
+[ 71%] Building C object src/external/openpam/CMakeFiles/pam_permit.dir/openpam/modules/pam_permit/pam_permit.c.o
+[ 71%] Linking C shared library pam_permit.so.2
+[ 71%] Built target pam_permit
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/asn1_gen.c.o
+[ 71%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_env.dir/modules/pam_env/pam_env.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/asn1_lib.c.o
+[ 71%] Linking C shared library pam_env.so.2
+[ 71%] Built target pam_env
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/asn1_par.c.o
+[ 71%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_group.dir/modules/pam_group/pam_group.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/bio_asn1.c.o
+[ 71%] Linking C shared library pam_group.so.2
+[ 71%] Built target pam_group
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/bio_ndef.c.o
+[ 71%] Building C object src/libsandbox/CMakeFiles/sandbox_not_system.dir/src/sandbox.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/d2i_pr.c.o
+[ 71%] Linking C shared library libsandbox.1.dylib
+ld: warning: static initializer found in 'CMakeFiles/sandbox_not_system.dir/src/sandbox.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/d2i_pu.c.o
+[ 71%] Built target sandbox_not_system
+[ 71%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_nologin.dir/modules/pam_nologin/pam_nologin.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/evp_asn1.c.o
+[ 71%] Linking C shared library pam_nologin.so.2
+[ 71%] Built target pam_nologin
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/f_enum.c.o
+[ 71%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_rootok.dir/modules/pam_rootok/pam_rootok.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/darling/submodules/pam_modules/modules/pam_rootok/pam_rootok.c:40:9: warning: '_GNU_SOURCE' macro redefined [-Wmacro-redefined]
+   40 | #define _GNU_SOURCE
+      |         ^
+<command line>:8:9: note: previous definition is here
+    8 | #define _GNU_SOURCE 1
+      |         ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/f_int.c.o
+1 warning generated.
+[ 71%] Linking C shared library pam_rootok.so.2
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/f_string.c.o
+[ 71%] Built target pam_rootok
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/i2d_pr.c.o
+[ 71%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_sacl.dir/modules/pam_sacl/pam_sacl.c.o
+[ 71%] Linking C shared library pam_sacl.so.2
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/i2d_pu.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/n_pkey.c.o
+[ 71%] Built target pam_sacl
+[ 71%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_self.dir/modules/pam_self/pam_self.c.o
+[ 71%] Linking C shared library pam_self.so.2
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/nsseq.c.o
+[ 71%] Built target pam_self
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/p5_pbe.c.o
+[ 71%] Building C object src/external/openpam/darling/submodules/pam_modules/CMakeFiles/pam_uwtmp.dir/modules/pam_uwtmp/pam_uwtmp.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/darling/submodules/pam_modules/modules/pam_uwtmp/pam_uwtmp.c:135:36: warning: implicit conversion from 'int' to 'short' changes value from 32775 to -32761 [-Wconstant-conversion]
+  135 |                 u->ut_type = UTMPX_AUTOFILL_MASK | USER_PROCESS;
+      |                            ~ ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/openpam/darling/submodules/pam_modules/modules/pam_uwtmp/pam_uwtmp.c:189:36: warning: implicit conversion from 'int' to 'short' changes value from 32776 to -32760 [-Wconstant-conversion]
+  189 |                 u->ut_type = UTMPX_AUTOFILL_MASK | DEAD_PROCESS;
+      |                            ~ ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+2 warnings generated.
+[ 71%] Linking C shared library pam_uwtmp.so.2
+[ 71%] Built target pam_uwtmp
+[ 71%] Building C object src/libpmenergy/CMakeFiles/pmenergy.dir/src/pmenergy.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/p5_pbev2.c.o
+[ 71%] Linking C shared library libpmenergy.dylib
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/p8_pkey.c.o
+[ 71%] Built target pmenergy
+[ 71%] Building C object src/libpmenergy/CMakeFiles/pmsample.dir/src/pmsample.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/t_bitst.c.o
+[ 71%] Linking C shared library libpmsample.dylib
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/t_crl.c.o
+[ 71%] Built target pmsample
+[ 71%] Building C object src/libsystemstats/CMakeFiles/systemstats.dir/src/systemstats.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/t_pkey.c.o
+[ 71%] Linking C shared library libsystemstats.dylib
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/t_req.c.o
+[ 71%] Built target systemstats
+[ 71%] Generating dbus.c
+[ 71%] Building C object src/native/CMakeFiles/dbus.dir/dbus.c.o
+/workspace/scratch/77906fa79d60/normal-cli-build/src/native/dbus.c:6401:2: warning: "wrapgen: 'dbus_message_append_args' from libdbus-1.so.3 is variadic. A guest caller passes arguments in a different layout than the host expects and the call will crash. Call it through a hand-written shim that does not forward the variadic tail, or avoid it." [-W#warnings]
+ 6401 | #warning "wrapgen: 'dbus_message_append_args' from libdbus-1.so.3 is variadic. A guest caller passes arguments in a different layout than the host expects and the call will crash. Call it through a hand-written shim that does not forward the variadic tail, or avoid it."
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-build/src/native/dbus.c:6522:2: warning: "wrapgen: 'dbus_message_get_args' from libdbus-1.so.3 is variadic. A guest caller passes arguments in a different layout than the host expects and the call will crash. Call it through a hand-written shim that does not forward the variadic tail, or avoid it." [-W#warnings]
+ 6522 | #warning "wrapgen: 'dbus_message_get_args' from libdbus-1.so.3 is variadic. A guest caller passes arguments in a different layout than the host expects and the call will crash. Call it through a hand-written shim that does not forward the variadic tail, or avoid it."
+      |  ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/t_spki.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/t_x509.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/t_x509a.c.o
+2 warnings generated.
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/tasn_dec.c.o
+[ 71%] Linking C shared library libdbus.dylib
+ld: warning: static initializer found in 'CMakeFiles/dbus.dir/dbus.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 71%] Built target dbus
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_archive.dir/db/db_archive/db_archive.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/tasn_enc.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_archive/db_archive.c:25:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   25 | main(argc, argv)
+      | ^
+1 warning generated.
+[ 71%] Linking C executable db_archive
+[ 71%] Built target db_archive
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_checkpoint.dir/db/db_checkpoint/db_checkpoint.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_checkpoint/db_checkpoint.c:25:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   25 | main(argc, argv)
+      | ^
+1 warning generated.
+[ 71%] Linking C executable db_checkpoint
+[ 71%] Built target db_checkpoint
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/tasn_fre.c.o
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_codegen.dir/db/db_codegen/db_codegen.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_codegen/db_codegen.c:24:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   24 | main(argc, argv)
+      | ^
+1 warning generated.
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/tasn_new.c.o
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_codegen.dir/db/db_codegen/code_capi.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_codegen/code_capi.c:24:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   24 | api_c(ofname)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_codegen/code_capi.c:516:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  516 | api_c_callback(cur_db)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_codegen/code_capi.c:542:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  542 | api_c_compare(cur_db)
+      | ^
+3 warnings generated.
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/tasn_prn.c.o
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_codegen.dir/db/db_codegen/code_parse.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_codegen/code_parse.c:19:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   19 | parse_input(fp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_codegen/code_parse.c:67:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   67 | parse_line(s, lc)
+      | ^
+2 warnings generated.
+[ 71%] Linking C executable db_codegen
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/tasn_typ.c.o
+[ 71%] Built target db_codegen
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/tasn_utl.c.o
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_deadlock.dir/db/db_deadlock/db_deadlock.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_algor.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_deadlock/db_deadlock.c:25:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   25 | main(argc, argv)
+      | ^
+1 warning generated.
+[ 71%] Linking C executable db_deadlock
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_attrib.c.o
+[ 71%] Built target db_deadlock
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_dump.dir/db/db_dump/db_dump.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_bignum.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_dump/db_dump.c:30:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   30 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_dump/db_dump.c:271:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  271 | db_init(dbenv, home, is_salvage, cache, is_privatep)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_dump/db_dump.c:331:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  331 | dump_sub(dbenv, parent_dbp, parent_name, pflag, keyflag)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_dump/db_dump.c:400:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  400 | show_subs(dbp)
+      | ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_crl.c.o
+4 warnings generated.
+[ 71%] Linking C executable db_dump
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_exten.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_info.c.o
+[ 71%] Built target db_dump
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_hotbackup.dir/db/db_hotbackup/db_hotbackup.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_long.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_hotbackup/db_hotbackup.c:36:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   36 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_hotbackup/db_hotbackup.c:374:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  374 | env_init(dbenvp, home, log_dirp, data_dirp, passwd, which)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_hotbackup/db_hotbackup.c:472:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  472 | backup_dir_clean(dbenv, backup_dir, log_dir, remove_maxp, update, verbose)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_hotbackup/db_hotbackup.c:541:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  541 | read_data_dir(dbenv, home, backup_dir, dir, verbose, db_config)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_hotbackup/db_hotbackup.c:624:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  624 | read_log_dir(dbenv, home, backup_dir, log_dir, copy_minp, update, verbose)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_hotbackup/db_hotbackup.c:756:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  756 | data_copy(dbenv, file, from_dir, to_dir, verbose)
+      | ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_name.c.o
+6 warnings generated.
+[ 71%] Linking C executable db_hotbackup
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_nx509.c.o
+[ 71%] Built target db_hotbackup
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_pkey.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_pubkey.c.o
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_load.dir/db/db_load/db_load.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_req.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_load/db_load.c:60:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   60 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_load/db_load.c:261:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  261 | load(dbenv, name, argtype, clist, flags, ldg, existedp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_load/db_load.c:564:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  564 | env_create(dbenvp, ldg)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_load/db_load.c:596:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  596 | db_init(dbenv, home, cache, is_private)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_load/db_load.c:699:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  699 | configure(dbenv, dbp, clp, subdbp, keysp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_load/db_load.c:758:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  758 | rheader(dbenv, dbp, dbtypep, subdbp, checkprintp, keysp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_load/db_load.c:1012:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1012 | convprintable(dbenv, instr, outstrp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_load/db_load.c:1050:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1050 | dbt_rprint(dbenv, dbtp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_load/db_load.c:1120:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1120 | dbt_rdump(dbenv, dbtp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_load/db_load.c:1179:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1179 | dbt_rrecno(dbenv, dbtp, ishex)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_load/db_load.c:1235:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1235 | dbt_to_recno(dbenv, dbt, recnop)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_load/db_load.c:1253:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1253 | badnum(dbenv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_load/db_load.c:1265:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1265 | badend(dbenv)
+      | ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_sig.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_spki.c.o
+13 warnings generated.
+[ 71%] Linking C executable db_load
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_val.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_x509.c.o
+[ 71%] Built target db_load
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/asn1/x_x509a.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bf/bf_cfb64.c.o
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_printlog.dir/db/db_printlog/db_printlog.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bf/bf_ecb.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bf/bf_enc.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bf/bf_ofb64.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bf/bf_skey.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/b_dump.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/b_print.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_printlog/db_printlog.c:39:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   39 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_printlog/db_printlog.c:317:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  317 | env_init_print(env, version, dtabp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_printlog/db_printlog.c:362:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  362 | env_init_print_42(env, dtabp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_printlog/db_printlog.c:399:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  399 | env_init_print_43(env, dtabp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_printlog/db_printlog.c:423:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  423 | env_init_print_45(env, dtabp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_printlog/db_printlog.c:480:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  480 | db_printlog_print_app_record(dbenv, dbt, lsnp, op)
+      | ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/b_sock.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_printlog/db_printlog.c:518:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  518 | open_rep_db(dbenv, dbpp, dbcp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_printlog/db_printlog.c:558:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  558 | lsn_arg(arg, lsnp)
+      | ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/bf_buff.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/bf_nbio.c.o
+8 warnings generated.
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/bf_null.c.o
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_printlog.dir/db/btree/btree_autop.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/bio_cb.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/bio_err.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/bio_lib.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_autop.c:18:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   18 | __bam_split_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_autop.c:72:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   72 | __bam_rsplit_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/bss_acpt.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_autop.c:125:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  125 | __bam_adj_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_autop.c:165:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  165 | __bam_cadjust_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_autop.c:205:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  205 | __bam_cdel_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_autop.c:243:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  243 | __bam_repl_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_autop.c:298:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  298 | __bam_root_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_autop.c:336:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  336 | __bam_curadj_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_autop.c:377:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  377 | __bam_rcuradj_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_autop.c:415:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  415 | __bam_relink_43_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_autop.c:458:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  458 | __bam_relink_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_autop.c:500:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  500 | __bam_merge_44_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_autop.c:560:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  560 | __bam_merge_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_autop.c:615:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  615 | __bam_pgno_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/btree/btree_autop.c:654:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  654 | __bam_init_print(env, dtabp)
+      | ^
+15 warnings generated.
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_printlog.dir/db/db/crdel_autop.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/bss_bio.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/crdel_autop.c:18:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   18 | __crdel_metasub_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/crdel_autop.c:63:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   63 | __crdel_inmem_create_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/crdel_autop.c:111:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  111 | __crdel_inmem_rename_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/crdel_autop.c:163:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  163 | __crdel_inmem_remove_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/crdel_autop.c:208:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  208 | __crdel_init_print(env, dtabp)
+      | ^
+5 warnings generated.
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_printlog.dir/db/db/db_autop.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:18:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   18 | __db_addrem_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:71:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   71 | __db_big_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:123:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  123 | __db_ovref_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:161:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  161 | __db_relink_42_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:205:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  205 | __db_debug_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:259:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  259 | __db_noop_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:296:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  296 | __db_pg_alloc_42_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:338:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  338 | __db_pg_alloc_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:381:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  381 | __db_pg_free_42_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:428:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  428 | __db_pg_free_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:476:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  476 | __db_cksum_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:508:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  508 | __db_pg_freedata_42_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:561:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  561 | __db_pg_freedata_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:615:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  615 | __db_pg_init_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:664:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  664 | __db_pg_sort_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db/db_autop.c:712:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  712 | __db_init_print(env, dtabp)
+      | ^
+16 warnings generated.
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_printlog.dir/db/dbreg/dbreg_autop.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/dbreg/dbreg_autop.c:18:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   18 | __dbreg_register_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/dbreg/dbreg_autop.c:68:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   68 | __dbreg_init_print(env, dtabp)
+      | ^
+2 warnings generated.
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_printlog.dir/db/fileops/fileops_autop.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/fileops/fileops_autop.c:18:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   18 | __fop_create_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/fileops/fileops_autop.c:60:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   60 | __fop_remove_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/fileops/fileops_autop.c:107:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  107 | __fop_write_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/fileops/fileops_autop.c:158:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  158 | __fop_rename_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/fileops/fileops_autop.c:211:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  211 | __fop_file_remove_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/fileops/fileops_autop.c:264:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  264 | __fop_init_print(env, dtabp)
+      | ^
+6 warnings generated.
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/bss_conn.c.o
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_printlog.dir/db/hash/hash_autop.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/bss_dgram.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/bss_fd.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/hash/hash_autop.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __ham_insdel_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/hash/hash_autop.c:73:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   73 | __ham_newpage_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/hash/hash_autop.c:117:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  117 | __ham_splitdata_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/hash/hash_autop.c:163:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  163 | __ham_replace_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/hash/hash_autop.c:217:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  217 | __ham_copypage_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/hash/hash_autop.c:268:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  268 | __ham_metagroup_42_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/hash/hash_autop.c:313:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  313 | __ham_metagroup_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/hash/hash_autop.c:359:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  359 | __ham_groupalloc_42_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/hash/hash_autop.c:398:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  398 | __ham_groupalloc_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/hash/hash_autop.c:438:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  438 | __ham_curadj_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/hash/hash_autop.c:479:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  479 | __ham_chgpg_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/hash/hash_autop.c:517:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  517 | __ham_init_print(env, dtabp)
+      | ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/bss_file.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/bss_mem.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/bss_null.c.o
+12 warnings generated.
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_printlog.dir/db/qam/qam_autop.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bio/bss_sock.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_autop.c:20:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   20 | __qam_incfirst_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_autop.c:56:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   56 | __qam_mvptr_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_autop.c:98:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   98 | __qam_del_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_autop.c:137:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  137 | __qam_add_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_autop.c:191:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  191 | __qam_delext_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/qam/qam_autop.c:237:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  237 | __qam_init_print(env, dtabp)
+      | ^
+6 warnings generated.
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_printlog.dir/db/txn/txn_autop.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/txn/txn_autop.c:19:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   19 | __txn_regop_42_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/txn/txn_autop.c:65:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   65 | __txn_regop_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/txn/txn_autop.c:112:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  112 | __txn_ckp_42_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/txn/txn_autop.c:160:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  160 | __txn_ckp_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/txn/txn_autop.c:209:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  209 | __txn_child_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/txn/txn_autop.c:244:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  244 | __txn_xa_regop_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/txn/txn_autop.c:292:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  292 | __txn_recycle_print(env, dbtp, lsnp, notused2, notused3)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/txn/txn_autop.c:325:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  325 | __txn_init_print(env, dtabp)
+      | ^
+8 warnings generated.
+[ 71%] Linking C executable db_printlog
+[ 71%] Built target db_printlog
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_recover.dir/db/db_recover/db_recover.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_add.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_recover/db_recover.c:28:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   28 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_recover/db_recover.c:174:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  174 | db_recover_feedback(dbenv, opcode, percent)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_recover/db_recover.c:222:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  222 | read_timestamp(arg, timep)
+      | ^
+3 warnings generated.
+[ 71%] Linking C executable db_recover
+[ 71%] Built target db_recover
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_stat.dir/db/db_stat/db_stat.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_stat/db_stat.c:29:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   29 | main(argc, argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_stat/db_stat.c:374:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  374 | db_init(dbenv, home, ttype, cache, is_private)
+      | ^
+2 warnings generated.
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_asm.c.o
+[ 71%] Linking C executable db_stat
+[ 71%] Built target db_stat
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_upgrade.dir/db/db_upgrade/db_upgrade.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_upgrade/db_upgrade.c:25:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   25 | main(argc, argv)
+      | ^
+1 warning generated.
+[ 71%] Linking C executable db_upgrade
+[ 71%] Built target db_upgrade
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_blind.c.o
+[ 71%] Building C object src/external/BerkeleyDB/CMakeFiles/db_verify.dir/db/db_verify/db_verify.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/BerkeleyDB/db/db_verify/db_verify.c:25:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   25 | main(argc, argv)
+      | ^
+1 warning generated.
+[ 71%] Linking C executable db_verify
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_const.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_ctx.c.o
+[ 71%] Built target db_verify
+[ 71%] Building C object src/external/vim/src/CMakeFiles/xxd.dir/xxd/xxd.c.o
+[ 71%] Linking C executable xxd
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_depr.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_div.c.o
+[ 71%] Built target xxd
+[ 71%] Building C object src/tools/CMakeFiles/sudo.dir/sudo.c.o
+[ 71%] Linking C executable sudo
+[ 71%] Built target sudo
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_err.c.o
+[ 71%] Building C object src/tools/CMakeFiles/codesign.dir/codesign.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_exp.c.o
+[ 71%] Linking C executable codesign
+[ 71%] Built target codesign
+[ 71%] Building C object src/tools/CMakeFiles/dsmemberutil.dir/dsmemberutil.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_exp2.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_gcd.c.o
+[ 71%] Linking C executable dsmemberutil
+[ 71%] Built target dsmemberutil
+[ 71%] Building C object src/tools/CMakeFiles/softwareupdate.dir/softwareupdate.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_gf2m.c.o
+[ 71%] Linking C executable softwareupdate
+[ 71%] Built target softwareupdate
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_kron.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_lib.c.o
+[ 71%] Building C object src/tools/CMakeFiles/spctl.dir/spctl.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_mod.c.o
+[ 71%] Linking C executable spctl
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_mont.c.o
+[ 71%] Built target spctl
+[ 71%] Building C object src/tools/CMakeFiles/darpath.dir/darpath.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_mpi.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_mul.c.o
+[ 71%] Linking C executable darpath
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_nist.c.o
+[ 71%] Built target darpath
+[ 71%] Building C object src/frameworks/vmnet/CMakeFiles/vmnet.dir/src/vmnet.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_prime.c.o
+[ 71%] Linking C shared library vmnet
+[ 71%] Built target vmnet
+[ 71%] Building C object src/private-frameworks/login/CMakeFiles/login.dir/functions.c.o
+[ 71%] Linking C shared library login
+[ 71%] Built target login
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_print.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_rand.c.o
+[ 71%] Building C object src/private-frameworks/CoreSymbolication/CMakeFiles/coresymbolicationd.dir/src/daemon.c.o
+[ 71%] Linking C executable coresymbolicationd
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_recp.c.o
+[ 71%] Built target coresymbolicationd
+[ 71%] Building C object src/private-frameworks/AppleSRP/CMakeFiles/AppleSRP.dir/__/__/external/stanford-srp/libsrp/srp.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_shift.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp.c:219:28: warning: passing 'const unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  219 |   cstr_setn(srp->username, user, userlen);
+      |                            ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/cstr.h:88:52: note: passing argument to parameter 's' here
+   88 | _TYPE( int ) cstr_setn P((cstr * str, const char * s, int len));
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp.c:243:24: warning: passing 'const unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  243 |   cstr_setn(srp->salt, salt, saltlen);
+      |                        ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/cstr.h:88:52: note: passing argument to parameter 's' here
+   88 | _TYPE( int ) cstr_setn P((cstr * str, const char * s, int len));
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp.c:288:30: warning: passing 'const unsigned char *' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  288 |   cstr_appendn(srp->ex_data, data, datalen);
+      |                              ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/cstr.h:91:55: note: passing argument to parameter 's' here
+   91 | _TYPE( int ) cstr_appendn P((cstr * str, const char * s, int len));
+      |                                                       ^
+3 warnings generated.
+[ 71%] Building C object src/private-frameworks/AppleSRP/CMakeFiles/AppleSRP.dir/__/__/external/stanford-srp/libsrp/srp6_client.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_sqr.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_sqrt.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp6_client.c:186:12: warning: passing 'char *' to parameter of type 'unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  186 |   t_random(astr->data, slen);
+      |            ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp_aux.h:134:42: note: passing argument to parameter here
+  134 | _TYPE( void ) t_random P((unsigned char *, unsigned));
+      |                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp6_client.c:187:37: warning: passing 'char *' to parameter of type 'const unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  187 |   srp->secret = BigIntegerFromBytes(astr->data, slen);
+      |                                     ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp_aux.h:57:66: note: passing argument to parameter 'bytes' here
+   57 | _TYPE( BigInteger ) BigIntegerFromBytes P((const unsigned char * bytes,
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp6_client.c:272:48: warning: passing 'char *' to parameter of type 'const unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  272 |   t_mgf1(CLIENT_CTXP(srp)->k, RFC2945_KEY_LEN, s->data, s->length); /* Interleaved hash */
+      |                                                ^~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp_aux.h:139:25: note: passing argument to parameter here
+  139 |                         const unsigned char *, unsigned));
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp6_client.c:285:24: warning: passing 'unsigned char[40]' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  285 |     cstr_setn(*result, CLIENT_CTXP(srp)->k, RFC2945_KEY_LEN);
+      |                        ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp6_client.c:59:29: note: expanded from macro 'CLIENT_CTXP'
+   59 | #define CLIENT_CTXP(srp)    ((struct client_meth_st *)(srp)->meth_data)
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/cstr.h:88:52: note: passing argument to parameter 's' here
+   88 | _TYPE( int ) cstr_setn P((cstr * str, const char * s, int len));
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp6_client.c:358:13: warning: passing 'char *' to parameter of type 'unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  358 |   SHA1Final((*proof)->data, &CLIENT_CTXP(srp)->hash);
+      |             ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libressl-2.8.3/include/openssl/sha.h:104:31: note: passing argument to parameter 'md' here
+  104 | int SHA1_Final(unsigned char *md, SHA_CTX *c);
+      |                               ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_word.c.o
+5 warnings generated.
+[ 71%] Building C object src/private-frameworks/AppleSRP/CMakeFiles/AppleSRP.dir/__/__/external/stanford-srp/libsrp/srp6_server.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp6_server.c:191:12: warning: passing 'char *' to parameter of type 'unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  191 |   t_random(bstr->data, slen);
+      |            ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp_aux.h:134:42: note: passing argument to parameter here
+  134 | _TYPE( void ) t_random P((unsigned char *, unsigned));
+      |                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp6_server.c:192:37: warning: passing 'char *' to parameter of type 'const unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  192 |   srp->secret = BigIntegerFromBytes(bstr->data, slen);
+      |                                     ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp_aux.h:57:66: note: passing argument to parameter 'bytes' here
+   57 | _TYPE( BigInteger ) BigIntegerFromBytes P((const unsigned char * bytes,
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp6_server.c:335:48: warning: passing 'char *' to parameter of type 'const unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  335 |   t_mgf1(SERVER_CTXP(srp)->k, RFC2945_KEY_LEN, s->data, s->length); /* Interleaved hash */
+      |                                                ^~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp_aux.h:139:25: note: passing argument to parameter here
+  139 |                         const unsigned char *, unsigned));
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp6_server.c:354:24: warning: passing 'unsigned char[40]' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  354 |     cstr_setn(*result, SERVER_CTXP(srp)->k, RFC2945_KEY_LEN);
+      |                        ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp6_server.c:60:29: note: expanded from macro 'SERVER_CTXP'
+   60 | #define SERVER_CTXP(srp)    ((struct server_meth_st *)(srp)->meth_data)
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/cstr.h:88:52: note: passing argument to parameter 's' here
+   88 | _TYPE( int ) cstr_setn P((cstr * str, const char * s, int len));
+      |                                                    ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/bn/bn_x931p.c.o
+4 warnings generated.
+[ 71%] Building C object src/private-frameworks/AppleSRP/CMakeFiles/AppleSRP.dir/__/__/external/stanford-srp/libsrp/rfc2945_client.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/rfc2945_client.c:162:12: warning: passing 'char *' to parameter of type 'unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  162 |   t_random(astr->data, slen);
+      |            ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp_aux.h:134:42: note: passing argument to parameter here
+  134 | _TYPE( void ) t_random P((unsigned char *, unsigned));
+      |                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/rfc2945_client.c:163:37: warning: passing 'char *' to parameter of type 'const unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  163 |   srp->secret = BigIntegerFromBytes(astr->data, slen);
+      |                                     ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp_aux.h:57:66: note: passing argument to parameter 'bytes' here
+   57 | _TYPE( BigInteger ) BigIntegerFromBytes P((const unsigned char * bytes,
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/rfc2945_client.c:226:37: warning: passing 'char *' to parameter of type 'unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  226 |   t_sessionkey(CLIENT_CTXP(srp)->k, s->data, s->length); /* Interleaved hash */
+      |                                     ^~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp_aux.h:137:51: note: passing argument to parameter here
+  137 |   t_sessionkey P((unsigned char *, unsigned char *, unsigned));
+      |                                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/rfc2945_client.c:239:24: warning: passing 'unsigned char[40]' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  239 |     cstr_setn(*result, CLIENT_CTXP(srp)->k, RFC2945_KEY_LEN);
+      |                        ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/rfc2945_client.c:47:29: note: expanded from macro 'CLIENT_CTXP'
+   47 | #define CLIENT_CTXP(srp)    ((struct client_meth_st *)(srp)->meth_data)
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/cstr.h:88:52: note: passing argument to parameter 's' here
+   88 | _TYPE( int ) cstr_setn P((cstr * str, const char * s, int len));
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/rfc2945_client.c:268:13: warning: passing 'char *' to parameter of type 'unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  268 |   SHA1Final((*proof)->data, &CLIENT_CTXP(srp)->hash);
+      |             ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libressl-2.8.3/include/openssl/sha.h:104:31: note: passing argument to parameter 'md' here
+  104 | int SHA1_Final(unsigned char *md, SHA_CTX *c);
+      |                               ^
+5 warnings generated.
+[ 71%] Building C object src/private-frameworks/AppleSRP/CMakeFiles/AppleSRP.dir/__/__/external/stanford-srp/libsrp/rfc2945_server.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/buffer/buf_err.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/buffer/buf_str.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/rfc2945_server.c:169:12: warning: passing 'char *' to parameter of type 'unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  169 |   t_random(bstr->data, slen);
+      |            ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp_aux.h:134:42: note: passing argument to parameter here
+  134 | _TYPE( void ) t_random P((unsigned char *, unsigned));
+      |                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/rfc2945_server.c:170:37: warning: passing 'char *' to parameter of type 'const unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  170 |   srp->secret = BigIntegerFromBytes(bstr->data, slen);
+      |                                     ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp_aux.h:57:66: note: passing argument to parameter 'bytes' here
+   57 | _TYPE( BigInteger ) BigIntegerFromBytes P((const unsigned char * bytes,
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/rfc2945_server.c:252:37: warning: passing 'char *' to parameter of type 'unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  252 |   t_sessionkey(SERVER_CTXP(srp)->k, s->data, s->length); /* Interleaved hash */
+      |                                     ^~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp_aux.h:137:51: note: passing argument to parameter here
+  137 |   t_sessionkey P((unsigned char *, unsigned char *, unsigned));
+      |                                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/rfc2945_server.c:271:24: warning: passing 'unsigned char[40]' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  271 |     cstr_setn(*result, SERVER_CTXP(srp)->k, RFC2945_KEY_LEN);
+      |                        ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/rfc2945_server.c:50:29: note: expanded from macro 'SERVER_CTXP'
+   50 | #define SERVER_CTXP(srp)    ((struct server_meth_st *)(srp)->meth_data)
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/cstr.h:88:52: note: passing argument to parameter 's' here
+   88 | _TYPE( int ) cstr_setn P((cstr * str, const char * s, int len));
+      |                                                    ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/buffer/buffer.c.o
+4 warnings generated.
+[ 71%] Building C object src/private-frameworks/AppleSRP/CMakeFiles/AppleSRP.dir/__/__/external/stanford-srp/libsrp/t_math.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/camellia/cmll_cfb.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/camellia/cmll_ctr.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/camellia/cmll_ecb.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/camellia/cmll_misc.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/camellia/cmll_ofb.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/cast/c_cfb64.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/cast/c_ecb.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/cast/c_enc.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:94:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   94 | BigIntegerFromInt(n)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:124:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  124 | BigIntegerFromBytes(bytes, length)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:187:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  187 | BigIntegerToBytes(src, dest, destlen)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:242:48: warning: passing 'char *' to parameter of type 'unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  242 |   if(cstr_set_length(out, BigIntegerToBytes(x, out->data, n)) < 0)
+      |                                                ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:253:28: warning: passing 'char *' to parameter of type 'unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  253 |   n = BigIntegerToBytes(x, out->data, len);
+      |                            ^~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:262:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  262 | BigIntegerToHex(src, dest, destlen)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:286:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  286 | BigIntegerToString(src, dest, destlen, radix)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:314:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  314 | BigIntegerBitLen(b)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:331:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  331 | BigIntegerCmp(c1, c2)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:348:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  348 | BigIntegerCmpInt(c1, c2)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:385:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  385 | BigIntegerLShift(result, x, bits)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:404:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  404 | BigIntegerAdd(result, a1, a2)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:422:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  422 | BigIntegerAddInt(result, a1, a2)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:447:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  447 | BigIntegerSub(result, s1, s2)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:465:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  465 | BigIntegerSubInt(result, s1, s2)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:490:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  490 | BigIntegerMul(result, m1, m2, c)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:514:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  514 | BigIntegerMulInt(result, m1, m2, c)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:540:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  540 | BigIntegerDivInt(result, d, m, c)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:578:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  578 | BigIntegerMod(result, d, m, c)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:602:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  602 | BigIntegerModInt(d, m, c)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:659:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  659 | BigIntegerModMul(r, m1, m2, modulus, c)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:685:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  685 | BigIntegerModExp(r, b, e, m, c, a)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:728:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  728 | BigIntegerCheckPrime(n, c)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:775:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  775 | BigIntegerFree(b)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:795:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  795 | BigIntegerClearFree(b)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:829:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  829 | BigIntegerCtxFree(ctx)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:840:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  840 | BigIntegerModAccelNew(m, c)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_math.c:862:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  862 | BigIntegerModAccelFree(accel)
+      | ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/cast/c_ofb64.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/cast/c_skey.c.o
+28 warnings generated.
+[ 71%] Building C object src/private-frameworks/AppleSRP/CMakeFiles/AppleSRP.dir/__/__/external/stanford-srp/libsrp/cstr.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/chacha/chacha.c.o
+[ 71%] Building C object src/private-frameworks/AppleSRP/CMakeFiles/AppleSRP.dir/__/__/external/stanford-srp/libsrp/t_conv.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/cmac/cm_ameth.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conv.c:36:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   36 | hexDigitToInt(c)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conv.c:53:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   53 | t_fromhex(dst, src)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conv.c:79:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   79 | t_tohex(dst, src, size)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conv.c:106:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  106 | t_tohexcstr(dst, src, size)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conv.c:122:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  122 | t_fromb64(dst, src)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conv.c:182:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  182 | t_cstrfromb64(dst, src)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conv.c:197:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  197 | t_tob64(dst, src, size)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conv.c:251:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  251 | t_tob64cstr(dst, src, sz)
+      | ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/cmac/cm_pmeth.c.o
+8 warnings generated.
+[ 71%] Building C object src/private-frameworks/AppleSRP/CMakeFiles/AppleSRP.dir/__/__/external/stanford-srp/libsrp/t_misc.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/cmac/cmac.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_misc.c:83:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   83 | t_envhash(out)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_misc.c:116:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  116 | t_fshash(out)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_misc.c:313:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  313 | t_random(data, size)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_misc.c:365:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  365 | t_sessionkey(key, sk, sklen)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_misc.c:407:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  407 | t_mgf1(mask, masklen, seed, seedlen)
+      | ^
+5 warnings generated.
+[ 71%] Building C object src/private-frameworks/AppleSRP/CMakeFiles/AppleSRP.dir/__/__/external/stanford-srp/libsrp/t_truerand.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/comp/c_rle.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/comp/c_zlib.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_truerand.c:161:1: warning: non-void function does not return a value [-Wreturn-type]
+  161 | }
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_truerand.c:229:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  229 | raw_n_truerand(n)
+      | ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/comp/comp_err.c.o
+2 warnings generated.
+[ 71%] Building C object src/private-frameworks/AppleSRP/CMakeFiles/AppleSRP.dir/__/__/external/stanford-srp/libsrp/t_conf.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/comp/comp_lib.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/conf/conf_api.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:117:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  117 | t_getpreparam(idx)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:132:42: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  132 |     pre_params[idx].preconf.modulus.data = pre_params[idx].modbuf->data;
+      |                                          ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:133:44: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  133 |     pre_params[idx].preconf.generator.data = pre_params[idx].genbuf->data;
+      |                                            ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:141:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  141 | t_openconf(fp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:166:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  166 | t_openconfbyname(confname)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:184:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  184 | t_closeconf(tc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:197:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  197 | t_rewindconf(tc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:204:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  204 | t_getconfent(tc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:217:30: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  217 |       tc->tcbuf.modulus.data = tc->modbuf->data;
+      |                              ^ ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:218:32: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  218 |       tc->tcbuf.generator.data = tc->genbuf->data;
+      |                                ^ ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:231:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  231 | t_getconflast(tc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:246:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  246 | t_getconfbyindex(tc, index)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:263:25: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  263 |         tc->tcbuf.modulus.data = tc->modbuf->data;
+      |                                ^ ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:264:27: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  264 |         tc->tcbuf.generator.data = tc->genbuf->data;
+      |                                  ^ ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:302:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  302 | trialdiv(x)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:350:12: warning: passing 'char *' to parameter of type 'unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  350 |   t_random(parambuf->data, i);
+      |            ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp_aux.h:134:42: note: passing argument to parameter here
+  134 | _TYPE( void ) t_random P((unsigned char *, unsigned));
+      |                                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:351:27: warning: passing 'char *' to parameter of type 'const unsigned char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  351 |   r = BigIntegerFromBytes(parambuf->data, i);
+      |                           ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/srp_aux.h:57:66: note: passing argument to parameter 'bytes' here
+   57 | _TYPE( BigInteger ) BigIntegerFromBytes P((const unsigned char * bytes,
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:335:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  335 | sophie_germain(q, lo, hi)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:400:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  400 | t_makeconfent(tc, nsize)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:432:26: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  432 |   tc->tcbuf.modulus.data = tc->modbuf->data;
+      |                          ^ ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:437:28: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  437 |   tc->tcbuf.generator.data = tc->genbuf->data;
+      |                            ^ ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:446:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  446 | t_makeconfent_c(tc, nsize)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:506:26: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  506 |   tc->tcbuf.modulus.data = tc->modbuf->data;
+      |                          ^ ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:511:28: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  511 |   tc->tcbuf.generator.data = tc->genbuf->data;
+      |                            ^ ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:520:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  520 | t_newconfent(tc)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:524:26: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  524 |   tc->tcbuf.modulus.data = tc->modbuf->data;
+      |                          ^ ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:526:28: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  526 |   tc->tcbuf.generator.data = tc->genbuf->data;
+      |                            ^ ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:532:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  532 | t_cmpconfent(cf1, cf2)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:551:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  551 | t_putconfent(ent, fp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:558:24: warning: passing 'unsigned char *const' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  558 |           t_tob64cstr(strbuf, ent->modulus.data, ent->modulus.len));
+      |                               ^~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pwd.h:241:52: note: passing argument to parameter here
+  241 | _TYPE( char * ) t_tob64cstr P((cstr *, const char *, unsigned));
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:560:24: warning: passing 'unsigned char *const' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  560 |           t_tob64cstr(strbuf, ent->generator.data, ent->generator.len));
+      |                               ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pwd.h:241:52: note: passing argument to parameter here
+  241 | _TYPE( char * ) t_tob64cstr P((cstr *, const char *, unsigned));
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:565:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  565 | t_isprime(x)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_conf.c:644:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  644 | gettcid
+      | ^
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/conf/conf_def.c.o
+33 warnings generated.
+[ 71%] Building C object src/private-frameworks/AppleSRP/CMakeFiles/AppleSRP.dir/__/__/external/stanford-srp/libsrp/t_read.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_read.c:37:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   37 | t_nextfield(fp, s, max)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_read.c:61:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   61 | t_nextcstrfield(fp, s)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_read.c:85:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   85 | t_nextline(fp)
+      | ^
+3 warnings generated.
+[ 71%] Building C object src/private-frameworks/AppleSRP/CMakeFiles/AppleSRP.dir/__/__/external/stanford-srp/libsrp/t_pw.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:71:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   71 | t_openpw(fp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:96:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   96 | t_openpwbyname(pwname)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:115:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  115 | t_closepw(tpw)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:126:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  126 | t_rewindpw(tpw)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:155:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  155 | t_getpwent(tpw)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:202:36: warning: passing 'unsigned char[10]' to parameter of type 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  202 |          (tpw->pebuf.salt.len = t_fromb64(tpw->saltbuf, saltstr)) > 0 &&
+      |                                           ^~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pwd.h:236:33: note: passing argument to parameter here
+  236 | _TYPE( int ) t_fromb64 P((char *, const char *));
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:206:27: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  206 |         tpw->pebuf.password.data = tpw->pwbuf->data;
+      |                                  ^ ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:221:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  221 | t_getpwbyname(tpw, user)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:253:36: warning: passing 'unsigned char[10]' to parameter of type 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  253 |          (tpw->pebuf.salt.len = t_fromb64(tpw->saltbuf, saltstr)) > 0 &&
+      |                                           ^~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pwd.h:236:33: note: passing argument to parameter here
+  236 | _TYPE( int ) t_fromb64 P((char *, const char *));
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:258:27: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  258 |         tpw->pebuf.password.data = tpw->pwbuf->data;
+      |                                  ^ ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:274:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  274 | t_makepwent(tpw, user, pass, salt, confent)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:325:28: warning: assigning to 'unsigned char *' from 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  325 |   tpw->pebuf.password.data = tpw->pwbuf->data;
+      |                            ^ ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:337:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  337 | t_putpwent(ent, fp)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:345:24: warning: passing 'unsigned char *const' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  345 |           t_tob64cstr(strbuf, ent->password.data, ent->password.len),
+      |                               ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pwd.h:241:52: note: passing argument to parameter here
+  241 | _TYPE( char * ) t_tob64cstr P((cstr *, const char *, unsigned));
+      |                                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:346:21: warning: passing 'unsigned char *const' to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  346 |           t_tob64(saltbuf, ent->salt.data, ent->salt.len), ent->index);
+      |                            ^~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pwd.h:235:48: note: passing argument to parameter here
+  235 | _TYPE( char * ) t_tob64 P((char *, const char *, unsigned));
+      |                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:351:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  351 | t_pwcopy(pwdest, pwsrc, diff)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:377:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  377 | t_pwremove(pwdest, pwsrc, user)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:398:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  398 | t_changepw(pwname, diff)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:453:27: warning: passing 'const struct t_pwent *' to parameter of type 'struct t_pwent *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  453 |   t_pwcopy(bakfp, passfp, diff);
+      |                           ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:480:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  480 | t_deletepw(pwname, user)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:552:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  552 | t_verifypw(user, pass)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:593:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  593 | pwsetup(out, tpwd, tcnf)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/stanford-srp/libsrp/t_pw.c:647:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  647 | gettpnam
+      | ^
+23 warnings generated.
+[ 71%] Linking C shared library AppleSRP
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/conf/conf_err.c.o
+[ 71%] Built target AppleSRP
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/conf/conf_lib.c.o
+[ 71%] Building C object src/external/cctools/misc/CMakeFiles/lipo_cctools_misc.dir/lipo.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/conf/conf_mall.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/conf/conf_mod.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/conf/conf_sap.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/curve25519/curve25519-generic.c.o
+[ 71%] Linking C executable lipo
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/curve25519/curve25519.c.o
+[ 71%] Built target lipo_cctools_misc
+[ 71%] Building C object src/external/cctools/misc/CMakeFiles/strings_cctools_misc.dir/strings.c.o
+[ 71%] Linking C executable strings
+[ 71%] Built target strings_cctools_misc
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/cbc_cksm.c.o
+[ 71%] Building C object src/external/cctools/misc/CMakeFiles/size_cctools_misc.dir/size.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/cbc_enc.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/cfb_enc.c.o
+[ 71%] Linking C executable size
+[ 71%] Built target size_cctools_misc
+[ 71%] Building C object src/external/cctools/misc/CMakeFiles/checksyms_cctools_misc.dir/checksyms.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/cfb64ede.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/cfb64enc.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/des_enc.c.o
+[ 71%] Linking C executable checksyms
+[ 71%] Built target checksyms_cctools_misc
+[ 71%] Building C object src/external/cctools/misc/CMakeFiles/indr_cctools_misc.dir/indr.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/ecb_enc.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/ecb3_enc.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/ede_cbcm_enc.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/enc_read.c.o
+[ 71%] Linking C executable indr
+[ 71%] Built target indr_cctools_misc
+[ 71%] Building C object src/external/cctools/misc/CMakeFiles/strip_cctools_misc.dir/strip.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/enc_writ.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/fcrypt_b.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/fcrypt.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/ofb_enc.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/ofb64ede.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/ofb64enc.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/pcbc_enc.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/qud_cksm.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/rand_key.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/set_key.c.o
+[ 71%] Linking C executable strip
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/str2key.c.o
+[ 71%] Built target strip_cctools_misc
+[ 71%] Building C object src/external/cctools/misc/CMakeFiles/segedit_cctools_misc.dir/segedit.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/des/xcbc_enc.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dh/dh_ameth.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dh/dh_asn1.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dh/dh_check.c.o
+[ 71%] Linking C executable segedit
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dh/dh_depr.c.o
+[ 71%] Built target segedit_cctools_misc
+[ 71%] Building C object src/external/cctools/misc/CMakeFiles/cmpdylib_cctools_misc.dir/cmpdylib.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dh/dh_err.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dh/dh_gen.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dh/dh_key.c.o
+[ 71%] Linking C executable cmpdylib
+[ 71%] Built target cmpdylib_cctools_misc
+[ 71%] Building C object src/external/cctools/misc/CMakeFiles/pagestuff_cctools_misc.dir/pagestuff.c.o
+[ 71%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dh/dh_lib.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dh/dh_pmeth.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dh/dh_prn.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dsa/dsa_ameth.c.o
+[ 72%] Linking C executable pagestuff
+[ 72%] Built target pagestuff_cctools_misc
+[ 72%] Building C object src/external/cctools/misc/CMakeFiles/redo_prebinding_cctools_misc.dir/redo_prebinding.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dsa/dsa_asn1.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dsa/dsa_depr.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dsa/dsa_err.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dsa/dsa_gen.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dsa/dsa_key.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dsa/dsa_lib.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dsa/dsa_ossl.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dsa/dsa_pmeth.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dsa/dsa_prn.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dsa/dsa_sign.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dsa/dsa_vrf.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dso/dso_dlfcn.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dso/dso_err.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dso/dso_lib.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dso/dso_null.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/dso/dso_openssl.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ec_ameth.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ec_asn1.c.o
+[ 72%] Linking C executable redo_prebinding
+[ 72%] Built target redo_prebinding_cctools_misc
+[ 72%] Building C object src/external/cctools/misc/CMakeFiles/seg_addr_table_cctools_misc.dir/seg_addr_table.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ec_check.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ec_curve.c.o
+[ 72%] Linking C executable seg_addr_table
+[ 72%] Built target seg_addr_table_cctools_misc
+[ 72%] Building C object src/external/cctools/misc/CMakeFiles/check_dylib_cctools_misc.dir/check_dylib.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ec_cvt.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ec_err.c.o
+[ 72%] Linking C executable check_dylib
+[ 72%] Built target check_dylib_cctools_misc
+[ 72%] Building C object src/external/cctools/misc/CMakeFiles/seg_hack_cctools_misc.dir/seg_hack.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ec_key.c.o
+[ 72%] Linking C executable seg_hack
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ec_lib.c.o
+[ 72%] Built target seg_hack_cctools_misc
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ec_mult.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ec_oct.c.o
+[ 72%] Building C object src/external/cctools/misc/CMakeFiles/install_name_tool_cctools_misc.dir/install_name_tool.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ec_pmeth.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ec_print.c.o
+[ 72%] Linking C executable install_name_tool
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ec2_mult.c.o
+[ 72%] Built target install_name_tool_cctools_misc
+[ 72%] Building C object src/external/cctools/misc/CMakeFiles/codesign_allocate_cctools_misc.dir/codesign_allocate.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ec2_oct.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ec2_smpl.c.o
+[ 72%] Linking C executable codesign_allocate
+[ 72%] Built target codesign_allocate_cctools_misc
+[ 72%] Building C object src/external/cctools/misc/CMakeFiles/ctf_insert_cctools_misc.dir/ctf_insert.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/eck_prn.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ecp_mont.c.o
+[ 72%] Linking C executable ctf_insert
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ecp_nist.c.o
+[ 72%] Built target ctf_insert_cctools_misc
+[ 72%] Building C object src/external/cctools/misc/CMakeFiles/bitcode_strip_cctools_misc.dir/bitcode_strip.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ecp_oct.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ec/ecp_smpl.c.o
+[ 72%] Linking C executable bitcode_strip
+[ 72%] Built target bitcode_strip_cctools_misc
+[ 72%] Building C object src/external/cctools/misc/CMakeFiles/nm_cctools_misc.dir/nm.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ecdh/ech_err.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ecdh/ech_key.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ecdh/ech_lib.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ecdsa/ecs_asn1.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ecdsa/ecs_err.c.o
+[ 72%] Linking C executable nm
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ecdsa/ecs_lib.c.o
+[ 72%] Built target nm_cctools_misc
+[ 72%] Building C object src/external/cctools/misc/CMakeFiles/libtool_cctools_misc.dir/libtool.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ecdsa/ecs_ossl.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ecdsa/ecs_sign.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/ecdsa/ecs_vrf.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/eng_all.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/eng_cnf.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/eng_ctrl.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/eng_dyn.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/eng_err.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/eng_fat.c.o
+[ 72%] Linking C executable libtool
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/eng_init.c.o
+[ 72%] Built target libtool_cctools_misc
+[ 72%] Building C object src/external/cctools/misc/CMakeFiles/vtool_cctools_misc.dir/vtool.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/eng_lib.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/eng_list.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/eng_openssl.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/eng_pkey.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/eng_table.c.o
+[ 72%] Linking C executable vtool
+[ 72%] Built target vtool_cctools_misc
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/tb_asnmth.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/tb_cipher.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/tb_dh.c.o
+[ 72%] Building C object src/external/security/OSX/libsecurityd/CMakeFiles/securityd_ucspc.dir/mig/ucspClientC.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/tb_digest.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/tb_dsa.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/tb_ecdh.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/tb_ecdsa.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/tb_pkmeth.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/tb_rand.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/tb_rsa.c.o
+[ 72%] Linking C static library libsecurityd_ucspc.a
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/engine/tb_store.c.o
+[ 72%] Built target securityd_ucspc
+[ 72%] Building CXX object src/external/libauto/CMakeFiles/auto.dir/auto_zone.cpp.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/err/err_all.c.o
+[ 72%] Linking CXX shared library libauto.dylib
+[ 72%] Built target auto
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/err/err_prn.c.o
+[ 72%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/allocator-inst.cc.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/err/err.c.o
+[ 72%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/atomicity.cc.o
+[ 72%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/basic_file.cc.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/bio_b64.c.o
+[ 72%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/bitmap_allocator.cc.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/bio_enc.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/bio_md.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/c_all.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/digest.c.o
+[ 72%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/c++locale.cc.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_aes_cbc_hmac_sha1.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_aes.c.o
+[ 72%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/codecvt.cc.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_bf.c.o
+[ 72%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/codecvt_members.cc.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_camellia.c.o
+[ 72%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_cast.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/collate_members.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_chacha.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_chacha20poly1305.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_des.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/compatibility.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_des3.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_gost2814789.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_idea.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/compatibility-ldbl.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_null.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_old.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/complex_io.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_rc2.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_rc4_hmac_md5.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_rc4.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/e_xcbc_d.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/encode.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/concept-inst.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/evp_aead.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/evp_enc.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/evp_err.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ctype.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/evp_key.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/evp_lib.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ctype_members.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/evp_pbe.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/evp_pkey.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/m_dss.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/m_dss1.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/m_ecdsa.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/m_gost2814789.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/debug.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/m_gostr341194.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/m_md4.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/m_md5_sha1.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/debug_list.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/m_md5.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/del_op.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/m_null.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/del_opnt.cc.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/del_opv.cc.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/del_opvnt.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/m_ripemd.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/eh_exception.cc.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/eh_terminate.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/m_sha1.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ext-inst.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/m_sigver.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/m_streebog.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/fstream-inst.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/m_wp.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/names.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/p_dec.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/p_enc.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/p_lib.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/p_open.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/p_seal.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/p_sign.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/p_verify.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/p5_crpt.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/functexcept.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/p5_crpt2.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/pmeth_fn.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/pmeth_gn.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/globals_io.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/evp/pmeth_lib.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/gost/gost_asn1.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ios.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/gost/gost_err.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/gost/gost2814789.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ios_failure.cc.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ios_init.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/gost/gost89_keywrap.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/gost/gost89_params.c.o
+[ 73%] Building CXX object src/external/libstdcxx/CMakeFiles/stdcxx.dir/src/ios_locale.cc.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/gost/gost89imit_ameth.c.o
+[ 73%] Building C object src/external/libressl-2.6.5/CMakeFiles/crypto42.dir/crypto/gost/gost89imit_pmeth.c.o

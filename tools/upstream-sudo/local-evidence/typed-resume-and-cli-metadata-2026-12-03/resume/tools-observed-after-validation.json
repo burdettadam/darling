@@ -1,0 +1,33 @@
+{
+  "observed_after_validation": true,
+  "tools": [
+    {
+      "name": "cxx",
+      "invoked_path": "/usr/bin/c++",
+      "resolved_path": "/usr/bin/x86_64-linux-gnu-g++-14",
+      "sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+      "version": "c++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+    },
+    {
+      "name": "cmake",
+      "invoked_path": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+      "resolved_path": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+      "sha256": "17dcf15d92e03ba4f5f642997ee960319b09276e4c58578f49c1fbea67462005",
+      "version": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake)."
+    },
+    {
+      "name": "ctest",
+      "invoked_path": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+      "resolved_path": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+      "sha256": "9e78a28738435e346af73b1884aee06bafbd87316be528f9b677929af0ac3e07",
+      "version": "ctest version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake)."
+    },
+    {
+      "name": "python",
+      "invoked_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "resolved_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "version": "Python 3.12.16"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+test_actual_core_layout_installs_42_partial_declarations (ancestor_current_controls.GuestMetadataDeclarations.test_actual_core_layout_installs_42_partial_declarations) ... FAIL
+test_shared_ancestor_composition_preserves_component_selection (ancestor_current_controls.GuestMetadataDeclarations.test_shared_ancestor_composition_preserves_component_selection) ... FAIL
+test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse (ancestor_current_controls.GuestMetadataDeclarations.test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse) ... 
+  test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse (ancestor_current_controls.GuestMetadataDeclarations.test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse) (fields=[('PATH', 'usr/bin'), ('TYPE', 'directory'), ('UID', '0'), ('GID', '0'), ('MODE', '0755'), ('COMPONENT', 'cli')]) ... FAIL
+  test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse (ancestor_current_controls.GuestMetadataDeclarations.test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse) (fields=[('PATH', 'usr/bin'), ('TYPE', 'directory'), ('UID', '7'), ('GID', '0'), ('MODE', '0700'), ('COMPONENT', 'gui')]) ... FAIL
+  test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse (ancestor_current_controls.GuestMetadataDeclarations.test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse) (fields=[('PATH', 'usr/bin'), ('TYPE', 'symlink'), ('UID', '0'), ('GID', '0'), ('MODE', '0755'), ('COMPONENT', 'core_native'), ('TARGET', 'elsewhere')]) ... FAIL
+test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths (ancestor_current_controls.GuestMetadataDeclarations.test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths) ... FAIL
+test_complete_child_component_selection_requires_explicit_core_ancestors (ancestor_current_controls.GuestMetadataDeclarations.test_complete_child_component_selection_requires_explicit_core_ancestors) ... ok
+
+======================================================================
+FAIL: test_actual_core_layout_installs_42_partial_declarations (ancestor_current_controls.GuestMetadataDeclarations.test_actual_core_layout_installs_42_partial_declarations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 209, in test_actual_core_layout_installs_42_partial_declarations
+    self.assertEqual(set(entries), original_paths | ANCESTOR_DIRECTORIES)
+AssertionError: Items in the second set but not the first:
+'System/Library'
+'usr/libexec'
+'Library'
+'usr/share'
+'usr/libexec/darling'
+'System/Library/LaunchDaemons'
+'sbin'
+'private/var/db/timezone'
+'usr/bin'
+'usr/sbin'
+'System/Volumes'
+'private/var/db'
+'System'
+'bin'
+
+======================================================================
+FAIL: test_shared_ancestor_composition_preserves_component_selection (ancestor_current_controls.GuestMetadataDeclarations.test_shared_ancestor_composition_preserves_component_selection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 262, in test_shared_ancestor_composition_preserves_component_selection
+    self.assertEqual({name: len(rows) for name, rows in catalogs.items()}, expected)
+AssertionError: {'core': 28, 'cli': 8, 'gui': 1, 'core_native': 2} != {'core': 42, 'cli': 8, 'gui': 1, 'core_native': 2}
+- {'cli': 8, 'core': 28, 'core_native': 2, 'gui': 1}
+?                     -
+
++ {'cli': 8, 'core': 42, 'core_native': 2, 'gui': 1}
+?                    +
+
+
+======================================================================
+FAIL: test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse (ancestor_current_controls.GuestMetadataDeclarations.test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse) (fields=[('PATH', 'usr/bin'), ('TYPE', 'directory'), ('UID', '0'), ('GID', '0'), ('MODE', '0755'), ('COMPONENT', 'cli')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 289, in test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse
+    project = self.configure(self.core_layout() + call(fields), expect=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-37wl8riz/project-1/build
+
+
+======================================================================
+FAIL: test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse (ancestor_current_controls.GuestMetadataDeclarations.test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse) (fields=[('PATH', 'usr/bin'), ('TYPE', 'directory'), ('UID', '7'), ('GID', '0'), ('MODE', '0700'), ('COMPONENT', 'gui')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 289, in test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse
+    project = self.configure(self.core_layout() + call(fields), expect=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-37wl8riz/project-2/build
+
+
+======================================================================
+FAIL: test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse (ancestor_current_controls.GuestMetadataDeclarations.test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse) (fields=[('PATH', 'usr/bin'), ('TYPE', 'symlink'), ('UID', '0'), ('GID', '0'), ('MODE', '0755'), ('COMPONENT', 'core_native'), ('TARGET', 'elsewhere')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 289, in test_shared_ancestor_uniqueness_and_guest_alias_traversal_refuse
+    project = self.configure(self.core_layout() + call(fields), expect=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-37wl8riz/project-3/build
+
+
+======================================================================
+FAIL: test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths (ancestor_current_controls.GuestMetadataDeclarations.test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 305, in test_complete_ancestor_fixture_finishes_without_promoting_unknown_paths
+    project = self.configure(self.complete_ancestor_fixture(('core', 'cli', 'gui', 'core_native')),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Error at /workspace/scratch/4f20db6481f9/normal-image-ancestor-evidence/baseline-2ca800ab/cmake/darling_complete_image.cmake:166 (message):
+  Complete image declarations: selected path lacks an explicit selected
+  directory ancestor: Library
+Call Stack (most recent call first):
+  CMakeLists.txt:129 (darling_generate_guest_image_declarations)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.827s
+
+FAILED (failures=6)

@@ -1,0 +1,74 @@
+{
+  "adapter": {
+    "baseline_checks": 102,
+    "baseline_failures": 8,
+    "candidate_checks": 114,
+    "candidate_failures": 8,
+    "same_memory_failure_lines": true
+  },
+  "darwin_guest_qualified": false,
+  "files": {
+    "native-syntax/receipt.json": {
+      "bytes": 5414,
+      "sha256": "4ac7e1d9d28216239bb8a7ea825d0126e9bbd825424a345749b02af8243118ea"
+    },
+    "native-syntax/syntax-server_startup_test.cpp.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "open-policy-adapter-after.log": {
+      "bytes": 795,
+      "sha256": "91f5fa59a030a38b3905e53101b32b501d11309f3b6f215498cbcace2248443a"
+    },
+    "open-policy-adapter-baseline.log": {
+      "bytes": 795,
+      "sha256": "a9928f3c5c6d102e9734001961af30b594af407b1617fe9993ad141cdb5fda46"
+    },
+    "open-policy-process-after.log": {
+      "bytes": 31813,
+      "sha256": "2e496d34602690ec0832b624d4953626c854143c1a7093f5f41aa1e401a1dcf1"
+    },
+    "open-policy-process-baseline.log": {
+      "bytes": 31613,
+      "sha256": "e2e4c1d694a5d6ae338a759e4850796feb04bc081506a221c5dd3fb4c6524217"
+    },
+    "open-policy-protocol-after.log": {
+      "bytes": 51228,
+      "sha256": "4ce554e47f249f25bcab83dad3bdc7585416ee69920c825434f51b8c44c6f5f3"
+    },
+    "open-policy-protocol-baseline.log": {
+      "bytes": 48139,
+      "sha256": "378a0e20f1f16e8cc583040ba90c3813732863bff74761697518fcbe12918a0a"
+    },
+    "recovery-open-policy-controls.log": {
+      "bytes": 126,
+      "sha256": "3a83f59b2564537eeeafb1c56b269eb4a28c05477f334100c65112ea4eab3798"
+    },
+    "root-controls/erofs-vm-controls.log": {
+      "bytes": 1494,
+      "sha256": "e611e3e54081b9275d5f2d49cbbbd9c4731f68f932d170e4bf92bed42c2caeb6"
+    },
+    "root-controls/test-fixture.py.log": {
+      "bytes": 107,
+      "sha256": "2d3174d0be394dd98178b811f55f3bab95b06c8cec3fe9e39b830278bbbfac26"
+    },
+    "root-controls/test-server-contract.missing-install.log": {
+      "bytes": 2145,
+      "sha256": "9e5bdfb61ad1231ae36b6f2137d841bfd07e689fc3daf6791c3cca7da1e004b9"
+    },
+    "root-controls/test-server-contract.py.log": {
+      "bytes": 113,
+      "sha256": "e17397a4f13ab805c2d75dad73d79b725ceb9fa1063d1f4d63f2441bd6031ac9"
+    },
+    "root-controls/test-startup-contract.py.log": {
+      "bytes": 147,
+      "sha256": "8b37087907b17358c438966fc677e204897dff3e958e1b2dcce600a2bbd8332f"
+    }
+  },
+  "format": 1,
+  "native_gate": "pending",
+  "public_open_qualified": false,
+  "root_baseline": "c821a3eafb2951322096f9d6fedee3bcbda4f176",
+  "server": "9c15691198741caf00cbc71effa090d8e668f9b2",
+  "xnu": "6e9166f393ecc50cb5a8957bc740ff90e9055b86"
+}

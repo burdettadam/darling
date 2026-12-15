@@ -1,0 +1,9 @@
+PASS results and exceptions come back
+PASS 8 preparation allocations fail before acceptance
+PASS accepted completion and wake allocate nothing
+runBlocking, 400 ms slow     calls 100  p50    0.078 ms  p90    0.098 ms  p99    2.534 ms  max    2.534 ms
+PASS fast calls go on while blocking work runs
+PASS a signal while blocked leaves the call to finish
+PASS discarded Work, result and exception retire without a stale wake
+PASS reused stack completion preserves the replacement wait
+PASS runBlocking() with interrupts disabled runs in place

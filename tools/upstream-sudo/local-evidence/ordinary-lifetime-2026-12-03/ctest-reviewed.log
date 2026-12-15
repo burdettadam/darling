@@ -1,0 +1,21 @@
+Test project /workspace/scratch/4f20db6481f9/kernel-async-cmake/build
+    Start 42: darlingserver_process_fork_architecture
+1/8 Test #42: darlingserver_process_fork_architecture .....   Passed    0.00 sec
+    Start 48: darlingserver_thread_registration
+2/8 Test #48: darlingserver_thread_registration ...........   Passed    0.00 sec
+    Start 49: darlingserver_ordinary_lifetime
+3/8 Test #49: darlingserver_ordinary_lifetime .............   Passed    0.01 sec
+    Start 50: darlingserver_ordinary_lifetime_scheduler
+4/8 Test #50: darlingserver_ordinary_lifetime_scheduler ...   Passed    0.01 sec
+    Start 51: darlingserver_microthread_migration
+5/8 Test #51: darlingserver_microthread_migration .........   Passed    0.00 sec
+    Start 52: darlingserver_kernel_cleanup
+6/8 Test #52: darlingserver_kernel_cleanup ................   Passed    0.02 sec
+    Start 53: darlingserver_kernel_async
+7/8 Test #53: darlingserver_kernel_async ..................   Passed    0.12 sec
+    Start 61: darlingserver_exec_attempts
+8/8 Test #61: darlingserver_exec_attempts .................   Passed    5.50 sec
+
+100% tests passed out of 8
+
+Total Test time (real) =   5.68 sec

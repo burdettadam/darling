@@ -1,0 +1,126 @@
+name: Composefs authority on Linux 7.3
+
+on:
+  push:
+    branches: [test/sudo-composefs-authority-linux73]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: composefs-authority-linux73-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux73_composefs_authority:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/test/sudo-composefs-authority-linux73'
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Initialize the exact native Server and bootstrap header gitlinks
+        run: |
+          set -euo pipefail
+          git submodule sync -- src/external/darlingserver src/external/bootstrap_cmds src/external/xnu src/external/libpthread
+          # These unmodified native header/tool dependencies are not forked.
+          # Keep their recorded gitlinks; override only relative clone URLs.
+          git config --local submodule.src/external/bootstrap_cmds.url https://github.com/darlinghq/darling-bootstrap_cmds.git
+          git config --local submodule.src/external/libpthread.url https://github.com/darlinghq/darling-libpthread.git
+          git submodule update --init --depth 1 -- src/external/darlingserver src/external/bootstrap_cmds src/external/xnu src/external/libpthread
+      - name: Prepare the fixed VM and C++ and Rust build tools
+        run: |
+          set -euo pipefail
+          sudo -n apt-get update
+          sudo -n apt-get install -y --no-install-recommends \
+            erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev libjitterentropy3-dev qemu-system-x86 qemu-utils \
+            gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev
+          rustup toolchain install 1.100.1 --profile minimal
+          test -c /dev/kvm
+          sudo -n setfacl -m "u:$(id -u):rw" /dev/kvm
+      - name: Run protected selection publication, parser and owner handoff controls
+        run: |
+          set -euo pipefail
+          timeout -s KILL 90 python3 -I -B tests/composefs-installation-selection.py
+          timeout -s KILL 120 sh src/external/darlingserver/tests/run-startup-composefs-selection.sh
+          timeout -s KILL 90 sh src/external/darlingserver/tests/run-startup-composefs-generation.sh
+      - name: Check VM contracts and the copied C++ runtime
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py
+          python3 -I -B tools/upstream-sudo/server-startup/test-build.py
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-dependency-contract.py
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-source-fd-contract.py
+          timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-composefs-coordinator.sh
+          timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-filesystem.sh
+          printf '%s\n' 'BEGIN counted memory and owned pipe controls'
+          timeout -s KILL 60 sh src/external/xnu/darling/tests/user-memory/run-host.sh cc
+          timeout -s KILL 60 sh src/external/xnu/darling/tests/readonly-descriptor/run-host.sh src/external/darlingserver cc
+          timeout -s KILL 60 sh src/external/xnu/darling/tests/read-count/run-host.sh cc
+          timeout -s KILL 60 sh src/external/darlingserver/tests/run-native-pipe.sh
+          printf '%s\n' 'END counted memory and owned pipe controls'
+      - name: Run Composefs authority and actual native Server startup investigations
+        id: investigate
+        run: |
+          set -euo pipefail
+          composefs_cargo="$(rustup which --toolchain 1.100.1 cargo)"
+          composefs_rustc="$(rustup which --toolchain 1.100.1 rustc)"
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          timeout -s KILL 1650 python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
+            --authority --server-startup --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
+            --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
+      - name: Preserve build, VM and authority evidence
+        if: always()
+        env:
+          INVESTIGATION_OUTCOME: ${{ steps.investigate.outcome }}
+        run: |
+          set -euo pipefail
+          {
+            printf '# Composefs authority on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"
+            printf 'Run: %s:%s\n\nOutcome: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$INVESTIGATION_OUTCOME"
+            printf 'These source-bound experiments authenticate the protected format-2 reporting selection, mount the selected image through the Composefs runtime, construct the actual native Server and retrieve selected-file backing-observation metadata through authenticated native RPC. They bind the complete native build inventory, inject source-FD kernel refusals, join Composefs to Darling authority and exercise instance lifetime and upstream GC. They do not qualify production startup, launchd, public Darwin guest syscalls, sudo, production backing, or any wider activation. The fixed VM has no guest network or host folder shares.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          investigation_work="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for name in report.json commands.json build-report.json guest-input.json prepare-report.json \
+            probe-runtime.json sources-before.json sources-after.json tools-before.json tools-after.json \
+            server-startup/build-inventory.json server-startup/build-receipt.json server-startup/runtime.json \
+            guest/guest-report.json guest/native.json guest/native.stderr \
+            guest/sources-before.json guest/sources-after.json guest/tools-before.json guest/tools-after.json; do
+            if [[ -f "$investigation_work/$name" ]]; then
+              printf '::group::composefs-authority-linux73/%s\n' "$name"
+              cat "$investigation_work/$name"
+              printf '\n::endgroup::\n'
+            fi
+          done
+          for log in "$investigation_work"/server-startup-build/*.log; do
+            [[ -f "$log" && -r "$log" ]] || continue
+            printf '::group::composefs-authority-linux73/server-startup-build/%s\n' "${log##*/}"
+            cat "$log"
+            printf '\n::endgroup::\n'
+          done
+          printf '::group::composefs-authority-linux73/Cargo.lock\n'
+          cat tools/upstream-sudo/composefs-backing/probe/Cargo.lock
+          printf '\n::endgroup::\n'
+          if [[ -d "$investigation_work/commands" ]]; then
+            for log in "$investigation_work"/commands/*; do
+              [[ -f "$log" ]] || continue
+              printf '::group::composefs-authority-linux73/commands/%s\n' "${log##*/}"
+              cat "$log"
+              printf '\n::endgroup::\n'
+            done
+          fi
+          for log in "$investigation_work"/prepare-*.log; do
+            [[ -f "$log" && -r "$log" ]] || continue
+            printf '::group::composefs-authority-linux73/%s\n' "${log##*/}"
+            cat "$log"
+            printf '\n::endgroup::\n'
+          done
+          if [[ -f "$investigation_work/serial.log" ]]; then
+            printf '::group::composefs-authority-linux73/serial-tail.log\n'
+            tail -n 250 "$investigation_work/serial.log"
+            printf '\n::endgroup::\n'
+          fi

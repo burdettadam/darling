@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(ComposefsSelectionComponent LANGUAGES C CXX)
+enable_testing()
+find_package(OpenSSL 3 REQUIRED COMPONENTS Crypto)
+add_subdirectory(/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests server-tests)

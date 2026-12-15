@@ -1,0 +1,129 @@
+        "sha256": "094d255fc5f3923a5b86c6562274b84a1465b675d944c199d7ff0dac9ead3241",
+        "source": "git"
+      },
+      "darling/tests/shared-path-operations/run-host.sh": {
+        "bytes": 2495,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "63e49c63411e6536277773258be4d4bcfc9499949f947b7b1bf4a60387dc457d",
+        "source": "git"
+      },
+      "darling/tests/vchroot-ancestors/CMakeLists.txt": {
+        "bytes": 762,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "327c0cef58e063a6350050db1defedc65ad29bbfee1b4fff2f688f5319c6f959",
+        "source": "git"
+      },
+      "darling/tests/vchroot-ancestors/README.md": {
+        "bytes": 7161,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9c5b32331075ff00b6864cc7b6b194fce4e75355b3ce4220ce00a6a7fdc9ea31",
+        "source": "git"
+      },
+      "darling/tests/vchroot-ancestors/host.c": {
+        "bytes": 17081,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b4a6dc0834343528cf2c9b3eff6772994d8638f81559eeadb394fa0f78747617",
+        "source": "git"
+      },
+      "darling/tests/vchroot-ancestors/run-host.py": {
+        "bytes": 2845,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4d59a66611555a5283198764d87f369cd1524e2a3bc6f3b847b842d6f4ebedc5",
+        "source": "git"
+      },
+      "darling/tests/vchroot-object/CMakeLists.txt": {
+        "bytes": 762,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ac03bf0ce08180b70f5788c11362b6b19e1f265f84c4616bf749db81df3ad7f9",
+        "source": "git"
+      },
+      "darling/tests/vchroot-object/README.md": {
+        "bytes": 14523,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d3ad4d94665848e0414aa4b6650ab9dbaa7a644d80a501685e3f3a94e74712f9",
+        "source": "git"
+      },
+      "darling/tests/vchroot-object/guest-stat.h": {
+        "bytes": 1124,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c04bf4b65f8626fa9183332014376b8e1dcfc508b616406919a1ec4027dc9055",
+        "source": "git"
+      },
+      "darling/tests/vchroot-object/host.c": {
+        "bytes": 24623,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5108fafc501bf7af088960c1418d30300fecc70e67f8de171da3d2890c74b361",
+        "source": "git"
+      },
+      "darling/tests/vchroot-object/run-host.py": {
+        "bytes": 7421,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e8b853a556db20f6ec3be20f673082fed8464c4b2c2bcb0a8d8d67d0e86da567",
+        "source": "git"
+      },
+      "gen/bsdsyscalls/___setregid.S": {
+        "bytes": 805,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "10e14383981e4850b1b9ebe37cb64ffc405f17e141cba6c7a8cf19f29445bbb8",
+        "source": "git"
+      },
+      "gen/bsdsyscalls/___setreuid.S": {
+        "bytes": 805,
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8c19af626c5ad41d44e9bf248f905cea7535b4b5165f42dc105c49f5cd376ffa",
+        "source": "git"
+      }
+    },
+    "git_base": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb",
+    "scopes": [
+      "darling/src/libsystem_kernel/emulation/CMakeLists.txt",
+      "darling/src/libsystem_kernel/emulation/include",
+      "darling/src/libsystem_kernel/emulation/src/linux_premigration",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/stat",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/fcntl/openat.c",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/access.c",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/faccessat.c",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fchmodat.c",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/chmod.c",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/chflags.c",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fchflags.c",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/bsd_syscall_table.c",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/xattr",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/common_at.c",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/misc/file_metadata.c",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/stat",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/helper/xattr",
+      "darling/src/libsystem_kernel/emulation/src/conversion/errno.c",
+      "darling/src/libsystem_kernel/emulation/src/conversion/fcntl/open.c",
+      "darling/src/libsystem_kernel/emulation/src/conversion/stat/common.c",
+      "darling/tests/vchroot-object",
+      "darling/tests/ownership-inputs/include",
+      "darling/tests/shared-path-operations",
+      "darling/tests/getattrlist-basic-metadata",
+      "darling/tests/metadata-mutations",
+      "darling/tests/vchroot-ancestors",
+      "darling/tests/credential-client",
+      "bsd/kern/syscalls.master",
+      "gen/bsdsyscalls/___setreuid.S",
+      "gen/bsdsyscalls/___setregid.S",
+      "darling/tests/getattrlist-basic-metadata.c",
+      "bsd/sys/errno.h",
+      "bsd/sys/syslimits.h"
+    ],
+    "tree": "673113994968d3b78c558fdb5b479534be074297"
+  }
+}

@@ -1,0 +1,6 @@
+test_actual_producers_keep_native_outputs_and_complete_6868_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6868_entries) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 34.870s
+
+OK

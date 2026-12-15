@@ -1,0 +1,16 @@
+test_actual_resources_have_62_explicit_records_and_independent_native_modes (lzma.LzmaArchive.test_actual_resources_have_62_explicit_records_and_independent_native_modes) ... FAIL
+
+======================================================================
+FAIL: test_actual_resources_have_62_explicit_records_and_independent_native_modes (lzma.LzmaArchive.test_actual_resources_have_62_explicit_records_and_independent_native_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/38e1d250c8b3/liblzma-root/tests/guest-lzma-archive.py", line 150, in test_actual_resources_have_62_explicit_records_and_independent_native_modes
+    self.assert_package(project, self.fixture.install(project), expected)
+  File "/workspace/scratch/38e1d250c8b3/liblzma-root/tests/guest-lzma-archive.py", line 110, in assert_package
+    self.assertTrue((destination / 'share/darling/guest-metadata/system.json').is_file(),
+AssertionError: False is not true : selected XZ resources lack authored system metadata
+
+----------------------------------------------------------------------
+Ran 1 test in 0.099s
+
+FAILED (failures=1)

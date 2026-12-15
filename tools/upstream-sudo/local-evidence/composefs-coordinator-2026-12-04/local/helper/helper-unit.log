@@ -1,0 +1,13 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling composefs-probe v0.1.0 (/workspace/scratch/4008a53b65c5/darling/tools/upstream-sudo/composefs-backing/probe)
+    Finished `release` profile [optimized] target(s) in 1.46s
+     Running unittests src/bin/darling-composefs-mount.rs (recovery/mount-helper-static-target/x86_64-unknown-linux-gnu/release/build/composefs-probe/e71f24d1232d06be/out/darling_composefs_mount-e71f24d1232d06be)
+
+running 2 tests
+test tests::native_errno_survives_context ... ok
+test tests::only_one_canonical_digest_is_an_invocation ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

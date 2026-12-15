@@ -1,0 +1,125 @@
+{
+  "authority_source_digest": "761170df8264957a1723024843bf4c8f3eab5d20f25876697a145bfb39cab074",
+  "compiled_cpp_fixture_and_ordinary_refusal_passed": true,
+  "component_outcomes": {
+    "authority_joined": false,
+    "capture_drop_joined": false,
+    "source_fd_contract_joined": false,
+    "startup_coordinator_joined": false,
+    "startup_owner_joined": false
+  },
+  "current_worktree_sources_used_for_verification": false,
+  "dynamic_probe_build_passed": true,
+  "failure": {
+    "cargo_exit_code": 101,
+    "command_index": 9,
+    "complete_stderr": "commands/09.stderr",
+    "linker_exit_code": 1,
+    "process_reaped": true,
+    "referencing_archive": "/usr/lib/x86_64-linux-gnu/libcrypto.a",
+    "stage": "build dedicated static Composefs mount helper",
+    "stderr_bytes": 11607,
+    "stderr_sha256": "9a1b2dd632d554dfa87523a8642311b1275d368a87c96f825308afbb1fdc625b",
+    "undefined_symbols": [
+      "jent_version",
+      "jent_entropy_collector_alloc",
+      "jent_read_entropy",
+      "jent_entropy_collector_free",
+      "jent_entropy_init_ex"
+    ]
+  },
+  "format": 1,
+  "guest_outputs_present": false,
+  "host_status": "blocked",
+  "job_id": 145425514544,
+  "kind": "composefs-coordinator-pre-vm-failure-verification",
+  "native_cases_executed": 0,
+  "native_launched": false,
+  "native_source_fd_injections_executed": 0,
+  "ordinary_check_log": {
+    "bytes": 9323,
+    "path": "ordinary-checks.log",
+    "sha256": "a5a8fe25b9bc347e7a716f41efd7ff8f86838e17d8d2c1926cb0c47e1664be7f"
+  },
+  "ordinary_ci_checks": {
+    "coordinator": {
+      "assertions": 71,
+      "command": "timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-composefs-coordinator.sh",
+      "failed": 0,
+      "passed": 71,
+      "scope": "Ordinary fixed-exec/child mechanics with a test-only static executable and model capture refusal."
+    },
+    "dependency": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-dependency-contract.py",
+      "elapsed_seconds": 0.261,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 11
+    },
+    "source-fd": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-source-fd-contract.py",
+      "elapsed_seconds": 0.432,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 19
+    },
+    "startup": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py",
+      "elapsed_seconds": 0.163,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 33
+    },
+    "vm": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py",
+      "elapsed_seconds": 3.269,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 20
+    }
+  },
+  "original_before_inventory_sha256": "923de5f4debc0a03965edb71227a524455e9103103b6c632766191d6c886601f",
+  "post_build_source_stability_observed": false,
+  "post_build_tool_stability_observed": false,
+  "pre_failure_commands_passed": 9,
+  "qualification_fields": {
+    "continuous_integrity_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_root_authority_qualified": false,
+    "migration_qualified": false,
+    "overlay_copy_up_qualified": false,
+    "package_lifecycle_qualified": false,
+    "power_loss_recovery_qualified": false,
+    "production_backing_qualified": false,
+    "runtime_admitted": false,
+    "trusted_selection_qualified": false
+  },
+  "recovery_did_not_fetch_ci_or_network": true,
+  "recovery_did_not_run_native_operations": true,
+  "root_commit": "94c4cb1aa6da03b068c53ffaf4d32dcb3bb45c1c",
+  "root_server_gitlink_matches": true,
+  "root_source_digest": "7890ffda9659eb651249c564805813396bdf70147aa6d4eff9913ebe63452b09",
+  "root_tree": "bc09abd0de2426aa7d08a2d6470d2b5aa864874f",
+  "run_attempt": 1,
+  "run_id": 47443062762,
+  "runner_environment": "runner-environment.json",
+  "server_commit": "6d1fc484d19184afdd87e8ececa3ca3bdf460002",
+  "server_tree": "f0da9c3b2cc43e69b6ecb0dde05730de8f74047c",
+  "source_checks": {
+    "root": {
+      "all_hashes_match_commit": true,
+      "bytes": 746540,
+      "files": 49
+    },
+    "server": {
+      "all_hashes_match_commit": true,
+      "bytes": 872223,
+      "files": 86
+    }
+  },
+  "source_hashes_match_committed_objects": true,
+  "static_helper_build_passed": false,
+  "status": "verified-failed-attempt",
+  "vm_launched": false,
+  "workflow_conclusion": "failure"
+}

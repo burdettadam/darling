@@ -1,0 +1,90 @@
+{
+  "chunk_bytes": 65536,
+  "chunks": [
+    {
+      "bytes": 65536,
+      "file": "part-0000.txt",
+      "offset": 0,
+      "sha256": "55e0f9cee02d0febda9012450401c2b9b23e71d521e286a62cb7e438ac25b305"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0001.txt",
+      "offset": 65536,
+      "sha256": "40037d8485b1cb5dc53e35f2cb9c69a04d37687c8ad64c8be18a55708d3c443d"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0002.txt",
+      "offset": 131072,
+      "sha256": "9b3dcc51ce54e71c527ea228bf510eece8dc060c3aeaadde508b3c64f1708040"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0003.txt",
+      "offset": 196608,
+      "sha256": "26b461907380c04978d0107554b7289f172f493010721043b100578eb69d7e97"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0004.txt",
+      "offset": 262144,
+      "sha256": "d965b539c5e396ca953ab937f96cf125c607ceb5f2b45647193e7f98650d90e2"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0005.txt",
+      "offset": 327680,
+      "sha256": "99fae3db8feaf5083bab894c151998f33f5b3309c6fbb1737e7ad95a112caa88"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0006.txt",
+      "offset": 393216,
+      "sha256": "9df86071a3f23b3ab510918484682c39afeeee7faf7d6fce3c171d5a83097713"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0007.txt",
+      "offset": 458752,
+      "sha256": "09dcbd8a994aa27c877b5c5a67804ee16e788c8e33b9ac240c451ed2b29ac65f"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0008.txt",
+      "offset": 524288,
+      "sha256": "43e54202ce38d031f92a382d1b37b81e6daba8deae4bf8d60d7f576de39c5779"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0009.txt",
+      "offset": 589824,
+      "sha256": "0079d10a526a1c8d6ff179e2f49a8be1076ce70a6f2aa2463adafaa6a404041b"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0010.txt",
+      "offset": 655360,
+      "sha256": "cda8196423d4053a91f421fdea7bdd04f3360a63f2648a9c6f0e012c2cd87a49"
+    },
+    {
+      "bytes": 65536,
+      "file": "part-0011.txt",
+      "offset": 720896,
+      "sha256": "2306d13d05f4f22563e1a065745993a3108de3a6a7eb4de855140c7383d03877"
+    },
+    {
+      "bytes": 62828,
+      "file": "part-0012.txt",
+      "offset": 786432,
+      "sha256": "5303b56391a21970d70c708f2c282323f92a7f693ecf03f750c286c76d8f0d2b"
+    }
+  ],
+  "encoding": "ascii-log",
+  "file": {
+    "bytes": 849260,
+    "sha256": "9d326030fa2821b87070a646645ea801298ecf84b898b78ae349bb594e6a0b6c"
+  },
+  "format": 1,
+  "kind": "darling-initial-macho-ascii-log-chunks"
+}

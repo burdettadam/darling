@@ -1,0 +1,8 @@
+-- Install configuration: ""
+-- Install component: "cli_gui_common"
+-- Installing: /tmp/darling-guest-metadata-gp_otntv/stage with spaces-3/tmp/darling-guest-metadata-gp_otntv/project-1/prefix with spaces/libexec/darling/usr/libexec/runningboardd
+-- Installing: /tmp/darling-guest-metadata-gp_otntv/stage with spaces-3/tmp/darling-guest-metadata-gp_otntv/project-1/prefix with spaces/libexec/darling/System/Library/LaunchDaemons/com.apple.runningboard.plist
+-- Installing: /tmp/darling-guest-metadata-gp_otntv/stage with spaces-3/tmp/darling-guest-metadata-gp_otntv/project-1/prefix with spaces/libexec/darling/usr/libexec/usernoted
+-- Installing: /tmp/darling-guest-metadata-gp_otntv/stage with spaces-3/tmp/darling-guest-metadata-gp_otntv/project-1/prefix with spaces/libexec/darling/System/Library/LaunchDaemons/com.apple.usernoted.plist
+-- Installing: /tmp/darling-guest-metadata-gp_otntv/stage with spaces-3/tmp/darling-guest-metadata-gp_otntv/project-1/prefix with spaces/libexec/darling/usr/libexec/mediaremoted
+-- Installing: /tmp/darling-guest-metadata-gp_otntv/stage with spaces-3/tmp/darling-guest-metadata-gp_otntv/project-1/prefix with spaces/libexec/darling/System/Library/LaunchDaemons/com.apple.mediaremoted.plist

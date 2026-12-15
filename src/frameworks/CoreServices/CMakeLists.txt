@@ -13,6 +13,9 @@ set(DYLIB_CURRENT_VERSION "1239.200.12")
 
 set(FRAMEWORK_VERSION "A")
 
+darling_install_framework_children(ROOT System/Library/Frameworks PARENT CoreServices
+    VERSION ${FRAMEWORK_VERSION} COMPONENT cli_gui_common CURRENT_VERSION)
+
 get_path_preframework(coreservices_sdk_path)
 append_path_sdk_subframework(${coreservices_sdk_path} coreservices_sdk_path CoreServices
     VERSION ${FRAMEWORK_VERSION}
@@ -83,6 +86,24 @@ reexport(CoreServices SearchKit ${SearchKit_BUILD})
 reexport(CoreServices SharedFileList ${SharedFileList_BUILD})
 reexport(CoreServices OSServices ${OSServices_BUILD})
 
+# The umbrella's ppc slice re-exports the frameworks under it that have a ppc slice
+if (DARLING_PPC)
+	set(cf_ppc_mirror_dir "${CMAKE_BINARY_DIR}/src/external/corefoundation/ppc-mirror")
+	darling_ppc_library(CoreServices
+		SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/constants.m"
+		COMPILE_DEPENDS "${cf_ppc_mirror_dir}/corefoundation.stamp"
+		INCLUDE_DIRECTORIES "${cf_ppc_mirror_dir}/corefoundation" "${cf_ppc_mirror_dir}/corefoundation/include"
+		COMPILE_OPTIONS -fconstant-cfstrings
+		OUTPUT_NAME CoreServices
+		INSTALL_NAME /System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices
+		COMPATIBILITY_VERSION ${DYLIB_COMPAT_VERSION}
+		CURRENT_VERSION ${DYLIB_CURRENT_VERSION}
+		REEXPORT CoreFoundation CFNetwork CarbonCore AE LaunchServices OSServices DictionaryServices Metadata SearchKit
+		LIBRARIES system)
+	add_dependencies(CoreServices_ppc cf_ppc_mirror)
+	darling_ppc_merge(CoreServices CoreServices)
+endif ()
+
 # The arm64 slice reexports its own list of symbols
 darling_archs(coreservices_intel_archs FAMILY x86)
 darling_archs(coreservices_arm_archs FAMILY arm)
@@ -103,5 +124,14 @@ endif ()
 configure_file(SystemVersion.plist.in SystemVersion.plist @ONLY)
 configure_file(SystemVersionCompat.plist.in SystemVersionCompat.plist @ONLY)
 
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/SystemVersion.plist DESTINATION "libexec/darling/System/Library/CoreServices")
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/SystemVersionCompat.plist DESTINATION "libexec/darling/System/Library/CoreServices")
+install(DIRECTORY DESTINATION "libexec/darling/System/Library/CoreServices"
+    DIRECTORY_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
+        GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE COMPONENT cli_gui_common)
+darling_declare_guest_metadata(PATH "System/Library/CoreServices" TYPE directory
+    UID 0 GID 0 MODE 0755 COMPONENT cli_gui_common)
+foreach(plist SystemVersion.plist SystemVersionCompat.plist)
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/${plist}" DESTINATION "libexec/darling/System/Library/CoreServices"
+        PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ COMPONENT cli_gui_common)
+    darling_declare_guest_metadata(PATH "System/Library/CoreServices/${plist}" TYPE file
+        UID 0 GID 0 MODE 0644 COMPONENT cli_gui_common)
+endforeach()

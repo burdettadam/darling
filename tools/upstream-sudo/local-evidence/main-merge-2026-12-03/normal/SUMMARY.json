@@ -1,0 +1,463 @@
+{
+  "state": "passed-final-scoped-integration",
+  "tested_root": "784cccc30a49f49cb583a809a46abecd651bcb96",
+  "tested_root_tree": "14869ff9e975da5e83e3d042e5a1f98908b73c2a",
+  "provider_tuple": {
+    "root": "784cccc30a49f49cb583a809a46abecd651bcb96",
+    "darlingserver": "04fca0b245fa390097d953e4212bb5284856433d",
+    "xnu": "70339e50e7926448f75f7591e5b5723b8c06b8e5",
+    "Libinfo": "0c1e8376fe41ab49172ae0cc0062e0a5a4abe9e8"
+  },
+  "production_targets": [
+    "darlingserver",
+    "mldr",
+    "system_kernel",
+    "system_info",
+    "system_dnssd"
+  ],
+  "generated_git_revision": "784cccc30",
+  "recorded_child_commands": 24,
+  "recorded_command_counts": {
+    "build": 5,
+    "configure": 2,
+    "ctest-execution": 2,
+    "ctest-registration": 2,
+    "git": 13
+  },
+  "recorded_zero_exits": 22,
+  "recorded_nonzero_exits": 2,
+  "count_scope": "Recorded checkpoint/source mutations and configure/build/CTest child commands; read-only Git observations and outer Python runner invocations are excluded.",
+  "tests": {
+    "prior_passes": [
+      "darlingserver_blocking_offload",
+      "darlingserver_credential_pairs",
+      "darlingserver_exec_attempts",
+      "darlingserver_exec_protocol_transport",
+      "darlingserver_microthread_migration",
+      "darlingserver_process_info",
+      "mldr_exec_policy",
+      "mldr_exec_transition"
+    ],
+    "new_passes": [
+      "mldr_xnu_exec_transition",
+      "xnu_credential_pairs_client",
+      "xnu_process_info_credentials"
+    ],
+    "total_distinct_passed": 11,
+    "production_sources_and_gitlinks_unchanged_between_roots": true
+  },
+  "test_executions": {
+    "initial": 9,
+    "continuation": 3,
+    "total": 12,
+    "passed": 11,
+    "failed_preserved": 1,
+    "distinct_selected_passed": 11
+  },
+  "minimum_observed_free_bytes": 4859318272,
+  "reserve_bytes": 3221225472,
+  "jobs": 2,
+  "preserved_stops": [
+    {
+      "path": "attempt-1/receipt.json",
+      "kind": "actual CTest fixture compile failure",
+      "detail": "mldr_xnu_exec_transition stand-in lacked the newly used SIGNAL_RESTARTABLE_SYNC. Root fixture-only amendment added the signal, exact expected block, and pre-existing third-bit rollback case."
+    },
+    {
+      "path": "attempt-2/receipt.json",
+      "kind": "checkpoint preflight stop; no tests",
+      "detail": "Normal/original worktrees share Git refs; the correctly preserved 9957 checkpoint already existed. Exact matching checkpoint was reused."
+    },
+    {
+      "path": "final-libinfo-link/receipt.json",
+      "kind": "source-delta preflight stop; no configure/build/test",
+      "detail": "Final root also contained three documentation/evidence paths. Exact expected nonimplementation paths were recorded, keeping the implementation delta restricted to CMake glue removal and Libinfo pin."
+    }
+  ],
+  "source_equivalence_proof": [
+    "9957 to d750 changes only tests/mldr/xnu_exec_transition.c; every production file and Gitlink is unchanged.",
+    "d750 to 784 changes src/CMakeLists.txt, the Libinfo Gitlink, and three explicitly enumerated evidence/doc paths.",
+    "Libinfo 528 to published 0c1 changes only two added CMake dependency lines; behavioral source files are identical.",
+    "All five production targets were incrementally built after final 784 configure generated its Git revision header.",
+    "No CTest was repeated solely for the final dependency/configuration change; all test bodies are unchanged from their passing scopes."
+  ],
+  "limits": [
+    "Host normal Clang x86_64 cli profile; no guest boot, installed CLI run, hosted test, or full CLI installation.",
+    "Test control layers retain their documented stubs and model boundaries; this does not demonstrate privileged sudo runtime activation.",
+    "No held libkqueue receipt validation, native StackPool failure work, broad log audit, or unchanged protected/startup rerun.",
+    "A later parent amendment containing only docs/evidence is not the binary embedded revision; the explicitly tested build revision is 784cccc30a49f49cb583a809a46abecd651bcb96."
+  ],
+  "commands": [
+    {
+      "receipt": "attempt-2/receipt.json",
+      "category": "git",
+      "argv": [
+        "git",
+        "update-ref",
+        "refs/normal-main-merge/2026-12-04/root-pre-fixture",
+        "9957dfe4971b103d5b8deac6d2ad1c4b7480194e",
+        "0000000000000000000000000000000000000000"
+      ],
+      "exit_code": 128,
+      "elapsed_seconds": 0.251
+    },
+    {
+      "receipt": "attempt-3/receipt.json",
+      "category": "git",
+      "argv": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "/workspace/scratch/8c7f57c41726/darling",
+        "d750c6a7ea0fa76b92c2755592706051ebfa4a07:refs/normal-main-merge/2026-12-04/root-fixture-fixed"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.251
+    },
+    {
+      "receipt": "attempt-3/receipt.json",
+      "category": "git",
+      "argv": [
+        "git",
+        "-c",
+        "submodule.recurse=false",
+        "checkout",
+        "--detach",
+        "d750c6a7ea0fa76b92c2755592706051ebfa4a07"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.001
+    },
+    {
+      "receipt": "attempt-3/receipt.json",
+      "category": "ctest-registration",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--show-only=json-v1",
+        "-R",
+        "^(mldr_xnu_exec_transition|xnu_credential_pairs_client|xnu_process_info_credentials)$"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.251
+    },
+    {
+      "receipt": "attempt-3/receipt.json",
+      "category": "ctest-execution",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--output-on-failure",
+        "--no-tests=error",
+        "--stop-on-failure",
+        "--timeout",
+        "120",
+        "--parallel",
+        "2",
+        "-R",
+        "^(mldr_xnu_exec_transition|xnu_credential_pairs_client|xnu_process_info_credentials)$",
+        "--output-junit",
+        "/workspace/scratch/79e0bb195ad2/main-merge-normal/attempt-3/focused-tests.xml"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.257
+    },
+    {
+      "receipt": "final-generated-config/receipt.json",
+      "category": "build",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--parallel",
+        "2",
+        "--target",
+        "darlingserver",
+        "mldr",
+        "system_kernel"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 22.788
+    },
+    {
+      "receipt": "final-libinfo-link/receipt.json",
+      "category": "git",
+      "argv": [
+        "git",
+        "update-ref",
+        "refs/normal-main-merge/2026-12-04/root-before-published-libinfo",
+        "d750c6a7ea0fa76b92c2755592706051ebfa4a07",
+        "0000000000000000000000000000000000000000"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.007
+    },
+    {
+      "receipt": "final-libinfo-link/receipt.json",
+      "category": "git",
+      "argv": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "/workspace/scratch/8c7f57c41726/darling",
+        "784cccc30a49f49cb583a809a46abecd651bcb96:refs/normal-main-merge/2026-12-04/root-final-libinfo"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.251
+    },
+    {
+      "receipt": "attempt-1/receipt.json",
+      "category": "configure",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/77906fa79d60/normal-cli-source",
+        "-B",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "-DHOST_CC:FILEPATH=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 25.52
+    },
+    {
+      "receipt": "attempt-1/receipt.json",
+      "category": "build",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--parallel",
+        "2",
+        "--target",
+        "darlingserver",
+        "mldr"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 33.036
+    },
+    {
+      "receipt": "attempt-1/receipt.json",
+      "category": "build",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--parallel",
+        "2",
+        "--target",
+        "system_kernel",
+        "system_info",
+        "system_dnssd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 64.072
+    },
+    {
+      "receipt": "attempt-1/receipt.json",
+      "category": "build",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--parallel",
+        "2",
+        "--target",
+        "mldr_exec_policy_test",
+        "dserver_blocking_offload_test",
+        "dserver_microthread_migration_test",
+        "dserver_process_info_test",
+        "dserver_credential_pairs_test"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 9.512
+    },
+    {
+      "receipt": "attempt-1/receipt.json",
+      "category": "ctest-registration",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--show-only=json-v1",
+        "-R",
+        "^(mldr_exec_policy|mldr_exec_transition|mldr_xnu_exec_transition|darlingserver_blocking_offload|darlingserver_microthread_migration|darlingserver_process_info|xnu_process_info_credentials|darlingserver_credential_pairs|xnu_credential_pairs_client|darlingserver_exec_attempts|darlingserver_exec_protocol_transport)$"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.501
+    },
+    {
+      "receipt": "attempt-1/receipt.json",
+      "category": "ctest-execution",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--output-on-failure",
+        "--no-tests=error",
+        "--stop-on-failure",
+        "--timeout",
+        "120",
+        "--parallel",
+        "2",
+        "-R",
+        "^(mldr_exec_policy|mldr_exec_transition|mldr_xnu_exec_transition|darlingserver_blocking_offload|darlingserver_microthread_migration|darlingserver_process_info|xnu_process_info_credentials|darlingserver_credential_pairs|xnu_credential_pairs_client|darlingserver_exec_attempts|darlingserver_exec_protocol_transport)$",
+        "--output-junit",
+        "/workspace/scratch/79e0bb195ad2/main-merge-normal/attempt-1/focused-tests.xml"
+      ],
+      "exit_code": 8,
+      "elapsed_seconds": 6.504
+    },
+    {
+      "receipt": "final-libinfo-link-2/receipt.json",
+      "category": "git",
+      "argv": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "/workspace/scratch/8c7f57c41726/darling",
+        "784cccc30a49f49cb583a809a46abecd651bcb96:refs/normal-main-merge/2026-12-04/root-final-libinfo"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.251
+    },
+    {
+      "receipt": "final-libinfo-link-2/receipt.json",
+      "category": "git",
+      "argv": [
+        "git",
+        "-c",
+        "submodule.recurse=false",
+        "checkout",
+        "--detach",
+        "784cccc30a49f49cb583a809a46abecd651bcb96"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.251
+    },
+    {
+      "receipt": "final-libinfo-link-2/receipt.json",
+      "category": "configure",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/77906fa79d60/normal-cli-source",
+        "-B",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "-DHOST_CC:FILEPATH=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 24.034
+    },
+    {
+      "receipt": "final-libinfo-link-2/receipt.json",
+      "category": "build",
+      "argv": [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/77906fa79d60/normal-cli-build",
+        "--parallel",
+        "2",
+        "--target",
+        "system_info",
+        "system_dnssd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.757
+    },
+    {
+      "receipt": "root-synchronization.json",
+      "category": "git",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/77906fa79d60/normal-cli-source",
+        "update-ref",
+        "refs/normal-main-merge/2026-12-04/root-before",
+        "5658f64c8a107b379f1a7426ffc3e418883270e2",
+        "0000000000000000000000000000000000000000"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.004
+    },
+    {
+      "receipt": "root-synchronization.json",
+      "category": "git",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/77906fa79d60/normal-cli-source",
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "/workspace/scratch/8c7f57c41726/darling",
+        "9957dfe4971b103d5b8deac6d2ad1c4b7480194e:refs/normal-main-merge/2026-12-04/root-frozen"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.016
+    },
+    {
+      "receipt": "root-synchronization.json",
+      "category": "git",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/77906fa79d60/normal-cli-source",
+        "-c",
+        "submodule.recurse=false",
+        "checkout",
+        "--detach",
+        "9957dfe4971b103d5b8deac6d2ad1c4b7480194e"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.126
+    },
+    {
+      "receipt": "fixture-amendment.json",
+      "category": "git",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling",
+        "update-ref",
+        "refs/normal-main-merge/2026-12-04/root-pre-fixture",
+        "9957dfe4971b103d5b8deac6d2ad1c4b7480194e",
+        "0000000000000000000000000000000000000000"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.004
+    },
+    {
+      "receipt": "fixture-amendment.json",
+      "category": "git",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling",
+        "add",
+        "--",
+        "tests/mldr/xnu_exec_transition.c"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.064
+    },
+    {
+      "receipt": "fixture-amendment.json",
+      "category": "git",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/8c7f57c41726/darling",
+        "commit",
+        "--amend",
+        "--no-edit"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.065
+    }
+  ]
+}

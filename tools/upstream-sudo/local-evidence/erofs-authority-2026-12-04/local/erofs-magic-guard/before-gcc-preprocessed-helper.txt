@@ -1,0 +1,4 @@
+int erofsMount(int descriptor) {
+ (void)descriptor;
+ return -95;
+}

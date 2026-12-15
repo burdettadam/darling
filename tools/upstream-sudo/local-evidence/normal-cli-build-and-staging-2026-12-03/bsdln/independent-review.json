@@ -1,0 +1,28 @@
+{
+  "kind": "darling-bsdln-native-dependency-parent-review",
+  "decision": "approved",
+  "findings": [],
+  "root_predecessor": "a42a3ddc9310b538eb83234e76d61830bbd91387",
+  "candidate_sha256": "c42e088d556ece7cfae12947db91f5fd6279b8a6c8ee11735f8240a52aed610b",
+  "evidence_hashes_verified": 15,
+  "exact_predecessor_inputs_checked": 2,
+  "scope_comparison": {
+    "targets": 1210,
+    "changed": [
+      "bsdln"
+    ]
+  },
+  "checks": [
+    "PkgConfig imported target carries native include/link usage requirements only through bsdln PRIVATE linkage",
+    "Existing non-Android guard preserved; libbsd rather than header-overlay package selected",
+    "Existing root build already requires PkgConfig; imported target is supported by minimum CMake version",
+    "Actual native target failed before and builds after; same ln.c source bytes",
+    "Confined actual hard-link and symbolic-link observations passed"
+  ],
+  "limits": [
+    "No actual Android build",
+    "Full normal CLI build still stopped; this is its first exposed dependency correction",
+    "Scope comparison verifies stored semantic hashes, not a new broad build",
+    "No real install, guest execution, production qualification or held-draft change"
+  ]
+}

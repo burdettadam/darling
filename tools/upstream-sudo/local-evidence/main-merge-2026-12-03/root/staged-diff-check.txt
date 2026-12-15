@@ -1,0 +1,42 @@
+src/frameworks/ApplicationServices/ATS/CMakeLists.txt:23: space before tab in indent.
++    	src/ATSFonts.c
+src/frameworks/ApplicationServices/ATS/CMakeLists.txt:24: space before tab in indent.
++    	src/ATSUI.c
+src/frameworks/ApplicationServices/QD/CMakeLists.txt:25: space before tab in indent.
++    	src/QDLines.c
+src/frameworks/ApplicationServices/QD/CMakeLists.txt:27: space before tab in indent.
++    	src/QDPortState.c
+src/frameworks/ApplicationServices/QD/CMakeLists.txt:28: space before tab in indent.
++    	src/QDRgnDef.c
+src/frameworks/ApplicationServices/QD/CMakeLists.txt:29: space before tab in indent.
++    	src/QDPolygons.c
+src/frameworks/ApplicationServices/QD/CMakeLists.txt:30: space before tab in indent.
++    	src/QDDevices.c
+src/frameworks/ApplicationServices/QD/CMakeLists.txt:31: space before tab in indent.
++    	src/QDColor.c
+src/frameworks/ApplicationServices/QD/CMakeLists.txt:32: space before tab in indent.
++    	src/QDCursor.c
+src/frameworks/ApplicationServices/QD/CMakeLists.txt:33: space before tab in indent.
++    	src/QDProcs.c
+src/frameworks/ApplicationServices/QD/CMakeLists.txt:35: space before tab in indent.
++    	src/QDShapes.c
+src/frameworks/ApplicationServices/QD/CMakeLists.txt:39: space before tab in indent.
++    	src/QDFonts.c
+src/frameworks/ApplicationServices/QD/CMakeLists.txt:40: space before tab in indent.
++    	src/QDUtils.c
+src/frameworks/ApplicationServices/QD/CMakeLists.txt:41: space before tab in indent.
++    	src/QDPixPat.c
+src/frameworks/Carbon/src/Carbon.c:62: new blank line at EOF.
+src/frameworks/UIKit/README.md:161: new blank line at EOF.
+tests/src/carbon_menu_resmenu.c:375: trailing whitespace.
++	"!z", "\"z", "#z", "$z", "&z", "'z", "(z", ")z", "*z", "+z", ",z", "-z", "/z", "02", "0z", "10", "1z", "2z", 
+tests/src/carbon_menu_resmenu.c:376: trailing whitespace.
++	"3z", "4z", "5z", "6z", "7z", "8z", "9", "9z", ":z", ";z", "<z", "=z", ">z", "?z", "@z", "A", "Ab", "Az", "a", 
+tests/src/carbon_menu_resmenu.c:377: trailing whitespace.
++	"a.b", "a1", "aB", "ab", "az", "a_", "Bz", "bz", "Cz", "cz", "Dz", "dz", "Ez", "ea", "ez", "Fz", "fa", "fz", 
+tests/src/carbon_menu_resmenu.c:378: trailing whitespace.
++	"Gz", "gz", "Hz", "hz", "Iz", "iz", "Jz", "jz", "Kz", "kz", "Lz", "lz", "Mz", "mz", "Nz", "nz", "Oz", "oz", 
+tests/src/carbon_menu_resmenu.c:379: trailing whitespace.
++	"Pz", "pz", "Qz", "qz", "Rz", "rz", "Sz", "sz", "Tz", "tz", "Uz", "uz", "Vz", "vz", "Wz", "wz", "Xz", "xy", 
+tests/src/carbon_menu_resmenu.c:380: trailing whitespace.
++	"xz", "Yz", "yz", "Zz", "zz", "[z", "\\z", "]z", "^z", "_z", "`z", "{z", "|z", "}z", "~z", 

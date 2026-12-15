@@ -1,0 +1,11 @@
+{
+  "predecessor": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "source_root": "/workspace/scratch/77906fa79d60/cli-tool-metadata-evidence/predecessor-control-source",
+  "production_inputs": "Exact archived predecessor blobs; only the expanded regression driver is overlaid.",
+  "overlays": [
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "sha256": "fe3e5726477800b87720b8c81be9fead1b672038b315114f9d00321c1eea5c83"
+    }
+  ]
+}

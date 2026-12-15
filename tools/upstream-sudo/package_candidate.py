@@ -262,6 +262,8 @@ def inspect(selected, archives, original, original_digest):
             raise ValueError('Invalid original runtime receipt path')
         path = 'usr/' + relative
         value = resolve_runtime(runtime_packages, path)
+        if relative == 'libexec/darling' + manifest.SHELLSPAWN_PLIST:
+            manifest.check_shellspawn_plist(original_hash, value['file']['sha256'])
         if path in NATIVE_FILES:
             if (value['package'] != 'darling-core-native' or value['file']['mode'] != NATIVE_FILES[path]):
                 raise ValueError('Native runtime owner or executable/set-ID mode differs: ' + path)

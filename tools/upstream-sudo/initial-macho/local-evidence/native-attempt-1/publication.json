@@ -1,0 +1,33 @@
+{
+  "files": {
+    "initial-macho-core-build/build-result.json": {
+      "bytes": 253,
+      "sha256": "a8849c800859d37fc2272016c18c73158ef257ae071521abe6d09fbc969b60cb"
+    },
+    "initial-macho-core-build/build.log": {
+      "bytes": 157277,
+      "sha256": "70a336fd3d964a6ebebca9b02d90a442521a941effa998587011fec7045c522e"
+    },
+    "initial-macho-core-build/commands.json": {
+      "bytes": 994,
+      "sha256": "6cd7256d366b8c15ebf2167a252bbe1f0a9677e4423ef1a2413e4b318786778e"
+    },
+    "initial-macho-core-build/configure.log": {
+      "bytes": 3217,
+      "sha256": "a097b0065fb547916246dd4ccdcb2948a2587e6dcab91510c1dc0204db7c49ea"
+    },
+    "verification.json": {
+      "bytes": 731,
+      "sha256": "539651008645c123e2a477ee4f5bcf427865c17b3e31916e773450e3f3c0d0b3"
+    },
+    "workflow.json": {
+      "bytes": 2707,
+      "sha256": "df5b0277e6350853f32230d81cbc3e51b0949c707462c3f6d0938b5f46285e94"
+    }
+  },
+  "format": 1,
+  "kind": "darling-initial-macho-failure-publication",
+  "source_commit": "a3e3b41f7c14ff997f0fe85ac79b6857bcb5f501",
+  "workflow_job": 145574464852,
+  "workflow_run": 47488141176
+}

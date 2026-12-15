@@ -1,0 +1,105 @@
+{
+  "unit": "five CLI tool guest metadata declarations",
+  "predecessor": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "files": [
+    {
+      "path": "src/diskutil/CMakeLists.txt",
+      "status": "modified",
+      "before_bytes": 187,
+      "before_sha256": "d145f66569752d7ceb3ed0b76719c9c4d62c93bd738ddc2af3344d0ab4fab6d5",
+      "after_bytes": 304,
+      "after_sha256": "95e29692f808af2a44b1d46113e131ee3f251422d8b3316d2568df84c6164969",
+      "added_lines": 3,
+      "removed_lines": 0
+    },
+    {
+      "path": "src/ditto/CMakeLists.txt",
+      "status": "modified",
+      "before_bytes": 261,
+      "before_sha256": "f117b6c8c24b8a3f605a9fe16b61ca6edb661afc1f50621699b7b74fa63307fa",
+      "after_bytes": 474,
+      "after_sha256": "4b61eff1f92af22a6381165a5802b437b1efc9d174e5e422a98b59932f9abadd",
+      "added_lines": 5,
+      "removed_lines": 1
+    },
+    {
+      "path": "src/unxip/CMakeLists.txt",
+      "status": "modified",
+      "before_bytes": 296,
+      "before_sha256": "a9e1bcb24ab2cf1c297d3426a66e230f3d6e966dab152a925f713d7663cdb596",
+      "after_bytes": 737,
+      "after_sha256": "8f15b50e28b7594e4eb082d0ba53a395b6ac1ba2a7b57f14419a5306ff016be0",
+      "added_lines": 10,
+      "removed_lines": 2
+    },
+    {
+      "path": "src/xtrace/CMakeLists.txt",
+      "status": "modified",
+      "before_bytes": 1164,
+      "before_sha256": "a64524de63ebda7d7f09f8a4d63be14ae01987e1353222c2dc6cc1775e1b2bd3",
+      "after_bytes": 1284,
+      "after_sha256": "84561bda198141305765afabcc903d23245f8167df34845712cd9a1f94f7b6d7",
+      "added_lines": 3,
+      "removed_lines": 0
+    },
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "status": "modified",
+      "before_bytes": 80724,
+      "before_sha256": "ba907a6aa2a5772a607483d3778075b2e2db2e457e14755df4346a1944ddb8f8",
+      "after_bytes": 90450,
+      "after_sha256": "fe3e5726477800b87720b8c81be9fead1b672038b315114f9d00321c1eea5c83",
+      "added_lines": 150,
+      "removed_lines": 0
+    },
+    {
+      "path": "tools/install/cli-tool-metadata.md",
+      "status": "new",
+      "before_bytes": 0,
+      "before_sha256": null,
+      "after_bytes": 2283,
+      "after_sha256": "14438f8a98579a05afcabd9d04f6ab9d78951a3c4fba08f00e68bd83b927f75f",
+      "added_lines": 40,
+      "removed_lines": 0
+    }
+  ],
+  "existing_files_changed": 5,
+  "new_files": 1,
+  "total_after_bytes": 95532,
+  "added_lines": 211,
+  "removed_lines": 3,
+  "production_files": [
+    "src/diskutil/CMakeLists.txt",
+    "src/ditto/CMakeLists.txt",
+    "src/unxip/CMakeLists.txt",
+    "src/xtrace/CMakeLists.txt"
+  ],
+  "production_definitions_and_adjacent_xtrace_library_prefix_unchanged": true,
+  "actual_xtrace_architecture_guard_preserved": true,
+  "all_historical_test_and_harness_functions_unchanged": true,
+  "historical_methods": 55,
+  "added_methods": [
+    "test_cli_tool_complete_fixture_rejects_unknown_and_changed_scripts",
+    "test_cli_tool_complete_selection_requires_core_ancestors",
+    "test_cli_tool_duplicate_files_and_shared_ancestors_refuse",
+    "test_cli_tool_install_rules_preserve_components_bytes_and_executable_policy",
+    "test_cli_tool_selection_and_actual_xtrace_guard_leave_no_unselected_entries"
+  ],
+  "source_input_count": 51,
+  "baseline_exact_git_blobs": 50,
+  "new_guest_files": 5,
+  "guest_component": "cli",
+  "guest_policy": {
+    "uid": 0,
+    "gid": 0,
+    "mode": "0755",
+    "type": "file"
+  },
+  "native_mode_changes": [],
+  "new_ancestors": [],
+  "developer_clt_scope": false,
+  "runner_and_registries_edited_by_this_unit": false,
+  "requested_runner_inputs": "requested-runner-inputs.json",
+  "git_index_modified_by_this_agent": false,
+  "committed_or_pushed_by_this_agent": false
+}

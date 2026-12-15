@@ -1,0 +1,141 @@
+# Explicit metadata for installed resource families
+
+`darling_declare_guest_resource_metadata(FAMILY <name> COMPONENT <component>)`
+attaches authored guest metadata to the existing, selected resource producers.
+The caller passes its actual installation component immediately before adding
+the producer. The wrapper does not install resource files, change the producer
+or derive guest ownership and permissions from native filesystem observations.
+
+## Selected outputs and policy
+
+| Family | Files | Directories | Links | Total | Current normal CLI component |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Vim runtime, vimrc and manual | 1,939 | 78 | 0 | 2,017 | `cli_python_common` |
+| zsh shared functions, help and scripts directory | 1,237 | 5 | 17 | 1,259 | `system` |
+| libc locale data | 418 | 441 | 824 | 1,683 | `core` |
+| curl manuals | 497 | 0 | 0 | 497 | `cli` |
+| groff static content and manual aliases | 369 | 33 | 3 | 405 | `cli` |
+| file magic data and manuals | 323 | 2 | 0 | 325 | `cli` |
+| **New declarations** | **4,783** | **559** | **844** | **6,186** | |
+
+All declarations explicitly select guest UID/GID `0:0`. Directories use `0755`,
+ordinary resource files use `0644`, and symbolic links use `0777` with their
+exact literal target text. Eleven named groff scripts use explicit `0755`:
+
+- `usr/bin/{afmtodit,gdiffmk,grog,groffer,mmroff,neqn,nroff}`
+- `usr/lib/groff/groffer/groffer2.sh`
+- `usr/share/groff/1.19.2/font/devdvi/generate/CompileFonts`
+- `usr/share/groff/1.19.2/font/devps/generate/{afmname,symbol.sed}`
+
+That list is guest policy, checked by the verifier against the inventory. Source
+Git modes bind the committed source objects; native modes are independent.
+For example, zsh functions remain guest data even when their committed blobs
+carry an executable mode. groff's unchanged `USE_SOURCE_PERMISSIONS` rule still
+controls the ordinary native install, independently of its guest declarations.
+
+The named shared ancestors already have declaration owners. The families do
+not redeclare those parents. Vim's manual is copied to two separate regular
+paths by the existing producer; equal bytes do not imply a hard-link group.
+
+## Selection and component ownership
+
+Root calls follow the existing Mach-O and component selection. Vim's runtime
+and vimrc inherit the enclosing component independently of its executable
+child. The wrapper captures that component; it does not hardcode `cli`.
+The zsh call stays inside the existing `COMPONENT_system` branch, and curl,
+groff and file calls stay inside `COMPONENT_cli`. Locale and file-magic
+declarations also follow their producers' `DARLING_NO_EXECUTABLES` conditions.
+Curl manuals and groff static content retain their existing independent
+installation behavior when executable construction is disabled.
+
+Arguments are strict `FAMILY` and `COMPONENT` pairs. Unsupported families,
+invalid components and duplicate declarations fail configuration. Disabled
+families need no materialized data. There is no production source-directory
+or inventory override.
+
+## Source contracts
+
+Each checked-in JSON inventory under `cmake/resource-source-inventories` lists
+the selected source trees, bound producer and provenance inputs, explicit
+output paths and kinds, copied link targets, known exclusions and shared
+ancestors. The inventory is authored from the pinned Git objects. Configuration
+and installation need only the corresponding source archive, not Git.
+
+`verify-resource-source.py` reconstructs each recorded Git tree, checks exact
+selected source membership and validates every regular file or literal link
+against its recorded SHA-256, Git blob ID and size. It opens source ancestors
+without following symlinks, refuses unsupported kinds and unknown children,
+and checks file stability during each bounded read. Only after the whole
+family verifies does it emit calls to the existing declaration API.
+
+The zsh help aliases match the exact rows in its bound `help.txt`. groff's
+three aliases are explicitly listed and bound to the unchanged CMake producer.
+The actual-producer fixture verifies those literal `InstallSymlink` outputs.
+Curl's excluded files are the explicitly recorded source entries outside its
+two selected `.3` globs; a newly observed source name never gains metadata.
+
+The verifier accepts at most 4,096 source entries and 4,096 output records per
+family, 2 MiB per JSON inventory, 8 MiB per source file and 64 MiB of source
+bytes per family. Source names retain the existing 4,095-byte and 64-level
+bounds. The separate 8 MiB source bound accommodates the pinned 6,649,560-byte
+compiled magic database; it does not increase the JSON or whole-image bounds.
+Every source read is further bounded by that entry's exact declared size.
+
+The source commit is provenance recorded during inventory authoring. Checking
+selected trees, blobs and producer bytes from an archive does not authenticate
+an entire commit graph. Integration evidence additionally binds the selected
+submodule pins and their clean state.
+
+Configuration records verifier and inventory hashes and emits an install guard
+under the same component before the selected producer. Installation refuses
+changed verifier/inventory bytes and rechecks that family's source contract.
+A damaged unselected family does not block another component's install.
+
+These are ordinary build checks. Verification and the later producer copy
+are not atomic, and failure may leave earlier unrelated installation outputs.
+The checks do not establish native backing protection or runtime authority.
+Complete-image validation still checks the staged namespace and payloads
+independently, including extra outputs outside the selected source scopes.
+
+## Verification
+
+Run the bounded actual-producer driver from the repository root:
+
+```sh
+python3 -I -B tests/guest-resource-metadata.py -v
+```
+
+The driver reuses the ordinary declaration and complete-envelope APIs. It
+includes each unchanged selected producer, suppresses only unrelated target
+construction and compiler detection, and installs privately through `DESTDIR`
+with a prefix containing spaces. Nothing installed is executed.
+
+The all-family fixture has 6,195 non-root entries: 6,186 new declarations plus
+nine already-owned parents. It compares native bytes, kinds, modes and literal
+links with an unchanged-producer baseline and checks full and component-only
+catalogs. It completes the exact fixture envelope and refuses added paths,
+modified payloads and rewritten link targets. Additional controls cover source
+membership and kind changes, post-configuration mutations, disabled producers,
+inherited Vim components, explicit executable policy, inventory drift and
+finite input bounds. All runtime qualification flags remain false.
+
+Test-only environment controls are `CMAKE`,
+`DARLING_RESOURCE_POLICY_SOURCE_ROOT` for an exact previous root's integration
+hooks, `DARLING_RESOURCE_SOURCE_ROOT` for exact producer inputs, and
+`DARLING_RESOURCE_METADATA_EVIDENCE` for retained command logs. Final integration
+clears source overrides and binds the actual selected inputs. The previous-root
+comparison exercises its integration hooks with the current helper and pinned
+producers; it does not qualify an entire previous source tuple.
+
+## Provenance
+
+The mappings follow these public, unchanged Darling producer commits and their
+declared licenses. No installed Apple implementation, restricted source or
+native owner/mode inference is used:
+
+- [Vim](https://github.com/darlinghq/darling-vim/tree/7f8da1dd66fc8f0654ebfa597b6013c8cf15185a): root and runtime CMake producers, selected runtime trees, explicit leaves, `local/vimrc` and `LICENSE`.
+- [zsh](https://github.com/darlinghq/darling-zsh/tree/e1a4d4f4d228e97e6e92e1e87832a39339717ef8): root producer, selected function/help trees, `help.txt`, `README.md` and `zsh/LICENCE`.
+- [Libc](https://github.com/darlinghq/darling-Libc/tree/9f761b94f48513692bb0dd7c30b948ceb7bd6843): root and locale producers, `darling/assets/locale` and `APPLE_LICENSE`.
+- [curl](https://github.com/darlinghq/darling-curl/tree/098513685a84ac6a7c1500ef448017b265694e20): root producer, selected manual tree and two explicit manuals, and `curl/COPYING`.
+- [groff](https://github.com/darlinghq/darling-groff/tree/10dd5a6be4915a99065bc15dfc6b6b1e9e1a2714): root producer, `gen/usr`, `groff/COPYING` and `groff/LICENSE`.
+- [file](https://github.com/darlinghq/darling-file/tree/c6ee65265d253d24b1a496f8ca54b5e449fe108c): selected producer, magic source tree, committed database/manuals and `file/COPYING`.

@@ -1,0 +1,12 @@
+{
+  "log_sha256": "ab79ed967d69e0d47d1fbd2c86ecaf0fe1c68dc1a0b3abc26a1a99f3e74a079b",
+  "historical_first_error_line": 1712,
+  "historical_excerpt_is_compiler_error": false,
+  "historical_match": "Objective-C selector parameter named error: in warning context",
+  "actual_first_error_line": 39149,
+  "actual_first_error": "/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkLib.h:32:10: fatal error: 'IOKit/network/IONetworkData.h' file not found",
+  "preserved_original_receipt": true,
+  "source_changed": false,
+  "status": "build_failed",
+  "exit_code": 2
+}

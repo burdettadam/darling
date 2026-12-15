@@ -1,0 +1,34 @@
+{
+  "debhelper-staging.log": {
+    "sha256": "dddf98489fac08737a4788acaf7979d34a369f92695fd3b2991dceb5019f617e",
+    "size": 22
+  },
+  "native-trigger-observations.json": {
+    "sha256": "79fc657cb27220c5ba9b7ec80322b69467685ff394e25a792417fd23360cb345",
+    "size": 60637
+  },
+  "package-metadata.log": {
+    "sha256": "16b1d7dce27f0bc899f4522c5ae8444a9269c1b4fb9f07ff2b7234af268d1b42",
+    "size": 124
+  },
+  "package-triggers.log": {
+    "sha256": "f99f70648e000c126c35079341f01c920e7bf9d91d0351b6ac65dfa4cf53b033",
+    "size": 948
+  },
+  "payload-regression.log": {
+    "sha256": "d135f519a3710036397d1c5abc555a0dbaa75098525f6f764d008f9556e23144",
+    "size": 131
+  },
+  "report.json": {
+    "sha256": "d30592fcaabb0cdccf1041fcbe0595fe56ae49b1db9b8bfacd7d0199bee9ac9e",
+    "size": 1385
+  },
+  "root-ownership-unavailable.json": {
+    "sha256": "733eac9ea808ad49a931e9604a9a47631c3e64c6058245985c83f8f40bfaab4d",
+    "size": 438
+  },
+  "sources.json": {
+    "sha256": "35b321192009d33ffab5fd6f1633d14dc73482920a6ce8c1fb0bb409c492e7ca",
+    "size": 1504
+  }
+}

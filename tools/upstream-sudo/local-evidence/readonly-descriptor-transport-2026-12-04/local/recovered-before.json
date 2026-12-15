@@ -1,0 +1,22 @@
+{
+  "checkout": "/workspace/scratch/5ab327458473/darlingserver-descriptor-transport",
+  "files": {
+    "internal-include/darlingserver/call.hpp": {
+      "bytes": 2951,
+      "sha256": "39a8671eeeaa967ceb5318b8016341bc9ae8af3e261cbddd6a2803bd1fb648d5"
+    },
+    "scripts/generate-rpc-wrappers.py": {
+      "bytes": 72948,
+      "sha256": "9d040e27a881a478caf95c047f351fa2b5b7c95533b2ec76b0c61466803b18da"
+    },
+    "src/call.cpp": {
+      "bytes": 72705,
+      "sha256": "cfa344b907bf92988e1f4b15db7ac2402d4f1d63a66e5949de1a54afc15f0575"
+    },
+    "tests/host/call_stubs.hpp": {
+      "bytes": 12368,
+      "sha256": "53a00c03de0cebadfdba96ecac1e61ec8eaf848966babe8a78c2931a19f2f965"
+    }
+  },
+  "head": "6cea720693d667e5ec55ab7be7a8c2b06beb0db1"
+}

@@ -1,0 +1,22 @@
+{
+  "changed_paths": [
+    "crates/composefs/src/mount.rs"
+  ],
+  "erofs_source_fd_required": true,
+  "format": 1,
+  "optional_features": [],
+  "original_files": {
+    "crates/composefs/src/mount.rs": "ebe93122a116702385c19c4948a2499228ec969d3a5c3f3b874ba5ffbe770a33"
+  },
+  "patch_sha256": "1bf1400544a9b124b9024654d87e04a6e51c4ea04cb85873d2b1c3c0056cc5d9",
+  "patched_files": {
+    "crates/composefs/src/mount.rs": "08553ccced54616d2f8a24e9e26f3a14f461364a63783c247827eb779e1f7e3b"
+  },
+  "patched_tree": "635675f725ce05ad24f6f2accbbbc851db17720f",
+  "source_bytes": 3641398,
+  "source_digest": "3499b00d2f86d75be386ad61a3da9c00995cde39d5ab15de07949d9f27adb8f9",
+  "tracked_files": 295,
+  "upstream_revision": "9e20e108876790b34500e24607a76ff2e5377fc5",
+  "upstream_tree": "7f3394f71441abec6b9d810093943064969cb8b5",
+  "upstream_url": "https://github.com/composefs/composefs-rs"
+}

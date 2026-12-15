@@ -1,0 +1,17 @@
+[100%] Generating generated/ordinary_lifetime.inc
+[100%] Building CXX object server-tests/CMakeFiles/dserver_ordinary_lifetime_test.dir/host/ordinary_lifetime_test.cpp.o
+In file included from /workspace/scratch/79e0bb195ad2/ordinary-lifetime-fixture-evidence/cmake-source/layout/src/external/darlingserver/tests/host/ordinary_lifetime_test.cpp:265:
+/workspace/scratch/79e0bb195ad2/ordinary-lifetime-fixture-evidence/cmake-build/server-tests/generated/ordinary_lifetime.inc: In member function ‘void DarlingServer::Process::notifyDead()’:
+/workspace/scratch/79e0bb195ad2/ordinary-lifetime-fixture-evidence/cmake-build/server-tests/generated/ordinary_lifetime.inc:75:37: error: ‘ProcessState’ is not a member of ‘DarlingServer::Filesystem’
+   75 |         std::shared_ptr<Filesystem::ProcessState> retiredFilesystem;
+      |                                     ^~~~~~~~~~~~
+/workspace/scratch/79e0bb195ad2/ordinary-lifetime-fixture-evidence/cmake-build/server-tests/generated/ordinary_lifetime.inc:75:49: error: template argument 1 is invalid
+   75 |         std::shared_ptr<Filesystem::ProcessState> retiredFilesystem;
+      |                                                 ^
+/workspace/scratch/79e0bb195ad2/ordinary-lifetime-fixture-evidence/cmake-build/server-tests/generated/ordinary_lifetime.inc:98:47: error: ‘_developmentFilesystem’ was not declared in this scope
+   98 |                 retiredFilesystem = std::move(_developmentFilesystem);
+      |                                               ^~~~~~~~~~~~~~~~~~~~~~
+gmake[3]: *** [server-tests/CMakeFiles/dserver_ordinary_lifetime_test.dir/build.make:86: server-tests/CMakeFiles/dserver_ordinary_lifetime_test.dir/host/ordinary_lifetime_test.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:1679: server-tests/CMakeFiles/dserver_ordinary_lifetime_test.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:1686: server-tests/CMakeFiles/dserver_ordinary_lifetime_test.dir/rule] Error 2
+gmake: *** [Makefile:693: dserver_ordinary_lifetime_test] Error 2

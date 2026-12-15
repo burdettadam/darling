@@ -1,0 +1,86 @@
+{
+  "root_head": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "path": "src/external/architecture",
+  "pin": "63162c4744e9bd07673d4c29f8825f105f670e44",
+  "url": "https://github.com/darlinghq/darling-architecture.git",
+  "time_utc": "2026-12-03T17:23:17.527842+00:00",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "--quiet",
+        "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/architecture"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/darlinghq/darling-architecture.git"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "fetch",
+        "--quiet",
+        "--filter=blob:none",
+        "--depth=1",
+        "--no-tags",
+        "origin",
+        "63162c4744e9bd07673d4c29f8825f105f670e44"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--quiet",
+        "--detach",
+        "63162c4744e9bd07673d4c29f8825f105f670e44"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "purpose": "Declared transitive SDK and native mldr/coredump header provider",
+  "code_changes": false,
+  "system_installation": false,
+  "guest_execution": false,
+  "head": "63162c4744e9bd07673d4c29f8825f105f670e44",
+  "tree": "6d31151d1677f24fcaca941067cf3bf40e549fa8",
+  "status": "",
+  "tracked_files": [
+    ".gitignore",
+    "APPLE_LICENSE",
+    "Makefile",
+    "README.md",
+    "alignment.h",
+    "arm/asm_help.h",
+    "arm/byte_order.h",
+    "arm/cframe.h",
+    "arm/reg_help.h",
+    "byte_order.h",
+    "i386/alignment.h",
+    "i386/asm_help.h",
+    "i386/byte_order.h",
+    "i386/cpu.h",
+    "i386/desc.h",
+    "i386/fpu.h",
+    "i386/frame.h",
+    "i386/io.h",
+    "i386/pio.h",
+    "i386/reg_help.h",
+    "i386/sel.h",
+    "i386/table.h",
+    "i386/tss.h"
+  ],
+  "completed": true,
+  "sdk_header_resolves": true,
+  "seconds": 10.016
+}

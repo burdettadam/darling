@@ -18,7 +18,13 @@ include_directories(
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fblocks -include ${CMAKE_SOURCE_DIR}/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/fileport.h")
 
+# The bootstrap and job interface is what ppc tasks reach too: their requests have the data in their byte order, which
+# the server stubs convert as the message's NDR record tells
+if (DARLING_PPC)
+	set(MIG_CHECK_NDR 1)
+endif ()
 mig(job.defs)
+unset(MIG_CHECK_NDR)
 mig(helper.defs)
 mig(internal.defs)
 mig(job_forward.defs)
@@ -56,4 +62,5 @@ add_darling_executable(launchd ${launchd_sources})
 target_link_libraries(launchd bsm.0)
 
 install(TARGETS launchd DESTINATION libexec/darling/sbin)
+darling_declare_guest_metadata(PATH sbin/launchd TYPE file UID 0 GID 0 MODE 0755 COMPONENT core)
 

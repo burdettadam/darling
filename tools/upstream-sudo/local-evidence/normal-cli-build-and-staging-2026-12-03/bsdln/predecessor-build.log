@@ -1,0 +1,32 @@
+Change Dir: '/workspace/scratch/77906fa79d60/normal-cli-build'
+
+Run Build Command(s): /workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile -j2 bsdln
+/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -P /workspace/scratch/77906fa79d60/normal-cli-build/CMakeFiles/VerifyGlobs.cmake
+/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -S/workspace/scratch/77906fa79d60/normal-cli-source -B/workspace/scratch/77906fa79d60/normal-cli-build --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/gmake  -f CMakeFiles/Makefile2 bsdln
+gmake[1]: Entering directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -P /workspace/scratch/77906fa79d60/normal-cli-build/CMakeFiles/VerifyGlobs.cmake
+/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -S/workspace/scratch/77906fa79d60/normal-cli-source -B/workspace/scratch/77906fa79d60/normal-cli-build --check-build-system CMakeFiles/Makefile.cmake 0
+/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -E cmake_progress_start /workspace/scratch/77906fa79d60/normal-cli-build/CMakeFiles 0
+/usr/bin/gmake  -f CMakeFiles/Makefile2 src/bsdln/CMakeFiles/bsdln.dir/all
+gmake[2]: Entering directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+/usr/bin/gmake  -f src/bsdln/CMakeFiles/bsdln.dir/build.make src/bsdln/CMakeFiles/bsdln.dir/depend
+gmake[3]: Entering directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+cd /workspace/scratch/77906fa79d60/normal-cli-build && /workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake -E cmake_depends "Unix Makefiles" /workspace/scratch/77906fa79d60/normal-cli-source /workspace/scratch/77906fa79d60/normal-cli-source/src/bsdln /workspace/scratch/77906fa79d60/normal-cli-build /workspace/scratch/77906fa79d60/normal-cli-build/src/bsdln /workspace/scratch/77906fa79d60/normal-cli-build/src/bsdln/CMakeFiles/bsdln.dir/DependInfo.cmake "--color="
+gmake[3]: Leaving directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+/usr/bin/gmake  -f src/bsdln/CMakeFiles/bsdln.dir/build.make src/bsdln/CMakeFiles/bsdln.dir/build
+gmake[3]: Entering directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+Building C object src/bsdln/CMakeFiles/bsdln.dir/ln.c.o
+cd /workspace/scratch/77906fa79d60/normal-cli-build/src/bsdln && /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang   -Wno-nullability-completeness -Wno-deprecated-declarations -Wno-availability -Wno-expansion-to-defined -Wno-elaborated-enum-base -Wno-undef-prefix -Wno-error=implicit-function-declaration -Wno-error=implicit-int -Wno-error=int-conversion -Wno-error=incompatible-function-pointer-types -O3  -MD -MT src/bsdln/CMakeFiles/bsdln.dir/ln.c.o -MF CMakeFiles/bsdln.dir/ln.c.o.d -o CMakeFiles/bsdln.dir/ln.c.o -c /workspace/scratch/77906fa79d60/normal-cli-source/src/bsdln/ln.c
+/workspace/scratch/77906fa79d60/normal-cli-source/src/bsdln/ln.c:45:10: fatal error: 'bsd/string.h' file not found
+   45 | #include <bsd/string.h>
+      |          ^~~~~~~~~~~~~~
+1 error generated.
+gmake[3]: *** [src/bsdln/CMakeFiles/bsdln.dir/build.make:79: src/bsdln/CMakeFiles/bsdln.dir/ln.c.o] Error 1
+gmake[3]: Leaving directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+gmake[2]: *** [CMakeFiles/Makefile2:12897: src/bsdln/CMakeFiles/bsdln.dir/all] Error 2
+gmake[2]: Leaving directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+gmake[1]: *** [CMakeFiles/Makefile2:12904: src/bsdln/CMakeFiles/bsdln.dir/rule] Error 2
+gmake[1]: Leaving directory '/workspace/scratch/77906fa79d60/normal-cli-build'
+gmake: *** [Makefile:206: bsdln] Error 2
+

@@ -5,7 +5,8 @@
 # Usage: installer.sh build DIR              make the test packages in DIR
 #        installer.sh run DIR [installer]    install them (installer from PATH by default)
 # The packages are flat packages made with bsdtar (xar container, gzip'd odc
-# cpio payload). Building needs a bsdtar with xar support, which the Darling
+# cpio payload), and packages in the bundle format of Mac OS X 10.1 to 10.4
+# (a directory with Contents/Info.plist and a gzip'd odc cpio Archive.pax.gz). Building needs a bsdtar with xar support, which the Darling
 # guest lacks, so build on the host and run in the guest (on macOS both steps
 # work). Expectations come from the documented behaviour of installer(8) and
 # the package format; they are not tied to any application.
@@ -26,7 +27,7 @@ pkgxar() {
 <?xml version="1.0" encoding="utf-8"?>
 <pkg-info format-version="2" identifier="$id" version="1.0" install-location="/" auth="root">
 <payload installKBytes="1" numberOfFiles="1"/>
-$([ -n "$scripts" ] && echo '<scripts><postinstall file="./postinstall"/><postupgrade file="./postinstall"/></scripts>')
+$([ -n "$scripts" ] && { if [ -f "$scripts/preinstall" ]; then echo '<scripts><preinstall file="./preinstall"/><postinstall file="./postinstall"/></scripts>'; else echo '<scripts><postinstall file="./postinstall"/><postupgrade file="./postinstall"/></scripts>'; fi; })
 </pkg-info>
 EOF
 	if [ -n "$scripts" ]; then
@@ -36,6 +37,32 @@ EOF
 		(cd "$w" && bsdtar --format xar --options xar:compression=none -cf "$DIR/$name.pkg" PackageInfo Payload) || exit 2
 	fi
 	rm -rf "$w"
+}
+
+# pkgbundle NAME INFO-PLIST-KEYS [SCRIPTS-DIR]: a package in the bundle format, DIR/NAME.pkg, with
+# ./payload.gz as Contents/Archive.pax.gz, the scripts and an English Description.plist and ReadMe
+pkgbundle() {
+	local name=$1 keys=$2 scripts=$3 b="$DIR/$1.pkg"
+	rm -rf "$b"
+	mkdir -p "$b/Contents/Resources/English.lproj" || exit 2
+	cat > "$b/Contents/Info.plist" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+$keys
+</dict>
+</plist>
+EOF
+	printf 'pmkrpkg1' > "$b/Contents/PkgInfo"
+	cp payload.gz "$b/Contents/Archive.pax.gz"
+	cat > "$b/Contents/Resources/English.lproj/Description.plist" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict><key>IFPkgDescriptionTitle</key><string>Bundle $name</string></dict>
+</plist>
+EOF
+	echo "Read me" > "$b/Contents/Resources/English.lproj/ReadMe.txt"
+	[ -n "$scripts" ] && cp -p "$scripts"/* "$b/Contents/Resources/"
 }
 
 if [ "$MODE" = build ]; then
@@ -69,6 +96,35 @@ if [ "$MODE" = build ]; then
 	chmod 644 scripts-src/postinstall
 	bsdtar --format odc -cf - -C root . | gzip > payload.gz
 	pkgxar badscript org.darling.test.badscript scripts-src
+
+	# a flat package whose scripts are only preinstall and postinstall (the flat format has no
+	# preupgrade or postupgrade): both run again when the package is installed over itself
+	mkdir scripts-upg
+	printf '#!/bin/sh\necho pre >> "$3/upgrade.log"\nexit 0\n' > scripts-upg/preinstall
+	printf '#!/bin/sh\necho post >> "$3/upgrade.log"\nexit 0\n' > scripts-upg/postinstall
+	chmod 755 scripts-upg/preinstall scripts-upg/postinstall
+	bsdtar --format odc -cf - -C root . | gzip > payload.gz
+	pkgxar upgrade org.darling.test.upgrade scripts-upg
+
+	# packages in the bundle format: scripts run in place (from Contents/Resources) with the package
+	# path as $1; preupgrade and postupgrade replace preinstall and postinstall on an upgrade
+	mkdir scripts-bundle
+	for s in preinstall preupgrade postinstall postupgrade postflight; do
+		printf '#!/bin/sh\necho "%s $1 $(pwd)" >> "$3/bundle.log"\nexit 0\n' "$s" > scripts-bundle/$s
+	done
+	chmod 755 scripts-bundle/*
+	bsdtar --format odc -cf - -C root . | gzip > payload.gz
+	pkgbundle bundle "<key>CFBundleIdentifier</key><string>org.darling.test.bundle</string>
+<key>CFBundleShortVersionString</key><string>1.2</string>
+<key>IFPkgFlagDefaultLocation</key><string>/Library/BundleTest</string>
+<key>IFPkgFlagInstalledSize</key><integer>7</integer>
+<key>IFPkgFlagAuthorizationAction</key><string>AdminAuthorization</string>" scripts-bundle
+	# an older layout: no identifier, the payload and sizes in Resources, named after the package
+	pkgbundle oldbundle "<key>IFMajorVersion</key><integer>1</integer><key>IFMinorVersion</key><integer>0</integer>"
+	mv "$DIR/oldbundle.pkg/Contents/Archive.pax.gz" "$DIR/oldbundle.pkg/Contents/Resources/oldbundle.pax.gz"
+	printf 'NumFiles 0\nInstalledSize 3\nCompressedSize 0\n' > "$DIR/oldbundle.pkg/Contents/Resources/oldbundle.sizes"
+	# a directory named like a package that is none
+	rm -rf "$DIR/notapackage.pkg"; mkdir -p "$DIR/notapackage.pkg/Contents"
 
 	# a product archive: choices with literal-boolean and JavaScript conditions
 	mkdir product && cd product || exit 2
@@ -159,6 +215,37 @@ EOF2
 
 	sed -e "s/'Fatal'/'Warn'/" -e 's|<title>Check</title>|<title>Check warn</title>|' Distribution > Distribution.warn && mv Distribution.warn Distribution
 	bsdtar --format xar --options xar:compression=none -cf "$DIR/checkwarn.pkg" Distribution default.pkg || exit 2
+	# the check written as a statement ("mustFail();"), as in many product archives
+	sed -e "s/'Warn'/'Fatal'/" -e 's|installation-check script="mustFail()"|installation-check script="mustFail();"|' -e 's|<title>Check warn</title>|<title>Check statement</title>|' Distribution > Distribution.stmt && mv Distribution.stmt Distribution
+	bsdtar --format xar --options xar:compression=none -cf "$DIR/checkstmt.pkg" Distribution default.pkg || exit 2
+	cd ..
+
+	# conditions whose value is a number: the value decides (observed on macOS 26.7.3)
+	mkdir numcond && cd numcond || exit 2
+	for c in a b c d e; do
+		cp -R ../product/default.pkg "$c.pkg"
+		sed -i.bak "s/org.darling.test.default/org.darling.test.$c/" "$c.pkg/PackageInfo" && rm "$c.pkg/PackageInfo.bak"
+		rm -rf "$c.pkg/Payload"; mkdir "root-$c"; echo "$c" > "root-$c/$c.txt"
+		bsdtar --format odc -cf - -C "root-$c" . | gzip > "$c.pkg/Payload"
+	done
+	cat > Distribution <<'EOF2'
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+<title>Numbers</title>
+<choices-outline><line choice="a"/><line choice="b"/><line choice="c"/><line choice="d"/><line choice="e"/></choices-outline>
+<choice id="a" title="A"><pkg-ref id="org.darling.test.a"/></choice>
+<choice id="b" title="B" selected="choices.a.selected || choices.c.selected"><pkg-ref id="org.darling.test.b"/></choice>
+<choice id="c" title="C" selected="0"><pkg-ref id="org.darling.test.c"/></choice>
+<choice id="d" title="D" selected="1"><pkg-ref id="org.darling.test.d"/></choice>
+<choice id="e" title="E" selected="choices.c.selected || choices.c.selected"><pkg-ref id="org.darling.test.e"/></choice>
+<pkg-ref id="org.darling.test.a" installKBytes="1">#a.pkg</pkg-ref>
+<pkg-ref id="org.darling.test.b" installKBytes="1">#b.pkg</pkg-ref>
+<pkg-ref id="org.darling.test.c" installKBytes="1">#c.pkg</pkg-ref>
+<pkg-ref id="org.darling.test.d" installKBytes="1">#d.pkg</pkg-ref>
+<pkg-ref id="org.darling.test.e" installKBytes="1">#e.pkg</pkg-ref>
+</installer-gui-script>
+EOF2
+	bsdtar --format xar --options xar:compression=none -cf "$DIR/numcond.pkg" Distribution *.pkg || exit 2
 	cd ..
 	exit 0
 fi
@@ -194,6 +281,37 @@ if [ ! -e "$DIR/victim" ]; then pass "a regular file replaces an earlier link in
 
 mkdir dst4
 nt "a script that cannot be executed fails the install" "$INSTALLER" -pkg "$DIR/badscript.pkg" -target "$T/dst4"
+
+# ---- packages in the bundle format -------------------------------------------
+B="$DIR/bundle.pkg"
+"$INSTALLER" -pkginfo -verbose -pkg "$B" > bundleinfo.out 2>&1
+grep -q '^Size  *: 7 KB$' bundleinfo.out && pass "bundle: the size comes from IFPkgFlagInstalledSize" || fail "bundle: the size comes from IFPkgFlagInstalledSize"
+grep -q '^Must Authenticate : YES$' bundleinfo.out && pass "bundle: AdminAuthorization needs authentication" || fail "bundle: AdminAuthorization needs authentication"
+# receipts outlive the test: a first install must not find one from an earlier run
+pkgutil --forget org.darling.test.bundle >/dev/null 2>&1
+pkgutil --forget oldbundle >/dev/null 2>&1
+mkdir dstb
+t "bundle: installs" "$INSTALLER" -pkg "$B" -target "$T/dstb"
+eq "bundle: the payload goes to IFPkgFlagDefaultLocation" "$(cat dstb/Library/BundleTest/dir/file 2>/dev/null)" data
+eq "bundle: file mode is kept" "$(stat -f '%Lp' dstb/Library/BundleTest/dir/file 2>/dev/null)" 640
+eq "bundle: preinstall, postinstall and postflight run on a first install" "$(cut -d' ' -f1 dstb/bundle.log 2>/dev/null | tr '\n' ' ')" "preinstall postinstall postflight "
+eq "bundle: scripts get the package path" "$(cut -d' ' -f2 dstb/bundle.log 2>/dev/null | sort -u)" "$(cd "$B" && pwd -P)"
+eq "bundle: scripts run in Contents/Resources" "$(cut -d' ' -f3 dstb/bundle.log 2>/dev/null | sort -u)" "$(cd "$B/Contents/Resources" && pwd -P)"
+rm -f dstb/bundle.log
+t "bundle: installs again as an upgrade" "$INSTALLER" -pkg "$B" -target "$T/dstb"
+eq "bundle: preupgrade and postupgrade replace preinstall and postinstall on an upgrade" "$(cut -d' ' -f1 dstb/bundle.log 2>/dev/null | tr '\n' ' ')" "preupgrade postupgrade postflight "
+pkgutil --pkgs 2>/dev/null | grep -qx org.darling.test.bundle && pass "bundle: the receipt has CFBundleIdentifier" || fail "bundle: the receipt has CFBundleIdentifier"
+mkdir dstob
+t "bundle: an older layout installs" "$INSTALLER" -pkg "$DIR/oldbundle.pkg" -target "$T/dstob"
+eq "bundle: an older layout's payload is Resources/<name>.pax.gz" "$(cat dstob/dir/file 2>/dev/null)" data
+eq "bundle: an older layout's size is from Resources/<name>.sizes" "$("$INSTALLER" -pkginfo -verbose -pkg "$DIR/oldbundle.pkg" 2>&1 | sed -n 's/^Size  *: //p')" "3 KB"
+pkgutil --pkgs 2>/dev/null | grep -qx oldbundle && pass "bundle: without an identifier the receipt has the package name" || fail "bundle: without an identifier the receipt has the package name"
+nt "a directory that is no package is refused" "$INSTALLER" -pkg "$DIR/notapackage.pkg" -target "$T/dstob"
+
+mkdir dst4u
+t "a package with preinstall and postinstall scripts installs" "$INSTALLER" -pkg "$DIR/upgrade.pkg" -target "$T/dst4u"
+t "the same package installs again as an upgrade" "$INSTALLER" -pkg "$DIR/upgrade.pkg" -target "$T/dst4u"
+eq "preinstall and postinstall also run on an upgrade of a flat package" "$(tr '\n' ' ' < dst4u/upgrade.log 2>/dev/null)" "pre post pre post "
 
 # ---- information queries and command-line errors ----------------------
 # Expectations were observed on macOS 26 (x86_64) and also hold there.
@@ -270,6 +388,13 @@ if [ $jsc = yes ]; then
 	fi
 	"$INSTALLER" -pkg "$DIR/run.pkg" -target "$T/dst9" -showChoiceChangesXML < /dev/null > /dev/null 2>&1
 	[ ! -e dst9/run.log ] && pass "information queries never run programs" || fail "information queries never run programs"
+	mkdir dst12
+	"$INSTALLER" -pkg "$DIR/checkstmt.pkg" -target "$T/dst12" > stmt.out 2>&1
+	grep -qx 'installer: Needs a newer system' stmt.out && [ ! -e dst12/default.txt ] && pass "an installation-check written as a statement is evaluated" || fail "an installation-check written as a statement is evaluated"
+	mkdir dst13
+	"$INSTALLER" -pkg "$DIR/numcond.pkg" -target "$T/dst13" > numcond.out 2>&1
+	[ -e dst13/a.txt ] && [ -e dst13/b.txt ] && [ -e dst13/d.txt ] && pass "a condition that is the number 1 selects the choice" || fail "a condition that is the number 1 selects the choice"
+	[ ! -e dst13/c.txt ] && [ ! -e dst13/e.txt ] && pass "a condition that is the number 0 deselects the choice" || fail "a condition that is the number 0 deselects the choice"
 	[ -e dst8/default.txt ] && grep -qx 'installer: Warning: Needs a newer system' warn.out && pass "a check whose result type is Warn only warns" || fail "a check whose result type is Warn only warns"
 else
 	t "without JavaScriptCore an installation-check is skipped with a warning" "$INSTALLER" -pkg "$DIR/checkfail.pkg" -target "$T/dst7"

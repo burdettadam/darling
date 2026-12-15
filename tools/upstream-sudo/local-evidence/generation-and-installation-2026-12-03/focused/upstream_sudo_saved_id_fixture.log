@@ -1,0 +1,33 @@
+test_01_all_independent_synthetic_cases (__main__.Controls.test_01_all_independent_synthetic_cases) ... SAVED_IDS_SYNTHETIC_RESULT cases=18 checks=262 failures=0 preconditions=verified host_only=true
+ok
+test_02_unhooked_host_execution_fails_preconditions (__main__.Controls.test_02_unhooked_host_execution_fails_preconditions) ... ok
+test_03_invalid_id_and_argument_refusals (__main__.Controls.test_03_invalid_id_and_argument_refusals) ... ok
+test_04_installed_image_preconditions (__main__.Controls.test_04_installed_image_preconditions) ... ok
+test_05_runtime_and_entry_preconditions (__main__.Controls.test_05_runtime_and_entry_preconditions) ... ok
+test_06_reject_preserving_old_saved_authority (__main__.Controls.test_06_reject_preserving_old_saved_authority) ... ok
+test_07_reject_skipping_all_unchanged_saved_update (__main__.Controls.test_07_reject_skipping_all_unchanged_saved_update) ... ok
+test_08_reject_partial_real_update_on_denial (__main__.Controls.test_08_reject_partial_real_update_on_denial) ... ok
+test_09_reject_hidden_saved_change_on_denial (__main__.Controls.test_09_reject_hidden_saved_change_on_denial) ... ok
+test_10_reject_saved_only_real_authorization (__main__.Controls.test_10_reject_saved_only_real_authorization) ... ok
+test_11_reject_effective_only_saved_changes (__main__.Controls.test_11_reject_effective_only_saved_changes) ... ok
+test_12_reject_effective_only_real_changes (__main__.Controls.test_12_reject_effective_only_real_changes) ... ok
+test_13_reject_unrelated_effective_authority (__main__.Controls.test_13_reject_unrelated_effective_authority) ... ok
+test_14_reject_wrong_denial_errno (__main__.Controls.test_14_reject_wrong_denial_errno) ... ok
+test_15_reject_group_saved_changes_during_uid_drop (__main__.Controls.test_15_reject_group_saved_changes_during_uid_drop) ... ok
+test_16_fork_failure_is_not_success (__main__.Controls.test_16_fork_failure_is_not_success) ... ok
+test_17_zero_exit_without_receipt_is_not_success (__main__.Controls.test_17_zero_exit_without_receipt_is_not_success) ... ok
+test_18_nonzero_child_status_is_preserved (__main__.Controls.test_18_nonzero_child_status_is_preserved) ... ok
+test_19_child_signal_is_preserved (__main__.Controls.test_19_child_signal_is_preserved) ... ok
+test_20_child_alarm_is_enforced (__main__.Controls.test_20_child_alarm_is_enforced) ... ok
+test_21_parent_deadline_reaps_child_without_alarm (__main__.Controls.test_21_parent_deadline_reaps_child_without_alarm) ... ok
+test_22_parent_credential_isolation_is_checked (__main__.Controls.test_22_parent_credential_isolation_is_checked) ... ok
+test_23_cmake_discovers_only_the_independent_saved_gate (__main__.Controls.test_23_cmake_discovers_only_the_independent_saved_gate) ... ok
+test_24_cmake_rejects_missing_or_invalid_inputs (__main__.Controls.test_24_cmake_rejects_missing_or_invalid_inputs) ... ok
+test_25_ctest_cannot_accept_a_synthetic_all_pass (__main__.Controls.test_25_ctest_cannot_accept_a_synthetic_all_pass) ... ok
+test_26_ctest_missing_preconditions_is_execution_failure (__main__.Controls.test_26_ctest_missing_preconditions_is_execution_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 11.481s
+
+OK
+SAVED_ID_HOST_CONTROL_RESULT tests=26 failures=0 errors=0 skipped=0 guest_qualified=false

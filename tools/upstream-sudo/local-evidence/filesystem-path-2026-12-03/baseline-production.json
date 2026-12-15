@@ -1,0 +1,53 @@
+{
+  "revision": "46ca29cc770a4b3866ac5b885e122ad2891343f2",
+  "files": [
+    {
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "bytes": 5107,
+      "sha256": "348270179ea4229b1c99bdaaa248f586ea19a73e854aeca2d594207e3f3d70d8"
+    },
+    {
+      "path": "src/filesystem-authority.cpp",
+      "bytes": 42153,
+      "sha256": "bd27b04d46ab506548c0a9dc95135617e23721cea76e9680b94e79daf12041a5"
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-records.hpp",
+      "bytes": 3624,
+      "sha256": "3e78e044b3e5c9b26a1c3fa5cd5ebd64e866225306ded6a94446ed4eb0f3f071"
+    },
+    {
+      "path": "src/filesystem-records.cpp",
+      "bytes": 17947,
+      "sha256": "583bb6e78b149ae26a7fcf23124e6bf43767a697486a39294b839f26ef915005"
+    },
+    {
+      "path": "internal-include/darlingserver/utility.hpp",
+      "bytes": 452,
+      "sha256": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5"
+    },
+    {
+      "path": "src/utility.cpp",
+      "bytes": 625,
+      "sha256": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095"
+    }
+  ],
+  "fixture_files": [
+    {
+      "path": "filesystem_path_context_test.cpp",
+      "bytes": 11147,
+      "sha256": "7f01e6654be1187098c5a438ca924339d95830c7d02e5e33dc6308aff54d2609"
+    },
+    {
+      "path": "filesystem_path_support.hpp",
+      "bytes": 983,
+      "sha256": "d3ce09c547ca5bba0e7a0132c42cbc8ce7d71f9ee4912e61fbf4ed0ead8358dd"
+    },
+    {
+      "path": "filesystem_authority_support.hpp",
+      "bytes": 6049,
+      "sha256": "43552c20065de85f1395472c3320ac083837d049c4abf4b7732fe7e8e9fdf578"
+    }
+  ],
+  "mode": "same new public-contract fixture; legacy branch calls existing old APIs, no implementation copied"
+}

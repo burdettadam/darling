@@ -1,0 +1,12 @@
+test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family (__main__.RuntimeSupportMetadata.test_actual_all_selected_outputs_keep_native_policy_and_complete_exact_family) ... ok
+test_duplicate_and_invalid_component_refusals_are_retained (__main__.RuntimeSupportMetadata.test_duplicate_and_invalid_component_refusals_are_retained) ... ok
+test_inventory_duplicate_unsupported_kind_and_tree_mismatch_refuse (__main__.RuntimeSupportMetadata.test_inventory_duplicate_unsupported_kind_and_tree_mismatch_refuse) ... ok
+test_no_macho_configuration_emits_no_family_records (__main__.RuntimeSupportMetadata.test_no_macho_configuration_emits_no_family_records) ... ok
+test_renamed_or_versioned_mig_output_refuses_before_payload_publication (__main__.RuntimeSupportMetadata.test_renamed_or_versioned_mig_output_refuses_before_payload_publication) ... ok
+test_terminfo_install_rechecks_selected_source_before_copy (__main__.RuntimeSupportMetadata.test_terminfo_install_rechecks_selected_source_before_copy) ... ok
+test_terminfo_source_refuses_unlisted_missing_changed_and_symlink_objects (__main__.RuntimeSupportMetadata.test_terminfo_source_refuses_unlisted_missing_changed_and_symlink_objects) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 31.535s
+
+OK

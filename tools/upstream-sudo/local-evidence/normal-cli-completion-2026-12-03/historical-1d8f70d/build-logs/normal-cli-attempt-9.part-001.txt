@@ -1,0 +1,1799 @@
+ld: warning: static initializer found in 'CMakeFiles/IOKit.dir/hid.subproj/IOHIDEventSystemConnection.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/IOKit.dir/hid.subproj/IOHIDService.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/IOKit.dir/hid.subproj/IOHIDServiceClient.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+ld: warning: static initializer found in 'CMakeFiles/IOKit.dir/hid.subproj/IOHIDSession.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 82%] Built target IOKit
+[ 82%] Built target CFOpenDirectory
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_program.c.o
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_provider.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_program.c:39:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_program.c:39:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_provider.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_provider.h:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_provider.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_provider.h:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building CXX object src/external/darling-dmg/CMakeFiles/darling-dmg-mount.dir/src/main-mount.cpp.o
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_regset.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_regset.c:40:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_regset.c:40:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_string.c.o
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_strtab.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_strtab.c:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_strtab.c:33:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_subr.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_subr.c:41:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_subr.c:41:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_sugar.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_sugar.c:46:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.h:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_sugar.c:46:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.h:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_work.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_work.c:28:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_work.c:28:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/common/dt_xlator.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_xlator.c:37:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.h:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_xlator.c:37:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.h:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building CXX object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/apple/dt_ld.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/apple/dt_ld.cpp:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/apple/dt_ld.cpp:31:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+[ 82%] Linking CXX executable darling-dmg-mount
+[ 82%] Built target darling-dmg-mount
+[ 82%] Building CXX object src/external/darling-dmg/CMakeFiles/hdiutil.dir/src/main-hdiutil.cpp.o
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/apple/dt_module_apple.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/apple/dt_module_apple.c:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.h:30:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/apple/dt_module_apple.c:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_module.h:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/apple/dt_pid_apple.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/apple/dt_pid_apple.c:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_pid.h:34:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/apple/dt_pid_apple.c:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_pid.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/apple/dt_proc_apple.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/apple/dt_proc_apple.c:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/apple/dt_proc_apple.c:36:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/apple/dt_provider_apple.c.o
+[ 82%] Linking CXX executable hdiutil
+[ 82%] Built target hdiutil
+[ 82%] Building C object src/external/libxslt/CMakeFiles/exslt.dir/libxslt/libexslt/common.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/apple/dt_provider_apple.c:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/apple/dt_provider_apple.c:1:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/apple/dt_subr_apple.c.o
+[ 82%] Building C object src/external/libxslt/CMakeFiles/exslt.dir/libxslt/libexslt/crypto.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/apple/dt_subr_apple.c:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 82%] Building C object src/external/libxslt/CMakeFiles/exslt.dir/libxslt/libexslt/date.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/apple/dt_subr_apple.c:1:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libproc/libproc.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libproc/libproc.c:54:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/arm/dt_isadep.c.o
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/i386/dt_isadep.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/i386/dt_isadep.c:35:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/i386/dt_isadep.c:35:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/lib/libdtrace/i386/dis_tables.c.o
+[ 82%] Building C object src/external/libxslt/CMakeFiles/exslt.dir/libxslt/libexslt/dynamic.c.o
+[ 82%] Building C object src/external/libxslt/CMakeFiles/exslt.dir/libxslt/libexslt/exslt.c.o
+[ 82%] Building C object src/external/libxslt/CMakeFiles/exslt.dir/libxslt/libexslt/functions.c.o
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/compat/opensolaris/darwin_shim.c.o
+[ 82%] Building C object src/external/libxslt/CMakeFiles/exslt.dir/libxslt/libexslt/math.c.o
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/gen/libdtrace/lex.yy.c.o
+In file included from ../../lib/libdtrace/common/dt_lex.l:36:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from ../../lib/libdtrace/common/dt_lex.l:36:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+[ 82%] Building C object src/external/libxslt/CMakeFiles/exslt.dir/libxslt/libexslt/saxon.c.o
+[ 82%] Building C object src/external/libxslt/CMakeFiles/exslt.dir/libxslt/libexslt/sets.c.o
+[ 82%] Building C object src/external/libxslt/CMakeFiles/exslt.dir/libxslt/libexslt/strings.c.o
+2 warnings generated.
+[ 82%] Building C object src/external/dtrace/CMakeFiles/libdtrace.dir/gen/libdtrace/y.tab.c.o
+[ 82%] Linking C shared library libexslt.0.dylib
+[ 82%] Built target exslt
+In file included from ../../lib/libdtrace/common/dt_grammar.y:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:50:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 82%] Building C object src/external/IOKitTools/CMakeFiles/ioreg.dir/ioreg.tproj/ioreg.c.o
+In file included from ../../lib/libdtrace/common/dt_grammar.y:32:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dt_impl.h:746:1: warning: declaration does not declare anything [-Wmissing-declarations]
+  746 | extern int yydebug;             /* lex debugging */
+      | ^~~~~~~~~~
+2 warnings generated.
+[ 82%] Linking CXX shared library libdtrace.dylib
+[ 82%] Built target libdtrace
+[ 82%] Building C object src/external/IOKitTools/CMakeFiles/ioclasscount.dir/ioclasscount.tproj/ioclasscount.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitTools/ioclasscount.tproj/ioclasscount.c:36:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Kernel/IOKit/IOKitDebug.h:170:15: warning: declaration of 'struct IORegistryPlane' will not be visible outside of this function [-Wvisibility]
+  170 |         const struct IORegistryPlane * plane
+      |                      ^
+[ 82%] Linking C executable ioreg
+1 warning generated.
+[ 82%] Linking C executable ioclasscount
+[ 82%] Built target ioreg
+[ 82%] Built target ioclasscount
+[ 82%] Building C object src/external/IOKitTools/CMakeFiles/ioalloccount.dir/ioalloccount.tproj/ioalloccount.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/xcrun.dir/xcrun.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/xcselect/xcrun.c:36:47: warning: passing 'const char **' to parameter of type 'char **' discards qualifiers in nested pointer types [-Wincompatible-pointer-types-discards-qualifiers]
+   36 |         return xcselect_invoke_xcrun(tool, argc - 1, &argv[1], 0);
+      |                                                      ^~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/xcselect/include/xcselect.h:26:61: note: passing argument to parameter 'argv' here
+   26 | int xcselect_invoke_xcrun(const char* tool, int argc, char* argv[], int flags);
+      |                                                             ^
+1 warning generated.
+[ 83%] Linking C executable xcrun
+[ 83%] Linking C executable ioalloccount
+[ 83%] Built target xcrun
+[ 83%] Built target ioalloccount
+[ 83%] Building C object src/xcselect/CMakeFiles/xcode-select.dir/xcode-select.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/BuildStrings_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable BuildStrings
+[ 83%] Linking C executable xcode-select
+[ 83%] Built target BuildStrings_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/CpMac_shim.dir/xcrun-shim.c.o
+[ 83%] Built target xcode-select
+[ 83%] Building C object src/xcselect/CMakeFiles/DeRez_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable CpMac
+[ 83%] Linking C executable DeRez
+[ 83%] Built target CpMac_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/GetFileInfo_shim.dir/xcrun-shim.c.o
+[ 83%] Built target DeRez_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/MergePef_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable GetFileInfo
+[ 83%] Linking C executable MergePef
+[ 83%] Built target GetFileInfo_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/MvMac_shim.dir/xcrun-shim.c.o
+[ 83%] Built target MergePef_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/ResMerger_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable MvMac
+[ 83%] Linking C executable ResMerger
+[ 83%] Built target MvMac_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/Rez_shim.dir/xcrun-shim.c.o
+[ 83%] Built target ResMerger_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/RezDet_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable Rez
+[ 83%] Linking C executable RezDet
+[ 83%] Built target Rez_shim
+[ 83%] Built target RezDet_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/SetFile_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/RezWack_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable SetFile
+[ 83%] Linking C executable RezWack
+[ 83%] Built target SetFile_shim
+[ 83%] Built target RezWack_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/SplitForks_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/UnRezWack_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable UnRezWack
+[ 83%] Linking C executable SplitForks
+[ 83%] Built target SplitForks_shim
+[ 83%] Built target UnRezWack_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/as_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/ar_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable as
+[ 83%] Linking C executable ar
+[ 83%] Built target ar_shim
+[ 83%] Built target as_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/asa_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/bison_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable asa
+[ 83%] Linking C executable bison
+[ 83%] Built target asa_shim
+[ 83%] Built target bison_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/clang_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/clang++_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable clang
+[ 83%] Linking C executable clang++
+[ 83%] Built target clang_shim
+[ 83%] Built target clang++_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/cmpdylib_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/codesign_allocate_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable codesign_allocate
+[ 83%] Linking C executable cmpdylib
+[ 83%] Built target cmpdylib_shim
+[ 83%] Built target codesign_allocate_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/ctags_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/cpp_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable ctags
+[ 83%] Linking C executable cpp
+[ 83%] Built target ctags_shim
+[ 83%] Built target cpp_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/ctf_insert_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/dsymutil_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable dsymutil
+[ 83%] Linking C executable ctf_insert
+[ 83%] Built target ctf_insert_shim
+[ 83%] Built target dsymutil_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/dwarfdump_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/flex_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable dwarfdump
+[ 83%] Linking C executable flex
+[ 83%] Built target flex_shim
+[ 83%] Built target dwarfdump_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/g++_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/flex++_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable g++
+[ 83%] Linking C executable flex++
+[ 83%] Built target g++_shim
+[ 83%] Built target flex++_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/gatherheaderdoc_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/gcc_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable gatherheaderdoc
+[ 83%] Linking C executable gcc
+[ 83%] Built target gatherheaderdoc_shim
+[ 83%] Built target gcc_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/gcov_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/git_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable gcov
+[ 83%] Linking C executable git
+[ 83%] Built target gcov_shim
+[ 83%] Built target git_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/git-cvsserver_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/git-receive-pack_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable git-cvsserver
+[ 83%] Linking C executable git-receive-pack
+[ 83%] Built target git-cvsserver_shim
+[ 83%] Built target git-receive-pack_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/git-upload-archive_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/git-shell_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable git-upload-archive
+[ 83%] Linking C executable git-shell
+[ 83%] Built target git-shell_shim
+[ 83%] Built target git-upload-archive_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/git-upload-pack_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable git-upload-pack
+[ 83%] Building C object src/xcselect/CMakeFiles/gm4_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable gm4
+[ 83%] Built target git-upload-pack_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/gnumake_shim.dir/xcrun-shim.c.o
+[ 83%] Built target gm4_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/gperf_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable gnumake
+[ 83%] Linking C executable gperf
+[ 83%] Built target gnumake_shim
+[ 83%] Built target gperf_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/hdxml2manxml_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/headerdoc2html_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable hdxml2manxml
+[ 83%] Linking C executable headerdoc2html
+[ 83%] Built target hdxml2manxml_shim
+[ 83%] Built target headerdoc2html_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/indent_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/install_name_tool_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable indent
+[ 83%] Linking C executable install_name_tool
+[ 83%] Built target install_name_tool_shim
+[ 83%] Built target indent_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/ld_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/lex_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable lex
+[ 83%] Linking C executable ld
+[ 83%] Built target lex_shim
+[ 83%] Built target ld_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/libtool_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/lipo_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable libtool
+[ 83%] Linking C executable lipo
+[ 83%] Built target libtool_shim
+[ 83%] Built target lipo_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/lldb_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/llvm-g++_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable lldb
+[ 83%] Linking C executable llvm-g++
+[ 83%] Built target lldb_shim
+[ 83%] Built target llvm-g++_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/llvm-gcc_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/lorder_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable llvm-gcc
+[ 83%] Linking C executable lorder
+[ 83%] Built target llvm-gcc_shim
+[ 83%] Built target lorder_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/m4_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/make_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable m4
+[ 83%] Linking C executable make
+[ 83%] Built target m4_shim
+[ 83%] Built target make_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/mig_shim.dir/xcrun-shim.c.o
+[ 83%] Building C object src/xcselect/CMakeFiles/mkdep_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable mig
+[ 83%] Linking C executable mkdep
+[ 83%] Built target mkdep_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/nasm_shim.dir/xcrun-shim.c.o
+[ 83%] Built target mig_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/ndisasm_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable nasm
+[ 83%] Linking C executable ndisasm
+[ 83%] Built target nasm_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/nm_shim.dir/xcrun-shim.c.o
+[ 83%] Built target ndisasm_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/nmedit_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable nm
+[ 83%] Linking C executable nmedit
+[ 83%] Built target nm_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/objdump_shim.dir/xcrun-shim.c.o
+[ 83%] Built target nmedit_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/otool_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable objdump
+[ 83%] Linking C executable otool
+[ 83%] Built target objdump_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/pagestuff_shim.dir/xcrun-shim.c.o
+[ 83%] Built target otool_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/ranlib_shim.dir/xcrun-shim.c.o
+[ 83%] Linking C executable pagestuff
+[ 83%] Linking C executable ranlib
+[ 83%] Built target pagestuff_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/rebase_shim.dir/xcrun-shim.c.o
+[ 83%] Built target ranlib_shim
+[ 83%] Building C object src/xcselect/CMakeFiles/redo_prebinding_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable rebase
+[ 84%] Linking C executable redo_prebinding
+[ 84%] Built target rebase_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/resolveLinks_shim.dir/xcrun-shim.c.o
+[ 84%] Built target redo_prebinding_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/rpcgen_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable resolveLinks
+[ 84%] Linking C executable rpcgen
+[ 84%] Built target resolveLinks_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/segedit_shim.dir/xcrun-shim.c.o
+[ 84%] Built target rpcgen_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/size_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable segedit
+[ 84%] Linking C executable size
+[ 84%] Built target segedit_shim
+[ 84%] Built target size_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/strings_shim.dir/xcrun-shim.c.o
+[ 84%] Building C object src/xcselect/CMakeFiles/strip_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable strings
+[ 84%] Linking C executable strip
+[ 84%] Built target strings_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/svn_shim.dir/xcrun-shim.c.o
+[ 84%] Built target strip_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/svnadmin_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable svn
+[ 84%] Linking C executable svnadmin
+[ 84%] Built target svn_shim
+[ 84%] Built target svnadmin_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/svndumpfilter_shim.dir/xcrun-shim.c.o
+[ 84%] Building C object src/xcselect/CMakeFiles/svnlook_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable svndumpfilter
+[ 84%] Linking C executable svnlook
+[ 84%] Built target svndumpfilter_shim
+[ 84%] Built target svnlook_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/svnserve_shim.dir/xcrun-shim.c.o
+[ 84%] Building C object src/xcselect/CMakeFiles/svnsync_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable svnserve
+[ 84%] Linking C executable svnsync
+[ 84%] Built target svnserve_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/svnversion_shim.dir/xcrun-shim.c.o
+[ 84%] Built target svnsync_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/swift_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable svnversion
+[ 84%] Linking C executable swift
+[ 84%] Built target svnversion_shim
+[ 84%] Built target swift_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/swiftc_shim.dir/xcrun-shim.c.o
+[ 84%] Building C object src/xcselect/CMakeFiles/unifdef_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable swiftc
+[ 84%] Linking C executable unifdef
+[ 84%] Built target swiftc_shim
+[ 84%] Built target unifdef_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/unifdefall_shim.dir/xcrun-shim.c.o
+[ 84%] Building C object src/xcselect/CMakeFiles/xml2man_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable unifdefall
+[ 84%] Linking C executable xml2man
+[ 84%] Built target unifdefall_shim
+[ 84%] Built target xml2man_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/yacc_shim.dir/xcrun-shim.c.o
+[ 84%] Building C object src/xcselect/CMakeFiles/agvtool_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable yacc
+[ 84%] Linking C executable agvtool
+[ 84%] Built target yacc_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/desdp_shim.dir/xcrun-shim.c.o
+[ 84%] Built target agvtool_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/genstrings_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable desdp
+[ 84%] Linking C executable genstrings
+[ 84%] Built target desdp_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/ibtool_shim.dir/xcrun-shim.c.o
+[ 84%] Built target genstrings_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/ictool_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable ibtool
+[ 84%] Linking C executable ictool
+[ 84%] Built target ibtool_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/instruments_shim.dir/xcrun-shim.c.o
+[ 84%] Built target ictool_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/iprofiler_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable instruments
+[ 84%] Linking C executable iprofiler
+[ 84%] Built target instruments_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/opendiff_shim.dir/xcrun-shim.c.o
+[ 84%] Built target iprofiler_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/sdef_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable opendiff
+[ 84%] Linking C executable sdef
+[ 84%] Built target opendiff_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/sdp_shim.dir/xcrun-shim.c.o
+[ 84%] Built target sdef_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/xcodebuild_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable sdp
+[ 84%] Linking C executable xcodebuild
+[ 84%] Built target sdp_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/xcscontrol_shim.dir/xcrun-shim.c.o
+[ 84%] Built target xcodebuild_shim
+[ 84%] Building C object src/xcselect/CMakeFiles/xcsdiagnose_shim.dir/xcrun-shim.c.o
+[ 84%] Linking C executable xcscontrol
+[ 84%] Built target xcscontrol_shim
+[ 84%] Linking C executable xcsdiagnose
+[ 84%] Building C object src/xcselect/CMakeFiles/xed_shim.dir/xcrun-shim.c.o
+[ 84%] Built target xcsdiagnose_shim
+[ 84%] Linking C executable xed
+[ 84%] Building C object src/external/system_cmds/dynamic_pager.tproj/CMakeFiles/dynamic_pager.dir/dynamic_pager.c.o
+[ 84%] Built target xed_shim
+[ 84%] Building C object src/external/system_cmds/iosim.tproj/CMakeFiles/iosim.dir/iosim.c.o
+[ 84%] Linking C executable dynamic_pager
+[ 84%] Built target dynamic_pager
+[ 84%] Building C object src/external/system_cmds/iostat.tproj/CMakeFiles/iostat.dir/iostat.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/iosim.tproj/iosim.c:376:17: warning: cast to smaller integer type 'int' from 'void *' [-Wvoid-pointer-to-int-cast]
+  376 |         io_thread_id = (int)arg;
+      |                        ^~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/iosim.tproj/iosim.c:620:57: warning: incompatible integer to pointer conversion passing 'int' to parameter of type 'void *' [-Wint-conversion]
+  620 |                 if (pthread_create(&thread_list[i], NULL, io_routine, i) < 0) {
+      |                                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:336:30: note: passing argument to parameter here
+  336 |                 void * _Nullable __restrict);
+      |                                            ^
+2 warnings generated.
+[ 84%] Linking C executable iosim
+[ 84%] Built target iosim
+[ 84%] Linking C executable iostat
+[ 84%] Building C object src/external/system_cmds/nvram.tproj/CMakeFiles/nvram.dir/nvram.c.o
+[ 84%] Built target iostat
+[ 84%] Generating kextmanagerUser.c, kextmanager.h, kextmanagerServer.c, kextmanagerServer.h, kextmanagerXtraceMig.c
+[ 84%] Building C object src/external/system_cmds/shutdown.tproj/CMakeFiles/shutdown.dir/shutdown.c.o
+[ 84%] Linking C executable nvram
+[ 84%] Built target nvram
+[ 84%] Building C object src/external/system_cmds/zprint.tproj/CMakeFiles/zprint.dir/zprint.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/zprint.tproj/zprint.c:80:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Kernel/IOKit/IOKitDebug.h:170:15: warning: declaration of 'struct IORegistryPlane' will not be visible outside of this function [-Wvisibility]
+  170 |         const struct IORegistryPlane * plane
+      |                      ^
+[ 84%] Building C object src/external/system_cmds/shutdown.tproj/CMakeFiles/shutdown.dir/kextmanagerUser.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/zprint.tproj/zprint.c:432:23: warning: incompatible integer to pointer conversion passing 'mach_port_t' (aka 'unsigned int') to parameter of type 'vm_map_t' (aka 'struct _vm_map *') [-Wint-conversion]
+  432 |                         kr = vm_deallocate(mach_task_self(), (vm_address_t) wiredInfo,
+      |                                            ^~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/mach_init.h:83:26: note: expanded from macro 'mach_task_self'
+   83 | #define mach_task_self() mach_task_self_
+      |                          ^~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/vm_map.h:133:11: note: passing argument to parameter 'target_task' here
+  133 |         vm_map_t target_task,
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/zprint.tproj/zprint.c:673:28: warning: incompatible integer to pointer conversion passing 'mach_port_t' (aka 'unsigned int') to parameter of type 'vm_map_t' (aka 'struct _vm_map *') [-Wint-conversion]
+  673 |         kr = vm_deallocate(mach_task_self(), (vm_address_t) name,
+      |                            ^~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/mach_init.h:83:26: note: expanded from macro 'mach_task_self'
+   83 | #define mach_task_self() mach_task_self_
+      |                          ^~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/vm_map.h:133:11: note: passing argument to parameter 'target_task' here
+  133 |         vm_map_t target_task,
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/system_cmds/zprint.tproj/zprint.c:683:28: warning: incompatible integer to pointer conversion passing 'mach_port_t' (aka 'unsigned int') to parameter of type 'vm_map_t' (aka 'struct _vm_map *') [-Wint-conversion]
+  683 |         kr = vm_deallocate(mach_task_self(), (vm_address_t) info,
+      |                            ^~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/mach_init.h:83:26: note: expanded from macro 'mach_task_self'
+   83 | #define mach_task_self() mach_task_self_
+      |                          ^~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/vm_map.h:133:11: note: passing argument to parameter 'target_task' here
+  133 |         vm_map_t target_task,
+      |                  ^
+[ 84%] Linking C executable shutdown
+[ 84%] Built target shutdown
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/command.c.o
+4 warnings generated.
+[ 84%] Linking C executable zprint
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/cpu.c.o
+[ 84%] Built target zprint
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/csw.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/faults.c.o
+[ 84%] Building C object src/external/dtrace/CMakeFiles/dtrace.dir/cmd/dtrace/dtrace.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/generic.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/globalstats.c.o
+[ 84%] Linking C executable dtrace
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/layout.c.o
+[ 84%] Built target dtrace
+[ 84%] Building C object src/external/dtrace/CMakeFiles/lockstat.dir/cmd/lockstat/lockstat.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/log.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/main.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/cmd/lockstat/lockstat.c:1895:41: warning: adding 'int' to a string does not append to the string [-Wstring-plus-int]
+ 1895 |                             "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@" + 30 - depth,
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/cmd/lockstat/lockstat.c:1895:41: note: use array indexing to silence this warning
+ 1895 |                             "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@" + 30 - depth,
+      |                                                              ^
+      |                             &                                [   ]
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/cmd/lockstat/lockstat.c:1896:41: warning: adding 'uint_t' (aka 'unsigned int') to a string does not append to the string [-Wstring-plus-int]
+ 1896 |                             "                              " + depth,
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/cmd/lockstat/lockstat.c:1896:41: note: use array indexing to silence this warning
+ 1896 |                             "                              " + depth,
+      |                                                              ^      
+      |                             &                                [      ]
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/memstats.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/messages.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/options.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/pgrp.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/pid.c.o
+2 warnings generated.
+[ 84%] Building C object src/external/dtrace/CMakeFiles/lockstat.dir/cmd/lockstat/sym.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/ports.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/cmd/lockstat/sym.c:57:71: warning: incompatible integer to pointer conversion passing 'unsigned int' to parameter of type 'void *' [-Wint-conversion]
+   57 |         symbol = CSSymbolicatorGetSymbolWithNameAtTime(g_symbolicator, name, kCSNow);
+      |                                                                              ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/CoreSymbolication/CoreSymbolication.h:66:16: note: expanded from macro 'kCSNow'
+   66 | #define kCSNow 0xFFFFFFFF
+      |                ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/CoreSymbolication/CoreSymbolication.h:321:101: note: passing argument to parameter 'unknown' here
+  321 | CSSymbolRef CSSymbolicatorGetSymbolWithNameAtTime(CSSymbolicatorRef symbolicator, char* name, void* unknown);
+      |                                                                                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/cmd/lockstat/sym.c:61:9: warning: incompatible pointer to integer conversion returning 'void *' from a function with result type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+   61 |         return NULL;
+      |                ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h:30:15: note: expanded from macro 'NULL'
+   30 | #define NULL  __DARWIN_NULL
+      |               ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types.h:52:23: note: expanded from macro '__DARWIN_NULL'
+   52 | #define __DARWIN_NULL ((void *)0)
+      |                       ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/cmd/lockstat/sym.c:69:71: warning: incompatible integer to pointer conversion passing 'unsigned int' to parameter of type 'void *' [-Wint-conversion]
+   69 |         symbol = CSSymbolicatorGetSymbolWithNameAtTime(g_symbolicator, name, kCSNow);
+      |                                                                              ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/CoreSymbolication/CoreSymbolication.h:66:16: note: expanded from macro 'kCSNow'
+   66 | #define kCSNow 0xFFFFFFFF
+      |                ^~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/CoreSymbolication/CoreSymbolication.h:321:101: note: passing argument to parameter 'unknown' here
+  321 | CSSymbolRef CSSymbolicatorGetSymbolWithNameAtTime(CSSymbolicatorRef symbolicator, char* name, void* unknown);
+      |                                                                                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/cmd/lockstat/sym.c:73:9: warning: incompatible pointer to integer conversion returning 'void *' from a function with result type 'size_t' (aka 'unsigned long') [-Wint-conversion]
+   73 |         return NULL;
+      |                ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h:30:15: note: expanded from macro 'NULL'
+   30 | #define NULL  __DARWIN_NULL
+      |               ^~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types.h:52:23: note: expanded from macro '__DARWIN_NULL'
+   52 | #define __DARWIN_NULL ((void *)0)
+      |                       ^~~~~~~~~~~
+4 warnings generated.
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/ppid.c.o
+[ 84%] Linking C executable lockstat
+[ 84%] Built target lockstat
+[ 84%] Building C object src/external/dtrace/CMakeFiles/plockstat.dir/cmd/plockstat/plockstat.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/preferences.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/cmd/plockstat/plockstat.c:520:18: warning: incompatible pointer types passing 'GElf_Sym *' (aka 'Elf64_Sym *') to parameter of type '__GElf_Sym *' [-Wincompatible-pointer-types]
+  520 |                 sizeof (name), &sym, &info) != 0) {
+      |                                ^~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/lib/libdtrace/common/dtrace.h:520:50: note: passing argument to parameter here
+  520 |     mach_vm_address_t, char *, size_t, GElf_Sym *, prsyminfo_t *);
+      |                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/cmd/plockstat/plockstat.c:528:39: warning: format specifies type 'unsigned long' but the argument has type 'Lmid_t' (aka 'unsigned long long') [-Wformat]
+  528 |                 len = snprintf(buf, size, "LM%lu`", info.prs_lmid);
+      |                                              ~~~    ^~~~~~~~~~~~~
+      |                                              %llu
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_stdio.h:59:62: note: expanded from macro 'snprintf'
+   59 |   __builtin___snprintf_chk (str, len, 0, __darwin_obsz(str), __VA_ARGS__)
+      |                                                              ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/cmd/plockstat/plockstat.c:538:38: warning: format specifies type 'unsigned long' but the argument has type 'Elf64_Addr' (aka 'unsigned long long') [-Wformat]
+  538 |                 len = snprintf(buf, size, "+%#lx", addr - sym.st_value);
+      |                                             ~~~~   ^~~~~~~~~~~~~~~~~~~
+      |                                             %#llx
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/secure/_stdio.h:59:62: note: expanded from macro 'snprintf'
+   59 |   __builtin___snprintf_chk (str, len, 0, __darwin_obsz(str), __VA_ARGS__)
+      |                                                              ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/cmd/plockstat/plockstat.c:909:15: warning: comparison between pointer and integer ('int' and 'void *') [-Wpointer-integer-compare]
+  909 |                 if (g_opt_s == NULL)
+      |                     ~~~~~~~ ^  ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace/cmd/plockstat/plockstat.c:917:15: warning: comparison between pointer and integer ('int' and 'void *') [-Wpointer-integer-compare]
+  917 |                 if (g_opt_s == NULL)
+      |                     ~~~~~~~ ^  ~~~~
+5 warnings generated.
+[ 84%] Linking C executable plockstat
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/pstate.c.o
+[ 84%] Built target plockstat
+[ 84%] Building C object src/external/dtrace/CMakeFiles/usdtheadergen.dir/cmd/usdtheadergen/usdtheadergen.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/statistic.c.o
+[ 84%] Linking C executable usdtheadergen
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/syscalls.c.o
+[ 84%] Built target usdtheadergen
+[ 84%] Running lipo to create Foundation
+[ 84%] Built target Foundation_lipo
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/threads.c.o
+[ 84%] Building C object src/frameworks/DirectoryServices/CMakeFiles/DirectoryService.dir/__/__/external/OpenDirectory/DirectoryService/DirServices.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/timestat.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/top.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/DirectoryService/DirServices.c:648:27: warning: comparison of array 'dsDataNode->fBufferData' not equal to a null pointer is always true [-Wtautological-pointer-compare]
+  648 |                 if (NULL != dsDataNode->fBufferData && (allowEmpty || dsDataNode->fBufferLength != 0)) {
+      |                     ~~~~    ~~~~~~~~~~~~^~~~~~~~~~~
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/uid.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/uinteger.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/user.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/userinput.c.o
+1 warning generated.
+[ 84%] Building C object src/frameworks/DirectoryServices/CMakeFiles/DirectoryService.dir/__/__/external/OpenDirectory/DirectoryService/DirServicesCustom.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/userinput_mode.c.o
+[ 84%] Building C object src/frameworks/DirectoryServices/CMakeFiles/DirectoryService.dir/__/__/external/OpenDirectory/DirectoryService/DirServicesUtils.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/userinput_order.c.o
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/userinput_sleep.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/DirectoryService/DirServicesUtils.c:2246:50: warning: comparison of array 'inOutAuthBuffer->fBufferData' equal to a null pointer is always false [-Wtautological-pointer-compare]
+ 2246 |         if (inOutAuthBuffer == NULL || inOutAuthBuffer->fBufferData == NULL || inCount == 0) {
+      |                                        ~~~~~~~~~~~~~~~~~^~~~~~~~~~~    ~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenDirectory/DirectoryService/DirServicesUtils.c:2300:50: warning: comparison of array 'inOutAuthBuffer->fBufferData' equal to a null pointer is always false [-Wtautological-pointer-compare]
+ 2300 |         if (inOutAuthBuffer == NULL || inOutAuthBuffer->fBufferData == NULL || inCount == 0) {
+      |                                        ~~~~~~~~~~~~~~~~~^~~~~~~~~~~    ~~~~
+[ 84%] Building C object src/external/top/CMakeFiles/top.dir/userinput_user.c.o
+[ 85%] Building C object src/external/top/CMakeFiles/top.dir/workqueue.c.o
+[ 85%] Building C object src/external/top/CMakeFiles/top.dir/userinput_signal.c.o
+2 warnings generated.
+[ 85%] Linking C shared library DirectoryService
+[ 85%] Building C object src/external/top/CMakeFiles/top.dir/logging.c.o
+[ 85%] Built target DirectoryService
+[ 85%] Linking C shared library CFNetwork
+[ 85%] Building C object src/external/top/CMakeFiles/top.dir/userinput_secondary_order.c.o
+[ 85%] Built target CFNetwork
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/OpenDirectory.m.o
+[ 85%] Building C object src/external/top/CMakeFiles/top.dir/sig.c.o
+[ 85%] Building C object src/external/top/CMakeFiles/top.dir/userinput_help.c.o
+[ 85%] Building C object src/external/top/CMakeFiles/top.dir/power.c.o
+[ 85%] Linking C executable top
+[ 85%] Built target top
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/archive/FileReader.cpp.o
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/NSODSession.m.o
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/ODSession.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODSession.m:33:17: warning: method definition for 'configurationAuthorizationAllowingUserInteraction:error:' not found [-Wincomplete-implementation]
+   33 | @implementation ODSession
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODSession.h:154:1: note: method 'configurationAuthorizationAllowingUserInteraction:error:' declared here
+  154 | - (SFAuthorization *)configurationAuthorizationAllowingUserInteraction:(BOOL)allowInteraction error:(NSError **)error NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODSession.m:33:17: warning: method definition for 'configurationForNodename:' not found [-Wincomplete-implementation]
+   33 | @implementation ODSession
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODSession.h:165:1: note: method 'configurationForNodename:' declared here
+  165 | - (ODConfiguration *)configurationForNodename:(NSString *)nodename NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODSession.m:33:17: warning: method definition for 'addConfiguration:authorization:error:' not found [-Wincomplete-implementation]
+   33 | @implementation ODSession
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODSession.h:176:1: note: method 'addConfiguration:authorization:error:' declared here
+  176 | - (BOOL) addConfiguration:(ODConfiguration *)configuration authorization:(SFAuthorization *)authorization error:(NSError **)error NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODSession.m:33:17: warning: method definition for 'deleteConfiguration:authorization:error:' not found [-Wincomplete-implementation]
+   33 | @implementation ODSession
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODSession.h:187:1: note: method 'deleteConfiguration:authorization:error:' declared here
+  187 | - (BOOL) deleteConfiguration:(ODConfiguration *)configuration authorization:(SFAuthorization *)authorization error:(NSError **)error NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODSession.m:33:17: warning: method definition for 'deleteConfigurationWithNodename:authorization:error:' not found [-Wincomplete-implementation]
+   33 | @implementation ODSession
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODSession.h:198:1: note: method 'deleteConfigurationWithNodename:authorization:error:' declared here
+  198 | - (BOOL) deleteConfigurationWithNodename:(NSString *)nodename authorization:(SFAuthorization *)authorization error:(NSError **)error NS_AVAILABLE_MAC(10_9);
+      | ^
+5 warnings generated.
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/NSODNode.m.o
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/ODNode.m.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/archive/XARArchive.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'nodeDetailsForKeys:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:104:1: note: method 'nodeDetailsForKeys:error:' declared here
+  104 | - (NSDictionary *)nodeDetailsForKeys:(NSArray *)inKeys error:(NSError **)outError NS_AVAILABLE(10_6, NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'supportedAttributesForRecordType:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:122:1: note: method 'supportedAttributesForRecordType:error:' declared here
+  122 | - (NSArray *)supportedAttributesForRecordType:(ODRecordType)inRecordType error:(NSError **)outError NS_AVAILABLE(10_6, NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'setCredentialsWithRecordType:recordName:password:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:132:1: note: method 'setCredentialsWithRecordType:recordName:password:error:' declared here
+  132 | - (BOOL)setCredentialsWithRecordType:(ODRecordType)inRecordType recordName:(NSString *)inRecordName password:(NSString *)inPassword
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'setCredentialsWithRecordType:authenticationType:authenticationItems:continueItems:context:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:143:1: note: method 'setCredentialsWithRecordType:authenticationType:authenticationItems:continueItems:context:error:' declared here
+  143 | - (BOOL)setCredentialsWithRecordType:(ODRecordType)inRecordType authenticationType:(ODAuthenticationType)inType 
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'setCredentialsUsingKerberosCache:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:152:1: note: method 'setCredentialsUsingKerberosCache:error:' declared here
+  152 | - (BOOL)setCredentialsUsingKerberosCache:(NSString *)inCacheName error:(NSError **)outError NS_DEPRECATED_MAC(10_6, 10_7) NS_AVAILABLE(10_6, NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'createRecordWithRecordType:name:attributes:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:161:1: note: method 'createRecordWithRecordType:name:attributes:error:' declared here
+  161 | - (ODRecord *)createRecordWithRecordType:(ODRecordType)inRecordType name:(NSString *)inRecordName 
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'customCall:sendData:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:180:1: note: method 'customCall:sendData:error:' declared here
+  180 | - (NSData *)customCall:(NSInteger)inCustomCode sendData:(NSData *)inSendData error:(NSError **)outError NS_AVAILABLE(10_6, NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'customFunction:payload:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:189:1: note: method 'customFunction:payload:error:' declared here
+  189 | - (id)customFunction:(NSString *)function payload:(id)payload error:(NSError **)error NS_AVAILABLE(10_9, NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'policiesAndReturnError:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:207:1: note: method 'policiesAndReturnError:' declared here
+  207 | - (NSDictionary *)policiesAndReturnError:(NSError **)error __OSX_AVAILABLE_BUT_DEPRECATED_MSG(__MAC_10_9, __MAC_10_10, __IPHONE_NA, __IPHONE_NA, "use accountPoliciesAndReturnError:");
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'supportedPoliciesAndReturnError:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:216:1: note: method 'supportedPoliciesAndReturnError:' declared here
+  216 | - (NSDictionary *)supportedPoliciesAndReturnError:(NSError **)error __OSX_AVAILABLE_BUT_DEPRECATED(__MAC_10_9, __MAC_10_10, __IPHONE_NA, __IPHONE_NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'setPolicies:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:223:1: note: method 'setPolicies:error:' declared here
+  223 | - (BOOL)setPolicies:(NSDictionary *)policies error:(NSError **)error __OSX_AVAILABLE_BUT_DEPRECATED_MSG(__MAC_10_9, __MAC_10_10, __IPHONE_NA, __IPHONE_NA, "use setAccountPolicies:error:");
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'setPolicy:value:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:230:1: note: method 'setPolicy:value:error:' declared here
+  230 | - (BOOL)setPolicy:(ODPolicyType)policy value:(id)value error:(NSError **)error __OSX_AVAILABLE_BUT_DEPRECATED_MSG(__MAC_10_9, __MAC_10_10, __IPHONE_NA, __IPHONE_NA, "use addAccountPolicy:toCategory:error:");
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'removePolicy:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:237:1: note: method 'removePolicy:error:' declared here
+  237 | - (BOOL)removePolicy:(ODPolicyType)policy error:(NSError **)error __OSX_AVAILABLE_BUT_DEPRECATED_MSG(__MAC_10_9, __MAC_10_10, __IPHONE_NA, __IPHONE_NA, "use removeAccountPolicy:fromCategory:error:");
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'addAccountPolicy:toCategory:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:258:1: note: method 'addAccountPolicy:toCategory:error:' declared here
+  258 | - (BOOL)addAccountPolicy:(NSDictionary *)policy toCategory:(ODPolicyCategoryType)category error:(NSError **)error __OSX_AVAILABLE_STARTING(__MAC_10_10, __IPHONE_NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'removeAccountPolicy:fromCategory:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:270:1: note: method 'removeAccountPolicy:fromCategory:error:' declared here
+  270 | - (BOOL)removeAccountPolicy:(NSDictionary *)policy fromCategory:(ODPolicyCategoryType)category error:(NSError **)error __OSX_AVAILABLE_STARTING(__MAC_10_10, __IPHONE_NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'setAccountPolicies:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:292:1: note: method 'setAccountPolicies:error:' declared here
+  292 | - (BOOL)setAccountPolicies:(NSDictionary *)policies error:(NSError **)error __OSX_AVAILABLE_STARTING(__MAC_10_10, __IPHONE_NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'accountPoliciesAndReturnError:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:303:1: note: method 'accountPoliciesAndReturnError:' declared here
+  303 | - (NSDictionary *)accountPoliciesAndReturnError:(NSError **)error __OSX_AVAILABLE_STARTING(__MAC_10_10, __IPHONE_NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODNode.m:23:17: warning: method definition for 'passwordContentCheck:forRecordName:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODNode
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODNode.h:323:1: note: method 'passwordContentCheck:forRecordName:error:' declared here
+  323 | - (BOOL)passwordContentCheck:(NSString *)password forRecordName:(NSString *)recordName error:(NSError **)error __OSX_AVAILABLE_STARTING(__MAC_10_10, __IPHONE_NA);
+      | ^
+18 warnings generated.
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/NSODRecord.m.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/archive/SubReader.cpp.o
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/ODRecord.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'setNodeCredentials:password:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:46:1: note: method 'setNodeCredentials:password:error:' declared here
+   46 | - (BOOL)setNodeCredentials:(NSString *)inUsername password:(NSString *)inPassword error:(NSError **)outError NS_AVAILABLE(10_6, NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'setNodeCredentialsWithRecordType:authenticationType:authenticationItems:continueItems:context:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:57:1: note: method 'setNodeCredentialsWithRecordType:authenticationType:authenticationItems:continueItems:context:error:' declared here
+   57 | - (BOOL)setNodeCredentialsWithRecordType:(ODRecordType)inRecordType authenticationType:(ODAuthenticationType)inType 
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'setNodeCredentialsUsingKerberosCache:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:66:1: note: method 'setNodeCredentialsUsingKerberosCache:error:' declared here
+   66 | - (BOOL)setNodeCredentialsUsingKerberosCache:(NSString *)inCacheName error:(NSError **)outError NS_DEPRECATED_MAC(10_6, 10_7);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'passwordPolicyAndReturnError:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:74:1: note: method 'passwordPolicyAndReturnError:' declared here
+   74 | - (NSDictionary *)passwordPolicyAndReturnError:(NSError **)outError __OSX_AVAILABLE_BUT_DEPRECATED_MSG(__MAC_10_6, __MAC_10_9, __IPHONE_NA, __IPHONE_NA, "use effectivePoliciesAndReturnError");
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'verifyExtendedWithAuthenticationType:authenticationItems:continueItems:context:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:93:1: note: method 'verifyExtendedWithAuthenticationType:authenticationItems:continueItems:context:error:' declared here
+   93 | - (BOOL)verifyExtendedWithAuthenticationType:(ODAuthenticationType)inType authenticationItems:(NSArray *)inItems 
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'changePassword:toPassword:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:102:1: note: method 'changePassword:toPassword:error:' declared here
+  102 | - (BOOL)changePassword:(NSString *)oldPassword toPassword:(NSString *)newPassword error:(NSError **)outError NS_AVAILABLE(10_6, NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'synchronizeAndReturnError:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:113:1: note: method 'synchronizeAndReturnError:' declared here
+  113 | - (BOOL)synchronizeAndReturnError:(NSError **)outError NS_AVAILABLE(10_6, NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'setValue:forAttribute:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:154:1: note: method 'setValue:forAttribute:error:' declared here
+  154 | - (BOOL)setValue:(id)inValueOrValues forAttribute:(ODAttributeType)inAttribute error:(NSError **)outError NS_AVAILABLE(10_6, NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'removeValuesForAttribute:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:162:1: note: method 'removeValuesForAttribute:error:' declared here
+  162 | - (BOOL)removeValuesForAttribute:(ODAttributeType)inAttribute error:(NSError **)outError NS_AVAILABLE(10_6, NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'addValue:toAttribute:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:170:1: note: method 'addValue:toAttribute:error:' declared here
+  170 | - (BOOL)addValue:(id)inValue toAttribute:(ODAttributeType)inAttribute error:(NSError **)outError NS_AVAILABLE(10_6, NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'removeValue:fromAttribute:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:178:1: note: method 'removeValue:fromAttribute:error:' declared here
+  178 | - (BOOL)removeValue:(id)inValue fromAttribute:(ODAttributeType)inAttribute error:(NSError **)outError NS_AVAILABLE(10_6, NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'deleteRecordAndReturnError:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:186:1: note: method 'deleteRecordAndReturnError:' declared here
+  186 | - (BOOL)deleteRecordAndReturnError:(NSError **)outError NS_AVAILABLE(10_6, NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'policiesAndReturnError:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:193:1: note: method 'policiesAndReturnError:' declared here
+  193 | - (NSDictionary *)policiesAndReturnError:(NSError **)error __OSX_AVAILABLE_BUT_DEPRECATED_MSG(__MAC_10_9, __MAC_10_10, __IPHONE_NA, __IPHONE_NA, "use accountPoliciesAndReturnError:");
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'effectivePoliciesAndReturnError:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:200:1: note: method 'effectivePoliciesAndReturnError:' declared here
+  200 | - (NSDictionary *)effectivePoliciesAndReturnError:(NSError **)error __OSX_AVAILABLE_BUT_DEPRECATED_MSG(__MAC_10_9, __MAC_10_10, __IPHONE_NA, __IPHONE_NA, "use authenticationAllowedAndReturnError: and similar methods");
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'supportedPoliciesAndReturnError:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:209:1: note: method 'supportedPoliciesAndReturnError:' declared here
+  209 | - (NSDictionary *)supportedPoliciesAndReturnError:(NSError **)error __OSX_AVAILABLE_BUT_DEPRECATED(__MAC_10_9, __MAC_10_10, __IPHONE_NA, __IPHONE_NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'setPolicies:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:216:1: note: method 'setPolicies:error:' declared here
+  216 | - (BOOL)setPolicies:(NSDictionary *)policies error:(NSError **)error __OSX_AVAILABLE_BUT_DEPRECATED_MSG(__MAC_10_9, __MAC_10_10, __IPHONE_NA, __IPHONE_NA, "use setAccountPolicies:error:");
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'setPolicy:value:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:223:1: note: method 'setPolicy:value:error:' declared here
+  223 | - (BOOL)setPolicy:(ODPolicyType)policy value:(id)value error:(NSError **)error __OSX_AVAILABLE_BUT_DEPRECATED_MSG(__MAC_10_9, __MAC_10_10, __IPHONE_NA, __IPHONE_NA, "use addAccountPolicy:toCategory:error:");
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'removePolicy:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:230:1: note: method 'removePolicy:error:' declared here
+  230 | - (BOOL)removePolicy:(ODPolicyType)policy error:(NSError **)error __OSX_AVAILABLE_BUT_DEPRECATED_MSG(__MAC_10_9, __MAC_10_10, __IPHONE_NA, __IPHONE_NA, "use removeAccountPolicy:fromCategory:error:");
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'addAccountPolicy:toCategory:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:251:1: note: method 'addAccountPolicy:toCategory:error:' declared here
+  251 | - (BOOL)addAccountPolicy:(NSDictionary *)policy toCategory:(ODPolicyCategoryType)category error:(NSError **)error __OSX_AVAILABLE_STARTING(__MAC_10_10, __IPHONE_NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'removeAccountPolicy:fromCategory:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:263:1: note: method 'removeAccountPolicy:fromCategory:error:' declared here
+  263 | - (BOOL)removeAccountPolicy:(NSDictionary *)policy fromCategory:(ODPolicyCategoryType)category error:(NSError **)error __OSX_AVAILABLE_STARTING(__MAC_10_10, __IPHONE_NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'setAccountPolicies:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:285:1: note: method 'setAccountPolicies:error:' declared here
+  285 | - (BOOL)setAccountPolicies:(NSDictionary *)policies error:(NSError **)error __OSX_AVAILABLE_STARTING(__MAC_10_10, __IPHONE_NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'accountPoliciesAndReturnError:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:298:1: note: method 'accountPoliciesAndReturnError:' declared here
+  298 | - (NSDictionary *)accountPoliciesAndReturnError:(NSError **)error __OSX_AVAILABLE_STARTING(__MAC_10_10, __IPHONE_NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'authenticationAllowedAndReturnError:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:322:1: note: method 'authenticationAllowedAndReturnError:' declared here
+  322 | - (BOOL)authenticationAllowedAndReturnError:(NSError **)error __OSX_AVAILABLE_STARTING(__MAC_10_10, __IPHONE_NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'passwordChangeAllowed:error:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:342:1: note: method 'passwordChangeAllowed:error:' declared here
+  342 | - (BOOL)passwordChangeAllowed:(NSString *)newPassword error:(NSError **)error __OSX_AVAILABLE_STARTING(__MAC_10_10, __IPHONE_NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'willPasswordExpire:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:357:1: note: method 'willPasswordExpire:' declared here
+  357 | - (BOOL)willPasswordExpire:(uint64_t)willExpireIn __OSX_AVAILABLE_STARTING(__MAC_10_10, __IPHONE_NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecord.m:32:17: warning: method definition for 'willAuthenticationsExpire:' not found [-Wincomplete-implementation]
+   32 | @implementation ODRecord
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecord.h:373:1: note: method 'willAuthenticationsExpire:' declared here
+  373 | - (BOOL)willAuthenticationsExpire:(uint64_t)willExpireIn __OSX_AVAILABLE_STARTING(__MAC_10_10, __IPHONE_NA);
+      | ^
+26 warnings generated.
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/NSODQuery.m.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/archive/ArchivedFileReader.cpp.o
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/ODQuery.m.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/archive/GzipReader.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODQuery.m:23:17: warning: method definition for 'scheduleInRunLoop:forMode:' not found [-Wincomplete-implementation]
+   23 | @implementation ODQuery
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODQuery.h:102:1: note: method 'scheduleInRunLoop:forMode:' declared here
+  102 | - (void)scheduleInRunLoop:(NSRunLoop *)inRunLoop forMode:(NSString *)inMode NS_AVAILABLE(10_6, NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODQuery.m:23:17: warning: method definition for 'removeFromRunLoop:forMode:' not found [-Wincomplete-implementation]
+   23 | @implementation ODQuery
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODQuery.h:109:1: note: method 'removeFromRunLoop:forMode:' declared here
+  109 | - (void)removeFromRunLoop:(NSRunLoop *)inRunLoop forMode:(NSString *)inMode NS_AVAILABLE(10_6, NA);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODQuery.m:23:17: warning: method definition for 'synchronize' not found [-Wincomplete-implementation]
+   23 | @implementation ODQuery
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODQuery.h:119:1: note: method 'synchronize' declared here
+  119 | - (void)synchronize NS_AVAILABLE(10_6, NA);
+      | ^
+3 warnings generated.
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/NSODContext.m.o
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/ODContext.m.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/archive/CPIOArchive.cpp.o
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/ODConfiguration.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'nodeName' will use synthesized instance variable '_nodeName', not existing instance variable 'nodeName' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:84:27: note: property declared here
+   84 | @property(copy) NSString *nodeName NS_AVAILABLE_MAC(10_9);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:56:12: note: instance variable is declared here
+   56 |         NSString *nodeName;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'comment' will use synthesized instance variable '_comment', not existing instance variable 'comment' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:87:27: note: property declared here
+   87 | @property(copy) NSString *comment NS_AVAILABLE_MAC(10_9);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:57:12: note: instance variable is declared here
+   57 |         NSString *comment;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'defaultMappings' will use synthesized instance variable '_defaultMappings', not existing instance variable 'defaultMappings' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:90:31: note: property declared here
+   90 | @property(strong) ODMappings *defaultMappings NS_AVAILABLE_MAC(10_9);
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:62:14: note: instance variable is declared here
+   62 |         ODMappings *defaultMappings;
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'templateName' will use synthesized instance variable '_templateName', not existing instance variable 'templateName' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:96:27: note: property declared here
+   96 | @property(copy) NSString *templateName NS_AVAILABLE_MAC(10_9);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:63:12: note: instance variable is declared here
+   63 |         NSString *templateName;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'virtualSubnodes' will use synthesized instance variable '_virtualSubnodes', not existing instance variable 'virtualSubnodes' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:102:26: note: property declared here
+  102 | @property(copy) NSArray *virtualSubnodes NS_AVAILABLE_MAC(10_9);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:64:11: note: instance variable is declared here
+   64 |         NSArray *virtualSubnodes;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'hideRegistration' will use synthesized instance variable '_hideRegistration', not existing instance variable 'hideRegistration' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:105:24: note: property declared here
+  105 | @property(assign) BOOL hideRegistration NS_AVAILABLE_MAC(10_9);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:65:7: note: instance variable is declared here
+   65 |         BOOL hideRegistration;
+      |              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'preferredDestinationHostName' will use synthesized instance variable '_preferredDestinationHostName', not existing instance variable 'preferredDestinationHostName' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:108:27: note: property declared here
+  108 | @property(copy) NSString *preferredDestinationHostName NS_AVAILABLE_MAC(10_9);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:66:12: note: instance variable is declared here
+   66 |         NSString *preferredDestinationHostName;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'preferredDestinationHostPort' will use synthesized instance variable '_preferredDestinationHostPort', not existing instance variable 'preferredDestinationHostPort' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:111:28: note: property declared here
+  111 | @property(assign) uint16_t preferredDestinationHostPort NS_AVAILABLE_MAC(10_9);
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:67:11: note: instance variable is declared here
+   67 |         uint16_t preferredDestinationHostPort;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'trustAccount' will use synthesized instance variable '_trustAccount', not existing instance variable 'trustAccount' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:114:37: note: property declared here
+  114 | @property(readonly, copy) NSString *trustAccount NS_AVAILABLE_MAC(10_9);
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:68:12: note: instance variable is declared here
+   68 |         NSString *trustAccount;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'trustMetaAccount' will use synthesized instance variable '_trustMetaAccount', not existing instance variable 'trustMetaAccount' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:117:37: note: property declared here
+  117 | @property(readonly, copy) NSString *trustMetaAccount NS_AVAILABLE_MAC(10_9);
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:71:12: note: instance variable is declared here
+   71 |         NSString *trustMetaAccount;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'trustKerberosPrincipal' will use synthesized instance variable '_trustKerberosPrincipal', not existing instance variable 'trustKerberosPrincipal' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:120:37: note: property declared here
+  120 | @property(readonly, copy) NSString *trustKerberosPrincipal NS_AVAILABLE_MAC(10_9);
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:70:12: note: instance variable is declared here
+   70 |         NSString *trustKerberosPrincipal;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'trustType' will use synthesized instance variable '_trustType', not existing instance variable 'trustType' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:123:37: note: property declared here
+  123 | @property(readonly, copy) NSString *trustType NS_AVAILABLE_MAC(10_9);
+      |                                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:69:12: note: instance variable is declared here
+   69 |         NSString *trustType;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'trustUsesMutualAuthentication' will use synthesized instance variable '_trustUsesMutualAuthentication', not existing instance variable 'trustUsesMutualAuthentication' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:126:26: note: property declared here
+  126 | @property(readonly) BOOL trustUsesMutualAuthentication NS_AVAILABLE_MAC(10_9);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:72:7: note: instance variable is declared here
+   72 |         BOOL trustUsesMutualAuthentication;
+      |              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'trustUsesKerberosKeytab' will use synthesized instance variable '_trustUsesKerberosKeytab', not existing instance variable 'trustUsesKerberosKeytab' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:129:26: note: property declared here
+  129 | @property(readonly) BOOL trustUsesKerberosKeytab NS_AVAILABLE_MAC(10_9);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:73:7: note: instance variable is declared here
+   73 |         BOOL trustUsesKerberosKeytab;
+      |              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'trustUsesSystemKeychain' will use synthesized instance variable '_trustUsesSystemKeychain', not existing instance variable 'trustUsesSystemKeychain' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:132:26: note: property declared here
+  132 | @property(readonly) BOOL trustUsesSystemKeychain NS_AVAILABLE_MAC(10_9);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:74:7: note: instance variable is declared here
+   74 |         BOOL trustUsesSystemKeychain;
+      |              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'packetSigning' will use synthesized instance variable '_packetSigning', not existing instance variable 'packetSigning' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:135:29: note: property declared here
+  135 | @property(assign) NSInteger packetSigning NS_AVAILABLE_MAC(10_9);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:75:12: note: instance variable is declared here
+   75 |         NSInteger packetSigning;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'packetEncryption' will use synthesized instance variable '_packetEncryption', not existing instance variable 'packetEncryption' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:138:29: note: property declared here
+  138 | @property(assign) NSInteger packetEncryption NS_AVAILABLE_MAC(10_9);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:76:12: note: instance variable is declared here
+   76 |         NSInteger packetEncryption;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'manInTheMiddleProtection' will use synthesized instance variable '_manInTheMiddleProtection', not existing instance variable 'manInTheMiddleProtection' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:141:24: note: property declared here
+  141 | @property(assign) BOOL manInTheMiddleProtection NS_AVAILABLE_MAC(10_9);
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:77:7: note: instance variable is declared here
+   77 |         BOOL manInTheMiddleProtection;
+      |              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'queryTimeoutInSeconds' will use synthesized instance variable '_queryTimeoutInSeconds', not existing instance variable 'queryTimeoutInSeconds' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:144:29: note: property declared here
+  144 | @property(assign) NSInteger queryTimeoutInSeconds NS_AVAILABLE_MAC(10_9);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:78:12: note: instance variable is declared here
+   78 |         NSInteger queryTimeoutInSeconds;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'connectionSetupTimeoutInSeconds' will use synthesized instance variable '_connectionSetupTimeoutInSeconds', not existing instance variable 'connectionSetupTimeoutInSeconds' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:147:29: note: property declared here
+  147 | @property(assign) NSInteger connectionSetupTimeoutInSeconds NS_AVAILABLE_MAC(10_9);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:79:12: note: instance variable is declared here
+   79 |         NSInteger connectionSetupTimeoutInSeconds;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'connectionIdleTimeoutInSeconds' will use synthesized instance variable '_connectionIdleTimeoutInSeconds', not existing instance variable 'connectionIdleTimeoutInSeconds' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:150:29: note: property declared here
+  150 | @property(assign) NSInteger connectionIdleTimeoutInSeconds NS_AVAILABLE_MAC(10_9);
+      |                             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:80:12: note: instance variable is declared here
+   80 |         NSInteger connectionIdleTimeoutInSeconds;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'defaultModuleEntries' will use synthesized instance variable '_defaultModuleEntries', not existing instance variable 'defaultModuleEntries' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:153:26: note: property declared here
+  153 | @property(copy) NSArray *defaultModuleEntries NS_AVAILABLE_MAC(10_9);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:58:11: note: instance variable is declared here
+   58 |         NSArray *defaultModuleEntries;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'authenticationModuleEntries' will use synthesized instance variable '_authenticationModuleEntries', not existing instance variable 'authenticationModuleEntries' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:156:26: note: property declared here
+  156 | @property(copy) NSArray *authenticationModuleEntries NS_AVAILABLE_MAC(10_9);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:59:11: note: instance variable is declared here
+   59 |         NSArray *authenticationModuleEntries;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'discoveryModuleEntries' will use synthesized instance variable '_discoveryModuleEntries', not existing instance variable 'discoveryModuleEntries' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:159:26: note: property declared here
+  159 | @property(copy) NSArray *discoveryModuleEntries NS_AVAILABLE_MAC(10_9);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:60:11: note: instance variable is declared here
+   60 |         NSArray *discoveryModuleEntries;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:1: warning: autosynthesized property 'generalModuleEntries' will use synthesized instance variable '_generalModuleEntries', not existing instance variable 'generalModuleEntries' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODConfiguration
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:162:26: note: property declared here
+  162 | @property(copy) NSArray *generalModuleEntries NS_AVAILABLE_MAC(10_9);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:61:11: note: instance variable is declared here
+   61 |         NSArray *generalModuleEntries;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:17: warning: method definition for 'saveUsingAuthorization:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODConfiguration
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:208:1: note: method 'saveUsingAuthorization:error:' declared here
+  208 | - (BOOL) saveUsingAuthorization:(SFAuthorization *)authorization error:(NSError **)error NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:17: warning: method definition for 'addTrustType:trustAccount:trustPassword:username:password:joinExisting:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODConfiguration
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:222:1: note: method 'addTrustType:trustAccount:trustPassword:username:password:joinExisting:error:' declared here
+  222 | - (BOOL) addTrustType:(NSString *)trustType trustAccount:(NSString *)account trustPassword:(NSString *)accountPassword username:(NSString *)username password:(NSString *)password joinExisting:(BOOL)join error:(NSError **)error NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:17: warning: method definition for 'removeTrustUsingUsername:password:deleteTrustAccount:error:' not found [-Wincomplete-implementation]
+   23 | @implementation ODConfiguration
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:233:1: note: method 'removeTrustUsingUsername:password:deleteTrustAccount:error:' declared here
+  233 | - (BOOL) removeTrustUsingUsername:(NSString *)username password:(NSString *)password deleteTrustAccount:(BOOL)deleteAccount error:(NSError **)error NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:17: warning: method definition for 'configuration' not found [-Wincomplete-implementation]
+   23 | @implementation ODConfiguration
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:173:1: note: method 'configuration' declared here
+  173 | + (instancetype)configuration;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:17: warning: method definition for 'suggestedTrustAccount:' not found [-Wincomplete-implementation]
+   23 | @implementation ODConfiguration
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:186:1: note: method 'suggestedTrustAccount:' declared here
+  186 | + (NSString *) suggestedTrustAccount:(NSString *)hostname NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODConfiguration.m:23:17: warning: method definition for 'suggestedTrustPassword:' not found [-Wincomplete-implementation]
+   23 | @implementation ODConfiguration
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODConfiguration.h:197:1: note: method 'suggestedTrustPassword:' declared here
+  197 | + (NSString *) suggestedTrustPassword:(size_t)length NS_AVAILABLE_MAC(10_9);
+      | ^
+31 warnings generated.
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/ODModuleEntry.m.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/archive/PbzxReader.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODModuleEntry.m:23:1: warning: autosynthesized property 'mappings' will use synthesized instance variable '_mappings', not existing instance variable 'mappings' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODModuleEntry
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODModuleEntry.h:40:31: note: property declared here
+   40 | @property(strong) ODMappings *mappings NS_AVAILABLE_MAC(10_9);
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODModuleEntry.h:31:14: note: instance variable is declared here
+   31 |         ODMappings *mappings;
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODModuleEntry.m:23:1: warning: autosynthesized property 'supportedOptions' will use synthesized instance variable '_supportedOptions', not existing instance variable 'supportedOptions' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODModuleEntry
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODModuleEntry.h:43:36: note: property declared here
+   43 | @property(readonly, copy) NSArray *supportedOptions NS_AVAILABLE_MAC(10_9);
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODModuleEntry.h:32:11: note: instance variable is declared here
+   32 |         NSArray *supportedOptions;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODModuleEntry.m:23:1: warning: autosynthesized property 'name' will use synthesized instance variable '_name', not existing instance variable 'name' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODModuleEntry
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODModuleEntry.h:46:27: note: property declared here
+   46 | @property(copy) NSString *name NS_AVAILABLE_MAC(10_9);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODModuleEntry.h:33:12: note: instance variable is declared here
+   33 |         NSString *name;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODModuleEntry.m:23:1: warning: autosynthesized property 'xpcServiceName' will use synthesized instance variable '_xpcServiceName', not existing instance variable 'xpcServiceName' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODModuleEntry
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODModuleEntry.h:49:27: note: property declared here
+   49 | @property(copy) NSString *xpcServiceName NS_AVAILABLE_MAC(10_9);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODModuleEntry.h:34:12: note: instance variable is declared here
+   34 |         NSString *xpcServiceName;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODModuleEntry.m:23:1: warning: autosynthesized property 'uuidString' will use synthesized instance variable '_uuidString', not existing instance variable 'uuidString' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODModuleEntry
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODModuleEntry.h:52:27: note: property declared here
+   52 | @property(copy) NSString *uuidString NS_AVAILABLE_MAC(10_9);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODModuleEntry.h:36:12: note: instance variable is declared here
+   36 |         NSString *uuidString;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODModuleEntry.m:23:17: warning: method definition for 'setOption:value:' not found [-Wincomplete-implementation]
+   23 | @implementation ODModuleEntry
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODModuleEntry.h:74:1: note: method 'setOption:value:' declared here
+   74 | - (void) setOption:(NSString *)optionName value:(id)value NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODModuleEntry.m:23:17: warning: method definition for 'option:' not found [-Wincomplete-implementation]
+   23 | @implementation ODModuleEntry
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODModuleEntry.h:85:1: note: method 'option:' declared here
+   85 | - (id) option:(NSString *)optionName NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODModuleEntry.m:23:17: warning: method definition for 'moduleEntryWithName:xpcServiceName:' not found [-Wincomplete-implementation]
+   23 | @implementation ODModuleEntry
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODModuleEntry.h:63:1: note: method 'moduleEntryWithName:xpcServiceName:' declared here
+   63 | + (instancetype)moduleEntryWithName:(NSString *)name xpcServiceName:(NSString *)xpcServiceName NS_AVAILABLE_MAC(10_9);
+      | ^
+8 warnings generated.
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/ODMappings.m.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/bom/BOMStore.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODMappings.m:23:1: warning: autosynthesized property 'comment' will use synthesized instance variable '_comment', not existing instance variable 'comment' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODMappings
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODMappings.h:40:27: note: property declared here
+   40 | @property(copy) NSString *comment NS_AVAILABLE_MAC(10_9);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODMappings.h:31:12: note: instance variable is declared here
+   31 |         NSString *comment;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODMappings.m:23:1: warning: autosynthesized property 'templateName' will use synthesized instance variable '_templateName', not existing instance variable 'templateName' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODMappings
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODMappings.h:46:27: note: property declared here
+   46 | @property(copy) NSString *templateName NS_AVAILABLE_MAC(10_9);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODMappings.h:32:12: note: instance variable is declared here
+   32 |         NSString *templateName;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODMappings.m:23:1: warning: autosynthesized property 'identifier' will use synthesized instance variable '_identifier', not existing instance variable 'identifier' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODMappings
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODMappings.h:49:27: note: property declared here
+   49 | @property(copy) NSString *identifier NS_AVAILABLE_MAC(10_9);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODMappings.h:33:12: note: instance variable is declared here
+   33 |         NSString *identifier;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODMappings.m:23:1: warning: autosynthesized property 'recordTypes' will use synthesized instance variable '_recordTypes', not existing instance variable 'recordTypes' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODMappings
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODMappings.h:52:36: note: property declared here
+   52 | @property(readonly, copy) NSArray *recordTypes NS_AVAILABLE_MAC(10_9);
+      |                                    ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODMappings.h:36:23: note: instance variable is declared here
+   36 |         NSMutableDictionary *recordTypes;
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODMappings.m:23:1: warning: autosynthesized property 'function' will use synthesized instance variable '_function', not existing instance variable 'function' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODMappings
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODMappings.h:55:27: note: property declared here
+   55 | @property(copy) NSString *function NS_AVAILABLE_MAC(10_9);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODMappings.h:34:12: note: instance variable is declared here
+   34 |         NSString *function;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODMappings.m:23:1: warning: autosynthesized property 'functionAttributes' will use synthesized instance variable '_functionAttributes', not existing instance variable 'functionAttributes' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODMappings
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODMappings.h:58:26: note: property declared here
+   58 | @property(copy) NSArray *functionAttributes NS_AVAILABLE_MAC(10_9);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODMappings.h:35:11: note: instance variable is declared here
+   35 |         NSArray *functionAttributes;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODMappings.m:23:17: warning: method definition for 'recordMapForStandardRecordType:' not found [-Wincomplete-implementation]
+   23 | @implementation ODMappings
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODMappings.h:80:1: note: method 'recordMapForStandardRecordType:' declared here
+   80 | - (ODRecordMap *) recordMapForStandardRecordType:(NSString *)stdType NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODMappings.m:23:17: warning: method definition for 'setRecordMap:forStandardRecordType:' not found [-Wincomplete-implementation]
+   23 | @implementation ODMappings
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODMappings.h:91:1: note: method 'setRecordMap:forStandardRecordType:' declared here
+   91 | - (void) setRecordMap:(ODRecordMap *)map forStandardRecordType:(NSString *)stdType NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODMappings.m:23:17: warning: method definition for 'mappings' not found [-Wincomplete-implementation]
+   23 | @implementation ODMappings
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODMappings.h:69:1: note: method 'mappings' declared here
+   69 | + (instancetype)mappings;
+      | ^
+9 warnings generated.
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/ODAttributeMap.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODAttributeMap.m:23:1: warning: autosynthesized property 'customQueryFunction' will use synthesized instance variable '_customQueryFunction', not existing instance variable 'customQueryFunction' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODAttributeMap
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODAttributeMap.h:43:27: note: property declared here
+   43 | @property(copy) NSString *customQueryFunction NS_AVAILABLE_MAC(10_9);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODAttributeMap.h:29:12: note: instance variable is declared here
+   29 |         NSString *customQueryFunction;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODAttributeMap.m:23:1: warning: autosynthesized property 'customTranslationFunction' will use synthesized instance variable '_customTranslationFunction', not existing instance variable 'customTranslationFunction' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODAttributeMap
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODAttributeMap.h:46:27: note: property declared here
+   46 | @property(copy) NSString *customTranslationFunction NS_AVAILABLE_MAC(10_9);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODAttributeMap.h:30:12: note: instance variable is declared here
+   30 |         NSString *customTranslationFunction;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODAttributeMap.m:23:1: warning: autosynthesized property 'customAttributes' will use synthesized instance variable '_customAttributes', not existing instance variable 'customAttributes' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODAttributeMap
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODAttributeMap.h:49:26: note: property declared here
+   49 | @property(copy) NSArray *customAttributes NS_AVAILABLE_MAC(10_9);
+      |                          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODAttributeMap.h:31:11: note: instance variable is declared here
+   31 |         NSArray *customAttributes;
+      |                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODAttributeMap.m:23:1: warning: autosynthesized property 'value' will use synthesized instance variable '_value', not existing instance variable 'value' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODAttributeMap
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODAttributeMap.h:52:27: note: property declared here
+   52 | @property(copy) NSString *value NS_AVAILABLE_MAC(10_9);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODAttributeMap.h:32:12: note: instance variable is declared here
+   32 |         NSString *value;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODAttributeMap.m:23:17: warning: method definition for 'setStaticValue:' not found [-Wincomplete-implementation]
+   23 | @implementation ODAttributeMap
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODAttributeMap.h:85:1: note: method 'setStaticValue:' declared here
+   85 | - (void)setStaticValue:(NSString *)staticValue NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODAttributeMap.m:23:17: warning: method definition for 'setVariableSubstitution:' not found [-Wincomplete-implementation]
+   23 | @implementation ODAttributeMap
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODAttributeMap.h:98:1: note: method 'setVariableSubstitution:' declared here
+   98 | - (void)setVariableSubstitution:(NSString *)variableSubstitution NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODAttributeMap.m:23:17: warning: method definition for 'attributeMapWithValue:' not found [-Wincomplete-implementation]
+   23 | @implementation ODAttributeMap
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODAttributeMap.h:63:1: note: method 'attributeMapWithValue:' declared here
+   63 | + (instancetype)attributeMapWithValue:(NSString *)value;
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODAttributeMap.m:23:17: warning: method definition for 'attributeMapWithStaticValue:' not found [-Wincomplete-implementation]
+   23 | @implementation ODAttributeMap
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODAttributeMap.h:74:1: note: method 'attributeMapWithStaticValue:' declared here
+   74 | + (instancetype)attributeMapWithStaticValue:(NSString *)staticValue;
+      | ^
+8 warnings generated.
+[ 85%] Building C object src/frameworks/OpenDirectory/CMakeFiles/OpenDirectory.dir/src/ODRecordMap.m.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecordMap.m:23:1: warning: autosynthesized property 'native' will use synthesized instance variable '_native', not existing instance variable 'native' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODRecordMap
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecordMap.h:37:27: note: property declared here
+   37 | @property(copy) NSString *native NS_AVAILABLE_MAC(10_9);
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecordMap.h:31:12: note: instance variable is declared here
+   31 |         NSString *native;
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecordMap.m:23:1: warning: autosynthesized property 'odPredicate' will use synthesized instance variable '_odPredicate', not existing instance variable 'odPredicate' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODRecordMap
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecordMap.h:51:31: note: property declared here
+   51 | @property(copy) NSDictionary *odPredicate NS_AVAILABLE_MAC(10_9);
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecordMap.h:32:16: note: instance variable is declared here
+   32 |         NSDictionary *odPredicate;
+      |                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecordMap.m:23:1: warning: autosynthesized property 'attributes' will use synthesized instance variable '_attributes', not existing instance variable 'attributes' [-Wobjc-autosynthesis-property-ivar-name-match]
+   23 | @implementation ODRecordMap
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecordMap.h:54:41: note: property declared here
+   54 | @property(readonly, copy) NSDictionary *attributes NS_AVAILABLE_MAC(10_9);
+      |                                         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecordMap.h:33:23: note: instance variable is declared here
+   33 |         NSMutableDictionary *attributes;
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecordMap.m:23:17: warning: method definition for 'attributeMapForStandardAttribute:' not found [-Wincomplete-implementation]
+   23 | @implementation ODRecordMap
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecordMap.h:79:1: note: method 'attributeMapForStandardAttribute:' declared here
+   79 | - (ODAttributeMap *)attributeMapForStandardAttribute:(NSString *)standardAttribute NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecordMap.m:23:17: warning: method definition for 'setAttributeMap:forStandardAttribute:' not found [-Wincomplete-implementation]
+   23 | @implementation ODRecordMap
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecordMap.h:90:1: note: method 'setAttributeMap:forStandardAttribute:' declared here
+   90 | - (void)setAttributeMap:(ODAttributeMap *)attributeMap forStandardAttribute:(NSString *)standardAttribute NS_AVAILABLE_MAC(10_9);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/frameworks/OpenDirectory/src/ODRecordMap.m:23:17: warning: method definition for 'recordMap' not found [-Wincomplete-implementation]
+   23 | @implementation ODRecordMap
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/OpenDirectory/ODRecordMap.h:68:1: note: method 'recordMap' declared here
+   68 | + (instancetype)recordMap;
+      | ^
+6 warnings generated.
+[ 85%] Linking C shared library OpenDirectory
+ld: warning: static initializer found in 'CMakeFiles/OpenDirectory.dir/src/OpenDirectory.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Built target OpenDirectory
+[ 85%] Building C object src/libsysmon/CMakeFiles/sysmon.dir/src/sysmon.c.o
+[ 85%] Building C object src/libsysmon/CMakeFiles/sysmon.dir/src/OS_sysmon_object.m.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/bom/BOMBTree.cpp.o
+[ 85%] Building C object src/libsysmon/CMakeFiles/sysmon.dir/src/OS_sysmon_request.m.o
+[ 85%] Building C object src/libsysmon/CMakeFiles/sysmon.dir/src/OS_sysmon_row.m.o
+[ 85%] Building C object src/libsysmon/CMakeFiles/sysmon.dir/src/OS_sysmon_table.m.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/bom/BOMFilesBTree.cpp.o
+[ 85%] Linking C shared library libsysmon.dylib
+ld: warning: static initializer found in 'CMakeFiles/sysmon.dir/src/sysmon.c.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Built target sysmon
+[ 85%] Linking C shared library CoreAutoLayout
+[ 85%] Built target CoreAutoLayout
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/pkg/DistributionXml.mm.o
+[ 85%] Building C object src/external/foundation/CMakeFiles/plutil.dir/tools/plutil.m.o
+[ 85%] Linking C executable plutil
+[ 85%] Built target plutil
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/pkg/ChoicesXml.mm.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/pkg/ChoiceScript.mm.o
+[ 85%] Building C object src/external/foundation/services/filecoordinationd/CMakeFiles/filecoordinationd.dir/daemon.m.o
+[ 85%] Building C object src/external/foundation/services/filecoordinationd/CMakeFiles/filecoordinationd.dir/AppleArbiter.m.o
+[ 85%] Building C object src/external/foundation/services/filecoordinationd/CMakeFiles/filecoordinationd.dir/XPCObject.m.o
+[ 85%] Building C object src/external/foundation/services/filecoordinationd/CMakeFiles/filecoordinationd.dir/FileAccessRequest.m.o
+[ 85%] Building C object src/external/foundation/services/filecoordinationd/CMakeFiles/filecoordinationd.dir/logging.m.o
+[ 85%] Linking C executable filecoordinationd
+[ 85%] Built target filecoordinationd
+[ 85%] Building C object src/frameworks/NetFS/CMakeFiles/NetFS.dir/src/NetFS.m.o
+[ 85%] Linking C shared library NetFS
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/pkg/PackageInfoXml.cpp.o
+ld: warning: static initializer found in 'CMakeFiles/NetFS.dir/src/NetFS.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Built target NetFS
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/src/ConfigurationProfiles.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/private-frameworks/ConfigurationProfiles/src/ConfigurationProfiles.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/ConfigurationProfiles/ConfigurationProfiles.h:32:
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-private-include/ConfigurationProfiles/NSXPCListenerDelegate.h:22:11: warning: duplicate protocol definition of 'NSXPCListenerDelegate' is ignored [-Wduplicate-protocol]
+   22 | @protocol NSXPCListenerDelegate
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/framework-include/Foundation/NSXPCConnection.h:97:11: note: previous definition is here
+   97 | @protocol NSXPCListenerDelegate <NSObject>
+      |           ^
+1 warning generated.
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/src/CPProfile.m.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/pkg/ReceiptsDb.cpp.o
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/src/MCXPlugInKitManagementCache.m.o
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/src/MCXPlugInKitManagement.m.o
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/src/CPProfileManager.m.o
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/src/CPProfileMissingFieldHelper.m.o
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/src/CPProfileAdditionalWarningsHelper.m.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/pkg/Installer.cpp.o
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/src/CPMCXTools.m.o
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/src/CPProvisioningProfile.m.o
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/src/CPProvisioningManager.m.o
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/src/CPProfileDomainServiceConnectionHandler.m.o
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/src/CPProfileDomainService.m.o
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/src/CPIdentificationPayloads.m.o
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/src/CPCompositorWatcher.m.o
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/src/MCTeslaConfiguration.m.o
+[ 85%] Building C object src/private-frameworks/ConfigurationProfiles/CMakeFiles/ConfigurationProfiles.dir/constants.m.o
+[ 85%] Linking C shared library ConfigurationProfiles
+ld: warning: static initializer found in 'CMakeFiles/ConfigurationProfiles.dir/src/ConfigurationProfiles.m.o'. Use -no_inits to make this an error.  Use -no_warn_inits to suppress warning
+[ 85%] Built target ConfigurationProfiles
+[ 85%] Building C object src/external/IOKitUser/CMakeFiles/IOHIDLib.dir/darling/submodules/IOHIDFamily/IOHIDLib/HIDLibElement.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/darling/submodules/IOHIDFamily/IOHIDLib/HIDLibElement.m:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/hid/IOHIDLibPrivate.h:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/pkg/InstallerDelegate.cpp.o
+1 warning generated.
+[ 85%] Building C object src/external/IOKitUser/CMakeFiles/IOHIDLib.dir/darling/submodules/IOHIDFamily/IOHIDLib/IOHIDDeviceClass.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/darling/submodules/IOHIDFamily/IOHIDLib/IOHIDDeviceClass.m:34:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/hid/IOHIDLibPrivate.h:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 85%] Building C object src/external/IOKitUser/CMakeFiles/IOHIDLib.dir/darling/submodules/IOHIDFamily/IOHIDLib/IOHIDIUnknown2.m.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/pkg/Volumes.cpp.o
+[ 85%] Building C object src/external/IOKitUser/CMakeFiles/IOHIDLib.dir/darling/submodules/IOHIDFamily/IOHIDLib/IOHIDObsoleteDeviceClass.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/darling/submodules/IOHIDFamily/IOHIDLib/IOHIDObsoleteDeviceClass.m:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/hid/IOHIDLibPrivate.h:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 85%] Building C object src/external/IOKitUser/CMakeFiles/IOHIDLib.dir/darling/submodules/IOHIDFamily/IOHIDLib/IOHIDTransactionClass.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/darling/submodules/IOHIDFamily/IOHIDLib/IOHIDTransactionClass.m:27:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/darling/submodules/IOHIDFamily/IOHIDFamily/IOHIDDebug.h:12:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/darling/submodules/IOHIDFamily/IOHIDLib/IOHIDTransactionClass.m:315:99: warning: format specifies type 'unsigned int' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  315 |             require_noerr_action(ret, exit, HIDLogError("IOHIDDeviceClass(%#x):setValue ...:%#x", regID, ret));
+      |                                                                           ~~~                     ^~~~~
+      |                                                                           %#llx
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/darling/submodules/IOHIDFamily/IOHIDFamily/IOHIDDebug.h:37:99: note: expanded from macro 'HIDLogError'
+   37 | #define HIDLogError(fmt, ...)   os_log_error(_HIDLogCategory(kHIDLogCategoryDefault), fmt "\n", ##__VA_ARGS__)
+      |                                                                                       ~~~         ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:83:116: note: expanded from macro 'os_log_error'
+   83 | #define os_log_error(log, format, ...) os_log_with_type_impl(_os_log_error_impl, log, OS_LOG_TYPE_ERROR, format, ##__VA_ARGS__)
+      |                                                                                                          ~~~~~~    ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:73:83: note: expanded from macro 'os_log_with_type_impl'
+   73 |                                 OS_LOG_CALL_WITH_FORMAT(impl, (&__dso_handle, _log_tmp, _type_tmp), format, ##__VA_ARGS__); \
+      |                                                                                                     ~~~~~~    ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace_base.h:86:72: note: expanded from macro 'OS_LOG_CALL_WITH_FORMAT'
+   86 |                 (uint8_t *)__builtin_os_log_format(_os_fmt_buf, fmt, ##__VA_ARGS__), \
+      |                                                                 ~~~    ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/basic-headers/AssertMacros.h:1323:118: note: expanded from macro 'require_noerr_action'
+ 1323 |                 #define require_noerr_action(errorCode, exceptionLabel, action)  __Require_noErr_Action(errorCode, exceptionLabel, action)
+      |                                                                                                                                    ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/basic-headers/AssertMacros.h:1007:8: note: expanded from macro '__Require_noErr_Action'
+ 1007 |                                           action;                                                     \
+      |                                           ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/darling/submodules/IOHIDFamily/IOHIDLib/IOHIDTransactionClass.m:373:99: warning: format specifies type 'unsigned int' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  373 |             require_noerr_action(ret, exit, HIDLogError("IOHIDDeviceClass(%#x):setValue ...:%#x", regID, ret));
+      |                                                                           ~~~                     ^~~~~
+      |                                                                           %#llx
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/darling/submodules/IOHIDFamily/IOHIDFamily/IOHIDDebug.h:37:99: note: expanded from macro 'HIDLogError'
+   37 | #define HIDLogError(fmt, ...)   os_log_error(_HIDLogCategory(kHIDLogCategoryDefault), fmt "\n", ##__VA_ARGS__)
+      |                                                                                       ~~~         ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:83:116: note: expanded from macro 'os_log_error'
+   83 | #define os_log_error(log, format, ...) os_log_with_type_impl(_os_log_error_impl, log, OS_LOG_TYPE_ERROR, format, ##__VA_ARGS__)
+      |                                                                                                          ~~~~~~    ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:73:83: note: expanded from macro 'os_log_with_type_impl'
+   73 |                                 OS_LOG_CALL_WITH_FORMAT(impl, (&__dso_handle, _log_tmp, _type_tmp), format, ##__VA_ARGS__); \
+      |                                                                                                     ~~~~~~    ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace_base.h:86:72: note: expanded from macro 'OS_LOG_CALL_WITH_FORMAT'
+   86 |                 (uint8_t *)__builtin_os_log_format(_os_fmt_buf, fmt, ##__VA_ARGS__), \
+      |                                                                 ~~~    ^~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/basic-headers/AssertMacros.h:1323:118: note: expanded from macro 'require_noerr_action'
+ 1323 |                 #define require_noerr_action(errorCode, exceptionLabel, action)  __Require_noErr_Action(errorCode, exceptionLabel, action)
+      |                                                                                                                                    ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/basic-headers/AssertMacros.h:1007:8: note: expanded from macro '__Require_noErr_Action'
+ 1007 |                                           action;                                                     \
+      |                                           ^~~~~~
+3 warnings generated.
+[ 85%] Building CXX object src/external/IOKitUser/CMakeFiles/IOHIDLib.dir/darling/submodules/IOHIDFamily/IOHIDLib/IOHIDQueueClass.mm.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/pkg/Uninstaller.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/darling/submodules/IOHIDFamily/IOHIDLib/IOHIDQueueClass.mm:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/hid/IOHIDLibPrivate.h:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 85%] Building CXX object src/external/IOKitUser/CMakeFiles/IOHIDLib.dir/darling/IOHIDLib/IOHIDLibFactory.mm.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/main.cpp.o
+[ 85%] Building CXX object src/external/installer/CMakeFiles/installer.dir/src/main-lsbom.cpp.o
+[ 85%] Building CXX object src/external/IOKitUser/CMakeFiles/IOHIDLib.dir/darling/submodules/IOHIDFamily/IOHIDLib/IOHIDIUnknown.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/IOKitUser/darling/submodules/IOHIDFamily/IOHIDLib/IOHIDIUnknown.cpp:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^

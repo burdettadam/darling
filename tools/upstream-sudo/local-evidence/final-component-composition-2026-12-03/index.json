@@ -1,0 +1,208 @@
+{
+  "file_count": 50,
+  "files": {
+    "acceptance.json": {
+      "bytes": 6343,
+      "sha256": "9c5ac02ca493cdfbd410ca63486f01492ebc4a1991e0709fc1125f5c58dafd39"
+    },
+    "acceptance.log": {
+      "bytes": 608,
+      "sha256": "b4daec63f2833a2b0bcaa530b0de75c22c434274ea4a3fad06bd06641a23cf09"
+    },
+    "execution-context.json": {
+      "bytes": 1375,
+      "sha256": "1fd90dce8b3299e0f36c28644243aa7ae0c5c2da8b4a57093e79492336ba1650"
+    },
+    "focused/darlingserver_call_fork_checkin.log": {
+      "bytes": 1377,
+      "sha256": "67d5e039e4532e464325fbf39d93e3f0ca417fb744a1200206580830ab756c4e"
+    },
+    "focused/darlingserver_call_thread_owner.log": {
+      "bytes": 1058,
+      "sha256": "4905317ee43895a2f8ea8309a81c6ba929709af049008a1cbe83ba4888f1e83b"
+    },
+    "focused/darlingserver_credential_pairs.log": {
+      "bytes": 2618,
+      "sha256": "762ca29402b34edd1379ea997327207e7a5548f8487d23c68329e728a026fd01"
+    },
+    "focused/darlingserver_exec_attempts.log": {
+      "bytes": 12092,
+      "sha256": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d"
+    },
+    "focused/darlingserver_exec_protocol_transport.log": {
+      "bytes": 11955,
+      "sha256": "d42115d8982442c0eae337e6c375df94110d07f0810de9b81151f2d2ffc8f4ea"
+    },
+    "focused/darlingserver_filesystem_authority.log": {
+      "bytes": 13982,
+      "sha256": "7e3daf2e0a12322ae67d521ff2a690bafecc9d6bda614f93693d2d22a44067e8"
+    },
+    "focused/darlingserver_filesystem_object.log": {
+      "bytes": 2273,
+      "sha256": "ded6085cb515545f0f99b54dd6c8f2848624d6c74e6fa2d317643afb57bad65f"
+    },
+    "focused/darlingserver_fork_completion.log": {
+      "bytes": 4454,
+      "sha256": "1abf05b0684378c6170b88b89a17ab643131b37bb8f042381e4556eb39c23a60"
+    },
+    "focused/darlingserver_fork_reservation.log": {
+      "bytes": 3512,
+      "sha256": "abd91f87f572e2656f8f23f213a0f45919aa858502d4b2faa00069a49fdb5689"
+    },
+    "focused/darlingserver_fork_snapshot.log": {
+      "bytes": 4342,
+      "sha256": "8d64ca848cbc8d74adfc715a03c1c362ec69d6fb5995e72890fec8af4532ba97"
+    },
+    "focused/darlingserver_guest_metadata.log": {
+      "bytes": 14829,
+      "sha256": "1d0f479a458ab6c042b948c0e4056a288c0d19dafb5368015c01c73842d6f909"
+    },
+    "focused/darlingserver_impersonation_admission.log": {
+      "bytes": 5306,
+      "sha256": "1bc68346a281f2b302cd0a58cddc610c16ea7610a511ca2eb0fe161489543467"
+    },
+    "focused/darlingserver_kernel_async.log": {
+      "bytes": 4636,
+      "sha256": "67f8311cf79e22d34b3ee3ca941e5e91a41b4e215ec6c3fd14fd1379b9cb3ba1"
+    },
+    "focused/darlingserver_kernel_cleanup.log": {
+      "bytes": 3792,
+      "sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461"
+    },
+    "focused/darlingserver_logging.log": {
+      "bytes": 721,
+      "sha256": "c5d5003518a2a0b145ea62dbb8643ea63d6130b7ec39fb8ea0c4f69b6a1c3096"
+    },
+    "focused/darlingserver_machport_admission.log": {
+      "bytes": 1881,
+      "sha256": "dd0b9b50fac290bff4a3dc463098714b850e7e07bb673b4e4188e1ba1368f716"
+    },
+    "focused/darlingserver_ordinary_lifetime.log": {
+      "bytes": 1027,
+      "sha256": "8ddf53dc15079101f0963836fdf3e5e27a0a73270a2c73a7bad07cf130523956"
+    },
+    "focused/darlingserver_ordinary_lifetime_scheduler.log": {
+      "bytes": 3828,
+      "sha256": "691e0288bc63a3916e81748abe236190fe1a2184650908451f0425e8999427ec"
+    },
+    "focused/darlingserver_process_fork_architecture.log": {
+      "bytes": 3061,
+      "sha256": "8e8835c7f8310517791aa9d0651defd8e7d85f87790b9e794cadc98278937d6e"
+    },
+    "focused/darlingserver_registry.log": {
+      "bytes": 6249,
+      "sha256": "66d337c0221d0a1252def483f89a846ceace4a9a4d0fa1bd2e2215edd26c7c39"
+    },
+    "focused/darlingserver_stack_pool.log": {
+      "bytes": 632,
+      "sha256": "11e70905d8ed4ddd0003fff0b77e8d13381721f2f52d4b0d9efbdc3f0225fc26"
+    },
+    "focused/darlingserver_startup_directories.log": {
+      "bytes": 4766,
+      "sha256": "68bbab6433668426bb35a0624b8a1172fcfea8d32201f7d5f2bbf62e6c9323ad"
+    },
+    "focused/darlingserver_thread_registration.log": {
+      "bytes": 2859,
+      "sha256": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572"
+    },
+    "focused/darlingserver_workqueue_prepared.log": {
+      "bytes": 739,
+      "sha256": "90ae0535434cb9f2ec4a2cef514b1e9d07c624ddb291febbb7c0a2d9f332f21c"
+    },
+    "focused/direct_uninstall.log": {
+      "bytes": 132,
+      "sha256": "2693c427a781d3fcb23a98807fe982b956bdaa6a001f68f35a8106f0e7ab3a16"
+    },
+    "focused/guest_metadata_declarations.log": {
+      "bytes": 140,
+      "sha256": "8a10c97636f68fe2c9e443e6e49480cdb2b90e7173a2f5189073820305e901ca"
+    },
+    "focused/guest_metadata_payloads.log": {
+      "bytes": 131,
+      "sha256": "43813b6a156d9cc4f64cc82a9277a5a7d7ea2d7a7a30a76cf20b3e8e04be9df2"
+    },
+    "focused/image_generation_publisher.log": {
+      "bytes": 6723,
+      "sha256": "3f72d16407e2796f74a55e003907dd24809acb9845d0d376bf6c9e323d782c0d"
+    },
+    "focused/managed_volume_backend_host_controls.log": {
+      "bytes": 9086,
+      "sha256": "4894d3125f280515c1f056728b2867a534337f7c96731762821e9779f121980a"
+    },
+    "focused/mldr_exec_transition.log": {
+      "bytes": 8865,
+      "sha256": "de7abe6b0c088b52fe028390f92d7db87502851a5e42b4d76504495589c716fc"
+    },
+    "focused/mldr_xnu_exec_transition.log": {
+      "bytes": 11810,
+      "sha256": "f9e511014f4705af75c9a38cc9ccf329355d95852da92634797d8678e153304e"
+    },
+    "focused/package_metadata.log": {
+      "bytes": 124,
+      "sha256": "a4b57b7f2e5d35f6fa31624c1d8611dc82aeeffb88754a23640958f163a49251"
+    },
+    "focused/package_metadata_triggers.log": {
+      "bytes": 948,
+      "sha256": "16fa41a71b9376b3e1f9b8734a16cb693a26aa527c87c353e5abb8559fe52207"
+    },
+    "focused/report.json": {
+      "bytes": 28802,
+      "sha256": "3f951faf5ce8c7d693ba1bee6abaa09f3713ae060bb0f8c9c5885241d9b85083"
+    },
+    "focused/sources-after.json": {
+      "bytes": 230416,
+      "sha256": "8d64ca75d1d272b8f338877efb81db97a8fb8de2a8b43e09e65a6b905632d320"
+    },
+    "focused/sources-before.json": {
+      "bytes": 230416,
+      "sha256": "8d64ca75d1d272b8f338877efb81db97a8fb8de2a8b43e09e65a6b905632d320"
+    },
+    "focused/upstream_sudo_package_lifecycle.log": {
+      "bytes": 119,
+      "sha256": "f10cf3195168902ca462611baab0a3cd13238ef70f912089ec869b793287456c"
+    },
+    "focused/upstream_sudo_saved_id_decision.log": {
+      "bytes": 114,
+      "sha256": "96bc7f4dc8261c934b5557c8d712e6fa42a7bc60081eec4e4c0c4aa176e41402"
+    },
+    "focused/upstream_sudo_saved_id_fixture.log": {
+      "bytes": 3308,
+      "sha256": "1dbc07523675ec1cce527d2fbee5a01d9a8957ef00486b6b80f8122fce04d01e"
+    },
+    "focused/xnu_credential_pairs_client.log": {
+      "bytes": 4463,
+      "sha256": "897f39e816b23a4136ec67a41888a3223d86c1104f7c56bf503669d5296fbd6d"
+    },
+    "focused/xnu_getattrlist_basic_metadata.log": {
+      "bytes": 188,
+      "sha256": "c51cb233a12bbd2e94a30f4ec0976b1328c3f8ac5ea9b327339666570e736e8f"
+    },
+    "focused/xnu_metadata_mutations.log": {
+      "bytes": 43,
+      "sha256": "b0837e17db91d1668139e72d072fe750146e852b29c61f71785782e724d97938"
+    },
+    "focused/xnu_shared_path_operations.log": {
+      "bytes": 85,
+      "sha256": "1eb2cbe56477890d42a68210b1089934c053c726ac9bba54b95cd6e4eca4673f"
+    },
+    "focused/xnu_vchroot_ancestor_resolution.log": {
+      "bytes": 2929,
+      "sha256": "fdfbde06266097a5eed627a5a65357b3309fcd6e953b2d65e1507931613092d5"
+    },
+    "focused/xnu_vchroot_object_metadata.log": {
+      "bytes": 26383,
+      "sha256": "f58296cec619c3a0ee0ec44366307b0d1b140db4a4d0b06a744b6a534cfbf9c2"
+    },
+    "protected-refs.json": {
+      "bytes": 649,
+      "sha256": "66ceadfe5fd9aec3ba4fe76ddc755e4bad9a8c01965a9868e0739185b9539033"
+    },
+    "registration-inventory.json": {
+      "bytes": 2299,
+      "sha256": "5302661dd80d8453326cdff26c814c95c3cdfff013fe3b6cdd7bc75975d7dd38"
+    }
+  },
+  "format": 1,
+  "scope": "Combined focused host components; no full Darling build, guest, native-root publication or package qualification",
+  "total_bytes": 688488
+}

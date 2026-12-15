@@ -1,0 +1,5506 @@
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt",
+          "line": 86,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/MITKerberosShim/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/libexec",
+      "paths": [
+        "src/eventmonitor/eventmonitor"
+      ],
+      "targetId": "eventmonitor::@990773a02c2b018d7701",
+      "targetIndex": 381,
+      "type": "target",
+      "source_directory": "src/eventmonitor",
+      "build_directory": "src/eventmonitor",
+      "origin": [
+        {
+          "file": "src/eventmonitor/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/eventmonitor/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "eventmonitor::@990773a02c2b018d7701",
+        "index": 381
+      },
+      "destination": "libexec/darling/usr/libexec",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/eventmonitor",
+      "build_directory": "src/eventmonitor",
+      "origin": [
+        {
+          "file": "src/eventmonitor/CMakeLists.txt",
+          "line": 9,
+          "command": "install"
+        },
+        {
+          "file": "src/eventmonitor/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/LaunchDaemons",
+      "paths": [
+        "src/eventmonitor/org.darlinghq.eventmonitor.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/eventmonitor",
+      "build_directory": "src/eventmonitor",
+      "origin": [
+        {
+          "file": "src/eventmonitor/CMakeLists.txt",
+          "line": 12,
+          "command": "install"
+        },
+        {
+          "file": "src/eventmonitor/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/libexec",
+      "paths": [
+        "src/usernoted/usernoted"
+      ],
+      "targetId": "usernoted::@be3a7245de3c28384936",
+      "targetIndex": 1111,
+      "type": "target",
+      "source_directory": "src/usernoted",
+      "build_directory": "src/usernoted",
+      "origin": [
+        {
+          "file": "src/usernoted/CMakeLists.txt",
+          "line": 16,
+          "command": "install"
+        },
+        {
+          "file": "src/usernoted/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "usernoted::@be3a7245de3c28384936",
+        "index": 1111
+      },
+      "destination": "libexec/darling/usr/libexec",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/usernoted",
+      "build_directory": "src/usernoted",
+      "origin": [
+        {
+          "file": "src/usernoted/CMakeLists.txt",
+          "line": 16,
+          "command": "install"
+        },
+        {
+          "file": "src/usernoted/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/LaunchDaemons",
+      "paths": [
+        "src/usernoted/com.apple.usernoted.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/usernoted",
+      "build_directory": "src/usernoted",
+      "origin": [
+        {
+          "file": "src/usernoted/CMakeLists.txt",
+          "line": 21,
+          "command": "install"
+        },
+        {
+          "file": "src/usernoted/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/libexec",
+      "paths": [
+        "src/mediaremoted/mediaremoted"
+      ],
+      "targetId": "mediaremoted::@ccbe20d82d58a41bd451",
+      "targetIndex": 686,
+      "type": "target",
+      "source_directory": "src/mediaremoted",
+      "build_directory": "src/mediaremoted",
+      "origin": [
+        {
+          "file": "src/mediaremoted/CMakeLists.txt",
+          "line": 16,
+          "command": "install"
+        },
+        {
+          "file": "src/mediaremoted/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "mediaremoted::@ccbe20d82d58a41bd451",
+        "index": 686
+      },
+      "destination": "libexec/darling/usr/libexec",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/mediaremoted",
+      "build_directory": "src/mediaremoted",
+      "origin": [
+        {
+          "file": "src/mediaremoted/CMakeLists.txt",
+          "line": 16,
+          "command": "install"
+        },
+        {
+          "file": "src/mediaremoted/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/LaunchDaemons",
+      "paths": [
+        "src/mediaremoted/com.apple.mediaremoted.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/mediaremoted",
+      "build_directory": "src/mediaremoted",
+      "origin": [
+        {
+          "file": "src/mediaremoted/CMakeLists.txt",
+          "line": 21,
+          "command": "install"
+        },
+        {
+          "file": "src/mediaremoted/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/BerkeleyDB/db_archive"
+      ],
+      "targetId": "db_archive::@d4d573b0f893aeb639b1",
+      "targetIndex": 263,
+      "type": "target",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 259,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_python_common",
+      "cxxModuleBmiTarget": {
+        "id": "db_archive::@d4d573b0f893aeb639b1",
+        "index": 263
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 259,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/BerkeleyDB/db_checkpoint"
+      ],
+      "targetId": "db_checkpoint::@d4d573b0f893aeb639b1",
+      "targetIndex": 264,
+      "type": "target",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 263,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_python_common",
+      "cxxModuleBmiTarget": {
+        "id": "db_checkpoint::@d4d573b0f893aeb639b1",
+        "index": 264
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 263,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/BerkeleyDB/db_codegen"
+      ],
+      "targetId": "db_codegen::@d4d573b0f893aeb639b1",
+      "targetIndex": 265,
+      "type": "target",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 267,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_python_common",
+      "cxxModuleBmiTarget": {
+        "id": "db_codegen::@d4d573b0f893aeb639b1",
+        "index": 265
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 267,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 8,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/BerkeleyDB/db_deadlock"
+      ],
+      "targetId": "db_deadlock::@d4d573b0f893aeb639b1",
+      "targetIndex": 266,
+      "type": "target",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 273,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 8,
+      "component": "cli_python_common",
+      "cxxModuleBmiTarget": {
+        "id": "db_deadlock::@d4d573b0f893aeb639b1",
+        "index": 266
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 273,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 10,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/BerkeleyDB/db_dump"
+      ],
+      "targetId": "db_dump::@d4d573b0f893aeb639b1",
+      "targetIndex": 267,
+      "type": "target",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 277,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 10,
+      "component": "cli_python_common",
+      "cxxModuleBmiTarget": {
+        "id": "db_dump::@d4d573b0f893aeb639b1",
+        "index": 267
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 277,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 12,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/BerkeleyDB/db_hotbackup"
+      ],
+      "targetId": "db_hotbackup::@d4d573b0f893aeb639b1",
+      "targetIndex": 268,
+      "type": "target",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 281,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 12,
+      "component": "cli_python_common",
+      "cxxModuleBmiTarget": {
+        "id": "db_hotbackup::@d4d573b0f893aeb639b1",
+        "index": 268
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 281,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 14,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/BerkeleyDB/db_load"
+      ],
+      "targetId": "db_load::@d4d573b0f893aeb639b1",
+      "targetIndex": 269,
+      "type": "target",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 285,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 14,
+      "component": "cli_python_common",
+      "cxxModuleBmiTarget": {
+        "id": "db_load::@d4d573b0f893aeb639b1",
+        "index": 269
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 285,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 16,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/BerkeleyDB/db_printlog"
+      ],
+      "targetId": "db_printlog::@d4d573b0f893aeb639b1",
+      "targetIndex": 270,
+      "type": "target",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 289,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 16,
+      "component": "cli_python_common",
+      "cxxModuleBmiTarget": {
+        "id": "db_printlog::@d4d573b0f893aeb639b1",
+        "index": 270
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 289,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 18,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/BerkeleyDB/db_recover"
+      ],
+      "targetId": "db_recover::@d4d573b0f893aeb639b1",
+      "targetIndex": 271,
+      "type": "target",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 301,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 18,
+      "component": "cli_python_common",
+      "cxxModuleBmiTarget": {
+        "id": "db_recover::@d4d573b0f893aeb639b1",
+        "index": 271
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 301,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 20,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/BerkeleyDB/db_stat"
+      ],
+      "targetId": "db_stat::@d4d573b0f893aeb639b1",
+      "targetIndex": 272,
+      "type": "target",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 305,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 20,
+      "component": "cli_python_common",
+      "cxxModuleBmiTarget": {
+        "id": "db_stat::@d4d573b0f893aeb639b1",
+        "index": 272
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 305,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 22,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/BerkeleyDB/db_upgrade"
+      ],
+      "targetId": "db_upgrade::@d4d573b0f893aeb639b1",
+      "targetIndex": 273,
+      "type": "target",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 309,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 22,
+      "component": "cli_python_common",
+      "cxxModuleBmiTarget": {
+        "id": "db_upgrade::@d4d573b0f893aeb639b1",
+        "index": 273
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 309,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 24,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/BerkeleyDB/db_verify"
+      ],
+      "targetId": "db_verify::@d4d573b0f893aeb639b1",
+      "targetIndex": 274,
+      "type": "target",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 313,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 24,
+      "component": "cli_python_common",
+      "cxxModuleBmiTarget": {
+        "id": "db_verify::@d4d573b0f893aeb639b1",
+        "index": 274
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 256,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 313,
+          "command": "add_db_executable"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 25,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        "src/external/BerkeleyDB/AppleExtras/db_printlog.1",
+        "src/external/BerkeleyDB/AppleExtras/db_archive.1",
+        "src/external/BerkeleyDB/AppleExtras/db_recover.1",
+        "src/external/BerkeleyDB/AppleExtras/db_dump.1",
+        "src/external/BerkeleyDB/AppleExtras/db_verify.1",
+        "src/external/BerkeleyDB/AppleExtras/db_deadlock.1",
+        "src/external/BerkeleyDB/AppleExtras/db_upgrade.1",
+        "src/external/BerkeleyDB/AppleExtras/db_stat.1",
+        "src/external/BerkeleyDB/AppleExtras/db_checkpoint.1",
+        "src/external/BerkeleyDB/AppleExtras/db_load.1"
+      ],
+      "type": "file",
+      "source_directory": "src/external/BerkeleyDB",
+      "build_directory": "src/external/BerkeleyDB",
+      "origin": [
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt",
+          "line": 334,
+          "command": "install"
+        },
+        {
+          "file": "src/external/BerkeleyDB/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_python_common",
+      "type": "code",
+      "source_directory": "src/external/expat",
+      "build_directory": "src/external/expat",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/external/expat/CMakeLists.txt",
+          "line": 41,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/external/expat/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/lib",
+      "paths": [
+        "src/external/expat/libexpat.1.dylib"
+      ],
+      "targetId": "expat::@52a22d710ded51a64506",
+      "targetIndex": 384,
+      "type": "target",
+      "source_directory": "src/external/expat",
+      "build_directory": "src/external/expat",
+      "origin": [
+        {
+          "file": "src/external/expat/CMakeLists.txt",
+          "line": 43,
+          "command": "install"
+        },
+        {
+          "file": "src/external/expat/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_python_common",
+      "cxxModuleBmiTarget": {
+        "id": "expat::@52a22d710ded51a64506",
+        "index": 384
+      },
+      "destination": "libexec/darling/usr/lib",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/expat",
+      "build_directory": "src/external/expat",
+      "origin": [
+        {
+          "file": "src/external/expat/CMakeLists.txt",
+          "line": 43,
+          "command": "install"
+        },
+        {
+          "file": "src/external/expat/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/native",
+      "build_directory": "src/native",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 125,
+          "command": "install"
+        },
+        {
+          "file": "cmake/wrap_elf.cmake",
+          "line": 62,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/native/CMakeLists.txt",
+          "line": 16,
+          "command": "wrap_elf"
+        },
+        {
+          "file": "src/native/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/lib/native",
+      "paths": [
+        "src/native/libdbus.dylib"
+      ],
+      "targetId": "dbus::@ff9497c184971b91774e",
+      "targetIndex": 275,
+      "type": "target",
+      "source_directory": "src/native",
+      "build_directory": "src/native",
+      "origin": [
+        {
+          "file": "cmake/darling_install_library.cmake",
+          "line": 126,
+          "command": "install"
+        },
+        {
+          "file": "cmake/wrap_elf.cmake",
+          "line": 62,
+          "command": "darling_install_guest_dylib"
+        },
+        {
+          "file": "src/native/CMakeLists.txt",
+          "line": 16,
+          "command": "wrap_elf"
+        },
+        {
+          "file": "src/native/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/share/vim",
+      "paths": [
+        "src/external/vim/local/vimrc"
+      ],
+      "type": "file",
+      "source_directory": "src/external/vim",
+      "build_directory": "src/external/vim",
+      "origin": [
+        {
+          "file": "src/external/vim/CMakeLists.txt",
+          "line": 6,
+          "command": "install"
+        },
+        {
+          "file": "src/external/vim/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/external/vim/src/xxd"
+      ],
+      "targetId": "xxd::@ccddc5c1667a9dc866b6",
+      "targetIndex": 1160,
+      "type": "target",
+      "source_directory": "src/external/vim/src",
+      "build_directory": "src/external/vim/src",
+      "origin": [
+        {
+          "file": "src/external/vim/src/CMakeLists.txt",
+          "line": 166,
+          "command": "install"
+        },
+        {
+          "file": "src/external/vim/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "xxd::@ccddc5c1667a9dc866b6",
+        "index": 1160
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/external/vim/src",
+      "build_directory": "src/external/vim/src",
+      "origin": [
+        {
+          "file": "src/external/vim/src/CMakeLists.txt",
+          "line": 166,
+          "command": "install"
+        },
+        {
+          "file": "src/external/vim/src/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/share/man/man1",
+      "paths": [
+        "src/external/vim/runtime/doc/vim.1"
+      ],
+      "type": "file",
+      "source_directory": "src/external/vim/runtime",
+      "build_directory": "src/external/vim/runtime",
+      "origin": [
+        {
+          "file": "src/external/vim/runtime/CMakeLists.txt",
+          "line": 3,
+          "command": "install"
+        },
+        {
+          "file": "src/external/vim/runtime/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/share/vim/vim74",
+      "paths": [
+        "src/external/vim/runtime/bugreport.vim",
+        "src/external/vim/runtime/delmenu.vim",
+        "src/external/vim/runtime/evim.vim",
+        "src/external/vim/runtime/filetype.vim",
+        "src/external/vim/runtime/ftoff.vim",
+        "src/external/vim/runtime/ftplugin.vim",
+        "src/external/vim/runtime/ftplugof.vim",
+        "src/external/vim/runtime/gvimrc_example.vim",
+        "src/external/vim/runtime/indent.vim",
+        "src/external/vim/runtime/indoff.vim",
+        "src/external/vim/runtime/macmap.vim",
+        "src/external/vim/runtime/makemenu.vim",
+        "src/external/vim/runtime/menu.vim",
+        "src/external/vim/runtime/mswin.vim",
+        "src/external/vim/runtime/optwin.vim",
+        "src/external/vim/runtime/scripts.vim",
+        "src/external/vim/runtime/synmenu.vim",
+        "src/external/vim/runtime/vimrc_example.vim"
+      ],
+      "type": "file",
+      "source_directory": "src/external/vim/runtime",
+      "build_directory": "src/external/vim/runtime",
+      "origin": [
+        {
+          "file": "src/external/vim/runtime/CMakeLists.txt",
+          "line": 4,
+          "command": "install"
+        },
+        {
+          "file": "src/external/vim/runtime/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_python_common",
+      "destination": "libexec/darling/usr/share/vim/vim74",
+      "paths": [
+        "src/external/vim/runtime/autoload",
+        "src/external/vim/runtime/colors",
+        "src/external/vim/runtime/compiler",
+        "src/external/vim/runtime/doc",
+        "src/external/vim/runtime/ftplugin",
+        "src/external/vim/runtime/indent",
+        "src/external/vim/runtime/keymap",
+        "src/external/vim/runtime/lang",
+        "src/external/vim/runtime/macros",
+        "src/external/vim/runtime/plugin",
+        "src/external/vim/runtime/print",
+        "src/external/vim/runtime/spell",
+        "src/external/vim/runtime/syntax",
+        "src/external/vim/runtime/tutor"
+      ],
+      "type": "directory",
+      "source_directory": "src/external/vim/runtime",
+      "build_directory": "src/external/vim/runtime",
+      "origin": [
+        {
+          "file": "src/external/vim/runtime/CMakeLists.txt",
+          "line": 6,
+          "command": "install"
+        },
+        {
+          "file": "src/external/vim/runtime/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/tools/sudo"
+      ],
+      "targetId": "sudo::@de05559f4338c8534979",
+      "targetIndex": 962,
+      "type": "target",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 11,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sudo::@de05559f4338c8534979",
+        "index": 962
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 11,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/tools/sw_vers"
+      ],
+      "targetId": "sw_vers::@de05559f4338c8534979",
+      "targetIndex": 970,
+      "type": "target",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 20,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "sw_vers::@de05559f4338c8534979",
+        "index": 970
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 20,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/tools/codesign"
+      ],
+      "targetId": "codesign::@de05559f4338c8534979",
+      "targetIndex": 180,
+      "type": "target",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 20,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "codesign::@de05559f4338c8534979",
+        "index": 180
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 20,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/tools/dsmemberutil"
+      ],
+      "targetId": "dsmemberutil::@de05559f4338c8534979",
+      "targetIndex": 361,
+      "type": "target",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 20,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "dsmemberutil::@de05559f4338c8534979",
+        "index": 361
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 20,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "destination": "libexec/darling/usr/bin",
+      "paths": [
+        "src/tools/darpath"
+      ],
+      "targetId": "darpath::@de05559f4338c8534979",
+      "targetIndex": 260,
+      "type": "target",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 20,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "darpath::@de05559f4338c8534979",
+        "index": 260
+      },
+      "destination": "libexec/darling/usr/bin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 20,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/sbin",
+      "paths": [
+        "src/tools/softwareupdate"
+      ],
+      "targetId": "softwareupdate::@de05559f4338c8534979",
+      "targetIndex": 931,
+      "type": "target",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 21,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "softwareupdate::@de05559f4338c8534979",
+        "index": 931
+      },
+      "destination": "libexec/darling/usr/sbin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 21,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/sbin",
+      "paths": [
+        "src/tools/spctl"
+      ],
+      "targetId": "spctl::@de05559f4338c8534979",
+      "targetIndex": 933,
+      "type": "target",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 21,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "spctl::@de05559f4338c8534979",
+        "index": 933
+      },
+      "destination": "libexec/darling/usr/sbin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 21,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "destination": "libexec/darling/usr/sbin",
+      "paths": [
+        "src/tools/system_profiler"
+      ],
+      "targetId": "system_profiler::@de05559f4338c8534979",
+      "targetIndex": 1031,
+      "type": "target",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 21,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli",
+      "cxxModuleBmiTarget": {
+        "id": "system_profiler::@de05559f4338c8534979",
+        "index": 1031
+      },
+      "destination": "libexec/darling/usr/sbin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/tools",
+      "build_directory": "src/tools",
+      "origin": [
+        {
+          "file": "src/tools/CMakeLists.txt",
+          "line": 21,
+          "command": "install"
+        },
+        {
+          "file": "src/tools/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "core",
+      "destination": "libexec/darling/System/Library/Frameworks/System.framework/Versions/B/Resources",
+      "paths": [
+        "src/frameworks/System/Info.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/frameworks/System",
+      "build_directory": "src/frameworks/System",
+      "origin": [
+        {
+          "file": "src/frameworks/System/CMakeLists.txt",
+          "line": 16,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/System/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "core",
+      "type": "code",
+      "source_directory": "src/frameworks/System",
+      "build_directory": "src/frameworks/System",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/System/CMakeLists.txt",
+          "line": 23,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/System/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "core",
+      "type": "code",
+      "source_directory": "src/frameworks/System",
+      "build_directory": "src/frameworks/System",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/System/CMakeLists.txt",
+          "line": 26,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/System/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "core",
+      "type": "code",
+      "source_directory": "src/frameworks/System",
+      "build_directory": "src/frameworks/System",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/System/CMakeLists.txt",
+          "line": 29,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/System/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "core",
+      "type": "code",
+      "source_directory": "src/frameworks/System",
+      "build_directory": "src/frameworks/System",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/System/CMakeLists.txt",
+          "line": 32,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/System/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "system",
+      "destination": "libexec/darling/System/Library/Frameworks/CFOpenDirectory.framework/Versions/A",
+      "paths": [
+        "src/frameworks/OpenDirectory/CFOpenDirectory/CFOpenDirectory"
+      ],
+      "targetId": "CFOpenDirectory::@a5fc29bb51ff40f42270",
+      "targetIndex": 11,
+      "type": "target",
+      "source_directory": "src/frameworks/OpenDirectory/CFOpenDirectory",
+      "build_directory": "src/frameworks/OpenDirectory/CFOpenDirectory",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CFOpenDirectory/CMakeLists.txt",
+          "line": 22,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CFOpenDirectory/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "CFOpenDirectory::@a5fc29bb51ff40f42270",
+        "index": 11
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CFOpenDirectory.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/OpenDirectory/CFOpenDirectory",
+      "build_directory": "src/frameworks/OpenDirectory/CFOpenDirectory",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CFOpenDirectory/CMakeLists.txt",
+          "line": 22,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CFOpenDirectory/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/frameworks/OpenDirectory/CFOpenDirectory",
+      "build_directory": "src/frameworks/OpenDirectory/CFOpenDirectory",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CFOpenDirectory/CMakeLists.txt",
+          "line": 22,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CFOpenDirectory/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/frameworks/OpenDirectory/CFOpenDirectory",
+      "build_directory": "src/frameworks/OpenDirectory/CFOpenDirectory",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CFOpenDirectory/CMakeLists.txt",
+          "line": 22,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CFOpenDirectory/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "system",
+      "destination": "libexec/darling/System/Library/Frameworks/DirectoryService.framework/Versions/A",
+      "paths": [
+        "src/frameworks/DirectoryServices/DirectoryService"
+      ],
+      "targetId": "DirectoryService::@b8a5af9a252028efb0da",
+      "targetIndex": 35,
+      "type": "target",
+      "source_directory": "src/frameworks/DirectoryServices",
+      "build_directory": "src/frameworks/DirectoryServices",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/DirectoryServices/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/DirectoryServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "system",
+      "cxxModuleBmiTarget": {
+        "id": "DirectoryService::@b8a5af9a252028efb0da",
+        "index": 35
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/DirectoryService.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/DirectoryServices",
+      "build_directory": "src/frameworks/DirectoryServices",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/DirectoryServices/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/DirectoryServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/frameworks/DirectoryServices",
+      "build_directory": "src/frameworks/DirectoryServices",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/DirectoryServices/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/DirectoryServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "system",
+      "type": "code",
+      "source_directory": "src/frameworks/DirectoryServices",
+      "build_directory": "src/frameworks/DirectoryServices",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/DirectoryServices/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/DirectoryServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices",
+      "build_directory": "src/frameworks/CoreServices",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework_ownership.cmake",
+          "line": 61,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt",
+          "line": 16,
+          "command": "darling_install_framework_children"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A",
+      "paths": [
+        "src/frameworks/CoreServices/CoreServices"
+      ],
+      "targetId": "CoreServices::@730dcd9e3aad6a6a5ca7",
+      "targetIndex": 26,
+      "type": "target",
+      "source_directory": "src/frameworks/CoreServices",
+      "build_directory": "src/frameworks/CoreServices",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt",
+          "line": 39,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "CoreServices::@730dcd9e3aad6a6a5ca7",
+        "index": 26
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CoreServices",
+      "build_directory": "src/frameworks/CoreServices",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt",
+          "line": 39,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices",
+      "build_directory": "src/frameworks/CoreServices",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 227,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt",
+          "line": 39,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 8,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Resources",
+      "paths": [
+        "src/frameworks/CoreServices/Info.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/frameworks/CoreServices",
+      "build_directory": "src/frameworks/CoreServices",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 234,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt",
+          "line": 39,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 10,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices",
+      "build_directory": "src/frameworks/CoreServices",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt",
+          "line": 39,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 12,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices",
+      "build_directory": "src/frameworks/CoreServices",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt",
+          "line": 39,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 13,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/CoreServices",
+      "paths": [
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/frameworks/CoreServices/SystemVersion.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/frameworks/CoreServices",
+      "build_directory": "src/frameworks/CoreServices",
+      "origin": [
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt",
+          "line": 115,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 14,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/CoreServices",
+      "paths": [
+        "/workspace/scratch/77906fa79d60/normal-cli-build/src/frameworks/CoreServices/SystemVersionCompat.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/frameworks/CoreServices",
+      "build_directory": "src/frameworks/CoreServices",
+      "origin": [
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt",
+          "line": 115,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A",
+      "paths": [
+        "src/frameworks/CoreServices/src/AE/AE"
+      ],
+      "targetId": "AE::@4331dfd6bce17b269ac2",
+      "targetIndex": 0,
+      "type": "target",
+      "source_directory": "src/frameworks/CoreServices/src/AE",
+      "build_directory": "src/frameworks/CoreServices/src/AE",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/AE/CMakeLists.txt",
+          "line": 11,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/AE/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "AE::@4331dfd6bce17b269ac2",
+        "index": 0
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CoreServices/src/AE",
+      "build_directory": "src/frameworks/CoreServices/src/AE",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/AE/CMakeLists.txt",
+          "line": 11,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/AE/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/AE",
+      "build_directory": "src/frameworks/CoreServices/src/AE",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/AE/CMakeLists.txt",
+          "line": 11,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/AE/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/AE",
+      "build_directory": "src/frameworks/CoreServices/src/AE",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/AE/CMakeLists.txt",
+          "line": 11,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/AE/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A",
+      "paths": [
+        "src/frameworks/CoreServices/src/CarbonCore/CarbonCore"
+      ],
+      "targetId": "CarbonCore::@627d253c88debe5f3433",
+      "targetIndex": 13,
+      "type": "target",
+      "source_directory": "src/frameworks/CoreServices/src/CarbonCore",
+      "build_directory": "src/frameworks/CoreServices/src/CarbonCore",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt",
+          "line": 46,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "CarbonCore::@627d253c88debe5f3433",
+        "index": 13
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CoreServices/src/CarbonCore",
+      "build_directory": "src/frameworks/CoreServices/src/CarbonCore",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt",
+          "line": 46,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/CarbonCore",
+      "build_directory": "src/frameworks/CoreServices/src/CarbonCore",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 227,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt",
+          "line": 46,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/Resources",
+      "paths": [
+        "src/frameworks/CoreServices/src/CarbonCore/Info.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/frameworks/CoreServices/src/CarbonCore",
+      "build_directory": "src/frameworks/CoreServices/src/CarbonCore",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 234,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt",
+          "line": 46,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/CarbonCore",
+      "build_directory": "src/frameworks/CoreServices/src/CarbonCore",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt",
+          "line": 46,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/CarbonCore",
+      "build_directory": "src/frameworks/CoreServices/src/CarbonCore",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt",
+          "line": 46,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/DictionaryServices.framework/Versions/A",
+      "paths": [
+        "src/frameworks/CoreServices/src/DictionaryServices/DictionaryServices"
+      ],
+      "targetId": "DictionaryServices::@69bbc7a9311894ee3c44",
+      "targetIndex": 34,
+      "type": "target",
+      "source_directory": "src/frameworks/CoreServices/src/DictionaryServices",
+      "build_directory": "src/frameworks/CoreServices/src/DictionaryServices",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt",
+          "line": 10,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "DictionaryServices::@69bbc7a9311894ee3c44",
+        "index": 34
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/DictionaryServices.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CoreServices/src/DictionaryServices",
+      "build_directory": "src/frameworks/CoreServices/src/DictionaryServices",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt",
+          "line": 10,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/DictionaryServices",
+      "build_directory": "src/frameworks/CoreServices/src/DictionaryServices",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 227,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt",
+          "line": 10,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/DictionaryServices.framework/Versions/A/Resources",
+      "paths": [
+        "src/frameworks/CoreServices/src/DictionaryServices/Info.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/frameworks/CoreServices/src/DictionaryServices",
+      "build_directory": "src/frameworks/CoreServices/src/DictionaryServices",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 234,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt",
+          "line": 10,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/DictionaryServices",
+      "build_directory": "src/frameworks/CoreServices/src/DictionaryServices",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt",
+          "line": 10,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/DictionaryServices",
+      "build_directory": "src/frameworks/CoreServices/src/DictionaryServices",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt",
+          "line": 10,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A",
+      "paths": [
+        "src/frameworks/CoreServices/src/FSEvents/FSEvents"
+      ],
+      "targetId": "FSEvents::@fb1f31809beac2e49d2a",
+      "targetIndex": 40,
+      "type": "target",
+      "source_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "build_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt",
+          "line": 12,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "FSEvents::@fb1f31809beac2e49d2a",
+        "index": 40
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "build_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt",
+          "line": 12,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "build_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt",
+          "line": 12,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "build_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt",
+          "line": 12,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/sbin",
+      "paths": [
+        "src/frameworks/CoreServices/src/FSEvents/fseventsd"
+      ],
+      "targetId": "fseventsd::@fb1f31809beac2e49d2a",
+      "targetIndex": 399,
+      "type": "target",
+      "source_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "build_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "origin": [
+        {
+          "file": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt",
+          "line": 31,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "fseventsd::@fb1f31809beac2e49d2a",
+        "index": 399
+      },
+      "destination": "libexec/darling/usr/sbin",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "build_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "origin": [
+        {
+          "file": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt",
+          "line": 31,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "build_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "origin": [
+        {
+          "file": "cmake/setcap.cmake",
+          "line": 16,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt",
+          "line": 33,
+          "command": "setcap"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A",
+      "paths": [
+        "src/frameworks/CoreServices/src/LaunchServices/LaunchServices"
+      ],
+      "targetId": "LaunchServices::@358cfdc3be627e760f3b",
+      "targetIndex": 55,
+      "type": "target",
+      "source_directory": "src/frameworks/CoreServices/src/LaunchServices",
+      "build_directory": "src/frameworks/CoreServices/src/LaunchServices",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "LaunchServices::@358cfdc3be627e760f3b",
+        "index": 55
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CoreServices/src/LaunchServices",
+      "build_directory": "src/frameworks/CoreServices/src/LaunchServices",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/LaunchServices",
+      "build_directory": "src/frameworks/CoreServices/src/LaunchServices",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/LaunchServices",
+      "build_directory": "src/frameworks/CoreServices/src/LaunchServices",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/CoreServices",
+      "paths": [
+        "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/launchservicesd"
+      ],
+      "targetId": "launchservicesd::@4760dbd059833af52826",
+      "targetIndex": 548,
+      "type": "target",
+      "source_directory": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd",
+      "build_directory": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd",
+      "origin": [
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt",
+          "line": 11,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "launchservicesd::@4760dbd059833af52826",
+        "index": 548
+      },
+      "destination": "libexec/darling/System/Library/CoreServices",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd",
+      "build_directory": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd",
+      "origin": [
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt",
+          "line": 11,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Resources",
+      "paths": [
+        {
+          "from": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/schema.sql",
+          "to": "launchservicesd-schema.sql"
+        }
+      ],
+      "type": "file",
+      "source_directory": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd",
+      "build_directory": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd",
+      "origin": [
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt",
+          "line": 12,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/LaunchDaemons",
+      "paths": [
+        "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/com.apple.coreservices.launchservicesd.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd",
+      "build_directory": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd",
+      "origin": [
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt",
+          "line": 13,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/CoreServices/CoreTypes.bundle/Contents",
+      "paths": [
+        "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/../../../CoreTypes/Info.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd",
+      "build_directory": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd",
+      "origin": [
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt",
+          "line": 14,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/LaunchServices/launchservicesd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A",
+      "paths": [
+        "src/frameworks/CoreServices/src/Metadata/Metadata"
+      ],
+      "targetId": "Metadata::@cfc176266c2d44634e43",
+      "targetIndex": 59,
+      "type": "target",
+      "source_directory": "src/frameworks/CoreServices/src/Metadata",
+      "build_directory": "src/frameworks/CoreServices/src/Metadata",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt",
+          "line": 10,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "Metadata::@cfc176266c2d44634e43",
+        "index": 59
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CoreServices/src/Metadata",
+      "build_directory": "src/frameworks/CoreServices/src/Metadata",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt",
+          "line": 10,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/Metadata",
+      "build_directory": "src/frameworks/CoreServices/src/Metadata",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 227,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt",
+          "line": 10,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Resources",
+      "paths": [
+        "src/frameworks/CoreServices/src/Metadata/Info.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/frameworks/CoreServices/src/Metadata",
+      "build_directory": "src/frameworks/CoreServices/src/Metadata",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 234,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt",
+          "line": 10,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/Metadata",
+      "build_directory": "src/frameworks/CoreServices/src/Metadata",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt",
+          "line": 10,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/Metadata",
+      "build_directory": "src/frameworks/CoreServices/src/Metadata",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt",
+          "line": 10,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/OSServices.framework/Versions/A",
+      "paths": [
+        "src/frameworks/CoreServices/src/OSServices/OSServices"
+      ],
+      "targetId": "OSServices::@fa4a5f5f01143b352729",
+      "targetIndex": 68,
+      "type": "target",
+      "source_directory": "src/frameworks/CoreServices/src/OSServices",
+      "build_directory": "src/frameworks/CoreServices/src/OSServices",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt",
+          "line": 9,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "OSServices::@fa4a5f5f01143b352729",
+        "index": 68
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/OSServices.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CoreServices/src/OSServices",
+      "build_directory": "src/frameworks/CoreServices/src/OSServices",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt",
+          "line": 9,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/OSServices",
+      "build_directory": "src/frameworks/CoreServices/src/OSServices",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt",
+          "line": 9,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/OSServices",
+      "build_directory": "src/frameworks/CoreServices/src/OSServices",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt",
+          "line": 9,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SearchKit.framework/Versions/A",
+      "paths": [
+        "src/frameworks/CoreServices/src/SearchKit/SearchKit"
+      ],
+      "targetId": "SearchKit::@664f30401e641f688c09",
+      "targetIndex": 78,
+      "type": "target",
+      "source_directory": "src/frameworks/CoreServices/src/SearchKit",
+      "build_directory": "src/frameworks/CoreServices/src/SearchKit",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt",
+          "line": 9,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "SearchKit::@664f30401e641f688c09",
+        "index": 78
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SearchKit.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CoreServices/src/SearchKit",
+      "build_directory": "src/frameworks/CoreServices/src/SearchKit",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt",
+          "line": 9,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/SearchKit",
+      "build_directory": "src/frameworks/CoreServices/src/SearchKit",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 227,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt",
+          "line": 9,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 5,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SearchKit.framework/Versions/A/Resources",
+      "paths": [
+        "src/frameworks/CoreServices/src/SearchKit/Info.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/frameworks/CoreServices/src/SearchKit",
+      "build_directory": "src/frameworks/CoreServices/src/SearchKit",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 234,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt",
+          "line": 9,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 7,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/SearchKit",
+      "build_directory": "src/frameworks/CoreServices/src/SearchKit",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt",
+          "line": 9,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 9,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/SearchKit",
+      "build_directory": "src/frameworks/CoreServices/src/SearchKit",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt",
+          "line": 9,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/Versions/A",
+      "paths": [
+        "src/frameworks/CoreServices/src/SharedFileList/SharedFileList"
+      ],
+      "targetId": "SharedFileList::@4a7c302c43c63a735915",
+      "targetIndex": 94,
+      "type": "target",
+      "source_directory": "src/frameworks/CoreServices/src/SharedFileList",
+      "build_directory": "src/frameworks/CoreServices/src/SharedFileList",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt",
+          "line": 9,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "SharedFileList::@4a7c302c43c63a735915",
+        "index": 94
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CoreServices/src/SharedFileList",
+      "build_directory": "src/frameworks/CoreServices/src/SharedFileList",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt",
+          "line": 9,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/SharedFileList",
+      "build_directory": "src/frameworks/CoreServices/src/SharedFileList",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt",
+          "line": 9,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreServices/src/SharedFileList",
+      "build_directory": "src/frameworks/CoreServices/src/SharedFileList",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt",
+          "line": 9,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreData.framework/Versions/A",
+      "paths": [
+        "src/frameworks/dev-stubs/CoreData/CoreData"
+      ],
+      "targetId": "CoreData::@598a8e2c055abcedc560",
+      "targetIndex": 20,
+      "type": "target",
+      "source_directory": "src/frameworks/dev-stubs/CoreData",
+      "build_directory": "src/frameworks/dev-stubs/CoreData",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/dev-stubs/CoreData/CMakeLists.txt",
+          "line": 7,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/dev-stubs/CoreData/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "CoreData::@598a8e2c055abcedc560",
+        "index": 20
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CoreData.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/dev-stubs/CoreData",
+      "build_directory": "src/frameworks/dev-stubs/CoreData",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/dev-stubs/CoreData/CMakeLists.txt",
+          "line": 7,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/dev-stubs/CoreData/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/dev-stubs/CoreData",
+      "build_directory": "src/frameworks/dev-stubs/CoreData",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/dev-stubs/CoreData/CMakeLists.txt",
+          "line": 7,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/dev-stubs/CoreData/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/dev-stubs/CoreData",
+      "build_directory": "src/frameworks/dev-stubs/CoreData",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/dev-stubs/CoreData/CMakeLists.txt",
+          "line": 7,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/dev-stubs/CoreData/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/Accounts.framework/Versions/A",
+      "paths": [
+        "src/frameworks/Accounts/Accounts"
+      ],
+      "targetId": "Accounts::@9f47ebec66b5a51ccccc",
+      "targetIndex": 1,
+      "type": "target",
+      "source_directory": "src/frameworks/Accounts",
+      "build_directory": "src/frameworks/Accounts",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/Accounts/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/Accounts/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "Accounts::@9f47ebec66b5a51ccccc",
+        "index": 1
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/Accounts.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/Accounts",
+      "build_directory": "src/frameworks/Accounts",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/Accounts/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/Accounts/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/Accounts",
+      "build_directory": "src/frameworks/Accounts",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/Accounts/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/Accounts/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/Accounts",
+      "build_directory": "src/frameworks/Accounts",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/Accounts/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/Accounts/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreLocation.framework/Versions/A",
+      "paths": [
+        "src/frameworks/CoreLocation/CoreLocation"
+      ],
+      "targetId": "CoreLocation::@cc66b8547fb6934bda78",
+      "targetIndex": 25,
+      "type": "target",
+      "source_directory": "src/frameworks/CoreLocation",
+      "build_directory": "src/frameworks/CoreLocation",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreLocation/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreLocation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "CoreLocation::@cc66b8547fb6934bda78",
+        "index": 25
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CoreLocation.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CoreLocation",
+      "build_directory": "src/frameworks/CoreLocation",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreLocation/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreLocation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreLocation",
+      "build_directory": "src/frameworks/CoreLocation",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreLocation/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreLocation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreLocation",
+      "build_directory": "src/frameworks/CoreLocation",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreLocation/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreLocation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CloudKit.framework/Versions/A",
+      "paths": [
+        "src/frameworks/CloudKit/CloudKit"
+      ],
+      "targetId": "CloudKit::@bb8220551d0e9e85479a",
+      "targetIndex": 14,
+      "type": "target",
+      "source_directory": "src/frameworks/CloudKit",
+      "build_directory": "src/frameworks/CloudKit",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CloudKit/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CloudKit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "CloudKit::@bb8220551d0e9e85479a",
+        "index": 14
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CloudKit.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CloudKit",
+      "build_directory": "src/frameworks/CloudKit",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CloudKit/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CloudKit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CloudKit",
+      "build_directory": "src/frameworks/CloudKit",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CloudKit/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CloudKit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CloudKit",
+      "build_directory": "src/frameworks/CloudKit",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CloudKit/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CloudKit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CryptoTokenKit.framework/Versions/A",
+      "paths": [
+        "src/frameworks/CryptoTokenKit/CryptoTokenKit"
+      ],
+      "targetId": "CryptoTokenKit::@21c12174ceba92bbd2c5",
+      "targetIndex": 30,
+      "type": "target",
+      "source_directory": "src/frameworks/CryptoTokenKit",
+      "build_directory": "src/frameworks/CryptoTokenKit",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CryptoTokenKit/CMakeLists.txt",
+          "line": 24,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CryptoTokenKit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "CryptoTokenKit::@21c12174ceba92bbd2c5",
+        "index": 30
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CryptoTokenKit.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CryptoTokenKit",
+      "build_directory": "src/frameworks/CryptoTokenKit",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CryptoTokenKit/CMakeLists.txt",
+          "line": 24,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CryptoTokenKit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CryptoTokenKit",
+      "build_directory": "src/frameworks/CryptoTokenKit",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CryptoTokenKit/CMakeLists.txt",
+          "line": 24,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CryptoTokenKit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CryptoTokenKit",
+      "build_directory": "src/frameworks/CryptoTokenKit",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CryptoTokenKit/CMakeLists.txt",
+          "line": 24,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CryptoTokenKit/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/LocalAuthentication.framework/Versions/A",
+      "paths": [
+        "src/frameworks/LocalAuthentication/LocalAuthentication"
+      ],
+      "targetId": "LocalAuthentication::@8b37df5aba275293c3e8",
+      "targetIndex": 57,
+      "type": "target",
+      "source_directory": "src/frameworks/LocalAuthentication",
+      "build_directory": "src/frameworks/LocalAuthentication",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/LocalAuthentication/CMakeLists.txt",
+          "line": 23,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/LocalAuthentication/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "LocalAuthentication::@8b37df5aba275293c3e8",
+        "index": 57
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/LocalAuthentication.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/LocalAuthentication",
+      "build_directory": "src/frameworks/LocalAuthentication",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/LocalAuthentication/CMakeLists.txt",
+          "line": 23,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/LocalAuthentication/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/LocalAuthentication",
+      "build_directory": "src/frameworks/LocalAuthentication",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/LocalAuthentication/CMakeLists.txt",
+          "line": 23,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/LocalAuthentication/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/LocalAuthentication",
+      "build_directory": "src/frameworks/LocalAuthentication",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/LocalAuthentication/CMakeLists.txt",
+          "line": 23,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/LocalAuthentication/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/NetFS.framework/Versions/A",
+      "paths": [
+        "src/frameworks/NetFS/NetFS"
+      ],
+      "targetId": "NetFS::@5b801a730ff292364be4",
+      "targetIndex": 65,
+      "type": "target",
+      "source_directory": "src/frameworks/NetFS",
+      "build_directory": "src/frameworks/NetFS",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/NetFS/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/NetFS/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "NetFS::@5b801a730ff292364be4",
+        "index": 65
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/NetFS.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/NetFS",
+      "build_directory": "src/frameworks/NetFS",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/NetFS/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/NetFS/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/NetFS",
+      "build_directory": "src/frameworks/NetFS",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/NetFS/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/NetFS/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/NetFS",
+      "build_directory": "src/frameworks/NetFS",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/NetFS/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/NetFS/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/Network.framework/Versions/A",
+      "paths": [
+        "src/frameworks/Network/Network"
+      ],
+      "targetId": "Network::@8d8fef576c03c593c463",
+      "targetIndex": 66,
+      "type": "target",
+      "source_directory": "src/frameworks/Network",
+      "build_directory": "src/frameworks/Network",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/Network/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/Network/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "Network::@8d8fef576c03c593c463",
+        "index": 66
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/Network.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/Network",
+      "build_directory": "src/frameworks/Network",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/Network/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/Network/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/Network",
+      "build_directory": "src/frameworks/Network",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/Network/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/Network/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/Network",
+      "build_directory": "src/frameworks/Network",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/Network/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/Network/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/OpenDirectory.framework/Versions/A",
+      "paths": [
+        "src/frameworks/OpenDirectory/OpenDirectory"
+      ],
+      "targetId": "OpenDirectory::@ab100dc3ea9f9c6c6004",
+      "targetIndex": 69,
+      "type": "target",
+      "source_directory": "src/frameworks/OpenDirectory",
+      "build_directory": "src/frameworks/OpenDirectory",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CMakeLists.txt",
+          "line": 18,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "OpenDirectory::@ab100dc3ea9f9c6c6004",
+        "index": 69
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/OpenDirectory.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/OpenDirectory",
+      "build_directory": "src/frameworks/OpenDirectory",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CMakeLists.txt",
+          "line": 18,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/OpenDirectory",
+      "build_directory": "src/frameworks/OpenDirectory",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CMakeLists.txt",
+          "line": 18,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/OpenDirectory",
+      "build_directory": "src/frameworks/OpenDirectory",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CMakeLists.txt",
+          "line": 18,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/OpenDirectory/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/SecurityFoundation.framework/Versions/A",
+      "paths": [
+        "src/frameworks/SecurityFoundation/SecurityFoundation"
+      ],
+      "targetId": "SecurityFoundation::@1659b4c460f9924f6188",
+      "targetIndex": 85,
+      "type": "target",
+      "source_directory": "src/frameworks/SecurityFoundation",
+      "build_directory": "src/frameworks/SecurityFoundation",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/SecurityFoundation/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/SecurityFoundation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "SecurityFoundation::@1659b4c460f9924f6188",
+        "index": 85
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/SecurityFoundation.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/SecurityFoundation",
+      "build_directory": "src/frameworks/SecurityFoundation",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/SecurityFoundation/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/SecurityFoundation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/SecurityFoundation",
+      "build_directory": "src/frameworks/SecurityFoundation",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/SecurityFoundation/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/SecurityFoundation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/SecurityFoundation",
+      "build_directory": "src/frameworks/SecurityFoundation",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/SecurityFoundation/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/SecurityFoundation/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/vmnet.framework/Versions/A",
+      "paths": [
+        "src/frameworks/vmnet/vmnet"
+      ],
+      "targetId": "vmnet::@77258fc46ab87dc0e704",
+      "targetIndex": 1125,
+      "type": "target",
+      "source_directory": "src/frameworks/vmnet",
+      "build_directory": "src/frameworks/vmnet",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/vmnet/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/vmnet/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "vmnet::@77258fc46ab87dc0e704",
+        "index": 1125
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/vmnet.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/vmnet",
+      "build_directory": "src/frameworks/vmnet",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/vmnet/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/vmnet/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/vmnet",
+      "build_directory": "src/frameworks/vmnet",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/vmnet/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/vmnet/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/vmnet",
+      "build_directory": "src/frameworks/vmnet",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/vmnet/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/vmnet/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/CoreDisplay.framework/Versions/A",
+      "paths": [
+        "src/frameworks/CoreDisplay/CoreDisplay"
+      ],
+      "targetId": "CoreDisplay::@d127360892c760e4c7c5",
+      "targetIndex": 21,
+      "type": "target",
+      "source_directory": "src/frameworks/CoreDisplay",
+      "build_directory": "src/frameworks/CoreDisplay",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreDisplay/CMakeLists.txt",
+          "line": 8,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreDisplay/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "CoreDisplay::@d127360892c760e4c7c5",
+        "index": 21
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/CoreDisplay.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/CoreDisplay",
+      "build_directory": "src/frameworks/CoreDisplay",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/CoreDisplay/CMakeLists.txt",
+          "line": 8,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreDisplay/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreDisplay",
+      "build_directory": "src/frameworks/CoreDisplay",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreDisplay/CMakeLists.txt",
+          "line": 8,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreDisplay/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/CoreDisplay",
+      "build_directory": "src/frameworks/CoreDisplay",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/CoreDisplay/CMakeLists.txt",
+          "line": 8,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/CoreDisplay/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/JavaVM.framework/Versions/A",
+      "paths": [
+        "src/frameworks/JavaVM/JavaVM"
+      ],
+      "targetId": "JavaVM::@9229188817dc4b10b86a",
+      "targetIndex": 52,
+      "type": "target",
+      "source_directory": "src/frameworks/JavaVM",
+      "build_directory": "src/frameworks/JavaVM",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/JavaVM/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/JavaVM/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "JavaVM::@9229188817dc4b10b86a",
+        "index": 52
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/JavaVM.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/JavaVM",
+      "build_directory": "src/frameworks/JavaVM",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/JavaVM/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/JavaVM/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/JavaVM",
+      "build_directory": "src/frameworks/JavaVM",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/JavaVM/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/JavaVM/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/JavaVM",
+      "build_directory": "src/frameworks/JavaVM",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/JavaVM/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/JavaVM/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 3,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/JavaRuntimeSupport",
+      "build_directory": "src/frameworks/JavaRuntimeSupport",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 162,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/JavaRuntimeSupport/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/JavaRuntimeSupport/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/JavaVM.framework/Versions/A/Frameworks/JavaRuntimeSupport.framework/Versions/A",
+      "paths": [
+        "src/frameworks/JavaRuntimeSupport/JavaRuntimeSupport"
+      ],
+      "targetId": "JavaRuntimeSupport::@8ef70a05d0bceb99bb23",
+      "targetIndex": 51,
+      "type": "target",
+      "source_directory": "src/frameworks/JavaRuntimeSupport",
+      "build_directory": "src/frameworks/JavaRuntimeSupport",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/JavaRuntimeSupport/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/JavaRuntimeSupport/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "JavaRuntimeSupport::@8ef70a05d0bceb99bb23",
+        "index": 51
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/JavaVM.framework/Versions/A/Frameworks/JavaRuntimeSupport.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/JavaRuntimeSupport",
+      "build_directory": "src/frameworks/JavaRuntimeSupport",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/JavaRuntimeSupport/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/JavaRuntimeSupport/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/JavaRuntimeSupport",
+      "build_directory": "src/frameworks/JavaRuntimeSupport",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/JavaRuntimeSupport/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/JavaRuntimeSupport/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 8,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/JavaRuntimeSupport",
+      "build_directory": "src/frameworks/JavaRuntimeSupport",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/JavaRuntimeSupport/CMakeLists.txt",
+          "line": 15,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/JavaRuntimeSupport/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 10,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/JavaRuntimeSupport",
+      "build_directory": "src/frameworks/JavaRuntimeSupport",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/JavaRuntimeSupport/CMakeLists.txt",
+          "line": 41,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/JavaRuntimeSupport/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/Frameworks/DiskArbitration.framework/Versions/A",
+      "paths": [
+        "src/frameworks/DiskArbitration/DiskArbitration"
+      ],
+      "targetId": "DiskArbitration::@de417cd592b0929c9bc8",
+      "targetIndex": 36,
+      "type": "target",
+      "source_directory": "src/frameworks/DiskArbitration",
+      "build_directory": "src/frameworks/DiskArbitration",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/DiskArbitration/CMakeLists.txt",
+          "line": 25,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/DiskArbitration/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "DiskArbitration::@de417cd592b0929c9bc8",
+        "index": 36
+      },
+      "destination": "libexec/darling/System/Library/Frameworks/DiskArbitration.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/DiskArbitration",
+      "build_directory": "src/frameworks/DiskArbitration",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/DiskArbitration/CMakeLists.txt",
+          "line": 25,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/DiskArbitration/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/DiskArbitration",
+      "build_directory": "src/frameworks/DiskArbitration",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/DiskArbitration/CMakeLists.txt",
+          "line": 25,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/DiskArbitration/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/frameworks/DiskArbitration",
+      "build_directory": "src/frameworks/DiskArbitration",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/frameworks/DiskArbitration/CMakeLists.txt",
+          "line": 25,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/frameworks/DiskArbitration/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/usr/libexec",
+      "paths": [
+        "src/frameworks/DiskArbitration/diskarbitrationd/diskarbitrationd"
+      ],
+      "targetId": "diskarbitrationd::@3ab7cf98070c4f466662",
+      "targetIndex": 290,
+      "type": "target",
+      "source_directory": "src/frameworks/DiskArbitration/diskarbitrationd",
+      "build_directory": "src/frameworks/DiskArbitration/diskarbitrationd",
+      "origin": [
+        {
+          "file": "src/frameworks/DiskArbitration/diskarbitrationd/CMakeLists.txt",
+          "line": 12,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/DiskArbitration/diskarbitrationd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 1,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "diskarbitrationd::@3ab7cf98070c4f466662",
+        "index": 290
+      },
+      "destination": "libexec/darling/usr/libexec",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/frameworks/DiskArbitration/diskarbitrationd",
+      "build_directory": "src/frameworks/DiskArbitration/diskarbitrationd",
+      "origin": [
+        {
+          "file": "src/frameworks/DiskArbitration/diskarbitrationd/CMakeLists.txt",
+          "line": 12,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/DiskArbitration/diskarbitrationd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/LaunchDaemons",
+      "paths": [
+        "src/frameworks/DiskArbitration/diskarbitrationd/com.apple.diskarbitrationd.plist"
+      ],
+      "type": "file",
+      "source_directory": "src/frameworks/DiskArbitration/diskarbitrationd",
+      "build_directory": "src/frameworks/DiskArbitration/diskarbitrationd",
+      "origin": [
+        {
+          "file": "src/frameworks/DiskArbitration/diskarbitrationd/CMakeLists.txt",
+          "line": 13,
+          "command": "install"
+        },
+        {
+          "file": "src/frameworks/DiskArbitration/diskarbitrationd/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/PrivateFrameworks/AppleAccount.framework/Versions/A",
+      "paths": [
+        "src/private-frameworks/AppleAccount/AppleAccount"
+      ],
+      "targetId": "AppleAccount::@85200ee7900f9d356680",
+      "targetIndex": 2,
+      "type": "target",
+      "source_directory": "src/private-frameworks/AppleAccount",
+      "build_directory": "src/private-frameworks/AppleAccount",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/private-frameworks/AppleAccount/CMakeLists.txt",
+          "line": 18,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/private-frameworks/AppleAccount/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "AppleAccount::@85200ee7900f9d356680",
+        "index": 2
+      },
+      "destination": "libexec/darling/System/Library/PrivateFrameworks/AppleAccount.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/private-frameworks/AppleAccount",
+      "build_directory": "src/private-frameworks/AppleAccount",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/private-frameworks/AppleAccount/CMakeLists.txt",
+          "line": 18,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/private-frameworks/AppleAccount/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/private-frameworks/AppleAccount",
+      "build_directory": "src/private-frameworks/AppleAccount",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/private-frameworks/AppleAccount/CMakeLists.txt",
+          "line": 18,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/private-frameworks/AppleAccount/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/private-frameworks/AppleAccount",
+      "build_directory": "src/private-frameworks/AppleAccount",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/private-frameworks/AppleAccount/CMakeLists.txt",
+          "line": 18,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/private-frameworks/AppleAccount/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/PrivateFrameworks/AppleFSCompression.framework/Versions/A",
+      "paths": [
+        "src/private-frameworks/AppleFSCompression/AppleFSCompression"
+      ],
+      "targetId": "AppleFSCompression::@1495ed585a80b625ce1f",
+      "targetIndex": 3,
+      "type": "target",
+      "source_directory": "src/private-frameworks/AppleFSCompression",
+      "build_directory": "src/private-frameworks/AppleFSCompression",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/private-frameworks/AppleFSCompression/CMakeLists.txt",
+          "line": 18,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/private-frameworks/AppleFSCompression/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "AppleFSCompression::@1495ed585a80b625ce1f",
+        "index": 3
+      },
+      "destination": "libexec/darling/System/Library/PrivateFrameworks/AppleFSCompression.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/private-frameworks/AppleFSCompression",
+      "build_directory": "src/private-frameworks/AppleFSCompression",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/private-frameworks/AppleFSCompression/CMakeLists.txt",
+          "line": 18,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/private-frameworks/AppleFSCompression/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/private-frameworks/AppleFSCompression",
+      "build_directory": "src/private-frameworks/AppleFSCompression",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 242,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/private-frameworks/AppleFSCompression/CMakeLists.txt",
+          "line": 18,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/private-frameworks/AppleFSCompression/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 6,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/private-frameworks/AppleFSCompression",
+      "build_directory": "src/private-frameworks/AppleFSCompression",
+      "origin": [
+        {
+          "file": "cmake/InstallSymlink.cmake",
+          "line": 55,
+          "command": "install"
+        },
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 243,
+          "command": "InstallSymlink"
+        },
+        {
+          "file": "src/private-frameworks/AppleFSCompression/CMakeLists.txt",
+          "line": 18,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/private-frameworks/AppleFSCompression/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "destination": "libexec/darling/System/Library/PrivateFrameworks/AppleSystemInfo.framework/Versions/A",
+      "paths": [
+        "src/private-frameworks/AppleSystemInfo/AppleSystemInfo"
+      ],
+      "targetId": "AppleSystemInfo::@4f155de4e9ec79b7c1bd",
+      "targetIndex": 5,
+      "type": "target",
+      "source_directory": "src/private-frameworks/AppleSystemInfo",
+      "build_directory": "src/private-frameworks/AppleSystemInfo",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/private-frameworks/AppleSystemInfo/CMakeLists.txt",
+          "line": 22,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/private-frameworks/AppleSystemInfo/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 2,
+      "component": "cli_gui_common",
+      "cxxModuleBmiTarget": {
+        "id": "AppleSystemInfo::@4f155de4e9ec79b7c1bd",
+        "index": 5
+      },
+      "destination": "libexec/darling/System/Library/PrivateFrameworks/AppleSystemInfo.framework/Versions/A",
+      "type": "cxxModuleBmi",
+      "source_directory": "src/private-frameworks/AppleSystemInfo",
+      "build_directory": "src/private-frameworks/AppleSystemInfo",
+      "origin": [
+        {
+          "file": "cmake/darling_framework.cmake",
+          "line": 217,
+          "command": "install"
+        },
+        {
+          "file": "src/private-frameworks/AppleSystemInfo/CMakeLists.txt",
+          "line": 22,
+          "command": "add_framework"
+        },
+        {
+          "file": "src/private-frameworks/AppleSystemInfo/CMakeLists.txt"
+        }
+      ]
+    },
+    {
+      "backtrace": 4,
+      "component": "cli_gui_common",
+      "type": "code",
+      "source_directory": "src/private-frameworks/AppleSystemInfo",

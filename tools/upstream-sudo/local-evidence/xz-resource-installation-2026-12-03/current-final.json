@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/38e1d250c8b3/liblzma-root/tests/guest-lzma-archive.py"
+  ],
+  "returncode": 0,
+  "seconds": 8.165282849993673,
+  "provider_cmake_sha256": "76a8c21446cf136a0f787489d38b2a206c32cb2bb41c8aea1b6efe738c11a2ab",
+  "sha256": "6d8f7355f6891cef808207670def6da1a4bf04685a828a8e696d8e6bf9dc6fb0"
+}

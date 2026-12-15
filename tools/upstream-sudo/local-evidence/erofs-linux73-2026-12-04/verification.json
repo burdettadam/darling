@@ -1,0 +1,485 @@
+{
+  "attempt_history": [
+    {
+      "directory": "attempt-1",
+      "failure_scope": "Controller package inspection stopped before preparation or VM launch; the kernel configuration was in the modules package.",
+      "host_error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/_temp/erofs-vm-47317694671-1/kernel-extract/boot/config-7.3.7-070307-generic'",
+      "host_report_sha256": "0b80b37b5df490fa073aeaf4b92fc50c67ad50b2c7aa141cbf36d36412e264c0",
+      "host_status": "blocked",
+      "job_log": {
+        "bytes": 72122,
+        "sha256": "46961288cb66929f367ef65dfb4656985cb1d8145dce529e96168b055038a101"
+      },
+      "log_groups_independently_reconciled": 36,
+      "native_launched_recorded_by_host": false,
+      "preserved_log_bundle_sha256": "285c4b492aa25fd1080c5c730c50c8c83a0844fa87a8d9c3bfc97f96a0e30481",
+      "run_id": 47317694671,
+      "source_commit": "0d7091e8b7ee8b492b8ce0db78b78a146d4b87a6",
+      "source_files_verified_against_commit": 18,
+      "vm_launched": false,
+      "workflow_conclusion": "failure",
+      "workflow_url": "https://github.com/burdettadam/darling/actions/runs/47317694671"
+    },
+    {
+      "directory": "attempt-2",
+      "failure_scope": "The native comparison passed, but the guest wrapper rejected native.json created with mode 0666; the workflow correctly remained failed.",
+      "guest_error": "ValueError: VM input is not a protected bounded file: /var/lib/erofs-results/native.json",
+      "guest_status": "failed",
+      "host_error": "ValueError: guest execution, cleanup or input stability was not completely observed",
+      "host_report_sha256": "13df8f954cd5148bc3ecbf03a60ee20cea2b52fa5764a95ab8690a46278ffa8d",
+      "host_status": "failed",
+      "job_log": {
+        "bytes": 277648,
+        "sha256": "8f759563ba9243ca17b2ca7652208409dd52f19bb61beed4f65f503c51f6b011"
+      },
+      "log_groups_independently_reconciled": 103,
+      "native_launched_recorded_by_host": false,
+      "native_status": "passed",
+      "native_stdout_sha256": "8493c64646792c1debda2a92e4222c88c7a27f813cd9f0b3505c00ec0d34176f",
+      "observed_native_output_mode": "0666",
+      "preserved_log_bundle_sha256": "13f74c2491e385b801dabec6a9565469b50b7f5d01c649d97c580a24e399b115",
+      "run_id": 47318035059,
+      "source_commit": "3dfb720d459a9b390d83e58a430fb35590d5c7d4",
+      "source_files_verified_against_commit": 18,
+      "vm_launched": true,
+      "workflow_conclusion": "failure",
+      "workflow_url": "https://github.com/burdettadam/darling/actions/runs/47318035059"
+    },
+    {
+      "directory": "attempt-3",
+      "guest_status": "passed",
+      "host_report_sha256": "cdd12782846e08a6f64b174d706abd8ca0bfec863d82fc034b132968ef3efe4d",
+      "host_status": "passed",
+      "job_log": {
+        "bytes": 281122,
+        "sha256": "1f21cb92a35c5e07d0eaec276a7b7cfd7b87c0bf002df9679ffa91ace96b87ff"
+      },
+      "log_groups_independently_reconciled": 105,
+      "native_launched_recorded_by_host": true,
+      "native_status": "passed",
+      "native_stdout_sha256": "179ce93bc09eeeef20c23f05c21866664c16a6c2f3ed0e6a95fdfc726fab5caa",
+      "preserved_log_bundle_sha256": "bc94c4aca5f1d035eabec082e0924ae4a4b40886b49c323f17fe4a3a29c15b38",
+      "run_id": 47318980355,
+      "source_commit": "042f41aaa3efb138af79e00f5f6c2186aa96f6be",
+      "source_files_verified_against_commit": 18,
+      "vm_launched": true,
+      "workflow_conclusion": "success",
+      "workflow_url": "https://github.com/burdettadam/darling/actions/runs/47318980355"
+    }
+  ],
+  "cleanup": {
+    "all_host_commands_exited_zero_and_were_reaped": true,
+    "all_preparation_commands_exited_zero_and_were_reaped": true,
+    "base_and_boot_artifacts_stable": true,
+    "guest_native_process_reaped": true,
+    "host_command_count": 37,
+    "host_mounts_unchanged": true,
+    "host_qemu_process_reaped": true,
+    "native_all_children_reaped": true,
+    "native_fixture_removed": true,
+    "native_mount_removed": true,
+    "native_namespace_reaped": true,
+    "native_outer_mounts_unchanged": true,
+    "preparation_command_count": 15,
+    "preparation_mounts_removed": true,
+    "preparation_staging_root_removed": true
+  },
+  "environment": {
+    "accelerator": "kvm",
+    "actor_gid": 1001,
+    "actor_uid": 1001,
+    "guest_erofs_utils_package": "1.9.1-1",
+    "guest_kernel": {
+      "machine": "x86_64",
+      "node": "localhost",
+      "processor": "",
+      "release": "7.3.7-070307-generic",
+      "system": "Linux",
+      "version": "#202611301251 SMP PREEMPT_DYNAMIC Mon Nov 30 13:15:19 UTC 2026"
+    },
+    "guest_network": false,
+    "guest_tool_inventory_bytes_equal": true,
+    "host_folder_shares": false,
+    "host_kernel_release": "7.0.0-1018-aws",
+    "host_tool_inventory_bytes_equal": true,
+    "kernel_artifact_contract": {
+      "config_sha256": "79224b18198b667f7b1b3a611d0c12ad39b60e20435df4c21ab854225d5964a0",
+      "image_sha256": "a5653e5194a2870f42e66d7dfb04451c6d966655f955ab119ef3c62272fbabf4",
+      "release": "7.3.7-070307-generic"
+    },
+    "kernel_config_scope": "copied build configuration; not running-kernel attestation",
+    "memory_mib": 2048,
+    "root_filesystem": {
+      "magic": 61267,
+      "mount_id": 48,
+      "mountinfo": "48 1 253:0 / / rw,relatime - ext4 /dev/vda rw",
+      "path": "/root",
+      "read_only": false
+    },
+    "virtual_cpus": 2
+  },
+  "evidence_integrity": {
+    "all_three_compressed_job_logs_decoded_and_hash_checked": true,
+    "final_command_streams": 74,
+    "final_command_streams_matching_original_byte_hash": 65,
+    "final_preparation_logs_matching_original_byte_hash": 15,
+    "final_progress_log_streams_with_rendering_byte_differences": [
+      "commands/00.stderr",
+      "commands/01.stderr",
+      "commands/02.stderr",
+      "commands/06.stderr",
+      "commands/07.stderr",
+      "commands/08.stderr",
+      "commands/09.stderr",
+      "commands/10.stderr",
+      "commands/14.stderr"
+    ],
+    "preserved_job_log_groups_independently_reconciled": {
+      "attempt-1": 36,
+      "attempt-2": 103,
+      "attempt-3": 105
+    },
+    "rendering_limitation": "Nine curl progress stderr streams differ from the original command byte hashes after GitHub text-log rendering. They remain preserved as rendered; no original bytes were reconstructed. All seven guest result files and all preparation logs match their original recorded byte hashes."
+  },
+  "format": 1,
+  "kind": "darling-erofs-linux73-independent-verification",
+  "native_checks": {
+    "actor_credentials": {
+      "bounding_capabilities": 2199023255551,
+      "capabilities": {
+        "CapAmb": 0,
+        "CapEff": 0,
+        "CapInh": 0,
+        "CapPrm": 0
+      },
+      "dumpable": 0,
+      "gids": [
+        1001,
+        1001,
+        1001,
+        1001
+      ],
+      "groups": [
+        1001
+      ],
+      "no_new_privileges": 1,
+      "securebits": 0,
+      "uids": [
+        1001,
+        1001,
+        1001,
+        1001
+      ]
+    },
+    "all_native_fixture_commands_exited_zero_and_were_reaped": true,
+    "case_metrics": {
+      "erofs": {
+        "all_fid_errno_zero": true,
+        "all_reopen_identities_equal": true,
+        "descriptors_retired": true,
+        "distinct_identity_groups": 9,
+        "expected_alias_partition_matches": true,
+        "fid_byte_lengths": [
+          12
+        ],
+        "fid_observations": 20,
+        "fid_types": [
+          129
+        ],
+        "independent_credentials_match": true,
+        "inert_native_execution": {
+          "exit_status": 0,
+          "payload_confirmed_no_descriptors_above_stdio": true
+        },
+        "lazy_reads": true,
+        "mapping_paths": {
+          "bin/task": "read-execute",
+          "data/partial": "read-only"
+        },
+        "native_root_reacquisition_refused": true,
+        "object_count": 10,
+        "only_retained_directory_between_operations": true,
+        "partial_read_samples": 33,
+        "per_read_full_file_hashes": 0,
+        "read_only_backing": true,
+        "reaped": true,
+        "retained_descriptors": 1,
+        "same_uid_sibling_denials": {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      },
+      "erofs_remount": {
+        "all_fid_errno_zero": true,
+        "all_reopen_identities_equal": true,
+        "descriptors_retired": true,
+        "distinct_identity_groups": 9,
+        "expected_alias_partition_matches": true,
+        "fid_byte_lengths": [
+          12
+        ],
+        "fid_observations": 20,
+        "fid_types": [
+          129
+        ],
+        "independent_credentials_match": true,
+        "lazy_reads": false,
+        "native_root_reacquisition_refused": true,
+        "object_count": 10,
+        "only_retained_directory_between_operations": true,
+        "partial_read_samples": 0,
+        "per_read_full_file_hashes": 0,
+        "read_only_backing": true,
+        "reaped": true,
+        "retained_descriptors": 1
+      },
+      "private": {
+        "descriptors_retired": true,
+        "independent_credentials_match": true,
+        "lazy_open_errno": 13,
+        "native_root_reacquisition_refused": true,
+        "preopened_file_read": true,
+        "read_only_backing": false,
+        "reaped": true,
+        "retained_descriptors": 2,
+        "same_uid_sibling_denials": {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      },
+      "projection": {
+        "all_fid_errno_zero": true,
+        "all_reopen_identities_equal": true,
+        "descriptors_retired": true,
+        "distinct_identity_groups": 9,
+        "expected_alias_partition_matches": true,
+        "fid_byte_lengths": [
+          8
+        ],
+        "fid_observations": 20,
+        "fid_types": [
+          1
+        ],
+        "independent_credentials_match": true,
+        "inert_native_execution": {
+          "exit_status": 0,
+          "payload_confirmed_no_descriptors_above_stdio": true
+        },
+        "lazy_reads": true,
+        "mapping_paths": {
+          "bin/task": "read-execute",
+          "data/partial": "read-only"
+        },
+        "native_root_reacquisition_refused": true,
+        "object_count": 10,
+        "only_retained_directory_between_operations": true,
+        "partial_read_samples": 33,
+        "per_read_full_file_hashes": 0,
+        "read_only_backing": false,
+        "reaped": true,
+        "retained_descriptors": 1,
+        "same_uid_sibling_denials": {
+          "broker_proc_root": 13,
+          "broker_root_fd": 13,
+          "direct_payload": 13,
+          "direct_tree": 13
+        }
+      }
+    },
+    "execution_scope": "The executed payload was the inert native Linux test program, not Darling guest code or sudo.",
+    "fid_observations_verified": 60,
+    "generation_id": "d193b3966fa7d96bd1720920b6d5df99",
+    "generation_manifest_sha256": "22f9b669e385e9c6e4b793e733ea2049f8ced7e5148c646bb60c23629ca906d3",
+    "identity_scope": "The type and opaque bytes of identity-only file handles were compared; no inode-number or content-hash substitute was used. Remount evidence is limited to the same held image in this VM run.",
+    "image_sha256": "a72f5e1f1fb1ac73058567f19e58db20fe59af5d4bcb6f02195860743401c995",
+    "image_unchanged": true,
+    "image_uuid": "5994fe9a-5112-53dd-8427-2331ffeb19bb",
+    "mount": {
+      "image_identity": [
+        64768,
+        131130
+      ],
+      "image_sha256": "a72f5e1f1fb1ac73058567f19e58db20fe59af5d4bcb6f02195860743401c995",
+      "magic": 3774210530,
+      "mount_id": "56",
+      "record": "56 29 0:35 / /root/darling-image-control-4qik8np6/mounted-erofs ro,nosuid,nodev,relatime - erofs /root/darling-image-control-4qik8np6/backing.erofs ro,user_xattr,acl",
+      "source": "FSCONFIG_SET_FD"
+    },
+    "native_fixture_command_count": 9,
+    "partial_read_samples_total": 66,
+    "policy_digest": "f7e7887451ab3046663f31bafc16851baffae1a5e1064538e3c83f1e0601f3e2",
+    "root_write_errno": 30,
+    "same_image_remount_identity": true,
+    "same_image_remount_object_count": 10,
+    "same_uid_sibling_denial_count": 12,
+    "wrong_digest_refused_before_mount": true
+  },
+  "offline_transport": {
+    "all_seven_extracted_file_sizes_and_hashes_recomputed": true,
+    "all_seven_guest_result_files_observed_root_owned_mode_0600": true,
+    "completed_disk_sha256_after_replay_reported_by_runner": "30bf2b9d97628fce1b54f1ad6f3ef7a85b27e6af115e464fc732500bdc9a4cdc",
+    "journal_replay_arguments": [
+      "/usr/sbin/e2fsck",
+      "-p",
+      "-E",
+      "journal_only",
+      "/home/runner/work/_temp/erofs-vm-47318980355-1/completed.raw"
+    ],
+    "journal_replay_exit_code": 0,
+    "native_stderr_empty": true,
+    "native_stdout_matches_guest_and_host_receipts": true,
+    "scope": "Journal-only replay on an ordinary-user disposable raw copy followed by fixed-file debugfs extraction; guest disk was not mounted on the host."
+  },
+  "qualification_flags": {
+    "continuous_integrity_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_root_authority_qualified": false,
+    "migration_qualified": false,
+    "overlay_copy_up_qualified": false,
+    "package_lifecycle_qualified": false,
+    "power_loss_recovery_qualified": false,
+    "production_backing_qualified": false,
+    "runtime_admitted": false,
+    "trusted_selection_qualified": false
+  },
+  "qualification_scope": "This passing result qualifies only the fixed native EROFS experiment. It does not admit a production backing, trusted selection, Darling guest execution, sudo, copy-up, package lifecycle, migration, power-loss recovery or continuous integrity.",
+  "receipt_files": {
+    "guest/guest-report.json": {
+      "bytes": 3360,
+      "observed_guest_gid": 0,
+      "observed_guest_mode": "0600",
+      "observed_guest_uid": 0,
+      "observed_links": 1,
+      "sha256": "eed5e37bdd102ff68992a466196e2f8bf613ec724ddb869b469f680f43c1a5bf"
+    },
+    "guest/native.json": {
+      "bytes": 34354,
+      "observed_guest_gid": 0,
+      "observed_guest_mode": "0600",
+      "observed_guest_uid": 0,
+      "observed_links": 1,
+      "sha256": "179ce93bc09eeeef20c23f05c21866664c16a6c2f3ed0e6a95fdfc726fab5caa"
+    },
+    "guest/native.stderr": {
+      "bytes": 0,
+      "observed_guest_gid": 0,
+      "observed_guest_mode": "0600",
+      "observed_guest_uid": 0,
+      "observed_links": 1,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guest/sources-after.json": {
+      "bytes": 2058,
+      "observed_guest_gid": 0,
+      "observed_guest_mode": "0600",
+      "observed_guest_uid": 0,
+      "observed_links": 1,
+      "sha256": "5dd08f34d0a5576544a225e4b6e48ecac653c4c61a253b171aec265962de8f6e"
+    },
+    "guest/sources-before.json": {
+      "bytes": 2058,
+      "observed_guest_gid": 0,
+      "observed_guest_mode": "0600",
+      "observed_guest_uid": 0,
+      "observed_links": 1,
+      "sha256": "5dd08f34d0a5576544a225e4b6e48ecac653c4c61a253b171aec265962de8f6e"
+    },
+    "guest/tools-after.json": {
+      "bytes": 2128,
+      "observed_guest_gid": 0,
+      "observed_guest_mode": "0600",
+      "observed_guest_uid": 0,
+      "observed_links": 1,
+      "sha256": "b5d56c7f60fa88762d6eb36d3b50ae5ab4f05cff7683f63669d1dc942b4bb777"
+    },
+    "guest/tools-before.json": {
+      "bytes": 2128,
+      "observed_guest_gid": 0,
+      "observed_guest_mode": "0600",
+      "observed_guest_uid": 0,
+      "observed_links": 1,
+      "sha256": "b5d56c7f60fa88762d6eb36d3b50ae5ab4f05cff7683f63669d1dc942b4bb777"
+    }
+  },
+  "source_and_invocation_binding": {
+    "all_18_file_hashes_match_exact_tested_git_commit": true,
+    "boot_cmdline_matches_nonce_and_input_digest": true,
+    "guest_input_sha256": "416f7a4937f5747dcdfa898748f05bf8ece2c8f3a0e08aa7a655c6052d116822",
+    "host_and_guest_before_after_source_maps_equal": true,
+    "host_preparation_and_guest_source_maps_equal": true,
+    "native_file_count": 11,
+    "native_source_map_unchanged_across_three_attempts": true,
+    "nonce": "7361f7fa4694bbb3edb06e6b893fc55b",
+    "payload_compiler_scope": "GitHub host gcc",
+    "payload_hash_scope": "Consistent host, guest and invocation receipts; the binary payload is not retained in this evidence collection.",
+    "payload_sha256": "9cdeeac90d60dea59e51fbfe024da43cf0014b42ddec1a8d4ba83bd9310054d1",
+    "source_digest": "1a2114987571c8642f5d1784aa3caa1027d937decd30bbdd70fe0604d0090098",
+    "source_files": {
+      "native": {
+        ".github/workflows/erofs-backing.yaml": "07e0ff5442032fc03f9467e02d6d0542463c6d45b628d50cc03408336442150f",
+        "cmake/guest-metadata-payloads.py": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d",
+        "tools/install/complete-image-envelope.py": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2",
+        "tools/install/publish-image-generation.py": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9",
+        "tools/upstream-sudo/erofs-backing/README.md": "9a3e43c3d9596297afab6020d4d585997c22f7b1c41c07fa78d03bf458882511",
+        "tools/upstream-sudo/erofs-backing/fixture.py": "9f657222cee2c423a349c61b49ea80a909277402fa429b141db8fa24efdfaf6a",
+        "tools/upstream-sudo/erofs-backing/native.py": "7796a68f8f46e29008cff140889241e0933753537ee3be0348b9d7d5f0b2cd8f",
+        "tools/upstream-sudo/erofs-backing/payload.c": "fb951b40428e0c39614e0d3c101c9df15539ea12b430daea99d23cb456754151",
+        "tools/upstream-sudo/erofs-backing/run.py": "e42191d5d4657f4d603bfd28127b443aab5ed5ca63a1fa069ec0673270695f4f",
+        "tools/upstream-sudo/image-generation-native/native.py": "6d997778d80b17d184aa123b3f0fd9d3f2c6d8631be66c7d991ba405e57f4b10",
+        "tools/upstream-sudo/image-generation-native/spec.py": "856ea33b47d2fc61e3a32f3d1b66ce6af074e57320748d46539c53d9c6f19892"
+      },
+      "vm": {
+        ".github/workflows/erofs-backing-vm.yaml": "158dd4c4a0bec779caa2da721abb939a904eeff8126c959ff859d28aa985765b",
+        "tools/upstream-sudo/erofs-backing/VM-README.md": "4ea364771150dd2eb3effbf10f497aa68ce7e3e3b3cb7fb23976553f0c94fbc5",
+        "tools/upstream-sudo/erofs-backing/vm-guest.py": "c1eec07a2ae381b05f7876c307716fe6d1efc07a611f1e97f9d8291be214074a",
+        "tools/upstream-sudo/erofs-backing/vm-init.sh": "981c7e8004459abe22933a203cb4f63b9a8efa960e0e403496e380fe5e741169",
+        "tools/upstream-sudo/erofs-backing/vm-kernel.json": "d9736b542b11d6c02a4196bdb4cf184798052eef86a0d18c771d19486b1d7b7f",
+        "tools/upstream-sudo/erofs-backing/vm-prepare.py": "01badb93ff8d7f26ede4633469dee9e3885265dc5ee3dc660b906234b637a3b6",
+        "tools/upstream-sudo/erofs-backing/vm-run.py": "f2dcc1dce411f236f03ee6b827cd0df06c6ba1d5f69e0803550284819a5e6a7e"
+      }
+    },
+    "vm_file_count": 7,
+    "vm_source_digest": "2fc87fd77cfa2346f1ffdc5adcf01a708d4eaead2ec457b8a4c4cc5b2ba51d18"
+  },
+  "status": "passed",
+  "statuses": {
+    "guest": "passed",
+    "host": "passed",
+    "native": "passed",
+    "native_exit_code": 0,
+    "preparation": "passed",
+    "qemu_exit_code": 0
+  },
+  "upstream_signature_receipts": {
+    "kernel": {
+      "gpgv_exit_code": 0,
+      "manifest_sha256_reported_by_runner": "5ba2848aa1d3315776368d058e8e0537df6ef9981bf4b104d4b8957d14353f1b",
+      "pinned_primary_fingerprint": "60AA7B6F30434AE68E569963E50C6A0917C622B0",
+      "signature_sha256_reported_by_runner": "37366e98a278a4b2f31c0d1cd871c20a1c239bf5eba169149936b2bfa21757a3",
+      "status_output_sha256": "bb9c075783717dcbfd5bfb7970962704cfec35806d6d066ddd18ba75340db287",
+      "validsig_fingerprint": "60AA7B6F30434AE68E569963E50C6A0917C622B0"
+    },
+    "rootfs": {
+      "gpgv_exit_code": 0,
+      "manifest_sha256_reported_by_runner": "007e3cae5d282ec41dcf44549980a03fb379b1d2cd03c59050b7bc67fc139bff",
+      "pinned_primary_fingerprint": "D2EB44626FDDC30B513D5BB71A5D6C4C7DB87C81",
+      "signature_sha256_reported_by_runner": "14649d3d47875d99fa410a44c135b89e9547decf92503e95d19db4326cd896ad",
+      "status_output_sha256": "9df52ea2b84bd5c1cffd4cc2ac74fb2be637a7e0f5bebe992882320aa9566592",
+      "validsig_fingerprint": "D2EB44626FDDC30B513D5BB71A5D6C4C7DB87C81"
+    }
+  },
+  "upstream_verification_scope": "Runner gpgv exit/status outputs match their command hashes and committed signer fingerprints; package hashes agree between committed pins, host download receipts and preparation receipts. Downloaded binaries and detached signatures were not independently reverified offline because they are not retained here.",
+  "verification_scope": "Offline independent audit of preserved runner receipts, exact committed source, and decoded job-log groups; no native workload was rerun.",
+  "workflow": {
+    "conclusion": "success",
+    "run_id": 47318980355,
+    "source_commit": "042f41aaa3efb138af79e00f5f6c2186aa96f6be",
+    "started_at": "2026-12-04T10:46:02Z",
+    "updated_at": "2026-12-04T10:49:41Z",
+    "url": "https://github.com/burdettadam/darling/actions/runs/47318980355"
+  }
+}

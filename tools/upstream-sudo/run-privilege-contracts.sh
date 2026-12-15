@@ -250,6 +250,38 @@ python3 "$recipe/credential-pairs/review.py" --source-root "$DARLING_SRC" \
 cat "$work/results/credential-saved-id-review.json" "$work/logs/credential-saved-id-review.log"
 printf '%s\n' "$review_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-saved-id-review.status"
 
+# The subsequent user-approved development decision is a separate record.
+# It preserves the historical unresolved review and never supplies guest XML.
+saved_decision_status=0
+python3 -I "$recipe/credential-saved-ids/decision.py" --source-root "$DARLING_SRC" \
+    --source-sha "$GITHUB_SHA" >"$work/results/credential-saved-id-decision.json" \
+    2>"$work/logs/credential-saved-id-decision.log" || saved_decision_status=$?
+cat "$work/results/credential-saved-id-decision.json" "$work/logs/credential-saved-id-decision.log"
+printf '%s\n' "$saved_decision_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-saved-id-decision.status"
+
+observe_saved_ids() {
+    python3 -I "$recipe/credential-saved-ids/inputs.py" \
+        --source-sha "$GITHUB_SHA" --runtime-receipt "$SUDO_DARLING_EXPERIMENT/runtime-inputs.json" \
+        --decision-receipt "$work/results/credential-saved-id-decision.json" \
+        --built "$work/bin/credential-saved-ids" \
+        --installed "$DARLING_ROOT$guest_dir/credential-saved-ids"
+}
+prepare_saved_ids() {
+    (( saved_decision_status == 0 )) || return 1
+    BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE \
+        -Wall -Wextra -Werror "$recipe/credential-saved-ids/credential-saved-ids.c" \
+        -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/bin/credential-saved-ids" || return
+    "$SIGNER" "$work/bin/credential-saved-ids" || return
+    sudo -n install -o 0 -g 0 -m 6755 "$work/bin/credential-saved-ids" \
+        "$DARLING_ROOT$guest_dir/credential-saved-ids" || return
+    observe_saved_ids >"$work/results/credential-saved-ids-before.json"
+}
+saved_status=0
+prepare_saved_ids >"$work/logs/credential-saved-ids-build.log" 2>&1 || saved_status=$?
+cat "$work/logs/credential-saved-ids-build.log"
+printf '%s\n' "$saved_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-saved-ids-build.status"
+printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/credential-saved-ids.status"
+
 # Thread visibility, fork activation and exec completion use an independent
 # public-contract fixture. Never mix the synthetic host controls into this build.
 completion_guest_dir=/opt/darling-credential-completion
@@ -520,6 +552,28 @@ if (( pair_status == 0 )); then
 fi
 printf '%s\n' "$pair_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-pairs.status"
 
+if (( saved_status == 0 )); then
+    cmake -S "$recipe/credential-saved-ids" -B "$work/saved-id-ctest" \
+        -DGUEST_RUNNER="$contracts/run-contract.sh;$launcher" \
+        -DGUEST_SAVED_ID_FIXTURE="$guest_dir/credential-saved-ids" \
+        -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" \
+        >"$work/logs/credential-saved-ids-configure.log" 2>&1 || saved_status=$?
+    cat "$work/logs/credential-saved-ids-configure.log"
+    if (( saved_status == 0 )); then
+        ctest --test-dir "$work/saved-id-ctest" --verbose --output-on-failure --no-tests=error \
+            --output-junit "$work/results/credential-saved-ids.xml" \
+            >"$work/logs/credential-saved-ids.log" 2>&1 || saved_status=$?
+        cat "$work/logs/credential-saved-ids.log"
+    fi
+    # Retain the after observation even when the guest test itself fails.
+    observe_saved_ids >"$work/results/credential-saved-ids-after.json" \
+        2>"$work/logs/credential-saved-ids-after.log" || saved_status=1
+    cat "$work/logs/credential-saved-ids-after.log"
+    cmp "$work/results/credential-saved-ids-before.json" \
+        "$work/results/credential-saved-ids-after.json" || saved_status=1
+fi
+printf '%s\n' "$saved_status" >"$SUDO_DARLING_EXPERIMENT/results/credential-saved-ids.status"
+
 if (( completion_status == 0 )); then
     cmake -S "$recipe/credential-completion" -B "$work/completion-ctest" \
         -DGUEST_RUNNER="$contracts/run-contract.sh;$launcher" \
@@ -723,4 +777,4 @@ run_ownership_sequence() {
 ownership_status=0
 run_ownership_sequence || ownership_status=$?
 printf '%s\n' "$ownership_status" >"$SUDO_DARLING_EXPERIMENT/results/ownership-persistence.status"
-(( lifecycle_status == 0 && ipc_status == 0 && attribute_status == 0 && group_status == 0 && pair_status == 0 && review_status == 2 && completion_status == 0 && fork_boundary_status == 0 && status == 0 && file_status == 0 && ownership_status == 0 ))
+(( lifecycle_status == 0 && ipc_status == 0 && attribute_status == 0 && group_status == 0 && pair_status == 0 && review_status == 2 && saved_decision_status == 0 && saved_status == 0 && completion_status == 0 && fork_boundary_status == 0 && status == 0 && file_status == 0 && ownership_status == 0 ))

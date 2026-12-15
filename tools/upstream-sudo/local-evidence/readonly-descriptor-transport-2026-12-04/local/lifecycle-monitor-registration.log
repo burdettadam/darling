@@ -1,0 +1,40 @@
+PASS: successful add publishes one active monitor and its native epoll registration
+PASS: duplicate registration is unchanged and does not repeat epoll ADD
+PASS: removal of an unregistered monitor remains a no-op
+PASS: successful remove publishes deferred ownership after native epoll DEL
+PASS: successful removal preserves the event-loop wakeup
+PASS: duplicate removal neither repeats epoll DEL nor duplicates deferred ownership
+PASS: detached Monitor methods cannot modify the native epoll set
+PASS: normal and duplicate paths release both locks
+PASS: native duplicate-FD error preserves the original registration and unbound new monitor
+PASS: native duplicate-FD add failure releases both locks
+PASS: native invalid-FD add failure preserves the registry and errno
+PASS: native invalid-FD add failure releases both locks
+PASS: active-list allocation failure is exercised
+PASS: failed active-list allocation publishes neither native registration nor server ownership
+PASS: failed active-list allocation releases both locks
+PASS: failed add preserves the caller's descriptor
+PASS: deferred-capacity allocation failure is exercised before registration
+PASS: failed deferred reservation publishes neither native registration nor ownership
+PASS: failed deferred reservation releases both locks
+PASS: removal completes without attempting allocation after registration
+PASS: allocation-disabled removal retires both native registration and active ownership
+PASS: allocation-disabled removal releases both locks
+PASS: one event batch can retire waiting plus all live monitors without allocation
+PASS: combined deferred capacity preserves complete native removal
+darlingserver: fatal monitor retirement failure
+PASS: nothrow retirement visibly terminates on genuine native removal failure
+PASS: native epoll DEL failure preserves its errno
+PASS: native epoll DEL failure leaves the previous registration intact
+PASS: native epoll DEL failure releases both locks
+PASS: native epoll DEL can be retried without a phantom removal
+PASS: no allocation remains between successful epoll ADD and completed publication
+PASS: no allocation remains between successful epoll DEL and completed retirement
+PASS: nonthrowing publication completes both lock and owner transitions
+PASS: native event carries the registered monitor pointer
+PASS: removed queued-event pointer stays owned until the deferred-destruction boundary
+PASS: the batch boundary releases the retired monitor and its last descriptor owner
+PASS: a dispatched callback's strong reference survives retirement and batch cleanup
+PASS: the retained callback remains usable through its strong reference
+PASS: final in-flight ownership releases the native descriptor exactly once
+monitor registration controls: 38 checks, 0 failures, 0 blocked

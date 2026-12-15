@@ -1,0 +1,388 @@
+{
+  "kind": "read-only-process-filesystem-join-assessment",
+  "status": "concrete-checkpoint-paused-for-xcselect-review",
+  "baselines": {
+    "root": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+    "server": "269a47bd37216f9e657ecfa5159e15486fccb546",
+    "xnu": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb"
+  },
+  "observed": [
+    {
+      "source": "server:internal-include/darlingserver/process.hpp:120-200; src/process.cpp:132-244,1499-1562",
+      "finding": "Process owns legacy retained vchroot descriptor/path, task and supplementary groups, but no PathContext, managed filesystem umask, or recorded-object descriptor table. credentialSnapshot coherently selects task, all six IDs and groups, checks lifetime, tries the task credential lock under the Process lock, then waits/reselects outside native locks."
+    },
+    {
+      "source": "server:internal-include/darlingserver/thread.hpp; root:xnu per_thread_wd.h and pthread_{f,}chdir.c",
+      "finding": "Thread has no recorded cwd override. Existing client override lives in TSD as a native FD, defaults to AT_FDCWD, and pthread_chdir opens a CLOEXEC native directory. pthread_fchdir duplicates a native FD or clears the override. The header explicitly documents missing automatic TSD destruction. These are observed current Darling behaviors, not a newly established complete macOS per-thread inheritance contract."
+    },
+    {
+      "source": "xnu:impl/unistd/{chdir,fchdir,umask}.c; impl/fcntl/openat.c; impl/unistd/{write,dup,dup2,close}.c",
+      "finding": "Current public paths use native chdir/fchdir/umask, native openat after vchroot translation, native write, and native descriptor duplication/closure. They do not call the recorded authority. Existing guarded descriptor/device hooks are separate from filesystem authority."
+    },
+    {
+      "source": "server:src/call.cpp:1024-1083; duct-tape/src/fileport.c:40-100; xnu:impl/misc/fileport_make{port,fd}.c",
+      "finding": "FileportMakeport consumes an SCM_RIGHTS native FD, duct-tape stores that FD, and FileportMakefd duplicates it and transfers it back. The client marks the received FD CLOEXEC. There is no recorded-object registration or authority grant binding on this path."
+    },
+    {
+      "source": "server:src/thread.cpp:1831-1889,1998-2009; xnu:impl/mman/mman.c:64-120",
+      "finding": "Thread::mapFile requests MAP_SHARED through an S2C mmap message containing a dup of the native FD and supplied protection; client mmap also maps native FDs directly. Writable shared mappings can change bytes without authority write/truncate revision and set-ID accounting."
+    },
+    {
+      "source": "server:src/call.cpp:104-199; src/server.cpp:655; src/message.cpp:337-450",
+      "finding": "Managed Call factory binds the selected Process native PID to SCM_CREDENTIALS and checks selected Thread belongs to that Process. Payload namespace PID/TID and supplied credentials still do not prove volume admission, an exact native fork birth, or that an arbitrary transferred FD is a managed grant. A process-level peer PID is not a distinct native caller-thread proof."
+    },
+    {
+      "source": "server:src/process.cpp:162-240; src/process-fork.cpp:6-36; tests/fork-reservation.md:38-100; xnu:impl/process/fork.c; root:src/startup/mldr/elfcalls/native_fork.c",
+      "finding": "Current child inheritance reads parent state during registration. The separate retained credential snapshot/reservation foundation is not activated at actual libc fork. Client caches its selected cwd FD, calls native libc fork, then child check-in and native fchdir occur afterward. Existing private parent/child handshake and atfork ordering constraints must be solved before new filesystem state can claim exact fork-boundary inheritance."
+    },
+    {
+      "source": "server:src/process.cpp:504-715,722-780; tests/exec-protocol.md; xnu:impl/process/execve.c",
+      "finding": "Managed exec uses Process-owned attempt identities, retains a ReadableObject for direct Mach-O, rebuilds task/thread state on matched replacement, and applies ordinary saved-ID completion only after loader completion. It has no managed cwd/mask/descriptor lifecycle. Returning native-exec failures use matched cancellation. Native CLOEXEC alone cannot implement closure of future server-owned registrations."
+    },
+    {
+      "source": "server:filesystem-path-context.hpp/.cpp; filesystem-path-resolver.hpp; filesystem-authority.cpp:149-195,340-343,596-635",
+      "finding": "PathContext already retains authority/root/cwd, withCurrentDirectory checks current search rights, and PathResolver accepts only recorded dirfd references. RecordedReference pins object/grant and exposes no native FD; copies share the retained grant. Authority serializes through its mutex and provides explicit-offset read/write, revision accounting, set-ID clearing and poison withdrawal. There is no open-file sequential offset state."
+    }
+  ],
+  "proposed_next_unit": {
+    "name": "Development Process filesystem operation snapshots and managed handle lifetimes",
+    "advances": "Join actual Process task credentials to retained managed path and handle state so path selection and real byte I/O no longer depend on a caller constructing OperationCredentials. This is internal development admission, not a public authenticated syscall route.",
+    "production_scope": [
+      "New filesystem-process-state.hpp/.cpp for bounded state and retained operation snapshot, plus narrow Process-owned storage/private methods in process.hpp and a dedicated process-filesystem.cpp.",
+      "Use an optional Process-owned session retaining one PathContext, explicit guest umask, non-reused opaque development handle IDs, per-entry close-on-exec flags, and a bounded per-Thread override map keyed by registered eternal identity. Keep all session selection under the existing Process lock; no Thread lock is needed for that map.",
+      "No new client RPC, native FD import/export, launcher selection, production activation, fork-reservation activation, or native mmap/fileport mutation in this increment. Existing default behavior stays unattached."
+    ],
+    "minimum_behavior": [
+      "Attach only a caller-owned development authority/context through an explicit internal development API, with no inference from native stat, current UID, vchroot string or a native descriptor number. Refuse replacement while operations/attachments are live; track attachment epoch for completion publication.",
+      "Capture Process liveness/task, supplementary groups, current selected Thread override or process cwd, umask and requested managed handles in one coherent selection. Try task credential lock while Process lock fixes selection; on contention retain task, drop native locks, wait and retry the whole selection. Build any allocating credential vector only after releasing native locks; publish snapshot only on success.",
+      "Feed the selected PathContext and internally sampled OperationCredentials to the actual resolver/authority outside Process/task locks. Minimum consumers: directory selection/chdir, regular open plus explicit-offset read/write, exclusive regular creation, and managed handle duplication/close. Use a private writable component for creation/write controls and a typed published readonly generation for EROFS controls.",
+      "Descriptor table insertion can only publish a reference obtained through the same attached resolver/authority. Opaque IDs are scoped to Process+attachment and never represent Linux FD numbers. Table dup retains the same RecordedReference/data grant and independent descriptor flags. Explicit-offset I/O avoids claiming POSIX shared sequential offset/append semantics before an open-file-description layer exists.",
+      "Retire entries and context owners after dropping Process lock. Closing one table entry does not invalidate a selected in-flight operation or another duplicated reference; a fresh lookup fails after close. Reject publication into a detached/replaced session by exact attachment identity. Preserve existing authority poison/read withdrawal and outstanding-reference close behavior.",
+      "Keep fork and exec hooks out of this unit. Development methods refuse during an active managed replacement. New state must not be silently advertised as correctly inherited by existing registration-time fork or native exec."
+    ],
+    "lock_order": [
+      "Caller holds no native server lock. Acquire Process lock only to select immutable ownership, lifetime and task.",
+      "While Process lock is held, task credential acquisition is try-only. Never wait for credentials, perform path traversal/native filesystem I/O, or acquire the volume mutex there.",
+      "Do not acquire Thread::_rwlock under Process::_rwlock. Existing replacement uses std::lock on both and other paths have separate lifecycle concerns; a Process-owned override map avoids inventing a new nested order.",
+      "Release Process/task locks before authority mutex is acquired. Volume code must not call back into Process, Thread, task wait, RPC or a microthread suspension.",
+      "Returning a newly opened object or changed cwd requires a second short Process-lock publication check against the captured attachment/Thread lifetime. Failed publication drops prepared references after unlock and preserves previous state."
+    ],
+    "future_lifecycle_hooks": [
+      "Fork needs immutable filesystem state captured with the complete inherited credential/process snapshot at the actual admitted native creation boundary. Child table ownership is distinct while retained open descriptions/grants are shared. A later parent lookup is insufficient; no new birth proof is inferred from inherited FDs or parent PID.",
+      "At matched successful exec, retain process cwd and umask and remove only managed CLOEXEC entries; canceled/failed attempts leave them unchanged. Exact semantics for selected per-thread cwd across macOS fork/exec need primary documentation or permitted black-box evidence before activation. Native descriptors/mappings and server registrations must transition consistently."
+    ],
+    "resource_policy": [
+      "Bound table entries and thread override slots explicitly; never infer descriptor capacity from authority object count. Duplicate handles retain references even when they do not create native FDs.",
+      "Reuse existing authority limits and max transfer/range checks. Include ID overflow, allocation failure and table-exhaustion output preservation. An explicit small fixture limit is a development bound, not guest RLIMIT_NOFILE."
+    ],
+    "meaningful_tests": [
+      "Compile actual Process selection bodies and actual new state/resolver/authority implementations, using the existing process-info host pattern for task locking/lifetime adapters. Do not present adapters as native process authentication.",
+      "Real private filesystem fixture: cwd by retained directory survives managed rename; failed chdir, wrong-kind dirfd, foreign authority, unknown/closed/stale handle and replaced Thread identity preserve old output/state. Absolute-path handling must retain existing ignored-dirfd semantics.",
+      "Contended real task lock: change task/groups/cwd/umask/handle while blocked, then assert one coherent new snapshot. Add Process death/lifetime event, active exec and attachment replacement discrimination. Instrumented guards assert no task wait or volume operation while Process lock is held.",
+      "Real open/read/write/create: creation uses explicit guest mask, status reports authored guest metadata; native UID/mode never supplies guest values; nonroot write clears guest set-ID and increments content revision through existing core; readonly typed generation refuses write.",
+      "Close/dup/in-flight lifetime: native FD counts return to baseline; one close leaves dup and captured operation alive; authority close refuses while context/table/snapshot refs remain and succeeds after release. Poison propagates to all duplicated registrations.",
+      "Failure controls: real allocation failure before table publication, exact predecessor missing-join discrimination, ID/table bounds, and source-before/source-after evidence. Actual CMake target plus ordinary and selected ASan/UBSan tests; no guest launch or elevated/native capability operation."
+    ]
+  },
+  "public_contract_sources": [
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/chdir.2.html",
+      "ref": "turn114286486search1",
+      "supports": "cwd selects relative path origin; chdir/fchdir require search permission and preserve cwd on failure."
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/umask.2.html",
+      "ref": "turn421882327view2",
+      "supports": "Process-wide creation mask; low nine bits filter creation permissions; returns prior mask; child inheritance."
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/execve.2.html",
+      "ref": "turn421882327view1",
+      "supports": "Working/root directories and file mask survive exec; descriptors survive except CLOEXEC; failure returns to caller."
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/dup.2.html",
+      "ref": "turn421882327view3",
+      "supports": "Duplicated descriptors share open-file offset/status, have separate close-on-exec flag, and dup2 replaces target."
+    }
+  ],
+  "unresolved_contract": "No complete primary pthread_chdir_np fork/exec inheritance contract was retrieved. Current per-thread behavior is described only as an observed Darling adapter; no new macOS rule is inferred from it.",
+  "limits": [
+    "A filesystem operation snapshot is a coherent development request, not external authentication. Only a future independently admitted Process and protected generation may authorize public operations.",
+    "Stat/metadata alone cannot be enabled as authoritative while data opens/writes, mmap, fileport, SCM_RIGHTS, dup/close, executable handoff and direct native namespace access bypass the same policy.",
+    "Holding an O_PATH/read-only handle does not seal a mutable native owner-controlled generation. The current typed reader retains and revalidates observations without authenticating the native owner.",
+    "Public native writable FDs and MAP_SHARED mappings must not be exported from recorded authority before their revision/set-ID/lifetime effects are mediated; existing fileport native descriptors cannot be adopted merely because stat or names match.",
+    "No implementation, test execution, repository edit, held StackPool/libkqueue inspection, crypto implementation read or runtime activation was performed for this assessment."
+  ],
+  "source_bindings": [
+    {
+      "repository": "server",
+      "path": "internal-include/darlingserver/process.hpp",
+      "bytes": 18725,
+      "sha256": "ca00c9465e0fc60aa367385a804f9ef4fa55d86c961083717e6099eb3d815f23",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "internal-include/darlingserver/thread.hpp",
+      "bytes": 17007,
+      "sha256": "c2d14f1029af4fb77b7488d16a8c391e004516ee26e71c6ffac31f6e35066fc2",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "src/process.cpp",
+      "bytes": 63958,
+      "sha256": "4e90993d58593f250677b2377c8d2faef1e3cd7a41222d89ce2f9f2a4c68abcb",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "src/process-fork.cpp",
+      "bytes": 1612,
+      "sha256": "d8caf17338ae60a8277c2f5aec2d1600cfb999d185d7988ae1a6068c58770cf6",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "src/thread.cpp",
+      "bytes": 88446,
+      "sha256": "91835d4918850485180cc5a241d2a67d8a404d3391d0c9a4aec2800b3d08d00e",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "src/call.cpp",
+      "bytes": 72339,
+      "sha256": "ad34c1e71ada3e26c5b9b0b9332fc9949866839483fe57bcd28884a3382b5478",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "src/message.cpp",
+      "bytes": 19982,
+      "sha256": "4c186d9630408f4d8be1c800cd762f0c787500446aa4c83088d0608d41fa444d",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "src/server.cpp",
+      "bytes": 39645,
+      "sha256": "d56383989e6cb70747eb106d74965e29da2c11aaa705a3dc7ecf66a1580d9a76",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "bytes": 10692,
+      "sha256": "4ad0aa9c131615cbd69ad8eab6dc4a830b4403836972e3c66a769340fcc1ca9e",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "src/filesystem-authority.cpp",
+      "bytes": 55541,
+      "sha256": "00636e6ae0a537552f72e650afc6c11dcc09fa35968e0232640f432061ea69bc",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "internal-include/darlingserver/filesystem-path-context.hpp",
+      "bytes": 985,
+      "sha256": "401d95a3a274609f788a4ced518a0c07fffbb3237480b07adc61495161b7d8cb",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "src/filesystem-path-context.cpp",
+      "bytes": 825,
+      "sha256": "be473a1e0e2107471a970ef88d6f00531c525ed2def50d3e7961b7a626fe7158",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "internal-include/darlingserver/filesystem-path-resolver.hpp",
+      "bytes": 4788,
+      "sha256": "db744052b24b507d50d6aa1fc02a77e3416a44879f30f3dbac84af7f31fa12bc",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "tests/image-generation-authority.md",
+      "bytes": 14345,
+      "sha256": "39614a0514281ca82e800f84d847980838c32e7e4321d0be762f2f9b1a5f7915",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "tests/filesystem-path.md",
+      "bytes": 14419,
+      "sha256": "b71f5cfc7e8268787010e11d6e3cf8a18ff5ad173348316eec6e226326b2b744",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "tests/fork-reservation.md",
+      "bytes": 20944,
+      "sha256": "cb0097a4875984ff79dccb6a649425172b7c3d10fbdbeb55e323470669ab1bfc",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "tests/fork-checkin-lifecycle.md",
+      "bytes": 5581,
+      "sha256": "da1709179249a98a69f8336eed111a0e22df6f84d7845b477d430b90b3cc9179",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "tests/exec-protocol.md",
+      "bytes": 16955,
+      "sha256": "e1f83bd2d18eeb0b761cf0053198cda9180935c47836188177710a3e436d68ed",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "tests/run-process-info.sh",
+      "bytes": 1336,
+      "sha256": "c8fb81554ed24ec9d1a07bdaf96c44f07cbcdb18e6729b90589caeb503639164",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "tests/host/process_info_test.cpp",
+      "bytes": 19083,
+      "sha256": "f21e92d97f8a0f1da0fa7f30e6dcb11aacfee21ab97f22ec100f795409275696",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "server",
+      "path": "duct-tape/src/fileport.c",
+      "bytes": 3010,
+      "sha256": "db3b048000b574b220bcb673c250381bf12b66cfc23379a3294f81656086b7e2",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/include/common/bsdthread/per_thread_wd.h",
+      "bytes": 1040,
+      "sha256": "4e9eb150f8a1f4833303c0b8ca27802b514758a34c06fab85a6a51a14fd056ed",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/bsdthread/pthread_chdir.c",
+      "bytes": 788,
+      "sha256": "c209b8637e94bc0bf7b09ae3ba53bc15fa77aa7b323e06a88b57677530013b0d",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/bsdthread/pthread_fchdir.c",
+      "bytes": 929,
+      "sha256": "bf9dc5004e01947f017234f278130c267996784a66ea3941f530c7d3d43900fb",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/chdir.c",
+      "bytes": 748,
+      "sha256": "150e80b3d732c872eebdeb1dfb183edcbf5f6674120e8d537052b8ab25ff2db7",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/fchdir.c",
+      "bytes": 370,
+      "sha256": "0adabca7b1f3566d1d0cb217aeb1d403704c9e51f97609d6616dacc5e3dd1d23",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/umask.c",
+      "bytes": 385,
+      "sha256": "ce44aa93d4c9e597c1c98023d10e4f594507d321df49491fa5fe17a358aef4e5",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/dup.c",
+      "bytes": 827,
+      "sha256": "c3dafb38e090f1840f859d8dcde3a980e3537b50b0c26ae0656ca8bc54538665",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/dup2.c",
+      "bytes": 1618,
+      "sha256": "5506e7c686710a6f36ab7b4341a3a3dd922fa39f9afbbfb439c3b02a0ab0a2db",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/close.c",
+      "bytes": 2244,
+      "sha256": "730ec4b29574e2d2a7d64f8df6a738b5317333a705a9228223d277ec65fb5ec2",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/write.c",
+      "bytes": 1724,
+      "sha256": "b4806358c27205ff0aa6dfeea6ac5518446cab60ded8abea2037b543788d4739",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/fcntl/openat.c",
+      "bytes": 5339,
+      "sha256": "c35dec45dab8979043cc8da94736c61c9d005ddfe280a704f58acbf54990641d",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/mman/mman.c",
+      "bytes": 6081,
+      "sha256": "641e0760d860fa25511e816dcf5ad674c2465ba8ffed1e44eb6dee08013add7b",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/misc/fileport_makeport.c",
+      "bytes": 708,
+      "sha256": "1c01de39139e8a6fd902a3b2489514b6b633d3a544a0afb47ec22fdd7eb4980c",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/misc/fileport_makefd.c",
+      "bytes": 556,
+      "sha256": "1248efcb4fac5c52c2f3018dc9a9b98c9c3851cc11e987f7a2890ae30ff7f72e",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/fork.c",
+      "bytes": 4906,
+      "sha256": "56c08ffb2a71e0632568e283c2d484ef43e3d83a78e4cd7117f42969ed46a2d3",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "xnu",
+      "path": "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/process/execve.c",
+      "bytes": 16657,
+      "sha256": "47a1671757aaab5a570aac55dc0a4b429c7449a36cf15d4087e4c75c749d24fd",
+      "matches_recorded_git_baseline": true
+    },
+    {
+      "repository": "root",
+      "path": "src/startup/mldr/elfcalls/native_fork.c",
+      "bytes": 1515,
+      "sha256": "07672dab0715bbb915d175d991341ae448debf5f34da24d2d66fa4cebbf7185e",
+      "matches_recorded_git_baseline": true
+    }
+  ],
+  "source_count": 38,
+  "repository_mutations": false,
+  "tests_executed": false
+}

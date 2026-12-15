@@ -1,0 +1,12 @@
+PASS an idle queue runs the item inline
+PASS the inline item ran on the calling thread, before tryRunInline returned
+PASS the item that queues follow-ups runs inline
+PASS follow-up items queued by the inline item run in order before tryRunInline returns
+PASS follow-up items ran on the calling thread, not on a worker
+PASS the worker picked up the item that blocks it
+PASS a queue whose worker is busy refuses to run inline
+PASS the busy worker finishes and the refused item still runs via the queue
+PASS an idle queue runs the item inline while another thread pushes
+PASS items pushed by another thread meanwhile also run
+PASS items never ran concurrently (inline run and worker are mutually exclusive)
+OK (0 failures)

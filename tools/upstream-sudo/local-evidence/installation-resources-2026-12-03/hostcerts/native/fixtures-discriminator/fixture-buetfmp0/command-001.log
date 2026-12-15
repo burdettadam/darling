@@ -1,0 +1,4 @@
+[  0%] Built target build-security-certificates
+[ 50%] Building C object src/hostcerts/CMakeFiles/darling-hostcerts-import.dir/__/__/fixture.c.o
+[100%] Linking C executable darling-hostcerts-import
+[100%] Built target darling-hostcerts-import

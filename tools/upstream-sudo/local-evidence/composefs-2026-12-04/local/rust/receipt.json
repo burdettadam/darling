@@ -1,0 +1,28 @@
+{
+  "binary": "/workspace/scratch/38e1d250c8b3/composefs-probe-target/release/composefs-probe",
+  "binary_sha256": "df68a54c65d6108534b9266726b979f0da41f9c566a251e1830fd074ed102eb5",
+  "lock_sha256": "5c09a3a48e78cd36fa91636dc4f3513dbd5467f81b172860774843ad54b3ed8c",
+  "controls_passed": 7,
+  "composefs": [
+    {
+      "name": "composefs",
+      "version": "0.10.1",
+      "source": "git+https://github.com/composefs/composefs-rs?rev=9e20e108876790b34500e24607a76ff2e5377fc5#9e20e108876790b34500e24607a76ff2e5377fc5",
+      "license": "MIT OR Apache-2.0",
+      "rust_version": "1.88.0",
+      "features": []
+    },
+    {
+      "name": "composefs-ioctls",
+      "version": "0.10.1",
+      "source": "git+https://github.com/composefs/composefs-rs?rev=9e20e108876790b34500e24607a76ff2e5377fc5#9e20e108876790b34500e24607a76ff2e5377fc5",
+      "license": "MIT OR Apache-2.0",
+      "rust_version": "1.88.0",
+      "features": []
+    }
+  ],
+  "dependencies": 59,
+  "build_log": "/workspace/scratch/38e1d250c8b3/composefs-probe-local/build.log",
+  "controls": "/workspace/scratch/38e1d250c8b3/composefs-probe-local/controls.json",
+  "ldd": "\tlinux-vdso.so.1 (0x00007f1523b3a000)\n\tlibssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007f1523854000)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007f1523217000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f15231ea000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f15230fa000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f1522f04000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f1523b3c000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f1522ee4000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f1522e1a000)\n"
+}

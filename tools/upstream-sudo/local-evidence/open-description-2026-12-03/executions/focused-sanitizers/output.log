@@ -1,0 +1,221 @@
+PASS: native path prerequisite: .
+PASS: native path prerequisite: regular
+PASS: native path prerequisite: link
+PASS: unavailable authority reports a complete no-operation counted outcome
+PASS: new regular open starts at zero with its admitted immutable access
+PASS: duplicate sequential reads consume one shared cursor
+PASS: a separate hardlink open owns an independent description cursor
+PASS: positional read leaves the shared cursor unchanged
+PASS: counted positional write reports real bytes without moving the cursor
+PASS: sequential write advances every duplicate by its actual transfer
+PASS: begin current and end seeks update the shared cursor with signed deltas
+PASS: append status is shared by duplicates but separate across independent opens
+PASS: unsupported status bits refuse without changing flags or immutable access
+PASS: duplicate starts with its own clear close-on-exec flag
+PASS: entry flag changes do not change a sibling descriptor flag
+PASS: append selects actual EOF and advances only its shared description
+PASS: zero-length append performs no write and preserves the previous cursor
+PASS: counted and legacy positional writes ignore virtual append without setting native O_APPEND
+PASS: EOF returns zero bytes without moving the cursor
+PASS: zero-size sequential read preserves the cursor
+PASS: directory anchors do not acquire regular-file cursor or data operations
+PASS: directory anchors still retain their own entry flag
+PASS: closed handle flag operations refuse without publishing output
+PASS: seek accepts the largest represented nonnegative offset
+PASS: out-of-range transfer refuses before native I/O while authority stays active
+PASS: overflow negative and unknown-origin seeks preserve cursor and result
+PASS: append ignores a large prior cursor and validates the selected EOF range
+PASS: seeking past EOF alone does not enlarge native data
+PASS: write after a distant seek creates the expected zero-filled gap
+PASS: short EOF read advances by returned bytes including the sparse gap
+PASS: read and write access remain the admitted grant and failed I/O preserves offsets
+PASS: a write-only regular grant can seek
+PASS: a real shortened native pwrite returns partial progress without writing its remainder
+PASS: a committed partial write increments one revision and applies existing set-ID clearing
+PASS: a real partial positional write reports progress while preserving the cursor
+PASS: legacy all-or-error write still completes its buffer and leaves cursor unchanged
+PASS: a real shortened native pread advances by the returned count
+PASS: no-progress EINTR control retries then preserves the first real positive short result
+PASS: empty write performs no native mutation revision or cursor change
+PASS: record preparation allocation refusal preserves active authority data and cursor
+PASS: content revision exhaustion refuses before native progress and does not wrap
+PASS: empty transfer does not consume an exhausted content revision
+PASS: counted failure preserves native progress and exact publication acknowledgement: before-native
+PASS: failure cursor follows reported bytes and never claims native rollback: before-native
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: before-native
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: native-sync
+PASS: failure cursor follows reported bytes and never claims native rollback: native-sync
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: native-sync
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: after-native
+PASS: failure cursor follows reported bytes and never claims native rollback: after-native
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: after-native
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-write
+PASS: failure cursor follows reported bytes and never claims native rollback: record-write
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-write
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-written
+PASS: failure cursor follows reported bytes and never claims native rollback: record-written
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-written
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-sync
+PASS: failure cursor follows reported bytes and never claims native rollback: record-sync
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-sync
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-rename
+PASS: failure cursor follows reported bytes and never claims native rollback: record-rename
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-rename
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-renamed
+PASS: failure cursor follows reported bytes and never claims native rollback: record-renamed
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-renamed
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: store-sync
+PASS: failure cursor follows reported bytes and never claims native rollback: store-sync
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: store-sync
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: injected no-progress append errno preserves prior cursor and existing poison policy
+PASS: injected zero append result preserves prior cursor and existing poison policy
+PASS: actual record allocation failure after native write keeps bytes cursor and unconfirmed publication evidence
+PASS: short positional write ignores append and preserves progress after unconfirmed record rename
+PASS: poisoned partial positional write leaves both duplicate cursors unchanged
+PASS: short append preserves real EOF progress after unconfirmed record rename
+PASS: poisoned partial append updates both duplicate cursors to selected EOF plus count
+PASS: counted write retains the existing virtual-root set-ID exception
+PASS: counted write uses the current actual task identity instead of caching the open-time writer
+PASS: bounded counted transfer refuses excess size before mutation or cursor change
+PASS: unrepresentable explicit offset refuses without changing a valid shared cursor
+PASS: unknown internal counted-write placement refuses before native access
+PASS: concurrent duplicate reads consume every expected byte exactly once through a shared cursor
+PASS: independent alias appenders select nonoverlapping EOF ranges and preserve complete records
+PASS: each independent appender remembers its own last resulting offset
+PASS: managed truncate waits for an admitted append and does not clamp its completed description cursor
+PASS: description object allocation is prepared before creation mutation
+PASS: description control-block allocation is prepared before creation mutation
+PASS: successful exclusive creation publishes a usable prepared description
+PASS: exhausted Process table refuses before description allocation and native create
+PASS: close invalidates new lookup while an admitted description operation retains its session
+PASS: an admitted sequential read completes after Thread death and last-entry close
+PASS: stale attachment handle refuses before any counted authority operation
+PASS: all new Process operations reject a retained dead Thread despite unchanged map ownership
+PASS: late Thread death refuses description publication without claiming committed creation was rolled back
+PASS: pending exec still refuses development data and seek admission
+PASS: typed readonly generation supplies actual bytes through a regular description
+PASS: typed readonly description can seek against the actual installed file size
+PASS: readonly publication supplies no writable grant or creation path
+PASS: description operations preserve typed input and keep production activation unavailable
+PASS: new regular open starts at zero with its admitted immutable access
+PASS: duplicate sequential reads consume one shared cursor
+PASS: a separate hardlink open owns an independent description cursor
+PASS: positional read leaves the shared cursor unchanged
+PASS: counted positional write reports real bytes without moving the cursor
+PASS: sequential write advances every duplicate by its actual transfer
+PASS: begin current and end seeks update the shared cursor with signed deltas
+PASS: append status is shared by duplicates but separate across independent opens
+PASS: unsupported status bits refuse without changing flags or immutable access
+PASS: duplicate starts with its own clear close-on-exec flag
+PASS: entry flag changes do not change a sibling descriptor flag
+PASS: append selects actual EOF and advances only its shared description
+PASS: zero-length append performs no write and preserves the previous cursor
+PASS: counted and legacy positional writes ignore virtual append without setting native O_APPEND
+PASS: EOF returns zero bytes without moving the cursor
+PASS: zero-size sequential read preserves the cursor
+PASS: directory anchors do not acquire regular-file cursor or data operations
+PASS: directory anchors still retain their own entry flag
+PASS: closed handle flag operations refuse without publishing output
+PASS: seek accepts the largest represented nonnegative offset
+PASS: out-of-range transfer refuses before native I/O while authority stays active
+PASS: overflow negative and unknown-origin seeks preserve cursor and result
+PASS: append ignores a large prior cursor and validates the selected EOF range
+PASS: seeking past EOF alone does not enlarge native data
+PASS: write after a distant seek creates the expected zero-filled gap
+PASS: short EOF read advances by returned bytes including the sparse gap
+PASS: read and write access remain the admitted grant and failed I/O preserves offsets
+PASS: a write-only regular grant can seek
+PASS: a real shortened native pwrite returns partial progress without writing its remainder
+PASS: a committed partial write increments one revision and applies existing set-ID clearing
+PASS: a real partial positional write reports progress while preserving the cursor
+PASS: legacy all-or-error write still completes its buffer and leaves cursor unchanged
+PASS: a real shortened native pread advances by the returned count
+PASS: no-progress EINTR control retries then preserves the first real positive short result
+PASS: empty write performs no native mutation revision or cursor change
+PASS: record preparation allocation refusal preserves active authority data and cursor
+PASS: content revision exhaustion refuses before native progress and does not wrap
+PASS: empty transfer does not consume an exhausted content revision
+PASS: counted failure preserves native progress and exact publication acknowledgement: before-native
+PASS: failure cursor follows reported bytes and never claims native rollback: before-native
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: before-native
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: native-sync
+PASS: failure cursor follows reported bytes and never claims native rollback: native-sync
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: native-sync
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: after-native
+PASS: failure cursor follows reported bytes and never claims native rollback: after-native
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: after-native
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-write
+PASS: failure cursor follows reported bytes and never claims native rollback: record-write
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-write
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-written
+PASS: failure cursor follows reported bytes and never claims native rollback: record-written
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-written
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-sync
+PASS: failure cursor follows reported bytes and never claims native rollback: record-sync
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-sync
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-rename
+PASS: failure cursor follows reported bytes and never claims native rollback: record-rename
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-rename
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: record-renamed
+PASS: failure cursor follows reported bytes and never claims native rollback: record-renamed
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: record-renamed
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: counted failure preserves native progress and exact publication acknowledgement: store-sync
+PASS: failure cursor follows reported bytes and never claims native rollback: store-sync
+PASS: poison withdraws later data and seek without hiding diagnostic cursor: store-sync
+PASS: failed mutation cannot be acknowledged as clean authority close
+PASS: injected no-progress append errno preserves prior cursor and existing poison policy
+PASS: injected zero append result preserves prior cursor and existing poison policy
+PASS: actual record allocation failure after native write keeps bytes cursor and unconfirmed publication evidence
+PASS: short positional write ignores append and preserves progress after unconfirmed record rename
+PASS: poisoned partial positional write leaves both duplicate cursors unchanged
+PASS: short append preserves real EOF progress after unconfirmed record rename
+PASS: poisoned partial append updates both duplicate cursors to selected EOF plus count
+PASS: counted write retains the existing virtual-root set-ID exception
+PASS: counted write uses the current actual task identity instead of caching the open-time writer
+PASS: bounded counted transfer refuses excess size before mutation or cursor change
+PASS: unrepresentable explicit offset refuses without changing a valid shared cursor
+PASS: unknown internal counted-write placement refuses before native access
+PASS: concurrent duplicate reads consume every expected byte exactly once through a shared cursor
+PASS: independent alias appenders select nonoverlapping EOF ranges and preserve complete records
+PASS: each independent appender remembers its own last resulting offset
+PASS: managed truncate waits for an admitted append and does not clamp its completed description cursor
+PASS: description object allocation is prepared before creation mutation
+PASS: description control-block allocation is prepared before creation mutation
+PASS: successful exclusive creation publishes a usable prepared description
+PASS: exhausted Process table refuses before description allocation and native create
+PASS: close invalidates new lookup while an admitted description operation retains its session
+PASS: an admitted sequential read completes after Thread death and last-entry close
+PASS: stale attachment handle refuses before any counted authority operation
+PASS: all new Process operations reject a retained dead Thread despite unchanged map ownership
+PASS: late Thread death refuses description publication without claiming committed creation was rolled back
+PASS: pending exec still refuses development data and seek admission
+PASS: typed readonly generation supplies actual bytes through a regular description
+PASS: typed readonly description can seek against the actual installed file size
+PASS: readonly publication supplies no writable grant or creation path
+PASS: description operations preserve typed input and keep production activation unavailable
+PASS: no description operation allocates under the task credential lock
+PASS: real identity and data operations run outside Process Thread and task locks
+PASS: native descriptor and task retirement remains outside native admission locks
+PASS: task credential waits retain no native admission lock
+PASS: managed append never changes retained native FD O_APPEND state
+PASS: all description and fixture descriptors return to the initial native count
+==62==LeakSanitizer has encountered a fatal error.
+==62==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==62==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)

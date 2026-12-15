@@ -1,0 +1,47 @@
+{
+  "root_head": "e65a6e6dc961880e1a5a0b1b9bc9481cc1138df5",
+  "root_tree": "33a6d11068ae60bdcdd873de454690c92743273c",
+  "exact_clean_selected_repositories": 147,
+  "source_unchanged": true,
+  "initial_pins_sha256": "63a5090ed071a3fc2c35dce6891aad74ce333ab43e6a73002bae3f4bad1dd5bd",
+  "final_pins_sha256": "1c43915b930a8025b4ec692fb3c9a123be5fc371b6e7aa70326a2428bee64826",
+  "preserved_evidence_rechecked": [
+    {
+      "record": "/workspace/scratch/79e0bb195ad2/normal-cli-e65a6e6/previous-8775-preservation.json",
+      "unchanged_files": 17
+    },
+    {
+      "record": "/workspace/scratch/79e0bb195ad2/normal-cli-8775f60/previous-8b-preservation.json",
+      "unchanged_files": 23
+    },
+    {
+      "record": "/workspace/scratch/79e0bb195ad2/normal-cli-8b6bd96/previous-a7-preservation.json",
+      "unchanged_files": 39
+    }
+  ],
+  "historical_stages": [
+    {
+      "source": "a7eac2a",
+      "stage": "/workspace/scratch/79e0bb195ad2/normal-cli-a7eac2a/stage-normal-cli-a7eac2a-attempt-1",
+      "baseline_inventory": "/workspace/scratch/79e0bb195ad2/normal-cli-a7eac2a/staged-namespace-a7eac2a.json",
+      "baseline_sha256": "094b8df404d357a4041e9c7c1a05e10cdb34be91dada2673e82bda74898442bd",
+      "entries": 11847,
+      "exact_namespace_and_payloads_unchanged": true,
+      "seconds": 3.782
+    },
+    {
+      "source": "c91f648",
+      "stage": "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/stage-normal-cli-c91f648-attempt-1",
+      "baseline_inventory": "/workspace/scratch/79e0bb195ad2/normal-cli-a7eac2a/historical-stage-rechecked.json",
+      "baseline_sha256": "a5abd1cfdef683c009e2a64effca19fcf039c877a4013d3d9a0b0dce307021d6",
+      "entries": 11847,
+      "exact_namespace_and_payloads_unchanged": true,
+      "seconds": 3.781
+    }
+  ],
+  "free_bytes_after_ctest": 4256247808,
+  "reserve_bytes": 3221225472,
+  "main_root_source_modified": false,
+  "guest_execution": false,
+  "runtime_qualified": false
+}

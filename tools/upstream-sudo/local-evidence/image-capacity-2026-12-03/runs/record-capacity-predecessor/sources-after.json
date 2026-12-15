@@ -1,0 +1,1294 @@
+{
+  "root/tests/image-generation-authority.py": {
+    "bytes": 17992,
+    "sha256": "713d64fa32c660f0d0a973f25790ee17ba3680aa0b467b4d0ffe9a35416d5bf0"
+  },
+  "root/tests/image-generation.py": {
+    "bytes": 31343,
+    "sha256": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4"
+  },
+  "root/tools/install/publish-image-generation.py": {
+    "bytes": 49228,
+    "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9"
+  },
+  "server/CMakeLists.txt": {
+    "bytes": 7587,
+    "sha256": "1ebf3aab538fdcde4c982303fb7bb2e8f7df7ecb2aadc33db2408d9434ce55f9"
+  },
+  "server/internal-include/darlingserver/async-writer.hpp": {
+    "bytes": 1669,
+    "sha256": "399e7bb7a3c7c5871847f456aa9df8e0d78d34b91e18fb309f82934010241ef9"
+  },
+  "server/internal-include/darlingserver/call.hpp": {
+    "bytes": 2951,
+    "sha256": "39a8671eeeaa967ceb5318b8016341bc9ae8af3e261cbddd6a2803bd1fb648d5"
+  },
+  "server/internal-include/darlingserver/code-signing.hpp": {
+    "bytes": 8084,
+    "sha256": "f9ea4eb6fb1ed8204382ec114a0c40545391dcb93d4604fe0497212eb4a85a66"
+  },
+  "server/internal-include/darlingserver/config.hpp": {
+    "bytes": 1083,
+    "sha256": "1161a4d36e1db821411037e10f719c1bb15843f6e4ec6146ac1fe327633bf0fc"
+  },
+  "server/internal-include/darlingserver/filesystem-authority.hpp": {
+    "bytes": 10692,
+    "sha256": "4ad0aa9c131615cbd69ad8eab6dc4a830b4403836972e3c66a769340fcc1ca9e"
+  },
+  "server/internal-include/darlingserver/filesystem-object.hpp": {
+    "bytes": 2957,
+    "sha256": "024ad000c9b1b538d2fabbc7d71d511c1da5259dd152611234ca7d0c18263a1a"
+  },
+  "server/internal-include/darlingserver/filesystem-path-context.hpp": {
+    "bytes": 1013,
+    "sha256": "f842160f9cc289dfe35f02afaef5f5b52e2ef5306b5efe75258edd378951eefe"
+  },
+  "server/internal-include/darlingserver/filesystem-path-resolver.hpp": {
+    "bytes": 4788,
+    "sha256": "db744052b24b507d50d6aa1fc02a77e3416a44879f30f3dbac84af7f31fa12bc"
+  },
+  "server/internal-include/darlingserver/filesystem-process-state.hpp": {
+    "bytes": 1917,
+    "sha256": "12abaecd750039ecdef8f59456c7ad0c4c8c5b63daff1b02e772bc29eb587187"
+  },
+  "server/internal-include/darlingserver/filesystem-records.hpp": {
+    "bytes": 4591,
+    "sha256": "f40f9b3a6a56b630c4d7de17f0e912efd63c423c204ef5ebbcce76133533520c"
+  },
+  "server/internal-include/darlingserver/fork-reservation.hpp": {
+    "bytes": 5207,
+    "sha256": "e888a9160305c49a06aa067099448d0bc6ba2cf4064608f1e683df22d7ae9a2a"
+  },
+  "server/internal-include/darlingserver/guest-metadata.hpp": {
+    "bytes": 10219,
+    "sha256": "dd9c27dc2f2a5b2a16b55c6ffd86c415b3c8bb5d4d46168350b58a8d2d4f5340"
+  },
+  "server/internal-include/darlingserver/image-generation.hpp": {
+    "bytes": 1708,
+    "sha256": "8532f138ad383f7a14a03e8c6e9b1609adc70ea8b6588a75b172c921aaf90631"
+  },
+  "server/internal-include/darlingserver/iosurface.hpp": {
+    "bytes": 3553,
+    "sha256": "9fa9d0ba41fd41e845ea8a578425aff063292b9d0207b4a7d2641562791ed73b"
+  },
+  "server/internal-include/darlingserver/kqchan.hpp": {
+    "bytes": 5240,
+    "sha256": "99fb70362114410a01f93893ab9a76f7fceaddd7bb53b1eb017aff85352b576e"
+  },
+  "server/internal-include/darlingserver/logging.hpp": {
+    "bytes": 2533,
+    "sha256": "46e1f28b994d66225ecd085a1f64c9a99581178c7aad4eefc4bd3399fdb8787e"
+  },
+  "server/internal-include/darlingserver/message.hpp": {
+    "bytes": 7014,
+    "sha256": "2f1fdec749c314e63871eaba1bfd8b2a63419ede25ecceb8407719d4886383d3"
+  },
+  "server/internal-include/darlingserver/metadata-parser.hpp": {
+    "bytes": 6073,
+    "sha256": "53167c6f3b1e98c2b81a1a0139680530893ca0b10021b304ce88118ea7a2c5cb"
+  },
+  "server/internal-include/darlingserver/monitor.hpp": {
+    "bytes": 1774,
+    "sha256": "5e8183acda3f453be6329605ee0663331c9669283550286597d1829213181934"
+  },
+  "server/internal-include/darlingserver/platform-identity.hpp": {
+    "bytes": 3611,
+    "sha256": "6ad8ac3ba6cf7b65fb4010ccfb8ea5f718059fc4e3b78c2d0618eeba7e749aa5"
+  },
+  "server/internal-include/darlingserver/prefix-setup.hpp": {
+    "bytes": 5748,
+    "sha256": "cb9ba01388424df1f8483e4a53c70055b8eeed7995935033b27e409b9664e292"
+  },
+  "server/internal-include/darlingserver/prepared-kernel-work.hpp": {
+    "bytes": 841,
+    "sha256": "341b3b5161efb2ba8d4aaef6de69dd274b9c0bdb8afebf1db9fcff294dde81da"
+  },
+  "server/internal-include/darlingserver/process.hpp": {
+    "bytes": 22310,
+    "sha256": "579e6c80ffae0bff95e233117d19c9f46284cc432e6478a92797d86fde75b3f6"
+  },
+  "server/internal-include/darlingserver/protected-installation.hpp": {
+    "bytes": 2715,
+    "sha256": "a9d0208124efc4086f6e5553bbbaee4799ae68c7687a699bfb454ec75fe4a1d2"
+  },
+  "server/internal-include/darlingserver/readable-object.hpp": {
+    "bytes": 2220,
+    "sha256": "1d2ec603bc2a51fe9e9db7b10e2b9f247f30c2f3ee9898670274b58736bcaefc"
+  },
+  "server/internal-include/darlingserver/registry.hpp": {
+    "bytes": 10550,
+    "sha256": "56a2354ba8e7cbb55eda585846fd272d44841f545d8e7ad73e04ecaceffd9549"
+  },
+  "server/internal-include/darlingserver/run-mode.hpp": {
+    "bytes": 4718,
+    "sha256": "2c4481d69d462e9eca01af49617903bd947435d931cc8d67f223de9dc3d78f6f"
+  },
+  "server/internal-include/darlingserver/server.hpp": {
+    "bytes": 3154,
+    "sha256": "1d3c72edaaf8bc34cf7c6adfd3483d96e13d1f4b896c4cd89e2b2bbb2cb0fd84"
+  },
+  "server/internal-include/darlingserver/stack-pool.hpp": {
+    "bytes": 1757,
+    "sha256": "8d27361e83249b10069ca05c7a8f54aefd85fe5bf9287660dbb8870b4881e09f"
+  },
+  "server/internal-include/darlingserver/startup-directories.hpp": {
+    "bytes": 1956,
+    "sha256": "b838fcd3629dff618e8a0d5d6b02647b8831b7593a64178bf2b5cf0bd4e088a1"
+  },
+  "server/internal-include/darlingserver/system-config.hpp": {
+    "bytes": 2244,
+    "sha256": "356a19771297ac8ea752070a28ef247c1ee44b8559426eaf02a654e31b639c65"
+  },
+  "server/internal-include/darlingserver/thread.hpp": {
+    "bytes": 17007,
+    "sha256": "c2d14f1029af4fb77b7488d16a8c391e004516ee26e71c6ffac31f6e35066fc2"
+  },
+  "server/internal-include/darlingserver/trust-store.hpp": {
+    "bytes": 4212,
+    "sha256": "fa0a00c4c899da906c7ee801f2afb4fd9e0409b165aca1f57c270be6caadbfae"
+  },
+  "server/internal-include/darlingserver/utility.hpp": {
+    "bytes": 452,
+    "sha256": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5"
+  },
+  "server/internal-include/darlingserver/workers.hpp": {
+    "bytes": 9316,
+    "sha256": "a871ec5e9554863cafd44203a86d8b849fd9cf854896ed651f4b2596ef115bec"
+  },
+  "server/src/async-writer.cpp": {
+    "bytes": 2929,
+    "sha256": "4e71f05691a83e352f16037deb34b3d486af57786b067468320e34d2ee08379c"
+  },
+  "server/src/call.cpp": {
+    "bytes": 72339,
+    "sha256": "ad34c1e71ada3e26c5b9b0b9332fc9949866839483fe57bcd28884a3382b5478"
+  },
+  "server/src/code-signing.cpp": {
+    "bytes": 24126,
+    "sha256": "9c09ee0c069a205904ad6daf6094b37a6bb77a4d8d873f8695f16191666c0eab"
+  },
+  "server/src/codesign/dc_codesign.c": {
+    "bytes": 28018,
+    "sha256": "d6eda166668fd2a225b2900c850b6f1f8601a51a58ae5cd43304c9f3896e463f"
+  },
+  "server/src/codesign/dc_entitlements.c": {
+    "bytes": 5729,
+    "sha256": "b5fec2ce6dc46e5bee5acd9a3a03c4807c36a445172d3c9f8765504720282271"
+  },
+  "server/src/codesign/macho-format.h": {
+    "bytes": 2069,
+    "sha256": "1a724de60ff033533166fe797acf26b015eb5937085bb0f771abbbd60f25e2e4"
+  },
+  "server/src/darlingserver.cpp": {
+    "bytes": 49762,
+    "sha256": "d2067f038fe51abf42ad638b37237c3ae667ec9578c9d61b15d1abf0a74ff640"
+  },
+  "server/src/filesystem-authority.cpp": {
+    "bytes": 55541,
+    "sha256": "00636e6ae0a537552f72e650afc6c11dcc09fa35968e0232640f432061ea69bc"
+  },
+  "server/src/filesystem-object.cpp": {
+    "bytes": 4615,
+    "sha256": "9e413c7892cb54473c36e6bded5676ce318ae0742ec468df8c0d7ab1d9db60ce"
+  },
+  "server/src/filesystem-path-context.cpp": {
+    "bytes": 825,
+    "sha256": "be473a1e0e2107471a970ef88d6f00531c525ed2def50d3e7961b7a626fe7158"
+  },
+  "server/src/filesystem-path-resolver.cpp": {
+    "bytes": 14893,
+    "sha256": "33fd6bc0197b5039bf29f9f6280686365268a325abdbad476ee668d4b0d01535"
+  },
+  "server/src/filesystem-process-state.cpp": {
+    "bytes": 1084,
+    "sha256": "6834357b08de50fc3d8b1c1b9501c72b5d9bdbbf0396f881f5817246bb707228"
+  },
+  "server/src/filesystem-records.cpp": {
+    "bytes": 20771,
+    "sha256": "08a44971f622908a0ab7748d5c45f56f97cae18246401ddb7e133c56bd607457"
+  },
+  "server/src/fork-reservation.cpp": {
+    "bytes": 6532,
+    "sha256": "70cac76506a3391fad1a110eb64ef3c4eae4e743998b521c50f4c9bce39236cd"
+  },
+  "server/src/guest-metadata.cpp": {
+    "bytes": 30051,
+    "sha256": "779930b15180c23959d113b8cb3707d289168927e0192c70068d6f71abdb86a2"
+  },
+  "server/src/image-generation.cpp": {
+    "bytes": 28545,
+    "sha256": "64079dd1a2146624f9930c94c5f1decb1ca23458a42948f845efb3eaa3b87f4a"
+  },
+  "server/src/iosurface.cpp": {
+    "bytes": 9107,
+    "sha256": "daa9d704634b62d7bbca6798a949917226e5e8b0469732be8905e8f2e04a4d40"
+  },
+  "server/src/kqchan.cpp": {
+    "bytes": 33855,
+    "sha256": "6551641dbb2ccc1b8c558e9791fb6c8ae58414f882510317e709466783aacbf7"
+  },
+  "server/src/logging.cpp": {
+    "bytes": 5087,
+    "sha256": "c56a4e4f0445f2f8b7304fbf5d71b87452b05e4f6023500f9192f83b706404e4"
+  },
+  "server/src/message.cpp": {
+    "bytes": 19982,
+    "sha256": "4c186d9630408f4d8be1c800cd762f0c787500446aa4c83088d0608d41fa444d"
+  },
+  "server/src/platform-identity.cpp": {
+    "bytes": 11815,
+    "sha256": "b0a0d501cea7d78979939a277b9d7ebc0a30eb29ec618794cb5c87bae5696a0c"
+  },
+  "server/src/prefix-setup.cpp": {
+    "bytes": 19105,
+    "sha256": "ddbbcb4ada31ec04e38a1c6936dbfe324399d6e8ed3f1d78722170ce153f9547"
+  },
+  "server/src/process-filesystem.cpp": {
+    "bytes": 17011,
+    "sha256": "e88bb280c4a283a880d97ec3139e8046426a2c65c3d9765362601931c5e31916"
+  },
+  "server/src/process-fork.cpp": {
+    "bytes": 1612,
+    "sha256": "d8caf17338ae60a8277c2f5aec2d1600cfb999d185d7988ae1a6068c58770cf6"
+  },
+  "server/src/process.cpp": {
+    "bytes": 63958,
+    "sha256": "4e90993d58593f250677b2377c8d2faef1e3cd7a41222d89ce2f9f2a4c68abcb"
+  },
+  "server/src/procmap-query.h": {
+    "bytes": 1863,
+    "sha256": "96f826767162992de58289b5887dc1fd265a5a5572167b467f867f28c72d1041"
+  },
+  "server/src/protected-installation.cpp": {
+    "bytes": 11197,
+    "sha256": "3325b72b6e664d51a9ce04e0a27dfa49160745a6cab330948ecfd3fbff40a816"
+  },
+  "server/src/readable-object.cpp": {
+    "bytes": 2083,
+    "sha256": "9ff85571f7cde321a741f5fb6516bc91e6341a52c9724dac23b83966341f9950"
+  },
+  "server/src/registry.cpp": {
+    "bytes": 1039,
+    "sha256": "7b18a519b168a23ecccc7d90696e30f7f936e14caf56fd9ca6c4ee2c191c1604"
+  },
+  "server/src/run-mode.cpp": {
+    "bytes": 6321,
+    "sha256": "dd4777b342213f0487512185aa18bbff9b7c47821c36fab63332f9d4b3486e57"
+  },
+  "server/src/server.cpp": {
+    "bytes": 39645,
+    "sha256": "d56383989e6cb70747eb106d74965e29da2c11aaa705a3dc7ecf66a1580d9a76"
+  },
+  "server/src/stack-pool.cpp": {
+    "bytes": 3815,
+    "sha256": "fbdce6c4f00ba3eb9fe62a0b54674fd813d708489d1bf890fc90df1d71a2ca26"
+  },
+  "server/src/startup-directories.cpp": {
+    "bytes": 3308,
+    "sha256": "d96cb65dfcd77d17b3801ce64b0ef9a914228310860f10f176a51db887fad795"
+  },
+  "server/src/system-config.cpp": {
+    "bytes": 5584,
+    "sha256": "88b3cc632db231afed77e9c7ee1a23a0ee3a736efffc120543e9ca5b8728ee74"
+  },
+  "server/src/thread.cpp": {
+    "bytes": 88446,
+    "sha256": "91835d4918850485180cc5a241d2a67d8a404d3391d0c9a4aec2800b3d08d00e"
+  },
+  "server/src/trust-store.cpp": {
+    "bytes": 9431,
+    "sha256": "ecb008ba4f6491b8f576520177086eefd4347ea9771508dce8ef1509a8066593"
+  },
+  "server/src/utility.cpp": {
+    "bytes": 625,
+    "sha256": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095"
+  },
+  "server/tests/CMakeLists.txt": {
+    "bytes": 40485,
+    "sha256": "b8529c83755dccf813a1b95635cdea879bc656b5a8f3b245e7014f82cbeccbdd"
+  },
+  "server/tests/arg-parse.md": {
+    "bytes": 628,
+    "sha256": "8e6d5cda660e545102fb4efb7a915c4ca46008adfd4955b92831ab2e3290b806"
+  },
+  "server/tests/call-body-validation.md": {
+    "bytes": 3525,
+    "sha256": "e76069ebb4f955b13f5361c5469e9f8e72a5f4c8fcf976bd70c4d8712cc8fc93"
+  },
+  "server/tests/code-signing.md": {
+    "bytes": 3527,
+    "sha256": "f2bcf76f96637daf1209192a545e8d84e14f725996cb7d7725dc08a5732aff97"
+  },
+  "server/tests/codesign.md": {
+    "bytes": 3082,
+    "sha256": "8263b7b3587b9e57cc748df7066b38b9b092ebbb08b1f11bd49ea59c0d897376"
+  },
+  "server/tests/condvar-unsignaled-wakeup.md": {
+    "bytes": 1214,
+    "sha256": "d0efec713f6d6ddd1326be1b7f52ee139bb56b936a1a3e7994971632f5e8ea0f"
+  },
+  "server/tests/condvar-unsignaled-wakeup.sh": {
+    "bytes": 4303,
+    "sha256": "25e218f1a62f716fa45d97e6941a52e21c7baf0748540d4a6d72f45705a986b2"
+  },
+  "server/tests/credential-identity-readers.md": {
+    "bytes": 6228,
+    "sha256": "7a46be316e0e82f3ada9a413c709b29f56e168a5d4f90c92f1055b6124abd5e8"
+  },
+  "server/tests/credential-ipc-fallback.md": {
+    "bytes": 6655,
+    "sha256": "8d64967ac1116f382536efe9505c2b80caf6f81af4b2e935931f534b5ddc37e4"
+  },
+  "server/tests/credential-operations.md": {
+    "bytes": 9956,
+    "sha256": "bbc3bb418c2d987c91332d165ebd8f806d0ff1bb9e65e6a5d3f904a850e0ab77"
+  },
+  "server/tests/credential-pairs-baseline.json": {
+    "bytes": 7614,
+    "sha256": "1be453c0d788dc662db0b3b9b94cfc955e8bc9382fae7b286ff791aed72a27d5"
+  },
+  "server/tests/credential-pairs.md": {
+    "bytes": 11609,
+    "sha256": "dc8758fc2cccf9e0268a62fba3dfd26203e2e057ca40d44cebbc48ee0eb9f3d2"
+  },
+  "server/tests/credential-taint-query.md": {
+    "bytes": 6160,
+    "sha256": "e265a5d5c6c28beb5dcba4a3e068a74e762c382f069e89b45cf9d7aba3ca7090"
+  },
+  "server/tests/credential-taint.md": {
+    "bytes": 3624,
+    "sha256": "e67aa41e8c072746e6cd681df59996b02e897f2741419c255e9e165d1bbe8f5d"
+  },
+  "server/tests/credential-token-coherence.md": {
+    "bytes": 8282,
+    "sha256": "301fde44a9f254d4c7894e5454941c2eb3ace39119b807fafb474957a4ea603c"
+  },
+  "server/tests/credential-token-readers.md": {
+    "bytes": 8337,
+    "sha256": "4b9e0e2250783b2e93d574089000023323257fb597cafc5704927357a51aaa16"
+  },
+  "server/tests/empty-ool-region.md": {
+    "bytes": 980,
+    "sha256": "fb423c87f1049c65d6b5d28e889121b7666145bb2f302df2f625aef5708eed9f"
+  },
+  "server/tests/empty-ool-region.sh": {
+    "bytes": 3819,
+    "sha256": "85eddfb7b8858cd0b7b899868d0453dd96a608cb1636ddd4a65568f25269a6e9"
+  },
+  "server/tests/exception-codes.md": {
+    "bytes": 2027,
+    "sha256": "1153ab3ca9c2b46fa43c29fbabcef48414de1f13ace9ae064a92a3217f52e62e"
+  },
+  "server/tests/exec-attempts.md": {
+    "bytes": 8670,
+    "sha256": "cb0f973ce2c1905387dff9dcc9c70f814af523deab928d77248dc67ce3719110"
+  },
+  "server/tests/exec-cancellation.md": {
+    "bytes": 7287,
+    "sha256": "d762b212ed238cb1fe5fa545d1948976ca9073b4fec7a62ceb73a214f9d922e4"
+  },
+  "server/tests/exec-protocol.md": {
+    "bytes": 16955,
+    "sha256": "e1f83bd2d18eeb0b761cf0053198cda9180935c47836188177710a3e436d68ed"
+  },
+  "server/tests/filesystem-authority-results.json": {
+    "bytes": 10591,
+    "sha256": "93e778fea6c2ce9db54632034d7022311aaa128bad88ac13e8059c7582583416"
+  },
+  "server/tests/filesystem-authority.md": {
+    "bytes": 17245,
+    "sha256": "4ea5fbe1a4c0d941d7152be54cdccc93713a126222e50a99406e37bc4ea981dd"
+  },
+  "server/tests/filesystem-identity-profile-results.json": {
+    "bytes": 16084,
+    "sha256": "5f8cc3e50a5ebd662acec1898c20cad1ddce4b4726203657504e7df59eb4e316"
+  },
+  "server/tests/filesystem-identity-profile.md": {
+    "bytes": 12850,
+    "sha256": "c9169b775bfd443dbff0db88bb949082e9296fcb6b87857c07e11c294bca7fc1"
+  },
+  "server/tests/filesystem-object.md": {
+    "bytes": 7380,
+    "sha256": "67cd0f47343f8a08fe27c5a5f5e3697449bbf995a9251496de83df03b4f40730"
+  },
+  "server/tests/filesystem-path-enum-results.json": {
+    "bytes": 5432,
+    "sha256": "8aac9f88e355ff0ed45df2b84fdb6a0bf4a7b91004bdf191e85055ab96034538"
+  },
+  "server/tests/filesystem-path-enum.md": {
+    "bytes": 2288,
+    "sha256": "27682e270d5f02035a3c859681c54c249cbf2ec5f1f097cabcc5d9d0951498d7"
+  },
+  "server/tests/filesystem-path-mutations.md": {
+    "bytes": 8952,
+    "sha256": "012ae4cf975ff52ac7195588c8ce85947d676fd1f7b7e5a3c4370a8a738a6c88"
+  },
+  "server/tests/filesystem-path-results.json": {
+    "bytes": 10094,
+    "sha256": "db6dbf13cf8821f7f45003bf792a5fd39e88eb2db488d665d6f7993b6d9c91c1"
+  },
+  "server/tests/filesystem-path.md": {
+    "bytes": 14419,
+    "sha256": "b71f5cfc7e8268787010e11d6e3cf8a18ff5ad173348316eec6e226326b2b744"
+  },
+  "server/tests/fixtures/codesign/README.md": {
+    "bytes": 1423,
+    "sha256": "9695aef3ec98d08295f39c806390ee2261bf14436f45566897fd5498e9952b1a"
+  },
+  "server/tests/fixtures/codesign/adhoc": {
+    "bytes": 16880,
+    "sha256": "ade4816bd5d3db667f19949ba91ff1ecaa545e53a450f368efdf0db1d72c4bbc"
+  },
+  "server/tests/fixtures/codesign/adhoc-runtime-ent": {
+    "bytes": 17888,
+    "sha256": "2437adec4c3493f2bad86561877eafec1de5564c8cfe8b9b7e3bfa14e98a2c11"
+  },
+  "server/tests/fixtures/codesign/cms-dual": {
+    "bytes": 35984,
+    "sha256": "31d451812d12a4f473e8e250900563599df20687e4b2bcc0dd2a6eca0beaabe6"
+  },
+  "server/tests/fixtures/codesign/cms-signed": {
+    "bytes": 34944,
+    "sha256": "985c601c89ba168daeb672fe3eea14c51c9dab10b3ad5d1a344fd0b70132679e"
+  },
+  "server/tests/fixtures/codesign/codesign-dvvv.txt": {
+    "bytes": 8993,
+    "sha256": "63734fce6d0df2ce8128ffb2a299f0b5584452b3546a1cfc114c620c41220a57"
+  },
+  "server/tests/fixtures/codesign/ent.plist": {
+    "bytes": 376,
+    "sha256": "dbacf8756288960769a11f5441778bb1edd3cb53d9e2a00d1ce7f78bf57beeeb"
+  },
+  "server/tests/fixtures/codesign/fat-adhoc": {
+    "bytes": 49632,
+    "sha256": "14271f7bbc7aa5990c4d14ac980d55a22d06bbde71ab0fe7f260f89b92f49fd7"
+  },
+  "server/tests/fixtures/codesign/fat-runtime": {
+    "bytes": 49648,
+    "sha256": "4d31b461112ee31c6a5a5150021a536c0d501df094955b6d927f53b6d8de77a0"
+  },
+  "server/tests/fixtures/codesign/hello.c": {
+    "bytes": 29,
+    "sha256": "2ad75d95660563887d8d3f1d0ae1dcf18c2379cbd83a5c72f5ab276351ee6949"
+  },
+  "server/tests/fixtures/codesign/linker-signed": {
+    "bytes": 16848,
+    "sha256": "b5b3e683c447191389594c4f4f57e91446e8cafb1aba59f1452e2fc09fb7894d"
+  },
+  "server/tests/fixtures/codesign/make-fixtures.sh": {
+    "bytes": 3010,
+    "sha256": "d71140d524932fea7aaec4ea06b2aaeac401e3e9d96dfe8b22c426c19748fead"
+  },
+  "server/tests/fixtures/codesign/unsigned": {
+    "bytes": 16560,
+    "sha256": "22f5fd2f951ff8e2a98948a09df50b2fa6bc95006683547d6aba402ee58048cc"
+  },
+  "server/tests/fork-checkin-lifecycle.md": {
+    "bytes": 5581,
+    "sha256": "da1709179249a98a69f8336eed111a0e22df6f84d7845b477d430b90b3cc9179"
+  },
+  "server/tests/fork-reservation.md": {
+    "bytes": 20944,
+    "sha256": "cb0097a4875984ff79dccb6a649425172b7c3d10fbdbeb55e323470669ab1bfc"
+  },
+  "server/tests/fork-snapshot-lifetime-baseline.json": {
+    "bytes": 19722,
+    "sha256": "3a5e6e779ff63d8f082b27df86ae7d432c32df79b8e877116a6ae07ae5229e06"
+  },
+  "server/tests/fork-snapshot-lifetime.md": {
+    "bytes": 6147,
+    "sha256": "ac5fb37bd8488302548dad04a1126d5fdbc5fe61cbc94cb4abd9a2adc16a1e51"
+  },
+  "server/tests/fuzz/codesign_fuzz.c": {
+    "bytes": 4609,
+    "sha256": "4f11f40def371a53e012c749268640a01124ac91aff93b598ca58461649ff7fa"
+  },
+  "server/tests/fuzz/entitlements_fuzz.c": {
+    "bytes": 1278,
+    "sha256": "2f0faf65c6d0e8896d8df17c14991a359523fe8912c121b907c52791aed152dd"
+  },
+  "server/tests/guest-core-limit.md": {
+    "bytes": 1698,
+    "sha256": "e36522d9c067719b5ad3a1bc13d1aeafdd7c1a733e7ac17db20b0d45c24329e2"
+  },
+  "server/tests/guest-metadata.md": {
+    "bytes": 23515,
+    "sha256": "28b4651813af42b094dbf205fab2c839cedb5917a6cbf33308184c8836ce7e44"
+  },
+  "server/tests/host/arg_parse_test.cpp": {
+    "bytes": 4310,
+    "sha256": "a97824386e3c544284f130d8183d7839740a270a76e0f8ac5223741a8c57ed53"
+  },
+  "server/tests/host/call_body_validation_test.cpp": {
+    "bytes": 4830,
+    "sha256": "949c312e7be95c40e059cfa413853df9482d981e89f676fb6f8011bc88eb8b9b"
+  },
+  "server/tests/host/call_fork_checkin_test.cpp": {
+    "bytes": 7133,
+    "sha256": "5c6a0215d8e7efb73567acdebe34a129b26a944c95ac760455ccc5e33cc68670"
+  },
+  "server/tests/host/call_peer_uid_test.cpp": {
+    "bytes": 1944,
+    "sha256": "5a4120b0a33aabfce1cb35784b2b2b3f8c80ec8ff0cc5ec3568115427b745903"
+  },
+  "server/tests/host/call_pid_order_test.cpp": {
+    "bytes": 2291,
+    "sha256": "f99800d7e3a441ea5ebe389a64ed287ca7acff10c7b3a75d418a2be048fb9bee"
+  },
+  "server/tests/host/call_push_reply_pipe_test.cpp": {
+    "bytes": 3687,
+    "sha256": "f0ded197e8bf930ffb27ed6e7c7581c4bf3b658832588c3991f12b98659606ca"
+  },
+  "server/tests/host/call_refused_pending_test.cpp": {
+    "bytes": 2221,
+    "sha256": "f9f65307180cf8e0d55e141f03bcad13b3bb6ea748db60f3d9899fbac25cfc69"
+  },
+  "server/tests/host/call_sigprocess_legacy_test.cpp": {
+    "bytes": 2853,
+    "sha256": "0b3c284548ef543cf5e8355857325927a97232c6b3dbc41bd6fd71d60a76a4a8"
+  },
+  "server/tests/host/call_stubs.hpp": {
+    "bytes": 12178,
+    "sha256": "94646de81d7ab284c5f771b6b44cc2217352245ba37d008b6bfad75e98f8feb3"
+  },
+  "server/tests/host/call_thread_owner_test.cpp": {
+    "bytes": 5372,
+    "sha256": "f5c7b6c3b72b1414cd0aa28b9373a9101b3dfb2014ef37b647ee8c777b568829"
+  },
+  "server/tests/host/code_signing_test.cpp": {
+    "bytes": 39498,
+    "sha256": "e8ca231aea462ba1e9a7d6c1365387ec3b79a942e213c1da9d2d746ec4b9dc47"
+  },
+  "server/tests/host/codesign_test.c": {
+    "bytes": 27982,
+    "sha256": "ef9389cad85e04141062fd2f636672db56e3b407a0d54b1a176b0e08714843fb"
+  },
+  "server/tests/host/credential_pairs_test.c": {
+    "bytes": 14737,
+    "sha256": "623b442ec6e3a8ca6f151549898f818473f11dabfa5301c7a9dc95094840ed98"
+  },
+  "server/tests/host/credentials-stubs/darlingserver/duct-tape/mach_sq.h": {
+    "bytes": 111,
+    "sha256": "6dc1ad69ed11f860175065f1136f3daceb0ea3b2dcadcc2b079f17b6aae7dff6"
+  },
+  "server/tests/host/credentials-stubs/darlingserver/duct-tape/task.h": {
+    "bytes": 1897,
+    "sha256": "57f1525d347f6351c8610cbb81cb64e8165453dfd059d685339e8cd794184896"
+  },
+  "server/tests/host/exception-codes-inc.sh": {
+    "bytes": 1790,
+    "sha256": "a5f653ecee6b897f5c9b835998b17f7c859e52f425525cacb9e26245921885e0"
+  },
+  "server/tests/host/exception_codes_test.c": {
+    "bytes": 4612,
+    "sha256": "3e5155407ac9c23f436b09d6c2ffb2ff9a2860c87b74028911e6f95c56c83588"
+  },
+  "server/tests/host/exec_attempts_test.cpp": {
+    "bytes": 71215,
+    "sha256": "fb9d9910123550e5249833d27b8ad938a97317d9912709ea0d1a1e069e0559f2"
+  },
+  "server/tests/host/exec_protocol_transport_test.c": {
+    "bytes": 24649,
+    "sha256": "0d2afdd4a1d5bea69b495a8e2c325cee481b89bd8bf38badc7745b539b418076"
+  },
+  "server/tests/host/exec_request_constructor_test.cpp": {
+    "bytes": 8616,
+    "sha256": "b490e887aa1c0280c5fa9fd5cd81f166c955b6ab38d1a84ab2196edf7882cd8a"
+  },
+  "server/tests/host/extract-function.py": {
+    "bytes": 643,
+    "sha256": "993a6c6db277a93dab7750a9d1e112b73534e370286e29cf4e9a33d591c0283f"
+  },
+  "server/tests/host/extract-static.sh": {
+    "bytes": 435,
+    "sha256": "f6f1d0fff6836e9c5f63d63c112fe3f0b12a2c6bd2b1448f2cbf9c6a4fa5ec16"
+  },
+  "server/tests/host/filesystem_account_test.cpp": {
+    "bytes": 1858,
+    "sha256": "afe698e30ccb335e4dde35861633b5f223b54a9f412cfcf7793111ffa5dad8df"
+  },
+  "server/tests/host/filesystem_authority_support.hpp": {
+    "bytes": 6049,
+    "sha256": "43552c20065de85f1395472c3320ac083837d049c4abf4b7732fe7e8e9fdf578"
+  },
+  "server/tests/host/filesystem_authority_test.cpp": {
+    "bytes": 32792,
+    "sha256": "b614a1a99a5112cf0653da89c7655434289c39df6a55f3540cb0442315e6f299"
+  },
+  "server/tests/host/filesystem_identity_profile_test.cpp": {
+    "bytes": 26705,
+    "sha256": "d210c8d6e41f6f24fcbd4b234619a63d17fa5cef81a9a577bc19add532bc219c"
+  },
+  "server/tests/host/filesystem_object_capabilities_test.cpp": {
+    "bytes": 1500,
+    "sha256": "22fce99fda0c2bdc5df27b78a8848a4d333c9010dce0beca7e7d1e5b89805b40"
+  },
+  "server/tests/host/filesystem_object_test.cpp": {
+    "bytes": 13237,
+    "sha256": "e4e17d550b202c711ed7c85a41237e41b5359722195b9db42af2719fbd75aea2"
+  },
+  "server/tests/host/filesystem_path_bound_test.cpp": {
+    "bytes": 13932,
+    "sha256": "f75701f4ba9e3fb38a699c1771666aec46aba7d076b7263d2f57284d66015c45"
+  },
+  "server/tests/host/filesystem_path_context_test.cpp": {
+    "bytes": 11788,
+    "sha256": "a560a6122bf8974a422868348d7b49b6903e0cbd05dc3627996f067d52046b64"
+  },
+  "server/tests/host/filesystem_path_mutation_test.cpp": {
+    "bytes": 23724,
+    "sha256": "df94ee17944308f31b2f40478b8eae85b254ae3653f302e906f7b2224702b23f"
+  },
+  "server/tests/host/filesystem_path_resolver_test.cpp": {
+    "bytes": 22355,
+    "sha256": "fbf06ece31d3cfeea111eda94b29a9bd60ae88249bc2f8e7e3b4b2399ad79fb4"
+  },
+  "server/tests/host/filesystem_path_support.hpp": {
+    "bytes": 983,
+    "sha256": "d3ce09c547ca5bba0e7a0132c42cbc8ce7d71f9ee4912e61fbf4ed0ead8358dd"
+  },
+  "server/tests/host/filesystem_records_test.cpp": {
+    "bytes": 16875,
+    "sha256": "ed8cdbf24aea12441eefaf42540fbc8eb957e22a9e8e80a7796c3cdab21a8974"
+  },
+  "server/tests/host/fork-stubs/darlingserver/process.hpp": {
+    "bytes": 546,
+    "sha256": "fcb59dd2950e089fd0d7c49e417e9aec059c6f543ec24d74381a5ce0c3fdfcc7"
+  },
+  "server/tests/host/fork-stubs/darlingserver/thread.hpp": {
+    "bytes": 456,
+    "sha256": "e5240035173e7db7f91931784d69c4317f88c733688786a631653ebd37adf2bb"
+  },
+  "server/tests/host/fork_completion_test.cpp": {
+    "bytes": 17341,
+    "sha256": "ce2561fa81d0caad83e89d0f057acb73a6cd8fa304a1d59cdaf515f8ba0b0f89"
+  },
+  "server/tests/host/fork_reservation_test.cpp": {
+    "bytes": 11264,
+    "sha256": "123927a8f4969fa891960e30ae28772d3144796f124ea3a21dba1650e61d338d"
+  },
+  "server/tests/host/fork_snapshot_test.cpp": {
+    "bytes": 13660,
+    "sha256": "a040b623cac2f1584044ae2b06784fe26d9f5d5dba022ad25c476336c1c33a52"
+  },
+  "server/tests/host/guest_core_limit_test.cpp": {
+    "bytes": 3299,
+    "sha256": "22fd5468e79b0d7eb153b39f97ede2b8b6dfe2d05047df2c2d5564cd5470670a"
+  },
+  "server/tests/host/guest_metadata_test.cpp": {
+    "bytes": 64072,
+    "sha256": "22d9dc5bdb7f649cbe429b3ee3d96b337cd18c13285eea7decdaac052a7b3750"
+  },
+  "server/tests/host/identity-readers-inc.sh": {
+    "bytes": 868,
+    "sha256": "b800d699a4c6d78c70eb85d3c207156c7a887f46d2f74f409a43e5d5db0edfd8"
+  },
+  "server/tests/host/identity_readers_test.cpp": {
+    "bytes": 9238,
+    "sha256": "a91df2f610563cbf94f7174b11d255b5b1bf0c38494acac3bb80899b59e2608a"
+  },
+  "server/tests/host/image_generation_authority_test.cpp": {
+    "bytes": 36423,
+    "sha256": "98233d90fd0f0c2efdd32265eca2af5110ee64c05590a08eab9a144baa8deeb5"
+  },
+  "server/tests/host/impersonation-admission-inc.sh": {
+    "bytes": 824,
+    "sha256": "57d8bd2aa063937b254606ddf3555a583dfb8b29d64231ed2dfc48c2279fb166"
+  },
+  "server/tests/host/impersonation_admission_test.cpp": {
+    "bytes": 22585,
+    "sha256": "e6d08c571506a5a1053c49313916cc4b92d97e055ad7acfdeca84c445737f9f5"
+  },
+  "server/tests/host/iosurface_registry_test.cpp": {
+    "bytes": 8992,
+    "sha256": "cb45ba3a5c01d3180bcca868faeb12d671b31dd6586554bcad4bdc2ad6cdbe94"
+  },
+  "server/tests/host/kernel-async-inc.sh": {
+    "bytes": 1241,
+    "sha256": "f54f7e543fbb766978c63acb24f2eeb9be83d0734dd3acd6d083217974bfddec"
+  },
+  "server/tests/host/kernel-cleanup-inc.sh": {
+    "bytes": 912,
+    "sha256": "a001bf12a7fd7a8f2919fba6db5ecaa6f40a5e57ac2ba6f3a51d15b3a8b49466"
+  },
+  "server/tests/host/kernel_async_test.cpp": {
+    "bytes": 16477,
+    "sha256": "b45fc3e0742ad79435819d62d0515767eeb761bf0e03805f76f7e636f3d68551"
+  },
+  "server/tests/host/kernel_cleanup_test.cpp": {
+    "bytes": 8420,
+    "sha256": "aca60f639d7d388371d6308fe8f2fa210a11aca2ef7b5d2999485cf866b0df51"
+  },
+  "server/tests/host/kernel_sync_lifetime_control.cpp": {
+    "bytes": 2405,
+    "sha256": "3e10a483ec69df3ff85c2971671fba1afb77f5da97c203814590ca67eed54f33"
+  },
+  "server/tests/host/kqchan_ordering_test.cpp": {
+    "bytes": 14333,
+    "sha256": "4298b6ec283a00e11ea8465b65209705a657f25376896bd21ca74b6e86caec66"
+  },
+  "server/tests/host/launchd_handshake_test.cpp": {
+    "bytes": 2381,
+    "sha256": "f03460768da4a2ad8cb92c59251ad673fde261cc8559f7e8caa77337b7ba8246"
+  },
+  "server/tests/host/log_stub.cpp": {
+    "bytes": 1142,
+    "sha256": "8ce6603a90a0752618eda7e0935c86dfc2f8fa251330098a1f7736300b3e2f45"
+  },
+  "server/tests/host/logging-stubs/darlingserver/process.hpp": {
+    "bytes": 350,
+    "sha256": "8d34d7534aaff67ee220dca47f55e568060f848670188c6347d284e3c84b8f88"
+  },
+  "server/tests/host/logging-stubs/darlingserver/server.hpp": {
+    "bytes": 251,
+    "sha256": "0b6ba0c596deeb559ffa13ec09c3d3831cc1dcdb4fbd5edad82a37fdece8858d"
+  },
+  "server/tests/host/logging-stubs/darlingserver/thread.hpp": {
+    "bytes": 346,
+    "sha256": "8b1c977bf9aedbdfca24bb5b57aad5769de0659843a32855c2e2bcf759094575"
+  },
+  "server/tests/host/logging_test.cpp": {
+    "bytes": 4347,
+    "sha256": "9091ef46312ba6515a37e3cdd1ae92cbfc673c8452c7d2c63688fb69d8847f9d"
+  },
+  "server/tests/host/mach_sq_attach_test.cpp": {
+    "bytes": 2590,
+    "sha256": "c2f2153ee853e5b7d729712d0a0011761ec8ed71a98f0e454b73c81706c2c503"
+  },
+  "server/tests/host/machport-admission-inc.sh": {
+    "bytes": 911,
+    "sha256": "845d2ae8d52195104dbdd87b869a9d88d9a310a70f291fbd8f51e5c293732c22"
+  },
+  "server/tests/host/machport_admission_test.cpp": {
+    "bytes": 16706,
+    "sha256": "328eeb1ffebace3019fe5c1131d23b0392a93f3e7c30e8b530dcef72ea77bd5f"
+  },
+  "server/tests/host/message_credentials_test.cpp": {
+    "bytes": 3395,
+    "sha256": "afa03c5a4c8104b98f9b37ba1de0d19126fb57ab1a4929edcda29f0f86c443db"
+  },
+  "server/tests/host/message_direct_send_test.cpp": {
+    "bytes": 9807,
+    "sha256": "bb7c6cea9289e855987aa11467a0ea4fec3a602c749ddd5fd8ea621fcf37994c"
+  },
+  "server/tests/host/message_recv_reuse_test.cpp": {
+    "bytes": 8407,
+    "sha256": "3a953104352490a615be226189416c0fab5c25e25fc7579a9c01280b79a2b001"
+  },
+  "server/tests/host/message_recv_test.cpp": {
+    "bytes": 5378,
+    "sha256": "5e49c4f97c9a73a9b739bc63dedff720c358dea12541f279ec6012305fbe77c7"
+  },
+  "server/tests/host/message_send_test.cpp": {
+    "bytes": 5352,
+    "sha256": "a09e68e1b3d099487a1aaf46288568f4cbfae36b7d8e3d49f72a990dc189dda5"
+  },
+  "server/tests/host/microthread-inc.sh": {
+    "bytes": 794,
+    "sha256": "4b62997a912efd935a97d04cc2c98e93c1f85d7e442a43217b835f831d2d3443"
+  },
+  "server/tests/host/microthread_migration_test.cpp": {
+    "bytes": 6572,
+    "sha256": "e9e170d2a9552f5e43087841a6de38d30512075813ccd4f378e1cc14b51d6ce6"
+  },
+  "server/tests/host/microthread_stubs.hpp": {
+    "bytes": 11067,
+    "sha256": "144c2cc679237af929d0ab512933dcda7404a210f93b8efed9e1142127f69107"
+  },
+  "server/tests/host/monitor_registration_test.cpp": {
+    "bytes": 15962,
+    "sha256": "15c361d64762b06ef531c8b1b3a792048ac5610028d79222acb80b3323073cac"
+  },
+  "server/tests/host/ordinary-lifetime-inc.sh": {
+    "bytes": 1484,
+    "sha256": "a9814c0eeb11e76830100ff462f84d015a8c14a279140369f67ca5f37aea9791"
+  },
+  "server/tests/host/ordinary-lifetime-scheduler-inc.sh": {
+    "bytes": 1501,
+    "sha256": "4b7eb169ba988c778821c1e7f8368092e6d5926859051b57f6ebbac40c849afa"
+  },
+  "server/tests/host/ordinary_lifetime_scheduler_test.cpp": {
+    "bytes": 10226,
+    "sha256": "3ad137d2cb3c950a13a58fc2e8e93216b0f552c4b69cb72b48cf4c6a6524c47e"
+  },
+  "server/tests/host/ordinary_lifetime_test.cpp": {
+    "bytes": 21036,
+    "sha256": "27e0bcbd76c07890fa050ea68303c3b8be0bac9bfd2c605cb90901a03788141e"
+  },
+  "server/tests/host/platform_identity_test.cpp": {
+    "bytes": 14096,
+    "sha256": "660d5ce53521f430a6198ea049e527992cb3ccf5a0e684844117eeaeb5b7f021"
+  },
+  "server/tests/host/prefix_preinit_test.cpp": {
+    "bytes": 3330,
+    "sha256": "7c59834b18a64536d85a8649b5bb79dfcba98e99f5e0fd0a4958c44ee505d8f5"
+  },
+  "server/tests/host/prefix_setup_test.cpp": {
+    "bytes": 20857,
+    "sha256": "254290d2fb1a644230238b7f15fab1239840b7bc98fe64f6c0e5e57574152456"
+  },
+  "server/tests/host/process-ctor-inc.sh": {
+    "bytes": 1086,
+    "sha256": "803efd3a3ffec871db554185d615a29887e398d39a427e9f7c9a7b0400de1806"
+  },
+  "server/tests/host/process-filesystem-declarations.py": {
+    "bytes": 598,
+    "sha256": "f5924895b20abc4dfdf57cd3061867f648ee2c5aab96c9dfe304a0e504706665"
+  },
+  "server/tests/host/process-filesystem-stubs/darlingserver/observed-lock.hpp": {
+    "bytes": 753,
+    "sha256": "810e1e931831f91f685c87947ab445a79ffcd3454d4b9c31b89a1a3ff183a2c1"
+  },
+  "server/tests/host/process-filesystem-stubs/darlingserver/process.hpp": {
+    "bytes": 3259,
+    "sha256": "a953f851b51e4bf0c34f9fd19148b9597f3f133a20a069f8a6bfa00d8a35a072"
+  },
+  "server/tests/host/process-filesystem-stubs/darlingserver/thread.hpp": {
+    "bytes": 393,
+    "sha256": "2a06fbe3f5f2560683f2dbff2620e318c1abab0c1e435909c27ff186b83b6ce9"
+  },
+  "server/tests/host/process_credentials_test.cpp": {
+    "bytes": 32023,
+    "sha256": "6e70b6132a0761a252a82648e6ceaf6420a38a095a4962de4b4ae8bdef1333f6"
+  },
+  "server/tests/host/process_filesystem_test.cpp": {
+    "bytes": 30971,
+    "sha256": "c5e4565fd569015ae9c02475cf8176145f5e6dda2e7e954ed6fd8eefc94a0af0"
+  },
+  "server/tests/host/process_fork_architecture_test.cpp": {
+    "bytes": 23506,
+    "sha256": "885eb244412a6a391f528e676f93c52d591ed24a90e816baa3cb3613f786eaa1"
+  },
+  "server/tests/host/process_info_test.cpp": {
+    "bytes": 19083,
+    "sha256": "f21e92d97f8a0f1da0fa7f30e6dcb11aacfee21ab97f22ec100f795409275696"
+  },
+  "server/tests/host/process_maps_test.cpp": {
+    "bytes": 8483,
+    "sha256": "5753b9afbe365c206d6955ffec76c9b744432b18ecf3b0bebc4c9088375cd80b"
+  },
+  "server/tests/host/process_memory_test.cpp": {
+    "bytes": 4825,
+    "sha256": "d5c42f5c9ba6293b43d22671245b21dfcd7636c547b45c6ab8aaf672da4a30a0"
+  },
+  "server/tests/host/process_state_test.cpp": {
+    "bytes": 3109,
+    "sha256": "548d579fa02ca82a1a8b7b7b8e9cc4f910d7536f4eccc55339f00f0da1ec742c"
+  },
+  "server/tests/host/pthread-cancel-inc.sh": {
+    "bytes": 2940,
+    "sha256": "6309f290be6cc36fa3c752d704046270b3a8492a9bea307a47bec09ec785a733"
+  },
+  "server/tests/host/pthread_cancel_test.c": {
+    "bytes": 12471,
+    "sha256": "f609b7ef12d626b119666b10bfa9c83bce925ffca9d7c2165ee1fa86874f1e2a"
+  },
+  "server/tests/host/readable_object_test.cpp": {
+    "bytes": 16510,
+    "sha256": "3b03377de336215e24c8fb085dec850b2437aad6f780817cc67a41a4ff07c3a9"
+  },
+  "server/tests/host/registry-stubs/darlingserver/process.hpp": {
+    "bytes": 136,
+    "sha256": "5f37b12aeeadbc17167643d9ad29607b05ead4b2f58b2f63f6af6e1a7fe2aa57"
+  },
+  "server/tests/host/registry-stubs/darlingserver/thread.hpp": {
+    "bytes": 55,
+    "sha256": "1d85f433bb7db99b369bcab6624cee45c583fd2185f8da0881db7b824ec8c3a5"
+  },
+  "server/tests/host/registry_test.cpp": {
+    "bytes": 12141,
+    "sha256": "15d9dd925c21b212d838a74240a59ffbe2e3e91b733c6b3e88b691c24d515a9b"
+  },
+  "server/tests/host/rpc_hooks.h": {
+    "bytes": 3422,
+    "sha256": "a85f2ad19926e7134fbd71a76204cf78ce5f725e70fbda8a93fb5a4b17bddc17"
+  },
+  "server/tests/host/rpc_reply_fd_test.c": {
+    "bytes": 24072,
+    "sha256": "35603da2ffedc8536bc68844a0abdef63ae7078d9c75cf19cfc9f9eea5f84ea3"
+  },
+  "server/tests/host/run_mode_test.cpp": {
+    "bytes": 11876,
+    "sha256": "9a4ad2e375151a9c9eccdb9362b10f4f68e777ae9d14721bac6389589b988751"
+  },
+  "server/tests/host/stack_pool_test.cpp": {
+    "bytes": 2736,
+    "sha256": "95e829d3d8eda22f4606dfbabed68bdaf48639ba642c1820a0d84452004a6325"
+  },
+  "server/tests/host/startup_directories_test.cpp": {
+    "bytes": 27043,
+    "sha256": "015d98689d495aff21e84be928b494f36c96332196e7953fb7c8e91b49dcd946"
+  },
+  "server/tests/host/system_config_test.cpp": {
+    "bytes": 9200,
+    "sha256": "a43e0fb73d3fe990db0b186ecd33c0ef597e272af35cf175d1c6b74b58924b1c"
+  },
+  "server/tests/host/task-construction-inc.sh": {
+    "bytes": 739,
+    "sha256": "383bf1cc31af6476b3dd0e83ffb53f50e2554f06975642a06894f0ee2ddd20e3"
+  },
+  "server/tests/host/task-construction-stubs/darlingserver/duct-tape/task.h": {
+    "bytes": 2457,
+    "sha256": "410654fd484437c0bea528f9112c6f04d196825c90cb3dd55b2aee6de754f019"
+  },
+  "server/tests/host/task_construction_test.c": {
+    "bytes": 14240,
+    "sha256": "37f4a949ddde8f38ed40a33fcc4d94998f676efb34b2fe0f560718a2114f5453"
+  },
+  "server/tests/host/task_credential_tokens_test.c": {
+    "bytes": 1637,
+    "sha256": "f68582c3f148aafc162c8dc99bf25d7acfe461197176dceaf6406bc89973eb18"
+  },
+  "server/tests/host/task_credentials_test.c": {
+    "bytes": 34973,
+    "sha256": "ccd6b3a473e9356e470626c7bb9b99274e70efdc4cac195e55a734b6ab0aa525"
+  },
+  "server/tests/host/thread-registration-inc.sh": {
+    "bytes": 933,
+    "sha256": "eec7da9e5cf81cc9f5cde6018848072a4d1416581ad40fccfee28fd3db471ff1"
+  },
+  "server/tests/host/thread_discovery_test.cpp": {
+    "bytes": 6930,
+    "sha256": "debb3fefac0e4a785dd84b9e3f51f77095c236d158911ff3b705a6459849710c"
+  },
+  "server/tests/host/thread_registration_test.cpp": {
+    "bytes": 20402,
+    "sha256": "303ac628d54aaf4917d9ee0bc6cc0927b19b9cd67cc476c6666529f0d1764252"
+  },
+  "server/tests/host/vchroot_publication_test.cpp": {
+    "bytes": 18509,
+    "sha256": "24e69a2c892af3437f39552fd5908ca5c7a91323b502e058be132c2286b45e35"
+  },
+  "server/tests/host/with-temp-dir.sh": {
+    "bytes": 285,
+    "sha256": "fd35fe08669bf0f067395cc56fb159684677c1207c05119e215c988ff5416da2"
+  },
+  "server/tests/host/workqueue_inline_test.cpp": {
+    "bytes": 4544,
+    "sha256": "40ed0fdb99c7ceba7a948cae053a8b29ce5a34885d72da4fca4599bbaf1d78b4"
+  },
+  "server/tests/host/workqueue_prepared_test.cpp": {
+    "bytes": 6103,
+    "sha256": "f5159337f68e7f2703021827bbf2dac51d10aa971d3d2dcf36413b4d368d23e8"
+  },
+  "server/tests/image-generation-authority.md": {
+    "bytes": 14345,
+    "sha256": "39614a0514281ca82e800f84d847980838c32e7e4321d0be762f2f9b1a5f7915"
+  },
+  "server/tests/impersonation-admission-baseline.json": {
+    "bytes": 219270,
+    "sha256": "015a7b9022d97a66b6363c4e1c50cf5a6f0dc8b59af1d8967ab7ce1ae4c78920"
+  },
+  "server/tests/impersonation-admission.md": {
+    "bytes": 15024,
+    "sha256": "308da38a498e9dc7ee95a97f485ad2bd6c8be13eaf61382afef060d4afcdce89"
+  },
+  "server/tests/incoming-messages.md": {
+    "bytes": 1980,
+    "sha256": "2eb7e730e1f0a910c79218f579fc69e564fd909f2ddff24ba46314f1cb02ff7c"
+  },
+  "server/tests/iosurface-registry.md": {
+    "bytes": 1777,
+    "sha256": "1de155499e73ba19348b0a417979c5be7356a7b7efb37ebe1a8e0ac0d66afbbb"
+  },
+  "server/tests/kernel-async-baseline.json": {
+    "bytes": 39978,
+    "sha256": "a8d67f743670562200c3c57998559af4c7b9d3b805c35c14506b65155c66fddb"
+  },
+  "server/tests/kernel-async-ownership.md": {
+    "bytes": 14566,
+    "sha256": "ba6d4174ad5a1332eb64cb99d3caf9e2c5e31f97fc72dc688df82ca0d031b811"
+  },
+  "server/tests/kqchan-ordering.md": {
+    "bytes": 6791,
+    "sha256": "d779aeb990c914168848c32d1c2503ad3ad65d6e8acdbde1b9dd8e43e64bc154"
+  },
+  "server/tests/legacy-uidgid.md": {
+    "bytes": 5644,
+    "sha256": "58701015f704e9b3dc3b2ee7807fbf98dae2bac795e184c826cfc8c004839ba3"
+  },
+  "server/tests/logging.md": {
+    "bytes": 1184,
+    "sha256": "d8694ef9e744cc25aed20df0b2abd6e4f7a2bd64a0a1fc135db87cddb6858ddc"
+  },
+  "server/tests/microthread-migration.md": {
+    "bytes": 1270,
+    "sha256": "d8eb7f975e6a8106ffb128139b8d8f65a884d87d2e2e6e12a34b3da3029bec48"
+  },
+  "server/tests/monitor-registration.md": {
+    "bytes": 7237,
+    "sha256": "f474f143c53af6aec80dfd80cb4e43e754d59f7e65a8c2e987d2b5a2c5a66c11"
+  },
+  "server/tests/mutex-unsignaled-wakeup.md": {
+    "bytes": 1105,
+    "sha256": "e254afbdcf09668014b7809e4b594d40251bca72dbc48d110cb73972a3d4bc8f"
+  },
+  "server/tests/mutex-unsignaled-wakeup.sh": {
+    "bytes": 4761,
+    "sha256": "f2b0fd6871c914168df4039f878dbc1737ea8376a34d164f05178ce36e920665"
+  },
+  "server/tests/ordinary-lifetime-baseline.json": {
+    "bytes": 150926,
+    "sha256": "8052683c967beccfc31b8d7da3701e9653c95b38ba1f808be4d04435ec4a704b"
+  },
+  "server/tests/ordinary-lifetime-ownership.md": {
+    "bytes": 13141,
+    "sha256": "795984161f65c55610967c008033c376c54d47c06c298d700636ff4da398487a"
+  },
+  "server/tests/outgoing-replies.md": {
+    "bytes": 2622,
+    "sha256": "373678f37b63ff6d298818f4b4d14a96bfb7b78e95a5b2dc49b79cb06a81dc44"
+  },
+  "server/tests/peer-auth.md": {
+    "bytes": 1117,
+    "sha256": "667125629ad5f31f250340d82224fa26f276dfed8233b28c77105b662811e0b7"
+  },
+  "server/tests/platform-identity.md": {
+    "bytes": 1608,
+    "sha256": "5cddafe5a89a7c881afea3fbd1eb238d6807ca74a6c42a1d44c81d2542b437b1"
+  },
+  "server/tests/prefix-preinit.md": {
+    "bytes": 839,
+    "sha256": "73a8a2f18f0e84da6ffa70219d5a9d3a08ee6a021c2b5f10a08388f5ca70258c"
+  },
+  "server/tests/prefix-setup.md": {
+    "bytes": 2358,
+    "sha256": "6f1038f7aeb9281122d4fda169e0013e3e9147504d99fc2f8911b187204fc720"
+  },
+  "server/tests/process-filesystem-generation.py": {
+    "bytes": 1936,
+    "sha256": "8b21dd10962fa3e79c77e44f34e63dd10b3f180c7fc643bbac24280308036f58"
+  },
+  "server/tests/process-filesystem.md": {
+    "bytes": 9871,
+    "sha256": "04618d67941a9e4663833b3961015bcd7747d9141a2e450811fe1bc9b93ae085"
+  },
+  "server/tests/process-info.md": {
+    "bytes": 7124,
+    "sha256": "3157771c7f024ab31a48b98bf7492ebae28da7a61602b20bed92965d4792f560"
+  },
+  "server/tests/process-lifetime-ownership.md": {
+    "bytes": 9212,
+    "sha256": "89f66d386e77f067d93aaa235e1a12c29f4e074ac3a29c9a190a9e1ae2084982"
+  },
+  "server/tests/process-maps.md": {
+    "bytes": 1274,
+    "sha256": "4b2021193913480ab4859a0cd9299a252cd720c9d296c12950bd7b9d40d597ac"
+  },
+  "server/tests/process-memory.md": {
+    "bytes": 2035,
+    "sha256": "63789d322adb337c24f493473e3672eca258970b7cb2bfd82cd7c1fe517b5eac"
+  },
+  "server/tests/process-state.md": {
+    "bytes": 982,
+    "sha256": "ada815de94e4ef3f4aaaf5043de72130ab9b951679ee53b0259071fd457b62d9"
+  },
+  "server/tests/pthread-cancel.md": {
+    "bytes": 2056,
+    "sha256": "2b8b73fecdb49f466e5aff8a8804a7ed31b5816c75f85fe01326ff879eff31fe"
+  },
+  "server/tests/readable-object.md": {
+    "bytes": 7498,
+    "sha256": "bb653906faa32ab7c36e8352c91902c51ac3e8ccef5765651a4689dfc892a34a"
+  },
+  "server/tests/region-thread-info-flavors.md": {
+    "bytes": 970,
+    "sha256": "ff92ef45e449315e4af38677dad9d342f997fd8ca7c59c01b8ba2707da40e99f"
+  },
+  "server/tests/region-thread-info-flavors.sh": {
+    "bytes": 3049,
+    "sha256": "e65fb40e7bd9f00e52eee9b56a7c5d4bf711713117ba5e6f52cf62c624a11d2f"
+  },
+  "server/tests/registry.md": {
+    "bytes": 3672,
+    "sha256": "866629c5b61447d96b76b5dd7fd88f10566ea3c7e6bf8a8bac9e788757fbb652"
+  },
+  "server/tests/remap-shared-subrange.md": {
+    "bytes": 1723,
+    "sha256": "9759588dccc2698f528632affc232e59be704f2f2cd0e7e6bc71b7f6fb8256ab"
+  },
+  "server/tests/remap-shared-subrange.sh": {
+    "bytes": 9176,
+    "sha256": "009b0b806d5777d5be3cc7747ccf72bf2af68d7984966752e02e7b037b1fbe87"
+  },
+  "server/tests/rootless.md": {
+    "bytes": 1779,
+    "sha256": "2a934e6c24ffaf721fd36e4801386a4e5dcc49cae06288fa1072505ef28cdd38"
+  },
+  "server/tests/rpc-reply-descriptor-ownership.md": {
+    "bytes": 7160,
+    "sha256": "23e02b9ada8c22cdf92f76626b00de93a27bb85afe74f51fd183735db2a98ea8"
+  },
+  "server/tests/run-arg-parse.sh": {
+    "bytes": 892,
+    "sha256": "2bd91eac14f90afc448e870957ee4013cecadd4410c6a2b15673690574e8f55e"
+  },
+  "server/tests/run-exception-codes.sh": {
+    "bytes": 881,
+    "sha256": "0ab7c48246f8e7d6ad2d35c7dd372f94cf748ee341cc0cbe342e0f5e0aa32906"
+  },
+  "server/tests/run-exec-attempts.sh": {
+    "bytes": 3452,
+    "sha256": "e0217c226e77ae06fe8c51f0eec70be924cbde9f21508f9943b35f880ef0fe4e"
+  },
+  "server/tests/run-exec-protocol-transport.sh": {
+    "bytes": 3224,
+    "sha256": "eafa8ed76d59de6c2351e8ddffb43a9503b0763276b4e2f531a90ebb61c02600"
+  },
+  "server/tests/run-filesystem-authority.sh": {
+    "bytes": 1537,
+    "sha256": "3b63fda1800c693d27e251d33c93af8afa4eda2b83bb44075bbf25fb21514d5d"
+  },
+  "server/tests/run-filesystem-capabilities.sh": {
+    "bytes": 2420,
+    "sha256": "713a4d87596c55efda64ae536a9426ad471f312ffce2db69208349ed5e3aecae"
+  },
+  "server/tests/run-filesystem-identity-profile.sh": {
+    "bytes": 932,
+    "sha256": "1f7b91903ec59b41e60cb585d24aefed72740936e88475ea54a0bb732a4db454"
+  },
+  "server/tests/run-filesystem-object.sh": {
+    "bytes": 734,
+    "sha256": "625205fd266e06e2892f03305a94476b5dc980c7e4af5df061e3f8cd183aea50"
+  },
+  "server/tests/run-filesystem-path-mutations.sh": {
+    "bytes": 902,
+    "sha256": "775b42cf0b1e36bb193d1c432370c0dceb38f2aa5a0a34fe22d14b4c40c65351"
+  },
+  "server/tests/run-filesystem-path.sh": {
+    "bytes": 1205,
+    "sha256": "532f4da8b4c576ae8b0e163a1ebd67c44470d4d4001f53bb0855e763966fa296"
+  },
+  "server/tests/run-fuzz.sh": {
+    "bytes": 1764,
+    "sha256": "4d77a1a21eaac9acbd7ff336f911476d6b755fe2fe51e5831a4ce92b1cb50dbb"
+  },
+  "server/tests/run-guest-metadata.sh": {
+    "bytes": 2505,
+    "sha256": "2642b4745b41537c03cefab69a96c9b07a2b15cfcd98193493e2a020ffc873a2"
+  },
+  "server/tests/run-host.sh": {
+    "bytes": 21957,
+    "sha256": "c95929a176310f2032d8989046d5c81cd0c017a066536acb30ced2d60eb693b9"
+  },
+  "server/tests/run-image-generation-authority.sh": {
+    "bytes": 275,
+    "sha256": "dd871941ae1e3b6595410861e78fec05628b31b427d1a149bb3e77284226c745"
+  },
+  "server/tests/run-kqchan-ordering.sh": {
+    "bytes": 2612,
+    "sha256": "c41817471d83d7b2e12403afdb2652f5395d414492d2a1e952907ed98adb848e"
+  },
+  "server/tests/run-monitor-registration.sh": {
+    "bytes": 1831,
+    "sha256": "b02ba439849a2374c72076608e2dec8024a2b22050d48b2e68317f5f460a880b"
+  },
+  "server/tests/run-process-filesystem.sh": {
+    "bytes": 2076,
+    "sha256": "ccb47aa1c6f5676def8860527d9f9079cbb9a1cd25d7939c070688b88f15b81c"
+  },
+  "server/tests/run-process-info.sh": {
+    "bytes": 1336,
+    "sha256": "c8fb81554ed24ec9d1a07bdaf96c44f07cbcdb18e6729b90589caeb503639164"
+  },
+  "server/tests/run-process-maps.sh": {
+    "bytes": 834,
+    "sha256": "d637a35d57bbdb0fa6ca3a3a7ceb976595a19ab4692938cdb932c54a7e9b18c3"
+  },
+  "server/tests/run-pthread-cancel.sh": {
+    "bytes": 937,
+    "sha256": "aef85c098511ff07b3fdc9a7f49ce87bf3d5ad5d8ad33361ad1672ab605f6118"
+  },
+  "server/tests/run-readable-object.sh": {
+    "bytes": 793,
+    "sha256": "fd96efff19ee589e1ab6d63588beed7656add17854e511b58a5e9dab3a933c9b"
+  },
+  "server/tests/run-rpc-reply-fd.sh": {
+    "bytes": 1235,
+    "sha256": "40753fb6c292ba4dec0fd9aa18656a0c052b86cecda0229e9f6f8d4c4380145c"
+  },
+  "server/tests/run-startup-directories.sh": {
+    "bytes": 1428,
+    "sha256": "d4e611052940a3300e2368f17d94a3e422b40a9e5a203f80175e92c626a979ff"
+  },
+  "server/tests/run-vchroot-publication.sh": {
+    "bytes": 1824,
+    "sha256": "eb48e7194ee29e36a91e700c8e3e7bff9583ffc36daeec671d40f80ab9d8aa23"
+  },
+  "server/tests/startup-directories.md": {
+    "bytes": 8330,
+    "sha256": "9432aa5f71753e52d95dd08b18ada28b635b33c6aa7de72e4d3d067398381379"
+  },
+  "server/tests/supplementary-groups.md": {
+    "bytes": 7947,
+    "sha256": "b4a5f6d036bb7976b0a7c079ed0b8156944e672b8b78ecea646f7ddb268c9f1c"
+  },
+  "server/tests/system-config.md": {
+    "bytes": 1231,
+    "sha256": "650d0a81dd7088e60cacd21b69309b98d3806540ad4ec7f11262a08280f36fcc"
+  },
+  "server/tests/task-construction.md": {
+    "bytes": 5272,
+    "sha256": "ae763cd692c09b21e1d64b12b5267cdd7a3a16be59beb0fc273669172d0affda"
+  },
+  "server/tests/task-credentials.md": {
+    "bytes": 14632,
+    "sha256": "956b598344de38a5674966b18bedaf5fb414217ed1bc0cbc5a26cf8c9709f6db"
+  },
+  "server/tests/task-setter-stubs.md": {
+    "bytes": 1021,
+    "sha256": "31e80ce71160fb5ebe1a34cb16a0b175fcbbea70f27fa745dbc11df16d48b2cf"
+  },
+  "server/tests/task-setter-stubs.sh": {
+    "bytes": 3717,
+    "sha256": "0c7b69e544c1e84a0b7cf889aca0a4e0c9b390e9abf3d1418e7196f53a497643"
+  },
+  "server/tests/task-uidgid.md": {
+    "bytes": 639,
+    "sha256": "38ba8983f087bfd4f52b1cbcae87540f19e093dde2ff9663a509071bfab49f6c"
+  },
+  "server/tests/task-uidgid.sh": {
+    "bytes": 2926,
+    "sha256": "cf41e6ebfb0dab46aac04c29c2112cb4f34429a0ea9d0f821d59a00b60c04924"
+  },
+  "server/tests/thread-discovery.md": {
+    "bytes": 899,
+    "sha256": "374888f99e2124033def0a28b748e99151087b48012ccc90a68cd54f42d42e17"
+  },
+  "server/tests/thread-lifetime-ownership.md": {
+    "bytes": 7301,
+    "sha256": "3888c3fec04996b4390d25a6ac2b40cf903b9dbd114b297d4979aaba71493c61"
+  },
+  "server/tests/thread-state-caller-architecture.md": {
+    "bytes": 2219,
+    "sha256": "8bfce5cc004795dc0bef4f1d6e6c7cf12b592f3b4440701e2ae7db8e5d91c6f8"
+  },
+  "server/tests/thread-state-caller-architecture.sh": {
+    "bytes": 7907,
+    "sha256": "e2af3375daf4d6baa66c135a67c4a46f5fc9cf5d84ca181c0d69c81d2f6c2d07"
+  },
+  "server/tests/vchroot-publication.md": {
+    "bytes": 6727,
+    "sha256": "1f16cfda86779df03a9e31b806ed77657d5878c9aaf5ae4a7d232201c903cbda"
+  },
+  "server/tests/vm-page-query-unsupported.md": {
+    "bytes": 1122,
+    "sha256": "833eae9198b68cd83e85f71b42cc1f81d4b9e7abacbe00c12f846ef9ed448216"
+  },
+  "server/tests/vm-page-query-unsupported.sh": {
+    "bytes": 4190,
+    "sha256": "606e4e9baa1972ff0602768f745ec4b9b3d69a2b836c814748940def67057381"
+  },
+  "server/tests/workqueue-inline.md": {
+    "bytes": 1402,
+    "sha256": "c217c7925218ed023fba8b80cb858cd8da25389126b163b9dab93b601de4c89d"
+  },
+  "server/tests/x86-debug-state32-forward.md": {
+    "bytes": 1077,
+    "sha256": "6315184e058ddbe005aac393a41ffdb9e10d654fb6e6c1525cdb93d2ec38dd52"
+  },
+  "server/tests/x86-debug-state32-forward.sh": {
+    "bytes": 3680,
+    "sha256": "09adab0f134c5d95f21254a1192b538bc1721e1696b3d2b238f9db97f6bc3356"
+  }
+}

@@ -1,0 +1,38 @@
+--- a/tools/upstream-sudo/initial-macho/contract.py
++++ b/tools/upstream-sudo/initial-macho/contract.py
+@@ -80,7 +80,7 @@
+ def unique_object(pairs):
+     result = {}
+     for key, value in pairs:
+-        require(key not in result, 'duplicate core inventory JSON member: ' + key)
++        require(key not in result, 'duplicate core inventory JSON member')
+         result[key] = value
+     return result
+ 
+--- a/tools/upstream-sudo/initial-macho/tests.py
++++ b/tools/upstream-sudo/initial-macho/tests.py
+@@ -249,6 +249,24 @@
+             with self.subTest(decoded=candidate['decoded'], suffix=candidate['data'][-8:]), self.assertRaises(ValueError):
+                 c.decode_core_inventory(c.encoded(candidate))
+ 
++    def test_noncanonical_base64_pad_bits_preserve_gzip_but_are_refused(self):
++        value = {**self.value(), 'padding': ''}
++        raw = c.encoded(value); compressed = gzip.compress(raw, compresslevel=0, mtime=0)
++        if len(compressed) % 3 == 0:
++            value['padding'] = 'x'
++            raw = c.encoded(value); compressed = gzip.compress(raw, compresslevel=0, mtime=0)
++        envelope = self.envelope(raw, compressed)
++        self.assertEqual(c.decode_core_inventory(c.encoded(envelope)), value)
++        data = envelope['data']; self.assertTrue(data.endswith('='))
++        alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
++        index = len(data.rstrip('=')) - 1
++        changed = alphabet[alphabet.index(data[index]) | 1]
++        mutated = data[:index] + changed + data[index + 1:]
++        self.assertNotEqual(mutated, data)
++        self.assertEqual(base64.b64decode(mutated, validate=True), compressed)
++        with self.assertRaisesRegex(ValueError, 'base64 is not canonical'):
++            c.decode_core_inventory(c.encoded({**envelope, 'data': mutated}))
++
+     def test_encoder_bounds_preserve_observed_sizing_diagnostics(self):
+         for field, observed in (('MAX_CORE_INVENTORY_JSON', 'decoded_bytes'),
+                                 ('MAX_CORE_INVENTORY_GZIP', 'compressed_bytes'),

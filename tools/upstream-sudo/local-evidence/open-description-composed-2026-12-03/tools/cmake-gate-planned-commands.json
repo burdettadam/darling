@@ -1,0 +1,63 @@
+{
+  "commands": [
+    [
+      "composed-clang-cmake-configure",
+      [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-fixture",
+        "-B",
+        "/workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-build",
+        "-G",
+        "Unix Makefiles",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_C_FLAGS_RELEASE=",
+        "-DCMAKE_CXX_FLAGS_RELEASE=",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DCMAKE_C_COMPILER=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+        "-DCMAKE_CXX_COMPILER=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+        "-DOPENSSL_INCLUDE_DIR=/usr/include",
+        "-DOPENSSL_CRYPTO_LIBRARY=/usr/lib/x86_64-linux-gnu/libcrypto.so",
+        "-DDSERVER_IMAGE_PUBLISHER_ROOT=/workspace/scratch/8c7f57c41726/darling"
+      ]
+    ],
+    [
+      "composed-clang-cmake-build",
+      [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-build",
+        "--target",
+        "dserver_process_filesystem_test",
+        "dserver_open_file_description_test",
+        "dserver_image_generation_authority_test",
+        "dserver_filesystem_records_test",
+        "dserver_filesystem_account_test",
+        "--parallel",
+        "2"
+      ]
+    ],
+    [
+      "composed-clang-cmake-ctest",
+      [
+        "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/b727ada4b839/open-description-composed/cmake-normal-parent-build",
+        "-R",
+        "^darlingserver_(process_filesystem|open_file_description|image_generation_authority|filesystem_records|filesystem_account)$",
+        "--output-on-failure"
+      ]
+    ]
+  ],
+  "environment_overrides": {
+    "PATH": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin:/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin:/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "LD_LIBRARY_PATH": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/x86_64-linux-gnu:/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib",
+    "PKG_CONFIG_PATH": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/x86_64-linux-gnu/pkgconfig:/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/share/pkgconfig",
+    "PKG_CONFIG_SYSROOT_DIR": "/workspace/scratch/77906fa79d60/native-prerequisites/root",
+    "BISON_PKGDATADIR": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/share/bison",
+    "M4": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin/m4",
+    "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+    "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+    "DSERVER_IMAGE_PUBLISHER_ROOT": "/workspace/scratch/8c7f57c41726/darling"
+  }
+}

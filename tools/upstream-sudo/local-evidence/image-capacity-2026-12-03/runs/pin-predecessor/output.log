@@ -1,0 +1,21 @@
+test_shared_image_pins_with_actual_descriptor_budget (__main__.GenerationAuthority.test_shared_image_pins_with_actual_descriptor_budget) ... FAIL
+
+======================================================================
+FAIL: test_shared_image_pins_with_actual_descriptor_budget (__main__.GenerationAuthority.test_shared_image_pins_with_actual_descriptor_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py", line 332, in test_shared_image_pins_with_actual_descriptor_budget
+    self.consumer('shared-pins')
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py", line 58, in consumer
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : PASS: many-object image retains actual live native descriptors
+PASS: real exhausted join refuses without exposing an authority or replacing the input
+PASS: prepublication descriptor exhaustion leaves no checkpoint and releases temporary descriptors
+FAIL: typed construction shares retained image pins within a fixed 47-descriptor headroom
+RESULT: 3 passed, 1 failed
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.217s
+
+FAILED (failures=1)

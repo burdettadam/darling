@@ -1,0 +1,75 @@
+{
+  "server_base": "46ca29cc770a4b3866ac5b885e122ad2891343f2",
+  "files": [
+    {
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "bytes": 6540,
+      "sha256": "f023db193ece5916d0a6ea829a3cad4754393a67d1f9d6b94889c4d0725100a0"
+    },
+    {
+      "path": "src/filesystem-authority.cpp",
+      "bytes": 46543,
+      "sha256": "b6faf02ca9728c75c47662475df188e27bfa82f716c6d7260e4d33533d99b9f6"
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-path-context.hpp",
+      "bytes": 985,
+      "sha256": "401d95a3a274609f788a4ced518a0c07fffbb3237480b07adc61495161b7d8cb"
+    },
+    {
+      "path": "src/filesystem-path-context.cpp",
+      "bytes": 825,
+      "sha256": "be473a1e0e2107471a970ef88d6f00531c525ed2def50d3e7961b7a626fe7158"
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-path-resolver.hpp",
+      "bytes": 2801,
+      "sha256": "b475ad3fe170747d4d864d364e3590b83e409dbcf33f5a97fcbdbdbb8a05b4e9"
+    },
+    {
+      "path": "src/filesystem-path-resolver.cpp",
+      "bytes": 8199,
+      "sha256": "7751d90699e812073c8743a027d48fd635b40595646de89183d4a9ee78fd7bb6"
+    },
+    {
+      "path": "tests/host/filesystem_path_context_test.cpp",
+      "bytes": 11147,
+      "sha256": "7f01e6654be1187098c5a438ca924339d95830c7d02e5e33dc6308aff54d2609"
+    },
+    {
+      "path": "tests/host/filesystem_path_resolver_test.cpp",
+      "bytes": 22251,
+      "sha256": "912e2e548a070ee5774176a23d11dc266dba84294e16dc437cea8f2a19d9cace"
+    },
+    {
+      "path": "tests/host/filesystem_path_support.hpp",
+      "bytes": 983,
+      "sha256": "d3ce09c547ca5bba0e7a0132c42cbc8ce7d71f9ee4912e61fbf4ed0ead8358dd"
+    },
+    {
+      "path": "tests/run-filesystem-path.sh",
+      "bytes": 1205,
+      "sha256": "532f4da8b4c576ae8b0e163a1ebd67c44470d4d4001f53bb0855e763966fa296"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "bytes": 34764,
+      "sha256": "a5ea0fe2edb40d0f6814263626111f2cb8ac18ac34ca4283f999e2797f891f95"
+    },
+    {
+      "path": "tests/run-host.sh",
+      "bytes": 21660,
+      "sha256": "79b62d352e59f91ad21ffb7b583dea9d3726580a762dc69547682846f6f46b94"
+    },
+    {
+      "path": "tests/filesystem-path.md",
+      "bytes": 13979,
+      "sha256": "f2069a624a6322c6f06184d1f32098406d49fd280b817ab3a4ce065058e39190"
+    },
+    {
+      "path": "tests/filesystem-path-results.json",
+      "bytes": 10094,
+      "sha256": "db6dbf13cf8821f7f45003bf792a5fd39e88eb2db488d665d6f7993b6d9c91c1"
+    }
+  ]
+}

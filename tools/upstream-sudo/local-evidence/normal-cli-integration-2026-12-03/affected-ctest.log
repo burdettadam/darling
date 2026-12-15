@@ -1,0 +1,24 @@
+Internal ctest changing into directory: /workspace/scratch/77906fa79d60/normal-cli-build
+Test project /workspace/scratch/77906fa79d60/normal-cli-build
+    Start   7: guest_metadata_declarations
+    Start  12: guest_resource_metadata
+1/9 Test  #12: guest_resource_metadata ...............   Passed   31.56 sec
+    Start  45: darlingserver_fork_reservation
+2/9 Test  #45: darlingserver_fork_reservation ........   Passed    0.00 sec
+    Start  46: darlingserver_fork_completion
+3/9 Test  #46: darlingserver_fork_completion .........   Passed    0.00 sec
+    Start  47: darlingserver_fork_snapshot
+4/9 Test  #47: darlingserver_fork_snapshot ...........   Passed    0.01 sec
+    Start  79: darlingserver_ordinary_lifetime
+5/9 Test  #79: darlingserver_ordinary_lifetime .......   Passed    0.01 sec
+    Start 102: darlingserver_process_filesystem
+6/9 Test #102: darlingserver_process_filesystem ......   Passed    0.18 sec
+    Start 103: darlingserver_open_file_description
+7/9 Test #103: darlingserver_open_file_description ...   Passed    0.18 sec
+    Start 104: darlingserver_exec_attempts
+8/9 Test #104: darlingserver_exec_attempts ...........   Passed    5.28 sec
+9/9 Test   #7: guest_metadata_declarations ...........   Passed   37.40 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =  37.41 sec

@@ -1,0 +1,24 @@
+PASS: one created pipe owns exactly two endpoints and one identity pin
+PASS: both published endpoints are blocking and close-on-exec
+PASS: both endpoint directions identify the server-created ordinary pipe
+PASS: classification identity follows the retained object across descriptor-number reuse
+PASS: an endpoint reopened from positive native provenance preserves that origin
+PASS: a real writer alias keeps EOF pending
+PASS: native endpoint I/O remains ordinary pipe I/O
+PASS: the identity pin does not postpone EOF or final-writer hangup
+PASS: after final endpoint close only the inode identity reference remains
+PASS: another created pipe cannot reuse a still-pinned identity
+PASS: retiring the provenance owner closes its final identity pin
+PASS: the identity pin does not hide final-reader loss
+PASS: the identity pin does not suppress EPIPE
+PASS: retiring provenance does not add or remove a pipe reader
+PASS: provenance retirement leaves existing native endpoint ownership intact
+PASS: queued rights retain the actual writer independently of the identity pin
+PASS: SCM_RIGHTS retains the native object identity without manufacturing a new provenance record
+PASS: received endpoint close restores EOF despite the identity pin
+PASS: failed pin or owner allocation retires every prepared FD and preserves both existing outputs
+PASS: failed pin or owner allocation retires every prepared FD and preserves both existing outputs
+PASS: overlapping endpoint owners are refused before allocation or publication
+PASS: native endpoint exhaustion preserves both existing owners
+PASS: all component controls restore the descriptor baseline
+native pipe controls: 23 checks passed

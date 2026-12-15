@@ -1,0 +1,55 @@
+{
+  "files": {
+    "abi-replay-receipt.json": {
+      "bytes": 2937,
+      "sha256": "e1a9705645498ea25c589de8993ee966427bbc3a7751cc29e67e7266bb08a34f"
+    },
+    "baseline-abi-observation.json": {
+      "bytes": 603,
+      "sha256": "240b3ed181c31e58970ecafe9c140cf6a4416e1c644142cbb66e737c5c32091d"
+    },
+    "baseline-abi.log": {
+      "bytes": 1060,
+      "sha256": "473cc85ab108e12d6c09f473f24af16b6c54a698f07685330adad953e3e4e77c"
+    },
+    "baseline/probe.c": {
+      "bytes": 61829,
+      "sha256": "4246d47a7430203ebeb92fc92cccdb62b0e031c52a52f2c732c6678e96e40200"
+    },
+    "change.patch": {
+      "bytes": 20203,
+      "sha256": "5f9ec63cf20d56c7c4ae610d9de0528d650bb9bcef308395e60414395d0f358e"
+    },
+    "corrected-abi-observation.json": {
+      "bytes": 601,
+      "sha256": "d04eb066cf4d1f0a7682dbdbcc1fd3f8d913f435de579256b9ddba87458c0d3a"
+    },
+    "corrected-abi.log": {
+      "bytes": 278,
+      "sha256": "dd7eefa40dc23f32b07ff7c56aae262bd91930176e4e8c6310870e4f4baeddd5"
+    },
+    "first-hosted-preservation-before.json": {
+      "bytes": 2042,
+      "sha256": "4affb90e2cd87421e133d9ea275738700fe0648af93effee963cc8daa3330793"
+    },
+    "frozen-files.json": {
+      "bytes": 2653,
+      "sha256": "4fec535cddff944f3837e0acc50c7a1c1576680aaa5b11c6a2d176bd2f013dbb"
+    },
+    "host-controls-receipt.json": {
+      "bytes": 1163,
+      "sha256": "3c8c1be5ae957f6122958ee849efb1f6a023bcc2b61fea1f31b685aaa6ffc9f7"
+    },
+    "host-controls.log": {
+      "bytes": 9086,
+      "sha256": "025b2f44e6191aa31cb198694eecc0b6184f7d27a20ac8cbb63fc49d3aa34d3f"
+    },
+    "replay-abi.py": {
+      "bytes": 6082,
+      "sha256": "d0dc03ae65ca2282352f172de60284556bfb8fd1b8808dd1090176996183cb0d"
+    }
+  },
+  "guest_qualified": false,
+  "kind": "managed-volume-handle-abi-correction-evidence",
+  "native_execution_performed": false
+}

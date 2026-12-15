@@ -1,0 +1,7 @@
+test_actual_producers_keep_native_outputs_and_complete_6868_entries (__main__.ResourceMetadata.test_actual_producers_keep_native_outputs_and_complete_6868_entries) ... ok
+test_vim_caller_component_and_disabled_family_selection (__main__.ResourceMetadata.test_vim_caller_component_and_disabled_family_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 36.856s
+
+OK

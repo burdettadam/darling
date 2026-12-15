@@ -1,0 +1,33 @@
+{
+  "acceptance_controls_passed": 76,
+  "acceptance_execution_sha256": "d9ce62090e4f068b5be0621d288510a216c076f755d4da83c8ecd16eb24785a0",
+  "acceptance_log_sha256": "4689529ceb56838077db2f3140b943a871464f7b470dd68dbbcd513f2a2ef094",
+  "all_composition_preimages_matched": true,
+  "binaries_included": false,
+  "composed_files": 15,
+  "full_normal_build_executed": false,
+  "guest_execution": false,
+  "measured_sources": 3977,
+  "merge_conflicts": 0,
+  "ordinary_host_driver_count": 56,
+  "ordinary_host_drivers_passed": 56,
+  "ordinary_report_sha256": "1e0c2518fe21b1b9f59ff284c6c93a61ed3df20876056f4563b071530d2cdd80",
+  "post_merge_documentation_amendments": [
+    {
+      "measured_sha256": "15b7eac324e0a3742d8230d215e02fae873f229621a271c2467c3080ff7e93e0",
+      "merged_sha256": "eeaa83818680f70f8448b8862aebf9e1355ee29809990541f063cfa79beb469a",
+      "path": "tests/image-generation-authority.md"
+    }
+  ],
+  "runtime_qualified": false,
+  "scope": "Exact measured ordinary OFD/capacity/runtime-metadata composition. Focused sanitizer and historical build/stage checkpoints are recorded separately.",
+  "source_manifest_bindings": {
+    "files": 3977,
+    "git_blobs": 3930,
+    "overlays": 47,
+    "symlinks": 18
+  },
+  "source_repositories": 5,
+  "source_stable": true,
+  "time_utc": "2026-12-03T19:37:47.699211+00:00"
+}

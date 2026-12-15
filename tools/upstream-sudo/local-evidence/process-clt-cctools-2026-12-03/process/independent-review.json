@@ -1,0 +1,272 @@
+{
+  "kind": "independent-process-filesystem-development-review",
+  "reviewer": "/root/cli_installation_policy",
+  "reviewed_at_utc": "2026-12-03T18:35:23.632758+00:00",
+  "repository": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+  "baseline_head": "269a47bd37216f9e657ecfa5159e15486fccb546",
+  "candidate_status": "uncommitted candidate; source review only, no activation",
+  "verdict": "no blocking findings in the bounded internal development scope",
+  "findings": [],
+  "candidate_files": [
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 7587,
+      "sha256": "1ebf3aab538fdcde4c982303fb7bb2e8f7df7ecb2aadc33db2408d9434ce55f9"
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-path-context.hpp",
+      "bytes": 1013,
+      "sha256": "f842160f9cc289dfe35f02afaef5f5b52e2ef5306b5efe75258edd378951eefe"
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-process-state.hpp",
+      "bytes": 1917,
+      "sha256": "12abaecd750039ecdef8f59456c7ad0c4c8c5b63daff1b02e772bc29eb587187"
+    },
+    {
+      "path": "internal-include/darlingserver/process.hpp",
+      "bytes": 22310,
+      "sha256": "579e6c80ffae0bff95e233117d19c9f46284cc432e6478a92797d86fde75b3f6"
+    },
+    {
+      "path": "src/filesystem-process-state.cpp",
+      "bytes": 1084,
+      "sha256": "6834357b08de50fc3d8b1c1b9501c72b5d9bdbbf0396f881f5817246bb707228"
+    },
+    {
+      "path": "src/process-filesystem.cpp",
+      "bytes": 17011,
+      "sha256": "e88bb280c4a283a880d97ec3139e8046426a2c65c3d9765362601931c5e31916"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "bytes": 40485,
+      "sha256": "b8529c83755dccf813a1b95635cdea879bc656b5a8f3b245e7014f82cbeccbdd"
+    },
+    {
+      "path": "tests/host/process-filesystem-declarations.py",
+      "bytes": 598,
+      "sha256": "f5924895b20abc4dfdf57cd3061867f648ee2c5aab96c9dfe304a0e504706665"
+    },
+    {
+      "path": "tests/host/process-filesystem-stubs/darlingserver/observed-lock.hpp",
+      "bytes": 753,
+      "sha256": "810e1e931831f91f685c87947ab445a79ffcd3454d4b9c31b89a1a3ff183a2c1"
+    },
+    {
+      "path": "tests/host/process-filesystem-stubs/darlingserver/process.hpp",
+      "bytes": 3252,
+      "sha256": "05323a7e988f194a98f2464878bae945ffba4b7ae59a22cc844d8335cb950608"
+    },
+    {
+      "path": "tests/host/process-filesystem-stubs/darlingserver/thread.hpp",
+      "bytes": 386,
+      "sha256": "cf654ce602fdce236289e39141639ebf845ff14df836e7f7e1a2b223a7f34260"
+    },
+    {
+      "path": "tests/host/process_filesystem_test.cpp",
+      "bytes": 30971,
+      "sha256": "c5e4565fd569015ae9c02475cf8176145f5e6dda2e7e954ed6fd8eefc94a0af0"
+    },
+    {
+      "path": "tests/process-filesystem-generation.py",
+      "bytes": 1936,
+      "sha256": "8b21dd10962fa3e79c77e44f34e63dd10b3f180c7fc643bbac24280308036f58"
+    },
+    {
+      "path": "tests/process-filesystem.md",
+      "bytes": 9871,
+      "sha256": "04618d67941a9e4663833b3961015bcd7747d9141a2e450811fe1bc9b93ae085"
+    },
+    {
+      "path": "tests/run-process-filesystem.sh",
+      "bytes": 2076,
+      "sha256": "ccb47aa1c6f5676def8860527d9f9079cbb9a1cd25d7939c070688b88f15b81c"
+    }
+  ],
+  "candidate_matches_frozen_manifest": true,
+  "supporting_sources": [
+    {
+      "path": "src/process.cpp",
+      "bytes": 63958,
+      "sha256": "4e90993d58593f250677b2377c8d2faef1e3cd7a41222d89ce2f9f2a4c68abcb"
+    },
+    {
+      "path": "src/process-fork.cpp",
+      "bytes": 1612,
+      "sha256": "d8caf17338ae60a8277c2f5aec2d1600cfb999d185d7988ae1a6068c58770cf6"
+    },
+    {
+      "path": "src/thread.cpp",
+      "bytes": 88446,
+      "sha256": "91835d4918850485180cc5a241d2a67d8a404d3391d0c9a4aec2800b3d08d00e"
+    },
+    {
+      "path": "internal-include/darlingserver/thread.hpp",
+      "bytes": 17007,
+      "sha256": "c2d14f1029af4fb77b7488d16a8c391e004516ee26e71c6ffac31f6e35066fc2"
+    },
+    {
+      "path": "src/filesystem-path-context.cpp",
+      "bytes": 825,
+      "sha256": "be473a1e0e2107471a970ef88d6f00531c525ed2def50d3e7961b7a626fe7158"
+    },
+    {
+      "path": "src/filesystem-path-resolver.cpp",
+      "bytes": 14893,
+      "sha256": "33fd6bc0197b5039bf29f9f6280686365268a325abdbad476ee668d4b0d01535"
+    },
+    {
+      "path": "src/filesystem-authority.cpp",
+      "bytes": 55541,
+      "sha256": "00636e6ae0a537552f72e650afc6c11dcc09fa35968e0232640f432061ea69bc"
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "bytes": 10692,
+      "sha256": "4ad0aa9c131615cbd69ad8eab6dc4a830b4403836972e3c66a769340fcc1ca9e"
+    },
+    {
+      "path": "duct-tape/src/task-credentials.c",
+      "bytes": 10541,
+      "sha256": "e2f65233cac578776f077c492d94feae42926ca119576ff62150141b309727ae"
+    },
+    {
+      "path": "duct-tape/include/darlingserver/duct-tape/credentials.h",
+      "bytes": 3595,
+      "sha256": "4a7243989c8e07b75450ff05f71dfa921e96c7387294f5b6b1520812af29a852"
+    },
+    {
+      "path": "tests/host/filesystem_path_support.hpp",
+      "bytes": 983,
+      "sha256": "d3ce09c547ca5bba0e7a0132c42cbc8ce7d71f9ee4912e61fbf4ed0ead8358dd"
+    }
+  ],
+  "observations": [
+    {
+      "area": "Thread lifetime and locking",
+      "result": "Selection, reservation and table/context publication acquire Process plus the exact selected Thread using deferred locks and std::lock. The actual Thread death, release submission and native disposal fields are read under the Thread lock. The real notifyDead, _scheduleRelease and _dispose implementations write those fields under that same lock; Process map membership alone is not treated as sufficient."
+    },
+    {
+      "area": "Registered ownership",
+      "result": "Exact eternal identity and weak owner identity prevent a replaced map entry from authorizing an old Thread. owner_before comparison avoids creating and retiring a temporary strong reference to an unrelated Thread while the Process lock is held."
+    },
+    {
+      "area": "Credential and context coherence",
+      "result": "Current task IDs, groups, attachment, process/thread cwd, umask, exec sequence and optional handle are selected under the Process/Thread pair, with a try-only task credential lock. A retained task is waited on only after native locks are released, followed by reselection of the entire snapshot. Supplementary group allocation follows unlock."
+    },
+    {
+      "area": "Native operations and retirement",
+      "result": "Path traversal, authority/native I/O and allocation are outside Process/Thread/task locks. Local task/session/context/object owners outlive inner lock scopes. Context replacement, close and detach move or swap owners to local retirement scopes. The reserved-entry invariant prevents overwriting a live native reference during handle publication."
+    },
+    {
+      "area": "Reservations and publication",
+      "result": "A bounded entry is reserved before open/create traversal. Serial and attachment counters reject exhaustion. Failed completions clear reservations without publishing output. Publication rechecks attachment, exact live Thread and the full checkout sequence. A committed authority namespace mutation is explicitly not rolled back by a later Process publication refusal."
+    },
+    {
+      "area": "Handle ownership limits",
+      "result": "Handles are internal Process/attachment/serial tuples. Duplicate shares the retained grant and clears its own stored close-on-exec flag; close invalidates new lookups while previously captured references remain valid. Explicit offsets avoid claiming an open-file-description ABI. Successful exec flag consumption, fork inheritance and teardown qualification remain documented open work."
+    },
+    {
+      "area": "Production integration boundary",
+      "result": "The new sources are included in the server build, while ordinary startup and public RPC routing remain unattached. No externally supplied credentials or native file descriptor enters this API. productionActivationStatus remains EOPNOTSUPP."
+    },
+    {
+      "area": "Host controls",
+      "result": "The control executable compiles the actual new method bodies, Process declarations, task credential implementation and retained path/authority code. The explicit Process/Thread adapters do not qualify native registration or scheduling. They model real lifetime fields, real credential mutex contention, forwarded native identity calls, allocation refusal, delayed publication, descriptor baselines and actual typed publisher input."
+    },
+    {
+      "area": "Publisher dependency",
+      "result": "The final wrapper and CMake insertion explicitly accept an enclosing publisher source path, validate its fixture/publisher/declaration producer, fail with BLOCKED if unavailable, and call the actual publisher fixture. Python runs isolated with bytecode writes disabled. The wrapper checks that the published input remains unchanged."
+    }
+  ],
+  "validation_evidence_reviewed": {
+    "executions_performed_by_this_reviewer": [],
+    "reason_no_repeated_execution": "Existing focused controls and preserved failure discrimination directly cover the reviewed changes; no concrete unresolved risk required another broad run.",
+    "earlier_candidate": {
+      "passed": 134,
+      "total": 146,
+      "failed": 12,
+      "log": "lifetime-predecessor-controls.log",
+      "comparison": "Earlier local candidate that used Process membership alone, not the original baseline tuple."
+    },
+    "corrected_candidate": {
+      "passed": 146,
+      "total": 146,
+      "log": "lifetime-corrected-controls.log"
+    },
+    "asan_ubsan": {
+      "passed": 146,
+      "total": 146,
+      "leak_scanning": false,
+      "log": "final-sanitizers.log"
+    },
+    "final_wrapper_ctest": {
+      "passed": 1,
+      "total": 1,
+      "log": "ctest-final-wrapper.log"
+    },
+    "missing_publisher": "missing-publisher-control.json records exit 1 and named dependency refusal before consumer execution",
+    "evidence_files": [
+      {
+        "path": "receipt.json",
+        "bytes": 3955,
+        "sha256": "1a3add590ed2233fe49aeb76a41fa9e2f91ba2662701bfaf0cddb5ad1e0f8973"
+      },
+      {
+        "path": "final-candidate-manifest.json",
+        "bytes": 3110,
+        "sha256": "0b199572a7af95a0474bec69f9ab738b2f2f77f18a87ed942f045f429fdbc0fb"
+      },
+      {
+        "path": "lifetime-predecessor-controls.log",
+        "bytes": 10565,
+        "sha256": "1ce8cee785dc79568050f1541bba6a47ce20f9df6d4b2e0ebd0f0089bca49302"
+      },
+      {
+        "path": "lifetime-corrected-controls.log",
+        "bytes": 10565,
+        "sha256": "d42382f7342528492689759e8f4c16097d53b850227e958d60c548ed6531e63e"
+      },
+      {
+        "path": "final-sanitizers.log",
+        "bytes": 10565,
+        "sha256": "d42382f7342528492689759e8f4c16097d53b850227e958d60c548ed6531e63e"
+      },
+      {
+        "path": "ctest-final-wrapper.log",
+        "bytes": 389,
+        "sha256": "4bdc6506a07336e0888b09f218ddce21f6cd7858d74d778a853692c7eadbd018"
+      },
+      {
+        "path": "missing-publisher-control.json",
+        "bytes": 379,
+        "sha256": "b43083eedd0ef05c6e7fb1f4b7635f38ff89d2fbe9199645a824157301168df2"
+      },
+      {
+        "path": "final-source-before.json",
+        "bytes": 55503,
+        "sha256": "fcbdf6a872c64cfc948f87074124270fbedec26b90daff6a1ede0a53cd98520f"
+      },
+      {
+        "path": "final-source-after.json",
+        "bytes": 55745,
+        "sha256": "275a7e7aec611ecf9e43ac0dcf9c92254d327d9ed35825f9b554956668585f8f"
+      }
+    ]
+  },
+  "limits": [
+    "This is an independent source and retained-evidence review. Existing test executions were not represented as newly run by the reviewer.",
+    "The control harness substitutes native Process/Thread registration and scheduling containers; it does not execute actual native Thread lifecycle paths. Those paths were inspected for the locking contract.",
+    "Production-header translation-unit compilation is separately owned by root and is not newly qualified by this receipt.",
+    "No linked full-server, guest, whole-image, installation or replacement acceptance result is inferred.",
+    "Native caller-thread authentication, fork/exec inheritance, open-file-description offsets, close-on-exec consumption, FD import/export, fileport and shared writable mappings remain outside this change.",
+    "Development backing files and records retain ordinary native owner access; retained identity does not establish native backing protection."
+  ],
+  "source_edits_by_reviewer": [],
+  "commits_or_pushes_by_reviewer": false,
+  "production_activation": false,
+  "guest_execution": false,
+  "whole_image_qualified": false,
+  "replacement_qualified": false
+}

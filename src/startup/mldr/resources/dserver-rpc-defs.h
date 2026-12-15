@@ -29,17 +29,9 @@
 
 #define dserver_rpc_hooks_get_tid() ((pid_t)syscall(SYS_gettid))
 
-#if __x86_64__
-	#define dserver_rpc_hooks_get_architecture() dserver_rpc_architecture_x86_64
-#elif __i386__
-	#define dserver_rpc_hooks_get_architecture() dserver_rpc_architecture_i386
-#elif __aarch64__
-	#define dserver_rpc_hooks_get_architecture() dserver_rpc_architecture_arm64
-#elif __arm__
-	#define dserver_rpc_hooks_get_architecture() dserver_rpc_architecture_arm32
-#else
-	#define dserver_rpc_hooks_get_architecture() dserver_rpc_architecture_invalid
-#endif
+// the architecture of the guest this mldr runs, not of the host (mldr.c, rpc_arch.h)
+int mldr_rpc_architecture(void);
+#define dserver_rpc_hooks_get_architecture() mldr_rpc_architecture()
 
 extern struct sockaddr_un __dserver_socket_address_data;
 
@@ -57,8 +49,8 @@ static long int dserver_rpc_hooks_send_message(int socket, const dserver_rpc_hoo
 	return ret;
 };
 
-static long int dserver_rpc_hooks_receive_message(int socket, dserver_rpc_hooks_msghdr_t* out_message) {
-	ssize_t ret = recvmsg(socket, out_message, 0);
+static long int mldr_receive_message(int socket, dserver_rpc_hooks_msghdr_t* out_message, int flags) {
+	ssize_t ret = recvmsg(socket, out_message, flags);
 	if (ret < 0) {
 		return -errno;
 	}
@@ -76,7 +68,20 @@ static long int dserver_rpc_hooks_receive_message(int socket, dserver_rpc_hooks_
 	return ret;
 };
 
+static long int dserver_rpc_hooks_receive_message(int socket, dserver_rpc_hooks_msghdr_t* out_message) {
+	return mldr_receive_message(socket, out_message, 0);
+};
+
+/* Bounded replies with owned rights require close-on-exec at receipt. Keep
+ * the legacy receive mode unchanged and never fall back to a later fcntl. */
+static long int mldr_receive_message_cloexec(int socket, dserver_rpc_hooks_msghdr_t* out_message) {
+	return mldr_receive_message(socket, out_message, MSG_CMSG_CLOEXEC);
+};
+#define dserver_rpc_hooks_receive_message_cloexec mldr_receive_message_cloexec
+
 #define dserver_rpc_hooks_get_bad_message_status() (-EBADMSG)
+
+#define dserver_rpc_hooks_get_bad_descriptor_status() (-EBADF)
 
 #define dserver_rpc_hooks_get_communication_error_status() (-ECOMM)
 

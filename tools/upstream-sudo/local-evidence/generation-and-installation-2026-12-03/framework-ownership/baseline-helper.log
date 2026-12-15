@@ -1,0 +1,183 @@
+test_owner_version_root_name_and_component_must_match (ownership_checks.FrameworkInstallOwnership.test_owner_version_root_name_and_component_must_match) ... 
+  test_owner_version_root_name_and_component_must_match (ownership_checks.FrameworkInstallOwnership.test_owner_version_root_name_and_component_must_match) (case='absent') ... FAIL
+  test_owner_version_root_name_and_component_must_match (ownership_checks.FrameworkInstallOwnership.test_owner_version_root_name_and_component_must_match) (case='version') ... FAIL
+  test_owner_version_root_name_and_component_must_match (ownership_checks.FrameworkInstallOwnership.test_owner_version_root_name_and_component_must_match) (case='root') ... FAIL
+  test_owner_version_root_name_and_component_must_match (ownership_checks.FrameworkInstallOwnership.test_owner_version_root_name_and_component_must_match) (case='parent') ... FAIL
+  test_owner_version_root_name_and_component_must_match (ownership_checks.FrameworkInstallOwnership.test_owner_version_root_name_and_component_must_match) (case='component') ... FAIL
+  test_owner_version_root_name_and_component_must_match (ownership_checks.FrameworkInstallOwnership.test_owner_version_root_name_and_component_must_match) (case='inherited component') ... FAIL
+test_managed_child_requires_explicit_parent (ownership_checks.FrameworkInstallOwnership.test_managed_child_requires_explicit_parent) ... FAIL
+test_component_selected_children_do_not_install_or_declare_parent_objects (ownership_checks.FrameworkInstallOwnership.test_component_selected_children_do_not_install_or_declare_parent_objects) ... FAIL
+
+======================================================================
+FAIL: test_owner_version_root_name_and_component_must_match (ownership_checks.FrameworkInstallOwnership.test_owner_version_root_name_and_component_must_match) (case='absent')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 241, in test_owner_version_root_name_and_component_must_match
+    project = self.configure(owner + child, expect=False, error_prefix='Guest framework ownership:')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 78, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-53ei6x8u/project-1/build
+
+
+======================================================================
+FAIL: test_owner_version_root_name_and_component_must_match (ownership_checks.FrameworkInstallOwnership.test_owner_version_root_name_and_component_must_match) (case='version')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 241, in test_owner_version_root_name_and_component_must_match
+    project = self.configure(owner + child, expect=False, error_prefix='Guest framework ownership:')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 78, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-53ei6x8u/project-2/build
+
+
+======================================================================
+FAIL: test_owner_version_root_name_and_component_must_match (ownership_checks.FrameworkInstallOwnership.test_owner_version_root_name_and_component_must_match) (case='root')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 241, in test_owner_version_root_name_and_component_must_match
+    project = self.configure(owner + child, expect=False, error_prefix='Guest framework ownership:')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 78, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-53ei6x8u/project-3/build
+
+
+======================================================================
+FAIL: test_owner_version_root_name_and_component_must_match (ownership_checks.FrameworkInstallOwnership.test_owner_version_root_name_and_component_must_match) (case='parent')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 241, in test_owner_version_root_name_and_component_must_match
+    project = self.configure(owner + child, expect=False, error_prefix='Guest framework ownership:')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 78, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-53ei6x8u/project-4/build
+
+
+======================================================================
+FAIL: test_owner_version_root_name_and_component_must_match (ownership_checks.FrameworkInstallOwnership.test_owner_version_root_name_and_component_must_match) (case='component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 241, in test_owner_version_root_name_and_component_must_match
+    project = self.configure(owner + child, expect=False, error_prefix='Guest framework ownership:')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 78, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-53ei6x8u/project-5/build
+
+
+======================================================================
+FAIL: test_owner_version_root_name_and_component_must_match (ownership_checks.FrameworkInstallOwnership.test_owner_version_root_name_and_component_must_match) (case='inherited component')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 241, in test_owner_version_root_name_and_component_must_match
+    project = self.configure(owner + child, expect=False, error_prefix='Guest framework ownership:')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 78, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-53ei6x8u/project-6/build
+
+
+======================================================================
+FAIL: test_managed_child_requires_explicit_parent (ownership_checks.FrameworkInstallOwnership.test_managed_child_requires_explicit_parent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 246, in test_managed_child_requires_explicit_parent
+    project = self.configure('add_framework(Child CURRENT_VERSION VERSION A PARENT_MANAGED)\n',
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 78, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 83, in configure
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/darling-guest-metadata-vpwono07/project-1/build
+
+
+======================================================================
+FAIL: test_component_selected_children_do_not_install_or_declare_parent_objects (ownership_checks.FrameworkInstallOwnership.test_component_selected_children_do_not_install_or_declare_parent_objects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/framework-install-ownership.py", line 228, in test_component_selected_children_do_not_install_or_declare_parent_objects
+    self.assertEqual(self.parent_alias_rules(project), 1)
+AssertionError: 3 != 1
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.754s
+
+FAILED (failures=8)

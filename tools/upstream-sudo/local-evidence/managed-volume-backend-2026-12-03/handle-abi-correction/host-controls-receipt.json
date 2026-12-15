@@ -1,0 +1,29 @@
+{
+  "after": {
+    "README.md": "0a23fb945b640945a02a3acc633f7ef02b6fb0e579246ada3abda3f296bb8086",
+    "probe.c": "45f0d5d98fd191938437d8f39a5c0ff710c64e39573331519ad26c283d71625b",
+    "run.py": "141760a8148d11bc6dde0c125584ee56ce2d4f1c72cbae6da5ed358a484f9f80",
+    "tests.py": "9af6adc7c1441f43c0405d1555665f298d9ab56e37fbd3512e9d5ee2a0104beb"
+  },
+  "before": {
+    "README.md": "0a23fb945b640945a02a3acc633f7ef02b6fb0e579246ada3abda3f296bb8086",
+    "probe.c": "45f0d5d98fd191938437d8f39a5c0ff710c64e39573331519ad26c283d71625b",
+    "run.py": "141760a8148d11bc6dde0c125584ee56ce2d4f1c72cbae6da5ed358a484f9f80",
+    "tests.py": "9af6adc7c1441f43c0405d1555665f298d9ab56e37fbd3512e9d5ee2a0104beb"
+  },
+  "command": [
+    "/usr/bin/timeout",
+    "-s",
+    "KILL",
+    "60",
+    "python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/managed-volume-backend/tests.py"
+  ],
+  "elapsed_seconds": 2.735,
+  "log_sha256": "025b2f44e6191aa31cb198694eecc0b6184f7d27a20ac8cbb63fc49d3aa34d3f",
+  "scope": "Ordinary host controls and ABI syscall seam; no root, mount or guest execution",
+  "source_unchanged": true,
+  "status": 0
+}

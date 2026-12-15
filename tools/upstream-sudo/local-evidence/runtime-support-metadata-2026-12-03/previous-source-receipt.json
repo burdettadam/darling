@@ -1,0 +1,26 @@
+{
+  "commit": "520b10261e047e182bbf3ffaa1f8f75a7c6e73c6",
+  "scope": "Exact historical root integration hooks and actual cmake/mig.cmake; candidate helper/data dependencies stay current. This is not whole old tuple qualification.",
+  "files": [
+    {
+      "path": "src/CMakeLists.txt",
+      "bytes": 26238,
+      "sha256": "7dc67b4d45cb5f4e7d25cf7a207a501d35317ac87ed65029c27296ddfe8f439f",
+      "argv": [
+        "git",
+        "show",
+        "520b10261e047e182bbf3ffaa1f8f75a7c6e73c6:src/CMakeLists.txt"
+      ]
+    },
+    {
+      "path": "cmake/mig.cmake",
+      "bytes": 5112,
+      "sha256": "d935391cae420a2786cb423730489ee4ed8a69b3cb82f87a1b444f974e00dfbb",
+      "argv": [
+        "git",
+        "show",
+        "520b10261e047e182bbf3ffaa1f8f75a7c6e73c6:cmake/mig.cmake"
+      ]
+    }
+  ]
+}

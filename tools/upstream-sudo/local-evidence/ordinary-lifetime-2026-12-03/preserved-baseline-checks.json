@@ -1,0 +1,22 @@
+[
+  {
+    "command": [
+      "sh",
+      "tests/run-host.sh",
+      "thread_registration",
+      "/workspace/scratch/4f20db6481f9/ordinary-lifetime-evidence/baseline"
+    ],
+    "exit_code": 0,
+    "seconds": 3.0024462990004395
+  },
+  {
+    "command": [
+      "sh",
+      "tests/run-host.sh",
+      "process_fork_architecture",
+      "/workspace/scratch/4f20db6481f9/ordinary-lifetime-evidence/baseline"
+    ],
+    "exit_code": 0,
+    "seconds": 2.945304690998455
+  }
+]

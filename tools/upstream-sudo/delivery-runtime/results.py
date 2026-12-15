@@ -49,6 +49,27 @@ def metadata_expectations(manifest, inventory):
     return [item[0] for item in entries], ''.join(f'{uid}:{gid}:{mode:o}\n' for unused, uid, gid, mode in entries)
 
 
+def metadata_difference(expected, observed):
+    """Describe a failed byte comparison without copying guest values into reports."""
+    rows = expected.splitlines()
+    count = observed.count(b'\n')
+    if observed and not observed.endswith(b'\n'):
+        count += 1
+    if count != len(rows):
+        return f'expected {len(rows)} stat rows, received {count}'
+    if not observed.endswith(b'\n'):
+        return 'stat output lacks its final newline'
+    for index, (wanted, actual) in enumerate(zip(rows, observed.split(b'\n')), 1):
+        if actual == wanted:
+            continue
+        if not re.fullmatch(rb'[0-9]+:[0-9]+:[0-7]+', actual):
+            return f'malformed stat row {index}'
+        fields = [name for name, left, right in zip(
+            ('UID', 'GID', 'mode'), wanted.split(b':'), actual.split(b':')) if left != right]
+        return f'stat row {index} differs in ' + ', '.join(fields)
+    return 'stat output differs in line formatting'
+
+
 def suite_cases(path, expected):
     root = ET.parse(path).getroot()
     cases, problems = acceptance.junit_cases(root)
@@ -177,8 +198,9 @@ def produce(work, source, run_id):
         account_path = 'delivery-runtime/prefixes/' + prefix_name + '/account-stage/manifest.json'
         try:
             manifest = read(account_path)
-            unused_paths, expected = metadata_expectations(manifest, inventory)
-            if read('delivery-runtime/' + scenario + '/results/metadata-expected.txt', 'bytes') != expected.encode():
+            unused_paths, text = metadata_expectations(manifest, inventory)
+            expected = text.encode()
+            if read('delivery-runtime/' + scenario + '/results/metadata-expected.txt', 'bytes') != expected:
                 raise ValueError('Guest metadata expectations changed: ' + scenario)
         except (OSError, ValueError, KeyError, TypeError) as error:
             scenario_problems.append(str(error))
@@ -212,8 +234,12 @@ def produce(work, source, run_id):
                         set(before.get('services', {})) != set(inventory['pam_services']) or
                         before.get('policy_profile') != ('base' if profile == 'base' else 'authentication')):
                     raise ValueError('Normal-path before/after inputs differ or are incomplete: ' + scenario + '/' + profile)
-                if expected is None or read('delivery-runtime/' + scenario + '/results/' + profile + '-metadata.txt', 'bytes') != expected.encode():
-                    raise ValueError('Required guest owner/mode observations did not match: ' + scenario + '/' + profile)
+                mismatch = 'Required guest owner/mode observations did not match: ' + scenario + '/' + profile
+                if expected is None:
+                    raise ValueError(mismatch)
+                observed_metadata = read('delivery-runtime/' + scenario + '/results/' + profile + '-metadata.txt', 'bytes')
+                if observed_metadata != expected:
+                    raise ValueError(f'{mismatch} ({metadata_difference(expected, observed_metadata)})')
             except (OSError, ValueError, KeyError, TypeError) as error:
                 context.append(str(error))
             contexts[(scenario, profile)] = context

@@ -1,0 +1,28 @@
+PASS missing target returns modify ESRCH without a native call
+PASS missing target returns zeroed read ESRCH and balances the memory operation
+PASS inline missing target remains unprocessed
+PASS modify rejects a registry thread from another Process
+PASS read rejects a registry thread from another Process
+PASS inline retains its existing same-Process restriction
+PASS death after modify lookup becomes an ESRCH reply
+PASS death after read lookup becomes zeroed ESRCH with balanced completion
+PASS death after inline lookup leaves arming unconsumed and the event unprocessed
+PASS modify preparation refusal becomes an error reply
+PASS modify callback exception becomes an error reply after scope cleanup
+PASS read preparation refusal completes with a zeroed error reply
+PASS read callback exception clears partially written event data and completes once
+PASS inline preparation refusal leaves an unprocessed event
+PASS inline callback exception does not mark arming processed or leak partial event data
+PASS successful modification preserves its acknowledgement and post-send event check
+PASS empty read preserves the existing no-event code and reopens notifications
+PASS successful read preserves event data and completion
+PASS armed read with MORE preserves acknowledgement backpressure
+PASS vanished read preserves final-event handling
+PASS empty inline receive preserves the none event and does not consume arming
+PASS successful inline receive preserves sequence and arming consumption
+PASS inline MORE preserves read backpressure
+PASS inline vanished event preserves final-event state
+PASS already-consumed inline arming preserves wanted and suppresses duplicate processing
+PASS refused read completes before the pending detach acknowledgement
+PASS helper catches callable-conversion allocation before entering Thread admission
+MACHPORT_ADMISSION_RESULT checks=27 failures=0

@@ -1,0 +1,11 @@
+{
+  "candidate": "candidate-third",
+  "authored_count": 75,
+  "physical_count": 77,
+  "unknown": [
+    "usr/bin/c++",
+    "usr/bin/cc"
+  ],
+  "missing": [],
+  "no_namespace_checks_changed": true
+}

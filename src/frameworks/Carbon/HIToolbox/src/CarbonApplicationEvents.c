@@ -34,9 +34,10 @@
 #include <HIToolbox/CarbonEvents.h>
 #include <ApplicationServices/ApplicationServices.h>
 #include <CoreGraphics/CoreGraphicsPrivate.h>
-#include <dispatch/dispatch.h>
+#include <pthread.h>
 #include <unistd.h>
 #include "HIToolboxInternal.h"
+#include "MenusInternal.h"
 
 static void sendApplicationEvent(UInt32 kind, pid_t front)
 {
@@ -56,6 +57,11 @@ static void sendApplicationEvent(UInt32 kind, pid_t front)
 		SetEventParameter(event, kEventParamProcessID, typeProcessSerialNumber, sizeof(psn), &psn);
 	}
 	SendEventToEventTarget(event, _HIApplicationEventTarget());
+	// A program that takes its events from the classic Event Manager gets them as suspend and resume events
+#ifndef __LP64__
+	if (_HIClassicEventsEnabled() && (kind == kEventAppActivated || kind == kEventAppDeactivated))
+		PostEventToQueue(GetMainEventQueue(), event, kEventPriorityStandard);
+#endif
 	ReleaseEvent(event);
 }
 
@@ -66,16 +72,22 @@ static void frontProcessChanged(pid_t previous, pid_t current, void* info)
 	if (current > 0)
 		sendApplicationEvent(kEventAppFrontSwitched, current);
 	if (current == self)
+	{
+		_HIMenuBarActivated();
 		sendApplicationEvent(kEventAppActivated, 0);
+	}
 	else if (previous == self)
 		sendApplicationEvent(kEventAppDeactivated, 0);
 }
 
+static void observeFrontProcess(void)
+{
+	_CGSAddFrontProcessObserver(frontProcessChanged, NULL);
+}
+
 void _HIObserveFrontProcess(void)
 {
-	static dispatch_once_t once;
+	static pthread_once_t once = PTHREAD_ONCE_INIT;
 
-	dispatch_once(&once, ^{
-		_CGSAddFrontProcessObserver(frontProcessChanged, NULL);
-	});
+	pthread_once(&once, observeFrontProcess);
 }

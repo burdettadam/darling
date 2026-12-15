@@ -1,0 +1,9 @@
+{
+  "local_commit": "716d7324f5df773b41970c13f4455b34c2f5ea0a",
+  "parent": "269a47bd37216f9e657ecfa5159e15486fccb546",
+  "expected_tree": "2ea84375954578d9d188d748b17f0456ac19f237",
+  "base_tree": "eff6c1a24ae54ee27acadc27b2b7e0783201e909",
+  "message": "Join Process credentials to retained development filesystem state\n\nAdd an explicit Process-owned context, guest mask, opaque handle table and\nregistered-thread cwd overrides. Select current task credentials and managed\nstate coherently, perform authority work outside native locks, and recheck\nProcess/Thread lifetime before publishing handles or directory changes.\n\nRetain in-flight and duplicate grants across close, bound reservations and\nidentities, and refuse pending or active replacement. Ordinary startup stays\nunattached; this does not activate public filesystem routing or fork/exec\ninheritance.\n\nValidation: 146 host controls, 146 ASan/UBSan controls, registered CTest, and\nfour production-header translation units pass. The preserved earlier candidate\nfails 12 lifetime controls. The joined root composition passes 54 focused\ndrivers with unchanged scoped inputs; no guest qualification is claimed.\n\nSources: existing public Darling APIs and public Apple chdir, umask and dup\nmanuals. Independently written implementation and host controls; AI-assisted\ndevelopment and review.",
+  "chunks": 1,
+  "files": 15
+}

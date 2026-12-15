@@ -1,0 +1,21 @@
+{
+  "format":1,
+  "kind":"darling-guest-metadata-declarations",
+  "component":"gui",
+  "coverage":"partial",
+  "runtime_admitted":false,
+  "entries":[
+    {"path":"frameworks/Container.framework/Versions/B/Frameworks/Later.framework/Versions/Current","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"A"},
+    {"path":"frameworks/Container.framework/Versions/B/Frameworks/Later.framework/Versions","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"frameworks/Container.framework/Versions/A/Frameworks/Earlier.framework","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"frameworks/Container.framework/Versions/B/Frameworks/Later.framework/Later","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"Versions/Current/Later"},
+    {"path":"frameworks/Container.framework/Versions/B/Frameworks/Later.framework/Versions/A/Later","type":"file","uid":0,"gid":0,"mode":"0755"},
+    {"path":"frameworks/Container.framework/Versions/B/Frameworks/Later.framework","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"frameworks/Container.framework/Versions/A/Frameworks/Earlier.framework/Versions/A/Earlier","type":"file","uid":0,"gid":0,"mode":"0755"},
+    {"path":"frameworks/Container.framework/Versions/A/Frameworks/Earlier.framework/Versions/Current","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"A"},
+    {"path":"frameworks/Container.framework/Versions/A/Frameworks/Earlier.framework/Versions","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"frameworks/Container.framework/Versions/B/Frameworks/Later.framework/Versions/A","type":"directory","uid":0,"gid":0,"mode":"0755"},
+    {"path":"frameworks/Container.framework/Versions/A/Frameworks/Earlier.framework/Earlier","type":"symlink","uid":0,"gid":0,"mode":"0777","target":"Versions/Current/Earlier"},
+    {"path":"frameworks/Container.framework/Versions/A/Frameworks/Earlier.framework/Versions/A","type":"directory","uid":0,"gid":0,"mode":"0755"}
+  ]
+}

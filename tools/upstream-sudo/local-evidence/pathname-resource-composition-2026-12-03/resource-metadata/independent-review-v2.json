@@ -1,0 +1,12 @@
+{
+  "freeze_manifest_sha256": "d32a1dbcf3e32cff06b43a1e95132ec1dc1f8f9c775a3e0aaf5029561f54c1d2",
+  "files_verified": 13,
+  "reviewer": "independent agent upload_recovery",
+  "result": "passed",
+  "blocking_findings": [],
+  "resource_methods_passed": 9,
+  "declaration_methods_passed": 71,
+  "unchanged_scoped_files": 17,
+  "previous_owner_expected_assertion_failures": 1,
+  "scope": "existing core directory owner, actual-owner fixture, declaration assertions, source stability and independent diff review"
+}

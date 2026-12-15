@@ -1,0 +1,37 @@
+[
+  {
+    "command": [
+      "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+      "-S",
+      "/workspace/scratch/77906fa79d60/generation-authority-evidence/cmake-fixture",
+      "-B",
+      "/workspace/scratch/77906fa79d60/generation-authority-evidence/cmake-build"
+    ],
+    "exit_code": 0,
+    "seconds": 0.7677388191223145
+  },
+  {
+    "command": [
+      "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+      "--build",
+      "/workspace/scratch/77906fa79d60/generation-authority-evidence/cmake-build",
+      "--target",
+      "dserver_image_generation_authority_test",
+      "-j2"
+    ],
+    "exit_code": 0,
+    "seconds": 6.737697124481201
+  },
+  {
+    "command": [
+      "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+      "--test-dir",
+      "/workspace/scratch/77906fa79d60/generation-authority-evidence/cmake-build",
+      "-V",
+      "-R",
+      "^darlingserver_image_generation_authority$"
+    ],
+    "exit_code": 0,
+    "seconds": 1.673762559890747
+  }
+]

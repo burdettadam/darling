@@ -1,0 +1,68 @@
+--- a/src/prefsd/CMakeLists.txt
++++ b/src/prefsd/CMakeLists.txt
+@@ -18,5 +18,12 @@
+ )
+ target_link_libraries(darling-prefsd CoreFoundation)
+ 
+-install(TARGETS darling-prefsd DESTINATION libexec/darling/usr/libexec)
+-install(FILES org.darlinghq.prefsd.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)
++install(TARGETS darling-prefsd DESTINATION libexec/darling/usr/libexec
++	PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
++	COMPONENT core)
++darling_declare_guest_metadata(PATH usr/libexec/darling-prefsd TYPE file
++	UID 0 GID 0 MODE 0755 COMPONENT core)
++install(FILES org.darlinghq.prefsd.plist DESTINATION libexec/darling/System/Library/LaunchDaemons
++	PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ COMPONENT core)
++darling_declare_guest_metadata(PATH System/Library/LaunchDaemons/org.darlinghq.prefsd.plist TYPE file
++	UID 0 GID 0 MODE 0644 COMPONENT core)
+--- a/src/runningboardd/CMakeLists.txt
++++ b/src/runningboardd/CMakeLists.txt
+@@ -3,5 +3,12 @@
+ add_darling_executable(runningboardd runningboardd.c handshake.c acquire.c archive.m)
+ target_link_libraries(runningboardd Foundation)
+ 
+-install(TARGETS runningboardd DESTINATION libexec/darling/usr/libexec)
+-install(FILES com.apple.runningboard.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)
++install(TARGETS runningboardd DESTINATION libexec/darling/usr/libexec
++	PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
++	COMPONENT cli_gui_common)
++darling_declare_guest_metadata(PATH usr/libexec/runningboardd TYPE file
++	UID 0 GID 0 MODE 0755 COMPONENT cli_gui_common)
++install(FILES com.apple.runningboard.plist DESTINATION libexec/darling/System/Library/LaunchDaemons
++	PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ COMPONENT cli_gui_common)
++darling_declare_guest_metadata(PATH System/Library/LaunchDaemons/com.apple.runningboard.plist TYPE file
++	UID 0 GID 0 MODE 0644 COMPONENT cli_gui_common)
+--- a/src/usernoted/CMakeLists.txt
++++ b/src/usernoted/CMakeLists.txt
+@@ -13,5 +13,12 @@
+ add_darling_executable(usernoted usernoted.m usernoted_dbus.c)
+ target_link_libraries(usernoted Foundation dbus darling_dbus_loader)
+ 
+-install(TARGETS usernoted DESTINATION libexec/darling/usr/libexec)
+-install(FILES com.apple.usernoted.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)
++install(TARGETS usernoted DESTINATION libexec/darling/usr/libexec
++	PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
++	COMPONENT cli_gui_common)
++darling_declare_guest_metadata(PATH usr/libexec/usernoted TYPE file
++	UID 0 GID 0 MODE 0755 COMPONENT cli_gui_common)
++install(FILES com.apple.usernoted.plist DESTINATION libexec/darling/System/Library/LaunchDaemons
++	PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ COMPONENT cli_gui_common)
++darling_declare_guest_metadata(PATH System/Library/LaunchDaemons/com.apple.usernoted.plist TYPE file
++	UID 0 GID 0 MODE 0644 COMPONENT cli_gui_common)
+--- a/src/mediaremoted/CMakeLists.txt
++++ b/src/mediaremoted/CMakeLists.txt
+@@ -13,5 +13,12 @@
+ add_darling_executable(mediaremoted mediaremoted.m mediaremoted_dbus.c)
+ target_link_libraries(mediaremoted Foundation dbus darling_dbus_loader)
+ 
+-install(TARGETS mediaremoted DESTINATION libexec/darling/usr/libexec)
+-install(FILES com.apple.mediaremoted.plist DESTINATION libexec/darling/System/Library/LaunchDaemons)
++install(TARGETS mediaremoted DESTINATION libexec/darling/usr/libexec
++	PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
++	COMPONENT cli_gui_common)
++darling_declare_guest_metadata(PATH usr/libexec/mediaremoted TYPE file
++	UID 0 GID 0 MODE 0755 COMPONENT cli_gui_common)
++install(FILES com.apple.mediaremoted.plist DESTINATION libexec/darling/System/Library/LaunchDaemons
++	PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ COMPONENT cli_gui_common)
++darling_declare_guest_metadata(PATH System/Library/LaunchDaemons/com.apple.mediaremoted.plist TYPE file
++	UID 0 GID 0 MODE 0644 COMPONENT cli_gui_common)

@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "--build",
+    "/workspace/scratch/77906fa79d60/normal-cli-build",
+    "--target",
+    "icu_data",
+    "--parallel",
+    "2"
+  ],
+  "exit_code": 0,
+  "seconds": 1.167,
+  "log": "icu-data-build.log",
+  "log_sha256": "a4f24aef11ac4dfb7703e271594a3f3d7284f1dad9a7eb9eefb87bf574ae9c7d",
+  "output": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/icu/darling/icudt78l.dat",
+  "output_exists": true,
+  "output_bytes": 35443600,
+  "output_sha256": "aaa258f9b1727443c4297da7120ba26b2d8382608e7a41297d8b49e530e811c3",
+  "source_hydration_receipt": "receipt.json",
+  "code_changes": false,
+  "system_installation": false,
+  "guest_execution": false
+}

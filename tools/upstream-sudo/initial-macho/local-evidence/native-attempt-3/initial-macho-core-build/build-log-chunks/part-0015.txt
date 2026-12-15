@@ -1,0 +1,531 @@
+xternal/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/fprintf_stderr.c.o
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSString.m.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/host.c.o
+1 warning generated.
+[ 68%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_core.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_error.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_error_string.c.o
+[ 68%] Linking CXX shared library libobjc_firstpass.dylib
+[ 68%] Built target objc_firstpass
+[ 68%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_fd.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_eventlink.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_init.c.o
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSTimer.m.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_legacy.c.o
+[ 68%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_file.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_msg.c.o
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSTimeZone.m.o
+[ 68%] Linking C shared library libmacho_firstpass.dylib
+[ 68%] Built target macho_firstpass
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_port.c.o
+[ 68%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_legacy1.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_right.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_vm.c.o
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSURL.m.o
+[ 68%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_msg.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mig_allocate.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mig_deallocate.c.o
+[ 68%] Linking C shared library liblaunch_firstpass.dylib
+[ 68%] Built target launch_firstpass
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_msg.c:1913:13: warning: comparing a pointer to a null character constant; did you mean to compare to NULL? [-Wpointer-compare]
+ 1913 |                         if (q != '\0') subsec = atoi(q);
+      |                                  ^~~~
+      |                                  (void *)0
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSUserDefaults.m.o
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_msg.c:2376:36: warning: implicit conversion from 'int' to 'char' changes value from 255 to -1 [-Wconstant-conversion]
+ 2376 |                                         if (str[i] == '?') out[n++] = 255;
+      |                                                                     ~ ^~~
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mig_reply_port.c.o
+[ 68%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_msg_list.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mig_reply_setup.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mig_strncpy.c.o
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_msg_list.c:448:26: warning: incompatible integer to pointer conversion returning 'uint32_t' (aka 'unsigned int') from a function with result type 'asl_msg_list_t *' (aka 'struct asl_msg_list_s *') [-Wint-conversion]
+  448 |                 if (n >= count) return n;
+      |                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_msg_list.c:453:114: warning: incompatible integer to pointer conversion returning 'uint32_t' (aka 'unsigned int') from a function with result type 'asl_msg_list_t *' (aka 'struct asl_msg_list_s *') [-Wint-conversion]
+  453 |                         if ((now.tv_sec > finish.tv_sec) || ((now.tv_sec == finish.tv_sec) && (now.tv_usec > finish.tv_usec))) return n;
+      |                                                                                                                                       ^
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/ms_thread_switch.c.o
+2 warnings generated.
+[ 68%] Linking C shared library libsystem_m_firstpass.dylib
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/panic.c.o
+[ 68%] Built target system_m_firstpass
+[ 68%] Linking C shared library libxpc_firstpass.dylib
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/port_descriptions.c.o
+[ 68%] Built target xpc_firstpass
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSZombie.m.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/port_obj.c.o
+[ 68%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_mt_shim.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/semaphore.c.o
+2 warnings generated.
+[ 68%] Linking C shared library libsystem_info_firstpass.dylib
+[ 68%] Building ASM object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFForwardingPrep.S.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/slot_name.c.o
+[ 68%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_object.c.o
+[ 68%] Built target system_info_firstpass
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/string.c.o
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/FoundationExceptions.m.o
+[ 68%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_store.c.o
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/task.c.o
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSRunLoopModes.m.o
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_object.c:271:43: warning: implicit conversion from 'uint32_t' (aka 'unsigned int') to 'uint16_t' (aka 'unsigned short') changes value from 4294967295 to 65535 [-Wconstant-conversion]
+  271 |         if (oo->asl_type == ASL_TYPE_QUERY) op = (uint32_t)-1;
+      |                                                ~ ^~~~~~~~~~~~
+[ 68%] Building C object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/thread_act.c.o
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSFileSecurity.m.o
+[ 68%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___abort_with_payload.S.o
+1 warning generated.
+[ 68%] Linking C shared library libsystem_notify_firstpass.dylib
+[ 68%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___accept_nocancel.S.o
+[ 68%] Built target system_notify_firstpass
+[ 68%] Building C object src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSBlockInvocation.m.o
+[ 68%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_string.c.o
+[ 68%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___accept.S.o
+[ 68%] Built target CoreFoundation_obj
+[ 69%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_util.c.o
+[ 69%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/syslog.c.o
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___access_extended.S.o
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:305:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  305 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:316:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  316 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:330:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  330 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:344:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  344 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:353:23: warning: assigning to 'const uint8_t *' (aka 'const unsigned char *') from 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  353 |                                         if (s == NULL) s = p;
+      |                                                          ^ ~
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:358:60: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  358 |                         if (copylen > 0) asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                 ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:367:11: warning: assigning to 'const uint8_t *' (aka 'const unsigned char *') from 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  367 |                         for (p = app; *p != '\0'; p++)
+      |                                ^ ~~~
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:381:47: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  381 |                                                         asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                                ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:392:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  392 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:414:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  414 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:428:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  428 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:442:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  442 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:459:47: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  459 |                                                         asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                                ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:469:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  469 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:485:47: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  485 |                                                         asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                                ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:506:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  506 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:523:47: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  523 |                                                         asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                                ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:533:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  533 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:549:44: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  549 |                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:561:11: warning: assigning to 'const uint8_t *' (aka 'const unsigned char *') from 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  561 |                         for (p = app; *p != '\0'; p++)
+      |                                ^ ~~~
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:569:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  569 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:580:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  580 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:591:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  591 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:602:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  602 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:613:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  613 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:624:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  624 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:642:44: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  642 |                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                        ^
+/home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_access.S.o
+In file included from /home/runner/work/darling/darling/src/external/syslog/libsystem_asl.tproj/src/syslog.c:69:
+In file included from /home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/home/runner/work/darling/darling/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_acct.S.o
+[ 69%] Linking C shared library libcorecrypto_firstpass.dylib
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_adjtime.S.o
+[ 69%] Built target corecrypto_firstpass
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_aio_cancel.S.o
+27 warnings generated.
+[ 69%] Linking C static library liblibc_static.a
+[ 69%] Built target system_asl_obj
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_aio_error.S.o
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibc_static.a(atexit_receipt.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibc_static.a(forceLibcToBuild.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibc_static.a(atexit_receipt.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: liblibc_static.a(forceLibcToBuild.c.o) has no symbols
+[ 69%] Built target libc_static
+[ 69%] Linking CXX shared library libunwind_firstpass.dylib
+[ 69%] Linking C shared library libsystem_darwin_firstpass.dylib
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_aio_fsync.S.o
+[ 69%] Linking C shared library libsystem_sandbox_firstpass.dylib
+[ 69%] Built target unwind_firstpass
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_aio_read.S.o
+[ 69%] Built target system_darwin_firstpass
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_aio_return.S.o
+[ 69%] Built target system_sandbox_firstpass
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___aio_suspend_nocancel.S.o
+[ 69%] Linking C shared library libsystem_dnssd_firstpass.dylib
+[ 69%] Linking C shared library libresolv-darwin_firstpass.dylib
+[ 69%] Built target system_dnssd_firstpass
+[ 69%] Linking C shared library libkeymgr_firstpass.dylib
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_aio_suspend.S.o
+[ 69%] Linking C shared library libcommonCrypto_firstpass.dylib
+[ 69%] Built target resolv-darwin_firstpass
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_aio_write.S.o
+[ 69%] Built target keymgr_firstpass
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_auditctl.S.o
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_auditon.S.o
+[ 69%] Built target commonCrypto_firstpass
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_audit.S.o
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_audit_session_join.S.o
+[ 69%] Running lipo to create libsystem_m_static.a
+[ 69%] Built target system_m_static_lipo
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_audit_session_port.S.o
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_audit_session_self.S.o
+[ 69%] Running lipo to create libcompiler_rt_static.a
+[ 69%] Built target compiler_rt_static_lipo
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___bind.S.o
+[ 69%] Linking CXX static library libcxxabi_static.a
+[ 69%] Built target cxxabi_static
+[ 69%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/init.c.o
+[ 69%] Linking C shared library libsystem_c_firstpass.dylib
+[ 69%] Linking C shared library libsystem_asl_firstpass.dylib
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___bsdthread_create.S.o
+[ 69%] Built target system_asl_firstpass
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___bsdthread_ctl.S.o
+[ 69%] Built target system_c_firstpass
+[ 69%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/misc.c.o
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___bsdthread_register.S.o
+[ 69%] Linking C shared library libsystem_m.dylib
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___bsdthread_terminate.S.o
+[ 69%] Built target system_m
+[ 69%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/stubs.c.o
+[ 69%] Linking CXX shared library libunwind.dylib
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_change_fdguard_np.S.o
+ld: warning: OS dylibs should not add rpaths (linker option: -rpath) (Xcode build setting: LD_RUNPATH_SEARCH_PATHS)
+[ 69%] Built target unwind
+[ 69%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/locks.c.o
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_chdir.S.o
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_chflags.S.o
+[ 69%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/memory.c.o
+[ 69%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___chmod_extended.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___chmod.S.o
+[ 70%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/task.c.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_chown.S.o
+[ 70%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/task-credentials.c.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_chroot.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_clonefileat.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___close_nocancel.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_close.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___coalition_info.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___coalition_ledger.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___coalition.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___connect_nocancel.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___connect.S.o
+[ 70%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/task-fork-credentials.c.o
+[ 70%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/thread.c.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_connectx.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___copyfile.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_csops_audittoken.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_csops.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___csrctl.S.o
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/src/thread.c:19:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/systm.h:110:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/proc.h:77:
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/param.h:140:9: warning: 'MAXPRI' macro redefined [-Wmacro-redefined]
+  140 | #define MAXPRI  127             /* Priorities range from 0 through MAXPRI. */
+      |         ^
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/sched.h:81:9: note: previous definition is here
+   81 | #define MAXPRI          (NRQS_MAX-1)
+      |         ^
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/custom.S.o
+[ 70%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/timer.c.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___delete.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___disable_threadsignal.S.o
+[ 70%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/traps.c.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_disconnectx.S.o
+[ 70%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/host.c.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_dup2.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_dup.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_exchangedata.S.o
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_execve.S.o
+[ 70%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/processor.c.o
+1 warning generated.
+[ 70%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___exit.S.o
+[ 71%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/kqchan.c.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_faccessat.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fchdir.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fchflags.S.o
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/src/processor.c:413:4: warning: call to undeclared function 'dtape_task_release'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  413 |                         dtape_task_release(tasks[i]);
+      |                         ^
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/src/processor.c:428:4: warning: call to undeclared function 'dtape_task_release'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  428 |                         dtape_task_release(tasks[i]);
+      |                         ^
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fchmodat.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fchmod_extended.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fchmod.S.o
+[ 71%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/semaphore.c.o
+2 warnings generated.
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fchownat.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fchown.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fclonefileat.S.o
+[ 71%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/psynch.c.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fcntl_nocancel.S.o
+[ 71%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/eventlink.c.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fcntl.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fdatasync.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_ffsctl.S.o
+[ 71%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/condvar.c.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fgetattrlist.S.o
+[ 71%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/debug.c.o
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/src/psynch.c:8:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/proc.h:77:
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/param.h:140:9: warning: 'MAXPRI' macro redefined [-Wmacro-redefined]
+  140 | #define MAXPRI  127             /* Priorities range from 0 through MAXPRI. */
+      |         ^
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/sched.h:81:9: note: previous definition is here
+   81 | #define MAXPRI          (NRQS_MAX-1)
+      |         ^
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fgetxattr.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fhopen.S.o
+1 warning generated.
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fileport_makefd.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fileport_makeport.S.o
+[ 71%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/fileport.c.o
+[ 71%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/csr.c.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_flistxattr.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_flock.S.o
+[ 71%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/mach_sq.c.o
+[ 71%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/__/sq/mach-sq.c.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fmount.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fork.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fpathconf.S.o
+[ 71%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/libkern/os/refcnt.c.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fremovexattr.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fsctl.S.o
+[ 71%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/libkern/gen/OSAtomicOperations.c.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fsetattrlist.S.o
+[ 71%] Building CXX object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/libkern/c++/priority_queue.cpp.o
+[ 71%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_clock.c.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fsetxattr.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fsgetpath_ext.S.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fsgetpath.S.o
+[ 71%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_host.c.o
+[ 71%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fs_snapshot.S.o
+[ 71%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_kobject.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fstat64_extended.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fstat64.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_mig.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fstatat64.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fstatat.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fstat_extended.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_misc.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fstatfs64.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fstatfs.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_sync.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fstat.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fsync_nocancel.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fsync.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_ftruncate.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_tt.c.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/turnstile.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_futimes.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/waitq.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getattrlistat.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getattrlistbulk.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getattrlist.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getaudit_addr.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getauid.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getdirentries64.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getdirentriesattr.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/clock.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getdirentries.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getdtablesize.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getegid.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getentropy.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ltable.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___geteuid.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getfh.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getfsstat64.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/mpsc_queue.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getfsstat.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/thread_call.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getgid.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getgroups.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___gethostuuid.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getitimer.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getlogin.S.o
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/thread_call.c:1903:32: warning: cast to smaller integer type 'thread_call_flavor_t' from 'timer_call_param_t' (aka 'void *') [-Wvoid-pointer-to-enum-cast]
+ 1903 |         thread_call_flavor_t flavor = (thread_call_flavor_t) p1;
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/mk_timer.c.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/host.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getpeername.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getpgid.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getpgrp.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getpid.S.o
+1 warning generated.
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/host_notify.c.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/timer_call.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getppid.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getpriority.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getrlimit.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/clock_oldops.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getrusage.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getsgroups.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/sync_sema.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getsid.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getsockname.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getsockopt.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___gettid.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/sync_lock.c.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/syscall_emulation.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___gettimeofday.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getuid.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ux_handler.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getwgroups.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getxattr.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_grab_pgo_data.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_guarded_close_np.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/exception.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_guarded_kqueue_np.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___guarded_open_dprotected_np.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/task_ident.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___guarded_open_np.S.o
+[ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_entry.c.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_guarded_pwrite_np.S.o
+[ 72%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_guarded_write_np.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_guarded_writev_np.S.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_hash.c.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_importance.c.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___identitysvc.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___initgroups.S.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_init.c.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___ioctl.S.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_kmsg.c.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___iopolicysys.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_issetugid.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kas_info.S.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_mqueue.c.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kdebug_trace64.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kdebug_trace.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kdebug_trace_string.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kdebug_typefilter.S.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_notify.c.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kevent64.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kevent_id.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kevent_qos.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kevent.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kill.S.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_object.c.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_port.c.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kqueue.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kqueue_workloop_ctl.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___lchown.S.o
+[ 73%] Building ASM object src/external/xnu/dar

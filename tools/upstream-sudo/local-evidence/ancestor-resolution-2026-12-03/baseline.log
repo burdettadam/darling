@@ -1,0 +1,46 @@
+FAIL selected ancestor survives pathname replacement
+PASS the scheduled native boundary was exercised exactly once
+PASS returned object is held close-on-exec without a data-read grant
+FAIL case lookup scans the held ancestor after replacement
+PASS the scheduled native boundary was exercised exactly once
+PASS returned object is held close-on-exec without a data-read grant
+FAIL renamed or reused caller dirfd remains the selected base
+PASS the scheduled native boundary was exercised exactly once
+PASS returned object is held close-on-exec without a data-read grant
+FAIL renamed or reused caller dirfd remains the selected base
+PASS the scheduled native boundary was exercised exactly once
+PASS returned object is held close-on-exec without a data-read grant
+FAIL renamed cwd remains the selected base
+PASS the scheduled native boundary was exercised exactly once
+PASS returned object is held close-on-exec without a data-read grant
+FAIL readlink reads the held symlink after replacement
+PASS the scheduled native boundary was exercised exactly once
+PASS returned object is held close-on-exec without a data-read grant
+FAIL final nofollow returns the selected symlink after replacement
+PASS the scheduled native boundary was exercised exactly once
+PASS returned object is held close-on-exec without a data-read grant
+FAIL long-link reread retains the selected link after replacement
+PASS the scheduled native boundary was exercised exactly once
+PASS returned object is held close-on-exec without a data-read grant
+FAIL final component returns the object selected during the walk
+PASS the scheduled native boundary was exercised exactly once
+PASS returned object is held close-on-exec without a data-read grant
+FAIL fast-path diagnostic rejection retains the operation's guest root
+PASS the scheduled native boundary was exercised exactly once
+PASS returned object is held close-on-exec without a data-read grant
+FAIL case-matched absolute guest symlink uses the held selected link
+FAIL returned object is held close-on-exec without a data-read grant
+PASS parent traversal remains clamped at the selected guest root
+PASS returned object is held close-on-exec without a data-read grant
+FAIL parent collapse cannot erase a missing ancestor
+FAIL parent collapse cannot erase a non-directory ancestor
+FAIL dot and trailing slash retain the native directory requirement
+FAIL parent collapse cannot erase ordinary native search denial
+PASS pathname-only creation expansion keeps its existing missing-path behavior
+FAIL selected-object stat failure is explicit
+FAIL held-link read failure is explicit
+PASS success and failure leave no parent, root or selected-link descriptors
+FAIL a sibling sharing the prefix text keeps native absolute-link semantics
+FAIL returned object is held close-on-exec without a data-read grant
+PASS the complete control retains no native descriptors
+RESULT 45 checks, 20 failures; ordinary host controls only

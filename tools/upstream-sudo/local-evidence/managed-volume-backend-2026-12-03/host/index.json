@@ -1,0 +1,19 @@
+{
+  "files": {
+    "frozen-files.json": {
+      "bytes": 2358,
+      "sha256": "316fa9d7fbc150ec8bf2a8169449181dfad09d386772422c96ec727e9194e4ef"
+    },
+    "host-controls-receipt.json": {
+      "bytes": 1257,
+      "sha256": "5cb34200e04f6d2f9064780b21fdac8ec8a8c24cac5b417ad6b7d2b19c497787"
+    },
+    "host-controls.log": {
+      "bytes": 8569,
+      "sha256": "7d07f9460b4cf31cca1656acd73ef11f4a320c60bb3ce54d5517e6cfe0d82bef"
+    }
+  },
+  "guest_qualified": false,
+  "kind": "managed-volume-backend-host-evidence",
+  "native_execution_performed": false
+}

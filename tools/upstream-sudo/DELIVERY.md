@@ -31,6 +31,36 @@ python3 tools/upstream-sudo/delivery.py rehearse-files \
   --stage "$SUDO_DARLING_EXPERIMENT/sudo-system-stage"
 ```
 
+Before building a system stage, inspect the commands that start the
+existing guest prefix with the following host-only check.
+
+```sh
+python3 -I -B tools/upstream-sudo/delivery.py inspect-startup \
+  --runtime-root "$DARLING_ROOT"
+```
+
+DarlingServer starts `/sbin/launchd`, which runs `/bin/launchctl` to bootstrap
+services. The launcher waits for `/usr/libexec/shellspawn` before sending a
+command. The installed `org.darlinghq.shellspawn.plist` must match the job
+definition in `src/shellspawn` before staging. The
+[contract runner](contracts/run-contract.sh) uses `/bin/sh`, and
+[normal delivery](run-delivery-runtime.py) starts each prefix with
+`/usr/bin/id`. Before applying the system stage, the runner reads the
+existing prefix state with `/bin/cat` and `/usr/bin/stat`. All seven programs
+must have execute bits and load libSystem.B. The check also requires libbsm.0
+for launchd, libxpc, CoreFoundation and libedit.3 for launchctl, and
+libncurses.5.4 for the shell. The installed guest tree must
+also contain the loader and transitive libraries.
+The check resolves guest links within that tree and uses the package
+inspector's image checks for commands, dyld and pinned guest libraries.
+Each such library must be a Mach-O dylib with the requested install name,
+including those loaded through other libraries. Missing or mismatched
+inputs produce a nonzero exit. The check never runs these commands. Service
+configuration and actual startup still require guest validation. The full
+inspection records this separate inventory in `startup_dependencies`
+so files in the later sudo stage cannot mask a missing startup input.
+The standalone check does not establish guest execution or qualification.
+
 `inspect` emits a JSON receipt and returns nonzero when required delivery
 inputs are absent. It checks normal paths and modes, every staged signed Mach-O
 image, installed guest files from the input receipt, and the transitive load
@@ -239,13 +269,19 @@ the universal structures documented in LLVM's public
 it performs no instruction-level inspection. Implementation and fixtures were written for
 this recipe without copied third-party implementation or restricted sources.
 
-`python3 tools/upstream-sudo/tests/delivery.py` runs 19 host tests covering both
+The system-stage dependency walk follows `LC_LOAD_DYLINKER` separately
+from library loads. Each dynamic executable must name `/usr/lib/dyld`.
+The inspector resolves that file inside the guest, records its digest
+and checks its Mach-O type and `LC_ID_DYLINKER`. Duplicate commands or
+commands on the wrong image type block delivery.
+
+`python3 tools/upstream-sudo/tests/delivery.py` runs 26 host tests covering both
 configure layouts, immutable build/signing inputs, dependency and service
 omissions, guest absolute symlinks, mode checks, thin/universal image bounds,
 complete-file hash binding, malformed images, preservation
 and rollback. Their synthetic images and PAM files are test data only.
 
-The registered `upstream_sudo_delivery_transaction` runs 23 additional host and
+The registered `upstream_sudo_delivery_transaction` runs 24 additional host and
 CTest-discovery controls, including original inode/hardlink/xattr restoration,
 interrupted installation, preservation after edits, and all 24 reused normal-path
 cases for each scenario. Inventory controls reject coherently rewritten signed

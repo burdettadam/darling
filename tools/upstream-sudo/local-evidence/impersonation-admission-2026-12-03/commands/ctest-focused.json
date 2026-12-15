@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest",
+    "--test-dir",
+    "/workspace/scratch/4f20db6481f9/kernel-async-cmake/build",
+    "--output-on-failure",
+    "-V",
+    "-R",
+    "^darlingserver_(thread_registration|ordinary_lifetime|ordinary_lifetime_scheduler|impersonation_admission|machport_admission|microthread_migration|kernel_cleanup|kernel_async|exec_attempts)$"
+  ],
+  "environment": {},
+  "exit_code": 0,
+  "seconds": 4.973244823999266
+}

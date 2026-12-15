@@ -1,0 +1,6 @@
+[ 25%] Building C object CMakeFiles/Sibling.dir/fixture.c.o
+[ 50%] Building C object CMakeFiles/Child.dir/fixture.c.o
+[ 75%] Linking C shared library Child
+[100%] Linking C shared library Sibling
+[100%] Built target Child
+[100%] Built target Sibling

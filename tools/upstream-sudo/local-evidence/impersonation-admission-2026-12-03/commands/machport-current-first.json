@@ -1,0 +1,9 @@
+{
+  "command": [
+    "bash",
+    "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+    "machport_admission"
+  ],
+  "exit_code": 1,
+  "seconds": 2.676528463001887
+}

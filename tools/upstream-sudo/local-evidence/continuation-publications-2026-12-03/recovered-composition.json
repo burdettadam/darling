@@ -1,0 +1,12 @@
+{
+  "repository": "burdettadam/darling",
+  "branch": "work/sudo-metadata-exec-batch",
+  "previous": "2ca800ab181e1a83ee18d3f817f53e11f1acf917",
+  "published": "b8da1e428ec46a0588d311445be9c7593b5fba38",
+  "tree": "48a65b4d5dfa719ce8287afba1c6e401848b1921",
+  "exact_tree_verified": true,
+  "local_head_reconciled": true,
+  "source_and_tests": "tools/upstream-sudo/RECOVERED-COMPOSITION-2026-12-03.md",
+  "update_method": "connector expected_sha lease; force false",
+  "protected_refs_changed": false
+}

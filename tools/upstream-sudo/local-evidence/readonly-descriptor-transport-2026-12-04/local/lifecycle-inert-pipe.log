@@ -1,0 +1,21 @@
+PASS: both inert endpoints are close-on-exec
+PASS: only an inspected writer of the pinned pipe matches
+PASS: an unrelated real pipe cannot match the retained identity
+PASS: invalid-direction inspection preserves its output
+PASS: native aliases share pipe identity with independent descriptor flags
+PASS: managed-source dup2 preserves the captured endpoint object
+PASS: native-source dup2 retires only its replaced alias without revoking surviving writers
+PASS: the inert writer supplies no native file data capability
+PASS: one remaining native alias prevents hangup
+PASS: closing the final writer produces kernel hangup
+PASS: queued SCM_RIGHTS retains a writer after its sending descriptor closes
+PASS: received kernel object remains valid while the old numeric FD names unrelated state
+PASS: the received writer pins the lease for its operation
+PASS: closing the received writer releases the queued lifetime reference
+PASS: discarding an undelivered rights packet releases its writer
+PASS: retiring the reader revokes the endpoint despite a still-live foreign writer
+PASS: a native child holder keeps an inherited writer alive
+PASS: actual holder death closes its final writer without guessing a PID lifetime
+PASS: native pipe allocation failure leaves an existing output writer unchanged
+PASS: all native test endpoints return to the descriptor baseline
+inert pipe controls: 20 checks passed

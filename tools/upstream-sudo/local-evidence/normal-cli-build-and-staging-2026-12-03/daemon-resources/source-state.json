@@ -1,0 +1,1008 @@
+{
+  ".": {
+    "head": "a42a3ddc9310b538eb83234e76d61830bbd91387",
+    "tree": "ae65fac6d1916a18b34112675ebea02fa66a5345",
+    "scopes": [
+      "tools/upstream-sudo/run-local-checks.py",
+      "CMakeLists.txt",
+      "cmake",
+      "tests/guest-metadata-declarations.py",
+      "tests/framework-resource-metadata.py",
+      "tests/installed-library-metadata.py",
+      "tests/framework-install-ownership.py",
+      "tests/image-generation-authority.py",
+      "tests/guest-metadata-payloads.py",
+      "tests/direct-uninstall.py",
+      "tests/package-metadata.py",
+      "tests/package-metadata-triggers.py",
+      "tests/image-generation.py",
+      "tests/complete-image-envelope.py",
+      "tools/install",
+      "tools/upstream-sudo/image-generation-native",
+      ".github/workflows/native-generation-fid.yaml",
+      "tools/debian",
+      "debian",
+      "tests/shutdown-user-bounded.py",
+      "tools/uninstall",
+      "tools/shutdown-user.sh",
+      "src/launchd/CMakeLists.txt",
+      "src/launchd/man/launchctl.1",
+      "src/launchd/man/launchd.8",
+      "src/launchd/src/CMakeLists.txt",
+      "src/launchd/support/CMakeLists.txt",
+      "src/PlistBuddy/CMakeLists.txt",
+      "src/PlistBuddy/PlistBuddy.8",
+      "src/eventmonitor/CMakeLists.txt",
+      "src/eventmonitor/org.darlinghq.eventmonitor.plist",
+      "src/prefsd/CMakeLists.txt",
+      "src/prefsd/org.darlinghq.prefsd.plist",
+      "src/runningboardd/CMakeLists.txt",
+      "src/runningboardd/com.apple.runningboard.plist",
+      "src/usernoted/CMakeLists.txt",
+      "src/usernoted/com.apple.usernoted.plist",
+      "src/mediaremoted/CMakeLists.txt",
+      "src/mediaremoted/com.apple.mediaremoted.plist",
+      "src/startup/CMakeLists.txt",
+      "src/startup/binfmt/darling-host.conf.in",
+      "src/shellspawn/CMakeLists.txt",
+      "src/shellspawn/org.darlinghq.shellspawn.plist",
+      "src/startup/mldr/CMakeLists.txt",
+      "src/tools/CMakeLists.txt",
+      "src/vchroot/CMakeLists.txt",
+      "src/CMakeLists.txt",
+      "src/native/CMakeLists.txt",
+      "src/duct/src/CMakeLists.txt",
+      "src/launchd/liblaunch/CMakeLists.txt",
+      "src/lib/libdiskunlock/CMakeLists.txt",
+      "src/lib/system/dnssd/CMakeLists.txt",
+      "src/libcache/CMakeLists.txt",
+      "src/libgcc/CMakeLists.txt",
+      "src/libm/CMakeLists.txt",
+      "src/libsystem_coreservices/CMakeLists.txt",
+      "src/libsystem_featureflags/CMakeLists.txt",
+      "src/networkextension/CMakeLists.txt",
+      "src/quarantine/CMakeLists.txt",
+      "src/sandbox/CMakeLists.txt",
+      "src/libScreenReader/CMakeLists.txt",
+      "src/libquit/CMakeLists.txt",
+      "src/libsysmon/CMakeLists.txt",
+      "src/xcselect/CMakeLists.txt",
+      "src/xtrace/CMakeLists.txt",
+      "src/libDiagnosticMessagesClient/CMakeLists.txt",
+      "src/libIOReport/CMakeLists.txt",
+      "src/libLaunchServicesSupport/CMakeLists.txt",
+      "src/libMobileGestalt/CMakeLists.txt",
+      "src/libcompression/CMakeLists.txt",
+      "src/libpmenergy/CMakeLists.txt",
+      "src/libsandbox/CMakeLists.txt",
+      "src/libsystemstats/CMakeLists.txt",
+      "src/frameworks/CMakeLists.txt",
+      "src/frameworks/System/CMakeLists.txt",
+      "src/frameworks/System/Info.plist",
+      "src/frameworks/CoreServices/CMakeLists.txt",
+      "src/frameworks/CoreServices/Info.plist",
+      "src/frameworks/CoreServices/SystemVersion.plist.in",
+      "src/frameworks/CoreServices/SystemVersionCompat.plist.in",
+      "src/frameworks/CoreServices/src/AE/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt",
+      "src/frameworks/CoreServices/src/CarbonCore/Info.plist",
+      "src/frameworks/CoreServices/src/DictionaryServices/Info.plist",
+      "src/frameworks/CoreServices/src/Metadata/Info.plist",
+      "src/frameworks/CoreServices/src/SearchKit/Info.plist"
+    ],
+    "files": {
+      ".github/workflows/native-generation-fid.yaml": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "edd033e401df8d6ee12dced46b4b8736faa2040038d3dfcadc832dde6aebed4e"
+      },
+      "CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f4a991fe8af315dea51c0efb499905e3ca6a7df19691074b9fc164609129bc81"
+      },
+      "cmake/FindFFmpeg.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "55b4dfd2c108711be143c77d7196b1ffc383f139bcacd285a4cded73ccb912da"
+      },
+      "cmake/FindPulseAudio.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2a6f839aa5eada78f870ffebf491ed75143fb7577939d9f213408cdf0d575b4b"
+      },
+      "cmake/FindSetcap.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "72b83d0daed3a940eb3cf58e50a43a9cedaab21f6b0e0fc42c1893d983eb012b"
+      },
+      "cmake/InstallSymlink.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+      },
+      "cmake/MacroEnsureOutOfSourceBuild.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "127a9c177f1b592ed7678c829b8d726dba88e1c6c5f677021fe8ffe90ee45386"
+      },
+      "cmake/PipeWire.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d3b98d13b008dac331ef41824d0e4fc78c4acace77c2441d593f56d80e1e4361"
+      },
+      "cmake/architecture.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2abe005fa61013eeeeb01d1abf7eb98be86b82e38fe5935df16a5b69eaa06973"
+      },
+      "cmake/clang_version_check.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "abfd9d28ee7ffa760e96dca923eeceb2f5ff7f94a9397a9f9a32d5db3721d30a"
+      },
+      "cmake/compiler_include.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "961a05e8f24df02b386204d4d7a7334e667ba3d591eac3a55286da6665312303"
+      },
+      "cmake/create_symlink.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a6d4b43b0a28257aa56dfc75cf0be16cfc47660d7f8812dd14b8f3c67fd3cd52"
+      },
+      "cmake/darling_android.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "34955b61a65eee884f5868e5ef7b5d7e43887e89b1fcaa4e284fe44abc38e8b7"
+      },
+      "cmake/darling_bundle.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5a57e8eacd7d42e8f77f28e080ac153ce3379ddb671aab8f84882dcdcf5a552e"
+      },
+      "cmake/darling_complete_image.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+      },
+      "cmake/darling_exe.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "39162f311ba7f569531981470eae7bf5291e8eda7dc39fec0bbc7e411e144adb"
+      },
+      "cmake/darling_framework.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6cbda92b799795f3e68439360fa4f06e9729736871412b74c5b9be193fd9af21"
+      },
+      "cmake/darling_framework_ownership.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5fd0d7978b3115b6eaedaaa3b5dae1e375a7dca85bcd5e8c4d3dfaae3a266b38"
+      },
+      "cmake/darling_guest_metadata.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+      },
+      "cmake/darling_install_library.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "280850c607ad2378162768a83b24e176a5ce83dd451da391354bcd3512cda82f"
+      },
+      "cmake/darling_lib.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "62e94322d55175ea062b81eec5c142146acf1b3810a7a1ecffce8e7fcdae6752"
+      },
+      "cmake/darling_library_directories.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "22f42e1bc5aa1220fff8ea9ddda8cdf09386bd75b109727a5188515bb4c5457c"
+      },
+      "cmake/darling_open_source_sdk.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7da0f2ac71d6fa5292a6354457d89fa86ff2f4603b13fa95c01095936ebaff65"
+      },
+      "cmake/darling_parse_components.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d807540d7c13b57ff58de8c4b1b203cbc2eebcfcb4ee80b5c7dd015f633354c8"
+      },
+      "cmake/darling_prefpane.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bccad57ceaae964dd8a432995956cc2415edb2a50c77a3262fad01587fa417b4"
+      },
+      "cmake/darling_static_lib.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "08bb09ccaa3afebf92b6d381b6b3003bb08b8a8e0a8596162cbc3ad8f3b707cf"
+      },
+      "cmake/darling_sudo_provider.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "dcaaad0491fe35131b065ee3513cea96bec33276e55c00426b918ac7de4b1b0e"
+      },
+      "cmake/darling_swift.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "aa40217a4988fb84cc4c1202ec90de6751b96b9a5ca820ad3399eb893fc283b2"
+      },
+      "cmake/dsym.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "18aa087de570a60b2ec683dda4f36f3295c01c5e38e90867bd81ae036ff9c040"
+      },
+      "cmake/guest-metadata-payloads.md": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "af5c68fd2aa92f25bc7f71b72f02321a44f6fc1fa8b2bff1bb904394c220209f"
+      },
+      "cmake/guest-metadata-payloads.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+      },
+      "cmake/guest-metadata.md": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2d46a49d367fba9dae2234a171554a1aa1ae42106d7371f06416bf6abb308a09"
+      },
+      "cmake/mig.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d935391cae420a2786cb423730489ee4ed8a69b3cb82f87a1b444f974e00dfbb"
+      },
+      "cmake/pyc.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0e2d4eb170efb533d82450a3b5c02b1d60be5433917531e56a2d92889b678fd5"
+      },
+      "cmake/setcap.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fd52f7ad0079865f4f1af4c09771862d2f267a9417bb1f93b8cb4db28f3b5a03"
+      },
+      "cmake/swift_dylib_map.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bcb024e4572d39384ea982d1478cae46a277900182bedbfadfe9d738009bbd4a"
+      },
+      "cmake/swift_toolchain.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cc0ef789bcdb37101705943ff4e588f84c3411f8fd87c08c9acc93415619c635"
+      },
+      "cmake/use_ld64.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "84e4f48125df773500ae81efccf9b96114ed1f9117bd175102f6c8f479ac99d7"
+      },
+      "cmake/versioner.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "26c21e43f37bb39a4a928965af17bd7b2042339029b1e861277bc5aa986e83ae"
+      },
+      "cmake/wrap_elf.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "beba6147fe375c9e4a29467be7ce17eb60481c0cac443f5b05933b8d63bcb71a"
+      },
+      "cmake/xcproj.cmake": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cfa5250d2e426fd69ab08f575592b2acad4f28440760663c24fcd7191eb84af6"
+      },
+      "debian/compat": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469"
+      },
+      "debian/control": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "eefa02954a3281c04f86df8e4e9fc520a20428bd9a2573633a6a610065f5536f"
+      },
+      "debian/copyright": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f67955decd343f3b86815f547d54f984de188dc60924e7604183a597d89be9a9"
+      },
+      "debian/darling-cli-devenv-gui-common.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7d608f5ecd4fb46a2154e89ce42f059a667bb01d56ff9150b312ec614dd1645f"
+      },
+      "debian/darling-cli-devenv-gui-stubs-common.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "da3d4480503d85e1483f520d3f728cfc5e087fa5bb9bd51f3590f7e18488b2d6"
+      },
+      "debian/darling-cli-devenv.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "96bb7912daf3c8f6360fade70b084c2e6d4bc3154fd1da8a43cbe1d8f59e2132"
+      },
+      "debian/darling-cli-extra.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "404faae99364c5bf34c0abaf453d32eadb36c75d905605ae56e6b1d13d729c50"
+      },
+      "debian/darling-cli-gui-common.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7d0296430c3d33d85f4822dce7b665659fcf85fba51c7ddcfd3397c6a4dcc284"
+      },
+      "debian/darling-cli-python2-common.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c7eb1987a1303491fe88b24d9b515734e2c43793fdb82565db3f2c1f8fcbc75b"
+      },
+      "debian/darling-cli.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "33992d385983f10dfae94b5f641bf069391774afbd9009ff87628eda90ac419c"
+      },
+      "debian/darling-core-native.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cc08ceab90bcf9bb07ca90268c7acb2163faeaddde2951b5c54d8a75ead86c32"
+      },
+      "debian/darling-core.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "58f00b2eca009cda207a4bcc3e7366667821a49e5f87075de544afa901d24e7b"
+      },
+      "debian/darling-core.postinst": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9062e4824f97550dbecdd4cb6dfb25cc7a29bc1c07d8ff60341d90baadea71c1"
+      },
+      "debian/darling-core.postrm": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7803e3209a9548f38c3f5db3e04efc87118ef3c6f650a0e751b2d4bb0e693e7f"
+      },
+      "debian/darling-core.prerm": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "366070e8eb8508d4d27f119430cb74f458a15da0d31818a4f26e6567bbd3e3b9"
+      },
+      "debian/darling-core.triggers": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b56fba0357a47b9efb739d564c7c4d1d72bea8cce7b1e520a0bf8be2beec9622"
+      },
+      "debian/darling-ffi.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "02b5a604aae5efab663123baf44cf71a56546192d7b56790e635a397be8ee59a"
+      },
+      "debian/darling-gui-stubs.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0ff2aacb753f3dfd47c82f7908d17132c24b33969dcdd75f26ce01bacf165625"
+      },
+      "debian/darling-gui.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c1a189749ab902d845ec826076005ebde517e32a83e281191acb4726427a942b"
+      },
+      "debian/darling-iokitd-cli-devenv-gui-common.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "117db3ec55fa0e5ced99cd0069874559f57d956f9bfa4bdedc8d5c2b78fc5e41"
+      },
+      "debian/darling-iokitd.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "dd3ac4b85027b37e986316e6d5eab8ab8b2f994bf160dfd713eb30acbd096914"
+      },
+      "debian/darling-iosurface.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bbb783c5a2f202c3ec3135c56a05dee1a06e77427c87b925963686d2a2c58a1a"
+      },
+      "debian/darling-jsc.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6ab456bd7b1a5255a657898b3153468ffed63c2371bf7a91461336479b49481e"
+      },
+      "debian/darling-perl.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f5a4630f83f323fdabc4f0de4467f3496f1559fb158ad39766d36f52e13bd195"
+      },
+      "debian/darling-pyobjc.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7119f09b75a09604e03cf7986ee77d9d3a952ed4e9f6c8d0568c3349a8f728a1"
+      },
+      "debian/darling-python2.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2aa2ebc60d4798b6870a8f8a56213b978ab1ac59085e4f3f35498b6663a9f8ab"
+      },
+      "debian/darling-ruby.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1e19780113db047edabb98fb77ed9afad930d0d5a028418f8e196a69b3aae8ac"
+      },
+      "debian/darling-system.install": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cf88ecb547ab56dcd20d6427dde83a28a90a9bf7029663910b265475770aa44f"
+      },
+      "debian/darling.lintian-overrides": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "dea235769ea2d5f8f715c6c6649f07b34f30898f0c1eeb5cc61327c117be68e0"
+      },
+      "debian/rules": {
+        "kind": "file",
+        "mode": 493,
+        "sha256": "cdb3dc296dd5a4b12eefd4072c67368284f9161a5d98c18469a1f792dcdc93e9"
+      },
+      "debian/source/format": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a"
+      },
+      "src/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e31618bd83768f6a74531d572f9a139762bb3974a467e2dfc73a365f461d8322"
+      },
+      "src/PlistBuddy/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fcb8a9334302e150bbcc1dec4b969d76aa195f200e39425323dfab1faa7dd478"
+      },
+      "src/PlistBuddy/PlistBuddy.8": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5dbb9c74dcac4992a6773f5fdb0e007845207718d85e059791041775352500e1"
+      },
+      "src/duct/src/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0f65085cc488a8e718107a5ca9c3c5532ae632a0127aa938bb45c507f6244025"
+      },
+      "src/eventmonitor/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "50569d9a6216c17e6e971f600383dc7861ac9fd4466bfd7750546a4a22c668f7"
+      },
+      "src/eventmonitor/org.darlinghq.eventmonitor.plist": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a51178c35695cf9f16fa5e9797bea180bbfb9d926b6110efdbcb9dca188e1b85"
+      },
+      "src/frameworks/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "194c331dd6872db01b1c05fc3bad1f0f58a11380a5504047cb1bfd2c0404e4ef"
+      },
+      "src/frameworks/CoreServices/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d8e870d050e357cdc2f9c2f5a027da0e04b52a4d5ca6566dfe3e84b07a541104"
+      },
+      "src/frameworks/CoreServices/Info.plist": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5f74d1cc4e3a26be9c53bd58440c67391aba0739c74a8aa8b05d17928bf23d82"
+      },
+      "src/frameworks/CoreServices/SystemVersion.plist.in": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bb372ed8eb6896f867d623d1d0e723ba9c45595f366567511e124eb6984d56c2"
+      },
+      "src/frameworks/CoreServices/SystemVersionCompat.plist.in": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "83cb20e4cb9b4886464ff549b071ac89962a8f9cd8cb0caac0e814b575bc2ae2"
+      },
+      "src/frameworks/CoreServices/src/AE/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "59ecb520aa3afef6340f891e735131e7740988cbe08f7880704528c713da051f"
+      },
+      "src/frameworks/CoreServices/src/CarbonCore/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cb81cfc3e37f370a06cf7e1417ffb6ade427118a56068a41626d5707c67f66e2"
+      },
+      "src/frameworks/CoreServices/src/CarbonCore/Info.plist": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cf4826caf361026f0371f9463a7e621b2daf33bc9ee4b207c7f50961c7176f91"
+      },
+      "src/frameworks/CoreServices/src/DictionaryServices/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5004feb4bbc63861bad5154a5847b1c201762c541128a3b29f5d82d607367ce1"
+      },
+      "src/frameworks/CoreServices/src/DictionaryServices/Info.plist": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8a35c9616ee0188d9d3745f471c2925c8b23af1c7d1da30a63d708aba70e639d"
+      },
+      "src/frameworks/CoreServices/src/FSEvents/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8bba713860e34fb5edbac74b0252a1763902ddc505c5f4e7906939c28aa2dc58"
+      },
+      "src/frameworks/CoreServices/src/LaunchServices/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cadf652df29110e8d99fbd3347c519ae556001ee8ee366e3cf41bf94dbe67b56"
+      },
+      "src/frameworks/CoreServices/src/Metadata/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2a6cf1d2a6c7e3d06fc7b9c88f727ad6103bd7be8bfa58a394630b42cb5efcc7"
+      },
+      "src/frameworks/CoreServices/src/Metadata/Info.plist": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9f51632d5035de12dfc2b7d56fca5595cf861056ebfc10109ad876dba3600841"
+      },
+      "src/frameworks/CoreServices/src/OSServices/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d4b1009f0791eca3bc52f9001569ba1a7428b688716afa385362bb9642690167"
+      },
+      "src/frameworks/CoreServices/src/SearchKit/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d31fafaaf4e17bae78074b4e9a91b36ded1e70773de0d9b2f76e48c677237226"
+      },
+      "src/frameworks/CoreServices/src/SearchKit/Info.plist": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "531cd5c1d2e59cbb84a2b0f2c4e45aa4b1982cca914e7632708fe47f93ab2dee"
+      },
+      "src/frameworks/CoreServices/src/SharedFileList/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "11470d58741ca95bfeeedc08cd55c1e31a1360daa84d7212230a095b9a95cfe2"
+      },
+      "src/frameworks/System/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5d452b8f961492cb19c556656c24fedb68cd16831c9c0275b0f356dfe163fd89"
+      },
+      "src/frameworks/System/Info.plist": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cb6a4f756d9e2f4e5b7b2c2f0fea7ca24c91f5c178e7034bc5a27f40d98f7dbf"
+      },
+      "src/launchd/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e716db5f9d32dc6e5b23f813809b01b8552544b8f8d70ff640910e52dfb9bfbc"
+      },
+      "src/launchd/liblaunch/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "14061367a1d446c294ebe4fbcfcc1704f8e679e2c40a082b2062499b8d562378"
+      },
+      "src/launchd/man/launchctl.1": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2672d49176e670443dc390cad563b1cb56b30f8a02469fac6c52dff2d313d8eb"
+      },
+      "src/launchd/man/launchd.8": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2074a878e3c59cc05c2bf34be2d365adf6e10f8b49adc68ea23d68eb62c630e3"
+      },
+      "src/launchd/src/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9f199f9be51af8d8f3d833fe01b21d6799ed3387caa819f2754424d4156911ea"
+      },
+      "src/launchd/support/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1d106d3ee738f88aa7f650a3021b1d902ecc5f81430645056ef9c1b3eb01ffff"
+      },
+      "src/lib/libdiskunlock/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4e0d181d263d191eaa8af83f8086069766b4eac99befb3e4059801a8845b9582"
+      },
+      "src/lib/system/dnssd/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2324e8e49da866e27998cf24db9af0e2ab272a3b1bd86cc88bdb471bd599807b"
+      },
+      "src/libDiagnosticMessagesClient/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "00999e0a3809eaf7d7fae7e036757b9b5b23608915af2db4bfd5cd2cab1be3cd"
+      },
+      "src/libIOReport/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f05bc77dce3362353a17724ad3ef8aaac3ad44d3eac3c093788f351c31e1b81d"
+      },
+      "src/libLaunchServicesSupport/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "9e8520e301cf9c3d166c44d6a6ef3a89314018e05e5ad5d68b37ee1d14af6d25"
+      },
+      "src/libMobileGestalt/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4cbac049dcaeb05cf3045a08a824370953857963aac71dd777861521bd333f1a"
+      },
+      "src/libScreenReader/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f628f642b0ac0d1bb0b4b9e1255820bacdfdc4373d9a83a346ab0465e6542108"
+      },
+      "src/libcache/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6305eb53951fc830542565e4a7cc4240791472ff6b37ef3a0c7903718201206c"
+      },
+      "src/libcompression/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "eea39cee03e0788de063291cb64867a6fb6f8bb5488998128b86f3ec3ec9cbd7"
+      },
+      "src/libgcc/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "cac3de2c12a939a1a92fba95004baa1a9b24fa060af444e7c4184a29abdc8567"
+      },
+      "src/libm/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "c13e892cdc08b33b010970830546a8f95cea6700a3c142622937ae280f0d923a"
+      },
+      "src/libpmenergy/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "99dea82c0f3529f26bc8c0bda2214e905cc89de8626b40117eb1c274214b593a"
+      },
+      "src/libquit/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 493,
+        "sha256": "c03325e6cc6d90bc4c231a4988dd5d3b1206a90676e16d98500d38f471c486e8"
+      },
+      "src/libsandbox/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3bab156a902e3e731855e51c30cf3b26d3981d34d39b0c592725028cc3efa18c"
+      },
+      "src/libsysmon/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3c04304a00741496a9d298f54c3b966b411135b552e1b030b4904a7ceeb5892b"
+      },
+      "src/libsystem_coreservices/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0b52a15e1812ac760b2561738d1481a497e1885d00982299a7e990e32e74ffef"
+      },
+      "src/libsystem_featureflags/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8a6d5038f9a584968bdf80771b787b5af007de5e09f0a72ce017c46724b4be36"
+      },
+      "src/libsystemstats/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "0ef87b27ee16b242b7dc82f51f7544d5507b9bfc80197ffe25fcc92ca60dd946"
+      },
+      "src/mediaremoted/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fdc4cbc35aeead2df2d7daa35a3122eb9d374c9e33d8e8072b697c1067bfe66f"
+      },
+      "src/mediaremoted/com.apple.mediaremoted.plist": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "018fe53881b6e96022494e84db9ed9a75f29d29094b9b20c54aff668572391cd"
+      },
+      "src/native/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5d24ce8df2c0851ca9379d8167cca3dcf2b7f1a3651d1cd27f0483d98aaff9cb"
+      },
+      "src/networkextension/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a5356ae908907b471bd0891bdfbb615f8434a605a97e1a90f6f92ddcc8a13dc9"
+      },
+      "src/prefsd/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "e062492daae20eb0ce36a3658af47c1289d7f70d4657140b254946bb7b2c3660"
+      },
+      "src/prefsd/org.darlinghq.prefsd.plist": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f831b005e456cd97cda73bb103d7a2155c1f6055572355c9a45e0fd351c0d8e4"
+      },
+      "src/quarantine/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "661b03608ee82a45a6910342a7f471f82b72da42a3d302a4a031e6e2baecf60d"
+      },
+      "src/runningboardd/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fe881e77730ea1fac57ec623282c9270fc6265636f0ed2bf4c371cc258017eb9"
+      },
+      "src/runningboardd/com.apple.runningboard.plist": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7cd4890d5b2e7234c21519d956e1597071fe62f32efe854d37d723ebc58c5145"
+      },
+      "src/sandbox/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2b451c19bc63ca087f57345b23a90199fed22282d360fc5cf79af81472b3de7d"
+      },
+      "src/shellspawn/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "14ed7eef185e1d0a03a22689229e322e6cff0752731db2b6dc2b9a4adffd6e31"
+      },
+      "src/shellspawn/org.darlinghq.shellspawn.plist": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f7936f3f5363ae308412b868353ccd053d5abfdd0ad4a9d91de2486b94fad8f6"
+      },
+      "src/startup/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "4b982c6ac951263e19ad194d87488c19e6fc8cfa4f9480ebe784470445cea2de"
+      },
+      "src/startup/binfmt/darling-host.conf.in": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "432c235f2d2bd7b2e051c6c0e331cd51ea5b7f9a9621adf48ebfb6448cfeece6"
+      },
+      "src/startup/mldr/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "83b29d9c3516625dccfcdcd5541ffce8fcb758f6dbdeef5e17e079bab6e11f9b"
+      },
+      "src/tools/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ffbbab677ac302ca9b9f6b08a46d741117deb88e8a6dcedb255eafd3e00019cd"
+      },
+      "src/usernoted/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "66b0ab2893184b639e7349a2b5c972ab2ca109978f54cf2a432e6b6f8ace42df"
+      },
+      "src/usernoted/com.apple.usernoted.plist": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "77ed4b1e27a581f184eff5c5625627c1204bd896b5ba89a3e561b928a7435351"
+      },
+      "src/vchroot/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1dd1f79d58bf1426ff0496ef1452d9107f1a7026cf3fdd3f628dc180a88a8b2d"
+      },
+      "src/xcselect/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fad085ad30adaa3061cd20505c0a5bb5b26a4bc552a9ef587b92c6de92087a4b"
+      },
+      "src/xtrace/CMakeLists.txt": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "a64524de63ebda7d7f09f8a4d63be14ae01987e1353222c2dc6cc1775e1b2bd3"
+      },
+      "tests/complete-image-envelope.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b7e504717757be98ecaf8e387f3f6f2c605a56f28eebee4847544154ac515796"
+      },
+      "tests/direct-uninstall.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d1e62d367002dc122b1d36ec48a96955108c25d71bb22bddc757014ba6025aea"
+      },
+      "tests/framework-install-ownership.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "f4a86bc1813b4fbb684b8c207184ed14fd2dd84d3aa241e4b36488c6cb24c9ec"
+      },
+      "tests/framework-resource-metadata.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2298b28d49e9e0f065d5f05e5ed773941a27f7551efe03a490682439f6c4ce37"
+      },
+      "tests/guest-metadata-declarations.py": {
+        "kind": "file",
+        "mode": 493,
+        "sha256": "ba907a6aa2a5772a607483d3778075b2e2db2e457e14755df4346a1944ddb8f8"
+      },
+      "tests/guest-metadata-payloads.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "1e0b034c69347e9109af81e594f2430028f8ed1591420b1ad90cb37dab751759"
+      },
+      "tests/image-generation-authority.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "85ac8349d574b04b8aca105c316f0b34fc8b732df42ff16954165de94ebf86bf"
+      },
+      "tests/image-generation.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4"
+      },
+      "tests/installed-library-metadata.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "5ae445c69285a1b0c71e913d010bd2efe75790bc539cb4eeaae8d40cde9eb4b7"
+      },
+      "tests/package-metadata-triggers.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "698f11138a6b987ee250d5378fe6b57798ec4a35a1b728d453e4a4068a8965b2"
+      },
+      "tests/package-metadata.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "182cd7f3e599c1ffdcdc3e64f692565d590eef7df8a2729651626fbdcecf0189"
+      },
+      "tests/shutdown-user-bounded.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "06a9526eeda13daa4e062359e8187701c7ff32b393cf3b2303fac34b82995af0"
+      },
+      "tools/debian/finalize-guest-metadata.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7ec37fdbca9a03e1b0041b89eb60b5e610495d6e96f6a867a68db5534b2f4bb9"
+      },
+      "tools/debian/guest-metadata.md": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7f0ca656d6a9faf4c9226d5fd46f3462236acdb78a4e96656576a67c9d63a033"
+      },
+      "tools/debian/make-deb": {
+        "kind": "file",
+        "mode": 493,
+        "sha256": "4d6157c7c61f4758a825123687108c3b23d89ccb8dc598c93c843208b6b95c80"
+      },
+      "tools/debian/make-shlibdeps": {
+        "kind": "file",
+        "mode": 493,
+        "sha256": "568acba2de297783ab4400136927814d7d79212e61cf0c132930afe78c172179"
+      },
+      "tools/debian/make-shlibdeps-file": {
+        "kind": "file",
+        "mode": 493,
+        "sha256": "7f4f1f89c0826d9f5979e53fe9fd416913d320cfcfd9ffbb557fa2e8cefe798a"
+      },
+      "tools/debian/ppa-build-source": {
+        "kind": "file",
+        "mode": 493,
+        "sha256": "7db80c14d9c639480fee4ccc4f1b965f9694dfdbb4602bc55d914ded9f217b00"
+      },
+      "tools/install/complete-image-coverage-2026-12-03.json": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "165951bf54a872aa18b0cd6fe48d5edaba86a7d55a5f925b3ceb758cadee4be8"
+      },
+      "tools/install/complete-image-coverage-2026-12-03.md": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "bc31e10d206e6b27075b05bab9c12c06d0e60381f5b635bcbc35545482f06c9c"
+      },
+      "tools/install/complete-image-envelope.md": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "7dda71a510d31abb23ceb30ce340e88691ec71b702d433e986a2d38ff53e1944"
+      },
+      "tools/install/complete-image-envelope.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+      },
+      "tools/install/daemon-resource-metadata.md": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "10fccf29706759e147794fe99b0f968ca67c7c52d908b8ada51db18b2af16a0b"
+      },
+      "tools/install/direct-tool-metadata-policy.md": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "3c378e85086ea08f8f1599734620c9ee4d5e440b156d503e6f9ba62b485f7d7e"
+      },
+      "tools/install/framework-install-ownership.md": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "52a42e12706bff95c3358affcdd0054ffa00f83a29941cda04779181d46d76aa"
+      },
+      "tools/install/framework-resource-metadata.md": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "d90791b57284a25a9383527f231b3b468adadfb30221fea6b8c0937236e93a17"
+      },
+      "tools/install/image-generation.md": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "57842042aa63ce0be2dc03ad2ee42f2b3487016e51def972b371d146a8cb4657"
+      },
+      "tools/install/installed-library-metadata.md": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "aaad8b296fd752ba1318f6a7d2a17b52e3780fe7909ccc7bd74490aa5380959b"
+      },
+      "tools/install/normal-image-ancestor-policy.md": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "b09cbd524b0d3559f374c2b3eec020ccbf379828fb3c86a61ed3b4965ec4b702"
+      },
+      "tools/install/publish-image-generation.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+      },
+      "tools/shutdown-user.sh": {
+        "kind": "file",
+        "mode": 493,
+        "sha256": "e5780ec14b79414798808791844c336959bfe5f6bf7aa3937b52c295fe031a3b"
+      },
+      "tools/uninstall": {
+        "kind": "file",
+        "mode": 493,
+        "sha256": "e98b962ddbb5a48c8db030f2efd0bcf1c2ad2d91b334cf6b4482a36f7c7f99c2"
+      },
+      "tools/upstream-sudo/image-generation-native/README.md": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "ad8f5da7bf0c5b989d3b329689d0517255ee7c36b75698f904270d59e5e035aa"
+      },
+      "tools/upstream-sudo/image-generation-native/native.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "6d997778d80b17d184aa123b3f0fd9d3f2c6d8631be66c7d991ba405e57f4b10"
+      },
+      "tools/upstream-sudo/image-generation-native/run.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "fef6ed1baabf4ee45608f7c164ea6051538000ab7b9a663408ab71e21ef6dfac"
+      },
+      "tools/upstream-sudo/image-generation-native/spec.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "856ea33b47d2fc61e3a32f3d1b66ce6af074e57320748d46539c53d9c6f19892"
+      },
+      "tools/upstream-sudo/image-generation-native/tests.py": {
+        "kind": "file",
+        "mode": 420,
+        "sha256": "2819994b0287a1dfcaa35b1a03ebfbe05f6422aa8026bb1ac353e7c3dd38441b"
+      },
+      "tools/upstream-sudo/run-local-checks.py": {
+        "kind": "file",
+        "mode": 493,
+        "sha256": "e2955b720f59101e1718624fc1e23e5b7cc29c67493d535a2805f693d57edf8b"
+      }
+    }
+  }
+}

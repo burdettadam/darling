@@ -1,0 +1,16 @@
+{
+  "time_utc": "2026-12-03T19:11:40.163177+00:00",
+  "method": "GNU find -P with explicit fresh guest lower; no symlink traversal",
+  "lower": "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/stage-normal-cli-c91f648-attempt-1/usr/libexec/darling",
+  "native_objects_including_root": 11848,
+  "types_including_root": {
+    "d": 994,
+    "l": 1276,
+    "f": 9578
+  },
+  "native_owner_counts": {
+    "1000:1000": 11848
+  },
+  "matches_python_census": true,
+  "native_ownership_is_guest_policy": false
+}

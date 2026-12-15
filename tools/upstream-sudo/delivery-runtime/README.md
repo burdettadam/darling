@@ -90,6 +90,12 @@ guest `stat` observations require the intended owners and modes for account
 data, homes, normal executables, production PAM profiles, `sudo.conf` and the
 fixture entry programs.
 
+The results report compares the complete guest `stat` output byte for byte.
+On failure, it reports a row count mismatch, a missing final newline, or
+the first differing row and its affected fields. Malformed rows are flagged
+without echoing their contents. Row numbers start at one and follow the
+order in the scenario's `metadata-expected.txt`.
+
 Cleanup first stops and verifies the runtime, then restores the profile
 transactions, accounts and original system objects. It continues independent
 restoration attempts after a test failure and preserves an intervening writer's

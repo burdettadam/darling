@@ -225,7 +225,7 @@ dependencies, native install or simulated dependency success is introduced.
 ## Separate archive-derived runtime expectation
 
 The inspector projects every path in the immutable original runtime receipt,
-including all 13 mandatory `manifest.RUNTIME_FILES`, through the **selected CLI
+including all mandatory paths in `manifest.RUNTIME_FILES`, through the **selected CLI
 subset only**. This differs from the existing selected-sudo ownership checks,
 which continue to inspect the complete supplied collection for competing sudo
 payloads and parent aliases. Excluded GUI variants cannot substitute a runtime
@@ -239,7 +239,13 @@ are absent; source rules alone are not archive evidence.
 |---|---|
 | `bin/darling`, `bin/darlingserver`, guest `usr/libexec/darling/mldr`, developer `DarlingCLT/usr/bin/ld` | `core_native` / `darling-core-native` |
 | Guest `bin/sh` | `system` / `darling-system` |
-| Guest `usr/lib/dyld`, `libSystem.B.dylib`, `system/libsystem_kernel.dylib`, `system/libsystem_c.dylib` | `core` / `darling-core` |
+| Guest `usr/bin/id` from `shell_cmds` | `cli` / `darling-cli` |
+| Guest `bin/cat` from `text_cmds` | `cli` / `darling-cli` |
+| Guest `usr/bin/stat` linking to `../../bin/stat` from `file_cmds` | `cli` / `darling-cli` |
+| Guest `usr/lib/dyld`, `libSystem.B.dylib`, and the 35 required `usr/lib/system/` libraries listed in [manifest.py](manifest.py) | `core` / `darling-core` |
+| Guest `usr/lib/libc++.1.dylib`, `libc++abi.dylib`, `libobjc.A.dylib`, `libresolv.9.dylib` | `core` / `darling-core` |
+| Guest `usr/lib/libz.1.dylib` loaded by `sudoers.so` | `core` / `darling-core` |
+| Guest `usr/lib/libncurses.5.4.dylib` loaded by `bin/sh` | `core` / `darling-core` |
 | Guest `usr/lib/libutil1.0.dylib` | `cli` / `darling-cli` |
 | Guest `usr/lib/libssl.48.dylib`, `libcrypto.46.dylib` | TLS library stack under `system` and `cli`; exact owner recorded from the emitted archives |
 | Guest `usr/lib/libpam.2.dylib` | `cli_gui_common` / `darling-cli-gui-common` |
@@ -266,6 +272,22 @@ bounded program-header table coordinates. This is **header, architecture and
 type validation**, not proof of complete program integrity, successful loading,
 set-ID execution or guest credentials. The previously qualified selected sudo
 and plugin bytes retain the existing Mach-O/signing/inventory checks.
+
+After resolving aliases, the archive inspector streams the packages owning
+the seven guest startup commands, dyld and 50 required guest libraries a second time. It
+checks each terminal member against its projected metadata and digest,
+reading one image at a time with a 64 MiB per-image inspection limit.
+The `runtime_projection.guest_images` map records the x86_64 Mach-O type,
+install name and distinct dylib loads by guest path. Dylib identities must
+match the guest paths and loads must stay within the required library set.
+All seven commands must have execute bits and their required library loads.
+The original receipt and the package must both match the shellspawn job
+definition installed verbatim from the source tree.
+Each executable's `dylinker` and the packaged loader's `dylinker_id` must name
+`/usr/lib/dyld`. The [delivery checks](DELIVERY.md) apply the same rule
+to the staged sudo executables.
+These static checks leave symbol resolution, installation and execution
+for separate validation.
 
 Each projected file records its original receipt hash and the packaged hash.
 The receipt lists all differing paths and binds the original receipt digest.

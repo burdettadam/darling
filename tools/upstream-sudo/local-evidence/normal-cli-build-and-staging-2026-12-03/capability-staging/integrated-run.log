@@ -1,0 +1,14 @@
+test_actual_callback_preserves_unstaged_private_prefix_arguments (__main__.SetcapInstallation.test_actual_callback_preserves_unstaged_private_prefix_arguments) ... ok
+test_actual_fsevents_callback_skips_staged_capabilities_and_continues_install (__main__.SetcapInstallation.test_actual_fsevents_callback_skips_staged_capabilities_and_continues_install) ... ok
+test_callback_failure_keeps_warning_and_continues (__main__.SetcapInstallation.test_callback_failure_keeps_warning_and_continues) ... ok
+test_component_selection_preserves_callback_assignment (__main__.SetcapInstallation.test_component_selection_preserves_callback_assignment) ... ok
+test_destdir_decision_is_made_at_install_time (__main__.SetcapInstallation.test_destdir_decision_is_made_at_install_time) ... ok
+test_every_nonempty_destdir_skips_even_false_like_or_adversarial_text (__main__.SetcapInstallation.test_every_nonempty_destdir_skips_even_false_like_or_adversarial_text) ... ok
+test_explicit_empty_destdir_keeps_live_callback (__main__.SetcapInstallation.test_explicit_empty_destdir_keeps_live_callback) ... ok
+test_live_command_prefix_path_and_capabilities_are_literal_arguments (__main__.SetcapInstallation.test_live_command_prefix_path_and_capabilities_are_literal_arguments) ... ok
+test_missing_live_tool_warns_but_staging_never_invokes_it (__main__.SetcapInstallation.test_missing_live_tool_warns_but_staging_never_invokes_it) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.086s
+
+OK

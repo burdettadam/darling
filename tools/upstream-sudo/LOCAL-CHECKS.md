@@ -1,0 +1,116 @@
+# Focused local checks
+
+## Quick managed exec feedback
+
+From a root checkout on Linux, run `bash tools/upstream-sudo/initial-macho/check-fast.sh`.
+It needs Bash, GNU timeout, Python 3, Git and a host C/C++ toolchain. It runs four
+groups of host tests without fetching submodules, installing a guest or building
+the production core. A failed suite stops its group. All groups must pass.
+
+On the public fork's `work/sudo-managed-exec` branch, use `[ci exec-fast]` in
+the push's head commit message to request just these checks. Omit CI skip
+markers. The fast workflow uses the existing approval environment and a separate
+concurrency group. It cannot qualify a guest run. Keep the native observer
+and full VM checks for changes that need them.
+
+Full validation installs packages while fetching the recursive source tree
+once Git LFS is available. Four workers update disjoint batches of top-level
+gitlinks at their recorded revisions, keeping each nested tree together. The
+final recursive LFS pass and tree checks still run after all workers finish.
+The core builder reads all tracked inputs before and after compilation using
+up to four workers. Each dependency worker parses every assigned depfile and
+checks each distinct absolute prerequisite spelling once per scan. Aliases
+and relative paths in different build directories stay distinct. Inconsistent
+worker records fail the build. Look for `Core` timings in the build step log.
+The Release build omits per-rule progress messages and keeps diagnostics.
+The returning profile schedules the two selected message queue tests in the
+same build as the core. CTest still runs each contract separately.
+VM input downloads, the authority fixture build and the native Server build
+overlap. All three must succeed before the fixture runs or VM staging begins.
+While Cargo builds the probe and mount helper, the controller verifies the
+Server and stages the selected Mach-O files. Runtime library collection waits
+for both tasks to finish successfully.
+
+On runners with less than 48 GiB free before setup,
+it retains the Android and .NET cleanup step. The VM's existing free-space
+check still applies. The job summary includes available CMake configure,
+build and install times. Compare the whole core step separately since it
+also checks source inventories and packages the runtime.
+
+## Component checks
+
+Run the changed metadata, lifecycle and package preparation components without configuring or
+building the full Darling tree:
+
+```sh
+python3 -I -B tools/upstream-sudo/run-local-checks.py \
+    --cmake /absolute/path/to/cmake --output /tmp/darling-local-batch
+```
+
+The output directory must be new. Omit `--output` to create a temporary directory
+whose path is printed. The default is all four profiles, with two independent
+drivers running at once and a 60-second limit per driver. No guest, privileged
+mount, remote service, workflow or full Darling build is started.
+
+| Profile | Existing actual-implementation controls |
+| --- | --- |
+| `metadata` | CMake declarations, exact catalog/manifest generations, installed payload hashes, staged installation and component/full updates, bounded direct uninstall, complete-image generation publication in its explicitly untrusted development API |
+| `filesystem` | Server declaration snapshots and held membership, installer-bound sealed payload copies, protected-input rejection, startup references, filesystem descriptors, XNU shared pathname/access adapters and retained-object metadata queries/mutations; the development subtree authority's records, native operations, logical links, orderly resume and path bounds |
+| `exec` | Process and Thread registration ownership, partial initialization and delayed teardown, Process attempt/check-in lifecycle, prepared queue/cleanup scheduling, scoped impersonation admission and MachPort caller refusal, constructor/Call lifetime ownership, registry publication and factory unwinding, generated RPC transport, XNU exec caller, loader registration/completion |
+| `packages` | Real native archive inspection, exact lifecycle prerequisites, migration input preparation and explicit refusal to count preparation as package execution |
+
+Use repeated `--profile` options to select a smaller affected batch:
+
+```sh
+python3 -I -B tools/upstream-sudo/run-local-checks.py \
+    --profile filesystem --profile exec --cc gcc --cxx g++
+```
+
+Compiler options accept an executable name or path, not a shell command with
+flags. `--cc`, `--cxx` and `--cmake` also respect their existing build-environment
+defaults. `--sanitize` enables the selected drivers' existing ASan/UBSan modes;
+it does not invent a separate test implementation. The wrapper clears the
+startup driver's narrower mount-only selection so a full selected control
+cannot accidentally become a partial success. It also selects each driver's
+sanitizer environment explicitly. The constructor driver uses its existing UBSan
+mode by default; the registry driver follows the same selection. `--sanitize`
+selects their ASan/UBSan mode. Per-case environment
+overrides are recorded with that case. Native ucontext controls, including
+scoped impersonation, keep their existing UBSan configuration; ASan would
+require a different fiber protocol. `--jobs 1` gives serial output.
+
+The current default selects 42 standalone drivers: six metadata, ten filesystem,
+25 exec and one package driver. The filesystem authority driver runs its four
+control programs together. This driver count is separate from the complete
+composition's required individual CTest names. Python drivers run with both
+`-I` and `-B`, so isolated imports do not leave generated bytecode in the source.
+
+Each case uses its committed standalone driver directly. The wrapper introduces
+no behavioral oracle, copied production implementation or alternate test mode.
+Missing tools, absent source, compilation failure, test failure and timeout
+remain nonzero results. It preserves every test's combined output in a separate
+log and records the command, exit status, duration and log hash in `report.json`.
+Timeout cleanup terminates the driver's native process group and waits for the
+driver before continuing.
+
+## Source and tool record
+
+The report records compiler/interpreter executable paths, binary hashes and
+version output, including native `dpkg` and `dpkg-deb` when package controls run.
+`sources-before.json` and `sources-after.json` record the root
+and selected component HEAD/tree, scoped source-file hashes, file modes and
+symlink targets. New files are included before staging, including ignored new
+tests. A changed selected source or repository HEAD during the batch makes the
+overall command fail even when every individual driver exited successfully.
+
+This is a local stability record, not proof of an immutable running image or a
+reproducible complete toolchain. System headers, linker internals and arbitrary
+external symlink targets are not copied or hashed. The controls use their usual
+host boundaries, including their documented stubs and extracted production
+bodies. They do not execute the full server, establish filesystem admission,
+exercise a native guest credential transition or supply a public event fence.
+
+`full_build_executed`, `guest_executed` and `runtime_qualified` are always false.
+The local result is separate from the existing acceptance ledger. The required
+matched source build, guest regression tests and qualification gates still need
+one exact composed candidate when it is ready for that execution.

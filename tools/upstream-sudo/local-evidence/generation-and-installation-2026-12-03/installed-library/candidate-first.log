@@ -1,0 +1,539 @@
+test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries (__main__.InstalledLibraryMetadata.test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries) ... 
+  test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries (__main__.InstalledLibraryMetadata.test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries) (cli=False, x86=True, macho=True) ... FAIL
+  test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries (__main__.InstalledLibraryMetadata.test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries) (cli=True, x86=False, macho=True) ... FAIL
+  test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries (__main__.InstalledLibraryMetadata.test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries) (cli=True, x86=True, macho=False) ... FAIL
+test_actual_producer_installs_preserve_payloads_components_and_explicit_policy (__main__.InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy) ... FAIL
+test_attached_files_and_bundle_or_excluded_targets_are_rejected (__main__.InstalledLibraryMetadata.test_attached_files_and_bundle_or_excluded_targets_are_rejected) ... ok
+test_complete_child_selection_requires_its_core_directory_owners (__main__.InstalledLibraryMetadata.test_complete_child_selection_requires_its_core_directory_owners) ... FAIL
+test_complete_private_library_fixture_requires_exact_namespace (__main__.InstalledLibraryMetadata.test_complete_private_library_fixture_requires_exact_namespace) ... FAIL
+test_configuration_and_late_output_name_changes_fail_before_installation (__main__.InstalledLibraryMetadata.test_configuration_and_late_output_name_changes_fail_before_installation) ... ok
+test_directory_producer_does_not_deduplicate_foreign_or_repeated_owners (__main__.InstalledLibraryMetadata.test_directory_producer_does_not_deduplicate_foreign_or_repeated_owners) ... ok
+test_directory_selection_uses_one_explicit_core_and_native_owner (__main__.InstalledLibraryMetadata.test_directory_selection_uses_one_explicit_core_and_native_owner) ... 
+  test_directory_selection_uses_one_explicit_core_and_native_owner (__main__.InstalledLibraryMetadata.test_directory_selection_uses_one_explicit_core_and_native_owner) (component='core', macho=True) ... FAIL
+  test_directory_selection_uses_one_explicit_core_and_native_owner (__main__.InstalledLibraryMetadata.test_directory_selection_uses_one_explicit_core_and_native_owner) (component='cli', macho=True) ... FAIL
+  test_directory_selection_uses_one_explicit_core_and_native_owner (__main__.InstalledLibraryMetadata.test_directory_selection_uses_one_explicit_core_and_native_owner) (component='gui', macho=True) ... FAIL
+  test_directory_selection_uses_one_explicit_core_and_native_owner (__main__.InstalledLibraryMetadata.test_directory_selection_uses_one_explicit_core_and_native_owner) (component='iokitd', macho=True) ... FAIL
+  test_directory_selection_uses_one_explicit_core_and_native_owner (__main__.InstalledLibraryMetadata.test_directory_selection_uses_one_explicit_core_and_native_owner) (component='cli', macho=False) ... FAIL
+test_explicit_argument_parser_and_shared_path_component_validation (__main__.InstalledLibraryMetadata.test_explicit_argument_parser_and_shared_path_component_validation) ... ok
+test_explicit_component_is_independent_of_ambient_default (__main__.InstalledLibraryMetadata.test_explicit_component_is_independent_of_ambient_default) ... ok
+test_global_duplicates_and_non_directory_ancestors_remain_errors (__main__.InstalledLibraryMetadata.test_global_duplicates_and_non_directory_ancestors_remain_errors) ... ok
+test_only_real_shared_targets_are_accepted (__main__.InstalledLibraryMetadata.test_only_real_shared_targets_are_accepted) ... ok
+test_same_target_at_two_distinct_paths_does_not_infer_a_hard_link (__main__.InstalledLibraryMetadata.test_same_target_at_two_distinct_paths_does_not_infer_a_hard_link) ... ok
+test_version_chains_are_rejected_initially_and_after_the_call (__main__.InstalledLibraryMetadata.test_version_chains_are_rejected_initially_and_after_the_call) ... ok
+test_wrapper_custom_destination_and_generated_source_keep_component (__main__.InstalledLibraryMetadata.test_wrapper_custom_destination_and_generated_source_keep_component) ... ok
+
+======================================================================
+FAIL: test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries (__main__.InstalledLibraryMetadata.test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries) (cli=False, x86=True, macho=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 423, in test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries
+    project = self.configure(self.composition(cli=cli, x86=x86, macho=macho))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 115, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+Including component: core
+Including component: stock
+Including component: cli
+Including component: python
+Including component: ruby
+Including component: perl
+Including component: dev_gui_common
+Including component: dev_gui_frameworks_common
+Including component: dev_gui_stubs_common
+Including component: gui_frameworks
+Including component: gui_stubs
+Including component: system
+Including component: core
+Including component: gui
+Including component: iokitd
+Python 2 not available; bytecode compilation is disabled
+-- Could NOT find Vulkan (missing: Vulkan_LIBRARY Vulkan_INCLUDE_DIR) (found version "")
+Did not find required libraries (Vulkan and LLVM); building without Metal support
+CMake Warning at /workspace/scratch/8c7f57c41726/darling/cmake/dsym.cmake:48 (message):
+  Cannot find llvm-dsymutil, will not produce debug information
+Call Stack (most recent call first):
+  CMakeLists.txt:206 (FindDsymutil)
+
+
+-- Found Setcap: /usr/sbin/setcap
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/architecture.cmake:201 (message):
+  DARLING_ARCHS is empty; enable at least one of: i386;x86_64;arm64
+Call Stack (most recent call first):
+  /workspace/scratch/8c7f57c41726/darling/cmake/architecture.cmake:253 (_darling_normalize_archs)
+  CMakeLists.txt:212 (generate_architecture)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+======================================================================
+FAIL: test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries (__main__.InstalledLibraryMetadata.test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries) (cli=True, x86=False, macho=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 423, in test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries
+    project = self.configure(self.composition(cli=cli, x86=x86, macho=macho))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 115, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+Including component: cli
+Including component: system
+Including component: core
+Including component: stock
+Including component: cli
+Including component: python
+Including component: ruby
+Including component: perl
+Including component: dev_gui_common
+Including component: dev_gui_frameworks_common
+Including component: dev_gui_stubs_common
+Including component: gui_frameworks
+Including component: gui_stubs
+Including component: system
+Including component: core
+Including component: gui
+Including component: iokitd
+Python 2 not available; bytecode compilation is disabled
+-- Could NOT find Vulkan (missing: Vulkan_LIBRARY Vulkan_INCLUDE_DIR) (found version "")
+Did not find required libraries (Vulkan and LLVM); building without Metal support
+CMake Warning at /workspace/scratch/8c7f57c41726/darling/cmake/dsym.cmake:48 (message):
+  Cannot find llvm-dsymutil, will not produce debug information
+Call Stack (most recent call first):
+  CMakeLists.txt:206 (FindDsymutil)
+
+
+-- Found Setcap: /usr/sbin/setcap
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/architecture.cmake:201 (message):
+  DARLING_ARCHS is empty; enable at least one of: i386;x86_64;arm64
+Call Stack (most recent call first):
+  /workspace/scratch/8c7f57c41726/darling/cmake/architecture.cmake:253 (_darling_normalize_archs)
+  CMakeLists.txt:212 (generate_architecture)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+======================================================================
+FAIL: test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries (__main__.InstalledLibraryMetadata.test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries) (cli=True, x86=True, macho=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 423, in test_actual_macho_cli_and_xtrace_selection_leave_no_unselected_entries
+    project = self.configure(self.composition(cli=cli, x86=x86, macho=macho))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 115, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+Including component: cli
+Including component: system
+Including component: core
+Including component: stock
+Including component: cli
+Including component: python
+Including component: ruby
+Including component: perl
+Including component: dev_gui_common
+Including component: dev_gui_frameworks_common
+Including component: dev_gui_stubs_common
+Including component: gui_frameworks
+Including component: gui_stubs
+Including component: system
+Including component: core
+Including component: gui
+Including component: iokitd
+Python 2 not available; bytecode compilation is disabled
+-- Could NOT find Vulkan (missing: Vulkan_LIBRARY Vulkan_INCLUDE_DIR) (found version "")
+Did not find required libraries (Vulkan and LLVM); building without Metal support
+CMake Warning at /workspace/scratch/8c7f57c41726/darling/cmake/dsym.cmake:48 (message):
+  Cannot find llvm-dsymutil, will not produce debug information
+Call Stack (most recent call first):
+  CMakeLists.txt:206 (FindDsymutil)
+
+
+-- Found Setcap: /usr/sbin/setcap
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/architecture.cmake:201 (message):
+  DARLING_ARCHS is empty; enable at least one of: i386;x86_64;arm64
+Call Stack (most recent call first):
+  /workspace/scratch/8c7f57c41726/darling/cmake/architecture.cmake:253 (_darling_normalize_archs)
+  CMakeLists.txt:212 (generate_architecture)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+======================================================================
+FAIL: test_actual_producer_installs_preserve_payloads_components_and_explicit_policy (__main__.InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 233, in test_actual_producer_installs_preserve_payloads_components_and_explicit_policy
+    project = self.configure(self.composition())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 115, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+Including component: cli
+Including component: system
+Including component: core
+Including component: stock
+Including component: cli
+Including component: python
+Including component: ruby
+Including component: perl
+Including component: dev_gui_common
+Including component: dev_gui_frameworks_common
+Including component: dev_gui_stubs_common
+Including component: gui_frameworks
+Including component: gui_stubs
+Including component: system
+Including component: core
+Including component: gui
+Including component: iokitd
+Python 2 not available; bytecode compilation is disabled
+-- Could NOT find Vulkan (missing: Vulkan_LIBRARY Vulkan_INCLUDE_DIR) (found version "")
+Did not find required libraries (Vulkan and LLVM); building without Metal support
+CMake Warning at /workspace/scratch/8c7f57c41726/darling/cmake/dsym.cmake:48 (message):
+  Cannot find llvm-dsymutil, will not produce debug information
+Call Stack (most recent call first):
+  CMakeLists.txt:206 (FindDsymutil)
+
+
+-- Found Setcap: /usr/sbin/setcap
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/architecture.cmake:201 (message):
+  DARLING_ARCHS is empty; enable at least one of: i386;x86_64;arm64
+Call Stack (most recent call first):
+  /workspace/scratch/8c7f57c41726/darling/cmake/architecture.cmake:253 (_darling_normalize_archs)
+  CMakeLists.txt:212 (generate_architecture)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+======================================================================
+FAIL: test_complete_child_selection_requires_its_core_directory_owners (__main__.InstalledLibraryMetadata.test_complete_child_selection_requires_its_core_directory_owners)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 502, in test_complete_child_selection_requires_its_core_directory_owners
+    self.configure(body, expect=False, error_prefix='Complete image declarations:')
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 115, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 84, in configure
+    self.assertIn(error_prefix, result.stdout)
+AssertionError: 'Complete image declarations:' not found in '-- The C compiler identification is GNU 14.2.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\nIncluding component: cli\nIncluding component: system\nIncluding component: core\nIncluding component: stock\nIncluding component: cli\nIncluding component: python\nIncluding component: ruby\nIncluding component: perl\nIncluding component: dev_gui_common\nIncluding component: dev_gui_frameworks_common\nIncluding component: dev_gui_stubs_common\nIncluding component: gui_frameworks\nIncluding component: gui_stubs\nIncluding component: system\nIncluding component: core\nIncluding component: gui\nIncluding component: iokitd\nPython 2 not available; bytecode compilation is disabled\n-- Could NOT find Vulkan (missing: Vulkan_LIBRARY Vulkan_INCLUDE_DIR) (found version "")\nDid not find required libraries (Vulkan and LLVM); building without Metal support\nCMake Warning at /workspace/scratch/8c7f57c41726/darling/cmake/dsym.cmake:48 (message):\n  Cannot find llvm-dsymutil, will not produce debug information\nCall Stack (most recent call first):\n  CMakeLists.txt:206 (FindDsymutil)\n\n\n-- Found Setcap: /usr/sbin/setcap\nCMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/architecture.cmake:201 (message):\n  DARLING_ARCHS is empty; enable at least one of: i386;x86_64;arm64\nCall Stack (most recent call first):\n  /workspace/scratch/8c7f57c41726/darling/cmake/architecture.cmake:253 (_darling_normalize_archs)\n  CMakeLists.txt:212 (generate_architecture)\n\n\n-- Configuring incomplete, errors occurred!\n'
+
+======================================================================
+FAIL: test_complete_private_library_fixture_requires_exact_namespace (__main__.InstalledLibraryMetadata.test_complete_private_library_fixture_requires_exact_namespace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 462, in test_complete_private_library_fixture_requires_exact_namespace
+    project = self.configure(body, finalize=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 115, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+Including component: cli
+Including component: system
+Including component: core
+Including component: stock
+Including component: cli
+Including component: python
+Including component: ruby
+Including component: perl
+Including component: dev_gui_common
+Including component: dev_gui_frameworks_common
+Including component: dev_gui_stubs_common
+Including component: gui_frameworks
+Including component: gui_stubs
+Including component: system
+Including component: core
+Including component: gui
+Including component: iokitd
+Python 2 not available; bytecode compilation is disabled
+-- Could NOT find Vulkan (missing: Vulkan_LIBRARY Vulkan_INCLUDE_DIR) (found version "")
+Did not find required libraries (Vulkan and LLVM); building without Metal support
+CMake Warning at /workspace/scratch/8c7f57c41726/darling/cmake/dsym.cmake:48 (message):
+  Cannot find llvm-dsymutil, will not produce debug information
+Call Stack (most recent call first):
+  CMakeLists.txt:206 (FindDsymutil)
+
+
+-- Found Setcap: /usr/sbin/setcap
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/architecture.cmake:201 (message):
+  DARLING_ARCHS is empty; enable at least one of: i386;x86_64;arm64
+Call Stack (most recent call first):
+  /workspace/scratch/8c7f57c41726/darling/cmake/architecture.cmake:253 (_darling_normalize_archs)
+  CMakeLists.txt:212 (generate_architecture)
+
+
+-- Configuring incomplete, errors occurred!
+
+
+======================================================================
+FAIL: test_directory_selection_uses_one_explicit_core_and_native_owner (__main__.InstalledLibraryMetadata.test_directory_selection_uses_one_explicit_core_and_native_owner) (component='core', macho=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 396, in test_directory_selection_uses_one_explicit_core_and_native_owner
+    project = self.configure(body)
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 115, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+Including component: core
+Including component: stock
+Including component: cli
+Including component: python
+Including component: ruby
+Including component: perl
+Including component: dev_gui_common
+Including component: dev_gui_frameworks_common
+Including component: dev_gui_stubs_common
+Including component: gui_frameworks
+Including component: gui_stubs
+Including component: system
+Including component: core
+Including component: gui
+Including component: iokitd
+Python 2 not available; bytecode compilation is disabled
+-- Could NOT find Vulkan (missing: Vulkan_LIBRARY Vulkan_INCLUDE_DIR) (found version "")
+Did not find required libraries (Vulkan and LLVM); building without Metal support
+CMake Error at CMakeLists.txt:180 (FindDsymutil):
+  Unknown CMake command "FindDsymutil".
+
+
+-- Configuring incomplete, errors occurred!
+
+
+======================================================================
+FAIL: test_directory_selection_uses_one_explicit_core_and_native_owner (__main__.InstalledLibraryMetadata.test_directory_selection_uses_one_explicit_core_and_native_owner) (component='cli', macho=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 396, in test_directory_selection_uses_one_explicit_core_and_native_owner
+    project = self.configure(body)
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 115, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+Including component: cli
+Including component: system
+Including component: core
+Including component: stock
+Including component: cli
+Including component: python
+Including component: ruby
+Including component: perl
+Including component: dev_gui_common
+Including component: dev_gui_frameworks_common
+Including component: dev_gui_stubs_common
+Including component: gui_frameworks
+Including component: gui_stubs
+Including component: system
+Including component: core
+Including component: gui
+Including component: iokitd
+Python 2 not available; bytecode compilation is disabled
+-- Could NOT find Vulkan (missing: Vulkan_LIBRARY Vulkan_INCLUDE_DIR) (found version "")
+Did not find required libraries (Vulkan and LLVM); building without Metal support
+CMake Error at CMakeLists.txt:180 (FindDsymutil):
+  Unknown CMake command "FindDsymutil".
+
+
+-- Configuring incomplete, errors occurred!
+
+
+======================================================================
+FAIL: test_directory_selection_uses_one_explicit_core_and_native_owner (__main__.InstalledLibraryMetadata.test_directory_selection_uses_one_explicit_core_and_native_owner) (component='gui', macho=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 396, in test_directory_selection_uses_one_explicit_core_and_native_owner
+    project = self.configure(body)
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 115, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+Including component: gui
+Including component: system
+Including component: dev_gui_common
+Including component: iokitd
+Including component: core
+Including component: stock
+Including component: cli
+Including component: python
+Including component: ruby
+Including component: perl
+Including component: dev_gui_common
+Including component: dev_gui_frameworks_common
+Including component: dev_gui_stubs_common
+Including component: gui_frameworks
+Including component: gui_stubs
+Including component: system
+Including component: core
+Including component: gui
+Including component: iokitd
+Python 2 not available; bytecode compilation is disabled
+-- Could NOT find Vulkan (missing: Vulkan_LIBRARY Vulkan_INCLUDE_DIR) (found version "")
+Did not find required libraries (Vulkan and LLVM); building without Metal support
+CMake Error at CMakeLists.txt:180 (FindDsymutil):
+  Unknown CMake command "FindDsymutil".
+
+
+-- Configuring incomplete, errors occurred!
+
+
+======================================================================
+FAIL: test_directory_selection_uses_one_explicit_core_and_native_owner (__main__.InstalledLibraryMetadata.test_directory_selection_uses_one_explicit_core_and_native_owner) (component='iokitd', macho=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 396, in test_directory_selection_uses_one_explicit_core_and_native_owner
+    project = self.configure(body)
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 115, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+Including component: iokitd
+Including component: system
+Including component: core
+Including component: stock
+Including component: cli
+Including component: python
+Including component: ruby
+Including component: perl
+Including component: dev_gui_common
+Including component: dev_gui_frameworks_common
+Including component: dev_gui_stubs_common
+Including component: gui_frameworks
+Including component: gui_stubs
+Including component: system
+Including component: core
+Including component: gui
+Including component: iokitd
+Python 2 not available; bytecode compilation is disabled
+-- Could NOT find Vulkan (missing: Vulkan_LIBRARY Vulkan_INCLUDE_DIR) (found version "")
+Did not find required libraries (Vulkan and LLVM); building without Metal support
+CMake Error at CMakeLists.txt:180 (FindDsymutil):
+  Unknown CMake command "FindDsymutil".
+
+
+-- Configuring incomplete, errors occurred!
+
+
+======================================================================
+FAIL: test_directory_selection_uses_one_explicit_core_and_native_owner (__main__.InstalledLibraryMetadata.test_directory_selection_uses_one_explicit_core_and_native_owner) (component='cli', macho=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 396, in test_directory_selection_uses_one_explicit_core_and_native_owner
+    project = self.configure(body)
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 115, in configure
+    return self.fixture.configure(self.prelude() + body, minimum='3.14', **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/guest-metadata-declarations.py", line 81, in configure
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : -- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+Including component: cli
+Including component: system
+Including component: core
+Including component: stock
+Including component: cli
+Including component: python
+Including component: ruby
+Including component: perl
+Including component: dev_gui_common
+Including component: dev_gui_frameworks_common
+Including component: dev_gui_stubs_common
+Including component: gui_frameworks
+Including component: gui_stubs
+Including component: system
+Including component: core
+Including component: gui
+Including component: iokitd
+Python 2 not available; bytecode compilation is disabled
+-- Could NOT find Vulkan (missing: Vulkan_LIBRARY Vulkan_INCLUDE_DIR) (found version "")
+Did not find required libraries (Vulkan and LLVM); building without Metal support
+CMake Error at CMakeLists.txt:180 (FindDsymutil):
+  Unknown CMake command "FindDsymutil".
+
+
+-- Configuring incomplete, errors occurred!
+
+
+----------------------------------------------------------------------
+Ran 15 tests in 25.149s
+
+FAILED (failures=11)

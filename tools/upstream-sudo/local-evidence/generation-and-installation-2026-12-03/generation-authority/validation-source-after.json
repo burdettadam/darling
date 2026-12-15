@@ -1,0 +1,78 @@
+[
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/image-generation.cpp",
+    "sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/guest-metadata.cpp",
+    "sha256": "779930b15180c23959d113b8cb3707d289168927e0192c70068d6f71abdb86a2"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-authority.cpp",
+    "sha256": "d4a58833d417433716961f645ba91eab39a6a8d5bad0d9b76f11cc92545a28cd"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-records.cpp",
+    "sha256": "32514b9d535bfdbad5ca1bd6fa0bba621d17f6754d0c05fab8a71b1f94654382"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-path-context.cpp",
+    "sha256": "be473a1e0e2107471a970ef88d6f00531c525ed2def50d3e7961b7a626fe7158"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-path-resolver.cpp",
+    "sha256": "33fd6bc0197b5039bf29f9f6280686365268a325abdbad476ee668d4b0d01535"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/image-generation.hpp",
+    "sha256": "8532f138ad383f7a14a03e8c6e9b1609adc70ea8b6588a75b172c921aaf90631"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/metadata-parser.hpp",
+    "sha256": "53167c6f3b1e98c2b81a1a0139680530893ca0b10021b304ce88118ea7a2c5cb"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-authority.hpp",
+    "sha256": "98185f1fc39db33d0302392468212570624ee0e710da95e6faf58c5b5f17c1d1"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-records.hpp",
+    "sha256": "9117b5dfb5503b2e19809e8205b79f6bd630a91a888f7664daafa8732aa27ac8"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/image_generation_authority_test.cpp",
+    "sha256": "1c12ef9902e9250695623f8d9d350958b9837f4403c3db953f96a63fec04da7c"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/CMakeLists.txt",
+    "sha256": "d83c4de3e54dfeebe160e705386ca21feade1176d5d94e8f1608f4d8c7bea834"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/CMakeLists.txt",
+    "sha256": "8743fea1b33759a9230a59681574221adbda858ab6fe937aebca776dc92ca741"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+    "sha256": "c95929a176310f2032d8989046d5c81cd0c017a066536acb30ced2d60eb693b9"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-image-generation-authority.sh",
+    "sha256": "dd871941ae1e3b6595410861e78fec05628b31b427d1a149bb3e77284226c745"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py",
+    "sha256": "5d117d83d812e80bc77d0a5cee648e0259fbf2db701e3cdf1f8412e910a9502d"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py",
+    "sha256": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/tools/install/publish-image-generation.py",
+    "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+  },
+  {
+    "path": "/workspace/scratch/8c7f57c41726/darling/cmake/guest-metadata-payloads.py",
+    "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+  }
+]

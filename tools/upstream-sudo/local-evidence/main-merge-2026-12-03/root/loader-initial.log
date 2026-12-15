@@ -1,0 +1,20 @@
+In file included from /workspace/scratch/8c7f57c41726/darling/tests/mldr/exec_transition.c:257:
+/tmp/darling-loader-exec-9f01x94f/main.inc: In function ‘actual_loader_main’:
+/tmp/darling-loader-exec-9f01x94f/main.inc:151:46: error: too many arguments to function ‘maybe_disable_ptrauth’
+  151 |         mldr_load_results.ptrauth_disabled = maybe_disable_ptrauth(mldr_load_results.arm64e);
+      |                                              ^~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/tests/mldr/exec_transition.c:236:13: note: declared here
+  236 | static void maybe_disable_ptrauth(void) { event('A'); }
+      |             ^~~~~~~~~~~~~~~~~~~~~
+/tmp/darling-loader-exec-9f01x94f/main.inc:151:44: error: void value not ignored as it ought to be
+  151 |         mldr_load_results.ptrauth_disabled = maybe_disable_ptrauth(mldr_load_results.arm64e);
+      |                                            ^
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/mldr/run-exec-transition.py", line 91, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/mldr/run-exec-transition.py", line 81, in main
+    subprocess.run(command + [str(fixture), '-o', str(work / 'test')], check=True, timeout=30)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['cc', '-std=gnu11', '-g', '-O1', '-Wall', '-Wextra', '-Werror', '-pthread', '-I/tmp/darling-loader-exec-9f01x94f', '-I/tmp/darling-loader-exec-9f01x94f/loader', '-I/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/include', '-DMLDR_HAS_PROTOCOL=1', '-DMLDR_HAS_IMAGE_PROTOCOL=1', '/workspace/scratch/8c7f57c41726/darling/tests/mldr/exec_transition.c', '-o', '/tmp/darling-loader-exec-9f01x94f/test']' returned non-zero exit status 1.

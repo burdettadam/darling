@@ -1,0 +1,15 @@
+[ 10%] Building C object CMakeFiles/launchctl.dir/program.c.o
+[ 20%] Building C object CMakeFiles/launchd.dir/program.c.o
+[ 30%] Linking C executable launchctl
+[ 40%] Linking C executable launchd
+[ 40%] Built target launchctl
+[ 40%] Built target launchd
+[ 50%] Building C object CMakeFiles/launchproxy.dir/program.c.o
+[ 60%] Building C object CMakeFiles/shellspawn.dir/program.c.o
+[ 70%] Linking C executable launchproxy
+[ 80%] Linking C executable shellspawn
+[ 80%] Built target launchproxy
+[ 80%] Built target shellspawn
+[ 90%] Building C object CMakeFiles/vchroot.dir/program.c.o
+[100%] Linking C executable vchroot
+[100%] Built target vchroot

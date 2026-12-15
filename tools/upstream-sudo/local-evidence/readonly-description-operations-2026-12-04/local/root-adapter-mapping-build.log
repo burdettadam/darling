@@ -1,0 +1,7 @@
+test_adapter_include_mapping_retains_exact_project_input (__main__.SourceClosure.test_adapter_include_mapping_retains_exact_project_input) ... ok
+test_adapter_mapping_cannot_admit_another_tree_or_untracked_header (__main__.SourceClosure.test_adapter_mapping_cannot_admit_another_tree_or_untracked_header) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.267s
+
+OK

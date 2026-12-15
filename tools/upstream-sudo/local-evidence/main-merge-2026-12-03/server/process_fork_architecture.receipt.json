@@ -1,0 +1,16 @@
+{
+  "test": "process_fork_architecture",
+  "command": [
+    "sh",
+    "tests/run-host.sh",
+    "process_fork_architecture"
+  ],
+  "cwd": "/workspace/scratch/79e0bb195ad2/server-main-merge",
+  "env": {
+    "CXX": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+    "CC": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+    "SANITIZE": "undefined -fsanitize-trap=all"
+  },
+  "exit": 0,
+  "seconds": 2.099
+}

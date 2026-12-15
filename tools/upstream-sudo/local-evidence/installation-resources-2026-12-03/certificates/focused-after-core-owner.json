@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "tests/guest-resource-metadata.py",
+    "-v",
+    "ResourceMetadata.test_certificate_resources_keep_native_outputs_components_and_policy",
+    "ResourceMetadata.test_certificate_source_changes_refuse_before_selected_copy",
+    "ResourceMetadata.test_certificate_generated_membership_kind_and_copies_are_checked"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "environment": {
+    "CMAKE": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "DARLING_RESOURCE_SOURCE_ROOT": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external",
+    "DARLING_RESOURCE_METADATA_EVIDENCE": "/workspace/scratch/79e0bb195ad2/remaining-resources-evidence/fixtures-after-core-owner"
+  },
+  "exit": 0,
+  "elapsed_seconds": 50.339,
+  "stdout_sha256": "3cccd7ec34f8ac3a3ca58f35619051461f2e937cccf8555f34f03e9a7d8a42e4"
+}

@@ -1,0 +1,24 @@
+{
+  "time_utc": "2026-12-03T17:05:40.778241+00:00",
+  "root_head": "a42a3ddc9310b538eb83234e76d61830bbd91387",
+  "source_overlay": "candidate-source.json",
+  "argv": [
+    "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "--build",
+    "/workspace/scratch/77906fa79d60/normal-cli-build",
+    "--target",
+    "bsdln",
+    "--verbose",
+    "--parallel",
+    "2"
+  ],
+  "exit_code": 0,
+  "seconds": 0.869,
+  "log": "candidate-build-1.log",
+  "log_sha256": "78f63de3e705525a45cb8d0f17d30ac2920005574d4d9a31881c1e18ead14c62",
+  "configure_receipt": "../normal-cli-build-evidence/configure-6.json",
+  "configure_receipt_sha256": "54d276b0b13f60a8ba64b7123bfb2f9803e6f143f8a9b62695bac924a62657ca",
+  "system_installation": false,
+  "guest_execution": false,
+  "full_build_retry": false
+}

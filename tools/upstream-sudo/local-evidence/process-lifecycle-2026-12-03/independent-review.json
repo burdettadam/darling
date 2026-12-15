@@ -1,0 +1,9 @@
+{
+  "reviewed_local_commit": "62a4ca823dcf190aa6871075ebd671164805d6b2",
+  "published_equivalent": "39f22ce6af250c0d472cb68c26cae3b26670d8d3",
+  "tree": "81d7f5b794ab8329693f351cc49f53bba544da34",
+  "files_verified": 18,
+  "blocking_findings": [],
+  "scope": "Independent read-only review of complete production, tests, CMake and contract diff plus surrounding lock/ownership paths. Exact file hashes and lengths matched the frozen source. Existing recorded execution results were not represented as independently rerun.",
+  "review_assistance": "AI-assisted"
+}

@@ -1,0 +1,158 @@
+{
+  "root_pin": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "path": "src/external/IONetworkingFamily",
+  "pin": "28afb431947b8e8dbbb120db7632ba6de229bf23",
+  "url": "https://github.com/darlinghq/darling-IONetworkingFamily.git",
+  "evidence_directory": "/workspace/scratch/b727ada4b839/normal-cli-build-continuation/hydration-ionetworking",
+  "source_trigger": "Completed full-normal-cli-1d8f70d-attempt-8: missing IOKit/network/IONetworkData.h",
+  "sparse_patterns": [
+    "/*.h",
+    "/.gitmodules",
+    "/.gitattributes",
+    "/LICENSE*",
+    "/APPLE_LICENSE*",
+    "/COPYING*",
+    "/README*"
+  ],
+  "sdk_links": [
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IOEthernetController.h",
+      "target": "../../../../darling/submodules/IONetworkingFamily/IOEthernetController.h",
+      "resolved": "src/external/IONetworkingFamily/IOEthernetController.h",
+      "sha256": "52652e77add07123abe65cc29308d31fc119f0f9f7ca730f05415fb6400bdaab"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IOEthernetInterface.h",
+      "target": "../../../../darling/submodules/IONetworkingFamily/IOEthernetInterface.h",
+      "resolved": "src/external/IONetworkingFamily/IOEthernetInterface.h",
+      "sha256": "4c081aa63c8c894d23879fff0cb8fb98df151a6a27338853e429ac8c7f024ea2"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IOEthernetStats.h",
+      "target": "../../../../darling/submodules/IONetworkingFamily/IOEthernetStats.h",
+      "resolved": "src/external/IONetworkingFamily/IOEthernetStats.h",
+      "sha256": "adea42c158a03f9106209d72150a64b11b7a19a2ea92deacb164e415ce18a955"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkController.h",
+      "target": "../../../../darling/submodules/IONetworkingFamily/IONetworkController.h",
+      "resolved": "src/external/IONetworkingFamily/IONetworkController.h",
+      "sha256": "cc041f747cd35c54b806b67809e07144f26f9f4d21772920ef071a1a5954d635"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkData.h",
+      "target": "../../../../darling/submodules/IONetworkingFamily/IONetworkData.h",
+      "resolved": "src/external/IONetworkingFamily/IONetworkData.h",
+      "sha256": "1656097ef0c706d135b7e781a9aa516d29fca1064bf76f9bfe2de32c0ce67a33"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkInterface.h",
+      "target": "../../../../darling/submodules/IONetworkingFamily/IONetworkInterface.h",
+      "resolved": "src/external/IONetworkingFamily/IONetworkInterface.h",
+      "sha256": "07c25927711d5786251ee8110fa0b8da42deb38f4bef7fa96749f8d34ec798ed"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkMedium.h",
+      "target": "../../../../darling/submodules/IONetworkingFamily/IONetworkMedium.h",
+      "resolved": "src/external/IONetworkingFamily/IONetworkMedium.h",
+      "sha256": "1e8074d95d9b99530347a8fcde0e3bc6f7ea0f00194432954747bc7e8b3bb4f3"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkStack.h",
+      "target": "../../../../darling/submodules/IONetworkingFamily/IONetworkStack.h",
+      "resolved": "src/external/IONetworkingFamily/IONetworkStack.h",
+      "sha256": "a074333b96a6847b818aa1888451e0ad6e2d2effaf295fef0261b8d11398d327"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkStats.h",
+      "target": "../../../../darling/submodules/IONetworkingFamily/IONetworkStats.h",
+      "resolved": "src/external/IONetworkingFamily/IONetworkStats.h",
+      "sha256": "a30f1267624dc4a76a7514541874481c9a48be7c00f34d7d440abb79b34a24e7"
+    },
+    {
+      "link": "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkUserClient.h",
+      "target": "../../../../darling/submodules/IONetworkingFamily/IONetworkUserClient.h",
+      "resolved": "src/external/IONetworkingFamily/IONetworkUserClient.h",
+      "sha256": "04a10f473320d5b59c789dfca85c98b3d96ec0ef5a8afd0b832d7ae5c8e38a13"
+    }
+  ],
+  "time_utc": "2026-12-03T18:33:20.992001+00:00",
+  "spec_sha256": "ffdd364f7deb02643697b0d5dec96aa82df1f3b9c14c4bb283122365cb03f1c1",
+  "commands": [
+    [
+      "git",
+      "init",
+      "--quiet",
+      "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/IONetworkingFamily"
+    ],
+    [
+      "git",
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/darlinghq/darling-IONetworkingFamily.git"
+    ],
+    [
+      "git",
+      "config",
+      "core.sparseCheckout",
+      "true"
+    ],
+    [
+      "git",
+      "fetch",
+      "--quiet",
+      "--filter=blob:none",
+      "--no-tags",
+      "--depth=1",
+      "origin",
+      "28afb431947b8e8dbbb120db7632ba6de229bf23"
+    ],
+    [
+      "git",
+      "checkout",
+      "--quiet",
+      "--detach",
+      "28afb431947b8e8dbbb120db7632ba6de229bf23"
+    ]
+  ],
+  "sparse": true,
+  "code_changes": false,
+  "optional_components_enabled": false,
+  "lfs_payloads_requested": false,
+  "system_installation": false,
+  "guest_execution": false,
+  "completed": true,
+  "head": "28afb431947b8e8dbbb120db7632ba6de229bf23",
+  "tree": "700ab761e645d6d5e9ed8fece1384754e8c39a22",
+  "status": "",
+  "materialized_tracked_files": 22,
+  "materialized_paths": [
+    "APPLE_LICENSE",
+    "IOBasicOutputQueue.h",
+    "IOEthernetController.h",
+    "IOEthernetInterface.h",
+    "IOEthernetStats.h",
+    "IOGatedOutputQueue.h",
+    "IOKernelDebugger.h",
+    "IOMbufMemoryCursor.h",
+    "IOMbufQueue.h",
+    "IONetworkController.h",
+    "IONetworkControllerPrivate.h",
+    "IONetworkData.h",
+    "IONetworkDebug.h",
+    "IONetworkInterface.h",
+    "IONetworkMedium.h",
+    "IONetworkStack.h",
+    "IONetworkStats.h",
+    "IONetworkTypesPrivate.h",
+    "IONetworkUserClient.h",
+    "IOOutputQueue.h",
+    "IOPacketQueue.h",
+    "README.md"
+  ],
+  "lfs_filter_paths": [],
+  "root_head": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "root_status": "",
+  "seconds": 13.244
+}

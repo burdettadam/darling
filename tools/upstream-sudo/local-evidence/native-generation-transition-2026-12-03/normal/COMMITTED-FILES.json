@@ -1,0 +1,42 @@
+[
+  {
+    "path": "01-configure.log",
+    "bytes": 1244,
+    "sha256": "61b5af734b67dcf12bf7b01b5a22388fe38af28b7bb6acd0eae1f0991e97afe6"
+  },
+  {
+    "path": "02-selected-registration.log",
+    "bytes": 6544,
+    "sha256": "ef532dd038c77f8d468c7261027602661a0364196a1858045bc77cf741fd190d"
+  },
+  {
+    "path": "03-production-and-reader-targets.log",
+    "bytes": 1577,
+    "sha256": "74702b2b9b2813885622f713855e88211035c472b4e0d74afdfe3ce40161b23f"
+  },
+  {
+    "path": "04-focused-ctests.log",
+    "bytes": 809,
+    "sha256": "f12eeff09f5995226fec5932698434d81376ad47468ce72b3447f2a6522950d9"
+  },
+  {
+    "path": "README.md",
+    "bytes": 2441,
+    "sha256": "1f15aa885969a9c39f7c62fc4678f42eeafa86d0fa1d0804105a38048f634938"
+  },
+  {
+    "path": "focused-tests.xml",
+    "bytes": 4677,
+    "sha256": "7fc955070ff46d4dd4e73dd988267b4fe9dad3f9462feb5816a37fb3af458669"
+  },
+  {
+    "path": "receipt.json",
+    "bytes": 122051,
+    "sha256": "ac7ff63b644c862c8892d9539f8964d8d87b5a00198f900b1bf0e30c43c6b16f"
+  },
+  {
+    "path": "run-focused.py",
+    "bytes": 18625,
+    "sha256": "fef439bbc3b5bd9001d215158ebb50c926daa9877db79b6c7bfad12e9a7a6ad0"
+  }
+]

@@ -7,6 +7,7 @@ import io
 import json
 import os
 from pathlib import Path
+import stat
 import subprocess
 import sys
 import tempfile
@@ -150,7 +151,40 @@ class LedgerControls(unittest.TestCase):
         self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
     def test_recovered_component_controls_are_required_with_baseline(self):
-        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 18)
+        self.assertEqual(len(set(ledger.COMPONENT_HOST_CASES)), 59)
+        self.assertEqual(len(ledger.REQUIRED_HOST_CASES), 187)
+        self.assertEqual(len(set(ledger.REQUIRED_HOST_CASES)), 187)
+        self.assertIn('framework_resource_metadata', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('installed_library_metadata', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('guest_cctools_metadata', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('guest_runtime_support_metadata', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('guest_resource_metadata', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('darlingserver_open_file_description', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('darlingserver_process_filesystem', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('framework_install_ownership', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('setcap_installation_staging', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('darlingserver_image_generation_authority', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('darlingserver_guest_metadata', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('xnu_shared_path_operations', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('xnu_metadata_mutations', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('darlingserver_registry', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('guest_metadata_payloads', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('direct_uninstall', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('darlingserver_workqueue_prepared', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('darlingserver_kernel_cleanup', ledger.COMPONENT_HOST_CASES)
+        self.assertIn('darlingserver_thread_registration', ledger.COMPONENT_HOST_CASES)
+        for name in ('darlingserver_credential_pairs', 'darlingserver_kernel_async', 'darlingserver_stack_pool',
+                     'darlingserver_ordinary_lifetime',
+                     'darlingserver_ordinary_lifetime_scheduler',
+                     'darlingserver_impersonation_admission', 'darlingserver_machport_admission',
+                     'darlingserver_filesystem_records', 'darlingserver_filesystem_account',
+                     'darlingserver_filesystem_authority', 'darlingserver_filesystem_path_bound',
+                     'darlingserver_filesystem_path_context', 'darlingserver_filesystem_path_resolver',
+                     'darlingserver_filesystem_identity_profile', 'darlingserver_filesystem_path_mutations',
+                     'xnu_vchroot_ancestor_resolution', 'xnu_credential_pairs_client',
+                     'package_metadata', 'package_metadata_triggers', 'image_generation_publisher',
+                     'complete_image_envelope', 'native_image_publication_control'):
+            self.assertIn(name, ledger.COMPONENT_HOST_CASES)
         required = ledger.REQUIREMENTS[0]
         fake = (required[0], required[1], ('control',), 'results/control.xml', required[4], required[5])
         self.write_cases(ledger.REQUIRED_HOST_CASES)
@@ -161,17 +195,77 @@ class LedgerControls(unittest.TestCase):
                                  + ('unrelated-control',))
                 self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
+    def test_focused_installation_and_generation_cases_keep_profiles_native_tools_and_sanitizer_selection(self):
+        spec = importlib.util.spec_from_file_location('focused_host_runner', Path(ledger.__file__).with_name('run-local-checks.py'))
+        runner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runner)
+        tools = {'python': {'path': '/native/python with spaces'}, 'sh': {'path': '/bin/sh'},
+                 'cc': {'path': '/native/c compiler'}, 'cxx': {'path': '/native/c++ compiler'},
+                 'cmake': {'path': '/native/cmake with spaces'},
+                 'clang': {'path': '/native/clang with spaces'}}
+        metadata_names = {'installed_library_metadata', 'framework_install_ownership', 'setcap_installation_staging',
+                          'guest_cctools_metadata', 'guest_runtime_support_metadata', 'guest_resource_metadata'}
+        generation_name = 'darlingserver_image_generation_authority'
+        with mock.patch.object(runner, 'git', return_value=b''):
+            scopes = runner.source_state(('exec',))[runner.XNU]['scopes']
+        for source in ('common/user_memory.c', 'xnu_syscall/bsd/helper/misc/exec_environment.c'):
+            self.assertIn('darling/src/libsystem_kernel/emulation/src/' + source, scopes)
+        for sanitize in (False, True):
+            with self.subTest(sanitize=sanitize):
+                cases = runner.cases(runner.PROFILES, tools, sanitize)
+                self.assertEqual(len(cases), 58)
+                self.assertEqual(len({case['name'] for case in cases}), 58)
+                by_name = {case['name']: case for case in cases}
+                retry = by_name['mldr_xnu_selected_retry']
+                self.assertIn(retry, runner.cases(('exec',), tools, sanitize))
+                self.assertEqual(retry['driver'], 'tests/mldr/run-xnu-exec-transition.py')
+                self.assertEqual(retry['command'][4:], [
+                    '--selected-retry', '--cc', "'/native/c compiler'", *(['--sanitize'] if sanitize else [])])
+                self.assertEqual(retry['environment'], {'CXX_FOR_BUILD': "'/native/c++ compiler'"})
+                self.assertNotIn('--selected-retry', by_name['mldr_xnu_exec_transition']['command'])
+                for name in metadata_names | {generation_name}:
+                    case = by_name[name]
+                    self.assertEqual(case['command'][:3], ['/native/python with spaces', '-I', '-B'])
+                    self.assertIn(name, ledger.COMPONENT_HOST_CASES)
+                    if name in metadata_names:
+                        expected = {'CMAKE': '/native/cmake with spaces'}
+                        if name == 'guest_runtime_support_metadata':
+                            expected['CLANG'] = '/native/clang with spaces'
+                        self.assertEqual(case['environment'], expected)
+                generation = by_name[generation_name]
+                self.assertEqual(generation['driver'], 'tests/image-generation-authority.py')
+                self.assertEqual(generation['command'][-2:], ['--server-root', str(runner.ROOT / runner.SERVER)])
+                self.assertEqual(generation['environment'], {'IMAGE_GENERATION_AUTHORITY_SANITIZE': '1' if sanitize else '0'})
+                metadata = {case['name'] for case in runner.cases(('metadata',), tools, sanitize)}
+                filesystem = {case['name'] for case in runner.cases(('filesystem',), tools, sanitize)}
+                self.assertTrue(metadata_names <= metadata)
+                self.assertNotIn(generation_name, metadata)
+                self.assertIn(generation_name, filesystem)
+                self.assertNotIn('mldr_xnu_selected_retry', metadata | filesystem)
+                process = by_name['darlingserver_process_filesystem']
+                self.assertEqual(process['driver'], runner.SERVER + '/tests/run-process-filesystem.sh')
+                self.assertEqual(process['environment'], {'PROCESS_FILESYSTEM_SANITIZE': '1' if sanitize else '0'})
+                self.assertIn('darlingserver_process_filesystem', filesystem)
+                self.assertNotIn('darlingserver_process_filesystem', metadata)
+                description = by_name['darlingserver_open_file_description']
+                self.assertEqual(description['driver'], runner.SERVER + '/tests/run-open-file-description.sh')
+                self.assertEqual(description['environment'], {'OPEN_DESCRIPTION_SANITIZE': '1' if sanitize else '0'})
+                self.assertIn('darlingserver_open_file_description', filesystem)
+                self.assertNotIn('darlingserver_open_file_description', metadata)
+                self.assertTrue(metadata_names.isdisjoint(filesystem))
+
     def test_matching_receipt_passes(self):
         self.make_receipt()
         self.assertEqual(ledger.source_receipt(self.work, SOURCE)["status"], "passed")
 
     def test_recipe_count_cannot_replace_required_cases_in_either_layout(self):
-        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 32)
+        self.assertEqual(len(set(ledger.SUDO_RECIPE_CASES)), 35)
         self.assertIn('upstream_sudo_lifecycle', ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_credential_boundaries', ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_pam_inputs', ledger.SUDO_RECIPE_CASES)
         for name in ('delivery_runtime', 'ownership_persistence', 'production_pam', 'package_producer',
-                     'package_artifacts', 'package_baseline', 'package_isolation', 'account_contracts', 'saved_id_review'):
+                     'package_artifacts', 'package_baseline', 'package_isolation', 'package_lifecycle',
+                     'account_contracts', 'saved_id_review', 'saved_id_decision', 'saved_id_fixture'):
             self.assertIn('upstream_sudo_' + name, ledger.SUDO_RECIPE_CASES)
         self.assertIn('upstream_sudo_direct_runner', ledger.SUDO_RECIPE_CASES)
         labels = ('Unchanged sudo build', 'System layout build', 'Package inventory and file rehearsal')
@@ -181,6 +275,9 @@ class LedgerControls(unittest.TestCase):
                 fake = (label, required[1], ('control',), 'results/control.xml', required[4], required[5])
                 self.write_cases(ledger.SUDO_RECIPE_CASES)
                 self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'passed')
+                self.write_cases(tuple(name for name in ledger.SUDO_RECIPE_CASES
+                                       if name != 'upstream_sudo_package_lifecycle') + ('unrelated-control',))
+                self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
                 self.write_cases(tuple('unrelated-' + str(i) for i in range(21)))
                 self.assertEqual(ledger.inspect_gate(self.work, fake)['status'], 'failed')
 
@@ -931,6 +1028,96 @@ class AdditionalEvidenceControls(unittest.TestCase):
         self.write('privilege-contracts/results/credential-saved-id-review.json',
                    {'status': 'unresolved', 'review_qualified': False, 'runtime_qualified': False})
         self.assertEqual(ledger.inspect_gate(self.work, requirement)['status'], 'not_run')
+
+    def saved_id_inputs(self):
+        """Synthetic source/image metadata only; no image or guest is executed."""
+        LedgerControls.make_receipt(self)
+        runtime = ledger.source_receipt(self.work, SOURCE)
+        approved_path = Path(ledger.__file__).with_name('credential-saved-ids') / 'development-decision.json'
+        approved = json.loads(approved_path.read_text())
+        old = json.loads((approved_path.parent.parent / 'credential-pairs/saved-id-review.json').read_text())
+        native = {key: old['native_observation'][key] for key in
+                  ('source_sha', 'run_id', 'job_id', 'decoded_log_sha256', 'fixture_sha256')}
+        decision = {'format': 1, 'kind': 'paired-id-development-decision', 'source_sha': SOURCE,
+            'review_status': 'approved-development', 'development_rule_approved': True,
+            'runtime_qualified': False, 'native_target_qualified': False,
+            'decision_sha256': ledger.digest(approved_path), 'bound_sources': approved['bound_sources'],
+            'component_bound_sources': approved['component_bound_sources'],
+            'component_heads': {name: runtime['components'][name] for name in approved['component_bound_sources']},
+            'historical_review_sha256': approved['historical_review_sha256'], 'native_evidence': native,
+            'required_guest_test': 'guest-credentials.saved-ids',
+            'required_gate': 'Reviewed saved-ID transition rules'}
+        prefix = 'privilege-contracts/results/'
+        self.write(prefix + 'credential-saved-id-decision.json', decision)
+        self.write(prefix + 'credential-saved-id-review.json', {
+            'format': 1, 'kind': 'paired-id-review', 'source_sha': SOURCE, 'review_status': 'unresolved',
+            'review_qualified': False, 'runtime_qualified': False,
+            'review_ledger_sha256': approved['historical_review_sha256'], 'native_evidence': native})
+        self.write('results/credential-saved-id-review.status', '2\n')
+        self.write('results/credential-saved-ids-build.status', '0\n')
+        built = str(self.work / 'privilege-contracts/bin/credential-saved-ids')
+        identity = {'dev': 1, 'ino': 1, 'mode': stat.S_IFREG | 0o755, 'uid': 1000, 'gid': 1000,
+                    'size': 100, 'mtime_ns': 1, 'ctime_ns': 1}
+        image = '/opt/darling-privilege-contracts/credential-saved-ids'
+        inputs = {'format': 1, 'kind': 'saved-id-probe-inputs', 'source_sha': SOURCE,
+            'runtime_inputs_sha256': runtime['sha256'],
+            'decision_receipt_sha256': ledger.digest(self.work / (prefix + 'credential-saved-id-decision.json')),
+            'guest_image': image, 'built_path': built, 'installed_path': '/usr/libexec/darling' + image,
+            'built_identity': identity, 'installed_identity': dict(identity, ino=2, uid=0, gid=0, mode=stat.S_IFREG | 0o6755),
+            'image_sha256': 'c' * 64, 'guest_executed': False, 'runtime_qualified': False}
+        for suffix in ('before', 'after'):
+            self.write(prefix + 'credential-saved-ids-' + suffix + '.json', inputs)
+        self.write(prefix + 'probes.sha256', inputs['image_sha256'] + '  ' + built + '\n')
+        return runtime, decision, inputs
+
+    def test_approved_decision_and_inputs_still_require_independent_guest_xml(self):
+        runtime, decision, inputs = self.saved_id_inputs()
+        self.assertEqual(len(ledger.saved_id_evidence(self.work, SOURCE, runtime)), 7)
+        requirement = next(row for row in ledger.REQUIREMENTS if row[0] == 'Reviewed saved-ID transition rules')
+        self.write('results/credential-saved-id-decision.status', '0\n')
+        self.write('results/credential-saved-ids.status', '0\n')
+        self.assertEqual(ledger.inspect_gate(self.work, requirement)['status'], 'not_run')
+        xml = '<testsuite tests="1"><testcase name="guest-credentials.pairs"/></testsuite>'
+        self.write(requirement[3], xml)
+        self.assertEqual(ledger.inspect_gate(self.work, requirement)['status'], 'failed')
+
+    def test_saved_id_decision_source_component_and_qualification_drift_fail(self):
+        runtime, original, inputs = self.saved_id_inputs()
+        name = 'privilege-contracts/results/credential-saved-id-decision.json'
+        for key, value in (('source_sha', 'f' * 40), ('decision_sha256', '0' * 64),
+                           ('component_heads', {}), ('component_bound_sources', {}),
+                           ('development_rule_approved', False), ('runtime_qualified', True),
+                           ('native_target_qualified', True)):
+            self.write(name, dict(original, **{key: value}))
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                ledger.saved_id_evidence(self.work, SOURCE, runtime)
+
+    def test_saved_id_changed_missing_and_unprotected_probe_inputs_fail(self):
+        runtime, decision, original = self.saved_id_inputs()
+        prefix = 'privilege-contracts/results/credential-saved-ids-'
+        after = dict(original, image_sha256='d' * 64)
+        self.write(prefix + 'after.json', after)
+        with self.assertRaises(ValueError): ledger.saved_id_evidence(self.work, SOURCE, runtime)
+        for key, value in (('runtime_inputs_sha256', 'd' * 64), ('built_path', '/other/image'),
+                           ('guest_executed', True), ('runtime_qualified', True),
+                           ('installed_identity', dict(original['installed_identity'], uid=1000))):
+            changed = dict(original, **{key: value})
+            for suffix in ('before', 'after'): self.write(prefix + suffix + '.json', changed)
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                ledger.saved_id_evidence(self.work, SOURCE, runtime)
+        (self.work / (prefix + 'after.json')).unlink()
+        with self.assertRaises(ValueError): ledger.saved_id_evidence(self.work, SOURCE, runtime)
+
+    def test_saved_id_signed_probe_inventory_and_build_status_are_required(self):
+        runtime, decision, inputs = self.saved_id_inputs()
+        inventory = 'privilege-contracts/results/probes.sha256'
+        valid = (self.work / inventory).read_text()
+        for value in ('', valid + valid, valid.replace('c' * 64, 'd' * 64)):
+            self.write(inventory, value)
+            with self.assertRaises(ValueError): ledger.saved_id_evidence(self.work, SOURCE, runtime)
+        self.write(inventory, valid)
+        self.write('results/credential-saved-ids-build.status', '1\n')
+        with self.assertRaises(ValueError): ledger.saved_id_evidence(self.work, SOURCE, runtime)
 
     def test_existing_credential_cases_cannot_fill_transition_boundaries(self):
         original = next(row for row in ledger.REQUIREMENTS if 'credential-completion' in row[2])

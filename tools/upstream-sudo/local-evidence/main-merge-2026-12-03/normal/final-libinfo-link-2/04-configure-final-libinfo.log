@@ -1,0 +1,16 @@
+Including component: cli
+Including component: system
+Including component: core
+Python 2 not available; bytecode compilation is disabled
+-- Found dsymutil: /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/dsymutil
+-- Swift toolchain: disabled by SWIFT_TOOLCHAIN=OFF; the Swift SDK overlays will not be built
+-- Compiler include path detected as /workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib/clang/19/include/
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.5.9") found components: Crypto
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found suitable version "3.5.9", minimum required is "3") found components: Crypto
+-- PipeWire backends: disabled (untested and known to be broken; -DENABLE_PIPEWIRE=ON builds them)
+-- Found Python3: /usr/bin/python3.13 (found version "3.13.5") found components: Interpreter
+-- Foundation: no Swift toolchain, so no Swift overlay to re-export
+-- Found Python3: /usr/bin/python3.13 (found suitable version "3.13.5", minimum required is "3.7") found components: Interpreter
+-- Configuring done (14.8s)
+-- Generating done (7.7s)
+-- Build files have been written to: /workspace/scratch/77906fa79d60/normal-cli-build

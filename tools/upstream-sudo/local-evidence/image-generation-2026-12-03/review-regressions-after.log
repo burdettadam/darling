@@ -1,0 +1,10 @@
+test_named_tree_leaf_substitution_cannot_publish_the_detached_old_tree (review_controls.ImageGeneration.test_named_tree_leaf_substitution_cannot_publish_the_detached_old_tree) ... ok
+test_created_object_pins_remain_live_and_nonwritable_across_cleanup_boundary_then_close (review_controls.ImageGeneration.test_created_object_pins_remain_live_and_nonwritable_across_cleanup_boundary_then_close) ... ok
+test_failed_object_pin_allocation_retains_pending_output_instead_of_using_bare_inode_numbers (review_controls.ImageGeneration.test_failed_object_pin_allocation_retains_pending_output_instead_of_using_bare_inode_numbers) ... ok
+test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor (review_controls.ImageGeneration.test_failed_builder_root_observation_closes_its_actual_duplicate_descriptor) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.017s
+
+OK
+{"label": "after", "tests": 4, "failures": 0, "errors": 0, "skips": 0, "source": "/workspace/scratch/8c7f57c41726/darling/tools/install/publish-image-generation.py", "scope": "ordinary exact unpublished/current production-body replay; no root trust success"}

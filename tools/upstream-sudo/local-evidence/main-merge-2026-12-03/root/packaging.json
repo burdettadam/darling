@@ -1,0 +1,11 @@
+{
+  "name": "packaging",
+  "argv": [
+    "python3",
+    "-B",
+    "tests/rpm-packaging.py"
+  ],
+  "exit_code": 77,
+  "elapsed_seconds": 0.167,
+  "log_sha256": "2b3856b9467153883ca329269d7fd4eca7b1ebf8c55c3eaa2ef66653ba6df890"
+}

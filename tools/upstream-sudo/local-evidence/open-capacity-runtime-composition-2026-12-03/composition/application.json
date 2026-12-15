@@ -1,0 +1,7 @@
+{
+  "applied_utc": "2026-12-03T19:25:15.235381+00:00",
+  "all_preimages_match": true,
+  "conflicts": 0,
+  "files": 15,
+  "strategy": "git merge-file from exact7bdf base, primary frozen OFD work on e71d, and frozen capacity candidate; all merge outputs checked before writing."
+}

@@ -9,4 +9,5 @@ add_darling_library(ScreenReader SHARED
 )
 make_fat(ScreenReader)
 target_link_libraries(ScreenReader system)
-install(TARGETS ScreenReader DESTINATION libexec/darling/usr/lib)
+darling_install_guest_dylib(TARGET ScreenReader NAME libScreenReader.dylib
+	DESTINATION usr/lib COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

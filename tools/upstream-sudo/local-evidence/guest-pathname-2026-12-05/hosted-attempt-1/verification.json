@@ -1,0 +1,32 @@
+{
+  "actual_native_memory_transfers": true,
+  "decoded_job_log": {
+    "bytes": 20181,
+    "sha256": "8ab769adb4214c5a74352689ccc8ffee6450198876e50342a3d98fb2d55ab145"
+  },
+  "exact_selected_submodules": true,
+  "format": 1,
+  "macho_guest_executed": false,
+  "managed_exec_qualified": false,
+  "public_guest_file_routing_qualified": false,
+  "readonly_adapter": {
+    "checks": 131,
+    "failures": 0
+  },
+  "root_commit": "74432d276bf9b9af12a21793ff916ac1469f4010",
+  "root_tree": "c12a350f56b14c1f681a0750cf6f77fc5597e5c4",
+  "rpc_provider": "existing host fixture",
+  "scope": "actual-native-helper-controls",
+  "server_commit": "64388d5dbba57438e75cb25397245da0fefca998",
+  "source_worktrees_unchanged": true,
+  "status": "passed",
+  "sudo_qualified": false,
+  "user_memory": {
+    "checks": 39,
+    "failures": 0
+  },
+  "workflow_attempt": 1,
+  "workflow_job": 145742182182,
+  "workflow_run": 47542020019,
+  "xnu_commit": "ccbd9d44206c66caae9cace748a7f132de9d311c"
+}

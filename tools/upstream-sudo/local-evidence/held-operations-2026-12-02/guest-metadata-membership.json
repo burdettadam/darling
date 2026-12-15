@@ -1,0 +1,23 @@
+{
+  "exit_code": 0,
+  "seconds": 7.286161469000035,
+  "sources_unchanged": true,
+  "inputs": {
+    "src/external/darlingserver/internal-include/darlingserver/guest-metadata.hpp": "5362434c7fd2b8cc5ffadba9910cfffd6947e52b44e14a7079317fa2af51f875",
+    "src/external/darlingserver/src/guest-metadata.cpp": "378bb903bc47946aaaa19d9aebf603a78660715a42032c61f4ab5761a00397b6",
+    "src/external/darlingserver/tests/host/guest_metadata_test.cpp": "a43014f4eb2bed5f6b865c5c768e0dedd1dcb81ad9d3c6831894bccec4176e3d",
+    "src/external/darlingserver/tests/run-guest-metadata.sh": "b80ee4c28d6482c44ec9af02a82f88af06400f81452a2cfedf3f64c62f03db05",
+    "src/external/darlingserver/internal-include/darlingserver/filesystem-object.hpp": "024ad000c9b1b538d2fabbc7d71d511c1da5259dd152611234ca7d0c18263a1a",
+    "src/external/darlingserver/src/filesystem-object.cpp": "9e413c7892cb54473c36e6bded5676ce318ae0742ec468df8c0d7ab1d9db60ce",
+    "src/external/darlingserver/internal-include/darlingserver/protected-installation.hpp": "a9d0208124efc4086f6e5553bbbaee4799ae68c7687a699bfb454ec75fe4a1d2",
+    "src/external/darlingserver/src/protected-installation.cpp": "3325b72b6e664d51a9ce04e0a27dfa49160745a6cab330948ecfd3fbff40a816",
+    "src/external/darlingserver/internal-include/darlingserver/startup-directories.hpp": "b838fcd3629dff618e8a0d5d6b02647b8831b7593a64178bf2b5cf0bd4e088a1",
+    "src/external/darlingserver/src/startup-directories.cpp": "d96cb65dfcd77d17b3801ce64b0ef9a914228310860f10f176a51db887fad795",
+    "src/external/darlingserver/internal-include/darlingserver/utility.hpp": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5",
+    "src/external/darlingserver/src/utility.cpp": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095",
+    "cmake/darling_guest_metadata.cmake": "7bb8474814cb9c6f36483361412edd18858a803ba137196bf717c6a707204b48"
+  },
+  "log": "/workspace/scratch/8c7f57c41726/guest-metadata-membership.log",
+  "guest_qualification": false,
+  "protected_production_positive": false
+}

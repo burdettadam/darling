@@ -1,0 +1,101 @@
+{
+  "header_path": "src/startup/mldr/include/architecture/byte_order.h",
+  "resolved": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/architecture/byte_order.h",
+  "sha256": "3d68c96c2ef9c6c7d2fd344f35eddbe63cbd968850e2c7bf26f6ece7df9bca4c",
+  "native_include_symlinks": [
+    {
+      "path": "src/startup/mldr/include/mach-o",
+      "target": "../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach-o",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/libkern/_OSByteOrder.h",
+      "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/libkern/_OSByteOrder.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/libkern/OSByteOrder.h",
+      "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/libkern/OSByteOrder.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/mach/vm_prot.h",
+      "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/vm_prot.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/mach/machine.h",
+      "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/machine.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/mach/boolean.h",
+      "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/boolean.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/i386/cpu_capabilities.h",
+      "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/i386/cpu_capabilities.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/architecture/byte_order.h",
+      "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/architecture/byte_order.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/sys/commpage.h",
+      "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/commpage.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/kern/cs_blobs.h",
+      "target": "../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/kern/cs_blobs.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/libkern/i386/_OSByteOrder.h",
+      "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/libkern/i386/_OSByteOrder.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/libkern/i386/OSByteOrder.h",
+      "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/libkern/i386/OSByteOrder.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/libkern/machine/OSByteOrder.h",
+      "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/libkern/machine/OSByteOrder.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/mach/i386/vm_types.h",
+      "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/i386/vm_types.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/mach/i386/boolean.h",
+      "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/i386/boolean.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/mach/machine/vm_types.h",
+      "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/i386/vm_types.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/mach/machine/boolean.h",
+      "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/machine/boolean.h",
+      "exists": true
+    },
+    {
+      "path": "src/startup/mldr/include/sys/_types/_os_inline.h",
+      "target": "../../../../../../Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_os_inline.h",
+      "exists": true
+    }
+  ],
+  "all_links_resolve": true,
+  "lfs_filter_paths": [],
+  "gitmodules_present": false,
+  "root_status": ""
+}

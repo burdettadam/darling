@@ -1,0 +1,23 @@
+E
+======================================================================
+ERROR: test_actual_producer_installs_preserve_payloads_components_and_explicit_policy (__main__.InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 236, in test_actual_producer_installs_preserve_payloads_components_and_explicit_policy
+    project = self.configure(self.composition())
+                             ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 175, in composition
+    text = (SOURCE_ROOT / 'src' / producer / 'CMakeLists.txt').read_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/8c7f57c41726/darling/src/lib/system/dnssd/CMakeLists.txt'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (errors=1)

@@ -1,0 +1,75 @@
+{
+  "schema": "darling.normal-cli-integration-failure/v1",
+  "source": {
+    "root_head": "8775f60fefe2e5f5c682db25b74eb49ffd65fac4",
+    "server_head": "851ce5df2307289d3b3b0cf3a71e359110e6017e",
+    "root_status": "",
+    "server_status": ""
+  },
+  "root_tree": "f875f63a588fc5c5eebf8d50a37866f57fcecc88",
+  "configured": true,
+  "build_status": "build_failed",
+  "exit_code": 2,
+  "seconds": 16.947,
+  "jobs": 2,
+  "reserve_bytes": 3221225472,
+  "max_seconds": 1200,
+  "source_unchanged": true,
+  "failed_target": "dserver_process_filesystem_test",
+  "diagnostic": [
+    "prepared-kernel-work.hpp:17: private field _next is not used [-Werror,-Wunused-private-field]"
+  ],
+  "classification": "Clang warns that the real prepared-cleanup queue linkage has no use in the process-filesystem Thread stand-in. Normal strict warning policy makes this fixture integration issue a compilation failure.",
+  "stage_executed": false,
+  "ctest_executed": false,
+  "production_or_source_edits": false,
+  "complete_failure_evidence": [
+    {
+      "file": "configure-1.json",
+      "bytes": 2503,
+      "sha256": "b8049f57e5aab3a6ec50c4849c5958c10c672d14f15375bf28e0df5bdb75ee85"
+    },
+    {
+      "file": "configure-1.log",
+      "bytes": 1244,
+      "sha256": "e8986554e1fac4a8fd339a8ff0f1071ea00a0518736ced8fa63e4b82af87e668"
+    },
+    {
+      "file": "source-pins-8775f60.json",
+      "bytes": 39465,
+      "sha256": "e755624ae08ee82a185c871749cb532df009b48f6f06279e8071c0bcc9d30fe0"
+    },
+    {
+      "file": "source-switch.json",
+      "bytes": 127717,
+      "sha256": "c1f5ff1e9e0f1d1727687f5e2123d6646c890e2f55bacd31bc36339d56f3a5b8"
+    },
+    {
+      "file": "full-normal-cli-8775f60-attempt-1.json",
+      "bytes": 2985,
+      "sha256": "5464dee4cd357837adff740fd08ae1b30742fc3e28fb652d866750d3bc3d5cd2"
+    },
+    {
+      "file": "full-normal-cli-8775f60-attempt-1.log",
+      "bytes": 8008,
+      "sha256": "38048c861701e17a743c1d1f3e276d0f95adf6bbbde578a390a37cae0365fdcc"
+    },
+    {
+      "file": "full-normal-cli-8775f60-attempt-1-error-context.txt",
+      "bytes": 2279,
+      "sha256": "e29307b751cd0c9bf63618cc85534fd983a07fcfaae8c2a51041643848d1c9c4"
+    },
+    {
+      "file": "full-normal-cli-8775f60-attempt-1-progress.jsonl",
+      "bytes": 446,
+      "sha256": "10f553a8a8c709fc49ede48abe3fba4f93896767096d0e48b30f35eb5b692752"
+    },
+    {
+      "file": "previous-8b-preservation.json",
+      "bytes": 5270,
+      "sha256": "b2004ac9d8f216b85e202a948f0aeef301233fd7e2de6128e88bf4d081e1695d"
+    }
+  ],
+  "prior_success_stage_preserved": "/workspace/scratch/79e0bb195ad2/normal-cli-a7eac2a/stage-normal-cli-a7eac2a-attempt-1",
+  "runtime_qualified": false
+}

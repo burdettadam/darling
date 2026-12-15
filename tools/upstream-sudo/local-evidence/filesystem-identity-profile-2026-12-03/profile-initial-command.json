@@ -1,0 +1,52 @@
+{
+  "command": [
+    "sh",
+    "tests/run-host.sh",
+    "filesystem_identity_profile"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+  "exit_code": 0,
+  "elapsed_seconds": 10.264,
+  "sources": [
+    {
+      "path": "internal-include/darlingserver/filesystem-records.hpp",
+      "bytes": 4286,
+      "sha256": "9117b5dfb5503b2e19809e8205b79f6bd630a91a888f7664daafa8732aa27ac8"
+    },
+    {
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "bytes": 6624,
+      "sha256": "00c3708e34a46c7a2a5727fd13fe475faf87f410b3b42d0d21b39da9df6a6f40"
+    },
+    {
+      "path": "src/filesystem-records.cpp",
+      "bytes": 19795,
+      "sha256": "32514b9d535bfdbad5ca1bd6fa0bba621d17f6754d0c05fab8a71b1f94654382"
+    },
+    {
+      "path": "src/filesystem-authority.cpp",
+      "bytes": 47273,
+      "sha256": "a5f852f3a77af45101fc2fe188b9566a5502d6efdd277792de4e5730fb2066a5"
+    },
+    {
+      "path": "tests/host/filesystem_identity_profile_test.cpp",
+      "bytes": 25479,
+      "sha256": "9c9e278656ba78a645ef2e32cde3c2466cf157ffa717b2c3da7f68d2cb5808ec"
+    },
+    {
+      "path": "tests/run-filesystem-identity-profile.sh",
+      "bytes": 932,
+      "sha256": "1f7b91903ec59b41e60cb585d24aefed72740936e88475ea54a0bb732a4db454"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "bytes": 35260,
+      "sha256": "2655dd2e9875758b8a73b44a00caa1207423adf010f56e1fdd1aec0da4fe8e59"
+    },
+    {
+      "path": "tests/run-host.sh",
+      "bytes": 21761,
+      "sha256": "d9bc72e6cdf71fe8d3ce8e6842f21f8a095bb80e22d96edcb585aa713f97cc5c"
+    }
+  ]
+}

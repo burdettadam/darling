@@ -13,4 +13,5 @@ make_fat(systemstats)
 target_link_libraries(systemstats system)
 set_target_properties(systemstats PROPERTIES LINKER_LANGUAGE C OUTPUT_NAME "systemstats")
 
-install(TARGETS systemstats DESTINATION libexec/darling/usr/lib)
+darling_install_guest_dylib(TARGET systemstats NAME libsystemstats.dylib
+	DESTINATION usr/lib COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

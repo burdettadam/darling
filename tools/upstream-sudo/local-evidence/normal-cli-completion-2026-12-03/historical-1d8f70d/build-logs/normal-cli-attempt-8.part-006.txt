@@ -1,0 +1,1638 @@
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:1063:4: warning: data argument not used by format string [-Wformat-extra-args]
+ 1063 |                         Debug( LDAP_DEBUG_TRACE,
+      |                         ^
+ 1064 |                                 "read1msg:  mark request completed, ld %p msgid %d\n",
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:1100:5: warning: data argument not used by format string [-Wformat-extra-args]
+ 1100 |                                 Debug( LDAP_DEBUG_TRACE, "request done: ld %p msgid %d\n",
+      |                                 ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:1470:2: warning: data argument not used by format string [-Wformat-extra-args]
+ 1470 |         Debug( LDAP_DEBUG_TRACE, "merged parent (id %d) error info:  ",
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:1522:2: warning: data argument not used by format string [-Wformat-extra-args]
+ 1522 |         Debug( LDAP_DEBUG_TRACE, "ldap_msgfree\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/result.c:1547:2: warning: data argument not used by format string [-Wformat-extra-args]
+ 1547 |         Debug( LDAP_DEBUG_TRACE, "ldap_msgdelete ld=%p msgid=%d\n",
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:57: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~                   ^
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/readelf.c.o
+23 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/sasl.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/sasl.c:41:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/sasl.c:72:2: warning: data argument not used by format string [-Wformat-extra-args]
+   72 |         Debug( LDAP_DEBUG_TRACE, "ldap_sasl_bind\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/sasl.c:171:2: warning: data argument not used by format string [-Wformat-extra-args]
+  171 |         Debug( LDAP_DEBUG_TRACE, "ldap_sasl_bind_s\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/sasl.c:253:2: warning: data argument not used by format string [-Wformat-extra-args]
+  253 |         Debug( LDAP_DEBUG_TRACE, "ldap_parse_sasl_bind_result\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/sasl.c:362:2: warning: data argument not used by format string [-Wformat-extra-args]
+  362 |         Debug( LDAP_DEBUG_TRACE, "ldap_pvt_sasl_getmech\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/sasl.c:462:3: warning: data argument not used by format string [-Wformat-extra-args]
+  462 |                 Debug( LDAP_DEBUG_TRACE,
+      |                 ^
+  463 |                         "ldap_sasl_interactive_bind: server supports: %s\n",
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/sasl.c:469:3: warning: data argument not used by format string [-Wformat-extra-args]
+  469 |                 Debug( LDAP_DEBUG_TRACE,
+      |                 ^
+  470 |                         "ldap_sasl_interactive_bind: user selected: %s\n",
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/sasl.c:831:2: warning: data argument not used by format string [-Wformat-extra-args]
+  831 |         Debug( LDAP_DEBUG_TRACE, "ldap_pvt_sasl_generic_install\n",
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+10 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/sbind.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/sbind.c:43:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/sbind.c:68:2: warning: data argument not used by format string [-Wformat-extra-args]
+   68 |         Debug( LDAP_DEBUG_TRACE, "ldap_simple_bind\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/sbind.c:103:2: warning: data argument not used by format string [-Wformat-extra-args]
+  103 |         Debug( LDAP_DEBUG_TRACE, "ldap_simple_bind_s\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+5 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/schema.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/schema.c:26:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/readmacho.c.o
+[ 30%] Building C object src/external/file/file/CMakeFiles/magic.dir/src/softmagic.c.o
+[ 30%] Linking C static library libmagic.a
+[ 30%] Built target magic
+[ 30%] Generating kextmanagerUser.c, kextmanager.h, kextmanagerServer.c, kextmanagerServer.h, kextmanagerXtraceMig.c
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/search.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/search.c:26:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/search.c:93:2: warning: data argument not used by format string [-Wformat-extra-args]
+   93 |         Debug( LDAP_DEBUG_TRACE, "ldap_search_ext\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/search.c:230:2: warning: data argument not used by format string [-Wformat-extra-args]
+  230 |         Debug( LDAP_DEBUG_TRACE, "ldap_search\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/search.c:370:3: warning: data argument not used by format string [-Wformat-extra-args]
+  370 |                 Debug( LDAP_DEBUG_ARGS, "ldap_build_search_req ATTRS:%s\n", ptr, 0,0 );
+      |                 ^                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+[ 30%] Building C object src/external/system_cmds/reboot.tproj/CMakeFiles/kextmanager_xtrace_mig.dir/kextmanagerXtraceMig.c.o
+6 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/sort.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/sort.c:33:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Linking C shared library libkextmanager_xtrace_mig.dylib
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/sortctrl.c.o
+[ 30%] Built target kextmanager_xtrace_mig
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/assert.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/sortctrl.c:35:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/change_lf.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/cmap.cpp.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/stctrl.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/stctrl.c:25:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/color.cpp.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/string.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/string.c:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/cset.cpp.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/tls_g.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/tls_m.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/tls_o.c.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/device.cpp.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/tls_st.c.o
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/tls2.c.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/errarg.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/tls2.c:27:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/error.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/fatal.cpp.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/turn.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/turn.c:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/filename.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/font.cpp.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/txn.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/txn.c:30:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/unbind.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/unbind.c:25:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/unbind.c:71:2: warning: data argument not used by format string [-Wformat-extra-args]
+   71 |         Debug( LDAP_DEBUG_TRACE, "ldap_unbind\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/unbind.c:298:2: warning: data argument not used by format string [-Wformat-extra-args]
+  298 |         Debug( LDAP_DEBUG_TRACE, "ldap_send_unbind\n", 0, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:41: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~   ^
+5 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/url.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/url.c:43:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/url.c:817:2: warning: data argument not used by format string [-Wformat-extra-args]
+  817 |         Debug( LDAP_DEBUG_TRACE, "ldap_url_parse_ext(%s)\n", url_in, 0, 0 );
+      |         ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/ldap-int.h:89:49: note: expanded from macro 'Debug'
+   89 |         ldap_log_printf( NULL, (level), (fmt), (arg1), (arg2), (arg3) ); \
+      |                                          ~~~           ^
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/fontfile.cpp.o
+4 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/utf-8-conv.c.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/geometry.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/utf-8-conv.c:48:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/glyphuni.cpp.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/utf-8.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/utf-8.c:33:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/htmlhint.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/hypot.cpp.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/util-int.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/util-int.c:33:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/invalid.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/lf.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/lineno.cpp.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/vlvctrl.c.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/macropath.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/vlvctrl.c:35:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/maxfilename.cpp.o
+3 warnings generated.
+[ 30%] Building C object src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/whoami.c.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/maxpathname.cpp.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/libraries/libldap/whoami.c:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:61:23: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   61 |         LDAP_LIBC_F(char *) (strdup)();
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:71:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   71 | int (strcasecmp)();
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/OpenLDAP/OpenLDAP/include/ac/string.h:72:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+   72 | int (strncasecmp)();
+      |      ^
+3 warnings generated.
+[ 30%] Built target libldap_r
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/mksdir.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libdriver/CMakeFiles/groff_driver.dir/input.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/nametoindex.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/new.cpp.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/groff/groff/src/libs/libgroff/new.cpp:62:6: warning: function previously declared with an explicit exception specification redeclared with an implicit exception specification [-Wimplicit-exception-spec-mismatch]
+   62 | void operator delete(void *p)
+      |      ^
+1 warning generated.
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/paper.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/prime.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/ptable.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libdriver/CMakeFiles/groff_driver.dir/printer.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/relocate.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/searchpath.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/string.cpp.o
+[ 30%] Linking CXX static library libdriver.a
+[ 30%] Built target groff_driver
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libbib/CMakeFiles/groff_bib.dir/common.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libbib/CMakeFiles/groff_bib.dir/index.cpp.o
+[ 30%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/strsave.cpp.o
+[ 31%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/symbol.cpp.o
+[ 31%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/tmpfile.cpp.o
+[ 31%] Building CXX object src/external/groff/groff/src/libs/libbib/CMakeFiles/groff_bib.dir/linear.cpp.o
+[ 31%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/tmpname.cpp.o
+[ 31%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/unicode.cpp.o
+[ 31%] Building CXX object src/external/groff/groff/src/libs/libbib/CMakeFiles/groff_bib.dir/search.cpp.o
+[ 31%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/uniglyph.cpp.o
+[ 31%] Building C object src/external/groff/groff/src/libs/libbib/CMakeFiles/groff_bib.dir/map.c.o
+[ 31%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/uniuni.cpp.o
+[ 31%] Linking CXX static library libbib.a
+[ 31%] Built target groff_bib
+[ 31%] Building C object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/getopt.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/groff/groff/src/libs/libgroff/getopt.c:127:14: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a previous declaration [-Wdeprecated-non-prototype]
+  127 | extern char *getenv ();
+      |              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/stdlib.h:158:7: note: conflicting prototype is here
+  158 | char    *getenv(const char *);
+      |          ^
+[ 31%] Building C object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/getopt1.c.o
+1 warning generated.
+[ 31%] Building C object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/iftoa.c.o
+[ 31%] Building C object src/external/bc/CMakeFiles/bcstatic.dir/bc/lib/getopt.c.o
+[ 31%] Building C object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/itoa.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/getopt.c:177:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  177 | my_index (str, chr)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/getopt.c:223:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  223 | exchange (argv)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/getopt.c:292:28: warning: passing arguments to 'getenv' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  292 |   posixly_correct = getenv ("POSIXLY_CORRECT");
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/getopt.c:281:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  281 | _getopt_initialize (optstring)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/getopt.c:371:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  371 | _getopt_internal (argc, argv, optstring, longopts, longind, long_only)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/getopt.c:669:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  669 | getopt (argc, argv, optstring)
+      | ^
+[ 31%] Building C object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/matherr.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/groff/groff/src/libs/libgroff/matherr.c:30:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   30 | int matherr(exc)
+      |     ^
+1 warning generated.
+[ 31%] Building C object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/progname.c.o
+6 warnings generated.
+[ 31%] Building C object src/external/bc/CMakeFiles/bcstatic.dir/bc/lib/getopt1.c.o
+[ 31%] Building C object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/quotearg.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/getopt1.c:63:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   63 | getopt_long (argc, argv, options, long_options, opt_index)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/getopt1.c:79:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   79 | getopt_long_only (argc, argv, options, long_options, opt_index)
+      | ^
+2 warnings generated.
+[ 31%] Building C object src/external/bc/CMakeFiles/bcstatic.dir/bc/lib/number.c.o
+[ 31%] Building C object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/spawnvp.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:57:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   57 | bc_new_num (length, scale)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:84:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   84 | bc_free_num (num)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:115:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  115 | bc_copy_num (num)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:126:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  126 | bc_init_num (num)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:137:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  137 | _bc_rm_leading_zeros (num)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:153:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  153 | _bc_do_compare (n1, n2, use_sign, ignore_last)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:262:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  262 | bc_compare (n1, n2)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:271:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  271 | bc_is_neg (num)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:280:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  280 | bc_is_zero (num)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:307:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  307 | bc_is_near_zero (num, scale)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:337:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  337 | _bc_do_add (n1, n2, scale_min)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:429:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  429 | _bc_do_sub (n1, n2, scale_min)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:529:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  529 | bc_sub (n1, n2, result, scale_min)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:579:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  579 | bc_add (n1, n2, result, scale_min)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:634:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  634 | new_sub_num (length, scale, value)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:857:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  857 | bc_multiply (n1, n2, prod, scale)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:892:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  892 | _one_mult (num, size, digit, result)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:932:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  932 | bc_divide (n1, n2, quot, scale)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:1128:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1128 | bc_divmod (num1, num2, quot, rem, scale)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:1165:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1165 | bc_modulo (num1, num2, result, scale)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:1177:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1177 | bc_raisemod (base, expo, mod, result, scale)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:1237:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1237 | bc_raise (num1, num2, result, scale)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:1321:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1321 | bc_sqrt (num, scale)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:1428:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1428 | bc_out_long (val, size, space, out_char)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:1456:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1456 | bc_out_num (num, o_base, out_char, leading_zero)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:1585:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1585 | bc_num2long (num)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:1613:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1613 | bc_int2num (num, val)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:1656:2: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1656 | *num2str (num)
+      |  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:1695:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1695 | bc_str2num (num, str, scale)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:1774:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1774 | pn (num)
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bc/bc/lib/number.c:1784:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1784 | pv (name, num, len)
+      | ^
+[ 31%] Building CXX object src/external/groff/groff/src/libs/libgroff/CMakeFiles/libgroff.dir/__/__/__/__/gen/src/libs/libgroff/version.cpp.o
+[ 31%] Linking CXX static library libgroff.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libgroff.a(spawnvp.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libgroff.a(spawnvp.c.o) has no symbols
+[ 31%] Built target libgroff
+[ 31%] Building C object src/external/bc/CMakeFiles/bcstatic.dir/bc/lib/vfprintf.c.o
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_common.dir/crc32.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/crc32.c:680:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  680 | ulg crc32(crc, buf, len)
+      |     ^
+1 warning generated.
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_common.dir/crypt.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/crypt.c:139:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  139 | int update_keys(__G__ c)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/crypt.h:110:28: note: expanded from macro 'update_keys'
+  110 | #  define  update_keys     zp_update_keys
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/crypt.c:159:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  159 | void init_keys(__G__ passwd)
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/crypt.h:111:28: note: expanded from macro 'init_keys'
+  111 | #  define  init_keys       zp_init_keys
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/crypt.c:207:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  207 | void crypthead(passwd, crc)
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/crypt.c:455:10: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  455 | unsigned zfwrite(buf, item_size, nb)
+      |          ^
+4 warnings generated.
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_common.dir/deflate.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/deflate.c:303:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  303 | void lm_init (pack_level, flags)
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/deflate.c:416:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  416 | int longest_match(cur_match)
+      |     ^
+2 warnings generated.
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_common.dir/fileio.c.o
+31 warnings generated.
+[ 31%] Built target bcstatic
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_commonutil.dir/crc32.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:105:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  105 | char *getnam(fp)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:147:19: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  147 | struct flist far *fexpel(f)
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:181:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  181 | local int fqcmp(a, b)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:189:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  189 | local int fqcmpz(a, b)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:197:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  197 | char *last(p, c)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:254:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  254 | char *msname(n)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:311:10: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  311 | wchar_t *msnamew(nw)
+      |          ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:369:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  369 | int proc_archive_name(n, caseflag)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:495:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  495 | int filter(name, casesensitive)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:851:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  851 | int newname(name, isdir, casesensitive)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1074:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1074 | ulg dostime(y, n, d, h, m, s)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1091:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1091 | ulg unix2dostime(t)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1112:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1112 | int issymlnk(a)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1152:8: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1152 | time_t dos2unixtime(dostime)
+      |        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1180:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1180 | int destroy(f)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1188:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1188 | int replace(d, s)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1290:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1290 | int getfileattr(f)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1306:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1306 | int setfileattr(f, a)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1327:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1327 | char *tempname(zip)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1503:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1503 | int fcopy(f, g, n)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1560:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1560 | int bfcopy(n)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2033:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2033 | int ask_for_split_read_path(current_disk)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2279:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2279 | int ask_for_split_write_path(current_disk)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2413:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2413 | char *get_in_split_path(base_path, disk_number)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2484:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2484 | char *get_out_split_path(base_path, disk_number)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2545:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2545 | int close_split(disk_number, tempfile, temp_name)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2568:8: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2568 | size_t bfwrite(buffer, size, count, mode)
+      |        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/crc32.c:680:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  680 | ulg crc32(crc, buf, len)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2860:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2860 | local int utf8_char_bytes(utf8)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2902:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2902 | long ucs4_char_from_utf8(utf8)
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2929:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2929 | local int utf8_from_ucs4_char(utf8buf, ch)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2968:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2968 | local int utf8_to_ucs4_string(utf8, ucs4buf, buflen)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2996:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2996 | local int ucs4_string_to_utf8(ucs4, utf8buf, buflen)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3100:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3100 | int is_ascii_string(mbstring)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3118:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3118 | char *local_to_utf8_string(local_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3150:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3150 | char *wide_char_to_escape_string(wide_char)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3249:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3249 | char *local_to_escape_string(local_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3275:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3275 | char *wide_to_local_string(wide_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3354:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3354 | char *wide_to_escape_string(wide_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3395:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3395 | char *local_to_display_string(local_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3465:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3465 | char *utf8_to_local_string(utf8_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3476:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3476 | char *utf8_to_escape_string(utf8_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3487:9: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3487 | zwchar *local_to_wide_string(local_string)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3542:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3542 | char *wide_to_utf8_string(wide_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3563:9: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3563 | zwchar *utf8_to_wide_string(utf8_string)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3739:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3739 | local int optionerr(buf, err, optind, islong)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3775:8: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3775 | char **copy_args(args, max_args)
+      |        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3812:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3812 | int free_args(args)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3839:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3839 | int insert_arg(pargs, arg, at_arg, free_args)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3933:21: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3933 | local unsigned long get_shortopt(args, argnum, optchar, negated, value,
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:4170:21: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 4170 | local unsigned long get_longopt(args, argnum, optchar, negated, value,
+      |                     ^
+1 warning generated.
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:4548:15: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 4548 | unsigned long get_option(pargs, argc, argnum, optchar, value,
+      |               ^
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_commonutil.dir/fileio.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1180:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1180 | int destroy(f)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1188:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1188 | int replace(d, s)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1290:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1290 | int getfileattr(f)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1306:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1306 | int setfileattr(f, a)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1327:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1327 | char *tempname(zip)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1503:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1503 | int fcopy(f, g, n)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:1560:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1560 | int bfcopy(n)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2033:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2033 | int ask_for_split_read_path(current_disk)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2279:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2279 | int ask_for_split_write_path(current_disk)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2413:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2413 | char *get_in_split_path(base_path, disk_number)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2484:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2484 | char *get_out_split_path(base_path, disk_number)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2545:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2545 | int close_split(disk_number, tempfile, temp_name)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2568:8: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2568 | size_t bfwrite(buffer, size, count, mode)
+      |        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2860:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2860 | local int utf8_char_bytes(utf8)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2902:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2902 | long ucs4_char_from_utf8(utf8)
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2929:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2929 | local int utf8_from_ucs4_char(utf8buf, ch)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2968:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2968 | local int utf8_to_ucs4_string(utf8, ucs4buf, buflen)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:2996:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2996 | local int ucs4_string_to_utf8(ucs4, utf8buf, buflen)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3100:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3100 | int is_ascii_string(mbstring)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3118:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3118 | char *local_to_utf8_string(local_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3150:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3150 | char *wide_char_to_escape_string(wide_char)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3249:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3249 | char *local_to_escape_string(local_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3275:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3275 | char *wide_to_local_string(wide_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3354:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3354 | char *wide_to_escape_string(wide_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3395:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3395 | char *local_to_display_string(local_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3465:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3465 | char *utf8_to_local_string(utf8_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3476:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3476 | char *utf8_to_escape_string(utf8_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3487:9: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3487 | zwchar *local_to_wide_string(local_string)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3542:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3542 | char *wide_to_utf8_string(wide_string)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3563:9: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3563 | zwchar *utf8_to_wide_string(utf8_string)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3739:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3739 | local int optionerr(buf, err, optind, islong)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3775:8: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3775 | char **copy_args(args, max_args)
+      |        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3812:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3812 | int free_args(args)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3839:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3839 | int insert_arg(pargs, arg, at_arg, free_args)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:3933:21: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3933 | local unsigned long get_shortopt(args, argnum, optchar, negated, value,
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:4170:21: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 4170 | local unsigned long get_longopt(args, argnum, optchar, negated, value,
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/fileio.c:4548:15: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 4548 | unsigned long get_option(pargs, argc, argnum, optchar, value,
+      |               ^
+37 warnings generated.
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_commonutil.dir/util.c.o
+51 warnings generated.
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:664:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  664 | int namecmp(string1, string2)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:1103:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1103 | char *zip_fzofft( val, pre, post)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:1152:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1152 | char *zip_fuzofft( val, pre, post)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:1201:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1201 | int DisplayNumString(file, i)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:1223:9: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1223 | uzoff_t ReadNumString( numstring )
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:1287:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1287 | int WriteNumString( num, outstring )
+      |     ^
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_common.dir/globals.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:1413:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1413 | int abbrevmatch (matchstring, abbrev, case_sensitive, minmatch)
+      |     ^
+7 warnings generated.
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_common.dir/timezone.c.o
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_commonutil.dir/zipfile.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/timezone.c:129:15: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  129 | static time_t transtime(janfirst, year, rulep, offset)
+      |               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/timezone.c:220:13: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  220 | static void generate_transitions(sp, start, end)
+      |             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:243:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  243 | local int zqcmp(a, b)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/timezone.c:259:21: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  259 | static ZCONST char *getzname(strp)
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:255:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  255 | local int zuqcmp(a, b)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/timezone.c:270:21: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  270 | static ZCONST char *getnum(strp, nump, min, max)
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:361:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  361 | char *ziptyp(s)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/timezone.c:294:21: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  294 | static ZCONST char *getsecs(strp, secsp)
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/timezone.c:328:21: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  328 | static ZCONST char *getoffset(strp, offsetp)
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/timezone.c:347:21: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  347 | static ZCONST char *getrule(strp, rulep)
+      |                     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/timezone.c:395:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  395 | static int Parse_TZ(name, sp)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:469:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  469 | local void write_ulong_to_mem(uValue, pPtr)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:492:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  492 | local void write_string_to_mem(strValue, pPtr)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:579:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  579 | local void append_ulong_to_mem(uValue, pPtr, offset, blocksize)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:636:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  636 | local void append_string_to_mem(strValue, strLength, pPtr, offset, blocksize)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:715:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  715 | char *copy_nondup/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/timezone.c_:e530x:t12r:a _warning: fa function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]i
+elds(oldExtra  ,530  | osltdrEuxcttr atLme n*,g mnteiwmEex(twrhae,n )n
+e      w| E           ^x
+traLen, newLen)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/timezone.c:558:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  558 | struct tm *localtime(when)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:783:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  783 | local void read_Unicode_Path_entry(pZipListEntry)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/timezone.c:634:8: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  634 | time_t mktime(tm)
+      |        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:887:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  887 | local void read_Unicode_Path_local_entry(pZipListEntry)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/timezone.c:742:8: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  742 | time_t mkgmtime(tm)
+      |        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:1416:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1416 | local int add_Unicode_Path_local_extra_field(pZEntry)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:1548:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1548 | local int add_Unicode_Path_cen_extra_field(pZEntry)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:1692:8: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1692 | zoff_t ffile_size( file)
+      |        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:2159:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2159 | int readlocal(localz, z)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:2955:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2955 | local int find_next_signature(f)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:3034:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3034 | local int find_signature(f, signature)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:3080:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3080 | local int is_signature(sig1, sig2)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:3128:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3128 | local int at_signature(f, signature)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:5271:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 5271 | int putlocal(z, rewrite)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:5509:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 5509 | int putextended(z)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:5610:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 5610 | int putcentral(z)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:6003:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 6003 | int zipcopy(z)
+      |     ^
+12 warnings generated.
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_common.dir/trees.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/trees.c:472:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  472 | void ct_init(attr, method)
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/trees.c:603:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  603 | local void pqdownheap(tree, k)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/trees.c:639:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  639 | local void gen_bitlen(desc)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/trees.c:724:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  724 | local void gen_codes (tree, max_code)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/trees.c:765:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  765 | local void build_tree(desc)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/trees.c:852:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  852 | local void scan_tree (tree, max_code)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/trees.c:896:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  896 | local void send_tree (tree, max_code)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/trees.c:979:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  979 | local void send_all_trees(lcodes, dcodes, blcodes)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/trees.c:1014:9: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1014 | uzoff_t flush_block(buf, stored_len, eof)
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/trees.c:1144:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1144 | int ct_tally (dist, lc)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/trees.c:1197:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1197 | local void compress_block(ltree, dtree)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/trees.c:1301:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1301 | void bi_init (tgt_buf, tgt_size, flsh_allowed)
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/trees.c:1323:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1323 | local void send_bits(value, length)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/trees.c:1351:16: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1351 | local unsigned bi_reverse(code, len)
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/trees.c:1425:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1425 | local void copy_block(block, len, header)
+      |            ^
+22 warnings generated.
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_commonutil.dir/ttyio.c.o
+15 warnings generated.
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_common.dir/ttyio.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/ttyio.c:303:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  303 | void Echoff(__G__ f)
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/ttyio.c:599:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  599 | char *getp(__G__ m, p, n)
+      |       ^
+2 warnings generated.
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_commonutil.dir/unix/unix.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/ttyio.c:303:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  303 | void Echoff(__G__ f)
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/ttyio.c:599:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  599 | char *getp(__G__ m, p, n)
+      |       ^
+2 warnings generated.
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_common.dir/util.c.o
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_commonutil.dir/globals.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:78:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   78 | int fseekable( fp)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:92:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   92 | char *isshexp(p)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:274:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  274 | local int recmatch(p, s, cs)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:489:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  489 | int shmatch(p, s, cs)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:564:13: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  564 | zvoid far **search(b, a, n, cmp)
+      |             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:664:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  664 | int namecmp(string1, string2)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:805:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  805 | void envargs(Pargc, Pargv, envstr, envstr2)
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:907:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  907 | local int count_args(s)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:966:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  966 | void expand_args(argcp, argvp)
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:1020:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1020 | int is_text_buf(buf_ptr, buf_size)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:1103:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1103 | char *zip_fzofft( val, pre, post)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:1152:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1152 | char *zip_fuzofft( val, pre, post)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:1201:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1201 | int DisplayNumString(file, i)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:1223:9: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1223 | uzoff_t ReadNumString( numstring )
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:1287:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1287 | int WriteNumString( num, outstring )
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/util.c:1413:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1413 | int abbrevmatch (matchstring, abbrev, case_sensitive, minmatch)
+      |     ^
+[ 31%] Built target zip_commonutil
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_commonutilcrypt.dir/crypt.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/crypt.c:139:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  139 | int update_keys(__G__ c)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/crypt.h:110:28: note: expanded from macro 'update_keys'
+  110 | #  define  update_keys     zp_update_keys
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/crypt.c:159:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  159 | void init_keys(__G__ passwd)
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/crypt.h:111:28: note: expanded from macro 'init_keys'
+  111 | #  define  init_keys       zp_init_keys
+      |                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/crypt.c:207:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  207 | void crypthead(passwd, crc)
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/crypt.c:246:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  246 | int zipcloak(z, passwd)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/crypt.c:333:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  333 | int zipbare(z, passwd)
+      |     ^
+16 warnings generated.
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_common.dir/zbz2err.c.o
+5 warnings generated.
+[ 31%] Built target zip_commonutilcrypt
+[ 31%] Building C object src/external/bind9/bind9/lib/bind9/CMakeFiles/bind9_base.dir/check.c.o
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_common.dir/zipfile.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:243:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  243 | local int zqcmp(a, b)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:255:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  255 | local int zuqcmp(a, b)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:275:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  275 | local int rqcmp(a, b)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:285:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  285 | local int zbcmp(n, z)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:295:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  295 | local int zubcmp(n, z)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:333:19: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  333 | struct zlist far *zsearch(n)
+      |                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:361:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  361 | char *ziptyp(s)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:469:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  469 | local void write_ulong_to_mem(uValue, pPtr)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:492:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  492 | local void write_string_to_mem(strValue, pPtr)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:579:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  579 | local void append_ulong_to_mem(uValue, pPtr, offset, blocksize)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:636:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  636 | local void append_string_to_mem(strValue, strLength, pPtr, offset, blocksize)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:715:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  715 | char *copy_nondup_extra_fields(oldExtra, oldExtraLen, newExtra, newExtraLen, newLen)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:783:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  783 | local void read_Unicode_Path_entry(pZipListEntry)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:887:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  887 | local void read_Unicode_Path_local_entry(pZipListEntry)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:1416:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1416 | local int add_Unicode_Path_local_extra_field(pZEntry)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:1548:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1548 | local int add_Unicode_Path_cen_extra_field(pZEntry)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:1692:8: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1692 | zoff_t ffile_size( file)
+      |        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:1766:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1766 | local void zipoddities(z)
+      |            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:2159:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2159 | int readlocal(localz, z)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:2955:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 2955 | local int find_next_signature(f)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:3034:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3034 | local int find_signature(f, signature)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:3080:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3080 | local int is_signature(sig1, sig2)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:3128:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 3128 | local int at_signature(f, signature)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:5271:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 5271 | int putlocal(z, rewrite)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:5509:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 5509 | int putextended(z)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:5610:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 5610 | int putcentral(z)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:6003:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 6003 | int zipcopy(z)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:6544:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 6544 | local int ef_scan_ut_time(ef_buf, ef_len, ef_is_cent, z_utim)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:6661:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 6661 | int get_ef_ut_ztime(z, z_utim)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipfile.c:6685:12: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 6685 | local void cutpath(p, delim)
+      |            ^
+[ 31%] Building C object src/external/bind9/bind9/lib/bind9/CMakeFiles/bind9_base.dir/getaddresses.c.o
+30 warnings generated.
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_common.dir/unix/unix.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/unix/unix.c:96:13: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   96 | local char *readd(d)
+      |             ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/unix/unix.c:107:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  107 | int procname(n, caseflag)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/unix/unix.c:228:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  228 | char *ex2in(x, isdir, pdosflag)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/unix/unix.c:285:7: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  285 | char *in2ex(n)
+      |       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/unix/unix.c:305:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  305 | void stamp(f, d)
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/unix/unix.c:327:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  327 | ulg filetime(f, a, n, t)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/unix/unix.c:438:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  438 | int set_new_unix_extra_field(z, s)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/unix/unix.c:565:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  565 | int set_extra_field(z, z_utim)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/unix/unix.c:689:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  689 | int deletedir(d)
+      |     ^
+[ 31%] Building C object src/external/bind9/bind9/lib/bind9/CMakeFiles/bind9_base.dir/version.c.o
+9 warnings generated.
+[ 31%] Building C object src/external/zip/zip/zip30/CMakeFiles/zip_common.dir/zipup.c.o
+[ 31%] Linking C static library libbind9_base.a
+[ 31%] Built target bind9_base
+[ 31%] Building C object src/external/bind9/bind9/lib/isccfg/CMakeFiles/bind9_isccfg.dir/aclconf.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipup.c:223:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  223 | int is_seekable(y)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipup.c:243:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  243 | int percent(n, m)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipup.c:303:11: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  303 | local int suffixes(a, s)
+      |           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipup.c:388:5: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  388 | int zipup(z)
+      |     ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipup.c:1149:16: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1149 | local unsigned file_read(buf, size)
+      |                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipup.c:1386:6: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1386 | void flush_outbuf(o_buf, o_idx)
+      |      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/zip/zip/zip30/zipup.c:1417:14: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1417 | local zoff_t filecompress(z_entry, cmpr_method)
+      |              ^
+7 warnings generated.
+[ 31%] Built target zip_common
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/aes.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isccfg/CMakeFiles/bind9_isccfg.dir/dnsconf.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/assertions.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isccfg/CMakeFiles/bind9_isccfg.dir/log.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/backtrace-emptytbl.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isccfg/CMakeFiles/bind9_isccfg.dir/namedconf.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/backtrace.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/base32.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/base64.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isccfg/CMakeFiles/bind9_isccfg.dir/parser.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/bind9.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/buffer.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isccfg/parser.c:836:4: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+  835 |         snprintf(buf, sizeof(buf), "%" ISC_PRINT_QUADFORMAT "u",
+      |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                     %llu
+  836 |                  obj->value.uint64);
+      |                  ^~~~~~~~~~~~~~~~~
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/bufferlist.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/commandline.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/counter.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/crc64.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/error.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/event.c.o
+1 warning generated.
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/hash.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isccfg/CMakeFiles/bind9_isccfg.dir/version.c.o
+[ 31%] Linking C static library libbind9_isccfg.a
+[ 31%] Built target bind9_isccfg
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/acache.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/heap.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/hex.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/hmacmd5.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/hmacsha.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/acl.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/httpd.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/adb.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/inet_aton.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/inet_pton.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/iterated_hash.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/iterated_hash.c:27:33: warning: argument 'out' of type 'unsigned char[20]' with mismatched bound [-Warray-parameter]
+   27 | isc_iterated_hash(unsigned char out[ISC_SHA1_DIGESTLENGTH],
+      |                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/include/isc/iterated_hash.h:39:37: note: previously declared as 'unsigned char[155]' here
+   39 | int isc_iterated_hash(unsigned char out[NSEC3_MAX_HASH_LENGTH],
+      |                                     ^
+1 warning generated.
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/lex.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/lfsr.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/lib.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/log.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/byaddr.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/cache.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/cache.c:1398:3: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 1397 |         fprintf(fp, "%20" ISC_PRINT_QUADFORMAT "u %s\n",
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      %20llu
+ 1398 |                 values[dns_cachestatscounter_hits],
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/cache.c:1401:3: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 1400 |         fprintf(fp, "%20" ISC_PRINT_QUADFORMAT "u %s\n",
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      %20llu
+ 1401 |                 values[dns_cachestatscounter_misses],
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/cache.c:1404:3: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 1403 |         fprintf(fp, "%20" ISC_PRINT_QUADFORMAT "u %s\n",
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      %20llu
+ 1404 |                 values[dns_cachestatscounter_queryhits],
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/cache.c:1407:3: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 1406 |         fprintf(fp, "%20" ISC_PRINT_QUADFORMAT "u %s\n",
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      %20llu
+ 1407 |                 values[dns_cachestatscounter_querymisses],
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/cache.c:1410:3: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 1409 |         fprintf(fp, "%20" ISC_PRINT_QUADFORMAT "u %s\n",
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      %20llu
+ 1410 |                 values[dns_cachestatscounter_deletelru],
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/cache.c:1413:3: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 1412 |         fprintf(fp, "%20" ISC_PRINT_QUADFORMAT "u %s\n",
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      %20llu
+ 1413 |                 values[dns_cachestatscounter_deletettl],
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/cache.c:1418:3: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 1417 |         fprintf(fp, "%20" ISC_PLATFORM_QUADFORMAT "u %s\n",
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      %20llu
+ 1418 |                 (isc_uint64_t) dns_db_hashsize(cache->db),
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/cache.c:1422:3: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 1421 |         fprintf(fp, "%20" ISC_PLATFORM_QUADFORMAT "u %s\n",
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      %20llu
+ 1422 |                 (isc_uint64_t) isc_mem_total(cache->mctx),
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/cache.c:1425:3: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 1424 |         fprintf(fp, "%20" ISC_PLATFORM_QUADFORMAT "u %s\n",
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      %20llu
+ 1425 |                 (isc_uint64_t) isc_mem_inuse(cache->mctx),
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/cache.c:1428:3: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 1427 |         fprintf(fp, "%20" ISC_PLATFORM_QUADFORMAT "u %s\n",
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      %20llu
+ 1428 |                 (isc_uint64_t) isc_mem_maxinuse(cache->mctx),
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/cache.c:1432:3: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 1431 |         fprintf(fp, "%20" ISC_PLATFORM_QUADFORMAT "u %s\n",
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      %20llu
+ 1432 |                 (isc_uint64_t) isc_mem_total(cache->hmctx),
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/cache.c:1435:3: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 1434 |         fprintf(fp, "%20" ISC_PLATFORM_QUADFORMAT "u %s\n",
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      %20llu
+ 1435 |                 (isc_uint64_t) isc_mem_inuse(cache->hmctx),
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/cache.c:1438:3: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 1437 |         fprintf(fp, "%20" ISC_PLATFORM_QUADFORMAT "u %s\n",
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      %20llu
+ 1438 |                 (isc_uint64_t) isc_mem_maxinuse(cache->hmctx),
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/cache.c:1453:10: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 1451 |         TRY0(xmlTextWriterWriteFormatString(writer,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1452 |                                             "%" ISC_PRINT_QUADFORMAT "u",
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                              %llu
+ 1453 |                                             value));
+      |                                             ^~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/dns/cache.c:1443:31: note: expanded from macro 'TRY0'
+ 1443 | #define TRY0(a) do { xmlrc = (a); if (xmlrc < 0) goto error; } while(0)
+      |                               ^
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/md5.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/mem.c.o
+14 warnings generated.
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/callbacks.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/client.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2382:10: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 2380 |         TRY0(xmlTextWriterWriteFormatString(writer,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2381 |                                             "%" ISC_PRINT_QUADFORMAT "u",
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                              %llu
+ 2382 |                                             (isc_uint64_t)ctx->total));
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2340:31: note: expanded from macro 'TRY0'
+ 2340 | #define TRY0(a) do { xmlrc = (a); if (xmlrc < 0) goto error; } while(0)
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2389:10: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 2387 |         TRY0(xmlTextWriterWriteFormatString(writer,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2388 |                                             "%" ISC_PRINT_QUADFORMAT "u",
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                              %llu
+ 2389 |                                             (isc_uint64_t)ctx->inuse));
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2340:31: note: expanded from macro 'TRY0'
+ 2340 | #define TRY0(a) do { xmlrc = (a); if (xmlrc < 0) goto error; } while(0)
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2395:10: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 2393 |         TRY0(xmlTextWriterWriteFormatString(writer,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2394 |                                             "%" ISC_PRINT_QUADFORMAT "u",
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                              %llu
+ 2395 |                                             (isc_uint64_t)ctx->maxinuse));
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2340:31: note: expanded from macro 'TRY0'
+ 2340 | #define TRY0(a) do { xmlrc = (a); if (xmlrc < 0) goto error; } while(0)
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2404:13: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 2402 |                 TRY0(xmlTextWriterWriteFormatString(writer,
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2403 |                                                "%" ISC_PRINT_QUADFORMAT "u",
+      |                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                 %llu
+ 2404 |                                                (isc_uint64_t)
+      |                                                ^~~~~~~~~~~~~~
+ 2405 |                                                ctx->basic_table_count *
+      |                                                ~~~~~~~~~~~~~~~~~~~~~~~~
+ 2406 |                                                NUM_BASIC_BLOCKS *
+      |                                                ~~~~~~~~~~~~~~~~~~
+ 2407 |                                                ctx->mem_target));
+      |                                                ~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2340:31: note: expanded from macro 'TRY0'
+ 2340 | #define TRY0(a) do { xmlrc = (a); if (xmlrc < 0) goto error; } while(0)
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2420:10: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 2418 |         TRY0(xmlTextWriterWriteFormatString(writer,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2419 |                                             "%" ISC_PRINT_QUADFORMAT "u",
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                              %llu
+ 2420 |                                             (isc_uint64_t)ctx->hi_water));
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2340:31: note: expanded from macro 'TRY0'
+ 2340 | #define TRY0(a) do { xmlrc = (a); if (xmlrc < 0) goto error; } while(0)
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2426:10: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 2424 |         TRY0(xmlTextWriterWriteFormatString(writer,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2425 |                                             "%" ISC_PRINT_QUADFORMAT "u",
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                              %llu
+ 2426 |                                             (isc_uint64_t)ctx->lo_water));
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2340:31: note: expanded from macro 'TRY0'
+ 2340 | #define TRY0(a) do { xmlrc = (a); if (xmlrc < 0) goto error; } while(0)
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2470:10: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 2468 |         TRY0(xmlTextWriterWriteFormatString(writer,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2469 |                                             "%" ISC_PRINT_QUADFORMAT "u",
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                              %llu
+ 2470 |                                             summary.total));
+      |                                             ^~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2340:31: note: expanded from macro 'TRY0'
+ 2340 | #define TRY0(a) do { xmlrc = (a); if (xmlrc < 0) goto error; } while(0)
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2476:10: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 2474 |         TRY0(xmlTextWriterWriteFormatString(writer,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2475 |                                             "%" ISC_PRINT_QUADFORMAT "u",
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                              %llu
+ 2476 |                                             summary.inuse));
+      |                                             ^~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2340:31: note: expanded from macro 'TRY0'
+ 2340 | #define TRY0(a) do { xmlrc = (a); if (xmlrc < 0) goto error; } while(0)
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2482:10: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 2480 |         TRY0(xmlTextWriterWriteFormatString(writer,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2481 |                                             "%" ISC_PRINT_QUADFORMAT "u",
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                              %llu
+ 2482 |                                             summary.blocksize));
+      |                                             ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2340:31: note: expanded from macro 'TRY0'
+ 2340 | #define TRY0(a) do { xmlrc = (a); if (xmlrc < 0) goto error; } while(0)
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2488:10: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 2486 |         TRY0(xmlTextWriterWriteFormatString(writer,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2487 |                                             "%" ISC_PRINT_QUADFORMAT "u",
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                              %llu
+ 2488 |                                             summary.contextsize));
+      |                                             ^~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2340:31: note: expanded from macro 'TRY0'
+ 2340 | #define TRY0(a) do { xmlrc = (a); if (xmlrc < 0) goto error; } while(0)
+      |                               ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2494:10: warning: format specifies type 'unsigned long' but the argument has type 'isc_uint64_t' (aka 'unsigned long long') [-Wformat]
+ 2492 |         TRY0(xmlTextWriterWriteFormatString(writer,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2493 |                                             "%" ISC_PRINT_QUADFORMAT "u",
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                              %llu
+ 2494 |                                             lost));
+      |                                             ^~~~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/mem.c:2340:31: note: expanded from macro 'TRY0'
+ 2340 | #define TRY0(a) do { xmlrc = (a); if (xmlrc < 0) goto error; } while(0)
+      |                               ^
+11 warnings generated.
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/mutexblock.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/netaddr.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/clientinfo.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/compress.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/netscope.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/ondestroy.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/db.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/parseint.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/pool.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/portset.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/print.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/dbiterator.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/dbtable.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/diff.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/dispatch.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/quota.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/radix.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/random.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/ratelimiter.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/refcount.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/regex.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/region.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/dlz.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/result.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/rwlock.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/dns64.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/safe.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/serial.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/sha1.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/dns/CMakeFiles/bind9_dns.dir/dnssec.c.o
+[ 31%] Building C object src/external/bind9/bind9/lib/isc/CMakeFiles/bind9_isc.dir/sha2.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/sha2.c:884:30: warning: argument 'digest' of type 'isc_uint8_t[]' (aka 'unsigned char[]') with mismatched bound [-Warray-parameter]
+  884 | isc_sha224_final(isc_uint8_t digest[], isc_sha224_t *context) {
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/include/isc/sha2.h:132:35: note: previously declared as 'isc_uint8_t[28]' (aka 'unsigned char[28]') here
+  132 | void isc_sha224_final (isc_uint8_t[ISC_SHA224_DIGESTLENGTH], isc_sha224_t *);
+      |                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/sha2.c:1147:30: warning: argument 'digest' of type 'isc_uint8_t[]' (aka 'unsigned char[]') with mismatched bound [-Warray-parameter]
+ 1147 | isc_sha256_final(isc_uint8_t digest[], isc_sha256_t *context) {
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/include/isc/sha2.h:139:35: note: previously declared as 'isc_uint8_t[32]' (aka 'unsigned char[32]') here
+  139 | void isc_sha256_final (isc_uint8_t[ISC_SHA256_DIGESTLENGTH], isc_sha256_t *);
+      |                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/sha2.c:1510:35: warning: argument 'digest' of type 'isc_uint8_t[]' (aka 'unsigned char[]') with mismatched bound [-Warray-parameter]
+ 1510 | void isc_sha512_final(isc_uint8_t digest[], isc_sha512_t *context) {
+      |                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/include/isc/sha2.h:153:35: note: previously declared as 'isc_uint8_t[64]' (aka 'unsigned char[64]') here
+  153 | void isc_sha512_final (isc_uint8_t[ISC_SHA512_DIGESTLENGTH], isc_sha512_t *);
+      |                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/sha2.c:1563:30: warning: argument 'digest' of type 'isc_uint8_t[]' (aka 'unsigned char[]') with mismatched bound [-Warray-parameter]
+ 1563 | isc_sha384_final(isc_uint8_t digest[], isc_sha384_t *context) {
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/include/isc/sha2.h:146:35: note: previously declared as 'isc_uint8_t[48]' (aka 'unsigned char[48]') here
+  146 | void isc_sha384_final (isc_uint8_t[ISC_SHA384_DIGESTLENGTH], isc_sha384_t *);
+      |                                   ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/sha2.c:1600:44: warning: argument 'buffer' of type 'char[]' with mismatched bound [-Warray-parameter]
+ 1600 | isc_sha224_end(isc_sha224_t *context, char buffer[]) {
+      |                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/include/isc/sha2.h:133:43: note: previously declared as 'char[57]' here
+  133 | char *isc_sha224_end (isc_sha224_t *, char[ISC_SHA224_DIGESTSTRINGLENGTH]);
+      |                                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/sha2.c:1641:44: warning: argument 'buffer' of type 'char[]' with mismatched bound [-Warray-parameter]
+ 1641 | isc_sha256_end(isc_sha256_t *context, char buffer[]) {
+      |                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/include/isc/sha2.h:140:43: note: previously declared as 'char[65]' here
+  140 | char *isc_sha256_end (isc_sha256_t *, char[ISC_SHA256_DIGESTSTRINGLENGTH]);
+      |                                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/sha2.c:1682:44: warning: argument 'buffer' of type 'char[]' with mismatched bound [-Warray-parameter]
+ 1682 | isc_sha512_end(isc_sha512_t *context, char buffer[]) {
+      |                                            ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/include/isc/sha2.h:154:43: note: previously declared as 'char[129]' here
+  154 | char *isc_sha512_end (isc_sha512_t *, char[ISC_SHA512_DIGESTSTRINGLENGTH]);
+      |                                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/bind9/bind9/lib/isc/sha2.c:1723:44: warning: argument 'buffer' of type 'char[]' with mismatched bound [-Warray-parameter]
+ 1723 | isc_sha384_end(isc_sha384_t *context, char buffer[]) {
+      |                                            ^

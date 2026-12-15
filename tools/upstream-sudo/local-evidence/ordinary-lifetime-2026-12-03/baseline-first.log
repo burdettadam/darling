@@ -1,0 +1,13 @@
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/ordinary_lifetime_test.cpp:200:27: error: ‘DarlingServer::Registry<DarlingServer::Process>& DarlingServer::processRegistry()’ was declared ‘extern’ and later ‘static’ [-fpermissive]
+  200 | static Registry<Process>& processRegistry() { return processes; }
+      |                           ^~~~~~~~~~~~~~~
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/ordinary_lifetime_test.cpp:20:
+/workspace/scratch/4f20db6481f9/ordinary-lifetime-evidence/baseline/internal-include/darlingserver/registry.hpp:378:28: note: previous declaration of ‘DarlingServer::Registry<DarlingServer::Process>& DarlingServer::processRegistry()’
+  378 |         Registry<Process>& processRegistry();
+      |                            ^~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/ordinary_lifetime_test.cpp:201:26: error: ‘DarlingServer::Registry<DarlingServer::Thread>& DarlingServer::threadRegistry()’ was declared ‘extern’ and later ‘static’ [-fpermissive]
+  201 | static Registry<Thread>& threadRegistry() { return threads; }
+      |                          ^~~~~~~~~~~~~~
+/workspace/scratch/4f20db6481f9/ordinary-lifetime-evidence/baseline/internal-include/darlingserver/registry.hpp:379:27: note: previous declaration of ‘DarlingServer::Registry<DarlingServer::Thread>& DarlingServer::threadRegistry()’
+  379 |         Registry<Thread>& threadRegistry();
+      |                           ^~~~~~~~~~~~~~

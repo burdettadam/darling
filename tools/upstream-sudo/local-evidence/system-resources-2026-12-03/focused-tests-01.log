@@ -1,0 +1,11 @@
+test_system_resources_preserve_native_outputs_and_restrictive_template_policy (__main__.ResourceMetadata.test_system_resources_preserve_native_outputs_and_restrictive_template_policy) ... ok
+test_system_resource_changes_refuse_before_selected_copy (__main__.ResourceMetadata.test_system_resource_changes_refuse_before_selected_copy) ... ok
+test_system_resource_mode_and_copy_policy_cannot_broaden (__main__.ResourceMetadata.test_system_resource_mode_and_copy_policy_cannot_broaden) ... ok
+test_explicit_script_policy_is_independent_of_native_permissions (__main__.ResourceMetadata.test_explicit_script_policy_is_independent_of_native_permissions) ... ok
+test_malformed_inventory_and_finite_bounds_refuse (__main__.ResourceMetadata.test_malformed_inventory_and_finite_bounds_refuse) ... ok
+test_changed_inventory_or_verifier_refuses_selected_install (__main__.ResourceMetadata.test_changed_inventory_or_verifier_refuses_selected_install) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.834s
+
+OK

@@ -1,0 +1,227 @@
+{
+  "predecessor": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "owned_files": [
+    {
+      "path": "CMakeLists.txt",
+      "new": false,
+      "bytes": 26542,
+      "sha256": "fc0dfdae39080e5be8c2d81927b1488f5486dfbb39dfa5ebe2da800a1f77ec5f",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "cmake/wrap_elf.cmake",
+      "new": false,
+      "bytes": 2210,
+      "sha256": "beba6147fe375c9e4a29467be7ce17eb60481c0cac443f5b05933b8d63bcb71a",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/duct/src/CMakeLists.txt",
+      "new": false,
+      "bytes": 841,
+      "sha256": "0f65085cc488a8e718107a5ca9c3c5532ae632a0127aa938bb45c507f6244025",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/launchd/liblaunch/CMakeLists.txt",
+      "new": false,
+      "bytes": 1003,
+      "sha256": "14061367a1d446c294ebe4fbcfcc1704f8e679e2c40a082b2062499b8d562378",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/lib/libdiskunlock/CMakeLists.txt",
+      "new": false,
+      "bytes": 890,
+      "sha256": "4e0d181d263d191eaa8af83f8086069766b4eac99befb3e4059801a8845b9582",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/lib/system/dnssd/CMakeLists.txt",
+      "new": false,
+      "bytes": 517,
+      "sha256": "2324e8e49da866e27998cf24db9af0e2ab272a3b1bd86cc88bdb471bd599807b",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libcache/CMakeLists.txt",
+      "new": false,
+      "bytes": 511,
+      "sha256": "6305eb53951fc830542565e4a7cc4240791472ff6b37ef3a0c7903718201206c",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libgcc/CMakeLists.txt",
+      "new": false,
+      "bytes": 1090,
+      "sha256": "cac3de2c12a939a1a92fba95004baa1a9b24fa060af444e7c4184a29abdc8567",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libm/CMakeLists.txt",
+      "new": false,
+      "bytes": 14135,
+      "sha256": "c13e892cdc08b33b010970830546a8f95cea6700a3c142622937ae280f0d923a",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libsystem_coreservices/CMakeLists.txt",
+      "new": false,
+      "bytes": 629,
+      "sha256": "0b52a15e1812ac760b2561738d1481a497e1885d00982299a7e990e32e74ffef",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libsystem_featureflags/CMakeLists.txt",
+      "new": false,
+      "bytes": 490,
+      "sha256": "8a6d5038f9a584968bdf80771b787b5af007de5e09f0a72ce017c46724b4be36",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/networkextension/CMakeLists.txt",
+      "new": false,
+      "bytes": 618,
+      "sha256": "a5356ae908907b471bd0891bdfbb615f8434a605a97e1a90f6f92ddcc8a13dc9",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/quarantine/CMakeLists.txt",
+      "new": false,
+      "bytes": 712,
+      "sha256": "661b03608ee82a45a6910342a7f471f82b72da42a3d302a4a031e6e2baecf60d",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/sandbox/CMakeLists.txt",
+      "new": false,
+      "bytes": 395,
+      "sha256": "2b451c19bc63ca087f57345b23a90199fed22282d360fc5cf79af81472b3de7d",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libScreenReader/CMakeLists.txt",
+      "new": false,
+      "bytes": 430,
+      "sha256": "f628f642b0ac0d1bb0b4b9e1255820bacdfdc4373d9a83a346ab0465e6542108",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libquit/CMakeLists.txt",
+      "new": false,
+      "bytes": 424,
+      "sha256": "c03325e6cc6d90bc4c231a4988dd5d3b1206a90676e16d98500d38f471c486e8",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libsysmon/CMakeLists.txt",
+      "new": false,
+      "bytes": 439,
+      "sha256": "3c04304a00741496a9d298f54c3b966b411135b552e1b030b4904a7ceeb5892b",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/xcselect/CMakeLists.txt",
+      "new": false,
+      "bytes": 2449,
+      "sha256": "fad085ad30adaa3061cd20505c0a5bb5b26a4bc552a9ef587b92c6de92087a4b",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/xtrace/CMakeLists.txt",
+      "new": false,
+      "bytes": 1164,
+      "sha256": "a64524de63ebda7d7f09f8a4d63be14ae01987e1353222c2dc6cc1775e1b2bd3",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libDiagnosticMessagesClient/CMakeLists.txt",
+      "new": false,
+      "bytes": 442,
+      "sha256": "00999e0a3809eaf7d7fae7e036757b9b5b23608915af2db4bfd5cd2cab1be3cd",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libIOReport/CMakeLists.txt",
+      "new": false,
+      "bytes": 520,
+      "sha256": "f05bc77dce3362353a17724ad3ef8aaac3ad44d3eac3c093788f351c31e1b81d",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libLaunchServicesSupport/CMakeLists.txt",
+      "new": false,
+      "bytes": 650,
+      "sha256": "9e8520e301cf9c3d166c44d6a6ef3a89314018e05e5ad5d68b37ee1d14af6d25",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libMobileGestalt/CMakeLists.txt",
+      "new": false,
+      "bytes": 454,
+      "sha256": "4cbac049dcaeb05cf3045a08a824370953857963aac71dd777861521bd333f1a",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libcompression/CMakeLists.txt",
+      "new": false,
+      "bytes": 1618,
+      "sha256": "eea39cee03e0788de063291cb64867a6fb6f8bb5488998128b86f3ec3ec9cbd7",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libpmenergy/CMakeLists.txt",
+      "new": false,
+      "bytes": 875,
+      "sha256": "99dea82c0f3529f26bc8c0bda2214e905cc89de8626b40117eb1c274214b593a",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libsandbox/CMakeLists.txt",
+      "new": false,
+      "bytes": 859,
+      "sha256": "3bab156a902e3e731855e51c30cf3b26d3981d34d39b0c592725028cc3efa18c",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "src/libsystemstats/CMakeLists.txt",
+      "new": false,
+      "bytes": 537,
+      "sha256": "0ef87b27ee16b242b7dc82f51f7544d5507b9bfc80197ffe25fcc92ca60dd946",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "cmake/darling_install_library.cmake",
+      "new": true,
+      "bytes": 7702,
+      "sha256": "280850c607ad2378162768a83b24e176a5ce83dd451da391354bcd3512cda82f",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "cmake/darling_library_directories.cmake",
+      "new": true,
+      "bytes": 1724,
+      "sha256": "22f42e1bc5aa1220fff8ea9ddda8cdf09386bd75b109727a5188515bb4c5457c",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "tests/installed-library-metadata.py",
+      "new": true,
+      "bytes": 34763,
+      "sha256": "5ae445c69285a1b0c71e913d010bd2efe75790bc539cb4eeaae8d40cde9eb4b7",
+      "working_matches_frozen_at_check": true
+    },
+    {
+      "path": "tools/install/installed-library-metadata.md",
+      "new": true,
+      "bytes": 6365,
+      "sha256": "aaad8b296fd752ba1318f6a7d2a17b52e3780fe7909ccc7bd74490aa5380959b",
+      "working_matches_frozen_at_check": true
+    }
+  ],
+  "diff_check_exit": 0,
+  "diff_check_output": "",
+  "python_observed_after_runs": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "native_uid": 1000,
+  "native_gid": 1000
+}

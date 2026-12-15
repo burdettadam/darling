@@ -1,0 +1,9 @@
+{
+  "state": "stopped_before_configure",
+  "source": "Observed tool result from metadata-only preparation",
+  "reason": "The newly prepared native-transition runner requires the new server header, but this metadata-only commit intentionally keeps server04f unchanged.",
+  "missing_path": "src/external/darlingserver/internal-include/darlingserver/native-generation-transition.hpp",
+  "root_after_sync": "097779f2d829c3bd7de91643e0bcae2d5c9ef3e4",
+  "configure_executed": false,
+  "continuation": "Use the established provider snapshot helper for this metadata-only scope; keep the new transition runner strict for the later server composition."
+}

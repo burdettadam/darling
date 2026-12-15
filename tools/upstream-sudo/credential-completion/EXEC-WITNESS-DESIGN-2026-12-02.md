@@ -147,9 +147,17 @@ a concurrent guest schedule. The public subscription/modification/drain and
 native tracee-buffer capabilities remain unvalidated, and the guest witness
 remains unimplemented.
 
+The subsequent [public receipt source assessment](PUBLIC-EVENT-RECEIPT-ASSESSMENT-2026-12-02.md)
+identifies a further client prerequisite: failed modification paths can return
+failure without assigning a nonzero errno while the common receipt path uses
+that value as its status.
+A zero-status receipt therefore cannot be accepted as the required fence on
+this source assessment alone. No public-client regression or reviewed repair
+has executed, and the isolated untested draft is outside the published candidate.
+
 ## Cancellation and credential limits
 
-After a returning native failure, XNU writes the failure byte and closes its
+In the protocol-2 composition, after returning native failure XNU writes the failure byte and closes its
 listener writer. The [checkout monitor][calls] later invokes
 `Process::noteExecFailed`; that [method][process] removes the pending attempt.
 Observing the byte proves notification, not completed retirement. A later
@@ -157,6 +165,17 @@ successful ordinary exec can retire an old cohort and therefore cannot by
 itself prove that cancellation had already removed its attempt. Independent
 cancellation-retirement evidence remains unresolved; this design adds no
 private status query to manufacture it.
+
+The subsequent [protocol-3 local batch](../LOCAL-BATCH-2026-12-02.md) now adds
+a production `exec_cancel` operation. A successful matched-incarnation/attempt
+reply establishes that the issued ID is absent from pending state, following
+release of that pending owner outside the Process lock. The caller requests it
+after failure notification and cleanup, retaining its original errno and the
+listener fallback. This is a real lifecycle operation, not a test-only query.
+An independent runtime witness still must bind the actual request/reply to the
+observed attempt; the local controls do not provide that execution. The
+acknowledgement cannot reverse active/completed replacement or establish
+credential publication or closure of separately retained source references.
 
 Ordinary real/effective/saved IDs can all be equal. Prematurely copying effective
 IDs into saved IDs then produces the same public values as correct completion.

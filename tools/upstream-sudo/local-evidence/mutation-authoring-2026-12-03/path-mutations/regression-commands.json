@@ -1,0 +1,29 @@
+[
+  {
+    "label": "authority",
+    "command": [
+      "sh",
+      "tests/run-filesystem-authority.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 29.597787172999233
+  },
+  {
+    "label": "path",
+    "command": [
+      "sh",
+      "tests/run-filesystem-path.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 16.683361241994135
+  },
+  {
+    "label": "profile",
+    "command": [
+      "sh",
+      "tests/run-filesystem-identity-profile.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 9.455297920998419
+  }
+]

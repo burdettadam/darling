@@ -1,0 +1,5 @@
+PASS a full call keeps its exception state
+PASS a call without the exception state fields is one without exception state
+PASS ... and keeps its other fields
+PASS a shorter call is still rejected
+OK (0 failures)

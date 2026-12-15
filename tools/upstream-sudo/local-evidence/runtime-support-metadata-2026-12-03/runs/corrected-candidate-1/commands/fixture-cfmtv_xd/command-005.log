@@ -1,0 +1,12 @@
+-- Install configuration: ""
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-cfmtv_xd/renamed-VERSION/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-cfmtv_xd/project-2/prefix with spaces/libexec/darling/usr
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-cfmtv_xd/renamed-VERSION/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-cfmtv_xd/project-2/prefix with spaces/libexec/darling/usr/lib
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-cfmtv_xd/renamed-VERSION/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-cfmtv_xd/project-2/prefix with spaces/libexec/darling/usr/lib/darling
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-cfmtv_xd/renamed-VERSION/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-cfmtv_xd/project-2/prefix with spaces/libexec/darling/usr/share
+-- Installing: /workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-cfmtv_xd/renamed-VERSION/workspace/scratch/b727ada4b839/runtime-support-metadata/corrected-candidate-1/fixtures/fixture-cfmtv_xd/project-2/prefix with spaces/libexec/darling/usr/lib/darling/xtrace-mig
+CMake Error at project-2/build/CMakeFiles/guest-mig-metadata/086a25a2e54e057332c9a5becc83e270a3ad0341bd2c8015781bc90f6615d635-0.cmake:5 (message):
+  Guest MIG metadata: final VERSION needs separately authored output
+Call Stack (most recent call first):
+  project-2/build/cmake_install.cmake:67 (include)
+
+

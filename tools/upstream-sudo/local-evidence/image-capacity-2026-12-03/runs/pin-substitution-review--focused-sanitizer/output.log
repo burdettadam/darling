@@ -1,0 +1,14 @@
+test_actual_pin_key_substitution_during_construction (__main__.GenerationAuthority.test_actual_pin_key_substitution_during_construction) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.048s
+
+OK
+PASS: real payload substitution occurs only after all expected successful native key captures
+PASS: same-path copied payload has a distinct actual native identity while the original remains pinned
+PASS: construction stops at the substituted native key before scanning later entries
+PASS: missing retained pin key refuses without exposing or changing the Closed authority output
+PASS: key selection refusal precedes record checkpoint publication
+PASS: refused construction releases temporary descriptors and preserves the original retained input wrapper
+OBSERVATION: expected_key_captures=9 substituted_at=9 replacement_key_at=13 successful_captures=13 native_attempts=13
+RESULT: 6 passed, 0 failed

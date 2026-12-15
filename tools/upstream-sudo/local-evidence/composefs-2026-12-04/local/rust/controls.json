@@ -1,0 +1,138 @@
+[
+  {
+    "name": "profile",
+    "argv": [
+      "profile"
+    ],
+    "exit": 0,
+    "event": {
+      "command": "profile",
+      "composefs_commit": "9e20e108876790b34500e24607a76ff2e5377fc5",
+      "composefs_optional_features": [],
+      "composefs_version": "0.10.1",
+      "content_verity": "require",
+      "fsverity_algorithm": "fsverity-sha256-12",
+      "fsverity_block_size": 4096,
+      "hardlinks": "tracked",
+      "image_format": "v1",
+      "integrity_policy": "explicit-enabled",
+      "ok": true,
+      "pre_6_15": false,
+      "production_activation": false,
+      "rhel9": false,
+      "schema": 1,
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "stderr": ""
+  },
+  {
+    "name": "version",
+    "argv": [
+      "--version"
+    ],
+    "exit": 0,
+    "event": {
+      "command": "--version",
+      "composefs_commit": "9e20e108876790b34500e24607a76ff2e5377fc5",
+      "composefs_optional_features": [],
+      "composefs_version": "0.10.1",
+      "content_verity": "require",
+      "fsverity_algorithm": "fsverity-sha256-12",
+      "fsverity_block_size": 4096,
+      "hardlinks": "tracked",
+      "image_format": "v1",
+      "integrity_policy": "explicit-enabled",
+      "ok": true,
+      "pre_6_15": false,
+      "production_activation": false,
+      "rhel9": false,
+      "schema": 1,
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "stderr": ""
+  },
+  {
+    "name": "unknown",
+    "argv": [
+      "unknown"
+    ],
+    "exit": 2,
+    "event": {
+      "command": "unknown",
+      "errno": null,
+      "error": "usage: composefs-probe profile | build REPO TREE_A TREE_B | verify REPO DIGEST | mount REPO DIGEST TARGET | remove-ref REPO a|b | gc REPO | object-lock REPO DIGEST | inspect-object PATH | policy-downgrade REPO DIGEST",
+      "ok": false,
+      "schema": 1
+    },
+    "stderr": ""
+  },
+  {
+    "name": "relative-path",
+    "argv": [
+      "build",
+      "relative",
+      "/a",
+      "/b"
+    ],
+    "exit": 2,
+    "event": {
+      "command": "build",
+      "errno": null,
+      "error": "path must be absolute: relative",
+      "ok": false,
+      "schema": 1
+    },
+    "stderr": ""
+  },
+  {
+    "name": "invalid-digest",
+    "argv": [
+      "mount",
+      "/absent",
+      "short",
+      "/absent"
+    ],
+    "exit": 2,
+    "event": {
+      "command": "mount",
+      "errno": null,
+      "error": "expected a 64-character fs-verity SHA-256 digest",
+      "ok": false,
+      "schema": 1
+    },
+    "stderr": ""
+  },
+  {
+    "name": "ref-bound",
+    "argv": [
+      "remove-ref",
+      "/absent",
+      "../x"
+    ],
+    "exit": 2,
+    "event": {
+      "command": "remove-ref",
+      "errno": null,
+      "error": "only investigation refs a and b may be removed",
+      "ok": false,
+      "schema": 1
+    },
+    "stderr": ""
+  },
+  {
+    "name": "unverified-object",
+    "argv": [
+      "inspect-object",
+      "/workspace/scratch/38e1d250c8b3/composefs-probe-local/unverified.bin"
+    ],
+    "exit": 2,
+    "event": {
+      "command": "inspect-object",
+      "errno": null,
+      "error": "measuring fs-verity: FS_IOC_MEASURE_VERITY: fs-verity is not supported by filesystem",
+      "ok": false,
+      "schema": 1
+    },
+    "stderr": ""
+  }
+]

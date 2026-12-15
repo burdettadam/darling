@@ -1,0 +1,100 @@
+{
+  "run": {
+    "id": 47588345453,
+    "head_sha": "1abdb804ec697ad1c06049f7c035c65e735cf68d",
+    "head_branch": "test/sudo-readonly-stat-policy-native",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "html_url": "https://github.com/burdettadam/darling/actions/runs/47588345453",
+    "created_at": "2026-12-06T00:32:59Z",
+    "updated_at": "2026-12-06T00:34:48Z"
+  },
+  "job": {
+    "id": 145888583341,
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-06T00:33:03Z",
+        "completed_at": "2026-12-06T00:33:03Z"
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-06T00:33:03Z",
+        "completed_at": "2026-12-06T00:33:09Z"
+      },
+      {
+        "name": "Materialize selected Server source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-06T00:33:09Z",
+        "completed_at": "2026-12-06T00:33:11Z"
+      },
+      {
+        "name": "Prepare native compiler dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-06T00:33:11Z",
+        "completed_at": "2026-12-06T00:33:21Z"
+      },
+      {
+        "name": "Run actual shared-description accounting controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-06T00:33:21Z",
+        "completed_at": "2026-12-06T00:33:50Z"
+      },
+      {
+        "name": "Run existing Process publication controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-06T00:33:50Z",
+        "completed_at": "2026-12-06T00:34:19Z"
+      },
+      {
+        "name": "Run actual backing-stat authority controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-06T00:34:19Z",
+        "completed_at": "2026-12-06T00:34:45Z"
+      },
+      {
+        "name": "Record bounded native outcome",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-06T00:34:45Z",
+        "completed_at": "2026-12-06T00:34:46Z"
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-06T00:34:46Z",
+        "completed_at": "2026-12-06T00:34:46Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-06T00:34:46Z",
+        "completed_at": "2026-12-06T00:34:46Z"
+      }
+    ]
+  }
+}

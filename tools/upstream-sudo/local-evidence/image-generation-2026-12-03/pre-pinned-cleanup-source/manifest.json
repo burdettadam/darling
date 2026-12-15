@@ -1,0 +1,25 @@
+{
+  "abi_control_added_but_not_yet_executed": true,
+  "files": {
+    "tests/image-generation.py": {
+      "bytes": 27121,
+      "sha256": "49a2e21717b750cecb4fe006a01197b8f3cb3605c8e6cf89ed6ed4be2b8cd0cc"
+    },
+    "tools/install/image-generation.md": {
+      "bytes": 14723,
+      "sha256": "4196a22031cf3cd432a75b941212c0712665b60466d76b19e93847f9fb9bf0fc"
+    },
+    "tools/install/publish-image-generation.py": {
+      "bytes": 46853,
+      "sha256": "92636f1e7ec8783de8dd15b8a31a77addb6e6e75f73afc4ef43a4d9ddf229c8c"
+    }
+  },
+  "initial_33_control_receipt": "../initial-host-controls-receipt.json",
+  "kind": "unpublished-pre-review-correction-source",
+  "limitations": [
+    "Created-object descriptor pins are not yet retained through cleanup",
+    "Named staging tree leaf is not yet rebound before publication"
+  ],
+  "native_root_execution_performed": false,
+  "publication_performed": false
+}

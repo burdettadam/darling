@@ -1,0 +1,35 @@
+{
+  "sha": "7bdf81a3d0cbd0938647a30b3c190e592275ce30",
+  "node_id": "C_kwDOWC_BQ9oAKDdiZGY4MWEzZDBjYmQwOTM4NjQ3YTMwYjNjMTkwZTU5MjI3NWNlMzA",
+  "url": "https://api.github.com/repos/burdettadam/darlingserver/git/commits/7bdf81a3d0cbd0938647a30b3c190e592275ce30",
+  "html_url": "https://github.com/burdettadam/darlingserver/commit/7bdf81a3d0cbd0938647a30b3c190e592275ce30",
+  "author": {
+    "name": "Adam Burdett",
+    "email": "burdettadam@gmail.com",
+    "date": "2026-12-03T18:54:50Z"
+  },
+  "committer": {
+    "name": "Adam Burdett",
+    "email": "burdettadam@gmail.com",
+    "date": "2026-12-03T18:54:50Z"
+  },
+  "tree": {
+    "sha": "49112cd9bead122102bc1e89e78854a69f343565",
+    "url": "https://api.github.com/repos/burdettadam/darlingserver/git/trees/49112cd9bead122102bc1e89e78854a69f343565"
+  },
+  "message": "Match Process filesystem host adapter class tags\n\nThe normal Clang 19 build rejects the new Process and Thread host adapters\nunder -Werror,-Wmismatched-tags because their struct definitions disagree\nwith the production class forward declarations. Use matching class tags and\nexplicit public sections to preserve all existing fixture visibility.\n\nThe exact be08 predecessor reproduces both diagnostics. The corrected host\ndriver compiles with the actual Clang 19 toolchain and passes 146/146 controls.\nNo warning suppression or production behavior changes.\n\nAI-assisted correction and validation.",
+  "parents": [
+    {
+      "sha": "be08b1183f8d173bf75aeb7fee93ed572f11f8c1",
+      "url": "https://api.github.com/repos/burdettadam/darlingserver/git/commits/be08b1183f8d173bf75aeb7fee93ed572f11f8c1",
+      "html_url": "https://github.com/burdettadam/darlingserver/commit/be08b1183f8d173bf75aeb7fee93ed572f11f8c1"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

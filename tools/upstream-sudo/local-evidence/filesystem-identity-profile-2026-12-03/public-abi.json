@@ -1,0 +1,39 @@
+{
+  "command": [
+    "c++",
+    "-dM",
+    "-E",
+    "-x",
+    "c++",
+    "-include",
+    "fcntl.h",
+    "/dev/null"
+  ],
+  "exit_code": 0,
+  "selected_macros": [
+    "#define AT_HANDLE_FID AT_REMOVEDIR",
+    "#define MAX_HANDLE_SZ 128",
+    "#define AT_EMPTY_PATH 0x1000"
+  ],
+  "headers": [
+    {
+      "path": "/usr/include/linux/fcntl.h",
+      "bytes": 5766,
+      "sha256": "0d7d57e2b9f9ede1461d1f63f687bed72c710a9e3fbe03e4cd4191829b77e269"
+    },
+    {
+      "path": "/usr/include/x86_64-linux-gnu/bits/fcntl-linux.h",
+      "bytes": 14599,
+      "sha256": "ee8d1185514a759f3e9bc14bb0cf8c479e4072374328510f76c1af08d407ae10"
+    }
+  ],
+  "kernel_release": "6.18.64",
+  "architecture": "x86_64",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "ordinary_native_identity": {
+    "uid": 1000,
+    "euid": 1000,
+    "gid": 1000,
+    "egid": 1000
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "cleanup_established": true,
+  "extraction": "JSON and text groups extracted from decoded workflow job log. Original build, producer and native log hashes verified against the executed report.",
+  "files": {
+    "build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native.jsonl": {
+      "bytes": 1834,
+      "sha256": "29ced619a91de24372545857940e6086e8f3589aa1045e1ce383d18c0ee31321"
+    },
+    "native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "producer.log": {
+      "bytes": 3444,
+      "sha256": "8f4b1a72f0c0d13039b3053706dbf0b511fad3387633b630fa0b3a66332ae4b2"
+    },
+    "report.json": {
+      "bytes": 7509,
+      "sha256": "9a4d4f3de9787c6acaaac14e276e90491fe64aec2e97ca6be05029168a9832ed"
+    },
+    "source-inventory.json": {
+      "bytes": 6766,
+      "sha256": "ed2ef92877222634f602944a4912bb316d4b07b9f3d186ce70ec68c3b4a71295"
+    },
+    "tool-inventory.json": {
+      "bytes": 4044,
+      "sha256": "0e253f84587ace1642a8be91f3ffb917ea0aa31869388739210cf9e3cb832466"
+    },
+    "workflow-job.log": {
+      "bytes": 61188,
+      "sha256": "6ac657d1f08e775e717718884239bb73b6ea43236ebaa065427254e3e76cad6a"
+    },
+    "workflow-jobs.json": {
+      "bytes": 1652,
+      "sha256": "e112a1e089621a719a8a97440dd40350392b1307f069b0c276e757fd40b86c8c"
+    },
+    "workflow-run.json": {
+      "bytes": 13807,
+      "sha256": "57b618de06507e3c31ca571b498e32f71a951aa59df9c305b648ca54bb1395b3"
+    }
+  },
+  "format": 1,
+  "kind": "protected-payload-hosted-evidence",
+  "not_run_observations": [
+    "fuse-specific-mount-refused"
+  ],
+  "pass_observations": 21,
+  "qualification": {
+    "credential_transition_qualified": false,
+    "fork_boundary_qualified": false,
+    "guest_execution_qualified": false,
+    "guest_ownership_activation_qualified": false,
+    "installation_freshness_qualified": false,
+    "native_payload_immutable": false,
+    "prefix_migration_qualified": false,
+    "set_id_exec_qualified": false
+  },
+  "result": "PASS",
+  "run": "47066108124:1",
+  "server_commit": "c0942ccd003b181db7ab389539a8e9e7914df695",
+  "source_commit": "60111e1c62422bba8848904039d02a117fa0e420",
+  "source_files": 24,
+  "source_stable": true,
+  "url": "https://github.com/burdettadam/darling/actions/runs/47066108124"
+}

@@ -1,0 +1,35 @@
+{
+  "after": {
+    ".github/workflows/native-generation-fid.yaml": "edd033e401df8d6ee12dced46b4b8736faa2040038d3dfcadc832dde6aebed4e",
+    "cmake/guest-metadata-payloads.py": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151",
+    "tools/install/complete-image-envelope.py": "f43961128739af4b4e055dd1df27100195423473826532dde604d71b5d95cbf4",
+    "tools/install/publish-image-generation.py": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff",
+    "tools/upstream-sudo/image-generation-native/README.md": "a9c1386fafa9c692fbbe2ca0f5c58e059a34e8755d788c8488a6b000023d9858",
+    "tools/upstream-sudo/image-generation-native/native.py": "4dfa1e4aeb989aa06239c44e1ede19cfbb0e7188c42020f5f06217ae2ad13ba9",
+    "tools/upstream-sudo/image-generation-native/run.py": "fef6ed1baabf4ee45608f7c164ea6051538000ab7b9a663408ab71e21ef6dfac",
+    "tools/upstream-sudo/image-generation-native/spec.py": "856ea33b47d2fc61e3a32f3d1b66ce6af074e57320748d46539c53d9c6f19892",
+    "tools/upstream-sudo/image-generation-native/tests.py": "f1f488fea452f5f3dc8607df2287bdb410909b5abb9d222284a33d16a106b1f8"
+  },
+  "before": {
+    ".github/workflows/native-generation-fid.yaml": "edd033e401df8d6ee12dced46b4b8736faa2040038d3dfcadc832dde6aebed4e",
+    "cmake/guest-metadata-payloads.py": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151",
+    "tools/install/complete-image-envelope.py": "f43961128739af4b4e055dd1df27100195423473826532dde604d71b5d95cbf4",
+    "tools/install/publish-image-generation.py": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff",
+    "tools/upstream-sudo/image-generation-native/README.md": "a9c1386fafa9c692fbbe2ca0f5c58e059a34e8755d788c8488a6b000023d9858",
+    "tools/upstream-sudo/image-generation-native/native.py": "4dfa1e4aeb989aa06239c44e1ede19cfbb0e7188c42020f5f06217ae2ad13ba9",
+    "tools/upstream-sudo/image-generation-native/run.py": "fef6ed1baabf4ee45608f7c164ea6051538000ab7b9a663408ab71e21ef6dfac",
+    "tools/upstream-sudo/image-generation-native/spec.py": "856ea33b47d2fc61e3a32f3d1b66ce6af074e57320748d46539c53d9c6f19892",
+    "tools/upstream-sudo/image-generation-native/tests.py": "f1f488fea452f5f3dc8607df2287bdb410909b5abb9d222284a33d16a106b1f8"
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/image-generation-native/tests.py"
+  ],
+  "elapsed_seconds": 0.265261,
+  "exit_code": 0,
+  "log_sha256": "976c1a99f11d2ca7fe50a4b1e7a7799518a08c8f8b7e8ab45d8b8fd90921efec",
+  "native_executed": false,
+  "source_stable": true
+}

@@ -1,0 +1,50 @@
+{
+  "elapsed_seconds": 0.007808687001670478,
+  "fixture_source_sha256": "49a2e21717b750cecb4fe006a01197b8f3cb3605c8e6cf89ed6ed4be2b8cd0cc",
+  "injection": "After actual Builder.synchronize, move the held input tree outside staging and create a new tree leaf with different undeclared content; no input metadata changes.",
+  "kind": "unpublished-publisher-source-tree-substitution-review",
+  "native_root_qualified": false,
+  "original_tree_identity": [
+    39,
+    197622
+  ],
+  "outcome": "refused",
+  "problem": "a held input or its named leaf changed",
+  "publication_receipt": {
+    "development_untrusted": true,
+    "format": 1,
+    "generation_id": "e98824b12d90711702a24c53795c3afc",
+    "generation_name": "generation-e98824b12d90711702a24c53795c3afc",
+    "guest_execution_qualified": false,
+    "indexed_overlay_qualified": false,
+    "kind": "darling-image-generation-publication",
+    "migration_qualified": false,
+    "native_backing_access_qualified": false,
+    "native_context": {
+      "gid": 1000,
+      "kind": "development-untrusted",
+      "uid": 1000
+    },
+    "native_root_protection_observed": false,
+    "package_lifecycle_qualified": false,
+    "pending_cleanup": "removed-owned-pending",
+    "pending_name": ".pending-e98824b12d90711702a24c53795c3afc",
+    "power_loss_recovery_qualified": false,
+    "problem": "a held input or its named leaf changed",
+    "publication_attempted": false,
+    "published": false,
+    "runtime_admitted": false,
+    "selected": false,
+    "staging_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": "failed"
+  },
+  "replacement_tree_identity": [
+    [
+      39,
+      197650
+    ]
+  ],
+  "runtime_qualified": false,
+  "source_file": "/workspace/scratch/4f20db6481f9/image-generation-root-review/publisher-before-review.py",
+  "source_sha256": "63b8eb1ac4e9c7e514c9f315126414054d8bd0843cc1a4cd4532be46f7700279"
+}

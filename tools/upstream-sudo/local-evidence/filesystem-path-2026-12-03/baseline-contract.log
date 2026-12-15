@@ -1,0 +1,9 @@
+PASS: native path prerequisite: .
+PASS: native path prerequisite: regular
+PASS: native path prerequisite: link
+PASS: contract control: initial legacy open reads the actual object
+PASS: contract control: published legacy ancestor refusal remains unchanged
+RETAINED_CONTRACT: open=-13 access=-13
+FAIL: new retained contract: untraversed ancestor cannot veto relative data open
+FAIL: new retained contract: untraversed ancestor cannot veto relative real-ID access
+filesystem_path_context: 5/7 controls passed

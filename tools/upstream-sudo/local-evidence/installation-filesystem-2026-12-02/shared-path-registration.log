@@ -1,0 +1,20 @@
+Start testing: Dec 02 22:10 MST
+----------------------------------------------------------
+1/1 Testing: xnu_shared_path_operations
+1/1 Test: xnu_shared_path_operations
+Command: "/usr/bin/sh" "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/shared-path-operations/run-host.sh" "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver" "/usr/bin/cc"
+Directory: /workspace/scratch/8c7f57c41726/shared-path-operations-build
+"xnu_shared_path_operations" start time: Dec 02 22:10 MST
+Output:
+----------------------------------------------------------
+shared pathname operations: 110 checks, 0 failures
+held statfs: 6 checks, 0 failures
+<end of output>
+Test time =   0.92 sec
+----------------------------------------------------------
+Test Passed.
+"xnu_shared_path_operations" end time: Dec 02 22:10 MST
+"xnu_shared_path_operations" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 02 22:10 MST

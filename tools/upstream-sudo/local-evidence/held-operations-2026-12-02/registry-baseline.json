@@ -1,0 +1,20 @@
+{
+  "baseline": "/tmp/darling-registry-baseline.602wpztg",
+  "baseline_header_sha256": "5a770e8313b39b2010a734d3463f96322919f5da138acce6cd466c21bdbabc1c",
+  "command": [
+    "sh",
+    "tests/run-host.sh",
+    "registry",
+    "/tmp/darling-registry-baseline.602wpztg"
+  ],
+  "environment": {
+    "SANITIZE": "undefined"
+  },
+  "fixture_sha256": "2d6e669626d4d9d38fa255ad7a0174ec0b840aa33a8c5b6ed4db0a7a7ea8b19b",
+  "log": "/workspace/scratch/8c7f57c41726/registry-baseline.log",
+  "log_sha256": "9b9bf0d0a0296a94437463df16cc8c686b065fa929c5ab83adab5671a76423a0",
+  "result_note": "Expected failure against unchanged published Registry header; current fixture and driver. No guest execution.",
+  "revision": "32965c9cfba4bb11ce6ad562119355622b7e70fd",
+  "seconds": 3.328,
+  "status": 1
+}

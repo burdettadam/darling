@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.13)
+project(setcap_install_fixture NONE)
+set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME cli_gui_common)
+set(CMAKE_MODULE_PATH [=[/workspace/scratch/77906fa79d60/staged-setcap-candidate/cmake]=])
+set(SETCAP_EXECUTABLE [=[/tmp/darling-setcap-install-4_rtj6ne/project-1/record "setcap"; $cash ${UNSET}]=])
+function(configure_literal_callback)
+set(CMAKE_INSTALL_PREFIX [=[/tmp/darling-setcap-install-4_rtj6ne/prefix " ; $cash ${UNSET} $(touch NEVER) `touch NEVER`]=])
+include(setcap)
+setcap([=[path with "quotes"; $cash ${UNSET} \ backslash
+and newline]=] [=[cap_sys_admin+ep; literal "cap" $cash ${UNSET} $(touch NEVER)]=])
+endfunction()
+configure_literal_callback()
+install(CODE [==[file(WRITE [=[/tmp/darling-setcap-install-4_rtj6ne/project-1/build/callback-continued.txt]=] continued)]==])

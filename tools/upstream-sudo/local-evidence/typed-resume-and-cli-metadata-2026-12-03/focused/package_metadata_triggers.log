@@ -1,0 +1,10 @@
+test_awaited_dependency_control_retains_pending_state_despite_exit_zero (__main__.PackageMetadataTriggers.test_awaited_dependency_control_retains_pending_state_despite_exit_zero) ... ok
+test_production_component_addition_and_removal_refresh_exact_set (__main__.PackageMetadataTriggers.test_production_component_addition_and_removal_refresh_exact_set) ... ok
+test_production_core_remove_and_purge_withdraw_records (__main__.PackageMetadataTriggers.test_production_core_remove_and_purge_withdraw_records) ... ok
+test_production_dependency_reinstall_settles_and_refreshes (__main__.PackageMetadataTriggers.test_production_dependency_reinstall_settles_and_refreshes) ... ok
+test_production_payload_only_update_refreshes_without_catalog_change (__main__.PackageMetadataTriggers.test_production_payload_only_update_refreshes_without_catalog_change) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.139s
+
+OK

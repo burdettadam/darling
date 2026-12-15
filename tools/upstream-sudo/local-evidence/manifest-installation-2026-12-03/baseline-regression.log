@@ -1,0 +1,77 @@
+FFF
+======================================================================
+FAIL: test_install_manifest_preserves_list_sensitive_filenames (__main__.GuestInstall.test_install_manifest_preserves_list_sensitive_filenames) (basename='open[.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/38e1d250c8b3/manifest-encoding-fix/tests/guest-install.py", line 231, in test_install_manifest_preserves_list_sensitive_filenames
+    self.assertEqual(installed, expected)
+AssertionError: Lists differ: ['/tm[130 chars]e54k/stage with spaces-1/tmp/darling-guest-met[184 chars]son'] != ['/tm[130 chars]e54k/project-1/prefix with spaces/libexec/darl[128 chars]son']
+
+First differing element 1:
+'/tmp[28 chars]e54k/stage with spaces-1/tmp/darling-guest-met[73 chars].txt'
+'/tmp[28 chars]e54k/project-1/prefix with spaces/libexec/darl[17 chars].txt'
+
+  ['/tmp/darling-guest-metadata-ggxfe54k/project-1/prefix with '
+   'spaces/libexec/darling/share/open[.txt',
+-  '/tmp/darling-guest-metadata-ggxfe54k/stage with '
+-  'spaces-1/tmp/darling-guest-metadata-ggxfe54k/project-1/prefix with '
+?   --------
+
++  '/tmp/darling-guest-metadata-ggxfe54k/project-1/prefix with '
+   'spaces/libexec/darling/share/z-final.txt',
+   '/tmp/darling-guest-metadata-ggxfe54k/project-1/prefix with '
+   'spaces/share/darling/guest-metadata/system.json']
+
+======================================================================
+FAIL: test_install_manifest_preserves_list_sensitive_filenames (__main__.GuestInstall.test_install_manifest_preserves_list_sensitive_filenames) (basename='close].txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/38e1d250c8b3/manifest-encoding-fix/tests/guest-install.py", line 231, in test_install_manifest_preserves_list_sensitive_filenames
+    self.assertEqual(installed, expected)
+AssertionError: Lists differ: ['/tm[131 chars]e54k/stage with spaces-2/tmp/darling-guest-met[184 chars]son'] != ['/tm[131 chars]e54k/project-2/prefix with spaces/libexec/darl[128 chars]son']
+
+First differing element 1:
+'/tmp[28 chars]e54k/stage with spaces-2/tmp/darling-guest-met[73 chars].txt'
+'/tmp[28 chars]e54k/project-2/prefix with spaces/libexec/darl[17 chars].txt'
+
+  ['/tmp/darling-guest-metadata-ggxfe54k/project-2/prefix with '
+   'spaces/libexec/darling/share/close].txt',
+-  '/tmp/darling-guest-metadata-ggxfe54k/stage with '
+-  'spaces-2/tmp/darling-guest-metadata-ggxfe54k/project-2/prefix with '
+?   --------
+
++  '/tmp/darling-guest-metadata-ggxfe54k/project-2/prefix with '
+   'spaces/libexec/darling/share/z-final.txt',
+   '/tmp/darling-guest-metadata-ggxfe54k/project-2/prefix with '
+   'spaces/share/darling/guest-metadata/system.json']
+
+======================================================================
+FAIL: test_install_manifest_preserves_list_sensitive_filenames (__main__.GuestInstall.test_install_manifest_preserves_list_sensitive_filenames) (basename='trailing\\')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/38e1d250c8b3/manifest-encoding-fix/tests/guest-install.py", line 231, in test_install_manifest_preserves_list_sensitive_filenames
+    self.assertEqual(installed, expected)
+AssertionError: Lists differ: ['/tm[88 chars]iling', '/tmp/darling-guest-metadata-ggxfe54k/[225 chars]son'] != ['/tm[88 chars]iling\\', '/tmp/darling-guest-metadata-ggxfe54[171 chars]son']
+
+First differing element 0:
+'/tmp[32 chars]/project-3/prefix with spaces/libexec/darling/share/trailing'
+'/tmp[32 chars]/project-3/prefix with spaces/libexec/darling/share/trailing\\'
+
+  ['/tmp/darling-guest-metadata-ggxfe54k/project-3/prefix with '
+-  'spaces/libexec/darling/share/trailing',
++  'spaces/libexec/darling/share/trailing\\',
+?                                        ++
+
+-  '/tmp/darling-guest-metadata-ggxfe54k/stage with '
+-  'spaces-3/tmp/darling-guest-metadata-ggxfe54k/project-3/prefix with '
+?   --------
+
++  '/tmp/darling-guest-metadata-ggxfe54k/project-3/prefix with '
+   'spaces/libexec/darling/share/z-final.txt',
+   '/tmp/darling-guest-metadata-ggxfe54k/project-3/prefix with '
+   'spaces/share/darling/guest-metadata/system.json']
+
+----------------------------------------------------------------------
+Ran 1 test in 1.752s
+
+FAILED (failures=3)

@@ -1,0 +1,225 @@
+# Authored complete-image envelope producer
+
+`complete-image-envelope.py` fills the input-authoring gap between the existing
+partial installation catalogs and the standalone image publisher. Given a
+finished, private stage in the publisher's fixed layout, it verifies every
+physical path, declared payload byte, and regular-file hard-link group before
+adding `image.json`. It derives no guest UID, GID, or mode from native metadata.
+
+This producer is implemented and exercised with an actual small CMake install.
+The normal Darling image still has incomplete authored coverage. The separate
+[source coverage review](complete-image-coverage-2026-12-03.md) lists the concrete
+gaps. Including this module does not authorize a partial catalog to describe a
+whole normal image, publish a generation, or enable filesystem authority.
+
+## Inputs and output
+
+The caller supplies an absolute, canonical path to each input. The initial stage
+contains exactly these two private directories:
+
+```text
+stage/tree/
+stage/metadata/<each explicitly selected component>.json
+stage/metadata/generation.manifest
+stage/metadata/payloads.manifest
+```
+
+`stage`, `tree`, and `metadata` must be mode `0700`, owned by the caller's equal
+real/effective native UID and GID, and on the same observed mount. Every physical
+object below `tree` must have that native owner; every metadata file is a
+single-link regular file with that owner and without group or other write
+permission. No path component is followed through a symlink. The separately
+supplied authored declaration file follows the same regular-file rule.
+
+The caller must finish the installation and stop all other writers before
+invocation. The producer takes a nonblocking advisory lock on the retained stage
+directory and checks source identities and contents repeatedly. This is a
+cooperating-installer protocol; it does not prove that no previously opened
+writable descriptor exists, prevent a malicious same-owner writer, or replace
+the protected native-root hierarchy required by the production publisher.
+
+The metadata files retain their existing formats and meanings:
+
+- Component JSON catalogs still say `coverage: partial` and
+  `runtime_admitted: false`; they contain explicit intended guest values.
+- `generation.manifest` binds the exact selected catalog files and their bytes.
+- `payloads.manifest` binds that generation and the bytes of every declared
+  regular file. A partial payload receipt alone does not cover an entire tree.
+
+The new authored input has exactly this schema (the digest shown here is a
+placeholder for the SHA-256 of the exact selected generation manifest):
+
+```json
+{
+  "format": 1,
+  "kind": "darling-complete-image-declarations",
+  "coverage": "unverified",
+  "installation_complete": false,
+  "runtime_admitted": false,
+  "root": {"uid": 501, "gid": 502, "mode": "0755"},
+  "components": ["cli", "core"],
+  "declarations_sha256": "<64 lowercase hexadecimal digits>",
+  "regular_aliases": [["bin/tool", "bin/tool-alias"]]
+}
+```
+
+Root metadata is mandatory because the partial catalog's path language excludes
+the empty root name. IDs are explicit integers in `0..4294967294`; all-ones is
+not a persisted identity. Modes are exactly four octal digits. Components and
+alias groups must be sorted and distinct. Every alias group has at least two
+regular-file members, and groups cannot overlap. An empty `regular_aliases`
+array explicitly requires every regular object to have exactly one tree name.
+
+Successful completion adds only `stage/image.json`, mode `0600`, with the
+existing publisher's `darling-complete-image-input` schema. Its root,
+components, aliases, and declaration digest come directly from the authored
+input; its payload digest comes from the exact observed manifest. It sets
+`coverage: complete` and `installation_complete: true` only after comparing the
+whole observed physical namespace with the declarations. `runtime_admitted`
+remains false. Existing catalogs, manifests, native ownership, modes, and
+payload bytes are left in place.
+
+## Author the plan with CMake
+
+The new opt-in module is `cmake/darling_complete_image.cmake`. It includes the
+existing partial-declaration module and supplies these two additional functions:
+
+```cmake
+include("${DARLING_SOURCE}/cmake/darling_complete_image.cmake")
+
+# Existing explicit declarations for every physical image entry go here.
+darling_declare_guest_metadata(PATH bin TYPE directory
+    UID 0 GID 0 MODE 0755 COMPONENT core)
+darling_declare_guest_metadata(PATH bin/tool TYPE file
+    UID 123 GID 456 MODE 6755 COMPONENT core)
+darling_declare_guest_metadata(PATH bin/tool-alias TYPE file
+    UID 123 GID 456 MODE 6755 COMPONENT cli)
+
+darling_install_guest_metadata_declarations()
+darling_declare_guest_image_alias("bin/tool" "bin/tool-alias")
+darling_generate_guest_image_declarations(
+    ROOT_UID 501 ROOT_GID 502 ROOT_MODE 0755
+    COMPONENT core COMPONENT cli)
+
+# Retain the existing payload completion rule after the actual install rules.
+darling_install_guest_metadata_payloads()
+```
+
+Each alias call authors one group. Its literal path arguments, including
+semicolons, remain data. Calls must be ordered by their first member; members
+within a group must also be ordered. A second finalization or late alias
+declaration is rejected. `COMPONENT` is repeated for each selected component;
+omitting root metadata, inventing a component without a generated catalog, or
+selecting a child without its explicitly declared directory ancestors fails at
+configure time.
+
+The module writes `${CMAKE_BINARY_DIR}/guest-image/declarations.json`, separate
+from `${CMAKE_BINARY_DIR}/guest-metadata`. It does not install an additional JSON
+file into the partial-catalog directory. It hashes the selected catalog set
+using the existing generation-manifest ordering and grammar. If a caller selects
+only some components, the stage must contain the matching selected generation
+and payload receipts; this function does not manufacture a component-install
+completion receipt. Configure-time output remains unverified until the actual
+finished stage is checked.
+
+## Invoke the producer
+
+```sh
+python3 -I -B tools/install/complete-image-envelope.py \
+  --staging /absolute/private-stage \
+  --declarations /absolute/build/guest-image/declarations.json \
+  --staging-id 0123456789abcdef0123456789abcdef
+```
+
+The staging ID is an explicitly selected 32-digit lowercase hexadecimal value.
+The CLI requires isolated Python with bytecode writing disabled. The Python API
+is `complete(stage_path, declaration_path, staging_id, *, fault=None)`; `fault`
+is a per-invocation control callback, has no CLI switch, and changes no trust or
+admission rule.
+
+The success receipt has `status: completed-unadmitted`, `completed: true`, the
+image and input digests, entry counts, and publication observations. It always
+reports `native_root_protection_observed: false`, `selected: false`, and all the
+existing publisher qualification flags as false. An ordinary-ID success cannot
+be converted to native-root publication evidence by changing a mode argument;
+there is no such argument.
+
+The producer imports the existing sibling `publish-image-generation.py` and its
+fixed `cmake/guest-metadata-payloads.py` parser. It uses their actual descriptor
+binding, namespace inventory, payload checks, and strict input contract. The
+finished stage is parsed again through the unchanged publisher parser. The
+publisher independently repeats input checks and applies its own protection,
+publication, and output rules. The ordinary host controls use only
+`publish_development_component`, whose result is permanently untrusted.
+
+## Coverage, alias, and boundedness checks
+
+Every observed directory, regular file, and symlink below `tree` must have one
+explicit declaration of its actual type, and every declaration must have an
+observed object. All intermediate physical directories must be explicit too.
+Unknown paths, missing paths, unsupported object kinds, changed bytes, literal
+symlink-target changes, unexpected components, and stale receipt digests refuse
+completion. No glob, recursive permission rule, implicit directory default, or
+native stat translation supplies missing metadata.
+
+The producer compares actual retained native `(device, inode)` observations only
+to verify the topology of this finished staging tree. These observations are
+not managed-volume persistent object keys. Actual regular aliases must exactly
+match the authored groups, and their declared UID/GID/mode and payload bytes
+must agree. Native link counts must equal the observed in-tree group size;
+external hard links and symlink hard links are refused. These checks preserve
+the existing publisher contract and do not reinterpret the separate indexed
+OverlayFS observations or their still-failing symlink-link-count requirements.
+
+Inherited limits are 128 catalogs, 16,384 nonroot entries, 64 path components,
+4,095 printable-ASCII relative-path characters, 1 GiB per regular file, 16 GiB
+of declared regular bytes, and the publisher's aggregate metadata limit. The
+CMake alias declarations additionally cap the total membership at 16,384 and
+the number of groups at 8,192. Source contents are reread around publication;
+the implementation favors a bounded explicit check over an incremental cache.
+
+## Publication and failure semantics
+
+The writer holds its newly created exclusive pending regular file open. It
+writes and synchronizes those bytes, revalidates the complete input and pending
+object, then uses actual `renameat2(RENAME_NOREPLACE)` to install `image.json`.
+There is no weaker rename fallback. It synchronizes the stage directory,
+revalidates the source, and reads/parses the resulting envelope before reporting
+completion. Source payload synchronization and generation publication remain
+the publisher's responsibility; these envelope syncs are not a power-loss
+qualification.
+
+Before a publication attempt, failure removes the pending name only when that
+name still identifies the retained object created by this invocation. A
+substituted or unverified name is preserved. An old envelope, an unexplained
+pending file, or any other initial stage entry causes refusal before writing.
+
+Once rename has been attempted, failure does not delete either possible output.
+`publication_attempted` is true; `envelope_written` is null until rename returns
+success and true afterward. The receipt remains failed, never completed. A
+post-rename synchronization or acknowledgement failure can leave an intact
+envelope and does not establish a successful durable close. The caller must
+retain that receipt, inspect the stage, and obtain independently revalidated
+input for any later publisher attempt. This tool has no automatic recovery,
+generation-selection, old-generation deletion, package-lifecycle, guest
+execution, or runtime-admission path.
+
+## Focused controls
+
+`tests/complete-image-envelope.py` configures and installs a real CMake fixture,
+preserves actual internal hard links into a fresh ordinary-owned private stage,
+completes the envelope, and passes it to the actual development publisher. The
+authored root and file metadata deliberately differ from native ownership and
+mode. Negative controls perform actual tree/metadata substitution, symlink and
+hard-link operations, content changes, advisory locking, pending-file
+substitution, and bounded per-invocation I/O failures. Missing native CMake,
+root execution, unequal native IDs, skipped controls, or zero controls are
+reported as blocked rather than successful.
+
+```sh
+CMAKE=/absolute/native/cmake python3 -I -B tests/complete-image-envelope.py
+```
+
+These are installer-input and ordinary native-file controls. They make no claim
+about a complete normal image, a native-root publication, a mount, an installed
+package transaction, or guest execution.

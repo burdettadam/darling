@@ -1,0 +1,4221 @@
+          "exists": true,
+          "bytes": 6656
+        },
+        {
+          "path": "src/external/libc/util/CMakeFiles/libc-util.dir/pty.c.o",
+          "exists": true,
+          "bytes": 7536
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-uuid",
+      "id": "libc-uuid::@b457fe4111a036f07628",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/uuid",
+      "build_directory": "src/external/libc/uuid",
+      "default_all": true,
+      "compile_entries": 9,
+      "artifacts": [
+        {
+          "path": "src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/clear.c.o",
+          "exists": true,
+          "bytes": 1512
+        },
+        {
+          "path": "src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/compare.c.o",
+          "exists": true,
+          "bytes": 2800
+        },
+        {
+          "path": "src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/copy.c.o",
+          "exists": true,
+          "bytes": 3008
+        },
+        {
+          "path": "src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/gen_uuid.c.o",
+          "exists": true,
+          "bytes": 13640
+        },
+        {
+          "path": "src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/pack.c.o",
+          "exists": true,
+          "bytes": 2464
+        },
+        {
+          "path": "src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/parse.c.o",
+          "exists": true,
+          "bytes": 5376
+        },
+        {
+          "path": "src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/isnull.c.o",
+          "exists": true,
+          "bytes": 2544
+        },
+        {
+          "path": "src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/unpack.c.o",
+          "exists": true,
+          "bytes": 2488
+        },
+        {
+          "path": "src/external/libc/uuid/CMakeFiles/libc-uuid.dir/uuidsrc/unparse.c.o",
+          "exists": true,
+          "bytes": 6152
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc-x86_64",
+      "id": "libc-x86_64::@13a2909b2bc294256d9f",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libc/x86_64",
+      "build_directory": "src/external/libc/x86_64",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/libc/x86_64/CMakeFiles/libc-x86_64.dir/gen/mcount.S.o",
+          "exists": true,
+          "bytes": 480
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc_static",
+      "id": "libc_static::@ed51ea394980de5e08c4",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/libc",
+      "build_directory": "src/external/libc",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/libc/liblibc_static.a",
+          "exists": true,
+          "bytes": 3847144
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc_static32",
+      "id": "libc_static32::@ed51ea394980de5e08c4",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/libc",
+      "build_directory": "src/external/libc",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/libc/liblibc_static32.a",
+          "exists": true,
+          "bytes": 384
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libc_static64",
+      "id": "libc_static64::@ed51ea394980de5e08c4",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/libc",
+      "build_directory": "src/external/libc",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/libc/liblibc_static64.a",
+          "exists": true,
+          "bytes": 672
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libcache",
+      "id": "libcache::@c97e86fddc4f3a09ce57",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/libcache",
+      "build_directory": "src/libcache",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/libcache/libcache.dylib",
+          "exists": true,
+          "bytes": 14928
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/lib/system"
+          },
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/lib/system"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "libcache_firstpass",
+      "id": "libcache_firstpass::@c97e86fddc4f3a09ce57",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/libcache",
+      "build_directory": "src/libcache",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/libcache/liblibcache_firstpass.dylib",
+          "exists": true,
+          "bytes": 14944
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libcache_obj",
+      "id": "libcache_obj::@c97e86fddc4f3a09ce57",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/libcache",
+      "build_directory": "src/libcache",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/libcache/CMakeFiles/libcache_obj.dir/src/cache.c.o",
+          "exists": true,
+          "bytes": 10280
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libdispatch_shared",
+      "id": "libdispatch_shared::@c12cf6a366a45f43bb63",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/libdispatch",
+      "build_directory": "src/external/libdispatch",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/libdispatch/libdispatch.dylib",
+          "exists": true,
+          "bytes": 869648
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/system"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib/system"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "libdispatch_shared_firstpass",
+      "id": "libdispatch_shared_firstpass::@c12cf6a366a45f43bb63",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/libdispatch",
+      "build_directory": "src/external/libdispatch",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/libdispatch/liblibdispatch_shared_firstpass.dylib",
+          "exists": true,
+          "bytes": 894864
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libdispatch_shared_obj",
+      "id": "libdispatch_shared_obj::@c12cf6a366a45f43bb63",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/libdispatch",
+      "build_directory": "src/external/libdispatch",
+      "default_all": true,
+      "compile_entries": 33,
+      "artifacts": [
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/resolver/resolver.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/allocator.c.o",
+          "exists": true,
+          "bytes": 29880
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/apply.c.o",
+          "exists": true,
+          "bytes": 87384
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/benchmark.c.o",
+          "exists": true,
+          "bytes": 7376
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/block.cpp.o",
+          "exists": true,
+          "bytes": 62656
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/data.c.o",
+          "exists": true,
+          "bytes": 73560
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/data.m.o",
+          "exists": true,
+          "bytes": 24424
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/event/event.c.o",
+          "exists": true,
+          "bytes": 80712
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/event/event_epoll.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/event/event_kevent.c.o",
+          "exists": true,
+          "bytes": 118944
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/event/event_windows.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/eventlink.c.o",
+          "exists": true,
+          "bytes": 21872
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/event/workqueue.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/init.c.o",
+          "exists": true,
+          "bytes": 192560
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/introspection.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/io.c.o",
+          "exists": true,
+          "bytes": 211368
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/mach.c.o",
+          "exists": true,
+          "bytes": 236824
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/object.c.o",
+          "exists": true,
+          "bytes": 57152
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/object.m.o",
+          "exists": true,
+          "bytes": 108776
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/once.c.o",
+          "exists": true,
+          "bytes": 7896
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/queue.c.o",
+          "exists": true,
+          "bytes": 520152
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/semaphore.c.o",
+          "exists": true,
+          "bytes": 70976
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/shims.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/shims/lock.c.o",
+          "exists": true,
+          "bytes": 19512
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/shims/yield.c.o",
+          "exists": true,
+          "bytes": 3272
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/source.c.o",
+          "exists": true,
+          "bytes": 137296
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/swift_concurrency.c.o",
+          "exists": true,
+          "bytes": 42032
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/time.c.o",
+          "exists": true,
+          "bytes": 10744
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/transform.c.o",
+          "exists": true,
+          "bytes": 70072
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/voucher.c.o",
+          "exists": true,
+          "bytes": 45664
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/workgroup.c.o",
+          "exists": true,
+          "bytes": 46448
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/protocolServer.c.o",
+          "exists": true,
+          "bytes": 16744
+        },
+        {
+          "path": "src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/protocolUser.c.o",
+          "exists": true,
+          "bytes": 9216
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libdispatch_static",
+      "id": "libdispatch_static::@c12cf6a366a45f43bb63",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/libdispatch",
+      "build_directory": "src/external/libdispatch",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/libdispatch/liblibdispatch_static.a",
+          "exists": true,
+          "bytes": 2347616
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libdtrace",
+      "id": "libdtrace::@588c305a06b5b835860d",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/dtrace",
+      "build_directory": "src/external/dtrace",
+      "default_all": true,
+      "compile_entries": 50,
+      "artifacts": [
+        {
+          "path": "src/external/dtrace/libdtrace.dylib",
+          "exists": true,
+          "bytes": 680480
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "libgroff",
+      "id": "libgroff::@93446d36fa44464c7675",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/groff/groff/src/libs/libgroff",
+      "build_directory": "src/external/groff/groff/src/libs/libgroff",
+      "default_all": true,
+      "compile_entries": 47,
+      "artifacts": [
+        {
+          "path": "src/external/groff/groff/src/libs/libgroff/libgroff.a",
+          "exists": true,
+          "bytes": 293016
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libkxld",
+      "id": "libkxld::@e4b8ad930cfdfa344520",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/xnu/libkern/kxld",
+      "build_directory": "src/external/xnu/libkern/kxld",
+      "default_all": true,
+      "compile_entries": 18,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/libkern/kxld/libkxld.dylib",
+          "exists": true,
+          "bytes": 81072
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib/system"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib/system"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "liblber",
+      "id": "liblber::@a7600c0532cf122940b0",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/OpenLDAP",
+      "build_directory": "src/external/OpenLDAP",
+      "default_all": true,
+      "compile_entries": 10,
+      "artifacts": [
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/assert.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/bprint.c.o",
+          "exists": true,
+          "bytes": 5624
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/debug.c.o",
+          "exists": true,
+          "bytes": 1648
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/decode.c.o",
+          "exists": true,
+          "bytes": 15624
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/encode.c.o",
+          "exists": true,
+          "bytes": 10368
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/io.c.o",
+          "exists": true,
+          "bytes": 10832
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/memory.c.o",
+          "exists": true,
+          "bytes": 12504
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/options.c.o",
+          "exists": true,
+          "bytes": 3032
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/sockbuf.c.o",
+          "exists": true,
+          "bytes": 17744
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/liblber.dir/OpenLDAP/libraries/liblber/stdio.c.o",
+          "exists": true,
+          "bytes": 208
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libldap_r",
+      "id": "libldap_r::@a7600c0532cf122940b0",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/OpenLDAP",
+      "build_directory": "src/external/OpenLDAP",
+      "default_all": true,
+      "compile_entries": 79,
+      "artifacts": [
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/rdwr.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/rmutex.c.o",
+          "exists": true,
+          "bytes": 4424
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/rq.c.o",
+          "exists": true,
+          "bytes": 3200
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_cthreads.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_debug.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_lwp.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_nt.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_posix.c.o",
+          "exists": true,
+          "bytes": 6736
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_pth.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_stub.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/thr_thr.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/threads.c.o",
+          "exists": true,
+          "bytes": 1744
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap_r/tpool.c.o",
+          "exists": true,
+          "bytes": 15728
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/abandon.c.o",
+          "exists": true,
+          "bytes": 6104
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/add.c.o",
+          "exists": true,
+          "bytes": 3040
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/addentry.c.o",
+          "exists": true,
+          "bytes": 1440
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/apple_compat.c.o",
+          "exists": true,
+          "bytes": 1176
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/assertion.c.o",
+          "exists": true,
+          "bytes": 1576
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/bind.c.o",
+          "exists": true,
+          "bytes": 1296
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/cancel.c.o",
+          "exists": true,
+          "bytes": 1456
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/charray.c.o",
+          "exists": true,
+          "bytes": 3464
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/compare.c.o",
+          "exists": true,
+          "bytes": 3272
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/controls.c.o",
+          "exists": true,
+          "bytes": 6792
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/cyrus.c.o",
+          "exists": true,
+          "bytes": 15000
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/dds.c.o",
+          "exists": true,
+          "bytes": 2904
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/delete.c.o",
+          "exists": true,
+          "bytes": 2896
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/deref.c.o",
+          "exists": true,
+          "bytes": 3728
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/dnssrv.c.o",
+          "exists": true,
+          "bytes": 4472
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/error.c.o",
+          "exists": true,
+          "bytes": 8392
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/extended.c.o",
+          "exists": true,
+          "bytes": 5824
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/fetch.c.o",
+          "exists": true,
+          "bytes": 2016
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/filter.c.o",
+          "exists": true,
+          "bytes": 11424
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/free.c.o",
+          "exists": true,
+          "bytes": 1864
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/getattr.c.o",
+          "exists": true,
+          "bytes": 3416
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/getdn.c.o",
+          "exists": true,
+          "bytes": 36952
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/getentry.c.o",
+          "exists": true,
+          "bytes": 2688
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/getvalues.c.o",
+          "exists": true,
+          "bytes": 3848
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/gssapi.c.o",
+          "exists": true,
+          "bytes": 760
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/init.c.o",
+          "exists": true,
+          "bytes": 12632
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/ldap_sync.c.o",
+          "exists": true,
+          "bytes": 8928
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/ldif.c.o",
+          "exists": true,
+          "bytes": 12400
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/messages.c.o",
+          "exists": true,
+          "bytes": 1936
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/modify.c.o",
+          "exists": true,
+          "bytes": 2648
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/modrdn.c.o",
+          "exists": true,
+          "bytes": 3704
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/open.c.o",
+          "exists": true,
+          "bytes": 7624
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/options.c.o",
+          "exists": true,
+          "bytes": 8720
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/os-ip.c.o",
+          "exists": true,
+          "bytes": 14816
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/os-local.c.o",
+          "exists": true,
+          "bytes": 3024
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/pagectrl.c.o",
+          "exists": true,
+          "bytes": 2720
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/passwd.c.o",
+          "exists": true,
+          "bytes": 2984
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/ppolicy.c.o",
+          "exists": true,
+          "bytes": 3152
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/print.c.o",
+          "exists": true,
+          "bytes": 1136
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/rb_response.c.o",
+          "exists": true,
+          "bytes": 6016
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/rb.c.o",
+          "exists": true,
+          "bytes": 4552
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/references.c.o",
+          "exists": true,
+          "bytes": 2840
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/request.c.o",
+          "exists": true,
+          "bytes": 19416
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/result.c.o",
+          "exists": true,
+          "bytes": 18720
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/sasl.c.o",
+          "exists": true,
+          "bytes": 11248
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/sbind.c.o",
+          "exists": true,
+          "bytes": 1752
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/schema.c.o",
+          "exists": true,
+          "bytes": 46608
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/search.c.o",
+          "exists": true,
+          "bytes": 7384
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/sort.c.o",
+          "exists": true,
+          "bytes": 2392
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/sortctrl.c.o",
+          "exists": true,
+          "bytes": 5048
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/stctrl.c.o",
+          "exists": true,
+          "bytes": 2968
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/string.c.o",
+          "exists": true,
+          "bytes": 2088
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/tls_g.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/tls_m.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/tls_o.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/tls_st.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/tls2.c.o",
+          "exists": true,
+          "bytes": 7584
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/turn.c.o",
+          "exists": true,
+          "bytes": 1552
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/txn.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/unbind.c.o",
+          "exists": true,
+          "bytes": 5272
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/url.c.o",
+          "exists": true,
+          "bytes": 22096
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/utf-8-conv.c.o",
+          "exists": true,
+          "bytes": 5136
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/utf-8.c.o",
+          "exists": true,
+          "bytes": 10312
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/util-int.c.o",
+          "exists": true,
+          "bytes": 7008
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/vlvctrl.c.o",
+          "exists": true,
+          "bytes": 3336
+        },
+        {
+          "path": "src/external/OpenLDAP/CMakeFiles/libldap_r.dir/OpenLDAP/libraries/libldap/whoami.c.o",
+          "exists": true,
+          "bytes": 2440
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libnetwork",
+      "id": "libnetwork::@39566882c8412f122955",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/libnetwork",
+      "build_directory": "src/external/libnetwork",
+      "default_all": true,
+      "compile_entries": 103,
+      "artifacts": [
+        {
+          "path": "src/external/libnetwork/libnetwork.dylib",
+          "exists": true,
+          "bytes": 566000
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "libressl_2_2_9_libcompat",
+      "id": "libressl_2_2_9_libcompat::@5ba9f7f3250ecf7bd03c",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/libressl-2.2.9",
+      "build_directory": "src/external/libressl-2.2.9",
+      "default_all": true,
+      "compile_entries": 3,
+      "artifacts": [
+        {
+          "path": "src/external/libressl-2.2.9/liblibressl_2_2_9_libcompat.a",
+          "exists": true,
+          "bytes": 2896
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libressl_2_5_5_libcompat",
+      "id": "libressl_2_5_5_libcompat::@b6dc3f046421ae88a307",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/libressl-2.5.5",
+      "build_directory": "src/external/libressl-2.5.5",
+      "default_all": true,
+      "compile_entries": 4,
+      "artifacts": [
+        {
+          "path": "src/external/libressl-2.5.5/liblibressl_2_5_5_libcompat.a",
+          "exists": true,
+          "bytes": 4264
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libressl_2_6_5_libcompat",
+      "id": "libressl_2_6_5_libcompat::@44a47eb75acb1eae9168",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/libressl-2.6.5",
+      "build_directory": "src/external/libressl-2.6.5",
+      "default_all": true,
+      "compile_entries": 5,
+      "artifacts": [
+        {
+          "path": "src/external/libressl-2.6.5/liblibressl_2_6_5_libcompat.a",
+          "exists": true,
+          "bytes": 5088
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libressl_2_8_3_libcompat",
+      "id": "libressl_2_8_3_libcompat::@fa4457f805f20a3c8f76",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/libressl-2.8.3",
+      "build_directory": "src/external/libressl-2.8.3",
+      "default_all": true,
+      "compile_entries": 5,
+      "artifacts": [
+        {
+          "path": "src/external/libressl-2.8.3/liblibressl_2_8_3_libcompat.a",
+          "exists": true,
+          "bytes": 5088
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libressl_3_3_6_libcompat",
+      "id": "libressl_3_3_6_libcompat::@ef0a95ef808730e52a95",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/libressl-3.3.6",
+      "build_directory": "src/external/libressl-3.3.6",
+      "default_all": true,
+      "compile_entries": 6,
+      "artifacts": [
+        {
+          "path": "src/external/libressl-3.3.6/liblibressl_3_3_6_libcompat.a",
+          "exists": true,
+          "bytes": 5936
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libsecurityd_ios",
+      "id": "libsecurityd_ios::@b70c9c250c36af1c3e86",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/security/keychain",
+      "build_directory": "src/external/security/keychain",
+      "default_all": true,
+      "compile_entries": 36,
+      "artifacts": [
+        {
+          "path": "src/external/security/keychain/libsecurityd_ios.a",
+          "exists": true,
+          "bytes": 1117600
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libsimple_darling",
+      "id": "libsimple_darling::@ef80fab8e3fdb4d2d78f",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/libsimple",
+      "build_directory": "src/libsimple-darling",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/libsimple-darling/liblibsimple_darling.a",
+          "exists": true,
+          "bytes": 4144
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libsimple_darlingserver",
+      "id": "libsimple_darlingserver::@fbd966c65375bc2e832f",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/libsimple",
+      "build_directory": "src/libsimple-linux",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/libsimple-linux/liblibsimple_darlingserver.a",
+          "exists": true,
+          "bytes": 4516
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libssh",
+      "id": "libssh::@eae16b99569d167f9ac5",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/openssh",
+      "build_directory": "src/external/openssh",
+      "default_all": true,
+      "compile_entries": 78,
+      "artifacts": [
+        {
+          "path": "src/external/openssh/libssh.a",
+          "exists": true,
+          "bytes": 837768
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libstuff",
+      "id": "libstuff::@cf9be13b3b586a7e902d",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/cctools/libstuff",
+      "build_directory": "src/external/cctools/libstuff",
+      "default_all": true,
+      "compile_entries": 41,
+      "artifacts": [
+        {
+          "path": "src/external/cctools/libstuff/liblibstuff.a",
+          "exists": true,
+          "bytes": 267392
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libsyscall",
+      "id": "libsyscall::@a37e3d24b50535f0bdfc",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 562,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_traps.S.o",
+          "exists": true,
+          "bytes": 3944
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/os/alloc_once.c.o",
+          "exists": true,
+          "bytes": 432
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/os/log_data.c.o",
+          "exists": true,
+          "bytes": 400
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/carbon_delete.c.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/clonefile.c.o",
+          "exists": true,
+          "bytes": 408
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/coalition.c.o",
+          "exists": true,
+          "bytes": 1096
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/__commpage_gettimeofday.c.o",
+          "exists": true,
+          "bytes": 776
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/csr.c.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/fs_snapshot.c.o",
+          "exists": true,
+          "bytes": 952
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/__get_cpu_capabilities.S.o",
+          "exists": true,
+          "bytes": 368
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/gethostuuid.c.o",
+          "exists": true,
+          "bytes": 808
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/getiopolicy_np.c.o",
+          "exists": true,
+          "bytes": 632
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/guarded_open_dprotected_np.c.o",
+          "exists": true,
+          "bytes": 544
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/guarded_open_np.c.o",
+          "exists": true,
+          "bytes": 584
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/init_cpu_capabilities.c.o",
+          "exists": true,
+          "bytes": 584
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/ioctl.c.o",
+          "exists": true,
+          "bytes": 544
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/kdebug_trace.c.o",
+          "exists": true,
+          "bytes": 2144
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/kill.c.o",
+          "exists": true,
+          "bytes": 384
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/mach_approximate_time.c.o",
+          "exists": true,
+          "bytes": 424
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/mach_approximate_time.S.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/mach_boottime.c.o",
+          "exists": true,
+          "bytes": 368
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/mach_bridge_remote_time.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/mach_continuous_time.c.o",
+          "exists": true,
+          "bytes": 880
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/mach_get_times.c.o",
+          "exists": true,
+          "bytes": 856
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/mach_timebase_info.c.o",
+          "exists": true,
+          "bytes": 640
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/open-base.c.o",
+          "exists": true,
+          "bytes": 1360
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/open_dprotected_np.c.o",
+          "exists": true,
+          "bytes": 584
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/persona.c.o",
+          "exists": true,
+          "bytes": 1384
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/pid_shutdown_networking.c.o",
+          "exists": true,
+          "bytes": 408
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/posix_sem_obsolete.c.o",
+          "exists": true,
+          "bytes": 536
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/proc.c.o",
+          "exists": true,
+          "bytes": 424
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/quota_obsolete.c.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/reboot.c.o",
+          "exists": true,
+          "bytes": 424
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/remove-counter.c.o",
+          "exists": true,
+          "bytes": 552
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/renameat.c.o",
+          "exists": true,
+          "bytes": 456
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/rename.c.o",
+          "exists": true,
+          "bytes": 456
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/renamex.c.o",
+          "exists": true,
+          "bytes": 680
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/rmdir.c.o",
+          "exists": true,
+          "bytes": 448
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/setpriority.c.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/sfi.c.o",
+          "exists": true,
+          "bytes": 824
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/stackshot.c.o",
+          "exists": true,
+          "bytes": 1616
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/statfs_ext.c.o",
+          "exists": true,
+          "bytes": 1744
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/system-version-compat.c.o",
+          "exists": true,
+          "bytes": 1688
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/system-version-compat-support.c.o",
+          "exists": true,
+          "bytes": 544
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/terminate_with_reason.c.o",
+          "exists": true,
+          "bytes": 1272
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/thread_register_state.c.o",
+          "exists": true,
+          "bytes": 1432
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unlinkat.c.o",
+          "exists": true,
+          "bytes": 456
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unlink.c.o",
+          "exists": true,
+          "bytes": 456
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/utimensat.c.o",
+          "exists": true,
+          "bytes": 1576
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/varargs_wrappers.S.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/work_interval.c.o",
+          "exists": true,
+          "bytes": 3384
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/fcntl.c.o",
+          "exists": true,
+          "bytes": 1088
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/fcntl-cancel.c.o",
+          "exists": true,
+          "bytes": 1064
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/open.c.o",
+          "exists": true,
+          "bytes": 1288
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/pselect-darwinext.c.o",
+          "exists": true,
+          "bytes": 824
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/pselect-darwinext-cancel.c.o",
+          "exists": true,
+          "bytes": 800
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/select.c.o",
+          "exists": true,
+          "bytes": 928
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/select-cancel.c.o",
+          "exists": true,
+          "bytes": 904
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/sigsuspend.c.o",
+          "exists": true,
+          "bytes": 432
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/cancelable/sigsuspend-cancel.c.o",
+          "exists": true,
+          "bytes": 400
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/accept.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/bind.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/connect.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/getattrlist.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/getaudit.c.o",
+          "exists": true,
+          "bytes": 648
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/getpeername.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/getsockname.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/kill.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/lchown.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/listen.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/mprotect.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/msync.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/munmap.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/recvfrom.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/recvmsg.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/select.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/sendmsg.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/sendto.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/setattrlist.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/sigsuspend.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/legacy/socketpair.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/libproc/libproc.c.o",
+          "exists": true,
+          "bytes": 8688
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/libproc/proc_listpidspath.c.o",
+          "exists": true,
+          "bytes": 2672
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/spawn/posix_spawn.c.o",
+          "exists": true,
+          "bytes": 12056
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/index.c.o",
+          "exists": true,
+          "bytes": 392
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/memcpy.c.o",
+          "exists": true,
+          "bytes": 1832
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/memset.c.o",
+          "exists": true,
+          "bytes": 3072
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/strcmp.c.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/strcpy.c.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/strlcpy.c.o",
+          "exists": true,
+          "bytes": 544
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/strlen.c.o",
+          "exists": true,
+          "bytes": 696
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/string/strsep.c.o",
+          "exists": true,
+          "bytes": 416
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unix03/chmod.c.o",
+          "exists": true,
+          "bytes": 664
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unix03/fchmod.c.o",
+          "exists": true,
+          "bytes": 664
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unix03/getrlimit.c.o",
+          "exists": true,
+          "bytes": 384
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unix03/mmap.c.o",
+          "exists": true,
+          "bytes": 656
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unix03/munmap.c.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/wrappers/unix03/setrlimit.c.o",
+          "exists": true,
+          "bytes": 384
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/custom/dummy.c.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/custom/errno.c.o",
+          "exists": true,
+          "bytes": 704
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/clock_sleep.c.o",
+          "exists": true,
+          "bytes": 400
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/error_codes.c.o",
+          "exists": true,
+          "bytes": 35608
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/exc_catcher.c.o",
+          "exists": true,
+          "bytes": 984
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/exc_catcher_state.c.o",
+          "exists": true,
+          "bytes": 1008
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/exc_catcher_state_identity.c.o",
+          "exists": true,
+          "bytes": 1040
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/fprintf_stderr.c.o",
+          "exists": true,
+          "bytes": 752
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/host.c.o",
+          "exists": true,
+          "bytes": 824
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_error.c.o",
+          "exists": true,
+          "bytes": 760
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_error_string.c.o",
+          "exists": true,
+          "bytes": 1512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_eventlink.c.o",
+          "exists": true,
+          "bytes": 664
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_init.c.o",
+          "exists": true,
+          "bytes": 1736
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_legacy.c.o",
+          "exists": true,
+          "bytes": 576
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_msg.c.o",
+          "exists": true,
+          "bytes": 8640
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_port.c.o",
+          "exists": true,
+          "bytes": 7104
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_right.c.o",
+          "exists": true,
+          "bytes": 1728
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mach_vm.c.o",
+          "exists": true,
+          "bytes": 3816
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mig_allocate.c.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mig_deallocate.c.o",
+          "exists": true,
+          "bytes": 456
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mig_reply_port.c.o",
+          "exists": true,
+          "bytes": 904
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mig_reply_setup.c.o",
+          "exists": true,
+          "bytes": 440
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/mig_strncpy.c.o",
+          "exists": true,
+          "bytes": 712
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/ms_thread_switch.c.o",
+          "exists": true,
+          "bytes": 384
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/panic.c.o",
+          "exists": true,
+          "bytes": 968
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/port_descriptions.c.o",
+          "exists": true,
+          "bytes": 4536
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/port_obj.c.o",
+          "exists": true,
+          "bytes": 888
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/semaphore.c.o",
+          "exists": true,
+          "bytes": 1048
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/slot_name.c.o",
+          "exists": true,
+          "bytes": 584
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/string.c.o",
+          "exists": true,
+          "bytes": 1496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/task.c.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/mach/thread_act.c.o",
+          "exists": true,
+          "bytes": 768
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___abort_with_payload.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___accept_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___accept.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___access_extended.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_access.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_acct.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_adjtime.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_aio_cancel.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_aio_error.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_aio_fsync.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_aio_read.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_aio_return.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___aio_suspend_nocancel.S.o",
+          "exists": true,
+          "bytes": 528
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_aio_suspend.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_aio_write.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_auditctl.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_auditon.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_audit.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_audit_session_join.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_audit_session_port.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_audit_session_self.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___bind.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___bsdthread_create.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___bsdthread_ctl.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___bsdthread_register.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___bsdthread_terminate.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_change_fdguard_np.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_chdir.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_chflags.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___chmod_extended.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___chmod.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_chown.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_chroot.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_clonefileat.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___close_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_close.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___coalition_info.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___coalition_ledger.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___coalition.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___connect_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___connect.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_connectx.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___copyfile.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_csops_audittoken.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_csops.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___csrctl.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/custom.S.o",
+          "exists": true,
+          "bytes": 584
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___delete.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___disable_threadsignal.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_disconnectx.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_dup2.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_dup.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_exchangedata.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_execve.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___exit.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_faccessat.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fchdir.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fchflags.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fchmodat.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fchmod_extended.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fchmod.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fchownat.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fchown.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fclonefileat.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fcntl_nocancel.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fcntl.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fdatasync.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_ffsctl.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fgetattrlist.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fgetxattr.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fhopen.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fileport_makefd.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fileport_makeport.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_flistxattr.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_flock.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fmount.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fork.S.o",
+          "exists": true,
+          "bytes": 528
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fpathconf.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fremovexattr.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fsctl.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fsetattrlist.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fsetxattr.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fsgetpath_ext.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fsgetpath.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fs_snapshot.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fstat64_extended.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fstat64.S.o",
+          "exists": true,
+          "bytes": 504
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fstatat64.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fstatat.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fstat_extended.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fstatfs64.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fstatfs.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fstat.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___fsync_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_fsync.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_ftruncate.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_futimes.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getattrlistat.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getattrlistbulk.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getattrlist.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getaudit_addr.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getauid.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getdirentries64.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getdirentriesattr.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getdirentries.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getdtablesize.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getegid.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getentropy.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___geteuid.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getfh.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getfsstat64.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getfsstat.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getgid.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getgroups.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___gethostuuid.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getitimer.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getlogin.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getpeername.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getpgid.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getpgrp.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getpid.S.o",
+          "exists": true,
+          "bytes": 648
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getppid.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getpriority.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getrlimit.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getrusage.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getsgroups.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getsid.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getsockname.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getsockopt.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___gettid.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___gettimeofday.S.o",
+          "exists": true,
+          "bytes": 640
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getuid.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___getwgroups.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_getxattr.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_grab_pgo_data.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_guarded_close_np.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_guarded_kqueue_np.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___guarded_open_dprotected_np.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___guarded_open_np.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_guarded_pwrite_np.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_guarded_write_np.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_guarded_writev_np.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___identitysvc.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___initgroups.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___ioctl.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___iopolicysys.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_issetugid.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kas_info.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kdebug_trace64.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kdebug_trace.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kdebug_trace_string.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kdebug_typefilter.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kevent64.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kevent_id.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kevent_qos.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kevent.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kill.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_kqueue.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___kqueue_workloop_ctl.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___lchown.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_ledger.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_linkat.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_link.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_lio_listio.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___listen.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_listxattr.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___log_data.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___lseek.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___lstat64_extended.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_lstat64.S.o",
+          "exists": true,
+          "bytes": 504
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___lstat_extended.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_lstat.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_execve.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_fd.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_file.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_getfsstat.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_link.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_mount.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_pid.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_proc.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mach_bridge_remote_time.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mach_eventlink_signal.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mach_eventlink_signal_wait_until.S.o",
+          "exists": true,
+          "bytes": 504
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mach_eventlink_wait_until.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_mount.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_set_fd.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_set_file.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_set_link.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_set_proc.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_syscall.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_madvise.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___memorystatus_available_memory.S.o",
+          "exists": true,
+          "bytes": 504
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_memorystatus_control.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_memorystatus_get_level.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___microstackshot.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mincore.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_minherit.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mkdirat.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mkdir_extended.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mkdir.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mkfifo_extended.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mkfifo.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mkfifoat.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mknodat.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mknod.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mlockall.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mlock.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mmap.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mount.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mprotect.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mremap_encrypted.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msgctl.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_msgget.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msgrcv_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_msgrcv.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msgsnd_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_msgsnd.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msgsys.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msync_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msync.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_munlockall.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_munlock.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___munmap.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_necp_client_action.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_necp_match_policy.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_necp_open.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_necp_session_action.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_necp_session_open.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_netagent_trigger.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_net_qos_guideline.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_nfsclnt.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_nfssvc.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_ntp_adjtime.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_ntp_gettime.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_____old_semwait_signal_nocancel.S.o",
+          "exists": true,
+          "bytes": 504
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___old_semwait_signal.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___openat_nocancel.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___openat.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_openbyid_np.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___open_dprotected_np.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___open_extended.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___open_nocancel.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___open.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_os_fault_with_payload.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pathconf.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_peeloff.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___persona.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pid_hibernate.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pid_resume.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pid_shutdown_sockets.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pid_suspend.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pipe.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pivot_root.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___poll_nocancel.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_poll.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___posix_spawn.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pread_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pread.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___preadv_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_preadv.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___process_policy.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___proc_info_extended_id.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___proc_info.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_proc_rlimit_control.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_proc_trace_log.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_proc_uuid_policy.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pselect_nocancel.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pselect.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_cvbroad.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_cvclrprepost.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_cvsignal.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_cvwait.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_mutexdrop.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_mutexwait.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_downgrade.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_longrdlock.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_rdlock.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_unlock2.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_unlock.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_upgrade.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_wrlock.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_yieldwrlock.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_canceled.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_chdir.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_fchdir.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_kill.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_markcancel.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_sigmask.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___ptrace.S.o",
+          "exists": true,
+          "bytes": 528
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pwrite_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pwrite.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pwritev_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pwritev.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_quotactl.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_readlinkat.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_readlink.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___read_nocancel.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_read.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___readv_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_readv.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___reboot.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___recvfrom_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___recvfrom.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___recvmsg_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___recvmsg.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_recvmsg_x.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_removexattr.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___renameat.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___renameatx_np.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___rename.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_revoke.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___rmdir.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_searchfs.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___select_nocancel.S.o",
+          "exists": true,
+          "bytes": 536
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___select.S.o",
+          "exists": true,
+          "bytes": 504
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sem_close.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___semctl.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_semget.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sem_open.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_semop.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sem_post.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___semsys.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sem_trywait.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sem_unlink.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sem_wait_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sem_wait.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___semwait_signal_nocancel.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___semwait_signal.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sendfile.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sendmsg_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sendmsg.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sendmsg_x.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sendto_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sendto.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setattrlistat.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setattrlist.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setaudit_addr.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setauid.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setegid.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_seteuid.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setgid.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setgroups.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setitimer.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setlogin.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setpgid.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setpriority.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setprivexec.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setregid.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setreuid.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setrlimit.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setsgroups.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setsid.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setsockopt.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___settid.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___settid_with_pid.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___settimeofday.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setuid.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setwgroups.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setxattr.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sfi_ctl.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sfi_pidctl.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shared_region_check_np.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shared_region_map_and_slide_2_np.S.o",
+          "exists": true,
+          "bytes": 504
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shared_region_map_and_slide_np.S.o",
+          "exists": true,
+          "bytes": 504
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_shmat.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shmctl.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_shmdt.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_shmget.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shm_open.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shmsys.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_shm_unlink.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_shutdown.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigaction.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigaltstack.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sigpending.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sigprocmask.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigreturn.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigsuspend_nocancel.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigsuspend.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_____sigwait_nocancel.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigwait.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_socket_delegate.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___socketpair.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_socket.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___stack_snapshot_with_config.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___stat64_extended.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_stat64.S.o",
+          "exists": true,
+          "bytes": 504
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___stat_extended.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_statfs64.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_statfs.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_stat.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_swapon.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_symlinkat.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_symlink.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sync.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___syscall.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sysctlbyname.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sysctl.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_system_override.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_task_inspect_for_pid.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_task_read_for_pid.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___telemetry.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___terminate_with_payload.S.o",
+          "exists": true,
+          "bytes": 496
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_thread_selfcounts.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___thread_selfid.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___thread_selfusage.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_truncate.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___ulock_wait2.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___ulock_wait.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___ulock_wake.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___umask_extended.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_umask.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_undelete.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___unlinkat.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___unlink.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_unmount.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_usrctl.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_utimes.S.o",
+          "exists": true,
+          "bytes": 472
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___vfork.S.o",
+          "exists": true,
+          "bytes": 592
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_vfs_purge.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_vm_pressure_monitor.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___wait4_nocancel.S.o",
+          "exists": true,
+          "bytes": 512
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___wait4.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___waitid_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_waitid.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___work_interval_ctl.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___workq_kernreturn.S.o",
+          "exists": true,
+          "bytes": 488
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___workq_open.S.o",
+          "exists": true,
+          "bytes": 480
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___write_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_write.S.o",
+          "exists": true,
+          "bytes": 464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___writev_nocancel.S.o",
+          "exists": true,
+          "bytes": 520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_writev.S.o",
+          "exists": true,
+          "bytes": 464
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libsyscall_64",
+      "id": "libsyscall_64::@a37e3d24b50535f0bdfc",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 19,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/clock-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 1848
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/clock_priv-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 1344
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/clock_reply-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 584
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/exc-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 2520
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/host_priv-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 12248
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/host_security-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 1464
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/lock_set-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 2656
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/mach_host-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 13552
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/mach_port-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 17640
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/mach_voucher-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 3952
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/memory_entry-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 1816
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/processor-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 3072
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/processor_set-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 5240
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/task-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 28672
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/thread_act-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 16152
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/vm_map-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 8296
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/mach_vm-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 10592
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/mach_eventlink-x86_64-User.c.o",
+          "exists": true,
+          "bytes": 2080
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_64.dir/mach/exc-x86_64-Server.c.o",
+          "exists": true,
+          "bytes": 2112
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libsyscall_dynamic",
+      "id": "libsyscall_dynamic::@a37e3d24b50535f0bdfc",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_dynamic.dir/wrappers/_libc_funcptr.c.o",
+          "exists": true,
+          "bytes": 2656
+        },
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_dynamic.dir/wrappers/_libkernel_init.c.o",
+          "exists": true,
+          "bytes": 1816
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libsyscall_generate_mig_headers",
+      "id": "libsyscall_generate_mig_headers::@a37e3d24b50535f0bdfc",
+      "type": "UTILITY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [],
+      "install": null
+    },
+    {
+      "name": "libsyscall_generate_mig_internal_headers",
+      "id": "libsyscall_generate_mig_internal_headers::@a37e3d24b50535f0bdfc",
+      "type": "UTILITY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [],
+      "install": null
+    },
+    {
+      "name": "libsyscall_pre1050",
+      "id": "libsyscall_pre1050::@a37e3d24b50535f0bdfc",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "build_directory": "src/external/xnu/darling/src/libsystem_kernel/libsyscall",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall_pre1050.dir/wrappers/legacy/select-pre1050.c.o",
+          "exists": true,
+          "bytes": 1008
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "libtool_cctools_misc",
+      "id": "libtool_cctools_misc::@e1e14fb909e80ddb2d2a",
+      "type": "EXECUTABLE",
+      "source_directory": "src/external/cctools/misc",
+      "build_directory": "src/external/cctools/misc",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/cctools/misc/libtool",
+          "exists": true,
+          "bytes": 168512
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/Library/Developer/DarlingCLT/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "libtool_shim",
+      "id": "libtool_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/libtool",
+          "exists": true,

@@ -1,0 +1,15 @@
+{
+  "internal-include/darlingserver/image-generation.hpp": "640d3550a12a5a74145a067170c411a4e9296b237d1023c3b3fb18b5adda79d8",
+  "internal-include/darlingserver/native-generation-transition.hpp": "45a21c00d8316dba9706b7d7faa04b0df4b915ea704abd1917a5783c8593b3b0",
+  "internal-include/darlingserver/startup-protected-generation.hpp": "c7ea928e3155909a65d38649f0d6de48ed6c9d6e48b22f70b0e1fe6528684ee4",
+  "src/image-generation.cpp": "70dd997ec78f11b1d9f9757a57867b6ff58940c3966ce46dfad929bb6a277161",
+  "tests/CMakeLists.txt": "7b66411fafa5bd70dd2a53f2f0a1302a08e188c11382240414bdd6e86d2b3916",
+  "tests/host/native_generation_transition_test.cpp": "8681b976d7ba131e888c3a3a67784df0c3c1c7481afd9109892efbd5dde0fd85",
+  "tests/host/protected_generation_test.cpp": "9b3c16f7cf4a40d90ef06bd130a92da3c6b8022c808c88abf5c38d9cfb81b481",
+  "tests/host/startup_protected_generation_test.cpp": "5e245af7f456072a9965d776319cbef1015247a331c557188b88ff195b0dd772",
+  "tests/native-generation-transition.md": "07775b394d26434dc61fbdbc3db9bebc29b643c8b8e276f9ea891e9b92b0b962",
+  "tests/protected-generation.md": "0451ecd50b93ecdd7aaa8808ccf1e92c9b95f49e9d48fd2601165fcba12c1d51",
+  "tests/protected-generation.py": "677c33754bc29cad1de66dc88b1784eb5d52c35fe5bb9eb880434e50279273a9",
+  "tests/run-native-generation-transition.sh": "8732ec40b6bee1ee37057669ea39ab3fd4edf76d8d975a461ee3fe3f46d3fb99",
+  "tests/startup-protected-generation.md": "17e6f3d3bf7e04fa39bd8a91e75d6c651580c5b2aa21bc23760b2296975dd759"
+}

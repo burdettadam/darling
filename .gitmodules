@@ -60,7 +60,7 @@
 	url = ../darling-installer.git
 [submodule "src/external/liblzma"]
 	path = src/external/liblzma
-	url = ../darling-liblzma.git
+	url = https://github.com/burdettadam/darling-liblzma.git
 [submodule "src/external/cfnetwork"]
 	path = src/external/cfnetwork
 	url = ../darling-cfnetwork.git
@@ -153,7 +153,7 @@
 	url = ../darling-bc.git
 [submodule "src/external/openssl_certificates"]
 	path = src/external/openssl_certificates
-	url = ../darling-openssl_certificates.git
+	url = https://github.com/burdettadam/darling-openssl_certificates.git
 [submodule "src/external/IOKitUser"]
 	path = src/external/IOKitUser
 	url = ../darling-iokituser.git
@@ -229,6 +229,9 @@
 [submodule "src/external/TextEdit"]
 	path = src/external/TextEdit
 	url = ../darling-TextEdit.git
+[submodule "src/external/Chess"]
+	path = src/external/Chess
+	url = ../darling-Chess.git
 [submodule "src/external/Console"]
 	path = src/external/Console
 	url = ../darling-Console.git
@@ -378,13 +381,13 @@
 	url = ../darling-libmalloc.git
 [submodule "src/external/libc"]
 	path = src/external/libc
-	url = ../darling-Libc.git
+	url = https://github.com/burdettadam/darling-Libc.git
 [submodule "src/external/libsystem"]
 	path = src/external/libsystem
 	url = ../darling-Libsystem.git
 [submodule "src/external/dyld"]
 	path = src/external/dyld
-	url = ../darling-dyld.git
+	url = https://github.com/burdettadam/darling-dyld.git
 [submodule "src/external/AvailabilityVersions"]
 	path = src/external/AvailabilityVersions
 	url = ../darling-AvailabilityVersions
@@ -483,3 +486,46 @@
 [submodule "src/external/brotli"]
 	path = src/external/brotli
 	url = ../brotli.git
+[submodule "src/external/dolphin-ppc"]
+	path = src/external/dolphin-ppc
+	url = ../darling-dolphin-ppc.git
+[submodule "src/external/iterm"]
+	path = src/external/iterm
+	url = ../darling-iterm.git
+[submodule "src/external/multiversal"]
+	path = src/external/multiversal
+	url = https://github.com/autc04/multiversal
+[submodule "src/external/moira"]
+	path = src/external/moira
+	url = ../darling-moira.git
+[submodule "src/external/OpenSwiftUI"]
+	path = src/external/OpenSwiftUI
+	url = ../OpenSwiftUI.git
+	branch = master
+[submodule "src/external/OpenAttributeGraph"]
+	path = src/external/OpenAttributeGraph
+	url = ../OpenAttributeGraph.git
+	branch = master
+[submodule "src/external/OpenRenderBox"]
+	path = src/external/OpenRenderBox
+	url = ../OpenRenderBox.git
+	branch = master
+[submodule "src/external/OpenObservation"]
+	path = src/external/OpenObservation
+	url = ../OpenObservation.git
+	branch = master
+[submodule "src/external/OpenCoreGraphics"]
+	path = src/external/OpenCoreGraphics
+	url = ../OpenCoreGraphics.git
+	branch = master
+[submodule "src/external/swift-log"]
+	path = src/external/swift-log
+	url = ../swift-log.git
+	branch = master
+[submodule "src/external/swift-runtime-headers"]
+	path = src/external/swift-runtime-headers
+	url = ../swift-runtime-headers.git
+	branch = master
+[submodule "src/external/dynarmic"]
+	path = src/external/dynarmic
+	url = ../dynarmic.git

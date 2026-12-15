@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "-S",
+    "/workspace/scratch/77906fa79d60/normal-cli-source",
+    "-B",
+    "/workspace/scratch/77906fa79d60/normal-cli-build",
+    "-G",
+    "Unix Makefiles",
+    "-DCMAKE_INSTALL_PREFIX=/usr",
+    "-DCOMPONENTS=cli",
+    "-DDARLING_ARCHS=x86_64",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DSWIFT_TOOLCHAIN=OFF",
+    "-DENABLE_METAL=OFF",
+    "-DDARLING_NO_CCACHE=ON",
+    "-DCMAKE_C_COMPILER=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang",
+    "-DCMAKE_CXX_COMPILER=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++",
+    "-DCMAKE_PREFIX_PATH=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr",
+    "-DCMAKE_INCLUDE_PATH=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/include",
+    "-DCMAKE_LIBRARY_PATH=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/x86_64-linux-gnu"
+  ],
+  "source_head": "520b10261e047e182bbf3ffaa1f8f75a7c6e73c6",
+  "exit_code": 0,
+  "seconds": 13.788,
+  "log": "configure-2.log",
+  "environment": {
+    "PATH": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin:/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin:/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "LD_LIBRARY_PATH": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/x86_64-linux-gnu:/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/lib",
+    "PKG_CONFIG_PATH": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/x86_64-linux-gnu/pkgconfig:/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/share/pkgconfig",
+    "PKG_CONFIG_SYSROOT_DIR": "/workspace/scratch/77906fa79d60/native-prerequisites/root",
+    "BISON_PKGDATADIR": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/share/bison",
+    "M4": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/bin/m4"
+  },
+  "system_installation": false,
+  "guest_execution": false
+}

@@ -1,0 +1,13 @@
+{
+  "name": "composed-fixture",
+  "command": [
+    "python3",
+    "-I",
+    "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/credential-saved-ids/tests.py",
+    "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+    "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/ctest"
+  ],
+  "exit_code": 0,
+  "seconds": 11.715937765002309,
+  "sha256": "94d7d8eaea9d83e83d5b3456a6497b526f6d5d5c50366a189c6886974338c489"
+}

@@ -1,0 +1,55 @@
+{
+  "bound_sources": {
+    "tools/upstream-sudo/contracts/run-contract.sh": "1c79744e8608f2523ab2c09c72b4fb1937700be010ba4c3cb02f30e68200c1da",
+    "tools/upstream-sudo/credential-saved-ids/APPROVED-DEVELOPMENT.md": "1f288dbe7d4264b4b01cf38fcb1fd9c932c339b9026b0446a61cb0b46d39a6c7",
+    "tools/upstream-sudo/credential-saved-ids/CMakeLists.txt": "3ae4e5e1005adb5856d8addbafe444ded0c9ccaab2a1ad20991f2ae16b128194",
+    "tools/upstream-sudo/credential-saved-ids/README.md": "f88ca962054e5b6a16b99dcb3e570fbf6011ec03f03a27d69e724e8359e8124d",
+    "tools/upstream-sudo/credential-saved-ids/credential-saved-ids.c": "1d6dd606ebc9dcfe26818a4a04c64f53f8548809fbacd9ef35fce38398d7fcbe",
+    "tools/upstream-sudo/credential-saved-ids/decision.py": "a5f441caa73f556a6de7764ccaa50b26283894154dc1ad862d4d9aacf912e2ab",
+    "tools/upstream-sudo/credential-saved-ids/inputs.py": "a8e0a46ec916633727f4abc54f866d7bb3fd2951d49d403d5ef0e3698d7628e8",
+    "tools/upstream-sudo/darling-clang": "fc2b1dfa598a763c58351bf42c034fc0deb989a1348a5d33144ea92c09a0a22b",
+    "tools/upstream-sudo/run-privilege-contracts.sh": "2595f23e27d62ceda891a5d5208ad4b371b1c77360ed7de295e26aaba6a556c6"
+  },
+  "component_bound_sources": {
+    "src/external/darlingserver": {
+      "duct-tape/src/task-credentials.c": "e2f65233cac578776f077c492d94feae42926ca119576ff62150141b309727ae",
+      "include/darlingserver/rpc-supplement.h": "104dfde44002132616ac2bfe4b78afaa0f91d6ffe9dd4f389d4aaeecc6c297b5",
+      "tests/credential-pairs.md": "dc8758fc2cccf9e0268a62fba3dfd26203e2e057ca40d44cebbc48ee0eb9f3d2"
+    },
+    "src/external/xnu": {
+      "bsd/kern/syscalls.master": "c8375ae8ac723a15e39d8985c1be0141493342e2503df30ff3f36886604a32c6",
+      "darling/src/libsystem_kernel/emulation/CMakeLists.txt": "9f47b55346d529c939838b5c39b451da6eb16264ec93cc4a2d44427d4e6efe50",
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/getuid.h": "898a985c5dff925780a288734bd41900737d48305422b6647dbd5aa806163b76",
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setregid.h": "a08748c741beace09635594e7daaaaa017e049abf57a651aa65eb36b038dc15e",
+      "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setreuid.h": "8c501744ae7b2087eebe622403add066574bf26e47d187bc56823a1c67c95010",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/bsd_syscall_table.c": "ae2eb0efc9e3c242364fcecacf368252f56f1b43f757654b103b600474284887",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/getuid.c": "9b8d1e7822282b0aa03c5fa1bf19841e3ba2ed32995af0caf4734787e92e2b72",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/setregid.c": "b72a3e688f0fa1a17d70033cd37b49b866945902cb947fcd08d54e88de5ad88d",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/setreuid.c": "2e0a30684eec11d27e87a990bf48906e17d634427f3dbdab0a8c154717b6ffdf",
+      "gen/bsdsyscalls/___setregid.S": "10e14383981e4850b1b9ebe37cb64ffc405f17e141cba6c7a8cf19f29445bbb8",
+      "gen/bsdsyscalls/___setreuid.S": "8c19af626c5ad41d44e9bf248f905cea7535b4b5165f42dc105c49f5cd376ffa"
+    }
+  },
+  "component_heads": {
+    "src/external/darlingserver": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+    "src/external/xnu": "59c72a5cbc6a9e666aa321ad0177ed15878c06eb"
+  },
+  "decision_sha256": "e2ed79c504a4d5df8d0b6a2e8d255883ce02e821da5c8a36a7658a8c2c9a792a",
+  "development_rule_approved": true,
+  "format": 1,
+  "historical_review_sha256": "8f24db0907b49066790ff8f0eb589a544a7f1eb93d89f74efdd4c0c84672a341",
+  "kind": "paired-id-development-decision",
+  "native_evidence": {
+    "decoded_log_sha256": "4f823d59e6daff965b3ac6b70c438c14c8cfb74be822c8ab49cb08139f828bcb",
+    "fixture_sha256": "733213c407ce00977133c594af726e4263ca5c024a037963f348772d5fe8b65a",
+    "job_id": 142890569124,
+    "run_id": 46716686067,
+    "source_sha": "9efd83b54e060646aa3397c78b994aba024e4d40"
+  },
+  "native_target_qualified": false,
+  "required_gate": "Reviewed saved-ID transition rules",
+  "required_guest_test": "guest-credentials.saved-ids",
+  "review_status": "approved-development",
+  "runtime_qualified": false,
+  "source_sha": "a42a3ddc9310b538eb83234e76d61830bbd91387"
+}

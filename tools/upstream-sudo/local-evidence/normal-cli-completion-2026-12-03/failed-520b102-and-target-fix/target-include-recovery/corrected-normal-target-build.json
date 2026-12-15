@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+    "--build",
+    "/workspace/scratch/77906fa79d60/normal-cli-build",
+    "--target",
+    "dserver_process_filesystem_test",
+    "--parallel",
+    "2"
+  ],
+  "time_started_utc": "2026-12-03T19:05:59.783897+00:00",
+  "seconds": 12.035,
+  "exit_code": 0,
+  "stop_reason": null,
+  "reserve_bytes": 3221225472,
+  "timeout_seconds": 1200,
+  "source_before": {
+    "root_head": "520b10261e047e182bbf3ffaa1f8f75a7c6e73c6",
+    "server_head": "7bdf81a3d0cbd0938647a30b3c190e592275ce30",
+    "root_status": " M src/external/darlingserver\n",
+    "server_status": " M tests/CMakeLists.txt\n",
+    "server_patch_sha256": "a43878c9c87d55842173aa4ebfcc924b4728b85c63a8fa05f55172bfd82d7d58",
+    "generated_rpc_sha256": "2874871bd8dde020cdc674a80cae1dd39d978e27892a20df0771d83fb5c4a922"
+  },
+  "source_after": {
+    "root_head": "520b10261e047e182bbf3ffaa1f8f75a7c6e73c6",
+    "server_head": "7bdf81a3d0cbd0938647a30b3c190e592275ce30",
+    "root_status": " M src/external/darlingserver\n",
+    "server_status": " M tests/CMakeLists.txt\n",
+    "server_patch_sha256": "a43878c9c87d55842173aa4ebfcc924b4728b85c63a8fa05f55172bfd82d7d58",
+    "generated_rpc_sha256": "2874871bd8dde020cdc674a80cae1dd39d978e27892a20df0771d83fb5c4a922"
+  },
+  "source_unchanged": true,
+  "patch": "generated-rpc-system-include.patch",
+  "patch_sha256": "a43878c9c87d55842173aa4ebfcc924b4728b85c63a8fa05f55172bfd82d7d58",
+  "configure_receipt": "/workspace/scratch/b727ada4b839/normal-cli-build-520b102/configure-2.json",
+  "configure_receipt_sha256": "718a5299792b6cb3bbbfa7cfe2a813ec716ed7650480411bbdcd9801a14d58c5",
+  "log": "corrected-normal-target-build.log",
+  "log_sha256": "a8a66a2cbf60e5b2b9efb1547e0cce6be64ce97dd5152842ac06998a36fc0914",
+  "initial_capacity": {
+    "elapsed_seconds": 0.0,
+    "available_disk_bytes": 9750827008
+  },
+  "final_capacity": {
+    "elapsed_seconds": 11.015,
+    "available_disk_bytes": 9748807680
+  },
+  "minimum_free_disk_bytes": 9748807680,
+  "system_installation": false,
+  "guest_execution": false,
+  "scope": "Actual normal CMake host target with a recorded uncommitted CMake patch"
+}

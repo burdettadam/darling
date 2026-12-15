@@ -1,0 +1,15 @@
+[ 50%] Generating generated/kernel_async.inc, generated/kernel_async.inc.sync
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_kernel_async_test.dir/host/kernel_async_test.cpp.o
+[ 50%] Building CXX object server-tests/CMakeFiles/dserver_kernel_async_test.dir/host/kernel_sync_lifetime_control.cpp.o
+In file included from /workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/internal-include/darlingserver/workers.hpp:35,
+                 from /workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/microthread_stubs.hpp:26,
+                 from /workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/tests/host/kernel_async_test.cpp:10:
+/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/internal-include/darlingserver/config.hpp:4:10: fatal error: darling-config.h: No such file or directory
+    4 | #include <darling-config.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+gmake[3]: *** [server-tests/CMakeFiles/dserver_kernel_async_test.dir/build.make:92: server-tests/CMakeFiles/dserver_kernel_async_test.dir/host/kernel_async_test.cpp.o] Error 1
+gmake[3]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/Makefile2:1915: server-tests/CMakeFiles/dserver_kernel_async_test.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:1922: server-tests/CMakeFiles/dserver_kernel_async_test.dir/rule] Error 2
+gmake: *** [Makefile:784: dserver_kernel_async_test] Error 2

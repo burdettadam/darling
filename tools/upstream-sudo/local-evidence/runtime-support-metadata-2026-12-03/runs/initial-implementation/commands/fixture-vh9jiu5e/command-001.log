@@ -1,0 +1,206 @@
+[  1%] Building C object CMakeFiles/xcselect_install_standin.dir/xcselect-standin.c.o
+[  1%] Built target xcselect_install_standin
+[  2%] Linking C executable xcrun
+[  3%] Linking C executable xcode-select
+[  3%] Built target xcode-select
+[  3%] Built target xcrun
+[  3%] Linking C executable BuildStrings
+[  4%] Linking C executable CpMac
+[  4%] Built target BuildStrings_shim
+[  4%] Built target CpMac_shim
+[  5%] Linking C executable DeRez
+[  6%] Linking C executable GetFileInfo
+[  6%] Built target DeRez_shim
+[  6%] Built target GetFileInfo_shim
+[  7%] Linking C executable MergePef
+[  8%] Linking C executable MvMac
+[  8%] Built target MergePef_shim
+[  8%] Built target MvMac_shim
+[  9%] Linking C executable ResMerger
+[ 10%] Linking C executable Rez
+[ 10%] Built target ResMerger_shim
+[ 10%] Built target Rez_shim
+[ 11%] Linking C executable RezDet
+[ 12%] Linking C executable RezWack
+[ 12%] Built target RezDet_shim
+[ 12%] Built target RezWack_shim
+[ 13%] Linking C executable SetFile
+[ 14%] Linking C executable SplitForks
+[ 14%] Built target SetFile_shim
+[ 14%] Built target SplitForks_shim
+[ 15%] Linking C executable UnRezWack
+[ 16%] Linking C executable ar
+[ 16%] Built target UnRezWack_shim
+[ 16%] Built target ar_shim
+[ 17%] Linking C executable as
+[ 18%] Linking C executable asa
+[ 18%] Built target as_shim
+[ 18%] Built target asa_shim
+[ 19%] Linking C executable bison
+[ 20%] Linking C executable clang
+[ 20%] Built target bison_shim
+[ 20%] Built target clang_shim
+[ 21%] Linking C executable clang++
+[ 22%] Linking C executable cmpdylib
+[ 22%] Built target cmpdylib_shim
+[ 22%] Built target clang++_shim
+[ 23%] Linking C executable codesign_allocate
+[ 24%] Linking C executable cpp
+[ 24%] Built target cpp_shim
+[ 24%] Built target codesign_allocate_shim
+[ 25%] Linking C executable ctags
+[ 26%] Linking C executable ctf_insert
+[ 26%] Built target ctf_insert_shim
+[ 26%] Built target ctags_shim
+[ 27%] Linking C executable dsymutil
+[ 28%] Linking C executable dwarfdump
+[ 28%] Built target dwarfdump_shim
+[ 28%] Built target dsymutil_shim
+[ 29%] Linking C executable flex
+[ 30%] Linking C executable flex++
+[ 30%] Built target flex_shim
+[ 30%] Built target flex++_shim
+[ 31%] Linking C executable g++
+[ 32%] Linking C executable gatherheaderdoc
+[ 32%] Built target g++_shim
+[ 32%] Built target gatherheaderdoc_shim
+[ 33%] Linking C executable gcc
+[ 34%] Linking C executable gcov
+[ 34%] Built target gcov_shim
+[ 34%] Built target gcc_shim
+[ 35%] Linking C executable git
+[ 36%] Linking C executable git-cvsserver
+[ 36%] Built target git_shim
+[ 36%] Built target git-cvsserver_shim
+[ 37%] Linking C executable git-receive-pack
+[ 38%] Linking C executable git-shell
+[ 38%] Built target git-receive-pack_shim
+[ 39%] Linking C executable git-upload-archive
+[ 39%] Built target git-shell_shim
+[ 40%] Linking C executable git-upload-pack
+[ 40%] Built target git-upload-archive_shim
+[ 40%] Built target git-upload-pack_shim
+[ 41%] Linking C executable gm4
+[ 42%] Linking C executable gnumake
+[ 42%] Built target gm4_shim
+[ 42%] Built target gnumake_shim
+[ 43%] Linking C executable gperf
+[ 44%] Linking C executable hdxml2manxml
+[ 44%] Built target gperf_shim
+[ 44%] Built target hdxml2manxml_shim
+[ 45%] Linking C executable headerdoc2html
+[ 46%] Linking C executable indent
+[ 46%] Built target headerdoc2html_shim
+[ 47%] Linking C executable install_name_tool
+[ 47%] Built target indent_shim
+[ 48%] Linking C executable ld
+[ 48%] Built target install_name_tool_shim
+[ 49%] Linking C executable lex
+[ 49%] Built target ld_shim
+[ 50%] Linking C executable libtool
+[ 50%] Built target lex_shim
+[ 51%] Linking C executable lipo
+[ 51%] Built target libtool_shim
+[ 52%] Linking C executable lldb
+[ 52%] Built target lipo_shim
+[ 53%] Linking C executable llvm-g++
+[ 53%] Built target lldb_shim
+[ 54%] Linking C executable llvm-gcc
+[ 54%] Built target llvm-g++_shim
+[ 54%] Built target llvm-gcc_shim
+[ 56%] Linking C executable m4
+[ 56%] Linking C executable lorder
+[ 56%] Built target m4_shim
+[ 56%] Built target lorder_shim
+[ 57%] Linking C executable make
+[ 58%] Linking C executable mig
+[ 58%] Built target make_shim
+[ 58%] Built target mig_shim
+[ 59%] Linking C executable mkdep
+[ 60%] Linking C executable nasm
+[ 60%] Built target mkdep_shim
+[ 60%] Built target nasm_shim
+[ 61%] Linking C executable ndisasm
+[ 62%] Linking C executable nm
+[ 62%] Built target ndisasm_shim
+[ 62%] Built target nm_shim
+[ 63%] Linking C executable nmedit
+[ 63%] Linking C executable objdump
+[ 63%] Built target objdump_shim
+[ 63%] Built target nmedit_shim
+[ 64%] Linking C executable otool
+[ 65%] Linking C executable pagestuff
+[ 65%] Built target otool_shim
+[ 65%] Built target pagestuff_shim
+[ 66%] Linking C executable ranlib
+[ 67%] Linking C executable rebase
+[ 67%] Built target ranlib_shim
+[ 67%] Built target rebase_shim
+[ 68%] Linking C executable redo_prebinding
+[ 69%] Linking C executable resolveLinks
+[ 69%] Built target redo_prebinding_shim
+[ 69%] Built target resolveLinks_shim
+[ 70%] Linking C executable rpcgen
+[ 71%] Linking C executable segedit
+[ 71%] Built target segedit_shim
+[ 71%] Built target rpcgen_shim
+[ 72%] Linking C executable size
+[ 73%] Linking C executable strings
+[ 73%] Built target strings_shim
+[ 73%] Built target size_shim
+[ 74%] Linking C executable strip
+[ 75%] Linking C executable svn
+[ 75%] Built target strip_shim
+[ 75%] Built target svn_shim
+[ 76%] Linking C executable svnadmin
+[ 77%] Linking C executable svndumpfilter
+[ 77%] Built target svnadmin_shim
+[ 77%] Built target svndumpfilter_shim
+[ 78%] Linking C executable svnlook
+[ 79%] Linking C executable svnserve
+[ 79%] Built target svnlook_shim
+[ 79%] Built target svnserve_shim
+[ 80%] Linking C executable svnsync
+[ 81%] Linking C executable svnversion
+[ 81%] Built target svnsync_shim
+[ 81%] Built target svnversion_shim
+[ 82%] Linking C executable swift
+[ 83%] Linking C executable swiftc
+[ 83%] Built target swift_shim
+[ 83%] Built target swiftc_shim
+[ 84%] Linking C executable unifdef
+[ 85%] Linking C executable unifdefall
+[ 85%] Built target unifdef_shim
+[ 85%] Built target unifdefall_shim
+[ 86%] Linking C executable xml2man
+[ 87%] Linking C executable yacc
+[ 87%] Built target xml2man_shim
+[ 87%] Built target yacc_shim
+[ 88%] Linking C executable agvtool
+[ 89%] Linking C executable desdp
+[ 89%] Built target agvtool_shim
+[ 89%] Built target desdp_shim
+[ 89%] Linking C executable genstrings
+[ 90%] Linking C executable ibtool
+[ 90%] Built target genstrings_shim
+[ 90%] Built target ibtool_shim
+[ 91%] Linking C executable ictool
+[ 92%] Linking C executable instruments
+[ 92%] Built target ictool_shim
+[ 92%] Built target instruments_shim
+[ 93%] Linking C executable iprofiler
+[ 94%] Linking C executable opendiff
+[ 94%] Built target iprofiler_shim
+[ 94%] Built target opendiff_shim
+[ 95%] Linking C executable sdef
+[ 96%] Linking C executable sdp
+[ 96%] Built target sdef_shim
+[ 96%] Built target sdp_shim
+[ 97%] Linking C executable xcodebuild
+[ 98%] Linking C executable xcscontrol
+[ 98%] Built target xcodebuild_shim
+[ 98%] Built target xcscontrol_shim
+[ 99%] Linking C executable xcsdiagnose
+[100%] Linking C executable xed
+[100%] Built target xcsdiagnose_shim
+[100%] Built target xed_shim

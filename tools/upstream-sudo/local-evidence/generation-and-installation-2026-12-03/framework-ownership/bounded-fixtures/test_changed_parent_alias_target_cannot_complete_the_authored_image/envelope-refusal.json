@@ -1,0 +1,24 @@
+{
+  "error": "symlink text or unsupported symlink alias topology differs: System/Library/Frameworks/CoreServices.framework/Frameworks",
+  "receipt": {
+    "authored_declarations_sha256": "3d1bbc5c6c3ef157e111d7329b4654673efc24a52bbc175cbddeb46c18de74ed",
+    "completed": false,
+    "envelope_written": false,
+    "format": 1,
+    "guest_execution_qualified": false,
+    "indexed_overlay_qualified": false,
+    "kind": "darling-complete-image-envelope-result",
+    "migration_qualified": false,
+    "native_backing_access_qualified": false,
+    "native_root_protection_observed": false,
+    "package_lifecycle_qualified": false,
+    "pending_cleanup": "not-created",
+    "power_loss_recovery_qualified": false,
+    "publication_attempted": false,
+    "reason": "symlink text or unsupported symlink alias topology differs: System/Library/Frameworks/CoreServices.framework/Frameworks",
+    "runtime_admitted": false,
+    "selected": false,
+    "staging_id": "dddddddddddddddddddddddddddddddd",
+    "status": "failed"
+  }
+}

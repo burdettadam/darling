@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "kind": "framework-resource-authoring-development-results",
+  "recorded_at_utc": "2026-12-03T16:07:20.123718+00:00",
+  "root_predecessor": "b8da1e428ec46a0588d311445be9c7593b5fba38",
+  "changed_files": [
+    "cmake/darling_framework.cmake",
+    "tests/framework-resource-metadata.py",
+    "tools/install/framework-resource-metadata.md"
+  ],
+  "source_manifest": [
+    {
+      "path": "cmake/darling_framework.cmake",
+      "bytes": 16093,
+      "sha256": "44710ffc6c2aa004e579293b36c3308da5dd520a235190950b5bb1587fe225a0"
+    },
+    {
+      "path": "tests/framework-resource-metadata.py",
+      "bytes": 20505,
+      "sha256": "2298b28d49e9e0f065d5f05e5ed773941a27f7551efe03a490682439f6c4ce37"
+    },
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "bytes": 69969,
+      "sha256": "7b3696da0aa8df01e0c8d832b189506f3a893c8c535d7773fc7457b5ab996972"
+    },
+    {
+      "path": "tools/install/framework-resource-metadata.md",
+      "bytes": 6355,
+      "sha256": "d90791b57284a25a9383527f231b3b468adadfb30221fea6b8c0937236e93a17"
+    },
+    {
+      "path": "cmake/darling_guest_metadata.cmake",
+      "bytes": 18619,
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    {
+      "path": "cmake/InstallSymlink.cmake",
+      "bytes": 2509,
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+    },
+    {
+      "path": "cmake/darling_complete_image.cmake",
+      "bytes": 11149,
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "path": "cmake/guest-metadata-payloads.py",
+      "bytes": 15160,
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "path": "tools/install/complete-image-envelope.py",
+      "bytes": 18161,
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "path": "tools/install/publish-image-generation.py",
+      "bytes": 49227,
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    }
+  ],
+  "policy": {
+    "nested_directories": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755"
+    },
+    "regular_resources": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0644"
+    },
+    "source_symlinks": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0777",
+      "target": "literal configured source text"
+    },
+    "shared_parents": "local resource-list ownership only; global duplicate checks unchanged",
+    "generated_absent_input": "explicit regular-file policy; later symlink refused by existing payload recorder",
+    "NO_INSTALL": "no catalog declarations or new directory install rules; explicit component selection retains native excluded payload behavior"
+  },
+  "current": {
+    "exit_code": 0,
+    "passed_methods": 13,
+    "total_methods": 13,
+    "seconds": 10.436929656003485,
+    "source_stable": true,
+    "methods": [
+      "test_actual_nested_resource_install_completes_only_its_explicit_private_image",
+      "test_build_generated_regular_resource_has_explicit_file_policy_and_actual_payload",
+      "test_build_generated_symlink_cannot_satisfy_regular_payload_declaration",
+      "test_changed_source_link_target_cannot_complete_its_original_declaration",
+      "test_child_frameworks_do_not_claim_shared_parent_framework_objects",
+      "test_current_and_noncurrent_versions_own_separate_resource_parents",
+      "test_existing_source_symlinks_keep_literal_targets_in_both_framework_helpers",
+      "test_foreign_parent_declarations_are_not_silently_deduplicated",
+      "test_invalid_resource_destinations_are_rejected_before_normalization",
+      "test_no_install_resources_stay_excluded_and_undeclared",
+      "test_repeated_leaf_and_file_parent_conflicts_are_rejected",
+      "test_separated_noncurrent_install_block_preserves_versioned_output_and_resources",
+      "test_shared_nested_resource_directories_are_declared_and_installed_once"
+    ],
+    "receipt": "current.json",
+    "log": "current.log"
+  },
+  "baseline": {
+    "commit": "b8da1e428ec46a0588d311445be9c7593b5fba38",
+    "helper_path": "baseline/cmake/darling_framework.cmake",
+    "helper_sha256": "8ed9a2f0772451e90b3ad24dd16c7f17cb9c080ad5d0e4f4918b2e773857808e",
+    "exit_code": 1,
+    "total_methods": 13,
+    "passed_methods": [
+      "test_build_generated_symlink_cannot_satisfy_regular_payload_declaration",
+      "test_no_install_resources_stay_excluded_and_undeclared"
+    ],
+    "unsuccessful_methods": [
+      "test_actual_nested_resource_install_completes_only_its_explicit_private_image",
+      "test_build_generated_regular_resource_has_explicit_file_policy_and_actual_payload",
+      "test_changed_source_link_target_cannot_complete_its_original_declaration",
+      "test_child_frameworks_do_not_claim_shared_parent_framework_objects",
+      "test_current_and_noncurrent_versions_own_separate_resource_parents",
+      "test_existing_source_symlinks_keep_literal_targets_in_both_framework_helpers",
+      "test_foreign_parent_declarations_are_not_silently_deduplicated",
+      "test_invalid_resource_destinations_are_rejected_before_normalization",
+      "test_repeated_leaf_and_file_parent_conflicts_are_rejected",
+      "test_separated_noncurrent_install_block_preserves_versioned_output_and_resources",
+      "test_shared_nested_resource_directories_are_declared_and_installed_once"
+    ],
+    "assertion_failure_events": 8,
+    "missing_entry_keyerror_events": 6,
+    "error_scope": "Missing declarations are observed as test dictionary KeyErrors; these are not product crashes. Complete-fixture failures happen during real configure because parent declarations are absent.",
+    "source_stable": true,
+    "receipt": "baseline.json",
+    "log": "baseline.log"
+  },
+  "initial_fixture_failure": {
+    "receipt": "current-first.json",
+    "log": "current-first.log",
+    "source_snapshot": "first-fixture",
+    "total_methods": 12,
+    "passed_methods": 11,
+    "failed_methods": 1,
+    "reason": "CMake wrapped the expected destination/source pairs diagnostic across lines.",
+    "correction": "Normalize diagnostic whitespace before exact phrase assertion; no production or success rule changed.",
+    "added_final_coverage": "One separated-noncurrent actual install-block method; source symlink cases also include existing file and directory targets."
+  },
+  "integration_regression": {
+    "evidence_directory": "/workspace/scratch/77906fa79d60/direct-install-metadata-evidence",
+    "receipt": "combined-declaration-driver.json",
+    "log": "combined-declaration-driver.log",
+    "reported_by": "/root/recover_remaining_work",
+    "passed_methods": 50,
+    "source_stable": true,
+    "framework_helper_unchanged_since_run": true,
+    "not_independently_reexecuted_here": true
+  },
+  "native_context": {
+    "uid": 1000,
+    "euid": 1000,
+    "gid": 1000,
+    "egid": 1000,
+    "tools_observed_after_only": [
+      {
+        "name": "python",
+        "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+        "bytes": 31028464,
+        "version": "Python 3.12.16"
+      },
+      {
+        "name": "cmake",
+        "path": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "sha256": "17dcf15d92e03ba4f5f642997ee960319b09276e4c58578f49c1fbea67462005",
+        "bytes": 21993856,
+        "version": "cmake version 4.5.1"
+      },
+      {
+        "name": "cc",
+        "path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+        "bytes": 1162264,
+        "version": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0"
+      }
+    ],
+    "tool_stability_proven": false
+  },
+  "control_scope": [
+    "Actual CMake configure/build/install to private DESTDIRs with spaces; native compile graph substitutions disclosed.",
+    "Normal and separated current framework resources; normal noncurrent resources; actual separated noncurrent layout/install block with pre-existing compilation graph substituted.",
+    "Fixed directories declared once per resource list; all cross-producer and leaf/non-directory conflicts preserved.",
+    "Literal relative/absolute/dangling link targets, special characters, existing file and directory source targets; final symlinks not dereferenced.",
+    "Build-generated regular bytes enter real payload receipt; generated final symlink cannot stand in for a regular declaration.",
+    "Explicit12-entry complete private fixture with2 regular file records; changed literal target refuses envelope publication.",
+    "Partial catalogs, shared parent framework ownership gaps and normal-image incompleteness remain explicit."
+  ],
+  "public_sources": [
+    "https://cmake.org/cmake/help/latest/command/file.html#read-symlink",
+    "https://cmake.org/cmake/help/latest/command/install.html",
+    "https://cmake.org/cmake/help/latest/command/get_filename_component.html"
+  ],
+  "runtime_qualified": false,
+  "guest_execution_qualified": false,
+  "normal_image_complete": false,
+  "package_lifecycle_qualified": false,
+  "native_root_executed": false,
+  "hosted_ci_executed": false,
+  "publication_performed": false,
+  "provenance": "Only public CMake interfaces, project code and explicit installation policy. No Apple private material, disassembly, external implementation copy or new dependency.",
+  "review_pending": "Independent review of this exact final unit and composed registration belongs to parent."
+}

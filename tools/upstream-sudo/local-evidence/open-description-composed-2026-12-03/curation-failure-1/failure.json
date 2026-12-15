@@ -1,0 +1,13 @@
+{
+  "kind": "curation-only-assertion-failure",
+  "script_sha256": "9c7c22a3fba2ee729d58f7e66d70c814021b706cc517ddc045abf2a2edc23727",
+  "argv": [
+    "python3",
+    "/workspace/scratch/b727ada4b839/open-description-composed/curate-evidence.py"
+  ],
+  "exception": "AssertionError: len(checked) == 339",
+  "location": "curate-evidence.py:119",
+  "actual_server_snapshot_entries": 2512,
+  "actual_hashed_server_files": 2512,
+  "note": "Exact failing curation script copied before repair. Gate execution metadata and source bytes untouched. Curation had successfully compared every SHA-bearing server input to the published tree before failing this hard-coded count assumption."
+}

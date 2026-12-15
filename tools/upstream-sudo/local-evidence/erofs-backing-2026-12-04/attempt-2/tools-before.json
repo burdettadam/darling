@@ -1,0 +1,73 @@
+{
+  "dump.erofs": {
+    "path": "/usr/bin/dump.erofs",
+    "resolved_path": "/usr/bin/dump.erofs",
+    "sha256": "b6dfaa3f4941277e91b870a982e179af36714121fc2f25d835aba173529e417f"
+  },
+  "erofs_utils_package": "1.9.1-1",
+  "fsck.erofs": {
+    "path": "/usr/bin/fsck.erofs",
+    "resolved_path": "/usr/bin/fsck.erofs",
+    "sha256": "01ca10f03f7e92dad75679b6d5765e338a3c7188413cbb11c173d63231e131ac"
+  },
+  "gcc": {
+    "path": "/usr/bin/gcc",
+    "resolved_path": "/usr/bin/x86_64-linux-gnu-gcc-15",
+    "sha256": "864711037b900acdb7a449cf48d912cefa935b527fb60c767ccb956779e66136"
+  },
+  "git": {
+    "path": "/usr/bin/git",
+    "resolved_path": "/usr/bin/git",
+    "sha256": "8fb7c4c2a0e5ec847626098c2a375ff01d6a9e5f81352e3ae56f30b41ec850cd"
+  },
+  "kernel": {
+    "machine": "x86_64",
+    "node": "runnervm5g69j",
+    "processor": "",
+    "release": "7.0.0-1020-azure",
+    "system": "Linux",
+    "version": "#21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026"
+  },
+  "kernel_config": {
+    "erofs_options": [
+      "CONFIG_EROFS_FS=m",
+      "# CONFIG_EROFS_FS_DEBUG is not set",
+      "CONFIG_EROFS_FS_XATTR=y",
+      "CONFIG_EROFS_FS_POSIX_ACL=y",
+      "CONFIG_EROFS_FS_SECURITY=y",
+      "CONFIG_EROFS_FS_BACKED_BY_FILE=y",
+      "CONFIG_EROFS_FS_ZIP=y",
+      "CONFIG_EROFS_FS_ZIP_LZMA=y",
+      "CONFIG_EROFS_FS_ZIP_LZMA_DEFAULT_MAX_STREAMS=16",
+      "CONFIG_EROFS_FS_ZIP_DEFLATE=y",
+      "CONFIG_EROFS_FS_ZIP_ZSTD=y",
+      "CONFIG_EROFS_FS_ZIP_ACCEL=y",
+      "CONFIG_EROFS_FS_PCPU_KTHREAD=y",
+      "# CONFIG_EROFS_FS_PCPU_KTHREAD_HIPRI is not set",
+      "# CONFIG_EROFS_FS_PAGE_CACHE_SHARE is not set"
+    ],
+    "path": "/boot/config-7.0.0-1020-azure",
+    "sha256": "4a271ce581a1d41a563bed52fa01b28c928f97e9b28839db7e688c60cd009c5d",
+    "status": "observed"
+  },
+  "mkfs.erofs": {
+    "path": "/usr/bin/mkfs.erofs",
+    "resolved_path": "/usr/bin/mkfs.erofs",
+    "sha256": "912d126d5667948315e9001f28c66d141321f8269244a2bccd561a02673e2f4b"
+  },
+  "python3": {
+    "path": "/usr/bin/python3",
+    "resolved_path": "/usr/bin/python3.14",
+    "sha256": "be9a2a5eada8c89c1c399fdfb8397179e877c20d8db0739c802f726d4d0e69fd"
+  },
+  "sudo": {
+    "path": "/usr/bin/sudo",
+    "resolved_path": "/usr/lib/cargo/bin/sudo",
+    "sha256": "cae93ae43f5e0917a86ca2524d9b53e6d24c7ff02d67057aec862f9de1150cff"
+  },
+  "timeout": {
+    "path": "/usr/bin/timeout",
+    "resolved_path": "/usr/lib/cargo/bin/coreutils/timeout",
+    "sha256": "27a7d8f6a005702618e92c88f20b829d38247ad3369e0c35b1ff219d15194bd1"
+  }
+}

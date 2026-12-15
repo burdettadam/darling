@@ -1,0 +1,467 @@
+{
+  "native_resuid": [
+    1000,
+    1000,
+    1000
+  ],
+  "native_resgid": [
+    1000,
+    1000,
+    1000
+  ],
+  "testsRun": 9,
+  "failures": 0,
+  "errors": 0,
+  "successful": true,
+  "commands": [
+    {
+      "test": "test_actual_callback_preserves_unstaged_private_prefix_arguments",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/tmp/darling-setcap-install-u28mwev9/project-1/source",
+        "-B",
+        "/tmp/darling-setcap-install-u28mwev9/project-1/build",
+        "-DCMAKE_INSTALL_PREFIX=/tmp/darling-setcap-install-u28mwev9/project-1/private final prefix"
+      ],
+      "explicit_environment": {},
+      "returncode": 0,
+      "output": "-- The C compiler identification is GNU 14.2.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Found Setcap: /tmp/darling-setcap-install-u28mwev9/project-1/record-setcap\n-- Configuring done (0.2s)\n-- Generating done (0.0s)\n-- Build files have been written to: /tmp/darling-setcap-install-u28mwev9/project-1/build\n"
+    },
+    {
+      "test": "test_actual_callback_preserves_unstaged_private_prefix_arguments",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "--build",
+        "/tmp/darling-setcap-install-u28mwev9/project-1/build",
+        "--parallel",
+        "2"
+      ],
+      "explicit_environment": {},
+      "returncode": 0,
+      "output": "[ 50%] Building C object CMakeFiles/fseventsd.dir/fixture.c.o\n[100%] Linking C executable fseventsd\n[100%] Built target fseventsd\n"
+    },
+    {
+      "test": "test_actual_callback_preserves_unstaged_private_prefix_arguments",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-u28mwev9/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-u28mwev9/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n-- Installing: /tmp/darling-setcap-install-u28mwev9/project-1/private final prefix/libexec/darling/usr/sbin/fseventsd\n-- Installing: /tmp/darling-setcap-install-u28mwev9/project-1/private final prefix/libexec/darling/usr/share/setcap-tail.txt\n"
+    },
+    {
+      "test": "test_actual_fsevents_callback_skips_staged_capabilities_and_continues_install",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/tmp/darling-setcap-install-8_c5wiw9/project-1/source",
+        "-B",
+        "/tmp/darling-setcap-install-8_c5wiw9/project-1/build",
+        "-DCMAKE_INSTALL_PREFIX=/tmp/darling-setcap-install-8_c5wiw9/project-1/private final prefix"
+      ],
+      "explicit_environment": {},
+      "returncode": 0,
+      "output": "-- The C compiler identification is GNU 14.2.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Found Setcap: /tmp/darling-setcap-install-8_c5wiw9/project-1/record-setcap\n-- Configuring done (0.2s)\n-- Generating done (0.0s)\n-- Build files have been written to: /tmp/darling-setcap-install-8_c5wiw9/project-1/build\n"
+    },
+    {
+      "test": "test_actual_fsevents_callback_skips_staged_capabilities_and_continues_install",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "--build",
+        "/tmp/darling-setcap-install-8_c5wiw9/project-1/build",
+        "--parallel",
+        "2"
+      ],
+      "explicit_environment": {},
+      "returncode": 0,
+      "output": "[ 50%] Building C object CMakeFiles/fseventsd.dir/fixture.c.o\n[100%] Linking C executable fseventsd\n[100%] Built target fseventsd\n"
+    },
+    {
+      "test": "test_actual_fsevents_callback_skips_staged_capabilities_and_continues_install",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-8_c5wiw9/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-8_c5wiw9/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0",
+        "DESTDIR": "/tmp/darling-setcap-install-8_c5wiw9/private stage with spaces"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n-- Installing: /tmp/darling-setcap-install-8_c5wiw9/private stage with spaces/tmp/darling-setcap-install-8_c5wiw9/project-1/private final prefix/libexec/darling/usr/sbin/fseventsd\n-- Installing: /tmp/darling-setcap-install-8_c5wiw9/private stage with spaces/tmp/darling-setcap-install-8_c5wiw9/project-1/private final prefix/libexec/darling/usr/share/setcap-tail.txt\n"
+    },
+    {
+      "test": "test_callback_failure_keeps_warning_and_continues",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/tmp/darling-setcap-install-hpg5d0t3/project-1/source",
+        "-B",
+        "/tmp/darling-setcap-install-hpg5d0t3/project-1/build",
+        "-DCMAKE_INSTALL_PREFIX=/tmp/darling-setcap-install-hpg5d0t3/project-1/private final prefix"
+      ],
+      "explicit_environment": {},
+      "returncode": 0,
+      "output": "-- Found Setcap: /tmp/darling-setcap-install-hpg5d0t3/project-1/record-setcap\n-- Configuring done (0.0s)\n-- Generating done (0.0s)\n-- Build files have been written to: /tmp/darling-setcap-install-hpg5d0t3/project-1/build\n"
+    },
+    {
+      "test": "test_callback_failure_keeps_warning_and_continues",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-hpg5d0t3/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-hpg5d0t3/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "23"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\nCMake Warning at project-1/build/cmake_install.cmake:47 (message):\n  setcap failed (23).\n\n\n"
+    },
+    {
+      "test": "test_component_selection_preserves_callback_assignment",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/tmp/darling-setcap-install-s3x8jkr1/project-1/source",
+        "-B",
+        "/tmp/darling-setcap-install-s3x8jkr1/project-1/build",
+        "-DCMAKE_INSTALL_PREFIX=/tmp/darling-setcap-install-s3x8jkr1/project-1/private final prefix"
+      ],
+      "explicit_environment": {},
+      "returncode": 0,
+      "output": "-- Found Setcap: /tmp/darling-setcap-install-s3x8jkr1/project-1/record-setcap\n-- Configuring done (0.0s)\n-- Generating done (0.0s)\n-- Build files have been written to: /tmp/darling-setcap-install-s3x8jkr1/project-1/build\n"
+    },
+    {
+      "test": "test_component_selection_preserves_callback_assignment",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-DCOMPONENT=core",
+        "-P",
+        "/tmp/darling-setcap-install-s3x8jkr1/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-s3x8jkr1/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n-- Install component: \"core\"\n"
+    },
+    {
+      "test": "test_component_selection_preserves_callback_assignment",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-DCOMPONENT=cli_gui_common",
+        "-P",
+        "/tmp/darling-setcap-install-s3x8jkr1/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-s3x8jkr1/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n-- Install component: \"cli_gui_common\"\n"
+    },
+    {
+      "test": "test_destdir_decision_is_made_at_install_time",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/tmp/darling-setcap-install-qgdyd01n/project-1/source",
+        "-B",
+        "/tmp/darling-setcap-install-qgdyd01n/project-1/build",
+        "-DCMAKE_INSTALL_PREFIX=/tmp/darling-setcap-install-qgdyd01n/project-1/private final prefix"
+      ],
+      "explicit_environment": {
+        "DESTDIR": "/tmp/darling-setcap-install-qgdyd01n/configuration stage"
+      },
+      "returncode": 0,
+      "output": "-- Found Setcap: /tmp/darling-setcap-install-qgdyd01n/project-1/record-setcap\n-- Configuring done (0.0s)\n-- Generating done (0.0s)\n-- Build files have been written to: /tmp/darling-setcap-install-qgdyd01n/project-1/build\n"
+    },
+    {
+      "test": "test_destdir_decision_is_made_at_install_time",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-qgdyd01n/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-qgdyd01n/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n"
+    },
+    {
+      "test": "test_destdir_decision_is_made_at_install_time",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-qgdyd01n/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-qgdyd01n/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0",
+        "DESTDIR": "/tmp/darling-setcap-install-qgdyd01n/actual stage"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n"
+    },
+    {
+      "test": "test_every_nonempty_destdir_skips_even_false_like_or_adversarial_text",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/tmp/darling-setcap-install-dpncvtvy/project-1/source",
+        "-B",
+        "/tmp/darling-setcap-install-dpncvtvy/project-1/build",
+        "-DCMAKE_INSTALL_PREFIX=/tmp/darling-setcap-install-dpncvtvy/project-1/private final prefix"
+      ],
+      "explicit_environment": {},
+      "returncode": 0,
+      "output": "-- Found Setcap: /tmp/darling-setcap-install-dpncvtvy/project-1/record-setcap\n-- Configuring done (0.0s)\n-- Generating done (0.0s)\n-- Build files have been written to: /tmp/darling-setcap-install-dpncvtvy/project-1/build\n"
+    },
+    {
+      "test": "test_every_nonempty_destdir_skips_even_false_like_or_adversarial_text",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-dpncvtvy/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-dpncvtvy/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0",
+        "DESTDIR": "0"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n"
+    },
+    {
+      "test": "test_every_nonempty_destdir_skips_even_false_like_or_adversarial_text",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-dpncvtvy/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-dpncvtvy/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0",
+        "DESTDIR": "OFF"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n"
+    },
+    {
+      "test": "test_every_nonempty_destdir_skips_even_false_like_or_adversarial_text",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-dpncvtvy/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-dpncvtvy/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0",
+        "DESTDIR": "FALSE"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n"
+    },
+    {
+      "test": "test_every_nonempty_destdir_skips_even_false_like_or_adversarial_text",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-dpncvtvy/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-dpncvtvy/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0",
+        "DESTDIR": "NO"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n"
+    },
+    {
+      "test": "test_every_nonempty_destdir_skips_even_false_like_or_adversarial_text",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-dpncvtvy/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-dpncvtvy/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0",
+        "DESTDIR": "IGNORE"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n"
+    },
+    {
+      "test": "test_every_nonempty_destdir_skips_even_false_like_or_adversarial_text",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-dpncvtvy/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-dpncvtvy/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0",
+        "DESTDIR": "NOTFOUND"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n"
+    },
+    {
+      "test": "test_every_nonempty_destdir_skips_even_false_like_or_adversarial_text",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-dpncvtvy/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-dpncvtvy/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0",
+        "DESTDIR": "/tmp/darling-setcap-install-dpncvtvy/spaced stage"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n"
+    },
+    {
+      "test": "test_every_nonempty_destdir_skips_even_false_like_or_adversarial_text",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-dpncvtvy/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-dpncvtvy/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0",
+        "DESTDIR": "/tmp/darling-setcap-install-dpncvtvy/quote\"; $cash ${UNSET} $(touch NEVER) `touch NEVER` \\ stage"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n"
+    },
+    {
+      "test": "test_every_nonempty_destdir_skips_even_false_like_or_adversarial_text",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-dpncvtvy/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-dpncvtvy/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0",
+        "DESTDIR": "/tmp/darling-setcap-install-dpncvtvy/stage\nwith newline"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n"
+    },
+    {
+      "test": "test_explicit_empty_destdir_keeps_live_callback",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/tmp/darling-setcap-install-_1fj8214/project-1/source",
+        "-B",
+        "/tmp/darling-setcap-install-_1fj8214/project-1/build",
+        "-DCMAKE_INSTALL_PREFIX=/tmp/darling-setcap-install-_1fj8214/project-1/private final prefix"
+      ],
+      "explicit_environment": {},
+      "returncode": 0,
+      "output": "-- Found Setcap: /tmp/darling-setcap-install-_1fj8214/project-1/record-setcap\n-- Configuring done (0.0s)\n-- Generating done (0.0s)\n-- Build files have been written to: /tmp/darling-setcap-install-_1fj8214/project-1/build\n"
+    },
+    {
+      "test": "test_explicit_empty_destdir_keeps_live_callback",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-_1fj8214/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-_1fj8214/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0",
+        "DESTDIR": ""
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n"
+    },
+    {
+      "test": "test_live_command_prefix_path_and_capabilities_are_literal_arguments",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/tmp/darling-setcap-install-4_rtj6ne/project-1/source",
+        "-B",
+        "/tmp/darling-setcap-install-4_rtj6ne/project-1/build",
+        "-DCMAKE_INSTALL_PREFIX=/tmp/darling-setcap-install-4_rtj6ne/project-1/private final prefix"
+      ],
+      "explicit_environment": {},
+      "returncode": 0,
+      "output": "-- Found Setcap: /tmp/darling-setcap-install-4_rtj6ne/project-1/record \"setcap\"; $cash ${UNSET}\n-- Configuring done (0.0s)\n-- Generating done (0.0s)\n-- Build files have been written to: /tmp/darling-setcap-install-4_rtj6ne/project-1/build\n"
+    },
+    {
+      "test": "test_live_command_prefix_path_and_capabilities_are_literal_arguments",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-4_rtj6ne/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-4_rtj6ne/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n"
+    },
+    {
+      "test": "test_missing_live_tool_warns_but_staging_never_invokes_it",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-S",
+        "/tmp/darling-setcap-install-utmho850/project-1/source",
+        "-B",
+        "/tmp/darling-setcap-install-utmho850/project-1/build",
+        "-DCMAKE_INSTALL_PREFIX=/tmp/darling-setcap-install-utmho850/project-1/private final prefix"
+      ],
+      "explicit_environment": {},
+      "returncode": 0,
+      "output": "-- Found Setcap: /tmp/darling-setcap-install-utmho850/project-1/record-setcap\n-- Configuring done (0.0s)\n-- Generating done (0.0s)\n-- Build files have been written to: /tmp/darling-setcap-install-utmho850/project-1/build\n"
+    },
+    {
+      "test": "test_missing_live_tool_warns_but_staging_never_invokes_it",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-utmho850/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-utmho850/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0",
+        "DESTDIR": "/tmp/darling-setcap-install-utmho850/stage"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\n"
+    },
+    {
+      "test": "test_missing_live_tool_warns_but_staging_never_invokes_it",
+      "argv": [
+        "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+        "-P",
+        "/tmp/darling-setcap-install-utmho850/project-1/build/cmake_install.cmake"
+      ],
+      "explicit_environment": {
+        "SETCAP_TEST_LOG": "/tmp/darling-setcap-install-utmho850/project-1/recorded-arguments.jsonl",
+        "SETCAP_TEST_RETURN": "0"
+      },
+      "returncode": 0,
+      "output": "-- Install configuration: \"\"\nCMake Warning at project-1/build/cmake_install.cmake:47 (message):\n  setcap failed (no such file or directory).\n\n\n"
+    }
+  ]
+}

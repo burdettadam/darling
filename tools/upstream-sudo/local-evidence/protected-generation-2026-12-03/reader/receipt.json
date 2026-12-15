@@ -1,0 +1,54 @@
+{
+  "base_commit": "784117e35ef90fc66fadfd5258495ccf94efb86e",
+  "commands": {
+    "development57": "CXX=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++ python3 -B /workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py --server-root /workspace/scratch/79e0bb195ad2/protected-generation-server",
+    "reader20": "CXX=/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++ python3 -B tests/protected-generation.py --server-root . --darling-root /workspace/scratch/8c7f57c41726/darling",
+    "reader_syntax": "/workspace/scratch/77906fa79d60/native-prerequisites/root/usr/lib/llvm-19/bin/clang++ -std=c++17 -Wall -Wextra -Werror -Iinternal-include -fsyntax-only src/image-generation.cpp"
+  },
+  "kind": "compact-summary-of-completed-tool-observations",
+  "note": "Source hashes captured from the frozen coherent commit after tests completed. Startup helper and real startup TU evidence are in the sibling startup directory.",
+  "observed_results": {
+    "development57": {
+      "exit_code": 0,
+      "reported_test_seconds": 7.43,
+      "unittest_tests": 57
+    },
+    "reader20": {
+      "exit_code": 0,
+      "pass_lines": 20
+    },
+    "reader_syntax": {
+      "compiler": "normal Clang19",
+      "exit_code": 0,
+      "warnings_as_errors": true
+    }
+  },
+  "original_stdout_saved": false,
+  "qualification": {
+    "continuous_root_to_ordinary_confinement": false,
+    "guest_execution": false,
+    "native_root_capture": false,
+    "production_runtime_activation": false
+  },
+  "rerun_to_assemble_receipt": false,
+  "server_commit": "36ce2b417fe75d1997cb5f6a4010e6edb7cf747e",
+  "server_tree": "2942ba0561f657a5783cbcc5a3398bfb0cc58486",
+  "server_worktree": "/workspace/scratch/79e0bb195ad2/protected-generation-server",
+  "source_hashes_after_completed_checks": {
+    "internal-include/darlingserver/image-generation.hpp": "8cad46a544224921520ed0bc4c029864efc7a89edd84515f7887cfacda1492fd",
+    "internal-include/darlingserver/server.hpp": "f8cd9d70df3c80c32ccf229cd8d8ee86c15fa42174f6310b1d4a6a8cda1a678f",
+    "internal-include/darlingserver/startup-protected-generation.hpp": "7652edffc780ab9b71d8d7e4b00c639cc9c618602342193f254acc5dff250e3e",
+    "src/darlingserver.cpp": "00359e4410b0ace75f562ecc7bff63270828be59cd2ad8ea4c6b001238784be5",
+    "src/image-generation.cpp": "8df016086941851cec47103001928ed0837d26bbd8e115b40bfc14b15eef5476",
+    "src/server.cpp": "238c542774e83b66a3815365283156b24dcccbdca910af2b27e5ae7306c67a59",
+    "tests/CMakeLists.txt": "77155db146a0a5e866d9df339b89f95deeff52672263307ee161b1fe93c20572",
+    "tests/host/protected_generation_test.cpp": "8fbd6c135e6ae0321b01b35dcef300824e22b74f7dba6889b3f19c613a35650a",
+    "tests/host/startup_protected_generation_test.cpp": "61dd1694e3af1e3802a166c41c495c979868dc70a108a0f8ddc17de45852c3f3",
+    "tests/protected-generation.md": "6956b37a5391e7da2dcef8b9cf7267ba5404e93e82b26994403ef6facbb720b7",
+    "tests/protected-generation.py": "862e4215228d8ef04d660f4fc63dc229902c9e205f477f55b67ccb3d6d8eafbe",
+    "tests/run-protected-generation.sh": "0d033e4d24d169718be5511c68fb6a4e586b7770ef091222e39b9bf0306992e4",
+    "tests/run-startup-protected-generation.sh": "bcf0361456552cc37afc31725768c9caedcdc5ee8bf8ed6f276056882ebd10af",
+    "tests/startup-protected-generation.md": "ef735f83c2527c8017043e23569366818870e0225126baa70f246d091026a6a4"
+  },
+  "worktree_status": ""
+}

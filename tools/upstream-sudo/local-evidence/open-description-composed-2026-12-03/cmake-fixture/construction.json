@@ -1,0 +1,31 @@
+{
+  "kind": "actual-test-target-with-preserved-normal-enclosing-settings",
+  "normal_flags_source": "/workspace/scratch/b727ada4b839/normal-cli-build-520b102/target-include-recovery/corrected-target-flags.make",
+  "normal_flags_sha256": "5a0888c29cbd6773356f78216a6a27b36ae306ab3c6c01d6807d05b100225092",
+  "normal_parent_options": [
+    "-Wno-nullability-completeness",
+    "-Wno-deprecated-declarations",
+    "-Wno-availability",
+    "-Wno-expansion-to-defined",
+    "-Wno-elaborated-enum-base",
+    "-Wno-undef-prefix",
+    "-Wno-error=implicit-function-declaration",
+    "-Wno-error=implicit-int",
+    "-Wno-error=int-conversion",
+    "-Wno-error=incompatible-function-pointer-types",
+    "-O3"
+  ],
+  "normal_parent_ordinary_include_directories": [
+    "/workspace/scratch/77906fa79d60/normal-cli-build/src/include",
+    "/workspace/scratch/77906fa79d60/normal-cli-source/src/include",
+    "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/include",
+    "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+    "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/include",
+    "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/internal-include",
+    "/workspace/scratch/77906fa79d60/normal-cli-build/src/startup"
+  ],
+  "generated_header_guard_present": true,
+  "actual_tests_CMakeLists": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/CMakeLists.txt",
+  "limits": "Builds the actual two host test targets with normal parent warning/definition/include inputs and the real unchanged normal generated RPC header. It is not a full Darling build or guest execution.",
+  "scope": "Composed OFD plus image-capacity candidate; five actual CMake test targets with preserved normal parent inputs."
+}

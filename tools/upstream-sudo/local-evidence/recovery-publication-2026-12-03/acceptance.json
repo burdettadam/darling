@@ -1,0 +1,19 @@
+{
+  "kind": "synthetic_acceptance_ledger_tests_only",
+  "root_head": "8b6bd96cd5c6d9024bc7ce11aee82f3d00243784",
+  "exit_code": 0,
+  "seconds": 3.949,
+  "source_files_sha256": {
+    "tests/acceptance.py": "5406d071aae4335b19a42dffe23e36997a843b8de4d3cc037162a108cb560ea5",
+    "acceptance.py": "f85fefbf88a10b0ea35a05f36807bc6b4b89f866487540da3e4db2aae8169efb",
+    "run-phase.py": "d7a7a4380e5fd8cc0267c18890aa1199b01d05c11323f1f65b2bb563454fcb6a",
+    "manifest.py": "29054f8cb79a69f76324727eefea7034702f454a09c72940f97faba32bed7c26",
+    "run-local-checks.py": "255cd21b2f6fee5052563d91b51e842376e05e1d0735ffcfc407938b67ef4a1a",
+    "credential-saved-ids/development-decision.json": "e2ed79c504a4d5df8d0b6a2e8d255883ce02e821da5c8a36a7658a8c2c9a792a",
+    "credential-pairs/saved-id-review.json": "8f24db0907b49066790ff8f0eb589a544a7f1eb93d89f74efdd4c0c84672a341"
+  },
+  "source_unchanged": true,
+  "log_sha256": "28911e7842371d3cee9f7d3c230ee0cb9708deff1dc4e4582821be4919fcdb45",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "guest_execution": false
+}

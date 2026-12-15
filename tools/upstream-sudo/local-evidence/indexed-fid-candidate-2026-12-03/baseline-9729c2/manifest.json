@@ -1,0 +1,52 @@
+{
+  "baseline_commit": "9729c2a19a191e4065b97828339d4b5dbf9f03db",
+  "feature_evaluator_ast_sha256": "63000781a1057a2ad1b9447d4db8d62448e5b93df3a5e866e60cd367f5a255c7",
+  "files": {
+    "tools/upstream-sudo/managed-volume-backend/README.md": {
+      "bytes": 14359,
+      "sha256": "0a23fb945b640945a02a3acc633f7ef02b6fb0e579246ada3abda3f296bb8086"
+    },
+    "tools/upstream-sudo/managed-volume-backend/probe.c": {
+      "bytes": 62378,
+      "sha256": "45f0d5d98fd191938437d8f39a5c0ff710c64e39573331519ad26c283d71625b"
+    },
+    "tools/upstream-sudo/managed-volume-backend/run.py": {
+      "bytes": 55603,
+      "sha256": "141760a8148d11bc6dde0c125584ee56ce2d4f1c72cbae6da5ed358a484f9f80"
+    },
+    "tools/upstream-sudo/managed-volume-backend/tests.py": {
+      "bytes": 53268,
+      "sha256": "9af6adc7c1441f43c0405d1555665f298d9ab56e37fbd3512e9d5ee2a0104beb"
+    }
+  },
+  "historical_evidence_sha256": {
+    "hosted-corrected": {
+      "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "index.json": "7a9fb2bcada889f1bfed99dc82829eaaad249546bc6003fc87cdbb7467a10087",
+      "job.log": "2167242373bee1e92e3fd675d4bb77a5776928024e1480bbd70bb075a642b83c",
+      "jobs-response.json": "5e33f3c19c4ba188b2c18d122922b1ff991f42b43a26c983b41362361a7e2030",
+      "loader.log": "032afe2da407ce0b3824a6d8a531b62e214328f310a4748bce456d1d150e2100",
+      "native.jsonl": "0a0d9f3071e8e04b12ee551e9f74e226643a7a50e4607f4bbe9eb9ebac81559e",
+      "native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outer-mounts-after.txt": "bb432cca75e8b64f5f01eac68e604cc6151b0773b33c39c92863f94c106395c0",
+      "outer-mounts-before.txt": "bb432cca75e8b64f5f01eac68e604cc6151b0773b33c39c92863f94c106395c0",
+      "report.json": "d54dd7d2a9ab4e798f26b789da16a3e63559907213495109a2d6d4426e8dd06c",
+      "source-inventory.json": "ee0338e84d075564abb37687c2ef9b6952c216856e261e59e79feb74360d7049",
+      "tool-inventory.json": "ad3de9db4a94bc83f6a9f77c48712871afcdfbf893fe2c40657ef2daf2f329e1"
+    },
+    "hosted-first": {
+      "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "index.json": "2ac7b4e6d3a0f10a2f700f062e1323cb901e23f25b7df6e88000c479c5628cc2",
+      "job.log": "25884c035beaaa93de9da85636069ed752d2e0e95a1d333d5be1928e344072a8",
+      "jobs-response.json": "2706e0b929ff975c97311d58f2bdde56af9eaefbd4d320739f6d8d342245a181",
+      "loader.log": "82a535c3812e975e85973a62739b4369eade63c9821f666ef60680b0b2bd73cb",
+      "native.jsonl": "b5d413d1bb5d8a5adb6da35be09b832f6e015078a74a8255d2935ec2f656cf34",
+      "native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outer-mounts-after.txt": "e95cd68f0c8ca80c7b5cffb871a60c03ddea3e8a34f7fcf3c3d7c7db42167bf5",
+      "outer-mounts-before.txt": "e95cd68f0c8ca80c7b5cffb871a60c03ddea3e8a34f7fcf3c3d7c7db42167bf5",
+      "report.json": "594244379cea99893dd2289d74fdf5b8f25bc5b6a3eb5c7318f5d88f32a64ade",
+      "source-inventory.json": "8a891f223b3785f5e54dbec670324b3c60d13251232e9ca7af59bb2a9ade883f",
+      "tool-inventory.json": "44f98b630ecfb4d432b8fba850094e0e396601aa879777e4388dabc89504e5c2"
+    }
+  }
+}

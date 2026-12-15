@@ -1,0 +1,17 @@
+{
+  "branch": "work/sudo-metadata-exec-batch",
+  "local_candidate": "00fd77368d5edb3cd2a94a45d59352b251f21da4",
+  "parent": "3525eca82d9d953f3db723eaed08bd9646ce0ea8",
+  "parents": [
+    {
+      "sha": "3525eca82d9d953f3db723eaed08bd9646ce0ea8",
+      "tree": "37235afe6bf8d7c9db7c55c360b936907d88970a"
+    }
+  ],
+  "plan_sha256": "acd2272ade9f189d653e0837bd6c2a94815956abd06d815272cf3cc6584b5cfb",
+  "ref_updated": true,
+  "remote_readback": "8a1dc9e1269e57ef82175270bcb02c698be31890",
+  "repository": "burdettadam/darling",
+  "sha": "8a1dc9e1269e57ef82175270bcb02c698be31890",
+  "tree": "6f780d7c0929fdcfb206cf4308b8f0c850081e14"
+}

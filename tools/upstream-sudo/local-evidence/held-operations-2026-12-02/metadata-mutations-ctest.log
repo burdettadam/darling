@@ -1,0 +1,19 @@
+Start testing: Dec 02 23:11 MST
+----------------------------------------------------------
+1/1 Testing: xnu_metadata_mutations
+1/1 Test: xnu_metadata_mutations
+Command: "/usr/bin/python3.13" "/workspace/scratch/8c7f57c41726/darling/src/external/xnu/darling/tests/metadata-mutations/run-host.py" "--server" "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver" "--cc" "/usr/bin/cc"
+Directory: /workspace/scratch/8c7f57c41726/metadata-mutations-build
+"xnu_metadata_mutations" start time: Dec 02 23:11 MST
+Output:
+----------------------------------------------------------
+metadata mutations: 149 checks, 0 failures
+<end of output>
+Test time =   1.26 sec
+----------------------------------------------------------
+Test Passed.
+"xnu_metadata_mutations" end time: Dec 02 23:11 MST
+"xnu_metadata_mutations" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Dec 02 23:11 MST

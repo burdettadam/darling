@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "tools/upstream-sudo/composefs-backing/test-vm-contract.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/4008a53b65c5/darling",
+  "started_utc": "2026-12-05T05:53:43.706531+00:00",
+  "completed_utc": "2026-12-05T05:53:46.058534+00:00",
+  "exit_code": 0,
+  "log_sha256": "c5f1aaa9c25a32720d36cdf8ab31a478d27d3c68920acc96892ac7dba4f46108"
+}

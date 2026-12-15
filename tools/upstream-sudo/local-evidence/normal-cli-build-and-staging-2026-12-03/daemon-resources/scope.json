@@ -1,0 +1,116 @@
+{
+  "unit": "four daemon and launch-resource guest metadata declarations",
+  "predecessor": "a42a3ddc9310b538eb83234e76d61830bbd91387",
+  "files": [
+    {
+      "path": "src/prefsd/CMakeLists.txt",
+      "status": "modified",
+      "before_bytes": 1066,
+      "before_sha256": "e03b16b12680f22fd0bbbdbaa913036f96fa5737743ad7e4c887e6ff7c34293f",
+      "after_bytes": 1508,
+      "after_sha256": "e062492daae20eb0ce36a3658af47c1289d7f70d4657140b254946bb7b2c3660",
+      "added_lines": 9,
+      "removed_lines": 2
+    },
+    {
+      "path": "src/runningboardd/CMakeLists.txt",
+      "status": "modified",
+      "before_bytes": 331,
+      "before_sha256": "2dc48574846ab1a118ab2bd2eabffadd3798781ff9998cddfa9e661f28cc1fed",
+      "after_bytes": 814,
+      "after_sha256": "fe881e77730ea1fac57ec623282c9270fc6265636f0ed2bf4c371cc258017eb9",
+      "added_lines": 9,
+      "removed_lines": 2
+    },
+    {
+      "path": "src/usernoted/CMakeLists.txt",
+      "status": "modified",
+      "before_bytes": 595,
+      "before_sha256": "ed5151a7bc3beab81ff9e19f898075a0b5e576c6d14dc676f278fa71d2947ed0",
+      "after_bytes": 1071,
+      "after_sha256": "66b0ab2893184b639e7349a2b5c972ab2ca109978f54cf2a432e6b6f8ace42df",
+      "added_lines": 9,
+      "removed_lines": 2
+    },
+    {
+      "path": "src/mediaremoted/CMakeLists.txt",
+      "status": "modified",
+      "before_bytes": 616,
+      "before_sha256": "6d31b188414dbf1d8fb1ec02905524d608704b81864326e91ab910ea35632362",
+      "after_bytes": 1098,
+      "after_sha256": "fdc4cbc35aeead2df2d7daa35a3122eb9d374c9e33d8e8072b697c1067bfe66f",
+      "added_lines": 9,
+      "removed_lines": 2
+    },
+    {
+      "path": "tests/guest-metadata-declarations.py",
+      "status": "modified",
+      "before_bytes": 69969,
+      "before_sha256": "7b3696da0aa8df01e0c8d832b189506f3a893c8c535d7773fc7457b5ab996972",
+      "after_bytes": 80724,
+      "after_sha256": "ba907a6aa2a5772a607483d3778075b2e2db2e457e14755df4346a1944ddb8f8",
+      "added_lines": 166,
+      "removed_lines": 0
+    },
+    {
+      "path": "tools/upstream-sudo/run-local-checks.py",
+      "status": "modified",
+      "before_bytes": 27066,
+      "before_sha256": "95fb5f5253ed282ca4782c21280d349fb42c1620fbcb62f595d020747eb41841",
+      "after_bytes": 27477,
+      "after_sha256": "e2955b720f59101e1718624fc1e23e5b7cc29c67493d535a2805f693d57edf8b",
+      "added_lines": 4,
+      "removed_lines": 0
+    },
+    {
+      "path": "tools/install/daemon-resource-metadata.md",
+      "status": "new",
+      "before_bytes": 0,
+      "before_sha256": null,
+      "after_bytes": 2359,
+      "after_sha256": "10fccf29706759e147794fe99b0f968ca67c7c52d908b8ada51db18b2af16a0b",
+      "added_lines": 40,
+      "removed_lines": 0
+    }
+  ],
+  "existing_files_changed": 6,
+  "new_files": 1,
+  "total_after_bytes": 115051,
+  "added_lines": 246,
+  "removed_lines": 8,
+  "production_files": [
+    "src/prefsd/CMakeLists.txt",
+    "src/runningboardd/CMakeLists.txt",
+    "src/usernoted/CMakeLists.txt",
+    "src/mediaremoted/CMakeLists.txt"
+  ],
+  "production_target_definition_prefixes_unchanged": true,
+  "all_historical_test_and_harness_functions_unchanged": true,
+  "historical_methods": 50,
+  "added_methods": [
+    "test_daemon_resource_complete_common_selection_requires_core_ancestors",
+    "test_daemon_resource_complete_fixture_rejects_unknown_and_changed_payloads",
+    "test_daemon_resource_duplicate_files_and_ancestors_refuse",
+    "test_daemon_resource_install_rules_preserve_components_bytes_and_modes",
+    "test_daemon_resource_selection_omits_unselected_common_producers"
+  ],
+  "source_input_count": 45,
+  "baseline_exact_git_blobs": 44,
+  "guest_files_added": 8,
+  "guest_components": {
+    "core": 2,
+    "cli_gui_common": 6
+  },
+  "guest_policy": {
+    "uid": 0,
+    "gid": 0,
+    "executable_mode": "0755",
+    "plist_mode": "0644"
+  },
+  "native_mode_changes": [],
+  "shared_ancestor_declarations_added": 0,
+  "registry_case_count_changes": 0,
+  "later_parent_integration_note": "Parent was released to add setcap/ln registration after this unit completed; runner rows bind the archived current-source bytes before that separate integration.",
+  "git_index_modified_by_this_agent": false,
+  "committed_or_pushed_by_this_agent": false
+}

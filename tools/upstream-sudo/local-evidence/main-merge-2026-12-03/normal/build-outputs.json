@@ -1,0 +1,35 @@
+{
+  "root": "784cccc30a49f49cb583a809a46abecd651bcb96",
+  "generated_git_header": {
+    "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/include/darling-config.h",
+    "sha256": "1c9c2c8a13a4333abd8f8d69981c5c89f47ccfde9127995c991edd3fab8078e6",
+    "git_revision": "784cccc30"
+  },
+  "artifacts": {
+    "darlingserver": {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/darlingserver/darlingserver",
+      "bytes": 3142320,
+      "sha256": "a0c29c5493a51db5bd45feb9ec7984410246df154299cd0a5c6d70d61b1073a4"
+    },
+    "mldr": {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/startup/mldr/mldr",
+      "bytes": 1063072,
+      "sha256": "bb4497aef725365d02a4bdabaf7c1a1db6ad9d179b14cae5e271be29a03ab0e8"
+    },
+    "system_kernel": {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/xnu/darling/src/libsystem_kernel/libsystem_kernel.dylib",
+      "bytes": 1258352,
+      "sha256": "a3eabb3c00c17e028ec4b226f46607802d6aba8bd38737859635998ec7bb844e"
+    },
+    "system_info": {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/Libinfo/libsystem_info.dylib",
+      "bytes": 403728,
+      "sha256": "81f32fd84ceac53a41668d9227dd36a92b1a462d4a972c74dfe574aac60bf829"
+    },
+    "system_dnssd": {
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/mDNSResponder/libsystem_dnssd.dylib",
+      "bytes": 44288,
+      "sha256": "4296e11410fdaf3c3fe8da7cfc86ffcb25a101242a19f38720740d627dcc2649"
+    }
+  }
+}

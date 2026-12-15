@@ -1,0 +1,4999 @@
+{
+  "schema": "darling.normal-cli-configured-inventory/v1",
+  "time_utc": "2026-12-03T19:08:52.345261+00:00",
+  "root_head": "c91f648f8e7427407c8f36ced06da10fe126c350",
+  "root_status": "",
+  "profile": {
+    "COMPONENTS": "cli",
+    "selected_families": [
+      "cli",
+      "system",
+      "core"
+    ],
+    "architecture": "x86_64",
+    "build_type": "Release",
+    "install_prefix": "/usr",
+    "SWIFT_TOOLCHAIN": false,
+    "ENABLE_METAL": false
+  },
+  "summary": {
+    "configured_targets": 1212,
+    "default_all_targets": 1210,
+    "target_types": {
+      "SHARED_LIBRARY": 317,
+      "EXECUTABLE": 612,
+      "OBJECT_LIBRARY": 127,
+      "UTILITY": 23,
+      "STATIC_LIBRARY": 133
+    },
+    "nondefault_targets": [
+      "uninstall",
+      "xcproj_symlinks"
+    ],
+    "artifact_entries": 4675,
+    "unique_artifact_paths": 4675,
+    "present_artifact_paths": 4675,
+    "compile_entries": 15145,
+    "generated_compile_entries": 143,
+    "unique_nongenerated_compile_paths": 13987,
+    "missing_nongenerated_compile_paths": 0,
+    "install_rules": 2297,
+    "installer_types": {
+      "code": 324,
+      "script": 7,
+      "file": 446,
+      "target": 765,
+      "cxxModuleBmi": 736,
+      "directory": 19
+    },
+    "installer_components": {
+      "core": 346,
+      "cli": 1110,
+      "cli_gui_common": 428,
+      "core_native": 21,
+      "system": 360,
+      "cli_python_common": 32
+    },
+    "explicit_file_target_install_entries": 2321,
+    "unique_explicit_file_target_destinations": 2319,
+    "present_explicit_install_sources": 2174,
+    "install_directory_rules": 19,
+    "opaque_install_code_rules": 324,
+    "opaque_install_script_rules": 7,
+    "complete_installed_tree_inventory": false,
+    "actual_installed_files": 0
+  },
+  "capacity": {
+    "available_bytes": 9741570048,
+    "available_inodes": 713655,
+    "allocated_bytes": {
+      "normal-cli-source": 2853666816,
+      "normal-cli-build": 1375744000,
+      "native-prerequisites": 913608704
+    },
+    "cpu_affinity_count": 9,
+    "rlimit_nofile": [
+      16384,
+      16384
+    ],
+    "proc_meminfo_bytes": {
+      "MemTotal": 10451398656,
+      "MemAvailable": 8710217728,
+      "SwapTotal": 0,
+      "SwapFree": 0
+    },
+    "cgroup_memory_limit_observed": false,
+    "full_build_peak_measured": false,
+    "planning_note": "This configuration-only census reports current capacity. Separate bounded build receipts record actual execution, with two jobs and a three-GiB disk reserve."
+  },
+  "host_outputs": [
+    {
+      "target": "x86_64-apple-darwin20-ld",
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ld64/src/x86_64-apple-darwin20-ld",
+      "exists": true,
+      "bytes": 3077728,
+      "sha256": "4663bd476ea13ba052d70043afe8a304e5573e118cabdd4ad8e5ab4a2ef54349",
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=8a858edf70a283d0778f62e51d0e787424fd78c3, for GNU/Linux 3.2.0, not stripped"
+    },
+    {
+      "target": "x86_64-apple-darwin20-ar",
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ar",
+      "exists": true,
+      "bytes": 42672,
+      "sha256": "66ac80499926a1c3a1129301fa60666aa593fa6a2832d490ff1a3017351cc2c9",
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=55d70ea12addd5ad5d16b067ff588907e9f01ffc, for GNU/Linux 3.2.0, not stripped"
+    },
+    {
+      "target": "ranlib",
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib",
+      "exists": true,
+      "bytes": 184416,
+      "sha256": "8f22844eae1d4130d6f28d2632ca2ea57017933929cd0276ed79eabd24a250a5",
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=cc4d9c82e5db62664e37ade5c0c899834e0c714f, for GNU/Linux 3.2.0, not stripped"
+    },
+    {
+      "target": "lipo",
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/misc/lipo",
+      "exists": true,
+      "bytes": 184232,
+      "sha256": "466773357e18c817bbcd906805885871d9d5a52e1e5f1075b75f2a6860e4606a",
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=101a7e06622dabad673e3e029cfbf02cff2c9992, for GNU/Linux 3.2.0, not stripped"
+    },
+    {
+      "target": "adhoc-sign",
+      "path": "/workspace/scratch/77906fa79d60/normal-cli-build/src/buildtools/adhoc-sign",
+      "exists": true,
+      "bytes": 21432,
+      "sha256": "6631e5696ca5f3693e57260dde35271c86e5606d48c13eed386ab5327ba3a05b",
+      "format": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=46da9847331fed879f25aadc7a4291511a742baa, for GNU/Linux 3.2.0, not stripped"
+    }
+  ],
+  "provenance": {
+    "file_api_index": "/workspace/scratch/77906fa79d60/normal-cli-build/.cmake/api/v1/reply/index-2026-12-03T19-08-26-0448.json",
+    "file_api_index_sha256": "9053a0849d4b1ee85a8683f5a8474778f89f5fc8962b755eca51ad05bc613012",
+    "codemodel_sha256": "15fa7199f76255c1bf050fbb09b063a3c5848b732219a2279b1249bb7e074342",
+    "makefile2_sha256": "a940ba589a96b1be0a20dc865eccff4f8a19d073bbb3154c6c73282ab95c5fd7",
+    "default_all_method": "Static traversal of the generated Makefile2 dependency rules beginning at all; no make recipe execution.",
+    "prior_receipt_sha256": {
+      "/workspace/scratch/b727ada4b839/normal-cli-build-c91f648/configure-1.json": "37b4f97634018961302e6a88105076f467847a00fe372b95a923261ab815eed7",
+      "normal-cli-hydration/summary.json": "a457dcf51e387eb4179cc34b549d6abe19df0941d9f9d5eab25ff0a5116dc098",
+      "normal-cli-hydration-nested/summary.json": "7ae92fc8b0608085211cc61e007021341d47a1dc8f4ea5ccc42f9f35ef57a1d5",
+      "normal-cli-hydration-headers/summary.json": "3d5bb96524eab27790b9e4e60ca73f24b224e82d496faacfbc23212e109fbd0f",
+      "normal-cli-hydration-headers/header-closure-final.json": "0890517443b73f1f308c1877c8f0038af48e151bd775e2f1b84e162ff95a17dd"
+    }
+  },
+  "limits": [
+    "This is a configured graph and explicit installer plan, not a completed normal build or installed image.",
+    "Directory install contents, install(CODE), install(SCRIPT), and module-BMI rules are not expanded into claimed installed files.",
+    "The source-path availability check uses filesystem metadata only and is not full recursive include or LFS payload qualification.",
+    "No source implementation inspection was used for this inventory; no system installation or guest execution occurred.",
+    "The old native environment resolves OpenSSL Crypto to the existing host libcrypto.so; not every native dependency is private."
+  ],
+  "targets": [
+    {
+      "name": "AE",
+      "id": "AE::@4331dfd6bce17b269ac2",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/CoreServices/src/AE",
+      "build_directory": "src/frameworks/CoreServices/src/AE",
+      "default_all": true,
+      "compile_entries": 5,
+      "artifacts": [
+        {
+          "path": "src/frameworks/CoreServices/src/AE/AE",
+          "exists": true,
+          "bytes": 53040
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "Accounts",
+      "id": "Accounts::@9f47ebec66b5a51ccccc",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/Accounts",
+      "build_directory": "src/frameworks/Accounts",
+      "default_all": true,
+      "compile_entries": 43,
+      "artifacts": [
+        {
+          "path": "src/frameworks/Accounts/Accounts",
+          "exists": true,
+          "bytes": 86272
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/Accounts.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/Accounts.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "AppleAccount",
+      "id": "AppleAccount::@85200ee7900f9d356680",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/private-frameworks/AppleAccount",
+      "build_directory": "src/private-frameworks/AppleAccount",
+      "default_all": true,
+      "compile_entries": 235,
+      "artifacts": [
+        {
+          "path": "src/private-frameworks/AppleAccount/AppleAccount",
+          "exists": true,
+          "bytes": 462048
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/AppleAccount.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/AppleAccount.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "AppleFSCompression",
+      "id": "AppleFSCompression::@1495ed585a80b625ce1f",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/private-frameworks/AppleFSCompression",
+      "build_directory": "src/private-frameworks/AppleFSCompression",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/private-frameworks/AppleFSCompression/AppleFSCompression",
+          "exists": true,
+          "bytes": 10048
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/AppleFSCompression.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/AppleFSCompression.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "AppleSRP",
+      "id": "AppleSRP::@898786a85141ff2ec2b9",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/private-frameworks/AppleSRP",
+      "build_directory": "src/private-frameworks/AppleSRP",
+      "default_all": true,
+      "compile_entries": 13,
+      "artifacts": [
+        {
+          "path": "src/private-frameworks/AppleSRP/AppleSRP",
+          "exists": true,
+          "bytes": 59344
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/AppleSRP.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/AppleSRP.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "AppleSystemInfo",
+      "id": "AppleSystemInfo::@4f155de4e9ec79b7c1bd",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/private-frameworks/AppleSystemInfo",
+      "build_directory": "src/private-frameworks/AppleSystemInfo",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/private-frameworks/AppleSystemInfo/AppleSystemInfo",
+          "exists": true,
+          "bytes": 10432
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/AppleSystemInfo.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/AppleSystemInfo.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "AuthKit",
+      "id": "AuthKit::@30c36407c5dfc18ee4a7",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/private-frameworks/AuthKit",
+      "build_directory": "src/private-frameworks/AuthKit",
+      "default_all": true,
+      "compile_entries": 28,
+      "artifacts": [
+        {
+          "path": "src/private-frameworks/AuthKit/AuthKit",
+          "exists": true,
+          "bytes": 59872
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/AuthKit.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/AuthKit.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "BuildStrings_shim",
+      "id": "BuildStrings_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/BuildStrings",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "CFNetwork",
+      "id": "CFNetwork::@a74baa1cc87f149359b9",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/cfnetwork/src",
+      "build_directory": "src/external/cfnetwork/src",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/cfnetwork/src/CFNetwork",
+          "exists": true,
+          "bytes": 759584
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/System/Library/Frameworks/CFNetwork.framework/Versions/A"
+          },
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/System/Library/Frameworks/CFNetwork.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "CFNetwork_firstpass",
+      "id": "CFNetwork_firstpass::@a74baa1cc87f149359b9",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/cfnetwork/src",
+      "build_directory": "src/external/cfnetwork/src",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/cfnetwork/src/libCFNetwork_firstpass.dylib",
+          "exists": true,
+          "bytes": 793104
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "CFNetwork_obj",
+      "id": "CFNetwork_obj::@a74baa1cc87f149359b9",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/cfnetwork/src",
+      "build_directory": "src/external/cfnetwork/src",
+      "default_all": true,
+      "compile_entries": 57,
+      "artifacts": [
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/resolv_stub.c.o",
+          "exists": true,
+          "bytes": 768
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/Stream/CFSocketStream.c.o",
+          "exists": true,
+          "bytes": 77456
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/SharedCode/CFNetworkSchedule.c.o",
+          "exists": true,
+          "bytes": 6936
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/SharedCode/CFNetworkThreadSupport.c.o",
+          "exists": true,
+          "bytes": 976
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/SharedCode/CFServer.c.o",
+          "exists": true,
+          "bytes": 7272
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/SharedCode/CFNetConnection.c.o",
+          "exists": true,
+          "bytes": 20032
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/SharedCode/CFError.c.o",
+          "exists": true,
+          "bytes": 3272
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/CFProxySupport.c.o",
+          "exists": true,
+          "bytes": 7192
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/CFURLConnection.c.o",
+          "exists": true,
+          "bytes": 32696
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/CFURLProtectionSpace.c.o",
+          "exists": true,
+          "bytes": 3936
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/CFCachedURLResponse.c.o",
+          "exists": true,
+          "bytes": 8800
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/CFURLCache.c.o",
+          "exists": true,
+          "bytes": 23872
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/CFURLResponse.c.o",
+          "exists": true,
+          "bytes": 17680
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/_CFURLAccess.c.o",
+          "exists": true,
+          "bytes": 9080
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/CFURLAuthChallenge.c.o",
+          "exists": true,
+          "bytes": 2392
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/CFURLRequest.c.o",
+          "exists": true,
+          "bytes": 28376
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/CFURLStorageSession.c.o",
+          "exists": true,
+          "bytes": 3960
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/CFNSURLConnection.m.o",
+          "exists": true,
+          "bytes": 5760
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/HTTP/CFHTTPServer.c.o",
+          "exists": true,
+          "bytes": 16912
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/HTTP/CFHTTPMessage.c.o",
+          "exists": true,
+          "bytes": 26992
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/HTTP/CFHTTPStream.c.o",
+          "exists": true,
+          "bytes": 43056
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/HTTP/CFHTTPFilter.c.o",
+          "exists": true,
+          "bytes": 29176
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/HTTP/CFHTTPAuthentication.c.o",
+          "exists": true,
+          "bytes": 44232
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/HTTP/CFHTTPConnection.c.o",
+          "exists": true,
+          "bytes": 25008
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/HTTP/CFNetworkConnectionCacheLimits.c.o",
+          "exists": true,
+          "bytes": 960
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/CFNetServices.c.o",
+          "exists": true,
+          "bytes": 11112
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/Host/CFHost.c.o",
+          "exists": true,
+          "bytes": 25432
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/Host/CFHostPublicSuffix.c.o",
+          "exists": true,
+          "bytes": 4552
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/Proxies/ProxySupport.c.o",
+          "exists": true,
+          "bytes": 9888
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/Cookies/CFHTTPCookie.c.o",
+          "exists": true,
+          "bytes": 23504
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/Cookies/CFHTTPCookieStorage.c.o",
+          "exists": true,
+          "bytes": 34752
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/Utils/CFHTTPUtils.c.o",
+          "exists": true,
+          "bytes": 7008
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/Utils/CFFSUtils.c.o",
+          "exists": true,
+          "bytes": 8984
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/Utils/CFRuntimeUtils.c.o",
+          "exists": true,
+          "bytes": 952
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/FTP/CFFTPStream.c.o",
+          "exists": true,
+          "bytes": 64856
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/CFNetwork.c.o",
+          "exists": true,
+          "bytes": 12464
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/CFNetworkATS.c.o",
+          "exists": true,
+          "bytes": 2888
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/dnssd_stub.c.o",
+          "exists": true,
+          "bytes": 752
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/constants.m.o",
+          "exists": true,
+          "bytes": 2696
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSURLAuthenticationChallenge.m.o",
+          "exists": true,
+          "bytes": 10264
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSURLCache.m.o",
+          "exists": true,
+          "bytes": 31808
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSURLConnection.m.o",
+          "exists": true,
+          "bytes": 48400
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSURLCredential.m.o",
+          "exists": true,
+          "bytes": 17808
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSURLCredentialStorage.m.o",
+          "exists": true,
+          "bytes": 14104
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSURLDownload.m.o",
+          "exists": true,
+          "bytes": 5992
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSURLProtectionSpace.m.o",
+          "exists": true,
+          "bytes": 20976
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSURLProtocol.m.o",
+          "exists": true,
+          "bytes": 22472
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSURLRequest.m.o",
+          "exists": true,
+          "bytes": 51512
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSURLResponse.m.o",
+          "exists": true,
+          "bytes": 38584
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSURLSession.m.o",
+          "exists": true,
+          "bytes": 84944
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSHSTSStorage.m.o",
+          "exists": true,
+          "bytes": 4984
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSCFURLSession.m.o",
+          "exists": true,
+          "bytes": 110912
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSURLSessionCurl.m.o",
+          "exists": true,
+          "bytes": 15000
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSCFURLSessionWebSocketTask.m.o",
+          "exists": true,
+          "bytes": 90144
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/URL/NSURLSessionCurlErrors.m.o",
+          "exists": true,
+          "bytes": 1552
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/HTTP/NSHTTPCookie.m.o",
+          "exists": true,
+          "bytes": 19392
+        },
+        {
+          "path": "src/external/cfnetwork/src/CMakeFiles/CFNetwork_obj.dir/HTTP/NSHTTPCookieStorage.m.o",
+          "exists": true,
+          "bytes": 25184
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "CFOpenDirectory",
+      "id": "CFOpenDirectory::@a5fc29bb51ff40f42270",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/OpenDirectory/CFOpenDirectory",
+      "build_directory": "src/frameworks/OpenDirectory/CFOpenDirectory",
+      "default_all": true,
+      "compile_entries": 5,
+      "artifacts": [
+        {
+          "path": "src/frameworks/OpenDirectory/CFOpenDirectory/CFOpenDirectory",
+          "exists": true,
+          "bytes": 104240
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CFOpenDirectory.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CFOpenDirectory.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "CPAnalytics",
+      "id": "CPAnalytics::@a2008021fb9a0a20f57a",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/private-frameworks/CPAnalytics",
+      "build_directory": "src/private-frameworks/CPAnalytics",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/private-frameworks/CPAnalytics/CPAnalytics",
+          "exists": true,
+          "bytes": 10896
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/CPAnalytics.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/CPAnalytics.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "CarbonCore",
+      "id": "CarbonCore::@627d253c88debe5f3433",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/CoreServices/src/CarbonCore",
+      "build_directory": "src/frameworks/CoreServices/src/CarbonCore",
+      "default_all": true,
+      "compile_entries": 31,
+      "artifacts": [
+        {
+          "path": "src/frameworks/CoreServices/src/CarbonCore/CarbonCore",
+          "exists": true,
+          "bytes": 323568
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "CloudKit",
+      "id": "CloudKit::@bb8220551d0e9e85479a",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/CloudKit",
+      "build_directory": "src/frameworks/CloudKit",
+      "default_all": true,
+      "compile_entries": 258,
+      "artifacts": [
+        {
+          "path": "src/frameworks/CloudKit/CloudKit",
+          "exists": true,
+          "bytes": 713696
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CloudKit.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CloudKit.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "CommonAuth",
+      "id": "CommonAuth::@3c1b2875063b495d1727",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 11,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/CommonAuth",
+          "exists": true,
+          "bytes": 74144
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/CommonAuth.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/CommonAuth.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ConfigurationProfiles",
+      "id": "ConfigurationProfiles::@1de640eee458f83b0b64",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/private-frameworks/ConfigurationProfiles",
+      "build_directory": "src/private-frameworks/ConfigurationProfiles",
+      "default_all": true,
+      "compile_entries": 16,
+      "artifacts": [
+        {
+          "path": "src/private-frameworks/ConfigurationProfiles/ConfigurationProfiles",
+          "exists": true,
+          "bytes": 52944
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "CoreAutoLayout",
+      "id": "CoreAutoLayout::@2eaab4dd51fab5a6ab0b",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/cocotron/CoreAutoLayout",
+      "build_directory": "src/external/cocotron/CoreAutoLayout",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/cocotron/CoreAutoLayout/CoreAutoLayout",
+          "exists": true,
+          "bytes": 39136
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/CoreAutoLayout.framework/Versions/A"
+          },
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/CoreAutoLayout.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "CoreAutoLayout_firstpass",
+      "id": "CoreAutoLayout_firstpass::@2eaab4dd51fab5a6ab0b",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/cocotron/CoreAutoLayout",
+      "build_directory": "src/external/cocotron/CoreAutoLayout",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/cocotron/CoreAutoLayout/libCoreAutoLayout_firstpass.dylib",
+          "exists": true,
+          "bytes": 40720
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "CoreAutoLayout_obj",
+      "id": "CoreAutoLayout_obj::@2eaab4dd51fab5a6ab0b",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/cocotron/CoreAutoLayout",
+      "build_directory": "src/external/cocotron/CoreAutoLayout",
+      "default_all": true,
+      "compile_entries": 6,
+      "artifacts": [
+        {
+          "path": "src/external/cocotron/CoreAutoLayout/CMakeFiles/CoreAutoLayout_obj.dir/NSLayoutConstraint.m.o",
+          "exists": true,
+          "bytes": 31960
+        },
+        {
+          "path": "src/external/cocotron/CoreAutoLayout/CMakeFiles/CoreAutoLayout_obj.dir/NSLayoutAnchor.m.o",
+          "exists": true,
+          "bytes": 13008
+        },
+        {
+          "path": "src/external/cocotron/CoreAutoLayout/CMakeFiles/CoreAutoLayout_obj.dir/NSAutoresizingMaskLayoutConstraint.m.o",
+          "exists": true,
+          "bytes": 1568
+        },
+        {
+          "path": "src/external/cocotron/CoreAutoLayout/CMakeFiles/CoreAutoLayout_obj.dir/NSContentSizeLayoutConstraint.m.o",
+          "exists": true,
+          "bytes": 1544
+        },
+        {
+          "path": "src/external/cocotron/CoreAutoLayout/CMakeFiles/CoreAutoLayout_obj.dir/NSIBPrototypingLayoutConstraint.m.o",
+          "exists": true,
+          "bytes": 1552
+        },
+        {
+          "path": "src/external/cocotron/CoreAutoLayout/CMakeFiles/CoreAutoLayout_obj.dir/NSDictionaryOfVariableBindings.m.o",
+          "exists": true,
+          "bytes": 3552
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "CoreData",
+      "id": "CoreData::@598a8e2c055abcedc560",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/dev-stubs/CoreData",
+      "build_directory": "src/frameworks/dev-stubs/CoreData",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/frameworks/dev-stubs/CoreData/CoreData",
+          "exists": true,
+          "bytes": 38000
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreData.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreData.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "CoreDisplay",
+      "id": "CoreDisplay::@d127360892c760e4c7c5",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/CoreDisplay",
+      "build_directory": "src/frameworks/CoreDisplay",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/frameworks/CoreDisplay/CoreDisplay",
+          "exists": true,
+          "bytes": 4448
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreDisplay.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreDisplay.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "CoreFoundation_lipo",
+      "id": "CoreFoundation_lipo::@3e3d6f56bd4e5592267d",
+      "type": "UTILITY",
+      "source_directory": "src/external/corefoundation",
+      "build_directory": "src/external/corefoundation",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [],
+      "install": null
+    },
+    {
+      "name": "CoreFoundation_obj",
+      "id": "CoreFoundation_obj::@3e3d6f56bd4e5592267d",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/corefoundation",
+      "build_directory": "src/external/corefoundation",
+      "default_all": true,
+      "compile_entries": 142,
+      "artifacts": [
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFApplicationPreferences.c.o",
+          "exists": true,
+          "bytes": 16416
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFArray.c.o",
+          "exists": true,
+          "bytes": 30768
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFAttributedString.c.o",
+          "exists": true,
+          "bytes": 17840
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBag.c.o",
+          "exists": true,
+          "bytes": 13856
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBase.c.o",
+          "exists": true,
+          "bytes": 17648
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBasicHash.c.o",
+          "exists": true,
+          "bytes": 56616
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBigNumber.c.o",
+          "exists": true,
+          "bytes": 10424
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBinaryHeap.c.o",
+          "exists": true,
+          "bytes": 9760
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBinaryPList.c.o",
+          "exists": true,
+          "bytes": 33856
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBitVector.c.o",
+          "exists": true,
+          "bytes": 10808
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBuiltinConverters.c.o",
+          "exists": true,
+          "bytes": 13592
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle_Binary.c.o",
+          "exists": true,
+          "bytes": 10552
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle.c.o",
+          "exists": true,
+          "bytes": 55968
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle_Grok.c.o",
+          "exists": true,
+          "bytes": 31160
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle_InfoPlist.c.o",
+          "exists": true,
+          "bytes": 22184
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle_Locale.c.o",
+          "exists": true,
+          "bytes": 31864
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle_Resources.c.o",
+          "exists": true,
+          "bytes": 29528
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle_Strings.c.o",
+          "exists": true,
+          "bytes": 6056
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBurstTrie.c.o",
+          "exists": true,
+          "bytes": 32248
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFCalendar.c.o",
+          "exists": true,
+          "bytes": 30248
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFConcreteStreams.c.o",
+          "exists": true,
+          "bytes": 13144
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFData.c.o",
+          "exists": true,
+          "bytes": 20904
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFDate.c.o",
+          "exists": true,
+          "bytes": 14232
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFDateFormatter.c.o",
+          "exists": true,
+          "bytes": 47456
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFDictionary.c.o",
+          "exists": true,
+          "bytes": 19760
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFError.c.o",
+          "exists": true,
+          "bytes": 21752
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFFileDescriptor.c.o",
+          "exists": true,
+          "bytes": 10536
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFFileUtilities.c.o",
+          "exists": true,
+          "bytes": 15824
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFCharacterSet.c.o",
+          "exists": true,
+          "bytes": 65488
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFICUConverters.c.o",
+          "exists": true,
+          "bytes": 8160
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFLocale.c.o",
+          "exists": true,
+          "bytes": 40808
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFLocaleIdentifier.c.o",
+          "exists": true,
+          "bytes": 51480
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFLocaleKeys.c.o",
+          "exists": true,
+          "bytes": 16392
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFMachPort.c.o",
+          "exists": true,
+          "bytes": 17088
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFMessagePort.c.o",
+          "exists": true,
+          "bytes": 27632
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFNotificationCenter.c.o",
+          "exists": true,
+          "bytes": 7488
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFDistributedNotification.c.o",
+          "exists": true,
+          "bytes": 11840
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFNumber.c.o",
+          "exists": true,
+          "bytes": 22712
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFNumberFormatter.c.o",
+          "exists": true,
+          "bytes": 28744
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFOldStylePList.c.o",
+          "exists": true,
+          "bytes": 13040
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPlatform.c.o",
+          "exists": true,
+          "bytes": 7136
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPlatformConverters.c.o",
+          "exists": true,
+          "bytes": 1792
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPlugIn.c.o",
+          "exists": true,
+          "bytes": 5160
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPlugIn_Factory.c.o",
+          "exists": true,
+          "bytes": 8624
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPlugIn_Instance.c.o",
+          "exists": true,
+          "bytes": 3472
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPlugIn_PlugIn.c.o",
+          "exists": true,
+          "bytes": 8264
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPreferences.c.o",
+          "exists": true,
+          "bytes": 21592
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPropertyList.c.o",
+          "exists": true,
+          "bytes": 62880
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFRunLoop.c.o",
+          "exists": true,
+          "bytes": 78520
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFRuntime.c.o",
+          "exists": true,
+          "bytes": 33080
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFSet.c.o",
+          "exists": true,
+          "bytes": 17152
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFSocket.c.o",
+          "exists": true,
+          "bytes": 43688
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFSocketStream.c.o",
+          "exists": true,
+          "bytes": 8920
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFSortFunctions.c.o",
+          "exists": true,
+          "bytes": 9856
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStorage.c.o",
+          "exists": true,
+          "bytes": 28840
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStream.c.o",
+          "exists": true,
+          "bytes": 39552
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFString.c.o",
+          "exists": true,
+          "bytes": 175968
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStringEncodingConverter.c.o",
+          "exists": true,
+          "bytes": 17472
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStringEncodingDatabase.c.o",
+          "exists": true,
+          "bytes": 13768
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStringEncodings.c.o",
+          "exists": true,
+          "bytes": 19856
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStringScanner.c.o",
+          "exists": true,
+          "bytes": 5968
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStringTokenizer.c.o",
+          "exists": true,
+          "bytes": 5520
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStringTransform.c.o",
+          "exists": true,
+          "bytes": 10280
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStringUtilities.c.o",
+          "exists": true,
+          "bytes": 19040
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFSystemDirectories.c.o",
+          "exists": true,
+          "bytes": 2488
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFTimeZone.c.o",
+          "exists": true,
+          "bytes": 26616
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFTree.c.o",
+          "exists": true,
+          "bytes": 8624
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFUnicodeDecomposition.c.o",
+          "exists": true,
+          "bytes": 9360
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFUnicodePrecomposition.c.o",
+          "exists": true,
+          "bytes": 4640
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFUniChar.c.o",
+          "exists": true,
+          "bytes": 16592
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFURLAccess.c.o",
+          "exists": true,
+          "bytes": 16736
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFURL.c.o",
+          "exists": true,
+          "bytes": 84440
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFURLConstants.c.o",
+          "exists": true,
+          "bytes": 23360
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFUserNotification.c.o",
+          "exists": true,
+          "bytes": 15784
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFUtilities.c.o",
+          "exists": true,
+          "bytes": 22368
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFUUID.c.o",
+          "exists": true,
+          "bytes": 16080
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFVersion.c.o",
+          "exists": true,
+          "bytes": 792
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFXMLInputStream.c.o",
+          "exists": true,
+          "bytes": 11888
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFXMLNode.c.o",
+          "exists": true,
+          "bytes": 6824
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFXMLParser.c.o",
+          "exists": true,
+          "bytes": 40136
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFXMLPreferencesDomain.c.o",
+          "exists": true,
+          "bytes": 12288
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFXMLTree.c.o",
+          "exists": true,
+          "bytes": 7872
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFURLEnumerator.c.o",
+          "exists": true,
+          "bytes": 8568
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFBundle_ResourceMap.c.o",
+          "exists": true,
+          "bytes": 1040
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFXPCBridge.c.o",
+          "exists": true,
+          "bytes": 7552
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPasteboard.c.o",
+          "exists": true,
+          "bytes": 28576
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPasteboardService.c.o",
+          "exists": true,
+          "bytes": 22192
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFPasteboardStore.c.o",
+          "exists": true,
+          "bytes": 14752
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFAppVersionCheck.c.o",
+          "exists": true,
+          "bytes": 1760
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/submodules/swift-corelibs-foundation/CoreFoundation/URL.subproj/CFURLComponents.c.o",
+          "exists": true,
+          "bytes": 35488
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/submodules/swift-corelibs-foundation/CoreFoundation/URL.subproj/CFURLComponents_URIParser.c.o",
+          "exists": true,
+          "bytes": 16728
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/cfurlcomponents-shim/CFURLComponentsRegistration.c.o",
+          "exists": true,
+          "bytes": 1608
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSArray.m.o",
+          "exists": true,
+          "bytes": 97704
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSAttributedString.m.o",
+          "exists": true,
+          "bytes": 14848
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSBlock.m.o",
+          "exists": true,
+          "bytes": 14120
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSCache.m.o",
+          "exists": true,
+          "bytes": 20600
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSCalendar.m.o",
+          "exists": true,
+          "bytes": 28696
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSCFType.m.o",
+          "exists": true,
+          "bytes": 4416
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSConstantCollections.m.o",
+          "exists": true,
+          "bytes": 8336
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSConstantString.m.o",
+          "exists": true,
+          "bytes": 3968
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSData.m.o",
+          "exists": true,
+          "bytes": 9232
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSDateComponents.m.o",
+          "exists": true,
+          "bytes": 25936
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSDate.m.o",
+          "exists": true,
+          "bytes": 26288
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSDictionary.m.o",
+          "exists": true,
+          "bytes": 72720
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSEnumerator.m.o",
+          "exists": true,
+          "bytes": 6240
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSError.m.o",
+          "exists": true,
+          "bytes": 24864
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSException.m.o",
+          "exists": true,
+          "bytes": 14008
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSFastEnumerationEnumerator.m.o",
+          "exists": true,
+          "bytes": 6336
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSForwarding.m.o",
+          "exists": true,
+          "bytes": 5784
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSGenericDeallocHandler.m.o",
+          "exists": true,
+          "bytes": 4000
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSCharacterSet.m.o",
+          "exists": true,
+          "bytes": 43840
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSInputStream.m.o",
+          "exists": true,
+          "bytes": 17768
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSInvocation.m.o",
+          "exists": true,
+          "bytes": 21392
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSInvoke-x86.S.o",
+          "exists": true,
+          "bytes": 840
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSLocale.m.o",
+          "exists": true,
+          "bytes": 26056
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSMessageBuilder.m.o",
+          "exists": true,
+          "bytes": 3896
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSMethodSignature.m.o",
+          "exists": true,
+          "bytes": 15704
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSNull.m.o",
+          "exists": true,
+          "bytes": 6592
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSNumber.m.o",
+          "exists": true,
+          "bytes": 23168
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSObjCRuntime.m.o",
+          "exists": true,
+          "bytes": 3320
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSObject.m.o",
+          "exists": true,
+          "bytes": 14104
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSOrderedSet.m.o",
+          "exists": true,
+          "bytes": 142504
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSOutputStream.m.o",
+          "exists": true,
+          "bytes": 18608
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSPort.m.o",
+          "exists": true,
+          "bytes": 4104
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSPropertyList.m.o",
+          "exists": true,
+          "bytes": 5488
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSRunLoop.m.o",
+          "exists": true,
+          "bytes": 2424
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSSet.m.o",
+          "exists": true,
+          "bytes": 51264
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSSharedKeyDictionary.m.o",
+          "exists": true,
+          "bytes": 9776
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSSharedKeySet.m.o",
+          "exists": true,
+          "bytes": 9088
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSStream.m.o",
+          "exists": true,
+          "bytes": 7904
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFStringLocalizedFormat.m.o",
+          "exists": true,
+          "bytes": 2040
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSString.m.o",
+          "exists": true,
+          "bytes": 20512
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSTimer.m.o",
+          "exists": true,
+          "bytes": 16304
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSTimeZone.m.o",
+          "exists": true,
+          "bytes": 31264
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSURL.m.o",
+          "exists": true,
+          "bytes": 75568
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSUserDefaults.m.o",
+          "exists": true,
+          "bytes": 2208
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSZombie.m.o",
+          "exists": true,
+          "bytes": 2168
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/CFForwardingPrep.S.o",
+          "exists": true,
+          "bytes": 1784
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/FoundationExceptions.m.o",
+          "exists": true,
+          "bytes": 288
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSRunLoopModes.m.o",
+          "exists": true,
+          "bytes": 1096
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSFileSecurity.m.o",
+          "exists": true,
+          "bytes": 12384
+        },
+        {
+          "path": "src/external/corefoundation/CMakeFiles/CoreFoundation_obj.dir/NSBlockInvocation.m.o",
+          "exists": true,
+          "bytes": 4680
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "CoreFoundation_x86_64",
+      "id": "CoreFoundation_x86_64::@3e3d6f56bd4e5592267d",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/corefoundation",
+      "build_directory": "src/external/corefoundation",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/corefoundation/CoreFoundation_x86_64",
+          "exists": true,
+          "bytes": 2502096
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "CoreLocation",
+      "id": "CoreLocation::@cc66b8547fb6934bda78",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/CoreLocation",
+      "build_directory": "src/frameworks/CoreLocation",
+      "default_all": true,
+      "compile_entries": 32,
+      "artifacts": [
+        {
+          "path": "src/frameworks/CoreLocation/CoreLocation",
+          "exists": true,
+          "bytes": 118880
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreLocation.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreLocation.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "CoreServices",
+      "id": "CoreServices::@730dcd9e3aad6a6a5ca7",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/CoreServices",
+      "build_directory": "src/frameworks/CoreServices",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/frameworks/CoreServices/CoreServices",
+          "exists": true,
+          "bytes": 11488
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "CoreSymbolication",
+      "id": "CoreSymbolication::@771119bbc999e7832b4c",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/private-frameworks/CoreSymbolication",
+      "build_directory": "src/private-frameworks/CoreSymbolication",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/private-frameworks/CoreSymbolication/CoreSymbolication",
+          "exists": true,
+          "bytes": 49728
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "CpMac_shim",
+      "id": "CpMac_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/CpMac",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "CrashReporterSupport",
+      "id": "CrashReporterSupport::@dbf9a9aab06873f4a297",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/private-frameworks/CrashReporterSupport",
+      "build_directory": "src/private-frameworks/CrashReporterSupport",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/private-frameworks/CrashReporterSupport/CrashReporterSupport",
+          "exists": true,
+          "bytes": 24976
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/CrashReporterSupport.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/CrashReporterSupport.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "CryptoTokenKit",
+      "id": "CryptoTokenKit::@21c12174ceba92bbd2c5",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/CryptoTokenKit",
+      "build_directory": "src/frameworks/CryptoTokenKit",
+      "default_all": true,
+      "compile_entries": 8,
+      "artifacts": [
+        {
+          "path": "src/frameworks/CryptoTokenKit/CryptoTokenKit",
+          "exists": true,
+          "bytes": 35632
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CryptoTokenKit.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CryptoTokenKit.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "DER",
+      "id": "DER::@110f477aed5d5905ce4d",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/security/darling/src/libDER",
+      "build_directory": "src/external/security/darling/src/libDER",
+      "default_all": true,
+      "compile_entries": 6,
+      "artifacts": [
+        {
+          "path": "src/external/security/darling/src/libDER/libDER.a",
+          "exists": true,
+          "bytes": 37448
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "DeRez_shim",
+      "id": "DeRez_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/DeRez",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "DiagnosticMessagesClient",
+      "id": "DiagnosticMessagesClient::@5b1e7b8e6d47e2d7aa81",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/libDiagnosticMessagesClient",
+      "build_directory": "src/libDiagnosticMessagesClient",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/libDiagnosticMessagesClient/libDiagnosticMessagesClient.dylib",
+          "exists": true,
+          "bytes": 9584
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "DictionaryServices",
+      "id": "DictionaryServices::@69bbc7a9311894ee3c44",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/CoreServices/src/DictionaryServices",
+      "build_directory": "src/frameworks/CoreServices/src/DictionaryServices",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/frameworks/CoreServices/src/DictionaryServices/DictionaryServices",
+          "exists": true,
+          "bytes": 21184
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/DictionaryServices.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/DictionaryServices.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "DirectoryService",
+      "id": "DirectoryService::@b8a5af9a252028efb0da",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/DirectoryServices",
+      "build_directory": "src/frameworks/DirectoryServices",
+      "default_all": true,
+      "compile_entries": 3,
+      "artifacts": [
+        {
+          "path": "src/frameworks/DirectoryServices/DirectoryService",
+          "exists": true,
+          "bytes": 85456
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/DirectoryService.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/DirectoryService.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "DiskArbitration",
+      "id": "DiskArbitration::@de417cd592b0929c9bc8",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/DiskArbitration",
+      "build_directory": "src/frameworks/DiskArbitration",
+      "default_all": true,
+      "compile_entries": 5,
+      "artifacts": [
+        {
+          "path": "src/frameworks/DiskArbitration/DiskArbitration",
+          "exists": true,
+          "bytes": 41616
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/DiskArbitration.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/DiskArbitration.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "DiskUnlock",
+      "id": "DiskUnlock::@4e42cf8090a0c5a381a1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/lib/libdiskunlock",
+      "build_directory": "src/lib/libdiskunlock",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/lib/libdiskunlock/libDiskUnlock.dylib",
+          "exists": true,
+          "bytes": 4512
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "DisplayServices",
+      "id": "DisplayServices::@3a755326c8b96da0a3e9",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/private-frameworks/DisplayServices",
+      "build_directory": "src/private-frameworks/DisplayServices",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/private-frameworks/DisplayServices/DisplayServices",
+          "exists": true,
+          "bytes": 4848
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/DisplayServices.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/DisplayServices.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "FMDB",
+      "id": "FMDB::@34ddd7d572a4e0ca7094",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/fmdb",
+      "build_directory": "src/external/fmdb",
+      "default_all": true,
+      "compile_entries": 5,
+      "artifacts": [
+        {
+          "path": "src/external/fmdb/FMDB",
+          "exists": true,
+          "bytes": 103360
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/FMDB.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/FMDB.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "FSEvents",
+      "id": "FSEvents::@fb1f31809beac2e49d2a",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "build_directory": "src/frameworks/CoreServices/src/FSEvents",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/frameworks/CoreServices/src/FSEvents/FSEvents",
+          "exists": true,
+          "bytes": 32592
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "Foundation_lipo",
+      "id": "Foundation_lipo::@8fffba6c8733e68a6738",
+      "type": "UTILITY",
+      "source_directory": "src/external/foundation",
+      "build_directory": "src/external/foundation",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [],
+      "install": null
+    },
+    {
+      "name": "Foundation_obj",
+      "id": "Foundation_obj::@8fffba6c8733e68a6738",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/foundation",
+      "build_directory": "src/external/foundation",
+      "default_all": true,
+      "compile_entries": 247,
+      "artifacts": [
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/_DebugUtils.m.o",
+          "exists": true,
+          "bytes": 5064
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSAppleScript.m.o",
+          "exists": true,
+          "bytes": 7808
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSAddressCheckingResult.m.o",
+          "exists": true,
+          "bytes": 9512
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSAffineTransform.m.o",
+          "exists": true,
+          "bytes": 16712
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSAggregateExpression.m.o",
+          "exists": true,
+          "bytes": 15512
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSAnyKeyExpression.m.o",
+          "exists": true,
+          "bytes": 8728
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSArchiver.m.o",
+          "exists": true,
+          "bytes": 28296
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSArray.m.o",
+          "exists": true,
+          "bytes": 21592
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSAttributedString.m.o",
+          "exists": true,
+          "bytes": 55848
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSAutoreleasePool.m.o",
+          "exists": true,
+          "bytes": 4680
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSBackgroundActivityScheduler.m.o",
+          "exists": true,
+          "bytes": 16544
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSBetweenPredicateOperator.m.o",
+          "exists": true,
+          "bytes": 4832
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSBlockExpression.m.o",
+          "exists": true,
+          "bytes": 10648
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSBlockPredicate.m.o",
+          "exists": true,
+          "bytes": 7504
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSBOMEncoding.m.o",
+          "exists": true,
+          "bytes": 1104
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSBundle.m.o",
+          "exists": true,
+          "bytes": 39168
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSByteCountFormatter.m.o",
+          "exists": true,
+          "bytes": 18424
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSCalendar.m.o",
+          "exists": true,
+          "bytes": 17624
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSCalendarDate.m.o",
+          "exists": true,
+          "bytes": 36024
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSCheapMutableString.m.o",
+          "exists": true,
+          "bytes": 7344
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSClassDescription.m.o",
+          "exists": true,
+          "bytes": 8736
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSCoder.m.o",
+          "exists": true,
+          "bytes": 38384
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSCocoaErrorDescriptions.m.o",
+          "exists": true,
+          "bytes": 28000
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSComparisonPredicate.m.o",
+          "exists": true,
+          "bytes": 24368
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSComparisonPredicateOperator.m.o",
+          "exists": true,
+          "bytes": 11632
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSCompoundPredicate.m.o",
+          "exists": true,
+          "bytes": 22216
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSCompoundPredicateOperator.m.o",
+          "exists": true,
+          "bytes": 9016
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSConstantValueExpression.m.o",
+          "exists": true,
+          "bytes": 11680
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSCustomPredicateOperator.m.o",
+          "exists": true,
+          "bytes": 7944
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDataDetector.m.o",
+          "exists": true,
+          "bytes": 4256
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSData.m.o",
+          "exists": true,
+          "bytes": 87000
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDateFormatter.m.o",
+          "exists": true,
+          "bytes": 42824
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDateCheckingResult.m.o",
+          "exists": true,
+          "bytes": 12200
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDate.m.o",
+          "exists": true,
+          "bytes": 4336
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDebug.m.o",
+          "exists": true,
+          "bytes": 2640
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDecimal.m.o",
+          "exists": true,
+          "bytes": 24312
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDecimalNumber.m.o",
+          "exists": true,
+          "bytes": 53328
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDictionary.m.o",
+          "exists": true,
+          "bytes": 21472
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDirectoryEnumerator.m.o",
+          "exists": true,
+          "bytes": 22112
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDistributedLock.m.o",
+          "exists": true,
+          "bytes": 6552
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDistributedNotificationCenter.m.o",
+          "exists": true,
+          "bytes": 17176
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSEnergyFormatter.m.o",
+          "exists": true,
+          "bytes": 17616
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSEqualityPredicateOperator.m.o",
+          "exists": true,
+          "bytes": 11880
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSErrorConstants.m.o",
+          "exists": true,
+          "bytes": 2824
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSErrorUnderlyingErrors.m.o",
+          "exists": true,
+          "bytes": 3696
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSException.m.o",
+          "exists": true,
+          "bytes": 14688
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSExpression.m.o",
+          "exists": true,
+          "bytes": 25480
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSExternals.m.o",
+          "exists": true,
+          "bytes": 2928
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSFalsePredicate.m.o",
+          "exists": true,
+          "bytes": 8168
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSFileAttributes.m.o",
+          "exists": true,
+          "bytes": 20608
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSFileCoordinator.m.o",
+          "exists": true,
+          "bytes": 59248
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSFileHandle.m.o",
+          "exists": true,
+          "bytes": 76192
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/_NSFileIO.m.o",
+          "exists": true,
+          "bytes": 6280
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/_NSFileErrors.m.o",
+          "exists": true,
+          "bytes": 8960
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSFileManager.m.o",
+          "exists": true,
+          "bytes": 71672
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSFilesystemItemRemoveOperation.m.o",
+          "exists": true,
+          "bytes": 9112
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSFormatter.m.o",
+          "exists": true,
+          "bytes": 8440
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSFunctionExpression.m.o",
+          "exists": true,
+          "bytes": 26912
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSGeometry.m.o",
+          "exists": true,
+          "bytes": 13848
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSGrammarCheckingResult.m.o",
+          "exists": true,
+          "bytes": 4384
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSHashTable.m.o",
+          "exists": true,
+          "bytes": 17096
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSHost.m.o",
+          "exists": true,
+          "bytes": 20920
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSIndexPath.m.o",
+          "exists": true,
+          "bytes": 14136
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSIndexSet.m.o",
+          "exists": true,
+          "bytes": 47408
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSInPredicateOperator.m.o",
+          "exists": true,
+          "bytes": 13080
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSItemProvider.m.o",
+          "exists": true,
+          "bytes": 3320
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSJSONSerialization.m.o",
+          "exists": true,
+          "bytes": 38880
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyedArchiver.m.o",
+          "exists": true,
+          "bytes": 63920
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/_NSKeyedCoderOldStyleArray.m.o",
+          "exists": true,
+          "bytes": 9008
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyedUnarchiver.m.o",
+          "exists": true,
+          "bytes": 77456
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyPathExpression.m.o",
+          "exists": true,
+          "bytes": 7224
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyPathSpecifierExpression.m.o",
+          "exists": true,
+          "bytes": 10480
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyValueAccessor.m.o",
+          "exists": true,
+          "bytes": 70232
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyValueCodingInternal.m.o",
+          "exists": true,
+          "bytes": 7408
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyValueCoding.m.o",
+          "exists": true,
+          "bytes": 17904
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyValueCollectionProxies.m.o",
+          "exists": true,
+          "bytes": 175160
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyValueComputedProperty.m.o",
+          "exists": true,
+          "bytes": 13728
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyValueContainerClass.m.o",
+          "exists": true,
+          "bytes": 9376
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyValueChangeDictionary.m.o",
+          "exists": true,
+          "bytes": 9032
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyValueNestedProperty.m.o",
+          "exists": true,
+          "bytes": 21768
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyValueObservance.m.o",
+          "exists": true,
+          "bytes": 12736
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyValueObservationInfo.m.o",
+          "exists": true,
+          "bytes": 5952
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyValueObserving.m.o",
+          "exists": true,
+          "bytes": 66408
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyValueProperty.m.o",
+          "exists": true,
+          "bytes": 10504
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyValueUnnestedProperty.m.o",
+          "exists": true,
+          "bytes": 20792
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSLengthFormatter.m.o",
+          "exists": true,
+          "bytes": 18200
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSLikePredicateOperator.m.o",
+          "exists": true,
+          "bytes": 3288
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSLinguisticTagger.m.o",
+          "exists": true,
+          "bytes": 12864
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSLinkCheckingResult.m.o",
+          "exists": true,
+          "bytes": 7672
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSLocale.m.o",
+          "exists": true,
+          "bytes": 18832
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSLocalizableString.m.o",
+          "exists": true,
+          "bytes": 10728
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSLock.m.o",
+          "exists": true,
+          "bytes": 27504
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSLocalizedFormatString.m.o",
+          "exists": true,
+          "bytes": 6488
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSLog.m.o",
+          "exists": true,
+          "bytes": 4344
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSMapTable.m.o",
+          "exists": true,
+          "bytes": 15544
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSMassFormatter.m.o",
+          "exists": true,
+          "bytes": 17176
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSMatchingPredicateOperator.m.o",
+          "exists": true,
+          "bytes": 8136
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSMutableStringProxy.m.o",
+          "exists": true,
+          "bytes": 8416
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSNestedDictionary.m.o",
+          "exists": true,
+          "bytes": 8008
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSNetServices.m.o",
+          "exists": true,
+          "bytes": 30944
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSNotificationCenter.m.o",
+          "exists": true,
+          "bytes": 18808
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSNotification.m.o",
+          "exists": true,
+          "bytes": 16648
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSNotificationQueue.m.o",
+          "exists": true,
+          "bytes": 12656
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSNumberFormatter.m.o",
+          "exists": true,
+          "bytes": 76304
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSConstantNumbers.m.o",
+          "exists": true,
+          "bytes": 29528
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSNumber.m.o",
+          "exists": true,
+          "bytes": 34376
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSObjCRuntime.m.o",
+          "exists": true,
+          "bytes": 5536
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSObjectInternal.m.o",
+          "exists": true,
+          "bytes": 5576
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSObject+NSComparisonMethods.m.o",
+          "exists": true,
+          "bytes": 10424
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSObject+NSScriptClassDescription.m.o",
+          "exists": true,
+          "bytes": 1976
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSOperation.m.o",
+          "exists": true,
+          "bytes": 64320
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSOrthographyCheckingResult.m.o",
+          "exists": true,
+          "bytes": 7056
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSOrthography.m.o",
+          "exists": true,
+          "bytes": 20552
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPathStore.m.o",
+          "exists": true,
+          "bytes": 19720
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPathUtilities.m.o",
+          "exists": true,
+          "bytes": 24456
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPhoneNumberCheckingResult.m.o",
+          "exists": true,
+          "bytes": 8040
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPlatform_Apportable.m.o",
+          "exists": true,
+          "bytes": 2928
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPlatform.m.o",
+          "exists": true,
+          "bytes": 14504
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPlatform_posix.m.o",
+          "exists": true,
+          "bytes": 12464
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPlatform_darwin.m.o",
+          "exists": true,
+          "bytes": 8264
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPort.m.o",
+          "exists": true,
+          "bytes": 25480
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSocketPort.m.o",
+          "exists": true,
+          "bytes": 33376
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSocketPortNameServer.m.o",
+          "exists": true,
+          "bytes": 3448
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPortCoder.m.o",
+          "exists": true,
+          "bytes": 9528
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPortMessage.m.o",
+          "exists": true,
+          "bytes": 7688
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSConcretePortCoder.m.o",
+          "exists": true,
+          "bytes": 7280
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUnkeyedPortCoder.m.o",
+          "exists": true,
+          "bytes": 38944
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSKeyedPortCoder.m.o",
+          "exists": true,
+          "bytes": 46832
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSConnection.m.o",
+          "exists": true,
+          "bytes": 60576
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDistantObject.m.o",
+          "exists": true,
+          "bytes": 39208
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDistantObjectRequest.m.o",
+          "exists": true,
+          "bytes": 4352
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSConcreteDistantObjectRequest.m.o",
+          "exists": true,
+          "bytes": 5576
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSProtocolChecker.m.o",
+          "exists": true,
+          "bytes": 8584
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSConcreteProtocolChecker.m.o",
+          "exists": true,
+          "bytes": 3936
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPortNameServer.m.o",
+          "exists": true,
+          "bytes": 5280
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSMachBootstrapServer.m.o",
+          "exists": true,
+          "bytes": 6504
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPointerArray.m.o",
+          "exists": true,
+          "bytes": 27080
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPointerFunctions.m.o",
+          "exists": true,
+          "bytes": 26264
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPredicateLexer.m.o",
+          "exists": true,
+          "bytes": 22856
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPredicate.m.o",
+          "exists": true,
+          "bytes": 21584
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPredicateOperator.m.o",
+          "exists": true,
+          "bytes": 21216
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPresentationIntent.m.o",
+          "exists": true,
+          "bytes": 19328
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPredicateParser.tab.c.o",
+          "exists": true,
+          "bytes": 24784
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/_NSPredicateOperatorUtilities.m.o",
+          "exists": true,
+          "bytes": 5816
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/_NSPredicateUtilities.m.o",
+          "exists": true,
+          "bytes": 60648
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSProcessInfo.m.o",
+          "exists": true,
+          "bytes": 24840
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSProgress.m.o",
+          "exists": true,
+          "bytes": 50744
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSProxy.m.o",
+          "exists": true,
+          "bytes": 26480
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSRange.m.o",
+          "exists": true,
+          "bytes": 4408
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSRangeEntries.m.o",
+          "exists": true,
+          "bytes": 7568
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSRaise.m.o",
+          "exists": true,
+          "bytes": 4016
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSRegularExpressionCheckingResult.m.o",
+          "exists": true,
+          "bytes": 27432
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSRegularExpression.m.o",
+          "exists": true,
+          "bytes": 30552
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSRunLoop.m.o",
+          "exists": true,
+          "bytes": 32616
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScanner.m.o",
+          "exists": true,
+          "bytes": 27712
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSelfExpression.m.o",
+          "exists": true,
+          "bytes": 8504
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSetExpression.m.o",
+          "exists": true,
+          "bytes": 15344
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSet.m.o",
+          "exists": true,
+          "bytes": 26744
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSortDescriptor.m.o",
+          "exists": true,
+          "bytes": 18656
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSpellCheckingResult.m.o",
+          "exists": true,
+          "bytes": 5360
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSString.m.o",
+          "exists": true,
+          "bytes": 127712
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSStringPredicateOperator.m.o",
+          "exists": true,
+          "bytes": 8768
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSubqueryExpression.m.o",
+          "exists": true,
+          "bytes": 19376
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSReplacementCheckingResult.m.o",
+          "exists": true,
+          "bytes": 10168
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSubstringPredicateOperator.m.o",
+          "exists": true,
+          "bytes": 8944
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSymbolicExpression.m.o",
+          "exists": true,
+          "bytes": 8432
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTask.m.o",
+          "exists": true,
+          "bytes": 48848
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTernaryExpression.m.o",
+          "exists": true,
+          "bytes": 14616
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTextCheckingResult.m.o",
+          "exists": true,
+          "bytes": 15648
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSThread.m.o",
+          "exists": true,
+          "bytes": 33488
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTimer.m.o",
+          "exists": true,
+          "bytes": 10160
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTimeZone.m.o",
+          "exists": true,
+          "bytes": 5640
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTokenMatchingPredicateOperator.m.o",
+          "exists": true,
+          "bytes": 5344
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTransitInformationCheckingResult.m.o",
+          "exists": true,
+          "bytes": 8696
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSTruePredicate.m.o",
+          "exists": true,
+          "bytes": 8184
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUbiquitousKeyValueStore.m.o",
+          "exists": true,
+          "bytes": 21464
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUndoGroup.m.o",
+          "exists": true,
+          "bytes": 7336
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUndoManager.m.o",
+          "exists": true,
+          "bytes": 28736
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUserActivity.m.o",
+          "exists": true,
+          "bytes": 24888
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUserDefaults.m.o",
+          "exists": true,
+          "bytes": 35176
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSURLComponents.m.o",
+          "exists": true,
+          "bytes": 28624
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSURLError.m.o",
+          "exists": true,
+          "bytes": 2328
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSStreamConstants.m.o",
+          "exists": true,
+          "bytes": 1688
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSURL.m.o",
+          "exists": true,
+          "bytes": 47192
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUUID.m.o",
+          "exists": true,
+          "bytes": 15584
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSValue.m.o",
+          "exists": true,
+          "bytes": 35896
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSValueTransformer.m.o",
+          "exists": true,
+          "bytes": 19664
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSVariableAssignmentExpression.m.o",
+          "exists": true,
+          "bytes": 15136
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSVariableExpression.m.o",
+          "exists": true,
+          "bytes": 10616
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSWebKitSupport.m.o",
+          "exists": true,
+          "bytes": 3880
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXMLDocument.m.o",
+          "exists": true,
+          "bytes": 17992
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXMLDTD.m.o",
+          "exists": true,
+          "bytes": 12824
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXMLDTDNode.m.o",
+          "exists": true,
+          "bytes": 5136
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXMLElement.m.o",
+          "exists": true,
+          "bytes": 21984
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXMLNode.m.o",
+          "exists": true,
+          "bytes": 54328
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXMLParser.m.o",
+          "exists": true,
+          "bytes": 25104
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXPCInterface.m.o",
+          "exists": true,
+          "bytes": 29208
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXPCConnection.m.o",
+          "exists": true,
+          "bytes": 100384
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXPCCoder.m.o",
+          "exists": true,
+          "bytes": 5568
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/_NSXPCDistantObject.m.o",
+          "exists": true,
+          "bytes": 17128
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXPCDecoder.m.o",
+          "exists": true,
+          "bytes": 32456
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXPCEncoder.m.o",
+          "exists": true,
+          "bytes": 18736
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXPCSerialization.c.o",
+          "exists": true,
+          "bytes": 16688
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSXPCSerializationObjC.m.o",
+          "exists": true,
+          "bytes": 10968
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSZone.m.o",
+          "exists": true,
+          "bytes": 4592
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSConcreteHashTable.m.o",
+          "exists": true,
+          "bytes": 45592
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSConcreteMapTable.m.o",
+          "exists": true,
+          "bytes": 50920
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSCallBacks.m.o",
+          "exists": true,
+          "bytes": 7112
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSpellServer.m.o",
+          "exists": true,
+          "bytes": 1056
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSSpellEngine.m.o",
+          "exists": true,
+          "bytes": 12384
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSFileWrapper.m.o",
+          "exists": true,
+          "bytes": 57040
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSFileWrapperSerialization.m.o",
+          "exists": true,
+          "bytes": 22280
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSAppleEventDescriptor.m.o",
+          "exists": true,
+          "bytes": 29648
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSAppleEventManager.m.o",
+          "exists": true,
+          "bytes": 5832
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSAppleEventManagerHandlers.m.o",
+          "exists": true,
+          "bytes": 11888
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDateComponentsFormatter.m.o",
+          "exists": true,
+          "bytes": 38024
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSMeasurementFormatter.m.o",
+          "exists": true,
+          "bytes": 9432
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSMetadata.m.o",
+          "exists": true,
+          "bytes": 21680
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSExtensionContext.m.o",
+          "exists": true,
+          "bytes": 4864
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSExtensionItem.m.o",
+          "exists": true,
+          "bytes": 10248
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSISO8601DateFormatter.m.o",
+          "exists": true,
+          "bytes": 15448
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptObjectSpecifiers.m.o",
+          "exists": true,
+          "bytes": 17728
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptCoercionHandler.m.o",
+          "exists": true,
+          "bytes": 8456
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptCommand.m.o",
+          "exists": true,
+          "bytes": 5160
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptCommandDescription.m.o",
+          "exists": true,
+          "bytes": 5016
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptClassDescription.m.o",
+          "exists": true,
+          "bytes": 3472
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptExecutionContext.m.o",
+          "exists": true,
+          "bytes": 3416
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptStandardSuiteCommands.m.o",
+          "exists": true,
+          "bytes": 6944
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptSuiteRegistry.m.o",
+          "exists": true,
+          "bytes": 5040
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSScriptWhoseTests.m.o",
+          "exists": true,
+          "bytes": 9816
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUserNotification.m.o",
+          "exists": true,
+          "bytes": 47560
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUserScriptTask.m.o",
+          "exists": true,
+          "bytes": 6992
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDateInterval.m.o",
+          "exists": true,
+          "bytes": 14048
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDateIntervalFormatter.m.o",
+          "exists": true,
+          "bytes": 13968
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSPersonNameComponents.m.o",
+          "exists": true,
+          "bytes": 18504
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSGarbageCollector.m.o",
+          "exists": true,
+          "bytes": 4096
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUnarchiver.m.o",
+          "exists": true,
+          "bytes": 45240
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDeserializer.m.o",
+          "exists": true,
+          "bytes": 9856
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSHFSFileTypes.m.o",
+          "exists": true,
+          "bytes": 1736
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSMeasurement.m.o",
+          "exists": true,
+          "bytes": 14112
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUnit.m.o",
+          "exists": true,
+          "bytes": 8280
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDimension.m.o",
+          "exists": true,
+          "bytes": 7704
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUnitConverter.m.o",
+          "exists": true,
+          "bytes": 9544
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUnitConverterLinear.m.o",
+          "exists": true,
+          "bytes": 9584
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSUnitDimensions.m.o",
+          "exists": true,
+          "bytes": 205664
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSDeprecatedKeyValueCoding.m.o",
+          "exists": true,
+          "bytes": 32496
+        },
+        {
+          "path": "src/external/foundation/CMakeFiles/Foundation_obj.dir/src/NSCFType.m.o",
+          "exists": true,
+          "bytes": 3520
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "Foundation_x86_64",
+      "id": "Foundation_x86_64::@8fffba6c8733e68a6738",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/foundation",
+      "build_directory": "src/external/foundation",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/foundation/Foundation_x86_64",
+          "exists": true,
+          "bytes": 2804320
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "GSS",
+      "id": "GSS::@b4fbcf6bc056facbc4a7",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/Heimdal/lib/gssapi",
+      "build_directory": "src/external/Heimdal/lib/gssapi",
+      "default_all": true,
+      "compile_entries": 4,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/lib/gssapi/GSS",
+          "exists": true,
+          "bytes": 333712
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/GSS.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/GSS.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "GetFileInfo_shim",
+      "id": "GetFileInfo_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/GetFileInfo",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "Heimdal",
+      "id": "Heimdal::@3c1b2875063b495d1727",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/Heimdal",
+      "build_directory": "src/external/Heimdal",
+      "default_all": true,
+      "compile_entries": 8,
+      "artifacts": [
+        {
+          "path": "src/external/Heimdal/Heimdal",
+          "exists": true,
+          "bytes": 863152
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/Heimdal.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/Heimdal.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "HeimdalProxy",
+      "id": "HeimdalProxy::@14cdbd3d7ee0d48d3ceb",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/MITKerberosShim/libHeimdalProxy.dylib",
+          "exists": true,
+          "bytes": 21952
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/System/Library/Frameworks/Kerberos.framework/Versions/A/Libraries"
+          },
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/System/Library/Frameworks/Kerberos.framework/Versions/A/Libraries"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "IOHIDLib",
+      "id": "IOHIDLib::@8a1aaa866c7974acbdca",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "default_all": true,
+      "compile_entries": 8,
+      "artifacts": [
+        {
+          "path": "src/external/IOKitUser/IOHIDLib",
+          "exists": true,
+          "bytes": 107792
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Extensions/IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin/Contents/MacOS"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Extensions/IOHIDFamily.kext/Contents/PlugIns/IOHIDLib.plugin/Contents/MacOS"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "IOKit",
+      "id": "IOKit::@8a1aaa866c7974acbdca",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/IOKitUser",
+      "build_directory": "src/external/IOKitUser",
+      "default_all": true,
+      "compile_entries": 82,
+      "artifacts": [
+        {
+          "path": "src/external/IOKitUser/IOKit",
+          "exists": true,
+          "bytes": 730032
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/IOKit.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/IOKit.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "IOReport",
+      "id": "IOReport::@e4c10bbcce1213807f80",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/libIOReport",
+      "build_directory": "src/libIOReport",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/libIOReport/libIOReport.dylib",
+          "exists": true,
+          "bytes": 10160
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "JavaRuntimeSupport",
+      "id": "JavaRuntimeSupport::@8ef70a05d0bceb99bb23",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/JavaRuntimeSupport",
+      "build_directory": "src/frameworks/JavaRuntimeSupport",
+      "default_all": true,
+      "compile_entries": 11,
+      "artifacts": [
+        {
+          "path": "src/frameworks/JavaRuntimeSupport/JavaRuntimeSupport",
+          "exists": true,
+          "bytes": 32240
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/JavaVM.framework/Versions/A/Frameworks/JavaRuntimeSupport.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/JavaVM.framework/Versions/A/Frameworks/JavaRuntimeSupport.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "JavaVM",
+      "id": "JavaVM::@9229188817dc4b10b86a",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/JavaVM",
+      "build_directory": "src/frameworks/JavaVM",
+      "default_all": true,
+      "compile_entries": 3,
+      "artifacts": [
+        {
+          "path": "src/frameworks/JavaVM/JavaVM",
+          "exists": true,
+          "bytes": 17424
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/JavaVM.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/JavaVM.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "Kerberos",
+      "id": "Kerberos::@14cdbd3d7ee0d48d3ceb",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/MITKerberosShim",
+      "build_directory": "src/external/MITKerberosShim",
+      "default_all": true,
+      "compile_entries": 26,
+      "artifacts": [
+        {
+          "path": "src/external/MITKerberosShim/Kerberos",
+          "exists": true,
+          "bytes": 162096
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/Kerberos.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/Kerberos.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "LDAP",
+      "id": "LDAP::@a7600c0532cf122940b0",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/OpenLDAP",
+      "build_directory": "src/external/OpenLDAP",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/OpenLDAP/LDAP",
+          "exists": true,
+          "bytes": 291568
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/LDAP.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/LDAP.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "LaunchServices",
+      "id": "LaunchServices::@358cfdc3be627e760f3b",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/CoreServices/src/LaunchServices",
+      "build_directory": "src/frameworks/CoreServices/src/LaunchServices",
+      "default_all": true,
+      "compile_entries": 14,
+      "artifacts": [
+        {
+          "path": "src/frameworks/CoreServices/src/LaunchServices/LaunchServices",
+          "exists": true,
+          "bytes": 164304
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "LaunchServicesSupport",
+      "id": "LaunchServicesSupport::@0ee89eb1cf4adbf77dd9",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/libLaunchServicesSupport",
+      "build_directory": "src/libLaunchServicesSupport",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/libLaunchServicesSupport/libLaunchServicesSupport.dylib",
+          "exists": true,
+          "bytes": 9040
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "LocalAuthentication",
+      "id": "LocalAuthentication::@8b37df5aba275293c3e8",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/LocalAuthentication",
+      "build_directory": "src/frameworks/LocalAuthentication",
+      "default_all": true,
+      "compile_entries": 3,
+      "artifacts": [
+        {
+          "path": "src/frameworks/LocalAuthentication/LocalAuthentication",
+          "exists": true,
+          "bytes": 15840
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/LocalAuthentication.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/LocalAuthentication.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "MergePef_shim",
+      "id": "MergePef_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/MergePef",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "Metadata",
+      "id": "Metadata::@cfc176266c2d44634e43",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/CoreServices/src/Metadata",
+      "build_directory": "src/frameworks/CoreServices/src/Metadata",
+      "default_all": true,
+      "compile_entries": 2,
+      "artifacts": [
+        {
+          "path": "src/frameworks/CoreServices/src/Metadata/Metadata",
+          "exists": true,
+          "bytes": 31008
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "MobileAsset",
+      "id": "MobileAsset::@6fdc959db75528e703e7",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/private-frameworks/MobileAsset",
+      "build_directory": "src/private-frameworks/MobileAsset",
+      "default_all": true,
+      "compile_entries": 13,
+      "artifacts": [
+        {
+          "path": "src/private-frameworks/MobileAsset/MobileAsset",
+          "exists": true,
+          "bytes": 38848
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/MobileAsset.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/MobileAsset.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "MobileGestalt",
+      "id": "MobileGestalt::@e03248a0a86ebb060679",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/libMobileGestalt",
+      "build_directory": "src/libMobileGestalt",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/libMobileGestalt/libMobileGestalt.dylib",
+          "exists": true,
+          "bytes": 15088
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "MobileKeyBag",
+      "id": "MobileKeyBag::@d9301a02603ed8bf2f7c",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/MobileKeyBag",
+      "build_directory": "src/MobileKeyBag",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/MobileKeyBag/libMobileKeyBag.a",
+          "exists": true,
+          "bytes": 1584
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "MonitorPanel",
+      "id": "MonitorPanel::@36f3470a82e0e54a8987",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/private-frameworks/MonitorPanel",
+      "build_directory": "src/private-frameworks/MonitorPanel",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/private-frameworks/MonitorPanel/MonitorPanel",
+          "exists": true,
+          "bytes": 9056
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/MonitorPanel.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/MonitorPanel.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "MvMac_shim",
+      "id": "MvMac_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/MvMac",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "NetFS",
+      "id": "NetFS::@5b801a730ff292364be4",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/NetFS",
+      "build_directory": "src/frameworks/NetFS",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/frameworks/NetFS/NetFS",
+          "exists": true,
+          "bytes": 16464
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/NetFS.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/NetFS.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "Network",
+      "id": "Network::@8d8fef576c03c593c463",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/Network",
+      "build_directory": "src/frameworks/Network",
+      "default_all": true,
+      "compile_entries": 94,
+      "artifacts": [
+        {
+          "path": "src/frameworks/Network/Network",
+          "exists": true,
+          "bytes": 186624
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/Network.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/Network.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "OSD",
+      "id": "OSD::@1ac181c3c1847fa6fc6e",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/private-frameworks/OSD",
+      "build_directory": "src/private-frameworks/OSD",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/private-frameworks/OSD/OSD",
+          "exists": true,
+          "bytes": 9072
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/OSD.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/OSD.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "OSServices",
+      "id": "OSServices::@fa4a5f5f01143b352729",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/CoreServices/src/OSServices",
+      "build_directory": "src/frameworks/CoreServices/src/OSServices",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/frameworks/CoreServices/src/OSServices/OSServices",
+          "exists": true,
+          "bytes": 4512
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/OSServices.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/OSServices.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "OpenDirectory",
+      "id": "OpenDirectory::@ab100dc3ea9f9c6c6004",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/OpenDirectory",
+      "build_directory": "src/frameworks/OpenDirectory",
+      "default_all": true,
+      "compile_entries": 16,
+      "artifacts": [
+        {
+          "path": "src/frameworks/OpenDirectory/OpenDirectory",
+          "exists": true,
+          "bytes": 74656
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/OpenDirectory.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/OpenDirectory.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "PCSC",
+      "id": "PCSC::@6554bc2be82d67e55226",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/SmartCardServices",
+      "build_directory": "src/external/SmartCardServices",
+      "default_all": true,
+      "compile_entries": 17,
+      "artifacts": [
+        {
+          "path": "src/external/SmartCardServices/PCSC",
+          "exists": true,
+          "bytes": 172240
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/PCSC.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/PCSC.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "PlistBuddy",
+      "id": "PlistBuddy::@f9c625c41607b52b54f9",
+      "type": "EXECUTABLE",
+      "source_directory": "src/PlistBuddy",
+      "build_directory": "src/PlistBuddy",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/PlistBuddy/PlistBuddy",
+          "exists": true,
+          "bytes": 31872
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 3,
+            "path": "libexec/darling/usr/libexec"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ProtocolBuffer",
+      "id": "ProtocolBuffer::@277ccd04bc3deb1117d2",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/private-frameworks/ProtocolBuffer",
+      "build_directory": "src/private-frameworks/ProtocolBuffer",
+      "default_all": true,
+      "compile_entries": 15,
+      "artifacts": [
+        {
+          "path": "src/private-frameworks/ProtocolBuffer/ProtocolBuffer",
+          "exists": true,
+          "bytes": 59360
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/ProtocolBuffer.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/ProtocolBuffer.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ResMerger_shim",
+      "id": "ResMerger_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/ResMerger",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "RezDet_shim",
+      "id": "RezDet_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/RezDet",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "RezWack_shim",
+      "id": "RezWack_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/RezWack",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "Rez_shim",
+      "id": "Rez_shim::@2287a301f78ebabc9807",
+      "type": "EXECUTABLE",
+      "source_directory": "src/xcselect",
+      "build_directory": "src/xcselect",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/xcselect/Rez",
+          "exists": true,
+          "bytes": 13024
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 5,
+            "path": "libexec/darling/usr/bin"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "ScreenReader",
+      "id": "ScreenReader::@bb66c68927676dc3b99b",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/libScreenReader",
+      "build_directory": "src/libScreenReader",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/libScreenReader/libScreenReader.dylib",
+          "exists": true,
+          "bytes": 4608
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/usr/lib"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "SearchKit",
+      "id": "SearchKit::@664f30401e641f688c09",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/CoreServices/src/SearchKit",
+      "build_directory": "src/frameworks/CoreServices/src/SearchKit",
+      "default_all": true,
+      "compile_entries": 3,
+      "artifacts": [
+        {
+          "path": "src/frameworks/CoreServices/src/SearchKit/SearchKit",
+          "exists": true,
+          "bytes": 11984
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SearchKit.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SearchKit.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "SecItemShimOSX",
+      "id": "SecItemShimOSX::@8172f52ccff120d457e1",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/security/OSX/sec/Security",
+      "build_directory": "src/external/security/OSX/sec/Security",
+      "default_all": true,
+      "compile_entries": 19,
+      "artifacts": [
+        {
+          "path": "src/external/security/OSX/sec/Security/libSecItemShimOSX.a",
+          "exists": true,
+          "bytes": 663440
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "SecItemShimOSX_64bit_only",
+      "id": "SecItemShimOSX_64bit_only::@8172f52ccff120d457e1",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/security/OSX/sec/Security",
+      "build_directory": "src/external/security/OSX/sec/Security",
+      "default_all": true,
+      "compile_entries": 1,
+      "artifacts": [
+        {
+          "path": "src/external/security/OSX/sec/Security/CMakeFiles/SecItemShimOSX_64bit_only.dir/SecItemRateLimit.m.o",
+          "exists": true,
+          "bytes": 13592
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "SecOtrOSX",
+      "id": "SecOtrOSX::@8172f52ccff120d457e1",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/security/OSX/sec/Security",
+      "build_directory": "src/external/security/OSX/sec/Security",
+      "default_all": true,
+      "compile_entries": 9,
+      "artifacts": [
+        {
+          "path": "src/external/security/OSX/sec/Security/libSecOtrOSX.a",
+          "exists": true,
+          "bytes": 120224
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "SecTrustOSX",
+      "id": "SecTrustOSX::@8172f52ccff120d457e1",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/security/OSX/sec/Security",
+      "build_directory": "src/external/security/OSX/sec/Security",
+      "default_all": true,
+      "compile_entries": 16,
+      "artifacts": [
+        {
+          "path": "src/external/security/OSX/sec/Security/libSecTrustOSX.a",
+          "exists": true,
+          "bytes": 749752
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "SecureObjectSyncFramework",
+      "id": "SecureObjectSyncFramework::@b3db941873b69782e704",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/security/keychain/SecureObjectSync",
+      "build_directory": "src/external/security/keychain/SecureObjectSync",
+      "default_all": true,
+      "compile_entries": 24,
+      "artifacts": [
+        {
+          "path": "src/external/security/keychain/SecureObjectSync/libSecureObjectSyncFramework.a",
+          "exists": true,
+          "bytes": 394712
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "SecureObjectSyncServer",
+      "id": "SecureObjectSyncServer::@b3db941873b69782e704",
+      "type": "STATIC_LIBRARY",
+      "source_directory": "src/external/security/keychain/SecureObjectSync",
+      "build_directory": "src/external/security/keychain/SecureObjectSync",
+      "default_all": true,
+      "compile_entries": 58,
+      "artifacts": [
+        {
+          "path": "src/external/security/keychain/SecureObjectSync/libSecureObjectSyncServer.a",
+          "exists": true,
+          "bytes": 1405680
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "SecurityFoundation",
+      "id": "SecurityFoundation::@1659b4c460f9924f6188",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/frameworks/SecurityFoundation",
+      "build_directory": "src/frameworks/SecurityFoundation",
+      "default_all": true,
+      "compile_entries": 161,
+      "artifacts": [
+        {
+          "path": "src/frameworks/SecurityFoundation/SecurityFoundation",
+          "exists": true,
+          "bytes": 327696
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/SecurityFoundation.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/Frameworks/SecurityFoundation.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "SecurityTokend",
+      "id": "SecurityTokend::@e726ebb0c1f0bffa59a1",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/SecurityTokend",
+      "build_directory": "src/external/SecurityTokend",
+      "default_all": true,
+      "compile_entries": 5,
+      "artifacts": [
+        {
+          "path": "src/external/SecurityTokend/SecurityTokend",
+          "exists": true,
+          "bytes": 121680
+        }
+      ],
+      "install": {
+        "destinations": [
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/SecurityTokend.framework/Versions/A"
+          },
+          {
+            "backtrace": 4,
+            "path": "libexec/darling/System/Library/PrivateFrameworks/SecurityTokend.framework/Versions/A"
+          }
+        ],
+        "prefix": {
+          "path": "/usr"
+        }
+      }
+    },
+    {
+      "name": "Security_firstpass_lipo",
+      "id": "Security_firstpass_lipo::@e4fd664c792ea6e0f601",
+      "type": "UTILITY",
+      "source_directory": "src/external/security/OSX",
+      "build_directory": "src/external/security/OSX",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [],
+      "install": null
+    },
+    {
+      "name": "Security_lipo",
+      "id": "Security_lipo::@e4fd664c792ea6e0f601",
+      "type": "UTILITY",
+      "source_directory": "src/external/security/OSX",
+      "build_directory": "src/external/security/OSX",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [],
+      "install": null
+    },
+    {
+      "name": "Security_obj",
+      "id": "Security_obj::@e4fd664c792ea6e0f601",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/security/OSX",
+      "build_directory": "src/external/security/OSX",
+      "default_all": true,
+      "compile_entries": 26,
+      "artifacts": [
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/lib/dummy.cpp.o",
+          "exists": true,
+          "bytes": 208
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/sec/Security/SecFramework.c.o",
+          "exists": true,
+          "bytes": 2400
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/sec/Security/SecSharedCredential.c.o",
+          "exists": true,
+          "bytes": 5552
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/sec/ipc/client.c.o",
+          "exists": true,
+          "bytes": 22424
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/sec/ipc/client_endpoint.m.o",
+          "exists": true,
+          "bytes": 15688
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/utilities/SecCoreAnalytics.m.o",
+          "exists": true,
+          "bytes": 9792
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/utilities/SecKnownFilePaths.m.o",
+          "exists": true,
+          "bytes": 1984
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/utilities/SecPaddingConfigurations.c.o",
+          "exists": true,
+          "bytes": 1168
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/Analytics/Clients/LocalKeychainAnalytics.m.o",
+          "exists": true,
+          "bytes": 20976
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/experiment/SecExperiment.m.o",
+          "exists": true,
+          "bytes": 38000
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/keychain/SigninMetrics/OctagonSignPosts.m.o",
+          "exists": true,
+          "bytes": 2952
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/keychain/ckks/CKKSControl.m.o",
+          "exists": true,
+          "bytes": 32416
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/keychain/ckks/CKKSControlProtocol.m.o",
+          "exists": true,
+          "bytes": 728
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/keychain/escrowrequest/EscrowRequestXPCProtocol.m.o",
+          "exists": true,
+          "bytes": 3528
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/keychain/escrowrequest/Framework/SecEscrowRequest.m.o",
+          "exists": true,
+          "bytes": 29768
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/keychain/ot/OTClique.m.o",
+          "exists": true,
+          "bytes": 72208
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/keychain/ot/OTConstants.m.o",
+          "exists": true,
+          "bytes": 15080
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/keychain/ot/OTControl.m.o",
+          "exists": true,
+          "bytes": 45912
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/keychain/ot/OTControlProtocol.m.o",
+          "exists": true,
+          "bytes": 728
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/keychain/ot/OTDefines.m.o",
+          "exists": true,
+          "bytes": 1592
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/keychain/ot/OTJoiningConfiguration.m.o",
+          "exists": true,
+          "bytes": 14368
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/protocol/SecProtocol.c.o",
+          "exists": true,
+          "bytes": 104168
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/protocol/SecProtocolConfiguration.m.o",
+          "exists": true,
+          "bytes": 14128
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/protocol/SecProtocolHelper.m.o",
+          "exists": true,
+          "bytes": 12632
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/protocol/SecProtocolTypes.m.o",
+          "exists": true,
+          "bytes": 30864
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_obj.dir/__/darling/src/version.c.o",
+          "exists": true,
+          "bytes": 624
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "Security_x86_64",
+      "id": "Security_x86_64::@e4fd664c792ea6e0f601",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/security/OSX",
+      "build_directory": "src/external/security/OSX",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/security/OSX/Security_x86_64",
+          "exists": true,
+          "bytes": 5892912
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "Security_x86_64_firstpass",
+      "id": "Security_x86_64_firstpass::@e4fd664c792ea6e0f601",
+      "type": "SHARED_LIBRARY",
+      "source_directory": "src/external/security/OSX",
+      "build_directory": "src/external/security/OSX",
+      "default_all": true,
+      "compile_entries": 0,
+      "artifacts": [
+        {
+          "path": "src/external/security/OSX/libSecurity_x86_64_firstpass.dylib",
+          "exists": true,
+          "bytes": 6624496
+        }
+      ],
+      "install": null
+    },
+    {
+      "name": "Security_x86_64_only_stuff",
+      "id": "Security_x86_64_only_stuff::@e4fd664c792ea6e0f601",
+      "type": "OBJECT_LIBRARY",
+      "source_directory": "src/external/security/OSX",
+      "build_directory": "src/external/security/OSX",
+      "default_all": true,
+      "compile_entries": 11,
+      "artifacts": [
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_x86_64_only_stuff.dir/sec/Security/SecSharedCredential.m.o",
+          "exists": true,
+          "bytes": 16600
+        },
+        {
+          "path": "src/external/security/OSX/CMakeFiles/Security_x86_64_only_stuff.dir/__/Analytics/Clients/SOSAnalytics.m.o",
+          "exists": true,
+          "bytes": 6392
+        },
+        {

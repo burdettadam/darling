@@ -1,0 +1,18 @@
+{
+  "source_commit": "134cc530f87754ef98b009ed2a2215689ab4a390",
+  "changed_provider_files": [
+    "CMakeLists.txt"
+  ],
+  "root_test": "tests/guest-certificate-archive.py",
+  "baseline_objects": 310,
+  "focused_tests": 5,
+  "focused_seconds": 35.988,
+  "focused_result": "PASS",
+  "baseline_result": "native310 matched; missing system metadata rejected",
+  "directory_before_result": "negative discriminator failed because wrong-kind candidate was silently excluded",
+  "initial_run_note": "Five producer cases passed; inherited unittest discovery also ran71 unrelated fixture cases. One unrelated copy-mode fixture failed because the recorder intentionally filtered its environment. Original output retained; suite discovery now explicitly selects only CertificateArchive.",
+  "generator_implementation": "unchanged opaque executable; not inspected",
+  "claims": "packaging, policy, selection, snapshot, and dependency behavior only; no guest execution or trust-semantic qualification",
+  "original_commands": 826,
+  "original_logs": 826
+}

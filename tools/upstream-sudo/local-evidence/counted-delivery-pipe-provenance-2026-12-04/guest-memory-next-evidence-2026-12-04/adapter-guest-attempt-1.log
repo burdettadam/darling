@@ -1,0 +1,9 @@
+FAIL: guest delivery reports actual copied positional bytes after one source RPC (errno 1)
+FAIL: guard-page guest delivery returns a positive short prefix without rereading or retrying (errno 1)
+FAIL: only actual source bytes are delivered even when the requested span reaches a guard (errno 1)
+FAIL: an inaccessible guest page returns EFAULT after one admitted positional operation (errno 1)
+FAIL: an unmapped guest page returns EFAULT without unsafe native fallback (errno 1)
+FAIL: a read-only guest page remains unchanged on failed delivery (errno 1)
+FAIL: guest accessibility is used at delivery time after the source reply, never pre-probed (errno 1)
+FAIL: a mapping revoked during the source RPC is handled by fault-safe delivery (errno 1)
+dormant readonly adapter: 102 checks, 8 failures

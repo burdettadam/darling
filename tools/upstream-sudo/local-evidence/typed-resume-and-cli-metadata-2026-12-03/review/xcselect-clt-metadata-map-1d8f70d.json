@@ -1,0 +1,707 @@
+{
+  "actual_size_limits": {
+    "authority_records": {
+      "depth": 64,
+      "namespace_edges": 4096,
+      "native_handle_bytes": 256,
+      "record_bytes": 4194304,
+      "relative_path_bytes": 4096,
+      "unique_objects_including_root": 1024
+    },
+    "descriptor_retention": "Reader keeps per-path pins including aliases and metadata; authority keeps object descriptors too. Alias groups reduce the object bound, not all per-path FD cost. Exhaustion remains an error, not a reason to weaken identity checks.",
+    "image_language": {
+      "catalogs": 128,
+      "entries": 4096,
+      "file_payload_bytes": 1073741824,
+      "generation_manifest_bytes": 32768,
+      "metadata_bytes": 67108864,
+      "publisher_depth": 64,
+      "publisher_path_bytes": 4095,
+      "total_payload_bytes": 17179869184
+    },
+    "implication": "Even full metadata coverage does not establish whole normal-image authority admission. Measure final physical entries, genuine alias groups, byte totals and descriptor needs, then separately design and validate any capacity change; do not raise bounds or invent aliases in this unit.",
+    "observed_rlimit_nofile": [
+      16384,
+      16384
+    ],
+    "reader_preflight": "objects=entries+1-sum(alias_group_size-1); reject E2BIG if objects>1024 or entries>4096 before native key capture/store creation."
+  },
+  "boundaries": [
+    "No repository edits, source fetches, build/install, guest execution, native privilege or hosted CI.",
+    "No held libkqueue/StackPool implementation or restricted implementation source was read.",
+    "This is a producer ownership map and implementation plan, not complete-image or runtime qualification."
+  ],
+  "current_catalogs": {
+    "count": 523,
+    "files": [
+      {
+        "bytes": 2760,
+        "component": "cli",
+        "count": 26,
+        "coverage": "partial",
+        "path": "/workspace/scratch/77906fa79d60/normal-cli-build/guest-metadata/cli.json",
+        "runtime_admitted": false,
+        "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/configured-catalogs/cli.json",
+        "sha256": "157f8546155a0e094c36a9423eef91163264096f20c487d3bef3052befc2a8aa"
+      },
+      {
+        "bytes": 53760,
+        "component": "cli_gui_common",
+        "count": 377,
+        "coverage": "partial",
+        "path": "/workspace/scratch/77906fa79d60/normal-cli-build/guest-metadata/cli_gui_common.json",
+        "runtime_admitted": false,
+        "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/configured-catalogs/cli_gui_common.json",
+        "sha256": "190b3b3bc35be685d8968e7fa4cc1dbce246c0a56b703ecfe664b86ce9f425ea"
+      },
+      {
+        "bytes": 10284,
+        "component": "core",
+        "count": 99,
+        "coverage": "partial",
+        "path": "/workspace/scratch/77906fa79d60/normal-cli-build/guest-metadata/core.json",
+        "runtime_admitted": false,
+        "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/configured-catalogs/core.json",
+        "sha256": "3097439e672ba04e8f707d3b1428c3ee77f8a59961b2409ab3beefebb66f6eb0"
+      },
+      {
+        "bytes": 397,
+        "component": "core_native",
+        "count": 3,
+        "coverage": "partial",
+        "path": "/workspace/scratch/77906fa79d60/normal-cli-build/guest-metadata/core_native.json",
+        "runtime_admitted": false,
+        "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/configured-catalogs/core_native.json",
+        "sha256": "70c1a3fd921759a46e977c6d7d11b6860a1ea72e144f329dbbcd9cd6acabd336"
+      },
+      {
+        "bytes": 2637,
+        "component": "system",
+        "count": 18,
+        "coverage": "partial",
+        "path": "/workspace/scratch/77906fa79d60/normal-cli-build/guest-metadata/system.json",
+        "runtime_admitted": false,
+        "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/configured-catalogs/system.json",
+        "sha256": "b1b96ee0e2b635eae0439e1e758952baa4c660cee05ad137a12675650b709645"
+      }
+    ],
+    "no_full_install_or_image_complete_claim": true,
+    "types": {
+      "directory": 229,
+      "file": 147,
+      "symlink": 147
+    },
+    "unique": 523
+  },
+  "darling_clt_follow_on": {
+    "current_root_owner": "core already owns Library only; none of the4 descendant parents is declared.",
+    "guest_cctools": {
+      "additional_library": "usr/lib/system/libmacho.dylib remains unauthored; existing core usr/lib/system owns ancestors",
+      "clt_executables": 21,
+      "component": "core",
+      "duplicate": "segedit.1 appears twice in existing selected MISC_MAN1; resolve that concrete repeated install/author list before using strict per-entry declaration loops; keep global duplicate errors.",
+      "man_policy": "0:0/0644 under already core-owned usr/share/man/man1",
+      "man_records": 19,
+      "names": [
+        "otool",
+        "lipo",
+        "strings",
+        "size",
+        "checksyms",
+        "indr",
+        "strip",
+        "segedit",
+        "cmpdylib",
+        "pagestuff",
+        "redo_prebinding",
+        "seg_addr_table",
+        "check_dylib",
+        "seg_hack",
+        "install_name_tool",
+        "codesign_allocate",
+        "ctf_insert",
+        "bitcode_strip",
+        "nm",
+        "libtool",
+        "vtool"
+      ],
+      "policy": "0:0/0755",
+      "unique_man_paths": 18
+    },
+    "native_cctools": {
+      "component": "core_native",
+      "cross_build_caveat": "Current normal profile is native. The cross-build branch creates host tools separately and has no matching installed ld rule in that branch; authoring must follow actual selection rather than declaring ld unconditionally.",
+      "install_rule": "cctools/ld64/src/CMakeLists.txt:115 install(PROGRAMS $<TARGET_FILE:${APPLE_TARGET_TRIPLET_PRIMARY}-ld> RENAME ld)",
+      "installed_output": "Library/Developer/DarlingCLT/usr/bin/ld",
+      "new_policy": "0:0/0755",
+      "not_installed": [
+        "native ar",
+        "native ranlib",
+        "native lipo",
+        "native install_name_tool_host"
+      ]
+    },
+    "next_coherent_owner_choice": "Centralize the4 shared parents under core with actual directory installs. Keep child ownership at the explicit selected producers. Coordinate pinned external cctools/cctools-port/dtrace producer updates separately; do not invent generic registration of unknown install outputs.",
+    "other_selected_clt_consumer": {
+      "component": "cli",
+      "path": "Library/Developer/DarlingCLT/usr/bin/usdtheadergen",
+      "policy": "0:0/0755",
+      "source": "src/external/dtrace/CMakeLists.txt:200"
+    },
+    "proposed_core_parents": [
+      {
+        "component": "core",
+        "gid": 0,
+        "mode": "0755",
+        "path": "Library/Developer",
+        "type": "directory",
+        "uid": 0
+      },
+      {
+        "component": "core",
+        "gid": 0,
+        "mode": "0755",
+        "path": "Library/Developer/DarlingCLT",
+        "type": "directory",
+        "uid": 0
+      },
+      {
+        "component": "core",
+        "gid": 0,
+        "mode": "0755",
+        "path": "Library/Developer/DarlingCLT/usr",
+        "type": "directory",
+        "uid": 0
+      },
+      {
+        "component": "core",
+        "gid": 0,
+        "mode": "0755",
+        "path": "Library/Developer/DarlingCLT/usr/bin",
+        "type": "directory",
+        "uid": 0
+      }
+    ],
+    "reason_separate": "Shared physical parent ownership crosses root, cli, core and native core producers and pinned external repositories.",
+    "root_producer": {
+      "component": "cli",
+      "directory_install": "Library/Developer/DarlingCLT",
+      "new_file_policy": "0:0/0755",
+      "output": "Library/Developer/DarlingCLT/usr/bin/xcrun",
+      "source": "src/clt/CMakeLists.txt",
+      "target": "xcrun_clt"
+    }
+  },
+  "explicit_duplicate_destinations": {
+    "/usr/libexec/darling/usr/bin/gzip": [
+      {
+        "component": "cli",
+        "destination": "/usr/libexec/darling/usr/bin/gzip",
+        "excludes_all": false,
+        "optional": false,
+        "origin": [
+          {
+            "command": "install",
+            "file": "src/external/file_cmds/CMakeLists.txt",
+            "line": 66
+          },
+          {
+            "file": "src/external/file_cmds/CMakeLists.txt"
+          }
+        ],
+        "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/gzip",
+        "source_exists": false,
+        "target_id": "gzip::@a6681abb4fb417e1c5d6",
+        "type": "target"
+      },
+      {
+        "component": "cli",
+        "destination": "/usr/libexec/darling/usr/bin/gzip",
+        "excludes_all": false,
+        "optional": false,
+        "origin": [
+          {
+            "command": "install",
+            "file": "src/external/file_cmds/CMakeLists.txt",
+            "line": 84
+          },
+          {
+            "file": "src/external/file_cmds/CMakeLists.txt"
+          }
+        ],
+        "source": "/workspace/scratch/77906fa79d60/normal-cli-build/src/external/file_cmds/gzip",
+        "source_exists": false,
+        "target_id": "gzip::@a6681abb4fb417e1c5d6",
+        "type": "target"
+      }
+    ],
+    "/usr/libexec/darling/usr/share/man/man1/segedit.1": [
+      {
+        "component": "core",
+        "destination": "/usr/libexec/darling/usr/share/man/man1/segedit.1",
+        "excludes_all": false,
+        "optional": false,
+        "origin": [
+          {
+            "command": "install",
+            "file": "src/external/cctools/man/CMakeLists.txt",
+            "line": 21
+          },
+          {
+            "file": "src/external/cctools/man/CMakeLists.txt"
+          }
+        ],
+        "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cctools/man/segedit.1",
+        "source_exists": true,
+        "target_id": null,
+        "type": "file"
+      },
+      {
+        "component": "core",
+        "destination": "/usr/libexec/darling/usr/share/man/man1/segedit.1",
+        "excludes_all": false,
+        "optional": false,
+        "origin": [
+          {
+            "command": "install",
+            "file": "src/external/cctools/man/CMakeLists.txt",
+            "line": 21
+          },
+          {
+            "file": "src/external/cctools/man/CMakeLists.txt"
+          }
+        ],
+        "source": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cctools/man/segedit.1",
+        "source_exists": true,
+        "target_id": null,
+        "type": "file"
+      }
+    ]
+  },
+  "inventory": {
+    "bytes": 4521662,
+    "path": "/workspace/scratch/77906fa79d60/normal-cli-build-evidence/configured-inventory-1d8f70d.json",
+    "profile": {
+      "COMPONENTS": "cli",
+      "ENABLE_METAL": false,
+      "SWIFT_TOOLCHAIN": false,
+      "architecture": "x86_64",
+      "build_type": "Release",
+      "install_prefix": "/usr",
+      "selected_families": [
+        "cli",
+        "system",
+        "core"
+      ]
+    },
+    "selected_path_count": 148,
+    "selected_paths": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/selected-install-paths.json",
+    "selected_source_destination_component_type_mapping_unchanged_from_8abd": true,
+    "sha256": "0893b172639e612e64bb9b76c2c3309f7722bad2286e8f07662d5ec2141041a9",
+    "summary": {
+      "actual_installed_files": 0,
+      "artifact_entries": 4674,
+      "compile_entries": 15128,
+      "complete_installed_tree_inventory": false,
+      "configured_targets": 1210,
+      "default_all_targets": 1208,
+      "explicit_file_target_install_entries": 2321,
+      "generated_compile_entries": 143,
+      "install_directory_rules": 19,
+      "install_rules": 2297,
+      "installer_components": {
+        "cli": 1110,
+        "cli_gui_common": 428,
+        "cli_python_common": 32,
+        "core": 346,
+        "core_native": 21,
+        "system": 360
+      },
+      "installer_types": {
+        "code": 324,
+        "cxxModuleBmi": 736,
+        "directory": 19,
+        "file": 446,
+        "script": 7,
+        "target": 765
+      },
+      "missing_nongenerated_compile_paths": 0,
+      "nondefault_targets": [
+        "uninstall",
+        "xcproj_symlinks"
+      ],
+      "opaque_install_code_rules": 324,
+      "opaque_install_script_rules": 7,
+      "present_artifact_paths": 27,
+      "present_explicit_install_sources": 1400,
+      "target_types": {
+        "EXECUTABLE": 611,
+        "OBJECT_LIBRARY": 127,
+        "SHARED_LIBRARY": 317,
+        "STATIC_LIBRARY": 133,
+        "UTILITY": 22
+      },
+      "unique_artifact_paths": 4674,
+      "unique_explicit_file_target_destinations": 2319,
+      "unique_nongenerated_compile_paths": 13984
+    }
+  },
+  "kind": "normal-cli-next-metadata-family-map",
+  "normal_installed_stage_gates": [
+    "Current exact1d8 configure inventory has2321 file/target entries at2319destinations,19directory rules,324code rules and7script rules; none is a complete installed tree census.",
+    "The full selected artifact build is in progress in another lane. This assessment did not configure, build or install anything.",
+    "Use a fresh private absolute DESTDIR with configured/usr; clear CMAKE_INSTALL_MODE/CMAKE_INSTALL_ALWAYS, do not override prefix or strip on first stage. The1d8 setcap guard now skips staging and the shutdown callback was already staged-safe.",
+    "Observe the full physical lower and catalog directory after actual installation, including code-created literal aliases, directory sources, optional/generated payloads and actual hard-link topology; unknown outputs must remain errors.",
+    "Existing native staged setuid/setgid modes are not guest ownership policy. clt_install.py is copied as payload only; running it would download and invoke a separate guest package installer and is not part of this metadata unit.",
+    "Normal root currently finalizes partial catalogs and payload manifests only; it does not call darling_generate_guest_image_declarations or create a complete-image envelope. Exact authoring/root/component/alias plan and full-tree verification remain separate gates.",
+    "A raw DESTDIR lower is not a published generation. Completion and the ordinary development publisher must establish exact tree+metadata membership and its copied0700directory/0600regular-file generation layout before the typed reader can accept it.",
+    "Prior raw unfiltered directory-source scan found8983nodes/840symlinks; this is a warning to measure installed size, not a count of the final selected image."
+  ],
+  "recommended_next_unit": {
+    "already_authored": "usr/lib/libxcselect.dylib via darling_install_guest_dylib; retain unchanged",
+    "component": "cli",
+    "exact_records": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/proposed-xcselect-declarations.json",
+    "existing_ancestor_owner": "core owns usr, usr/bin, usr/libexec and usr/libexec/darling; no new parent declaration needed",
+    "implementation": [
+      "Declare each named shim at add_shim using OUTPUT_NAME name rather than target name_shim, explicit0:0/0755 and cli component, beside its actual target install.",
+      "Declare xcrun, xcode-select and clt_install.py with explicit0:0/0755 and preserve their target/PROGRAMS installation forms.",
+      "Keep existing literal cc->clang and c++->clang++ links and author0:0/0777 cli records; do not implement the nearby TODO or convert llvm-g++/llvm-gcc shim executables into links.",
+      "Preserve the existing selected CLI block and library helper. Add exact producer plus clt_install.py to focused source receipts."
+    ],
+    "meaningful_controls": [
+      "Use actual producer install rules, shim function and named calls, with shared tiny native compile inputs replacing only Mach-O target/dependency work; never run an installed shim or clt_install.py.",
+      "Verify all actual output basenames, both literal links, component exclusion, exact script/binary payloads and independent native modes after source mode changes.",
+      "Exercise duplicate/unknown output refusal and missing-core-ancestor completion refusal; retain existing libxcselect coverage. Use the bounded private fixture only as an installation-contract fixture.",
+      "Overlay new driver onto exact predecessor source to demonstrate105 missing records; preserve observations and hash actual fixture inputs."
+    ],
+    "name": "xcselect existing tools, shims, installer payload and literal aliases",
+    "new_declarations": 105,
+    "production_file": "src/xcselect/CMakeLists.txt",
+    "regular_files": 103,
+    "shim_groups": {
+      "0": [
+        "BuildStrings",
+        "CpMac",
+        "DeRez",
+        "GetFileInfo",
+        "MergePef",
+        "MvMac",
+        "ResMerger",
+        "Rez",
+        "RezDet",
+        "RezWack",
+        "SetFile",
+        "SplitForks",
+        "UnRezWack",
+        "ar",
+        "as",
+        "asa",
+        "bison",
+        "clang",
+        "clang++",
+        "cmpdylib",
+        "codesign_allocate",
+        "cpp",
+        "ctags",
+        "ctf_insert",
+        "dsymutil",
+        "dwarfdump",
+        "flex",
+        "flex++",
+        "g++",
+        "gatherheaderdoc",
+        "gcc",
+        "gcov",
+        "git",
+        "git-cvsserver",
+        "git-receive-pack",
+        "git-shell",
+        "git-upload-archive",
+        "git-upload-pack",
+        "gm4",
+        "gnumake",
+        "gperf",
+        "hdxml2manxml",
+        "headerdoc2html",
+        "indent",
+        "install_name_tool",
+        "ld",
+        "lex",
+        "libtool",
+        "lipo",
+        "lldb",
+        "llvm-g++",
+        "llvm-gcc",
+        "lorder",
+        "m4",
+        "make",
+        "mig",
+        "mkdep",
+        "nasm",
+        "ndisasm",
+        "nm",
+        "nmedit",
+        "objdump",
+        "otool",
+        "pagestuff",
+        "ranlib",
+        "rebase",
+        "redo_prebinding",
+        "resolveLinks",
+        "rpcgen",
+        "segedit",
+        "size",
+        "strings",
+        "strip",
+        "svn",
+        "svnadmin",
+        "svndumpfilter",
+        "svnlook",
+        "svnserve",
+        "svnsync",
+        "svnversion",
+        "swift",
+        "swiftc",
+        "unifdef",
+        "unifdefall",
+        "xml2man",
+        "yacc"
+      ],
+      "1": [
+        "agvtool",
+        "desdp",
+        "genstrings",
+        "ibtool",
+        "ictool",
+        "instruments",
+        "iprofiler",
+        "opendiff",
+        "sdef",
+        "sdp",
+        "xcodebuild",
+        "xcscontrol",
+        "xcsdiagnose",
+        "xed"
+      ]
+    },
+    "symlinks": 2
+  },
+  "root_predecessor": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "selected_external_pins": {
+    "cctools": "8777b6dc7c4de87087c028e17db075795b3684d3",
+    "cctools-port": "07b437a8f9105f697db95460589bfb3b2cf54a2a",
+    "dtrace": "fd2a404c772e8ce1d29f210032e9831fa845f688"
+  },
+  "server_predecessor": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+  "source_evidence": [
+    {
+      "bytes": 27435,
+      "commit": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "path": "CMakeLists.txt",
+      "repository": "/workspace/scratch/8c7f57c41726/darling",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/root/CMakeLists.txt",
+      "sha256": "edcd1be7f8ca4420e4750e1c9980d64f871c13fbadecc60bb49d53354966d0ac"
+    },
+    {
+      "bytes": 26089,
+      "commit": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "path": "src/CMakeLists.txt",
+      "repository": "/workspace/scratch/8c7f57c41726/darling",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/root/src/CMakeLists.txt",
+      "sha256": "e31618bd83768f6a74531d572f9a139762bb3974a467e2dfc73a365f461d8322"
+    },
+    {
+      "bytes": 2449,
+      "commit": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "path": "src/xcselect/CMakeLists.txt",
+      "repository": "/workspace/scratch/8c7f57c41726/darling",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/root/src/xcselect/CMakeLists.txt",
+      "sha256": "fad085ad30adaa3061cd20505c0a5bb5b26a4bc552a9ef587b92c6de92087a4b"
+    },
+    {
+      "bytes": 4656,
+      "commit": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "path": "src/xcselect/clt_install.py",
+      "repository": "/workspace/scratch/8c7f57c41726/darling",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/root/src/xcselect/clt_install.py",
+      "sha256": "f8efedfed8c7b87101b2607c5ba6cf4783049d457b14aef06f39dc8bac48dfb1"
+    },
+    {
+      "bytes": 307,
+      "commit": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "path": "src/clt/CMakeLists.txt",
+      "repository": "/workspace/scratch/8c7f57c41726/darling",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/root/src/clt/CMakeLists.txt",
+      "sha256": "5f2094aa8eef647a69221c0b2af58db91f36a6f1b2f423f62508d87d62175942"
+    },
+    {
+      "bytes": 57,
+      "commit": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "path": "src/lib/CMakeLists.txt",
+      "repository": "/workspace/scratch/8c7f57c41726/darling",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/root/src/lib/CMakeLists.txt",
+      "sha256": "fec371b633958409ac484a2a249806e7d3c32504629e5f16a1bb6d108d423b8a"
+    },
+    {
+      "bytes": 1180,
+      "commit": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "path": "src/launchd/CMakeLists.txt",
+      "repository": "/workspace/scratch/8c7f57c41726/darling",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/root/src/launchd/CMakeLists.txt",
+      "sha256": "e716db5f9d32dc6e5b23f813809b01b8552544b8f8d70ff640910e52dfb9bfbc"
+    },
+    {
+      "bytes": 2509,
+      "commit": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "path": "cmake/InstallSymlink.cmake",
+      "repository": "/workspace/scratch/8c7f57c41726/darling",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/root/cmake/InstallSymlink.cmake",
+      "sha256": "e0aab9c2a4380df4cf49f94fde4bc48c203619a57de7b939cdc536bafeb3fcd5"
+    },
+    {
+      "bytes": 18619,
+      "commit": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "path": "cmake/darling_guest_metadata.cmake",
+      "repository": "/workspace/scratch/8c7f57c41726/darling",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/root/cmake/darling_guest_metadata.cmake",
+      "sha256": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730"
+    },
+    {
+      "bytes": 11149,
+      "commit": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "path": "cmake/darling_complete_image.cmake",
+      "repository": "/workspace/scratch/8c7f57c41726/darling",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/root/cmake/darling_complete_image.cmake",
+      "sha256": "c2f1d4872029bd46849466b5824fe5fa9a2e0142f77d8eccf295621b1314d599"
+    },
+    {
+      "bytes": 15160,
+      "commit": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "path": "cmake/guest-metadata-payloads.py",
+      "repository": "/workspace/scratch/8c7f57c41726/darling",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/root/cmake/guest-metadata-payloads.py",
+      "sha256": "02de27eb5aa8c587412c87d5afa41280199c118edb4bd61f3bc054901f454151"
+    },
+    {
+      "bytes": 1099,
+      "commit": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "path": "cmake/setcap.cmake",
+      "repository": "/workspace/scratch/8c7f57c41726/darling",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/root/cmake/setcap.cmake",
+      "sha256": "fd52f7ad0079865f4f1af4c09771862d2f267a9417bb1f93b8cb4db28f3b5a03"
+    },
+    {
+      "bytes": 18161,
+      "commit": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "path": "tools/install/complete-image-envelope.py",
+      "repository": "/workspace/scratch/8c7f57c41726/darling",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/root/tools/install/complete-image-envelope.py",
+      "sha256": "d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2"
+    },
+    {
+      "bytes": 49227,
+      "commit": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+      "path": "tools/install/publish-image-generation.py",
+      "repository": "/workspace/scratch/8c7f57c41726/darling",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/root/tools/install/publish-image-generation.py",
+      "sha256": "8cb6313140c7b11092d3d488538b95288f1156af4913c9022d9d1f305fe608ff"
+    },
+    {
+      "bytes": 3650,
+      "commit": "07b437a8f9105f697db95460589bfb3b2cf54a2a",
+      "path": "cctools/ld64/src/CMakeLists.txt",
+      "repository": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cctools-port",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/cctools-port/cctools/ld64/src/CMakeLists.txt",
+      "sha256": "2d4bcb3287f895c3a539bbf2d3299888e858d5a0b4f8ce171ff2397b07935df8"
+    },
+    {
+      "bytes": 1820,
+      "commit": "07b437a8f9105f697db95460589bfb3b2cf54a2a",
+      "path": "cctools/ar/CMakeLists.txt",
+      "repository": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cctools-port",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/cctools-port/cctools/ar/CMakeLists.txt",
+      "sha256": "c749e05f0b02bafa30c3723134b0d8f7edaa3403f629948170ee39ad40d1c423"
+    },
+    {
+      "bytes": 2849,
+      "commit": "07b437a8f9105f697db95460589bfb3b2cf54a2a",
+      "path": "cctools/misc/CMakeLists.txt",
+      "repository": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cctools-port",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/cctools-port/cctools/misc/CMakeLists.txt",
+      "sha256": "bf0d67d2ac02e13d4d647de80d3d9de9d367dda9c09d8dbd371cd2320bb836d9"
+    },
+    {
+      "bytes": 326,
+      "commit": "8777b6dc7c4de87087c028e17db075795b3684d3",
+      "path": "CMakeLists.txt",
+      "repository": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cctools",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/cctools/CMakeLists.txt",
+      "sha256": "aa4e6af4e12f820abad3c3eb5821201b881a2431f0e0c69beb12363371efd03e"
+    },
+    {
+      "bytes": 1228,
+      "commit": "8777b6dc7c4de87087c028e17db075795b3684d3",
+      "path": "misc/CMakeLists.txt",
+      "repository": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cctools",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/cctools/misc/CMakeLists.txt",
+      "sha256": "db9bb72d0c49d22e0dcdadeefbbbdf69b5d5f9cabadad675c32ccca25e863793"
+    },
+    {
+      "bytes": 1313,
+      "commit": "8777b6dc7c4de87087c028e17db075795b3684d3",
+      "path": "man/CMakeLists.txt",
+      "repository": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cctools",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/cctools/man/CMakeLists.txt",
+      "sha256": "d1dc9798aa1dd82349a1347bf6be5bbefede31297935b2f9a5a5dba3c8fefbae"
+    },
+    {
+      "bytes": 454,
+      "commit": "8777b6dc7c4de87087c028e17db075795b3684d3",
+      "path": "otool/CMakeLists.txt",
+      "repository": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cctools",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/cctools/otool/CMakeLists.txt",
+      "sha256": "ed7263545437065a9aece3c84de147adecb40495483e63d946e752725bef1ab6"
+    },
+    {
+      "bytes": 799,
+      "commit": "8777b6dc7c4de87087c028e17db075795b3684d3",
+      "path": "libmacho/CMakeLists.txt",
+      "repository": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/cctools",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/cctools/libmacho/CMakeLists.txt",
+      "sha256": "98cdc0232eed153cb34b9be4ddf437a7a1fd5f672b2aab678649de03c6eef652"
+    },
+    {
+      "bytes": 6102,
+      "commit": "fd2a404c772e8ce1d29f210032e9831fa845f688",
+      "path": "CMakeLists.txt",
+      "repository": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/dtrace",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/dtrace/CMakeLists.txt",
+      "sha256": "fbd4785f17986411b0271db9ba2d1414019a07ad4976afde168d0c5fd40681ef"
+    },
+    {
+      "bytes": 4286,
+      "commit": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+      "path": "internal-include/darlingserver/filesystem-records.hpp",
+      "repository": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/darlingserver/internal-include/darlingserver/filesystem-records.hpp",
+      "sha256": "9117b5dfb5503b2e19809e8205b79f6bd630a91a888f7664daafa8732aa27ac8"
+    },
+    {
+      "bytes": 10219,
+      "commit": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+      "path": "internal-include/darlingserver/guest-metadata.hpp",
+      "repository": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/darlingserver/internal-include/darlingserver/guest-metadata.hpp",
+      "sha256": "dd9c27dc2f2a5b2a16b55c6ffd86c415b3c8bb5d4d46168350b58a8d2d4f5340"
+    },
+    {
+      "bytes": 27304,
+      "commit": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+      "path": "src/image-generation.cpp",
+      "repository": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver",
+      "saved": "/workspace/scratch/77906fa79d60/xcselect-clt-metadata-evidence/source/darlingserver/src/image-generation.cpp",
+      "sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a"
+    }
+  ],
+  "status": "READ_ONLY_PLAN"
+}

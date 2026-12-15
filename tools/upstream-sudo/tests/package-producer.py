@@ -397,7 +397,8 @@ class CMakeProvider(unittest.TestCase):
         self.source, self.build = self.root / 'source', self.root / 'build'
         for name in ('cmake', 'src/tools', 'tools/upstream-sudo'):
             (self.source / name).mkdir(parents=True)
-        for name in ('cmake/darling_sudo_provider.cmake', 'src/tools/CMakeLists.txt',
+        for name in ('cmake/darling_sudo_provider.cmake', 'cmake/darling_guest_metadata.cmake',
+                     'src/tools/CMakeLists.txt',
                      'tools/upstream-sudo/install-package.cmake.in'):
             shutil.copyfile(ROOT / name, self.source / name)
         # This host fixture isolates CMake's producer choice and exit propagation.
@@ -409,6 +410,7 @@ class CMakeProvider(unittest.TestCase):
             'sys.exit(1 if (root/"reject").exists() else 0)\n')
         (self.source / 'CMakeLists.txt').write_text(
             'cmake_minimum_required(VERSION 3.13)\nproject(provider C)\n'
+            'include("${CMAKE_SOURCE_DIR}/cmake/darling_guest_metadata.cmake")\n'
             'set(COMPONENT_cli ON)\nset(COMPONENT_gui OFF)\n'
             'set(DARLING_ARCHS x86_64 CACHE STRING "Fixture architecture")\n'
             'add_library(CoreFoundation INTERFACE)\n'

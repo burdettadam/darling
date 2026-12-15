@@ -1,0 +1,91 @@
+{
+  "ci_checks": {
+    "build": {
+      "command": "python3 -I -B tools/upstream-sudo/server-startup/test-build.py",
+      "elapsed_seconds": 0.947,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 9
+    },
+    "coordinator": {
+      "assertions": 71,
+      "command": "timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-composefs-coordinator.sh",
+      "failed": 0,
+      "passed": 71,
+      "scope": "Ordinary fixed-exec/child mechanics with a test-only static executable and model capture refusal."
+    },
+    "dependency": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-dependency-contract.py",
+      "elapsed_seconds": 0.156,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 11
+    },
+    "server": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py",
+      "elapsed_seconds": 0.015,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 11
+    },
+    "source-fd": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-source-fd-contract.py",
+      "elapsed_seconds": 0.42,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 19
+    },
+    "startup": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py",
+      "elapsed_seconds": 1.882,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 48
+    },
+    "startup-filesystem": {
+      "assertions": 18,
+      "command": "timeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-filesystem.sh",
+      "failed": 0,
+      "passed": 18,
+      "scope": "Ordinary owner/legacy/refusal controls; no successful protected capture is fabricated."
+    },
+    "vm": {
+      "command": "python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py",
+      "elapsed_seconds": 2.235,
+      "result": "OK",
+      "skipped": 0,
+      "tests": 27
+    }
+  },
+  "darwin_guest_qualified": false,
+  "executed_root": "1f767d92f792d30324a44c1cec70c79886b68338",
+  "failure": "The derived fixture did not inherit production-directory COMPILE_DEFINITIONS; DSERVER_SINGLE_THREADED was undeclared.",
+  "failure_stage": "native test fixture compilation",
+  "fixture_built": false,
+  "format": 1,
+  "host_report": {
+    "bytes": 1089,
+    "sha256": "ea30acc3051b37c1399304c4f1c40097c71edebc2bb199a2389ead73699f22cd"
+  },
+  "job_id": 145494981245,
+  "job_log": {
+    "bytes": 192151,
+    "sha256": "675ae5466f3661aa6a7090c134adad3974752ce59a1d035a19b6f87193c834f0"
+  },
+  "launchd_qualified": false,
+  "native_server_executed": false,
+  "next_correction": "Derive production directory definitions and compare effective compiler settings for every shared Server translation unit before compilation.",
+  "production_binary_hash_preserved": false,
+  "production_server_target_built_in_log": true,
+  "public_guest_syscalls": false,
+  "root_tree": "46ffe1906884ddfb4ef799a72453d75aa589f3ee",
+  "run_id": 47463646466,
+  "server_gitlink": "6cea720693d667e5ec55ab7be7a8c2b06beb0db1",
+  "status": "failed-before-vm",
+  "sudo_qualified": false,
+  "vm_started": false,
+  "workflow_metadata": {
+    "bytes": 2514,
+    "sha256": "b9bcaa4086221ea517cd06c96e6333d4fe966b64064832d6b115f4ff605d2f57"
+  }
+}

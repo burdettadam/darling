@@ -1,0 +1,274 @@
+PASS: explicit intended values parsed without native metadata
+PASS: empty partial catalog accepted
+PASS: declared directory ancestor accepted
+PASS: partial catalog creates no implicit ancestor record
+PASS: link target is literal data, never normalized
+PASS: printable JSON escapes preserve literal pathname bytes
+PASS: guest ID and mode upper boundaries accepted explicitly
+PASS: JSON whitespace accepted
+PASS: component grammar accepts package names
+PASS: CMake NOTFOUND suffix check is case-sensitive
+PASS: CMake NOTFOUND suffix check is case-sensitive
+PASS: empty JSON rejected atomically
+PASS: trailing JSON rejected
+PASS: trailing NUL rejected
+PASS: duplicate root field rejected
+PASS: duplicate entry field rejected
+PASS: missing root field rejected
+PASS: missing explicit UID rejected
+PASS: missing explicit GID rejected
+PASS: missing explicit mode rejected
+PASS: unknown root field rejected
+PASS: unknown entry field rejected
+PASS: unknown format rejected
+PASS: noninteger format rejected
+PASS: catalog cannot declare itself admitted
+PASS: literal suffix rejected
+PASS: unsupported complete coverage rejected
+PASS: unknown kind rejected
+PASS: invalid explicit UID rejected
+PASS: invalid explicit UID rejected
+PASS: invalid explicit UID rejected
+PASS: invalid explicit UID rejected
+PASS: invalid explicit UID rejected
+PASS: invalid explicit UID rejected
+PASS: invalid explicit UID rejected
+PASS: invalid explicit UID rejected
+PASS: invalid explicit UID rejected
+PASS: invalid explicit UID rejected
+PASS: invalid explicit mode rejected
+PASS: invalid explicit mode rejected
+PASS: invalid explicit mode rejected
+PASS: invalid explicit mode rejected
+PASS: invalid explicit mode rejected
+PASS: invalid physical name rejected
+PASS: invalid physical name rejected
+PASS: invalid physical name rejected
+PASS: invalid physical name rejected
+PASS: invalid physical name rejected
+PASS: invalid physical name rejected
+PASS: invalid physical name rejected
+PASS: invalid physical name rejected
+PASS: invalid physical name rejected
+PASS: invalid physical name rejected
+PASS: invalid physical name rejected
+PASS: invalid physical name rejected
+PASS: invalid physical name rejected
+PASS: oversize physical name rejected
+PASS: 64 physical components accepted
+PASS: 65 physical components rejected
+PASS: invalid or CMake-false component rejected
+PASS: invalid or CMake-false component rejected
+PASS: invalid or CMake-false component rejected
+PASS: invalid or CMake-false component rejected
+PASS: invalid or CMake-false component rejected
+PASS: invalid or CMake-false component rejected
+PASS: invalid or CMake-false component rejected
+PASS: invalid or CMake-false component rejected
+PASS: invalid or CMake-false component rejected
+PASS: invalid or CMake-false component rejected
+PASS: invalid or CMake-false component rejected
+PASS: invalid or CMake-false component rejected
+PASS: invalid or CMake-false component rejected
+PASS: invalid or CMake-false component rejected
+PASS: oversize component rejected
+PASS: unknown object type rejected
+PASS: symlink requires explicit target
+PASS: empty link target rejected
+PASS: regular file cannot carry link target
+PASS: duplicate physical names rejected
+PASS: non-directory ancestor rejected
+PASS: reverse-order non-directory ancestor rejected
+PASS: nested entries rejected without recursive parser
+PASS: trailing array comma rejected
+PASS: empty object member rejected
+PASS: entry-count boundary accepted
+PASS: entry-count overflow rejected
+PASS: complete validated catalog snapshot published
+PASS: bind carries explicit values without native owner inference
+PASS: bound reference is path-only and close-on-exec
+PASS: held hard-link alias compares equal
+PASS: unlisted object has no metadata default
+PASS: missing declared object preserves output
+PASS: intermediate symlink cannot name physical lower object
+PASS: declared regular file cannot bind a FIFO
+PASS: declared directory cannot bind regular file
+PASS: undeclared traversal string rejected before native resolution
+PASS: declared physical directory binds
+PASS: final symlink itself binds
+PASS: external link target stays literal and unopened
+PASS: changed literal link target rejected despite equivalent referent
+PASS: held symlink remains original object after replacement
+PASS: replaced pathname does not replace held identity
+PASS: held alias remains equal after rename
+PASS: open-unlinked held object stays comparable
+PASS: comparison failure preserves output
+PASS: fresh binding observes current object without claiming generation continuity
+PASS: loaded declaration bytes stay immutable after catalog replacement
+PASS: malformed reload preserves complete previous snapshot
+PASS: cross-component duplicate name rejects entire snapshot
+PASS: cross-component non-directory ancestor rejected
+PASS: filename must match declared component
+PASS: catalog symlink rejected
+PASS: catalog FIFO rejected without blocking
+PASS: unexpected catalog-directory entry rejected
+PASS: independent components publish together after validation
+PASS: bad lower leaves previous snapshot intact
+PASS: bad catalog root leaves previous snapshot intact
+PASS: all caller descriptors remain borrowed
+PASS: production entry refuses user-controlled installation without fallback
+PASS: untrusted descriptor reader still consumes retained startup lower
+PASS: unavailable protection or absent catalog retains explicit failure
+PASS: relative catalog path rejected
+PASS: uncaptured startup supplies no catalogs
+PASS: unavailable reader supplies no binding
+PASS: captured lower survives pathname replacement
+PASS: move transfers snapshot
+PASS: move assignment transfers snapshot
+PASS: self move preserves snapshot
+PASS: empty directory supplies no defaults
+PASS: binding refuses actual native mount crossing
+PASS: manifest parses exact SHA-256 record
+PASS: missing manifest header rejected atomically
+PASS: empty generation rejected
+PASS: unknown generation format rejected
+PASS: manifest requires final newline
+PASS: manifest rejects blank record
+PASS: manifest rejects trailing bytes
+PASS: manifest requires exactly one digest separator
+PASS: manifest rejects uppercase digest
+PASS: manifest rejects nonhex digest
+PASS: manifest rejects short digest
+PASS: manifest rejects path components
+PASS: manifest preserves component grammar
+PASS: manifest rejects CR record suffix
+PASS: manifest rejects repeated catalog
+PASS: manifest rejects unsorted catalog names
+PASS: manifest size bound enforced
+PASS: manifest catalog-count boundary accepted
+PASS: manifest catalog-count overflow rejected
+PASS: equal declaration bytes create distinct retained snapshot instances
+PASS: lazy and empty declarations have no membership identity
+PASS: descriptor lookup returns explicit declaration and the exact untrusted snapshot identity
+PASS: membership duplicates the stored path-only member and leaves borrowed read-write FD unchanged
+PASS: unlisted hard-link route matches retained object without inventing a path declaration
+PASS: object membership does not add undeclared path bindings
+PASS: missing snapshot identity preserves the entire output
+PASS: same declaration generation cannot substitute a different snapshot instance
+PASS: same raw identity address without shared lifetime ownership is refused
+PASS: invalid borrowed member descriptor preserves the entire output
+PASS: same bytes and native owner do not establish installation membership
+PASS: foreign native mount supplies no installation member
+PASS: lazy parsed declarations cannot answer membership
+PASS: empty declarations cannot answer membership
+PASS: moving an eager snapshot preserves instance identity and its reverse membership index
+PASS: moved-from snapshot no longer resolves membership
+PASS: returned member remains bound when borrowed FD number is closed and reused
+PASS: reused descriptor is checked as its new object and cannot redeem old membership
+PASS: replacement at a declared name cannot redeem the old held membership
+PASS: open-unlinked member remains queryable even when input and output refer to the same binding
+PASS: returned member and identity survive destruction of every owning snapshot
+PASS: reinstalling equal declarations cannot reuse a retained instance token
+PASS: retained old token cannot select a new snapshot after the old snapshot is destroyed
+PASS: payload parser accepts explicit byte sizes and unsorted unique paths
+PASS: payload size syntax spans uint64 independently of capture resource bounds
+PASS: unknown payload format rejected atomically
+PASS: duplicate payload root key rejected
+PASS: unknown payload kind rejected
+PASS: missing or unknown payload field rejected
+PASS: numeric payload size is not coerced to its string contract
+PASS: noncanonical or overflowing payload size rejected
+PASS: noncanonical or overflowing payload size rejected
+PASS: noncanonical or overflowing payload size rejected
+PASS: noncanonical or overflowing payload size rejected
+PASS: noncanonical or overflowing payload size rejected
+PASS: noncanonical or overflowing payload size rejected
+PASS: noncanonical or overflowing payload size rejected
+PASS: noncanonical or overflowing payload size rejected
+PASS: malformed payload digest rejected
+PASS: escaping payload physical name rejected
+PASS: duplicate payload physical name rejected
+PASS: trailing payload bytes rejected
+PASS: empty regular-file payload set is representable
+PASS: payload record-count boundary accepted
+PASS: payload record-count overflow rejects without changing parsed output
+PASS: old declaration-only snapshots remain available without inventing payload evidence
+PASS: payload manifest binds the exact declared regular-file set without promotion to protection
+PASS: capture binds sealed binary bytes and explicit provenance without changing the source offset
+PASS: captured bytes require all immutable seals and a read-only close-on-exec view
+PASS: immutable copy and retained mutable installation source have distinct native identities
+PASS: kernel seals reject byte writes and both length changes through another writable description
+PASS: sealed payload refuses a shared writable mapping
+PASS: wrong snapshot cannot capture another generation's member
+PASS: missing snapshot identity preserves payload output
+PASS: capture does not accept a writable source description
+PASS: capture does not upgrade a retained O_PATH source
+PASS: matching unregistered bytes do not establish source membership
+PASS: invalid capture descriptor preserves the entire output
+PASS: verification hashes the sealed copy and detects a write between copying and sealing
+PASS: failed capture paths release input pins, bindings and temporary copies
+PASS: held hard-link membership carries the same expected payload bytes
+PASS: empty files have a verified sealed zero-length payload
+PASS: same-size native payload mutation cannot inherit the declared content digest
+PASS: native source length disagreement preserves old immutable capture
+PASS: payload declaration-generation disagreement rejects atomically
+PASS: missing declared file rejects payload set
+PASS: undeclared file rejects payload set
+PASS: held aliases cannot carry conflicting expected payload bytes
+PASS: malformed optional payload manifest cannot be silently ignored by snapshots
+PASS: legacy parser ignores reserved payload filename without validating its contents
+PASS: payload manifest symlink cannot replace protected regular input
+PASS: capture resource ceiling rejects oversized declared bytes before allocation or reading
+PASS: sealed payload and provenance survive snapshot destruction and source unlink
+PASS: complete native identity map accepted
+PASS: mapped or malformed native identity input rejected
+PASS: mapped or malformed native identity input rejected
+PASS: mapped or malformed native identity input rejected
+PASS: mapped or malformed native identity input rejected
+PASS: mapped or malformed native identity input rejected
+PASS: mapped or malformed native identity input rejected
+PASS: mapped or malformed native identity input rejected
+PASS: mapped or malformed native identity input rejected
+PASS: mapped or malformed native identity input rejected
+PASS: mapped or malformed native identity input rejected
+PASS: invalid protected descriptor has no provenance
+PASS: configured native directory must be absolute
+PASS: actual mapped native namespace cannot authenticate host-root installation
+PASS: unknown native filesystem cannot authenticate visible root-owned fields
+PASS: held unique mount query works and refuses invalid descriptor
+PASS: ordinary writable fixture ancestry cannot protect installation inputs
+NOTE: full protected root-installed fixture NOT RUN; no such ordinary-reader fixture supplied
+PASS: actual CMake producer catalog consumed by actual server parser
+PASS: legacy load ignores reserved manifest without claiming validation
+PASS: actual CMake manifest and catalogs publish eager untrusted snapshot
+PASS: held object carries explicit metadata and declaration generation without protection claim
+PASS: eager members remain path-only and close-on-exec
+PASS: changed catalog digest rejects entire generation and preserves previous snapshot
+PASS: unlisted catalog rejects generation
+PASS: missing catalog rejects generation
+PASS: legacy loading never upgrades malformed manifest to authority
+PASS: malformed manifest rejects snapshot
+PASS: missing manifest has no snapshot fallback
+PASS: manifest symlink rejected
+PASS: manifest FIFO rejected without blocking
+PASS: snapshot bind cannot attach old declaration to replaced pathname
+PASS: equal declaration generation can bind different payload objects on new capture
+PASS: snapshot retains open-unlinked members
+PASS: literal symlink disagreement rejects new snapshot atomically
+PASS: snapshot retains original symlink member
+PASS: identical explicit hardlink metadata admits one consistent untrusted view
+PASS: conflicting explicit hardlink metadata rejects complete snapshot
+PASS: conflicting explicit hardlink metadata rejects complete snapshot
+PASS: conflicting explicit hardlink metadata rejects complete snapshot
+PASS: eager capture rejects a missing declared member
+PASS: eager capture rejects native type disagreement
+PASS: eager capture refuses undeclared intermediate symlink
+PASS: eager capture refuses existing native mount crossing
+PASS: invalid lower preserves previous eager snapshot
+PASS: invalid catalog descriptor preserves previous eager snapshot
+PASS: descriptor exhaustion rejects entire snapshot without raising limits or replacing prior data
+PASS: snapshot inputs remain borrowed
+PASS: move transfers declaration generation and all held members
+PASS: actual full CMake payload publication binds to the server's exact declaration snapshot
+PASS: actual installer-observed content becomes a sealed copy without inventing guest authority
+guest metadata: 272 checks, 0 failures

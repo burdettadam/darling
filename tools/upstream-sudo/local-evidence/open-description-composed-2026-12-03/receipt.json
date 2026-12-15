@@ -1,0 +1,190 @@
+{
+  "kind": "composed-open-description-image-capacity-validation",
+  "curated_utc": "2026-12-03T19:41:33.316598+00:00",
+  "execution_identity": {
+    "server_parent": "e71d4d8961414a502c8034f5d9ea3185465753c5",
+    "changed_or_new_files": 27,
+    "server_files_captured": 2512,
+    "overlay": "executed-candidate/manifest.json"
+  },
+  "later_equivalent_published_tree": {
+    "commit": "769103c4834a25f42d2e36be0c8b385f57f9b923",
+    "tree": "a5b70cea02377ec0be36319d38b3737e163cad20",
+    "proof": "published-tree-equivalence.json",
+    "not_a_rerun": true
+  },
+  "qualified_results": {
+    "clang19_actual_cmake": {
+      "targets": [
+        "dserver_process_filesystem_test",
+        "dserver_open_file_description_test",
+        "dserver_image_generation_authority_test",
+        "dserver_filesystem_records_test",
+        "dserver_filesystem_account_test"
+      ],
+      "parallel_compile_jobs": 2,
+      "configure": true,
+      "build": true,
+      "ctest_passed": 5,
+      "ctest_total": 5,
+      "controls": {
+        "filesystem_records": 83,
+        "filesystem_account": 2,
+        "image_generation_authority_python": 57,
+        "process_filesystem": 146,
+        "open_file_description": 218
+      }
+    },
+    "production_translation_units": {
+      "units": 7,
+      "passed": 7,
+      "dependencies": 51,
+      "all_captured_before": true,
+      "uncovered": [],
+      "sources": [
+        "src/filesystem-open-description.cpp",
+        "src/filesystem-authority.cpp",
+        "src/filesystem-process-state.cpp",
+        "src/process-filesystem.cpp",
+        "src/process.cpp",
+        "src/thread.cpp",
+        "src/image-generation.cpp"
+      ],
+      "no_link_or_guest_claim": true
+    }
+  },
+  "all_four_executions_source_stable": true,
+  "failed_executions_in_this_gate": [],
+  "preserved_curation_only_failure": "curation-failure-1/failure.json: the first curator compared all 2512 captured server hashes successfully, then failed a mistaken 339-file count assumption borrowed from a narrower root scope. The exact failing curator is retained; no test/compile failed and no server source changed.",
+  "execution_metadata": "Exact argv, working directory, explicit and selected build environment, tool hashes/version output, timeout, elapsed time and pre/post source manifests were recorded at execution time.",
+  "source_preservation": {
+    "native_binaries_included": false,
+    "full_overlay": "executed-candidate/server",
+    "source_manifests": "source-manifests/<sha256>.json",
+    "additional_enclosing_inputs": [
+      {
+        "path": "enclosing-inputs/AGENTS.md",
+        "bytes": 26580,
+        "sha256": "b0bc5a03452e717da22a05e2d450e0e2d40d3aa5152e5c6b8ca1621a08c2a0d2",
+        "original_path": "/workspace/scratch/8c7f57c41726/darling/AGENTS.md",
+        "mode": "0o644"
+      },
+      {
+        "path": "enclosing-inputs/cmake/guest-metadata-payloads.py",
+        "bytes": 15161,
+        "sha256": "200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d",
+        "original_path": "/workspace/scratch/8c7f57c41726/darling/cmake/guest-metadata-payloads.py",
+        "mode": "0o644"
+      },
+      {
+        "path": "enclosing-inputs/tests/image-generation-authority.py",
+        "bytes": 18493,
+        "sha256": "4b4f3b9d1880e2c4c7cef11f42b8fe9c15221a025cdacf1c18b01a1737a7f9a5",
+        "original_path": "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py",
+        "mode": "0o644"
+      },
+      {
+        "path": "enclosing-inputs/tests/image-generation.py",
+        "bytes": 31343,
+        "sha256": "86cf9ac52f83f0782a7e915ce2551795ead0465d2351abd362413c880ce1e6d4",
+        "original_path": "/workspace/scratch/8c7f57c41726/darling/tests/image-generation.py",
+        "mode": "0o644"
+      },
+      {
+        "path": "enclosing-inputs/tools/install/publish-image-generation.py",
+        "bytes": 49228,
+        "sha256": "41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9",
+        "original_path": "/workspace/scratch/8c7f57c41726/darling/tools/install/publish-image-generation.py",
+        "mode": "0o644"
+      }
+    ]
+  },
+  "limits": [
+    "Focused actual CMake test targets under preserved normal enclosing definitions/warnings/includes and actual unchanged generated RPC headers; not a full Darling build.",
+    "The fixture construction receipt inherited an obsolete two-target phrase in its limits field; its explicit scope, exact build argv, five target flags/link files and CTest log establish the five-target run. The original receipt is preserved unedited.",
+    "Production translation-unit compilation uses real Process/Thread headers and normal Clang19 flags; it does not prove linkage or guest execution.",
+    "No new sanitizer run is claimed for this composition. The separately curated pre-composition ASan/UBSan run and LeakSanitizer limitation remain separate evidence.",
+    "No native startup, public RPC, native FD export, fork/exec activation, held StackPool or libkqueue changes are claimed by this gate."
+  ],
+  "related_parent_reported_results": {
+    "ordinary_drivers": "56/56",
+    "stable_scoped_inputs": 3977,
+    "combined_report_sha256": "1e0c2518fe21b1b9f59ff284c6c93a61ed3df20876056f4563b071530d2cdd80",
+    "acceptance": "76/76",
+    "attribution": "Reported and independently curated by the root agent; not executed by this gate."
+  },
+  "runs": {
+    "composed-clang-cmake-configure": {
+      "receipt": "executions/composed-clang-cmake-configure/execution.json",
+      "sources": {
+        "before": {
+          "path": "source-manifests/1cec3e34b6d6d240f36d81cd35d008d600e9a4e9a623cfb07b6b213e81fd46ca.json",
+          "bytes": 687640,
+          "sha256": "1cec3e34b6d6d240f36d81cd35d008d600e9a4e9a623cfb07b6b213e81fd46ca"
+        },
+        "after": {
+          "path": "source-manifests/1cec3e34b6d6d240f36d81cd35d008d600e9a4e9a623cfb07b6b213e81fd46ca.json",
+          "bytes": 687640,
+          "sha256": "1cec3e34b6d6d240f36d81cd35d008d600e9a4e9a623cfb07b6b213e81fd46ca"
+        }
+      },
+      "returncode": 0,
+      "source_stable": true,
+      "elapsed_seconds": 1.119235
+    },
+    "composed-clang-cmake-build": {
+      "receipt": "executions/composed-clang-cmake-build/execution.json",
+      "sources": {
+        "before": {
+          "path": "source-manifests/9bc9fd39d20327913fbdaec971ec634e6cb7d8a0862a8c9f71ab61e919d575c1.json",
+          "bytes": 689803,
+          "sha256": "9bc9fd39d20327913fbdaec971ec634e6cb7d8a0862a8c9f71ab61e919d575c1"
+        },
+        "after": {
+          "path": "source-manifests/9bc9fd39d20327913fbdaec971ec634e6cb7d8a0862a8c9f71ab61e919d575c1.json",
+          "bytes": 689803,
+          "sha256": "9bc9fd39d20327913fbdaec971ec634e6cb7d8a0862a8c9f71ab61e919d575c1"
+        }
+      },
+      "returncode": 0,
+      "source_stable": true,
+      "elapsed_seconds": 37.68131
+    },
+    "composed-clang-cmake-ctest": {
+      "receipt": "executions/composed-clang-cmake-ctest/execution.json",
+      "sources": {
+        "before": {
+          "path": "source-manifests/465e3abb0b9e861bfceaf7ff284c281819fbaeaa18b22f5fa5e5bc16c0a9135d.json",
+          "bytes": 691589,
+          "sha256": "465e3abb0b9e861bfceaf7ff284c281819fbaeaa18b22f5fa5e5bc16c0a9135d"
+        },
+        "after": {
+          "path": "source-manifests/465e3abb0b9e861bfceaf7ff284c281819fbaeaa18b22f5fa5e5bc16c0a9135d.json",
+          "bytes": 691589,
+          "sha256": "465e3abb0b9e861bfceaf7ff284c281819fbaeaa18b22f5fa5e5bc16c0a9135d"
+        }
+      },
+      "returncode": 0,
+      "source_stable": true,
+      "elapsed_seconds": 9.199715
+    },
+    "production-tu-compile": {
+      "receipt": "executions/production-tu-compile/execution.json",
+      "sources": {
+        "before": {
+          "path": "source-manifests/decc283b1e7b7638d0222476ec32bde4863335cd652818c6830e1701c1bc9ca7.json",
+          "bytes": 688619,
+          "sha256": "decc283b1e7b7638d0222476ec32bde4863335cd652818c6830e1701c1bc9ca7"
+        },
+        "after": {
+          "path": "source-manifests/decc283b1e7b7638d0222476ec32bde4863335cd652818c6830e1701c1bc9ca7.json",
+          "bytes": 688619,
+          "sha256": "decc283b1e7b7638d0222476ec32bde4863335cd652818c6830e1701c1bc9ca7"
+        }
+      },
+      "returncode": 0,
+      "source_stable": true,
+      "elapsed_seconds": 18.203119
+    }
+  }
+}

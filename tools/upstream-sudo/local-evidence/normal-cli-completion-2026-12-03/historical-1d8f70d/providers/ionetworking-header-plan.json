@@ -1,0 +1,29 @@
+{
+  "root_pin": "1d8f70db98ef1e72ac9ec40d46254a84f951a5f6",
+  "path": "src/external/IONetworkingFamily",
+  "pin": "28afb431947b8e8dbbb120db7632ba6de229bf23",
+  "url": "https://github.com/darlinghq/darling-IONetworkingFamily.git",
+  "evidence_directory": "/workspace/scratch/b727ada4b839/normal-cli-build-continuation/hydration-ionetworking",
+  "source_trigger": "Completed full-normal-cli-1d8f70d-attempt-8: missing IOKit/network/IONetworkData.h",
+  "sparse_patterns": [
+    "/*.h",
+    "/.gitmodules",
+    "/.gitattributes",
+    "/LICENSE*",
+    "/APPLE_LICENSE*",
+    "/COPYING*",
+    "/README*"
+  ],
+  "sdk_links": [
+    "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IOEthernetController.h",
+    "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IOEthernetInterface.h",
+    "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IOEthernetStats.h",
+    "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkController.h",
+    "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkData.h",
+    "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkInterface.h",
+    "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkMedium.h",
+    "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkStack.h",
+    "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkStats.h",
+    "Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/IOKit/network/IONetworkUserClient.h"
+  ]
+}

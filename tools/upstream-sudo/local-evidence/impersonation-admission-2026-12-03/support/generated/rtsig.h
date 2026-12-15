@@ -1,0 +1,2 @@
+#define LINUX_SIGRTMIN 34
+#define LINUX_SIGRTMAX 64

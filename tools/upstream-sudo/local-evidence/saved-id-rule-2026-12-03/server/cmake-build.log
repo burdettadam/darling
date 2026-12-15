@@ -1,0 +1,57 @@
+[ 50%] Building C object server-tests/CMakeFiles/dserver_credential_pairs_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/src/task-credentials.c.o
+[ 50%] Building C object server-tests/CMakeFiles/dserver_credential_pairs_test.dir/host/credential_pairs_test.c.o
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/src/task-credentials.c:1:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/types.h:79:1: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/credentials-stubs/darlingserver/duct-tape/task.h:7,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/credential_pairs_test.c:4:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/types.h:79:1: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+[100%] Linking C executable dserver_credential_pairs_test
+[100%] Built target dserver_credential_pairs_test
+[  0%] Building C object server-tests/CMakeFiles/dserver_task_credentials_test.dir/host/task_credentials_test.c.o
+[ 50%] Building C object server-tests/CMakeFiles/dserver_task_credentials_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/src/task-credentials.c.o
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/src/task-credentials.c:1:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/types.h:79:1: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/credentials-stubs/darlingserver/duct-tape/task.h:7,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/task_credentials_test.c:3:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/types.h:79:1: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+[100%] Linking C executable dserver_task_credentials_test
+[100%] Built target dserver_task_credentials_test
+[ 14%] Generating generated/rpc/include/darlingserver/rpc.h, generated/rpc/internal-include/darlingserver/rpc.internal.h, generated/rpc/src/rpc.c
+[ 14%] Built target dserver_test_rpc
+[ 28%] Generating generated/uidgid_call.inc
+[ 42%] Generating generated/groups_call.inc
+[ 42%] Generating generated/credential_taint_call.inc
+[ 57%] Generating generated/guest_uid.inc
+[ 71%] Generating generated/process_credentials.inc
+[ 71%] Generating generated/process_groups.inc
+[ 71%] Building CXX object server-tests/CMakeFiles/dserver_process_credentials_test.dir/host/process_credentials_test.cpp.o
+[ 85%] Building C object server-tests/CMakeFiles/dserver_process_credentials_test.dir/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/src/task-credentials.c.o
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/src/task-credentials.c:1:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/types.h:79:1: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      | ^
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/credentials.h:4,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/credentials-stubs/darlingserver/duct-tape/task.h:7,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/process_credentials_test.cpp:4:
+/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/../duct-tape/include/darlingserver/duct-tape/types.h:79:28: warning: ‘flag_enum’ attribute directive ignored [-Wattributes]
+   79 | } __attribute__((flag_enum)) dtape_memory_protection_t;
+      |                            ^
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/process_credentials_test.cpp:5:
+/workspace/scratch/4f20db6481f9/saved-id-cmake/build/server-tests/generated/rpc/include/darlingserver/rpc.h:218:51: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+  218 | __attribute__((always_inline)) static const char* dserver_callnum_to_string(dserver_callnum_t callnum) {
+      |                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~
+[100%] Linking CXX executable dserver_process_credentials_test
+[100%] Built target dserver_process_credentials_test

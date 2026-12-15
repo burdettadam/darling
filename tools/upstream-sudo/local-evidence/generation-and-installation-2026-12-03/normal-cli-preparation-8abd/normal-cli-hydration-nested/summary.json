@@ -1,0 +1,132 @@
+{
+  "source_root_commit": "8abd51e0f474023d78476c03df3f203709f35a96",
+  "requested": 10,
+  "completed": 10,
+  "results": [
+    {
+      "path": "src/external/corecrypto/tests/ctest",
+      "pin": "4c49efda86692f5cad36bb32b53be63efcea6664",
+      "url": "https://github.com/darlinghq/ctest.git",
+      "recursive_sources": false,
+      "lfs_payloads_requested": false,
+      "log": "src__external__corecrypto__tests__ctest.log",
+      "method": "exact shallow public source fetch",
+      "completed": true,
+      "tree": "1480828db89f813e1216ef030cfd772b7edf4b2b",
+      "seconds": 4.921
+    },
+    {
+      "path": "src/external/libxpc/test/ctest",
+      "pin": "cd46041baf3f131fe74032967566c7321adcaa01",
+      "url": "https://github.com/bvdberg/ctest.git",
+      "recursive_sources": false,
+      "lfs_payloads_requested": false,
+      "log": "src__external__libxpc__test__ctest.log",
+      "method": "exact shallow public source fetch",
+      "completed": true,
+      "tree": "d220351aab266db58f28f4d512a5fb2e16355ccf",
+      "seconds": 4.926
+    },
+    {
+      "path": "src/external/nghttp2/third-party/mruby",
+      "pin": "7c91efc1ffda769a5f1a872c646c82b00698f1b8",
+      "url": "https://github.com/mruby/mruby",
+      "recursive_sources": false,
+      "lfs_payloads_requested": false,
+      "log": "src__external__nghttp2__third-party__mruby.log",
+      "method": "exact shallow public source fetch",
+      "completed": true,
+      "tree": "cba2300106a9e01a00cebaaa542997d0194bc4a6",
+      "seconds": 5.185
+    },
+    {
+      "path": "src/external/corefoundation/submodules/swift-corelibs-foundation",
+      "pin": "bec43f6507ca3f8373b51e97b1cfb80b58ce8845",
+      "url": "https://github.com/darlinghq/darling-swift-corelibs-foundation.git",
+      "recursive_sources": false,
+      "lfs_payloads_requested": false,
+      "log": "src__external__corefoundation__submodules__swift-corelibs-foundation.log",
+      "method": "exact shallow public source fetch",
+      "completed": true,
+      "tree": "a15b94dc0c9213fb4dc84853ac362d9cc3c0bca0",
+      "seconds": 5.557
+    },
+    {
+      "path": "src/external/nghttp2/third-party/neverbleed",
+      "pin": "b967ca054f48a36f82d8fcdd32e54ec5144f2751",
+      "url": "https://github.com/tatsuhiro-t/neverbleed.git",
+      "recursive_sources": false,
+      "lfs_payloads_requested": false,
+      "log": "src__external__nghttp2__third-party__neverbleed.log",
+      "method": "exact shallow public source fetch",
+      "completed": true,
+      "tree": "eb9b9a5dfa1710d7ce371e47ea125dcc830ad72c",
+      "seconds": 3.96
+    },
+    {
+      "path": "src/external/openpam/darling/submodules/pam_modules",
+      "pin": "241bbee0da845d1dfebc747b16a62aaed22f165b",
+      "url": "https://github.com/darlinghq/darling-pam_modules.git",
+      "recursive_sources": false,
+      "lfs_payloads_requested": false,
+      "log": "src__external__openpam__darling__submodules__pam_modules.log",
+      "method": "exact shallow public source fetch",
+      "completed": true,
+      "tree": "22c558f9d02a0e6a20fe59bbd2c1cb5a04c28f11",
+      "seconds": 4.022
+    },
+    {
+      "path": "src/external/IOKitUser/darling/submodules/IOGraphics",
+      "pin": "905186151d713259296f3ae9458195a7097ea323",
+      "url": "https://github.com/darlinghq/darling-IOGraphics.git",
+      "recursive_sources": false,
+      "lfs_payloads_requested": false,
+      "log": "src__external__IOKitUser__darling__submodules__IOGraphics.log",
+      "method": "exact shallow public source fetch",
+      "completed": true,
+      "tree": "6b7cc50a07106d24bd1f3467923009d404718713",
+      "seconds": 3.93
+    },
+    {
+      "path": "src/external/IOKitUser/darling/submodules/IOHIDFamily",
+      "pin": "84ee544e3321d8f5714c76b97ca0799cdaa46d54",
+      "url": "https://github.com/darlinghq/darling-IOHIDFamily.git",
+      "recursive_sources": false,
+      "lfs_payloads_requested": false,
+      "log": "src__external__IOKitUser__darling__submodules__IOHIDFamily.log",
+      "method": "exact shallow public source fetch",
+      "completed": true,
+      "tree": "bb0936b9f4448ef512bb394d400ffbba7fcf36b4",
+      "seconds": 3.677
+    },
+    {
+      "path": "src/external/stanford-srp",
+      "pin": "953671e1600801bf4133f64f185080e7a60ac00e",
+      "url": "https://github.com/darlinghq/stanford-srp.git",
+      "recursive_sources": false,
+      "lfs_payloads_requested": false,
+      "log": "src__external__stanford-srp.log",
+      "method": "exact shallow public source fetch",
+      "completed": true,
+      "tree": "c1fee41d7894caf0f885645011d094c716291802",
+      "seconds": 18.818
+    },
+    {
+      "path": "src/external/brotli",
+      "pin": "717514a67b3f8abf53365d4471a102a60fff8ef5",
+      "url": "https://github.com/darlinghq/brotli.git",
+      "recursive_sources": false,
+      "lfs_payloads_requested": false,
+      "log": "src__external__brotli.log",
+      "method": "exact shallow public source fetch",
+      "completed": true,
+      "tree": "19a4f7e01141aebae0a20797ec9359c7239f714a",
+      "seconds": 22.591
+    }
+  ],
+  "recursive_closure_established": false,
+  "lfs_closure_established": false,
+  "code_changes": false,
+  "held_drafts_accessed": false,
+  "elapsed_seconds": 31.476
+}

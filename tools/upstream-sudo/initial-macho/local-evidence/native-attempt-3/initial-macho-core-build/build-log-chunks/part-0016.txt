@@ -1,0 +1,491 @@
+ling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_ledger.S.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_pset.c.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_linkat.S.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_right.c.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_link.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_lio_listio.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___listen.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_listxattr.S.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_space.c.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___log_data.S.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_table.c.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___lseek.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___lstat64_extended.S.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_voucher.c.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_lstat64.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___lstat_extended.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_lstat.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_execve.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_fd.S.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mach_debug.c.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mach_kernelrpc.c.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_file.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_getfsstat.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_link.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_mount.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_pid.S.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mach_msg.c.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_get_proc.S.o
+[ 73%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mach_bridge_remote_time.S.o
+[ 73%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mach_port.c.o
+[ 74%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mig_log.c.o
+[ 74%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mach_eventlink_signal.S.o
+[ 74%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_eventlink.c.o
+[ 74%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mach_eventlink_signal_wait_until.S.o
+[ 74%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mach_eventlink_wait_until.S.o
+[ 74%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_mount.S.o
+[ 74%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_set_fd.S.o
+[ 74%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_set_file.S.o
+[ 74%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_set_link.S.o
+[ 74%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_set_proc.S.o
+[ 74%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/i386/rtclock.c.o
+[ 74%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/prng/prng_random.c.o
+[ 74%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mac_syscall.S.o
+[ 74%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_madvise.S.o
+[ 74%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___memorystatus_available_memory.S.o
+[ 74%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_memorystatus_control.S.o
+[ 74%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/vm/vm32_user.c.o
+[ 74%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/clock_priv_server.c.o
+[ 74%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___microstackshot.S.o
+[ 74%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_memorystatus_get_level.S.o
+[ 74%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/clock_reply_user.c.o
+[ 74%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mincore.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_minherit.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mkdirat.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mkdir_extended.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/clock_server.c.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/exc_user.c.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/exc_server.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mkdir.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mkfifo_extended.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mkfifo.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/host_priv_server.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mkfifoat.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mknodat.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mknod.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mlockall.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/host_security_server.c.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/lock_set_server.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mlock.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mmap.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mount.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___mprotect.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_mremap_encrypted.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_exc_server.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msgctl.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_exc_user.c.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_host_server.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_msgget.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msgrcv_nocancel.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_msgrcv.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_port_server.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msgsnd_nocancel.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_vm_server.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_msgsnd.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msgsys.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msync_nocancel.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_voucher_attr_control_server.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___msync.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_munlockall.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_munlock.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_voucher_server.c.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/memory_entry_server.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___munmap.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_necp_client_action.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/notify_user.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_necp_match_policy.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_necp_open.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_necp_session_action.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/processor_server.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_necp_session_open.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/processor_set_server.c.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/restartable_server.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_netagent_trigger.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_net_qos_guideline.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_nfsclnt.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_nfssvc.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/task_server.c.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/thread_act_server.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_ntp_adjtime.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_eventlink_server.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_ntp_gettime.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_____old_semwait_signal_nocancel.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___old_semwait_signal.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___openat_nocancel.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___openat.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_openbyid_np.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___open_dprotected_np.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/vm32_map_server.c.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/device/device_server.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___open_extended.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___open_nocancel.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___open.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/UserNotification/UNDReplyServer.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_os_fault_with_payload.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pathconf.S.o
+[ 75%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/pthread/kern_synch.c.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_peeloff.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___persona.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pid_hibernate.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pid_resume.S.o
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:134:9: warning: 'htons' macro redefined [-Wmacro-redefined]
+  134 | #define htons(x)        __DARWIN_OSSwapInt16(x)
+      |         ^
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:64:9: note: previous definition is here
+   64 | #define htons   ntohs
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:137:9: warning: 'htonl' macro redefined [-Wmacro-redefined]
+  137 | #define htonl(x)        __DARWIN_OSSwapInt32(x)
+      |         ^
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:85:9: note: previous definition is here
+   85 | #define htonl   ntohl
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:156:9: warning: 'NTOHL' macro redefined [-Wmacro-redefined]
+  156 | #define NTOHL(x)        (x) = ntohl((__uint32_t)x)
+      |         ^
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:88:9: note: previous definition is here
+   88 | #define NTOHL(x)        (x) = ntohl((unsigned long)x)
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:157:9: warning: 'NTOHS' macro redefined [-Wmacro-redefined]
+  157 | #define NTOHS(x)        (x) = ntohs((__uint16_t)x)
+      |         ^
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:89:9: note: previous definition is here
+   89 | #define NTOHS(x)        (x) = ntohs((unsigned short)x)
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:159:9: warning: 'HTONL' macro redefined [-Wmacro-redefined]
+  159 | #define HTONL(x)        (x) = htonl((__uint32_t)x)
+      |         ^
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:90:9: note: previous definition is here
+   90 | #define HTONL(x)        (x) = htonl((unsigned long)x)
+      |         ^
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:160:9: warning: 'HTONS' macro redefined [-Wmacro-redefined]
+  160 | #define HTONS(x)        (x) = htons((__uint16_t)x)
+      |         ^
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:91:9: note: previous definition is here
+   91 | #define HTONS(x)        (x) = htons((unsigned short)x)
+      |         ^
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pid_shutdown_sockets.S.o
+[ 75%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pid_suspend.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pipe.S.o
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:935:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/classq/if_classq.h:36:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/classq/classq.h:140:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/sysctl.h:96:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vm.h:136:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/thread.h:97:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/vm/vm_kern.h:461:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/task.h:122:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/cpu_data.h:42:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/machine/cpu_data.h:32:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/i386/cpu_data.h:43:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/processor.h:82:
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/sched.h:81:9: warning: 'MAXPRI' macro redefined [-Wmacro-redefined]
+   81 | #define MAXPRI          (NRQS_MAX-1)
+      |         ^
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/param.h:140:9: note: previous definition is here
+  140 | #define MAXPRI  127             /* Priorities range from 0 through MAXPRI. */
+      |         ^
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pivot_root.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___poll_nocancel.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_poll.S.o
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:37:
+In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_internal.h:56:
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern/kern_trace.h:63:40: warning: incompatible pointer to integer conversion passing 'void *' to parameter of type 'vm_offset_t' (aka 'unsigned long') [-Wint-conversion]
+   63 |     vm_kernel_unslide_or_perm_external(ptr, &unslid_ptr);
+      |                                        ^~~
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/vm/vm_kern.h:494:14: note: passing argument to parameter 'addr' here
+  494 |         vm_offset_t addr,
+      |                     ^
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___posix_spawn.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pread_nocancel.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pread.S.o
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:578:43: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+  578 |                         pthread_kern->psynch_wait_update_owner(kwq, THREAD_NULL,
+      |                                                                ^~~
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:642:43: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+  642 |                         pthread_kern->psynch_wait_update_owner(kwq, THREAD_NULL,
+      |                                                                ^~~
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:701:42: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+  701 |                 pthread_kern->psynch_wait_update_owner(kwq, kwq->kw_owner,
+      |                                                        ^~~
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:738:42: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+  738 |                 pthread_kern->psynch_wait_update_owner(kwq, kwq->kw_owner,
+      |                                                        ^~~
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:824:37: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+  824 |         pthread_kern->psynch_wait_complete(kwq, &kwq->kw_turnstile);
+      |                                            ^~~
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___preadv_nocancel.S.o
+/home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:2017:41: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+ 2017 |         ret = pthread_kern->psynch_wait_wakeup(kwq, kwe, tstore);
+      |                                                ^~~
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_preadv.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___process_policy.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___proc_info_extended_id.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___proc_info.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_proc_rlimit_control.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_proc_trace_log.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_proc_uuid_policy.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pselect_nocancel.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pselect.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_cvclrprepost.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_cvbroad.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_cvsignal.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_cvwait.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_mutexdrop.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_mutexwait.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_downgrade.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_longrdlock.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_rdlock.S.o
+14 warnings generated.
+[ 76%] Linking CXX static library libdarlingserver_duct_tape.a
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_unlock2.S.o
+[ 76%] Built target darlingserver_duct_tape
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_unlock.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_upgrade.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_wrlock.S.o
+[ 76%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/darlingserver.cpp.o
+[ 76%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/server.cpp.o
+[ 76%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/message.cpp.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___psynch_rw_yieldwrlock.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_canceled.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_chdir.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_fchdir.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_kill.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_markcancel.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pthread_sigmask.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___ptrace.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pwrite_nocancel.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pwrite.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___pwritev_nocancel.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_pwritev.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_quotactl.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_readlinkat.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_readlink.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___read_nocancel.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_read.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___readv_nocancel.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_readv.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___reboot.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___recvfrom_nocancel.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___recvfrom.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___recvmsg_nocancel.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___recvmsg.S.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_recvmsg_x.S.o
+[ 76%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/call.cpp.o
+[ 76%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_removexattr.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___renameat.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___renameatx_np.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___rename.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_revoke.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___rmdir.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_searchfs.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___select_nocancel.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___select.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sem_close.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___semctl.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_semget.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sem_open.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_semop.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sem_post.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___semsys.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sem_trywait.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sem_unlink.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sem_wait_nocancel.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sem_wait.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___semwait_signal_nocancel.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___semwait_signal.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sendfile.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sendmsg_nocancel.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sendmsg.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sendmsg_x.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sendto_nocancel.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sendto.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setattrlistat.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setattrlist.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setaudit_addr.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setauid.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setegid.S.o
+[ 77%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/registry.cpp.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_seteuid.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setgid.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setgroups.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setitimer.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setlogin.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setpgid.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setpriority.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setprivexec.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setregid.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setreuid.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setrlimit.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setsgroups.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setsid.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setsockopt.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___settid.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___settid_with_pid.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___settimeofday.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setuid.S.o
+[ 77%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/logging.cpp.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___setwgroups.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_setxattr.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sfi_ctl.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sfi_pidctl.S.o
+[ 77%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shared_region_check_np.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shared_region_map_and_slide_2_np.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shared_region_map_and_slide_np.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_shmat.S.o
+[ 78%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process.cpp.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shmctl.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_shmdt.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_shmget.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shm_open.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___shmsys.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_shm_unlink.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_shutdown.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigaction.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigaltstack.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sigpending.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sigprocmask.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigreturn.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigsuspend_nocancel.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigsuspend.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_____sigwait_nocancel.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sigwait.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_socket_delegate.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___socketpair.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_socket.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___stack_snapshot_with_config.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___stat64_extended.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_stat64.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___stat_extended.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_statfs64.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_statfs.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_stat.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_swapon.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_symlinkat.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_symlink.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_sync.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___syscall.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sysctlbyname.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___sysctl.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_system_override.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_task_inspect_for_pid.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_task_read_for_pid.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___telemetry.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___terminate_with_payload.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_thread_selfcounts.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___thread_selfid.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___thread_selfusage.S.o
+[ 78%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process-filesystem.cpp.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_truncate.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___ulock_wait2.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___ulock_wait.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___ulock_wake.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___umask_extended.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_umask.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_undelete.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___unlinkat.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___unlink.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_unmount.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_usrctl.S.o
+[ 78%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_utimes.S.o
+[ 79%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___vfork.S.o
+[ 79%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_vfs_purge.S.o
+[ 79%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_vm_pressure_monitor.S.o
+[ 79%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___wait4_nocancel.S.o
+[ 79%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___wait4.S.o
+[ 79%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___waitid_nocancel.S.o
+[ 79%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_waitid.S.o
+[ 79%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___work_interval_ctl.S.o
+[ 79%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___workq_kernreturn.S.o
+[ 79%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___workq_open.S.o
+[ 79%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___write_nocancel.S.o
+[ 79%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_write.S.o
+[ 79%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/___writev_nocancel.S.o
+[ 79%] Building ASM object src/external/xnu/darling/src/libsystem_kernel/libsyscall/CMakeFiles/libsyscall.dir/bsdsyscalls/_writev.S.o
+[ 79%] Built target libsyscall
+[ 79%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process-readonly-filesystem.cpp.o
+[ 79%] Linking C shared library libsystem_kernel_firstpass.dylib
+[ 79%] Built target system_kernel_firstpass
+[ 79%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process-fork.cpp.o
+[ 79%] Linking C shared library libsystem_kernel.dylib
+[ 79%] Built target system_kernel
+[ 79%] Linking C static library libsystem_kernel_static64.a
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_approximate_time.S.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_bridge_remote_time.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(varargs_wrappers.S.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(accept.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(bind.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(connect.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getattrlist.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getpeername.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getsockname.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(kill.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(lchown.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(listen.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mprotect.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(msync.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(munmap.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvfrom.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvmsg.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(select.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendmsg.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendto.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(setattrlist.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sigsuspend.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(socketpair.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(dummy.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(ksyn_jmp.S.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_approximate_time.S.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mach_bridge_remote_time.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(varargs_wrappers.S.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(accept.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(bind.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(connect.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getattrlist.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getpeername.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(getsockname.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(kill.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(lchown.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(listen.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(mprotect.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(msync.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(munmap.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvfrom.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(recvmsg.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(select.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendmsg.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sendto.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(setattrlist.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libsystem_kernel_static64.a(sigsuspend.c.o) has no symbols
+/home/runner/work/_temp/initial-macho-core-build/build/src/exte

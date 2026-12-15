@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="4"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="39"
+	timestamp="2026-12-03T21:12:38"
+	>
+	<testcase name="guest_install_archive" classname="guest_install_archive" time="2.74408" status="run">
+		<properties/>
+		<system-out>test_archive_headers_require_exact_selection_and_policy (__main__.GuestInstallArchive.test_archive_headers_require_exact_selection_and_policy) ... ok
+test_corruption_and_truncated_payload_refuse_before_install (__main__.GuestInstallArchive.test_corruption_and_truncated_payload_refuse_before_install) ... ok
+test_destination_symlinks_and_wrong_kinds_refuse (__main__.GuestInstallArchive.test_destination_symlinks_and_wrong_kinds_refuse) ... ok
+test_generated_plan_rejects_policy_and_path_mistakes (__main__.GuestInstallArchive.test_generated_plan_rejects_policy_and_path_mistakes) ... ok
+test_generated_selection_and_adjacent_files (__main__.GuestInstallArchive.test_generated_selection_and_adjacent_files) ... ok
+test_pax_guest_headers_and_native_snapshot_are_separate (__main__.GuestInstallArchive.test_pax_guest_headers_and_native_snapshot_are_separate) ... ok
+test_safe_writes_break_old_native_hardlinks_and_manifest_is_success_only (__main__.GuestInstallArchive.test_safe_writes_break_old_native_hardlinks_and_manifest_...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="guest_install" classname="guest_install" time="3.54161" status="run">
+		<properties/>
+		<system-out>......
+----------------------------------------------------------------------
+Ran 6 tests in 3.443s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="guest_certificate_archive" classname="guest_certificate_archive" time="33.1459" status="run">
+		<properties/>
+		<system-out>.....
+----------------------------------------------------------------------
+Ran 5 tests in 33.048s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="guest_hostcerts_metadata" classname="guest_hostcerts_metadata" time="6.163" status="run">
+		<properties/>
+		<system-out>....
+----------------------------------------------------------------------
+Ran 4 tests in 6.064s
+
+OK
+</system-out>
+	</testcase>
+</testsuite>

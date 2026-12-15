@@ -1,0 +1,226 @@
+{
+  "acceptance_tests": {
+    "log": "continuation-acceptance.log",
+    "passed": 71
+  },
+  "composed": {
+    "drivers_passed": 22,
+    "duration_seconds": 47.278111,
+    "report": "composed/report.json",
+    "source_objects": 885,
+    "source_stable": true
+  },
+  "created_utc": "2026-12-03T08:37:55.443521+00:00",
+  "files": {
+    "composed/darlingserver_call_fork_checkin.log": {
+      "bytes": 1377,
+      "sha256": "67d5e039e4532e464325fbf39d93e3f0ca417fb744a1200206580830ab756c4e"
+    },
+    "composed/darlingserver_call_thread_owner.log": {
+      "bytes": 1058,
+      "sha256": "4905317ee43895a2f8ea8309a81c6ba929709af049008a1cbe83ba4888f1e83b"
+    },
+    "composed/darlingserver_exec_attempts.log": {
+      "bytes": 12092,
+      "sha256": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d"
+    },
+    "composed/darlingserver_exec_protocol_transport.log": {
+      "bytes": 11955,
+      "sha256": "d42115d8982442c0eae337e6c375df94110d07f0810de9b81151f2d2ffc8f4ea"
+    },
+    "composed/darlingserver_filesystem_object.log": {
+      "bytes": 2273,
+      "sha256": "ded6085cb515545f0f99b54dd6c8f2848624d6c74e6fa2d317643afb57bad65f"
+    },
+    "composed/darlingserver_guest_metadata.log": {
+      "bytes": 14829,
+      "sha256": "1d0f479a458ab6c042b948c0e4056a288c0d19dafb5368015c01c73842d6f909"
+    },
+    "composed/darlingserver_kernel_cleanup.log": {
+      "bytes": 3792,
+      "sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461"
+    },
+    "composed/darlingserver_process_fork_architecture.log": {
+      "bytes": 3061,
+      "sha256": "8e8835c7f8310517791aa9d0651defd8e7d85f87790b9e794cadc98278937d6e"
+    },
+    "composed/darlingserver_registry.log": {
+      "bytes": 6249,
+      "sha256": "66d337c0221d0a1252def483f89a846ceace4a9a4d0fa1bd2e2215edd26c7c39"
+    },
+    "composed/darlingserver_startup_directories.log": {
+      "bytes": 4766,
+      "sha256": "68bbab6433668426bb35a0624b8a1172fcfea8d32201f7d5f2bbf62e6c9323ad"
+    },
+    "composed/darlingserver_thread_registration.log": {
+      "bytes": 2859,
+      "sha256": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572"
+    },
+    "composed/darlingserver_workqueue_prepared.log": {
+      "bytes": 609,
+      "sha256": "f23bfed1d78648d6980d22161b2386b4d72ea3fb47dd475042faabece41fe578"
+    },
+    "composed/direct_uninstall.log": {
+      "bytes": 132,
+      "sha256": "af5198f5947f09589ecea776a9188fcf3add190a48f4b0043db58a0defb8c836"
+    },
+    "composed/guest_metadata_declarations.log": {
+      "bytes": 140,
+      "sha256": "006d8332dfbd945a5ac1c32271c5bf071d050726afb2b593aacb17edc9de261a"
+    },
+    "composed/guest_metadata_payloads.log": {
+      "bytes": 131,
+      "sha256": "5f774f86ba0aca5084f05bf9325e4f1532fa4ca9fa6dc7d3da292c5848739765"
+    },
+    "composed/mldr_exec_transition.log": {
+      "bytes": 8838,
+      "sha256": "f363eaa7d9c3d95d57bc45faec45994879e5531fbe7023e23ee3dac65ec8795c"
+    },
+    "composed/mldr_xnu_exec_transition.log": {
+      "bytes": 11810,
+      "sha256": "f9e511014f4705af75c9a38cc9ccf329355d95852da92634797d8678e153304e"
+    },
+    "composed/report.json": {
+      "bytes": 16557,
+      "sha256": "925e19235f73429c6d5f2c240f432def35e48a56b83625a2a68246a49dedb3e4"
+    },
+    "composed/sources-after.json": {
+      "bytes": 190802,
+      "sha256": "29614e9e06d7905648f34a5d6a72a82cb41ae79862d953f3bb572bc182c1ba47"
+    },
+    "composed/sources-before.json": {
+      "bytes": 190802,
+      "sha256": "29614e9e06d7905648f34a5d6a72a82cb41ae79862d953f3bb572bc182c1ba47"
+    },
+    "composed/upstream_sudo_package_lifecycle.log": {
+      "bytes": 119,
+      "sha256": "b9f824a986ee27413adc32a69edc2f8249bf4af3b892fa574e4a10c2f7cccc0e"
+    },
+    "composed/xnu_getattrlist_basic_metadata.log": {
+      "bytes": 188,
+      "sha256": "c51cb233a12bbd2e94a30f4ec0976b1328c3f8ac5ea9b327339666570e736e8f"
+    },
+    "composed/xnu_metadata_mutations.log": {
+      "bytes": 43,
+      "sha256": "b0837e17db91d1668139e72d072fe750146e852b29c61f71785782e724d97938"
+    },
+    "composed/xnu_shared_path_operations.log": {
+      "bytes": 85,
+      "sha256": "1eb2cbe56477890d42a68210b1089934c053c726ac9bba54b95cd6e4eca4673f"
+    },
+    "composed/xnu_vchroot_object_metadata.log": {
+      "bytes": 26383,
+      "sha256": "f58296cec619c3a0ee0ec44366307b0d1b140db4a4d0b06a744b6a534cfbf9c2"
+    },
+    "continuation-acceptance.log": {
+      "bytes": 604,
+      "sha256": "607470b7121f47d60f97a97f8d8313765d8cf951e13dc29d07a37e9e1d30465f"
+    },
+    "integration-audit.json": {
+      "bytes": 887,
+      "sha256": "6c532e6a65acf16492bfaa3d439bd90e388ec28b8021722216ab48888e819992"
+    },
+    "packages/report.json": {
+      "bytes": 4535,
+      "sha256": "d70ad0de6df61f5792bb9eb8b492905b4aacb06efbf06eac172992033fafae09"
+    },
+    "packages/tests.log": {
+      "bytes": 119,
+      "sha256": "93ca6533ab866c8ef0d7a3d504f9a773bd148b2fa8a7cf00087ce72470376abf"
+    },
+    "recipe-registration-configure.log": {
+      "bytes": 293,
+      "sha256": "2d1a2121e25e0f8f4558a8e1d419ac350edad390a076a6c6a9565d8535b567b0"
+    },
+    "recipe-registration.json": {
+      "bytes": 20499,
+      "sha256": "eaf606c59476ac4ced542cb062530faa32d5fc0fd947c409843167f8e313c660"
+    },
+    "thread/baseline-initial-compile.log": {
+      "bytes": 581,
+      "sha256": "1d08d065dc7e3823c147c3af7c65a540e326f92b1052b7d13af04f58b3d054b6"
+    },
+    "thread/baseline.log": {
+      "bytes": 2232,
+      "sha256": "cfc2787bf552db40917543ba3a78f4d02ba7d2443d060eaec351d27dcf8dd271"
+    },
+    "thread/call-thread-owner.log": {
+      "bytes": 1058,
+      "sha256": "4905317ee43895a2f8ea8309a81c6ba929709af049008a1cbe83ba4888f1e83b"
+    },
+    "thread/cmake.json": {
+      "bytes": 1053,
+      "sha256": "f37aaf1746051973bc02759e8fbb4a322c454b7804bc60c1c18de51212155c93"
+    },
+    "thread/cmake.log": {
+      "bytes": 1895,
+      "sha256": "127df945e3fcdd32942e46ed813d4d09f722cc68499f874d787f0333afa63055"
+    },
+    "thread/current-asan-leak-scan-unavailable.log": {
+      "bytes": 3059,
+      "sha256": "8153517c84cc4215a9aca6ddbf78e76b8b63faacd10cd30e4b2428ddbb8c0caf"
+    },
+    "thread/current-asan.log": {
+      "bytes": 2859,
+      "sha256": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572"
+    },
+    "thread/current-ubsan.log": {
+      "bytes": 2859,
+      "sha256": "8fd7ba92e3e8fc761627b53e026c01899545dd96955ab3225813ef5990a7e572"
+    },
+    "thread/exec-attempts.log": {
+      "bytes": 12092,
+      "sha256": "3036e00b6fdb8aca2092d317dba17a7265190354abada907895aed529cab419d"
+    },
+    "thread/kernel-cleanup.log": {
+      "bytes": 3792,
+      "sha256": "09d6f3f93b3575efda48b6fccb9276ee43ba1a3dd35ba885a973ba5be3c26461"
+    },
+    "thread/report.json": {
+      "bytes": 8781,
+      "sha256": "90c690372a5b48d032cd3c7fb0cb6e56bd246e1722a00dbfe4476484d142f47b"
+    },
+    "thread/source-receipt.json": {
+      "bytes": 2783,
+      "sha256": "d64922b8f4ae6e52bfe4a4b7e2c60f2e0428f0e6e4ee1a3b7d294ff40033a4e3"
+    },
+    "thread/syntax.json": {
+      "bytes": 3344,
+      "sha256": "6ace83df34d22eb079c9001bf3a3ea34f9cfccb893cc89a8e2a17b4ed46caef9"
+    },
+    "thread/syntax.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "format": 1,
+  "kind": "thread-registration-package-preparation-local-evidence",
+  "limitations": {
+    "full_build_executed": false,
+    "guest_executed": false,
+    "leak_scan_passed": false,
+    "real_dtape_teardown_executed": false,
+    "runtime_qualified": false
+  },
+  "packages": {
+    "controls_passed": 20,
+    "package_installation_executed": false,
+    "report": "packages/report.json",
+    "runtime_qualified": false
+  },
+  "published_server": "1eb530e41636204ab30dba69f90b4844464667a6",
+  "registration_audit": "integration-audit.json",
+  "tested_bases": {
+    "root": "ec9842fad4cb224f9b0905573cc4a022995f06e1",
+    "server": "c0942ccd003b181db7ab389539a8e9e7914df695",
+    "working_tree_changes_included": true
+  },
+  "thread": {
+    "current_asan_ubsan_checks_passed": 35,
+    "current_ubsan_checks_passed": 35,
+    "leak_scan_passed": false,
+    "original_common_checks": 25,
+    "original_failures": 16,
+    "report": "thread/report.json"
+  }
+}

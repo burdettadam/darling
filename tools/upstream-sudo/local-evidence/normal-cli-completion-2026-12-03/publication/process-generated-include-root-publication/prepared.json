@@ -1,0 +1,9 @@
+{
+  "local_commit": "f47ed39a4e7dfa9cdfa7ff7e979a9694c0e5475f",
+  "parent": "520b10261e047e182bbf3ffaa1f8f75a7c6e73c6",
+  "expected_tree": "e1e256b3775ff7188119e16e2c82093a1ad9ea9e",
+  "base_tree": "ddbcd7e07918f20bb51d554baa91aaaaba9e05f0",
+  "message": "Pin normal-build generated-header classification for the Process host target\n\nUse server e71d4d8, which classifies the inherited generated RPC header\ndirectory as SYSTEM only for this host target. The actual normal Clang 19\ntarget and its registered146-control CTest passed; full build resumption is\na separate gate.",
+  "chunks": 1,
+  "files": 1
+}

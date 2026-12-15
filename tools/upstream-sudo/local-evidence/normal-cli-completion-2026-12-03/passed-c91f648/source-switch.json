@@ -1,0 +1,16 @@
+{
+  "time_utc": "2026-12-03T19:08:11.586288+00:00",
+  "previous_root": "520b10261e047e182bbf3ffaa1f8f75a7c6e73c6",
+  "previous_server": "7bdf81a3d0cbd0938647a30b3c190e592275ce30",
+  "root_head": "c91f648f8e7427407c8f36ced06da10fe126c350",
+  "root_tree": "e1e256b3775ff7188119e16e2c82093a1ad9ea9e",
+  "server_head": "e71d4d8961414a502c8034f5d9ea3185465753c5",
+  "server_tree": "5181ec7ee633a0550794c146b897c7cf9353608e",
+  "root_status": "",
+  "server_status": "",
+  "objects_fetched_from": "local primary server Git repository, exact committed object only",
+  "changed_root_path": "src/external/darlingserver",
+  "server_patch_equals_previously_validated_patch": true,
+  "server_patch_sha256": "a43878c9c87d55842173aa4ebfcc924b4728b85c63a8fa05f55172bfd82d7d58",
+  "primary_working_tree_files_copied": false
+}

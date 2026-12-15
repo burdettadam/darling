@@ -1,0 +1,130 @@
+{
+  "cmake-build.log": {
+    "sha256": "72c223227f073b08321475d56b32ffaded643d4c7a2aba20ac5217ce60ca0b64",
+    "size": 6091
+  },
+  "cmake-configure.log": {
+    "sha256": "b3db142994c33d09b23ee460b4340c07f18914abcc04202f876265669ab3b247",
+    "size": 729
+  },
+  "conditional-control-description.txt": {
+    "sha256": "24f162c009953ff79394a42cd22b01da9b099ef234b51dd88e0c11b89a987d25",
+    "size": 309
+  },
+  "credential-pairs-baseline.json": {
+    "sha256": "1be453c0d788dc662db0b3b9b94cfc955e8bc9382fae7b286ff791aed72a27d5",
+    "size": 7614
+  },
+  "ctest.log": {
+    "sha256": "2142df4e32dc5378f1d8ca993cdc2a2b36eae199ef214a5ed79e19a209e411a6",
+    "size": 629
+  },
+  "current-credential_taint.log": {
+    "sha256": "242a1546e042be2ec7ae60ef74b31e2666db674ead6583952994ecc45f1edd66",
+    "size": 2924
+  },
+  "current-credential_taint_query.log": {
+    "sha256": "9b156403eb786684e5756434fa6813165de13f438c92df0624f601e5d184383f",
+    "size": 3346
+  },
+  "current-credential_token_readers.log": {
+    "sha256": "5b2be3dc77e3460200713c9c182ad66859371222f676569ea001e99de02457da",
+    "size": 1947
+  },
+  "current-fork_snapshot.log": {
+    "sha256": "7f1f497c648d5c5f6dd5f1aa4d719b15b48169af140f801724d10941e8a2ad1d",
+    "size": 3794
+  },
+  "current-legacy_uidgid.log": {
+    "sha256": "0901a266b07d5c87dda9dbc32dc19e6a69f114c2644ba2d1b6814e6c6f4875ce",
+    "size": 4081
+  },
+  "current-task_credentials.log": {
+    "sha256": "4bcf45e5af972bb5758941d0a11da46453697d193de5606360502e10b55d6f71",
+    "size": 3327
+  },
+  "final-credential_operations.log": {
+    "sha256": "0bb50908015026da7d7ba173aaf5dc3189ee0cfc290d4b05085e603e7b271861",
+    "size": 10782
+  },
+  "final-credential_pairs.log": {
+    "sha256": "762ca29402b34edd1379ea997327207e7a5548f8487d23c68329e728a026fd01",
+    "size": 2618
+  },
+  "final-credential_taint.log": {
+    "sha256": "242a1546e042be2ec7ae60ef74b31e2666db674ead6583952994ecc45f1edd66",
+    "size": 2924
+  },
+  "final-credential_taint_query.log": {
+    "sha256": "173e805e37a2d0130801b7d824b7fb942181a4dede66f32c29ed503e4cd06d6e",
+    "size": 3346
+  },
+  "final-credential_token_readers.log": {
+    "sha256": "5b2be3dc77e3460200713c9c182ad66859371222f676569ea001e99de02457da",
+    "size": 1947
+  },
+  "final-fork_snapshot.log": {
+    "sha256": "7f1f497c648d5c5f6dd5f1aa4d719b15b48169af140f801724d10941e8a2ad1d",
+    "size": 3794
+  },
+  "final-legacy_uidgid.log": {
+    "sha256": "bfbde54479e76cb26df720107eaefcf97371f43d75df03f9f0d92425fc834ce8",
+    "size": 4081
+  },
+  "final-process_credentials.log": {
+    "sha256": "97132de517bb3f8183ec8644e1a63058a5197f98a88c217097e236f65e8371f8",
+    "size": 3791
+  },
+  "final-task_credentials.log": {
+    "sha256": "4bcf45e5af972bb5758941d0a11da46453697d193de5606360502e10b55d6f71",
+    "size": 3327
+  },
+  "old-contract-credential_operations.log": {
+    "sha256": "9ce80a7c07c99cad6b992ededa3d57c2ecf105e5485b53ab251370bcc85f8dbb",
+    "size": 10777
+  },
+  "old-contract-credential_taint_query.log": {
+    "sha256": "22b125fffa89c0aec3ef72e773876a81f178496c72b653bc81f6b24a320a1a9d",
+    "size": 3339
+  },
+  "old-contract-operations.log": {
+    "sha256": "27995b8c4cbc90174435f0215b85d45dc4994b3348642dcbb0d43d62d79c944a",
+    "size": 9644
+  },
+  "old-contract-process_credentials.log": {
+    "sha256": "7966d51bfdd44e73eda66a77eca558559c868839120ace03c6b4827fc7cd6ec0",
+    "size": 2755
+  },
+  "operations-current.log": {
+    "sha256": "0bb50908015026da7d7ba173aaf5dc3189ee0cfc290d4b05085e603e7b271861",
+    "size": 10782
+  },
+  "pairs-baseline.log": {
+    "sha256": "478f8b8ee7c651bc34303ae7cbaee4967253fd15658e1f3f00ba40ba1d23edb3",
+    "size": 19191
+  },
+  "pairs-conditional-control.log": {
+    "sha256": "dfd930b4506edbb24b0b5cf3d28e5051495a995477aa51f821dbf9cd273e1606",
+    "size": 5518
+  },
+  "pairs-current.log": {
+    "sha256": "762ca29402b34edd1379ea997327207e7a5548f8487d23c68329e728a026fd01",
+    "size": 2618
+  },
+  "process-current.log": {
+    "sha256": "dd04bba74b80853eed213ffad3a909f0edb312eec50f087ff5bd26d8e8260483",
+    "size": 3791
+  },
+  "strict-clang-syntax.log": {
+    "sha256": "384cd44ea4b453f5b96d97f3ff62ca5b6f1f10adbe63a039adc400ac0e1b3c27",
+    "size": 44
+  },
+  "strict-gcc-attribute-control.log": {
+    "sha256": "665322a46402041b79e9cae1fd226a30cc722bde2c63f6c5ad9e15f3c449e87c",
+    "size": 853
+  },
+  "strict-gcc-syntax.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  }
+}

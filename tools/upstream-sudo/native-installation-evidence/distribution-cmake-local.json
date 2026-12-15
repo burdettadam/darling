@@ -1,0 +1,13 @@
+{
+  "scope": "Workflow syntax and unchanged native control sources; no privileged local operation",
+  "result": "PASS",
+  "shell_blocks_checked": 4,
+  "workflow_sha256": "aa139f49a794eb421e0ff813ffd9095f8612126bd84679db15f775db8a831def",
+  "run_py_sha256": "dd0616159d45c5212486031d045a2299cb47d6bdf78d4a7790030d7ca26082f7",
+  "probe_sha256": "93119def7746515c361adb000453052a51c638400aa70d28bbff570f5e098473",
+  "runner": "ubuntu-26.04",
+  "environment": "ci-approval",
+  "timeout_minutes": 5,
+  "apt_executed_locally": false,
+  "native_execution": "NOT_RUN"
+}

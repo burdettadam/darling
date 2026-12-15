@@ -1,0 +1,92 @@
+[
+  {
+    "command": [
+      "python3",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/scripts/generate-rpc-wrappers.py",
+      "/workspace/scratch/4f20db6481f9/kernel-async-syntax/include/darlingserver/rpc.h",
+      "/workspace/scratch/4f20db6481f9/kernel-async-syntax/internal-include/darlingserver/rpc.internal.h",
+      "/workspace/scratch/4f20db6481f9/kernel-async-syntax/src/rpc.c",
+      "\"../include/darlingserver/rpc.h\""
+    ],
+    "exit_code": 0,
+    "seconds": 0.06591133699839702
+  },
+  {
+    "command": [
+      "cc",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/../../startup/rtsig.c",
+      "-o",
+      "/workspace/scratch/4f20db6481f9/kernel-async-syntax/rtsig"
+    ],
+    "exit_code": 0,
+    "seconds": 0.04226691300209495
+  },
+  {
+    "command": [
+      "/workspace/scratch/4f20db6481f9/kernel-async-syntax/rtsig",
+      "/workspace/scratch/4f20db6481f9/kernel-async-syntax/rtsig.h"
+    ],
+    "exit_code": 0,
+    "seconds": 0.0011501600019983016
+  },
+  {
+    "command": [
+      "c++",
+      "-std=c++17",
+      "-fsyntax-only",
+      "-Wno-attributes",
+      "-pthread",
+      "-DDSERVER_SINGLE_THREADED=1",
+      "-DDSERVER_ASAN=0",
+      "-I",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/include",
+      "-I",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+      "-I",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include",
+      "-I",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/../../libsimple/include",
+      "-I",
+      "/workspace/scratch/4f20db6481f9/kernel-async-syntax/include",
+      "-I",
+      "/workspace/scratch/4f20db6481f9/kernel-async-syntax/internal-include",
+      "-I",
+      "/workspace/scratch/4f20db6481f9/kernel-async-syntax",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/thread.cpp"
+    ],
+    "exit_code": 0,
+    "seconds": 2.393494157000532
+  },
+  {
+    "command": [
+      "c++",
+      "-std=c++17",
+      "-fsyntax-only",
+      "-Wno-attributes",
+      "-pthread",
+      "-DDSERVER_SINGLE_THREADED=1",
+      "-DDSERVER_ASAN=0",
+      "-I",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/include",
+      "-I",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+      "-I",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/include",
+      "-I",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/../../libsimple/include",
+      "-I",
+      "/workspace/scratch/4f20db6481f9/kernel-async-syntax/include",
+      "-I",
+      "/workspace/scratch/4f20db6481f9/kernel-async-syntax/internal-include",
+      "-I",
+      "/workspace/scratch/4f20db6481f9/kernel-async-syntax",
+      "-idirafter",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/osfmk",
+      "-idirafter",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/duct-tape/xnu/bsd",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/call.cpp"
+    ],
+    "exit_code": 0,
+    "seconds": 3.451437203999376
+  }
+]

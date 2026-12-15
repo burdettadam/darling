@@ -1,0 +1,110 @@
+{
+  "format": 1,
+  "kind": "focused-system-resource-local-tests",
+  "base_commit": "f9231b19c67ff08b5f488567d604e8afc1851ea3",
+  "candidate_files": {
+    "cmake/darling_resource_metadata.cmake": {
+      "sha256": "7c8cebc7efe9381deff5eca3cb906e164444b52d0d0fa1e30633e06395e5c808",
+      "bytes": 4528
+    },
+    "cmake/verify-resource-source.py": {
+      "sha256": "ac666f5ffb64984d9679fc5d35ebe628f247e8e410dbe83098ac67c0d552affe",
+      "bytes": 22558
+    },
+    "cmake/resource-source-inventories/system-resources.json": {
+      "sha256": "8e45295f24679c30335523e3e0f16379e7c1412a90059f379691e37e025fb1f2",
+      "bytes": 179215
+    },
+    "src/CMakeLists.txt": {
+      "sha256": "081d58a0e12363536ab28ce89fa3e9d8ed158bdc3c958273f4bfa1fa817994de",
+      "bytes": 27320
+    },
+    "tests/guest-resource-metadata.py": {
+      "sha256": "2348831fef7ae5657144539003ec782dd163cdccbca8baff1b5a57a79cd377ff",
+      "bytes": 39008
+    },
+    "tools/install/resource-family-metadata.md": {
+      "sha256": "b8855d2cea9fc2f87983bcb34a071019fa90d8ffb744780de1920a9467e77a0d",
+      "bytes": 13447
+    }
+  },
+  "producer_commit": "1c45a50ae0d6ca5bbb8b01d2b588f52bc0e39263",
+  "producer_worktree": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external/files",
+  "guest_execution": false,
+  "whole_image_qualified": false,
+  "tests": [
+    {
+      "name": "candidate-focused-six",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "tests/guest-resource-metadata.py",
+        "-v",
+        "ResourceMetadata.test_system_resources_preserve_native_outputs_and_restrictive_template_policy",
+        "ResourceMetadata.test_system_resource_changes_refuse_before_selected_copy",
+        "ResourceMetadata.test_system_resource_mode_and_copy_policy_cannot_broaden",
+        "ResourceMetadata.test_explicit_script_policy_is_independent_of_native_permissions",
+        "ResourceMetadata.test_malformed_inventory_and_finite_bounds_refuse",
+        "ResourceMetadata.test_changed_inventory_or_verifier_refuses_selected_install"
+      ],
+      "cwd": "/workspace/scratch/79e0bb195ad2/system-resource-metadata",
+      "environment": {
+        "CMAKE": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "DARLING_RESOURCE_SOURCE_ROOT": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external"
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 7.041,
+      "log": "tools/upstream-sudo/local-evidence/system-resources-2026-12-03/focused-tests-01.log",
+      "log_sha256": "91e7d61a40a428fc2c3bb693c6c68d754cfffc66cf38ea7e22b7037d99b28a43"
+    },
+    {
+      "name": "previous-integration-negative",
+      "scope": "previous integration hooks and core directory owner with current helper and test, not a complete previous source build",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "tests/guest-resource-metadata.py",
+        "-v",
+        "ResourceMetadata.test_system_resources_preserve_native_outputs_and_restrictive_template_policy"
+      ],
+      "cwd": "/workspace/scratch/79e0bb195ad2/system-resource-metadata",
+      "environment": {
+        "CMAKE": "/workspace/scratch/66596ea1f2e3/registry-tools/cmake/data/bin/cmake",
+        "DARLING_RESOURCE_SOURCE_ROOT": "/workspace/scratch/77906fa79d60/normal-cli-source/src/external",
+        "DARLING_RESOURCE_POLICY_SOURCE_ROOT": "/workspace/scratch/79e0bb195ad2/system-resource-evidence/previous-integration"
+      },
+      "previous_control_files": {
+        "src/CMakeLists.txt": {
+          "sha256": "f312e9c26df13cf81335850728b50dc8916753567749ccacd18e415ebf17cfcb",
+          "bytes": 27202
+        },
+        "src/launchd/CMakeLists.txt": {
+          "sha256": "a411f4873191ea13d01b4a687ed84d43ec0fef9655b71553603c2758888832e7",
+          "bytes": 1238
+        }
+      },
+      "exit_code": 1,
+      "expected_failure_observed": true,
+      "elapsed_seconds": 0.512,
+      "log": "tools/upstream-sudo/local-evidence/system-resources-2026-12-03/previous-integration-negative-01.log",
+      "log_sha256": "c83a7fcaac526d71ac3c1021e76c5f4d6b78b33771cafe66b16d3c06b6a36d35"
+    }
+  ],
+  "disk_free_after": 4176470016,
+  "scope": {
+    "family": "system-resources",
+    "authored_outputs": 305,
+    "files": 292,
+    "directories": 13,
+    "symlinks": 0,
+    "restrictive_0700_directories": 6,
+    "restrictive_0600_plists": 258,
+    "native_producer_changed": false,
+    "private_producer_in_scope": false,
+    "producer_worktree_clean": true,
+    "runtime_qualification": "NOT_QUALIFIED"
+  },
+  "previous_control_reconstruction": "For each previous_control_files entry, git show base_commit:path recreates its exact bytes; the receipt records its SHA-256 and size. No previous source copies are included."
+}

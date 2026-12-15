@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "tools/upstream-sudo/managed-volume-backend/tests.py"
+  ],
+  "cwd": "/workspace/scratch/8c7f57c41726/darling",
+  "native_mount_executed": false,
+  "returncode": 0,
+  "seconds": 2.5383721769976546,
+  "stderr_sha256": "c79b597d040ce11fbb3d8ea9555048a598d4b6007cb3ad727db1f373cfd01719",
+  "stdout_sha256": "69ddd4e1f75ade94ab8cb399171085f8f67794d544f3ccab0f2fd016bd273866"
+}

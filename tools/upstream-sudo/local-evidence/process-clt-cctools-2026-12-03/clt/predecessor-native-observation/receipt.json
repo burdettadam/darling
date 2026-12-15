@@ -1,0 +1,378 @@
+{
+  "label": "predecessor",
+  "native_entry_count": 47,
+  "declaration_count": 42,
+  "missing_declarations": [
+    "Library/Developer",
+    "Library/Developer/DarlingCLT",
+    "Library/Developer/DarlingCLT/usr",
+    "Library/Developer/DarlingCLT/usr/bin",
+    "Library/Developer/DarlingCLT/usr/bin/xcrun"
+  ],
+  "extra_declarations": [],
+  "native_uid": 1000,
+  "native_gid": 1000,
+  "entries": [
+    {
+      "path": "Library",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "Library/Developer",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "Library/Developer/DarlingCLT/usr/bin/xcrun",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "file",
+      "bytes": 15832,
+      "sha256": "205eee1d52ea20e614086e82de17036da70e1a360da80538f4d281ffb58ed645"
+    },
+    {
+      "path": "Library/Preferences",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "System",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "System/Library",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "System/Library/LaunchDaemons",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "System/Volumes",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "System/Volumes/Data",
+      "mode": "0777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "symlink",
+      "target": "../.."
+    },
+    {
+      "path": "Volumes",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "Volumes/DarlingEmulatedDrive",
+      "mode": "0777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "symlink",
+      "target": "/"
+    },
+    {
+      "path": "Volumes/SystemRoot",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "bin",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "dev",
+      "mode": "0777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "symlink",
+      "target": "/Volumes/SystemRoot/dev"
+    },
+    {
+      "path": "etc",
+      "mode": "0777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "symlink",
+      "target": "private/etc"
+    },
+    {
+      "path": "private",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "private/etc",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "private/etc/localtime",
+      "mode": "0777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "symlink",
+      "target": "/Volumes/SystemRoot/etc/localtime"
+    },
+    {
+      "path": "private/etc/machine-id",
+      "mode": "0777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "symlink",
+      "target": "/Volumes/SystemRoot/etc/machine-id"
+    },
+    {
+      "path": "private/etc/mtab",
+      "mode": "0777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "symlink",
+      "target": "/proc/self/mounts"
+    },
+    {
+      "path": "private/etc/nsswitch.conf",
+      "mode": "0777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "symlink",
+      "target": "/Volumes/SystemRoot/etc/nsswitch.conf"
+    },
+    {
+      "path": "private/etc/resolv.conf",
+      "mode": "0777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "symlink",
+      "target": "/Volumes/SystemRoot/etc/resolv.conf"
+    },
+    {
+      "path": "private/tmp",
+      "mode": "1777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "private/var",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "private/var/db",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "private/var/db/timezone",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "private/var/db/timezone/zoneinfo",
+      "mode": "0777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "symlink",
+      "target": "/usr/share/zoneinfo"
+    },
+    {
+      "path": "private/var/root",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "private/var/run",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "private/var/run/syslog",
+      "mode": "0777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "symlink",
+      "target": "/dev/log"
+    },
+    {
+      "path": "private/var/tmp",
+      "mode": "1777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "proc",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "sbin",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "tmp",
+      "mode": "0777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "symlink",
+      "target": "private/tmp"
+    },
+    {
+      "path": "usr",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "usr/bin",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "usr/libexec",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "usr/libexec/darling",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "usr/local",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "usr/local/share",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "usr/sbin",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "usr/share",
+      "mode": "0755",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "directory"
+    },
+    {
+      "path": "usr/share/zoneinfo",
+      "mode": "0777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "symlink",
+      "target": "/Volumes/SystemRoot/usr/share/zoneinfo"
+    },
+    {
+      "path": "var",
+      "mode": "0777",
+      "uid": 1000,
+      "gid": 1000,
+      "type": "symlink",
+      "target": "private/var"
+    }
+  ],
+  "catalogs": [
+    {
+      "name": "core.json",
+      "sha256": "101c638aecdddb6a9028da7b26bda6862ae0f4a482d6a08cd2571d7163a0e2d7",
+      "bytes": 3918
+    },
+    {
+      "name": "generation.manifest",
+      "sha256": "84ca07c100b8677f2a695e29e9913b1cf790671b43336c3f2810ede2e66ba7c0",
+      "bytes": 111
+    }
+  ],
+  "all_native_ownership_ordinary": true,
+  "xcrun_native_mode": "0755",
+  "guest_execution": false,
+  "system_installation": false
+}

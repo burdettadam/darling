@@ -1,0 +1,19 @@
+[  0%] Building C object src/external/cctools-port/cctools/misc/CMakeFiles/stuff_edit.dir/__/libstuff/hash_string.c.o
+[  0%] Building C object src/external/cctools-port/cctools/misc/CMakeFiles/stuff_edit.dir/__/libstuff/reloc.c.o
+[  0%] Building C object src/external/cctools-port/cctools/misc/CMakeFiles/stuff_edit.dir/__/libstuff/crc32.c.o
+[  0%] Building C object src/external/cctools-port/cctools/misc/CMakeFiles/stuff_edit.dir/__/libstuff/lto.c.o
+[  0%] Building C object src/external/cctools-port/cctools/misc/CMakeFiles/stuff_edit.dir/__/libstuff/best_arch.c.o
+[  0%] Building C object src/external/cctools-port/cctools/misc/CMakeFiles/stuff_edit.dir/__/libstuff/guess_short_name.c.o
+[  0%] Building C object src/external/cctools-port/cctools/misc/CMakeFiles/stuff_edit.dir/__/libstuff/symbol_list.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/hosttools/src/coredump/main.cpp:15:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/hosttools/../startup/mldr/include/mach-o/loader.h:48:10: fatal error: 'architecture/byte_order.h' file not found
+   48 | #include <architecture/byte_order.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+gmake[2]: *** [src/hosttools/CMakeFiles/darling-coredump.dir/build.make:79: src/hosttools/CMakeFiles/darling-coredump.dir/src/coredump/main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:13282: src/hosttools/CMakeFiles/darling-coredump.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[  0%] Building C object src/external/cctools-port/cctools/misc/CMakeFiles/stuff_edit.dir/__/libstuff/fatal_arch.c.o
+[  0%] Building C object src/external/cctools-port/cctools/misc/CMakeFiles/stuff_edit.dir/__/libstuff/ofile_get_word.c.o
+[  0%] Built target stuff_edit
+gmake: *** [Makefile:146: all] Error 2

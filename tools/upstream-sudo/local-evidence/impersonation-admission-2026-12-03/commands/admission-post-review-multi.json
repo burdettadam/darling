@@ -1,0 +1,13 @@
+{
+  "command": [
+    "bash",
+    "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh",
+    "impersonation_admission"
+  ],
+  "environment": {
+    "SINGLE_THREADED": "0"
+  },
+  "exit_code": 0,
+  "seconds": 11.816380493997713,
+  "log": "admission-post-review-multi.log"
+}

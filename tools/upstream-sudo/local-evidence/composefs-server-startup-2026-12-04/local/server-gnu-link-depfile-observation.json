@@ -1,0 +1,36 @@
+{
+  "commands": [
+    [
+      "/usr/bin/cc",
+      "-c",
+      "/workspace/scratch/5ab327458473/server-link-depfile-j1cs_apv/main.c",
+      "-o",
+      "main.o",
+      "-MD",
+      "-MP",
+      "-MF",
+      "compile.d"
+    ],
+    [
+      "/usr/bin/cc",
+      "main.o",
+      "-Wl,--dependency-file,link.d",
+      "-o",
+      "program"
+    ]
+  ],
+  "files": {
+    "compile.d": {
+      "sha256": "19b6e00348450e648e53fe62c14b53baa04c8e8e12d3a55520f2776c87dbb715",
+      "text": "main.o: \\\n /workspace/scratch/5ab327458473/server-link-depfile-j1cs_apv/main.c \\\n /usr/include/stdc-predef.h\n/usr/include/stdc-predef.h:\n"
+    },
+    "link.d": {
+      "sha256": "89c370a7933b93217bca7601594edbc1a32d70759f38478dde64cfdb9d9aab7b",
+      "text": "program: \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/Scrt1.o \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/crti.o \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/crtbeginS.o \\\n  main.o \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/libgcc.a \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/libgcc_s.so \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/libgcc_s.so \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/libgcc_s.so \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/libgcc_s.so.1 \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/libgcc.a \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/libc.so \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/libc.so \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/libc.so \\\n  /lib/x86_64-linux-gnu/libc.so.6 \\\n  /usr/lib/x86_64-linux-gnu/libc_nonshared.a \\\n  /lib64/ld-linux-x86-64.so.2 \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/libgcc.a \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/libgcc_s.so \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/libgcc_s.so \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/libgcc_s.so \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/libgcc_s.so.1 \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/libgcc.a \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/crtendS.o \\\n  /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/crtn.o \\\n  /lib64/ld-linux-x86-64.so.2\n\n/usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/Scrt1.o:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/crti.o:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/crtbeginS.o:\n\nmain.o:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/libgcc.a:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/libgcc_s.so:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/libgcc_s.so:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/libgcc_s.so:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/libgcc_s.so.1:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/libgcc.a:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/libc.so:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/libc.so:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/libc.so:\n\n/lib/x86_64-linux-gnu/libc.so.6:\n\n/usr/lib/x86_64-linux-gnu/libc_nonshared.a:\n\n/lib64/ld-linux-x86-64.so.2:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/libgcc.a:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/libgcc_s.so:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/libgcc_s.so:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/libgcc_s.so:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/libgcc_s.so.1:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/libgcc.a:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/crtendS.o:\n\n/usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/crtn.o:\n\n/lib64/ld-linux-x86-64.so.2:\n"
+    }
+  },
+  "kind": "independent-gnu-link-depfile-observation",
+  "relative_object_exists_in_invocation_directory": true,
+  "relative_object_exists_in_top_build": false,
+  "working_directory": "/workspace/scratch/5ab327458473/server-link-depfile-j1cs_apv/build/nested"
+}

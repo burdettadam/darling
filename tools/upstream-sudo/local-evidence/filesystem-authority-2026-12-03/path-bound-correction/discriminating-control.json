@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "scope": "Actual ordinary native operations with actual opaque handles; codec-only synthetic keys separately labeled. Exact unpublished candidate replay, no Git-baseline or privileged/backend qualification claim.",
+  "bindings": {
+    "controls_sha256": "f75701f4ba9e3fb38a699c1771666aec46aba7d076b7263d2f57284d66015c45",
+    "support_sha256": "43552c20065de85f1395472c3320ac083837d049c4abf4b7732fe7e8e9fdf578",
+    "original_manifest_sha256": "376820be07dd67850cde7254a36e3ecf00df264e9e5bdf4d095eb67f48e17ede"
+  },
+  "results": [
+    {
+      "variant": "exact-unpublished-candidate",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-I/workspace/scratch/4f20db6481f9/filesystem-component-evidence/pre-path-bound-candidate/source/internal-include",
+        "-I/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/filesystem_path_bound_test.cpp",
+        "/workspace/scratch/4f20db6481f9/filesystem-component-evidence/pre-path-bound-candidate/source/src/filesystem-authority.cpp",
+        "/workspace/scratch/4f20db6481f9/filesystem-component-evidence/pre-path-bound-candidate/source/src/filesystem-records.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp",
+        "-lcrypto",
+        "-o",
+        "/workspace/scratch/4f20db6481f9/filesystem-component-evidence/path-bound-correction/exact-unpublished-candidate-control"
+      ],
+      "started_utc": "2026-12-03T12:30:10.952561+00:00",
+      "seconds": 0.4,
+      "returncode": 1,
+      "source_sha256": {
+        "src/filesystem-authority.cpp": "9e1bf6cb02a7d74191a8bd93d9347d6f01f2e3ef984a9afcd2d8dbb82396edf3",
+        "src/filesystem-records.cpp": "814964fd49bc542ee4b98a68e69307ff21676820c4e82bcb49859ec5c451b820",
+        "internal-include/darlingserver/filesystem-authority.hpp": "348270179ea4229b1c99bdaaa248f586ea19a73e854aeca2d594207e3f3d70d8",
+        "internal-include/darlingserver/filesystem-records.hpp": "71bac8b0744bae1526f4e08f66749a47e3d1439d0f430f47c2e36fee6216094c"
+      },
+      "test_source_stable": true,
+      "log_sha256": "2ae2f41072f415c832a5b341fbb18349511f3545f05234d5373fc8d2653f8a86",
+      "passes": 9,
+      "failures": 21,
+      "output": "PASS: record codec accepts exact 4096-byte graph paths\nFAIL: independent record validation rejects a 4097-byte graph path\nFAIL: encoding overlong graph refuses without replacing caller bytes\nFAIL: decoding valid-digest overlong graph refuses without output mutation\nFAIL: create rejects 4097-byte relative path before native staging\nFAIL: overlong create leaves namespace, staging and persistent records unchanged\nFAIL: overlong create keeps component usable and preserves caller output\nFAIL: create: refusal permits confirmed orderly close\nFAIL: create: complete graph resumes after valid refusal\nFAIL: hardlink rejects 4097-byte relative alias before native linkat\nFAIL: overlong hardlink leaves namespace, staging and records unchanged\nFAIL: overlong hardlink preserves actual source identity, bytes and managed count\nPASS: existing data reference remains writable after path refusal\nFAIL: link: refusal permits confirmed orderly close\nFAIL: link: complete graph resumes after valid refusal\nFAIL: rename rejects overlong descendants even when moved directory's own 4095-byte path fits\nFAIL: refused subtree rename leaves both parents, staging and records unchanged\nPASS: subtree refusal retains usable original objects\nFAIL: subtree rename: refusal permits confirmed orderly close\nFAIL: subtree rename: complete graph resumes after valid refusal\nPASS: create accepts exactly 4096 relative-path bytes using component-native calls\nPASS: hardlink accepts exactly 4096 relative-path bytes\nPASS: rename accepts exactly 4096 relative-path bytes\nPASS: exact-limit aliases and retained data use real native identities\nPASS: exact limit: refusal permits confirmed orderly close\nPASS: exact limit: complete graph resumes after valid refusal\nFAIL: directory depth65 refuses before staging and keeps component active\nFAIL: over-depth refusal has no staging or record side effects\nFAIL: directory depth: refusal permits confirmed orderly close\nFAIL: directory depth: complete graph resumes after valid refusal\nfilesystem accumulated path-bound control: 9/30 controls passed\n"
+    },
+    {
+      "variant": "corrected",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-I/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+        "-I/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/filesystem_path_bound_test.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-authority.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-records.cpp",
+        "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/utility.cpp",
+        "-lcrypto",
+        "-o",
+        "/workspace/scratch/4f20db6481f9/filesystem-component-evidence/path-bound-correction/corrected-control"
+      ],
+      "started_utc": "2026-12-03T12:30:18.603847+00:00",
+      "seconds": 0.43,
+      "returncode": 0,
+      "source_sha256": {
+        "src/filesystem-authority.cpp": "bd27b04d46ab506548c0a9dc95135617e23721cea76e9680b94e79daf12041a5",
+        "src/filesystem-records.cpp": "583bb6e78b149ae26a7fcf23124e6bf43767a697486a39294b839f26ef915005",
+        "internal-include/darlingserver/filesystem-authority.hpp": "348270179ea4229b1c99bdaaa248f586ea19a73e854aeca2d594207e3f3d70d8",
+        "internal-include/darlingserver/filesystem-records.hpp": "3e78e044b3e5c9b26a1c3fa5cd5ebd64e866225306ded6a94446ed4eb0f3f071"
+      },
+      "test_source_stable": true,
+      "log_sha256": "5adc946f444a1176266674e08b6f36e5bb497f8564450cd97a953c72471b235e",
+      "passes": 30,
+      "failures": 0,
+      "output": "PASS: record codec accepts exact 4096-byte graph paths\nPASS: independent record validation rejects a 4097-byte graph path\nPASS: encoding overlong graph refuses without replacing caller bytes\nPASS: decoding valid-digest overlong graph refuses without output mutation\nPASS: create rejects 4097-byte relative path before native staging\nPASS: overlong create leaves namespace, staging and persistent records unchanged\nPASS: overlong create keeps component usable and preserves caller output\nPASS: create: refusal permits confirmed orderly close\nPASS: create: complete graph resumes after valid refusal\nPASS: hardlink rejects 4097-byte relative alias before native linkat\nPASS: overlong hardlink leaves namespace, staging and records unchanged\nPASS: overlong hardlink preserves actual source identity, bytes and managed count\nPASS: existing data reference remains writable after path refusal\nPASS: link: refusal permits confirmed orderly close\nPASS: link: complete graph resumes after valid refusal\nPASS: rename rejects overlong descendants even when moved directory's own 4095-byte path fits\nPASS: refused subtree rename leaves both parents, staging and records unchanged\nPASS: subtree refusal retains usable original objects\nPASS: subtree rename: refusal permits confirmed orderly close\nPASS: subtree rename: complete graph resumes after valid refusal\nPASS: create accepts exactly 4096 relative-path bytes using component-native calls\nPASS: hardlink accepts exactly 4096 relative-path bytes\nPASS: rename accepts exactly 4096 relative-path bytes\nPASS: exact-limit aliases and retained data use real native identities\nPASS: exact limit: refusal permits confirmed orderly close\nPASS: exact limit: complete graph resumes after valid refusal\nPASS: directory depth65 refuses before staging and keeps component active\nPASS: over-depth refusal has no staging or record side effects\nPASS: directory depth: refusal permits confirmed orderly close\nPASS: directory depth: complete graph resumes after valid refusal\nfilesystem accumulated path-bound control: 30/30 controls passed\n"
+    }
+  ]
+}

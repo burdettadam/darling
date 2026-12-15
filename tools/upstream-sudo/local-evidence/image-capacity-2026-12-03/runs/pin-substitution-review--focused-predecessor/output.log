@@ -1,0 +1,24 @@
+test_actual_pin_key_substitution_during_construction (__main__.GenerationAuthority.test_actual_pin_key_substitution_during_construction) ... FAIL
+
+======================================================================
+FAIL: test_actual_pin_key_substitution_during_construction (__main__.GenerationAuthority.test_actual_pin_key_substitution_during_construction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py", line 352, in test_actual_pin_key_substitution_during_construction
+    self.consumer('substituted-pin')
+  File "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py", line 58, in consumer
+    self.assertEqual(result.returncode, 0, result.stdout)
+AssertionError: 1 != 0 : PASS: real payload substitution occurs only after all expected successful native key captures
+PASS: same-path copied payload has a distinct actual native identity while the original remains pinned
+FAIL: construction stops at the substituted native key before scanning later entries
+PASS: missing retained pin key refuses without exposing or changing the Closed authority output
+PASS: key selection refusal precedes record checkpoint publication
+PASS: refused construction releases temporary descriptors and preserves the original retained input wrapper
+OBSERVATION: expected_key_captures=9 substituted_at=9 replacement_key_at=13 successful_captures=20 native_attempts=20
+RESULT: 5 passed, 1 failed
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.032s
+
+FAILED (failures=1)

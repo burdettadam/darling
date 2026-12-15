@@ -9,4 +9,5 @@ add_darling_library(MobileGestalt SHARED
 )
 make_fat(MobileGestalt)
 target_link_libraries(MobileGestalt system objc Foundation)
-install(TARGETS MobileGestalt DESTINATION libexec/darling/usr/lib)
+darling_install_guest_dylib(TARGET MobileGestalt NAME libMobileGestalt.dylib
+	DESTINATION usr/lib COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

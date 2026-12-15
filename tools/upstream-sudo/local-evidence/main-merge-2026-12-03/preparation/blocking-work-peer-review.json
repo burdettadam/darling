@@ -1,0 +1,45 @@
+{
+  "kind": "read-only independent lifecycle and exception review",
+  "reviewer": "native_activation_assessment",
+  "server_worktree": "/workspace/scratch/79e0bb195ad2/server-main-merge",
+  "commit": "575f86d92c70617214d5920ea60d602664c394b6",
+  "tree": "7249f918a374ef0420988bb80af158522c19f02a",
+  "clean": true,
+  "source_sha256": {
+    "internal-include/darlingserver/blocking-work.hpp": "0bca692ebb06b139daccfa1033f0740ecc7d30d52a6611104c20bde4d7485115",
+    "internal-include/darlingserver/thread.hpp": "9cb630b7df30860b60a87bdabeda0349a39f68debadb06e8fde8d2c142a35728",
+    "src/thread.cpp": "8f0758e893977eba129d5e314d6c34b83f4c534b5a93e249206f829e034b08b1",
+    "src/process.cpp": "9879e52bd1926c096d6ec72290854b4aa7cf4008b8fbb1142327ef8498ab670f",
+    "internal-include/darlingserver/workers.hpp": "a871ec5e9554863cafd44203a86d8b849fd9cf854896ed651f4b2596ef115bec",
+    "tests/host/blocking_offload_test.cpp": "a06d7122598aff8ad80462df1cc0f6927795dbcdc0b75678d1d44428d60380ca",
+    "tests/host/microthread_stubs.hpp": "1aadd2a1efb99b9140dc03fb39a99d667c6ac060a31d6dad0f14c5f640a4e106"
+  },
+  "tests_run_by_reviewer": false,
+  "scope": [
+    "runBlocking ownership outside discardable microthread stacks",
+    "prepared admission and wake without allocation after acceptance",
+    "exact-stack disposal and stale completion identity",
+    "completion token lifetime for Process result copies",
+    "destructor lock ordering and scheduler lock handoff"
+  ],
+  "findings": [
+    {
+      "origin": "independent reviewer",
+      "status": "fixed and regression reviewed",
+      "problem": "A detached old completion retired all work sharing its stale stack address, which could detach a new replacement wait after address reuse.",
+      "resolution": "Completion retires only exact work identity; only actual stack disposal uses stack-wide retirement. Forced address reuse regression proves replacement completion survives."
+    },
+    {
+      "origin": "runtime owner focused migration control",
+      "status": "fix independently reviewed",
+      "problem": "doWork reacquired the native lock through drain after handing off the suspension gate.",
+      "resolution": "drainAndUnlock takes retired ownership under the already-held mutex, unlocks and destroys within the ordinary helper, before gate handoff; doWork gains no RAII owner across getcontext."
+    }
+  ],
+  "review_outcome": "No further blocker found in the stated final source scope.",
+  "limitations": [
+    "Focused test executions and full-TU compile were performed by runtime owner; this receipt does not claim a second execution.",
+    "Allocation controls cover warmed queue preparation and accepted completion, not worker-bootstrap exception safety.",
+    "Stack address reuse uses a StackPool fixture; native StackPool failure handling and held libkqueue receipts remain excluded."
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "step": "configure",
+    "returncode": 0,
+    "stdout": "-- Found Python3: /usr/bin/python3.13 (found suitable version \"3.13.5\", minimum required is \"3.7\") found components: Interpreter\n-- Configuring done (1.1s)\n-- Generating done (0.0s)\n-- Build files have been written to: /workspace/scratch/8c7f57c41726/darling-payload-order-review-leq52ulo/build\n",
+    "stderr": ""
+  },
+  {
+    "step": "install",
+    "returncode": 1,
+    "stdout": "-- Install configuration: \"\"\n-- Installing: /workspace/scratch/8c7f57c41726/darling-payload-order-review-leq52ulo/prefix/share/darling/guest-metadata/core.json\n-- Installing: /workspace/scratch/8c7f57c41726/darling-payload-order-review-leq52ulo/prefix/share/darling/guest-metadata/generation.manifest\n",
+    "stderr": "Guest metadata payloads: [Errno 2] No such file or directory: '/workspace/scratch/8c7f57c41726/darling-payload-order-review-leq52ulo/prefix/libexec/darling'\nCMake Error at /workspace/scratch/8c7f57c41726/darling-payload-order-review-leq52ulo/build/CMakeFiles/guest-metadata/install-payloads.cmake:10 (message):\n  Guest metadata payloads: installed payload recording failed (1)\nCall Stack (most recent call first):\n  /workspace/scratch/8c7f57c41726/darling-payload-order-review-leq52ulo/build/cmake_install.cmake:49 (include)\n\n\n"
+  }
+]

@@ -1,0 +1,8 @@
+CMake Error at /workspace/scratch/8c7f57c41726/darling/cmake/darling_guest_metadata.cmake:255 (message):
+  Guest metadata declarations: catalog finalization must occur once, without
+  arguments
+Call Stack (most recent call first):
+  CMakeLists.txt:7 (darling_install_guest_metadata_declarations)
+
+
+-- Configuring incomplete, errors occurred!

@@ -1,0 +1,21 @@
+FF..
+======================================================================
+FAIL: test_actual_producer_installs_preserve_payloads_components_and_explicit_policy (__main__.InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy) (component=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 280, in test_actual_producer_installs_preserve_payloads_components_and_explicit_policy
+    self.assertEqual(stat.S_IMODE(observed.st_mode), int(entry['mode'], 8))
+AssertionError: 420 != 493
+
+======================================================================
+FAIL: test_actual_producer_installs_preserve_payloads_components_and_explicit_policy (__main__.InstalledLibraryMetadata.test_actual_producer_installs_preserve_payloads_components_and_explicit_policy) (component='core')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c7f57c41726/darling/tests/installed-library-metadata.py", line 280, in test_actual_producer_installs_preserve_payloads_components_and_explicit_policy
+    self.assertEqual(stat.S_IMODE(observed.st_mode), int(entry['mode'], 8))
+AssertionError: 420 != 493
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.269s
+
+FAILED (failures=2)

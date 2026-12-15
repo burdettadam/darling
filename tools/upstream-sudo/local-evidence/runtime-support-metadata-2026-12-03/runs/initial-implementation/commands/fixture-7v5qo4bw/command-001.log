@@ -1,0 +1,5 @@
+[ 33%] Building C object CMakeFiles/Split_obj.dir/fixture.c.o
+[ 66%] Building C object CMakeFiles/Split_x86_64.dir/fixture.c.o
+[ 66%] Built target Split_obj
+[100%] Linking C shared library Split_x86_64
+[100%] Built target Split_x86_64

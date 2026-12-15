@@ -1,0 +1,42 @@
+{
+  "exit_code": 0,
+  "seconds": 9.262838981998357,
+  "sources_unchanged": true,
+  "inputs": {
+    "src/external/darlingserver/internal-include/darlingserver/guest-metadata.hpp": "dd9c27dc2f2a5b2a16b55c6ffd86c415b3c8bb5d4d46168350b58a8d2d4f5340",
+    "src/external/darlingserver/src/guest-metadata.cpp": "0b66884e06c00ea3c710932928a6a53f34e2a73518a5d2773c5e02c0172f11a3",
+    "src/external/darlingserver/tests/host/guest_metadata_test.cpp": "22d9dc5bdb7f649cbe429b3ee3d96b337cd18c13285eea7decdaac052a7b3750",
+    "src/external/darlingserver/tests/run-guest-metadata.sh": "2642b4745b41537c03cefab69a96c9b07a2b15cfcd98193493e2a020ffc873a2",
+    "src/external/darlingserver/internal-include/darlingserver/filesystem-object.hpp": "024ad000c9b1b538d2fabbc7d71d511c1da5259dd152611234ca7d0c18263a1a",
+    "src/external/darlingserver/src/filesystem-object.cpp": "9e413c7892cb54473c36e6bded5676ce318ae0742ec468df8c0d7ab1d9db60ce",
+    "src/external/darlingserver/internal-include/darlingserver/readable-object.hpp": "1d2ec603bc2a51fe9e9db7b10e2b9f247f30c2f3ee9898670274b58736bcaefc",
+    "src/external/darlingserver/src/readable-object.cpp": "9ff85571f7cde321a741f5fb6516bc91e6341a52c9724dac23b83966341f9950",
+    "src/external/darlingserver/internal-include/darlingserver/protected-installation.hpp": "a9d0208124efc4086f6e5553bbbaee4799ae68c7687a699bfb454ec75fe4a1d2",
+    "src/external/darlingserver/src/protected-installation.cpp": "3325b72b6e664d51a9ce04e0a27dfa49160745a6cab330948ecfd3fbff40a816",
+    "src/external/darlingserver/internal-include/darlingserver/startup-directories.hpp": "b838fcd3629dff618e8a0d5d6b02647b8831b7593a64178bf2b5cf0bd4e088a1",
+    "src/external/darlingserver/src/startup-directories.cpp": "d96cb65dfcd77d17b3801ce64b0ef9a914228310860f10f176a51db887fad795",
+    "src/external/darlingserver/internal-include/darlingserver/run-mode.hpp": "2c4481d69d462e9eca01af49617903bd947435d931cc8d67f223de9dc3d78f6f",
+    "src/external/darlingserver/internal-include/darlingserver/utility.hpp": "3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5",
+    "src/external/darlingserver/src/utility.cpp": "1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095",
+    "cmake/darling_guest_metadata.cmake": "7fe6d560f0213d771327352534b1108dda7ad01d3cca4469b7b5310237854730",
+    "cmake/guest-metadata-payloads.py": "7c7844ce176721358ace8ffd8c1f0767524d589e91f0c04e651fa0ddaa8e47e4"
+  },
+  "log": "/workspace/scratch/8c7f57c41726/guest-metadata-payloads-install-order-final.log",
+  "command": [
+    "sh",
+    "tests/run-guest-metadata.sh"
+  ],
+  "environment": {
+    "CMAKE": "/workspace/scratch/8c7f57c41726/build-deps/cmake/data/bin/cmake",
+    "GUEST_METADATA_SANITIZE": "0"
+  },
+  "guest_qualification": false,
+  "protected_production_positive": false,
+  "prior_sanitizer_receipt": "/workspace/scratch/8c7f57c41726/guest-metadata-payloads-final-asan.json",
+  "cpp_inputs_match_prior_sanitizer": true,
+  "changed_inputs_since_sanitizer": [
+    "src/external/darlingserver/tests/run-guest-metadata.sh",
+    "cmake/darling_guest_metadata.cmake"
+  ],
+  "scope": "Actual full-install fixture uses CMake 3.14 and CMP0082 NEW; reader/capture C++ is unchanged from prior sanitizer evidence."
+}

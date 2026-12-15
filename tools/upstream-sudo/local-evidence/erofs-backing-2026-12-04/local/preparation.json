@@ -1,0 +1,53 @@
+{
+  "build": {
+    "command": [
+      "/usr/bin/gcc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "/workspace/scratch/8c7f57c41726/darling/tools/upstream-sudo/erofs-backing/payload.c",
+      "-o",
+      "/workspace/scratch/38e1d250c8b3/erofs-preparation/native-payload"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "inherited_fd_refusal": {
+    "returncode": 73,
+    "stdout": ""
+  },
+  "native_mounted_comparison_executed": false,
+  "ordinary_launch_refusal": {
+    "receipt": {
+      "continuous_integrity_qualified": false,
+      "error": "ValueError: investigation requires its approved public fork, branch and workflow",
+      "format": 1,
+      "guest_execution_qualified": false,
+      "guest_root_authority_qualified": false,
+      "kind": "darling-erofs-backing-run",
+      "migration_qualified": false,
+      "native_launched": false,
+      "overlay_copy_up_qualified": false,
+      "package_lifecycle_qualified": false,
+      "power_loss_recovery_qualified": false,
+      "production_backing_qualified": false,
+      "runtime_admitted": false,
+      "source_stable": false,
+      "status": "blocked",
+      "tools_stable": false,
+      "trusted_selection_qualified": false
+    },
+    "returncode": 2
+  },
+  "ordinary_native_payload": {
+    "returncode": 0,
+    "stdout": "darling-erofs-native-exec-ok\n"
+  },
+  "source_hashes": {
+    "tools/upstream-sudo/erofs-backing/payload.c": "fb951b40428e0c39614e0d3c101c9df15539ea12b430daea99d23cb456754151",
+    "tools/upstream-sudo/erofs-backing/run.py": "381cd0bc1fce9ef2e3fdf4eca941e38229bd6baf196ce96695627393cc84eeeb"
+  }
+}

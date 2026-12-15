@@ -1,0 +1,1004 @@
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 91%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/objc1.m.o
+4 warnings generated.
+[ 91%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/shims/yield.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/objc1.m:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:121:1: note: expanded from here
+  121 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+1 warning generated.
+[ 91%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/pipe.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/shims/yield.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/shims/yield.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/pipe.m:22:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:14:1: note: expanded from here
+   14 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/pipe.m:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/shims/yield.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+4 warnings generated.
+[ 91%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/source.c.o
+2 warnings generated.
+[ 91%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/plist.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/source.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/plist.m:31:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/private.h:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:38:1: note: expanded from here
+   38 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/plist.m:32:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/source.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/source.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/source.c:941:11: warning: comparison of distinct pointer types ('dispatch_workloop_t' (aka 'struct dispatch_workloop_s *') and 'dispatch_wlh_t' (aka 'struct dispatch_wlh_s *')) [-Wcompare-distinct-pointer-types]
+  941 |                 if (dwl == DISPATCH_WLH_ANON) {
+      |                     ~~~ ^  ~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 91%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/pointer.m.o
+5 warnings generated.
+[ 91%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/swift_concurrency.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/pointer.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:153:1: note: expanded from here
+  153 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/pointer.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/swift_concurrency.c:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+2 warnings generated.
+[ 91%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/runtime.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/swift_concurrency.c:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/swift_concurrency.c:33:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/runtime.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+4 warnings generated.
+[ 91%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/time.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/time.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/time.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/time.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+4 warnings generated.
+[ 91%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/transform.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/transform.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+1 warning generated.
+[ 91%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/serialization.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/transform.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/transform.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/serialization.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/internal.h:25:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/serialization.m:22:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/activity.h:33:1: warning: duplicate protocol definition of 'OS_xpc_activity' is ignored [-Wduplicate-protocol]
+   33 | XPC_DECL(xpc_activity);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/prefix.h:41:24: note: expanded from macro 'XPC_DECL'
+   41 | #define XPC_DECL(name) OS_OBJECT_DECL_SUBCLASS(name, xpc_object)
+      |                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:143:3: note: expanded from macro 'OS_OBJECT_DECL_SUBCLASS'
+  143 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <OS_OBJECT_CLASS(super)>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:93:1: note: expanded from here
+   93 | OS_xpc_activity
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/activity.h:26:1: note: previous definition is here
+   26 | XPC_CLASS_DECL(activity);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:50:30: note: expanded from macro 'XPC_CLASS_DECL'
+   50 | #define XPC_CLASS_DECL(name) OS_OBJECT_DECL_SUBCLASS(xpc_ ## name, xpc_object)
+      |                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:143:3: note: expanded from macro 'OS_OBJECT_DECL_SUBCLASS'
+  143 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <OS_OBJECT_CLASS(super)>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:178:1: note: expanded from here
+  178 | OS_xpc_activity
+      | ^
+4 warnings generated.
+[ 91%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/voucher.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/voucher.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+2 warnings generated.
+[ 91%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/service_instance.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/voucher.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/voucher.c:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/service_instance.m:21:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:133:1: note: expanded from here
+  133 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/service_instance.m:23:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 91%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/service.m.o
+4 warnings generated.
+[ 91%] Building C object src/external/libdispatch/CMakeFiles/libdispatch_shared_obj.dir/src/workgroup.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/service.m:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:12:1: note: expanded from here
+   12 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/service.m:22:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/workgroup.c:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:238:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/pthread.h:57:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/time.h:159:9: warning: 'CLOCK_REALTIME' macro redefined [-Wmacro-redefined]
+  159 | #define CLOCK_REALTIME _CLOCK_REALTIME
+      |         ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/config/config.h:10:9: note: previous definition is here
+   10 | #define CLOCK_REALTIME 0
+      |         ^
+2 warnings generated.
+[ 91%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/shmem.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/workgroup.c:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:318:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/workgroup.c:1:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libdispatch/src/internal.h:817:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/malloc_private.h:87:15: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+   87 |         vm_address_t frames[k_pguard_trace_max_frames];
+      |                      ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/shmem.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:151:1: note: expanded from here
+  151 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/shmem.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[ 91%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/string.m.o
+4 warnings generated.
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/string.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:3:1: note: expanded from here
+    3 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+[ 91%] Built target libdispatch_shared_obj
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/string.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[ 91%] Built target info-gen
+[ 91%] Built target info-util
+[100%] Built target info-dns
+2 warnings generated.
+[100%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/transaction.m.o
+[100%] Built target info-nis
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/transaction.m:24:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[100%] Built target info-rpc
+1 warning generated.
+[100%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/type.m.o
+[100%] Building C object src/external/Libinfo/lookup.subproj/CMakeFiles/info-lookup.dir/libinfo.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/type.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+1 warning generated.
+[100%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/uint64.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/uint64.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:153:1: note: expanded from here
+  153 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/uint64.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[100%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/uuid.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/uuid.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:151:1: note: expanded from here
+  151 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/uuid.m:21:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[100%] Building C object src/external/libxpc/CMakeFiles/xpc_obj.dir/src/util.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/util.m:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:34:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/xpc/xpc.h:47:1: warning: duplicate protocol definition of 'OS_xpc_object' is ignored [-Wduplicate-protocol]
+   47 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:144:1: note: expanded from here
+  144 | OS_xpc_object
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/objects/base.h:45:1: note: previous definition is here
+   45 | OS_OBJECT_DECL(xpc_object);
+      | ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:141:3: note: expanded from macro 'OS_OBJECT_DECL'
+  141 |                 OS_OBJECT_DECL_IMPL(name, NSObject, <NSObject>)
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:129:3: note: expanded from macro 'OS_OBJECT_DECL_IMPL'
+  129 |                 OS_OBJECT_DECL_PROTOCOL(name, __VA_ARGS__) \
+      |                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object.h:120:13: note: expanded from macro 'OS_OBJECT_DECL_PROTOCOL'
+  120 |                 @protocol OS_OBJECT_CLASS(name) __VA_ARGS__ \
+      |                           ^
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/object_private.h:109:31: note: expanded from macro 'OS_OBJECT_CLASS'
+  109 | #define OS_OBJECT_CLASS(name) OS_##name
+      |                               ^
+<scratch space>:398:1: note: expanded from here
+  398 | OS_xpc_object
+      | ^
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/src/util.m:20:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libxpc/internal-include/xpc/util.h:29:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+2 warnings generated.
+[100%] Built target info-lookup
+[100%] Built target xpc_obj
+[100%] Building C object src/external/Libinfo/membership.subproj/CMakeFiles/info-membership.dir/membership.c.o
+[100%] Built target darling-resolver
+[100%] Built target compiler_rt_x86_64
+[100%] Building C object src/external/libnotify/CMakeFiles/system_notify_obj.dir/notify_client.c.o
+[100%] Built target info-membership
+[100%] Built target system_duct_obj
+[100%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl.c.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl.c:55:
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/log.h:11:
+/workspace/scratch/77906fa79d60/normal-cli-source/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/os/trace.h:54:16: warning: GCC does not allow 'format' attribute in this position on a function definition [-Wgcc-compat]
+   54 | __attribute__((format(printf, 1, 2)))
+      |                ^
+[100%] Building C object src/external/libnotify/CMakeFiles/system_notify_obj.dir/table.c.o
+1 warning generated.
+[100%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_client.c.o
+[100%] Built target system_notify_obj
+[100%] Built target asl_ipc_user
+[100%] Building C object src/external/syslog/aslcommon/CMakeFiles/aslcommon.dir/asl_memory.c.o
+[100%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_core.c.o
+[100%] Built target aslcommon
+[100%] Building C object src/external/libclosure/CMakeFiles/system_blocks_obj.dir/data.c.o
+[100%] Building C object src/external/libclosure/CMakeFiles/system_blocks_obj.dir/data.m.o
+In file included from /workspace/scratch/77906fa79d60/normal-cli-source/src/external/libclosure/data.m:24:
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libclosure/Block_private.h:197:46: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  197 | typedef void(*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+      |                                              ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/libclosure/Block_private.h:198:49: warning: declaration of 'struct Block_byref' will not be visible outside of this function [-Wvisibility]
+  198 | typedef void(*BlockByrefDestroyFunction)(struct Block_byref *);
+      |                                                 ^
+[100%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_fd.c.o
+2 warnings generated.
+[100%] Building CXX object src/external/libclosure/CMakeFiles/system_blocks_obj.dir/runtime.cpp.o
+[100%] Built target system_blocks_obj
+[100%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_file.c.o
+[100%] Built target system_malloc_obj
+[100%] Building C object src/external/mDNSResponder/CMakeFiles/system_dnssd_obj.dir/mDNSMacOSX/DNSServiceDiscovery.c.o
+[100%] Building C object src/external/mDNSResponder/CMakeFiles/system_dnssd_obj.dir/mDNSShared/dnssd_clientlib.c.o
+[100%] Building C object src/external/mDNSResponder/CMakeFiles/system_dnssd_obj.dir/mDNSShared/dnssd_clientstub.c.o
+[100%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_legacy1.c.o
+[100%] Building C object src/external/mDNSResponder/CMakeFiles/system_dnssd_obj.dir/mDNSShared/dnssd_ipc.c.o
+[100%] Building C object src/external/mDNSResponder/CMakeFiles/system_dnssd_obj.dir/darling/client/dnssd_compat.c.o
+[100%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_msg.c.o
+[100%] Built target system_dnssd_obj
+[100%] Built target resolv-darwin_obj
+[100%] Linking CXX shared library liblibdispatch_shared_firstpass.dylib
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_msg.c:1913:13: warning: comparing a pointer to a null character constant; did you mean to compare to NULL? [-Wpointer-compare]
+ 1913 |                         if (q != '\0') subsec = atoi(q);
+      |                                  ^~~~
+      |                                  (void *)0
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_msg.c:2376:36: warning: implicit conversion from 'int' to 'char' changes value from 255 to -1 [-Wconstant-conversion]
+ 2376 |                                         if (str[i] == '?') out[n++] = 255;
+      |                                                                     ~ ^~~
+[100%] Built target libdispatch_shared_firstpass
+[100%] Built target libsyscall_dynamic
+[100%] Built target platform_firstpass
+[100%] Built target system_pthread_firstpass
+[100%] Linking C shared library libsystem_trace_firstpass.dylib
+[100%] Built target system_trace_firstpass
+[100%] Built target system_c_firstpass
+[100%] Linking C shared library liblaunch_firstpass.dylib
+[100%] Built target launch_firstpass
+[100%] Built target system_dyld_firstpass
+[100%] Linking C shared library libxpc_firstpass.dylib
+clang: warning: argument unused during compilation: '-Xarch_x86_64 -msse' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-Xarch_x86_64 -msse2' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '-Xarch_x86_64 -msse3' [-Wunused-command-line-argument]
+[100%] Built target xpc_firstpass
+[100%] Built target compiler_rt_firstpass
+[100%] Linking C shared library libsystem_notify_firstpass.dylib
+[100%] Built target system_notify_firstpass
+[100%] Linking C shared library libsystem_duct_firstpass.dylib
+[100%] Built target system_duct_firstpass
+[100%] Linking CXX shared library libsystem_blocks_firstpass.dylib
+[100%] Built target system_blocks_firstpass
+[100%] Built target system_malloc_firstpass
+[100%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_msg_list.c.o
+2 warnings generated.
+[100%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_object.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_msg_list.c:448:26: warning: incompatible integer to pointer conversion returning 'uint32_t' (aka 'unsigned int') from a function with result type 'asl_msg_list_t *' (aka 'struct asl_msg_list_s *') [-Wint-conversion]
+  448 |                 if (n >= count) return n;
+      |                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_msg_list.c:453:114: warning: incompatible integer to pointer conversion returning 'uint32_t' (aka 'unsigned int') from a function with result type 'asl_msg_list_t *' (aka 'struct asl_msg_list_s *') [-Wint-conversion]
+  453 |                         if ((now.tv_sec > finish.tv_sec) || ((now.tv_sec == finish.tv_sec) && (now.tv_usec > finish.tv_usec))) return n;
+      |                                                                                                                                       ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_object.c:271:43: warning: implicit conversion from 'uint32_t' (aka 'unsigned int') to 'uint16_t' (aka 'unsigned short') changes value from 4294967295 to 65535 [-Wconstant-conversion]
+  271 |         if (oo->asl_type == ASL_TYPE_QUERY) op = (uint32_t)-1;
+      |                                                ~ ^~~~~~~~~~~~
+2 warnings generated.
+1 warning generated.
+[100%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_store.c.o
+[100%] Building C object src/external/syslog/libsystem_asl.tproj/CMakeFiles/system_asl_obj.dir/src/asl_string.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:305:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  305 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:316:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  316 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:330:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  330 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:344:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  344 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:353:23: warning: assigning to 'const uint8_t *' (aka 'const unsigned char *') from 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  353 |                                         if (s == NULL) s = p;
+      |                                                          ^ ~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:358:60: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  358 |                         if (copylen > 0) asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                 ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:367:11: warning: assigning to 'const uint8_t *' (aka 'const unsigned char *') from 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  367 |                         for (p = app; *p != '\0'; p++)
+      |                                ^ ~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:381:47: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  381 |                                                         asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:392:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  392 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:414:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  414 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:428:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  428 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:442:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  442 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:459:47: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  459 |                                                         asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:469:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  469 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:485:47: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  485 |                                                         asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:506:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  506 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:523:47: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  523 |                                                         asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                                ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:533:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  533 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:549:44: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  549 |                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:561:11: warning: assigning to 'const uint8_t *' (aka 'const unsigned char *') from 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  561 |                         for (p = app; *p != '\0'; p++)
+      |                                ^ ~~~
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:569:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  569 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:580:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  580 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:591:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  591 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:602:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  602 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:613:46: warning: passing 'const uint8_t *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  613 |                                                 asl_string_append_no_encoding_len(str, s, copylen);
+      |                                                                                        ^
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/syslog/libsystem_asl.tproj/src/asl_string.c:239:66: note: passing argument to parameter 'app' here
+  239 | asl_string_append_no_encoding_len(asl_string_t *str, const char *app, size_t copylen)
+      |                                                                  ^

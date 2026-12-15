@@ -1,0 +1,40 @@
+{
+  "base_server_commit": "c5f028e79402a8155c0c9f30e13d1a9788228465",
+  "files": [
+    {
+      "path": "internal-include/darlingserver/filesystem-path-resolver.hpp",
+      "bytes": 2821,
+      "sha256": "906f20aaf7b9166f4ffdd4f011b37aa69979e89ec916abc38c33a333d0f88c5b"
+    },
+    {
+      "path": "src/filesystem-path-resolver.cpp",
+      "bytes": 8235,
+      "sha256": "c23681f32f63d9d356a047da711cb0c17fcd3002e28903b8425cf3c55dc46604"
+    },
+    {
+      "path": "tests/host/filesystem_path_context_test.cpp",
+      "bytes": 11788,
+      "sha256": "a560a6122bf8974a422868348d7b49b6903e0cbd05dc3627996f067d52046b64"
+    },
+    {
+      "path": "tests/host/filesystem_path_resolver_test.cpp",
+      "bytes": 22355,
+      "sha256": "fbf06ece31d3cfeea111eda94b29a9bd60ae88249bc2f8e7e3b4b2399ad79fb4"
+    },
+    {
+      "path": "tests/filesystem-path.md",
+      "bytes": 14419,
+      "sha256": "b71f5cfc7e8268787010e11d6e3cf8a18ff5ad173348316eec6e226326b2b744"
+    },
+    {
+      "path": "tests/filesystem-path-enum.md",
+      "bytes": 2288,
+      "sha256": "27682e270d5f02035a3c859681c54c249cbf2ec5f1f097cabcc5d9d0951498d7"
+    },
+    {
+      "path": "tests/filesystem-path-enum-results.json",
+      "bytes": 5432,
+      "sha256": "8aac9f88e355ff0ed45df2b84fdb6a0bf4a7b91004bdf191e85055ab96034538"
+    }
+  ]
+}

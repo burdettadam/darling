@@ -1,0 +1,17 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--check",
+    "--",
+    "tools/upstream-sudo/composefs-backing/vm-run.py",
+    "tools/upstream-sudo/composefs-backing/vm-prepare.py",
+    "tools/upstream-sudo/composefs-backing/vm-guest.py",
+    "tools/upstream-sudo/composefs-backing/authority.py",
+    "tools/upstream-sudo/composefs-backing/test-vm-contract.py",
+    "tools/upstream-sudo/erofs-backing/native.py"
+  ],
+  "cwd": "/workspace/scratch/4008a53b65c5/darling",
+  "exit_code": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

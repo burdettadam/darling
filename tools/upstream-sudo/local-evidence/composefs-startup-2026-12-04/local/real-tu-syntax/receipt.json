@@ -1,0 +1,141 @@
+{
+  "kind": "production-full-translation-unit-syntax",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "configuration": "Direct real production includes; current generated RPC; config template for /usr/local, lib, no MULTILIB; current host rtsig generator. Not prior normal Clang19 CMake flags/cache. No test stubs or source-header edits.",
+  "commands": [
+    {
+      "name": "generate-rpc",
+      "command": [
+        "/usr/bin/python3",
+        "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/scripts/generate-rpc-wrappers.py",
+        "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu/include/darlingserver/rpc.h",
+        "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu/internal-include/darlingserver/rpc.internal.h",
+        "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu/src/rpc.c",
+        "\"../include/darlingserver/rpc.h\""
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling",
+      "exit_code": 0,
+      "elapsed_seconds": 0.057
+    },
+    {
+      "name": "build-rtsig",
+      "command": [
+        "/usr/bin/cc",
+        "/workspace/scratch/4008a53b65c5/darling/src/startup/rtsig.c",
+        "-o",
+        "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu/rtsig"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling",
+      "exit_code": 0,
+      "elapsed_seconds": 0.059
+    },
+    {
+      "name": "generate-rtsig",
+      "command": [
+        "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu/rtsig",
+        "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu/rtsig.h"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling",
+      "exit_code": 0,
+      "elapsed_seconds": 0.001
+    },
+    {
+      "name": "syntax-darlingserver.cpp",
+      "command": [
+        "/usr/bin/g++",
+        "-DDARLING",
+        "-DDARLING_GUEST_METADATA_PATH=\"/usr/local/share/darling/guest-metadata\"",
+        "-std=c++17",
+        "-fsyntax-only",
+        "-Wno-attributes",
+        "-pthread",
+        "-DDSERVER_SINGLE_THREADED=1",
+        "-DDSERVER_ASAN=0",
+        "-DDSERVER_UBSAN=0",
+        "-DDSERVER_EXTENDED_DEBUG=0",
+        "-I",
+        "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/include",
+        "-I",
+        "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/internal-include",
+        "-I",
+        "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/duct-tape/include",
+        "-I",
+        "/workspace/scratch/4008a53b65c5/darling/src/libsimple/include",
+        "-I",
+        "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu/include",
+        "-I",
+        "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu/internal-include",
+        "-I",
+        "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu",
+        "-idirafter",
+        "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/duct-tape/xnu/osfmk",
+        "-idirafter",
+        "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/duct-tape/xnu/bsd",
+        "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/src/darlingserver.cpp"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling",
+      "exit_code": 0,
+      "elapsed_seconds": 2.038
+    },
+    {
+      "name": "syntax-server.cpp",
+      "command": [
+        "/usr/bin/g++",
+        "-DDARLING",
+        "-DDARLING_GUEST_METADATA_PATH=\"/usr/local/share/darling/guest-metadata\"",
+        "-std=c++17",
+        "-fsyntax-only",
+        "-Wno-attributes",
+        "-pthread",
+        "-DDSERVER_SINGLE_THREADED=1",
+        "-DDSERVER_ASAN=0",
+        "-DDSERVER_UBSAN=0",
+        "-DDSERVER_EXTENDED_DEBUG=0",
+        "-I",
+        "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/include",
+        "-I",
+        "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/internal-include",
+        "-I",
+        "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/duct-tape/include",
+        "-I",
+        "/workspace/scratch/4008a53b65c5/darling/src/libsimple/include",
+        "-I",
+        "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu/include",
+        "-I",
+        "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu/internal-include",
+        "-I",
+        "/workspace/scratch/4008a53b65c5/recovery/startup-real-tu",
+        "-idirafter",
+        "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/duct-tape/xnu/osfmk",
+        "-idirafter",
+        "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/duct-tape/xnu/bsd",
+        "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver/src/server.cpp"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling",
+      "exit_code": 0,
+      "elapsed_seconds": 1.559
+    }
+  ],
+  "before": {
+    "src/darlingserver.cpp": "52d9cd2a682a6e98abb34d56e80dd99c6e1ee3f190a0542e921e6530654671fa",
+    "src/server.cpp": "b7b3145a471111c3cdf27c3af25a80464169da80d4cb986fa020453370842f42",
+    "internal-include/darlingserver/server.hpp": "abab577607b88c858a0cddb977e3bd2f69dd589718760c0f0bfbd729329cb4b6",
+    "internal-include/darlingserver/startup-composefs-generation.hpp": "afec0a249b431a3714fbb9a675ffc85f6762bc66c43c089315a82db24cf75f32",
+    "src/startup-composefs-generation.cpp": "12c8286cf80139375fb3d9298689176ac765eefa5a3051d1ce98d8781c87f8e7",
+    "scripts/generate-rpc-wrappers.py": "9d040e27a881a478caf95c047f351fa2b5b7c95533b2ec76b0c61466803b18da"
+  },
+  "after": {
+    "src/darlingserver.cpp": "52d9cd2a682a6e98abb34d56e80dd99c6e1ee3f190a0542e921e6530654671fa",
+    "src/server.cpp": "b7b3145a471111c3cdf27c3af25a80464169da80d4cb986fa020453370842f42",
+    "internal-include/darlingserver/server.hpp": "abab577607b88c858a0cddb977e3bd2f69dd589718760c0f0bfbd729329cb4b6",
+    "internal-include/darlingserver/startup-composefs-generation.hpp": "afec0a249b431a3714fbb9a675ffc85f6762bc66c43c089315a82db24cf75f32",
+    "src/startup-composefs-generation.cpp": "12c8286cf80139375fb3d9298689176ac765eefa5a3051d1ce98d8781c87f8e7",
+    "scripts/generate-rpc-wrappers.py": "9d040e27a881a478caf95c047f351fa2b5b7c95533b2ec76b0c61466803b18da"
+  },
+  "generated_sha256": {
+    "darling-config.h": "c12abb8637472e0df205b152cfdcaa59f8612dbf826e203ce655056d9b092747",
+    "rtsig.h": "7081f10cdbbc84d86f11885def7ee9b05674d820f606a9f69c08261502dc22e9",
+    "include/darlingserver/rpc.h": "2874871bd8dde020cdc674a80cae1dd39d978e27892a20df0771d83fb5c4a922",
+    "internal-include/darlingserver/rpc.internal.h": "fea0a9a0f3a5181b84660fca2c6f2b07c3678fb027f72a2a468193a809aa5660"
+  }
+}

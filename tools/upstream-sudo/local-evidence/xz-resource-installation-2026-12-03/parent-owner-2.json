@@ -1,0 +1,22 @@
+{
+  "checks": [
+    [
+      "guest-metadata-declarations.py",
+      "GuestMetadataDeclarations",
+      "test_direct_producer_install_rules_preserve_payloads_components_and_host_boundary"
+    ],
+    [
+      "guest-metadata-declarations.py",
+      "GuestMetadataDeclarations",
+      "test_optional_direct_producers_leave_no_unselected_declarations"
+    ],
+    [
+      "guest-command-manual-metadata.py",
+      "CommandManualMetadata",
+      "test_complete_fixture_rejects_extra_changed_and_retargeted_outputs"
+    ]
+  ],
+  "returncode": 0,
+  "seconds": 3.3119321310077794,
+  "sha256": "12bd8b4a7747974fc03dd72941b4912e5875e56560ea1b38678a5f736d31a6ce"
+}

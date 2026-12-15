@@ -1,0 +1,1800 @@
+﻿2026-12-05T01:48:07.9756960Z Current runner version: '2.338.2'
+2026-12-05T01:48:07.9774563Z ##[group]Runner Image Provisioner
+2026-12-05T01:48:07.9775074Z Hosted Compute Agent
+2026-12-05T01:48:07.9775508Z Version: 20261111.635
+2026-12-05T01:48:07.9775869Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T01:48:07.9776270Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T01:48:07.9776698Z Worker ID: {eb86a968-e619-432f-9351-fb65b6d99e20}
+2026-12-05T01:48:07.9777100Z Region: centralus
+2026-12-05T01:48:07.9777512Z Cloud: Azure
+2026-12-05T01:48:07.9777818Z ##[endgroup]
+2026-12-05T01:48:07.9778748Z ##[group]Operating System
+2026-12-05T01:48:07.9779381Z Ubuntu
+2026-12-05T01:48:07.9779875Z 26.04.1
+2026-12-05T01:48:07.9780222Z LTS
+2026-12-05T01:48:07.9780527Z ##[endgroup]
+2026-12-05T01:48:07.9780837Z ##[group]Runner Image
+2026-12-05T01:48:07.9781204Z Image: ubuntu-26.04
+2026-12-05T01:48:07.9781585Z Version: 20261129.15.1
+2026-12-05T01:48:07.9782306Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-05T01:48:07.9783137Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-05T01:48:07.9783699Z ##[endgroup]
+2026-12-05T01:48:07.9784367Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T01:48:07.9785714Z Contents: read
+2026-12-05T01:48:07.9786047Z Metadata: read
+2026-12-05T01:48:07.9786401Z ##[endgroup]
+2026-12-05T01:48:07.9787634Z Secret source: Actions
+2026-12-05T01:48:07.9788167Z Cache mode: write
+2026-12-05T01:48:07.9788780Z Prepare workflow directory
+2026-12-05T01:48:08.0592054Z Prepare all required actions
+2026-12-05T01:48:08.0633559Z Getting action download info
+2026-12-05T01:48:08.2808247Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T01:48:08.3952956Z Complete job name: linux73_composefs_authority
+2026-12-05T01:48:08.4525734Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T01:48:08.4526231Z with:
+2026-12-05T01:48:08.4526490Z   persist-credentials: false
+2026-12-05T01:48:08.4526775Z   repository: burdettadam/darling
+2026-12-05T01:48:08.4528826Z   token: ***
+2026-12-05T01:48:08.4529064Z   ssh-strict: true
+2026-12-05T01:48:08.4529304Z   ssh-user: git
+2026-12-05T01:48:08.4529699Z   clean: true
+2026-12-05T01:48:08.4529946Z   sparse-checkout-cone-mode: true
+2026-12-05T01:48:08.4530226Z   fetch-depth: 1
+2026-12-05T01:48:08.4530459Z   fetch-tags: false
+2026-12-05T01:48:08.4530702Z   show-progress: true
+2026-12-05T01:48:08.4530948Z   lfs: false
+2026-12-05T01:48:08.4531173Z   submodules: false
+2026-12-05T01:48:08.4531419Z   set-safe-directory: true
+2026-12-05T01:48:08.4531696Z   allow-unsafe-pr-checkout: false
+2026-12-05T01:48:08.4532052Z ##[endgroup]
+2026-12-05T01:48:08.6896319Z Syncing repository: burdettadam/darling
+2026-12-05T01:48:08.6898337Z ##[group]Getting Git version info
+2026-12-05T01:48:08.6898921Z Working directory is '/home/runner/work/darling/darling'
+2026-12-05T01:48:08.6899901Z [command]/usr/bin/git version
+2026-12-05T01:48:08.6907486Z git version 2.56.1
+2026-12-05T01:48:08.6918480Z ##[endgroup]
+2026-12-05T01:48:08.6928439Z Temporarily overriding HOME='/home/runner/work/_temp/0f7e4e25-803a-4f4f-b90a-90fddb2cb8f2' before making global git config changes
+2026-12-05T01:48:08.6929763Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T01:48:08.6931596Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/darling/darling
+2026-12-05T01:48:08.6988671Z Deleting the contents of '/home/runner/work/darling/darling'
+2026-12-05T01:48:08.6991639Z ##[group]Initializing the repository
+2026-12-05T01:48:08.6994425Z [command]/usr/bin/git init /home/runner/work/darling/darling
+2026-12-05T01:48:08.7078269Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T01:48:08.7079131Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T01:48:08.7080115Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T01:48:08.7080793Z hint: call:
+2026-12-05T01:48:08.7081015Z hint:
+2026-12-05T01:48:08.7081304Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T01:48:08.7081638Z hint:
+2026-12-05T01:48:08.7081949Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T01:48:08.7082435Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T01:48:08.7082828Z hint:
+2026-12-05T01:48:08.7083052Z hint: 	git branch -m <name>
+2026-12-05T01:48:08.7083308Z hint:
+2026-12-05T01:48:08.7083635Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T01:48:08.7087435Z Initialized empty Git repository in /home/runner/work/darling/darling/.git/
+2026-12-05T01:48:08.7095553Z [command]/usr/bin/git remote add origin https://github.com/burdettadam/darling
+2026-12-05T01:48:08.7156996Z ##[endgroup]
+2026-12-05T01:48:08.7157417Z ##[group]Disabling automatic garbage collection
+2026-12-05T01:48:08.7157807Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T01:48:08.7200681Z ##[endgroup]
+2026-12-05T01:48:08.7201212Z ##[group]Setting up auth
+2026-12-05T01:48:08.7201610Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:48:08.7235611Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:48:08.7625077Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:48:08.7651647Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:48:08.7852514Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:48:08.7876793Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:48:08.8076614Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T01:48:08.8105413Z ##[endgroup]
+2026-12-05T01:48:08.8105976Z ##[group]Fetching the repository
+2026-12-05T01:48:08.8111032Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1f767d92f792d30324a44c1cec70c79886b68338:refs/remotes/origin/test/sudo-composefs-authority-linux73
+2026-12-05T01:48:10.9728073Z From https://github.com/burdettadam/darling
+2026-12-05T01:48:10.9730049Z  * [new ref]           1f767d92f792d30324a44c1cec70c79886b68338 -> origin/test/sudo-composefs-authority-linux73
+2026-12-05T01:48:10.9733935Z ##[endgroup]
+2026-12-05T01:48:10.9735320Z ##[group]Determining the checkout info
+2026-12-05T01:48:10.9736721Z ##[endgroup]
+2026-12-05T01:48:10.9738245Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T01:48:10.9782633Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T01:48:10.9806425Z ##[group]Checking out the ref
+2026-12-05T01:48:10.9809742Z [command]/usr/bin/git checkout --progress --force -B test/sudo-composefs-authority-linux73 refs/remotes/origin/test/sudo-composefs-authority-linux73
+2026-12-05T01:48:12.0141667Z Updating files:  91% (33587/36819)
+2026-12-05T01:48:12.0541891Z Updating files:  92% (33874/36819)
+2026-12-05T01:48:12.0820187Z Updating files:  93% (34242/36819)
+2026-12-05T01:48:12.1018713Z Updating files:  94% (34610/36819)
+2026-12-05T01:48:12.1146901Z Updating files:  95% (34979/36819)
+2026-12-05T01:48:12.1320150Z Updating files:  96% (35347/36819)
+2026-12-05T01:48:12.1518272Z Updating files:  97% (35715/36819)
+2026-12-05T01:48:12.1646500Z Updating files:  98% (36083/36819)
+2026-12-05T01:48:12.1804155Z Updating files:  99% (36451/36819)
+2026-12-05T01:48:12.1804474Z Updating files: 100% (36819/36819)
+2026-12-05T01:48:12.1804749Z Updating files: 100% (36819/36819), done.
+2026-12-05T01:48:12.2023547Z Switched to a new branch 'test/sudo-composefs-authority-linux73'
+2026-12-05T01:48:12.2028521Z branch 'test/sudo-composefs-authority-linux73' set up to track 'origin/test/sudo-composefs-authority-linux73'.
+2026-12-05T01:48:12.2073036Z ##[endgroup]
+2026-12-05T01:48:12.2115217Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T01:48:12.2135401Z 1f767d92f792d30324a44c1cec70c79886b68338
+2026-12-05T01:48:12.2142677Z ##[group]Removing auth
+2026-12-05T01:48:12.2144740Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:48:12.2167852Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:48:12.2425323Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:48:12.2444102Z http.https://github.com/.extraheader
+2026-12-05T01:48:12.2448281Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T01:48:12.2472348Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:48:12.2714814Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:48:12.2736894Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:48:12.2975363Z ##[endgroup]
+2026-12-05T01:48:12.3133632Z ##[group]Run set -euo pipefail
+2026-12-05T01:48:12.3133913Z [36;1mset -euo pipefail[0m
+2026-12-05T01:48:12.3134243Z [36;1mgit submodule sync -- src/external/darlingserver src/external/bootstrap_cmds src/external/xnu src/external/libpthread[0m
+2026-12-05T01:48:12.3134622Z [36;1m# These unmodified native header/tool dependencies are not forked.[0m
+2026-12-05T01:48:12.3134924Z [36;1m# Keep their recorded gitlinks; override only relative clone URLs.[0m
+2026-12-05T01:48:12.3135334Z [36;1mgit config --local submodule.src/external/bootstrap_cmds.url https://github.com/darlinghq/darling-bootstrap_cmds.git[0m
+2026-12-05T01:48:12.3135789Z [36;1mgit config --local submodule.src/external/libpthread.url https://github.com/darlinghq/darling-libpthread.git[0m
+2026-12-05T01:48:12.3136261Z [36;1mgit submodule update --init --depth 1 -- src/external/darlingserver src/external/bootstrap_cmds src/external/xnu src/external/libpthread[0m
+2026-12-05T01:48:12.3165407Z shell: /usr/bin/bash -e {0}
+2026-12-05T01:48:12.3165590Z ##[endgroup]
+2026-12-05T01:48:12.3704361Z Submodule 'src/external/darlingserver' (https://github.com/burdettadam/darlingserver.git) registered for path 'src/external/darlingserver'
+2026-12-05T01:48:12.3708101Z Submodule 'src/external/xnu' (https://github.com/burdettadam/darling-xnu.git) registered for path 'src/external/xnu'
+2026-12-05T01:48:12.3734916Z Cloning into '/home/runner/work/darling/darling/src/external/bootstrap_cmds'...
+2026-12-05T01:48:12.8593764Z Cloning into '/home/runner/work/darling/darling/src/external/darlingserver'...
+2026-12-05T01:48:13.9108394Z Cloning into '/home/runner/work/darling/darling/src/external/libpthread'...
+2026-12-05T01:48:14.4457085Z Cloning into '/home/runner/work/darling/darling/src/external/xnu'...
+2026-12-05T01:48:15.9473338Z From https://github.com/darlinghq/darling-bootstrap_cmds
+2026-12-05T01:48:15.9473798Z  * branch            85ad4719da80171d0850e983430a214f073fb523 -> FETCH_HEAD
+2026-12-05T01:48:15.9557480Z Submodule path 'src/external/bootstrap_cmds': checked out '85ad4719da80171d0850e983430a214f073fb523'
+2026-12-05T01:48:16.7431103Z From https://github.com/burdettadam/darlingserver
+2026-12-05T01:48:16.7431422Z  * branch            6cea720693d667e5ec55ab7be7a8c2b06beb0db1 -> FETCH_HEAD
+2026-12-05T01:48:16.8950141Z Submodule path 'src/external/darlingserver': checked out '6cea720693d667e5ec55ab7be7a8c2b06beb0db1'
+2026-12-05T01:48:17.3635274Z From https://github.com/darlinghq/darling-libpthread
+2026-12-05T01:48:17.3635703Z  * branch            a19a89daeb2dcc26bf98287830bbae15cf5d1277 -> FETCH_HEAD
+2026-12-05T01:48:17.3762969Z Submodule path 'src/external/libpthread': checked out 'a19a89daeb2dcc26bf98287830bbae15cf5d1277'
+2026-12-05T01:48:17.9727232Z From https://github.com/burdettadam/darling-xnu
+2026-12-05T01:48:17.9727700Z  * branch            70339e50e7926448f75f7591e5b5723b8c06b8e5 -> FETCH_HEAD
+2026-12-05T01:48:18.2910912Z Submodule path 'src/external/xnu': checked out '70339e50e7926448f75f7591e5b5723b8c06b8e5'
+2026-12-05T01:48:18.2967232Z ##[group]Run set -euo pipefail
+2026-12-05T01:48:18.2967442Z [36;1mset -euo pipefail[0m
+2026-12-05T01:48:18.2967582Z [36;1msudo -n apt-get update[0m
+2026-12-05T01:48:18.2967763Z [36;1msudo -n apt-get install -y --no-install-recommends \[0m
+2026-12-05T01:48:18.2968085Z [36;1m  erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev libjitterentropy3-dev qemu-system-x86 qemu-utils \[0m
+2026-12-05T01:48:18.2968444Z [36;1m  gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev[0m
+2026-12-05T01:48:18.2968684Z [36;1mrustup toolchain install 1.100.1 --profile minimal[0m
+2026-12-05T01:48:18.2968860Z [36;1mtest -c /dev/kvm[0m
+2026-12-05T01:48:18.2969017Z [36;1msudo -n setfacl -m "u:$(id -u):rw" /dev/kvm[0m
+2026-12-05T01:48:18.2995811Z shell: /usr/bin/bash -e {0}
+2026-12-05T01:48:18.2995948Z ##[endgroup]
+2026-12-05T01:48:18.3520169Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-05T01:48:18.3896431Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-05T01:48:18.4065471Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-05T01:48:18.4104013Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-05T01:48:18.4160140Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-05T01:48:18.4182994Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [199 kB]
+2026-12-05T01:48:18.4250337Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-05T01:48:18.4291986Z Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [184 kB]
+2026-12-05T01:48:18.4370250Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [939 kB]
+2026-12-05T01:48:18.4441452Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [209 kB]
+2026-12-05T01:48:18.4451463Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [438 kB]
+2026-12-05T01:48:18.4480108Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [142 kB]
+2026-12-05T01:48:18.4497868Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [662 kB]
+2026-12-05T01:48:18.4527256Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [136 kB]
+2026-12-05T01:48:18.4536653Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [29.7 kB]
+2026-12-05T01:48:18.4544156Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+2026-12-05T01:48:18.4550152Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [780 kB]
+2026-12-05T01:48:18.4638640Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [170 kB]
+2026-12-05T01:48:18.5016121Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [250 kB]
+2026-12-05T01:48:18.5031173Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [83.9 kB]
+2026-12-05T01:48:18.5045683Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [647 kB]
+2026-12-05T01:48:18.5067719Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+2026-12-05T01:48:18.5075448Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-05T01:48:18.5082396Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-05T01:48:20.8349677Z Fetched 5456 kB in 0s (17.2 MB/s)
+2026-12-05T01:48:21.2327732Z Reading package lists...
+2026-12-05T01:48:21.2605083Z Reading package lists...
+2026-12-05T01:48:21.3774975Z Building dependency tree...
+2026-12-05T01:48:21.3780066Z Reading state information...
+2026-12-05T01:48:21.4018244Z gcc is already the newest version (4:15.2.0-5ubuntu1).
+2026-12-05T01:48:21.4018469Z g++ is already the newest version (4:15.2.0-5ubuntu1).
+2026-12-05T01:48:21.4018673Z linux-libc-dev is already the newest version (7.0.0-44.44).
+2026-12-05T01:48:21.4018872Z linux-libc-dev set to manually installed.
+2026-12-05T01:48:21.4019043Z pkg-config is already the newest version (2.5.1-4).
+2026-12-05T01:48:21.4019254Z libjitterentropy3-dev is already the newest version (3.6.3-1).
+2026-12-05T01:48:21.4019591Z gnupg is already the newest version (2.4.8-4ubuntu3.1).
+2026-12-05T01:48:21.4019900Z gpgv is already the newest version (2.4.8-4ubuntu3.1).
+2026-12-05T01:48:21.4020164Z gpgv set to manually installed.
+2026-12-05T01:48:21.4020408Z curl is already the newest version (8.18.0-1ubuntu2.8).
+2026-12-05T01:48:21.4020707Z e2fsprogs is already the newest version (1.47.2-3ubuntu4).
+2026-12-05T01:48:21.4020986Z e2fsprogs set to manually installed.
+2026-12-05T01:48:21.4021234Z acl is already the newest version (2.3.2-2).
+2026-12-05T01:48:21.4021494Z make is already the newest version (4.4.1-3).
+2026-12-05T01:48:21.4021781Z bison is already the newest version (2:3.8.2+dfsg-1ubuntu0.26.04.1).
+2026-12-05T01:48:21.4022081Z flex is already the newest version (2.6.4-8.2build2).
+2026-12-05T01:48:21.4022374Z libxml2-dev is already the newest version (2.15.2+dfsg-0.1ubuntu0.3).
+2026-12-05T01:48:21.4022656Z libxml2-dev set to manually installed.
+2026-12-05T01:48:21.4416327Z Solving dependencies...
+2026-12-05T01:48:21.5048757Z The following additional packages will be installed:
+2026-12-05T01:48:21.5050530Z   cmake-data ipxe-qemu libbrlapi0.8 libcacard0 libdaxctl1 libfdt1 libjsoncpp26
+2026-12-05T01:48:21.5053522Z   libndctl6 libpcsclite1 libpmem1 librdmacm1t64 librhash1 libssl3t64
+2026-12-05T01:48:21.5055043Z   libusbredirparser1t64 openssl openssl-provider-legacy qemu-system-common
+2026-12-05T01:48:21.5055713Z   qemu-system-data seabios ubuntu-helper-virt-hwe ubuntu-virt
+2026-12-05T01:48:21.5061176Z Suggested packages:
+2026-12-05T01:48:21.5061757Z   cmake-doc cmake-format elpa-cmake-mode ninja-build erofsfuse pcscd samba
+2026-12-05T01:48:21.5062091Z   vde2
+2026-12-05T01:48:21.5062263Z Recommended packages:
+2026-12-05T01:48:21.5062540Z   ipxe-qemu-256k-compat-efi-roms ovmf qemu-system-gui
+2026-12-05T01:48:21.5062899Z   qemu-system-modules-spice qemu-system-modules-opengl qemu-block-extra
+2026-12-05T01:48:21.5063242Z   cpu-checker
+2026-12-05T01:48:21.5273406Z The following NEW packages will be installed:
+2026-12-05T01:48:21.5273829Z   clang cmake cmake-data erofs-utils ipxe-qemu libbrlapi0.8 libcacard0
+2026-12-05T01:48:21.5274271Z   libdaxctl1 libfdt1 libjsoncpp26 libndctl6 libpcsclite1 libpmem1
+2026-12-05T01:48:21.5290047Z   librdmacm1t64 librhash1 libusbredirparser1t64 qemu-system-common
+2026-12-05T01:48:21.5290452Z   qemu-system-data qemu-system-x86 qemu-utils seabios ubuntu-helper-virt-hwe
+2026-12-05T01:48:21.5290751Z   ubuntu-virt
+2026-12-05T01:48:21.5290886Z The following packages will be upgraded:
+2026-12-05T01:48:21.5291094Z   libssl-dev libssl3t64 openssl openssl-provider-legacy
+2026-12-05T01:48:21.5441353Z 4 upgraded, 23 newly installed, 0 to remove and 59 not upgraded.
+2026-12-05T01:48:21.5441671Z Need to get 42.6 MB of archives.
+2026-12-05T01:48:21.5441904Z After this operation, 174 MB of additional disk space will be used.
+2026-12-05T01:48:21.5442125Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-05T01:48:21.5642027Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libssl-dev amd64 3.5.5-1ubuntu3.8 [2945 kB]
+2026-12-05T01:48:21.6004137Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 openssl-provider-legacy amd64 3.5.5-1ubuntu3.8 [40.4 kB]
+2026-12-05T01:48:21.6167161Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libssl3t64 amd64 3.5.5-1ubuntu3.8 [2374 kB]
+2026-12-05T01:48:21.6521384Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 openssl amd64 3.5.5-1ubuntu3.8 [1243 kB]
+2026-12-05T01:48:21.6722529Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 clang amd64 1:21.1.6-71 [3904 B]
+2026-12-05T01:48:21.6810936Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 cmake-data all 4.2.3-2ubuntu2 [2581 kB]
+2026-12-05T01:48:21.7108384Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libjsoncpp26 amd64 1.9.6-5 [85.0 kB]
+2026-12-05T01:48:21.7208383Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 librhash1 amd64 1.4.6-1.1 [133 kB]
+2026-12-05T01:48:21.7315535Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 cmake amd64 4.2.3-2ubuntu2 [14.1 MB]
+2026-12-05T01:48:21.9612624Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 erofs-utils amd64 1.9.1-1 [175 kB]
+2026-12-05T01:48:22.0500815Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 ipxe-qemu all 1.21.1+git-20250829.969ce2c55+dfsg-3ubuntu2 [1111 kB]
+2026-12-05T01:48:22.0690702Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libbrlapi0.8 amd64 6.7-1ubuntu6 [29.6 kB]
+2026-12-05T01:48:22.0702158Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libpcsclite1 amd64 2.4.1-1 [24.6 kB]
+2026-12-05T01:48:22.0763507Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libcacard0 amd64 1:2.8.1-2 [36.7 kB]
+2026-12-05T01:48:22.0863069Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libdaxctl1 amd64 81-1ubuntu1 [22.7 kB]
+2026-12-05T01:48:22.0870533Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libndctl6 amd64 81-1ubuntu1 [63.3 kB]
+2026-12-05T01:48:22.1087245Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libpmem1 amd64 1.13.1-1.1ubuntu4 [80.1 kB]
+2026-12-05T01:48:22.1287012Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 librdmacm1t64 amd64 61.0-2ubuntu3 [75.5 kB]
+2026-12-05T01:48:22.1385050Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libusbredirparser1t64 amd64 0.15.0-1build1 [16.8 kB]
+2026-12-05T01:48:22.1886839Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 ubuntu-helper-virt-hwe all 1:10.2.1+ds-1ubuntu4.4 [46.6 kB]
+2026-12-05T01:48:22.1984209Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 ubuntu-virt amd64 1:10.2.1+ds-1ubuntu3.4 [41.2 kB]
+2026-12-05T01:48:22.2004298Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 qemu-system-common amd64 1:10.2.1+ds-1ubuntu3.4 [1033 kB]
+2026-12-05T01:48:22.2392824Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 qemu-system-data all 1:10.2.1+ds-1ubuntu3.4 [2375 kB]
+2026-12-05T01:48:22.2982874Z Get:25 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libfdt1 amd64 1.7.2-2ubuntu1 [21.2 kB]
+2026-12-05T01:48:22.3081283Z Get:26 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 seabios all 1.17.0-1ubuntu1 [167 kB]
+2026-12-05T01:48:22.3189357Z Get:27 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 qemu-system-x86 amd64 1:10.2.1+ds-1ubuntu3.4 [11.5 MB]
+2026-12-05T01:48:22.5275702Z Get:28 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 qemu-utils amd64 1:10.2.1+ds-1ubuntu3.4 [2367 kB]
+2026-12-05T01:48:22.7992234Z Fetched 42.6 MB in 1s (41.3 MB/s)
+2026-12-05T01:48:22.8781202Z (Reading database ... 
+2026-12-05T01:48:22.8781604Z (Reading database ... 5%
+2026-12-05T01:48:22.8782163Z (Reading database ... 10%
+2026-12-05T01:48:22.8782412Z (Reading database ... 15%
+2026-12-05T01:48:22.8782642Z (Reading database ... 20%
+2026-12-05T01:48:22.8782851Z (Reading database ... 25%
+2026-12-05T01:48:22.8783066Z (Reading database ... 30%
+2026-12-05T01:48:22.8783271Z (Reading database ... 35%
+2026-12-05T01:48:22.8783400Z (Reading database ... 40%
+2026-12-05T01:48:22.8783525Z (Reading database ... 45%
+2026-12-05T01:48:22.8783651Z (Reading database ... 50%
+2026-12-05T01:48:22.9062210Z (Reading database ... 55%
+2026-12-05T01:48:22.9582611Z (Reading database ... 60%
+2026-12-05T01:48:22.9935194Z (Reading database ... 65%
+2026-12-05T01:48:23.0269278Z (Reading database ... 70%
+2026-12-05T01:48:23.0687045Z (Reading database ... 75%
+2026-12-05T01:48:23.2063487Z (Reading database ... 80%
+2026-12-05T01:48:23.4127374Z (Reading database ... 85%
+2026-12-05T01:48:23.5546708Z (Reading database ... 90%
+2026-12-05T01:48:23.7251315Z (Reading database ... 95%
+2026-12-05T01:48:23.7251512Z (Reading database ... 100%
+2026-12-05T01:48:23.7251727Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-05T01:48:23.7283966Z Preparing to unpack .../libssl-dev_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-05T01:48:23.7311378Z Unpacking libssl-dev:amd64 (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-05T01:48:23.9640640Z Preparing to unpack .../openssl-provider-legacy_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-05T01:48:23.9654770Z Unpacking openssl-provider-legacy (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-05T01:48:23.9985538Z Setting up openssl-provider-legacy (3.5.5-1ubuntu3.8) ...
+2026-12-05T01:48:24.0244087Z (Reading database ... 
+2026-12-05T01:48:24.0244290Z (Reading database ... 5%
+2026-12-05T01:48:24.0244438Z (Reading database ... 10%
+2026-12-05T01:48:24.0244570Z (Reading database ... 15%
+2026-12-05T01:48:24.0244694Z (Reading database ... 20%
+2026-12-05T01:48:24.0244818Z (Reading database ... 25%
+2026-12-05T01:48:24.0244939Z (Reading database ... 30%
+2026-12-05T01:48:24.0245062Z (Reading database ... 35%
+2026-12-05T01:48:24.0245441Z (Reading database ... 40%
+2026-12-05T01:48:24.0245589Z (Reading database ... 45%
+2026-12-05T01:48:24.0245710Z (Reading database ... 50%
+2026-12-05T01:48:24.0272651Z (Reading database ... 55%
+2026-12-05T01:48:24.0301124Z (Reading database ... 60%
+2026-12-05T01:48:24.0313506Z (Reading database ... 65%
+2026-12-05T01:48:24.0325548Z (Reading database ... 70%
+2026-12-05T01:48:24.0402437Z (Reading database ... 75%
+2026-12-05T01:48:24.0419139Z (Reading database ... 80%
+2026-12-05T01:48:24.0526435Z (Reading database ... 85%
+2026-12-05T01:48:24.0545124Z (Reading database ... 90%
+2026-12-05T01:48:24.0716318Z (Reading database ... 95%
+2026-12-05T01:48:24.0716543Z (Reading database ... 100%
+2026-12-05T01:48:24.0716838Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-05T01:48:24.0747127Z Preparing to unpack .../libssl3t64_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-05T01:48:24.1290976Z Unpacking libssl3t64:amd64 (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-05T01:48:24.2074441Z Setting up libssl3t64:amd64 (3.5.5-1ubuntu3.8) ...
+2026-12-05T01:48:24.2313424Z (Reading database ... 
+2026-12-05T01:48:24.2313674Z (Reading database ... 5%
+2026-12-05T01:48:24.2313892Z (Reading database ... 10%
+2026-12-05T01:48:24.2314098Z (Reading database ... 15%
+2026-12-05T01:48:24.2314304Z (Reading database ... 20%
+2026-12-05T01:48:24.2314505Z (Reading database ... 25%
+2026-12-05T01:48:24.2314704Z (Reading database ... 30%
+2026-12-05T01:48:24.2314901Z (Reading database ... 35%
+2026-12-05T01:48:24.2315108Z (Reading database ... 40%
+2026-12-05T01:48:24.2315318Z (Reading database ... 45%
+2026-12-05T01:48:24.2315543Z (Reading database ... 50%
+2026-12-05T01:48:24.2348348Z (Reading database ... 55%
+2026-12-05T01:48:24.2375377Z (Reading database ... 60%
+2026-12-05T01:48:24.2387781Z (Reading database ... 65%
+2026-12-05T01:48:24.2399828Z (Reading database ... 70%
+2026-12-05T01:48:24.2469033Z (Reading database ... 75%
+2026-12-05T01:48:24.2486655Z (Reading database ... 80%
+2026-12-05T01:48:24.2591962Z (Reading database ... 85%
+2026-12-05T01:48:24.2610922Z (Reading database ... 90%
+2026-12-05T01:48:24.2778725Z (Reading database ... 95%
+2026-12-05T01:48:24.2778887Z (Reading database ... 100%
+2026-12-05T01:48:24.2779075Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-05T01:48:24.2809226Z Preparing to unpack .../00-openssl_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-05T01:48:24.2829008Z Unpacking openssl (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-05T01:48:24.5016672Z Selecting previously unselected package clang.
+2026-12-05T01:48:24.5121803Z Preparing to unpack .../01-clang_1%3a21.1.6-71_amd64v3.deb ...
+2026-12-05T01:48:24.5127361Z Unpacking clang (1:21.1.6-71) ...
+2026-12-05T01:48:24.5340749Z Selecting previously unselected package cmake-data.
+2026-12-05T01:48:24.5439058Z Preparing to unpack .../02-cmake-data_4.2.3-2ubuntu2_all.deb ...
+2026-12-05T01:48:24.5514428Z Unpacking cmake-data (4.2.3-2ubuntu2) ...
+2026-12-05T01:48:25.1164440Z Selecting previously unselected package libjsoncpp26:amd64.
+2026-12-05T01:48:25.1284506Z Preparing to unpack .../03-libjsoncpp26_1.9.6-5_amd64v3.deb ...
+2026-12-05T01:48:25.1290863Z Unpacking libjsoncpp26:amd64 (1.9.6-5) ...
+2026-12-05T01:48:25.1499361Z Selecting previously unselected package librhash1:amd64.
+2026-12-05T01:48:25.1599334Z Preparing to unpack .../04-librhash1_1.4.6-1.1_amd64v3.deb ...
+2026-12-05T01:48:25.1605162Z Unpacking librhash1:amd64 (1.4.6-1.1) ...
+2026-12-05T01:48:25.1780175Z Selecting previously unselected package cmake.
+2026-12-05T01:48:25.1878489Z Preparing to unpack .../05-cmake_4.2.3-2ubuntu2_amd64v3.deb ...
+2026-12-05T01:48:25.1883913Z Unpacking cmake (4.2.3-2ubuntu2) ...
+2026-12-05T01:48:25.4813390Z Selecting previously unselected package erofs-utils.
+2026-12-05T01:48:25.4917609Z Preparing to unpack .../06-erofs-utils_1.9.1-1_amd64v3.deb ...
+2026-12-05T01:48:25.4923395Z Unpacking erofs-utils (1.9.1-1) ...
+2026-12-05T01:48:25.5113918Z Selecting previously unselected package ipxe-qemu.
+2026-12-05T01:48:25.5215390Z Preparing to unpack .../07-ipxe-qemu_1.21.1+git-20250829.969ce2c55+dfsg-3ubuntu2_all.deb ...
+2026-12-05T01:48:25.5221339Z Unpacking ipxe-qemu (1.21.1+git-20250829.969ce2c55+dfsg-3ubuntu2) ...
+2026-12-05T01:48:25.5763608Z Selecting previously unselected package libbrlapi0.8:amd64.
+2026-12-05T01:48:25.5863681Z Preparing to unpack .../08-libbrlapi0.8_6.7-1ubuntu6_amd64v3.deb ...
+2026-12-05T01:48:25.5869343Z Unpacking libbrlapi0.8:amd64 (6.7-1ubuntu6) ...
+2026-12-05T01:48:25.6047959Z Selecting previously unselected package libpcsclite1:amd64.
+2026-12-05T01:48:25.6147896Z Preparing to unpack .../09-libpcsclite1_2.4.1-1_amd64v3.deb ...
+2026-12-05T01:48:25.6154180Z Unpacking libpcsclite1:amd64 (2.4.1-1) ...
+2026-12-05T01:48:25.6334457Z Selecting previously unselected package libcacard0:amd64.
+2026-12-05T01:48:25.6432182Z Preparing to unpack .../10-libcacard0_1%3a2.8.1-2_amd64v3.deb ...
+2026-12-05T01:48:25.6438030Z Unpacking libcacard0:amd64 (1:2.8.1-2) ...
+2026-12-05T01:48:25.6656617Z Selecting previously unselected package libdaxctl1:amd64.
+2026-12-05T01:48:25.6789722Z Preparing to unpack .../11-libdaxctl1_81-1ubuntu1_amd64v3.deb ...
+2026-12-05T01:48:25.6795498Z Unpacking libdaxctl1:amd64 (81-1ubuntu1) ...
+2026-12-05T01:48:25.6974642Z Selecting previously unselected package libndctl6:amd64.
+2026-12-05T01:48:25.7071870Z Preparing to unpack .../12-libndctl6_81-1ubuntu1_amd64v3.deb ...
+2026-12-05T01:48:25.7077483Z Unpacking libndctl6:amd64 (81-1ubuntu1) ...
+2026-12-05T01:48:25.7257802Z Selecting previously unselected package libpmem1:amd64.
+2026-12-05T01:48:25.7356649Z Preparing to unpack .../13-libpmem1_1.13.1-1.1ubuntu4_amd64v3.deb ...
+2026-12-05T01:48:25.7362235Z Unpacking libpmem1:amd64 (1.13.1-1.1ubuntu4) ...
+2026-12-05T01:48:25.7555934Z Selecting previously unselected package librdmacm1t64:amd64.
+2026-12-05T01:48:25.7654803Z Preparing to unpack .../14-librdmacm1t64_61.0-2ubuntu3_amd64v3.deb ...
+2026-12-05T01:48:25.7660836Z Unpacking librdmacm1t64:amd64 (61.0-2ubuntu3) ...
+2026-12-05T01:48:25.8031689Z Selecting previously unselected package libusbredirparser1t64:amd64.
+2026-12-05T01:48:25.8129907Z Preparing to unpack .../15-libusbredirparser1t64_0.15.0-1build1_amd64v3.deb ...
+2026-12-05T01:48:25.8135493Z Unpacking libusbredirparser1t64:amd64 (0.15.0-1build1) ...
+2026-12-05T01:48:25.8309897Z Selecting previously unselected package ubuntu-helper-virt-hwe.
+2026-12-05T01:48:25.8406363Z Preparing to unpack .../16-ubuntu-helper-virt-hwe_1%3a10.2.1+ds-1ubuntu4.4_all.deb ...
+2026-12-05T01:48:25.8412539Z Unpacking ubuntu-helper-virt-hwe (1:10.2.1+ds-1ubuntu4.4) ...
+2026-12-05T01:48:25.8583154Z Selecting previously unselected package ubuntu-virt.
+2026-12-05T01:48:25.8680890Z Preparing to unpack .../17-ubuntu-virt_1%3a10.2.1+ds-1ubuntu3.4_amd64v3.deb ...
+2026-12-05T01:48:25.8685617Z Unpacking ubuntu-virt (1:10.2.1+ds-1ubuntu3.4) ...
+2026-12-05T01:48:25.8867075Z Selecting previously unselected package qemu-system-common.
+2026-12-05T01:48:25.8962348Z Preparing to unpack .../18-qemu-system-common_1%3a10.2.1+ds-1ubuntu3.4_amd64v3.deb ...
+2026-12-05T01:48:25.8967964Z Unpacking qemu-system-common (1:10.2.1+ds-1ubuntu3.4) ...
+2026-12-05T01:48:25.9348065Z Selecting previously unselected package qemu-system-data.
+2026-12-05T01:48:25.9447370Z Preparing to unpack .../19-qemu-system-data_1%3a10.2.1+ds-1ubuntu3.4_all.deb ...
+2026-12-05T01:48:25.9452980Z Unpacking qemu-system-data (1:10.2.1+ds-1ubuntu3.4) ...
+2026-12-05T01:48:26.1253598Z Selecting previously unselected package libfdt1:amd64.
+2026-12-05T01:48:26.1358866Z Preparing to unpack .../20-libfdt1_1.7.2-2ubuntu1_amd64v3.deb ...
+2026-12-05T01:48:26.1365426Z Unpacking libfdt1:amd64 (1.7.2-2ubuntu1) ...
+2026-12-05T01:48:26.1536279Z Selecting previously unselected package seabios.
+2026-12-05T01:48:26.1637449Z Preparing to unpack .../21-seabios_1.17.0-1ubuntu1_all.deb ...
+2026-12-05T01:48:26.1642470Z Unpacking seabios (1.17.0-1ubuntu1) ...
+2026-12-05T01:48:26.1850683Z Selecting previously unselected package qemu-system-x86.
+2026-12-05T01:48:26.1951616Z Preparing to unpack .../22-qemu-system-x86_1%3a10.2.1+ds-1ubuntu3.4_amd64v3.deb ...
+2026-12-05T01:48:26.2022275Z Unpacking qemu-system-x86 (1:10.2.1+ds-1ubuntu3.4) ...
+2026-12-05T01:48:26.6900238Z Selecting previously unselected package qemu-utils.
+2026-12-05T01:48:26.7004282Z Preparing to unpack .../23-qemu-utils_1%3a10.2.1+ds-1ubuntu3.4_amd64v3.deb ...
+2026-12-05T01:48:26.7010359Z Unpacking qemu-utils (1:10.2.1+ds-1ubuntu3.4) ...
+2026-12-05T01:48:26.8008582Z Setting up erofs-utils (1.9.1-1) ...
+2026-12-05T01:48:26.8025600Z Setting up ubuntu-helper-virt-hwe (1:10.2.1+ds-1ubuntu4.4) ...
+2026-12-05T01:48:26.8045011Z Setting up libfdt1:amd64 (1.7.2-2ubuntu1) ...
+2026-12-05T01:48:26.8059266Z Setting up libjsoncpp26:amd64 (1.9.6-5) ...
+2026-12-05T01:48:26.8073130Z Setting up clang (1:21.1.6-71) ...
+2026-12-05T01:48:26.8210680Z Setting up libssl-dev:amd64 (3.5.5-1ubuntu3.8) ...
+2026-12-05T01:48:26.8225627Z Setting up libpcsclite1:amd64 (2.4.1-1) ...
+2026-12-05T01:48:26.8239771Z Setting up libdaxctl1:amd64 (81-1ubuntu1) ...
+2026-12-05T01:48:26.8253680Z Setting up libusbredirparser1t64:amd64 (0.15.0-1build1) ...
+2026-12-05T01:48:26.8268237Z Setting up ipxe-qemu (1.21.1+git-20250829.969ce2c55+dfsg-3ubuntu2) ...
+2026-12-05T01:48:26.8281090Z Setting up libndctl6:amd64 (81-1ubuntu1) ...
+2026-12-05T01:48:26.8294296Z Setting up librdmacm1t64:amd64 (61.0-2ubuntu3) ...
+2026-12-05T01:48:26.8308088Z Setting up cmake-data (4.2.3-2ubuntu2) ...
+2026-12-05T01:48:26.8368234Z Setting up librhash1:amd64 (1.4.6-1.1) ...
+2026-12-05T01:48:26.8382238Z Setting up libbrlapi0.8:amd64 (6.7-1ubuntu6) ...
+2026-12-05T01:48:26.8396709Z Setting up libpmem1:amd64 (1.13.1-1.1ubuntu4) ...
+2026-12-05T01:48:26.8411313Z Setting up openssl (3.5.5-1ubuntu3.8) ...
+2026-12-05T01:48:26.8440058Z Setting up ubuntu-virt (1:10.2.1+ds-1ubuntu3.4) ...
+2026-12-05T01:48:26.8453629Z Setting up libcacard0:amd64 (1:2.8.1-2) ...
+2026-12-05T01:48:26.8467355Z Setting up qemu-system-data (1:10.2.1+ds-1ubuntu3.4) ...
+2026-12-05T01:48:26.8480587Z Setting up seabios (1.17.0-1ubuntu1) ...
+2026-12-05T01:48:26.8498816Z Setting up cmake (4.2.3-2ubuntu2) ...
+2026-12-05T01:48:26.8516263Z Setting up qemu-utils (1:10.2.1+ds-1ubuntu3.4) ...
+2026-12-05T01:48:26.8533276Z Setting up qemu-system-common (1:10.2.1+ds-1ubuntu3.4) ...
+2026-12-05T01:48:26.9252261Z Created symlink '/etc/systemd/system/multi-user.target.wants/qemu-kvm.service' → '/usr/lib/systemd/system/qemu-kvm.service'.
+2026-12-05T01:48:26.9252545Z 
+2026-12-05T01:48:27.1766467Z Setting up qemu-system-x86 (1:10.2.1+ds-1ubuntu3.4) ...
+2026-12-05T01:48:27.1831167Z Processing triggers for hicolor-icon-theme (0.18-2build1) ...
+2026-12-05T01:48:28.0430518Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-05T01:48:28.2215600Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-05T01:48:28.2234588Z Not building database; man-db/auto-update is not 'true'.
+2026-12-05T01:48:28.5309869Z 
+2026-12-05T01:48:28.5310298Z Running kernel seems to be up-to-date.
+2026-12-05T01:48:28.5310513Z 
+2026-12-05T01:48:28.5310596Z Restarting services...
+2026-12-05T01:48:28.5809326Z  /etc/needrestart/restart.d/systemd-manager
+2026-12-05T01:48:29.2587959Z  /etc/needrestart/restart.d/systemd-user
+2026-12-05T01:48:29.2806463Z  systemctl restart packagekit.service php8.5-fpm.service ssh.service systemd-journald.service systemd-networkd.service systemd-resolved.service systemd-udevd.service udisks2.service
+2026-12-05T01:48:29.4945507Z 
+2026-12-05T01:48:29.4946049Z Service restarts being deferred:
+2026-12-05T01:48:29.4946471Z  systemctl restart hosted-compute-agent.service
+2026-12-05T01:48:29.4946685Z  systemctl restart networkd-dispatcher.service
+2026-12-05T01:48:29.4946884Z  systemctl restart systemd-logind.service
+2026-12-05T01:48:29.4947042Z  systemctl restart walinuxagent.service
+2026-12-05T01:48:29.4947147Z 
+2026-12-05T01:48:29.4947202Z No containers need to be restarted.
+2026-12-05T01:48:29.4947300Z 
+2026-12-05T01:48:29.4947364Z User sessions running outdated binaries:
+2026-12-05T01:48:29.4947708Z  runner @ user manager: (sd-pam)[1152]
+2026-12-05T01:48:29.5046122Z 
+2026-12-05T01:48:29.5046593Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-05T01:48:30.2309645Z info: syncing channel updates for 1.100.1-x86_64-unknown-linux-gnu
+2026-12-05T01:48:30.8036267Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+2026-12-05T01:48:30.8036535Z info: downloading 3 components
+2026-12-05T01:48:36.8055244Z 
+2026-12-05T01:48:36.8109267Z   1.100.1-x86_64-unknown-linux-gnu installed - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-05T01:48:36.8109606Z 
+2026-12-05T01:48:36.9928921Z ##[group]Run set -euo pipefail
+2026-12-05T01:48:36.9929110Z [36;1mset -euo pipefail[0m
+2026-12-05T01:48:36.9929321Z [36;1mpython3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py[0m
+2026-12-05T01:48:36.9929731Z [36;1mpython3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py[0m
+2026-12-05T01:48:36.9930021Z [36;1mpython3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py[0m
+2026-12-05T01:48:36.9930300Z [36;1mpython3 -I -B tools/upstream-sudo/server-startup/test-build.py[0m
+2026-12-05T01:48:36.9930574Z [36;1mpython3 -I -B tools/upstream-sudo/composefs-backing/test-dependency-contract.py[0m
+2026-12-05T01:48:36.9930871Z [36;1mpython3 -I -B tools/upstream-sudo/composefs-backing/test-source-fd-contract.py[0m
+2026-12-05T01:48:36.9931197Z [36;1mtimeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-composefs-coordinator.sh[0m
+2026-12-05T01:48:36.9931549Z [36;1mtimeout -s KILL 60 sh src/external/darlingserver/tests/run-startup-filesystem.sh[0m
+2026-12-05T01:48:36.9957948Z shell: /usr/bin/bash -e {0}
+2026-12-05T01:48:36.9958089Z ##[endgroup]
+2026-12-05T01:48:39.2995071Z ...........................
+2026-12-05T01:48:39.2995419Z ----------------------------------------------------------------------
+2026-12-05T01:48:39.2995661Z Ran 27 tests in 2.235s
+2026-12-05T01:48:39.2995752Z 
+2026-12-05T01:48:39.2995799Z OK
+2026-12-05T01:48:41.2941140Z ................................................
+2026-12-05T01:48:41.2941807Z ----------------------------------------------------------------------
+2026-12-05T01:48:41.2942245Z Ran 48 tests in 1.882s
+2026-12-05T01:48:41.2942352Z 
+2026-12-05T01:48:41.2942428Z OK
+2026-12-05T01:48:41.4664489Z ...........
+2026-12-05T01:48:41.4664784Z ----------------------------------------------------------------------
+2026-12-05T01:48:41.4665040Z Ran 11 tests in 0.015s
+2026-12-05T01:48:41.4665121Z 
+2026-12-05T01:48:41.4665171Z OK
+2026-12-05T01:48:42.4564398Z .........
+2026-12-05T01:48:42.4564767Z ----------------------------------------------------------------------
+2026-12-05T01:48:42.4565068Z Ran 9 tests in 0.947s
+2026-12-05T01:48:42.4565190Z 
+2026-12-05T01:48:42.4565264Z OK
+2026-12-05T01:48:42.4992092Z test_resolves_only_exact_path_packages_without_features (__main__.CargoResolutionTests.test_resolves_only_exact_path_packages_without_features) ... ok
+2026-12-05T01:48:42.5321975Z test_actual_index_and_every_working_input_are_bound (__main__.GitBindingTests.test_actual_index_and_every_working_input_are_bound) ... ok
+2026-12-05T01:48:42.5521978Z test_altered_untouched_source_refuses (__main__.GitBindingTests.test_altered_untouched_source_refuses) ... ok
+2026-12-05T01:48:42.5716923Z test_extra_staged_source_refuses (__main__.GitBindingTests.test_extra_staged_source_refuses) ... ok
+2026-12-05T01:48:42.5907861Z test_ignored_configuration_also_refuses (__main__.GitBindingTests.test_ignored_configuration_also_refuses) ... ok
+2026-12-05T01:48:42.6146931Z test_skip_worktree_flag_cannot_hide_changed_bytes (__main__.GitBindingTests.test_skip_worktree_flag_cannot_hide_changed_bytes) ... ok
+2026-12-05T01:48:42.6324192Z test_symlink_substitution_refuses_without_reading_target (__main__.GitBindingTests.test_symlink_substitution_refuses_without_reading_target) ... ok
+2026-12-05T01:48:42.6532224Z test_untracked_cargo_configuration_refuses (__main__.GitBindingTests.test_untracked_cargo_configuration_refuses) ... ok
+2026-12-05T01:48:42.6539230Z test_changed_pin_policy_membership_or_patch_refuses (__main__.PatchContractTests.test_changed_pin_policy_membership_or_patch_refuses) ... ok
+2026-12-05T01:48:42.6540309Z test_published_patch_and_exact_change_membership (__main__.PatchContractTests.test_published_patch_and_exact_change_membership) ... ok
+2026-12-05T01:48:42.6545129Z test_receipt_requires_literal_policy_and_exact_patch_bytes (__main__.PatchContractTests.test_receipt_requires_literal_policy_and_exact_patch_bytes) ... ok
+2026-12-05T01:48:42.6545584Z 
+2026-12-05T01:48:42.6545967Z ----------------------------------------------------------------------
+2026-12-05T01:48:42.6546249Z Ran 11 tests in 0.156s
+2026-12-05T01:48:42.6546366Z 
+2026-12-05T01:48:42.6546430Z OK
+2026-12-05T01:48:42.7431624Z test_case_failure_retains_evidence_and_revokes_the_aggregate_join (__main__.CleanupOwnership.test_case_failure_retains_evidence_and_revokes_the_aggregate_join) ... ok
+2026-12-05T01:48:42.7439042Z test_helper_replacement_after_fault_cases_revokes_the_component_join (__main__.CleanupOwnership.test_helper_replacement_after_fault_cases_revokes_the_component_join) ... ok
+2026-12-05T01:48:42.7458225Z test_trace_parser_refusal_retains_bounded_diagnostics_after_fixture_removal (__main__.CleanupOwnership.test_trace_parser_refusal_retains_bounded_diagnostics_after_fixture_removal) ... ok
+2026-12-05T01:48:42.7467051Z test_unexpected_attachment_is_owned_before_invalid_response_validation (__main__.CleanupOwnership.test_unexpected_attachment_is_owned_before_invalid_response_validation) ... ok
+2026-12-05T01:48:42.7471864Z test_unexpected_attachment_is_owned_even_when_helper_protocol_raises (__main__.CleanupOwnership.test_unexpected_attachment_is_owned_even_when_helper_protocol_raises) ... ok
+2026-12-05T01:48:42.7473582Z test_wrong_helper_bytes_refuse_before_the_first_native_case (__main__.CleanupOwnership.test_wrong_helper_bytes_refuse_before_the_first_native_case) ... ok
+2026-12-05T01:48:43.1554722Z test_strace_injects_the_second_fsconfig_and_preserves_the_first (__main__.NativeInjectionTooling.test_strace_injects_the_second_fsconfig_and_preserves_the_first) ... ok
+2026-12-05T01:48:43.1582435Z test_any_wider_qualification_or_false_component_join_is_rejected (__main__.ReceiptContract.test_any_wider_qualification_or_false_component_join_is_rejected) ... ok
+2026-12-05T01:48:43.1584400Z test_complete_modeled_receipt_retains_only_the_component_join (__main__.ReceiptContract.test_complete_modeled_receipt_retains_only_the_component_join) ... ok
+2026-12-05T01:48:43.1590584Z test_profile_requires_literal_strictness_and_disabled_feature_fallbacks (__main__.ReceiptContract.test_profile_requires_literal_strictness_and_disabled_feature_fallbacks) ... ok
+2026-12-05T01:48:43.1604196Z test_success_flags_do_not_replace_syscall_target_or_lock_evidence (__main__.ReceiptContract.test_success_flags_do_not_replace_syscall_target_or_lock_evidence) ... ok
+2026-12-05T01:48:43.1622941Z test_success_wrong_errno_missing_case_and_nonterminal_refusal_are_rejected (__main__.ReceiptContract.test_success_wrong_errno_missing_case_and_nonterminal_refusal_are_rejected) ... ok
+2026-12-05T01:48:43.1623851Z test_closed_reused_or_cross_process_context_cannot_authorize_the_fault (__main__.TraceContract.test_closed_reused_or_cross_process_context_cannot_authorize_the_fault) ... ok
+2026-12-05T01:48:43.1625098Z test_fallback_and_every_mount_creation_or_attachment_operation_are_refused (__main__.TraceContract.test_fallback_and_every_mount_creation_or_attachment_operation_are_refused) ... ok
+2026-12-05T01:48:43.1625919Z test_fixed_directory_slots_must_retire_after_the_fault (__main__.TraceContract.test_fixed_directory_slots_must_retire_after_the_fault) ... ok
+2026-12-05T01:48:43.1626634Z test_ordinal_without_exact_injected_source_operation_is_refused (__main__.TraceContract.test_ordinal_without_exact_injected_source_operation_is_refused) ... ok
+2026-12-05T01:48:43.1627709Z test_rejected_image_needs_a_live_observed_lock_and_both_closes (__main__.TraceContract.test_rejected_image_needs_a_live_observed_lock_and_both_closes) ... ok
+2026-12-05T01:48:43.1628595Z test_three_source_errors_preserve_the_expected_errno_and_close_ownership (__main__.TraceContract.test_three_source_errors_preserve_the_expected_errno_and_close_ownership) ... ok
+2026-12-05T01:48:43.1629593Z test_unfinished_malformed_oversized_and_extra_fault_traces_are_refused (__main__.TraceContract.test_unfinished_malformed_oversized_and_extra_fault_traces_are_refused) ... ok
+2026-12-05T01:48:43.1630091Z 
+2026-12-05T01:48:43.1630222Z ----------------------------------------------------------------------
+2026-12-05T01:48:43.1630490Z Ran 19 tests in 0.420s
+2026-12-05T01:48:43.1630899Z 
+2026-12-05T01:48:43.1630950Z OK
+2026-12-05T01:49:00.4197377Z PASS: static process helper path supplied by test harness
+2026-12-05T01:49:00.4197734Z PASS: coordinator local controls use ordinary native IDs
+2026-12-05T01:49:00.4198089Z PASS: empty production selection does not mutate credentials, child or capture
+2026-12-05T01:49:00.4198436Z PASS: complete independent selection validates
+2026-12-05T01:49:00.4198750Z PASS: malformed installation path refuses before any input opens
+2026-12-05T01:49:00.4199117Z PASS: malformed installation path refuses before any input opens
+2026-12-05T01:49:00.4199702Z PASS: malformed installation path refuses before any input opens
+2026-12-05T01:49:00.4200038Z PASS: malformed installation path refuses before any input opens
+2026-12-05T01:49:00.4200374Z PASS: malformed installation path refuses before any input opens
+2026-12-05T01:49:00.4200602Z PASS: malformed installation path refuses before any input opens
+2026-12-05T01:49:00.4200835Z PASS: malformed installation path refuses before any input opens
+2026-12-05T01:49:00.4201061Z PASS: missing independent volume identity refuses before input opens
+2026-12-05T01:49:00.4201258Z PASS: unsorted native groups refuse
+2026-12-05T01:49:00.4201406Z PASS: duplicate native groups refuse
+2026-12-05T01:49:00.4201640Z PASS: ordinary process cannot manufacture a protected installation request or repair confinement
+2026-12-05T01:49:00.4201937Z PASS: strict helper receipt binds the complete independently selected digest
+2026-12-05T01:49:00.4202334Z PASS: trailing receipt output refuses
+2026-12-05T01:49:00.4202502Z PASS: helper error receipt preserves a native errno
+2026-12-05T01:49:00.4202670Z PASS: malformed errno receipt refuses
+2026-12-05T01:49:00.4202815Z PASS: malformed errno receipt refuses
+2026-12-05T01:49:00.4202956Z PASS: malformed errno receipt refuses
+2026-12-05T01:49:00.4203095Z PASS: malformed errno receipt refuses
+2026-12-05T01:49:00.4203236Z PASS: malformed errno receipt refuses
+2026-12-05T01:49:00.4203439Z PASS: actual static fixture passes bounded ELF and execution-property checks
+2026-12-05T01:49:00.4203697Z PASS: set-user-ID executable cannot clear helper parent-death ownership
+2026-12-05T01:49:00.4203944Z PASS: set-group-ID executable cannot clear helper parent-death ownership
+2026-12-05T01:49:00.4204171Z PASS: restore plain static fixture execution properties
+2026-12-05T01:49:00.4204383Z PASS: dynamic runtime dependency cannot enter fixed helper execution
+2026-12-05T01:49:00.4204590Z PASS: create single-link malformed ELF fixture
+2026-12-05T01:49:00.4204751Z PASS: executable malformed fixture mode
+2026-12-05T01:49:00.4204913Z PASS: bounded ELF rejects excessive program headers
+2026-12-05T01:49:00.4205096Z PASS: retire malformed ELF pathname after validation
+2026-12-05T01:49:00.4205275Z PASS: open ordinary directory process fixtures
+2026-12-05T01:49:00.4205486Z PASS: seed ambient executable configuration that must be scrubbed
+2026-12-05T01:49:00.4205862Z PASS: real fixed exec scrubs descriptors/environment and reaps bounded helper receipt outcome
+2026-12-05T01:49:00.4206128Z PASS: helper has been reaped before any capture can start
+2026-12-05T01:49:00.4206380Z PASS: real fixed exec scrubs descriptors/environment and reaps bounded helper receipt outcome
+2026-12-05T01:49:00.4206635Z PASS: helper has been reaped before any capture can start
+2026-12-05T01:49:00.4206883Z PASS: real fixed exec scrubs descriptors/environment and reaps bounded helper receipt outcome
+2026-12-05T01:49:00.4207140Z PASS: helper has been reaped before any capture can start
+2026-12-05T01:49:00.4207384Z PASS: real fixed exec scrubs descriptors/environment and reaps bounded helper receipt outcome
+2026-12-05T01:49:00.4207633Z PASS: helper has been reaped before any capture can start
+2026-12-05T01:49:00.4207876Z PASS: real fixed exec scrubs descriptors/environment and reaps bounded helper receipt outcome
+2026-12-05T01:49:00.4208131Z PASS: helper has been reaped before any capture can start
+2026-12-05T01:49:00.4208434Z PASS: actual helper deadline kills and reaps a stalled helper
+2026-12-05T01:49:00.4208613Z PASS: timeout leaves no waitable helper
+2026-12-05T01:49:00.4208770Z PASS: create real startup readiness socket
+2026-12-05T01:49:00.4208922Z PASS: fork real waiting startup child
+2026-12-05T01:49:00.4209111Z PASS: observe independent ordinary supplementary groups
+2026-12-05T01:49:00.4209302Z PASS: bind expected complete child supplementary groups
+2026-12-05T01:49:00.4209621Z PASS: observe expected native namespace identities
+2026-12-05T01:49:00.4209868Z PASS: actual waiting child binds final native IDs, groups, zero capabilities and namespaces
+2026-12-05T01:49:00.4210169Z PASS: different child UID refuses before a native parent drop could make retirement fail
+2026-12-05T01:49:00.4210417Z PASS: waiting child in a different mount namespace refuses
+2026-12-05T01:49:00.4210636Z PASS: network stream cannot replace fixed local startup readiness socket
+2026-12-05T01:49:00.4210839Z PASS: guard adopts only a live direct child
+2026-12-05T01:49:00.4211010Z PASS: occupied child guard refuses replacement
+2026-12-05T01:49:00.4211218Z PASS: fixed readiness byte transfers child ownership and retires its pidfd
+2026-12-05T01:49:00.4211440Z PASS: reap child after readiness ownership transfers
+2026-12-05T01:49:00.4211618Z PASS: waiting child receives exact fixed ready byte
+2026-12-05T01:49:00.4211788Z PASS: create real startup readiness socket
+2026-12-05T01:49:00.4211949Z PASS: fork real waiting startup child
+2026-12-05T01:49:00.4212095Z PASS: adopt child for unwind cleanup
+2026-12-05T01:49:00.4212357Z PASS: guard destructor kills and reaps an unreleased child
+2026-12-05T01:49:00.4212540Z PASS: create real startup readiness socket
+2026-12-05T01:49:00.4212692Z PASS: fork real waiting startup child
+2026-12-05T01:49:00.4212841Z PASS: adopt child for readiness failure
+2026-12-05T01:49:00.4213013Z PASS: make final startup readiness fail without a SIGPIPE
+2026-12-05T01:49:00.4213228Z PASS: failed readiness retires child instead of transferring ownership
+2026-12-05T01:49:00.4213439Z PASS: failed readiness leaves no unreaped child
+2026-12-05T01:49:00.4213669Z PASS: local mechanics cannot manufacture captured filesystem authority
+2026-12-05T01:49:00.4213965Z 71 coordinator checks passed
+2026-12-05T01:49:12.7606162Z PASS: actual ordinary catalog remains valid untrusted declaration input
+2026-12-05T01:49:12.7606481Z PASS: explicit guest values are preserved separately from native ownership
+2026-12-05T01:49:12.7606737Z PASS: production reader refuses caller-owned ordinary catalog ancestry
+2026-12-05T01:49:12.7607078Z PASS: server startup preserves the real legacy declaration result without admitting authority
+2026-12-05T01:49:12.7607487Z PASS: startup moves the exact legacy pair without extra retained descriptors
+2026-12-05T01:49:12.7607924Z PASS: legacy declarations supply neither a selected Process context nor initial identity
+2026-12-05T01:49:12.7608275Z PASS: an absent protected capsule stays absent through the owner
+2026-12-05T01:49:12.7608540Z PASS: move construction retires the old owner without duplicating retained state
+2026-12-05T01:49:12.7608812Z PASS: move assignment preserves only the selected source owner's directory pair
+2026-12-05T01:49:12.7609048Z PASS: self-move preserves the live startup owner
+2026-12-05T01:49:12.7609331Z PASS: final startup owner retirement releases both legacy directory references
+2026-12-05T01:49:12.7609712Z PASS: ordinary reader and ownership controls retire every descriptor
+2026-12-05T01:49:12.7609964Z PASS: unregistered startup remains explicit and does not open a catalog pathname
+2026-12-05T01:49:12.7610238Z PASS: unregistered startup remains explicit and does not open a catalog pathname
+2026-12-05T01:49:12.7610506Z PASS: unregistered startup remains explicit and does not open a catalog pathname
+2026-12-05T01:49:12.7610782Z PASS: legacy selection refuses a guarded selected child without consuming its lifetime
+2026-12-05T01:49:12.7611055Z PASS: refused child remains owned and is reaped through the original guard
+2026-12-05T01:49:12.7611537Z PASS: all actual descriptors retire without global guest authority activation
+2026-12-05T01:49:12.7611752Z 18 startup filesystem checks passed
+2026-12-05T01:49:12.7655839Z ##[group]Run set -euo pipefail
+2026-12-05T01:49:12.7656034Z [36;1mset -euo pipefail[0m
+2026-12-05T01:49:12.7656219Z [36;1mcomposefs_cargo="$(rustup which --toolchain 1.100.1 cargo)"[0m
+2026-12-05T01:49:12.7656457Z [36;1mcomposefs_rustc="$(rustup which --toolchain 1.100.1 rustc)"[0m
+2026-12-05T01:49:12.7656665Z [36;1mexport PATH=/usr/sbin:/usr/bin:/sbin:/bin[0m
+2026-12-05T01:49:12.7656936Z [36;1mtimeout -s KILL 1650 python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \[0m
+2026-12-05T01:49:12.7657269Z [36;1m  --authority --server-startup --cargo "$composefs_cargo" --rustc "$composefs_rustc" \[0m
+2026-12-05T01:49:12.7657588Z [36;1m  --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null[0m
+2026-12-05T01:49:12.7684071Z shell: /usr/bin/bash -e {0}
+2026-12-05T01:49:12.7684214Z ##[endgroup]
+2026-12-05T01:49:13.5783676Z VM phase: compile production-linked Composefs authority fixture on host
+2026-12-05T01:49:29.9889874Z VM phase: ordinary Composefs capture refusal control
+2026-12-05T01:49:31.0880847Z VM phase: build actual native Server and startup fixture on host
+2026-12-05T01:50:03.3214437Z {"accelerator": "kvm", "actor_gid": 1001, "actor_uid": 1001, "authority_joined": false, "capture_drop_joined": false, "continuous_integrity_qualified": false, "error": "ValueError: build actual native Server and startup fixture on host returned 1", "format": 1, "github_run_attempt": "1", "github_run_id": "47463646466", "guest_execution_qualified": false, "guest_network": false, "guest_root_authority_qualified": false, "host_folder_shares": false, "host_gid": 1001, "host_uid": 1001, "initial_free_disk_bytes": 91848232960, "installed_selector_joined": false, "kind": "darling-composefs-linux73-host-run", "memory_mib": 2048, "migration_qualified": false, "native_launched": false, "overlay_copy_up_qualified": false, "package_lifecycle_qualified": false, "power_loss_recovery_qualified": false, "production_backing_qualified": false, "root_commit": "1f767d92f792d30324a44c1cec70c79886b68338", "runtime_admitted": false, "server_startup_joined": false, "source_fd_contract_joined": false, "startup_coordinator_joined": false, "startup_owner_joined": false, "status": "blocked", "trusted_selection_qualified": false, "virtual_cpus": 2, "vm_launched": false}
+2026-12-05T01:50:03.3330423Z ##[error]Process completed with exit code 2.
+2026-12-05T01:50:03.3373110Z ##[group]Run set -euo pipefail
+2026-12-05T01:50:03.3373328Z [36;1mset -euo pipefail[0m
+2026-12-05T01:50:03.3373453Z [36;1m{[0m
+2026-12-05T01:50:03.3373637Z [36;1m  printf '# Composefs authority on Linux 7.3\n\nSource: %s\n\n' "$GITHUB_SHA"[0m
+2026-12-05T01:50:03.3373958Z [36;1m  printf 'Run: %s:%s\n\nOutcome: %s\n\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$INVESTIGATION_OUTCOME"[0m
+2026-12-05T01:50:03.3374983Z [36;1m  printf 'These source-bound experiments run the protected startup coordinator, dedicated static mount helper and actual native Server constructor and event loop with authenticated native RPC. They bind the complete native build inventory, inject source-FD kernel refusals, join Composefs to Darling authority and exercise instance lifetime and upstream GC. They do not qualify Darwin guest execution, launchd, sudo, production backing, or any wider activation. The fixed VM has no guest network or host folder shares.\n'[0m
+2026-12-05T01:50:03.3375947Z [36;1m} >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-05T01:50:03.3376183Z [36;1minvestigation_work="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"[0m
+2026-12-05T01:50:03.3376520Z [36;1mfor name in report.json commands.json build-report.json guest-input.json prepare-report.json \[0m
+2026-12-05T01:50:03.3376878Z [36;1m  probe-runtime.json sources-before.json sources-after.json tools-before.json tools-after.json \[0m
+2026-12-05T01:50:03.3377254Z [36;1m  server-startup/build-inventory.json server-startup/build-receipt.json server-startup/runtime.json \[0m
+2026-12-05T01:50:03.3377574Z [36;1m  guest/guest-report.json guest/native.json guest/native.stderr \[0m
+2026-12-05T01:50:03.3377893Z [36;1m  guest/sources-before.json guest/sources-after.json guest/tools-before.json guest/tools-after.json; do[0m
+2026-12-05T01:50:03.3378186Z [36;1m  if [[ -f "$investigation_work/$name" ]]; then[0m
+2026-12-05T01:50:03.3378400Z [36;1m    printf '::group::composefs-authority-linux73/%s\n' "$name"[0m
+2026-12-05T01:50:03.3378608Z [36;1m    cat "$investigation_work/$name"[0m
+2026-12-05T01:50:03.3378769Z [36;1m    printf '\n::endgroup::\n'[0m
+2026-12-05T01:50:03.3378906Z [36;1m  fi[0m
+2026-12-05T01:50:03.3379011Z [36;1mdone[0m
+2026-12-05T01:50:03.3379170Z [36;1mfor log in "$investigation_work"/server-startup-build/*.log; do[0m
+2026-12-05T01:50:03.3379380Z [36;1m  [[ -f "$log" && -r "$log" ]] || continue[0m
+2026-12-05T01:50:03.3379801Z [36;1m  printf '::group::composefs-authority-linux73/server-startup-build/%s\n' "${log##*/}"[0m
+2026-12-05T01:50:03.3380043Z [36;1m  cat "$log"[0m
+2026-12-05T01:50:03.3380168Z [36;1m  printf '\n::endgroup::\n'[0m
+2026-12-05T01:50:03.3380305Z [36;1mdone[0m
+2026-12-05T01:50:03.3380462Z [36;1mprintf '::group::composefs-authority-linux73/Cargo.lock\n'[0m
+2026-12-05T01:50:03.3380696Z [36;1mcat tools/upstream-sudo/composefs-backing/probe/Cargo.lock[0m
+2026-12-05T01:50:03.3380891Z [36;1mprintf '\n::endgroup::\n'[0m
+2026-12-05T01:50:03.3381060Z [36;1mif [[ -d "$investigation_work/commands" ]]; then[0m
+2026-12-05T01:50:03.3381385Z [36;1m  for log in "$investigation_work"/commands/*; do[0m
+2026-12-05T01:50:03.3381567Z [36;1m    [[ -f "$log" ]] || continue[0m
+2026-12-05T01:50:03.3381776Z [36;1m    printf '::group::composefs-authority-linux73/commands/%s\n' "${log##*/}"[0m
+2026-12-05T01:50:03.3381990Z [36;1m    cat "$log"[0m
+2026-12-05T01:50:03.3382122Z [36;1m    printf '\n::endgroup::\n'[0m
+2026-12-05T01:50:03.3382258Z [36;1m  done[0m
+2026-12-05T01:50:03.3382367Z [36;1mfi[0m
+2026-12-05T01:50:03.3382508Z [36;1mfor log in "$investigation_work"/prepare-*.log; do[0m
+2026-12-05T01:50:03.3382694Z [36;1m  [[ -f "$log" && -r "$log" ]] || continue[0m
+2026-12-05T01:50:03.3382898Z [36;1m  printf '::group::composefs-authority-linux73/%s\n' "${log##*/}"[0m
+2026-12-05T01:50:03.3383095Z [36;1m  cat "$log"[0m
+2026-12-05T01:50:03.3383220Z [36;1m  printf '\n::endgroup::\n'[0m
+2026-12-05T01:50:03.3383354Z [36;1mdone[0m
+2026-12-05T01:50:03.3383602Z [36;1mif [[ -f "$investigation_work/serial.log" ]]; then[0m
+2026-12-05T01:50:03.3383827Z [36;1m  printf '::group::composefs-authority-linux73/serial-tail.log\n'[0m
+2026-12-05T01:50:03.3384046Z [36;1m  tail -n 250 "$investigation_work/serial.log"[0m
+2026-12-05T01:50:03.3384214Z [36;1m  printf '\n::endgroup::\n'[0m
+2026-12-05T01:50:03.3384344Z [36;1mfi[0m
+2026-12-05T01:50:03.3410193Z shell: /usr/bin/bash -e {0}
+2026-12-05T01:50:03.3410325Z env:
+2026-12-05T01:50:03.3410444Z   INVESTIGATION_OUTCOME: failure
+2026-12-05T01:50:03.3410581Z ##[endgroup]
+2026-12-05T01:50:03.3449690Z ##[group]composefs-authority-linux73/report.json
+2026-12-05T01:50:03.3470745Z {"accelerator":"kvm","actor_gid":1001,"actor_uid":1001,"authority_joined":false,"capture_drop_joined":false,"continuous_integrity_qualified":false,"error":"ValueError: build actual native Server and startup fixture on host returned 1","format":1,"github_run_attempt":"1","github_run_id":"47463646466","guest_execution_qualified":false,"guest_network":false,"guest_root_authority_qualified":false,"host_folder_shares":false,"host_gid":1001,"host_uid":1001,"initial_free_disk_bytes":91848232960,"installed_selector_joined":false,"kind":"darling-composefs-linux73-host-run","memory_mib":2048,"migration_qualified":false,"native_launched":false,"overlay_copy_up_qualified":false,"package_lifecycle_qualified":false,"power_loss_recovery_qualified":false,"production_backing_qualified":false,"root_commit":"1f767d92f792d30324a44c1cec70c79886b68338","runtime_admitted":false,"server_startup_joined":false,"source_fd_contract_joined":false,"startup_coordinator_joined":false,"startup_owner_joined":false,"status":"blocked","trusted_selection_qualified":false,"virtual_cpus":2,"vm_launched":false}
+2026-12-05T01:50:03.3472766Z 
+2026-12-05T01:50:03.3472946Z ##[endgroup]
+2026-12-05T01:50:03.3473757Z ##[group]composefs-authority-linux73/commands.json
+2026-12-05T01:50:03.3494124Z [{"argv":["/bin/sh","/home/runner/work/darling/darling/src/external/darlingserver/tests/build-composefs-authority.sh","/home/runner/work/_temp/composefs-vm-47463646466-1/authority-consumer"],"elapsed_seconds":16.41,"exit_code":0,"label":"compile production-linked Composefs authority fixture on host","process_reaped":true,"stderr":"commands/00.stderr","stderr_bytes":0,"stderr_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","stdout":"commands/00.stdout","stdout_bytes":0,"stdout_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","timeout_seconds":180},{"argv":["/home/runner/work/_temp/composefs-vm-47463646466-1/authority-consumer","--ordinary-refusal"],"elapsed_seconds":0.2,"exit_code":0,"label":"ordinary Composefs capture refusal control","process_reaped":true,"stderr":"commands/01.stderr","stderr_bytes":0,"stderr_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","stdout":"commands/01.stdout","stdout_bytes":135,"stdout_sha256":"d095d28a2a98c02e97d78fbcb18295dee8b8a32f4991d9534fd51b64188ac6d9","timeout_seconds":15},{"argv":["/usr/bin/python3","-I","-B","/home/runner/work/darling/darling/tools/upstream-sudo/server-startup/build.py","--checkout","/home/runner/work/darling/darling","--work","/home/runner/work/_temp/composefs-vm-47463646466-1/server-startup-build","--output","/home/runner/work/_temp/composefs-vm-47463646466-1/server-startup"],"elapsed_seconds":32.233,"exit_code":1,"label":"build actual native Server and startup fixture on host","process_reaped":true,"stderr":"commands/02.stderr","stderr_bytes":259,"stderr_sha256":"2c03ef4fe80d302bbe78c713a4f0ef9bc9ed4a597ffc066819e11b4431282051","stdout":"commands/02.stdout","stdout_bytes":0,"stdout_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","timeout_seconds":920}]
+2026-12-05T01:50:03.3498144Z 
+2026-12-05T01:50:03.3498306Z ##[endgroup]
+2026-12-05T01:50:03.3498538Z ##[group]composefs-authority-linux73/sources-before.json
+2026-12-05T01:50:03.3552128Z {".github/workflows/composefs-authority-vm.yaml":"59aa5a68aed6265ca4690b36697794d5c0d28d1994ee8322d6c189ddd71e1225",".github/workflows/composefs-backing-vm.yaml":"4ab369e4b98af15f1dab2bef1414aacec913b3324c7faeb96329de9c3c746f33",".github/workflows/erofs-backing-vm.yaml":"3da1e08fc6e383d8a6b43da81f92c337119b99a549761bd645ffe9bd351ed490",".github/workflows/erofs-backing.yaml":"07e0ff5442032fc03f9467e02d6d0542463c6d45b628d50cc03408336442150f","THIRD-PARTY-NOTICES.md":"17db3005659199793b4efcb165efbe2571060d1a0ee0bbc59f023efc4b8ed974","authority":{"server_commit":"6cea720693d667e5ec55ab7be7a8c2b06beb0db1","source_digest":"56b46d912fc3ee18fc18875b07fd7eb7a20fed9a727788e1ae5cc90329c79480","source_files":{"src/external/darlingserver/CMakeLists.txt":"efcd0e7598f456080ef7aea8ccd8191ec595ffe8e78573d5879a663c7d203fe0","src/external/darlingserver/duct-tape/include/darlingserver/duct-tape.h":"db5cb79bd5975f612ba9d66a17a2fda3fc60436e858ab7d21e07210bd35ad268","src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/credentials.h":"4a7243989c8e07b75450ff05f71dfa921e96c7387294f5b6b1520812af29a852","src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/csr.h":"f153198f6960108f944e27da6e99c210194f1cef1ff2d42f2ebe534e134b5a6d","src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/fork-credentials.h":"a65d5334ad47b192ad592e4002ef74c3d75fd12c9952c3b0713d4a6525dcd54a","src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/hooks.h":"8d757991df3dfb0b9926b0d83ef12160771fffd2a3289839c8a166e3fb02f5f7","src/external/darlingserver/duct-tape/include/darlingserver/duct-tape/types.h":"4fce051b4819b6573f2db0f25e7b776c05df7b92d31b40caca29cde518d0a3fd","src/external/darlingserver/duct-tape/src/task-credentials.c":"e2f65233cac578776f077c492d94feae42926ca119576ff62150141b309727ae","src/external/darlingserver/include/darlingserver/dc_codesign.h":"62ae5f05523f4a68bea2872807e014a40621b60a2f31cb4e1c7824356fcc0313","src/external/darlingserver/include/darlingserver/dc_entitlements.h":"6919af8bf96c82fe04f9be95321151ad5ae7a93fe9e3304afe1d80529bc948b8","src/external/darlingserver/include/darlingserver/exec-transition.h":"5ebf11d73aa0bbdbf8342bb7a2fbc6b725b921cd6bad52134e53d673edfee060","src/external/darlingserver/include/darlingserver/mach-sq.h":"5acd5307662d2047503406b47970c25c3b28642a8589700f0aabb24a41e2ee1d","src/external/darlingserver/include/darlingserver/rpc-supplement.h":"b26123896aa30abaf2abcbc50b32bd8528fa50479e93e55dbadcc5f5ccdac985","src/external/darlingserver/internal-include/darlingserver/async-writer.hpp":"399e7bb7a3c7c5871847f456aa9df8e0d78d34b91e18fb309f82934010241ef9","src/external/darlingserver/internal-include/darlingserver/blocking-work.hpp":"0bca692ebb06b139daccfa1033f0740ecc7d30d52a6611104c20bde4d7485115","src/external/darlingserver/internal-include/darlingserver/call.hpp":"39a8671eeeaa967ceb5318b8016341bc9ae8af3e261cbddd6a2803bd1fb648d5","src/external/darlingserver/internal-include/darlingserver/code-signing.hpp":"f9ea4eb6fb1ed8204382ec114a0c40545391dcb93d4604fe0497212eb4a85a66","src/external/darlingserver/internal-include/darlingserver/config.hpp":"1161a4d36e1db821411037e10f719c1bb15843f6e4ec6146ac1fe327633bf0fc","src/external/darlingserver/internal-include/darlingserver/filesystem-authority.hpp":"1abe58e7e26944bcb8aac5c808bad3cceef3efb50bfe3954f2fd07deb6468f66","src/external/darlingserver/internal-include/darlingserver/filesystem-object.hpp":"024ad000c9b1b538d2fabbc7d71d511c1da5259dd152611234ca7d0c18263a1a","src/external/darlingserver/internal-include/darlingserver/filesystem-open-description.hpp":"2310df6663ca61944d669a99fd98307435737fa5b4bae03518d091dbe9c99b6c","src/external/darlingserver/internal-include/darlingserver/filesystem-path-context.hpp":"f842160f9cc289dfe35f02afaef5f5b52e2ef5306b5efe75258edd378951eefe","src/external/darlingserver/internal-include/darlingserver/filesystem-path-resolver.hpp":"db744052b24b507d50d6aa1fc02a77e3416a44879f30f3dbac84af7f31fa12bc","src/external/darlingserver/internal-include/darlingserver/filesystem-process-state.hpp":"5d60d6ab737e96ee87e4947e223a860a0d47bad9dcb517ca66900901a7371de2","src/external/darlingserver/internal-include/darlingserver/filesystem-records.hpp":"c2140e270e838ef9ff86c294ce6d087320bcdca28045144223ae4a71a8ada88b","src/external/darlingserver/internal-include/darlingserver/fork-reservation.hpp":"87be7e883da34a48c6d85ce73c8c237148395424ae3808f203755df39d7cfc54","src/external/darlingserver/internal-include/darlingserver/guest-metadata.hpp":"c674d06ec4f80eaa6c515d91de68a460a698b528469bdbba817bf872f8e59c37","src/external/darlingserver/internal-include/darlingserver/image-generation.hpp":"1c76cee324be7dd954fbdad335ad4eff38478907148b14dd2a3a960b66a046db","src/external/darlingserver/internal-include/darlingserver/iosurface.hpp":"28f8c8488f1125c5ce90364b00314eef9ee4828f1cc84c9868674b458601cce5","src/external/darlingserver/internal-include/darlingserver/kqchan.hpp":"99fb70362114410a01f93893ab9a76f7fceaddd7bb53b1eb017aff85352b576e","src/external/darlingserver/internal-include/darlingserver/logging.hpp":"46e1f28b994d66225ecd085a1f64c9a99581178c7aad4eefc4bd3399fdb8787e","src/external/darlingserver/internal-include/darlingserver/message.hpp":"2f1fdec749c314e63871eaba1bfd8b2a63419ede25ecceb8407719d4886383d3","src/external/darlingserver/internal-include/darlingserver/metadata-parser.hpp":"371e6135d9debc5108240c49ed1cc1beb6b70b32f305706bffc6ab630a0d91d6","src/external/darlingserver/internal-include/darlingserver/monitor.hpp":"5e8183acda3f453be6329605ee0663331c9669283550286597d1829213181934","src/external/darlingserver/internal-include/darlingserver/native-generation-transition.hpp":"1af4e4973d8878a8bec946fd382acafb739f6cfbd120a795e778e215ad548f9a","src/external/darlingserver/internal-include/darlingserver/platform-identity.hpp":"6ad8ac3ba6cf7b65fb4010ccfb8ea5f718059fc4e3b78c2d0618eeba7e749aa5","src/external/darlingserver/internal-include/darlingserver/prefix-setup.hpp":"cb9ba01388424df1f8483e4a53c70055b8eeed7995935033b27e409b9664e292","src/external/darlingserver/internal-include/darlingserver/prepared-kernel-work.hpp":"341b3b5161efb2ba8d4aaef6de69dd274b9c0bdb8afebf1db9fcff294dde81da","src/external/darlingserver/internal-include/darlingserver/process.hpp":"a575506a4d860aa13cac32035070f5c32d2a23dbb26890a1d8b01a2c387ec531","src/external/darlingserver/internal-include/darlingserver/protected-installation.hpp":"a9d0208124efc4086f6e5553bbbaee4799ae68c7687a699bfb454ec75fe4a1d2","src/external/darlingserver/internal-include/darlingserver/readable-object.hpp":"1d2ec603bc2a51fe9e9db7b10e2b9f247f30c2f3ee9898670274b58736bcaefc","src/external/darlingserver/internal-include/darlingserver/registry.hpp":"56a2354ba8e7cbb55eda585846fd272d44841f545d8e7ad73e04ecaceffd9549","src/external/darlingserver/internal-include/darlingserver/run-mode.hpp":"2c4481d69d462e9eca01af49617903bd947435d931cc8d67f223de9dc3d78f6f","src/external/darlingserver/internal-include/darlingserver/server.hpp":"940dcc96a5ae2074468dd1b531002093cc20c61ec3a30d5b69b1032d1b0414ef","src/external/darlingserver/internal-include/darlingserver/stack-pool.hpp":"8d27361e83249b10069ca05c7a8f54aefd85fe5bf9287660dbb8870b4881e09f","src/external/darlingserver/internal-include/darlingserver/startup-composefs-coordinator.hpp":"d16724c67eb86b1bdcc8d04d50ee4e9df33b5b6770f57437beef1484457f952d","src/external/darlingserver/internal-include/darlingserver/startup-composefs-generation.hpp":"d697567b690db85793868b83a7e6f603b53912c4ca103fe507408f38bda0114e","src/external/darlingserver/internal-include/darlingserver/startup-composefs-selection.hpp":"d593919a6664674fa86d6bf06fb09cef40b16078e0e9d90b29d788d682d3fa05","src/external/darlingserver/internal-include/darlingserver/startup-directories.hpp":"b838fcd3629dff618e8a0d5d6b02647b8831b7593a64178bf2b5cf0bd4e088a1","src/external/darlingserver/internal-include/darlingserver/startup-filesystem.hpp":"c7bb3f2ffdbe4568e80a13289415144f9facf54508d287dfffdd901a53678d03","src/external/darlingserver/internal-include/darlingserver/startup-protected-generation.hpp":"c7ea928e3155909a65d38649f0d6de48ed6c9d6e48b22f70b0e1fe6528684ee4","src/external/darlingserver/internal-include/darlingserver/system-config.hpp":"356a19771297ac8ea752070a28ef247c1ee44b8559426eaf02a654e31b639c65","src/external/darlingserver/internal-include/darlingserver/thread.hpp":"9cb630b7df30860b60a87bdabeda0349a39f68debadb06e8fde8d2c142a35728","src/external/darlingserver/internal-include/darlingserver/trust-store.hpp":"fa0a00c4c899da906c7ee801f2afb4fd9e0409b165aca1f57c270be6caadbfae","src/external/darlingserver/internal-include/darlingserver/utility.hpp":"3993e5d90df85686b639d40f99fd85686f474d1dc312d7dc9a4d24b12abc05a5","src/external/darlingserver/internal-include/darlingserver/workers.hpp":"a871ec5e9554863cafd44203a86d8b849fd9cf854896ed651f4b2596ef115bec","src/external/darlingserver/scripts/generate-rpc-wrappers.py":"9d040e27a881a478caf95c047f351fa2b5b7c95533b2ec76b0c61466803b18da","src/external/darlingserver/src/darlingserver.cpp":"dda940c05dc823bc079e609275c19bda012317643d5b167cb9c4877bdcd9e895","src/external/darlingserver/src/filesystem-authority.cpp":"e65d17509b797575bbcb0a81f5e403c572da1d9203dc82b31fbd35df8f8334c2","src/external/darlingserver/src/filesystem-object.cpp":"9e413c7892cb54473c36e6bded5676ce318ae0742ec468df8c0d7ab1d9db60ce","src/external/darlingserver/src/filesystem-open-description.cpp":"1dc0e5edfebd8a6169066519380f98209fb78e43693cbe26599389d5d6f509c6","src/external/darlingserver/src/filesystem-path-context.cpp":"be473a1e0e2107471a970ef88d6f00531c525ed2def50d3e7961b7a626fe7158","src/external/darlingserver/src/filesystem-path-resolver.cpp":"33fd6bc0197b5039bf29f9f6280686365268a325abdbad476ee668d4b0d01535","src/external/darlingserver/src/filesystem-process-state.cpp":"6834357b08de50fc3d8b1c1b9501c72b5d9bdbbf0396f881f5817246bb707228","src/external/darlingserver/src/filesystem-records.cpp":"08a44971f622908a0ab7748d5c45f56f97cae18246401ddb7e133c56bd607457","src/external/darlingserver/src/fork-reservation.cpp":"03b08e0797e11667720c536bc54b94c5eab6e94e27600d691c5a1ff4ce394b87","src/external/darlingserver/src/guest-metadata.cpp":"779930b15180c23959d113b8cb3707d289168927e0192c70068d6f71abdb86a2","src/external/darlingserver/src/image-generation.cpp":"bb3419ea13c64fd0c32011da780d34d5ea700438adfa9ceae20257ab68493d83","src/external/darlingserver/src/process-filesystem.cpp":"82e85bfd8120d6ee46e510a4210a041d071343150f0d674dd7ed81ff27b0f5fd","src/external/darlingserver/src/process-startup-filesystem.cpp":"d4cb1886e8e4fc1f3c1ea1133ec803d011dfab857cf067eacfbec8c0212c53f1","src/external/darlingserver/src/protected-installation.cpp":"3325b72b6e664d51a9ce04e0a27dfa49160745a6cab330948ecfd3fbff40a816","src/external/darlingserver/src/readable-object.cpp":"9ff85571f7cde321a741f5fb6516bc91e6341a52c9724dac23b83966341f9950","src/external/darlingserver/src/startup-composefs-coordinator.cpp":"ac7900c975ce08beba738d08cb0b25857c5fcccbbbb461dcd8cadbe60e698095","src/external/darlingserver/src/startup-composefs-generation.cpp":"3561d3ef43dae59060b3e20738570d113059f49476579c4b7c7ad2d6b35ee597","src/external/darlingserver/src/startup-composefs-selection.cpp":"af874c3d9b31f9ef130c7de627509f87e40f14e72e242646126c6a198ac2a496","src/external/darlingserver/src/startup-directories.cpp":"d96cb65dfcd77d17b3801ce64b0ef9a914228310860f10f176a51db887fad795","src/external/darlingserver/src/startup-filesystem.cpp":"6bdf7df6d1ebd952043c04c31f774b44703126630257d699dec3f504a26c3873","src/external/darlingserver/src/utility.cpp":"1c637278deb21834bef227412b6be2bab6a5bbb8003364673d0c04490442c095","src/external/darlingserver/tests/build-composefs-authority.sh":"fd3303ddea74b65b26fbdc00e36149a0781ac60868e527ac26f99aa60207b11a","src/external/darlingserver/tests/build-immutable-authority.sh":"d95b526f6c4d634277ec8bb4681efc89ad9ef3a644a17b155d036de5904765f3","src/external/darlingserver/tests/host/composefs_authority_test.cpp":"d757fb14825fae51ec5b4c5e591de3b62fd798d09d7787203feb4b3d312676bc","src/external/darlingserver/tests/host/credentials-stubs/darlingserver/duct-tape/mach_sq.h":"6dc1ad69ed11f860175065f1136f3daceb0ea3b2dcadcc2b079f17b6aae7dff6","src/external/darlingserver/tests/host/credentials-stubs/darlingserver/duct-tape/task.h":"57f1525d347f6351c8610cbb81cb64e8165453dfd059d685339e8cd794184896","src/external/darlingserver/tests/host/immutable_authority_test_support.hpp":"dd54359244b6fb2355770a153c5167f0a3dfec1509a7ba782c5b3b2f46d223f0","src/external/darlingserver/tests/host/process-filesystem-declarations.py":"f5924895b20abc4dfdf57cd3061867f648ee2c5aab96c9dfe304a0e504706665","src/external/darlingserver/tests/host/process-filesystem-stubs/darlingserver/observed-lock.hpp":"810e1e931831f91f685c87947ab445a79ffcd3454d4b9c31b89a1a3ff183a2c1","src/external/darlingserver/tests/host/process-filesystem-stubs/darlingserver/process.hpp":"b10756c019691b40da6841c6cc71fa30c51c841e639c5b0f65e7d1bcc7122a5b","src/external/darlingserver/tests/host/process-filesystem-stubs/darlingserver/thread.hpp":"4bfb5b0c39c82d11aa40497ca725572c4e58fbea7d86df71093061948b79488b","src/external/darlingserver/tests/host/startup_composefs_coordinator_test.cpp":"6356757791710ee437dede78fb6d3c0f29baf5ba365ad78a2d19b974da0b1da9","src/external/darlingserver/tests/host/startup_composefs_helper_test.c":"3b1816c5d4785cc1c5888995af6118f84c518ff298523f9f5107c01939065440","src/external/darlingserver/tests/host/startup_composefs_selection_test.cpp":"6c4facac1c60cd4cedc05474e7d26351deb24929443bb8da7501175743e55e82","src/external/darlingserver/tests/host/startup_filesystem_test.cpp":"579950ffe7c35716949d32260abd41e78bfd16061fb516b2338ed30ac609bbee","src/external/darlingserver/tests/run-startup-composefs-coordinator.sh":"fc8a3eab39a9901582ae7df4a620aedeed76448ed3f7678f1360792ece06a203","src/external/darlingserver/tests/run-startup-composefs-selection.sh":"57ef5e474a32ff4f28869d6d0a2c3fcb45f3a16c12315c254591e19c306c524e","src/external/darlingserver/tests/run-startup-filesystem.sh":"266a4f0802da48899cbc71d6a296d2b65ba939dd7f2528b53cae8ed6b5d2b613"}},"cmake/guest-metadata-payloads.py":"200f3769345d7df4aa62b4156330a3ced91167c50c7d46a2694aac2b4eacfd3d","tools/install/complete-image-envelope.py":"d30861231f6dbcf9c2198fda3d25399ce2dddf872fe37bfdc2bc06ef8a5dd9f2","tools/install/publish-image-generation.py":"41b386f62dd1fe3c77fbd56d9f9f54c7b02af50402749f9c47b15fdcbac6a6b9","tools/install/select-composefs-installation.py":"2f929d911738addc609a50faffaa80d6ff5b6a7a4922c0cc03f4767c39f5dcd4","tools/upstream-sudo/composefs-backing/README.md":"ce71b50e64f9116b9fc63c37d7c37d4a74ec670a0477c6736130fd6ac2c9b98b","tools/upstream-sudo/composefs-backing/authority.py":"66670356d906d0d9c8a977046bb12457a47098af8f25b21767cbd3c03e987b27","tools/upstream-sudo/composefs-backing/dependency.py":"685f8e2278a5b67ca52a906adf876eaf7b76d3bd3a081e711bfddf605bbab2f7","tools/upstream-sudo/composefs-backing/fixture.py":"b481473c79f7fb957c481f3dafb7fc90c8f4f14d7eab20e7c96bc29fb8cf9ff6","tools/upstream-sudo/composefs-backing/mount-helper-fd-exec.py":"bffd2d7aacd4f4ed21b29630d0f93840b7fda4036e40920104b04cb53f437cc6","tools/upstream-sudo/composefs-backing/patches/LICENSE-MIT.composefs":"23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3","tools/upstream-sudo/composefs-backing/patches/composefs-source-fd.json":"e5ec9e8bc924ef39f8faf88cf2aaab2c0951bde28faf15a2583762d5a301429a","tools/upstream-sudo/composefs-backing/patches/composefs-source-fd.patch":"1bf1400544a9b124b9024654d87e04a6e51c4ea04cb85873d2b1c3c0056cc5d9","tools/upstream-sudo/composefs-backing/probe/CLI.md":"7e998934dbabc95ee702609f622cf9b47206ddacd934d4400c2954b608f62f98","tools/upstream-sudo/composefs-backing/probe/Cargo.lock":"d63f9f64d199835764b473495224067f7e943612424694fb36955ef411ead42d","tools/upstream-sudo/composefs-backing/probe/Cargo.toml":"0ed18461fcc039c20f9badd8ee7b231e093a29af0c8daab7755841c51b11a432","tools/upstream-sudo/composefs-backing/probe/MOUNT-HELPER.md":"e8f9aa749855bec9fc421ad47d5c74a0068387b531b105337277d4672d3ae975","tools/upstream-sudo/composefs-backing/probe/src/bin/darling-composefs-mount.rs":"a53a642e5373e2e93b0b9c01c9740cc86f2bd971805f0ab03d0ab92652ea9bad","tools/upstream-sudo/composefs-backing/probe/src/kernel.rs":"33a7d2950b5901d0fa3407303c1a4dd93fcd77aa13532455cebc4f243c000a3d","tools/upstream-sudo/composefs-backing/probe/src/lib.rs":"98f09498b9951bb0574e3f503b9af395083e0185469118a4fee4d2829466b7e2","tools/upstream-sudo/composefs-backing/probe/src/main.rs":"2f36cb3972bd9c7534af521093e4398d763df1fd6a382204d8fb39afededfe1f","tools/upstream-sudo/composefs-backing/run.py":"f511c2f310497c9965906865c8b6bb6c02af1c55bfc6b30976d348b2d730b7db","tools/upstream-sudo/composefs-backing/server.py":"f78ad54e11b2b036c20ce88515eb33c7813d54d671268d2fe95ce910821c9758","tools/upstream-sudo/composefs-backing/source-fd.py":"da054b7c253db8cde308b0dc6bf34cf3eb2104e4d5ee7483b7e2612b7782ec0a","tools/upstream-sudo/composefs-backing/startup.py":"757eba8c72aa4c3f89a0fece3c1b167c35189bf92e06206d2160fe37ca6fec96","tools/upstream-sudo/composefs-backing/test-dependency-contract.py":"33ab463e0899e769cc86bbd575d6bbc3d6847d9f1c08c24110d7affbfe19d6bf","tools/upstream-sudo/composefs-backing/test-server-contract.py":"a82df277ccff1c1bf516a847877c792935e66779f5953c099aa142f24cf4ae2d","tools/upstream-sudo/composefs-backing/test-source-fd-contract.py":"a34c41e0a6bfcf6deb328a6b5582956400022b88b257c3dac9e6d086e59c6ca2","tools/upstream-sudo/composefs-backing/test-startup-contract.py":"7573c4c8d2f6d24e845de8a959cad466bc9905d5788bb0cce1de1e0f7b62e091","tools/upstream-sudo/composefs-backing/test-vm-contract.py":"4639cae21dcd5a63d3431eab20851dd7b64fb03d611bf790c909446e2d326f68","tools/upstream-sudo/composefs-backing/vm-guest.py":"da16c5a48410d4590e061358c76a8364b5d3a3fbae646eca3401ec2a3b1cf12f","tools/upstream-sudo/composefs-backing/vm-init.sh":"e9f2d0c98f17d25c47b302afe1d37b2ce58442ae902f6ff3acfcd40c170ae690","tools/upstream-sudo/composefs-backing/vm-prepare.py":"fbedeb36b0b6221ce50c519c34e52314bc1d8a0226d1ae17a7156019523a152f","tools/upstream-sudo/composefs-backing/vm-run.py":"f5abf1ed3b4f5ae88c49dcf2bd92dfd79a36c0da981cdaa787c9537317649c48","tools/upstream-sudo/erofs-backing/README.md":"9a3e43c3d9596297afab6020d4d585997c22f7b1c41c07fa78d03bf458882511","tools/upstream-sudo/erofs-backing/VM-README.md":"4060e7c2ca3aa4cf191245a1fb7e1c3e567d4acda92f5a5dacb10e639e162961","tools/upstream-sudo/erofs-backing/authority.py":"c488c1e06dfb8d4de7a35d4381c9605c790afd729f452d08d3b4e9dc3bc1e4bb","tools/upstream-sudo/erofs-backing/fixture.py":"51eafe27e9ab94cf9b0e73ed834eb6987bb7b4ee754b180a8ba4020592c5b462","tools/upstream-sudo/erofs-backing/native.py":"4e31c314d5b2ef3fd7b689f46178c40bd2a81bd300245fbb43b3c5f01e1c2685","tools/upstream-sudo/erofs-backing/payload.c":"fb951b40428e0c39614e0d3c101c9df15539ea12b430daea99d23cb456754151","tools/upstream-sudo/erofs-backing/run.py":"e42191d5d4657f4d603bfd28127b443aab5ed5ca63a1fa069ec0673270695f4f","tools/upstream-sudo/erofs-backing/vm-guest.py":"a2f9cdfb42d22cc6838141acdc12037a7327c3d4760cdd83244d05607bde67a2","tools/upstream-sudo/erofs-backing/vm-init.sh":"981c7e8004459abe22933a203cb4f63b9a8efa960e0e403496e380fe5e741169","tools/upstream-sudo/erofs-backing/vm-kernel.json":"d9736b542b11d6c02a4196bdb4cf184798052eef86a0d18c771d19486b1d7b7f","tools/upstream-sudo/erofs-backing/vm-prepare.py":"ada1bd5174e29266d80a14a3c4db7fd80e3ff436ebacfd7665e5402eda9c4014","tools/upstream-sudo/erofs-backing/vm-run.py":"940cb169e538893c6f9857d70150b0ede63dcaf0fe39b5e9f5b2d03b2be3c34b","tools/upstream-sudo/image-generation-native/native.py":"6d997778d80b17d184aa123b3f0fd9d3f2c6d8631be66c7d991ba405e57f4b10","tools/upstream-sudo/image-generation-native/spec.py":"856ea33b47d2fc61e3a32f3d1b66ce6af074e57320748d46539c53d9c6f19892","tools/upstream-sudo/server-startup/CMakeLists.txt":"a6f27af9d12e18da0bc75afb4de1ce674741c8cd198e0b72d80fd499766fad7d","tools/upstream-sudo/server-startup/README.md":"0be0bbf9e560fa869f06bd86005822355a2962ef3084667078befdcc2e604db3","tools/upstream-sudo/server-startup/build.py":"a5c9033e4e529b1b81d3cde08f81fa8c2e7e295546991e551a906fcb71fba87e","tools/upstream-sudo/server-startup/test-build.py":"8ee80b2bc0637d7bfea5ea582b70560311102a790bd792a9134e66177a1c7dca"}
+2026-12-05T01:50:03.3591170Z 
+2026-12-05T01:50:03.3591362Z ##[endgroup]
+2026-12-05T01:50:03.3591606Z ##[group]composefs-authority-linux73/tools-before.json
+2026-12-05T01:50:03.3604244Z {"ar":{"path":"/usr/bin/ar","resolved_path":"/usr/bin/x86_64-linux-gnu-ar","sha256":"2bef09b9d8cf055bc8c171c9b7c71f7c9dbd96edd96d5c91af9a55c69b6cc2fa"},"authority_compilers":{"c++":{"path":"/usr/bin/c++","resolved_path":"/usr/bin/x86_64-linux-gnu-g++-15","sha256":"fd8730a05275b1f8a149b7df3e38ef67cf7a21ec817a706206955cd2929b900b","version":"c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"},"cc":{"path":"/usr/bin/cc","resolved_path":"/usr/bin/x86_64-linux-gnu-gcc-15","sha256":"864711037b900acdb7a449cf48d912cefa935b527fb60c767ccb956779e66136","version":"cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"}},"cc":{"path":"/usr/bin/cc","resolved_path":"/usr/bin/x86_64-linux-gnu-gcc-15","sha256":"864711037b900acdb7a449cf48d912cefa935b527fb60c767ccb956779e66136"},"chroot":{"path":"/usr/bin/chroot","resolved_path":"/usr/lib/cargo/bin/coreutils/chroot","sha256":"27a7d8f6a005702618e92c88f20b829d38247ad3369e0c35b1ff219d15194bd1"},"curl":{"path":"/usr/bin/curl","resolved_path":"/usr/bin/curl","sha256":"d90fe31761b6ac228a75507b62186b3ed00ccf1f0fc5c7ce704bbe3936e31343"},"debugfs":{"path":"/usr/sbin/debugfs","resolved_path":"/usr/sbin/debugfs","sha256":"b2b44dd674a23c42753e3f900df9f718fc9ab891d01627cf8c93ef7f811b570c"},"dpkg-deb":{"path":"/usr/bin/dpkg-deb","resolved_path":"/usr/bin/dpkg-deb","sha256":"1fa3321d2b658c45e9b0918891d4b55895eae3955889fca767606aebc38bbb19"},"dump.erofs":{"path":"/usr/bin/dump.erofs","resolved_path":"/usr/bin/dump.erofs","sha256":"b6dfaa3f4941277e91b870a982e179af36714121fc2f25d835aba173529e417f"},"e2fsck":{"path":"/usr/sbin/e2fsck","resolved_path":"/usr/sbin/e2fsck","sha256":"07c56329cc413e9183311a10fd62e3df00707b7d848ef6e1db67b7c1e24082f2"},"erofs_utils_package":"1.9.1-1","fsck.erofs":{"path":"/usr/bin/fsck.erofs","resolved_path":"/usr/bin/fsck.erofs","sha256":"01ca10f03f7e92dad75679b6d5765e338a3c7188413cbb11c173d63231e131ac"},"gcc":{"path":"/usr/bin/gcc","resolved_path":"/usr/bin/x86_64-linux-gnu-gcc-15","sha256":"864711037b900acdb7a449cf48d912cefa935b527fb60c767ccb956779e66136"},"git":{"path":"/usr/bin/git","resolved_path":"/usr/bin/git","sha256":"8fb7c4c2a0e5ec847626098c2a375ff01d6a9e5f81352e3ae56f30b41ec850cd"},"gpg":{"path":"/usr/bin/gpg","resolved_path":"/usr/bin/gpg","sha256":"36fba323458c36211236f277a4b4a1dd053ce843320cf53e5b8ebb3385746b1a"},"gpgv":{"path":"/usr/bin/gpgv","resolved_path":"/usr/bin/gpgv","sha256":"7a3e4e372a400c35c9770b3f5fe56e34f08860e30fc69d466bb3642b2b6c4515"},"kernel":{"machine":"x86_64","node":"runnervm5g69j","processor":"","release":"7.0.0-1020-azure","system":"Linux","version":"#21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026"},"kernel_config":{"erofs_options":["CONFIG_EROFS_FS=m","# CONFIG_EROFS_FS_DEBUG is not set","CONFIG_EROFS_FS_XATTR=y","CONFIG_EROFS_FS_POSIX_ACL=y","CONFIG_EROFS_FS_SECURITY=y","CONFIG_EROFS_FS_BACKED_BY_FILE=y","CONFIG_EROFS_FS_ZIP=y","CONFIG_EROFS_FS_ZIP_LZMA=y","CONFIG_EROFS_FS_ZIP_LZMA_DEFAULT_MAX_STREAMS=16","CONFIG_EROFS_FS_ZIP_DEFLATE=y","CONFIG_EROFS_FS_ZIP_ZSTD=y","CONFIG_EROFS_FS_ZIP_ACCEL=y","CONFIG_EROFS_FS_PCPU_KTHREAD=y","# CONFIG_EROFS_FS_PCPU_KTHREAD_HIPRI is not set","# CONFIG_EROFS_FS_PAGE_CACHE_SHARE is not set"],"path":"/boot/config-7.0.0-1020-azure","sha256":"4a271ce581a1d41a563bed52fa01b28c928f97e9b28839db7e688c60cd009c5d","status":"observed"},"ldd":{"path":"/usr/bin/ldd","resolved_path":"/usr/bin/ldd","sha256":"c1e7e48ebb430dc26245c77811202791937f2eee9283d153dff6c4d74effa6df"},"mkfs.erofs":{"path":"/usr/bin/mkfs.erofs","resolved_path":"/usr/bin/mkfs.erofs","sha256":"912d126d5667948315e9001f28c66d141321f8269244a2bccd561a02673e2f4b"},"mkfs.ext4":{"path":"/usr/sbin/mkfs.ext4","resolved_path":"/usr/sbin/mke2fs","sha256":"61c2ddea7b4d7692809d553991ad278ed085e839723daca8ab1399155125a977"},"mount":{"path":"/usr/bin/mount","resolved_path":"/usr/bin/mount","sha256":"823b1278813f68d7ca3dac5389f1a4e5dc67ea1bca90377d1bd5aea90bccf845"},"packages":"curl\t8.18.0-1ubuntu2.8\ne2fsprogs\t1.47.2-3ubuntu4\ngnupg\t2.4.8-4ubuntu3.1\ngpgv\t2.4.8-4ubuntu3.1\nqemu-system-x86\t1:10.2.1+ds-1ubuntu3.4\nqemu-utils\t1:10.2.1+ds-1ubuntu3.4\n","pkg-config":{"path":"/usr/bin/pkg-config","resolved_path":"/usr/bin/pkgconf","sha256":"f379eee72b34a0ab4f9442e12ba3f0304f32742c6780db6511748e3613132f6d"},"python3":{"path":"/usr/bin/python3","resolved_path":"/usr/bin/python3.14","sha256":"be9a2a5eada8c89c1c399fdfb8397179e877c20d8db0739c802f726d4d0e69fd"},"qemu-img":{"path":"/usr/bin/qemu-img","resolved_path":"/usr/bin/qemu-img","sha256":"88eef04864a5ba19c0d19df7779679657f487b5f016fb97f9433b440a530616f"},"qemu-system-x86_64":{"path":"/usr/bin/qemu-system-x86_64","resolved_path":"/usr/bin/qemu-system-x86_64","sha256":"4345c8d6fa30feb0b3b928e8183d7bb09f56e7534b94f3eec1533a769e284752"},"rust":{"cargo":{"path":"/home/runner/.rustup/toolchains/1.100.1-x86_64-unknown-linux-gnu/bin/cargo","sha256":"f5feea24962b670205ff7e8d9d465e4a2444f8e5b741beb063d3060d09c40f7f","version":"cargo 1.100.1 (3acc79c0c 2026-11-05)\n"},"rustc":{"path":"/home/runner/.rustup/toolchains/1.100.1-x86_64-unknown-linux-gnu/bin/rustc","sha256":"4b5fa0c9e8728ad557ac46724cfeee63b8e5849dd3c3e93f9f21ff32967730df","version":"rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n"}},"sudo":{"path":"/usr/bin/sudo","resolved_path":"/usr/lib/cargo/bin/sudo","sha256":"cae93ae43f5e0917a86ca2524d9b53e6d24c7ff02d67057aec862f9de1150cff"},"tar":{"path":"/usr/bin/tar","resolved_path":"/usr/bin/tar","sha256":"6ab7a3e80cfd4ab35650bf11f48b662f616cd622c1f67d367d0341bc2f9c2245"},"timeout":{"path":"/usr/bin/timeout","resolved_path":"/usr/lib/cargo/bin/coreutils/timeout","sha256":"27a7d8f6a005702618e92c88f20b829d38247ad3369e0c35b1ff219d15194bd1"},"umount":{"path":"/usr/bin/umount","resolved_path":"/usr/bin/umount","sha256":"97fe0c108eb713f7c0de6a09a8d988188da2383782bfa0a2e3f1a3d0b60d9bf8"},"unshare":{"path":"/usr/bin/unshare","resolved_path":"/usr/bin/unshare","sha256":"ee6c2a2518a428ed491fa116154a14202dd2e4b61ff94960312aa420f1d11182"}}
+2026-12-05T01:50:03.3614717Z 
+2026-12-05T01:50:03.3614867Z ##[endgroup]
+2026-12-05T01:50:03.3615141Z ##[group]composefs-authority-linux73/server-startup-build/build.log
+2026-12-05T01:50:03.3615375Z [  0%] [BISON][MyParser] Building parser with bison 3.8.2
+2026-12-05T01:50:03.3615653Z [  0%] Generating include/darlingserver/rpc.h, internal-include/darlingserver/rpc.internal.h, src/rpc.c
+2026-12-05T01:50:03.3615997Z [  0%] Building C object CMakeFiles/rtsig.dir/home/runner/work/darling/darling/src/startup/rtsig.c.o
+2026-12-05T01:50:03.3616328Z [  0%] Building C object src/libsimple-linux/CMakeFiles/libsimple_darlingserver.dir/src/lock.c.o
+2026-12-05T01:50:03.3616577Z [  0%] Built target generate_dserver_rpc_wrappers
+2026-12-05T01:50:03.3616872Z [  0%] Building C object src/external/darlingserver/CMakeFiles/darlingserver_dc_codesign.dir/src/codesign/dc_codesign.c.o
+2026-12-05T01:50:03.3617181Z [  0%] [FLEX][MyScanner] Building scanner with flex 2.6.4
+2026-12-05T01:50:03.3617521Z [  2%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/error.c.o
+2026-12-05T01:50:03.3617762Z [  2%] Linking C executable rtsig
+2026-12-05T01:50:03.3617991Z [  2%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/global.c.o
+2026-12-05T01:50:03.3618229Z [  2%] Built target rtsig
+2026-12-05T01:50:03.3618443Z [  2%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/header.c.o
+2026-12-05T01:50:03.3618706Z [  2%] Linking C static library liblibsimple_darlingserver.a
+2026-12-05T01:50:03.3618963Z [  2%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/mig.c.o
+2026-12-05T01:50:03.3619280Z [  2%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/routine.c.o
+2026-12-05T01:50:03.3619965Z [  2%] Building C object src/external/darlingserver/CMakeFiles/darlingserver_dc_codesign.dir/src/codesign/dc_entitlements.c.o
+2026-12-05T01:50:03.3620719Z [  2%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/server.c.o
+2026-12-05T01:50:03.3621472Z [  5%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/statement.c.o
+2026-12-05T01:50:03.3621886Z [  5%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/string.c.o
+2026-12-05T01:50:03.3622201Z [  5%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/type.c.o
+2026-12-05T01:50:03.3622465Z [  8%] Linking C static library libdarlingserver_dc_codesign.a
+2026-12-05T01:50:03.3622645Z [ 10%] Generating src/startup/rtsig.h
+2026-12-05T01:50:03.3622792Z [ 10%] Built target rtsig_h
+2026-12-05T01:50:03.3623007Z [ 10%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/user.c.o
+2026-12-05T01:50:03.3623324Z [ 10%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/migcom.tproj/utils.c.o
+2026-12-05T01:50:03.3623569Z [ 10%] Built target libsimple_darlingserver
+2026-12-05T01:50:03.3623737Z [ 10%] Built target darlingserver_dc_codesign
+2026-12-05T01:50:03.3623979Z [ 10%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/darling/src/xtracemig.c.o
+2026-12-05T01:50:03.3624282Z [ 13%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/parser.c.o
+2026-12-05T01:50:03.3624558Z [ 13%] Building C object src/external/bootstrap_cmds/CMakeFiles/migcom.dir/lexer.c.o
+2026-12-05T01:50:03.3625129Z /home/runner/work/darling/darling/src/external/bootstrap_cmds/darling/src/xtracemig.c:207:20: warning: passing arguments to 'WriteLogDefines' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+2026-12-05T01:50:03.3625660Z   207 |     WriteLogDefines(file, "MACH_MSG_LOG_USER");
+2026-12-05T01:50:03.3625825Z       |                    ^
+2026-12-05T01:50:03.3626326Z /home/runner/work/darling/darling/src/external/bootstrap_cmds/darling/src/xtracemig.c:233:28: warning: passing arguments to 'WriteIdentificationString' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+2026-12-05T01:50:03.3626853Z   233 |   WriteIdentificationString(file);
+2026-12-05T01:50:03.3627006Z       |                            ^
+2026-12-05T01:50:03.3627145Z 2 warnings generated.
+2026-12-05T01:50:03.3627272Z [ 13%] Linking C executable migcom
+2026-12-05T01:50:03.3627416Z [ 13%] Built target migcom
+2026-12-05T01:50:03.3627544Z [ 13%] Generating ../../../build-mig
+2026-12-05T01:50:03.3627684Z [ 13%] Built target migexe
+2026-12-05T01:50:03.3627987Z [ 13%] Generating xnu/osfmk/mach/upl_user.c, xnu/osfmk/mach/upl.h, xnu/osfmk/mach/upl_server.c, xnu/osfmk/mach/upl_server.h, xnu/osfmk/mach/uplXtraceMig.c
+2026-12-05T01:50:03.3628588Z [ 16%] Generating xnu/osfmk/mach/host_notify_reply_user.c, xnu/osfmk/mach/host_notify_reply.h, xnu/osfmk/mach/host_notify_reply_server.c, xnu/osfmk/mach/host_notify_reply_server.h, xnu/osfmk/mach/host_notify_replyXtraceMig.c
+2026-12-05T01:50:03.3629314Z [ 18%] Generating xnu/osfmk/mach/vm32_map_user.c, xnu/osfmk/mach/vm32_map.h, xnu/osfmk/mach/vm32_map_server.c, xnu/osfmk/mach/vm32_map_server.h, xnu/osfmk/mach/vm32_mapXtraceMig.c
+2026-12-05T01:50:03.3630066Z [ 18%] Generating xnu/osfmk/mach/mach_notify_user.c, xnu/osfmk/mach/mach_notify.h, xnu/osfmk/mach/mach_notify_server.c, xnu/osfmk/mach/mach_notify_server.h, xnu/osfmk/mach/mach_notifyXtraceMig.c
+2026-12-05T01:50:03.3630783Z [ 18%] Generating xnu/osfmk/mach/mach_voucher_attr_control_user.c, xnu/osfmk/mach/mach_voucher_attr_control.h, xnu/osfmk/mach/mach_voucher_attr_control_server.c, xnu/osfmk/mach/mach_voucher_attr_control_server.h, xnu/osfmk/mach/mach_voucher_attr_controlXtraceMig.c
+2026-12-05T01:50:03.3631584Z [ 21%] Generating xnu/osfmk/mach/memory_object_control_user.c, xnu/osfmk/mach/memory_object_control.h, xnu/osfmk/mach/memory_object_control_server.c, xnu/osfmk/mach/memory_object_control_server.h, xnu/osfmk/mach/memory_object_controlXtraceMig.c
+2026-12-05T01:50:03.3632361Z [ 21%] Generating xnu/osfmk/mach/memory_entry_user.c, xnu/osfmk/mach/memory_entry.h, xnu/osfmk/mach/memory_entry_server.c, xnu/osfmk/mach/memory_entry_server.h, xnu/osfmk/mach/memory_entryXtraceMig.c
+2026-12-05T01:50:03.3632998Z [ 21%] Generating xnu/osfmk/mach/memory_object_user.c, xnu/osfmk/mach/memory_object.h, xnu/osfmk/mach/memory_object_server.c, xnu/osfmk/mach/memory_object_server.h, xnu/osfmk/mach/memory_objectXtraceMig.c
+2026-12-05T01:50:03.3633703Z [ 21%] Generating xnu/osfmk/mach/memory_object_default_user.c, xnu/osfmk/mach/memory_object_default.h, xnu/osfmk/mach/memory_object_default_server.c, xnu/osfmk/mach/memory_object_default_server.h, xnu/osfmk/mach/memory_object_defaultXtraceMig.c
+2026-12-05T01:50:03.3634395Z [ 21%] Generating xnu/osfmk/mach/mach_voucher_user.c, xnu/osfmk/mach/mach_voucher.h, xnu/osfmk/mach/mach_voucher_server.c, xnu/osfmk/mach/mach_voucher_server.h, xnu/osfmk/mach/mach_voucherXtraceMig.c
+2026-12-05T01:50:03.3634971Z [ 21%] Generating xnu/osfmk/mach/vm_map_user.c, xnu/osfmk/mach/vm_map.h, xnu/osfmk/mach/vm_map_server.c, xnu/osfmk/mach/vm_map_server.h, xnu/osfmk/mach/vm_mapXtraceMig.c
+2026-12-05T01:50:03.3635581Z [ 21%] Generating xnu/osfmk/mach/resource_notify_user.c, xnu/osfmk/mach/resource_notify.h, xnu/osfmk/mach/resource_notify_server.c, xnu/osfmk/mach/resource_notify_server.h, xnu/osfmk/mach/resource_notifyXtraceMig.c
+2026-12-05T01:50:03.3636234Z [ 21%] Generating xnu/osfmk/mach/restartable_user.c, xnu/osfmk/mach/restartable.h, xnu/osfmk/mach/restartable_server.c, xnu/osfmk/mach/restartable_server.h, xnu/osfmk/mach/restartableXtraceMig.c
+2026-12-05T01:50:03.3636784Z [ 21%] Generating xnu/osfmk/mach/exc_user.c, xnu/osfmk/mach/exc.h, xnu/osfmk/mach/exc_server.c, xnu/osfmk/mach/exc_server.h, xnu/osfmk/mach/excXtraceMig.c
+2026-12-05T01:50:03.3637300Z [ 21%] Generating xnu/osfmk/mach/mach_exc_user.c, xnu/osfmk/mach/mach_exc.h, xnu/osfmk/mach/mach_exc_server.c, xnu/osfmk/mach/mach_exc_server.h, xnu/osfmk/mach/mach_excXtraceMig.c
+2026-12-05T01:50:03.3637849Z [ 21%] Generating xnu/osfmk/mach/notify_user.c, xnu/osfmk/mach/notify.h, xnu/osfmk/mach/notify_server.c, xnu/osfmk/mach/notify_server.h, xnu/osfmk/mach/notifyXtraceMig.c
+2026-12-05T01:50:03.3638366Z [ 21%] Generating xnu/osfmk/mach/task_user.c, xnu/osfmk/mach/task.h, xnu/osfmk/mach/task_server.c, xnu/osfmk/mach/task_server.h, xnu/osfmk/mach/taskXtraceMig.c
+2026-12-05T01:50:03.3638869Z [ 21%] Generating xnu/osfmk/mach/clock_user.c, xnu/osfmk/mach/clock.h, xnu/osfmk/mach/clock_server.c, xnu/osfmk/mach/clock_server.h, xnu/osfmk/mach/clockXtraceMig.c
+2026-12-05T01:50:03.3639693Z [ 21%] Generating xnu/osfmk/mach/clock_priv_user.c, xnu/osfmk/mach/clock_priv.h, xnu/osfmk/mach/clock_priv_server.c, xnu/osfmk/mach/clock_priv_server.h, xnu/osfmk/mach/clock_privXtraceMig.c
+2026-12-05T01:50:03.3640758Z [ 21%] Generating xnu/osfmk/mach/processor_user.c, xnu/osfmk/mach/processor.h, xnu/osfmk/mach/processor_server.c, xnu/osfmk/mach/processor_server.h, xnu/osfmk/mach/processorXtraceMig.c
+2026-12-05T01:50:03.3641752Z [ 21%] Generating xnu/osfmk/mach/host_priv_user.c, xnu/osfmk/mach/host_priv.h, xnu/osfmk/mach/host_priv_server.c, xnu/osfmk/mach/host_priv_server.h, xnu/osfmk/mach/host_privXtraceMig.c
+2026-12-05T01:50:03.3642464Z [ 21%] Generating xnu/osfmk/mach/host_security_user.c, xnu/osfmk/mach/host_security.h, xnu/osfmk/mach/host_security_server.c, xnu/osfmk/mach/host_security_server.h, xnu/osfmk/mach/host_securityXtraceMig.c
+2026-12-05T01:50:03.3643140Z [ 21%] Generating xnu/osfmk/mach/lock_set_user.c, xnu/osfmk/mach/lock_set.h, xnu/osfmk/mach/lock_set_server.c, xnu/osfmk/mach/lock_set_server.h, xnu/osfmk/mach/lock_setXtraceMig.c
+2026-12-05T01:50:03.3643699Z [ 21%] Generating xnu/osfmk/mach/mach_port_user.c, xnu/osfmk/mach/mach_port.h, xnu/osfmk/mach/mach_port_server.c, xnu/osfmk/mach/mach_port_server.h, xnu/osfmk/mach/mach_portXtraceMig.c
+2026-12-05T01:50:03.3644254Z [ 21%] Generating xnu/osfmk/mach/mach_vm_user.c, xnu/osfmk/mach/mach_vm.h, xnu/osfmk/mach/mach_vm_server.c, xnu/osfmk/mach/mach_vm_server.h, xnu/osfmk/mach/mach_vmXtraceMig.c
+2026-12-05T01:50:03.3644887Z [ 24%] Generating xnu/osfmk/mach/mach_host_user.c, xnu/osfmk/mach/mach_host.h, xnu/osfmk/mach/mach_host_server.c, xnu/osfmk/mach/mach_host_server.h, xnu/osfmk/mach/mach_hostXtraceMig.c
+2026-12-05T01:50:03.3645497Z [ 27%] Generating xnu/osfmk/mach/processor_set_user.c, xnu/osfmk/mach/processor_set.h, xnu/osfmk/mach/processor_set_server.c, xnu/osfmk/mach/processor_set_server.h, xnu/osfmk/mach/processor_setXtraceMig.c
+2026-12-05T01:50:03.3646113Z [ 27%] Generating xnu/osfmk/mach/thread_act_user.c, xnu/osfmk/mach/thread_act.h, xnu/osfmk/mach/thread_act_server.c, xnu/osfmk/mach/thread_act_server.h, xnu/osfmk/mach/thread_actXtraceMig.c
+2026-12-05T01:50:03.3646712Z [ 27%] Generating xnu/osfmk/mach/clock_reply_user.c, xnu/osfmk/mach/clock_reply.h, xnu/osfmk/mach/clock_reply_server.c, xnu/osfmk/mach/clock_reply_server.h, xnu/osfmk/mach/clock_replyXtraceMig.c
+2026-12-05T01:50:03.3647347Z [ 27%] Generating xnu/osfmk/mach/mach_eventlink_user.c, xnu/osfmk/mach/mach_eventlink.h, xnu/osfmk/mach/mach_eventlink_server.c, xnu/osfmk/mach/mach_eventlink_server.h, xnu/osfmk/mach/mach_eventlinkXtraceMig.c
+2026-12-05T01:50:03.3647972Z [ 27%] Generating xnu/osfmk/device/device_user.c, xnu/osfmk/device/device.h, xnu/osfmk/device/device_server.c, xnu/osfmk/device/device_server.h, xnu/osfmk/device/deviceXtraceMig.c
+2026-12-05T01:50:03.3648656Z [ 29%] Generating xnu/osfmk/UserNotification/UNDReplyUser.c, xnu/osfmk/UserNotification/UNDReply.h, xnu/osfmk/UserNotification/UNDReplyServer.c, xnu/osfmk/UserNotification/UNDReplyServer.h, xnu/osfmk/UserNotification/UNDReplyXtraceMig.c
+2026-12-05T01:50:03.3649136Z [ 29%] Built target kernel_mig_generate
+2026-12-05T01:50:03.3649409Z [ 29%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/init.c.o
+2026-12-05T01:50:03.3649915Z [ 29%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/misc.c.o
+2026-12-05T01:50:03.3650299Z [ 29%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/stubs.c.o
+2026-12-05T01:50:03.3650683Z [ 29%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/locks.c.o
+2026-12-05T01:50:03.3651061Z [ 29%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/memory.c.o
+2026-12-05T01:50:03.3651433Z [ 32%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/task.c.o
+2026-12-05T01:50:03.3651826Z [ 32%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/task-credentials.c.o
+2026-12-05T01:50:03.3652252Z [ 32%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/task-fork-credentials.c.o
+2026-12-05T01:50:03.3652658Z [ 32%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/thread.c.o
+2026-12-05T01:50:03.3653038Z [ 32%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/timer.c.o
+2026-12-05T01:50:03.3653496Z [ 32%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/traps.c.o
+2026-12-05T01:50:03.3653865Z [ 35%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/host.c.o
+2026-12-05T01:50:03.3654245Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/src/thread.c:19:
+2026-12-05T01:50:03.3654631Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/systm.h:110:
+2026-12-05T01:50:03.3655021Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/proc.h:77:
+2026-12-05T01:50:03.3655475Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/param.h:140:9: warning: 'MAXPRI' macro redefined [-Wmacro-redefined]
+2026-12-05T01:50:03.3655942Z   140 | #define MAXPRI  127             /* Priorities range from 0 through MAXPRI. */
+2026-12-05T01:50:03.3656139Z       |         ^
+2026-12-05T01:50:03.3656413Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/sched.h:81:9: note: previous definition is here
+2026-12-05T01:50:03.3656725Z    81 | #define MAXPRI          (NRQS_MAX-1)
+2026-12-05T01:50:03.3656869Z       |         ^
+2026-12-05T01:50:03.3657108Z [ 35%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/processor.c.o
+2026-12-05T01:50:03.3657495Z [ 35%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/kqchan.c.o
+2026-12-05T01:50:03.3657760Z 1 warning generated.
+2026-12-05T01:50:03.3658004Z [ 35%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/semaphore.c.o
+2026-12-05T01:50:03.3658621Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/src/processor.c:413:4: warning: call to undeclared function 'dtape_task_release'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+2026-12-05T01:50:03.3659217Z   413 |                         dtape_task_release(tasks[i]);
+2026-12-05T01:50:03.3659605Z       |                         ^
+2026-12-05T01:50:03.3660392Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/src/processor.c:428:4: warning: call to undeclared function 'dtape_task_release'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+2026-12-05T01:50:03.3661427Z   428 |                         dtape_task_release(tasks[i]);
+2026-12-05T01:50:03.3661589Z       |                         ^
+2026-12-05T01:50:03.3661843Z [ 35%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/psynch.c.o
+2026-12-05T01:50:03.3662110Z 2 warnings generated.
+2026-12-05T01:50:03.3662362Z [ 35%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/eventlink.c.o
+2026-12-05T01:50:03.3662754Z [ 37%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/condvar.c.o
+2026-12-05T01:50:03.3663136Z [ 37%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/debug.c.o
+2026-12-05T01:50:03.3663518Z [ 37%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/fileport.c.o
+2026-12-05T01:50:03.3663907Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/src/psynch.c:8:
+2026-12-05T01:50:03.3664283Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/proc.h:77:
+2026-12-05T01:50:03.3664730Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/param.h:140:9: warning: 'MAXPRI' macro redefined [-Wmacro-redefined]
+2026-12-05T01:50:03.3665112Z   140 | #define MAXPRI  127             /* Priorities range from 0 through MAXPRI. */
+2026-12-05T01:50:03.3665402Z       |         ^
+2026-12-05T01:50:03.3665671Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/sched.h:81:9: note: previous definition is here
+2026-12-05T01:50:03.3665980Z    81 | #define MAXPRI          (NRQS_MAX-1)
+2026-12-05T01:50:03.3666126Z       |         ^
+2026-12-05T01:50:03.3666240Z 1 warning generated.
+2026-12-05T01:50:03.3666475Z [ 37%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/csr.c.o
+2026-12-05T01:50:03.3666850Z [ 37%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/src/mach_sq.c.o
+2026-12-05T01:50:03.3667333Z [ 37%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/home/runner/work/darling/darling/src/external/darlingserver/sq/mach-sq.c.o
+2026-12-05T01:50:03.3667911Z [ 40%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/libkern/os/refcnt.c.o
+2026-12-05T01:50:03.3668358Z [ 40%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/libkern/gen/OSAtomicOperations.c.o
+2026-12-05T01:50:03.3668825Z [ 40%] Building CXX object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/libkern/c++/priority_queue.cpp.o
+2026-12-05T01:50:03.3669270Z [ 40%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_clock.c.o
+2026-12-05T01:50:03.3669830Z [ 40%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_host.c.o
+2026-12-05T01:50:03.3670263Z [ 40%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_kobject.c.o
+2026-12-05T01:50:03.3670690Z [ 43%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_mig.c.o
+2026-12-05T01:50:03.3671117Z [ 43%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_misc.c.o
+2026-12-05T01:50:03.3671539Z [ 43%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_sync.c.o
+2026-12-05T01:50:03.3671955Z [ 43%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ipc_tt.c.o
+2026-12-05T01:50:03.3672375Z [ 43%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/turnstile.c.o
+2026-12-05T01:50:03.3672821Z [ 43%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/waitq.c.o
+2026-12-05T01:50:03.3673231Z [ 43%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/clock.c.o
+2026-12-05T01:50:03.3673646Z [ 45%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ltable.c.o
+2026-12-05T01:50:03.3674071Z [ 45%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/mpsc_queue.c.o
+2026-12-05T01:50:03.3674497Z [ 45%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/thread_call.c.o
+2026-12-05T01:50:03.3674920Z [ 45%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/mk_timer.c.o
+2026-12-05T01:50:03.3675334Z [ 45%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/host.c.o
+2026-12-05T01:50:03.3676013Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/thread_call.c:1903:32: warning: cast to smaller integer type 'thread_call_flavor_t' from 'timer_call_param_t' (aka 'void *') [-Wvoid-pointer-to-enum-cast]
+2026-12-05T01:50:03.3676774Z  1903 |         thread_call_flavor_t flavor = (thread_call_flavor_t) p1;
+2026-12-05T01:50:03.3677103Z       |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-05T01:50:03.3677409Z [ 45%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/host_notify.c.o
+2026-12-05T01:50:03.3677840Z [ 48%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/timer_call.c.o
+2026-12-05T01:50:03.3678270Z [ 48%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/sync_sema.c.o
+2026-12-05T01:50:03.3678702Z [ 48%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/clock_oldops.c.o
+2026-12-05T01:50:03.3679064Z 1 warning generated.
+2026-12-05T01:50:03.3679588Z [ 48%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/sync_lock.c.o
+2026-12-05T01:50:03.3680572Z [ 48%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/syscall_emulation.c.o
+2026-12-05T01:50:03.3681338Z [ 48%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/ux_handler.c.o
+2026-12-05T01:50:03.3681764Z [ 51%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/exception.c.o
+2026-12-05T01:50:03.3682194Z [ 51%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/kern/task_ident.c.o
+2026-12-05T01:50:03.3682615Z [ 51%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_entry.c.o
+2026-12-05T01:50:03.3683036Z [ 51%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_hash.c.o
+2026-12-05T01:50:03.3683453Z [ 51%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_init.c.o
+2026-12-05T01:50:03.3683887Z [ 51%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_importance.c.o
+2026-12-05T01:50:03.3684318Z [ 54%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_mqueue.c.o
+2026-12-05T01:50:03.3684742Z [ 54%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_kmsg.c.o
+2026-12-05T01:50:03.3685162Z [ 54%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_notify.c.o
+2026-12-05T01:50:03.3685583Z [ 54%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_object.c.o
+2026-12-05T01:50:03.3686003Z [ 54%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_port.c.o
+2026-12-05T01:50:03.3686428Z [ 54%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_pset.c.o
+2026-12-05T01:50:03.3686844Z [ 56%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_right.c.o
+2026-12-05T01:50:03.3687268Z [ 56%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_space.c.o
+2026-12-05T01:50:03.3687687Z [ 56%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_table.c.o
+2026-12-05T01:50:03.3688112Z [ 56%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_voucher.c.o
+2026-12-05T01:50:03.3688537Z [ 56%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mach_debug.c.o
+2026-12-05T01:50:03.3688975Z [ 56%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mach_kernelrpc.c.o
+2026-12-05T01:50:03.3689606Z [ 59%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mach_msg.c.o
+2026-12-05T01:50:03.3690055Z [ 59%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mach_port.c.o
+2026-12-05T01:50:03.3690469Z [ 59%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/mig_log.c.o
+2026-12-05T01:50:03.3690894Z [ 59%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/ipc/ipc_eventlink.c.o
+2026-12-05T01:50:03.3691319Z [ 59%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/i386/rtclock.c.o
+2026-12-05T01:50:03.3691822Z [ 59%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/prng/prng_random.c.o
+2026-12-05T01:50:03.3692248Z [ 62%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/vm/vm32_user.c.o
+2026-12-05T01:50:03.3692686Z [ 62%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/clock_priv_server.c.o
+2026-12-05T01:50:03.3693135Z [ 62%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/clock_reply_user.c.o
+2026-12-05T01:50:03.3693575Z [ 62%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/clock_server.c.o
+2026-12-05T01:50:03.3694000Z [ 62%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/exc_user.c.o
+2026-12-05T01:50:03.3694423Z [ 62%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/exc_server.c.o
+2026-12-05T01:50:03.3694863Z [ 64%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/host_priv_server.c.o
+2026-12-05T01:50:03.3695321Z [ 64%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/host_security_server.c.o
+2026-12-05T01:50:03.3695894Z [ 64%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/lock_set_server.c.o
+2026-12-05T01:50:03.3696572Z [ 64%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_exc_user.c.o
+2026-12-05T01:50:03.3697009Z [ 64%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_exc_server.c.o
+2026-12-05T01:50:03.3697480Z [ 64%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_host_server.c.o
+2026-12-05T01:50:03.3698001Z [ 67%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_port_server.c.o
+2026-12-05T01:50:03.3698449Z [ 67%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_vm_server.c.o
+2026-12-05T01:50:03.3698977Z [ 67%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_voucher_attr_control_server.c.o
+2026-12-05T01:50:03.3699876Z [ 67%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_voucher_server.c.o
+2026-12-05T01:50:03.3700897Z [ 67%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/memory_entry_server.c.o
+2026-12-05T01:50:03.3701385Z [ 67%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/notify_user.c.o
+2026-12-05T01:50:03.3701832Z [ 70%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/processor_server.c.o
+2026-12-05T01:50:03.3702388Z [ 70%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/processor_set_server.c.o
+2026-12-05T01:50:03.3702846Z [ 70%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/restartable_server.c.o
+2026-12-05T01:50:03.3703288Z [ 70%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/task_server.c.o
+2026-12-05T01:50:03.3703729Z [ 70%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/thread_act_server.c.o
+2026-12-05T01:50:03.3704188Z [ 70%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/mach_eventlink_server.c.o
+2026-12-05T01:50:03.3704719Z [ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/mach/vm32_map_server.c.o
+2026-12-05T01:50:03.3705170Z [ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/device/device_server.c.o
+2026-12-05T01:50:03.3705639Z [ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/xnu/osfmk/UserNotification/UNDReplyServer.c.o
+2026-12-05T01:50:03.3706092Z [ 72%] Building C object src/external/darlingserver/duct-tape/CMakeFiles/darlingserver_duct_tape.dir/pthread/kern_synch.c.o
+2026-12-05T01:50:03.3706499Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+2026-12-05T01:50:03.3706893Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+2026-12-05T01:50:03.3707285Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+2026-12-05T01:50:03.3707692Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+2026-12-05T01:50:03.3708085Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+2026-12-05T01:50:03.3708535Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:134:9: warning: 'htons' macro redefined [-Wmacro-redefined]
+2026-12-05T01:50:03.3708885Z   134 | #define htons(x)        __DARWIN_OSSwapInt16(x)
+2026-12-05T01:50:03.3709045Z       |         ^
+2026-12-05T01:50:03.3709317Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:64:9: note: previous definition is here
+2026-12-05T01:50:03.3709740Z    64 | #define htons   ntohs
+2026-12-05T01:50:03.3709873Z       |         ^
+2026-12-05T01:50:03.3710112Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+2026-12-05T01:50:03.3710522Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+2026-12-05T01:50:03.3710910Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+2026-12-05T01:50:03.3711306Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+2026-12-05T01:50:03.3711699Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+2026-12-05T01:50:03.3712146Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:137:9: warning: 'htonl' macro redefined [-Wmacro-redefined]
+2026-12-05T01:50:03.3712495Z   137 | #define htonl(x)        __DARWIN_OSSwapInt32(x)
+2026-12-05T01:50:03.3712653Z       |         ^
+2026-12-05T01:50:03.3712926Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:85:9: note: previous definition is here
+2026-12-05T01:50:03.3713314Z    85 | #define htonl   ntohl
+2026-12-05T01:50:03.3713442Z       |         ^
+2026-12-05T01:50:03.3713676Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+2026-12-05T01:50:03.3714069Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+2026-12-05T01:50:03.3714459Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+2026-12-05T01:50:03.3714857Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+2026-12-05T01:50:03.3715253Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+2026-12-05T01:50:03.3715774Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:156:9: warning: 'NTOHL' macro redefined [-Wmacro-redefined]
+2026-12-05T01:50:03.3716132Z   156 | #define NTOHL(x)        (x) = ntohl((__uint32_t)x)
+2026-12-05T01:50:03.3716292Z       |         ^
+2026-12-05T01:50:03.3716559Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:88:9: note: previous definition is here
+2026-12-05T01:50:03.3716882Z    88 | #define NTOHL(x)        (x) = ntohl((unsigned long)x)
+2026-12-05T01:50:03.3717049Z       |         ^
+2026-12-05T01:50:03.3717285Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+2026-12-05T01:50:03.3717680Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+2026-12-05T01:50:03.3718070Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+2026-12-05T01:50:03.3718470Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+2026-12-05T01:50:03.3719001Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+2026-12-05T01:50:03.3719802Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:157:9: warning: 'NTOHS' macro redefined [-Wmacro-redefined]
+2026-12-05T01:50:03.3720360Z   157 | #define NTOHS(x)        (x) = ntohs((__uint16_t)x)
+2026-12-05T01:50:03.3720604Z       |         ^
+2026-12-05T01:50:03.3721022Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:89:9: note: previous definition is here
+2026-12-05T01:50:03.3721533Z    89 | #define NTOHS(x)        (x) = ntohs((unsigned short)x)
+2026-12-05T01:50:03.3721780Z       |         ^
+2026-12-05T01:50:03.3722183Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+2026-12-05T01:50:03.3722822Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+2026-12-05T01:50:03.3723424Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+2026-12-05T01:50:03.3723969Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+2026-12-05T01:50:03.3724360Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+2026-12-05T01:50:03.3724802Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:159:9: warning: 'HTONL' macro redefined [-Wmacro-redefined]
+2026-12-05T01:50:03.3725149Z   159 | #define HTONL(x)        (x) = htonl((__uint32_t)x)
+2026-12-05T01:50:03.3725307Z       |         ^
+2026-12-05T01:50:03.3725573Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:90:9: note: previous definition is here
+2026-12-05T01:50:03.3726014Z    90 | #define HTONL(x)        (x) = htonl((unsigned long)x)
+2026-12-05T01:50:03.3726180Z       |         ^
+2026-12-05T01:50:03.3726415Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+2026-12-05T01:50:03.3726804Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:76:
+2026-12-05T01:50:03.3727195Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/route.h:106:
+2026-12-05T01:50:03.3727591Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_llatbl.h:59:
+2026-12-05T01:50:03.3727982Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/netinet/in.h:96:
+2026-12-05T01:50:03.3728421Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/_endian.h:160:9: warning: 'HTONS' macro redefined [-Wmacro-redefined]
+2026-12-05T01:50:03.3728853Z   160 | #define HTONS(x)        (x) = htons((__uint16_t)x)
+2026-12-05T01:50:03.3729012Z       |         ^
+2026-12-05T01:50:03.3729278Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/i386/endian.h:91:9: note: previous definition is here
+2026-12-05T01:50:03.3729760Z    91 | #define HTONS(x)        (x) = htons((unsigned short)x)
+2026-12-05T01:50:03.3729918Z       |         ^
+2026-12-05T01:50:03.3730154Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:36:
+2026-12-05T01:50:03.3730552Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/if_var.h:935:
+2026-12-05T01:50:03.3730960Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/classq/if_classq.h:36:
+2026-12-05T01:50:03.3731393Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/net/classq/classq.h:140:
+2026-12-05T01:50:03.3731801Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/sysctl.h:96:
+2026-12-05T01:50:03.3732187Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/vm.h:136:
+2026-12-05T01:50:03.3732576Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/thread.h:97:
+2026-12-05T01:50:03.3732972Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/vm/vm_kern.h:461:
+2026-12-05T01:50:03.3733366Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/task.h:122:
+2026-12-05T01:50:03.3733774Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/cpu_data.h:42:
+2026-12-05T01:50:03.3734189Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/machine/cpu_data.h:32:
+2026-12-05T01:50:03.3734605Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/i386/cpu_data.h:43:
+2026-12-05T01:50:03.3735016Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/processor.h:82:
+2026-12-05T01:50:03.3735476Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/sched.h:81:9: warning: 'MAXPRI' macro redefined [-Wmacro-redefined]
+2026-12-05T01:50:03.3735819Z    81 | #define MAXPRI          (NRQS_MAX-1)
+2026-12-05T01:50:03.3735961Z       |         ^
+2026-12-05T01:50:03.3736230Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/param.h:140:9: note: previous definition is here
+2026-12-05T01:50:03.3736583Z   140 | #define MAXPRI  127             /* Priorities range from 0 through MAXPRI. */
+2026-12-05T01:50:03.3736770Z       |         ^
+2026-12-05T01:50:03.3737008Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:37:
+2026-12-05T01:50:03.3737496Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_internal.h:56:
+2026-12-05T01:50:03.3738107Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern/kern_trace.h:63:40: warning: incompatible pointer to integer conversion passing 'void *' to parameter of type 'vm_offset_t' (aka 'unsigned long') [-Wint-conversion]
+2026-12-05T01:50:03.3738615Z    63 |     vm_kernel_unslide_or_perm_external(ptr, &unslid_ptr);
+2026-12-05T01:50:03.3738798Z       |                                        ^~~
+2026-12-05T01:50:03.3739132Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/vm/vm_kern.h:494:14: note: passing argument to parameter 'addr' here
+2026-12-05T01:50:03.3739565Z   494 |         vm_offset_t addr,
+2026-12-05T01:50:03.3739717Z       |                     ^
+2026-12-05T01:50:03.3740321Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:578:43: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+2026-12-05T01:50:03.3740904Z   578 |                         pthread_kern->psynch_wait_update_owner(kwq, THREAD_NULL,
+2026-12-05T01:50:03.3741114Z       |                                                                ^~~
+2026-12-05T01:50:03.3741669Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:642:43: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+2026-12-05T01:50:03.3742240Z   642 |                         pthread_kern->psynch_wait_update_owner(kwq, THREAD_NULL,
+2026-12-05T01:50:03.3742444Z       |                                                                ^~~
+2026-12-05T01:50:03.3742988Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:701:42: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+2026-12-05T01:50:03.3743563Z   701 |                 pthread_kern->psynch_wait_update_owner(kwq, kwq->kw_owner,
+2026-12-05T01:50:03.3743771Z       |                                                        ^~~
+2026-12-05T01:50:03.3744308Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:738:42: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+2026-12-05T01:50:03.3744880Z   738 |                 pthread_kern->psynch_wait_update_owner(kwq, kwq->kw_owner,
+2026-12-05T01:50:03.3745083Z       |                                                        ^~~
+2026-12-05T01:50:03.3745617Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:824:37: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+2026-12-05T01:50:03.3746190Z   824 |         pthread_kern->psynch_wait_complete(kwq, &kwq->kw_turnstile);
+2026-12-05T01:50:03.3746392Z       |                                            ^~~
+2026-12-05T01:50:03.3746930Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:2017:41: warning: incompatible pointer to integer conversion passing 'ksyn_wait_queue_t' (aka 'struct ksyn_wait_queue *') to parameter of type 'uintptr_t' (aka 'unsigned long') [-Wint-conversion]
+2026-12-05T01:50:03.3747499Z  2017 |         ret = pthread_kern->psynch_wait_wakeup(kwq, kwe, tstore);
+2026-12-05T01:50:03.3747694Z       |                                                ^~~
+2026-12-05T01:50:03.3748154Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:2768:13: warning: 'zinit' is deprecated: use zone_create() [-Wdeprecated-declarations]
+2026-12-05T01:50:03.3748551Z  2768 |         kwq_zone = zinit(sizeof(struct ksyn_wait_queue),
+2026-12-05T01:50:03.3748723Z       |                    ^
+2026-12-05T01:50:03.3749043Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/zalloc.h:368:1: note: 'zinit' has been explicitly marked deprecated here
+2026-12-05T01:50:03.3749391Z   368 | __zalloc_deprecated("use zone_create()")
+2026-12-05T01:50:03.3749685Z       | ^
+2026-12-05T01:50:03.3749974Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/zalloc.h:76:40: note: expanded from macro '__zalloc_deprecated'
+2026-12-05T01:50:03.3750336Z    76 | #define __zalloc_deprecated(msg)       __deprecated_msg(msg)
+2026-12-05T01:50:03.3750599Z       |                                        ^
+2026-12-05T01:50:03.3750920Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/cdefs.h:200:48: note: expanded from macro '__deprecated_msg'
+2026-12-05T01:50:03.3751290Z   200 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+2026-12-05T01:50:03.3751505Z       |                                                       ^
+2026-12-05T01:50:03.3751886Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/pthread/kern_synch.c:2770:13: warning: 'zinit' is deprecated: use zone_create() [-Wdeprecated-declarations]
+2026-12-05T01:50:03.3752283Z  2770 |         kwe_zone = zinit(sizeof(struct ksyn_waitq_element),
+2026-12-05T01:50:03.3752452Z       |                    ^
+2026-12-05T01:50:03.3752764Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/zalloc.h:368:1: note: 'zinit' has been explicitly marked deprecated here
+2026-12-05T01:50:03.3753113Z   368 | __zalloc_deprecated("use zone_create()")
+2026-12-05T01:50:03.3753268Z       | ^
+2026-12-05T01:50:03.3753549Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/osfmk/kern/zalloc.h:76:40: note: expanded from macro '__zalloc_deprecated'
+2026-12-05T01:50:03.3753904Z    76 | #define __zalloc_deprecated(msg)       __deprecated_msg(msg)
+2026-12-05T01:50:03.3754086Z       |                                        ^
+2026-12-05T01:50:03.3754397Z /home/runner/work/darling/darling/src/external/darlingserver/duct-tape/xnu/bsd/sys/cdefs.h:200:48: note: expanded from macro '__deprecated_msg'
+2026-12-05T01:50:03.3754761Z   200 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+2026-12-05T01:50:03.3754971Z       |                                                       ^
+2026-12-05T01:50:03.3755125Z 16 warnings generated.
+2026-12-05T01:50:03.3755284Z [ 72%] Linking CXX static library libdarlingserver_duct_tape.a
+2026-12-05T01:50:03.3755476Z [ 83%] Built target darlingserver_duct_tape
+2026-12-05T01:50:03.3755748Z [ 83%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/darlingserver.cpp.o
+2026-12-05T01:50:03.3756094Z [ 83%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/server.cpp.o
+2026-12-05T01:50:03.3756427Z [ 83%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/message.cpp.o
+2026-12-05T01:50:03.3756748Z [ 83%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/call.cpp.o
+2026-12-05T01:50:03.3757080Z [ 83%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/registry.cpp.o
+2026-12-05T01:50:03.3757415Z [ 83%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/logging.cpp.o
+2026-12-05T01:50:03.3757749Z [ 86%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process.cpp.o
+2026-12-05T01:50:03.3758107Z [ 86%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process-filesystem.cpp.o
+2026-12-05T01:50:03.3758556Z [ 86%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process-fork.cpp.o
+2026-12-05T01:50:03.3758917Z [ 86%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/fork-reservation.cpp.o
+2026-12-05T01:50:03.3759262Z [ 86%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/thread.cpp.o
+2026-12-05T01:50:03.3759732Z [ 86%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/utility.cpp.o
+2026-12-05T01:50:03.3760058Z [ 89%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/kqchan.cpp.o
+2026-12-05T01:50:03.3760401Z [ 89%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/async-writer.cpp.o
+2026-12-05T01:50:03.3760749Z [ 89%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/stack-pool.cpp.o
+2026-12-05T01:50:03.3761178Z [ 89%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/system-config.cpp.o
+2026-12-05T01:50:03.3761551Z [ 89%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/platform-identity.cpp.o
+2026-12-05T01:50:03.3761907Z [ 89%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/iosurface.cpp.o
+2026-12-05T01:50:03.3762248Z [ 91%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/code-signing.cpp.o
+2026-12-05T01:50:03.3762595Z [ 91%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/trust-store.cpp.o
+2026-12-05T01:50:03.3762944Z [ 91%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/prefix-setup.cpp.o
+2026-12-05T01:50:03.3763307Z [ 91%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-object.cpp.o
+2026-12-05T01:50:03.3763682Z [ 91%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/startup-directories.cpp.o
+2026-12-05T01:50:03.3764058Z [ 91%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/guest-metadata.cpp.o
+2026-12-05T01:50:03.3764423Z [ 94%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/image-generation.cpp.o
+2026-12-05T01:50:03.3764821Z [ 94%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/startup-composefs-generation.cpp.o
+2026-12-05T01:50:03.3765248Z [ 94%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/startup-composefs-coordinator.cpp.o
+2026-12-05T01:50:03.3765668Z [ 94%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/startup-composefs-selection.cpp.o
+2026-12-05T01:50:03.3766063Z [ 94%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/startup-filesystem.cpp.o
+2026-12-05T01:50:03.3766456Z [ 94%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/process-startup-filesystem.cpp.o
+2026-12-05T01:50:03.3766855Z [ 97%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-records.cpp.o
+2026-12-05T01:50:03.3767230Z [ 97%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-authority.cpp.o
+2026-12-05T01:50:03.3767619Z [ 97%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-path-context.cpp.o
+2026-12-05T01:50:03.3768027Z [ 97%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-path-resolver.cpp.o
+2026-12-05T01:50:03.3768427Z [ 97%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-process-state.cpp.o
+2026-12-05T01:50:03.3768834Z [ 97%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/filesystem-open-description.cpp.o
+2026-12-05T01:50:03.3769243Z [100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/protected-installation.cpp.o
+2026-12-05T01:50:03.3769935Z [100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/readable-object.cpp.o
+2026-12-05T01:50:03.3770286Z [100%] Building CXX object src/external/darlingserver/CMakeFiles/darlingserver.dir/src/run-mode.cpp.o
+2026-12-05T01:50:03.3770539Z [100%] Linking CXX executable darlingserver
+2026-12-05T01:50:03.3770700Z [100%] Built target darlingserver
+2026-12-05T01:50:03.3770865Z [  0%] Built target generate_dserver_rpc_wrappers
+2026-12-05T01:50:03.3771022Z [  0%] Built target rtsig
+2026-12-05T01:50:03.3771157Z [  0%] Built target libsimple_darlingserver
+2026-12-05T01:50:03.3771307Z [  7%] Built target migcom
+2026-12-05T01:50:03.3771434Z [ 10%] Built target rtsig_h
+2026-12-05T01:50:03.3771664Z [ 10%] Building C object CMakeFiles/server_startup_native_rpc.dir/src/external/darlingserver/src/rpc.c.o
+2026-12-05T01:50:03.3771917Z [ 13%] Built target darlingserver_dc_codesign
+2026-12-05T01:50:03.3772068Z [ 13%] Built target migexe
+2026-12-05T01:50:03.3772290Z [ 28%] Built target kernel_mig_generate
+2026-12-05T01:50:03.3772449Z [ 81%] Built target darlingserver_duct_tape
+2026-12-05T01:50:03.3772630Z [ 84%] Linking C static library libserver_startup_native_rpc.a
+2026-12-05T01:50:03.3772818Z [ 84%] Built target server_startup_native_rpc
+2026-12-05T01:50:03.3773136Z [ 84%] Building CXX object CMakeFiles/server-startup-test.dir/home/runner/work/darling/darling/src/external/darlingserver/src/server.cpp.o
+2026-12-05T01:50:03.3773608Z [ 84%] Building CXX object CMakeFiles/server-startup-test.dir/home/runner/work/darling/darling/src/external/darlingserver/src/message.cpp.o
+2026-12-05T01:50:03.3774070Z [ 84%] Building CXX object CMakeFiles/server-startup-test.dir/home/runner/work/darling/darling/src/external/darlingserver/src/call.cpp.o
+2026-12-05T01:50:03.3774531Z [ 84%] Building CXX object CMakeFiles/server-startup-test.dir/home/runner/work/darling/darling/src/external/darlingserver/src/registry.cpp.o
+2026-12-05T01:50:03.3774950Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/src/server.cpp:22:
+2026-12-05T01:50:03.3775347Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/internal-include/darlingserver/server.hpp:28:
+2026-12-05T01:50:03.3775789Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/internal-include/darlingserver/workers.hpp:35:
+2026-12-05T01:50:03.3776302Z /home/runner/work/darling/darling/src/external/darlingserver/internal-include/darlingserver/config.hpp:33:44: error: use of undeclared identifier 'DSERVER_SINGLE_THREADED'
+2026-12-05T01:50:03.3776732Z    33 |                 constexpr bool singleThreadedWorkQueue = DSERVER_SINGLE_THREADED;
+2026-12-05T01:50:03.3776958Z       |                                                          ^~~~~~~~~~~~~~~~~~~~~~~
+2026-12-05T01:50:03.3777291Z [ 84%] Building CXX object CMakeFiles/server-startup-test.dir/home/runner/work/darling/darling/src/external/darlingserver/src/logging.cpp.o
+2026-12-05T01:50:03.3777766Z [ 86%] Building CXX object CMakeFiles/server-startup-test.dir/home/runner/work/darling/darling/src/external/darlingserver/src/process.cpp.o
+2026-12-05T01:50:03.3778170Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/src/call.cpp:23:
+2026-12-05T01:50:03.3778558Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/internal-include/darlingserver/server.hpp:28:
+2026-12-05T01:50:03.3778999Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/internal-include/darlingserver/workers.hpp:35:
+2026-12-05T01:50:03.3779646Z /home/runner/work/darling/darling/src/external/darlingserver/internal-include/darlingserver/config.hpp:33:44: error: use of undeclared identifier 'DSERVER_SINGLE_THREADED'
+2026-12-05T01:50:03.3780067Z    33 |                 constexpr bool singleThreadedWorkQueue = DSERVER_SINGLE_THREADED;
+2026-12-05T01:50:03.3780290Z       |                                                          ^~~~~~~~~~~~~~~~~~~~~~~
+2026-12-05T01:50:03.3780712Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/src/logging.cpp:21:
+2026-12-05T01:50:03.3781100Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/internal-include/darlingserver/server.hpp:28:
+2026-12-05T01:50:03.3781535Z In file included from /home/runner/work/darling/darling/src/external/darlingserver/internal-include/darlingserver/workers.hpp:35:
+2026-12-05T01:50:03.3782034Z /home/runner/work/darling/darling/src/external/darlingserver/internal-include/darlingserver/config.hpp:33:44: error: use of undeclared identifier 'DSERVER_SINGLE_THREADED'
+2026-12-05T01:50:03.3782446Z    33 |                 constexpr bool singleThreadedWorkQueue = DSERVER_SINGLE_THREADED;
+2026-12-05T01:50:03.3782670Z       |                                                          ^~~~~~~~~~~~~~~~~~~~~~~
+2026-12-05T01:50:03.3782834Z 1 error generated.
+2026-12-05T01:50:03.3783269Z gmake[3]: *** [CMakeFiles/server-startup-test.dir/build.make:79: CMakeFiles/server-startup-test.dir/home/runner/work/darling/darling/src/external/darlingserver/src/server.cpp.o] Error 1
+2026-12-05T01:50:03.3783675Z gmake[3]: *** Waiting for unfinished jobs....
+2026-12-05T01:50:03.3783824Z 1 error generated.
+2026-12-05T01:50:03.3784185Z gmake[3]: *** [CMakeFiles/server-startup-test.dir/build.make:135: CMakeFiles/server-startup-test.dir/home/runner/work/darling/darling/src/external/darlingserver/src/logging.cpp.o] Error 1
+2026-12-05T01:50:03.3784568Z 1 error generated.
+2026-12-05T01:50:03.3784923Z gmake[3]: *** [CMakeFiles/server-startup-test.dir/build.make:107: CMakeFiles/server-startup-test.dir/home/runner/work/darling/darling/src/external/darlingserver/src/call.cpp.o] Error 1
+2026-12-05T01:50:03.3785377Z gmake[2]: *** [CMakeFiles/Makefile2:482: CMakeFiles/server-startup-test.dir/all] Error 2
+2026-12-05T01:50:03.3785662Z gmake[1]: *** [CMakeFiles/Makefile2:489: CMakeFiles/server-startup-test.dir/rule] Error 2
+2026-12-05T01:50:03.3785902Z gmake: *** [Makefile:205: server-startup-test] Error 2
+2026-12-05T01:50:03.3786028Z 
+2026-12-05T01:50:03.3786251Z ##[endgroup]
+2026-12-05T01:50:03.3786514Z ##[group]composefs-authority-linux73/server-startup-build/configure.log
+2026-12-05T01:50:03.3786731Z -- The C compiler identification is Clang 21.1.8
+2026-12-05T01:50:03.3786912Z -- The CXX compiler identification is Clang 21.1.8
+2026-12-05T01:50:03.3787121Z -- The ASM compiler identification is Clang with GNU-like command-line
+2026-12-05T01:50:03.3787319Z -- Found assembler: /usr/bin/clang
+2026-12-05T01:50:03.3787467Z -- Detecting C compiler ABI info
+2026-12-05T01:50:03.3787617Z -- Detecting C compiler ABI info - done
+2026-12-05T01:50:03.3787793Z -- Check for working C compiler: /usr/bin/clang - skipped
+2026-12-05T01:50:03.3787965Z -- Detecting C compile features
+2026-12-05T01:50:03.3788108Z -- Detecting C compile features - done
+2026-12-05T01:50:03.3788258Z -- Detecting CXX compiler ABI info
+2026-12-05T01:50:03.3788404Z -- Detecting CXX compiler ABI info - done
+2026-12-05T01:50:03.3788592Z -- Check for working CXX compiler: /usr/bin/clang++ - skipped
+2026-12-05T01:50:03.3788774Z -- Detecting CXX compile features
+2026-12-05T01:50:03.3788920Z -- Detecting CXX compile features - done
+2026-12-05T01:50:03.3789068Z -- Performing Test DSERVER_BIONIC
+2026-12-05T01:50:03.3789243Z -- Performing Test DSERVER_BIONIC - Failed
+2026-12-05T01:50:03.3789388Z -- Looking for bcmp
+2026-12-05T01:50:03.3789646Z -- Looking for bcmp - found
+2026-12-05T01:50:03.3789932Z -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found suitable version "3.5.5", minimum required is "3") found components: Crypto
+2026-12-05T01:50:03.3790284Z -- Found LibXml2: /usr/lib/x86_64-linux-gnu/libxml2.so (found version "2.15.2")
+2026-12-05T01:50:03.3790510Z -- Found BISON: /usr/bin/bison (found version "3.8.2")
+2026-12-05T01:50:03.3790694Z -- Found FLEX: /usr/bin/flex (found version "2.6.4")
+2026-12-05T01:50:03.3790854Z -- Configuring done (4.0s)
+2026-12-05T01:50:03.3790981Z -- Generating done (0.1s)
+2026-12-05T01:50:03.3791227Z -- Build files have been written to: /home/runner/work/_temp/composefs-vm-47463646466-1/server-startup-build/build
+2026-12-05T01:50:03.3791541Z 
+2026-12-05T01:50:03.3791754Z ##[endgroup]
+2026-12-05T01:50:03.3792154Z ##[group]composefs-authority-linux73/Cargo.lock
+2026-12-05T01:50:03.3792585Z # This file is automatically @generated by Cargo.
+2026-12-05T01:50:03.3792839Z # It is not intended for manual editing.
+2026-12-05T01:50:03.3793058Z version = 4
+2026-12-05T01:50:03.3793155Z 
+2026-12-05T01:50:03.3832083Z [[package]]
+2026-12-05T01:50:03.3832273Z name = "anyhow"
+2026-12-05T01:50:03.3832439Z version = "1.0.105"
+2026-12-05T01:50:03.3832705Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3833094Z checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+2026-12-05T01:50:03.3833374Z 
+2026-12-05T01:50:03.3833457Z [[package]]
+2026-12-05T01:50:03.3833608Z name = "bitflags"
+2026-12-05T01:50:03.3833764Z version = "2.13.2"
+2026-12-05T01:50:03.3834181Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3834560Z checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+2026-12-05T01:50:03.3834789Z 
+2026-12-05T01:50:03.3834854Z [[package]]
+2026-12-05T01:50:03.3835000Z name = "bytes"
+2026-12-05T01:50:03.3835156Z version = "1.12.2"
+2026-12-05T01:50:03.3835379Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3835725Z checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+2026-12-05T01:50:03.3835950Z 
+2026-12-05T01:50:03.3836013Z [[package]]
+2026-12-05T01:50:03.3836155Z name = "cc"
+2026-12-05T01:50:03.3836302Z version = "1.13.0"
+2026-12-05T01:50:03.3836536Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3836895Z checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
+2026-12-05T01:50:03.3837196Z dependencies = [
+2026-12-05T01:50:03.3837365Z  "find-msvc-tools",
+2026-12-05T01:50:03.3837538Z  "jobserver",
+2026-12-05T01:50:03.3837701Z  "libc",
+2026-12-05T01:50:03.3837844Z  "shlex",
+2026-12-05T01:50:03.3837986Z ]
+2026-12-05T01:50:03.3838062Z 
+2026-12-05T01:50:03.3838125Z [[package]]
+2026-12-05T01:50:03.3838270Z name = "cfg-if"
+2026-12-05T01:50:03.3838426Z version = "1.0.5"
+2026-12-05T01:50:03.3838675Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3839063Z checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+2026-12-05T01:50:03.3839304Z 
+2026-12-05T01:50:03.3839378Z [[package]]
+2026-12-05T01:50:03.3839726Z name = "chacha20"
+2026-12-05T01:50:03.3839892Z version = "0.10.2"
+2026-12-05T01:50:03.3840128Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3840508Z checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
+2026-12-05T01:50:03.3840838Z dependencies = [
+2026-12-05T01:50:03.3841001Z  "cfg-if",
+2026-12-05T01:50:03.3841147Z  "cpufeatures",
+2026-12-05T01:50:03.3841318Z  "rand_core",
+2026-12-05T01:50:03.3841430Z ]
+2026-12-05T01:50:03.3841485Z 
+2026-12-05T01:50:03.3841531Z [[package]]
+2026-12-05T01:50:03.3841632Z name = "composefs"
+2026-12-05T01:50:03.3841743Z version = "0.10.1"
+2026-12-05T01:50:03.3841853Z dependencies = [
+2026-12-05T01:50:03.3841962Z  "anyhow",
+2026-12-05T01:50:03.3842067Z  "composefs-ioctls",
+2026-12-05T01:50:03.3842182Z  "fn-error-context",
+2026-12-05T01:50:03.3842296Z  "hex",
+2026-12-05T01:50:03.3842391Z  "log",
+2026-12-05T01:50:03.3842487Z  "once_cell",
+2026-12-05T01:50:03.3842593Z  "openssl",
+2026-12-05T01:50:03.3842691Z  "rand",
+2026-12-05T01:50:03.3842787Z  "rustix",
+2026-12-05T01:50:03.3842885Z  "serde",
+2026-12-05T01:50:03.3842982Z  "serde_json",
+2026-12-05T01:50:03.3843086Z  "serde_repr",
+2026-12-05T01:50:03.3843190Z  "thiserror",
+2026-12-05T01:50:03.3843291Z  "tokio",
+2026-12-05T01:50:03.3843389Z  "tokio-stream",
+2026-12-05T01:50:03.3843497Z  "xxhash-rust",
+2026-12-05T01:50:03.3843601Z  "zerocopy",
+2026-12-05T01:50:03.3843701Z  "zstd",
+2026-12-05T01:50:03.3843794Z ]
+2026-12-05T01:50:03.3843984Z 
+2026-12-05T01:50:03.3844030Z [[package]]
+2026-12-05T01:50:03.3844140Z name = "composefs-ioctls"
+2026-12-05T01:50:03.3844266Z version = "0.10.1"
+2026-12-05T01:50:03.3844374Z dependencies = [
+2026-12-05T01:50:03.3844479Z  "rustix",
+2026-12-05T01:50:03.3844576Z  "thiserror",
+2026-12-05T01:50:03.3844675Z ]
+2026-12-05T01:50:03.3844727Z 
+2026-12-05T01:50:03.3844768Z [[package]]
+2026-12-05T01:50:03.3844873Z name = "composefs-probe"
+2026-12-05T01:50:03.3844994Z version = "0.1.0"
+2026-12-05T01:50:03.3845101Z dependencies = [
+2026-12-05T01:50:03.3845202Z  "anyhow",
+2026-12-05T01:50:03.3845302Z  "composefs",
+2026-12-05T01:50:03.3845399Z  "libc",
+2026-12-05T01:50:03.3845494Z  "rustix",
+2026-12-05T01:50:03.3845588Z  "serde_json",
+2026-12-05T01:50:03.3845689Z  "tokio",
+2026-12-05T01:50:03.3845781Z ]
+2026-12-05T01:50:03.3845836Z 
+2026-12-05T01:50:03.3845876Z [[package]]
+2026-12-05T01:50:03.3845980Z name = "cpufeatures"
+2026-12-05T01:50:03.3846093Z version = "0.3.1"
+2026-12-05T01:50:03.3846332Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3846586Z checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
+2026-12-05T01:50:03.3846790Z dependencies = [
+2026-12-05T01:50:03.3846896Z  "libc",
+2026-12-05T01:50:03.3846992Z ]
+2026-12-05T01:50:03.3847042Z 
+2026-12-05T01:50:03.3847086Z [[package]]
+2026-12-05T01:50:03.3847187Z name = "errno"
+2026-12-05T01:50:03.3847289Z version = "0.3.15"
+2026-12-05T01:50:03.3847444Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3847696Z checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
+2026-12-05T01:50:03.3847902Z dependencies = [
+2026-12-05T01:50:03.3848006Z  "libc",
+2026-12-05T01:50:03.3848102Z  "windows-sys",
+2026-12-05T01:50:03.3848207Z ]
+2026-12-05T01:50:03.3848255Z 
+2026-12-05T01:50:03.3848299Z [[package]]
+2026-12-05T01:50:03.3848405Z name = "find-msvc-tools"
+2026-12-05T01:50:03.3848523Z version = "0.1.17"
+2026-12-05T01:50:03.3848681Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3848936Z checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
+2026-12-05T01:50:03.3849096Z 
+2026-12-05T01:50:03.3849140Z [[package]]
+2026-12-05T01:50:03.3849248Z name = "fn-error-context"
+2026-12-05T01:50:03.3849365Z version = "0.2.1"
+2026-12-05T01:50:03.3849685Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3849933Z checksum = "2cd66269887534af4b0c3e3337404591daa8dc8b9b2b3db71f9523beb4bafb41"
+2026-12-05T01:50:03.3850131Z dependencies = [
+2026-12-05T01:50:03.3850238Z  "proc-macro2",
+2026-12-05T01:50:03.3850340Z  "quote",
+2026-12-05T01:50:03.3850436Z  "syn 2.0.119",
+2026-12-05T01:50:03.3850538Z ]
+2026-12-05T01:50:03.3850589Z 
+2026-12-05T01:50:03.3850629Z [[package]]
+2026-12-05T01:50:03.3850732Z name = "foreign-types"
+2026-12-05T01:50:03.3850845Z version = "0.3.2"
+2026-12-05T01:50:03.3850994Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3851243Z checksum = "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1"
+2026-12-05T01:50:03.3851454Z dependencies = [
+2026-12-05T01:50:03.3851565Z  "foreign-types-shared",
+2026-12-05T01:50:03.3851680Z ]
+2026-12-05T01:50:03.3851731Z 
+2026-12-05T01:50:03.3851776Z [[package]]
+2026-12-05T01:50:03.3851885Z name = "foreign-types-shared"
+2026-12-05T01:50:03.3852016Z version = "0.1.1"
+2026-12-05T01:50:03.3852169Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3852415Z checksum = "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b"
+2026-12-05T01:50:03.3852572Z 
+2026-12-05T01:50:03.3852612Z [[package]]
+2026-12-05T01:50:03.3852716Z name = "futures-core"
+2026-12-05T01:50:03.3852835Z version = "0.3.34"
+2026-12-05T01:50:03.3852987Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3853228Z checksum = "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
+2026-12-05T01:50:03.3853380Z 
+2026-12-05T01:50:03.3853424Z [[package]]
+2026-12-05T01:50:03.3853622Z name = "getrandom"
+2026-12-05T01:50:03.3853728Z version = "0.4.3"
+2026-12-05T01:50:03.3853882Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3854123Z checksum = "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099"
+2026-12-05T01:50:03.3854319Z dependencies = [
+2026-12-05T01:50:03.3854426Z  "cfg-if",
+2026-12-05T01:50:03.3854528Z  "libc",
+2026-12-05T01:50:03.3854623Z  "r-efi",
+2026-12-05T01:50:03.3854719Z  "rand_core",
+2026-12-05T01:50:03.3854817Z ]
+2026-12-05T01:50:03.3854867Z 
+2026-12-05T01:50:03.3854910Z [[package]]
+2026-12-05T01:50:03.3855007Z name = "hex"
+2026-12-05T01:50:03.3855111Z version = "0.4.3"
+2026-12-05T01:50:03.3855268Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3855516Z checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+2026-12-05T01:50:03.3855678Z 
+2026-12-05T01:50:03.3855718Z [[package]]
+2026-12-05T01:50:03.3855815Z name = "itoa"
+2026-12-05T01:50:03.3856000Z version = "1.0.19"
+2026-12-05T01:50:03.3856156Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3856400Z checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
+2026-12-05T01:50:03.3856552Z 
+2026-12-05T01:50:03.3856599Z [[package]]
+2026-12-05T01:50:03.3856699Z name = "jobserver"
+2026-12-05T01:50:03.3856805Z version = "0.1.35"
+2026-12-05T01:50:03.3856955Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3857203Z checksum = "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3"
+2026-12-05T01:50:03.3857404Z dependencies = [
+2026-12-05T01:50:03.3857509Z  "getrandom",
+2026-12-05T01:50:03.3857614Z  "libc",
+2026-12-05T01:50:03.3857707Z ]
+2026-12-05T01:50:03.3857758Z 
+2026-12-05T01:50:03.3857800Z [[package]]
+2026-12-05T01:50:03.3857897Z name = "libc"
+2026-12-05T01:50:03.3858000Z version = "0.2.191"
+2026-12-05T01:50:03.3858159Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3858406Z checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+2026-12-05T01:50:03.3858558Z 
+2026-12-05T01:50:03.3858596Z [[package]]
+2026-12-05T01:50:03.3858699Z name = "linux-raw-sys"
+2026-12-05T01:50:03.3858815Z version = "0.12.1"
+2026-12-05T01:50:03.3858965Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3859203Z checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+2026-12-05T01:50:03.3859347Z 
+2026-12-05T01:50:03.3859392Z [[package]]
+2026-12-05T01:50:03.3859665Z name = "log"
+2026-12-05T01:50:03.3859765Z version = "0.4.35"
+2026-12-05T01:50:03.3859913Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3860159Z checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
+2026-12-05T01:50:03.3860320Z 
+2026-12-05T01:50:03.3860359Z [[package]]
+2026-12-05T01:50:03.3860456Z name = "memchr"
+2026-12-05T01:50:03.3860565Z version = "2.8.3"
+2026-12-05T01:50:03.3860723Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3860978Z checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+2026-12-05T01:50:03.3861141Z 
+2026-12-05T01:50:03.3861187Z [[package]]
+2026-12-05T01:50:03.3861284Z name = "mio"
+2026-12-05T01:50:03.3861383Z version = "1.2.5"
+2026-12-05T01:50:03.3861535Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3861775Z checksum = "20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a"
+2026-12-05T01:50:03.3861969Z dependencies = [
+2026-12-05T01:50:03.3862071Z  "libc",
+2026-12-05T01:50:03.3862169Z  "wasi",
+2026-12-05T01:50:03.3862262Z  "windows-sys",
+2026-12-05T01:50:03.3862360Z ]
+2026-12-05T01:50:03.3862408Z 
+2026-12-05T01:50:03.3862451Z [[package]]
+2026-12-05T01:50:03.3862547Z name = "once_cell"
+2026-12-05T01:50:03.3862652Z version = "1.21.4"
+2026-12-05T01:50:03.3862805Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3863046Z checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+2026-12-05T01:50:03.3863296Z 
+2026-12-05T01:50:03.3863335Z [[package]]
+2026-12-05T01:50:03.3863428Z name = "openssl"
+2026-12-05T01:50:03.3863533Z version = "0.10.82"
+2026-12-05T01:50:03.3863684Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3863928Z checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
+2026-12-05T01:50:03.3864130Z dependencies = [
+2026-12-05T01:50:03.3864233Z  "bitflags",
+2026-12-05T01:50:03.3864331Z  "cfg-if",
+2026-12-05T01:50:03.3864429Z  "foreign-types",
+2026-12-05T01:50:03.3864530Z  "libc",
+2026-12-05T01:50:03.3864628Z  "openssl-macros",
+2026-12-05T01:50:03.3864733Z  "openssl-sys",
+2026-12-05T01:50:03.3864833Z ]
+2026-12-05T01:50:03.3864885Z 
+2026-12-05T01:50:03.3864925Z [[package]]
+2026-12-05T01:50:03.3865031Z name = "openssl-macros"
+2026-12-05T01:50:03.3865149Z version = "0.1.1"
+2026-12-05T01:50:03.3865407Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3865651Z checksum = "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c"
+2026-12-05T01:50:03.3865849Z dependencies = [
+2026-12-05T01:50:03.3865950Z  "proc-macro2",
+2026-12-05T01:50:03.3866050Z  "quote",
+2026-12-05T01:50:03.3866141Z  "syn 2.0.119",
+2026-12-05T01:50:03.3866238Z ]
+2026-12-05T01:50:03.3866292Z 
+2026-12-05T01:50:03.3866335Z [[package]]
+2026-12-05T01:50:03.3866435Z name = "openssl-sys"
+2026-12-05T01:50:03.3866551Z version = "0.9.118"
+2026-12-05T01:50:03.3866704Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3866948Z checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+2026-12-05T01:50:03.3867146Z dependencies = [
+2026-12-05T01:50:03.3867248Z  "cc",
+2026-12-05T01:50:03.3867341Z  "libc",
+2026-12-05T01:50:03.3867436Z  "pkg-config",
+2026-12-05T01:50:03.3867536Z  "vcpkg",
+2026-12-05T01:50:03.3867625Z ]
+2026-12-05T01:50:03.3867677Z 
+2026-12-05T01:50:03.3867715Z [[package]]
+2026-12-05T01:50:03.3867830Z name = "pin-project-lite"
+2026-12-05T01:50:03.3867956Z version = "0.2.19"
+2026-12-05T01:50:03.3868108Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3868354Z checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+2026-12-05T01:50:03.3868511Z 
+2026-12-05T01:50:03.3868554Z [[package]]
+2026-12-05T01:50:03.3868656Z name = "pkg-config"
+2026-12-05T01:50:03.3868760Z version = "0.3.34"
+2026-12-05T01:50:03.3868912Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3869152Z checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
+2026-12-05T01:50:03.3869306Z 
+2026-12-05T01:50:03.3869346Z [[package]]
+2026-12-05T01:50:03.3869449Z name = "proc-macro2"
+2026-12-05T01:50:03.3869739Z version = "1.0.107"
+2026-12-05T01:50:03.3869890Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3870131Z checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+2026-12-05T01:50:03.3870336Z dependencies = [
+2026-12-05T01:50:03.3870442Z  "unicode-ident",
+2026-12-05T01:50:03.3870542Z ]
+2026-12-05T01:50:03.3870597Z 
+2026-12-05T01:50:03.3870635Z [[package]]
+2026-12-05T01:50:03.3870733Z name = "quote"
+2026-12-05T01:50:03.3870836Z version = "1.0.47"
+2026-12-05T01:50:03.3870986Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3871236Z checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+2026-12-05T01:50:03.3871431Z dependencies = [
+2026-12-05T01:50:03.3871536Z  "proc-macro2",
+2026-12-05T01:50:03.3871635Z ]
+2026-12-05T01:50:03.3871684Z 
+2026-12-05T01:50:03.3871728Z [[package]]
+2026-12-05T01:50:03.3871828Z name = "r-efi"
+2026-12-05T01:50:03.3871930Z version = "6.0.0"
+2026-12-05T01:50:03.3872079Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3872319Z checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
+2026-12-05T01:50:03.3872474Z 
+2026-12-05T01:50:03.3872609Z [[package]]
+2026-12-05T01:50:03.3872707Z name = "rand"
+2026-12-05T01:50:03.3872808Z version = "0.10.4"
+2026-12-05T01:50:03.3872961Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3873206Z checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
+2026-12-05T01:50:03.3873404Z dependencies = [
+2026-12-05T01:50:03.3873507Z  "chacha20",
+2026-12-05T01:50:03.3873606Z  "getrandom",
+2026-12-05T01:50:03.3873706Z  "rand_core",
+2026-12-05T01:50:03.3873804Z ]
+2026-12-05T01:50:03.3873855Z 
+2026-12-05T01:50:03.3873897Z [[package]]
+2026-12-05T01:50:03.3873996Z name = "rand_core"
+2026-12-05T01:50:03.3874104Z version = "0.10.1"
+2026-12-05T01:50:03.3874254Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3874488Z checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
+2026-12-05T01:50:03.3874634Z 
+2026-12-05T01:50:03.3874678Z [[package]]
+2026-12-05T01:50:03.3874772Z name = "rustix"
+2026-12-05T01:50:03.3874957Z version = "1.1.6"
+2026-12-05T01:50:03.3875110Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3875356Z checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
+2026-12-05T01:50:03.3875555Z dependencies = [
+2026-12-05T01:50:03.3875661Z  "bitflags",
+2026-12-05T01:50:03.3875764Z  "errno",
+2026-12-05T01:50:03.3875853Z  "libc",
+2026-12-05T01:50:03.3875946Z  "linux-raw-sys",
+2026-12-05T01:50:03.3876048Z  "windows-sys",
+2026-12-05T01:50:03.3876151Z ]
+2026-12-05T01:50:03.3876199Z 
+2026-12-05T01:50:03.3876242Z [[package]]
+2026-12-05T01:50:03.3876337Z name = "serde"
+2026-12-05T01:50:03.3876440Z version = "1.0.229"
+2026-12-05T01:50:03.3876592Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3876839Z checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+2026-12-05T01:50:03.3877036Z dependencies = [
+2026-12-05T01:50:03.3877144Z  "serde_core",
+2026-12-05T01:50:03.3877246Z  "serde_derive",
+2026-12-05T01:50:03.3877349Z ]
+2026-12-05T01:50:03.3877397Z 
+2026-12-05T01:50:03.3877440Z [[package]]
+2026-12-05T01:50:03.3877537Z name = "serde_core"
+2026-12-05T01:50:03.3877641Z version = "1.0.229"
+2026-12-05T01:50:03.3877790Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3878031Z checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+2026-12-05T01:50:03.3878227Z dependencies = [
+2026-12-05T01:50:03.3878329Z  "serde_derive",
+2026-12-05T01:50:03.3878424Z ]
+2026-12-05T01:50:03.3878472Z 
+2026-12-05T01:50:03.3878513Z [[package]]
+2026-12-05T01:50:03.3878610Z name = "serde_derive"
+2026-12-05T01:50:03.3878719Z version = "1.0.229"
+2026-12-05T01:50:03.3878870Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3879112Z checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+2026-12-05T01:50:03.3879306Z dependencies = [
+2026-12-05T01:50:03.3879412Z  "proc-macro2",
+2026-12-05T01:50:03.3879632Z  "quote",
+2026-12-05T01:50:03.3879729Z  "syn 3.0.10",
+2026-12-05T01:50:03.3879828Z ]
+2026-12-05T01:50:03.3879879Z 
+2026-12-05T01:50:03.3879920Z [[package]]
+2026-12-05T01:50:03.3880024Z name = "serde_json"
+2026-12-05T01:50:03.3880135Z version = "1.0.154"
+2026-12-05T01:50:03.3880285Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3880526Z checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+2026-12-05T01:50:03.3880721Z dependencies = [
+2026-12-05T01:50:03.3880820Z  "itoa",
+2026-12-05T01:50:03.3880911Z  "memchr",
+2026-12-05T01:50:03.3881005Z  "serde",
+2026-12-05T01:50:03.3881098Z  "serde_core",
+2026-12-05T01:50:03.3881198Z  "zmij",
+2026-12-05T01:50:03.3881284Z ]
+2026-12-05T01:50:03.3881333Z 
+2026-12-05T01:50:03.3881374Z [[package]]
+2026-12-05T01:50:03.3881474Z name = "serde_repr"
+2026-12-05T01:50:03.3881585Z version = "0.1.21"
+2026-12-05T01:50:03.3881739Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3881985Z checksum = "8d3b1629de253c70a0508c3899572da79ca359fdab27c7920ff00406df418906"
+2026-12-05T01:50:03.3882281Z dependencies = [
+2026-12-05T01:50:03.3882388Z  "proc-macro2",
+2026-12-05T01:50:03.3882493Z  "quote",
+2026-12-05T01:50:03.3882590Z  "syn 3.0.10",
+2026-12-05T01:50:03.3882690Z ]
+2026-12-05T01:50:03.3882743Z 
+2026-12-05T01:50:03.3882782Z [[package]]
+2026-12-05T01:50:03.3882888Z name = "shlex"
+2026-12-05T01:50:03.3882992Z version = "2.0.1"
+2026-12-05T01:50:03.3883146Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3883394Z checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+2026-12-05T01:50:03.3883551Z 
+2026-12-05T01:50:03.3883598Z [[package]]
+2026-12-05T01:50:03.3883704Z name = "signal-hook-registry"
+2026-12-05T01:50:03.3883833Z version = "1.4.8"
+2026-12-05T01:50:03.3883988Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3884240Z checksum = "c4db69cba1110affc0e9f7bcd48bbf87b3f4fc7c61fc9155afd4c469eb3d6c1b"
+2026-12-05T01:50:03.3884523Z dependencies = [
+2026-12-05T01:50:03.3884635Z  "errno",
+2026-12-05T01:50:03.3884733Z  "libc",
+2026-12-05T01:50:03.3884825Z ]
+2026-12-05T01:50:03.3884874Z 
+2026-12-05T01:50:03.3884917Z [[package]]
+2026-12-05T01:50:03.3885015Z name = "syn"
+2026-12-05T01:50:03.3885117Z version = "2.0.119"
+2026-12-05T01:50:03.3885273Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3885514Z checksum = "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297"
+2026-12-05T01:50:03.3885708Z dependencies = [
+2026-12-05T01:50:03.3885813Z  "proc-macro2",
+2026-12-05T01:50:03.3885916Z  "quote",
+2026-12-05T01:50:03.3886018Z  "unicode-ident",
+2026-12-05T01:50:03.3886121Z ]
+2026-12-05T01:50:03.3886169Z 
+2026-12-05T01:50:03.3886212Z [[package]]
+2026-12-05T01:50:03.3886313Z name = "syn"
+2026-12-05T01:50:03.3886417Z version = "3.0.10"
+2026-12-05T01:50:03.3886571Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3886826Z checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+2026-12-05T01:50:03.3887032Z dependencies = [
+2026-12-05T01:50:03.3887138Z  "proc-macro2",
+2026-12-05T01:50:03.3887240Z  "quote",
+2026-12-05T01:50:03.3887338Z  "unicode-ident",
+2026-12-05T01:50:03.3887440Z ]
+2026-12-05T01:50:03.3887491Z 
+2026-12-05T01:50:03.3887535Z [[package]]
+2026-12-05T01:50:03.3887635Z name = "thiserror"
+2026-12-05T01:50:03.3887741Z version = "2.0.21"
+2026-12-05T01:50:03.3887896Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3888143Z checksum = "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+2026-12-05T01:50:03.3888343Z dependencies = [
+2026-12-05T01:50:03.3888450Z  "thiserror-impl",
+2026-12-05T01:50:03.3888556Z ]
+2026-12-05T01:50:03.3888609Z 
+2026-12-05T01:50:03.3888650Z [[package]]
+2026-12-05T01:50:03.3888756Z name = "thiserror-impl"
+2026-12-05T01:50:03.3888876Z version = "2.0.21"
+2026-12-05T01:50:03.3889030Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3889279Z checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+2026-12-05T01:50:03.3889602Z dependencies = [
+2026-12-05T01:50:03.3889717Z  "proc-macro2",
+2026-12-05T01:50:03.3889822Z  "quote",
+2026-12-05T01:50:03.3889918Z  "syn 3.0.10",
+2026-12-05T01:50:03.3890018Z ]
+2026-12-05T01:50:03.3890072Z 
+2026-12-05T01:50:03.3890112Z [[package]]
+2026-12-05T01:50:03.3890210Z name = "tokio"
+2026-12-05T01:50:03.3890315Z version = "1.54.1"
+2026-12-05T01:50:03.3890473Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3890716Z checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
+2026-12-05T01:50:03.3890915Z dependencies = [
+2026-12-05T01:50:03.3891019Z  "bytes",
+2026-12-05T01:50:03.3891115Z  "libc",
+2026-12-05T01:50:03.3891211Z  "mio",
+2026-12-05T01:50:03.3891317Z  "pin-project-lite",
+2026-12-05T01:50:03.3891436Z  "signal-hook-registry",
+2026-12-05T01:50:03.3891557Z  "tokio-macros",
+2026-12-05T01:50:03.3891662Z  "windows-sys",
+2026-12-05T01:50:03.3891858Z ]
+2026-12-05T01:50:03.3891913Z 
+2026-12-05T01:50:03.3891955Z [[package]]
+2026-12-05T01:50:03.3892057Z name = "tokio-macros"
+2026-12-05T01:50:03.3892169Z version = "2.7.2"
+2026-12-05T01:50:03.3892323Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3892565Z checksum = "78773a2a397f451582ce068015985c33193cf6dea8b74d2a639fe457b2f07b0e"
+2026-12-05T01:50:03.3892761Z dependencies = [
+2026-12-05T01:50:03.3892867Z  "proc-macro2",
+2026-12-05T01:50:03.3892968Z  "quote",
+2026-12-05T01:50:03.3893067Z  "syn 3.0.10",
+2026-12-05T01:50:03.3893163Z ]
+2026-12-05T01:50:03.3893216Z 
+2026-12-05T01:50:03.3893256Z [[package]]
+2026-12-05T01:50:03.3893361Z name = "tokio-stream"
+2026-12-05T01:50:03.3893473Z version = "0.1.19"
+2026-12-05T01:50:03.3893628Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3893871Z checksum = "a3d06f0b082ba57c26b79407372e57cf2a1e28124f78e9479fe80322cf53420b"
+2026-12-05T01:50:03.3894071Z dependencies = [
+2026-12-05T01:50:03.3894259Z  "futures-core",
+2026-12-05T01:50:03.3894372Z  "pin-project-lite",
+2026-12-05T01:50:03.3894482Z  "tokio",
+2026-12-05T01:50:03.3894574Z ]
+2026-12-05T01:50:03.3894629Z 
+2026-12-05T01:50:03.3894670Z [[package]]
+2026-12-05T01:50:03.3894775Z name = "unicode-ident"
+2026-12-05T01:50:03.3894892Z version = "1.0.27"
+2026-12-05T01:50:03.3895044Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3895288Z checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+2026-12-05T01:50:03.3895441Z 
+2026-12-05T01:50:03.3895485Z [[package]]
+2026-12-05T01:50:03.3895586Z name = "vcpkg"
+2026-12-05T01:50:03.3895688Z version = "0.2.15"
+2026-12-05T01:50:03.3895840Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3896087Z checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
+2026-12-05T01:50:03.3896276Z 
+2026-12-05T01:50:03.3896340Z [[package]]
+2026-12-05T01:50:03.3896443Z name = "wasi"
+2026-12-05T01:50:03.3896568Z version = "0.11.1+wasi-snapshot-preview1"
+2026-12-05T01:50:03.3896761Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3897015Z checksum = "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
+2026-12-05T01:50:03.3897173Z 
+2026-12-05T01:50:03.3897219Z [[package]]
+2026-12-05T01:50:03.3897321Z name = "windows-link"
+2026-12-05T01:50:03.3897435Z version = "0.2.1"
+2026-12-05T01:50:03.3897589Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3897828Z checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+2026-12-05T01:50:03.3897982Z 
+2026-12-05T01:50:03.3898023Z [[package]]
+2026-12-05T01:50:03.3898128Z name = "windows-sys"
+2026-12-05T01:50:03.3898243Z version = "0.61.2"
+2026-12-05T01:50:03.3898394Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3898636Z checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
+2026-12-05T01:50:03.3898840Z dependencies = [
+2026-12-05T01:50:03.3898945Z  "windows-link",
+2026-12-05T01:50:03.3899048Z ]
+2026-12-05T01:50:03.3899101Z 
+2026-12-05T01:50:03.3899143Z [[package]]
+2026-12-05T01:50:03.3899247Z name = "xxhash-rust"
+2026-12-05T01:50:03.3899358Z version = "0.8.21"
+2026-12-05T01:50:03.3899685Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3899938Z checksum = "40de123dbb523ebcc00d61ec01840ad192578afc378d859f3429caa38308fad5"
+2026-12-05T01:50:03.3900093Z 
+2026-12-05T01:50:03.3900137Z [[package]]
+2026-12-05T01:50:03.3900234Z name = "zerocopy"
+2026-12-05T01:50:03.3900338Z version = "0.8.66"
+2026-12-05T01:50:03.3900492Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3900736Z checksum = "cba8a86aee14fc8cc6c208af60854b3d4ab7185a9a369a12c648faa2716ff42a"
+2026-12-05T01:50:03.3900940Z dependencies = [
+2026-12-05T01:50:03.3901047Z  "zerocopy-derive",
+2026-12-05T01:50:03.3901152Z ]
+2026-12-05T01:50:03.3901207Z 
+2026-12-05T01:50:03.3901253Z [[package]]
+2026-12-05T01:50:03.3901453Z name = "zerocopy-derive"
+2026-12-05T01:50:03.3901570Z version = "0.8.66"
+2026-12-05T01:50:03.3901726Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3901971Z checksum = "f89bca3b96ceb3cfcb4572790402f977442270d252b9a8504ebc258760c55f94"
+2026-12-05T01:50:03.3902170Z dependencies = [
+2026-12-05T01:50:03.3902277Z  "proc-macro2",
+2026-12-05T01:50:03.3902378Z  "quote",
+2026-12-05T01:50:03.3902474Z  "syn 2.0.119",
+2026-12-05T01:50:03.3902574Z ]
+2026-12-05T01:50:03.3902627Z 
+2026-12-05T01:50:03.3902668Z [[package]]
+2026-12-05T01:50:03.3902770Z name = "zmij"
+2026-12-05T01:50:03.3902874Z version = "1.0.23"
+2026-12-05T01:50:03.3903029Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3903278Z checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+2026-12-05T01:50:03.3903435Z 
+2026-12-05T01:50:03.3903478Z [[package]]
+2026-12-05T01:50:03.3903577Z name = "zstd"
+2026-12-05T01:50:03.3903758Z version = "0.14.5"
+2026-12-05T01:50:03.3903915Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3904163Z checksum = "465cb081cac3a28a84ef547702dba1fe0f4a9f22e4e57a0b675ceee028c2af80"
+2026-12-05T01:50:03.3904362Z dependencies = [
+2026-12-05T01:50:03.3904468Z  "zstd-safe",
+2026-12-05T01:50:03.3904566Z ]
+2026-12-05T01:50:03.3904616Z 
+2026-12-05T01:50:03.3904660Z [[package]]
+2026-12-05T01:50:03.3904758Z name = "zstd-safe"
+2026-12-05T01:50:03.3904866Z version = "8.4.0"
+2026-12-05T01:50:03.3905018Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3905265Z checksum = "9b09bddd92c53b91833f4df03e0ea07e02d8367cfcd15a3b9acda94fc273f793"
+2026-12-05T01:50:03.3905464Z dependencies = [
+2026-12-05T01:50:03.3905570Z  "zstd-sys",
+2026-12-05T01:50:03.3905669Z ]
+2026-12-05T01:50:03.3905723Z 
+2026-12-05T01:50:03.3905763Z [[package]]
+2026-12-05T01:50:03.3905872Z name = "zstd-sys"
+2026-12-05T01:50:03.3905921Z version = "2.2.0+zstd.1.6.0"
+2026-12-05T01:50:03.3906025Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-05T01:50:03.3906137Z checksum = "c3f4089cda6dda4dc43c43dd9f8964140064fd2f752f3da46c3a483c3c175160"
+2026-12-05T01:50:03.3906186Z dependencies = [
+2026-12-05T01:50:03.3906224Z  "cc",
+2026-12-05T01:50:03.3906270Z  "pkg-config",
+2026-12-05T01:50:03.3906306Z ]
+2026-12-05T01:50:03.3906313Z 
+2026-12-05T01:50:03.3906539Z ##[endgroup]
+2026-12-05T01:50:03.3906724Z ##[group]composefs-authority-linux73/commands/00.stderr
+2026-12-05T01:50:03.3906728Z 
+2026-12-05T01:50:03.3906844Z ##[endgroup]
+2026-12-05T01:50:03.3907002Z ##[group]composefs-authority-linux73/commands/00.stdout
+2026-12-05T01:50:03.3907004Z 
+2026-12-05T01:50:03.3907141Z ##[endgroup]
+2026-12-05T01:50:03.3907300Z ##[group]composefs-authority-linux73/commands/01.stderr
+2026-12-05T01:50:03.3907303Z 
+2026-12-05T01:50:03.3907416Z ##[endgroup]
+2026-12-05T01:50:03.3907566Z ##[group]composefs-authority-linux73/commands/01.stdout
+2026-12-05T01:50:03.3907773Z {"passed":true,"ordinary_capture_refused":true,"native_transition_refused":true,"startup_owner_refused":true,"runtime_admitted":false}
+2026-12-05T01:50:03.3907780Z 
+2026-12-05T01:50:03.3907892Z ##[endgroup]
+2026-12-05T01:50:03.3908045Z ##[group]composefs-authority-linux73/commands/02.stderr
+2026-12-05T01:50:03.3908464Z Native Server build failed: Command '['/usr/local/bin/cmake', '--build', '/home/runner/work/_temp/composefs-vm-47463646466-1/server-startup-build/build', '--parallel', '4', '--target', 'darlingserver', 'server-startup-test']' returned non-zero exit status 2.
+2026-12-05T01:50:03.3908467Z 
+2026-12-05T01:50:03.3908582Z ##[endgroup]
+2026-12-05T01:50:03.3908728Z ##[group]composefs-authority-linux73/commands/02.stdout
+2026-12-05T01:50:03.3908730Z 
+2026-12-05T01:50:03.3908866Z ##[endgroup]
+2026-12-05T01:50:03.3980985Z Post job cleanup.
+2026-12-05T01:50:03.4498696Z [command]/usr/bin/git version
+2026-12-05T01:50:03.4537362Z git version 2.56.1
+2026-12-05T01:50:03.4563683Z Temporarily overriding HOME='/home/runner/work/_temp/0e484686-661e-4afb-b953-57dc5952ed78' before making global git config changes
+2026-12-05T01:50:03.4570304Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T01:50:03.4570742Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/darling/darling
+2026-12-05T01:50:03.4595883Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:50:03.4636285Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:50:03.4889579Z Entering 'src/external/bootstrap_cmds'
+2026-12-05T01:50:03.4944188Z Entering 'src/external/darlingserver'
+2026-12-05T01:50:03.4995318Z Entering 'src/external/libpthread'
+2026-12-05T01:50:03.5044236Z Entering 'src/external/xnu'
+2026-12-05T01:50:03.5117868Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:50:03.5145345Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:50:03.5390083Z Entering 'src/external/bootstrap_cmds'
+2026-12-05T01:50:03.5433614Z Entering 'src/external/darlingserver'
+2026-12-05T01:50:03.5481633Z Entering 'src/external/libpthread'
+2026-12-05T01:50:03.5527418Z Entering 'src/external/xnu'
+2026-12-05T01:50:03.5593300Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:50:03.5626527Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:50:03.5873113Z Entering 'src/external/bootstrap_cmds'
+2026-12-05T01:50:03.5891242Z file:/home/runner/work/darling/darling/.git/modules/src/external/bootstrap_cmds/config	remote.origin.url
+2026-12-05T01:50:03.5909587Z Entering 'src/external/darlingserver'
+2026-12-05T01:50:03.5926871Z file:/home/runner/work/darling/darling/.git/modules/src/external/darlingserver/config	remote.origin.url
+2026-12-05T01:50:03.5948668Z Entering 'src/external/libpthread'
+2026-12-05T01:50:03.5966297Z file:/home/runner/work/darling/darling/.git/modules/src/external/libpthread/config	remote.origin.url
+2026-12-05T01:50:03.5987093Z Entering 'src/external/xnu'
+2026-12-05T01:50:03.6004419Z file:/home/runner/work/darling/darling/.git/modules/src/external/xnu/config	remote.origin.url
+2026-12-05T01:50:03.6044513Z [command]/usr/bin/git config --file /home/runner/work/darling/darling/.git/modules/src/external/bootstrap_cmds/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:50:03.6076680Z [command]/usr/bin/git config --file /home/runner/work/darling/darling/.git/modules/src/external/darlingserver/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:50:03.6104549Z [command]/usr/bin/git config --file /home/runner/work/darling/darling/.git/modules/src/external/libpthread/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:50:03.6130189Z [command]/usr/bin/git config --file /home/runner/work/darling/darling/.git/modules/src/external/xnu/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:50:03.6279631Z Cleaning up orphan processes
+2026-12-05T01:50:03.6567357Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

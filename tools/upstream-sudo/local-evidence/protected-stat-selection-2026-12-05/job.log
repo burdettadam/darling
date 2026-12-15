@@ -1,0 +1,477 @@
+﻿2026-12-06T04:56:46.9805807Z Current runner version: '2.338.2'
+2026-12-06T04:56:46.9831845Z ##[group]Runner Image Provisioner
+2026-12-06T04:56:46.9833013Z Hosted Compute Agent
+2026-12-06T04:56:46.9833659Z Version: 20261111.635
+2026-12-06T04:56:46.9834319Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T04:56:46.9835117Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T04:56:46.9835885Z Worker ID: {b16553c1-0bc2-4d08-b932-358fbbd1b2ce}
+2026-12-06T04:56:46.9836688Z Region: northcentralus
+2026-12-06T04:56:46.9837330Z Cloud: Azure
+2026-12-06T04:56:46.9837904Z ##[endgroup]
+2026-12-06T04:56:46.9839416Z ##[group]Operating System
+2026-12-06T04:56:46.9840455Z Ubuntu
+2026-12-06T04:56:46.9841441Z 26.04.1
+2026-12-06T04:56:46.9842071Z LTS
+2026-12-06T04:56:46.9842619Z ##[endgroup]
+2026-12-06T04:56:46.9843236Z ##[group]Runner Image
+2026-12-06T04:56:46.9843964Z Image: ubuntu-26.04
+2026-12-06T04:56:46.9844646Z Version: 20261129.15.1
+2026-12-06T04:56:46.9846028Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T04:56:46.9847670Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T04:56:46.9848722Z ##[endgroup]
+2026-12-06T04:56:46.9849884Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T04:56:46.9852474Z Contents: read
+2026-12-06T04:56:46.9853099Z Metadata: read
+2026-12-06T04:56:46.9853800Z ##[endgroup]
+2026-12-06T04:56:46.9855923Z Secret source: Actions
+2026-12-06T04:56:46.9857030Z Cache mode: write
+2026-12-06T04:56:46.9857988Z Prepare workflow directory
+2026-12-06T04:56:47.0202928Z Prepare all required actions
+2026-12-06T04:56:47.0274094Z Getting action download info
+2026-12-06T04:56:47.2335963Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T04:56:47.4005949Z Complete job name: startup
+2026-12-06T04:56:47.5012912Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T04:56:47.5013941Z with:
+2026-12-06T04:56:47.5014435Z   persist-credentials: false
+2026-12-06T04:56:47.5014984Z   repository: burdettadam/darling
+2026-12-06T04:56:47.5019527Z   token: ***
+2026-12-06T04:56:47.5020224Z   ssh-strict: true
+2026-12-06T04:56:47.5020697Z   ssh-user: git
+2026-12-06T04:56:47.5021141Z   clean: true
+2026-12-06T04:56:47.5021612Z   sparse-checkout-cone-mode: true
+2026-12-06T04:56:47.5022151Z   fetch-depth: 1
+2026-12-06T04:56:47.5022602Z   fetch-tags: false
+2026-12-06T04:56:47.5023061Z   show-progress: true
+2026-12-06T04:56:47.5023522Z   lfs: false
+2026-12-06T04:56:47.5023950Z   submodules: false
+2026-12-06T04:56:47.5024455Z   set-safe-directory: true
+2026-12-06T04:56:47.5025076Z   allow-unsafe-pr-checkout: false
+2026-12-06T04:56:47.5025979Z ##[endgroup]
+2026-12-06T04:56:47.7130350Z Syncing repository: burdettadam/darling
+2026-12-06T04:56:47.7133399Z ##[group]Getting Git version info
+2026-12-06T04:56:47.7134564Z Working directory is '/home/runner/work/darling/darling'
+2026-12-06T04:56:47.7136167Z [command]/usr/bin/git version
+2026-12-06T04:56:47.7146487Z git version 2.56.1
+2026-12-06T04:56:47.7169049Z ##[endgroup]
+2026-12-06T04:56:47.7185410Z Temporarily overriding HOME='/home/runner/work/_temp/8a719c37-192b-4c98-8148-30af5eb140e3' before making global git config changes
+2026-12-06T04:56:47.7187652Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T04:56:47.7190805Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/darling/darling
+2026-12-06T04:56:47.7251050Z Deleting the contents of '/home/runner/work/darling/darling'
+2026-12-06T04:56:47.7254496Z ##[group]Initializing the repository
+2026-12-06T04:56:47.7260139Z [command]/usr/bin/git init /home/runner/work/darling/darling
+2026-12-06T04:56:47.7337400Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T04:56:47.7339472Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T04:56:47.7341206Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T04:56:47.7342732Z hint: call:
+2026-12-06T04:56:47.7343619Z hint:
+2026-12-06T04:56:47.7344522Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T04:56:47.7345288Z hint:
+2026-12-06T04:56:47.7345934Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T04:56:47.7346921Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T04:56:47.7347811Z hint:
+2026-12-06T04:56:47.7348526Z hint: 	git branch -m <name>
+2026-12-06T04:56:47.7349238Z hint:
+2026-12-06T04:56:47.7350082Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T04:56:47.7351173Z Initialized empty Git repository in /home/runner/work/darling/darling/.git/
+2026-12-06T04:56:47.7360996Z [command]/usr/bin/git remote add origin https://github.com/burdettadam/darling
+2026-12-06T04:56:47.7408677Z ##[endgroup]
+2026-12-06T04:56:47.7409713Z ##[group]Disabling automatic garbage collection
+2026-12-06T04:56:47.7413067Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T04:56:47.7451424Z ##[endgroup]
+2026-12-06T04:56:47.7452589Z ##[group]Setting up auth
+2026-12-06T04:56:47.7458095Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T04:56:47.7499398Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T04:56:47.7954059Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T04:56:47.7995007Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T04:56:47.8361627Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T04:56:47.8399914Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T04:56:47.8695174Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T04:56:47.8737582Z ##[endgroup]
+2026-12-06T04:56:47.8738854Z ##[group]Fetching the repository
+2026-12-06T04:56:47.8748678Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5984edd1c672473adbe6bba8ca7b802241aa1574:refs/remotes/origin/test/sudo-protected-stat-selection-native
+2026-12-06T04:56:50.4874659Z From https://github.com/burdettadam/darling
+2026-12-06T04:56:50.4876712Z  * [new ref]           5984edd1c672473adbe6bba8ca7b802241aa1574 -> origin/test/sudo-protected-stat-selection-native
+2026-12-06T04:56:50.4881635Z ##[endgroup]
+2026-12-06T04:56:50.4883375Z ##[group]Determining the checkout info
+2026-12-06T04:56:50.4884792Z ##[endgroup]
+2026-12-06T04:56:50.4889150Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T04:56:50.4942442Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T04:56:50.4975066Z ##[group]Checking out the ref
+2026-12-06T04:56:50.4980211Z [command]/usr/bin/git checkout --progress --force -B test/sudo-protected-stat-selection-native refs/remotes/origin/test/sudo-protected-stat-selection-native
+2026-12-06T04:56:51.5418022Z Updating files:  66% (24802/37472)
+2026-12-06T04:56:51.5549383Z Updating files:  67% (25107/37472)
+2026-12-06T04:56:51.5682130Z Updating files:  68% (25481/37472)
+2026-12-06T04:56:51.5809429Z Updating files:  69% (25856/37472)
+2026-12-06T04:56:51.5938343Z Updating files:  70% (26231/37472)
+2026-12-06T04:56:51.6081770Z Updating files:  71% (26606/37472)
+2026-12-06T04:56:51.6221132Z Updating files:  72% (26980/37472)
+2026-12-06T04:56:51.6344937Z Updating files:  73% (27355/37472)
+2026-12-06T04:56:51.6472981Z Updating files:  74% (27730/37472)
+2026-12-06T04:56:51.6600989Z Updating files:  75% (28104/37472)
+2026-12-06T04:56:51.6751707Z Updating files:  76% (28479/37472)
+2026-12-06T04:56:51.6926495Z Updating files:  77% (28854/37472)
+2026-12-06T04:56:51.7167273Z Updating files:  78% (29229/37472)
+2026-12-06T04:56:51.7406829Z Updating files:  79% (29603/37472)
+2026-12-06T04:56:51.7637376Z Updating files:  80% (29978/37472)
+2026-12-06T04:56:51.7886879Z Updating files:  81% (30353/37472)
+2026-12-06T04:56:51.8165634Z Updating files:  82% (30728/37472)
+2026-12-06T04:56:51.8511002Z Updating files:  83% (31102/37472)
+2026-12-06T04:56:51.8969395Z Updating files:  84% (31477/37472)
+2026-12-06T04:56:51.9269892Z Updating files:  85% (31852/37472)
+2026-12-06T04:56:51.9497492Z Updating files:  86% (32226/37472)
+2026-12-06T04:56:51.9831900Z Updating files:  87% (32601/37472)
+2026-12-06T04:56:52.0100636Z Updating files:  88% (32976/37472)
+2026-12-06T04:56:52.0384985Z Updating files:  89% (33351/37472)
+2026-12-06T04:56:52.0621722Z Updating files:  90% (33725/37472)
+2026-12-06T04:56:52.0865569Z Updating files:  91% (34100/37472)
+2026-12-06T04:56:52.1492331Z Updating files:  92% (34475/37472)
+2026-12-06T04:56:52.1953192Z Updating files:  93% (34849/37472)
+2026-12-06T04:56:52.2178013Z Updating files:  94% (35224/37472)
+2026-12-06T04:56:52.2386184Z Updating files:  95% (35599/37472)
+2026-12-06T04:56:52.2682322Z Updating files:  96% (35974/37472)
+2026-12-06T04:56:52.2970226Z Updating files:  97% (36348/37472)
+2026-12-06T04:56:52.3160724Z Updating files:  98% (36723/37472)
+2026-12-06T04:56:52.3399458Z Updating files:  99% (37098/37472)
+2026-12-06T04:56:52.3400134Z Updating files: 100% (37472/37472)
+2026-12-06T04:56:52.3400629Z Updating files: 100% (37472/37472), done.
+2026-12-06T04:56:52.3804630Z Switched to a new branch 'test/sudo-protected-stat-selection-native'
+2026-12-06T04:56:52.3809202Z branch 'test/sudo-protected-stat-selection-native' set up to track 'origin/test/sudo-protected-stat-selection-native'.
+2026-12-06T04:56:52.3875024Z ##[endgroup]
+2026-12-06T04:56:52.3923012Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T04:56:52.3949252Z 5984edd1c672473adbe6bba8ca7b802241aa1574
+2026-12-06T04:56:52.3958894Z ##[group]Removing auth
+2026-12-06T04:56:52.3962653Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T04:56:52.3994676Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T04:56:52.4365409Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T04:56:52.4392616Z http.https://github.com/.extraheader
+2026-12-06T04:56:52.4400433Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T04:56:52.4435488Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T04:56:52.4791692Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T04:56:52.4824441Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T04:56:52.5183190Z ##[endgroup]
+2026-12-06T04:56:52.5400988Z ##[group]Run set -euo pipefail
+2026-12-06T04:56:52.5401385Z [36;1mset -euo pipefail[0m
+2026-12-06T04:56:52.5401708Z [36;1m[[ "$RUNNER_ENVIRONMENT" == github-hosted ]][0m
+2026-12-06T04:56:52.5402336Z [36;1mgit config submodule.src/external/darlingserver.url https://github.com/burdettadam/darlingserver.git[0m
+2026-12-06T04:56:52.5403002Z [36;1mgit submodule update --init --depth 1 -- src/external/darlingserver[0m
+2026-12-06T04:56:52.5403632Z [36;1m[[ "$(git -C src/external/darlingserver rev-parse HEAD)" == "$(git rev-parse HEAD:src/external/darlingserver)" ]][0m
+2026-12-06T04:56:52.5404375Z [36;1mprintf 'Selected src/external/darlingserver at %s\n' "$(git -C src/external/darlingserver rev-parse HEAD)"[0m
+2026-12-06T04:56:52.5405176Z [36;1mgit -C src/external/darlingserver diff --exit-code HEAD[0m
+2026-12-06T04:56:52.5405530Z [36;1mgit diff --exit-code HEAD[0m
+2026-12-06T04:56:52.5446370Z shell: /usr/bin/bash -e {0}
+2026-12-06T04:56:52.5446659Z ##[endgroup]
+2026-12-06T04:56:52.5913842Z Cloning into '/home/runner/work/darling/darling/src/external/darlingserver'...
+2026-12-06T04:56:53.9676897Z From https://github.com/burdettadam/darlingserver
+2026-12-06T04:56:53.9677799Z  * branch            a6a931ac067edfd62706b9a4e71578edbe7be962 -> FETCH_HEAD
+2026-12-06T04:56:54.1991515Z Submodule path 'src/external/darlingserver': checked out 'a6a931ac067edfd62706b9a4e71578edbe7be962'
+2026-12-06T04:56:54.2068051Z Selected src/external/darlingserver at a6a931ac067edfd62706b9a4e71578edbe7be962
+2026-12-06T04:56:54.8175904Z ##[group]Run set -euo pipefail
+2026-12-06T04:56:54.8176255Z [36;1mset -euo pipefail[0m
+2026-12-06T04:56:54.8176517Z [36;1msudo -n apt-get update[0m
+2026-12-06T04:56:54.8176936Z [36;1msudo -n apt-get install -y --no-install-recommends gcc g++ python3 libssl-dev[0m
+2026-12-06T04:56:54.8214611Z shell: /usr/bin/bash -e {0}
+2026-12-06T04:56:54.8214888Z ##[endgroup]
+2026-12-06T04:56:54.9012255Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-06T04:56:54.9328805Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-06T04:56:54.9338772Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-06T04:56:54.9387644Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-06T04:56:54.9431705Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-06T04:56:54.9458954Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-06T04:56:54.9680856Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [184 kB]
+2026-12-06T04:56:54.9922681Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [961 kB]
+2026-12-06T04:56:54.9976658Z Get:16 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [199 kB]
+2026-12-06T04:56:55.0065730Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [213 kB]
+2026-12-06T04:56:55.0141052Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [440 kB]
+2026-12-06T04:56:55.0161027Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [142 kB]
+2026-12-06T04:56:55.0290966Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [690 kB]
+2026-12-06T04:56:55.0311242Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [142 kB]
+2026-12-06T04:56:55.0312733Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [29.7 kB]
+2026-12-06T04:56:55.0320409Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+2026-12-06T04:56:55.0350758Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [780 kB]
+2026-12-06T04:56:55.0378136Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [170 kB]
+2026-12-06T04:56:55.0837823Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [250 kB]
+2026-12-06T04:56:55.0893996Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [83.9 kB]
+2026-12-06T04:56:55.0918344Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [647 kB]
+2026-12-06T04:56:55.0960528Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+2026-12-06T04:56:55.0977976Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-06T04:56:55.0993675Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-06T04:56:58.4284791Z Fetched 5518 kB in 0s (11.5 MB/s)
+2026-12-06T04:56:59.1236239Z Reading package lists...
+2026-12-06T04:56:59.1574830Z Reading package lists...
+2026-12-06T04:56:59.3219223Z Building dependency tree...
+2026-12-06T04:56:59.3225962Z Reading state information...
+2026-12-06T04:56:59.3581559Z gcc is already the newest version (4:15.2.0-5ubuntu1).
+2026-12-06T04:56:59.3582169Z g++ is already the newest version (4:15.2.0-5ubuntu1).
+2026-12-06T04:56:59.3582721Z python3 is already the newest version (3.14.3-0ubuntu2).
+2026-12-06T04:56:59.4168479Z Solving dependencies...
+2026-12-06T04:56:59.5336078Z The following packages will be upgraded:
+2026-12-06T04:56:59.5337185Z   libssl-dev libssl3t64 openssl openssl-provider-legacy
+2026-12-06T04:56:59.5549679Z 4 upgraded, 0 newly installed, 0 to remove and 59 not upgraded.
+2026-12-06T04:56:59.5550526Z Need to get 6603 kB of archives.
+2026-12-06T04:56:59.5551061Z After this operation, 5120 B of additional disk space will be used.
+2026-12-06T04:56:59.5551710Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-06T04:56:59.5802890Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libssl-dev amd64 3.5.5-1ubuntu3.8 [2945 kB]
+2026-12-06T04:56:59.6021087Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 openssl-provider-legacy amd64 3.5.5-1ubuntu3.8 [40.4 kB]
+2026-12-06T04:56:59.6040262Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libssl3t64 amd64 3.5.5-1ubuntu3.8 [2374 kB]
+2026-12-06T04:56:59.6200704Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 openssl amd64 3.5.5-1ubuntu3.8 [1243 kB]
+2026-12-06T04:56:59.9355361Z Fetched 6603 kB in 0s (76.4 MB/s)
+2026-12-06T04:56:59.9808960Z (Reading database ... 
+2026-12-06T04:56:59.9809508Z (Reading database ... 5%
+2026-12-06T04:56:59.9809881Z (Reading database ... 10%
+2026-12-06T04:56:59.9810404Z (Reading database ... 15%
+2026-12-06T04:56:59.9810747Z (Reading database ... 20%
+2026-12-06T04:56:59.9811080Z (Reading database ... 25%
+2026-12-06T04:56:59.9811517Z (Reading database ... 30%
+2026-12-06T04:56:59.9811844Z (Reading database ... 35%
+2026-12-06T04:56:59.9812167Z (Reading database ... 40%
+2026-12-06T04:56:59.9812497Z (Reading database ... 45%
+2026-12-06T04:56:59.9812830Z (Reading database ... 50%
+2026-12-06T04:56:59.9972161Z (Reading database ... 55%
+2026-12-06T04:57:00.0332773Z (Reading database ... 60%
+2026-12-06T04:57:00.0486307Z (Reading database ... 65%
+2026-12-06T04:57:00.0875816Z (Reading database ... 70%
+2026-12-06T04:57:00.1169087Z (Reading database ... 75%
+2026-12-06T04:57:00.2328971Z (Reading database ... 80%
+2026-12-06T04:57:00.3767914Z (Reading database ... 85%
+2026-12-06T04:57:00.5335003Z (Reading database ... 90%
+2026-12-06T04:57:00.6858855Z (Reading database ... 95%
+2026-12-06T04:57:00.6859326Z (Reading database ... 100%
+2026-12-06T04:57:00.6859848Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-06T04:57:00.6909223Z Preparing to unpack .../libssl-dev_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-06T04:57:00.7423942Z Unpacking libssl-dev:amd64 (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-06T04:57:00.8727742Z Preparing to unpack .../openssl-provider-legacy_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-06T04:57:00.8745420Z Unpacking openssl-provider-legacy (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-06T04:57:00.9172495Z Setting up openssl-provider-legacy (3.5.5-1ubuntu3.8) ...
+2026-12-06T04:57:00.9515841Z (Reading database ... 
+2026-12-06T04:57:00.9516570Z (Reading database ... 5%
+2026-12-06T04:57:00.9516951Z (Reading database ... 10%
+2026-12-06T04:57:00.9517282Z (Reading database ... 15%
+2026-12-06T04:57:00.9517600Z (Reading database ... 20%
+2026-12-06T04:57:00.9517913Z (Reading database ... 25%
+2026-12-06T04:57:00.9518289Z (Reading database ... 30%
+2026-12-06T04:57:00.9518628Z (Reading database ... 35%
+2026-12-06T04:57:00.9518957Z (Reading database ... 40%
+2026-12-06T04:57:00.9519274Z (Reading database ... 45%
+2026-12-06T04:57:00.9519603Z (Reading database ... 50%
+2026-12-06T04:57:00.9574744Z (Reading database ... 55%
+2026-12-06T04:57:00.9630429Z (Reading database ... 60%
+2026-12-06T04:57:00.9652094Z (Reading database ... 65%
+2026-12-06T04:57:00.9673168Z (Reading database ... 70%
+2026-12-06T04:57:00.9796520Z (Reading database ... 75%
+2026-12-06T04:57:00.9824004Z (Reading database ... 80%
+2026-12-06T04:57:01.0003309Z (Reading database ... 85%
+2026-12-06T04:57:01.0033244Z (Reading database ... 90%
+2026-12-06T04:57:01.0305782Z (Reading database ... 95%
+2026-12-06T04:57:01.0306204Z (Reading database ... 100%
+2026-12-06T04:57:01.0306741Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-06T04:57:01.0352393Z Preparing to unpack .../libssl3t64_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-06T04:57:01.0440314Z Unpacking libssl3t64:amd64 (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-06T04:57:01.1190952Z Setting up libssl3t64:amd64 (3.5.5-1ubuntu3.8) ...
+2026-12-06T04:57:01.1529632Z (Reading database ... 
+2026-12-06T04:57:01.1530222Z (Reading database ... 5%
+2026-12-06T04:57:01.1530597Z (Reading database ... 10%
+2026-12-06T04:57:01.1530947Z (Reading database ... 15%
+2026-12-06T04:57:01.1531228Z (Reading database ... 20%
+2026-12-06T04:57:01.1531526Z (Reading database ... 25%
+2026-12-06T04:57:01.1531830Z (Reading database ... 30%
+2026-12-06T04:57:01.1532103Z (Reading database ... 35%
+2026-12-06T04:57:01.1532404Z (Reading database ... 40%
+2026-12-06T04:57:01.1532686Z (Reading database ... 45%
+2026-12-06T04:57:01.1532961Z (Reading database ... 50%
+2026-12-06T04:57:01.1585841Z (Reading database ... 55%
+2026-12-06T04:57:01.1636460Z (Reading database ... 60%
+2026-12-06T04:57:01.1657083Z (Reading database ... 65%
+2026-12-06T04:57:01.1677351Z (Reading database ... 70%
+2026-12-06T04:57:01.1800390Z (Reading database ... 75%
+2026-12-06T04:57:01.1827957Z (Reading database ... 80%
+2026-12-06T04:57:01.2007613Z (Reading database ... 85%
+2026-12-06T04:57:01.2037879Z (Reading database ... 90%
+2026-12-06T04:57:01.2303549Z (Reading database ... 95%
+2026-12-06T04:57:01.2303818Z (Reading database ... 100%
+2026-12-06T04:57:01.2304197Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-06T04:57:01.2347717Z Preparing to unpack .../openssl_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-06T04:57:01.2369590Z Unpacking openssl (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-06T04:57:01.3517288Z Setting up libssl-dev:amd64 (3.5.5-1ubuntu3.8) ...
+2026-12-06T04:57:01.3531942Z Setting up openssl (3.5.5-1ubuntu3.8) ...
+2026-12-06T04:57:01.3568168Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-06T04:57:01.3587721Z Not building database; man-db/auto-update is not 'true'.
+2026-12-06T04:57:01.3598070Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-06T04:57:01.8001822Z 
+2026-12-06T04:57:01.8002859Z Running kernel seems to be up-to-date.
+2026-12-06T04:57:01.8003186Z 
+2026-12-06T04:57:01.8008603Z Restarting services...
+2026-12-06T04:57:01.8771855Z  /etc/needrestart/restart.d/systemd-manager
+2026-12-06T04:57:02.7242612Z  /etc/needrestart/restart.d/systemd-user
+2026-12-06T04:57:02.7616791Z  systemctl restart packagekit.service php8.5-fpm.service ssh.service systemd-journald.service systemd-networkd.service systemd-resolved.service systemd-udevd.service udisks2.service
+2026-12-06T04:57:03.1198645Z 
+2026-12-06T04:57:03.1205884Z Service restarts being deferred:
+2026-12-06T04:57:03.1206281Z  systemctl restart hosted-compute-agent.service
+2026-12-06T04:57:03.1206646Z  systemctl restart networkd-dispatcher.service
+2026-12-06T04:57:03.1206967Z  systemctl restart systemd-logind.service
+2026-12-06T04:57:03.1207430Z  systemctl restart walinuxagent.service
+2026-12-06T04:57:03.1207717Z 
+2026-12-06T04:57:03.1207862Z No containers need to be restarted.
+2026-12-06T04:57:03.1208125Z 
+2026-12-06T04:57:03.1208313Z User sessions running outdated binaries:
+2026-12-06T04:57:03.1208762Z  runner @ user manager: (sd-pam)[1400]
+2026-12-06T04:57:03.1322512Z 
+2026-12-06T04:57:03.1323269Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-06T04:57:04.0978626Z ##[group]Run timeout -s KILL 90 python3 -I -B tests/composefs-installation-selection.py
+2026-12-06T04:57:04.0979549Z [36;1mtimeout -s KILL 90 python3 -I -B tests/composefs-installation-selection.py[0m
+2026-12-06T04:57:04.1015013Z shell: /usr/bin/bash -e {0}
+2026-12-06T04:57:04.1015276Z ##[endgroup]
+2026-12-06T04:57:04.4239405Z ..................
+2026-12-06T04:57:04.4239907Z ----------------------------------------------------------------------
+2026-12-06T04:57:04.4240599Z Ran 18 tests in 0.219s
+2026-12-06T04:57:04.4240820Z 
+2026-12-06T04:57:04.4240932Z OK
+2026-12-06T04:57:04.4468423Z ##[group]Run timeout -s KILL 120 sh src/external/darlingserver/tests/run-startup-composefs-selection.sh
+2026-12-06T04:57:04.4469205Z [36;1mtimeout -s KILL 120 sh src/external/darlingserver/tests/run-startup-composefs-selection.sh[0m
+2026-12-06T04:57:04.4505129Z shell: /usr/bin/bash -e {0}
+2026-12-06T04:57:04.4505399Z ##[endgroup]
+2026-12-06T04:57:08.4561141Z PASS: complete authored record retains policy, image, volume, helper and allowed launcher identity
+2026-12-06T04:57:08.4561949Z PASS: bounded JSON whitespace and final newline are accepted
+2026-12-06T04:57:08.4562606Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4563321Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4564011Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4564771Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4565601Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4566408Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4567212Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4568028Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4568666Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4569169Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4569663Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4570393Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4570900Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4571408Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4571926Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4572435Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4572966Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4573759Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4574548Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4575051Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4575545Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4576105Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4576884Z PASS: unsupported, incomplete or ambiguous record refuses without changing output
+2026-12-06T04:57:08.4577448Z PASS: empty, trailing or NUL record refuses
+2026-12-06T04:57:08.4577745Z PASS: empty, trailing or NUL record refuses
+2026-12-06T04:57:08.4578040Z PASS: empty, trailing or NUL record refuses
+2026-12-06T04:57:08.4578416Z PASS: complete record including trailing whitespace obeys fixed byte limit
+2026-12-06T04:57:08.4579077Z PASS: complete format-2 selection retains the explicit reporting identity and policy
+2026-12-06T04:57:08.4580108Z PASS: partial, ambiguous or out-of-range reporting selection leaves prior output unchanged
+2026-12-06T04:57:08.4580695Z PASS: partial, ambiguous or out-of-range reporting selection leaves prior output unchanged
+2026-12-06T04:57:08.4581255Z PASS: partial, ambiguous or out-of-range reporting selection leaves prior output unchanged
+2026-12-06T04:57:08.4581817Z PASS: partial, ambiguous or out-of-range reporting selection leaves prior output unchanged
+2026-12-06T04:57:08.4582542Z PASS: partial, ambiguous or out-of-range reporting selection leaves prior output unchanged
+2026-12-06T04:57:08.4583085Z PASS: partial, ambiguous or out-of-range reporting selection leaves prior output unchanged
+2026-12-06T04:57:08.4583617Z PASS: partial, ambiguous or out-of-range reporting selection leaves prior output unchanged
+2026-12-06T04:57:08.4584154Z PASS: partial, ambiguous or out-of-range reporting selection leaves prior output unchanged
+2026-12-06T04:57:08.4584690Z PASS: partial, ambiguous or out-of-range reporting selection leaves prior output unchanged
+2026-12-06T04:57:08.4585220Z PASS: partial, ambiguous or out-of-range reporting selection leaves prior output unchanged
+2026-12-06T04:57:08.4585751Z PASS: partial, ambiguous or out-of-range reporting selection leaves prior output unchanged
+2026-12-06T04:57:08.4586281Z PASS: partial, ambiguous or out-of-range reporting selection leaves prior output unchanged
+2026-12-06T04:57:08.4586815Z PASS: partial, ambiguous or out-of-range reporting selection leaves prior output unchanged
+2026-12-06T04:57:08.4587287Z PASS: positive signed 32-bit device upper bound is explicit
+2026-12-06T04:57:08.4587722Z PASS: format 1 stays compatible and does not invent a reporting assignment
+2026-12-06T04:57:08.4588191Z PASS: local installed-selection refusals use ordinary native identity
+2026-12-06T04:57:08.4588702Z PASS: ordinary caller cannot read a protected selector or repair native confinement
+2026-12-06T04:57:08.4589450Z PASS: noncanonical caller supplementary groups refuse before installation access
+2026-12-06T04:57:08.4590434Z PASS: noncanonical caller supplementary groups refuse before installation access
+2026-12-06T04:57:08.4591215Z PASS: noncanonical caller supplementary groups refuse before installation access
+2026-12-06T04:57:08.4591689Z PASS: configured installation path must be absolute and canonical
+2026-12-06T04:57:08.4592104Z PASS: configured installation path must be absolute and canonical
+2026-12-06T04:57:08.4592523Z PASS: configured installation path must be absolute and canonical
+2026-12-06T04:57:08.4592923Z PASS: configured installation path must be absolute and canonical
+2026-12-06T04:57:08.4593319Z PASS: root cannot be selected as final native launcher identity
+2026-12-06T04:57:08.4593684Z PASS: create bounded native helper hash input
+2026-12-06T04:57:08.4594058Z PASS: held-descriptor hash matches published SHA-256 abc vector
+2026-12-06T04:57:08.4594519Z PASS: different helper bytes cannot satisfy authored helper identity
+2026-12-06T04:57:08.4594987Z PASS: local controls retire input and never manufacture captured authority
+2026-12-06T04:57:08.4595375Z 59 installed selection checks passed
+2026-12-06T04:57:08.4634350Z ##[group]Run timeout -s KILL 90 sh src/external/darlingserver/tests/run-startup-composefs-generation.sh
+2026-12-06T04:57:08.4635102Z [36;1mtimeout -s KILL 90 sh src/external/darlingserver/tests/run-startup-composefs-generation.sh[0m
+2026-12-06T04:57:08.4670218Z shell: /usr/bin/bash -e {0}
+2026-12-06T04:57:08.4670490Z ##[endgroup]
+2026-12-06T04:57:09.1524112Z PASS: model owner tests require ordinary native IDs
+2026-12-06T04:57:09.1524672Z PASS: initial ordinary dumpability
+2026-12-06T04:57:09.1525067Z PASS: empty handoff does not inspect or change native confinement
+2026-12-06T04:57:09.1525837Z PASS: empty pre-worker handoff cannot create authority or repair dumpability
+2026-12-06T04:57:09.1526640Z PASS: preflight refusal from fixed factory preserves empty startup owner
+2026-12-06T04:57:09.1527271Z PASS: establish model capsule confinement before capture
+2026-12-06T04:57:09.1527948Z PASS: actual owner accepts successful complete model transaction
+2026-12-06T04:57:09.1528533Z PASS: owner retains independent selection after caller input changes
+2026-12-06T04:57:09.1529244Z PASS: occupied output refuses replacement before invoking native factory
+2026-12-06T04:57:09.1530148Z PASS: selection mismatch clears lookup output and retains owner
+2026-12-06T04:57:09.1530861Z PASS: pre-worker transfer refuses altered selection without consuming it
+2026-12-06T04:57:09.1531574Z PASS: selection mismatch cannot reach the shared authority constructor
+2026-12-06T04:57:09.1531963Z PASS: revoke model native confinement
+2026-12-06T04:57:09.1532313Z PASS: owner refuses changed confinement without repairing dumpability
+2026-12-06T04:57:09.1532750Z PASS: pre-worker validation refuses changed native confinement
+2026-12-06T04:57:09.1533122Z PASS: restore explicit model fixture confinement
+2026-12-06T04:57:09.1533592Z PASS: pre-worker transfer moves the exact completed owner without duplicating its descriptor
+2026-12-06T04:57:09.1534095Z PASS: fork explicit model PID confinement control
+2026-12-06T04:57:09.1534542Z PASS: forked model owner refuses a different capture PID while parent remains usable
+2026-12-06T04:57:09.1535088Z PASS: shared authority refusal preserves both owners and does not publish reporting
+2026-12-06T04:57:09.1535721Z PASS: successful consuming continuation preserves exact capability and explicitly selected reporting values
+2026-12-06T04:57:09.1536334Z PASS: consumed owner exposes no stale capability and cannot join twice
+2026-12-06T04:57:09.1536781Z PASS: final authority retirement closes the model root descriptor
+2026-12-06T04:57:09.1537196Z PASS: fork terminal post-transaction handoff failure control
+2026-12-06T04:57:09.1537703Z PASS: a failed post-transaction typed handoff terminates instead of returning to legacy startup
+2026-12-06T04:57:09.1538309Z PASS: 25 startup Composefs ownership checks; explicit model capsule and authority only
+2026-12-06T04:57:09.1587550Z ##[group]Run timeout -s KILL 180 sh src/external/darlingserver/tests/run-startup-filesystem.sh
+2026-12-06T04:57:09.1588228Z [36;1mtimeout -s KILL 180 sh src/external/darlingserver/tests/run-startup-filesystem.sh[0m
+2026-12-06T04:57:09.1622846Z shell: /usr/bin/bash -e {0}
+2026-12-06T04:57:09.1623117Z ##[endgroup]
+2026-12-06T04:57:29.8175154Z PASS: actual ordinary catalog remains valid untrusted declaration input
+2026-12-06T04:57:29.8176051Z PASS: explicit guest values are preserved separately from native ownership
+2026-12-06T04:57:29.8176697Z PASS: production reader refuses caller-owned ordinary catalog ancestry
+2026-12-06T04:57:29.8177250Z PASS: server startup preserves the real legacy declaration result without admitting authority
+2026-12-06T04:57:29.8178193Z PASS: startup moves the exact legacy pair without extra retained descriptors
+2026-12-06T04:57:29.8178806Z PASS: legacy declarations supply neither a selected Process context nor initial identity
+2026-12-06T04:57:29.8179583Z PASS: an absent protected capsule stays absent through the owner
+2026-12-06T04:57:29.8180388Z PASS: move construction retires the old owner without duplicating retained state
+2026-12-06T04:57:29.8181105Z PASS: move assignment preserves only the selected source owner's directory pair
+2026-12-06T04:57:29.8181705Z PASS: self-move preserves the live startup owner
+2026-12-06T04:57:29.8182304Z PASS: final startup owner retirement releases both legacy directory references
+2026-12-06T04:57:29.8182948Z PASS: ordinary reader and ownership controls retire every descriptor
+2026-12-06T04:57:29.8183607Z PASS: unregistered startup remains explicit and does not open a catalog pathname
+2026-12-06T04:57:29.8184301Z PASS: unregistered startup remains explicit and does not open a catalog pathname
+2026-12-06T04:57:29.8184946Z PASS: unregistered startup remains explicit and does not open a catalog pathname
+2026-12-06T04:57:29.8185464Z PASS: legacy selection refuses a guarded selected child without consuming its lifetime
+2026-12-06T04:57:29.8186296Z PASS: refused child remains owned and is reaped through the original guard
+2026-12-06T04:57:29.8186796Z PASS: all actual descriptors retire without global guest authority activation
+2026-12-06T04:57:29.8187199Z 18 startup filesystem checks passed
+2026-12-06T04:57:29.8274992Z ##[group]Run set -euo pipefail
+2026-12-06T04:57:29.8275325Z [36;1mset -euo pipefail[0m
+2026-12-06T04:57:29.8275955Z [36;1m[[ "$SOURCE_OUTCOME" == success && "$PUBLISHER_OUTCOME" == success && "$PARSER_OUTCOME" == success && "$OWNER_OUTCOME" == success && "$STARTUP_OUTCOME" == success ]][0m
+2026-12-06T04:57:29.8276634Z [36;1mgit diff --exit-code HEAD[0m
+2026-12-06T04:57:29.8277168Z [36;1m[[ "$(git -C src/external/darlingserver rev-parse HEAD)" == "$(git rev-parse HEAD:src/external/darlingserver)" ]][0m
+2026-12-06T04:57:29.8277747Z [36;1mgit -C src/external/darlingserver diff --exit-code HEAD[0m
+2026-12-06T04:57:29.8312453Z shell: /usr/bin/bash -e {0}
+2026-12-06T04:57:29.8312713Z env:
+2026-12-06T04:57:29.8312932Z   SOURCE_OUTCOME: success
+2026-12-06T04:57:29.8313185Z   PUBLISHER_OUTCOME: success
+2026-12-06T04:57:29.8313426Z   PARSER_OUTCOME: success
+2026-12-06T04:57:29.8313663Z   OWNER_OUTCOME: success
+2026-12-06T04:57:29.8313897Z   STARTUP_OUTCOME: success
+2026-12-06T04:57:29.8314165Z ##[endgroup]
+2026-12-06T04:57:30.3461801Z Post job cleanup.
+2026-12-06T04:57:30.4371134Z [command]/usr/bin/git version
+2026-12-06T04:57:30.4400584Z git version 2.56.1
+2026-12-06T04:57:30.4442336Z Temporarily overriding HOME='/home/runner/work/_temp/1d8a4fd6-fb3b-463a-8298-4eaee0ca1837' before making global git config changes
+2026-12-06T04:57:30.4443792Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T04:57:30.4447719Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/darling/darling
+2026-12-06T04:57:30.4490848Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T04:57:30.4529800Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T04:57:30.4940932Z Entering 'src/external/darlingserver'
+2026-12-06T04:57:30.5027655Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T04:57:30.5077744Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T04:57:30.5469182Z Entering 'src/external/darlingserver'
+2026-12-06T04:57:30.5558840Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T04:57:30.5595727Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T04:57:30.5934599Z Entering 'src/external/darlingserver'
+2026-12-06T04:57:30.5961071Z file:/home/runner/work/darling/darling/.git/modules/src/external/darlingserver/config	remote.origin.url
+2026-12-06T04:57:30.6018304Z [command]/usr/bin/git config --file /home/runner/work/darling/darling/.git/modules/src/external/darlingserver/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T04:57:30.6216191Z Cleaning up orphan processes
+2026-12-06T04:57:30.6688365Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

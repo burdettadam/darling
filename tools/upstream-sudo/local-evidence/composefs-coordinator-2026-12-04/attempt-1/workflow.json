@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "repository": "burdettadam/darling",
+  "run_id": 47443062762,
+  "run_attempt": 1,
+  "workflow": "Composefs authority on Linux 7.3",
+  "url": "https://github.com/burdettadam/darling/actions/runs/47443062762",
+  "head_branch": "test/sudo-composefs-authority-linux73",
+  "head_sha": "94c4cb1aa6da03b068c53ffaf4d32dcb3bb45c1c",
+  "head_tree": "bc09abd0de2426aa7d08a2d6470d2b5aa864874f",
+  "server_commit": "6d1fc484d19184afdd87e8ececa3ca3bdf460002",
+  "server_tree": "f0da9c3b2cc43e69b6ecb0dde05730de8f74047c",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-12-04T23:00:15Z",
+  "updated_at": "2026-12-04T23:02:14Z",
+  "jobs": [
+    {
+      "id": 145425514544,
+      "name": "linux73_composefs_authority",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 47443062762,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Initialize the exact Darling server gitlink",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Prepare the fixed VM and C++ and Rust build tools",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Check VM contracts and the copied C++ runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run Composefs authority and protected startup coordinator investigations",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 6
+        },
+        {
+          "name": "Preserve build, VM and authority evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ]
+}

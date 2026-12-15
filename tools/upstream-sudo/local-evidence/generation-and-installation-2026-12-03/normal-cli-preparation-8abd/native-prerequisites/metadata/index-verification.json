@@ -1,0 +1,11 @@
+{
+  "source": "https://deb.debian.org/debian/dists/trixie/InRelease",
+  "packages_url": "https://deb.debian.org/debian/dists/trixie/main/binary-amd64/Packages.xz",
+  "packages_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "packages_bytes": 9679304,
+  "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+  "transport": "HTTPS",
+  "release_signature_verified": false,
+  "signature_limit": "No gpgv executable available",
+  "selection": "Native build prerequisites for isolated extraction; no maintainer scripts or system installation"
+}

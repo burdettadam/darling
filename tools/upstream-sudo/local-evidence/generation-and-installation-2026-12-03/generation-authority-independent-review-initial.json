@@ -1,0 +1,192 @@
+{
+  "decision": "changes-required",
+  "evidence_verification": {
+    "before_after_equal": true,
+    "broad_tests_rerun_by_reviewer": false,
+    "changed_sources_and_saved_copies": 13,
+    "logs_rehashed": 13,
+    "selected_source_inputs": 20,
+    "unchanged_dependencies_compared_to_exact_git_predecessor": 17
+  },
+  "findings": [
+    {
+      "blocking": true,
+      "evidence": "The retained callback invokes input->verify() directly; verify() allocates names vectors and strings. closeState is set to FailedBeforeRename before publication and updated only when post-publication verification returns an error or completes. perform() catches bad_alloc without changing closeState.",
+      "focused_regression": "Arm a one-shot allocation failure from the existing RecordRenamed fault hook during close. Require -ENOMEM, Poisoned, IndeterminateAfterRename, and retention of the already replaced clean snapshot; prove the old frozen candidate fails the status assertion.",
+      "function": "FilesystemAuthority::close",
+      "id": "R1",
+      "issue": "After successful clean Store::publish(next), the new revalidateImage callback can throw std::bad_alloc. perform() catches and poisons, but closeState remains FailedBeforeRename although record replacement already occurred. Explicit returned errors correctly set IndeterminateAfterRename; thrown allocation failure does not.",
+      "observed_failure_type": "independent source review; not claimed as an executed failing test",
+      "path": "src/filesystem-authority.cpp",
+      "requested_change": "Record IndeterminateAfterRename immediately after successful clean Store::publish before any allocating post-publication verification, then assign Confirmed only after verification completes; alternatively convert all verifier allocation failures into ordinary error returns before this boundary.",
+      "severity": "medium"
+    }
+  ],
+  "kind": "darling-generation-authority-independent-review",
+  "limits": [
+    "Ordinary native owners can still mutate payloads between observations; no concurrent-writer exclusion, continuous hash validation or protected runtime admission is claimed.",
+    "The joined CTest requires the enclosing Darling checkout and actual publisher.",
+    "The earlier missing-toolchain assessment is historical; parent reports isolated tools and top-level sources now acquired, with nested/LFS closure still in progress."
+  ],
+  "observed_validation": {
+    "authority": {
+      "log": "filesystem-authority-regression.log",
+      "passed": 204,
+      "total": 204
+    },
+    "final_joined_asan_ubsan": {
+      "compiled_assertions": 67,
+      "leak_detection": false,
+      "log": "sanitized-final.log",
+      "python_cases": 43
+    },
+    "final_joined_ctest": {
+      "compiled_assertions": 67,
+      "ctest_passed": 1,
+      "ctest_total": 1,
+      "log": "ctest-final.log",
+      "python_cases": 43
+    },
+    "mutations": {
+      "log": "filesystem-path-mutations-regression.log",
+      "passed": 143,
+      "total": 143
+    },
+    "path": {
+      "log": "filesystem-path-regression.log",
+      "passed": 157,
+      "total": 157
+    },
+    "profiles": {
+      "log": "filesystem-identity-profile-regression.log",
+      "passed": 104,
+      "total": 104
+    },
+    "shared_parser": {
+      "log": "shared-parser-regression.log",
+      "passed": 272,
+      "total": 272
+    }
+  },
+  "other_review_conclusions": [
+    "Strict format-1 schema matches the actual Python publisher, with explicit development-only admission, fixed false qualification claims, exact envelope/catalog/payload/root/alias binding and exact physical namespace.",
+    "The shared parser extraction preserves ten helper bodies byte-for-byte; its object reader only adds a key-length parameter retaining default32. Existing public parsing behavior is unchanged.",
+    "Pinned read-only/O_PATH objects, live native identity/mount observations, exact named leaves and retained expected authority keys bind the constructor to its captured tree; no alternate tree parameter exists.",
+    "Input and metadata byte bounds, sorted path and component bounds, non-overlapping regular aliases, exact native link counts, payload sizes and the tighter unique-object/edge caps are explicit. Partial descriptor capture is RAII-managed; actual exhaustion controls preserve the prior output.",
+    "The typed route fixes readOnly true, retains its input lifetime, preserves explicit handle profile selection without fallback, and remains fresh-only with production activation EOPNOTSUPP.",
+    "Initial publication failures expose no fresh authority and retain observed checkpoint state. Typed resume is absent because the exact manifest digest is not persisted; generic resume is explicitly outside the typed binding contract.",
+    "Production target includes the five new dependent source units and already supplies C++17, pthread, internal includes and OpenSSL Crypto. The joined CMake target compiled/linked those implementation dependencies; a complete normal server build is not claimed by this review."
+  ],
+  "reviewed_author_summary": {
+    "path": "/workspace/scratch/77906fa79d60/generation-authority-evidence/summary.json",
+    "sha256": "53a2ac1e69f957c01f4a0bb6fc51b632ceaeb767cc7520775b64e349c739f1b3"
+  },
+  "reviewed_changed_files": [
+    {
+      "git_blob": "e569d692deef50c8d133d92214c293aeb2b82612",
+      "path": "CMakeLists.txt",
+      "repository": "server",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/CMakeLists.txt",
+      "sha256": "d83c4de3e54dfeebe160e705386ca21feade1176d5d94e8f1608f4d8c7bea834",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/CMakeLists.txt"
+    },
+    {
+      "git_blob": "62841ef090f11b37ce6699f595ac9c8ff7ffecb8",
+      "path": "internal-include/darlingserver/filesystem-authority.hpp",
+      "repository": "server",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/internal-include/darlingserver/filesystem-authority.hpp",
+      "sha256": "98185f1fc39db33d0302392468212570624ee0e710da95e6faf58c5b5f17c1d1",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/filesystem-authority.hpp"
+    },
+    {
+      "git_blob": "a8c8e3cd0248b80f25071437b1e547c942eeb0f8",
+      "path": "internal-include/darlingserver/image-generation.hpp",
+      "repository": "server",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/internal-include/darlingserver/image-generation.hpp",
+      "sha256": "8532f138ad383f7a14a03e8c6e9b1609adc70ea8b6588a75b172c921aaf90631",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/image-generation.hpp"
+    },
+    {
+      "git_blob": "98c979711d7bbd8378109e577fc36da5d919ffb5",
+      "path": "internal-include/darlingserver/metadata-parser.hpp",
+      "repository": "server",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/internal-include/darlingserver/metadata-parser.hpp",
+      "sha256": "53167c6f3b1e98c2b81a1a0139680530893ca0b10021b304ce88118ea7a2c5cb",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/internal-include/darlingserver/metadata-parser.hpp"
+    },
+    {
+      "git_blob": "ccb1a40b252ac8ab9db374265ffd7302dc815af1",
+      "path": "src/filesystem-authority.cpp",
+      "repository": "server",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/src/filesystem-authority.cpp",
+      "sha256": "d4a58833d417433716961f645ba91eab39a6a8d5bad0d9b76f11cc92545a28cd",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/filesystem-authority.cpp"
+    },
+    {
+      "git_blob": "70a5a996d0fdd98a6e50520cedc0e7967373dace",
+      "path": "src/guest-metadata.cpp",
+      "repository": "server",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/src/guest-metadata.cpp",
+      "sha256": "779930b15180c23959d113b8cb3707d289168927e0192c70068d6f71abdb86a2",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/guest-metadata.cpp"
+    },
+    {
+      "git_blob": "a6bff0269f27f5597e4b7b4e8ac4e826878fd982",
+      "path": "src/image-generation.cpp",
+      "repository": "server",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/src/image-generation.cpp",
+      "sha256": "760e7bb2de64f5fa366d842e97e7dc3950ee87328bbeca4b220d172982c6372a",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/src/image-generation.cpp"
+    },
+    {
+      "git_blob": "bd6b04b61f3aba3234bbf7f0d7a3ec0d5b59a02b",
+      "path": "tests/CMakeLists.txt",
+      "repository": "server",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/tests/CMakeLists.txt",
+      "sha256": "8743fea1b33759a9230a59681574221adbda858ab6fe937aebca776dc92ca741",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/CMakeLists.txt"
+    },
+    {
+      "git_blob": "a1f0c44ecb61a9837ba7575eba927a83d1d3eb9e",
+      "path": "tests/host/image_generation_authority_test.cpp",
+      "repository": "server",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/tests/host/image_generation_authority_test.cpp",
+      "sha256": "89c8cf5a54de5c3f0e579ca53d1d86094f16d722e1864fb9f1dc35e22ce22a3f",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/image_generation_authority_test.cpp"
+    },
+    {
+      "git_blob": "58343a04c14bd9080b253d72e385053648c847e3",
+      "path": "tests/run-host.sh",
+      "repository": "server",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/tests/run-host.sh",
+      "sha256": "c95929a176310f2032d8989046d5c81cd0c017a066536acb30ced2d60eb693b9",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-host.sh"
+    },
+    {
+      "git_blob": "904e376ccdba8ebb85dcdb18c25e2fa29ca386cf",
+      "path": "tests/run-image-generation-authority.sh",
+      "repository": "server",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/tests/run-image-generation-authority.sh",
+      "sha256": "dd871941ae1e3b6595410861e78fec05628b31b427d1a149bb3e77284226c745",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/run-image-generation-authority.sh"
+    },
+    {
+      "git_blob": "300ee63de916f2845c5f45eafb7123b85680d568",
+      "path": "tests/image-generation-authority.md",
+      "repository": "server",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/server/tests/image-generation-authority.md",
+      "sha256": "0f469c298c1995f8b57de21767f87b8249a4f1255fb70b48bde036ace0e50098",
+      "source": "/workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/image-generation-authority.md"
+    },
+    {
+      "git_blob": "450165bc442040d4f6fef32a3d250de9522d02c5",
+      "path": "tests/image-generation-authority.py",
+      "repository": "root",
+      "saved": "/workspace/scratch/77906fa79d60/generation-authority-evidence/final-candidate/root/tests/image-generation-authority.py",
+      "sha256": "9d1bd34aa1ab78048b6da6d1d4117d3a3ba998ce6ac0204e7fbc9d230d40b91d",
+      "source": "/workspace/scratch/8c7f57c41726/darling/tests/image-generation-authority.py"
+    }
+  ],
+  "reviewer_mutations": "This review receipt only; no production/test/index edits, commits, publication, hosted CI, held-unit inspection or privileged operations.",
+  "server_predecessor": "a85ae965e85aa9d0b51a2e7c94090b11b15803a5"
+}

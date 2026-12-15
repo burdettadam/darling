@@ -1,0 +1,37 @@
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/src/lock.c:75:10: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   75 | uint32_t cmpxchg_wrapper_u32(_Atomic uint32_t* atom, uint32_t expected, uint32_t desired) {
+      |          ^~~~~~~~~~~~~~~~~~~
+In file included from /workspace/scratch/8c7f57c41726/darling/src/libsimple/src/lock.c:5:
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:83:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   83 | static void libsimple_condvar_init(libsimple_condvar_t* condvar) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:60:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   60 | static void libsimple_rwlock_init(libsimple_rwlock_t* rwlock) {
+      |             ^~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:43:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   43 | static void libsimple_once_init(libsimple_once_t* once) {
+      |             ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:22:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   22 | static void libsimple_lock_init(libsimple_lock_t* lock) {
+      |             ^~~~~~~~~~~~~~~~~~~
+In file included from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/microthread_stubs.hpp:26,
+                 from /workspace/scratch/8c7f57c41726/darling/src/external/darlingserver/tests/host/ordinary_lifetime_scheduler_test.cpp:11:
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:83:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   83 | static void libsimple_condvar_init(libsimple_condvar_t* condvar) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:60:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   60 | static void libsimple_rwlock_init(libsimple_rwlock_t* rwlock) {
+      |             ^~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:43:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   43 | static void libsimple_once_init(libsimple_once_t* once) {
+      |             ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/8c7f57c41726/darling/src/libsimple/include/libsimple/lock.h:22:13: warning: ‘always_inline’ function might not be inlinable unless also declared ‘inline’ [-Wattributes]
+   22 | static void libsimple_lock_init(libsimple_lock_t* lock) {
+      |             ^~~~~~~~~~~~~~~~~~~
+PASS call completion cannot release the native pointer while the dying callback still uses it (child=0)
+PASS a deactivated call's running scheduler retains native state through native exit and then releases once (child=0)
+PASS scheduler exit posts the deferred primary release with every C++ allocation denied (child=0)
+PASS an impersonation already in progress at death retains native state until target exit (child=0)
+PASS scoped impersonation preserves public deferral while posting its now-safe deferred primary release (child=0)
+PASS bootstrap fallback refusal preserves ownership and a retried release is submitted only once (child=0)
+ORDINARY_LIFETIME_SCHEDULER_RESULT checks=6 failures=0

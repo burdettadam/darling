@@ -1,0 +1,60 @@
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp.dir/openssh/sftp.c.o
+[ 99%] Built target sftp-server
+[ 99%] Building C object src/external/openssh/CMakeFiles/sshd-keygen-wrapper.dir/sshd-keygen-wrapper.c.o
+[ 99%] Linking C executable sshd-keygen-wrapper
+[ 99%] Built target sshd-keygen-wrapper
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp.dir/openssh/sntrup4591761.c.o
+[ 99%] Building C object src/external/openssh/CMakeFiles/sftp.dir/openssh/utf8.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/lib/base64.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/lib/curl_multibyte.c.o
+[ 99%] Linking C executable sftp
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/lib/dynbuf.c.o
+[ 99%] Built target sftp
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/lib/nonblock.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/lib/strtoofft.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/lib/timediff.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/lib/warnless.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/slist_wc.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_binmode.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_bname.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_cb_dbg.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_cb_hdr.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_cb_prg.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_cb_rea.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_cb_see.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_cb_wrt.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_cfgable.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_dirhie.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_doswin.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_easysrc.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_filetime.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_findfile.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_formparse.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_getparam.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_getpass.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_help.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_helpers.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_hugehelp.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_ipfs.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_libinfo.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_listhelp.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_main.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_msgs.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_operate.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_operhlp.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_paramhlp.c.o
+[ 99%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_parsecfg.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_progress.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_setopt.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_sleep.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_stderr.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_strdup.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_urlglob.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_util.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_vms.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_writeout.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_writeout_json.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/tool_xattr.c.o
+[100%] Building C object src/external/curl/CMakeFiles/curlexe.dir/curl/src/var.c.o
+[100%] Linking C executable curl
+[100%] Built target curlexe

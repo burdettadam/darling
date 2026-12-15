@@ -1,0 +1,122 @@
+[
+  {
+    "family": "vim",
+    "argv": [
+      "python3",
+      "-I",
+      "-B",
+      "/workspace/scratch/8c7f57c41726/darling/cmake/verify-resource-source.py",
+      "--inventory",
+      "/workspace/scratch/8c7f57c41726/darling/cmake/resource-source-inventories/vim.json",
+      "--source-root",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/vim",
+      "--family",
+      "vim",
+      "--component",
+      "core"
+    ],
+    "returncode": 0,
+    "seconds": 0.5576001529989298,
+    "log": "vim.log"
+  },
+  {
+    "family": "zsh-shared",
+    "argv": [
+      "python3",
+      "-I",
+      "-B",
+      "/workspace/scratch/8c7f57c41726/darling/cmake/verify-resource-source.py",
+      "--inventory",
+      "/workspace/scratch/8c7f57c41726/darling/cmake/resource-source-inventories/zsh-shared.json",
+      "--source-root",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/zsh",
+      "--family",
+      "zsh-shared",
+      "--component",
+      "core"
+    ],
+    "returncode": 0,
+    "seconds": 0.3581725429976359,
+    "log": "zsh-shared.log"
+  },
+  {
+    "family": "libc-locales",
+    "argv": [
+      "python3",
+      "-I",
+      "-B",
+      "/workspace/scratch/8c7f57c41726/darling/cmake/verify-resource-source.py",
+      "--inventory",
+      "/workspace/scratch/8c7f57c41726/darling/cmake/resource-source-inventories/libc-locales.json",
+      "--source-root",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/libc",
+      "--family",
+      "libc-locales",
+      "--component",
+      "core"
+    ],
+    "returncode": 0,
+    "seconds": 0.1886778990010498,
+    "log": "libc-locales.log"
+  },
+  {
+    "family": "curl-manuals",
+    "argv": [
+      "python3",
+      "-I",
+      "-B",
+      "/workspace/scratch/8c7f57c41726/darling/cmake/verify-resource-source.py",
+      "--inventory",
+      "/workspace/scratch/8c7f57c41726/darling/cmake/resource-source-inventories/curl-manuals.json",
+      "--source-root",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/curl",
+      "--family",
+      "curl-manuals",
+      "--component",
+      "core"
+    ],
+    "returncode": 0,
+    "seconds": 0.09536699000454973,
+    "log": "curl-manuals.log"
+  },
+  {
+    "family": "groff-static",
+    "argv": [
+      "python3",
+      "-I",
+      "-B",
+      "/workspace/scratch/8c7f57c41726/darling/cmake/verify-resource-source.py",
+      "--inventory",
+      "/workspace/scratch/8c7f57c41726/darling/cmake/resource-source-inventories/groff-static.json",
+      "--source-root",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/groff",
+      "--family",
+      "groff-static",
+      "--component",
+      "core"
+    ],
+    "returncode": 0,
+    "seconds": 0.08254209300503135,
+    "log": "groff-static.log"
+  },
+  {
+    "family": "file-magic",
+    "argv": [
+      "python3",
+      "-I",
+      "-B",
+      "/workspace/scratch/8c7f57c41726/darling/cmake/verify-resource-source.py",
+      "--inventory",
+      "/workspace/scratch/8c7f57c41726/darling/cmake/resource-source-inventories/file-magic.json",
+      "--source-root",
+      "/workspace/scratch/8c7f57c41726/darling/src/external/file",
+      "--family",
+      "file-magic",
+      "--component",
+      "core"
+    ],
+    "returncode": 1,
+    "seconds": 0.045089019993611146,
+    "log": "file-magic.log"
+  }
+]

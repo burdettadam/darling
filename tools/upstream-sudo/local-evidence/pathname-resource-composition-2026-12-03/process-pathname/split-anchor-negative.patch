@@ -1,0 +1,14 @@
+--- a/src/process-filesystem.cpp
++++ b/src/process-filesystem.cpp
+@@ -477,7 +477,10 @@
+ 	sourceDirectory = relativeAnchor(source, sourceDirectory);
+ 	targetDirectory = relativeAnchor(target, targetDirectory);
+ 	ProcessOperation operation;
+-	if (int error = _selectDevelopmentFilesystemAnchors(thread, {sourceDirectory, targetDirectory}, operation); error) return error;
++	if (int error = _selectDevelopmentFilesystem(thread, sourceDirectory, operation); error) return error;
++	ProcessOperation second;
++	if (int error = _selectDevelopmentFilesystem(thread, targetDirectory, second); error) return error;
++	operation.secondObject = std::move(second.object);
+ 	try { return PathResolver(operation.context).rename(source, sourceDirectory ? &operation.object : nullptr,
+ 		target, targetDirectory ? &operation.secondObject : nullptr, operation.credentials); }
+ 	catch (const std::bad_alloc&) { return -ENOMEM; }

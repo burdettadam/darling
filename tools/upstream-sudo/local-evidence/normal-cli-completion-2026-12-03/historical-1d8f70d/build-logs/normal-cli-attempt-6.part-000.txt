@@ -1,0 +1,309 @@
+[  0%] Built target bsdln
+[  0%] Built target x86_64-apple-darwin20-ld
+[  0%] Built target x86_64-apple-darwin20-ar
+[  0%] Built target stuff_edit
+[  0%] Built target stuff
+[  0%] Built target getuuid
+[  0%] Built target elfdep
+[  0%] Built target iconset2icns
+[  0%] Built target adhoc-sign
+[  0%] Built target darling-coredump
+[  0%] Built target corebluetooth_wire_test
+[  0%] Built target wrapgen
+[  0%] Built target libsimple_darlingserver
+[  0%] Built target generate_dserver_rpc_wrappers
+[  0%] Built target rtsig
+[  0%] Built target darlingserver_dc_codesign
+[  0%] Built target migcom
+[  0%] Built target dserver_message_recv_test
+[  0%] Built target dserver_message_recv_reuse_test
+[  0%] Built target dserver_message_send_test
+[  0%] Built target dserver_message_direct_send_test
+[  0%] Built target dserver_message_credentials_test
+[  0%] Built target dserver_workqueue_inline_test
+[  0%] Built target dserver_workqueue_prepared_test
+[  0%] Built target dserver_stack_pool_test
+[  0%] Built target dserver_registry_test
+[  0%] Built target dserver_task_credentials_test
+[  0%] Built target dserver_credential_pairs_test
+[  0%] Built target dserver_fork_reservation_test
+[  0%] Built target dserver_fork_completion_test
+[  0%] Built target dserver_fork_snapshot_test
+[  0%] Built target dserver_task_construction_test
+[  0%] Built target dserver_system_config_test
+[  1%] Built target dserver_logging_test
+[  1%] Built target dserver_platform_identity_test
+[  1%] Built target dserver_iosurface_registry_test
+[  1%] Built target dserver_prefix_setup_test
+[  1%] Built target dserver_run_mode_test
+[  1%] Built target dserver_test_rpc
+[  1%] Built target dserver_process_memory_test
+[  1%] Built target dserver_mach_sq_attach_test
+[  1%] Built target dserver_identity_readers_test
+[  1%] Built target dserver_test_call_inc
+[  1%] Built target dserver_arg_parse_test
+[  1%] Built target dserver_process_fork_architecture_test
+[  1%] Built target dserver_process_state_test
+[  1%] Built target dserver_prefix_preinit_test
+[  1%] Built target dserver_launchd_handshake_test
+[  1%] Built target dserver_guest_core_limit_test
+[  1%] Built target dserver_thread_discovery_test
+[  1%] Built target dserver_thread_registration_test
+[  1%] Built target dserver_ordinary_lifetime_test
+[  1%] Built target dserver_ordinary_lifetime_scheduler_test
+[  1%] Built target dserver_impersonation_admission_test
+[  1%] Built target dserver_machport_admission_test
+[  1%] Built target dserver_microthread_migration_test
+[  1%] Built target dserver_kernel_cleanup_test
+[  1%] Built target dserver_kernel_async_test
+[  1%] Built target dserver_process_maps_test
+[  1%] Built target dserver_pthread_cancel_test
+[  1%] Built target dserver_exception_codes_test
+[  1%] Built target dserver_rpc_reply_fd_test
+[  1%] Built target dserver_filesystem_object_test
+[  1%] Built target dserver_filesystem_records_test
+[  1%] Built target dserver_filesystem_account_test
+[  1%] Built target dserver_filesystem_authority_test
+[  1%] Built target dserver_filesystem_path_bound_test
+[  1%] Built target dserver_filesystem_path_context_test
+[  1%] Built target dserver_filesystem_path_resolver_test
+[  1%] Built target dserver_filesystem_path_mutations_test
+[  1%] Built target dserver_filesystem_identity_profile_test
+[  1%] Built target dserver_process_info_test
+[  1%] Built target dserver_image_generation_authority_test
+[  1%] Built target adhoc-sign-check
+[  1%] Built target dserver_readable_object_test
+[  1%] Built target dtc_host
+[  1%] Built target darling
+[  1%] Built target darling-binfmt
+[  1%] Built target darling-binfmt-test
+[  1%] Built target darling-binfmt-stub
+[  1%] Built target darpath_host
+[  1%] Built target shellspawn_fds_test
+[  1%] Built target shellspawn_shell_test
+[  1%] Built target od_passwd_file_test
+[  1%] Built target launcher_ids_test
+[  1%] Built target launcher_env_test
+[  1%] Built target launcher_locale_test
+[  1%] Built target launcher_hostlink_test
+[  1%] Built target launcher_pulse_test
+[  1%] Built target launcher_path_test
+[  1%] Built target launcher_openargs_test
+[  1%] Built target launcher_tmp_test
+[  1%] Built target launcher_mode_test
+[  1%] Built target launcher_rootless_ns_test
+[  1%] Built target launcher_prefix_test
+[  1%] Built target launcher_server_test
+[  1%] Built target launcher_prefix_state_test
+[  1%] Built target launcher_profile_prefix_test
+[  1%] Built target shellspawn_accept_test
+[  1%] Built target shellspawn_identity_test
+[  1%] Built target prefsd_validate_test
+[  1%] Built target mldr_socket_bitmap_test
+[  1%] Built target mldr_native_fork_test
+[  2%] Built target mldr_image_protection_test
+[  2%] Built target mldr_interpreter_path_test
+[  2%] Built target mldr_fat_slice_test
+[  2%] Built target mldr_thread_stack_test
+[  2%] Built target mldr_commpage_test
+[  2%] Built target mldr_tsd_rewrite_test
+[  2%] Built target mldr_segment_mapping_test
+[  2%] Built target mldr_cpu_caps_x86_test
+[  2%] Built target mldr_exec_policy_test
+[  2%] Built target libc-x86_64
+[  2%] Built target libc-stdio_legacy
+[  2%] Built target libc-compat_legacy
+[  2%] Built target libc-stdlib_legacy
+[  2%] Built target libc-stdtime_legacy
+[  2%] Built target libc-gen_legacy
+[  2%] Built target libc-string_legacy
+[  2%] Built target libc-gdtoa_legacy
+[  2%] Built target libc-regex_legacy
+[  2%] Built target libc-locale_legacy
+[  2%] Built target libc-net_legacy
+[  2%] Built target libc-i386
+[  2%] Built target libc-hwplat_dyld
+[  2%] Built target generate-security-exp
+[  2%] Built target icu_data
+[  2%] Built target build-security-certificates
+[  2%] Built target ranlib
+[  2%] Built target lipo
+[  2%] Built target install_name_tool_host
+[  2%] Built target rtsig_h
+[  2%] Built target migexe
+[  2%] Built target dserver_process_credentials_test
+[  2%] Built target dserver_call_peer_uid_test
+[  2%] Built target dserver_call_pid_order_test
+[  2%] Built target dserver_call_push_reply_pipe_test
+[  2%] Built target dserver_call_thread_owner_test
+[  2%] Built target dserver_call_fork_checkin_test
+[  2%] Built target dserver_call_sigprocess_legacy_test
+[  2%] Built target dserver_call_refused_pending_test
+[  2%] Built target dserver_call_body_validation_test
+[  2%] Built target test_astc_block
+[  2%] Built target test_astc_decode
+[  2%] Built target test_astc_endpoint
+[  2%] Built target test_astc_file
+[  2%] Built target test_astc_image
+[  2%] Built target test_astc_ise
+[  2%] Built target test_astc_partition
+[  2%] Built target test_fuzz
+[  2%] Built target test_vectors
+[  2%] Built target mldr_dserver_rpc
+[  2%] Built target mldr_layout_retry_test
+[  2%] Built target darling_dbus_loader
+[  2%] Built target darling_texturecodec
+[  2%] Built target libsimple_darling
+[  2%] Built target libsyscall_generate_mig_internal_headers
+[  2%] Built target kqueue
+[  2%] Built target libsyscall_generate_mig_headers
+[  2%] Built target system_malloc_obj
+[  2%] Built target system_pthread_obj
+[  3%] Built target platform_obj
+[  5%] Built target emulation
+[  5%] Built target platform_x86_64
+[  5%] Built target libc-compat
+[  5%] Built target libc-db
+[  5%] Built target libc-compat_cancelable
+[  5%] Built target libc-emulated
+[  5%] Built target libc-gdtoa
+[  5%] Built target libc-gen_cancelable
+[  5%] Built target libc-gen_noinode64
+[  6%] Built target libc-gen
+[  6%] Built target libc-gen_extsn
+[  6%] Built target libc-gen_pre1050
+[  6%] Built target libc-gmon
+[  6%] Built target libc-os
+[  6%] Built target libc-uuid
+[  6%] Built target libc-util
+[  6%] Built target libc-stdtime
+[  6%] Built target libc-string
+[  7%] Built target libc-sys
+[  7%] Built target libc-sys_noinode64
+[  7%] Built target libc-stdlib_cancelable
+[  7%] Built target libc-stdlib_extsn
+[  7%] Built target libc-stdlib
+[  7%] Built target libc-stdio_extsn
+[  7%] Built target libc-secure
+[  7%] Built target libc-regex
+[  7%] Built target libc-posix1e
+[  7%] Built target libc-nls
+[  8%] Built target libc-net
+[  9%] Built target libc-stdio
+[  9%] Built target libc-net_cancelable
+[  9%] Built target libc-darwin
+[  9%] Built target libc-locale
+[  9%] Built target system_dyld_obj
+[ 10%] Built target compiler_rt_x86_64
+[ 10%] Built target mach_exc_xtrace_mig
+[ 10%] Built target exc_xtrace_mig
+[ 10%] Built target clock_xtrace_mig
+[ 10%] Built target clock_priv_xtrace_mig
+[ 10%] Built target clock_reply_xtrace_mig
+[ 10%] Built target host_priv_xtrace_mig
+[ 10%] Built target host_security_xtrace_mig
+[ 10%] Built target lock_set_xtrace_mig
+[ 10%] Built target mach_host_xtrace_mig
+[ 10%] Built target mach_port_xtrace_mig
+[ 10%] Built target mach_voucher_xtrace_mig
+[ 10%] Built target memory_entry_xtrace_mig
+[ 10%] Built target processor_xtrace_mig
+[ 10%] Built target processor_set_xtrace_mig
+[ 10%] Built target task_xtrace_mig
+[ 10%] Built target thread_act_xtrace_mig
+[ 12%] Built target emulation_dyld
+[ 12%] Built target vm_map_xtrace_mig
+[ 12%] Built target mach_vm_xtrace_mig
+[ 12%] Built target mach_eventlink_xtrace_mig
+[ 12%] Built target netname_xtrace_mig
+[ 12%] Linking C static library libpthread_static.a
+[ 12%] Linking C static library libplatform_static_x86_64.a
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_atfork.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_dependency.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(resolver.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_asm.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_atfork.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_dependency.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(resolver.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libpthread_static.a(pthread_asm.S.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(force_libplatform_to_build.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(MKGetTimeBaseInfo.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(atomic.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(static.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(force_libplatform_to_build.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(MKGetTimeBaseInfo.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(atomic.c.o) has no symbols
+/workspace/scratch/77906fa79d60/normal-cli-build/src/external/cctools-port/cctools/ar/x86_64-apple-darwin20-ranlib: file: libplatform_static_x86_64.a(static.c.o) has no symbols
+[ 12%] Built target pthread_static
+[ 12%] Built target platform_static_x86_64
+[ 12%] Built target system_trace_obj
+[ 12%] Built target system_duct_obj
+[ 12%] Built target syslog_generate_mig_headers
+[ 12%] Built target asl_ipc_user
+[ 12%] Built target aslcommon
+[ 12%] Built target system_blocks_obj
+[ 12%] Built target libdispatch_shared_obj
+[ 12%] Built target system_trace_static
+[ 12%] Built target macho_obj
+[ 12%] Built target launch_obj
+[ 12%] Built target system_m_extra_x86_64
+[ 13%] Built target system_m_x86_64
+[ 13%] Built target objc_obj
+[ 13%] Built target darling-resolver
+[ 13%] Built target info-gen
+[ 13%] Built target xpc_obj
+[ 13%] Built target info-util
+[ 13%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/getdomainname.c.o
+[ 13%] Built target info-dns
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/auth_none.c.o
+[ 13%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/innetgr.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/auth_unix.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/authunix_prot.c.o
+[ 13%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/setdomainname.c.o
+[ 13%] Building C object src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_domainname.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/bindresvport.c.o
+/workspace/scratch/77906fa79d60/normal-cli-source/src/external/Libinfo/nis.subproj/xdr_domainname.c:70:10: fatal error: 'rpcsvc/yp.h' file not found
+   70 | #include <rpcsvc/yp.h>
+      |          ^~~~~~~~~~~~~
+1 error generated.
+gmake[2]: *** [src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/build.make:121: src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/xdr_domainname.c.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:22727: src/external/Libinfo/nis.subproj/CMakeFiles/info-nis.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_generic.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_perror.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_raw.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_simple.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_tcp.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/clnt_udp.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/get_myaddress.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/getrpcent.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/getrpcport.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_clnt.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_getmaps.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_getport.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_prot.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_prot2.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_rmt.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/pmap_wakeup.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_callmsg.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_commondata.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_dtablesize.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/rpc_prot.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_auth.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_auth_unix.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_raw.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_run.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_simple.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_tcp.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/svc_udp.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_array.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_float.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_mem.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_rec.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_reference.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_sizeof.c.o
+[ 13%] Building C object src/external/Libinfo/rpc.subproj/CMakeFiles/info-rpc.dir/xdr_stdio.c.o
+[ 13%] Built target info-rpc
+gmake: *** [Makefile:146: all] Error 2

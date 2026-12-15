@@ -1,0 +1,14 @@
+test_altered_source_and_binary_digests_refuse (__main__.Controls.test_altered_source_and_binary_digests_refuse) ... ok
+test_authority_cannot_relabel_a_passing_comparison_receipt (__main__.Controls.test_authority_cannot_relabel_a_passing_comparison_receipt) ... ok
+test_authority_fixture_is_an_explicit_variant (__main__.Controls.test_authority_fixture_is_an_explicit_variant) ... ok
+test_authority_requires_explicit_format_and_source_contract (__main__.Controls.test_authority_requires_explicit_format_and_source_contract) ... ok
+test_authority_source_map_cannot_escape_the_server_tree (__main__.Controls.test_authority_source_map_cannot_escape_the_server_tree) ... ok
+test_comparison_contract_retains_exact_format_one (__main__.Controls.test_comparison_contract_retains_exact_format_one) ... ok
+test_output_profiles_are_separate_and_fixed (__main__.Controls.test_output_profiles_are_separate_and_fixed) ... ok
+test_regular_input_refuses_links_and_oversize (__main__.Controls.test_regular_input_refuses_links_and_oversize) ... ok
+test_source_count_is_bounded (__main__.Controls.test_source_count_is_bounded) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.058s
+
+OK

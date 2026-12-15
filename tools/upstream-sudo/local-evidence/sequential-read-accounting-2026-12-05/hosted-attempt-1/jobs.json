@@ -1,0 +1,105 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 145753447876,
+      "run_id": 47545616491,
+      "workflow_name": "Sequential read accounting native controls",
+      "head_branch": "test/sudo-sequential-read-accounting-native",
+      "run_url": "https://api.github.com/repos/burdettadam/darling/actions/runs/47545616491",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV8t0AM8AAAAh75UdxA",
+      "head_sha": "13b3572c6ec4cc0e3b95765427f833978812ae43",
+      "url": "https://api.github.com/repos/burdettadam/darling/actions/jobs/145753447876",
+      "html_url": "https://github.com/burdettadam/darling/actions/runs/47545616491/job/145753447876",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-05T17:03:53Z",
+      "started_at": "2026-12-05T17:03:56Z",
+      "completed_at": "2026-12-05T17:05:13Z",
+      "name": "sequential_read_accounting_native",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-05T17:03:57Z",
+          "completed_at": "2026-12-05T17:03:57Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-05T17:03:57Z",
+          "completed_at": "2026-12-05T17:04:02Z"
+        },
+        {
+          "name": "Materialize selected Server source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-05T17:04:02Z",
+          "completed_at": "2026-12-05T17:04:05Z"
+        },
+        {
+          "name": "Prepare native compiler dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-05T17:04:05Z",
+          "completed_at": "2026-12-05T17:04:15Z"
+        },
+        {
+          "name": "Run actual shared-description accounting controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-05T17:04:15Z",
+          "completed_at": "2026-12-05T17:04:41Z"
+        },
+        {
+          "name": "Run existing Process publication controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-05T17:04:41Z",
+          "completed_at": "2026-12-05T17:05:10Z"
+        },
+        {
+          "name": "Record bounded native outcome",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-05T17:05:10Z",
+          "completed_at": "2026-12-05T17:05:11Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-05T17:05:11Z",
+          "completed_at": "2026-12-05T17:05:11Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-05T17:05:11Z",
+          "completed_at": "2026-12-05T17:05:11Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/burdettadam/darling/check-runs/145753447876",
+      "labels": [
+        "ubuntu-26.04"
+      ],
+      "runner_id": 1000003182,
+      "runner_name": "GitHub Actions 1000003182",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

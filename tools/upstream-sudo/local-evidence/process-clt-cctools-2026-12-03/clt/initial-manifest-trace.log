@@ -1,0 +1,84 @@
+Put cmake in trace mode, but with variables expanded.
+Put cmake in trace mode, but output only lines of a specified file. Multiple options are allowed.
+-- Install configuration: ""
+-- Install component: "core"
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/private
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/private/etc
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/private/var
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/private/tmp
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/private/var/tmp
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/Library
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/System
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/System/Library
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/System/Library/LaunchDaemons
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/System/Volumes
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/bin
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/private/var/db
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/private/var/db/timezone
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/sbin
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/usr/bin
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/usr/libexec
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/usr/libexec/darling
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/usr/sbin
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/usr/share
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/Volumes
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/Volumes/SystemRoot
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/proc
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/var/root
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/var/run
+-- Up-to-date: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/usr
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/usr/local
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/usr/local/share
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/Library/Preferences
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/share/darling/guest-metadata/core.json
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(1):  if(TRUE AND CMAKE_INSTALL_COMPONENT )
+CMake Warning (dev) at project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake:1 (if):
+  if given arguments:
+
+    "TRUE" "AND" "CMAKE_INSTALL_COMPONENT"
+
+  An argument named "TRUE" appears in a conditional statement.  Policy
+  CMP0012 is not set: if() recognizes numbers and boolean constants.  Run
+  "cmake --help-policy CMP0012" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  project-1/build/cmake_install.cmake:412 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(7):  set(_darling_payload_manifest /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/share/darling/guest-metadata/payloads.manifest )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(8):  if(IS_SYMLINK /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/share/darling/guest-metadata/payloads.manifest OR IS_DIRECTORY /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/share/darling/guest-metadata/payloads.manifest )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(11):  file(REMOVE /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/share/darling/guest-metadata/payloads.manifest )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(12):  if(EXISTS /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/share/darling/guest-metadata/payloads.manifest OR IS_SYMLINK /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/share/darling/guest-metadata/payloads.manifest )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(15):  unset(_darling_payload_manifest )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(16):  if(IS_SYMLINK /tmp/darling-guest-metadata-ne_fl1h4/project-1/build/guest-metadata/generation.manifest OR IS_DIRECTORY /tmp/darling-guest-metadata-ne_fl1h4/project-1/build/guest-metadata/generation.manifest OR NOT EXISTS /tmp/darling-guest-metadata-ne_fl1h4/project-1/build/guest-metadata/generation.manifest )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(19):  foreach(setting CMAKE_INSTALL_ALWAYS CMAKE_INSTALL_MODE )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(20):  if(DEFINED ENV{CMAKE_INSTALL_ALWAYS} )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(23):  else()
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(24):  set(_darling_metadata_had_CMAKE_INSTALL_ALWAYS FALSE )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(20):  if(DEFINED ENV{CMAKE_INSTALL_MODE} )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(23):  else()
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(24):  set(_darling_metadata_had_CMAKE_INSTALL_MODE FALSE )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(27):  set(ENV{CMAKE_INSTALL_ALWAYS} 1 )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(28):  set(ENV{CMAKE_INSTALL_MODE} COPY )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(29):  file(INSTALL DESTINATION /tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/share/darling/guest-metadata TYPE FILE FILES /tmp/darling-guest-metadata-ne_fl1h4/project-1/build/guest-metadata/generation.manifest )
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/share/darling/guest-metadata/generation.manifest
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(31):  foreach(setting CMAKE_INSTALL_ALWAYS CMAKE_INSTALL_MODE )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(32):  if(_darling_metadata_had_CMAKE_INSTALL_ALWAYS )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(34):  else()
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(35):  unset(ENV{CMAKE_INSTALL_ALWAYS} )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(37):  unset(_darling_metadata_had_CMAKE_INSTALL_ALWAYS )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(38):  unset(_darling_metadata_old_CMAKE_INSTALL_ALWAYS )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(32):  if(_darling_metadata_had_CMAKE_INSTALL_MODE )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(34):  else()
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(35):  unset(ENV{CMAKE_INSTALL_MODE} )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(37):  unset(_darling_metadata_had_CMAKE_INSTALL_MODE )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(38):  unset(_darling_metadata_old_CMAKE_INSTALL_MODE )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(40):  unset(setting )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(41):  if(IS_SYMLINK /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/share/darling/guest-metadata/generation.manifest OR IS_DIRECTORY /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/share/darling/guest-metadata/generation.manifest )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(45):  file(SHA256 /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/share/darling/guest-metadata/generation.manifest _darling_metadata_installed_digest )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(46):  if(NOT _darling_metadata_installed_digest STREQUAL 2c585987b4671bf7a9d8e35e946d8e0819d14eb165d86a502d57de6a4d176aac )
+/tmp/darling-guest-metadata-ne_fl1h4/project-1/build/CMakeFiles/guest-metadata/install-generation.manifest.cmake(49):  unset(_darling_metadata_installed_digest )
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/Library/Developer
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/Library/Developer/DarlingCLT
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/Library/Developer/DarlingCLT/usr
+-- Installing: /tmp/darling-guest-metadata-ne_fl1h4/stage/tmp/darling-guest-metadata-ne_fl1h4/project-1/prefix with spaces/libexec/darling/Library/Developer/DarlingCLT/usr/bin

@@ -17,4 +17,5 @@ add_darling_library(DiskUnlock SHARED
 make_fat(DiskUnlock)
 target_link_libraries(DiskUnlock PRIVATE system)
 
-install(TARGETS DiskUnlock DESTINATION libexec/darling/usr/lib)
+darling_install_guest_dylib(TARGET DiskUnlock NAME libDiskUnlock.dylib
+	DESTINATION usr/lib COMPONENT "${CMAKE_INSTALL_DEFAULT_COMPONENT_NAME}")

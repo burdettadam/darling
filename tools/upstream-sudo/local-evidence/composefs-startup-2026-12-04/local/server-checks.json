@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "scope": "dormant typed startup owner; local build/ordinary/model checks only",
+  "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+  "baseline_server": "49bbe701d0b12df9a74fff9b4d27a5035c7d55d2",
+  "source_sha256_before": {
+    "CMakeLists.txt": "d90ca22d91f76f31a200ee750606e8eaa6d2509ebe0ddfe139b3aa86952f7e2d",
+    "internal-include/darlingserver/server.hpp": "abab577607b88c858a0cddb977e3bd2f69dd589718760c0f0bfbd729329cb4b6",
+    "internal-include/darlingserver/startup-composefs-generation.hpp": "afec0a249b431a3714fbb9a675ffc85f6762bc66c43c089315a82db24cf75f32",
+    "src/darlingserver.cpp": "52d9cd2a682a6e98abb34d56e80dd99c6e1ee3f190a0542e921e6530654671fa",
+    "src/server.cpp": "b7b3145a471111c3cdf27c3af25a80464169da80d4cb986fa020453370842f42",
+    "src/startup-composefs-generation.cpp": "3561d3ef43dae59060b3e20738570d113059f49476579c4b7c7ad2d6b35ee597",
+    "tests/CMakeLists.txt": "7b02eb796162e483ad9a575f7da00658aa2bf60e9b5e2224105a010e00aa26de",
+    "tests/build-immutable-authority.sh": "269bc584ac6459f5005fdd7340484aba2901a419c3c648cde9b146e44260f67a",
+    "tests/host/composefs_authority_test.cpp": "a3e15b37ce53bff2cea475177b443e473aab6f0b2fd3e315faaab99c4d54e5b7",
+    "tests/host/startup_composefs_generation_test.cpp": "a2375de443b513a775bca0c0d2031ac5c5d4cc47b0717298181a57cc07aff638",
+    "tests/run-startup-composefs-generation.sh": "430048955941eba8096f665f50aed211564c2b7e990f71612e90d58bb3ea6cbc",
+    "tests/startup-composefs-generation.md": "a71b5c7b7c18f553dad490bff4a651d00c08bda9f61f86ca108cddcda621a01f"
+  },
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "tests/run-startup-composefs-generation.sh",
+        "g++"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+      "returncode": 0,
+      "stdout": "PASS: model owner tests require ordinary native IDs\nPASS: initial ordinary dumpability\nPASS: empty handoff does not inspect or change native confinement\nPASS: empty pre-worker handoff cannot create authority or repair dumpability\nPASS: preflight refusal from fixed factory preserves empty startup owner\nPASS: establish model capsule confinement before capture\nPASS: actual owner accepts successful complete model transaction\nPASS: owner retains independent selection after caller input changes\nPASS: occupied output refuses replacement before invoking native factory\nPASS: selection mismatch clears lookup output and retains owner\nPASS: pre-worker transfer refuses altered selection without consuming it\nPASS: selection mismatch cannot reach the shared authority constructor\nPASS: revoke model native confinement\nPASS: owner refuses changed confinement without repairing dumpability\nPASS: pre-worker validation refuses changed native confinement\nPASS: restore explicit model fixture confinement\nPASS: pre-worker transfer moves the exact completed owner without duplicating its descriptor\nPASS: fork explicit model PID confinement control\nPASS: forked model owner refuses a different capture PID while parent remains usable\nPASS: shared authority refusal preserves both owners\nPASS: successful consuming continuation preserves exact capability in authority\nPASS: consumed owner exposes no stale capability and cannot join twice\nPASS: final authority retirement closes the model root descriptor\nPASS: fork terminal post-transaction handoff failure control\nPASS: a failed post-transaction typed handoff terminates instead of returning to legacy startup\nPASS: 25 startup Composefs ownership checks; explicit model capsule and authority only\n",
+      "stderr": "",
+      "elapsed_seconds": 0.861
+    },
+    {
+      "argv": [
+        "sh",
+        "tests/build-composefs-authority.sh",
+        "/workspace/scratch/4008a53b65c5/startup-composefs-consumer"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 23.604
+    },
+    {
+      "argv": [
+        "/workspace/scratch/4008a53b65c5/startup-composefs-consumer",
+        "--ordinary-refusal"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+      "returncode": 0,
+      "stdout": "{\"passed\":true,\"ordinary_capture_refused\":true,\"native_transition_refused\":true,\"startup_owner_refused\":true,\"runtime_admitted\":false}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.003
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.006
+    }
+  ],
+  "development_failure": {
+    "argv": [
+      "sh",
+      "tests/run-startup-composefs-generation.sh",
+      "g++"
+    ],
+    "returncode": 1,
+    "diagnostic": "startup_composefs_generation_test.cpp:34:42: error: uint8_t was not declared in this scope; compiler identified missing <cstdint>",
+    "resolution": "Added the required <cstdint> include; kept strict warning/error flags and every test."
+  },
+  "source_sha256_after": {
+    "CMakeLists.txt": "d90ca22d91f76f31a200ee750606e8eaa6d2509ebe0ddfe139b3aa86952f7e2d",
+    "internal-include/darlingserver/server.hpp": "abab577607b88c858a0cddb977e3bd2f69dd589718760c0f0bfbd729329cb4b6",
+    "internal-include/darlingserver/startup-composefs-generation.hpp": "afec0a249b431a3714fbb9a675ffc85f6762bc66c43c089315a82db24cf75f32",
+    "src/darlingserver.cpp": "52d9cd2a682a6e98abb34d56e80dd99c6e1ee3f190a0542e921e6530654671fa",
+    "src/server.cpp": "b7b3145a471111c3cdf27c3af25a80464169da80d4cb986fa020453370842f42",
+    "src/startup-composefs-generation.cpp": "3561d3ef43dae59060b3e20738570d113059f49476579c4b7c7ad2d6b35ee597",
+    "tests/CMakeLists.txt": "7b02eb796162e483ad9a575f7da00658aa2bf60e9b5e2224105a010e00aa26de",
+    "tests/build-immutable-authority.sh": "269bc584ac6459f5005fdd7340484aba2901a419c3c648cde9b146e44260f67a",
+    "tests/host/composefs_authority_test.cpp": "a3e15b37ce53bff2cea475177b443e473aab6f0b2fd3e315faaab99c4d54e5b7",
+    "tests/host/startup_composefs_generation_test.cpp": "a2375de443b513a775bca0c0d2031ac5c5d4cc47b0717298181a57cc07aff638",
+    "tests/run-startup-composefs-generation.sh": "430048955941eba8096f665f50aed211564c2b7e990f71612e90d58bb3ea6cbc",
+    "tests/startup-composefs-generation.md": "a71b5c7b7c18f553dad490bff4a651d00c08bda9f61f86ca108cddcda621a01f"
+  },
+  "source_stable": true,
+  "all_passed": true,
+  "tracked_diff_sha256": "91aff78b4069bdcdc7c2a9bb69bf49cc8fc8041ab454f311041f2e59819136a9",
+  "binary_sha256": "493dd7f977649f0fb500ca71eedb84992ba54c5e5f38a5bf17802fcf9426edfd",
+  "followup_batches": [
+    {
+      "reason": "Compile the new owner unit only in the Composefs profile so the unchanged EROFS source inventory and compilation dependencies remain aligned.",
+      "source_sha256_before": {
+        "CMakeLists.txt": "d90ca22d91f76f31a200ee750606e8eaa6d2509ebe0ddfe139b3aa86952f7e2d",
+        "internal-include/darlingserver/server.hpp": "abab577607b88c858a0cddb977e3bd2f69dd589718760c0f0bfbd729329cb4b6",
+        "internal-include/darlingserver/startup-composefs-generation.hpp": "afec0a249b431a3714fbb9a675ffc85f6762bc66c43c089315a82db24cf75f32",
+        "src/darlingserver.cpp": "52d9cd2a682a6e98abb34d56e80dd99c6e1ee3f190a0542e921e6530654671fa",
+        "src/server.cpp": "b7b3145a471111c3cdf27c3af25a80464169da80d4cb986fa020453370842f42",
+        "src/startup-composefs-generation.cpp": "3561d3ef43dae59060b3e20738570d113059f49476579c4b7c7ad2d6b35ee597",
+        "tests/CMakeLists.txt": "7b02eb796162e483ad9a575f7da00658aa2bf60e9b5e2224105a010e00aa26de",
+        "tests/build-immutable-authority.sh": "18ae42a1727ae0c893dafe6cbf9b62b1fcb84b76ff008db839d227e749d7d7f2",
+        "tests/host/composefs_authority_test.cpp": "a3e15b37ce53bff2cea475177b443e473aab6f0b2fd3e315faaab99c4d54e5b7",
+        "tests/host/startup_composefs_generation_test.cpp": "a2375de443b513a775bca0c0d2031ac5c5d4cc47b0717298181a57cc07aff638",
+        "tests/run-startup-composefs-generation.sh": "430048955941eba8096f665f50aed211564c2b7e990f71612e90d58bb3ea6cbc",
+        "tests/startup-composefs-generation.md": "a71b5c7b7c18f553dad490bff4a651d00c08bda9f61f86ca108cddcda621a01f"
+      },
+      "commands": [
+        {
+          "argv": [
+            "sh",
+            "tests/build-composefs-authority.sh",
+            "/workspace/scratch/4008a53b65c5/startup-composefs-consumer"
+          ],
+          "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "elapsed_seconds": 23.093
+        },
+        {
+          "argv": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "cwd": "/workspace/scratch/4008a53b65c5/darling/src/external/darlingserver",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "elapsed_seconds": 0.006
+        }
+      ],
+      "source_sha256_after": {
+        "CMakeLists.txt": "d90ca22d91f76f31a200ee750606e8eaa6d2509ebe0ddfe139b3aa86952f7e2d",
+        "internal-include/darlingserver/server.hpp": "abab577607b88c858a0cddb977e3bd2f69dd589718760c0f0bfbd729329cb4b6",
+        "internal-include/darlingserver/startup-composefs-generation.hpp": "afec0a249b431a3714fbb9a675ffc85f6762bc66c43c089315a82db24cf75f32",
+        "src/darlingserver.cpp": "52d9cd2a682a6e98abb34d56e80dd99c6e1ee3f190a0542e921e6530654671fa",
+        "src/server.cpp": "b7b3145a471111c3cdf27c3af25a80464169da80d4cb986fa020453370842f42",
+        "src/startup-composefs-generation.cpp": "3561d3ef43dae59060b3e20738570d113059f49476579c4b7c7ad2d6b35ee597",
+        "tests/CMakeLists.txt": "7b02eb796162e483ad9a575f7da00658aa2bf60e9b5e2224105a010e00aa26de",
+        "tests/build-immutable-authority.sh": "18ae42a1727ae0c893dafe6cbf9b62b1fcb84b76ff008db839d227e749d7d7f2",
+        "tests/host/composefs_authority_test.cpp": "a3e15b37ce53bff2cea475177b443e473aab6f0b2fd3e315faaab99c4d54e5b7",
+        "tests/host/startup_composefs_generation_test.cpp": "a2375de443b513a775bca0c0d2031ac5c5d4cc47b0717298181a57cc07aff638",
+        "tests/run-startup-composefs-generation.sh": "430048955941eba8096f665f50aed211564c2b7e990f71612e90d58bb3ea6cbc",
+        "tests/startup-composefs-generation.md": "a71b5c7b7c18f553dad490bff4a651d00c08bda9f61f86ca108cddcda621a01f"
+      },
+      "source_stable": true,
+      "all_passed": true
+    }
+  ],
+  "final_source_sha256": {
+    "CMakeLists.txt": "d90ca22d91f76f31a200ee750606e8eaa6d2509ebe0ddfe139b3aa86952f7e2d",
+    "internal-include/darlingserver/server.hpp": "abab577607b88c858a0cddb977e3bd2f69dd589718760c0f0bfbd729329cb4b6",
+    "internal-include/darlingserver/startup-composefs-generation.hpp": "afec0a249b431a3714fbb9a675ffc85f6762bc66c43c089315a82db24cf75f32",
+    "src/darlingserver.cpp": "52d9cd2a682a6e98abb34d56e80dd99c6e1ee3f190a0542e921e6530654671fa",
+    "src/server.cpp": "b7b3145a471111c3cdf27c3af25a80464169da80d4cb986fa020453370842f42",
+    "src/startup-composefs-generation.cpp": "3561d3ef43dae59060b3e20738570d113059f49476579c4b7c7ad2d6b35ee597",
+    "tests/CMakeLists.txt": "7b02eb796162e483ad9a575f7da00658aa2bf60e9b5e2224105a010e00aa26de",
+    "tests/build-immutable-authority.sh": "18ae42a1727ae0c893dafe6cbf9b62b1fcb84b76ff008db839d227e749d7d7f2",
+    "tests/host/composefs_authority_test.cpp": "a3e15b37ce53bff2cea475177b443e473aab6f0b2fd3e315faaab99c4d54e5b7",
+    "tests/host/startup_composefs_generation_test.cpp": "a2375de443b513a775bca0c0d2031ac5c5d4cc47b0717298181a57cc07aff638",
+    "tests/run-startup-composefs-generation.sh": "430048955941eba8096f665f50aed211564c2b7e990f71612e90d58bb3ea6cbc",
+    "tests/startup-composefs-generation.md": "a71b5c7b7c18f553dad490bff4a651d00c08bda9f61f86ca108cddcda621a01f"
+  },
+  "final_tracked_diff_sha256": "2a08093ea0f9e6ee1964df290275d4c0dcafd4d8e608724812b1399dc80cf36e",
+  "final_binary_sha256": "4931044c8d2156954d001dc78cd5988681d67c2afdf50234a004340daa29f49a"
+}

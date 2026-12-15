@@ -1,0 +1,13 @@
+PASS push_reply outside an interrupt is rejected
+PASS the client sees EOF: the server closed its copy of the pipe
+PASS push_reply with a mismatched kernel pid is rejected
+PASS the client sees EOF after a pid mismatch
+PASS push_reply during an interrupt is accepted
+PASS the reply is saved on the interrupt
+PASS the client receives its byte
+PASS and then EOF: the server closed the pipe
+PASS a second push_reply during the same interrupt is accepted
+PASS both replies are saved
+PASS in the order they were pushed
+PASS the client receives its byte for the second push
+OK (0 failures)

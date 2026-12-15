@@ -1,0 +1,8 @@
+{
+  "published_commit": "c91f648f8e7427407c8f36ced06da10fe126c350",
+  "expected_tree": "e1e256b3775ff7188119e16e2c82093a1ad9ea9e",
+  "parent": "520b10261e047e182bbf3ffaa1f8f75a7c6e73c6",
+  "local_prepared_commit": "f47ed39a4e7dfa9cdfa7ff7e979a9694c0e5475f",
+  "source_tree_equal": true,
+  "branch_update_and_readback": "Verified through GitHub connector during this turn; local branch reconstructed from exact remote commit metadata without worktree edits."
+}

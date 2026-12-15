@@ -1,0 +1,8 @@
+[ 20%] Building C object CMakeFiles/SplitLinked_obj.dir/fixture.c.o
+[ 40%] Building C object CMakeFiles/Linked.dir/fixture.c.o
+[ 40%] Built target SplitLinked_obj
+[ 60%] Building C object CMakeFiles/SplitLinked_x86_64.dir/fixture.c.o
+[ 80%] Linking C shared library Linked
+[100%] Linking C shared library SplitLinked_x86_64
+[100%] Built target SplitLinked_x86_64
+[100%] Built target Linked

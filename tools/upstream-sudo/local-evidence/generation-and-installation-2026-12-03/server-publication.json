@@ -1,0 +1,33 @@
+{
+  "repository": "burdettadam/darlingserver",
+  "branch": "work/sudo-runtime-foundations",
+  "commit": "72313679a4577ad48d40ca9fcd19a45e1035b99c",
+  "tree": "8cc22f8df081ea8199cc67b748c68699373bc860",
+  "parent": "a85ae965e85aa9d0b51a2e7c94090b11b15803a5",
+  "lease_checked": true,
+  "force": false,
+  "exact_local_tree_verified": true,
+  "source_unit_files": 12,
+  "tests": {
+    "actual_ctest": {
+      "passed": 1,
+      "total": 1,
+      "python_cases": 44,
+      "compiled_assertions": 73
+    },
+    "asan_ubsan": {
+      "python_cases": 44,
+      "compiled_assertions": 73,
+      "leak_detection": false
+    },
+    "old_candidate_r1_control": {
+      "passed": 5,
+      "failed": 1,
+      "expected_failure": "post-publication close status"
+    }
+  },
+  "review": "generation-authority-independent-review.json",
+  "production_activation": "EOPNOTSUPP",
+  "typed_resume": false,
+  "guest_qualified": false
+}

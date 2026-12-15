@@ -1,0 +1,49 @@
+{
+  "base_tree": "37235afe6bf8d7c9db7c55c360b936907d88970a",
+  "batch_bytes": 131072,
+  "chunks": 3,
+  "content_bytes_transmitted": 204543,
+  "content_bytes_without_reuse": 204543,
+  "expected_tree": "6f780d7c0929fdcfb206cf4308b8f0c850081e14",
+  "files": 35,
+  "largest_payload_bytes": 126195,
+  "local_commit": "00fd77368d5edb3cd2a94a45d59352b251f21da4",
+  "local_tree_replay_verified": true,
+  "max_payload_bytes": 262144,
+  "message": "Investigate Composefs ownership on the Linux 7.3 control VM",
+  "parent": "3525eca82d9d953f3db723eaed08bd9646ce0ea8",
+  "parents": [
+    {
+      "sha": "3525eca82d9d953f3db723eaed08bd9646ce0ea8",
+      "tree": "37235afe6bf8d7c9db7c55c360b936907d88970a"
+    }
+  ],
+  "payload_bytes": 217150,
+  "payloads": [
+    {
+      "base_tree": "37235afe6bf8d7c9db7c55c360b936907d88970a",
+      "bytes": 126195,
+      "expected_tree": "16cafa75a8df41b8bcca28534a9e8350773fa45e",
+      "file": "tree-0.json",
+      "sha256": "1cfe8d0e48efc9280c96ae3397fcf83b69d33a890e7e25ed00f3f343c72a97b6"
+    },
+    {
+      "base_tree": "16cafa75a8df41b8bcca28534a9e8350773fa45e",
+      "bytes": 90766,
+      "expected_tree": "f49e3d3f4e59c26ab77b63f8e91a100b109e4c49",
+      "file": "tree-1.json",
+      "sha256": "f0fabb33d3138ac6a7ef958ca9dd2e909ada87e5ffa59d04e69fbe152eb4279a"
+    },
+    {
+      "base_tree": "f49e3d3f4e59c26ab77b63f8e91a100b109e4c49",
+      "bytes": 189,
+      "expected_tree": "6f780d7c0929fdcfb206cf4308b8f0c850081e14",
+      "file": "tree-2.json",
+      "sha256": "0f24094c6f9ad48afd65106e473cf079566d09072733d5bbdf8cbf5b10873cbe"
+    }
+  ],
+  "plan_sha256": "acd2272ade9f189d653e0837bd6c2a94815956abd06d815272cf3cc6584b5cfb",
+  "reference_entries": 1,
+  "unique_new_blobs": 34,
+  "version": 3
+}

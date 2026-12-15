@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.14)
+project(image_generation_registration LANGUAGES NONE)
+enable_testing()
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+include("${CMAKE_CURRENT_SOURCE_DIR}/image-generation-registration.cmake")
