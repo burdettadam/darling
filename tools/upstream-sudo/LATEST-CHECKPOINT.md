@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Returning exec passed in the Linux 7.3 VM
+
+**NOT_QUALIFIED**. Production selection and privilege activation remain off.
+
+[Run 49437217575](https://github.com/burdettadam/darling/actions/runs/49437217575)
+tested Darling `f787c0176f29b756e6b650990d4efe5d7819857c`, XNU
+`30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`. The subsequent CI merge
+`19f3973e46b4ed01254d0e26250710dad94e9ded` was outside this run.
+
+- **Guest validated** on Linux 7.3.7 with KVM. All five cases completed.
+  Attempt 1 returned E2BIG, cancelled once and kept the predecessor usable.
+  Attempt 2 replaced the image in the same process. Both owners retired,
+  children were reaped and the namespace and fixtures were cleaned up.
+- **Transport verified** after the overflow in run 49185866843. The namespace
+  used 231182 of 256000 bytes. The full format-15 export used 44303 of 49152.
+  The offline reader matched the export hash, sizes and five returning stages
+  after accounting for paired masked markers in Actions logs. The complete
+  native report was unavailable for independent comparison.
+- **Remaining**. Linux actor UID 1001 used the fixture's guest UID 0 throughout.
+  Non-root guest behavior, general retirement and signals, clean CLI installation,
+  unchanged sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4` in the installed
+  guest, ownership and authorization review and full acceptance remain open.
+
 ## 2026-12-14 · Check launchd and shellspawn before the guest shell
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled

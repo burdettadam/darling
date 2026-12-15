@@ -1003,6 +1003,19 @@ class ReturningDiagnostic(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.reader.read_result(direct.replace(token, b'b' * 32, 1))
 
+    def test_actions_masked_pair_requires_processed_group_and_both_markers(self):
+        start, end = b'::stop-commands::***\n', b'::***::\n'
+        group = self.group().replace(b'\n', b'\n' + start, 1).replace(b'##[endgroup]', end + b'##[endgroup]')
+        raw, _ = self.reader.read_result(group)
+        self.assertEqual(raw, self.contract.encoded(self.result))
+        for bad in (group.replace(start, b''), group.replace(end, b''),
+                    group.replace(b'***', b'a' * 32, 1), group.replace(end, b'::' + b'a' * 32 + b'::\n'),
+                    group.replace(b'***', b'**'), group.replace(start, start * 2),
+                    group.replace(b'##[group]', b'::group::'), group.replace(b'##[endgroup]', b'::endgroup::'),
+                    group.replace(b'"case_count":5', b'"case_count":6')):
+            with self.subTest(bad=bad[:80]), self.assertRaises(ValueError):
+                self.reader.read_result(bad)
+
     def test_refused_namespace_sizes_never_produce_a_returning_result(self):
         authority = recovery.load('returning_size_controls', HERE / 'authority.py')
         startup = recovery.load('returning_startup_controls', HERE / 'startup.py')
