@@ -165,6 +165,40 @@ owns the real lifecycle producer and those runtime observations. Its exact
 status, JUnit and phase interface remains in
 [INTEGRATION-HANDOFF-2-6.md](INTEGRATION-HANDOFF-2-6.md).
 
+## Ownership across launch modes
+
+Follow [Darwin stat(2)](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/stat.2.html)
+for object ownership and [execve(2)](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/execve.2.html)
+for process identity. Keep one guest view of an object across stat, fstat and
+getattrlist. Reuse the existing resolved descriptors and DarlingServer's
+filesystem records. The [installation catalogs](../../cmake/guest-metadata.md)
+describe intended values. Only a separately admitted generation can supply
+guest policy. Never infer a trusted owner from the caller, the pathname or
+a native UID. In particular, leave the external-file suggestion in
+[issue 711](https://github.com/darlinghq/darling/issues/711) out of the
+installation policy.
+
+[NonRoot copies the image and Rootless uses a user namespace](https://github.com/darlinghq/darlingserver/pull/64).
+For Rootless attribute reporting, reuse [XNU 339](https://github.com/darlinghq/darling-xnu/pull/339)
+when integrating the corresponding upstream changes. Its mapping handles
+namespace IDs. It cannot establish ownership for a copied NonRoot prefix.
+Keep the shared Linux statx birth-time conversion when reconciling these changes.
+
+At `ac3e9226d1c1297ed8a5b16f0564d6176c4e1ed8` on Linux 7.3.7, a fresh
+NonRoot prefix reported UID/GID 1000/1000 for launchd, launchctl, shellspawn
+and the bundled sudo shim. Both partial catalogs declared 0/0 and explicitly
+disabled runtime admission. The guest inode matched the prefix copy in each
+case. Bytes and mode 0755 matched the installation. The native owner and
+caller were identical, so the values alone cannot distinguish those sources.
+This observation gives no evidence about privileged entry.
+
+Keep Linux responsible for file operations and [OverlayFS copy-up](https://docs.kernel.org/filesystems/overlayfs.html)
+where that backend is selected. Defer SQLite to the [mutable store comparison](REUSE-AUDIT-2026-12-04.md).
+A database transaction alone cannot cover a separate filesystem mutation.
+The next ownership check requires an independently reviewed guest mapping
+and agreement across the three metadata APIs on the same ordinary object.
+Saved-ID review, real PAM and production selection remain separate decisions.
+
 ## Shared filesystem operations and object metadata
 
 Keep filesystem behavior in the existing libsystem_kernel and vchroot paths.
