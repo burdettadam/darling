@@ -841,6 +841,8 @@ include(darling_runtime_library_metadata)
 darling_declare_runtime_library_metadata()
 include(darling_manual_metadata)
 darling_declare_manual_metadata()
+include(darling_system_file_metadata)
+darling_declare_system_file_metadata()
 
 # The units' descriptions, once every directory has been added. What libsystem_kernel publishes (for CoreServices
 # and prefsd) is part of the description of the core unit.

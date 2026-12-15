@@ -4,6 +4,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import plistlib
 import re
 import shutil
 import stat
@@ -716,6 +717,75 @@ class InstalledLibraryMetadata(unittest.TestCase):
         self.assertEqual(os.readlink(alias), 'libgssapiv2.2.0.18.so')
         self.assertTrue(alias.samefile(plugins / 'libgssapiv2.2.0.18.so'))
         self.assertFalse((plugins / 'libcrammd5.2.so').is_symlink())
+
+    def test_shared_user_template_matches_installed_tree(self):
+        self.assertIn('darling_declare_system_file_metadata()', SOURCE_BUILD)
+        producer = SOURCE_ROOT / 'src/external/usertemplate'
+        self.assertIn('chown -R root:admin', (producer / 'makefile').read_text())
+        admin = (SOURCE_ROOT / 'src/external/files/System/Library/DirectoryServices'
+                 / 'DefaultLocalDB/Default/groups/admin.plist')
+        self.assertEqual(plistlib.loads(admin.read_bytes())['gid'], ['80'])
+        project = self.configure(
+            'file(COPY ' + literal(producer / 'CMakeLists.txt') + ' ' + literal(producer / 'Non_localized') +
+            ' DESTINATION "${CMAKE_CURRENT_SOURCE_DIR}/external/usertemplate")\n'
+            'add_subdirectory(external/usertemplate)\n'
+            'include(darling_system_file_metadata)\ndarling_declare_system_file_metadata()\n')
+        stage = self.fixture.install(project, 'core')
+        catalog = self.fixture.catalog(stage, 'core', installed=True)
+        tree = stage / 'libexec/darling'
+        template = tree / 'System/Library/User Template'
+        installed = [template, *template.rglob('*')]
+        self.assertEqual(len(installed), 53)
+        self.assertEqual(set(catalog), {str(p.relative_to(tree)) for p in installed})
+        for path in installed:
+            entry = catalog[str(path.relative_to(tree))]
+            self.assertFalse(path.is_symlink())
+            self.assertEqual((entry['uid'], entry['gid']), (0, 80))
+            if path.is_dir():
+                self.assertEqual((entry['type'], entry['mode']), ('directory', '0755'))
+            else:
+                self.assertEqual((entry['type'], entry['mode']), ('file', '0644'))
+                original = producer / 'Non_localized' / path.relative_to(template)
+                self.assertEqual(path.read_bytes(), original.read_bytes())
+
+    def test_system_files_follow_selected_producers_and_desktop_hierarchy(self):
+        project = self.configure(
+            'foreach(unit IN ITEMS files libtrace openpam system_cmds openssh crontabs)\n'
+            'file(MAKE_DIRECTORY external/${unit})\n'
+            'file(WRITE external/${unit}/CMakeLists.txt "")\n'
+            'add_subdirectory(external/${unit})\nendforeach()\n'
+            'file(MAKE_DIRECTORY external/man frameworks/DiskArbitration)\n'
+            'file(WRITE frameworks/CMakeLists.txt "")\nadd_subdirectory(frameworks)\n'
+            'include(darling_system_file_metadata)\ndarling_declare_system_file_metadata()\n')
+        core, system, common, cli = (self.fixture.catalog(project.build, component)
+                                     for component in ('core', 'system', 'cli_gui_common', 'cli'))
+        self.assertIn('private/etc/asl', core)
+        self.assertIn('private/etc/asl/com.apple.install', system)
+        self.assertIn('private/etc/pam.d', common)
+        self.assertIn('private/etc/pam.d/login', cli)
+        self.assertIn('private/etc/pam.d/sshd', cli)
+        self.assertEqual(cli['usr/bin/pagesize']['mode'], '0755')
+        self.assertEqual(system['usr/sbin/periodic']['mode'], '0644')
+        self.assertNotIn('usr/bin/apropos', cli)
+        self.assertNotIn('usr/libexec/diskarbitrationd', common)
+        self.assertNotIn('usr/bin/write', cli)
+        self.assertNotIn('private/var/db/sysdiagnose', system)
+        self.assertFalse(any(p.startswith(('private/var/mobile', 'private/var/frontrow')) for p in system))
+        files = SOURCE_ROOT / 'src/external/files'
+        hierarchy = {}
+        for name in ('hierarchy.osx', 'hierarchy.not_sim'):
+            for line in (files / name).read_text().splitlines():
+                fields = line.split()
+                if len(fields) == 4:
+                    hierarchy[fields[3]] = fields[:3]
+        for path in ('private/var/db/appinstalld', 'private/var/db/installcoordinationd',
+                     'private/var/db/diskimagesiod', 'private/var/root/Library',
+                     'private/var/root/Library/Preferences'):
+            mode, user, group = hierarchy[path]
+            entry = system[path]
+            self.assertEqual((entry['type'], entry['mode'], entry['uid'], entry['gid']),
+                             ('directory', mode, 0 if user == 'root' else int(user),
+                              0 if group == 'wheel' else int(group)))
 
     def test_zsh_module_targets_and_swift_prebuilt_alias(self):
         source = (ROOT / 'src/external/zsh/CMakeLists.txt').read_text()
