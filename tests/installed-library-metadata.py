@@ -518,17 +518,17 @@ class InstalledLibraryMetadata(unittest.TestCase):
         self.assertIn('darling_add_unit(libdispatch external/libdispatch)\n' + hook, source)
         # The external producers install the native files. Supply only their
         # target names here to exercise the actual component declaration hook.
-        targets = ('system_loader system bsm.0 edit icucore ncurses objc resolv-darwin z '
+        core_targets = ('system_loader system coretls bsm.0 edit icucore ncurses objc resolv-darwin z '
                    'commonCrypto compiler_rt system_copyfile corecrypto system_dyld keymgr '
                    'removefile system_asl system_blocks system_c system_configuration '
                    'system_coretls system_darwin system_eligibility system_info system_kernel '
                    'system_malloc system_notify platform system_pthread system_trace unwind xpc')
         base = 'set(DARLING_BUILD_MACHO ON)\nset(DARLING_CROSS_BUILD ON)\n'
-        project = self.configure(base + 'foreach(t IN ITEMS ' + targets +
+        project = self.configure(base + 'foreach(t IN ITEMS ' + core_targets +
                                  ' cxxabi cxx libdispatch_shared)\nadd_custom_target(${t})\nendforeach()\n' + hook)
         entries = self.fixture.catalog(project.build)
-        self.assertEqual(len(entries), 35)
-        self.assertTrue({'usr/lib/dyld', 'usr/lib/libSystem.B.dylib',
+        self.assertEqual(len(entries), 36)
+        self.assertTrue({'usr/lib/dyld', 'usr/lib/libSystem.B.dylib', 'usr/lib/libcoretls.dylib',
                          'usr/lib/system/libsystem_kernel.dylib'} <= entries.keys())
         for path, entry in entries.items():
             self.assertEqual(entry, {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'})
@@ -560,9 +560,17 @@ class InstalledLibraryMetadata(unittest.TestCase):
         file_links = {'usr/bin/chgrp': '../sbin/chown', 'bin/unlink': 'rm', 'bin/readlink': 'stat',
                       'usr/bin/stat': '../../bin/stat', 'usr/bin/gunzip': 'gzip', 'usr/bin/gzcat': 'gzip',
                       'usr/bin/zcat': 'gzip', 'usr/bin/zcmp': 'zdiff', 'usr/bin/zmore': 'zless'}
-        components = ('set(COMPONENT_system ON)\nset(COMPONENT_cli ON)\n'
+        readonly = ('akm env group krb5 launchd localauthentication mount nologin ntlm '
+                    'opendirectory rootok sacl self smartcard tid uwtmp').split()
+        modules = {'pam_' + name: '0444' for name in readonly}
+        modules.update(pam_deny='0644', pam_permit='0644')
+        shared = {'energytrace': 'libenergytrace', 'libkxld': 'system/libkxld',
+                  'sqlite3': 'libsqlite3.0', 'xar': 'libxar.1', 'xml2': 'libxml2.2', 'pam.2': 'libpam.2'}
+        common_targets = ('foreach(t IN ITEMS ' + ' '.join([*shared, *modules]) + ')\n'
+                          'add_custom_target(${t})\nendforeach()\n')
+        components = (common_targets + 'set(COMPONENT_system ON)\nset(COMPONENT_cli ON)\n'
                       'set(DARLING_SKIP_UNITS core libcxx libcxxabi libdispatch)\n'
-                      'foreach(t IN ITEMS bash util crypto46 ssl48 pam.2 ' + ' '.join(sorted(targets)) + ')\n'
+                      'foreach(t IN ITEMS bash util crypto46 ssl48 bz2 lzma ' + ' '.join(sorted(targets)) + ')\n'
                       'add_custom_target(${t})\nendforeach()\n')
         selected = self.configure(base + components + 'set(DARLING_CROSS_BUILD OFF)\n'
                                   'set(APPLE_TARGET_TRIPLET_PRIMARY fixture)\nadd_custom_target(fixture-ld)\n' + hook)
@@ -570,7 +578,9 @@ class InstalledLibraryMetadata(unittest.TestCase):
                          {'Library/Developer/DarlingCLT/usr/bin/ld'})
         system = self.fixture.catalog(selected.build, 'system')
         cli = self.fixture.catalog(selected.build, 'cli')
-        self.assertEqual(set(system), {'bin/bash', 'bin/sh', 'usr/lib/libcrypto.46.dylib', 'usr/lib/libssl.48.dylib'})
+        system_libs = {'usr/lib/libcrypto.46.dylib', 'usr/lib/libssl.48.dylib',
+                       'usr/lib/libbz2.1.0.dylib', 'usr/lib/liblzma.5.dylib'}
+        self.assertEqual(set(system), system_libs | {'bin/bash', 'bin/sh'})
         files = {'usr/lib/libutil1.0.dylib'}.union(*programs.values())
         self.assertEqual(set(cli), files.union(shell_links, file_links))
         for path in files:
@@ -580,19 +590,28 @@ class InstalledLibraryMetadata(unittest.TestCase):
                                          'uid': 0, 'gid': 0, 'mode': '0777'})
         self.assertEqual(system['bin/sh']['target'], 'bash')
         self.assertEqual(cli['usr/bin/stat']['target'], '../../bin/stat')
-        self.assertEqual(set(self.fixture.catalog(selected.build, 'cli_gui_common')), {'usr/lib/libpam.2.dylib'})
-        imported = self.configure(base + components + 'set(DARLING_PREBUILT_UNITS bash file_cmds)\n' + hook)
-        self.assertEqual(set(self.fixture.catalog(imported.build, 'system')),
-                         {'usr/lib/libcrypto.46.dylib', 'usr/lib/libssl.48.dylib'})
+        common = self.fixture.catalog(selected.build, 'cli_gui_common')
+        libraries = {'usr/lib/' + name + '.dylib' for name in shared.values()}
+        plugins = {'usr/lib/pam/' + name + '.so.2': mode for name, mode in modules.items()}
+        self.assertEqual(set(common), libraries | set(plugins) | {'usr/lib/pam'})
+        for path, entry in common.items():
+            self.assertEqual(entry, {'type': 'directory' if path == 'usr/lib/pam' else 'file',
+                                     'path': path, 'uid': 0, 'gid': 0, 'mode': plugins.get(path, '0755')})
+        imported = self.configure(base + components + 'set(DARLING_PREBUILT_UNITS bash file_cmds security)\n' + hook)
+        self.assertEqual(set(self.fixture.catalog(imported.build, 'system')), system_libs)
+        self.assertEqual(set(self.fixture.catalog(imported.build, 'cli_gui_common')),
+                         libraries - {'usr/lib/libpam.2.dylib'})
         self.assertEqual(set(self.fixture.catalog(imported.build, 'cli')),
                          (files - programs['file_cmds']).union(shell_links))
         skipped = self.configure(base + components + 'list(APPEND DARLING_SKIP_UNITS shell_cmds text_cmds misc_cmds)\n'
                                  + hook)
         self.assertEqual(set(self.fixture.catalog(skipped.build, 'cli')),
                          programs['file_cmds'].union(file_links, {'usr/lib/libutil1.0.dylib'}))
-        gui = self.configure(base + 'set(DARLING_SKIP_UNITS core libcxx libcxxabi libdispatch)\n'
-                             'set(COMPONENT_dev_gui_common ON)\nadd_custom_target(pam.2)\n' + hook)
-        self.assertEqual(set(self.fixture.catalog(gui.build, 'cli_gui_common')), {'usr/lib/libpam.2.dylib'})
+        gui = self.configure(base + common_targets + 'set(DARLING_SKIP_UNITS libcxx libcxxabi libdispatch)\n'
+                             'set(COMPONENT_dev_gui_common ON)\nforeach(t IN ITEMS coretls_cfhelpers ' + core_targets + ')\n'
+                             'add_custom_target(${t})\nendforeach()\n' + hook)
+        self.assertEqual(set(self.fixture.catalog(gui.build, 'cli_gui_common')),
+                         set(common) | {'usr/lib/libcoretls_cfhelpers.dylib'})
         self.configure(base + hook, expect=False, error_prefix='missing selected target system_loader')
         native = self.configure('set(DARLING_BUILD_MACHO OFF)\n' + hook)
         self.assertFalse(list((native.build / 'guest-metadata').glob('*.json')))
