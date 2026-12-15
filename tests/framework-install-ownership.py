@@ -181,6 +181,38 @@ class FrameworkInstallOwnership(unittest.TestCase):
         self.assertFalse((other / 'libexec/darling').exists())
         self.assertFalse((other / 'share/darling/guest-metadata').exists())
 
+    def test_java_framework_units_declare_the_container_and_both_aliases(self):
+        frameworks = ROOT / 'src/frameworks'
+        source = (frameworks / 'CMakeLists.txt').read_text()
+        start = source.index('darling_add_unit(fw-JavaVM JavaVM)')
+        last = 'darling_add_unit(fw-JavaRuntimeSupport JavaRuntimeSupport)'
+        block = source[start:source.index(last, start) + len(last)] + '\n'
+        body = 'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME cli_gui_common)\n'
+        for name in ('JavaVM', 'JavaRuntimeSupport'):
+            producer = (frameworks / name / 'CMakeLists.txt').read_text()
+            contents = producer[producer.index('set(FRAMEWORK_VERSION'):].split('\n', 1)[0] + '\n'
+            contents += producer[producer.index('add_framework('):]
+            body += ('file(MAKE_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/' + name + '")\n'
+                     'file(WRITE "${CMAKE_CURRENT_SOURCE_DIR}/' + name + '/CMakeLists.txt" '
+                     + literal(contents) + ')\n')
+        project = self.configure(body + block)
+        self.fixture.build(project)
+        dest = self.fixture.install(project, 'cli_gui_common')
+        entries = self.fixture.assert_declared_objects(dest, 'cli_gui_common')
+        root = 'System/Library/Frameworks/'
+        parent = root + 'JavaVM.framework'
+        self.entry(entries, parent + '/Versions/A/Frameworks')
+        self.entry(entries, parent + '/Frameworks', 'symlink', '0777', 'Versions/Current/Frameworks')
+        self.entry(entries, root + 'JavaRuntimeSupport.framework', 'symlink', '0777',
+                   'JavaVM.framework/Frameworks/JavaRuntimeSupport.framework')
+        self.assertEqual(self.parent_alias_rules(project), 1)
+        tree = dest / 'libexec/darling'
+        self.assertTrue((tree / root / 'JavaRuntimeSupport.framework/JavaRuntimeSupport').samefile(
+            tree / parent / 'Versions/A/Frameworks/JavaRuntimeSupport.framework/Versions/A/JavaRuntimeSupport'))
+        skipped = self.configure(body + 'set(DARLING_SKIP_UNITS fw-JavaRuntimeSupport)\n' + block)
+        self.assertEqual(self.parent_alias_rules(skipped), 0)
+        self.assertNotIn(parent + '/Versions/A/Frameworks', self.fixture.catalog(skipped.build, 'cli_gui_common'))
+
     def test_exact_coreservices_calls_have_one_parent_owner_and_generated_resources(self):
         project = self.configure(self.core_services_body())
         self.fixture.build(project)

@@ -51,8 +51,14 @@ if (COMPONENT_cli OR COMPONENT_dev_gui_common)
 	darling_add_unit(fw-vmnet vmnet)
 	darling_add_unit(fw-CoreDisplay CoreDisplay)
 
-	# this is for Java (obviously)
 	darling_add_unit(fw-JavaVM JavaVM)
+	# The parent and child are separate build units. Install the container
+	# and its alias exactly when this build installs the nested framework.
+	if (NOT "fw-JavaRuntimeSupport" IN_LIST DARLING_PREBUILT_UNITS AND
+			NOT "fw-JavaRuntimeSupport" IN_LIST DARLING_SKIP_UNITS)
+		darling_install_framework_children(ROOT System/Library/Frameworks PARENT JavaVM
+			VERSION A COMPONENT cli_gui_common CURRENT_VERSION)
+	endif()
 	darling_add_unit(fw-JavaRuntimeSupport JavaRuntimeSupport)
 endif()
 

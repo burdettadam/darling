@@ -15,6 +15,17 @@ function(_darling_runtime_file component unit target path)
         UID 0 GID 0 MODE 0755 COMPONENT "${component}")
 endfunction()
 
+function(_darling_cli_programs unit directory)
+    foreach(program IN LISTS ARGN)
+        _darling_runtime_file(cli "${unit}" "${program}" "${directory}/${program}")
+    endforeach()
+endfunction()
+
+function(_darling_cli_link path target)
+    darling_declare_guest_metadata(PATH "${path}" TYPE symlink TARGET "${target}"
+        UID 0 GID 0 MODE 0777 COMPONENT cli)
+endfunction()
+
 function(darling_declare_runtime_file_metadata)
     if(NOT DARLING_BUILD_MACHO)
         return()
@@ -75,12 +86,45 @@ function(darling_declare_runtime_file_metadata)
     endif()
     if(COMPONENT_cli)
         _darling_runtime_file(cli libutil util usr/lib/libutil1.0.dylib)
-        _darling_runtime_file(cli text_cmds cat bin/cat)
-        _darling_runtime_file(cli shell_cmds id usr/bin/id)
-        _darling_runtime_file(cli file_cmds stat bin/stat)
+        _darling_cli_programs(text_cmds bin cat ed)
+        _darling_cli_programs(text_cmds usr/bin banner col colrm column comm cut csplit expand fold
+            fmt head join lam look md5 nl paste pr rev rs sed sort split tail tr ul unexpand uniq
+            unvis vis wc)
+        _darling_cli_programs(misc_cmds usr/bin calendar ncal cal tsort units leave)
+        _darling_cli_programs(shell_cmds bin date echo pwd kill sleep expr)
+        _darling_cli_programs(shell_cmds usr/bin env which basename dirname apply nohup getopt true
+            false killall mktemp nice printenv printf renice script seq systime shlock id tee time
+            uname jot lastcomm lockf logname realpath users what whereis xargs find hexdump hostname
+            yes who)
+        _darling_cli_programs(shell_cmds usr/libexec path_helper)
+        _darling_cli_programs(shell_cmds usr/sbin chroot)
+        _darling_cli_programs(file_cmds bin chmod cksum cp dd df du ln ls mkdir mknod mv pax rm
+            rmdir stat)
+        _darling_cli_programs(file_cmds usr/bin gzip pathchk compress chflags ipcrm mkfifo touch
+            truncate)
+        _darling_cli_programs(file_cmds usr/sbin chown)
+        _darling_runtime_file(cli shell_cmds test-bin bin/test)
+        _darling_runtime_file(cli file_cmds install-bin usr/bin/install)
+        if(NOT "shell_cmds" IN_LIST DARLING_PREBUILT_UNITS AND NOT "shell_cmds" IN_LIST DARLING_SKIP_UNITS)
+            _darling_cli_link(usr/bin/od hexdump)
+            _darling_cli_link(usr/bin/groups id)
+            _darling_cli_link(usr/bin/whoami id)
+        endif()
         if(NOT "file_cmds" IN_LIST DARLING_PREBUILT_UNITS AND NOT "file_cmds" IN_LIST DARLING_SKIP_UNITS)
-            darling_declare_guest_metadata(PATH usr/bin/stat TYPE symlink TARGET ../../bin/stat
-                UID 0 GID 0 MODE 0777 COMPONENT cli)
+            # The producer installs these scripts without executable build targets.
+            foreach(path IN ITEMS bin/zdiff bin/zmore bin/znew bin/zforce bin/gzexe usr/bin/base64 bin/shar)
+                darling_declare_guest_metadata(PATH "${path}" TYPE file UID 0 GID 0 MODE 0755 COMPONENT cli)
+            endforeach()
+            _darling_cli_link(usr/bin/chgrp ../sbin/chown)
+            _darling_cli_link(bin/unlink rm)
+            _darling_cli_link(bin/readlink stat)
+            _darling_cli_link(usr/bin/stat ../../bin/stat)
+            # Repeated installs of gunzip and gzcat own one path each.
+            _darling_cli_link(usr/bin/gunzip gzip)
+            _darling_cli_link(usr/bin/gzcat gzip)
+            _darling_cli_link(usr/bin/zcat gzip)
+            _darling_cli_link(usr/bin/zcmp zdiff)
+            _darling_cli_link(usr/bin/zmore zless)
         endif()
     endif()
     if(COMPONENT_cli OR COMPONENT_dev_gui_common)

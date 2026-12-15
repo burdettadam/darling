@@ -536,9 +536,33 @@ class InstalledLibraryMetadata(unittest.TestCase):
                                  'set(DARLING_PREBUILT_UNITS libcxxabi)\n'
                                  'add_custom_target(libdispatch_shared)\n' + hook)
         self.assertEqual(set(self.fixture.catalog(partial.build)), {'usr/lib/system/libdispatch.dylib'})
+        # Cross-check ordinary target names against the four pinned installers.
+        # Renamed programs, scripts and literal aliases are separate contracts.
+        programs = {
+            'shell_cmds': {'bin/test'},
+            'text_cmds': set(),
+            'file_cmds': {'usr/bin/install', 'bin/zdiff', 'bin/zmore', 'bin/znew',
+                          'bin/zforce', 'bin/gzexe', 'usr/bin/base64', 'bin/shar'},
+            'misc_cmds': set(),
+        }
+        targets = {'test-bin', 'install-bin'}
+        for unit, paths in programs.items():
+            producer = (ROOT / 'src/external' / unit / 'CMakeLists.txt').read_text()
+            for call in commands(producer, 'install'):
+                if not call.startswith('install(TARGETS '):
+                    continue
+                names, destination = call[len('install(TARGETS '):-1].split('DESTINATION', 1)
+                directory = destination.split()[0]
+                self.assertTrue(directory.startswith('libexec/darling/'))
+                targets.update(names.split())
+                paths.update(directory[len('libexec/darling/'):] + '/' + name for name in names.split())
+        shell_links = {'usr/bin/od': 'hexdump', 'usr/bin/groups': 'id', 'usr/bin/whoami': 'id'}
+        file_links = {'usr/bin/chgrp': '../sbin/chown', 'bin/unlink': 'rm', 'bin/readlink': 'stat',
+                      'usr/bin/stat': '../../bin/stat', 'usr/bin/gunzip': 'gzip', 'usr/bin/gzcat': 'gzip',
+                      'usr/bin/zcat': 'gzip', 'usr/bin/zcmp': 'zdiff', 'usr/bin/zmore': 'zless'}
         components = ('set(COMPONENT_system ON)\nset(COMPONENT_cli ON)\n'
                       'set(DARLING_SKIP_UNITS core libcxx libcxxabi libdispatch)\n'
-                      'foreach(t IN ITEMS bash stat id cat util crypto46 ssl48 pam.2)\n'
+                      'foreach(t IN ITEMS bash util crypto46 ssl48 pam.2 ' + ' '.join(sorted(targets)) + ')\n'
                       'add_custom_target(${t})\nendforeach()\n')
         selected = self.configure(base + components + 'set(DARLING_CROSS_BUILD OFF)\n'
                                   'set(APPLE_TARGET_TRIPLET_PRIMARY fixture)\nadd_custom_target(fixture-ld)\n' + hook)
@@ -547,14 +571,25 @@ class InstalledLibraryMetadata(unittest.TestCase):
         system = self.fixture.catalog(selected.build, 'system')
         cli = self.fixture.catalog(selected.build, 'cli')
         self.assertEqual(set(system), {'bin/bash', 'bin/sh', 'usr/lib/libcrypto.46.dylib', 'usr/lib/libssl.48.dylib'})
-        self.assertEqual(set(cli), {'bin/cat', 'bin/stat', 'usr/bin/stat', 'usr/bin/id', 'usr/lib/libutil1.0.dylib'})
+        files = {'usr/lib/libutil1.0.dylib'}.union(*programs.values())
+        self.assertEqual(set(cli), files.union(shell_links, file_links))
+        for path in files:
+            self.assertEqual(cli[path], {'path': path, 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0755'})
+        for path, target in {**shell_links, **file_links}.items():
+            self.assertEqual(cli[path], {'path': path, 'type': 'symlink', 'target': target,
+                                         'uid': 0, 'gid': 0, 'mode': '0777'})
         self.assertEqual(system['bin/sh']['target'], 'bash')
         self.assertEqual(cli['usr/bin/stat']['target'], '../../bin/stat')
         self.assertEqual(set(self.fixture.catalog(selected.build, 'cli_gui_common')), {'usr/lib/libpam.2.dylib'})
         imported = self.configure(base + components + 'set(DARLING_PREBUILT_UNITS bash file_cmds)\n' + hook)
         self.assertEqual(set(self.fixture.catalog(imported.build, 'system')),
                          {'usr/lib/libcrypto.46.dylib', 'usr/lib/libssl.48.dylib'})
-        self.assertEqual(set(self.fixture.catalog(imported.build, 'cli')), {'bin/cat', 'usr/bin/id', 'usr/lib/libutil1.0.dylib'})
+        self.assertEqual(set(self.fixture.catalog(imported.build, 'cli')),
+                         (files - programs['file_cmds']).union(shell_links))
+        skipped = self.configure(base + components + 'list(APPEND DARLING_SKIP_UNITS shell_cmds text_cmds misc_cmds)\n'
+                                 + hook)
+        self.assertEqual(set(self.fixture.catalog(skipped.build, 'cli')),
+                         programs['file_cmds'].union(file_links, {'usr/lib/libutil1.0.dylib'}))
         gui = self.configure(base + 'set(DARLING_SKIP_UNITS core libcxx libcxxabi libdispatch)\n'
                              'set(COMPONENT_dev_gui_common ON)\nadd_custom_target(pam.2)\n' + hook)
         self.assertEqual(set(self.fixture.catalog(gui.build, 'cli_gui_common')), {'usr/lib/libpam.2.dylib'})
