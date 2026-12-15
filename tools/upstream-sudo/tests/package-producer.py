@@ -15,6 +15,8 @@ from unittest import mock
 sys.dont_write_bytecode = True
 RECIPE = Path(__file__).resolve().parents[1]
 ROOT = RECIPE.parents[1]
+sys.path.insert(0, str(ROOT / 'tests'))
+from debian_staging import check_core_support, copy_core_support
 sys.path.insert(0, str(RECIPE))
 import package_producer as producer
 import delivery
@@ -318,6 +320,8 @@ class NativeInstallLoops(unittest.TestCase):
         return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
 
     def debian_install(self, target='indep'):
+        if target == 'indep':
+            copy_core_support(ROOT, self.root)
         return subprocess.run(['make', '-f', str(ROOT / 'debian/rules'),
                                'override_dh_auto_install-' + target],
                               cwd=self.root, env=self.env, text=True, capture_output=True)
@@ -357,6 +361,7 @@ class NativeInstallLoops(unittest.TestCase):
         components = self.component_list(text, 'DARLING_COMPONENTS', debian=True)
         suffixes = self.component_list(text, 'PACKAGE_SUFFIXES', debian=True)
         self.assert_destinations(components, suffixes, self.root / 'debian/tmp')
+        check_core_support(self, ROOT, self.root / 'debian/tmp/core-support')
         result = self.debian_install('arch')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assert_destinations(components + ['core_native'], suffixes + ['core-native'],
@@ -383,6 +388,7 @@ class NativeInstallLoops(unittest.TestCase):
                 result = install()
                 self.assertNotEqual(result.returncode, 0)
                 calls = self.calls()
+                self.assertTrue(calls, result.stdout + result.stderr)
                 self.assertEqual(calls[-1]['component'], 'cli')
                 self.assertNotIn('ffi', [call['component'] for call in calls])
                 (self.root / 'installs.jsonl').unlink()

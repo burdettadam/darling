@@ -84,6 +84,7 @@ Module.symvers
 !/tests/binfmt-launcher.py
 !/tests/binfmt-stub.c
 !/tests/darling-desktop.py
+!/tests/debian_staging.py
 !/tests/submodule-remotes.py
 
 !/tests/subrepo-ci.py

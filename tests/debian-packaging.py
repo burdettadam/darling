@@ -9,8 +9,9 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-CORE_SUPPORT = ('tools/shutdown-user.sh', 'tools/debian/finalize-guest-metadata.py',
-                'cmake/guest-metadata-payloads.py')
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / 'tests'))
+from debian_staging import CORE_SUPPORT, check_core_support, copy_core_support
 
 
 class Packaging(unittest.TestCase):
@@ -42,10 +43,7 @@ class Packaging(unittest.TestCase):
 
     def install_script(self, fail=False, builddir='debbuild'):
         if builddir == 'debbuild':
-            for name in CORE_SUPPORT:
-                target = self.root / name
-                target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(ROOT / name, target)
+            copy_core_support(ROOT, self.root)
         (self.root / builddir / 'cmake_install.cmake').write_text(
             'file(APPEND "calls" "${COMPONENT}\\n")\n' +
             ('if(COMPONENT STREQUAL "core")\nmessage(FATAL_ERROR "fixture failure")\nendif()\n'
@@ -107,10 +105,7 @@ class Packaging(unittest.TestCase):
         result = self.run_command('dh_install', '-pdarling-core', '--sourcedir=debian/tmp')
         self.assertEqual(result.returncode, 0, result.stdout)
         package = self.root / 'debian/darling-core'
-        for name in CORE_SUPPORT:
-            target = package / 'usr/lib/darling' / Path(name).name
-            self.assertEqual(target.read_bytes(), (ROOT / name).read_bytes())
-            self.assertEqual(target.stat().st_mode & 0o7777, 0o755 if name.endswith('.sh') else 0o644)
+        check_core_support(self, ROOT, package / 'usr/lib/darling')
         result = self.run_command('dh_installdeb', '-pdarling-core')
         self.assertEqual(result.returncode, 0, result.stdout)
         for name in ('postinst', 'prerm', 'postrm', 'triggers'):
