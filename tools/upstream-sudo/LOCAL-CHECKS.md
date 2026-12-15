@@ -1,5 +1,27 @@
 # Focused local checks
 
+## Quick managed exec feedback
+
+From a root checkout on Linux, run `bash tools/upstream-sudo/initial-macho/check-fast.sh`.
+It needs Bash, GNU timeout, Python 3, Git and a host C/C++ toolchain. It runs two
+groups of host tests without fetching submodules, installing a guest or building
+the production core. A failed suite stops its group. Both groups must pass.
+
+On the public fork's `work/sudo-managed-exec` branch, use `[ci exec-fast]` in
+the push's head commit message to request just these checks. Omit CI skip
+markers. The fast workflow uses the existing approval environment and a separate
+concurrency group. It cannot qualify a guest run. Keep the native observer
+and full VM checks for changes that need them.
+
+Full validation installs packages while fetching the recursive source tree
+once Git LFS is available. On runners with less than 48 GiB free before setup,
+it retains the Android and .NET cleanup step. The VM's existing free-space
+check still applies. The job summary includes available CMake configure,
+build and install times. Compare the whole core step separately since it
+also checks source inventories and packages the runtime.
+
+## Component checks
+
 Run the changed metadata, lifecycle and package preparation components without configuring or
 building the full Darling tree:
 
