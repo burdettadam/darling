@@ -97,7 +97,7 @@ def path_query_inputs(catalogs, expected):
 
 
 def authored(payload, generation, *, authority=False, regular_file_read=False, directory_enumeration=False,
-             path_queries=False, replacement_image=None, installed_library=None):
+             path_queries=False, replacement_image=None, installed_library=None, installed_config=None):
     require(generation in ('a', 'b'), 'unknown authored generation')
     require(type(regular_file_read) is bool and (not regular_file_read or authority),
             'regular-file witness requires its selected authority profile')
@@ -132,17 +132,21 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
         expected[name] = {'type': 'file', 'guest_uid': 501, 'guest_gid': 502, 'guest_mode': '0755',
                          'native_mode': '0555', 'size': len(replacement_image),
                          'sha256': sha256(replacement_image), 'sample_reads': erofs.samples(replacement_image)}
-    if installed_library is not None:
+    for installed in (installed_library, installed_config):
+        if installed is None:
+            continue
         require(replacement_image is not None, 'installed file requires the replacement profile')
-        rows, raw = installed_library
+        rows, raw = installed
         catalogs['core'].extend(rows)
         for entry in rows:
             name = entry['path']
             require(name not in expected, 'installed entry collides with an authored fixture')
-            directory = entry['type'] == 'directory'
+            mode = {'directory': '0555', 'symlink': '0777', 'file': '0444'}[entry['type']]
             expected[name] = {'type': entry['type'], 'guest_uid': entry['uid'], 'guest_gid': entry['gid'],
-                              'guest_mode': entry['mode'], 'native_mode': '0555' if directory else '0444'}
-            if not directory:
+                              'guest_mode': entry['mode'], 'native_mode': mode}
+            if entry['type'] == 'symlink':
+                expected[name]['target'] = entry['target']
+            elif entry['type'] == 'file':
                 contents[name] = raw
                 expected[name].update(size=len(raw), sha256=sha256(raw), sample_reads=erofs.samples(raw))
     if generation == 'b':

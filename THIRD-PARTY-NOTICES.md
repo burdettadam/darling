@@ -224,3 +224,31 @@ organisation: `main` is the upstream history, `master` is upstream plus Darling'
   (MIT). Darling uses the system fmt package. The Dynarmic repository pins
   the bundled versions of the other dependencies, and each
   dependency carries its own license and copyright notices.
+
+## Sudo configuration example (ISC)
+
+The comment-only test file in `tools/upstream-sudo/initial-macho/examples/sudo.conf`
+is the installed example generated from [sudo 1.9.17p2](https://github.com/sudo-project/sudo/blob/d1b48c651cec19fe37d1f0d3299d2283fb0f88e4/examples/sudo.conf.in)
+using the system layout. The guest test reads it as data. The following notice
+is from the [upstream license](https://github.com/sudo-project/sudo/blob/d1b48c651cec19fe37d1f0d3299d2283fb0f88e4/LICENSE.md).
+
+Sudo is distributed under the following license:
+
+    Copyright (c) 1994-1996, 1998-2025
+        Todd C. Miller <Todd.Miller@sudo.ws>
+
+    Permission to use, copy, modify, and distribute this software for any
+    purpose with or without fee is hereby granted, provided that the above
+    copyright notice and this permission notice appear in all copies.
+
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+    WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+    MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+    ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+    WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+    ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+    OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+    Sponsored in part by the Defense Advanced Research Projects
+    Agency (DARPA) and Air Force Research Laboratory, Air Force
+    Materiel Command, USAF, under agreement number F39502-99-1-0512.

@@ -98,6 +98,18 @@ qualification remains outside this bounded case.
 
 ### Returning native exec cancellation and retry
 
+The signed path-query case also reads the upstream [sudo configuration
+example](examples/sudo.conf) after the profile has switched to real UID 501
+and effective UID 502. Its bytes match both the shipped example and the
+initial system-layout configuration at sudo commit
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`. See the
+[third-party notice](../../../THIRD-PARTY-NOTICES.md). The build checks the
+installed core directory and symlink records and pins the public sample by
+digest. The fixture declares the file as 0/0 mode 0644, matching the package
+producer. Both paths and the descriptor must identify the same object. The
+test reads through EOF without loading plugins, selecting a package or
+changing credentials beyond the existing path-query controls.
+
 Before PRE the caller checks the existing `/private/config` fixture and the
 installed `/usr/lib/libSystem.B.dylib` on the selected read-only device. The
 core install catalog supplies exactly three records for the library and its

@@ -1686,6 +1686,34 @@ static int path_query_command(void)
     scratch = open(paths[1], O_RDONLY | O_CLOEXEC);
     QUERY_REQUIRE(scratch >= 0, "effective-ID open agrees with the effective permission query");
     QUERY_REQUIRE(close(scratch) == 0, "retire effective-ID open"); scratch = -1;
+#ifdef DARLING_POLICY_RETURNING_EXEC
+    /* Exercise the installed /etc link after the existing switch to non-root
+     * guest IDs. The public sample is read as data, never parsed as policy. */
+    const char *example = "/etc/sudo.conf";
+    struct stat logical, physical, opened;
+    QUERY_REQUIRE(permission(example, R_OK) == 0, "read access to the installed example");
+    scratch = open(example, O_RDONLY | O_CLOEXEC);
+    QUERY_REQUIRE(scratch >= 0, "open installed example through /etc");
+    QUERY_REQUIRE(stat(example, &logical) == 0 && stat("/private/etc/sudo.conf", &physical) == 0 &&
+        fstat(scratch, &opened) == 0, "stat installed example through both paths and descriptor");
+    QUERY_REQUIRE(same_selected_stat(&logical, &physical) && same_selected_stat(&logical, &opened) &&
+        logical.st_dev == 301 && logical.st_ino && logical.st_uid == 0 && logical.st_gid == 0 &&
+        logical.st_mode == (S_IFREG | 0644) && logical.st_size == 4360,
+        "installed example retains its declared identity for an ordinary caller");
+    QUERY_REQUIRE(selected_attributes_match(example, scratch, &logical), "installed example attributes");
+    char sample[4360];
+    size_t used = 0;
+    while (used < sizeof(sample)) {
+        ssize_t n = read(scratch, sample + used, sizeof(sample) - used);
+        if (n < 0 && errno == EINTR) continue;
+        QUERY_REQUIRE(n > 0, "read installed example");
+        used += (size_t)n;
+    }
+    static const char header[] = "#\n# Default /etc/sudo.conf file\n";
+    QUERY_REQUIRE(!memcmp(sample, header, sizeof(header) - 1) && read(scratch, output, 1) == 0,
+        "installed example header and EOF");
+    QUERY_REQUIRE(close(scratch) == 0, "close installed example"); scratch = -1;
+#endif
 
 cleanup:
     if (credentials_started && (seteuid(0) != 0 || setreuid(0, 0) != 0 || setregid(0, 0) != 0 ||

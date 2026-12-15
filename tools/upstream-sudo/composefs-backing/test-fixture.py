@@ -13,6 +13,31 @@ spec.loader.exec_module(run)
 
 
 class AuthoredPolicy(unittest.TestCase):
+    def test_packaged_example_requires_installed_etc_and_exact_public_bytes(self):
+        api = run.vm.initial_macho_api()
+        raw = (api.HERE / 'examples/sudo.conf').read_bytes()
+        self.assertTrue(all(not line or line.startswith(b'#') for line in raw.splitlines()))
+        self.assertIn(api.MODULE + '/examples/sudo.conf', api.source_names())
+        parents = [run.fixture_module.shared.spec.entry('etc', 'symlink', 0, 0, '0777', target='private/etc'),
+                   run.fixture_module.shared.spec.entry('private/etc', 'directory', 0, 0, '0755')]
+        sample = api.installed_config(parents, raw)
+        for bad in (parents[:1], [dict(parents[0], target='other'), parents[1]],
+                    [parents[0], dict(parents[1], uid=501)]):
+            with self.subTest(parents=bad), self.assertRaises(ValueError):
+                api.installed_config(bad, raw)
+        with self.assertRaises(ValueError):
+            api.installed_config(parents, raw[:-1] + b'!')
+        with self.assertRaises(ValueError):
+            run.fixture_module.authored(b'task', 'a', installed_config=sample)
+        profile = dict(authority=True, regular_file_read=True, directory_enumeration=True,
+                       path_queries=True, replacement_image=b'x' * 40)
+        _, contents, view = run.fixture_module.authored(b'task', 'a', **profile, installed_config=sample)
+        self.assertEqual(view['etc']['target'], 'private/etc')
+        self.assertEqual(contents['private/etc/sudo.conf'], raw)
+        entry = view['private/etc/sudo.conf']
+        self.assertEqual((entry['guest_uid'], entry['guest_gid'], entry['guest_mode'], entry['native_mode']),
+                         (0, 0, '0644', '0444'))
+
     def test_returning_library_uses_only_the_installed_core_subset(self):
         api = run.vm.initial_macho_api()
         raw = b'bounded library test content'

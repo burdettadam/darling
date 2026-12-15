@@ -155,7 +155,7 @@ def selected_policy(generation, destination):
 
 
 def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumeration=False, path_queries=False,
-                         replacement_image=None, installed_library=None):
+                         replacement_image=None, installed_library=None, installed_config=None):
     """Budget outer cleanup from authored growth before any fixture is created."""
     limit = native.OBJECT_LIMIT
     for label, generation in GENERATIONS:
@@ -163,7 +163,8 @@ def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumerat
             regular_file_read=regular_file_read)
         selected, _, _ = backing.fixture_module.authored(payload, generation, authority=True,
             regular_file_read=regular_file_read, directory_enumeration=directory_enumeration,
-            path_queries=path_queries, replacement_image=replacement_image, installed_library=installed_library)
+            path_queries=path_queries, replacement_image=replacement_image,
+            installed_library=installed_library, installed_config=installed_config)
         growth = len(selected['entries']) - len(baseline['entries'])
         require(growth >= 0, 'negative authored fixture growth')
         # Every generation has a stage and publication; a/b also project a
@@ -173,7 +174,7 @@ def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumerat
 
 
 def prepare(root, checkout, payload, commands, *, regular_file_read=False, directory_enumeration=False,
-            path_queries=False, replacement_image=None, installed_library=None):
+            path_queries=False, replacement_image=None, installed_library=None, installed_config=None):
     code = root / 'code'
     code.mkdir(mode=0o700)
     for name in shared.spec.PROGRAMS:
@@ -187,7 +188,8 @@ def prepare(root, checkout, payload, commands, *, regular_file_read=False, direc
         base.mkdir(mode=0o700)
         policy, contents, expected = backing.fixture_module.authored(payload, source_generation, authority=True,
             regular_file_read=regular_file_read, directory_enumeration=directory_enumeration,
-            path_queries=path_queries, replacement_image=replacement_image, installed_library=installed_library)
+            path_queries=path_queries, replacement_image=replacement_image,
+            installed_library=installed_library, installed_config=installed_config)
         if label == 'policy-only':
             for entry in policy['entries']:
                 if entry['path'] == 'private/config':
@@ -557,10 +559,15 @@ def run(args):
                         'returning core receipt changed')
                 name = initial_api.SYSTEM_LIBRARY
                 record = initial_manifest['entries'][name]
+                core = json.loads(receipt)
                 fixture_options['installed_library'] = initial_api.installed_library(
-                    json.loads(receipt).get('installed_library'),
+                    core.get('installed_library'),
                     initial_api.read_regular(directory / 'runtime' / name),
                     {k: record[k] for k in ('bytes', 'sha256')})
+                sample = initial_api.read_regular(initial_api.HERE / initial_api.CONFIG_EXAMPLE, 8192)
+                require(initial_api.reference(sample) == core.get('config_example'),
+                        'returning configuration example changed')
+                fixture_options['installed_config'] = initial_api.installed_config(core.get('config_parents'), sample)
         cleanup_limit = cleanup_object_limit(payload, **fixture_options)
         root = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))
         pin = os.open(root, native.DIRECTORY)

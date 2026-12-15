@@ -18,6 +18,8 @@ PAYLOAD = Path('/opt/initial-macho')
 MLDR = 'usr/libexec/darling/mldr'
 SYSTEM_LIBRARY = 'usr/lib/libSystem.B.dylib'
 SYSTEM_PATHS = ('usr', 'usr/lib', SYSTEM_LIBRARY)
+CONFIG_PARENTS = ('etc', 'private/etc')
+CONFIG_EXAMPLE = 'examples/sudo.conf'
 CASES = ('signed', 'unsigned', 'tampered')
 REPLACEMENT_CASE = 'ordinary-replacement'
 CLOSED_STDERR_CASE = 'ordinary-replacement-closed-stderr'
@@ -89,6 +91,18 @@ def installed_library(rows, raw, expected):
     require(isinstance(raw, bytes) and 0 < len(raw) <= MAX_FILE and reference(raw) == expected,
             'installed library differs from the bound runtime')
     return rows, raw
+
+
+def installed_config(parents, raw):
+    """The pinned system-layout example is inert data in the returning test only."""
+    required = [{'path': 'etc', 'type': 'symlink', 'uid': 0, 'gid': 0, 'mode': '0777', 'target': 'private/etc'},
+                {'path': 'private/etc', 'type': 'directory', 'uid': 0, 'gid': 0, 'mode': '0755'}]
+    require(encoded(parents) == encoded(required), 'installed configuration parents differ')
+    require(isinstance(raw, bytes) and reference(raw) == {
+        'bytes': 4360, 'sha256': '9400d9b70b02de9589e865beee0713f07e94b06bd937cdecb622e9a3fe6f9b1f'},
+        'system-layout example differs from the pinned upstream installation')
+    # Fixture policy only. This never selects a package or replaces a live configuration.
+    return parents + [{'path': 'private/etc/sudo.conf', 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0644'}], raw
 
 
 def read_regular(path, maximum=MAX_FILE):
@@ -218,7 +232,8 @@ def _profile_bytes(raw):
 def source_names():
     return tuple(sorted((MODULE + '/' + name for name in
         ('contract.py', 'build.py', 'fixture.py', 'recover.py', 'tests.py', 'test-returning-exec.py', 'README.md',
-         'initial_macho_test.cpp', 'native-submission-observer.cpp', 'native-submission-observer.hpp')))) + (
+          CONFIG_EXAMPLE, 'initial_macho_test.cpp', 'native-submission-observer.cpp', 'native-submission-observer.hpp')))) + (
+        'THIRD-PARTY-NOTICES.md',
         '.github/workflows/initial-macho-vm.yaml',
         'src/startup/mldr/mldr.c', 'src/startup/mldr/loader.h',
         'src/startup/mldr/loader.c', 'src/startup/mldr/initial_image.c',
