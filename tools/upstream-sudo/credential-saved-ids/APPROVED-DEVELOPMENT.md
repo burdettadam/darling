@@ -84,3 +84,49 @@ phase's normal completion seal.
 This decision is a recorded project choice, not independent attestation. The
 full replacement remains subject to every existing guest, sudo/PAM, delivery
 and package gate; earlier candidate failures are retained.
+
+## Delegated source review, 15 December 2026
+
+Codex reviewed the following revisions under the project owner's explicit
+delegation. I accept these five changes for continued development of the
+existing paired-ID rule. The original user decision, its native observation
+record and the required guest test keep their original scope. This review
+does not grant independent maintainer sign-off, runtime qualification or
+production activation.
+
+The previous [development decision](https://github.com/burdettadam/darling/blob/ac3e9226d1c1297ed8a5b16f0564d6176c4e1ed8/tools/upstream-sudo/credential-saved-ids/development-decision.json)
+records the earlier hashes. Nine of fourteen component inputs were identical.
+
+### DarlingServer
+
+Reviewed `f438fce97030a159570f04374c728dbf2ecfd498` through
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- `task-credentials.c` adds planning and completion for exec. The paired
+  setters are unchanged. The caller in `src/process.cpp` selects ordinary
+  execution only. Completion rechecks the selected attempt and object.
+  A stale credential snapshot or changed taint prevents application.
+  Successful completion preserves real IDs and records the resulting
+  effective IDs as saved IDs. Any extension of the caller's policy needs
+  its own review.
+- `rpc-supplement.h` adds wire layout support for big-endian clients and
+  Mach message memory flags. The paired operation values are unchanged.
+  The host checks cover x86_64. PowerPC compatibility remains unmeasured here.
+
+### XNU
+
+Reviewed `59c72a5cbc6a9e666aa321ad0177ed15878c06eb` through
+`0c35af700d3dee4b1b62af3f83254ea4c1a73b03`.
+
+- `bsd/kern/syscalls.master` changes slot 218 for protected file opening.
+  The paired-ID declarations at 126 and 127 are intact.
+- `bsd_syscall_table.c` adds unrelated syscall entries and updates slot
+  218. Both paired calls still dispatch to the same implementations.
+- The emulation `CMakeLists.txt` still builds both handlers. The nine new
+  filesystem and startup test options default to off. The source-specific
+  ARM64 early-initialization compiler exception is outside this x86_64
+  review. It does not apply to the paired handlers.
+
+Fourteen focused host CTests passed, including the server's paired-ID,
+exec-plan, process-startup and admission controls and the XNU client tests.
+The normal guest qualification and production gates remain required.
