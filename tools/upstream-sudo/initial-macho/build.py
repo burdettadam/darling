@@ -7,9 +7,10 @@ a guest; the existing VM controller owns that separately bound experiment.
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor
-import multiprocessing
+from functools import partial
 import importlib.util
 import json
+import multiprocessing
 import os
 from pathlib import Path
 import re
@@ -35,6 +36,7 @@ native = load('initial_macho_native_builder', HERE.parent / 'server-startup/buil
 require, encoded, reference = contract.require, contract.encoded, contract.reference
 ENVIRONMENT = dict(native.ENVIRONMENT)
 MAX_SOURCE_FILE = 256 * 1024**2
+SOURCE_BATCH_SIZE = 512
 CONFIGURATION = ('-G', 'Unix Makefiles', '-DCMAKE_INSTALL_PREFIX=/usr', '-DCOMPONENTS=core',
     '-DDARLING_BUILD_MACHO=ON', '-DDARLING_ARCHS=x86_64', '-DCMAKE_BUILD_TYPE=Release',
     '-DSWIFT_TOOLCHAIN=OFF', '-DENABLE_METAL=OFF', '-DDARLING_NO_CCACHE=ON',
@@ -43,7 +45,8 @@ CONFIGURATION = ('-G', 'Unix Makefiles', '-DCMAKE_INSTALL_PREFIX=/usr', '-DCOMPO
     '-DDARLING_TEST_PATH_STAT_DISPATCH=ON',
     '-DDARLING_TEST_CWD_DISPATCH=ON',
     '-DCMAKE_C_COMPILER=/usr/bin/clang', '-DCMAKE_CXX_COMPILER=/usr/bin/clang++',
-    '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON')
+    # Avoid a separate CMake progress command for every Make rule.
+    '-DCMAKE_RULE_MESSAGES=OFF', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON')
 RUNTIME_COMPONENTS = ('usr/lib', contract.MLDR)
 INTERPRETER = '/opt/composefs-runtime/ld-linux-x86-64.so.2'
 LIBRARY_PATH = '/opt/composefs-runtime'
@@ -125,12 +128,59 @@ def git(directory, *arguments):
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=90).stdout
 
 
-def source_inventory(checkout):
-    """Record all materialized tracked inputs, including recursive gitlinks.
+def source_batch(directory, relative, entries):
+    files, links, total = {}, [], 0
+    for raw in entries:
+        metadata, spelling = raw.split(b'\t', 1)
+        mode, blob, stage = metadata.decode().split()
+        name = spelling.decode('utf-8')
+        contract.relative_name(name)
+        require(stage == '0', 'unmerged core source input')
+        key = name if relative == '.' else relative + '/' + name
+        path = directory / name
+        if mode == '160000':
+            links.append((key, blob))
+            continue
+        require(key not in files and mode in ('100644', '100755', '120000'), 'unexpected tracked core source mode')
+        if mode == '120000':
+            require(path.is_symlink(), 'tracked core source link was replaced')
+            target = os.readlink(path)
+            row = {'kind': 'symlink', 'target': target, **reference(os.fsencode(target))}
+        else:
+            raw = contract.read_regular(path, MAX_SOURCE_FILE)
+            row = {'kind': 'file', **reference(raw)}
+            total += len(raw)
+            require(total <= 8 * 1024**3, 'materialized core source exceeds bound')
+        files[key] = {'repository': relative, 'path': name, 'mode': mode, 'blob': blob, **row}
+    return files, links, total
 
-    Blob identities and materialized hashes are both retained so LFS payloads
-    can be checked against their committed pointers during offline recovery.
+
+def source_inventory(checkout, *, jobs=1):
+    """Retain both Git blob IDs and materialized hashes, including LFS.
+
+    Each pass reads the complete tracked tree afresh, including gitlinks.
     """
+    if jobs == 1:
+        return collect_sources(checkout, None)
+    with ProcessPoolExecutor(max_workers=min(jobs, 4), mp_context=multiprocessing.get_context('fork')) as pool:
+        return collect_sources(checkout, pool)
+
+
+def source_batches(pool, read, entries):
+    if pool is None or len(entries) <= SOURCE_BATCH_SIZE:
+        yield read(entries)
+        return
+    # Limit work submitted ahead of the aggregate size and duplicate checks.
+    window = 8 * SOURCE_BATCH_SIZE
+    for offset in range(0, len(entries), window):
+        stop = min(offset + window, len(entries))
+        yield from pool.map(read, (entries[i:i + SOURCE_BATCH_SIZE]
+                                   for i in range(offset, stop, SOURCE_BATCH_SIZE)))
+
+
+def collect_sources(checkout, pool):
+    # Gitlink traversal, clean-tree checks and global bounds stay in the
+    # parent. Workers receive only index rows, never file contents.
     repositories, files, queue = {}, {}, [('.', None)]
     total = 0
     while queue:
@@ -143,30 +193,16 @@ def source_inventory(checkout):
         commit = git(directory, 'rev-parse', 'HEAD').decode().strip()
         require(expected is None or commit == expected, 'core repository differs from selected gitlink: ' + relative)
         repositories[relative] = {'commit': commit, 'tree': git(directory, 'rev-parse', 'HEAD^{tree}').decode().strip()}
-        for raw in git(directory, 'ls-files', '--stage', '-z').split(b'\0'):
-            if not raw:
-                continue
-            metadata, spelling = raw.split(b'\t', 1)
-            mode, blob, stage = metadata.decode().split()
-            name = spelling.decode('utf-8')
-            contract.relative_name(name)
-            require(stage == '0', 'unmerged core source input')
-            key = name if relative == '.' else relative + '/' + name
-            path = directory / name
-            if mode == '160000':
-                queue.append((key, blob))
-                continue
-            require(key not in files and mode in ('100644', '100755', '120000'), 'unexpected tracked core source mode')
-            if mode == '120000':
-                require(path.is_symlink(), 'tracked core source link was replaced')
-                target = os.readlink(path)
-                row = {'kind': 'symlink', 'target': target, **reference(os.fsencode(target))}
-            else:
-                raw = contract.read_regular(path, MAX_SOURCE_FILE)
-                row = {'kind': 'file', **reference(raw)}
-                total += len(raw)
-                require(total <= 8 * 1024**3, 'materialized core source exceeds bound')
-            files[key] = {'repository': relative, 'path': name, 'mode': mode, 'blob': blob, **row}
+        entries = git(directory, 'ls-files', '--stage', '-z').split(b'\0')
+        if entries and not entries[-1]:
+            entries.pop()
+        read = partial(source_batch, directory, relative)
+        for rows, links, size in source_batches(pool, read, entries):
+            total += size
+            require(total <= 8 * 1024**3, 'materialized core source exceeds bound')
+            require(files.keys().isdisjoint(rows), 'duplicate tracked core source')
+            files.update(rows)
+            queue.extend(links)
     require(len(repositories) >= 5 and len(files) >= 1000 and
             'src/startup/mldr/initial_image.c' in files and 'tools/upstream-sudo/policy/command.c' in files,
             'core source closure is incomplete')
@@ -194,6 +230,7 @@ class Commands:
             raise
         finally:
             row['elapsed_seconds'] = round(time.monotonic() - started, 3)
+            print(f"Core {label} took {row['elapsed_seconds']:.2f}s", flush=True)
             if path.is_file():
                 row['log'] = reference(contract.read_regular(path, MAX_SOURCE_FILE))
             (self.work / 'commands.json').write_bytes(encoded(self.rows))
@@ -202,12 +239,25 @@ class Commands:
 def scan_dependencies(checkout, build, sources, depfiles):
     project, generated, system, mappings = {}, {}, {}, {}
 
+    # Each depfile is parsed and recorded. Resolve a repeated prerequisite
+    # once per worker and scan, keeping distinct SDK aliases and working
+    # directories separate. Never carry observations into a later build.
+    seen = set()
+
     def record_dependencies(depfile):
         raw = contract.read_regular(depfile, contract.MAX_INVENTORY)
+        directory = None
         for spelling in native.make_dependencies(raw.decode('utf-8')):
-            path = Path(spelling)
-            if not path.is_absolute():
-                path = native.dependency_directory(depfile, build) / path
+            if spelling.startswith('/'):
+                absolute = spelling
+            else:
+                if directory is None:
+                    directory = native.dependency_directory(depfile, build)
+                absolute = str(directory / spelling)
+            if absolute in seen:
+                continue
+            seen.add(absolute)
+            path = Path(absolute)
             resolved = path.resolve(strict=True)
             if resolved.is_relative_to(checkout):
                 key = str(resolved.relative_to(checkout))
@@ -522,7 +572,8 @@ def main():
         report['ordinary_returning_exec'] = True
     started = time.monotonic()
     try:
-        sources = source_inventory(checkout)
+        sources = source_inventory(checkout, jobs=args.jobs)
+        print(f'Core initial source inventory took {time.monotonic() - started:.2f}s', flush=True)
         repositories = sources['repositories']
         report.update(root_commit=repositories['.']['commit'],
             server_commit=repositories['src/external/darlingserver']['commit'],
@@ -591,7 +642,9 @@ def main():
         runtime_manifest = contract.tree_manifest(runtime_path)
         if args.ordinary_returning_exec:
             check_returning_libraries(runtime_path, runtime_manifest, signed_raw, target_raw)
-        require(sources == source_inventory(checkout), 'core source changed during compilation or signing')
+        recheck_start = time.monotonic()
+        require(sources == source_inventory(checkout, jobs=args.jobs), 'core source changed during compilation or signing')
+        print(f'Core source recheck took {time.monotonic() - recheck_start:.2f}s', flush=True)
         scan_start = time.monotonic()
         compiled = compiled_inventory(checkout, build, sources, jobs=args.jobs)
         print(f'Core dependency inventory took {time.monotonic() - scan_start:.2f}s', flush=True)

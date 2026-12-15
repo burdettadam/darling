@@ -1516,6 +1516,56 @@ class CoreDependencyControls(unittest.TestCase):
     def inventory(self):
         return self.builder.compiled_inventory(self.checkout, self.build, {'files': self.files})
 
+    def test_parallel_source_inventory_matches_serial_and_rereads_every_batch(self):
+        child = self.checkout / 'module 0'
+        child.mkdir()
+        for index in range(1, 4):
+            (self.checkout / f'module {index}').mkdir()
+        files = ['src/startup/mldr/initial_image.c', 'tools/upstream-sudo/policy/command.c']
+        (self.checkout / files[1]).parent.mkdir(parents=True)
+        (self.checkout / files[1]).write_bytes(b'caller')
+        for index in range(1025):
+            (child / str(index)).write_bytes(str(index).encode())
+        (child / 'alias').symlink_to('0')
+        def entry(mode, key):
+            return f'{mode} abc 0\t{key}\0'.encode()
+        root_rows = b''.join(entry('100644', name) for name in files) + b''.join(
+            entry('160000', f'module {index}') for index in range(4))
+        child_rows = b''.join(entry('100644', index) for index in range(1025)) + entry('120000', 'alias')
+        def git(path, command, *args):
+            if command == 'rev-parse':
+                return os.fsencode(path) if args[0] == '--show-toplevel' else b'abc'
+            if command == 'ls-files':
+                return {self.checkout: root_rows, child: child_rows}.get(path, b'')
+            self.assertEqual(command, 'status')
+            return b''
+        with mock.patch.object(self.builder, 'git', git), mock.patch.dict(
+                sys.modules, {self.builder.__name__: self.builder}):
+            snapshot = self.builder.source_inventory(self.checkout)
+            self.assertEqual(snapshot, self.builder.source_inventory(self.checkout, jobs=4))
+            self.assertEqual(snapshot['files']['module 0/alias']['target'], '0')
+            (child / '1024').write_bytes(b'edit')
+            self.assertNotEqual(snapshot, self.builder.source_inventory(self.checkout, jobs=4))
+            (child / '1024').unlink()
+            with self.assertRaises(FileNotFoundError):
+                self.builder.source_inventory(self.checkout, jobs=4)
+
+    def test_repeated_prerequisites_are_scoped_to_their_directory_and_scan(self):
+        other = self.build / 'other/CMakeFiles/second.dir/second.o.d'
+        other.parent.mkdir(parents=True)
+        for directory in ('lib', 'other'):
+            (self.build / directory / 'generated.h').write_text(directory)
+        self.depfile.write_text(f'caller.o: {self.inputs} generated.h generated.h\n')
+        other.write_text('second.o: generated.h\n')
+        with mock.patch.object(self.builder.native, 'regular', wraps=self.builder.native.regular) as observe:
+            generated = self.inventory()['generated_inputs']
+            self.assertEqual(observe.call_count, 2)
+        self.assertEqual(generated['lib/generated.h'], c.reference(b'lib'))
+        self.assertEqual(generated['other/generated.h'], c.reference(b'other'))
+        (self.build / 'lib/generated.h').unlink()
+        with self.assertRaisesRegex(RuntimeError, 'caller.o.d.*generated.h'):
+            self.inventory()
+
     def test_source_and_build_aliases_share_the_tracked_header(self):
         (self.checkout / 'SDK').symlink_to('include', target_is_directory=True)
         (self.build / 'lib/SDK').symlink_to(self.checkout / 'SDK', target_is_directory=True)

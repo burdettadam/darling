@@ -17,8 +17,13 @@ Full validation installs packages while fetching the recursive source tree
 once Git LFS is available. Four workers update disjoint batches of top-level
 gitlinks at their recorded revisions, keeping each nested tree together. The
 final recursive LFS pass and tree checks still run after all workers finish.
-The core dependency scan uses up to four processes and rejects inconsistent
-records. VM input downloads overlap native Server compilation. Both tasks
+The core builder reads all tracked inputs before and after compilation using
+up to four workers. Each dependency worker parses every assigned depfile and
+checks each distinct absolute prerequisite spelling once per scan. Aliases
+and relative paths in different build directories stay distinct. Inconsistent
+worker records fail the build. Look for `Core` timings in the build step log.
+The Release build omits per-rule progress messages and keeps diagnostics.
+VM input downloads overlap native Server compilation. Both tasks
 must finish successfully before extraction or staging.
 
 On runners with less than 48 GiB free before setup,
