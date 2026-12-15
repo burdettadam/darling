@@ -1,5 +1,31 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Measure the remaining namespace report excess
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `fefab04a111f43190f9817e50901ca1524708ab2`](https://github.com/burdettadam/darling/commit/fefab04a111f43190f9817e50901ca1524708ab2)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- When every startup layout exceeds the remaining space, the previous
+  [namespace diagnostic](composefs-backing/recover-server.md) reported only
+  the original size. The failure frame now also reports the smallest
+  verified attempt. The producer checks that expanding it restores the
+  exact evidence. Both transport limits and all failure outcomes remain.
+- In three local boundary models, reports of 256000 bytes passed and
+  256001 bytes failed. The original layouts measured 328010 to 331992
+  bytes at refusal. All 64 mixed retirement models retained their wire
+  sizes, restored their evidence through a Linux pipe and stayed failed.
+- A clean checkout passed 107 focused tests. The 90 VM inputs hash to
+  `dbca023df0d6722809194b0d7cc1b21dfeab4a49a9eb18aa18c67a8522f154d3`.
+
+Unmodified sudo stays at `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+No live guest ran. Run 49185866843 supplied no exact size. Returning exec,
+cancellation and retry, child retirement, signal delivery, installed CLI
+and packages, guest ownership and provider review remain open.
+
 ## 2026-12-14 · Distinguish stat formatting from ownership differences
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
