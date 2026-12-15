@@ -1527,9 +1527,14 @@ class CompilerTimingControls(unittest.TestCase):
                                       '/bin/sh', '-c', 'echo diagnostic >&2; exit "$1"', 'test', str(status)],
                                      env=builder.ENVIRONMENT, capture_output=True)
                 self.assertEqual((run.returncode, run.stderr), (status, b'diagnostic\n'))
+            with log.open('ab') as stream:
+                stream.write(b'partial\xff\nextra  0.050000 0.0 0\n')
             with mock.patch('builtins.print') as output:
                 builder.report_compile_times(log)
-                self.assertIn('Compile target model: 2 calls', output.call_args.args[0])
+                lines = [item.args[0] for item in output.call_args_list]
+                self.assertIn('1 ignored lines out of 4', lines[0])
+                self.assertTrue(any('Compile target model: 2 calls' in line for line in lines))
+                self.assertTrue(any('Compile target extra: 1 calls' in line for line in lines))
 
 
 class CoreDependencyControls(unittest.TestCase):

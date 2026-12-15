@@ -508,15 +508,25 @@ def profile_options(log):
 
 def report_compile_times(log):
     totals = {}
-    for line in contract.read_regular(log, 8 * 1024**2).decode('ascii').splitlines():
-        require(re.fullmatch(r'[a-zA-Z0-9_.+-]+(?: [0-9]+\.[0-9]{3}){3}', line),
-                'invalid compiler timing record')
+    # Diagnostics are optional. Only compiler exits determine build success.
+    try:
+        records = contract.read_regular(log, 8 * 1024**2).decode('ascii', errors='replace').splitlines()
+    except (OSError, ValueError) as error:
+        print(f'Warning: compiler timing log unavailable ({type(error).__name__})', flush=True)
+        return
+    skipped = 0
+    for line in records:
+        line = line.strip()
+        if not re.fullmatch(r'[a-zA-Z0-9_.+-]{1,240}(?:[ \t]+[0-9]{1,8}(?:\.[0-9]{1,9})?){3}', line):
+            skipped += 1
+            continue
         target, wall, user, system = line.split()
         row = totals.setdefault(target, [0, 0.0, 0.0])
         row[0] += 1
         row[1] += float(user) + float(system)
         row[2] += float(wall)
-    require(totals, 'no compiler timings recorded')
+    if skipped or not totals:
+        print(f'Warning: incomplete compiler profile, {skipped} ignored lines out of {len(records)}', flush=True)
     print(f'Compiler profile: {sum(row[0] for row in totals.values())} invocations across {len(totals)} targets')
     for target, (count, cpu, wall) in sorted(totals.items(), key=lambda item: -item[1][1])[:15]:
         print(f'Compile target {target}: {count} calls, {cpu:.2f} CPU s, {wall:.2f} summed elapsed s', flush=True)
