@@ -612,6 +612,34 @@ class ExactDetailCompaction(unittest.TestCase):
         wire['startup'] = api.expanded_details(wire['startup'])
         self.assertEqual(api.encoded(wire), expected)
 
+    def test_namespace_refusal_measures_the_smallest_verified_attempt(self):
+        authority = api.load('receipt_authority', HERE / 'authority.py')
+        original = self.publication_receipt(range(26, 26 - len(api.CASES), -1))
+        startup = api.bounded_startup_result(original)
+        layouts = api._startup_layouts(startup, api.expanded_details(startup), 1)
+        minimum = min(len(api.encoded(layout)) for layout in layouts)
+        self.assertLess(minimum, len(api.encoded(startup)))
+        receipt = {'status': 'failed', 'initial_macho_joined': False,
+                   'startup': startup, 'error': 'private-text'}
+        other_bytes = len(api.encoded(receipt)) - len(api.encoded(startup))
+        receipt['error'] += 'x' * (256000 - minimum - other_bytes)
+        fitted = authority.bounded_namespace_result(dict(receipt), api)
+        self.assertEqual(len(api.encoded(fitted)), 256000)
+        self.assertEqual(api.encoded(api.expanded_details(fitted['startup'])), api.encoded(original))
+
+        receipt['error'] += 'x'
+        before = api.encoded(receipt)
+        with self.assertRaisesRegex(ValueError, 'namespace receipt exceeds') as error:
+            authority.bounded_namespace_result(receipt, api)
+        self.assertEqual(api.encoded(receipt), before)
+        frame = authority.native.namespace_failure_frame(error.exception)
+        self.assertFalse(frame['truncated'])
+        self.assertNotIn('private-text', frame['error'])
+        self.assertIn(f'{len(before)} > 256000 bytes', frame['error'])
+        context = json.loads(frame['error'].split('diagnostics=', 1)[1])
+        self.assertEqual(context['component_bytes']['startup'], len(api.encoded(startup)))
+        self.assertEqual(context['smallest_attempt_bytes'], 256001)
+
     def test_namespace_overflow_still_refuses_unrepresentable_results(self):
         authority = api.load('receipt_authority', HERE / 'authority.py')
         for extra, length in (({}, 256000), ({'startup': self.receipt()[1]}, 255000)):

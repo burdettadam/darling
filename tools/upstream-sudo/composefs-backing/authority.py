@@ -256,13 +256,17 @@ def observe_actor(initial, roots, uid, gid, *, native_transition=False):
 def bounded_namespace_result(result, startup):
     limit = 250 * 1024
     size = len(encoded(result))
+    smallest_attempt = None
     if size > limit and 'startup' in result:
         # Preserve the exact component receipts and all join outcomes. Only
         # startup provenance already supported by the decoder can be regrouped.
         budget = len(encoded(result['startup'])) - (size - limit)
         if budget > 0:
-            result['startup'] = startup.fit_startup_details(result['startup'], budget)
-            size = len(encoded(result))
+            candidate = startup.fit_startup_details(result['startup'], budget)
+            attempt = {**result, 'startup': candidate}
+            smallest_attempt = len(encoded(attempt))
+            if smallest_attempt <= limit:
+                return attempt
     if size > limit:
         # A refused receipt cannot reach the parent. Keep only fixed fields
         # and standalone canonical sizes in the 1024-byte child failure frame.
@@ -273,6 +277,8 @@ def bounded_namespace_result(result, startup):
             'prior_status': status if status in ('completed', 'blocked', 'failed') else None,
             'component_bytes': {key: len(encoded(result[key])) if key in result else None for key in components},
             **{key: result[key] if type(result.get(key)) is bool else None for key in flags}}
+        if smallest_attempt is not None:
+            context['smallest_attempt_bytes'] = smallest_attempt
         child_state = result.get('unexpected_child_state')
         if type(child_state) is str and child_state in ('no-status-ready', 'status-collected'):
             context['unexpected_child_state'] = child_state

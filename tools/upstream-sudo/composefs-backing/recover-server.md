@@ -43,6 +43,12 @@ qualification.
   `null`. Without `--native-report` the namespace sizes are claims from
   the log. With it, the reader recomputes both namespace measurements.
   A size mismatch stops the read before writing an output file.
+- If the namespace supervisor refuses an oversized report, its failure
+  message gives the original namespace size and component sizes. When
+  startup regrouping ran, `smallest_attempt_bytes` gives the smallest
+  verified namespace size tried, including the other components. Subtract
+  256000 to find the remaining excess. This diagnostic supplies no missing
+  case data and cannot qualify a run.
 - On Linux, add `--check-stages` for a separate `returning_checks` summary.
   This uses the existing format-15 fixture validators on saved records.
   It starts no actor. The order is `bind`, `bind_sent`, `cancelled`,

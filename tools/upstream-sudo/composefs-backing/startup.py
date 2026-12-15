@@ -364,14 +364,23 @@ def _startup_layouts(value, original, budget):
 
 
 def fit_startup_details(value, budget):
-    """Try lossless provenance packing against the remaining namespace budget."""
+    """Return the first fit or the smallest verified attempt for failure diagnostics."""
     original = expanded_details(value)
+    best = value
+    best_size = len(encoded(value))
     for candidate in _startup_layouts(value, original, budget):
-        if len(encoded(candidate)) <= budget:
-            require(encoded(expanded_details(candidate)) == encoded(original),
-                    'startup command regrouping changed measured evidence')
-            return candidate
-    return value
+        size = len(encoded(candidate))
+        if size > MAX_RESULT:
+            continue
+        if size <= budget:
+            best = candidate
+            break
+        if size < best_size:
+            best, best_size = candidate, size
+    if best is not value:
+        require(encoded(expanded_details(best)) == encoded(original),
+                'startup command regrouping changed measured evidence')
+    return best
 
 
 def bounded_startup_result(original):
