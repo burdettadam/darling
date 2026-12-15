@@ -424,6 +424,44 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(len({r['stdout'] for r in commands.receipts}), 3)
                 self.assertTrue(all(r['process_reaped'] for r in commands.receipts))
 
+    def test_managed_exec_packs_only_after_probe_and_native_checks(self):
+        for failure in (None, 'probe', 'server', 'commit'):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp)
+                consumer = work / 'authority-consumer'
+                barrier = threading.Barrier(2, timeout=5)
+                def probe(*args):
+                    barrier.wait()
+                    if failure == 'probe':
+                        raise ValueError('probe failed')
+                    return {}, 'digest'
+                def verify(*args, **kwargs):
+                    barrier.wait()
+                    if failure == 'server':
+                        raise ValueError('server failed')
+                    return {'server_commit': 'server'}
+                initial = Mock()
+                initial.make_binding.return_value = {'root_commit': 'other' if failure == 'commit' else 'root',
+                                                     'server_commit': 'server'}
+                initial.runtime_loader.return_value = work / 'loader'
+                with patch.object(api, 'compile_probe', probe), patch.object(api, 'verify_server_build', verify), \
+                        patch.object(api, 'initial_macho_api', return_value=initial), \
+                        patch.object(api, 'pack_runtime', return_value=({}, 'ldd')) as pack:
+                    args = (work, work, None, {}, consumer, {}, work / 'core', 'root')
+                    if failure:
+                        with self.assertRaisesRegex(ValueError, 'different source commits' if failure == 'commit'
+                                                    else failure + ' failed'):
+                            api.build_runtime(*args)
+                        pack.assert_not_called()
+                        self.assertFalse((work / 'build-report.json').exists())
+                    else:
+                        build, _, digest, _, _ = api.build_runtime(*args)
+                        self.assertEqual((build['runtime_ldd_sha256'], digest), ('ldd', 'digest'))
+                        initial.stage_payload.assert_called_once()
+                        server = work / api.SERVER_PAYLOAD
+                        self.assertEqual(pack.call_args.args[-1], (consumer, *(server / name for name in
+                            api.SERVER_BINARIES), server / 'initial-macho-test', work / 'loader'))
+
     def test_managed_exec_admission_requires_its_exact_initial_macho_pair(self):
         original = ('refs/heads/test/sudo-directory-enumeration-linux73',
                     'Initial directory enumeration on Linux 7.3')

@@ -815,7 +815,7 @@ def runtime_sources_stable(inventory):
                 'host source runtime changed after packaging')
 
 
-def build_probe(checkout, work, commands, tools, consumer=None, additional=()):
+def compile_probe(checkout, work, commands, tools, consumer):
     cargo, rustc = (tools['rust'][name]['path'] for name in ('cargo', 'rustc'))
     environment = ['/usr/bin/env', 'CARGO_HOME=' + str(work / 'cargo-home'),
                    'CARGO_TARGET_DIR=' + str(work / 'cargo-target'), 'RUSTC=' + rustc]
@@ -864,19 +864,45 @@ def build_probe(checkout, work, commands, tools, consumer=None, additional=()):
                 {key: patch_receipt[key] for key in ('source_digest', 'tracked_files', 'source_bytes')} and
                 file_digest(manifest.parent / 'Cargo.lock') == lock_before,
                 'patched dependency or Cargo lock changed during helper build')
-    inventory, ldd_sha256 = pack_runtime(target, work, commands,
-        ((consumer,) if consumer is not None else ()) + tuple(additional))
     build = {'rust_version': RUST_VERSION, 'upstream_rev': UPSTREAM_REV,
              'lockfile_sha256': file_digest(manifest.parent / 'Cargo.lock'),
              'default_features': False, 'features': [], 'resolved_composefs': resolved,
              'erofs_source_fd_required': True, 'proc_source_fallback': False,
              'dependency_patch': patch_receipt,
-             'dependency_graph_sha256': sha256(raw), 'runtime_ldd_sha256': ldd_sha256,
+             'dependency_graph_sha256': sha256(raw),
              'compilers': tools['rust']}
     if helper_build is not None:
         build['mount_helper'] = helper_build
+    return build, sha256(binary)
+
+
+def build_runtime(checkout, work, commands, tools, consumer, server_sources, initial_core, commit):
+    server_binding = initial_binding = None
+    additional = (consumer,) if consumer is not None else ()
+    if server_sources is None:
+        require(initial_core is None, 'initial Mach-O build needs Server sources')
+        build, probe_hash = compile_probe(checkout, work, commands, tools, consumer)
+    else:
+        # Cargo uses its own source and output directories. Verify and stage
+        # native files on the main thread, then join before packing libraries.
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            probe = pool.submit(compile_probe, checkout, work, commands, tools, consumer)
+            server_binding = verify_server_build(checkout, work, server_sources, initial_macho=initial_core is not None)
+            additional += tuple(work / SERVER_PAYLOAD / name for name in SERVER_BINARIES)
+            if initial_core is not None:
+                initial_api = initial_macho_api()
+                initial_binding = initial_api.make_binding(initial_core, work / SERVER_PAYLOAD)
+                require(initial_binding['root_commit'] == commit and
+                        initial_binding['server_commit'] == server_binding['server_commit'],
+                        'initial Mach-O build selected different source commits')
+                initial_api.stage_payload(initial_binding, initial_core, work / SERVER_PAYLOAD,
+                                          work / INITIAL_MACHO_PAYLOAD)
+                additional += (work / SERVER_PAYLOAD / 'initial-macho-test',
+                               initial_api.runtime_loader(initial_binding, initial_core))
+            build, probe_hash = probe.result()
+    inventory, build['runtime_ldd_sha256'] = pack_runtime(work / 'composefs-probe', work, commands, additional)
     write_json(work / 'build-report.json', build)
-    return build, inventory, sha256(binary)
+    return build, inventory, probe_hash, server_binding, initial_binding
 
 
 def verify_preparation(work, report, contract):
@@ -1220,27 +1246,15 @@ def run(args):
             commands.run('ordinary Composefs capture refusal control', [str(consumer), '--ordinary-refusal'], 15)
             require(authority_api.source_identity(checkout) == authority_before,
                     'authority source changed during compilation')
-        if server_mode:
-            server_binding = verify_server_build(checkout, work, server_sources, initial_macho=initial_mode)
-        additional = tuple(work / SERVER_PAYLOAD / name for name in SERVER_BINARIES) if server_mode else ()
+        build, runtime, probe_hash, server_binding, initial_binding = build_runtime(
+            checkout, work, commands, tools_before, consumer, server_sources, initial_core, commit)
         if initial_mode:
-            initial_api = initial_macho_api()
-            initial_binding = initial_api.make_binding(initial_core, work / SERVER_PAYLOAD)
             timeouts = execution_timeouts(initial_macho=True, retained_memory=retained_mode,
                 ordinary_replacement=initial_binding.get('ordinary_replacement', False),
                 ordinary_replacement_closed_stderr=initial_binding.get('ordinary_replacement_closed_stderr', False),
                 ordinary_inverse_lifetime=initial_binding.get('ordinary_inverse_lifetime', False),
                 ordinary_replacement_refusal=initial_binding.get('ordinary_replacement_refusal', False),
                 ordinary_returning_exec=initial_binding.get('ordinary_returning_exec', False))
-            require(initial_binding['root_commit'] == commit and
-                    initial_binding['server_commit'] == server_binding['server_commit'],
-                    'initial Mach-O build selected different source commits')
-            initial_api.stage_payload(initial_binding, initial_core, work / SERVER_PAYLOAD,
-                                      work / INITIAL_MACHO_PAYLOAD)
-            additional += (work / SERVER_PAYLOAD / 'initial-macho-test',
-                           initial_api.runtime_loader(initial_binding, initial_core))
-        build, runtime, probe_hash = build_probe(checkout, work, commands, tools_before, consumer,
-                                                additional)
         if server_mode:
             server_runtime_matches(server_binding, work / SERVER_PAYLOAD, runtime)
         if initial_mode:

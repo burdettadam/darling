@@ -27,6 +27,9 @@ The returning profile schedules the two selected message queue tests in the
 same build as the core. CTest still runs each contract separately.
 VM input downloads, the authority fixture build and the native Server build
 overlap. All three must succeed before the fixture runs or VM staging begins.
+While Cargo builds the probe and mount helper, the controller verifies the
+Server and stages the selected Mach-O files. Runtime library collection waits
+for both tasks to finish successfully.
 
 On runners with less than 48 GiB free before setup,
 it retains the Android and .NET cleanup step. The VM's existing free-space
