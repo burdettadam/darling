@@ -517,6 +517,24 @@ class ServerRecovery(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'selected replacement refusal lacks its bound native submission link proof'):
             recovery.build_evidence(self.args, contract, self.builder)
 
+    def test_shared_object_receipt_requires_matching_pairs(self):
+        inventory = self.submission_model()
+        initial = inventory['initial_macho']
+        proof = initial['native_submission_link']
+        proof['format'] = 3
+        for name in ('call', 'message', 'process', 'server', 'thread'):
+            row = proof['objects']['production-' + name]
+            row['path'] = 'CMakeFiles/server_common.dir/src/' + name + '.cpp.o'
+            inventory['generated_inputs'][row['path']] = {k: row[k] for k in ('bytes', 'sha256')}
+            proof['objects']['fixture-' + name] = copy.deepcopy(row)
+        def verify():
+            inventory['generated_inputs']['native-submission-link.json'] = reference(recovery.encoded(proof))
+            recovery.native_submission_evidence(proof, inventory, initial)
+        verify()
+        proof['objects']['fixture-call']['path'] = 'CMakeFiles/server_common.dir/other/call.cpp.o'
+        with self.assertRaisesRegex(ValueError, 'shared Server object differs'):
+            verify()
+
     def test_native_submission_proof_requires_exact_sources_objects_and_real_routes(self):
         inventory = self.submission_model()
         for change in ('binary', 'tool', 'symbols', 'source', 'source-membership', 'compiled-source', 'link',

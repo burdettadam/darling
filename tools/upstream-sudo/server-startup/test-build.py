@@ -543,6 +543,29 @@ int shared() { return 0; }
                               'darlingserver', 'server-startup-test'])
                 self.assertEqual(result, build.compile_equivalence(self.root, directory))
 
+    def test_three_links_use_the_same_compiled_object(self):
+        model = self.root / 'CMakeLists.txt'
+        entry = self.root / 'tools/upstream-sudo/initial-macho/initial_macho_test.cpp'
+        write(entry, 'int shared(); int main() { return shared(); }\n')
+        write(model, model.read_text() + """
+share_native_sources(darlingserver src/darlingserver.cpp src/external/darlingserver/src/shared.cpp)
+set_property(TARGET server-startup-test PROPERTY SOURCES
+    src/external/darlingserver/tests/host/server_startup_test.cpp "$<TARGET_OBJECTS:server_common>")
+add_executable(initial-macho-test tools/upstream-sudo/initial-macho/initial_macho_test.cpp
+    $<TARGET_OBJECTS:server_common>)
+""")
+        directory = self.configure('shared')
+        def verify():
+            return build.compile_equivalence(self.root, directory, initial_macho=True, shared_objects=True)
+        result = verify()
+        self.command([self.cmake, '--build', str(directory), '--parallel', '2'])
+        self.assertEqual(result, verify())
+        self.assertEqual(len(list(directory.rglob('shared.cpp.o'))), 1)
+        link = directory / 'CMakeFiles/initial-macho-test.dir/link.txt'
+        write(link, link.read_text().replace('shared.cpp.o', 'unrelated.cpp.o'))
+        with self.assertRaisesRegex(RuntimeError, 'link object set differs'):
+            verify()
+
     def test_old_target_only_copy_refused_before_compile(self):
         directory = self.configure('old-copy', '-DMODEL_OLD_COPY=ON')
         with self.assertRaisesRegex(RuntimeError, 'compiler options differ'):

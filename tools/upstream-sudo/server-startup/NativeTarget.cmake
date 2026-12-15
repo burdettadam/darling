@@ -24,3 +24,13 @@ function(inherit_native_target destination production)
     set_property(TARGET "${destination}" PROPERTY COMPILE_DEFINITIONS
         "${directory_definitions};${target_definitions}")
 endfunction()
+
+# Only this standalone adapter shares objects. Leave the production checkout
+# and each executable's entry point, link options and observers independent.
+function(share_native_sources production entry)
+    get_target_property(source_root "${production}" SOURCE_DIR)
+    add_library(server_common OBJECT ${ARGN})
+    inherit_native_target(server_common "${production}")
+    set_property(TARGET "${production}" PROPERTY SOURCES
+        "${source_root}/${entry}" "$<TARGET_OBJECTS:server_common>")
+endfunction()
