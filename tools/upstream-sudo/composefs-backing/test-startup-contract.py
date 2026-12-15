@@ -1827,4 +1827,11 @@ class AuthoredObjectPartition(unittest.TestCase):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] in (['--packing-even'], ['--packing-odd']):
+        # Split the discovered class, so new tests are included automatically.
+        names = unittest.defaultTestLoader.getTestCaseNames(ExactDetailCompaction)
+        offset = int(sys.argv[1] == '--packing-odd')
+        if len(names) < 2:
+            raise SystemExit('expected two nonempty packing groups')
+        sys.argv[1:] = ['ExactDetailCompaction.' + name for name in names[offset::2]]
     unittest.main()
