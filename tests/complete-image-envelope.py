@@ -128,6 +128,16 @@ endif()
         self.stage.mkdir(mode=0o700)
         self.store.mkdir(mode=0o700)
         self.tree, self.metadata = self.stage / 'tree', self.stage / 'metadata'
+        self.copy_tree(self.prefix / 'libexec/darling', self.tree)
+        shutil.copytree(self.prefix / 'share/darling/guest-metadata', self.metadata, symlinks=True)
+        self.tree.chmod(0o700)
+        self.metadata.chmod(0o700)
+        self.declaration = self.work / 'authored.json'
+        self.declaration.write_bytes(self.authored_bytes)
+        self.declaration.chmod(0o600)
+
+    @staticmethod
+    def copy_tree(source, target):
         seen = {}
         def independent_copy(source_path, destination_path):
             value = os.stat(source_path, follow_symlinks=False)
@@ -138,16 +148,80 @@ endif()
             result = shutil.copy2(source_path, destination_path, follow_symlinks=False)
             seen[key] = destination_path
             return result
-        shutil.copytree(self.prefix / 'libexec/darling', self.tree, symlinks=True, copy_function=independent_copy)
-        shutil.copytree(self.prefix / 'share/darling/guest-metadata', self.metadata, symlinks=True)
-        self.tree.chmod(0o700)
-        self.metadata.chmod(0o700)
-        self.declaration = self.work / 'authored.json'
-        self.declaration.write_bytes(self.authored_bytes)
-        self.declaration.chmod(0o600)
+        shutil.copytree(source, target, symlinks=True, copy_function=independent_copy)
 
     def complete(self, **more):
         return producer.complete(self.stage, self.declaration, 'a' * 32, **more)
+
+    def projection(self):
+        checksum = self.complete()['image_sha256']
+        root = self.work / 'copy'
+        self.copy_tree(self.tree, root)
+        for directory in (root, root / 'bin', root / 'private'):
+            directory.chmod(0o555)
+            self.addCleanup(directory.chmod, 0o700)
+        (root / 'bin/tool').chmod(0o555)
+        (root / 'private/config').chmod(0o444)
+        return root, checksum
+
+    def verify_copy(self, root, checksum):
+        return command(sys.executable, '-I', '-B', PROGRAM.with_name('verify-image-projection.py'),
+                       '--staging', self.stage, '--projection', root, '--image-sha256', checksum)
+
+    def assert_projection_rejected(self, root, checksum, reason):
+        result = self.verify_copy(root, checksum)
+        self.assertEqual(result.returncode, 1, result.stdout)
+        record = json.loads(result.stdout)
+        self.assertEqual(record['status'], 'failed')
+        self.assertFalse(record['runtime_admitted'])
+        self.assertIn(reason, record['reason'])
+
+    def test_projection_preserves_payload_links_and_separate_guest_modes(self):
+        root, checksum = self.projection()
+        before = inventory(self.work)
+        result = self.verify_copy(root, checksum)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        record = json.loads(result.stdout)
+        self.assertEqual(record['entries'], 6)
+        self.assertEqual(record['image_sha256'], checksum)
+        self.assertTrue(record['development_untrusted'])
+        self.assertFalse(record['runtime_admitted'])
+        self.assertEqual(inventory(self.work), before)
+
+    def test_projection_requires_pinned_envelope_and_original_bytes(self):
+        root, checksum = self.projection()
+        self.assert_projection_rejected(root, '0' * 64, 'digest differs')
+        self.assert_projection_rejected(self.tree, checksum, 'directories overlap')
+        (self.tree / 'private/config').write_bytes(b'changed')
+        self.assert_projection_rejected(root, checksum, 'payload differs')
+
+    def test_projection_rejects_native_set_id_and_content_changes(self):
+        root, checksum = self.projection()
+        tool = root / 'bin/tool'
+        tool.chmod(0o4555)
+        self.assert_projection_rejected(root, checksum, 'mode differs')
+        tool.chmod(0o600)
+        tool.write_bytes(b'changed')
+        tool.chmod(0o555)
+        self.assert_projection_rejected(root, checksum, 'payload differs')
+
+    def test_projection_rejects_split_aliases_and_changed_link_text(self):
+        root, checksum = self.projection()
+        alias = root / 'bin/tool-alias'
+        alias.parent.chmod(0o755)
+        alias.unlink()
+        shutil.copy2(root / 'bin/tool', alias)
+        alias.parent.chmod(0o555)
+        self.assert_projection_rejected(root, checksum, 'hard-link topology differs')
+        alias.parent.chmod(0o755)
+        alias.unlink()
+        os.link(root / 'bin/tool', alias)
+        alias.parent.chmod(0o555)
+        root.chmod(0o755)
+        (root / 'link').unlink()
+        (root / 'link').symlink_to('other')
+        root.chmod(0o555)
+        self.assert_projection_rejected(root, checksum, 'symlink text')
 
     def change_plan(self, change):
         value = json.loads(self.declaration.read_bytes())

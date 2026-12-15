@@ -218,6 +218,26 @@ input for any later publisher attempt. This tool has no automatic recovery,
 generation-selection, old-generation deletion, package-lifecycle, guest
 execution, or runtime-admission path.
 
+## Check a read-only copy offline
+
+Keep the completed stage and the original receipt. From a private ordinary-user
+workspace, compare an independent backing tree or a filesystem extraction with
+the stage. Supply the receipt's `image_sha256` for the input envelope. A raw
+filesystem image digest or a kernel fs-verity digest has a different meaning.
+
+```sh
+python3 -I -B tools/install/verify-image-projection.py \
+  --staging "$stage" --projection "$extracted_tree" --image-sha256 "$image_sha256"
+```
+
+This check uses the installer's full-image limits and checks both trees against
+the authored payloads, literal links and alias groups. The rehearsal uses the
+ordinary caller's native IDs, mode 0555 for directories and files with any guest
+execute bit, 0444 for other files and 0777 for symlinks. Guest permissions and
+ownership remain in the catalogs. Keep both trees quiescent during comparison.
+The verifier writes neither tree. A match establishes agreement at inspection
+time only. It grants no native protection, mounting rights or runtime authority.
+
 ## Focused controls
 
 `tests/complete-image-envelope.py` configures and installs a real CMake fixture,
