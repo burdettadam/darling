@@ -1,5 +1,35 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Distinguish stat formatting from ownership differences
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `d2212fafbab712af59da6b19dad0ebed8bc03a57`](https://github.com/burdettadam/darling/commit/d2212fafbab712af59da6b19dad0ebed8bc03a57)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- [Normal delivery results](delivery-runtime/results.py) still require an
+  exact byte match. Reports distinguish row count, final newline, malformed
+  rows and differing UID, GID or mode fields without repeating guest values.
+  A clean checkout passed 152 focused host tests, including failure
+  assertions in both JSON and JUnit.
+- A Linux x86-64 host replay used the pinned `file_cmds` stat formatter
+  (`faa0d0e8b55a34a5d0ef262e68470ac4053995c3`) and XNU's wide stat
+  converter. The numeric output matched the file, directory and prefix
+  state checks. This used host adapters and controlled inputs. No Mach-O
+  guest ran.
+- **Ownership review required.** The ordinary XNU converter assigns the
+  caller's UID and GID. The replay preserved mode but reported the test
+  caller for a differently owned file. Verify the selected guest ownership
+  provider independently before qualification. No ownership or authorization
+  behavior changed.
+
+Unmodified sudo stays at `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+Live report size, returning exec, cancellation and retry, child retirement,
+signal delivery, installed CLI and packages, provider review and
+qualification remain open.
+
 ## 2026-12-14 · Verify cat and stat before reading guest prefix state
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
