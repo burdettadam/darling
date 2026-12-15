@@ -1,4 +1,4 @@
 core/usr /
-tools/shutdown-user.sh usr/lib/darling
-tools/debian/finalize-guest-metadata.py usr/lib/darling
-cmake/guest-metadata-payloads.py usr/lib/darling
+core-support/shutdown-user.sh usr/lib/darling
+core-support/finalize-guest-metadata.py usr/lib/darling
+core-support/guest-metadata-payloads.py usr/lib/darling

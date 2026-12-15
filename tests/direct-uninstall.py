@@ -398,7 +398,7 @@ class DirectUninstall(unittest.TestCase):
 
     def test_invalid_or_unbound_payload_manifest_is_retained(self):
         for kind in ('wrong-kind', 'bool-format', 'wrong-digest', 'duplicate', 'bad-json',
-                     'not-list', 'nested', 'constant', 'uppercase-digest'):
+                     'not-list', 'nested', 'nested-field', 'non-record', 'constant', 'uppercase-digest'):
             with self.subTest(kind=kind):
                 f = Fixture()
                 try:
@@ -409,6 +409,8 @@ class DirectUninstall(unittest.TestCase):
                     if kind == 'wrong-digest': value['declarations'] = '0' * 64
                     if kind == 'uppercase-digest': value['declarations'] = value['declarations'].upper()
                     if kind == 'not-list': value['files'] = {}
+                    if kind == 'nested-field': value['files'] = [{'path': 'file', 'size': []}]
+                    if kind == 'non-record': value['files'] = ['file']
                     content = json.dumps(value)
                     if kind == 'duplicate': content = content[:-1] + ',"format":1}'
                     if kind == 'bad-json': content = '{'

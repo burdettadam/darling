@@ -57,7 +57,7 @@ class LzmaArchive(unittest.TestCase):
         block = re.search(r'if \(COMPONENT_system\)\n\s*set\(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "system"\)'
                           r'(?P<body>.*?)\nendif\(\)', parent, re.S)
         self.assertIsNotNone(block)
-        self.assertIn('add_subdirectory(external/liblzma)', block['body'])
+        self.assertIn('darling_add_unit(liblzma external/liblzma)', block['body'])
         self.assertNotIn('DARLING_NO_EXECUTABLES', block['body'])
         self.assertIn('if (NOT DARLING_BUILD_MACHO)\n\treturn()\nendif()', parent)
         body = ('set(CMAKE_MODULE_PATH ' + literal(ROOT / 'cmake') + ')\n'
@@ -80,7 +80,8 @@ class LzmaArchive(unittest.TestCase):
         body += owner[begin:end] + '\n'
         if system and macho:
             body += ('set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME system)\n'
-                     'add_subdirectory(' + literal(self.provider) + ' xz)\n')
+                     'include(darling_unit)\n'
+                     'darling_add_unit(liblzma ' + literal(self.provider) + ' xz)\n')
         if complete:
             body += ('include(darling_complete_image)\n'
                      'darling_install_guest_metadata_declarations()\n'

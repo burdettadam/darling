@@ -122,7 +122,7 @@ class CertificateArchive(unittest.TestCase):
         block = re.search(r'if \(COMPONENT_system\)\n\s*set\(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "system"\)'
                           r'(?P<body>.*?)\nendif\(\)', parent, re.S)
         self.assertIsNotNone(block)
-        self.assertIn('add_subdirectory(external/openssl_certificates)', block['body'])
+        self.assertIn('darling_add_unit(openssl_certificates external/openssl_certificates)', block['body'])
         self.assertNotIn('DARLING_NO_EXECUTABLES', block['body'])
         self.assertIn('if (NOT DARLING_BUILD_MACHO)\n\treturn()\nendif()', parent)
         body = ('set(CMAKE_MODULE_PATH ' + literal(ROOT / 'cmake') + ')\n'
@@ -134,7 +134,8 @@ class CertificateArchive(unittest.TestCase):
                      + ' COMPONENT core)\n' + declarations.call(declarations.record(name)))
         body += ('if(DARLING_BUILD_MACHO AND COMPONENT_system)\n'
                  'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME system)\n'
-                 'add_subdirectory(' + literal(self.provider) + ' certificates)\n'
+                 'include(darling_unit)\n'
+                 'darling_add_unit(openssl_certificates ' + literal(self.provider) + ' certificates)\n'
                  'endif()\n')
         return self.fixture.configure(body, minimum='3.14', expect=expect,
                                       error_prefix=error_prefix)
