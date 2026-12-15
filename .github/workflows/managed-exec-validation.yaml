@@ -86,7 +86,15 @@ jobs:
           timeout -k 5s "$SOURCE_TIMEOUT" bash -euo pipefail <<'SOURCES' &
           unset GIT_LFS_SKIP_SMUDGE
           python3 tools/configure-submodule-remotes.py
-          git submodule update --init --recursive --depth 1 --jobs 4
+          # Initialize the parent config once before workers select pinned
+          # revisions. Keep each recursive tree in one worker, including LFS.
+          git submodule init
+          git ls-files --stage -z | python3 -c '
+          import sys
+          for row in sys.stdin.buffer.read().split(b"\0"):
+              if row.startswith(b"160000 "):
+                  sys.stdout.buffer.write(row.split(b"\t", 1)[1] + b"\0")
+          ' | xargs -0 -r -n 6 -P 4 git --literal-pathspecs submodule update --init --recursive --depth 1 --jobs 1 --
           git lfs pull
           git submodule foreach --recursive 'git lfs install --local && git lfs pull'
           git submodule status --recursive
@@ -143,9 +151,12 @@ jobs:
             check_seconds=60
             run_check returning-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
             run_check namespace-failure-transport python3 -I -B tools/upstream-sudo/erofs-backing/test-native-namespace-failure.py
+            run_check vm-setup python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
+              ContractTests.test_managed_exec_download_join RuntimeTests
             run_check returning-reply-link python3 -I -B tools/upstream-sudo/server-startup/test-build.py \
-              NativeSubmissionLink NativeDeallocationLink
+              NativeSubmissionLink NativeDeallocationLink CMakeScopeModel.test_three_links_use_the_same_compiled_object
             run_check returning-reply-recovery python3 -I -B tools/upstream-sudo/composefs-backing/test-server-recovery.py \
+              ServerRecovery.test_shared_object_receipt_requires_matching_pairs \
               ServerRecovery.test_native_submission_proof_requires_exact_sources_objects_and_real_routes \
               ServerRecovery.test_native_reply_entry_accepts_only_the_exact_generated_helper_hop
             run_check native-exec-return python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py \

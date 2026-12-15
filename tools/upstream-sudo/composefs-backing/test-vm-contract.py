@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+import threading
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
@@ -382,6 +383,35 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(profile, ('refs/heads/' + branch.group(1), name.group(1)))
         self.assertIn("github.ref == '" + profile[0] + "'", workflow)
         self.assertIn('    environment: ci-approval\n', workflow)
+
+    def test_managed_exec_download_join(self):
+        for failure in (None, 'download', 'build'):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp)
+                commands = api.shared.Commands(work)
+                barrier = threading.Barrier(2, timeout=5)
+                def download(directory, recorder, pins):
+                    barrier.wait()
+                    recorder.run('download model', ['/bin/echo', 'verified'], 3)
+                    if failure == 'download':
+                        raise ValueError('download refused')
+                    return pins
+                def build_and_join():
+                    run = commands.run
+                    def step(label, *args, **kwargs):
+                        if label != 'download model':
+                            barrier.wait()
+                        return run(label, *args, **kwargs)
+                    with patch.object(api.shared, 'download_inputs', download), patch.object(commands, 'run', step):
+                        return api.build_server_and_download(work, commands, {'model': True},
+                            ['/bin/false' if failure == 'build' else '/bin/true'])
+                if failure:
+                    with self.assertRaisesRegex(ValueError, 'download refused' if failure == 'download' else 'returned 1'):
+                        build_and_join()
+                else:
+                    self.assertEqual(build_and_join(), {'model': True})
+                self.assertEqual(len({r['stdout'] for r in commands.receipts}), 2)
+                self.assertTrue(all(r['process_reaped'] for r in commands.receipts))
 
     def test_managed_exec_admission_requires_its_exact_initial_macho_pair(self):
         original = ('refs/heads/test/sudo-directory-enumeration-linux73',

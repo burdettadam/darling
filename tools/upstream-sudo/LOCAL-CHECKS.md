@@ -3,9 +3,9 @@
 ## Quick managed exec feedback
 
 From a root checkout on Linux, run `bash tools/upstream-sudo/initial-macho/check-fast.sh`.
-It needs Bash, GNU timeout, Python 3, Git and a host C/C++ toolchain. It runs two
+It needs Bash, GNU timeout, Python 3, Git and a host C/C++ toolchain. It runs four
 groups of host tests without fetching submodules, installing a guest or building
-the production core. A failed suite stops its group. Both groups must pass.
+the production core. A failed suite stops its group. All groups must pass.
 
 On the public fork's `work/sudo-managed-exec` branch, use `[ci exec-fast]` in
 the push's head commit message to request just these checks. Omit CI skip
@@ -14,7 +14,14 @@ concurrency group. It cannot qualify a guest run. Keep the native observer
 and full VM checks for changes that need them.
 
 Full validation installs packages while fetching the recursive source tree
-once Git LFS is available. On runners with less than 48 GiB free before setup,
+once Git LFS is available. Four workers update disjoint batches of top-level
+gitlinks at their recorded revisions, keeping each nested tree together. The
+final recursive LFS pass and tree checks still run after all workers finish.
+The core dependency scan uses up to four processes and rejects inconsistent
+records. VM input downloads overlap native Server compilation. Both tasks
+must finish successfully before extraction or staging.
+
+On runners with less than 48 GiB free before setup,
 it retains the Android and .NET cleanup step. The VM's existing free-space
 check still applies. The job summary includes available CMake configure,
 build and install times. Compare the whole core step separately since it

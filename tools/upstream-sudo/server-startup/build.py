@@ -143,7 +143,7 @@ def tool_inventory():
     return result
 
 
-def compile_equivalence(checkout, build, *, initial_macho=False):
+def compile_equivalence(checkout, build, *, initial_macho=False, shared_objects=False):
     """Require identical compiler inputs/options for every shared Server TU.
 
     Compare generated commands before compiling. Only object/dependency output
@@ -158,6 +158,9 @@ def compile_equivalence(checkout, build, *, initial_macho=False):
     commands = {'darlingserver': {}, 'server-startup-test': {}}
     if initial_macho:
         commands['initial-macho-test'] = {}
+    if shared_objects:
+        commands['server_common'] = {}
+    outputs = {}
     output_options = ('-o', '-MF', '-MT', '-MQ')
     for row in entries:
         require(isinstance(row, dict) and isinstance(row.get('directory'), str) and
@@ -212,9 +215,33 @@ def compile_equivalence(checkout, build, *, initial_macho=False):
         key = str(source.relative_to(checkout))
         require(key not in commands[target], 'duplicate native Server compile command: ' + key)
         commands[target][key] = normalized
+        outputs[target, key] = output
     production, fixture = commands['darlingserver'], commands['server-startup-test']
     server = 'src/external/darlingserver/'
     main, test = server + 'src/darlingserver.cpp', server + 'tests/host/server_startup_test.cpp'
+    if shared_objects:
+        # Verify the actual Makefile link inputs, both before and after building.
+        # Each program owns one entry point and uses the same object set once.
+        common = commands.pop('server_common')
+        objects = {outputs['server_common', key] for key in common}
+        require(common and len(objects) == len(common), 'shared Server object missing or duplicated')
+        require(set(production) == {main}, 'unexpected production entry point')
+        def options(args):
+            index = args.index('-c') + 1
+            return args[:index] + args[index + 1:]
+        for key, args in common.items():
+            require(options(args) == options(production[main]), 'shared Server options differ: ' + key)
+        for name, units in commands.items():
+            require(len(units) == 1 and not set(units).intersection(common), 'unexpected private Server sources')
+            cwd = build / server if name == 'darlingserver' else build
+            link = cwd / 'CMakeFiles' / (name + '.dir') / 'link.txt'
+            words = shlex.split(link.read_text())
+            linked = [(cwd / word).resolve() for word in words if word.endswith('.o')]
+            expected = objects | {outputs[name, next(iter(units))]}
+            require(len(linked) == len(expected) and set(linked) == expected and
+                    not any(word.startswith('@') for word in words),
+                    'Server link object set differs: ' + name)
+            units.update(common)
     require(set(production) - set(fixture) == {main} and set(fixture) - set(production) == {test},
             'native Server and fixture source membership differs beyond their entry points')
     shared = sorted(set(production) & set(fixture))
@@ -406,7 +433,7 @@ def native_deallocation_link(checkout, build, production, fixture):
             'calls': calls, 'inspections': inspections}
 
 
-def native_submission_link(checkout, build, production, fixture):
+def native_submission_link(checkout, build, production, fixture, *, shared_objects=False):
     """Bind fixture interposition to actual Process, RPC and transport objects.
 
     Only our source-built Linux ELF objects/executables are inspected. Each
@@ -494,7 +521,8 @@ def native_submission_link(checkout, build, production, fixture):
     for label, target in (('production', 'darlingserver'), ('fixture', 'initial-macho-test')):
         for name in ('process', 'thread', 'call', 'message', 'server'):
             source = checkout / ('src/external/darlingserver/src/' + name + '.cpp')
-            object_proof(object_for(source, target), label + '-' + name,
+            owner = 'server_common' if shared_objects else target
+            object_proof(object_for(source, owner), label + '-' + name,
                          relocations[name], definitions[name])
     observer_source = checkout / 'tools/upstream-sudo/initial-macho/native-submission-observer.cpp'
     object_proof(object_for(observer_source, 'initial_macho_submission_observer', exclusive=True), 'observer',
@@ -568,7 +596,7 @@ def native_submission_link(checkout, build, production, fixture):
     require(binaries == {'production': regular(production), 'fixture': regular(fixture)} and
             sources == {name: regular(checkout / name) for name in NATIVE_SUBMISSION_SOURCES},
             'native submission source or executable changed during inspection')
-    return {'format': 2, 'mechanism': 'gnu-ld-wrap-submission-rpc', 'wrapped_symbols': SUBMISSION_SYMBOLS,
+    return {'format': 3 if shared_objects else 2, 'mechanism': 'gnu-ld-wrap-submission-rpc', 'wrapped_symbols': SUBMISSION_SYMBOLS,
             'tool': tool, 'binaries': binaries, 'link_commands': links, 'sources': sources,
             'objects': objects, 'calls': calls, 'reply_entry_routes': reply_entry_routes, 'inspections': inspections}
 
@@ -729,7 +757,7 @@ def main():
     require(targets['production_source_count'] >= 30, 'production target source list is unexpectedly reduced')
     with (work / 'build.log').open('xb') as log:
         try:
-            equivalence = compile_equivalence(checkout, build, initial_macho=args.initial_macho)
+            equivalence = compile_equivalence(checkout, build, initial_macho=args.initial_macho, shared_objects=True)
             require(equivalence['production_sources'] == targets['production_source_count'],
                     'native compile commands do not cover the complete production target')
         except (OSError, RuntimeError, ValueError) as error:
@@ -739,7 +767,7 @@ def main():
         log.flush()
         subprocess.run(commands[1], env=ENVIRONMENT, stdout=log, stderr=subprocess.STDOUT,
                        timeout=900, check=True)
-    require(equivalence == compile_equivalence(checkout, build, initial_macho=args.initial_macho),
+    require(equivalence == compile_equivalence(checkout, build, initial_macho=args.initial_macho, shared_objects=True),
             'native compiler commands changed during build')
     require(sources == source_inventory(checkout, initial_macho=args.initial_macho),
             'source changed during native build')
@@ -760,7 +788,8 @@ def main():
     if args.initial_macho:
         built = Path(targets['initial_fixture'])
         deallocation_link = native_deallocation_link(checkout, build, Path(targets['production']), built)
-        submission_link = native_submission_link(checkout, build, Path(targets['production']), built)
+        submission_link = native_submission_link(checkout, build, Path(targets['production']), built,
+                                                 shared_objects=True)
         original = regular(built)
         destination = output / 'initial-macho-test'
         shutil.copyfile(built, destination)

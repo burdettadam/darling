@@ -6,6 +6,8 @@ images or prebuilt Darling libraries are accepted. This builder never executes
 a guest; the existing VM controller owns that separately bound experiment.
 """
 import argparse
+from concurrent.futures import ProcessPoolExecutor
+import multiprocessing
 import importlib.util
 import json
 import os
@@ -197,10 +199,8 @@ class Commands:
             (self.work / 'commands.json').write_bytes(encoded(self.rows))
 
 
-def compiled_inventory(checkout, build, sources):
+def scan_dependencies(checkout, build, sources, depfiles):
     project, generated, system, mappings = {}, {}, {}, {}
-    depfiles = sorted(build.rglob('*.d'))
-    require(depfiles, 'core compiler dependency files are absent')
 
     def record_dependencies(depfile):
         raw = contract.read_regular(depfile, contract.MAX_INVENTORY)
@@ -236,6 +236,40 @@ def compiled_inventory(checkout, build, sources):
             name = depfile.relative_to(build).as_posix()
             raise RuntimeError(f'core dependency file {name!r}: {error}') from error
 
+    return project, generated, system, mappings
+
+
+def initialize_scan(checkout, build, sources):
+    # Called only in forked workers. Inherit the large, read-only source
+    # inventory without serializing it again for every batch.
+    global scan_inputs
+    scan_inputs = checkout, build, sources
+
+
+def scan_batch(paths):
+    return scan_dependencies(*scan_inputs, paths)
+
+
+def compiled_inventory(checkout, build, sources, *, jobs=1):
+    depfiles = sorted(build.rglob('*.d'))
+    require(depfiles, 'core compiler dependency files are absent')
+    workers = min(jobs, len(depfiles), 4)
+    if workers == 1:
+        project, generated, system, mappings = scan_dependencies(checkout, build, sources, depfiles)
+    else:
+        project, generated, system, mappings = combined = ({}, {}, {}, {})
+        # The Linux builder is single threaded here. Check every dependency
+        # and retain the original depfile path in exceptions from workers.
+        batches = [depfiles[i::workers] for i in range(workers)]
+        with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context('fork'),
+                                 initializer=initialize_scan, initargs=(checkout, build, sources)) as executor:
+            for partial in executor.map(scan_batch, batches):
+                for destination, entries in zip(combined, partial):
+                    for key, value in entries.items():
+                        require(destination.setdefault(key, value) == value,
+                                'inconsistent compiler input across workers: ' + key)
+    require(all(str(path.relative_to(build)) in generated for path in depfiles),
+            'incomplete core dependency inventory')
     for pattern in ('CMakeCache.txt', 'compile_commands.json', '**/link.txt', '**/flags.make',
                     '**/build.make', '**/DependInfo.cmake', 'build-mig'):
         for path in sorted(build.glob(pattern)):
@@ -558,7 +592,9 @@ def main():
         if args.ordinary_returning_exec:
             check_returning_libraries(runtime_path, runtime_manifest, signed_raw, target_raw)
         require(sources == source_inventory(checkout), 'core source changed during compilation or signing')
-        compiled = compiled_inventory(checkout, build, sources)
+        scan_start = time.monotonic()
+        compiled = compiled_inventory(checkout, build, sources, jobs=args.jobs)
+        print(f'Core dependency inventory took {time.monotonic() - scan_start:.2f}s', flush=True)
         require(tools == tool_inventory(), 'native build tools changed during core build')
         inventory = {'format': 1, 'kind': 'darling-initial-macho-core-inputs', 'sources': sources,
             'tools': tools, 'configuration': list(configuration), 'commands': commands.rows,

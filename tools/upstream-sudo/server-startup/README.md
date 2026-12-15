@@ -60,17 +60,18 @@ property. Directory options, in contrast, are already captured in the target's
 `COMPILE_OPTIONS` when it is created; later directory options must not be added.
 This preserves the selected production settings without hardcoding their values.
 
-After configuration and before compilation, the builder compares every shared
-Server C++ translation unit in `compile_commands.json`. The only permitted source
-membership difference is the two entry points. Compiler, definitions, language
-mode, include order and all remaining options must match exactly; only object
-and dependency output destinations are excluded from comparison. Relative
-include inputs and response files are refused because identical spellings from
-different target working directories would not establish identical inputs. The
-complete production source count must also agree. A mismatch is preserved in
-`build.log` and stops the build before either executable is compiled. The command
-inventory is checked again after compilation, and its bytes are hashed in the
-existing generated-input inventory. The generated RPC and XNU adapter C units
+The standalone adapter compiles the common Server C++ files once in the
+`server_common` object library. The production and test executables each
+compile their own entry point. Before and after the build, the builder
+checks the common compiler options against the production entry point and
+requires every executable's link command to use that exact set of objects
+once. The production source count must still match the original target.
+Relative include inputs and response files remain unsupported. Version 3
+submission evidence requires identical production and fixture records for
+each shared object. Recovery preserves the distinct paths in version 2.
+Each executable's final link and calls are still checked separately.
+
+The generated RPC and XNU adapter C units
 are recorded separately from the compared Server C++ units. Adapter include
 directories apply only to the adapter target and fixture entry point; they must
 not alter any shared Server translation unit's settings.

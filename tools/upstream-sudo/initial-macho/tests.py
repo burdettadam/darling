@@ -1529,6 +1529,18 @@ class CoreDependencyControls(unittest.TestCase):
             'lib/generated.h': c.reference(header.read_bytes()),
             str(self.depfile.relative_to(self.build)): c.reference(self.depfile.read_bytes())})
 
+    def test_parallel_inventory_matches_serial_and_rejects_partial_failure(self):
+        for index in range(8):
+            sibling = self.depfile.with_name(f'unit{index}.d')
+            sibling.write_text(f'unit{index}.o: {self.inputs}\n')
+        def parallel():
+            with mock.patch.dict(sys.modules, {self.builder.__name__: self.builder}):
+                return self.builder.compiled_inventory(self.checkout, self.build, {'files': self.files}, jobs=4)
+        self.assertEqual(parallel(), self.inventory())
+        sibling.write_text('bad: $(UNKNOWN)\n')
+        with self.assertRaisesRegex(RuntimeError, 'unit7.d.*variables'):
+            parallel()
+
     def test_missing_or_untracked_header_names_its_dependency_file(self):
         (self.build / 'lib/SDK').symlink_to(self.checkout / 'include', target_is_directory=True)
         self.depfile.write_text(f'caller.o: {self.inputs} SDK/other.h\n')
