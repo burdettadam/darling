@@ -631,7 +631,19 @@ class InstalledLibraryMetadata(unittest.TestCase):
                 'add_executable(nc IMPORTED)\n')
         enabled = self.configure(body + 'add_custom_target(sqlite)\nadd_custom_target(bzip2)\n' + hook)
         cli = self.fixture.catalog(enabled.build, 'cli')
-        self.assertEqual(set(cli), {'usr/bin/awk', 'usr/bin/mesg', 'usr/bin/uudecode', 'usr/bin/uuencode'})
+        self.assertEqual(set(cli), {'usr/bin/awk', 'usr/bin/mesg', 'usr/bin/uudecode',
+                                    'usr/bin/uuencode', 'usr/bin/write'})
+        groups = ROOT / 'src/external/files/System/Library/DirectoryServices/DefaultLocalDB/Default/groups'
+        tty = plistlib.loads((groups / 'tty.plist').read_bytes())
+        self.assertIn('tty', tty['name'])
+        self.assertEqual(tty['gid'], ['4'])
+        self.assertEqual(cli['usr/bin/write'], {'path': 'usr/bin/write', 'type': 'file',
+                                               'uid': 0, 'gid': 4, 'mode': '2755'})
+        for path, entry in cli.items():
+            if path != 'usr/bin/write':
+                self.assertEqual((entry['uid'], entry['gid'], entry['mode']), (0, 0, '0755'))
+        self.configure(body.replace('uuencode write awkexe', 'uuencode awkexe') + hook,
+                       expect=False, error_prefix='missing selected target write')
         for component, path in [('system', 'bin/bzip2'), ('cli_gui_common', 'usr/bin/sqlite3')]:
             self.assertEqual(self.fixture.catalog(enabled.build, component), {
                 path: {'path': path, 'uid': 0, 'gid': 0, 'type': 'file', 'mode': '0755'}})

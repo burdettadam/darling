@@ -4,10 +4,14 @@
 include_guard(GLOBAL)
 include(darling_guest_metadata)
 
-function(_darling_runtime_target component target path mode)
+function(_darling_require_runtime_target target)
     if(NOT TARGET "${target}")
         message(FATAL_ERROR "Runtime metadata: missing selected target ${target}")
     endif()
+endfunction()
+
+function(_darling_runtime_target component target path mode)
+    _darling_require_runtime_target("${target}")
     darling_declare_guest_metadata(PATH "${path}" TYPE file
         UID 0 GID 0 MODE "${mode}" COMPONENT "${component}")
 endfunction()
@@ -289,7 +293,6 @@ endfunction()
 
 function(darling_declare_external_program_metadata)
     get_property(selected_producers DIRECTORY PROPERTY SUBDIRECTORIES)
-    # The set-group-ID write utility is outside the ordinary program policy.
 
     _darling_external_programs(cli IOKitTools usr/sbin ioalloccount ioclasscount ioreg)
     _darling_external_programs(cli adv_cmds bin ps stty)
@@ -297,6 +300,13 @@ function(darling_declare_external_program_metadata)
         tty whois)
     _darling_external_program(cli awk awkexe usr/bin/awk)
     _darling_external_programs(cli basic_cmds usr/bin mesg uudecode uuencode)
+    if("${CMAKE_CURRENT_SOURCE_DIR}/external/basic_cmds" IN_LIST selected_producers)
+        # The basic_cmds write target specifies group tty (DefaultLocalDB
+        # GID 4). Record its installer mode only in the guest catalog.
+        _darling_require_runtime_target(write)
+        darling_declare_guest_metadata(PATH usr/bin/write TYPE file
+            UID 0 GID 4 MODE 2755 COMPONENT cli)
+    endif()
     _darling_external_programs(cli bc usr/bin bc dc)
     _darling_external_programs(cli bind9 usr/bin delv dig host nslookup nsupdate)
     _darling_external_programs(cli bind9 usr/sbin ddns-confgen)
