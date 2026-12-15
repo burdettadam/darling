@@ -23,6 +23,76 @@ function(_darling_runtime_file component unit target path)
     _darling_runtime_target("${component}" "${target}" "${path}" "${mode}")
 endfunction()
 
+function(_darling_runtime_dirs component)
+    foreach(path IN LISTS ARGN)
+        darling_declare_guest_metadata(PATH "${path}" TYPE directory
+            UID 0 GID 0 MODE 0755 COMPONENT "${component}")
+    endforeach()
+endfunction()
+
+function(_darling_runtime_data component directory)
+    foreach(name IN LISTS ARGN)
+        darling_declare_guest_metadata(PATH "${directory}/${name}" TYPE file
+            UID 0 GID 0 MODE 0644 COMPONENT "${component}")
+    endforeach()
+endfunction()
+
+function(darling_declare_runtime_data_metadata)
+    get_property(selected_producers DIRECTORY PROPERTY SUBDIRECTORIES)
+    if("${CMAKE_CURRENT_SOURCE_DIR}/external/icu/darling" IN_LIST selected_producers AND NOT DARLING_NO_EXECUTABLES)
+        _darling_runtime_dirs(core usr/share/icu)
+        _darling_runtime_data(core usr/share/icu icudt78l.dat)
+        if(DARLING_PPC)
+            _darling_runtime_data(core usr/share/icu icudt78b.dat)
+        endif()
+    endif()
+    if("${CMAKE_CURRENT_SOURCE_DIR}/external/libiconv" IN_LIST selected_producers)
+        _darling_runtime_data(system usr/lib charset.alias)
+    endif()
+    if("${CMAKE_CURRENT_SOURCE_DIR}/external/tcsh" IN_LIST selected_producers)
+        # The tcsh producer uses "local" and renames each installed catalog.
+        _darling_runtime_dirs(system usr/share/local)
+        foreach(locale IN ITEMS C de es et fi fr gr it ja pl ru ru_UA)
+            set(root "usr/share/local/${locale}")
+            _darling_runtime_dirs(system "${root}" "${root}/LC_MESSAGES")
+            _darling_runtime_data(system "${root}/LC_MESSAGES" tcsh.cat)
+        endforeach()
+    endif()
+    if("${CMAKE_CURRENT_SOURCE_DIR}/external/screen" IN_LIST selected_producers)
+        _darling_runtime_dirs(cli usr/share/utf8encodings)
+        _darling_runtime_data(cli usr/share/utf8encodings 01 02 03 04 18 19 a1 bf c2 c3 c4 c6 c7 c8 cc cd d6)
+    endif()
+    if("${CMAKE_CURRENT_SOURCE_DIR}/external/system_cmds" IN_LIST selected_producers)
+        _darling_runtime_dirs(cli usr/share/recon)
+        _darling_runtime_data(cli usr/share/recon zprint.lua)
+    endif()
+    if("${CMAKE_CURRENT_SOURCE_DIR}/external/misc_cmds" IN_LIST selected_producers)
+        _darling_runtime_data(cli usr/share/misc units.lib)
+        set(root usr/share/calendar)
+        _darling_runtime_dirs(cli "${root}")
+        # The two ISO8859-15 directories are explicitly installed empty.
+        foreach(locale IN ITEMS de_AT.ISO_8859-15 de_DE.ISO8859-1 de_DE.ISO8859-15 fr_FR.ISO8859-1
+                fr_FR.ISO8859-15 hr_HR.ISO8859-2 hu_HU.ISO8859-2 ru_RU.KOI8-R uk_UA.KOI8-U)
+            _darling_runtime_dirs(cli "${root}/${locale}")
+        endforeach()
+        _darling_runtime_data(cli "${root}" calendar.all calendar.australia calendar.birthday
+            calendar.christian calendar.computer calendar.croatian calendar.dutch calendar.freebsd
+            calendar.french calendar.german calendar.history calendar.holiday calendar.hungarian
+            calendar.judaic calendar.lotr calendar.music calendar.newzealand calendar.russian
+            calendar.southafrica calendar.ukrainian calendar.usholiday calendar.world)
+        _darling_runtime_data(cli "${root}/de_AT.ISO_8859-15" calendar.feiertag)
+        _darling_runtime_data(cli "${root}/de_DE.ISO8859-1" calendar.all calendar.feiertag
+            calendar.geschichte calendar.kirche calendar.literatur calendar.musik calendar.wissenschaft)
+        _darling_runtime_data(cli "${root}/fr_FR.ISO8859-1" calendar.all calendar.fetes calendar.french
+            calendar.jferies calendar.proverbes)
+        _darling_runtime_data(cli "${root}/hr_HR.ISO8859-2" calendar.all calendar.praznici)
+        _darling_runtime_data(cli "${root}/hu_HU.ISO8859-2" calendar.all calendar.nevnapok calendar.unnepek)
+        _darling_runtime_data(cli "${root}/ru_RU.KOI8-R" calendar.all calendar.common calendar.holiday
+            calendar.military calendar.msk calendar.orthodox calendar.pagan)
+        _darling_runtime_data(cli "${root}/uk_UA.KOI8-U" calendar.all calendar.holiday calendar.misc calendar.orthodox)
+    endif()
+endfunction()
+
 function(_darling_pam_modules)
     if("security" IN_LIST DARLING_PREBUILT_UNITS OR "security" IN_LIST DARLING_SKIP_UNITS)
         return()

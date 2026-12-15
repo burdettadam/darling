@@ -641,6 +641,59 @@ class InstalledLibraryMetadata(unittest.TestCase):
         self.configure(body + 'add_custom_target(bzip2)\n' + hook, expect=False,
                        error_prefix='missing selected target sqlite')
 
+    def test_selected_runtime_libraries_keep_physical_paths_and_literal_links(self):
+        hook = ('darling_declare_runtime_data_metadata()\ninclude(darling_runtime_library_metadata)\n'
+                'darling_declare_runtime_library_metadata()\n')
+        self.assertIn(hook, (ROOT / 'src/CMakeLists.txt').read_text())
+        body = ('include(darling_runtime_file_metadata)\n'
+                'foreach(module IN ITEMS libsystem bzip2 libiconv tcsh icu/darling)\n'
+                'file(MAKE_DIRECTORY external/${module})\n'
+                'file(WRITE external/${module}/CMakeLists.txt "")\n'
+                'add_subdirectory(external/${module})\nendforeach()\n'
+                'add_custom_target(iconv)\n')
+        self.configure(body + hook, expect=False, error_prefix='missing selected target charset')
+        body += 'add_custom_target(charset)\n'
+        selected = self.configure(body + hook)
+        core = self.fixture.catalog(selected.build)
+        system = self.fixture.catalog(selected.build, 'system')
+        self.assertEqual(core['usr/lib/libc.dylib']['target'], 'libSystem.dylib')
+        self.assertEqual(core['usr/lib/libSystem.dylib']['target'], 'libSystem.B.dylib')
+        self.assertEqual(system['usr/bin/bzcat']['target'], '../../bin/bzip2')
+        self.assertEqual(system['usr/lib/libiconv.dylib']['target'], 'libiconv.2.dylib')
+        self.assertEqual(system['usr/lib/libiconv.2.dylib']['mode'], '0755')
+        self.assertEqual(system['usr/lib/charset.alias']['mode'], '0644')
+        self.assertEqual(system['usr/share/local/ru_UA/LC_MESSAGES/tcsh.cat']['mode'], '0644')
+        self.assertEqual(core['usr/share/icu/icudt78l.dat']['mode'], '0644')
+        self.assertNotIn('usr/share/icu/icudt78b.dat', core)
+        self.assertNotIn('usr/lib/swift', system)
+        partial = self.configure(body + 'set(DARLING_NO_EXECUTABLES ON)\n' + hook)
+        self.assertEqual(core.keys() - self.fixture.catalog(partial.build).keys(),
+                         {'usr/share/icu', 'usr/share/icu/icudt78l.dat'})
+        self.assertEqual(system.keys() - self.fixture.catalog(partial.build, 'system').keys(),
+                         {'usr/bin/bzip2', 'usr/bin/bzcat', 'usr/bin/bunzip2'})
+
+    def test_zsh_module_targets_and_swift_prebuilt_alias(self):
+        source = (ROOT / 'src/external/zsh/CMakeLists.txt').read_text()
+        modules = set()
+        for call in commands(source, 'install'):
+            if '${ZSH_MODULE_DIR}' in call:
+                modules.update(re.findall(r'\bzmod_\w+', call))
+        self.assertEqual(len(modules), 35)
+        body = ('include(darling_runtime_library_metadata)\n'
+                'foreach(module IN ITEMS swift zsh)\n'
+                'file(MAKE_DIRECTORY external/${module})\n'
+                'file(WRITE external/${module}/CMakeLists.txt "")\n'
+                'add_subdirectory(external/${module})\nendforeach()\n'
+                'foreach(t IN ITEMS swift_errno swiftWebKit ' + ' '.join(sorted(modules)) + ')\n'
+                'add_custom_target(${t})\nendforeach()\ndarling_declare_runtime_library_metadata()\n')
+        system = self.fixture.catalog(self.configure(body).build, 'system')
+        self.assertEqual(len(system), 40 + 43)
+        for subpath in ('param/private.so', 'net/tcp.so', 'net/socket.so', 'zle.so'):
+            self.assertEqual(system['usr/lib/zsh/5.7.1/zsh/' + subpath]['mode'], '0644')
+        self.assertEqual(system['usr/lib/swift/libswiftCompatibilitySpan.dylib']['target'], 'libswiftCore.dylib')
+        self.assertEqual(system['usr/lib/swift/libswiftCore.dylib']['type'], 'file')
+        self.assertEqual(system['usr/lib/swift/libswiftWebKit.dylib']['mode'], '0755')
+
     def test_imported_core_does_not_declare_an_uninstalled_dnssd_client(self):
         if DNSSD_PRODUCER != 'external/mDNSResponder':
             self.skipTest('archived predecessor has no imported Bonjour producer')

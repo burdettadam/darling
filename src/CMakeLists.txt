@@ -836,6 +836,9 @@ if ((COMPONENT_jsc OR COMPONENT_webkit) AND (DARLING_ARCHS_64BIT OR NOT DARLING_
 endif()
 
 darling_declare_external_program_metadata()
+darling_declare_runtime_data_metadata()
+include(darling_runtime_library_metadata)
+darling_declare_runtime_library_metadata()
 include(darling_manual_metadata)
 darling_declare_manual_metadata()
 
