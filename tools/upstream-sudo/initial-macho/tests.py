@@ -180,7 +180,9 @@ class PayloadControls(unittest.TestCase):
                        path_queries=True, ordinary_replacement=True)
         ordinary = builder.build_profile(True, **options)
         selected = builder.build_profile(True, **options, ordinary_returning_exec=True)
-        self.assertEqual(selected[0], ordinary[0] + ('-DDSERVER_HOST_TESTS_IN_ALL=OFF',))
+        self.assertEqual(selected[0], ordinary[0] + ('-DDSERVER_HOST_TESTS_IN_ALL=OFF',
+                                                   '-DDARLING_BUILD_MESSAGE_QUEUE_TESTS=ON'))
+        self.assertNotIn('-DDARLING_BUILD_MESSAGE_QUEUE_TESTS=ON', ordinary[0])
         self.assertEqual(selected[1], ordinary[1])
         self.assertEqual(selected[2], ordinary[2] + ('-DDARLING_POLICY_RETURNING_EXEC=1',))
         self.assertFalse(any('RETURNING_EXEC' in item for item in c.replacement_target_profile()['defines']))

@@ -626,6 +626,14 @@ darling_declare_guest_metadata(PATH private/var/db/timezone/zoneinfo TYPE symlin
 
 add_subdirectory(src)
 
+# Keep the two selected host checks in the same parallel build as the core,
+# even when the rest of the Server test directory is excluded from all.
+option(DARLING_BUILD_MESSAGE_QUEUE_TESTS "Build the two managed exec message queue tests with the core" OFF)
+if (DARLING_BUILD_MESSAGE_QUEUE_TESTS)
+	add_custom_target(darling_message_queue_tests ALL)
+	add_dependencies(darling_message_queue_tests dserver_message_recv_reuse_test dserver_message_send_stall_test)
+endif()
+
 if (DARLING_BUILD_MACHO)
 	verify_sdk_header_include()
 endif()
