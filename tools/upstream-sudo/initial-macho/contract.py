@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Typed, bounded payload binding for the initial Mach-O bootstrap fixture."""
 import base64
+from functools import lru_cache
 import gzip
 import hashlib
 import json
@@ -185,6 +186,20 @@ def decode_core_inventory(raw):
 
 def read_core_inventory(path):
     return decode_core_inventory(read_regular(path, MAX_INVENTORY))
+
+
+@lru_cache(maxsize=1)
+def _profile_bytes(raw):
+    """Reuse only a byte-identical inventory in this process.
+
+    Keep immutable bytes, never the expanded source tables or a caller's
+    mutable dict. The full inventory reader used by recovery stays separate.
+    """
+    inventory = decode_core_inventory(raw)
+    for table in ('sources', 'compiled_project_inputs', 'generated_inputs',
+                  'system_inputs', 'generated_include_mappings'):
+        inventory.pop(table, None)
+    return encoded(inventory)
 
 
 def source_names():
@@ -455,15 +470,17 @@ def make_binding(core_dir, native_dir):
         require(reference(read_regular(core_dir / 'images' / name)) == value['images'][name],
                 'built initial image differs: ' + name)
     for key in ('core_inventory', 'runtime_manifest', 'native_runtime'):
-        require(reference(read_regular(core_dir / META[key][0], META[key][1])) == value[key],
-                'core receipt link differs: ' + key)
+        raw = read_regular(core_dir / META[key][0], META[key][1])
+        require(reference(raw) == value[key], 'core receipt link differs: ' + key)
+        if key == 'core_inventory':
+            inventory_bytes = raw
     stages = core.get('mldr_stages')
     require(isinstance(stages, dict) and set(stages) == {'built', 'installed', 'packaged'} and
             stages['built'] == stages['installed'] and stages['packaged'] == value['mldr'] and
             stages['packaged'] != stages['built'], 'core loader packaging stages differ')
     for row in stages.values():
         validate_reference(row)
-    core_inventory = read_core_inventory(core_dir / 'core-build-inventory.json')
+    core_inventory = json.loads(_profile_bytes(inventory_bytes))
     require(core_inventory.get('mldr_stages') == stages and
             core_inventory.get('elf_packaging', {}).get('runtime_inspection_stage') == 'built' and
             core_inventory.get('elf_packaging', {}).get('interpreter') == '/opt/composefs-runtime/ld-linux-x86-64.so.2' and
@@ -698,8 +715,12 @@ def verify_payload(binding, directory):
             {value[0] for value in META.values()}, 'unexpected initial payload member')
     for key, (leaf, maximum) in META.items():
         protected(directory / leaf, 0o444, 'file')
-        require(reference(read_regular(directory / leaf, maximum)) == binding[key],
-                'staged initial receipt differs: ' + key)
+        raw = read_regular(directory / leaf, maximum)
+        require(reference(raw) == binding[key], 'staged initial receipt differs: ' + key)
+        if key == 'core_inventory':
+            inventory_bytes = raw
+        elif key == 'core_receipt':
+            receipt_bytes = raw
     protected(directory / 'initial-macho-test', 0o555, 'file')
     require(reference(read_regular(directory / 'initial-macho-test')) == binding['fixture'],
             'staged native initial fixture differs')
@@ -708,8 +729,7 @@ def verify_payload(binding, directory):
         protected(directory / 'images' / name, 0o444, 'file')
         require(reference(read_regular(directory / 'images' / name)) == binding['images'][name],
                 'staged initial image differs: ' + name)
-    validate_core_profile(binding, json.loads(read_regular(directory / 'core-build-receipt.json', MAX_RECEIPT)),
-                          read_core_inventory(directory / 'core-build-inventory.json'))
+    validate_core_profile(binding, json.loads(receipt_bytes), json.loads(_profile_bytes(inventory_bytes)))
     manifest = validate_manifest(json.loads(read_regular(directory / 'runtime-manifest.json', MAX_INVENTORY)))
     require(tree_manifest(directory / 'runtime') == manifest and
             reference(read_regular(directory / 'runtime' / MLDR)) == binding['mldr'],

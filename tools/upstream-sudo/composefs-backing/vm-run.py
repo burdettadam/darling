@@ -2,6 +2,7 @@
 """Run the bounded Composefs investigation using the frozen EROFS VM transport."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 import hashlib
 import importlib.util
 import json
@@ -109,6 +110,7 @@ def authority_controller():
     return load('composefs_vm_authority', HERE / 'authority.py')
 
 
+@lru_cache(maxsize=1)
 def initial_macho_api():
     return load('composefs_initial_macho_contract', HERE.parent / 'initial-macho/contract.py')
 
