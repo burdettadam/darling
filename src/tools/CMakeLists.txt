@@ -10,6 +10,9 @@ if (COMPONENT_cli)
 		add_darling_executable(sudo sudo.c)
 		install(TARGETS sudo DESTINATION libexec/darling/usr/bin)
 		darling_declare_guest_metadata(PATH usr/bin/sudo TYPE file UID 0 GID 0 MODE 0755 COMPONENT cli)
+	elseif(DARLING_SUDO_PROVIDER STREQUAL "qualified-stage")
+		include(darling_runtime_file_metadata)
+		darling_declare_sudo_documentation()
 	endif()
 	# the signature layout is written by the host tool's source: compiled in as a library with CommonCrypto for SHA-256
 	add_darling_executable(codesign

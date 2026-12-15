@@ -404,6 +404,7 @@ class CMakeProvider(unittest.TestCase):
         for name in ('cmake', 'src/tools', 'tools/upstream-sudo'):
             (self.source / name).mkdir(parents=True)
         for name in ('cmake/darling_sudo_provider.cmake', 'cmake/darling_guest_metadata.cmake',
+                     'cmake/darling_runtime_file_metadata.cmake',
                      'src/tools/CMakeLists.txt',
                      'tools/upstream-sudo/install-package.cmake.in'):
             shutil.copyfile(ROOT / name, self.source / name)
@@ -416,6 +417,7 @@ class CMakeProvider(unittest.TestCase):
             'sys.exit(1 if (root/"reject").exists() else 0)\n')
         (self.source / 'CMakeLists.txt').write_text(
             'cmake_minimum_required(VERSION 3.13)\nproject(provider C)\n'
+            'set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")\n'
             'include("${CMAKE_SOURCE_DIR}/cmake/darling_guest_metadata.cmake")\n'
             'set(COMPONENT_cli ON)\nset(COMPONENT_gui OFF)\n'
             'set(DARLING_ARCHS x86_64 CACHE STRING "Fixture architecture")\n'
@@ -424,6 +426,7 @@ class CMakeProvider(unittest.TestCase):
             'file(WRITE "${CMAKE_BINARY_DIR}/${name}.c" "int main(void) { return 0; }\\n")\n'
             'add_executable(${name} "${CMAKE_BINARY_DIR}/${name}.c")\nendfunction()\n'
             'add_subdirectory(src/tools)\n'
+            'darling_install_guest_metadata_declarations()\n'
             'if(TARGET sudo)\nfile(WRITE "${CMAKE_BINARY_DIR}/producer" "shim")\n'
             'else()\nfile(WRITE "${CMAKE_BINARY_DIR}/producer" "qualified-stage")\nendif()\n')
 
@@ -433,11 +436,45 @@ class CMakeProvider(unittest.TestCase):
             '-DDARLING_SUDO_SOURCE_SHA=' + 'd' * 40, '-DDARLING_SUDO_RUN_ID=fixture:1', *extra],
             text=True, capture_output=True)
 
+    def catalog(self):
+        data = json.loads((self.build / 'guest-metadata/cli.json').read_text())
+        self.assertEqual(data['coverage'], 'partial')
+        self.assertIs(data['runtime_admitted'], False)
+        return {entry['path']: entry for entry in data['entries']}
+
     def test_default_keeps_the_shim_without_invoking_qualification(self):
         result = self.configure()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual((self.build / 'producer').read_text(), 'shim')
         self.assertFalse((self.root / 'calls').exists())
+        entries = self.catalog()
+        self.assertEqual(entries['usr/bin/sudo']['mode'], '0755')
+        self.assertFalse(any(p.startswith(('usr/share/', 'usr/include/')) for p in entries))
+
+    def test_selected_package_declares_only_public_resources_beside_the_existing_tools(self):
+        result = self.configure('-DDARLING_SUDO_PROVIDER=qualified-stage')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        entries = self.catalog()
+        for name in ('sw_vers', 'codesign', 'dsmemberutil', 'darpath', 'derq'):
+            entries.pop('usr/bin/' + name)
+        for name in ('softwareupdate', 'spctl', 'system_profiler'):
+            entries.pop('usr/sbin/' + name)
+        self.assertEqual(len(entries), 33)
+        self.assertEqual({p for p, e in entries.items() if e['type'] == 'directory'},
+                         {'usr/share/doc/sudo', 'usr/share/examples', 'usr/share/examples/sudo'})
+        link = 'usr/share/man/man8/sudoedit.8'
+        self.assertEqual(entries[link]['target'], 'sudo.8')
+        self.assertEqual(entries['usr/share/man/man8/sudo.8']['type'], 'file')
+        self.assertEqual(entries['usr/include/sudo_plugin.h']['type'], 'file')
+        self.assertEqual(entries['usr/share/examples/sudo/sudoers']['type'], 'file')
+        for path, entry in entries.items():
+            if entry['type'] != 'directory':
+                self.assertTrue(path.startswith(('usr/share/doc/sudo/', 'usr/share/examples/sudo/', 'usr/share/man/'))
+                                or path == 'usr/include/sudo_plugin.h', path)
+            self.assertEqual((entry['uid'], entry['gid']), (0, 0))
+            self.assertEqual(entry['mode'], {'directory': '0755', 'file': '0644', 'symlink': '0777'}[entry['type']])
+            if entry['type'] == 'symlink':
+                self.assertEqual(path, link)
 
     def test_qualified_selection_removes_shim_and_installs_through_same_cli_component(self):
         result = self.configure('-DDARLING_SUDO_PROVIDER=qualified-stage')

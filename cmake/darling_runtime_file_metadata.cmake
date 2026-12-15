@@ -37,6 +37,24 @@ function(_darling_runtime_data component directory)
     endforeach()
 endfunction()
 
+function(darling_declare_sudo_documentation)
+    # The selected system package owns these public resources. The examples
+    # are ordinary data, distinct from the active files under private/etc.
+    _darling_runtime_dirs(cli usr/share/doc/sudo usr/share/examples usr/share/examples/sudo)
+    _darling_runtime_data(cli usr/include sudo_plugin.h)
+    _darling_runtime_data(cli usr/share/doc/sudo CONTRIBUTING.md CONTRIBUTORS.md ChangeLog
+        HISTORY.md LICENSE.md NEWS README.md SECURITY.md TROUBLESHOOTING.md UPGRADE.md)
+    _darling_runtime_data(cli usr/share/examples/sudo cvtsudoers.conf pam.conf sudo.conf
+        sudo_logsrvd.conf sudoers syslog.conf)
+    _darling_runtime_data(cli usr/share/man/man1 cvtsudoers.1)
+    _darling_runtime_data(cli usr/share/man/man5 sudo.conf.5 sudo_logsrv.proto.5
+        sudo_logsrvd.conf.5 sudo_plugin.5 sudoers.5 sudoers_timestamp.5)
+    _darling_runtime_data(cli usr/share/man/man8 sudo.8 sudo_logsrvd.8 sudo_sendlog.8
+        sudoreplay.8 visudo.8)
+    darling_declare_guest_metadata(PATH usr/share/man/man8/sudoedit.8 TYPE symlink
+        TARGET sudo.8 UID 0 GID 0 MODE 0777 COMPONENT cli)
+endfunction()
+
 function(darling_declare_runtime_data_metadata)
     get_property(selected_producers DIRECTORY PROPERTY SUBDIRECTORIES)
     if("${CMAKE_CURRENT_SOURCE_DIR}/external/icu/darling" IN_LIST selected_producers AND NOT DARLING_NO_EXECUTABLES)
