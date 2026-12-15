@@ -1,5 +1,30 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check sudo relay cleanup when a pipeline reader exits
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `3b79a187dbad86697e54bebae5e22d9dd459e338`](https://github.com/burdettadam/darling/commit/3b79a187dbad86697e54bebae5e22d9dd459e338)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [relay test](../../tests/mldr/xnu-exec-transition.md#native-sudo-relay-with-darling-reads-and-writes)
+  now checks Darling reads and writes with unchanged sudo callbacks from
+  `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`. A full stdout pipe returned
+  Darwin EAGAIN. A 4096-byte write succeeded before the reader closed.
+  The next write returned EPIPE with a page still queued.
+- Sudo retired both events, closed the input descriptor, preserved stdout
+  and restored both default and ignored SIGPIPE dispositions. The native
+  Linux control and three XNU adapter builds passed from Git, including
+  GCC with ASan and UBSan. All 14 terminal checks passed in each adapter
+  build. Three temporary controls detected absent write interception,
+  an incorrect byte count and an incorrect error.
+
+Linux supplied signal delivery. No CLI or guest ran. Live namespace size,
+returning exec, cancellation and retry, child retirement, guest signals,
+installed CLI and packages, ownership and provider review remain open.
+
 ## 2026-12-14 · Measure the remaining namespace report excess
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
