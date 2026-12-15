@@ -403,6 +403,25 @@ def inspect_guest_declarations(selected, archives, closure, catalogs):
             raise ValueError('Wrong package for guest catalog: ' + filename)
         sources[filename] = data
     entries = metadata.parse_declarations(sorted(sources.items()))
+    # The stage uses guest names, while the CLI owns the physical destinations.
+    # Core supplies the links between them. They are intentionally cross-package,
+    # unlike loader image aliases, and must match the producer's literal mapping.
+    for root in sorted({name.split('/')[0] for name in selected['files']}):
+        target = PurePosixPath(producer.package_path(root)).relative_to('usr/libexec/darling')
+        if target.as_posix() == root:
+            continue
+        alias = 'usr/libexec/darling/' + root
+        owners = [(included[item['path']], item['members'][alias]) for item in archives
+                  if item['path'] in included and alias in item['members']]
+        expected_link = dict(kind='symlink', uid=0, gid=0, mode=0o777, target=target.as_posix())
+        if owners != [('darling-core', expected_link)]:
+            raise ValueError('Missing or conflicting packaged guest alias: ' + root)
+        if entries.get(root) != dict(path=root, type='symlink', uid=0, gid=0,
+                                      mode='0777', target=target.as_posix()):
+            raise ValueError('Missing or mismatched guest declaration for alias: ' + root)
+        parent = target.parent.as_posix()
+        if entries.get(parent) != dict(path=parent, type='directory', uid=0, gid=0, mode='0755'):
+            raise ValueError('Missing or mismatched guest declaration for alias parent: ' + parent)
     for name, item in selected['files'].items():
         path = PurePosixPath(selected['destinations'][name]).relative_to('usr/libexec/darling').as_posix()
         expected = dict(path=path, type=item['kind'], uid=0, gid=0, mode=format(item['mode'], '04o'))

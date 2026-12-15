@@ -522,6 +522,14 @@ class CandidateArchives(unittest.TestCase):
                             coverage='partial', runtime_admitted=False, entries=entries)
         self.catalog_path = self.payload('darling-cli', 'usr/share/darling/guest-metadata/cli.json',
                                          json.dumps(self.catalog).encode())
+        core = self.package_roots['darling-core'] / 'usr/libexec/darling'
+        parents = [dict(path='private', type='directory', uid=0, gid=0, mode='0755')]
+        for alias in ('etc', 'var'):
+            (core / alias).symlink_to('private/' + alias)
+            parents.append(dict(path=alias, type='symlink', uid=0, gid=0, mode='0777', target='private/' + alias))
+        self.core_catalog = dict(self.catalog, component='core', entries=parents)
+        self.core_path = self.payload('darling-core', 'usr/share/darling/guest-metadata/core.json',
+                                      json.dumps(self.core_catalog).encode())
         for name in self.package_roots:
             self.rebuild(name)
 
@@ -888,6 +896,26 @@ class CandidateArchives(unittest.TestCase):
                 with mock.patch.object(producer, 'load_selection', return_value=self.selected), \
                         self.assertRaisesRegex(ValueError, 'guest declaration.*' + path):
                     artifacts.inspect_artifacts(self.selection, list(self.archive_paths.values()))
+
+    def test_physical_destination_requires_the_packaged_guest_alias_and_its_declaration(self):
+        core = self.package_roots['darling-core'] / 'usr/libexec/darling'
+        for alias in ('etc', 'var'):
+            link = core / alias
+            for case in ('missing', 'redirected', 'undeclared'):
+                with self.subTest(alias=alias, case=case):
+                    link.unlink(missing_ok=True)
+                    if case != 'missing':
+                        link.symlink_to('private/other' if case == 'redirected' else 'private/' + alias)
+                    if case == 'undeclared':
+                        rows = [e for e in self.core_catalog['entries'] if e['path'] != alias]
+                        self.core_path.write_text(json.dumps(dict(self.core_catalog, entries=rows)))
+                    self.rebuild('darling-core')
+                    with mock.patch.object(producer, 'load_selection', return_value=self.selected), \
+                            self.assertRaisesRegex(ValueError, 'alias: ' + alias):
+                        artifacts.inspect_artifacts(self.selection, list(self.archive_paths.values()))
+                    link.unlink(missing_ok=True)
+                    link.symlink_to('private/' + alias)
+                    self.core_path.write_text(json.dumps(self.core_catalog))
 
     def test_production_inspector_binds_candidate_and_checks_again_after_bad_archive(self):
         with mock.patch.object(producer, 'load_selection', return_value=self.selected) as load:

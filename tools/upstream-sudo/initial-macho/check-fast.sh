@@ -18,6 +18,7 @@ check_suite() {
     result=0
     check_suite linking server-startup/test-build.py NativeSubmissionLink NativeDeallocationLink || result=1
     check_suite returning initial-macho/test-returning-exec.py || result=1
+    check_suite package-ownership tests/package-artifacts.py /usr/bin/dpkg-deb || result=1
     check_suite namespace erofs-backing/test-native-namespace-failure.py || result=1
     check_suite workflow composefs-backing/test-vm-contract.py -k test_managed_exec_ || result=1
     check_suite recovery composefs-backing/test-server-recovery.py \

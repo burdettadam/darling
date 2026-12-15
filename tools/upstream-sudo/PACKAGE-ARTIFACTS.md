@@ -174,6 +174,12 @@ mode and literal link target where applicable. Native archive ownership cannot
 fill in a missing guest record. This checks packaging intent only. The normal
 prefix still needs independent guest ownership and access validation.
 
+For a stage using `/etc` or `/var`, the inspector requires the corresponding
+core package link to `private/etc` or `private/var` and checks the explicit
+guest records for the link and `private` directory. The CLI package continues
+to own the selected files below those physical directories. The separate
+loader image resolver still rejects cross-package redirects.
+
 The receipt records every decoded member's type, numeric UID/GID, mode, content
 hash or symlink target, plus control fields, dependency metadata, conffiles and
 the complete archive's digest/size. It requires:
