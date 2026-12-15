@@ -11,7 +11,7 @@
  *     -o event-relay
  *   timeout -s KILL 7 ./event-relay
  *
- * Use sh test-event-relay.sh to route reads through Darling as well.
+ * Use sh test-event-relay.sh to route reads and writes through Darling.
  *
  * The observers check synthetic I/O and window changes without loading
  * an I/O plugin. Window changes and job control use a private session.
@@ -149,11 +149,11 @@ step(struct io_buffer *iob)
 }
 
 static void
-feed(int slave, struct io_buffer *iob, size_t end)
+feed(int writer, struct io_buffer *iob, size_t end)
 {
     while (seen < end) {
         const size_t next = seen + 2048;
-        CHECK(next <= end && write(slave, payload + seen, 2048) == 2048);
+        CHECK(next <= end && write(writer, payload + seen, 2048) == 2048);
         while (seen < next)
             step(iob);
         CHECK(seen == next);
@@ -185,13 +185,13 @@ static void
 check_backpressure(int slave, int master, int out[2], struct io_buffer *iob)
 {
     unsigned char extra;
-#ifdef DARLING_TEST_RELAY_READ
+#ifdef DARLING_TEST_RELAY_IO
     extern int relay_again_fd, relay_eof_fd;
     relay_again_fd = -1;
 #endif
 
     read_callback(master, SUDO_EV_READ, iob);
-#ifdef DARLING_TEST_RELAY_READ
+#ifdef DARLING_TEST_RELAY_IO
     CHECK(relay_again_fd == master);
 #endif
     CHECK(iob->len == 0 && iob->revent && sudo_ev_pending(iob->revent, SUDO_EV_READ, NULL));
@@ -205,11 +205,11 @@ check_backpressure(int slave, int master, int out[2], struct io_buffer *iob)
     CHECK(write(out[1], marker, PAGE_BYTES) == PAGE_BYTES);
     feed(slave, iob, sizeof(payload));
     CHECK(close(slave) == 0);
-#ifdef DARLING_TEST_RELAY_READ
+#ifdef DARLING_TEST_RELAY_IO
     relay_eof_fd = -1;
 #endif
     step(iob);
-#ifdef DARLING_TEST_RELAY_READ
+#ifdef DARLING_TEST_RELAY_IO
     /* A fatal read error also retires the event. Require actual EOF. */
     CHECK(relay_eof_fd == master);
 #endif
@@ -217,7 +217,7 @@ check_backpressure(int slave, int master, int out[2], struct io_buffer *iob)
     CHECK(fcntl(master, F_GETFD) == -1 && errno == EBADF);
     drain_output(out[0], iob, sizeof(iob->buf));
     CHECK(!iob->wevent && read(out[0], &extra, 1) == 0);
-#ifdef DARLING_TEST_RELAY_READ
+#ifdef DARLING_TEST_RELAY_IO
     puts("PASS Darling returned EAGAIN then PTY EOF and sudo drained pending output");
 #endif
 }
@@ -446,6 +446,81 @@ run_relay(bool user_tty)
     sudo_ev_base_free(ec.evbase);
 }
 
+static void
+wait_for_relay(pid_t child)
+{
+    int status;
+    pid_t result;
+    do {
+        result = waitpid(child, &status, 0);
+    } while (result == -1 && errno == EINTR);
+    CHECK(result == child && WIFEXITED(status) && WEXITSTATUS(status) == 0);
+}
+
+/* A pipeline reader exits while sudo still has a page queued for stdout. */
+static void
+check_broken_output(void (*initial)(int))
+{
+    pid_t child = fork();
+    CHECK(child != -1);
+    if (child != 0) {
+        wait_for_relay(child);
+        return;
+    }
+    struct command_status status = { CMD_INVALID, 0 };
+    struct command_details details = { 0 };
+    struct exec_closure ec = { .cmnd_pid = -1, .cstat = &status, .details = &details };
+    struct sigaction sa;
+    sigset_t signals;
+    unsigned char page[PAGE_BYTES];
+    int source[2], sink[2];
+
+    CHECK(signal(SIGPIPE, initial) != SIG_ERR);
+    CHECK(sigemptyset(&signals) == 0 && sigaddset(&signals, SIGPIPE) == 0);
+    CHECK(sigprocmask(SIG_UNBLOCK, &signals, NULL) == 0);
+    save_signals();
+    init_signals();
+    CHECK(sigaction(SIGPIPE, NULL, &sa) == 0 && sa.sa_handler == SIG_IGN);
+    CHECK(pipe(source) == 0 && pipe(sink) == 0);
+    CHECK(fcntl(sink[1], F_SETPIPE_SZ, PAGE_BYTES) == PAGE_BYTES);
+    CHECK(dup2(sink[1], STDOUT_FILENO) == STDOUT_FILENO && close(sink[1]) == 0);
+    io_fds[SFD_LEADER] = io_fds[SFD_USERTTY] = -1;
+    ec.evbase = sudo_ev_base_alloc();
+    CHECK(ec.evbase != NULL);
+    io_buf_new(source[0], STDOUT_FILENO, observe_output, read_callback, write_callback, &ec);
+    add_io_events(&ec);
+    struct io_buffer *iob = SLIST_FIRST(&iobufs);
+    CHECK(iob != NULL);
+    seen = 0;
+    CHECK(write(STDOUT_FILENO, marker, PAGE_BYTES) == PAGE_BYTES);
+    feed(source[1], iob, 2 * PAGE_BYTES);
+#ifdef DARLING_TEST_RELAY_IO
+    extern long relay_stdout_result;
+    CHECK(relay_stdout_result == -35); /* Darwin EAGAIN */
+#endif
+    CHECK(read(sink[0], page, PAGE_BYTES) == PAGE_BYTES && memcmp(page, marker, PAGE_BYTES) == 0);
+    step(iob);
+#ifdef DARLING_TEST_RELAY_IO
+    CHECK(relay_stdout_result == PAGE_BYTES);
+#endif
+    CHECK(iob->off == PAGE_BYTES && iob->len == 2 * PAGE_BYTES);
+    CHECK(read(sink[0], page, PAGE_BYTES) == PAGE_BYTES && memcmp(page, payload, PAGE_BYTES) == 0);
+    CHECK(close(sink[0]) == 0);
+    step(iob);
+#ifdef DARLING_TEST_RELAY_IO
+    CHECK(relay_stdout_result == -EPIPE);
+#endif
+    CHECK(!iob->revent && !iob->wevent);
+    CHECK(fcntl(source[0], F_GETFD) == -1 && errno == EBADF);
+    CHECK(fcntl(STDOUT_FILENO, F_GETFD) != -1);
+    CHECK(close(source[1]) == 0);
+    free_io_bufs();
+    sudo_ev_base_free(ec.evbase);
+    restore_signals();
+    CHECK(sigaction(SIGPIPE, NULL, &sa) == 0 && sa.sa_handler == initial);
+    _exit(0);
+}
+
 int
 main(void)
 {
@@ -454,6 +529,9 @@ main(void)
     for (size_t i = 0; i < sizeof(payload); i++)
         payload[i] = (unsigned char)(i * 31 + i / PAGE_BYTES);
     run_relay(false);
+    check_broken_output(SIG_DFL);
+    check_broken_output(SIG_IGN);
+    puts("PASS sudo retired both relay events after partial stdout and restored SIGPIPE");
     /* Give the relay its own session for SIGWINCH and foreground cleanup.
        Closing the private controlling terminal can generate SIGHUP. */
     pid_t child = fork();
@@ -465,12 +543,7 @@ main(void)
         run_relay(true);
         _exit(0);
     }
-    int status;
-    pid_t result;
-    do {
-        result = waitpid(child, &status, 0);
-    } while (result == -1 && errno == EINTR);
-    CHECK(result == child && WIFEXITED(status) && WEXITSTATUS(status) == 0);
+    wait_for_relay(child);
     puts("PASS sudo PTY relay restored the terminal across background and foreground resumes");
     puts("PASS sudo PTY relay resized, exchanged input and output, and preserved the next line on cleanup");
     return 0;

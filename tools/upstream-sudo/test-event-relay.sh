@@ -27,12 +27,13 @@ if [ "${RELAY_SANITIZE:-0}" = 1 ]; then
     set -- "$@" -no-pie
 fi
 set -- "$@" -I"$work/include" "$work/errno.o" "$em/src/linux_premigration/misc/ioctl.c" \
-    "$em/src/xnu_syscall/bsd/impl/unistd/read.c" "$here/event-relay-read.c" \
+    "$em/src/xnu_syscall/bsd/impl/unistd/read.c" "$here/event-relay-io.c" \
+    "$em/src/xnu_syscall/bsd/impl/unistd/write.c" "$em/src/xnu_syscall/bsd/helper/network/nosigpipe.c" \
     -Wl,--wrap=read,--wrap=__read_chk
 "$cc" "$@" -D_GNU_SOURCE "$xnu/darling/tests/tty-background-signals.c" -o "$work/tty"
 timeout -s KILL 15 "$work/tty"
 # sudo's signal table relies on zero initialization of trailing members.
-"$cc" "$@" -Wno-missing-field-initializers -DDARLING_TEST_RELAY_READ=1 \
+"$cc" "$@" -Wno-missing-field-initializers -DDARLING_TEST_RELAY_IO=1 -Wl,--wrap=write \
     -ffunction-sections -fdata-sections -Wl,--gc-sections \
     -I"$SUDO_SRC/include" -I"$SUDO_HOST_BUILD" -I"$SUDO_HOST_BUILD/src" \
     -I"$SUDO_SRC/src" -I"$SUDO_SRC/lib/util" "$here/event-relay.c" \

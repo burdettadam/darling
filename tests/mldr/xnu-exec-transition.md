@@ -231,7 +231,9 @@ retry. It does not imply that sudo retries a failed exec. Linux supplies the
 kernel and the RPC peer is modeled. This does not run the sudo CLI, policy
 or a guest.
 
-### Native sudo relay with Darling reads
+<a id="native-sudo-relay-with-darling-reads"></a>
+
+### Native sudo relay with Darling reads and writes
 
 On Linux x86_64, use the same unprivileged account and native sudo build
 as the monitor above. The script uses the pinned XNU checkout under
@@ -242,7 +244,7 @@ sh tools/upstream-sudo/test-event-relay.sh
 CC=gcc RELAY_SANITIZE=1 sh tools/upstream-sudo/test-event-relay.sh
 ```
 
-The [read adapter](../../tools/upstream-sudo/event-relay-read.c) links
+The [I/O adapter](../../tools/upstream-sudo/event-relay-io.c) links
 Darling's `sys_read`, ioctl wrapper and errno conversion into the XNU
 terminal test and the [sudo relay](../../tools/upstream-sudo/event-relay.c).
 The terminal test checks both directions of PTY closure and requires
@@ -252,8 +254,16 @@ slave with output queued. Sudo retires the reader on either EOF or a fatal
 error, so the test also requires a native EIO, a successful master query
 and a zero return from Darling on that descriptor before the queue drains.
 
+The relay also routes writes through Darling's `sys_write`. In a private
+child, sudo feeds a full stdout pipe, retries after EAGAIN and writes
+one page. The reader then exits with a second page queued. The test
+checks EPIPE, retirement of both events, closure of the input pipe and
+preservation of stdout. Sudo must restore the original SIGPIPE disposition
+for both default and ignored signals.
+
 Signal delivery and self-exec use Linux. The adapter assumes no pending
-thread cancellation or BPF devices. These checks leave guest execution open.
+thread cancellation, sockets or BPF devices. These checks leave guest
+execution open.
 
 ## Selected ordinary retry
 

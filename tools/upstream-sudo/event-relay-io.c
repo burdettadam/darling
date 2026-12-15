@@ -1,18 +1,40 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Linux x86_64 host bridge for test-event-relay.sh. Only the read path
- * crosses Darling. Thread cancellation and BPF devices are absent. */
+/* Linux x86_64 host bridge for test-event-relay.sh. Reads and writes
+ * cross Darling. Thread cancellation, sockets and BPF devices are absent. */
 #include <errno.h>
+#include <limits.h>
 #include <stdbool.h>
 #include <stdlib.h>
 #include <sys/ioctl.h>
 #include <sys/syscall.h>
 #include <unistd.h>
 #include <darling/emulation/xnu_syscall/bsd/impl/unistd/read.h>
+#include <darling/emulation/xnu_syscall/bsd/impl/unistd/write.h>
+#include <darling/emulation/xnu_syscall/bsd/impl/network/sendto.h>
 
 volatile int bpf_device_fd_count;
 
 int
 bpf_device_read(int fd, void *buf, size_t len, long *result)
+{
+    abort();
+}
+
+int
+bpf_device_write(int fd, const void *buf, int len, long *result)
+{
+    abort();
+}
+
+/* No fixture descriptor should have SO_NOSIGPIPE set. */
+long
+sys_sendto(int fd, const void *buf, unsigned long len, int flags, const void *addr, int addrlen)
+{
+    abort();
+}
+
+long
+sys_sendto_nocancel(int fd, const void *buf, unsigned long len, int flags, const void *addr, int addrlen)
 {
     abort();
 }
@@ -43,11 +65,37 @@ linux_syscall(long a, long b, long c, long d, long e, long f, int nr)
 long
 pthread_cancelable_syscall_restart(long a, long b, long c, long d, long e, long f, int nr)
 {
-    if (nr != SYS_read)
+    if (nr != SYS_read && nr != SYS_write)
         abort();
     long rc = syscall(nr, a, b, c);
     native_result = rc < 0 ? -errno : rc;
     return native_result;
+}
+
+long relay_stdout_result;
+
+ssize_t
+__wrap_write(int fd, const void *buf, size_t len)
+{
+    int saved = errno;
+    if (len > INT_MAX)
+        abort();
+    native_result = LONG_MIN;
+    long rc = sys_write(fd, buf, (int)len);
+    if (fd == STDOUT_FILENO)
+        relay_stdout_result = rc;
+    /* The only differing errno expected here is Darwin EAGAIN. */
+    if (rc != (native_result == -EAGAIN ? -35 : native_result))
+        abort();
+    if (rc >= 0) {
+        errno = saved;
+        return rc;
+    }
+    if (native_result != -EAGAIN && native_result != -EPIPE &&
+        native_result != -EIO && native_result != -EINTR && native_result != -EBADF)
+        abort();
+    errno = (int)-native_result;
+    return -1;
 }
 
 ssize_t
