@@ -384,12 +384,22 @@ class ContractTests(unittest.TestCase):
         self.assertIn("github.ref == '" + profile[0] + "'", workflow)
         self.assertIn('    environment: ci-approval\n', workflow)
 
+    def test_managed_exec_command_limits_and_reaping(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            commands = api.shared.Commands(Path(tmp))
+            with self.assertRaisesRegex(ValueError, 'time limit'):
+                commands.run('timeout', ['/bin/sleep', '10'], 0.05)
+            self.assertTrue(commands.receipts[-1]['killed'])
+            with patch.object(api.shared, 'MAX_LOG', 3), self.assertRaisesRegex(ValueError, 'output limit'):
+                commands.run('oversize', ['/bin/echo', 'abcd'], 3)
+            self.assertTrue(all(row['process_reaped'] for row in commands.receipts))
+
     def test_managed_exec_download_join(self):
-        for failure in (None, 'download', 'build'):
+        for failure in (None, 'download', 'build', 'authority'):
             with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
                 work = Path(tmp)
                 commands = api.shared.Commands(work)
-                barrier = threading.Barrier(2, timeout=5)
+                barrier = threading.Barrier(3, timeout=5)
                 def download(directory, recorder, pins):
                     barrier.wait()
                     recorder.run('download model', ['/bin/echo', 'verified'], 3)
@@ -404,13 +414,14 @@ class ContractTests(unittest.TestCase):
                         return run(label, *args, **kwargs)
                     with patch.object(api.shared, 'download_inputs', download), patch.object(commands, 'run', step):
                         return api.build_server_and_download(work, commands, {'model': True},
-                            ['/bin/false' if failure == 'build' else '/bin/true'])
+                            ['/bin/false' if failure == 'build' else '/bin/true'],
+                            ['/bin/false' if failure == 'authority' else '/bin/true'])
                 if failure:
                     with self.assertRaisesRegex(ValueError, 'download refused' if failure == 'download' else 'returned 1'):
                         build_and_join()
                 else:
                     self.assertEqual(build_and_join(), {'model': True})
-                self.assertEqual(len({r['stdout'] for r in commands.receipts}), 2)
+                self.assertEqual(len({r['stdout'] for r in commands.receipts}), 3)
                 self.assertTrue(all(r['process_reaped'] for r in commands.receipts))
 
     def test_managed_exec_admission_requires_its_exact_initial_macho_pair(self):

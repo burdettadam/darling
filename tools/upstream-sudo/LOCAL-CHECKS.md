@@ -23,8 +23,10 @@ checks each distinct absolute prerequisite spelling once per scan. Aliases
 and relative paths in different build directories stay distinct. Inconsistent
 worker records fail the build. Look for `Core` timings in the build step log.
 The Release build omits per-rule progress messages and keeps diagnostics.
-VM input downloads overlap native Server compilation. Both tasks
-must finish successfully before extraction or staging.
+The returning profile schedules the two selected message queue tests in the
+same build as the core. CTest still runs each contract separately.
+VM input downloads, the authority fixture build and the native Server build
+overlap. All three must succeed before the fixture runs or VM staging begins.
 
 On runners with less than 48 GiB free before setup,
 it retains the Android and .NET cleanup step. The VM's existing free-space

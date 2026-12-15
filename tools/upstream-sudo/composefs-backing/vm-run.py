@@ -1121,12 +1121,19 @@ def verify_guest(work, contract, transport, observation):
     return report, native
 
 
-def build_server_and_download(work, commands, pins, server_command):
-    # Both tasks use independent directories. Never extract or stage inputs
-    # until both the build and the complete signed download have succeeded.
-    with ThreadPoolExecutor(max_workers=1) as pool:
+def compile_authority(commands, command):
+    commands.run('compile production-linked Composefs authority fixture on host', command, 180)
+
+
+def build_server_and_download(work, commands, pins, server_command, authority_command):
+    # The serial authority compiler uses a private temporary directory and
+    # writes only the consumer. Join all three tasks before running it,
+    # inspecting either build or staging any VM inputs.
+    with ThreadPoolExecutor(max_workers=2) as pool:
         downloads = pool.submit(shared.download_inputs, work, commands, pins)
+        authority = pool.submit(compile_authority, commands, authority_command)
         commands.run('build actual native Server and startup fixture on host', server_command, 920)
+        authority.result()
         return downloads.result()
 
 
@@ -1192,11 +1199,8 @@ def run(args):
         consumer, server_binding, server_sources, initial_binding = None, None, None, None
         if authority_mode:
             consumer = work / 'authority-consumer'
-            commands.run('compile production-linked Composefs authority fixture on host',
-                ['/bin/sh', str(checkout / SERVER / 'tests/build-composefs-authority.sh'), str(consumer)], 180)
-            commands.run('ordinary Composefs capture refusal control', [str(consumer), '--ordinary-refusal'], 15)
-            require(authority_api.source_identity(checkout) == authority_before,
-                    'authority source changed during compilation')
+            authority_command = ['/bin/sh', str(checkout / SERVER / 'tests/build-composefs-authority.sh'),
+                                 str(consumer)]
         if server_mode:
             try:
                 server_sources = server_build_api().source_inventory(checkout,
@@ -1208,7 +1212,15 @@ def run(args):
                  '--output', str(work / SERVER_PAYLOAD)]
             if initial_mode:
                 server_command.append('--initial-macho')
-            report['upstream_inputs'] = build_server_and_download(work, commands, pins, server_command)
+            report['upstream_inputs'] = build_server_and_download(work, commands, pins, server_command,
+                                                                  authority_command)
+        elif authority_mode:
+            compile_authority(commands, authority_command)
+        if authority_mode:
+            commands.run('ordinary Composefs capture refusal control', [str(consumer), '--ordinary-refusal'], 15)
+            require(authority_api.source_identity(checkout) == authority_before,
+                    'authority source changed during compilation')
+        if server_mode:
             server_binding = verify_server_build(checkout, work, server_sources, initial_macho=initial_mode)
         additional = tuple(work / SERVER_PAYLOAD / name for name in SERVER_BINARIES) if server_mode else ()
         if initial_mode:
