@@ -616,6 +616,31 @@ class InstalledLibraryMetadata(unittest.TestCase):
         native = self.configure('set(DARLING_BUILD_MACHO OFF)\n' + hook)
         self.assertFalse(list((native.build / 'guest-metadata').glob('*.json')))
 
+    def test_external_programs_require_the_selected_installer_and_target(self):
+        hook = 'darling_declare_external_program_metadata()\n'
+        self.assertIn(hook, (ROOT / 'src/CMakeLists.txt').read_text())
+        body = ('include(darling_runtime_file_metadata)\n'
+                'foreach(module IN ITEMS basic_cmds awk sqlite bzip2)\n'
+                'file(MAKE_DIRECTORY external/${module})\n'
+                'file(WRITE external/${module}/CMakeLists.txt "")\n'
+                'add_subdirectory(external/${module})\nendforeach()\n'
+                'foreach(t IN ITEMS mesg uudecode uuencode write awkexe)\n'
+                'add_custom_target(${t})\nendforeach()\n'
+                # A target exported by a prebuilt unit has no local installer.
+                'add_executable(nc IMPORTED)\n')
+        enabled = self.configure(body + 'add_custom_target(sqlite)\nadd_custom_target(bzip2)\n' + hook)
+        cli = self.fixture.catalog(enabled.build, 'cli')
+        self.assertEqual(set(cli), {'usr/bin/awk', 'usr/bin/mesg', 'usr/bin/uudecode', 'usr/bin/uuencode'})
+        for component, path in [('system', 'bin/bzip2'), ('cli_gui_common', 'usr/bin/sqlite3')]:
+            self.assertEqual(self.fixture.catalog(enabled.build, component), {
+                path: {'path': path, 'uid': 0, 'gid': 0, 'type': 'file', 'mode': '0755'}})
+        partial = self.configure(body + 'set(DARLING_NO_EXECUTABLES ON)\n' + hook)
+        self.assertEqual(self.fixture.catalog(partial.build, 'cli'), cli)
+        for component in ('system', 'cli_gui_common'):
+            self.assertFalse((partial.build / 'guest-metadata' / (component + '.json')).exists())
+        self.configure(body + 'add_custom_target(bzip2)\n' + hook, expect=False,
+                       error_prefix='missing selected target sqlite')
+
     def test_imported_core_does_not_declare_an_uninstalled_dnssd_client(self):
         if DNSSD_PRODUCER != 'external/mDNSResponder':
             self.skipTest('archived predecessor has no imported Bonjour producer')

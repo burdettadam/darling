@@ -2,8 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Run the selected command producers' unchanged manual installation clauses.
 
-The fixture suppresses compilation and nonmanual installation, keeps all four
-actual CMake producers, and privately stages their real selected manual bytes.
+The fixtures suppress compilation and privately stage real manual bytes.
 No installed program is run and no whole-image qualification is implied.
 """
 import copy
@@ -140,6 +139,56 @@ class CommandManualMetadata(unittest.TestCase):
         (stage / 'tree').chmod(0o700)
         (stage / 'metadata').chmod(0o700)
         return stage
+
+    def test_external_manuals_follow_configured_subdirectories(self):
+        hook = 'include(darling_manual_metadata)\ndarling_declare_manual_metadata()\n'
+        self.assertIn(hook, (POLICY_ROOT / 'src/CMakeLists.txt').read_text())
+        body = ('set(CMAKE_MODULE_PATH ' + literal(ROOT / 'cmake') + ')\n'
+                'include(darling_unit)\ninclude(InstallSymlink)\n')
+        # Exercise a new section, a relative alias and a producer with a glob.
+        # Keep the producers' FILES and InstallSymlink clauses intact.
+        for module, component, start, inputs in (
+                ('libkqueue', 'core', 'install(FILES kqueue.2', ['kqueue.2']),
+                ('less', 'cli', 'install(FILES less.1', ['less.1', 'lessecho.1']),
+                ('libpcap', 'cli', 'file(GLOB pcap_man3', ['libpcap/*.3pcap'])):
+            source = SOURCE_ROOT / module
+            dest = 'external/' + module
+            rules = (source / 'CMakeLists.txt').read_text()
+            body += ('file(MAKE_DIRECTORY ' + dest + ')\nfile(WRITE ' + dest + '/CMakeLists.txt '
+                     + literal(rules[rules.index(start):]) + ')\n')
+            for pattern in inputs:
+                for path in sorted(source.glob(pattern)):
+                    body += ('file(COPY ' + literal(path) + ' DESTINATION "${CMAKE_CURRENT_SOURCE_DIR}/'
+                             + str(Path(dest) / path.relative_to(source).parent) + '")\n')
+            body += ('set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME ' + component + ')\n'
+                     'darling_add_unit(' + module + ' ' + dest + ')\n')
+        project = self.fixture.configure(body + hook)
+        root = 'usr/share/man/'
+        for component, count in (('core', 2), ('cli', 61)):
+            stage = self.fixture.install(project, component)
+            catalog = self.fixture.catalog(stage, component, installed=True)
+            self.assertEqual(len(catalog), count)
+            tree = stage / 'libexec/darling'
+            self.assertEqual({str(p.relative_to(tree)) for p in (tree / root).rglob('*')
+                              if not p.is_dir()}, {k for k, v in catalog.items() if v['type'] != 'directory'})
+            for key, item in catalog.items():
+                path = tree / key
+                if path.is_symlink():
+                    self.assertEqual(os.readlink(path), 'less.1')
+                    self.assertEqual(item['target'], 'less.1')
+                    kind, mode = 'symlink', '0777'
+                elif path.is_dir():
+                    self.assertEqual(key, root + 'man2')
+                    kind, mode = 'directory', '0755'
+                else:
+                    self.assertTrue(path.is_file())
+                    kind, mode = 'file', '0644'
+                self.assertEqual((item['type'], item['mode'], item['uid'], item['gid']), (kind, mode, 0, 0))
+        skipped = self.fixture.configure('set(DARLING_SKIP_UNITS "libkqueue;libpcap" CACHE STRING "")\n'
+                                         + body + hook)
+        self.assertFalse((skipped.build / 'guest-metadata/core.json').exists())
+        self.assertEqual(set(self.fixture.catalog(skipped.build, 'cli')),
+                         {root + 'man1/' + name for name in ('less.1', 'lessecho.1', 'more.1')})
 
     def test_actual_manual_producers_preserve_bytes_modes_and_component_selection(self):
         self.assertNotEqual(os.geteuid(), 0, 'ordinary native installer required')

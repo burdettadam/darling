@@ -835,6 +835,10 @@ if ((COMPONENT_jsc OR COMPONENT_webkit) AND (DARLING_ARCHS_64BIT OR NOT DARLING_
 	darling_add_unit(jsc external/WebKit/darling)
 endif()
 
+darling_declare_external_program_metadata()
+include(darling_manual_metadata)
+darling_declare_manual_metadata()
+
 # The units' descriptions, once every directory has been added. What libsystem_kernel publishes (for CoreServices
 # and prefsd) is part of the description of the core unit.
 foreach (_darling_unit IN LISTS DARLING_EXPORT_UNITS)
