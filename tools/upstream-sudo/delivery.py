@@ -350,6 +350,35 @@ def inspect_startup(runtime):
             'replacement_qualified': False, 'dependencies': dependencies, 'blockers': blockers}
 
 
+def check_copied_runtime(receipt, root):
+    """Compare a stopped NonRoot prefix against the installed runtime inputs."""
+    expected = {}
+    blockers = receipt['blockers']
+    for group in ('dependencies', 'startup_dependencies'):
+        for name, item in receipt.get(group, {}).items():
+            if item['source'] == 'runtime':
+                if name in expected and expected[name] != item:
+                    blockers.append('Inconsistent installed dependency: ' + name)
+                expected[name] = item
+    if receipt['shellspawn_plist']:
+        expected[SHELLSPAWN_PLIST] = receipt['shellspawn_plist']
+
+    observed = receipt['copied_runtime'] = {}
+    for name, item in sorted(expected.items()):
+        try:
+            path, resolved = resolve_in_root(root, name)
+            checksum = digest(path)
+            observed[name] = {'path': resolved, 'sha256': checksum}
+            if resolved != item['path']:
+                blockers.append('Copied runtime target differs: ' + name)
+            if checksum != item['sha256']:
+                blockers.append('Copied runtime bytes differ: ' + name)
+            if name in STARTUP_LIBRARIES and not path.stat().st_mode & 0o111:
+                blockers.append('Copied command has no execute bits: ' + name)
+        except (OSError, ValueError) as error:
+            blockers.append(f'Copied runtime {name}: {error}')
+
+
 def check_guest_identity(name, info):
     """Check the requested guest path, including when it resolves through a link."""
     kind = 2 if name in STARTUP_LIBRARIES else 7 if name == DYLD else 6
@@ -487,14 +516,22 @@ def main():
     parser.add_argument('command', choices=('inspect', 'inspect-startup', 'rehearse-files'))
     parser.add_argument('--stage', type=Path)
     parser.add_argument('--runtime-root', type=Path)
+    parser.add_argument('--copied-runtime-root', type=Path,
+                        help='also check installed inputs in a stopped NonRoot prefix')
     parser.add_argument('--build', type=Path)
     parser.add_argument('--pam-service', action='append', default=[])
     args = parser.parse_args()
+    if args.copied_runtime_root:
+        if args.command == 'rehearse-files' or not args.runtime_root or not args.copied_runtime_root.is_dir():
+            parser.error('--copied-runtime-root requires an inspection and an existing prefix directory')
+        installed, copied = args.runtime_root.resolve(), args.copied_runtime_root.resolve()
+        if installed == copied or installed in copied.parents or copied in installed.parents:
+            parser.error('the installed and copied runtime roots must be separate')
     if args.command == 'inspect-startup':
         if not args.runtime_root or not args.runtime_root.is_dir():
             parser.error('inspect-startup requires an existing --runtime-root')
         if args.stage or args.build or args.pam_service:
-            parser.error('inspect-startup accepts only --runtime-root')
+            parser.error('inspect-startup accepts only runtime roots')
         receipt = inspect_startup(args.runtime_root.resolve())
     elif not args.stage or not args.stage.is_dir():
         parser.error('--stage must be an existing stage directory')
@@ -505,6 +542,8 @@ def main():
                           args.pam_service or ['sudo'])
     else:
         receipt = rehearse(args.stage.resolve())
+    if args.copied_runtime_root:
+        check_copied_runtime(receipt, copied)
     print(json.dumps(receipt, indent=2, sort_keys=True))
     return int(bool(receipt.get('blockers')))
 

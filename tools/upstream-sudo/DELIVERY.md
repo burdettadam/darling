@@ -39,6 +39,20 @@ python3 -I -B tools/upstream-sudo/delivery.py inspect-startup \
   --runtime-root "$DARLING_ROOT"
 ```
 
+For a stopped NonRoot prefix that contains a full copy, add
+`--copied-runtime-root "$DPREFIX"` to `inspect-startup` or `inspect`. This
+compares the resolved guest paths and SHA-256 digests of installed inputs,
+including the shellspawn job, and checks command execute bits. The full
+inspection also covers installed dependencies of the staged commands.
+Files supplied by the separate stage are excluded from this comparison.
+
+Use independent, quiescent trees. Reproducible images can give different
+library versions identical modification times, so a successful refresh
+or launch alone cannot confirm which bytes reached the prefix. A mismatch
+blocks the check and leaves the existing files intact. This comparison
+does not establish ownership, qualify execution or apply to overlay upper
+directories that only contain changes.
+
 DarlingServer starts `/sbin/launchd`, which runs `/bin/launchctl` to bootstrap
 services. The launcher waits for `/usr/libexec/shellspawn` before sending a
 command. The installed `org.darlinghq.shellspawn.plist` must match the job
