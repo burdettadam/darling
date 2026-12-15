@@ -52,11 +52,45 @@ def diagnostic_group(lines, title, maximum):
     return group
 
 
-def diagnostic_lines(lines):
+def namespace_refusal(lines, native):
+    """Read only a complete failed report. Never recover cases from an excerpt."""
+    title = re.compile(r'(?:##\[group\]|::group::)(composefs-vm-[0-9]+-[0-9]+/guest/native\.json '
+                       r'\(([1-9][0-9]{0,4}) bytes\))')
+    matches = [m for line in lines if (m := title.fullmatch(line))]
+    require(len(matches) == 1, 'expected one native report')
+    name, length = matches[0].groups()
+    require(int(length) <= 65536, 'native report excerpt is truncated')
+    rows = diagnostic_group(lines, name, 2)
+    raw = (rows[0] + '\n').encode('ascii')
+    require(not any(rows[1:]) and len(raw) == int(length) and (native is None or native == raw),
+            'native report differs from its diagnostic group')
+    report = c.canonical_object(raw)
+    require(report.get('kind') == 'darling-composefs-authority-native' and report.get('status') == 'failed'
+            and 'authority' not in report and isinstance(report.get('error'), str),
+            'expected a failed native report without a namespace receipt')
+    failure = re.fullmatch(r'ValueError: namespace supervisor failed \(exit 1\): ValueError: '
+                           r'authority namespace receipt exceeds transport bound: ([1-9][0-9]{0,9}) > '
+                           r'([0-9]+) bytes; diagnostics=(\{.*\})', report['error'])
+    require(failure and failure[2] == str(NAMESPACE_LIMIT), 'no measured namespace refusal')
+    size = int(failure[1])
+    context = c.canonical_object((failure[3] + '\n').encode('ascii'))
+    smallest = context.get('smallest_attempt_bytes', size)
+    require(type(smallest) is int and NAMESPACE_LIMIT < smallest <= size,
+            'inconsistent namespace refusal sizes')
+    attempt = f', smallest attempt {smallest} bytes' if 'smallest_attempt_bytes' in context else ''
+    excess = smallest - NAMESPACE_LIMIT
+    unit = 'byte' if excess == 1 else 'bytes'
+    raise DiagnosticError(f'namespace reported {size} bytes{attempt}, '
+                          f'{excess} {unit} over the limit')
+
+
+def diagnostic_lines(lines, *, check_sizes=False, native=None):
     group = diagnostic_group(lines, GROUP, 2)
     require(len(group) in (1, 2) and len(group[0]) <= 8192, 'unexpected returning diagnostic header')
     header = json.loads(group[0], object_pairs_hook=c.unique_object)
     require(isinstance(header, dict), 'invalid returning diagnostic header')
+    if check_sizes and len(group) == 1 and header == {'full_initial_result_unavailable': "'authority'"}:
+        namespace_refusal(lines, native)
     require('full_initial_result_unavailable' not in header, 'workflow could not export the returning result')
     require(len(group) == 2 and len(group[1]) < RESULT_LIMIT, 'missing or oversized returning result')
     return header, (group[1] + '\n').encode('ascii')
@@ -185,7 +219,7 @@ def returning_checks(row):
 
 def read_result(raw, native=None, *, check_stages=False, check_sizes=False):
     lines = recovery.helper.transport_log(raw).splitlines()
-    header, payload = diagnostic_lines(lines)
+    header, payload = diagnostic_lines(lines, check_sizes=check_sizes, native=native)
     result = c.canonical_object(payload)
     report = {'bytes': header.get('native_report_bytes'), 'sha256': header.get('native_report_sha256')}
     c.validate_reference(report, NATIVE_LIMIT)

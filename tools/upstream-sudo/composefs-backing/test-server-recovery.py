@@ -1003,6 +1003,38 @@ class ReturningDiagnostic(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.reader.read_result(direct.replace(token, b'b' * 32, 1))
 
+    def test_refused_namespace_sizes_never_produce_a_returning_result(self):
+        authority = recovery.load('returning_size_controls', HERE / 'authority.py')
+        startup = recovery.load('returning_startup_controls', HERE / 'startup.py')
+        source = {'status': 'failed', 'startup': {'cases': {}, 'status': 'failed'}, 'error': 'private'}
+        source['error'] += 'x' * (256013 - len(startup.encoded(source)))
+        with self.assertRaisesRegex(ValueError, 'namespace receipt exceeds') as overflow:
+            authority.bounded_namespace_result(source, startup)
+        frame = authority.native.namespace_failure_frame(overflow.exception)
+        with self.assertRaisesRegex(ValueError, 'namespace supervisor failed') as refusal:
+            authority.native.checked_namespace_result(frame, 1)
+        report = self.contract.encoded({'kind': 'darling-composefs-authority-native', 'status': 'failed',
+            'error': 'ValueError: ' + str(refusal.exception), 'cleanup_error': 'private'})
+        missing = (b'##[group]Complete returning initial Mach-O result\n' +
+                   self.contract.encoded({'full_initial_result_unavailable': "'authority'"}) + b'##[endgroup]\n')
+        group = (b'##[group]composefs-vm-123-1/guest/native.json (%d bytes)\n' % len(report) +
+                 report + b'\n##[endgroup]\n')
+        with self.assertRaisesRegex(self.reader.DiagnosticError, 'could not export'):
+            self.reader.read_result(missing + group)
+        for native in (None, report):
+            with self.assertRaisesRegex(self.reader.DiagnosticError,
+                    'reported 256013 bytes.*smallest attempt 256013 bytes.*13 bytes over') as error:
+                self.reader.read_result(missing + group, native, check_sizes=True)
+            self.assertNotIn('private', str(error.exception))
+        for bad, native in ((group, self.native), (group + group, None), (group[:-5], None),
+                            (group.replace(b'256013', b'256000'), None),
+                            (group.replace(b'256013', b'256012', 1), None),
+                            (group.replace(b'failed', b'passed'), None)):
+            with self.assertRaises(ValueError) as error:
+                self.reader.read_result(missing + bad, native, check_sizes=True)
+            self.assertNotIn('bytes over', str(error.exception))
+            self.assertNotIn('private', str(error.exception))
+
     def measurement_group(self, native, *, before=None, after=None, **changes):
         encode = self.contract.encoded
         authority = json.loads(native)['authority']
