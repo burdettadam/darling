@@ -384,12 +384,22 @@ class ContractTests(unittest.TestCase):
         self.assertIn("github.ref == '" + profile[0] + "'", workflow)
         self.assertIn('    environment: ci-approval\n', workflow)
 
+    def test_managed_exec_command_limits_and_reaping(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            commands = api.shared.Commands(Path(tmp))
+            with self.assertRaisesRegex(ValueError, 'time limit'):
+                commands.run('timeout', ['/bin/sleep', '10'], 0.05)
+            self.assertTrue(commands.receipts[-1]['killed'])
+            with patch.object(api.shared, 'MAX_LOG', 3), self.assertRaisesRegex(ValueError, 'output limit'):
+                commands.run('oversize', ['/bin/echo', 'abcd'], 3)
+            self.assertTrue(all(row['process_reaped'] for row in commands.receipts))
+
     def test_managed_exec_download_join(self):
-        for failure in (None, 'download', 'build'):
+        for failure in (None, 'download', 'build', 'authority'):
             with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
                 work = Path(tmp)
                 commands = api.shared.Commands(work)
-                barrier = threading.Barrier(2, timeout=5)
+                barrier = threading.Barrier(3, timeout=5)
                 def download(directory, recorder, pins):
                     barrier.wait()
                     recorder.run('download model', ['/bin/echo', 'verified'], 3)
@@ -404,14 +414,53 @@ class ContractTests(unittest.TestCase):
                         return run(label, *args, **kwargs)
                     with patch.object(api.shared, 'download_inputs', download), patch.object(commands, 'run', step):
                         return api.build_server_and_download(work, commands, {'model': True},
-                            ['/bin/false' if failure == 'build' else '/bin/true'])
+                            ['/bin/false' if failure == 'build' else '/bin/true'],
+                            ['/bin/false' if failure == 'authority' else '/bin/true'])
                 if failure:
                     with self.assertRaisesRegex(ValueError, 'download refused' if failure == 'download' else 'returned 1'):
                         build_and_join()
                 else:
                     self.assertEqual(build_and_join(), {'model': True})
-                self.assertEqual(len({r['stdout'] for r in commands.receipts}), 2)
+                self.assertEqual(len({r['stdout'] for r in commands.receipts}), 3)
                 self.assertTrue(all(r['process_reaped'] for r in commands.receipts))
+
+    def test_managed_exec_packs_only_after_probe_and_native_checks(self):
+        for failure in (None, 'probe', 'server', 'commit'):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp)
+                consumer = work / 'authority-consumer'
+                barrier = threading.Barrier(2, timeout=5)
+                def probe(*args):
+                    barrier.wait()
+                    if failure == 'probe':
+                        raise ValueError('probe failed')
+                    return {}, 'digest'
+                def verify(*args, **kwargs):
+                    barrier.wait()
+                    if failure == 'server':
+                        raise ValueError('server failed')
+                    return {'server_commit': 'server'}
+                initial = Mock()
+                initial.make_binding.return_value = {'root_commit': 'other' if failure == 'commit' else 'root',
+                                                     'server_commit': 'server'}
+                initial.runtime_loader.return_value = work / 'loader'
+                with patch.object(api, 'compile_probe', probe), patch.object(api, 'verify_server_build', verify), \
+                        patch.object(api, 'initial_macho_api', return_value=initial), \
+                        patch.object(api, 'pack_runtime', return_value=({}, 'ldd')) as pack:
+                    args = (work, work, None, {}, consumer, {}, work / 'core', 'root')
+                    if failure:
+                        with self.assertRaisesRegex(ValueError, 'different source commits' if failure == 'commit'
+                                                    else failure + ' failed'):
+                            api.build_runtime(*args)
+                        pack.assert_not_called()
+                        self.assertFalse((work / 'build-report.json').exists())
+                    else:
+                        build, _, digest, _, _ = api.build_runtime(*args)
+                        self.assertEqual((build['runtime_ldd_sha256'], digest), ('ldd', 'digest'))
+                        initial.stage_payload.assert_called_once()
+                        server = work / api.SERVER_PAYLOAD
+                        self.assertEqual(pack.call_args.args[-1], (consumer, *(server / name for name in
+                            api.SERVER_BINARIES), server / 'initial-macho-test', work / 'loader'))
 
     def test_managed_exec_admission_requires_its_exact_initial_macho_pair(self):
         original = ('refs/heads/test/sudo-directory-enumeration-linux73',

@@ -17,9 +17,19 @@ Full validation installs packages while fetching the recursive source tree
 once Git LFS is available. Four workers update disjoint batches of top-level
 gitlinks at their recorded revisions, keeping each nested tree together. The
 final recursive LFS pass and tree checks still run after all workers finish.
-The core dependency scan uses up to four processes and rejects inconsistent
-records. VM input downloads overlap native Server compilation. Both tasks
-must finish successfully before extraction or staging.
+The core builder reads all tracked inputs before and after compilation using
+up to four workers. Each dependency worker parses every assigned depfile and
+checks each distinct absolute prerequisite spelling once per scan. Aliases
+and relative paths in different build directories stay distinct. Inconsistent
+worker records fail the build. Look for `Core` timings in the build step log.
+The Release build omits per-rule progress messages and keeps diagnostics.
+The returning profile schedules the two selected message queue tests in the
+same build as the core. CTest still runs each contract separately.
+VM input downloads, the authority fixture build and the native Server build
+overlap. All three must succeed before the fixture runs or VM staging begins.
+While Cargo builds the probe and mount helper, the controller verifies the
+Server and stages the selected Mach-O files. Runtime library collection waits
+for both tasks to finish successfully.
 
 On runners with less than 48 GiB free before setup,
 it retains the Android and .NET cleanup step. The VM's existing free-space

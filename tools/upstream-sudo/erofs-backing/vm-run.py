@@ -143,14 +143,20 @@ class Commands:
                                            close_fds=True, start_new_session=True)
                 deadline = start + seconds
                 while process.poll() is None:
-                    require(time.monotonic() < deadline, label + ' exceeded its time limit')
+                    remaining = deadline - time.monotonic()
+                    require(remaining > 0, label + ' exceeded its time limit')
                     require(os.fstat(stdout.fileno()).st_size <= MAX_LOG and
                             os.fstat(stderr.fileno()).st_size <= MAX_LOG,
                             label + ' exceeded its output limit')
                     for path, bound in watched:
                         require(not path.exists() or path.stat().st_size <= bound,
                                 label + ' exceeded its output limit')
-                    time.sleep(0.2)
+                    # Return on exit, but keep polling live output at least
+                    # every 200 ms for long-running commands.
+                    try:
+                        process.wait(timeout=min(0.2, remaining))
+                    except subprocess.TimeoutExpired:
+                        continue
                 receipt.update(exit_code=process.wait(), process_reaped=True)
         finally:
             if process is not None and process.poll() is None:

@@ -89,12 +89,37 @@ jobs:
           # Initialize the parent config once before workers select pinned
           # revisions. Keep each recursive tree in one worker, including LFS.
           git submodule init
+          # A brief runner DNS outage can exhaust Git's immediate clone
+          # retry. Back off only the affected batch, within SOURCE_TIMEOUT.
+          checkout_batch() {
+            local errors delay
+            local -a retry=()
+            errors=$(mktemp)
+            trap 'rm -f "$errors"' EXIT
+            for delay in 3 9 0; do
+              if git --literal-pathspecs submodule update --init --recursive --depth 1 --jobs 1 \
+                  "${retry[@]}" -- "$@" 2>"$errors"; then
+                cat "$errors" >&2
+                exit 0
+              fi
+              cat "$errors" >&2
+              if (( delay == 0 )) || ! grep -Fq 'Could not resolve host: github.com' "$errors"; then
+                exit 1
+              fi
+              echo "Retrying submodule batch after DNS failure in ${delay}s" >&2
+              # Git can leave a clone at the pinned HEAD without checking
+              # out its files. Re-materialize only this batch on the fresh runner.
+              retry=(--checkout --force)
+              sleep "$delay"
+            done
+          }
+          export -f checkout_batch
           git ls-files --stage -z | python3 -c '
           import sys
           for row in sys.stdin.buffer.read().split(b"\0"):
               if row.startswith(b"160000 "):
                   sys.stdout.buffer.write(row.split(b"\t", 1)[1] + b"\0")
-          ' | xargs -0 -r -n 6 -P 4 git --literal-pathspecs submodule update --init --recursive --depth 1 --jobs 1 --
+          ' | xargs -0 -r -n 6 -P 4 bash -eu -c 'checkout_batch "$@"' checkout-batch
           git lfs pull
           git submodule foreach --recursive 'git lfs install --local && git lfs pull'
           git submodule status --recursive
