@@ -147,7 +147,7 @@
 	url = ../darling-openssh.git
 [submodule "src/external/network_cmds"]
 	path = src/external/network_cmds
-	url = ../darling-network_cmds.git
+	url = https://github.com/burdettadam/darling-network_cmds.git
 [submodule "src/external/bc"]
 	path = src/external/bc
 	url = ../darling-bc.git
@@ -198,7 +198,7 @@
 	url = ../darling-tcsh.git
 [submodule "src/external/system_cmds"]
 	path = src/external/system_cmds
-	url = ../darling-system_cmds.git
+	url = https://github.com/burdettadam/darling-system_cmds.git
 [submodule "src/external/zsh"]
 	path = src/external/zsh
 	url = ../darling-zsh.git
@@ -354,7 +354,7 @@
 	url = ../darling-openldap.git
 [submodule "src/external/passwordserver_sasl"]
 	path = src/external/passwordserver_sasl
-	url = ../darling-passwordserver_sasl.git
+	url = https://github.com/burdettadam/darling-passwordserver_sasl.git
 [submodule "src/external/MITKerberosShim"]
 	path = src/external/MITKerberosShim
 	url = ../darling-MITKerberosShim.git

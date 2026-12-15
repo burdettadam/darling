@@ -672,6 +672,51 @@ class InstalledLibraryMetadata(unittest.TestCase):
         self.assertEqual(system.keys() - self.fixture.catalog(partial.build, 'system').keys(),
                          {'usr/bin/bzip2', 'usr/bin/bzcat', 'usr/bin/bunzip2'})
 
+    def test_component_installers_preserve_commands_and_loadable_modules(self):
+        # Leave install rules and plugin output names intact. Only the compiled
+        # Mach-O payloads are replaced with small native files for this fixture.
+        external = ROOT / 'src/external'
+        body = ('set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME cli)\n'
+                'file(WRITE "${CMAKE_BINARY_DIR}/main.c" "int main(void) { return 0; }\\n")\n')
+        for unit, name in (('network_cmds', 'netstat'), ('network_cmds', 'ping'),
+                           ('system_cmds', 'trace'), ('system_cmds', 'vifs')):
+            source = (external / unit / (name + '.tproj') / 'CMakeLists.txt').read_text()
+            body += 'add_executable(' + name + ' "${CMAKE_BINARY_DIR}/main.c")\n'
+            body += ''.join(call + '\n' for call in commands(source, 'install') if 'TARGETS' in call)
+        producer = (external / 'passwordserver_sasl/CMakeLists.txt').read_text()
+        start = producer.index('function(add_sasl_plugin ')
+        plugin_rules = producer[start:producer.index('endfunction()', start) + len('endfunction()')]
+        plugin_rules += '\n' + '\n'.join(commands(producer, 'add_sasl_plugin')) + '\n'
+        plugin_rules += '\n'.join(call for call in commands(producer, 'InstallSymlink')
+                                  if '/usr/lib/sasl2/' in call)
+        body += ('add_library(system INTERFACE)\nadd_custom_target(sasl)\n'
+                 'function(add_darling_bundle target)\n'
+                 'add_library(${target} SHARED "${CMAKE_BINARY_DIR}/fixture.c")\nendfunction()\n'
+                 'file(MAKE_DIRECTORY external/passwordserver_sasl)\n'
+                 'file(WRITE external/passwordserver_sasl/CMakeLists.txt ' + literal(plugin_rules) + ')\n'
+                 'add_subdirectory(external/passwordserver_sasl)\n'
+                 'include(darling_runtime_library_metadata)\ndarling_declare_runtime_library_metadata()\n')
+        project = self.configure(body)
+        self.fixture.build(project)
+        stage = self.fixture.install(project, 'cli')
+        tree = stage / 'libexec/darling'
+        for path in ('sbin/ping', 'usr/sbin/netstat', 'usr/sbin/vifs', 'usr/bin/trace'):
+            self.assertTrue((tree / path).is_file(), path)
+        for path in ('sbin/netstat', 'usr/sbin/trace'):
+            self.assertFalse(os.path.lexists(tree / path), path)
+        plugins = tree / 'usr/lib/sasl2'
+        catalog = self.fixture.catalog(stage, 'cli', installed=True)
+        declared = {key for key in catalog if key.startswith('usr/lib/sasl2/')}
+        self.assertEqual({str(p.relative_to(tree)) for p in plugins.iterdir()}, declared)
+        for key in declared:
+            entry = catalog[key]
+            self.assertTrue((tree / key).is_file(), key)
+            self.assertEqual((tree / key).is_symlink(), entry['type'] == 'symlink', key)
+        alias = plugins / 'libgssapiv2.2.so'
+        self.assertEqual(os.readlink(alias), 'libgssapiv2.2.0.18.so')
+        self.assertTrue(alias.samefile(plugins / 'libgssapiv2.2.0.18.so'))
+        self.assertFalse((plugins / 'libcrammd5.2.so').is_symlink())
+
     def test_zsh_module_targets_and_swift_prebuilt_alias(self):
         source = (ROOT / 'src/external/zsh/CMakeLists.txt').read_text()
         modules = set()

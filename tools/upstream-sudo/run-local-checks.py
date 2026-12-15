@@ -91,6 +91,9 @@ def source_state(profiles):
                         "src/frameworks/JavaRuntimeSupport/CMakeLists.txt"]
         for module in ("shell_cmds", "file_cmds", "text_cmds", "misc_cmds"):
             scopes["src/external/" + module] = ["CMakeLists.txt"]
+        scopes["src/external/network_cmds"] = ["ping.tproj/CMakeLists.txt", "netstat.tproj/CMakeLists.txt"]
+        scopes["src/external/system_cmds"] = ["vifs.tproj/CMakeLists.txt", "trace.tproj/CMakeLists.txt"]
+        scopes["src/external/passwordserver_sasl"] = ["CMakeLists.txt"]
         # The cctools fixture retains these actual producer and manual inputs.
         # Tiny host outputs exercise installation, not cctools implementation.
         scopes[CCTOOLS] = ["CMakeLists.txt", "misc/CMakeLists.txt", "otool/CMakeLists.txt",
