@@ -1,5 +1,29 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check launchd and shellspawn before the guest shell
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `1b4d3d179969bee1ded8e07c95fc76d2b17e072e`](https://github.com/burdettadam/darling/commit/1b4d3d179969bee1ded8e07c95fc76d2b17e072e)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`. Unmodified sudo stays at
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+
+- The old startup check passed without `/sbin/launchd`, `/usr/libexec/shellspawn`
+  or `/usr/lib/libbsm.0.dylib`. DarlingServer starts launchd and the launcher
+  waits for shellspawn. The [manifest](manifest.py) now includes both programs
+  and the extra library in receipts, startup inspection, package checks and
+  the `--guest-startup` link diagnostic.
+- Focused CLI builds resolved 317 launchd imports and 61 shellspawn imports
+  in both system and isolated layouts. Each layout passed link checks for
+  eight images and the sudoedit link. A temporary archive covered 54 guest
+  images and 356 library loads. All 58 runtime file hashes were recorded.
+- 158 focused host tests passed from Git. No guest or installed package
+  ran. Service configuration, actual startup, the live report size, returning
+  exec, cancellation and retry, child retirement, guest signals, complete CLI
+  and package testing, ownership and provider review remain open.
+
 ## 2026-12-14 · Verify the loader for both returning-exec images
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
