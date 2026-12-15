@@ -1256,6 +1256,33 @@ def cleanup_prefix(path, pin, uid, gid):
             'exact_root_retired': True, 'server_diagnostic': diagnostic}
 
 
+def command_records(value):
+    """Read the original probe log, including references into the measured result."""
+    commands = value.get('commands', [])
+    if isinstance(commands, dict):
+        require(type(commands.get('raw_bytes')) is int and 0 < commands['raw_bytes'] <= MAX_RESULT,
+                'actual Server command evidence exceeds its expansion bound')
+        commands = startup._decoded_list(value, commands)
+    require(isinstance(commands, list) and all(isinstance(row, dict) for row in commands),
+            'invalid actual Server command evidence')
+    return commands
+
+
+def fit_server_commands(value):
+    """Only change the command log representation if it rescues the wire receipt."""
+    commands = value.get('commands')
+    if not isinstance(commands, list) or len(encoded(value)) <= MAX_RESULT:
+        return value
+    raw = encoded(commands)
+    if len(raw) > MAX_RESULT:
+        return value
+    candidate = {**value, 'commands': startup._compressed_list(raw)}
+    if len(encoded(candidate)) > MAX_RESULT:
+        return value
+    require(encoded(command_records(candidate)) == raw, 'actual Server command evidence changed')
+    return candidate
+
+
 def validate_result(value, binding=None, *, counted_read=False):
     require(type(counted_read) is bool, 'invalid counted-read fixture selection')
     require(isinstance(value, dict) and value.get('kind') == 'darling-composefs-actual-native-server' and
@@ -1330,7 +1357,9 @@ def validate_result(value, binding=None, *, counted_read=False):
             child.get('reaped') is True and child.get('adopted_by_observer') is False and
             child.get('returncode') is None and value.get('prefix_cleanup', {}).get('exact_root_retired') is True,
             'actual Server or client termination/reap evidence differs')
-    require(len(encoded(value)) <= MAX_RESULT, 'actual Server proof exceeds its bounded receipt')
+    size = len(encoded(value))
+    require(size <= MAX_RESULT, f'actual Server proof exceeds its bounded receipt: {size} > {MAX_RESULT}')
+    command_records(value)
 
 
 cleanup_step = startup.cleanup_step
@@ -1475,6 +1504,7 @@ def run_case(root, fixture, uid, gid, *, memory_proc_root=None):
     backing.compact_command_duplicates(result)
     if result['server_startup_joined']:
         try:
+            result = fit_server_commands(result)
             validate_result(result, counted_read=counted_read)
         except (ValueError, KeyError, TypeError) as error:
             # Return every measured phase even when the final evidence join

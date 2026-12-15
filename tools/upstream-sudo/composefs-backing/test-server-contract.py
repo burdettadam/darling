@@ -587,6 +587,38 @@ class CaseRetirement(unittest.TestCase):
 
 
 class ActualServerEvidence(unittest.TestCase):
+    def test_large_command_evidence_round_trips_inside_the_unchanged_limit(self):
+        value = model(counted_read=True)
+        value['commands'] = [{'argv': ['/root/install/repo/' + str(i), 'probe'],
+                              'stdout_json_at': ['build_images'], 'stdout_sha256': 'e' * 64,
+                              'stderr': 'measured path ' * 60} for i in range(25)]
+        self.assertGreater(len(api.encoded(value)), api.MAX_RESULT)
+        with self.assertRaises(ValueError):
+            api.validate_result(value, counted_read=True)
+        wire = api.fit_server_commands(value)
+        self.assertLessEqual(len(api.encoded(wire)), api.MAX_RESULT)
+        self.assertIsInstance(wire['commands'], dict)
+        api.validate_result(wire, counted_read=True)
+        self.assertEqual({**wire, 'commands': api.command_records(wire)}, value)
+        for key, bad in [('sha256', '0' * 64), ('raw_bytes', api.MAX_RESULT + 1), ('data', '!')]:
+            damaged = copy.deepcopy(wire)
+            damaged['commands'][key] = bad
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api.validate_result(damaged, counted_read=True)
+        for key in ('all_children_reaped', 'namespace_retired'):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api.validate_result({**wire, key: False}, counted_read=True)
+
+    def test_small_and_unrepresentable_receipts_keep_the_original_evidence(self):
+        value = {**model(), 'commands': [{'argv': ['unchanged']}]}
+        self.assertIs(api.fit_server_commands(value), value)
+        self.assertEqual(api.command_records(value), value['commands'])
+        for key in ('commands', 'extra'):
+            large = {**value, key: [{'stdout': 'x' * api.MAX_RESULT}]}
+            self.assertIs(api.fit_server_commands(large), large)
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api.validate_result(large)
+
     def test_startup_null_inventory_observes_the_real_native_resource(self):
         descriptor = api.os.open('/dev/null', api.os.O_RDWR | api.os.O_CLOEXEC)
         try:
