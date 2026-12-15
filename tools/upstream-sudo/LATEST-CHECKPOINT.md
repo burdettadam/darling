@@ -1,5 +1,34 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Verify sudo closefrom bindings and sparse descriptor cleanup
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `650a9493dba729c020017959163fa94e8a0ca847`](https://github.com/burdettadam/darling/commit/650a9493dba729c020017959163fa94e8a0ca847)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- The [link checker](../../tests/mldr/check-sudo-parser-link.py) now verifies
+  the upstream closefrom test's own Mach-O bind records against libSystem
+  and libsudo_util. It rejected simulated wrong providers for pipe and
+  sudo_closefrom and a missing fcntl binding. Both utility layouts passed
+  with 40 parser imports and 47 combined probe imports.
+- All five upstream closefrom checks passed in seven host builds, first
+  with a pipe and again with 192 additional descriptors in two ranges.
+  The first call marked all 192 close-on-exec and left both pipe ends
+  unmarked. The second marked both ends and the pipe remained usable.
+  Each replay required four proc_info calls and excluded fallback paths.
+- Both layouts passed the full link check for eight images and sudoedit.
+  The uninstalled inventory covered 51 images and 352 loads. All 152
+  focused host tests passed from Git.
+
+The replay used unchanged sudo `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`
+and libproc code compiled for Darwin, then retargeted to a Linux host
+adapter. No guest or installed CLI ran. Live report size, returning exec,
+descriptor inheritance, cancellation and retry, child retirement, signals,
+package validation, ownership and runtime provider review remain open.
+
 ## 2026-12-14 · Check sudo relay cleanup when a pipeline reader exits
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
