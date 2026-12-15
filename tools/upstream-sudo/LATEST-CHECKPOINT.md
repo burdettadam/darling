@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Verify the loader for both returning-exec images
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `0bdbb834ac8508e3dd66d266ce1b25a6d2219477`](https://github.com/burdettadam/darling/commit/0bdbb834ac8508e3dd66d266ce1b25a6d2219477)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`. Unmodified sudo stays at
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+
+- The [returning builder](initial-macho/build.py) now checks both requests
+  for `/usr/lib/dyld`, the packaged loader's hash, Mach-O type, identity
+  and required libraries. The earlier check accepted both misdirected
+  requests, a different loader ID, an executable in place of dyld and
+  a loader changed after the manifest was recorded.
+- A temporary package using refreshed kernel, dyld and mldr outputs
+  passed with freshly built and ad hoc signed caller and replacement.
+  All five incorrect variants failed. This used focused build caches.
+- All 36 tests in the returning workflow's focused step passed locally,
+  along with 112 initial Mach-O, 12 managed workflow and 10 diagnostic
+  tests. The 90 VM inputs hash to
+  `90187308076521376c3bc4cf214c7b2252b5a52614c14157387945a499b4443b`.
+
+No hosted workflow or guest ran. The actual report size, returning exec,
+cancellation and retry, child retirement, guest signals, complete CLI and
+package testing, ownership and provider review remain open.
+
 ## 2026-12-14 · Check sudo option diagnostics through Darling libc
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
