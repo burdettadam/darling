@@ -1,5 +1,32 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Verify cat and stat before reading guest prefix state
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `2e31b9478c463f00326df8614adc5c1061da7aad`](https://github.com/burdettadam/darling/commit/2e31b9478c463f00326df8614adc5c1061da7aad)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`.
+
+- [Normal delivery](run-delivery-runtime.py) reads prefix state before
+  applying the system stage. The previous inspection passed without
+  `/bin/cat` or `/usr/bin/stat`. Runtime receipts, package inspection and
+  `--guest-startup` now cover both commands. Runtime and package checks
+  share the library requirements for all four startup commands.
+- Focused builds used unchanged sources from `text_cmds`
+  `3edd740c82b8b87c17ec9cfaae7606f6176626df` and `file_cmds`
+  `faa0d0e8b55a34a5d0ef262e68470ac4053995c3`. Both staged layouts
+  resolved all 39 imports per utility. A temporary package resolved the
+  `stat` alias to `/bin/stat` and passed inspection of 51 guest images
+  and 352 library loads. The clean checkout passed 151 focused host tests.
+- No guest commands ran. Confirm the complete CLI build, installed packages
+  and actual prefix state output in a qualified guest.
+
+Unmodified sudo stays at `d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+Live report size, returning exec, cancellation and retry, child retirement,
+signal delivery, provider review and qualification remain open.
+
 ## 2026-12-14 · Verify the guest id command before sudo startup
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
