@@ -32,8 +32,8 @@ def require(condition, message):
 
 
 def diagnostic_group(lines, title, maximum):
-    # The runner consumes stop-commands markers. Direct logger output still
-    # contains the pair. Never splice lines across missing or repeated groups.
+    # Actions logs may omit the markers or mask both tokens. Only accept
+    # the literal masked pair inside a runner-rendered group.
     starts = [i for i, line in enumerate(lines) if line in ('::group::' + title, '##[group]' + title)]
     require(len(starts) == 1, 'expected exactly one complete returning diagnostic group')
     start = starts[0] + 1
@@ -46,7 +46,10 @@ def diagnostic_group(lines, title, maximum):
         raise DiagnosticError('returning diagnostic group is incomplete or too long')
     if group and group[0].startswith('::stop-commands::'):
         match = re.fullmatch(r'::stop-commands::([0-9a-f]{32})', group[0])
-        require(match and group[-1] == '::' + match[1] + '::', 'returning diagnostic markers differ')
+        masked = (lines[start - 1] == '##[group]' + title and line == '##[endgroup]' and
+                  group[0] == '::stop-commands::***' and group[-1] == '::***::')
+        require(masked or (match and group[-1] == '::' + match[1] + '::'),
+                'returning diagnostic markers differ')
         group = group[1:-1]
     require(0 < len(group) <= maximum, 'unexpected returning diagnostic group length')
     return group
