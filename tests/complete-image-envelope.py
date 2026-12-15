@@ -430,6 +430,31 @@ endif()
                 self.assertNotEqual(result.returncode, 0, result.stdout)
                 self.assertIn('Complete image declarations:', result.stdout)
 
+    def test_cli_image_requires_the_current_full_catalog_set(self):
+        components = ['cli', 'cli_gui_common', 'cli_python_common', 'core', 'core_native', 'system']
+        def project(names):
+            return ('set(COMPONENTS cli)\nset(DARLING_BUILD_MACHO ON)\n' +
+                    ''.join(declare(name, 'directory', 0, 0, '0755', name) for name in names) +
+                    'darling_install_guest_metadata_declarations()\n'
+                    'darling_generate_cli_image_declarations()\n')
+        result, directory = self.configure(project(reversed(components)))
+        self.assertEqual(result.returncode, 0, result.stdout)
+        build = directory / 'build'
+        plan = json.loads((build / 'guest-image/declarations.json').read_bytes())
+        self.assertEqual(plan['components'], components)
+        self.assertEqual(plan['root'], {'uid': 0, 'gid': 0, 'mode': '0755'})
+        self.assertEqual(plan['declarations_sha256'], sha((build / 'guest-metadata/generation.manifest').read_bytes()))
+        self.assertEqual(plan['coverage'], 'unverified')
+        self.assertIs(plan['installation_complete'], False)
+        self.assertIs(plan['runtime_admitted'], False)
+        # Reuse the build directory so a stale system.json really exists.
+        for names in [components[:-1], components + ['gui']]:
+            with self.subTest(names=names):
+                (directory / 'CMakeLists.txt').write_text(source(project(names)))
+                result = command(CMAKE, '-S', directory, '-B', build)
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+                self.assertIn('CLI image declarations:', result.stdout)
+
     def test_configure_requires_complete_selected_ancestor_structure(self):
         result, _ = self.configure(declare('implicit/child') + 'darling_install_guest_metadata_declarations()\n'
                                    'darling_generate_guest_image_declarations(ROOT_UID 0 ROOT_GID 0 ROOT_MODE 0755 COMPONENT core)\n')

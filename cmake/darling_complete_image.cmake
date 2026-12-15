@@ -73,6 +73,22 @@ function(darling_declare_guest_image_alias)
     set_property(GLOBAL PROPERTY _DARLING_COMPLETE_IMAGE_ALIAS_MEMBERS "${next_members}")
 endfunction()
 
+# The full CLI installer owns the guest root and these six catalogs. Compare
+# against this configuration's declarations, never old files in the build tree.
+function(darling_generate_cli_image_declarations)
+    get_property(current GLOBAL PROPERTY _DARLING_GUEST_METADATA_COMPONENTS)
+    set(expected cli cli_gui_common cli_python_common core core_native system)
+    if(NOT DARLING_BUILD_MACHO OR NOT "${COMPONENTS}" STREQUAL "cli" OR
+            NOT "${current}" STREQUAL "${expected}")
+        message(FATAL_ERROR "CLI image declarations: expected the full Mach-O cli catalog set")
+    endif()
+    set(selection)
+    foreach(component IN LISTS expected)
+        list(APPEND selection COMPONENT "${component}")
+    endforeach()
+    darling_generate_guest_image_declarations(ROOT_UID 0 ROOT_GID 0 ROOT_MODE 0755 ${selection})
+endfunction()
+
 # After darling_install_guest_metadata_declarations():
 # darling_generate_guest_image_declarations(ROOT_UID <id> ROOT_GID <id>
 #     ROOT_MODE <four octal digits> COMPONENT <name> [COMPONENT <name> ...])

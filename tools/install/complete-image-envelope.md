@@ -6,11 +6,25 @@ finished, private stage in the publisher's fixed layout, it verifies every
 physical path, declared payload byte, and regular-file hard-link group before
 adding `image.json`. It derives no guest UID, GID, or mode from native metadata.
 
-This producer is implemented and exercised with an actual small CMake install.
-The normal Darling image still has incomplete authored coverage. The separate
-[source coverage review](complete-image-coverage-2026-12-03.md) lists the concrete
-gaps. Including this module does not authorize a partial catalog to describe a
-whole normal image, publish a generation, or enable filesystem authority.
+The [December 3 coverage review](complete-image-coverage-2026-12-03.md) records
+earlier gaps. Every new installation still needs an independent coverage check.
+Generating declarations neither publishes a generation nor enables filesystem
+authority.
+
+## Build the CLI plan
+
+For a full Mach-O CLI build, configure with `-DCOMPONENTS=cli` and
+`-DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=ON`. The option defaults to off.
+It writes `guest-image/declarations.json` in the build directory after checking
+the six catalogs from this configuration. The CLI plan specifies guest root
+UID 0, GID 0 and mode 0755 independently of the native staging directory.
+
+For a private full install with prefix `/usr`, copy the contents of
+`$DESTDIR/usr/libexec/darling` into the empty `stage/tree` directory and
+`$DESTDIR/usr/share/darling/guest-metadata` into `stage/metadata`.
+Preserve literal links and hard-link groups. Keep both enclosing directories
+private as described below. Use the plan from the same build when invoking
+the producer. A component install cannot supply full payload receipts.
 
 ## Inputs and output
 

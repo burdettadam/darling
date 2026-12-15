@@ -640,6 +640,13 @@ endif()
 
 darling_install_guest_metadata_declarations()
 
+option(DARLING_GENERATE_CLI_IMAGE_DECLARATIONS
+	"Write the CLI image plan for separate verification of a finished private install" OFF)
+if (DARLING_GENERATE_CLI_IMAGE_DECLARATIONS)
+	include(darling_complete_image)
+	darling_generate_cli_image_declarations()
+endif()
+
 # Capture regular-file bytes only after the full ordinary install has completed.
 # Component installs leave a partial declaration set without a payload receipt.
 darling_install_guest_metadata_payloads()
