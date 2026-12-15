@@ -1,5 +1,35 @@
 # Latest sudo development checkpoint
 
+## 2026-12-14 · Check sudo option diagnostics through Darling libc
+
+**NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
+pending qualification and maintainer review.
+
+[Darling `03ae410c59a9ef37cf16c66b52332cff268d3082`](https://github.com/burdettadam/darling/commit/03ae410c59a9ef37cf16c66b52332cff268d3082)
+retains XNU `30033bed669996b9aa287847ddac3f8bb0390702` and Server
+`166ddd6fc84e18695e9f8e2aa28d2a1429a260c9`. Unmodified sudo stays at
+`d1b48c651cec19fe37d1f0d3299d2283fb0f88e4`.
+
+- The [loader parser test](../../tests/mldr/exec-transition.md#actual-source-controls)
+  now uses `warnx` from Darling libc `17773d855960ebfc35169fadb7060c89c46037fa`.
+  The old host reporter printed a carriage return and byte 0x01 literally.
+  Darling renders them as visible escapes. The checks also require the
+  normalized program name, usage line, empty stdout and exit 1 for missing
+  arguments and disallowed values.
+- A private Linux replay retargeted Darwin-compiled sudo parser, hook and
+  name routines and Darling libc objects. It passed 86 checks, including
+  five diagnostic cases across eight invocation names. Host stdio and
+  native utility support remained in use.
+- The clean host test passed all 86 with GCC, Clang and GCC with ASan
+  and UBSan. GCC warns about the unused vasprintf result in pinned err.c.
+  The host getopt control passed 46. The workflow's loader command passed
+  264 checks locally, and 27 workflow and returning-exec controls passed.
+  The loader test script was the only changed input among the 90 VM files.
+
+No guest ran. Live report size, returning exec, cancellation and retry,
+child retirement, signals, full CLI build, installed package validation,
+ownership and provider review remain open.
+
 ## 2026-12-14 · Verify guest libraries before sudo delivery
 
 **NOT_QUALIFIED**. Production sudo and privilege activation remain disabled
