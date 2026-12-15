@@ -95,9 +95,6 @@ def source_state(profiles):
         scopes["src/external/system_cmds"] = ["vifs.tproj/CMakeLists.txt", "trace.tproj/CMakeLists.txt"]
         scopes["src/external/passwordserver_sasl"] = ["CMakeLists.txt"]
         scopes["src/external/usertemplate"] = ["CMakeLists.txt", "makefile", "Non_localized"]
-        scopes["src/external/files"] = [
-            "hierarchy.osx", "hierarchy.not_sim",
-            "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/admin.plist"]
         # The cctools fixture retains these actual producer and manual inputs.
         # Tiny host outputs exercise installation, not cctools implementation.
         scopes[CCTOOLS] = ["CMakeLists.txt", "misc/CMakeLists.txt", "otool/CMakeLists.txt",
@@ -110,10 +107,11 @@ def source_state(profiles):
         for family, module in (("vim", "vim"), ("zsh-shared", "zsh"),
                                ("libc-locales", "libc"), ("curl-manuals", "curl"),
                                ("groff-static", "groff"), ("file-magic", "file"),
-                               ("pcre-manuals", "pcre")):
+                               ("pcre-manuals", "pcre"), ("system-resources", "files")):
             inventory = json.loads((ROOT / "cmake/resource-source-inventories" / (family + ".json")).read_text())
             scopes["src/external/" + module] = sorted({
                 entry["path"] for entry in inventory["trees"] + inventory["inputs"]})
+        scopes["src/external/files"] += ["hierarchy", "hierarchy.not_sim", "private"]
     if "exec" in profiles:
         scopes["."] += ["tests/mldr", "src/startup/mldr", "src/include/darling-config.h.in",
                         "src/libsimple/include", "src/libsimple/src/lock.c",

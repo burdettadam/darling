@@ -748,6 +748,30 @@ class InstalledLibraryMetadata(unittest.TestCase):
                 original = producer / 'Non_localized' / path.relative_to(template)
                 self.assertEqual(path.read_bytes(), original.read_bytes())
 
+    def test_desktop_install_uses_only_desktop_var_trees(self):
+        producer = SOURCE_ROOT / 'src/external/files'
+        desktop = set()
+        for name in ('hierarchy', 'hierarchy.not_sim', 'hierarchy.osx'):
+            for line in (producer / name).read_text().splitlines():
+                fields = line.split('\t')
+                if len(fields) == 4:
+                    desktop.add(fields[-1].rstrip('/'))
+        project = self.configure(
+            'set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME system)\n'
+            'add_subdirectory(' + literal(producer) + ' files)\n'
+            'include(darling_guest_metadata)\n' + self.declaration('private', component='system'))
+        tree = self.fixture.install(project, 'system') / 'libexec/darling'
+        for name in ('private/var/mobile', 'private/var/frontrow', 'private/var/db/sysdiagnose'):
+            self.assertTrue((producer / name / 'Makefile').is_file())
+            self.assertFalse(any(p == name or p.startswith(name + '/') for p in desktop))
+            self.assertFalse(os.path.lexists(tree / name), name)
+        for name in ('private/var/root', 'private/var/db/appinstalld', 'private/var/db/diskimagesiod',
+                     'private/var/db/installcoordinationd', 'private/var/db/CVMS'):
+            self.assertIn(name, desktop)
+            self.assertTrue((tree / name).is_dir(), name)
+        for name in ('private/var/root/.forward', 'private/var/root/Library/.localized'):
+            self.assertEqual((tree / name).read_bytes(), (producer / name).read_bytes())
+
     def test_system_files_follow_selected_producers_and_desktop_hierarchy(self):
         project = self.configure(
             'foreach(unit IN ITEMS files libtrace openpam system_cmds openssh crontabs)\n'

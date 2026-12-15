@@ -264,7 +264,7 @@
 	url = ../darling-python_modules.git
 [submodule "src/external/files"]
 	path = src/external/files
-	url = ../darling-files.git
+	url = https://github.com/burdettadam/darling-files.git
 [submodule "src/external/crontabs"]
 	path = src/external/crontabs
 	url = ../darling-crontabs.git

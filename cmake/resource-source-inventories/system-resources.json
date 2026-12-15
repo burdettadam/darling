@@ -2,8 +2,8 @@
   "format": 1,
   "kind": "darling-resource-source-inventory",
   "family": "system-resources",
-  "source_repository": "https://github.com/darlinghq/darling-files.git",
-  "source_commit": "1c45a50ae0d6ca5bbb8b01d2b588f52bc0e39263",
+  "source_repository": "https://github.com/burdettadam/darling-files.git",
+  "source_commit": "ca7a2a109065148dfa5ac308651392dee9d5bf0a",
   "policy": {
     "directory": {
       "uid": 0,
@@ -2574,9 +2574,9 @@
       "path": "CMakeLists.txt",
       "type": "file",
       "git_mode": "100644",
-      "git_blob": "c39f2ad57642ed8bbaf836594c0e8e3391742ed8",
-      "sha256": "5eea544cd41b0720b6d5e2d11bbd1628507d2a9fb74d5897870b7e3c1ffdd62a",
-      "size": 662
+      "git_blob": "c70ec141d930e026b34ebc0d247dff0dc6ea66fd",
+      "sha256": "cc9464e4e7ee66a39e1b0526e714ce1ee0ccdc66e31bb788349595da864372af",
+      "size": 862
     },
     {
       "path": "APPLE_LICENSE",

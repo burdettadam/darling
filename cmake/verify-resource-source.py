@@ -46,7 +46,7 @@ FAMILIES = {
     # The producer lists each manual explicitly; unrelated documentation is
     # not a selected tree and does not become installed guest metadata.
     'pcre-manuals': ('https://github.com/darlinghq/darling-pcre.git', ()),
-    'system-resources': ('https://github.com/darlinghq/darling-files.git',
+    'system-resources': ('https://github.com/burdettadam/darling-files.git',
                          ('Library', 'System', 'usr')),
     'shell-manuals': ('https://github.com/darlinghq/darling-shell_cmds.git', ()),
     'file-command-manuals': ('https://github.com/darlinghq/darling-file_cmds.git', ()),
