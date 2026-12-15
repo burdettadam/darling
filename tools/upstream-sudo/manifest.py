@@ -6,6 +6,7 @@ Hashes detect changes between those steps; they do not attest who built a file.
 """
 import argparse
 import hashlib
+from itertools import chain
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -67,15 +68,20 @@ GUEST_DYLIBS = (
 # The pinned /bin/sh also loads libSystem (above) and this terminal library.
 SHELL_CURSES = '/usr/lib/libncurses.5.4.dylib'
 
-# The normal delivery runner starts the existing prefix with these commands
-# before applying the system stage. STATE_READ uses cat and stat to record
-# the state that must survive the upgrade and rollback.
+# DarlingServer starts launchd and the launcher waits for shellspawn before
+# the runner can reach the shell. STATE_READ uses cat and stat to record the
+# prefix state that must survive the upgrade and rollback.
 STARTUP_LIBRARIES = {
+    '/sbin/launchd': ('/usr/lib/libSystem.B.dylib', '/usr/lib/libbsm.0.dylib'),
+    '/usr/libexec/shellspawn': ('/usr/lib/libSystem.B.dylib',),
     '/bin/sh': ('/usr/lib/libSystem.B.dylib', SHELL_CURSES),
     '/usr/bin/id': ('/usr/lib/libSystem.B.dylib',),
     '/bin/cat': ('/usr/lib/libSystem.B.dylib',),
     '/usr/bin/stat': ('/usr/lib/libSystem.B.dylib',),
 }
+
+# Keep startup-only libraries out of the sudo-only link check.
+GUEST_LIBRARIES = tuple(dict.fromkeys(chain(GUEST_DYLIBS, *STARTUP_LIBRARIES.values())))
 
 RUNTIME_FILES = (
     'bin/darling',
@@ -83,8 +89,7 @@ RUNTIME_FILES = (
     *('libexec/darling' + name for name in STARTUP_LIBRARIES),
     'libexec/darling/usr/libexec/darling/mldr',
     'libexec/darling/usr/lib/dyld',
-    *('libexec/darling' + name for name in GUEST_DYLIBS),
-    'libexec/darling' + SHELL_CURSES,
+    *('libexec/darling' + name for name in GUEST_LIBRARIES),
     'libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld',
 )
 

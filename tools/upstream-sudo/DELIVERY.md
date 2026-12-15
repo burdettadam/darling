@@ -39,17 +39,21 @@ python3 -I -B tools/upstream-sudo/delivery.py inspect-startup \
   --runtime-root "$DARLING_ROOT"
 ```
 
-The [contract runner](contracts/run-contract.sh) uses `/bin/sh`, and
+DarlingServer starts `/sbin/launchd`, and the launcher waits for
+`/usr/libexec/shellspawn` before sending a command. The
+[contract runner](contracts/run-contract.sh) uses `/bin/sh`, and
 [normal delivery](run-delivery-runtime.py) starts each prefix with
 `/usr/bin/id`. Before applying the system stage, the runner reads the
-existing prefix state with `/bin/cat` and `/usr/bin/stat`. All four commands
-must have execute bits and load libSystem.B. The installed guest tree must
+existing prefix state with `/bin/cat` and `/usr/bin/stat`. All six programs
+must have execute bits and load libSystem.B. The check also requires libbsm.0
+for launchd and libncurses.5.4 for the shell. The installed guest tree must
 also contain the loader and transitive libraries.
 The check resolves guest links within that tree and uses the package
 inspector's image checks for commands, dyld and pinned guest libraries.
 Each such library must be a Mach-O dylib with the requested install name,
 including those loaded through other libraries. Missing or mismatched
-inputs produce a nonzero exit. The check never runs these commands. The full
+inputs produce a nonzero exit. The check never runs these commands. Service
+configuration and actual startup still require guest validation. The full
 inspection records this separate inventory in `startup_dependencies`
 so files in the later sudo stage cannot mask a missing startup input.
 The standalone check does not establish guest execution or qualification.

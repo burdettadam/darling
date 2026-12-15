@@ -483,11 +483,14 @@ class CandidateArchives(unittest.TestCase):
             path = 'usr/' + relative
             command = relative.removeprefix('libexec/darling') in producer.manifest.STARTUP_LIBRARIES
             owner = ('darling-core-native' if path in candidate.NATIVE_FILES else
+                     'darling-core' if relative.endswith(('/sbin/launchd', '/usr/libexec/shellspawn')) else
                      'darling-cli' if command else 'darling-core')
             if owner == 'darling-core-native':
                 data = self.native_bytes
             elif relative.endswith('/bin/sh'):
                 data = fixtures.image('/usr/lib/libSystem.B.dylib', producer.manifest.SHELL_CURSES)
+            elif relative.endswith('/sbin/launchd'):
+                data = fixtures.image('/usr/lib/libSystem.B.dylib', '/usr/lib/libbsm.0.dylib')
             elif command:
                 data = fixtures.image('/usr/lib/libSystem.B.dylib')
             elif relative.endswith('/usr/lib/dyld'):
@@ -811,6 +814,14 @@ class CandidateArchives(unittest.TestCase):
                         self.assertRaisesRegex(ValueError, error):
                     artifacts.inspect_artifacts(self.selection, list(self.archive_paths.values()))
 
+    def test_packaged_launchd_requires_bsm(self):
+        path = self.package_roots['darling-core'] / 'usr/libexec/darling/sbin/launchd'
+        path.write_bytes(fixtures.image('/usr/lib/libSystem.B.dylib'))
+        self.rebuild('darling-core')
+        with mock.patch.object(producer, 'load_selection', return_value=self.selected), \
+                self.assertRaisesRegex(ValueError, 'required library load: /sbin/launchd'):
+            artifacts.inspect_artifacts(self.selection, list(self.archive_paths.values()))
+
     def test_packaged_library_requires_matching_install_name(self):
         path = self.package_roots['darling-core'] / ('usr/libexec/darling' + producer.manifest.SHELL_CURSES)
         path.write_bytes(fixtures.image(kind=6, install_name='/usr/lib/other.dylib'))
@@ -834,8 +845,10 @@ class CandidateArchives(unittest.TestCase):
         self.assertEqual(load.call_count, 2)
         self.assertEqual(receipt['candidate_set']['runtime_projection']['original_receipt_sha256'], self.original_digest)
         images = receipt['candidate_set']['runtime_projection']['guest_images']
-        self.assertEqual(len(images), 51)
-        for command in ('/usr/bin/id', '/bin/cat', '/usr/bin/stat'):
+        self.assertEqual(len(images), 54)
+        self.assertEqual(images['/sbin/launchd']['loads'],
+                         ['/usr/lib/libSystem.B.dylib', '/usr/lib/libbsm.0.dylib'])
+        for command in ('/usr/libexec/shellspawn', '/usr/bin/id', '/bin/cat', '/usr/bin/stat'):
             self.assertEqual(images[command]['loads'], ['/usr/lib/libSystem.B.dylib'])
         files = receipt['candidate_set']['runtime_projection']['files']
         self.assertEqual(files['libexec/darling/usr/bin/stat']['resolved_path'],

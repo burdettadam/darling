@@ -152,6 +152,15 @@ class Manifest(unittest.TestCase):
     def test_guest_shell_changes_and_receipt_omission_are_rejected(self):
         self.check_required_image('libexec/darling/bin/sh')
 
+    def test_launchd_changes_and_receipt_omission_are_rejected(self):
+        self.check_required_image('libexec/darling/sbin/launchd')
+
+    def test_shellspawn_changes_and_receipt_omission_are_rejected(self):
+        self.check_required_image('libexec/darling/usr/libexec/shellspawn')
+
+    def test_launchd_library_is_required_even_when_sudo_does_not_load_it(self):
+        self.check_required_image('libexec/darling/usr/lib/libbsm.0.dylib')
+
     def test_guest_id_changes_and_receipt_omission_are_rejected(self):
         self.check_required_image('libexec/darling/usr/bin/id')
 

@@ -178,7 +178,10 @@ class Delivery(unittest.TestCase):
         self.write(self.runtime, 'bin/bash', image('/usr/lib/libSystem.B.dylib',
                                                  '/usr/lib/libncurses.5.4.dylib'), 0o755)
         (self.runtime / 'bin/sh').symlink_to('bash')
-        for name in ('usr/bin/id', 'bin/cat', 'bin/stat'):
+        bsm = '/usr/lib/libbsm.0.dylib'
+        self.write(self.runtime, bsm[1:], image(system, kind=6, install_name=bsm))
+        self.write(self.runtime, 'sbin/launchd', image(system, bsm), 0o755)
+        for name in ('usr/libexec/shellspawn', 'usr/bin/id', 'bin/cat', 'bin/stat'):
             self.write(self.runtime, name, image('/usr/lib/libSystem.B.dylib'), 0o755)
         (self.runtime / 'usr/bin/stat').symlink_to('../../bin/stat')
         curses = '/usr/lib/libncurses.5.4.dylib'
@@ -239,6 +242,7 @@ class Delivery(unittest.TestCase):
         files = startup['dependencies']
         self.assertEqual(self.inspect()['startup_dependencies'], files)
         self.assertEqual(set(files), {'/bin/sh', '/usr/bin/id', '/bin/cat', '/usr/bin/stat',
+                                     '/sbin/launchd', '/usr/libexec/shellspawn', '/usr/lib/libbsm.0.dylib',
                                      '/usr/lib/libSystem.B.dylib',
                                      '/usr/lib/libncurses.5.4.dylib', '/usr/lib/dyld'})
         self.assertEqual(files['/bin/sh']['path'], '/bin/bash')
@@ -246,7 +250,8 @@ class Delivery(unittest.TestCase):
         self.assertEqual(files['/usr/bin/id']['sha256'], delivery.digest(self.runtime / 'usr/bin/id'))
 
     def test_missing_startup_inputs_cannot_be_supplied_by_the_later_stage(self):
-        for name in ('bin/bash', 'usr/bin/id', 'bin/cat', 'bin/stat', 'usr/lib/libncurses.5.4.dylib'):
+        for name in ('sbin/launchd', 'usr/libexec/shellspawn', 'usr/lib/libbsm.0.dylib',
+                     'bin/bash', 'usr/bin/id', 'bin/cat', 'bin/stat', 'usr/lib/libncurses.5.4.dylib'):
             with self.subTest(name=name):
                 runtime, staged = self.runtime / name, self.stage / name
                 staged.parent.mkdir(exist_ok=True, parents=True)
@@ -260,8 +265,18 @@ class Delivery(unittest.TestCase):
         self.assertTrue(any('Guest startup:' in reason and '/usr/bin/id' in reason
                             for reason in self.inspect()['blockers']))
 
-    def test_state_commands_require_libsystem_and_execute_bits(self):
-        for name, target in (('/bin/cat', 'bin/cat'), ('/usr/bin/stat', 'bin/stat')):
+    def test_launchd_requires_bsm_and_its_matching_install_name(self):
+        system = '/usr/lib/libSystem.B.dylib'
+        bsm = '/usr/lib/libbsm.0.dylib'
+        self.write(self.runtime, 'sbin/launchd', image(system), 0o755)
+        self.assertIn('required library', delivery.inspect_startup(self.runtime)['blockers'][0])
+        self.write(self.runtime, 'sbin/launchd', image(system, bsm), 0o755)
+        self.write(self.runtime, bsm[1:], image(kind=6, install_name=system))
+        self.assertIn('install name', delivery.inspect_startup(self.runtime)['blockers'][0])
+
+    def test_helper_and_state_commands_require_libsystem_and_execute_bits(self):
+        for name, target in (('/usr/libexec/shellspawn', 'usr/libexec/shellspawn'),
+                             ('/bin/cat', 'bin/cat'), ('/usr/bin/stat', 'bin/stat')):
             for mode, data, reason in ((0o755, image(), 'required library'),
                                        (0o644, image('/usr/lib/libSystem.B.dylib'), 'execute bits')):
                 with self.subTest(name=name, mode=mode):

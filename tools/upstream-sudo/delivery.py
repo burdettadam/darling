@@ -20,14 +20,13 @@ sys.dont_write_bytecode = True
 if __name__ == '__main__':
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pam_policy
-from manifest import GUEST_DYLIBS, SHELL_CURSES, STARTUP_LIBRARIES
+from manifest import GUEST_LIBRARIES, STARTUP_LIBRARIES
 
 
 REQUIRED_FILES = ('usr/bin/sudo', 'usr/sbin/visudo', 'etc/sudoers', 'etc/sudo.conf')
 DYLIB_COMMANDS = (0xC, 0x80000018, 0x8000001F, 0x80000023)
 LC_LOAD_DYLINKER, LC_ID_DYLINKER = 0xE, 0xF
 DYLD = '/usr/lib/dyld'
-GUEST_LIBRARIES = (*GUEST_DYLIBS, SHELL_CURSES)
 FAT_FORMATS = {
     b'\xca\xfe\xba\xbe': ('>', False), b'\xbe\xba\xfe\xca': ('<', False),
     b'\xca\xfe\xba\xbf': ('>', True), b'\xbf\xba\xfe\xca': ('<', True),

@@ -53,11 +53,12 @@ The JSON receipt records both source commits, all recursive Darling gitlinks,
 and SHA-256 hashes of the native launcher/server/loader, guest startup commands, dyld,
 linker and the 45 guest libraries referenced directly or transitively by
 sudo, libsudo_util and sudoers.so in the pinned CLI build. It also records
-`/usr/lib/libncurses.5.4.dylib`, which the guest shell needs in addition
-to libSystem. Run the [Darwin link diagnostic](../../tests/mldr/exec-transition.md)
+`/usr/lib/libncurses.5.4.dylib` for the guest shell and
+`/usr/lib/libbsm.0.dylib` for launchd.
+Run the [Darwin link diagnostic](../../tests/mldr/exec-transition.md)
 with `--sudoers` to check the 45 libraries. Add `--guest-shell` to include
 the shell and ncurses in the load and binding checks. Use `--guest-startup`
-to cover the shell, `id` for prefix startup, and `cat` and `stat` for the
+to cover launchd, shellspawn, the shell, `id` for prefix startup, and `cat` and `stat` for the
 prefix state check. The CLI build needs `shell_cmds`, `text_cmds` and
 `file_cmds` for these three utilities. Runtime selection
 and libraries opened dynamically still need separate evidence. Earlier
