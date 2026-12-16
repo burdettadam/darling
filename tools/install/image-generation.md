@@ -215,9 +215,12 @@ another generation.
 The ledger is backed by the live nonwritable descriptors through the failure
 boundary, rather than bare device/inode numbers that could be reused. Failed
 pin allocation makes cleanup ineligible and retains pending output. All pins
-are closed in a final cleanup scope. Native descriptor limits can therefore
-refuse a generation below the explicit entry-count limit; they never select a
-weaker unpinned cleanup path.
+are closed in a final cleanup scope. Before creating a pending directory the
+publisher checks the process's soft descriptor limit against the live descriptor
+count, required pins and traversal workspace. An insufficient limit leaves the
+store untouched. The publisher reports the required capacity and never changes
+process limits. A later allocation failure still follows the same pin and
+retention rules.
 
 Once publication is attempted, errors retain the unselected output. A failure
 after the actual rename never withdraws the generation. An ambiguous rename

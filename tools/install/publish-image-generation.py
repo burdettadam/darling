@@ -20,6 +20,7 @@ import os
 from pathlib import Path
 import platform
 import re
+import resource
 import secrets
 import stat
 import sys
@@ -721,6 +722,28 @@ def store_inventory(store, owner):
     return result
 
 
+def check_descriptor_capacity(rows, metadata):
+    # Builder keeps one pin per name, including aliases. rows includes tree/.
+    # Also pin the generation root, metadata/, input.json and generation.json.
+    pins = len(rows) + len(metadata) + 4
+    # The final recursive inventory holds a pin and directory FD per level,
+    # including tree/, plus leaf and mount observations. Copying also needs
+    # temporary source, destination and parent descriptors on shallow trees.
+    depth = max(path.count('/') + 1 for path, row in rows.items() if row['type'] == 'directory')
+    workspace = max(8, 2 * (depth + 1) + 3)
+    soft, _ = resource.getrlimit(resource.RLIMIT_NOFILE)
+    if soft == resource.RLIM_INFINITY:
+        return
+    # The scanner's own slot will be reused by the open pending directory.
+    # Existing descriptors above a lowered soft limit do not occupy slots below it.
+    with os.scandir('/proc/self/fd') as descriptors:
+        occupied = sum(int(item.name) < soft for item in descriptors)
+    needed = occupied + pins + workspace
+    if needed > soft:
+        raise Unavailable(f'insufficient descriptor capacity for publication: '
+                          f'need {needed} slots including {pins} pins, soft limit {soft}')
+
+
 def _publish(stage_path, store_path, native):
     trusted = native['kind'] == 'native-root-identity-mapped'
     owner = os.geteuid(), os.getegid()
@@ -751,6 +774,7 @@ def _publish(stage_path, store_path, native):
                 receipt['native_root_protection_observed'] = trusted
                 source_ids = {tuple(row['native'][:2]) for row in before.values()}
                 require(identity(os.fstat(store.fd)) not in source_ids, 'store overlaps the complete input namespace')
+                check_descriptor_capacity(before, bundle['metadata'])
                 generation_id = secrets.token_hex(16)
                 require(ID.fullmatch(generation_id), 'generation identifier is invalid')
                 pending, final = '.pending-' + generation_id, 'generation-' + generation_id

@@ -13,6 +13,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import resource
 import shutil
 import stat
 import subprocess
@@ -455,6 +456,24 @@ int main(void) {
             with self.assertRaises(OSError) as caught:
                 os.fstat(descriptor)
             self.assertEqual(caught.exception.errno, errno.EBADF)
+
+    def test_insufficient_descriptor_capacity_leaves_store_ready_for_retry(self):
+        for i in range(96):
+            name = f'bin/library-{i}'
+            (self.tree / name).write_bytes(b'payload')
+            self.catalogs['cli'].append(entry(name))
+        self.refresh()
+        original = resource.getrlimit(resource.RLIMIT_NOFILE)
+        try:
+            resource.setrlimit(resource.RLIMIT_NOFILE, (64, original[1]))
+            result = self.rejected('descriptor capacity')
+            self.assertEqual(resource.getrlimit(resource.RLIMIT_NOFILE), (64, original[1]))
+            self.assertFalse(result['publication_attempted'])
+            self.assertEqual(result['pending_cleanup'], 'not-created')
+            self.assertEqual(list(self.store.iterdir()), [])
+        finally:
+            resource.setrlimit(resource.RLIMIT_NOFILE, original)
+        self.publish()
 
     def test_failed_object_pin_allocation_retains_pending_output_instead_of_using_bare_inode_numbers(self):
         original = publisher.os.open
