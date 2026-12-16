@@ -255,8 +255,13 @@ def inspect(stage, runtime, build, services):
     for name in REQUIRED_FILES:
         if files.get(name, {}).get('kind') != 'file':
             blockers.append(f'Missing system-layout regular file: /{name}')
-    for name, expected_mode in (('usr/bin/sudo', 0o4755), ('usr/sbin/visudo', 0o755),
-                                ('etc/sudoers', 0o440)):
+    # The signing receipt covers bytes. Check the module and libtool data
+    # modes declared by darling_declare_sudo_runtime_metadata separately.
+    expected_modes = {'usr/bin/sudo': 0o4755, 'usr/sbin/visudo': 0o755, 'etc/sudoers': 0o440}
+    for name in files:
+        if name.rpartition('/')[0] == 'usr/libexec/sudo' and name.endswith(('.so', '.la')):
+            expected_modes[name] = 0o644
+    for name, expected_mode in expected_modes.items():
         if name in files and files[name]['mode'] != expected_mode:
             blockers.append(f'Unexpected staged mode for /{name}: {files[name]["mode"]:o}')
     # Match the system-layout directory declared in darling_runtime_file_metadata.cmake.
