@@ -23,7 +23,11 @@ fixtures without a complete CLI build. Both integration layouts
 still run their full suites. Four workers run the host tests in each layout.
 The build runs alone after input verification and uses its own Make workers.
 
-Full validation installs build dependencies directly from `debian/control`
+Full sudo integration overlaps dependency installation with recursive
+checkout and checks both exit codes before verifying the pinned revisions.
+Runners with less than 80 GiB free still remove the unused SDKs before setup.
+
+Managed VM validation installs build dependencies directly from `debian/control`
 using APT and checks them with `dpkg-checkbuilddeps`. Fetching the recursive
 source tree overlaps installation once Git LFS is available. Four workers update disjoint batches of top-level
 gitlinks at their recorded revisions, keeping each nested tree together. The
