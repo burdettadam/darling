@@ -13,8 +13,11 @@ The push marker `[ci visudo-parser]` selects one Linux 7.3 job on the
 managed integration branch. It uses `--ordinary-user-exec` with
 `--visudo-source` pointing to the pinned, clean upstream checkout. The
 full CLI keeps its shim. The system-layout recipe stages upstream separately.
-Only the signed parser, its loader dependencies and the checked inert
-configuration example enter the diagnostic. The parser appears at
+The diagnostic takes the signed parser, its loader dependencies and the
+checked inert configuration example from this build. Since this image skips
+prefix creation, it supplies public passwd and group records for the
+ordinary caller 503/504 under the existing /etc link. There is no master
+database, password or supplementary membership. The parser appears at
 `/usr/sbin/visudo` with the same ordinary fixture owner 501/502 and mode
 0755 as the replacement control. Its parent comes from the CLI catalog.
 

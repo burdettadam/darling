@@ -34,6 +34,8 @@ class AuthoredPolicy(unittest.TestCase):
         _, contents, view = run.fixture_module.authored(b'task', 'a', **profile, installed_config=sample)
         self.assertEqual(view['etc']['target'], 'private/etc')
         self.assertEqual(contents['private/etc/sudo.conf'], raw)
+        self.assertNotIn('private/etc/passwd', view)
+        self.assertNotIn('private/etc/group', view)
         entry = view['private/etc/sudo.conf']
         self.assertEqual((entry['guest_uid'], entry['guest_gid'], entry['guest_mode'], entry['native_mode']),
                          (0, 0, '0644', '0444'))
@@ -52,8 +54,19 @@ class AuthoredPolicy(unittest.TestCase):
         rows = [fixture.shared.spec.entry(p, 'file' if p == api.SYSTEM_LIBRARY else 'directory', 0, 0, '0755')
                 for p in api.SYSTEM_PATHS]
         library = (rows + [api.PARSER_DIRECTORY], b'library')
-        _, contents, expected = fixture.authored(b'task', 'a', **profile,
-            installed_library=library, installed_config=config)
+        for generation in ('a', 'b'):
+            policy, contents, expected = fixture.authored(b'task', generation, **profile,
+                installed_library=library, installed_config=config)
+            self.assertEqual(expected['etc']['target'], 'private/etc')
+            self.assertNotIn('private/etc/master.passwd', expected)
+            for path, raw in (
+                    ('private/etc/passwd', b'guest:*:503:504:Guest User:/Users/guest:/bin/zsh\n'),
+                    ('private/etc/group', b'guest:*:504:guest\n')):
+                self.assertEqual(contents[path], raw)
+                self.assertEqual([e for e in policy['entries'] if e['path'] == path],
+                                 [fixture.shared.spec.entry(path, 'file', 0, 0, '0644')])
+                self.assertEqual(expected[path]['native_mode'], '0444')
+                self.assertEqual(expected[path]['sha256'], fixture.sha256(raw))
         self.assertEqual(contents['usr/sbin/visudo'], image)
         self.assertNotIn('bin/replacement', expected)
         self.assertNotIn('usr/bin/sudo', expected)

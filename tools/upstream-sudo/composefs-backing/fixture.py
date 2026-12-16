@@ -96,6 +96,15 @@ def path_query_inputs(catalogs, expected):
         'guest_mode': '0777', 'native_mode': '0777', 'target': target}
 
 
+def ordinary_account():
+    # This image skips prefix creation. Use the public formats from
+    # src/startup/darling.c (formatPasswd and formatGroup) for the dropped
+    # caller only. No host accounts, master database or additional memberships.
+    for name, raw in (('passwd', b'guest:*:503:504:Guest User:/Users/guest:/bin/zsh\n'),
+                      ('group', b'guest:*:504:guest\n')):
+        yield [shared.spec.entry('private/etc/' + name, 'file', 0, 0, '0644')], raw
+
+
 def authored(payload, generation, *, authority=False, regular_file_read=False, directory_enumeration=False,
              path_queries=False, replacement_image=None, installed_library=None, installed_config=None, visudo_parser=False):
     require(generation in ('a', 'b'), 'unknown authored generation')
@@ -135,7 +144,8 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
         expected[name] = {'type': 'file', 'guest_uid': 501, 'guest_gid': 502, 'guest_mode': '0755',
                          'native_mode': '0555', 'size': len(replacement_image),
                          'sha256': sha256(replacement_image), 'sample_reads': erofs.samples(replacement_image)}
-    for installed in (installed_library, installed_config):
+    accounts = ordinary_account() if visudo_parser else ()
+    for installed in (installed_library, installed_config, *accounts):
         if installed is None:
             continue
         require(replacement_image is not None, 'installed file requires the replacement profile')
