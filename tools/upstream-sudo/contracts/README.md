@@ -36,6 +36,12 @@ Every case checks:
 `0400` deliberately isolates owner access from supplementary-group membership.
 The actual upstream sudo experiment still retains sudoers mode `0440`.
 
+The guest prints a `TAINT` line at entry and on each side of the failed
+exec and rejected UID and GID changes. Compare the two observed values
+for each operation to identify a change. The expected value comes from
+the test case and stays fixed even if the entry observation differs.
+The original assertions still decide the result.
+
 ## Build and fixture setup
 
 Build `guest-privileges.c` with the experiment's existing Darling cross compiler
