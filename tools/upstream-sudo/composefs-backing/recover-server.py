@@ -844,6 +844,8 @@ def server_summary(value, validator, binding, independent_policy, helper_hash):
     complete = value.get('status') == 'completed'
     if complete:
         validator.validate_result(value, binding)
+        if 'probe_records' in value:
+            value = validator.expand_probe_records(value)
         selection.policy_binding(value['selector']['expected'], independent_policy)
         require(value.get('installed_helper_sha256') == helper_hash and
                 value['selector']['expected']['helper_sha256'] == helper_hash,

@@ -98,6 +98,28 @@ class CleanupBudgetTests(unittest.TestCase):
         native.cleanup(self.root, self.pin, object_limit=limit)
         self.assertFalse(self.root.exists())
 
+    def test_install_roots_share_one_object_budget_and_keep_per_root_byte_checks(self):
+        with tempfile.TemporaryDirectory(prefix='darling-image-control-', dir='/root') as name:
+            generations = Path(name)
+            generation_pin = os.open(generations, native.DIRECTORY)
+            self.addCleanup(os.close, generation_pin)
+            for tree in (self.root, generations):
+                for index in range(3):
+                    with (tree / str(index)).open('xb') as stream:
+                        stream.truncate(native.FILE_LIMIT)
+            with self.assertRaisesRegex(ValueError, 'fixture object bound exceeded'):
+                authority.cleanup_roots(self.root, self.pin, generations, generation_pin, 6)
+            self.assertEqual(len(list(generations.iterdir())), 3)
+            for index in (3, 4):
+                with (generations / str(index)).open('xb') as stream:
+                    stream.truncate(native.FILE_LIMIT)
+            with self.assertRaisesRegex(ValueError, 'fixture byte bound exceeded'):
+                authority.cleanup_roots(self.root, self.pin, generations, generation_pin, 9)
+            self.assertEqual(len(list(self.root.iterdir())), 3)
+            (generations / '4').unlink()
+            authority.cleanup_roots(self.root, self.pin, generations, generation_pin, 8)
+            self.assertFalse(self.root.exists() or generations.exists())
+
     def test_invalid_limits_are_refused_before_inventory(self):
         for limit in (True, False, 0, -1, 1.5, '1072', None):
             with self.subTest(limit=limit):

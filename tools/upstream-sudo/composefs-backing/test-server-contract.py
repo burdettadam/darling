@@ -609,6 +609,33 @@ class ActualServerEvidence(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 api.validate_result({**wire, key: False}, counted_read=True)
 
+    def test_large_probe_group_replays_before_image_and_lifetime_checks(self):
+        value = model(counted_read=True)
+        value['commands'] = [{'stdout_json_at': ['build_images']}]
+        objects = [{'digest': f'{i:064x}', 'path': 'objects/' + f'{i:064x}', 'size': 4096} for i in range(10)]
+        for image in value['build_images']['images'].values():
+            image['objects'] = objects
+        value['external_objects'] = {'shared': objects}
+        value['padding'] = 'x' * (api.MAX_RESULT + 2900 - len(api.encoded(value)))
+        wire = api.fit_server_commands(value)
+        self.assertIn('probe_records', wire)
+        self.assertLessEqual(len(api.encoded(wire)), api.MAX_RESULT)
+        api.validate_result(wire, counted_read=True)
+        self.assertEqual(api.expand_probe_records(wire), value)
+        self.assertEqual(api.command_records(wire), value['commands'])
+        for key, bad in [('sha256', 'e' * 64), ('raw_bytes', api.MAX_RESULT + 1), ('data', '!')]:
+            damaged = copy.deepcopy(wire)
+            damaged['probe_records'][key] = bad
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                api.validate_result(damaged, counted_read=True)
+        with self.assertRaises(ValueError):
+            api.validate_result(dict(wire, commands=[]), counted_read=True)
+        for key in ('live_gc', 'retired_gc'):
+            changed = copy.deepcopy(value)
+            changed[key]['image_lock']['digest'] = '0' * 64
+            with self.assertRaisesRegex(ValueError, 'GC lock'):
+                api.validate_result(api.fit_server_commands(changed), counted_read=True)
+
     def test_small_and_unrepresentable_receipts_keep_the_original_evidence(self):
         value = {**model(), 'commands': [{'argv': ['unchanged']}]}
         self.assertIs(api.fit_server_commands(value), value)

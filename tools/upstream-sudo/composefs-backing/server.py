@@ -1256,9 +1256,29 @@ def cleanup_prefix(path, pin, uid, gid):
             'exact_root_retired': True, 'server_diagnostic': diagnostic}
 
 
+# Keep identity, qualification and lifecycle assertions directly visible.
+# These are the repeated probe outputs and their referring command log.
+PROBE_FIELDS = ('build_images', 'external_objects', 'live_gc', 'retired_gc', 'commands')
+
+
+def expand_probe_records(value):
+    if 'probe_records' not in value:
+        return value
+    packed = value['probe_records']
+    require(not any(name in value for name in PROBE_FIELDS) and isinstance(packed, dict) and
+            type(packed.get('raw_bytes')) is int and 0 < packed['raw_bytes'] <= MAX_RESULT and
+            len(encoded(value)) <= MAX_RESULT, 'ambiguous or oversized Server probe evidence')
+    rows = startup._decoded_list(value, packed)
+    require(len(rows) == 1 and isinstance(rows[0], dict) and set(rows[0]) == set(PROBE_FIELDS) and
+            isinstance(rows[0]['commands'], list) and
+            all(isinstance(rows[0][key], dict) for key in PROBE_FIELDS[:-1]),
+            'invalid Server probe evidence')
+    return {**{key: item for key, item in value.items() if key != 'probe_records'}, **rows[0]}
+
+
 def command_records(value):
     """Read the original probe log, including references into the measured result."""
-    commands = value.get('commands', [])
+    commands = expand_probe_records(value).get('commands', [])
     if isinstance(commands, dict):
         require(type(commands.get('raw_bytes')) is int and 0 < commands['raw_bytes'] <= MAX_RESULT,
                 'actual Server command evidence exceeds its expansion bound')
@@ -1269,7 +1289,7 @@ def command_records(value):
 
 
 def fit_server_commands(value):
-    """Only change the command log representation if it rescues the wire receipt."""
+    """Prefer the original log, then compressed commands, then the complete probe group."""
     commands = value.get('commands')
     if not isinstance(commands, list) or len(encoded(value)) <= MAX_RESULT:
         return value
@@ -1278,7 +1298,16 @@ def fit_server_commands(value):
         return value
     candidate = {**value, 'commands': startup._compressed_list(raw)}
     if len(encoded(candidate)) > MAX_RESULT:
-        return value
+        if 'probe_records' in value or not all(key in value for key in PROBE_FIELDS):
+            return value
+        group = encoded([{key: value[key] for key in PROBE_FIELDS}])
+        if len(group) > MAX_RESULT:
+            return value
+        candidate = {key: item for key, item in value.items() if key not in PROBE_FIELDS}
+        candidate['probe_records'] = startup._compressed_list(group)
+        if len(encoded(candidate)) > MAX_RESULT:
+            return value
+        require(encoded(expand_probe_records(candidate)) == encoded(value), 'Server probe evidence changed')
     require(encoded(command_records(candidate)) == raw, 'actual Server command evidence changed')
     return candidate
 
@@ -1293,6 +1322,8 @@ def validate_result(value, binding=None, *, counted_read=False):
                 'outer_mounts_unchanged', 'executables_unchanged', 'supervisor_teardown_observed',
                 'legacy_lower_unchanged')),
             'actual Server proof is incomplete or expands guest qualification')
+    size = len(encoded(value))
+    value = expand_probe_records(value)
     validate_build(value.get('build'), binding)
     validate_final({'passed': True, 'observations': value.get('observations')}, counted_read=counted_read)
     command = value.get('command', [])
@@ -1357,7 +1388,6 @@ def validate_result(value, binding=None, *, counted_read=False):
             child.get('reaped') is True and child.get('adopted_by_observer') is False and
             child.get('returncode') is None and value.get('prefix_cleanup', {}).get('exact_root_retired') is True,
             'actual Server or client termination/reap evidence differs')
-    size = len(encoded(value))
     require(size <= MAX_RESULT, f'actual Server proof exceeds its bounded receipt: {size} > {MAX_RESULT}')
     command_records(value)
 

@@ -91,6 +91,16 @@ for the narrow upstream adapter, checked patch preparation, Cargo invocation
 and its remaining integration obligations. A direct Cargo invocation without the
 two checked path overrides intentionally cannot build the strict helper.
 
+The upstream application profiles keep the eight installer and projection
+copies under a second pinned private root. Both roots use the existing
+64 MiB inventory limit. The combined entry count still charges every original
+path once. Cleanup preflights both inventories and requires both roots removed.
+If command compression alone cannot fit the Server receipt, the existing
+bounded codec packs the related image, partition, GC and command records
+together. Validation restores the full records before checking the image
+identity and lifetime. Both the encoded receipt and expanded group are
+independently limited to 28 KiB.
+
 For a focused local check of the authority fixture's cleanup object budget:
 
 ```sh

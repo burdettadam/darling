@@ -175,7 +175,24 @@ def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumerat
     return limit
 
 
-def prepare(root, checkout, payload, commands, *, regular_file_read=False, directory_enumeration=False,
+def cleanup_roots(root, pin, generations, generation_pin, limit):
+    """Keep the shared object budget and inventory each pinned tree within 64 MiB."""
+    if generations is not None:
+        # Previously the three generation directories lived directly under root.
+        # Charge every original path once, excluding only the new container itself.
+        require(generation_pin is not None and shared.identity(root.lstat()) == shared.identity(os.fstat(pin)),
+                'cleanup root pin unavailable or replaced')
+        count = len(native.inventory(generations, object_limit=limit))
+        limit -= count - 1
+        native.inventory(root, object_limit=limit)
+        native.cleanup(generations, generation_pin, object_limit=count)
+        require(not generations.exists(), 'generation fixture survived cleanup')
+    native.cleanup(root, pin, object_limit=limit)
+    require(not root.exists(), 'authority fixture survived cleanup')
+
+
+def prepare(root, checkout, payload, commands, *, generation_root=None,
+            regular_file_read=False, directory_enumeration=False,
             path_queries=False, replacement_image=None, installed_library=None, installed_config=None,
             installed_policy=None, visudo_parser=False, sudo_version=False):
     code = root / 'code'
@@ -187,7 +204,7 @@ def prepare(root, checkout, payload, commands, *, regular_file_read=False, direc
     publisher, producer = (code / name for name in shared.spec.PROGRAMS[:2])
     result = {'generations': {}, 'commands': commands}
     for label, source_generation in GENERATIONS:
-        base = root / label
+        base = (generation_root if generation_root is not None else root) / label
         base.mkdir(mode=0o700)
         policy, contents, expected = backing.fixture_module.authored(payload, source_generation, authority=True,
             regular_file_read=regular_file_read, directory_enumeration=directory_enumeration,
@@ -479,7 +496,7 @@ def run(args):
     if initial_enabled:
         result.update(initial_macho_joined=False, macho_initial_execution_qualified=False,
                       initial_macho_binding_sha256=getattr(args, 'initial_macho_binding_sha256', None))
-    root, pin = None, None
+    root = pin = generations = generation_pin = None
     cleanup_limit = native.OBJECT_LIMIT
     try:
         require(sys.flags.isolated and sys.dont_write_bytecode and platform.machine() == 'x86_64',
@@ -577,7 +594,12 @@ def run(args):
         root = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))
         pin = os.open(root, native.DIRECTORY)
         commands = []
-        fixture = prepare(root, args.checkout, payload, commands, **fixture_options)
+        if fixture_options.get('sudo_version') or fixture_options.get('visudo_parser'):
+            # Installer staging, publication and projection hold eight complete
+            # payload copies. Keep them separate from the binaries and repository.
+            generations = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))
+            generation_pin = os.open(generations, native.DIRECTORY)
+        fixture = prepare(root, args.checkout, payload, commands, generation_root=generations, **fixture_options)
         fixture.update(runtime=runtime, probe=root / 'code/composefs-probe',
                        mount_helper=root / 'code/darling-composefs-mount',
                        mount_helper_sha256=args.mount_helper_sha256,
@@ -648,11 +670,14 @@ def run(args):
     finally:
         if root is not None and pin is not None:
             try:
-                native.cleanup(root, pin, object_limit=cleanup_limit)
-                result['root_fixture_removed'] = not root.exists()
+                cleanup_roots(root, pin, generations, generation_pin, cleanup_limit)
+                result['root_fixture_removed'] = True
             except (OSError, ValueError) as error:
                 result.update(status='failed', cleanup_error=type(error).__name__ + ': ' + str(error))
-            os.close(pin)
+            finally:
+                if generation_pin is not None:
+                    os.close(generation_pin)
+                os.close(pin)
     result['capture_drop_joined'] = result['status'] == 'completed' and \
         result.get('authority', {}).get('capture_drop_joined') is True and all(result[key] is True for key in
             ('root_fixture_removed', 'all_children_reaped', 'outer_mounts_unchanged',
