@@ -130,3 +130,17 @@ Reviewed `59c72a5cbc6a9e666aa321ad0177ed15878c06eb` through
 Fourteen focused host CTests passed, including the server's paired-ID,
 exec-plan, process-startup and admission controls and the XNU client tests.
 The normal guest qualification and production gates remain required.
+
+## Guest runner review, 16 December 2026
+
+Under the owner's delegated development review, Codex reviewed the shared
+test runner against `2f3515fe6c045957e59901bb4f6de0331845b09c`. A second
+reviewer checked the diff. After a nonzero launcher exit, the runner now
+reports a bounded guest exit record before cleanup. The record is diagnostic
+only. Both failure markers and the unconditional failure remain in place.
+The successful launcher path and paired-ID rules are unchanged.
+
+All 14 wrapper controls passed. In an ordinary Linux 7.3.7 VM, both the
+ownership comparison and the version probe reported guest and launcher
+exit 1. Neither failure qualifies the saved-ID contract. The original review,
+component bindings, required guest gate and production restrictions stand.

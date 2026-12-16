@@ -37,6 +37,21 @@ timeout -s KILL "${GUEST_TEST_TIMEOUT:-60}" "$launcher" shell /bin/sh -c '
 ' sh "/Volumes/SystemRoot$result_dir/status" "$@" </dev/null || launcher_status=$?
 if [ "$launcher_status" -ne 0 ]; then
     printf 'FAIL: Darling launcher exited with status %s\n' "$launcher_status" >&2
+    # A launcher may propagate a guest failure. Preserve the separate
+    # observation before cleanup, without treating it as a successful run.
+    record=unavailable
+    file=$result_dir/status
+    if [ ! -L "$file" ] && [ -f "$file" ] && value=$(head -c 4 "$file"); then
+        # Match the guest shell's exact decimal line, including the newline.
+        case "$value" in
+            0|[1-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])
+                if printf '%s\n' "$value" | cmp -s - "$file"; then
+                    record=$value
+                fi
+                ;;
+        esac
+    fi
+    printf 'Guest exit record: %s\n' "$record" >&2
     exit 1
 fi
 if [ ! -f "$result_dir/status" ]; then

@@ -6,8 +6,8 @@
     "text": "Yes, I approve; continue development. I also approve saved-id development and delegate architecture choice to your best judgement. proceed with all remaining work."
   },
   "bound_sources": {
-    "tools/upstream-sudo/contracts/run-contract.sh": "1c79744e8608f2523ab2c09c72b4fb1937700be010ba4c3cb02f30e68200c1da",
-    "tools/upstream-sudo/credential-saved-ids/APPROVED-DEVELOPMENT.md": "60c04f2283a8a327e5cd32064d960f5829ab16e8f0be1b49f949c2b553985134",
+    "tools/upstream-sudo/contracts/run-contract.sh": "2dbf0dd4a8448b28b13e6c0e75277c069f036d731186a069f32466ae901c7415",
+    "tools/upstream-sudo/credential-saved-ids/APPROVED-DEVELOPMENT.md": "301f295ddac7085df18d95238a8f48627ba38aa55121e099988b033c0b17f1f5",
     "tools/upstream-sudo/credential-saved-ids/CMakeLists.txt": "3ae4e5e1005adb5856d8addbafe444ded0c9ccaab2a1ad20991f2ae16b128194",
     "tools/upstream-sudo/credential-saved-ids/README.md": "f88ca962054e5b6a16b99dcb3e570fbf6011ec03f03a27d69e724e8359e8124d",
     "tools/upstream-sudo/credential-saved-ids/credential-saved-ids.c": "1d6dd606ebc9dcfe26818a4a04c64f53f8548809fbacd9ef35fce38398d7fcbe",
