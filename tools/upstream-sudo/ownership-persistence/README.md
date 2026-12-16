@@ -25,6 +25,11 @@ remain. The CMake entry point fixes the expected lower-file UID/GID to `0:0`.
 The program's explicit lower-owner arguments also allow ordinary native fixture
 controls without silently substituting native IDs in the guest runner.
 
+On an ownership or mode mismatch for a regular file, `COPY_UP_OBJECT` records
+the pathname result and a separate read-only, no-follow descriptor observation
+or its error. Compare device and inode within that guest mount and phase.
+The observations cannot turn a failure into a pass or authorize a write.
+
 `guest-files.copy-up-links` adds two already hard-linked trusted lower files in
 the dedicated `links` directory. Both must report guest owner/group `0:0`, mode
 `0666`, link count two and one live device/inode pair before the first writable

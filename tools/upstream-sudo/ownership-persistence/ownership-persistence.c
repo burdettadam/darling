@@ -147,12 +147,45 @@ static void persistence(const char *path, uid_t uid, gid_t gid, bool prepare)
     check(close(dir) == 0, "the fixture directory descriptor closes");
 }
 
+static void report_object(const char *label, const char *view, const struct stat *status)
+{
+    printf("COPY_UP_OBJECT %s %s dev=%ju ino=%ju uid=%ju gid=%ju mode=%04o\n",
+        label, view, (uintmax_t)status->st_dev, (uintmax_t)status->st_ino,
+        (uintmax_t)status->st_uid, (uintmax_t)status->st_gid,
+        (unsigned)(status->st_mode & 07777));
+}
+
+/* Only inspect a failed regular-file precondition. Never retry a writable open
+ * or let a second observation replace the original assertion. */
+static bool lower_identity(int dir, const char *path, const char *label,
+    const struct stat *status, uid_t uid, gid_t gid)
+{
+    struct stat opened;
+    int fd;
+    if (identity(status, uid, gid, 0666))
+        return true;
+    report_object(label, "path", status);
+    fd = openat(dir, path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK | O_NOCTTY);
+    if (fd < 0) {
+        printf("COPY_UP_OBJECT %s openat errno=%d\n", label, errno);
+        return false;
+    }
+    if (fstat(fd, &opened) == 0)
+        report_object(label, "fd", &opened);
+    else
+        printf("COPY_UP_OBJECT %s fstat errno=%d\n", label, errno);
+    if (close(fd) < 0)
+        printf("COPY_UP_OBJECT %s close errno=%d\n", label, errno);
+    return false;
+}
+
 static void copy_up(const char *path, uid_t uid, gid_t gid, bool prepare)
 {
     int fd;
     struct stat status;
     if (!check(lstat(path, &status) == 0 && S_ISREG(status.st_mode),
-        "the selected copy-up object is a regular file") || !identity(&status, uid, gid, 0666))
+        "the selected copy-up object is a regular file") ||
+        !lower_identity(AT_FDCWD, path, "single", &status, uid, gid))
         return;
     fd = open(path, (prepare ? O_RDWR : O_RDONLY) | O_NOFOLLOW | O_CLOEXEC);
     if (!check(fd >= 0, "the public fixture opens through its ordinary guest pathname"))
@@ -177,11 +210,11 @@ static bool linked_pair(int dir, const char *second, uid_t uid, gid_t gid)
     if (!check(fstatat(dir, "source", &source, AT_SYMLINK_NOFOLLOW) == 0 &&
         S_ISREG(source.st_mode), "the first copy-up name is a regular file"))
         return false;
-    valid = identity(&source, uid, gid, 0666) && valid;
+    valid = lower_identity(dir, "source", "source", &source, uid, gid) && valid;
     if (!check(fstatat(dir, second, &alias, AT_SYMLINK_NOFOLLOW) == 0 &&
         S_ISREG(alias.st_mode), "the second copy-up name is a regular file"))
         return false;
-    valid = identity(&alias, uid, gid, 0666) && valid;
+    valid = lower_identity(dir, second, second, &alias, uid, gid) && valid;
     valid = check(source.st_nlink == 2 && alias.st_nlink == 2,
         "the copied-up object retains exactly two hard links") && valid;
     valid = check(source.st_dev == alias.st_dev && source.st_ino == alias.st_ino,

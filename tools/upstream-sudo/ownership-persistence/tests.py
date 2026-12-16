@@ -80,6 +80,7 @@ class Fixture(unittest.TestCase):
         output = result.stdout + result.stderr
         if passes:
             self.assertEqual(result.returncode, 0, output)
+            self.assertNotIn('COPY_UP_OBJECT', output)
             self.assertRegex(output, rf'case={case} phase={phase} checks=[1-9][0-9]* failures=0')
             self.assertNotIn('FAIL:', output)
         else:
@@ -139,6 +140,22 @@ class Fixture(unittest.TestCase):
         self.invoke('prepare', 'copy-up-links', False)
         self.assertEqual((self.links / 'source').read_bytes(), backing.LOWER)
         self.assertFalse((self.links / 'renamed').exists())
+
+    def test_failed_owner_reports_both_views_before_mutation(self):
+        self.lower_owner = (self.lower_owner[0] + 1, self.lower_owner[1])
+        for case, files in [('copy-up', [('single', self.lower)]),
+                            ('copy-up-links', [('source', self.links / 'source'),
+                                               ('alias', self.links / 'alias')])]:
+            with self.subTest(case=case):
+                result = self.invoke('prepare', case, False)
+                for label, path in files:
+                    info = path.stat()
+                    for view in ('path', 'fd'):
+                        self.assertIn(f'COPY_UP_OBJECT {label} {view} dev={info.st_dev} '
+                                      f'ino={info.st_ino} uid={info.st_uid} gid={info.st_gid} '
+                                      'mode=0666', result.stdout)
+                    self.assertEqual(path.read_bytes(), backing.LOWER)
+                self.assertFalse((self.links / 'renamed').exists())
 
     def test_lower_owner_or_mode_precondition_prevents_write(self):
         (self.links / 'source').chmod(0o644)
