@@ -13,6 +13,7 @@ import io
 import json
 import os
 from pathlib import Path
+import resource
 import shutil
 import stat
 import subprocess
@@ -159,6 +160,94 @@ endif()
         return subprocess.run([sys.executable, '-I', '-B', PROGRAM.with_name('stream-image-projection.py'),
                                '--staging', self.stage, '--image-sha256', checksum],
                               capture_output=True, timeout=20)
+
+    def test_ordinary_prefix_produces_the_same_envelope_without_sharing_objects(self):
+        checksum = self.complete()['image_sha256']
+        fresh = self.work / 'fresh'
+        fresh.mkdir(mode=0o700)
+        before = inventory(self.prefix)
+        result = command(sys.executable, '-I', '-B', PROGRAM, '--from-prefix', self.prefix,
+                         '--staging', fresh, '--declarations', self.declaration, '--staging-id', 'a' * 32)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        receipt = json.loads(result.stdout)
+        self.assertEqual(receipt['image_sha256'], checksum)
+        self.assertEqual(receipt['status'], 'completed-unadmitted')
+        self.assertFalse(receipt['selected'] or receipt['runtime_admitted'])
+        self.assertEqual(inventory(self.prefix), before)
+        self.assertEqual((fresh / 'image.json').read_bytes(), (self.stage / 'image.json').read_bytes())
+        target = fresh / 'tree/bin/tool'
+        self.assertTrue(target.samefile(fresh / 'tree/bin/tool-alias'))
+        self.assertFalse(target.samefile(self.prefix / 'libexec/darling/bin/tool'))
+        self.assertEqual(stat.S_IMODE(target.stat().st_mode), 0o600)
+        self.assertEqual(os.readlink(fresh / 'tree/link'), '../literal-target')
+        self.assertEqual((fresh / 'tree/private/config').read_bytes(), (self.tree / 'private/config').read_bytes())
+
+    def test_prefix_stages_more_aliases_than_the_soft_descriptor_limit(self):
+        prefix = self.work / 'installed'
+        tree = prefix / 'libexec/darling'
+        metadata = prefix / 'share/darling/guest-metadata'
+        aliases = ['bin/tool', 'bin/tool-alias']
+        core = json.loads((self.metadata / 'core.json').read_bytes())
+        original = next(row for row in core['entries'] if row['path'] == aliases[0])
+        for index in range(96):
+            path = f'bin/tool-copy-{index:03d}'
+            os.link(self.tree / aliases[0], self.tree / path)
+            aliases.append(path)
+            core['entries'].append(dict(original, path=path))
+        (self.metadata / 'core.json').write_bytes(publisher.encoded(core))
+        self.refresh_bindings()
+        self.change_plan(lambda plan: plan.update(regular_aliases=[aliases]))
+        tree.parent.mkdir(parents=True)
+        metadata.parent.mkdir(parents=True)
+        self.tree.rename(tree)
+        self.metadata.rename(metadata)
+        parser = publisher.producer()
+        parser.produce(tree, metadata, sha((metadata / 'generation.manifest').read_bytes()))
+        soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+        try:
+            resource.setrlimit(resource.RLIMIT_NOFILE, (min(soft, 64), hard))
+            self.assertTrue(self.complete(from_prefix=prefix)['completed'])
+        finally:
+            resource.setrlimit(resource.RLIMIT_NOFILE, (soft, hard))
+        self.assertEqual((self.tree / aliases[0]).stat().st_nlink, len(aliases))
+        self.assertTrue((self.tree / aliases[0]).samefile(self.tree / aliases[-1]))
+
+    def test_prefix_requires_empty_disjoint_stage_and_complete_install(self):
+        prefix = self.work / 'prefix'
+        self.copy_tree(self.prefix, prefix)
+        before = inventory(self.stage)
+        with self.assertRaisesRegex(producer.EnvelopeError, 'empty private stage'):
+            self.complete(from_prefix=prefix)
+        self.assertEqual(inventory(self.stage), before)
+        nested = prefix / 'nested'
+        nested.mkdir(mode=0o700)
+        with self.assertRaisesRegex(producer.EnvelopeError, 'overlap'):
+            producer.complete(nested, self.declaration, 'a' * 32, from_prefix=prefix)
+        self.assertEqual(list(nested.iterdir()), [])
+        fresh = self.work / 'fresh'
+        fresh.mkdir(mode=0o700)
+        (prefix / 'share/darling/guest-metadata/payloads.manifest').unlink()
+        with self.assertRaisesRegex(producer.EnvelopeError, 'component selection'):
+            producer.complete(fresh, self.declaration, 'a' * 32, from_prefix=prefix)
+        self.assertEqual(list(fresh.iterdir()), [])
+
+    def test_prefix_rejects_changed_sources_and_staged_copies_without_an_envelope(self):
+        for when, member in [('installation-checked', 'libexec/darling/private/config'),
+                             ('installation-copied', 'libexec/darling/bin/tool'),
+                             ('installation-copied', 'share/darling/guest-metadata/core.json'),
+                             ('installation-copied', 'tree/private/config')]:
+            with self.subTest(when=when, member=member), tempfile.TemporaryDirectory(dir=self.work) as directory:
+                prefix, stage = Path(directory) / 'prefix', Path(directory) / 'stage'
+                self.copy_tree(self.prefix, prefix)
+                stage.mkdir(mode=0o700)
+                path = (stage if member.startswith('tree/') else prefix) / member
+                def change(step):
+                    if step == when:
+                        path.write_bytes(b'changed')
+                with self.assertRaises(producer.EnvelopeError):
+                    producer.complete(stage, self.declaration, 'a' * 32, from_prefix=prefix, fault=change)
+                self.assertEqual(path.read_bytes(), b'changed')
+                self.assertFalse((stage / 'image.json').exists())
 
     def test_projection_stream_uses_native_backing_modes_and_explicit_aliases(self):
         checksum = self.complete()['image_sha256']

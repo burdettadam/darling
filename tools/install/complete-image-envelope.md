@@ -19,12 +19,32 @@ It writes `guest-image/declarations.json` in the build directory after checking
 the six catalogs from this configuration. The CLI plan specifies guest root
 UID 0, GID 0 and mode 0755 independently of the native staging directory.
 
-For a private full install with prefix `/usr`, copy the contents of
-`$DESTDIR/usr/libexec/darling` into the empty `stage/tree` directory and
-`$DESTDIR/usr/share/darling/guest-metadata` into `stage/metadata`.
-Preserve literal links and hard-link groups. Keep both enclosing directories
-private as described below. Use the plan from the same build when invoking
-the producer. A component install cannot supply full payload receipts.
+## Stage an ordinary installation
+
+After a full install with prefix `/usr`, stop all writers. Use an empty
+private directory outside the installed prefix and the plan from that build.
+For example, with absolute paths and a fresh 32-digit lowercase hexadecimal
+staging ID, run
+
+```sh
+mkdir -m 700 "$stage" &&
+python3 -I -B tools/install/complete-image-envelope.py \
+  --from-prefix "$DESTDIR/usr" --staging "$stage" \
+  --declarations "$build/guest-image/declarations.json" --staging-id "$staging_id"
+```
+
+This optional path requires equal nonzero real, effective and saved native
+IDs for each of user and group. The source tree and catalogs must be on
+the prefix mount. It checks the complete installation, copies independent
+files and declared hard-link groups, preserves literal symlinks and rechecks
+both inputs. It uses private native modes for the copies. Guest owners and
+modes remain in the catalogs. A component install cannot supply full payload
+receipts. On failure, retain the partial stage for inspection and start any
+retry in a new empty directory. No source file is moved or replaced.
+
+For an already prepared stage, omit `--from-prefix`. Its `tree` and
+`metadata` directories correspond to the contents of `libexec/darling` and
+`share/darling/guest-metadata` under the installed prefix.
 
 ## Inputs and output
 

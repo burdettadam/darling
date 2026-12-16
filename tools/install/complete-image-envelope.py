@@ -6,6 +6,7 @@ This installer input producer does not publish a generation or establish native
 root protection. The existing publisher independently applies its own rules.
 """
 import argparse
+from contextlib import closing
 import fcntl
 import importlib.util
 import os
@@ -118,7 +119,65 @@ def private_directory(descriptor, owner, mount):
                      contract.mount_id(descriptor) == mount, 'stage directories must be private, same-mount and owned by the installer')
 
 
-def complete(stage_path, declaration_path, staging_id, *, fault=None):
+def stage_install(prefix, stage, owner, plan, parser, point):
+    """Copy a quiescent, ordinary install without changing its links or metadata."""
+    contract.require(min(owner) > 0 and os.getresuid() == (owner[0],) * 3 and
+                     os.getresgid() == (owner[1],) * 3, 'prefix staging requires ordinary native IDs')
+    with os.scandir(stage.fd) as names:
+        contract.require(next(names, None) is None, 'prefix staging needs an empty private stage')
+    with contract.BoundDirectory(prefix) as base, \
+            contract.BoundDirectory(Path(prefix) / 'libexec/darling') as tree, \
+            contract.BoundDirectory(Path(prefix) / 'share/darling/guest-metadata') as metadata:
+        for source in (base, tree, metadata):
+            contract.require(source.pins[-1][0] not in [pin[0] for pin in stage.pins] and
+                             stage.pins[-1][0] not in [pin[0] for pin in source.pins],
+                             'installation and staging directories overlap')
+            fcntl.flock(source.fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        mount = contract.mount_id(base.fd)
+        contract.require(contract.mount_id(metadata.fd) == mount, 'installed metadata crosses a mount')
+        bundle = metadata_bundle(metadata.fd, owner, mount, plan, parser)
+        rows = contract.inventory(tree.fd, owner, mount, contents=True)
+        contract.check_inventory(rows, bundle, owner)
+        point('installation-checked')
+
+        # No automatic rollback or publication. Scope construction pins to a
+        # single object and, when linking, its primary file.
+        with closing(contract.Builder(stage.fd, owner)) as output:
+            output.directory('tree')
+            output.directory('metadata')
+        for name, data in bundle['metadata'].items():
+            with closing(contract.Builder(stage.fd, owner)) as output:
+                output.bytes('metadata/' + name, data)
+        entries = sorted(bundle['entries'].items())
+        for path, entry in entries:
+            if entry['type'] == 'directory':
+                with closing(contract.Builder(stage.fd, owner)) as output:
+                    output.directory('tree/' + path)
+        for path, entry in entries:
+            group = bundle['aliases'].get(path, (path,))
+            if entry['type'] == 'directory' or group[0] != path:
+                continue
+            with closing(contract.Builder(stage.fd, owner)) as output:
+                if entry['type'] == 'symlink':
+                    output.symlink('tree/' + path, entry['target'])
+                else:
+                    output.copy(tree.fd, path, rows[path], bundle['payloads'][path])
+                    for alias in group[1:]:
+                        # Retain the primary throughout, including across separate
+                        # alias builders. Each link is verified against its pin.
+                        with closing(contract.Builder(stage.fd, owner)) as link:
+                            link.remember('tree/' + path, output.pins['tree/' + path])
+                            link.link('tree/' + path, 'tree/' + alias)
+        point('installation-copied')
+        contract.require(contract.inventory(tree.fd, owner, mount, contents=True) == rows and
+                         metadata_bundle(metadata.fd, owner, mount, plan, parser) == bundle,
+                         'installation changed during staging')
+        for source in (base, tree, metadata, stage):
+            source.revalidate()
+        return bundle['metadata'], {row['native'][:2] for row in rows.values()}
+
+
+def complete(stage_path, declaration_path, staging_id, *, from_prefix=None, fault=None):
     """Complete one fixed-layout stage; fault is a per-invocation test hook.
 
     There is no trust/mode switch. Native fields only bind observed objects and
@@ -143,8 +202,6 @@ def complete(stage_path, declaration_path, staging_id, *, fault=None):
         contract.require(plan_leaf not in ('', '.', '..'), 'authored declaration leaf is required')
         with contract.BoundDirectory(stage_path, private=True) as stage, contract.BoundDirectory(plan_parent) as author:
             fcntl.flock(stage.fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            contract.require(contract.bounded_names(stage.fd, 3) == ['metadata', 'tree'],
-                             'fresh stage must contain exactly metadata and tree, without an old envelope or residue')
             mount = contract.mount_id(stage.fd)
             with contract.opened(plan_leaf, contract.READ, author.fd) as plan_fd:
                 plan_state = os.fstat(plan_fd)
@@ -152,6 +209,10 @@ def complete(stage_path, declaration_path, staging_id, *, fault=None):
                 contract.same_named(author.fd, plan_leaf, plan_fd, plan_state)
                 plan = authored(plan_bytes, parser)
                 receipt.update(staging_id=staging_id, authored_declarations_sha256=contract.digest(plan_bytes))
+                if from_prefix is not None:
+                    installed, identities = stage_install(from_prefix, stage, owner, plan, parser, point)
+                contract.require(contract.bounded_names(stage.fd, 3) == ['metadata', 'tree'],
+                                 'fresh stage must contain exactly metadata and tree, without an old envelope or residue')
                 with contract.opened('metadata', contract.DIRECTORY, stage.fd) as metadata, contract.opened('tree', contract.DIRECTORY, stage.fd) as tree:
                     private_directory(stage.fd, owner, mount)
                     private_directory(metadata, owner, mount)
@@ -160,6 +221,10 @@ def complete(stage_path, declaration_path, staging_id, *, fault=None):
                     bundle = metadata_bundle(metadata, owner, mount, plan, parser)
                     before = contract.inventory(tree, owner, mount, contents=True)
                     contract.check_inventory(before, bundle, owner)
+                    if from_prefix is not None:
+                        contract.require(bundle['metadata'] == installed and
+                                         all(row['native'][:2] not in identities for row in before.values()),
+                                         'staged inputs differ or share installed objects')
                     envelope = {'format': 1, 'kind': 'darling-complete-image-input', 'coverage': 'complete',
                                 'installation_complete': True, 'runtime_admitted': False, 'staging_id': staging_id,
                                 'root': plan['root'], 'components': plan['components'], 'regular_aliases': plan['regular_aliases'],
@@ -257,6 +322,7 @@ def complete(stage_path, declaration_path, staging_id, *, fault=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--staging', required=True)
+    parser.add_argument('--from-prefix', help='copy a finished ordinary install into an empty private stage')
     parser.add_argument('--declarations', required=True)
     parser.add_argument('--staging-id', required=True)
     args = parser.parse_args()
@@ -264,7 +330,7 @@ def main():
         print(contract.encoded({'status': 'blocked', 'completed': False, 'reason': 'invoke with python3 -I -B'}).decode('ascii'), end='')
         return 2
     try:
-        receipt = complete(args.staging, args.declarations, args.staging_id)
+        receipt = complete(args.staging, args.declarations, args.staging_id, from_prefix=args.from_prefix)
     except EnvelopeError as error:
         print(contract.encoded(error.receipt).decode('ascii'), end='')
         return 2 if error.receipt['status'] == 'blocked' else 1
