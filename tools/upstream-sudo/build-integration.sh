@@ -85,8 +85,7 @@ run_logged() {
     run_logged submodule-remotes python3 tools/configure-submodule-remotes.py
     run_logged submodules git submodule update --init --recursive --depth=1 --jobs="$JOBS"
     run_logged source-lfs git lfs pull
-    run_logged submodule-lfs git submodule foreach --recursive \
-        'git lfs install --local && git lfs pull'
+    run_logged submodule-lfs bash "$recipe/pull-submodule-lfs.sh"
 ) &
 sources_pid=$!
 

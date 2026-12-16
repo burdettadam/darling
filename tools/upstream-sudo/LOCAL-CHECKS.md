@@ -21,7 +21,8 @@ Combine it with `[ci exec-fast]` to run both jobs independently. The recipe job
 fetches only the pinned darlingserver and XNU sources and checks the host
 fixtures without a complete CLI build. Both integration layouts
 still run their full suites. Four workers run the host tests in each layout.
-The build runs alone after input verification and uses its own Make workers.
+CTest schedules the long deadline and package tests early. The build runs
+alone after input verification and uses its own Make workers.
 
 Full sudo integration overlaps dependency installation with recursive
 checkout and checks both exit codes before verifying the pinned revisions.
@@ -31,7 +32,9 @@ Managed VM validation installs build dependencies directly from `debian/control`
 using APT and checks them with `dpkg-checkbuilddeps`. Fetching the recursive
 source tree overlaps installation once Git LFS is available. Four workers update disjoint batches of top-level
 gitlinks at their recorded revisions, keeping each nested tree together. The
-final recursive LFS pass and tree checks still run after all workers finish.
+root LFS pull runs after checkout. Both workflows then pull LFS data in up
+to four submodules at a time, including nested repositories. All pulls must
+finish before the final revision and tree checks.
 The core builder reads all tracked inputs before and after compilation using
 up to four workers. Each dependency worker parses every assigned depfile and
 checks each distinct absolute prerequisite spelling once per scan. Aliases
@@ -51,7 +54,9 @@ The full inventory remains available for recovery. No state crosses runs.
 The returning profile schedules the two selected message queue tests in the
 same build as the core. CTest still runs each contract separately.
 VM input downloads, the authority fixture build and the native Server build
-overlap. All three must succeed before the fixture runs or VM staging begins.
+overlap. Both kernel packages download concurrently after verification of
+the signed checksum list. Each file must match its digest. All three tasks
+must succeed before the fixture runs or VM staging begins.
 While Cargo builds the probe and mount helper, the controller verifies the
 Server and stages the selected Mach-O files. Runtime library collection waits
 for both tasks to finish successfully.

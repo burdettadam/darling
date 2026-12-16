@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Boot the pinned Linux 7.3 VM for a fixed EROFS investigation mode."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import importlib.util
 import json
@@ -211,6 +212,36 @@ def download(commands, url, target, limit):
     require(0 < target.stat().st_size <= limit, 'download size differs: ' + target.name)
 
 
+def download_artifacts(commands, downloads, artifacts, checksums):
+    # Verify the whole list against the signed manifest before starting any
+    # transfers. Each worker must have an exclusive output path.
+    names = [item['name'] for item in artifacts]
+    require(len(names) == len(set(names)), 'duplicate VM download destination')
+    for artifact in artifacts:
+        require(artifact['name'] in ('kernel-image.deb', 'kernel-modules.deb', 'rootfs.tar.xz') and
+                re.fullmatch('[0-9a-f]{64}', artifact['sha256']) is not None,
+                'artifact pin schema differs')
+        matches = []
+        for line in checksums:
+            match = re.fullmatch(r'([0-9a-fA-F]{64})\s+\*?(.+)', line)
+            if match and match[2] == artifact['filename']:
+                matches.append(match[1].lower())
+        require(matches == [artifact['sha256']], 'signed checksum differs from the committed pin')
+
+    def fetch(artifact):
+        path = downloads / artifact['name']
+        download(commands, artifact['url'], path, artifact['max_bytes'])
+        digest = file_digest(path)
+        require(digest == artifact['sha256'], 'download differs from its authenticated checksum')
+        return {'filename': artifact['filename'], 'url': artifact['url'],
+                'sha256': digest, 'bytes': path.stat().st_size}
+
+    # map keeps the pinned order in the receipt. The context joins both
+    # workers even if a transfer or its digest check fails.
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        return list(pool.map(fetch, artifacts))
+
+
 def download_inputs(work, commands, pins):
     require(pins.get('format') == 1, 'VM artifact pin format differs')
     downloads = work / 'downloads'
@@ -251,23 +282,7 @@ def download_inputs(work, commands, pins):
         require(len(valid) == 1 and fingerprint in (valid[0][2], valid[0][-1]),
                 'upstream manifest lacks the expected valid signature')
         checksums = read_file(manifest).decode('utf-8').splitlines()
-        artifacts = []
-        for artifact in contract['artifacts']:
-            require(artifact['name'] in ('kernel-image.deb', 'kernel-modules.deb', 'rootfs.tar.xz') and
-                    re.fullmatch('[0-9a-f]{64}', artifact['sha256']) is not None,
-                    'artifact pin schema differs')
-            matches = []
-            for line in checksums:
-                match = re.fullmatch(r'([0-9a-fA-F]{64})\s+\*?(.+)', line)
-                if match and match[2] == artifact['filename']:
-                    matches.append(match[1].lower())
-            require(matches == [artifact['sha256']], 'signed checksum differs from the committed pin')
-            path = downloads / artifact['name']
-            download(commands, artifact['url'], path, artifact['max_bytes'])
-            digest = file_digest(path)
-            require(digest == artifact['sha256'], 'download differs from its authenticated checksum')
-            artifacts.append({'filename': artifact['filename'], 'url': artifact['url'],
-                              'sha256': digest, 'bytes': path.stat().st_size})
+        artifacts = download_artifacts(commands, downloads, contract['artifacts'], checksums)
         results[family] = {'signer_fingerprint': fingerprint,
                            'manifest_sha256': file_digest(manifest),
                            'signature_sha256': file_digest(signature), 'artifacts': artifacts}

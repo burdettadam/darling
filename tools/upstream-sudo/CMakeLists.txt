@@ -78,6 +78,11 @@ add_test(NAME upstream_sudo_saved_id_decision
 add_test(NAME upstream_sudo_saved_id_fixture
 	COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_CURRENT_SOURCE_DIR}/credential-saved-ids/tests.py
 		${CMAKE_COMMAND} ${CMAKE_CTEST_COMMAND})
+# On a clean runner CTest has no previous durations. Start the deadline
+# fixture early so its waits overlap the archive and manifest suites.
+set_tests_properties(upstream_sudo_saved_id_fixture PROPERTIES COST 12)
+set_tests_properties(upstream_sudo_package_producer upstream_sudo_package_artifacts
+	upstream_sudo_manifest upstream_sudo_package_lifecycle PROPERTIES COST 8)
 set_tests_properties(upstream_sudo_acceptance_ledger upstream_sudo_policy_runner
 	upstream_sudo_delivery upstream_sudo_production_pam upstream_sudo_package_producer
 	upstream_sudo_package_artifacts upstream_sudo_account_contracts
