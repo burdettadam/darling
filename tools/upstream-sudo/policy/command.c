@@ -1818,7 +1818,7 @@ static int ordinary_replacement_command(int closed_stderr)
 #endif
 
 #ifdef DARLING_POLICY_RETURNING_EXEC
-static int returning_file(const char *path, uid_t uid, gid_t gid, mode_t mode, ino_t *identity)
+static int returning_file(const char *path, uid_t uid, gid_t gid, mode_t mode, struct stat *identity)
 {
     int file = open(path, O_RDONLY | O_CLOEXEC);
     if (file < 0)
@@ -1842,7 +1842,7 @@ static int returning_file(const char *path, uid_t uid, gid_t gid, mode_t mode, i
         errno = saved;
         return replacement_failure(failure);
     }
-    *identity = pathname.st_ino;
+    *identity = pathname;
     return 0;
 }
 
@@ -1861,13 +1861,14 @@ static int ordinary_replacement_returning_exec_command(void)
         return replacement_failure("returning-exec initial identity");
     if (replacement_read(input, sizeof(input)) != 0 || memcmp(input, expected, sizeof(input)) != 0)
         return replacement_failure("returning-exec initial input");
-    /* Check both the distinct synthetic owner and the installed core library
-     * through all four guest APIs before the first marker. */
-    ino_t config_id, library_id;
-    if (returning_file("/private/config", 999, 888, 0, &config_id) ||
-            returning_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, &library_id))
+    /* Compare the installed pair against the distinct synthetic owner. */
+    struct stat control, library, example;
+    if (returning_file("/private/config", 999, 888, 0, &control) ||
+            returning_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, &library) ||
+            returning_file("/etc/sudo.conf", 0, 0, 0644, &example))
         return 1;
-    if (library_id == config_id) {
+    if (library.st_ino == control.st_ino || example.st_ino == control.st_ino ||
+            library.st_ino == example.st_ino) {
         errno = EIO;
         return replacement_failure("returning-exec distinct installed file");
     }
@@ -1916,6 +1917,21 @@ static int ordinary_replacement_returning_exec_command(void)
                 fcntl(descriptor, F_GETFD) != descriptor_flags[descriptor] ||
                 fcntl(descriptor, F_GETFL) != status_flags[descriptor])
             return replacement_failure("returning-exec predecessor standard streams");
+    }
+    /* A returning exec must retain the same filesystem view. Reopen the
+     * example by its physical name to exercise the installed /etc alias. */
+    struct stat current;
+    if (returning_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, &current))
+        return 1;
+    if (!same_selected_stat(&library, &current)) {
+        errno = EIO;
+        return replacement_failure("returning-exec installed library changed");
+    }
+    if (returning_file("/private/etc/sudo.conf", 0, 0, 0644, &current))
+        return 1;
+    if (!same_selected_stat(&example, &current)) {
+        errno = EIO;
+        return replacement_failure("returning-exec installed example changed");
     }
     if (puts("MACH_ORDINARY_EXEC_RETURN errno=E2BIG same_pid=1 ids=1 taint_clear=1 streams=1") < 0 ||
             fflush(stdout) != 0)

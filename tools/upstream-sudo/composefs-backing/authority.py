@@ -557,17 +557,9 @@ def run(args):
                 receipt = initial_api.read_regular(directory / 'core-build-receipt.json', initial_api.MAX_RECEIPT)
                 require(initial_api.reference(receipt) == initial_binding['core_receipt'],
                         'returning core receipt changed')
-                name = initial_api.SYSTEM_LIBRARY
-                record = initial_manifest['entries'][name]
-                core = json.loads(receipt)
-                fixture_options['installed_library'] = initial_api.installed_library(
-                    core.get('installed_library'),
-                    initial_api.read_regular(directory / 'runtime' / name),
-                    {k: record[k] for k in ('bytes', 'sha256')})
-                sample = initial_api.read_regular(initial_api.HERE / initial_api.CONFIG_EXAMPLE, 8192)
-                require(initial_api.reference(sample) == core.get('config_example'),
-                        'returning configuration example changed')
-                fixture_options['installed_config'] = initial_api.installed_config(core.get('config_parents'), sample)
+                fixture_options.update(initial_api.installed_inputs(
+                    json.loads(receipt), initial_manifest, directory / 'runtime',
+                    initial_api.HERE / initial_api.CONFIG_EXAMPLE))
         cleanup_limit = cleanup_object_limit(payload, **fixture_options)
         root = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))
         pin = os.open(root, native.DIRECTORY)

@@ -110,6 +110,11 @@ producer. Both paths and the descriptor must identify the same object. The
 test reads through EOF without loading plugins, selecting a package or
 changing credentials beyond the existing path-query controls.
 
+The CLI package and the returning VM use the same record reader to match
+the installed library and inert configuration to the runtime manifest.
+The VM still requires its own source-bound core and pinned example. It
+does not import a CLI bundle or select a sudo provider.
+
 Before PRE the caller checks the existing `/private/config` fixture and the
 installed `/usr/lib/libSystem.B.dylib` on the selected read-only device. The
 core install catalog supplies exactly three records for the library and its
@@ -117,8 +122,11 @@ parents. The build receipt binds those records, and the runtime manifest
 binds the library bytes. The test uses the existing publication and projection
 path. Native backing permissions stay 0444. The guest must report the
 declared 0/0 and 0755 through stat, fstat, getattrlist and fgetattrlist,
-with a distinct file ID from the 999/888 control. This covers a dependency of
-upstream sudo. It confers no authority on user copies or production startup.
+with a distinct file ID from the 999/888 control and the configuration.
+After the expected E2BIG, the caller reopens the library and the physical
+configuration path before RETURN. Both must retain device, inode, mode,
+owner, group, link count and size across cancellation. These checks confer
+no authority on user copies or production startup.
 
 The separate `--ordinary-returning-exec` profile requires ordinary replacement
 and all earlier composed path-query flags. It uses binding format 13 and result

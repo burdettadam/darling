@@ -416,7 +416,9 @@ def package_runtime(stage, runtime, build, receipt, output):
     example.parent.mkdir()
     macho.write_raw(example, sample, 8192)
     example.chmod(0o444)
-    macho.write(output / 'installed-records.json', records)
+    record_path = output / 'installed-records.json'
+    macho.write(record_path, records)
+    api.installed_inputs(json.loads(api.read_regular(record_path, api.MAX_RECEIPT)), manifest, tree, example)
     macho.write(output / 'runtime-manifest.json', manifest)
 
 

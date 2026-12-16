@@ -105,6 +105,19 @@ def installed_config(parents, raw):
     return parents + [{'path': 'private/etc/sudo.conf', 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0644'}], raw
 
 
+def installed_inputs(records, manifest, runtime, example):
+    """Join an already checked runtime to its installed library and inert example."""
+    require(isinstance(records, dict), 'invalid installation records')
+    validate_reference(records.get('runtime_manifest'), MAX_INVENTORY)
+    require(records['runtime_manifest'] == reference(encoded(manifest)), 'installed runtime manifest differs')
+    record = manifest['entries'][SYSTEM_LIBRARY]
+    library = installed_library(records.get('installed_library'), read_regular(runtime / SYSTEM_LIBRARY),
+                                {k: record[k] for k in ('bytes', 'sha256')})
+    sample = read_regular(example, 8192)
+    require(reference(sample) == records.get('config_example'), 'returning configuration example changed')
+    return {'installed_library': library, 'installed_config': installed_config(records.get('config_parents'), sample)}
+
+
 def read_regular(path, maximum=MAX_FILE):
     descriptor = os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK)
     try:

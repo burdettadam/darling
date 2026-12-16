@@ -298,7 +298,23 @@ class Delivery(unittest.TestCase):
         self.assertEqual(records['config_parents'], [rows[4], rows[3]])
         self.assertEqual(records['runtime_manifest']['sha256'], delivery.digest(target / 'runtime-manifest.json'))
         self.assertEqual(records['config_example']['sha256'], delivery.digest(staged))
-        self.assertEqual((target / 'examples/sudo.conf').read_bytes(), config)
+        example = target / 'examples/sudo.conf'
+        self.assertEqual(example.read_bytes(), config)
+        spec = importlib.util.spec_from_file_location('installed_pair', RECIPE / 'initial-macho/contract.py')
+        api = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(api)
+        tree = target / 'runtime'
+        pair = api.installed_inputs(records, manifest, tree, example)
+        self.assertEqual(pair['installed_library'][1], (tree / system[1:]).read_bytes())
+        self.assertEqual(pair['installed_config'][1], config)
+        with self.assertRaisesRegex(ValueError, 'runtime manifest'):
+            api.installed_inputs(records, dict(manifest, bytes=manifest['bytes'] + 1), tree, example)
+        with self.assertRaisesRegex(ValueError, 'configuration example'):
+            api.installed_inputs(dict(records, config_example={}), manifest, tree, example)
+        other = self.root / 'other'
+        self.write(other, system[1:], b'other build')
+        with self.assertRaisesRegex(ValueError, 'installed library differs'):
+            api.installed_inputs(records, manifest, other, example)
         with self.assertRaises(FileExistsError):
             package()
         command = [sys.executable, '-I', '-B', str(RECIPE / 'delivery.py'), 'inspect',
