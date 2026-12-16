@@ -33,6 +33,22 @@ paths without whitespace for these Autoconf build inputs, and keep build/stage
 directories outside both source checkouts. `BUILD_DIR` and `STAGE_DIR` must not
 already exist; each qualification starts with fresh outputs.
 
+### Additional tools for the full host regression suite
+
+The fork's Ubuntu 26.04 integration job installs these extra test dependencies
+so the Classic dispatch and Mac resource tests run during qualification.
+
+```sh
+sudo apt-get install --no-install-recommends binutils-m68k-linux-gnu bison \
+    libboost-wave-dev libboost-filesystem-dev libboost-thread-dev \
+    libboost-regex-dev libboost-program-options-dev
+```
+
+The job enables `-DMACFORK_BUILD_REZ=ON` for the Rez fixtures and runs the
+`cctools` stage of [the PowerPC toolchain recipe](../ppc-toolchain/README.md)
+for the CFM assembler checks. Only the host CTest invocation receives
+`DARLING_PPC_TOOLCHAIN`. The standalone sudo recipe below needs neither tool.
+
 ## Record the completed Darling build
 
 After a full build and normal install, compare the installed core binaries with
