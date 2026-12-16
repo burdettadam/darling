@@ -61,6 +61,9 @@ jobs:
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          # The development receipt tests read sources in these two pinned
+          # components. No other submodule or guest image is needed.
+          git submodule update --init --depth 1 --jobs 2 -- src/external/darlingserver src/external/xnu
           build="$RUNNER_TEMP/sudo-host"
           cmake -S tools/upstream-sudo -B "$build" -DUPSTREAM_SUDO_BUILD_TEST=OFF
           token=$(cat /proc/sys/kernel/random/uuid)
