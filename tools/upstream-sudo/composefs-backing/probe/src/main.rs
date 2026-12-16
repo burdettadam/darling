@@ -3,7 +3,8 @@
 use std::collections::HashSet;
 use std::ffi::OsStr;
 use std::fs::{self, File};
-use std::os::unix::fs::MetadataExt;
+use std::os::fd::OwnedFd;
+use std::os::unix::fs::{DirBuilderExt, MetadataExt};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Instant;
@@ -14,10 +15,14 @@ use composefs::fs::{HardlinkBehavior, ObjectStore, ReadFilesystemOpts, read_file
 use composefs::fsverity::{Algorithm, FsVerityHashValue, Sha256HashValue};
 use composefs::repository::{IntegrityPolicy, RepositoryConfig, VerityState};
 use rustix::fs::{AtFlags, CWD, FlockOperation, Mode, OFlags, flock, open, unlinkat};
+use rustix::fs::{StatVfsMountFlags, fstatfs, fstatvfs};
+use rustix::process::{getegid, geteuid, getgid, getuid};
 use serde_json::{Value, json};
 
 use composefs_probe::{Repo, REVISION, explicit_secure, inspect_file, mount, native_errno, open_repository, verified_image};
 const MAX_INVENTORY_ENTRIES: usize = 4096;
+// A complete installation has at most one distinct payload per entry.
+const MAX_PROJECTION_OBJECTS: usize = 16384;
 
 fn profile() -> Value {
     json!({
@@ -93,10 +98,12 @@ fn inventory(path: &Path) -> Result<Value> {
     Ok(json!({"logical_bytes": logical, "allocated_bytes": allocated, "files": files, "unique_files": seen.len()}))
 }
 
-async fn import_tree(repo: Arc<Repo>, tree: &Path, name: &str, repo_path: &Path) -> Result<Value> {
+fn open_tree(tree: &Path) -> Result<OwnedFd> {
     ensure!(fs::symlink_metadata(tree)?.is_dir(), "projection root is not a directory");
-    let start = Instant::now();
-    let dirfd = open(tree, OFlags::RDONLY | OFlags::DIRECTORY | OFlags::NOFOLLOW | OFlags::CLOEXEC, Mode::empty())?;
+    Ok(open(tree, OFlags::RDONLY | OFlags::DIRECTORY | OFlags::NOFOLLOW | OFlags::CLOEXEC, Mode::empty())?)
+}
+
+async fn commit_tree(repo: Arc<Repo>, dirfd: OwnedFd, name: &str) -> Result<Sha256HashValue> {
     let store: Arc<dyn ObjectStore<Sha256HashValue>> = repo.clone();
     let opts = ReadFilesystemOpts {
         store: Some(store),
@@ -107,6 +114,12 @@ async fn import_tree(repo: Arc<Repo>, tree: &Path, name: &str, repo_path: &Path)
     let tree = read_filesystem_with_opts(dirfd, PathBuf::from("."), opts).await?;
     let digest = tree.commit_image(&repo, Some(name)).context("committing V1 image through upstream")?;
     repo.sync()?;
+    Ok(digest)
+}
+
+async fn import_tree(repo: Arc<Repo>, tree: &Path, name: &str, repo_path: &Path) -> Result<Value> {
+    let start = Instant::now();
+    let digest = commit_tree(repo.clone(), open_tree(tree)?, name).await?;
     let mut result = verified_image(&repo, &digest)?;
     result["ref"] = json!(name);
     result["object_path"] = json!(image_path(repo_path, &digest));
@@ -115,7 +128,7 @@ async fn import_tree(repo: Arc<Repo>, tree: &Path, name: &str, repo_path: &Path)
     Ok(result)
 }
 
-fn build(repo_path: &Path, a: &Path, b: &Path) -> Result<Value> {
+fn new_repository(repo_path: &Path) -> Result<Arc<Repo>> {
     match fs::symlink_metadata(repo_path) {
         Ok(metadata) => {
             ensure!(metadata.is_dir(), "repository path is not a directory");
@@ -130,7 +143,11 @@ fn build(repo_path: &Path, a: &Path, b: &Path) -> Result<Value> {
     ensure!(created, "repository was not newly initialized");
     explicit_secure(&mut repo)?;
     repo.set_write_concurrency(2);
-    let repo = Arc::new(repo);
+    Ok(Arc::new(repo))
+}
+
+fn build(repo_path: &Path, a: &Path, b: &Path) -> Result<Value> {
+    let repo = new_repository(repo_path)?;
     let runtime = tokio::runtime::Builder::new_multi_thread().worker_threads(2).build()?;
     let first = runtime.block_on(import_tree(repo.clone(), a, "a", repo_path))?;
     let after_a = inventory(repo_path)?;
@@ -140,6 +157,42 @@ fn build(repo_path: &Path, a: &Path, b: &Path) -> Result<Value> {
         "profile": profile(), "repository": repo_path,
         "images": {"a": first, "b": second},
         "storage_after_a": after_a, "storage_after_b": after_b,
+    }))
+}
+
+// This development export never selects a generation or mounts the result.
+// Keep the two-image comparison's inventory and receipt limits independent.
+fn import_projection(repo_path: &Path, tree: &Path) -> Result<Value> {
+    ensure!(
+        !getuid().is_root() && getuid() == geteuid() && getgid().as_raw() != 0 && getgid() == getegid(),
+        "projection import requires ordinary user and group IDs"
+    );
+    let dir = open_tree(tree)?;
+    let flags = StatVfsMountFlags::RDONLY | StatVfsMountFlags::NOSUID | StatVfsMountFlags::NODEV;
+    // EROFS_SUPER_MAGIC_V1 from linux/magic.h. Import from this same descriptor.
+    ensure!(
+        fstatfs(&dir)?.f_type as u64 == 0xe0f5_e1e2 && fstatvfs(&dir)?.f_flag.contains(flags),
+        "expected a read-only nosuid,nodev EROFS projection"
+    );
+    fs::DirBuilder::new().mode(0o700).create(repo_path)
+        .context("creating a fresh projection repository")?;
+    let digest = {
+        let repo = new_repository(repo_path)?;
+        let runtime = tokio::runtime::Builder::new_multi_thread().worker_threads(2).build()?;
+        runtime.block_on(commit_tree(repo, dir, "projection"))?
+    };
+    // Reopen after the writer and its worker threads retire. Upstream checks
+    // each object against the fs-verity digest referenced by the image.
+    let repo = open_repository(repo_path)?;
+    let image = verified_image(&repo, &digest)?;
+    let objects = repo.objects_for_image(&digest.to_hex())?;
+    ensure!(objects.len() <= MAX_PROJECTION_OBJECTS, "projection object bound exceeded");
+    for id in &objects {
+        repo.open_object(id)?;
+    }
+    Ok(json!({
+        "profile": profile(), "image": image, "external_objects_verified": objects.len(),
+        "development_untrusted": true, "selected": false, "guest_execution_qualified": false,
     }))
 }
 
@@ -197,6 +250,7 @@ fn policy_downgrade(repo_path: &Path, digest: &Sha256HashValue) -> Result<Value>
 fn execute(command: &str, args: &[std::ffi::OsString]) -> Result<Value> {
     match (command, args) {
         ("profile" | "info" | "--version", []) => Ok(profile()),
+        ("import-projection", [repo, tree]) => import_projection(&path_argument(repo)?, &path_argument(tree)?),
         ("build", [repo, a, b]) => build(&path_argument(repo)?, &path_argument(a)?, &path_argument(b)?),
         ("verify", [repo, digest]) => verified_image(&open_repository(&path_argument(repo)?)?, &digest_argument(digest)?),
         ("mount", [repo, digest, target]) => mount(&path_argument(repo)?, &digest_argument(digest)?, &path_argument(target)?),
@@ -211,7 +265,39 @@ fn execute(command: &str, args: &[std::ffi::OsString]) -> Result<Value> {
             result["path"] = json!(path);
             Ok(result)
         }
-        _ => bail!("usage: composefs-probe profile | build REPO TREE_A TREE_B | verify REPO DIGEST | mount REPO DIGEST TARGET | remove-ref REPO a|b | gc REPO | object-lock REPO DIGEST | inspect-object PATH | policy-downgrade REPO DIGEST"),
+        _ => bail!("usage: composefs-probe profile | import-projection REPO TREE | build REPO TREE_A TREE_B | verify REPO DIGEST | mount REPO DIGEST TARGET | remove-ref REPO a|b | gc REPO | object-lock REPO DIGEST | inspect-object PATH | policy-downgrade REPO DIGEST"),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn projection_import_rejects_an_ordinary_directory_before_repository_creation() {
+        // The test directory is writable by the test runner. The output is an
+        // existing path so even a missed source check cannot create a repository.
+        let temp = std::env::temp_dir();
+        let error = import_projection(&temp, &temp).unwrap_err();
+        if getuid().is_root() || getuid() != geteuid() || getgid().as_raw() == 0 || getgid() != getegid() {
+            assert!(error.to_string().contains("ordinary user and group IDs"));
+        } else {
+            assert!(error.to_string().contains("read-only nosuid,nodev EROFS"));
+        }
+    }
+
+    #[test]
+    fn projection_import_requires_exactly_two_absolute_paths() {
+        let path = std::ffi::OsString::from("/nonexistent");
+        for args in [
+            vec![],
+            vec![path.clone()],
+            vec![path.clone(), path.clone(), path.clone()],
+            vec!["relative".into(), path.clone()],
+            vec![path, "relative".into()],
+        ] {
+            assert!(execute("import-projection", &args).is_err());
+        }
     }
 }
 

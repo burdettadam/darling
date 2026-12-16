@@ -15,7 +15,7 @@ anyhow = "1.0"
 # A direct unpatched build cannot satisfy the required MountOptions API.
 composefs = { git = "https://github.com/composefs/composefs-rs", rev = "9e20e108876790b34500e24607a76ff2e5377fc5", default-features = false }
 libc = "0.2"
-rustix = { version = "1.0", default-features = false, features = ["fs", "mount", "std"] }
+rustix = { version = "1.0", default-features = false, features = ["fs", "mount", "process", "std"] }
 serde_json = "1.0"
 tokio = { version = "1.24", default-features = false, features = ["rt-multi-thread", "sync"] }
 

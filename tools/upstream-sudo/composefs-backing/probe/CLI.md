@@ -51,6 +51,7 @@ the mount namespace, target preparation, process confinement and cleanup.
 | Command | Result and effects |
 | --- | --- |
 | `profile` (also `info` or `--version`) | Pinned revision, disabled compatibility features and required profile; performs no native probe |
+| `import-projection REPO TREE` | Imports a single offline EROFS projection into a new development repository and verifies the image and external objects after reopening |
 | `build REPO TREE_A TREE_B` | Requires a new or empty repository; imports both trees using tracked source hardlinks, secure SHA-256/4096 fs-verity and V1 EROFS; creates refs `a` and `b` |
 | `verify REPO DIGEST` | Opens only the expected image digest under explicit secure policy; measures fs-verity parameters and checks the actual image format |
 | `mount REPO DIGEST TARGET` | Requires upstream `mount_digest` to accept the original EROFS image FD without loop-device or proc-path fallback, hardens its detached view to readonly/nosuid/nodev, verifies attributes, attaches it and closes all userspace repository/image/mount descriptors before reporting success |
@@ -59,6 +60,34 @@ the mount namespace, target preparation, process confinement and cleanup.
 | `object-lock REPO DIGEST` | Makes a nonblocking exclusive-lock attempt on the selected image; reports whether another flock prevented it, then closes its own descriptors |
 | `inspect-object PATH` | Measures a regular file's actual fs-verity digest and descriptor; does not read its payload |
 | `policy-downgrade REPO DIGEST` | Requires upstream to refuse changing an explicitly secure handle to insecure, then re-verifies the selected image; does not modify files |
+
+## Offline CLI projection
+
+Run `composefs-probe import-projection REPO TREE` as an ordinary user with
+matching real and effective IDs. Use a fresh destination beneath a private
+directory on an fs-verity capable filesystem. The source must be the root
+of the checked EROFS projection mounted read-only with `nosuid,nodev` in
+an isolated namespace with no nested mounts. The caller supplies and keeps
+the mount and directory ancestry stable.
+
+Build the projection using the [complete CLI stage](../../../install/complete-image-envelope.md).
+Compare the extracted tree against that stage with `verify-image-projection.py`
+and verify the same EROFS bytes before importing. Keep the stage envelope,
+generation manifest and their digests with the image receipt. The importer
+does not validate the installer's declarations or select a guest owner.
+
+The importer commits one V1 image under the `projection` reference, closes
+the writer and reopens the repository with verification required. It checks
+the image and opens each distinct external object by its recorded digest.
+The receipt gives the verified count, bounded by the publisher's 16,384
+installation entries. The two-image comparison retains its separate
+4,096-entry repository inventory limit. Failure can leave an incomplete
+repository. Preserve it for inspection and retry with a new destination.
+
+The output is untrusted development data. It carries no permission to
+mount, select or activate the image in Darling.
+
+## Comparison receipts
 
 `build` returns `images.a` and `images.b`. Each includes the image `digest`,
 `ref`, absolute `object_path`, `size`, measured `verity`, actual `format`, and
