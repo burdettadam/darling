@@ -1790,6 +1790,36 @@ static int replacement_failure(const char *step)
 #if defined(DARLING_POLICY_SUDO_VERSION) && (!defined(DARLING_POLICY_ORDINARY_USER_EXEC) || defined(DARLING_POLICY_VISUDO_PARSER))
 #error The sudo version diagnostic requires its own ordinary user profile
 #endif
+#if defined(DARLING_POLICY_VISUDO_PARSER) || defined(DARLING_POLICY_SUDO_VERSION) || defined(DARLING_POLICY_RETURNING_EXEC)
+static int check_recorded_file(const char *path, uid_t uid, gid_t gid, mode_t mode, struct stat *identity)
+{
+    int file = open(path, O_RDONLY | O_CLOEXEC);
+    if (file < 0)
+        return replacement_failure(path);
+    struct stat pathname, descriptor;
+    const char *failure = NULL;
+    if (stat(path, &pathname) || fstat(file, &descriptor))
+        failure = "stat metadata fixture";
+    else if (!same_selected_stat(&pathname, &descriptor) || pathname.st_dev != 301 ||
+            !pathname.st_ino || pathname.st_mode != (S_IFREG | mode) ||
+            pathname.st_uid != uid || pathname.st_gid != gid || pathname.st_size <= 0) {
+        errno = EIO;
+        failure = "recorded identity and ownership";
+    } else if (!selected_attributes_match(path, file, &pathname))
+        failure = "recorded file attributes";
+    int saved = errno;
+    if (close(file) && !failure)
+        return replacement_failure("close metadata fixture");
+    if (failure) {
+        fprintf(stderr, "Metadata path %s\n", path);
+        errno = saved;
+        return replacement_failure(failure);
+    }
+    *identity = pathname;
+    return 0;
+}
+#endif
+
 #if defined(DARLING_POLICY_VISUDO_PARSER) || defined(DARLING_POLICY_SUDO_VERSION)
 /* The ordinary caller must see the recorded guest metadata through both
  * names. The native backing files have different permissions. */
@@ -1805,6 +1835,8 @@ static int check_installed_paths(void)
         {"/etc/sudoers.d", "/private/etc/sudoers.d", S_IFDIR | 0750, 0},
     };
     struct stat logical, physical;
+    if (check_recorded_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, &logical))
+        return 1;
     for (size_t i = 0; i < sizeof(paths) / sizeof(paths[0]); ++i) {
         if (stat(paths[i].logical, &logical) || stat(paths[i].physical, &physical))
             return replacement_failure(paths[i].logical);
@@ -1885,9 +1917,9 @@ static int ordinary_replacement_command(int closed_stderr)
         errno = EIO;
         return replacement_failure("ordinary version image metadata");
     }
-    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 non_setid=1";
+    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 non_setid=1";
 #elif defined(DARLING_POLICY_VISUDO_PARSER)
-    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1";
+    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1";
 #else
     const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1";
 #endif
@@ -1914,34 +1946,6 @@ static int ordinary_replacement_command(int closed_stderr)
 #endif
 
 #ifdef DARLING_POLICY_RETURNING_EXEC
-static int returning_file(const char *path, uid_t uid, gid_t gid, mode_t mode, struct stat *identity)
-{
-    int file = open(path, O_RDONLY | O_CLOEXEC);
-    if (file < 0)
-        return replacement_failure(path);
-    struct stat pathname, descriptor;
-    const char *failure = NULL;
-    if (stat(path, &pathname) || fstat(file, &descriptor))
-        failure = "returning-exec stat metadata fixture";
-    else if (!same_selected_stat(&pathname, &descriptor) || pathname.st_dev != 301 ||
-            !pathname.st_ino || pathname.st_mode != (S_IFREG | mode) ||
-            pathname.st_uid != uid || pathname.st_gid != gid || pathname.st_size <= 0) {
-        errno = EIO;
-        failure = "returning-exec recorded identity and ownership";
-    } else if (!selected_attributes_match(path, file, &pathname))
-        failure = "returning-exec recorded file attributes";
-    int saved = errno;
-    if (close(file) && !failure)
-        return replacement_failure("returning-exec close metadata fixture");
-    if (failure) {
-        fprintf(stderr, "Metadata path %s\n", path);
-        errno = saved;
-        return replacement_failure(failure);
-    }
-    *identity = pathname;
-    return 0;
-}
-
 static int ordinary_replacement_returning_exec_command(void)
 {
     static const char expected[] = "Darling startup input\n";
@@ -1959,9 +1963,9 @@ static int ordinary_replacement_returning_exec_command(void)
         return replacement_failure("returning-exec initial input");
     /* Compare the installed pair against the distinct synthetic owner. */
     struct stat control, library, example;
-    if (returning_file("/private/config", 999, 888, 0, &control) ||
-            returning_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, &library) ||
-            returning_file("/etc/sudo.conf", 0, 0, 0644, &example))
+    if (check_recorded_file("/private/config", 999, 888, 0, &control) ||
+            check_recorded_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, &library) ||
+            check_recorded_file("/etc/sudo.conf", 0, 0, 0644, &example))
         return 1;
     if (library.st_ino == control.st_ino || example.st_ino == control.st_ino ||
             library.st_ino == example.st_ino) {
@@ -2017,13 +2021,13 @@ static int ordinary_replacement_returning_exec_command(void)
     /* A returning exec must retain the same filesystem view. Reopen the
      * example by its physical name to exercise the installed /etc alias. */
     struct stat current;
-    if (returning_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, &current))
+    if (check_recorded_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, &current))
         return 1;
     if (!same_selected_stat(&library, &current)) {
         errno = EIO;
         return replacement_failure("returning-exec installed library changed");
     }
-    if (returning_file("/private/etc/sudo.conf", 0, 0, 0644, &current))
+    if (check_recorded_file("/private/etc/sudo.conf", 0, 0, 0644, &current))
         return 1;
     if (!same_selected_stat(&example, &current)) {
         errno = EIO;

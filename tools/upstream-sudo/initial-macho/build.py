@@ -385,9 +385,58 @@ def macho_sections(raw):
     return signature, text
 
 
-def installed_records(prefix, manifest, sample, *, parser=False, sudo_version=False):
+def verify_cli_install(prefix, build, evidence, manifest):
+    """Join the inspected application to the whole installed CLI before VM loader packaging."""
+    envelope = load('initial_cli_envelope', HERE.parents[1] / 'install/complete-image-envelope.py')
+    publisher = envelope.contract
+    parser = publisher.producer()
+    owner = os.geteuid(), os.getegid()
+    declarations = contract.read_regular(build / 'guest-image/declarations.json', publisher.MAX_METADATA)
+    plan = envelope.authored(declarations, parser)
+    require({'cli', 'core'} <= set(plan['components']), 'expected authored CLI and core components')
+    with publisher.opened(prefix / 'share/darling/guest-metadata', publisher.DIRECTORY) as metadata:
+        bundle = envelope.metadata_bundle(metadata, owner, publisher.mount_id(metadata), plan, parser)
+    with publisher.opened(prefix / 'libexec/darling', publisher.DIRECTORY) as tree:
+        rows = publisher.inventory(tree, owner, publisher.mount_id(tree), contents=True)
+        publisher.check_inventory(rows, bundle, owner)
+
+    # Resolve aliases using the inspector's physical path. System-stage objects
+    # are checked separately and must not be attributed to the installed shim.
+    payloads = bundle['payloads']
+    for group in ('dependencies', 'startup_dependencies'):
+        for item in evidence[group].values():
+            if item['source'] == 'runtime':
+                path = item['path']
+                require(path.startswith('/') and path[1:] in payloads and
+                        item['sha256'] == payloads[path[1:]]['sha256'],
+                        'inspected runtime differs from installed CLI: ' + path)
+    for name, entry in manifest['entries'].items():
+        if entry['kind'] != 'file':
+            continue
+        if name == contract.MLDR:
+            installed = payloads[name]
+        else:
+            item = evidence['dependencies']['/' + name]
+            if item['source'] == 'stage':
+                require(item['sha256'] == entry['sha256'], 'staged runtime differs: ' + name)
+                continue
+            installed = payloads[item['path'][1:]]
+        require(entry['sha256'] == installed['sha256'] and str(entry['bytes']) == installed['size'],
+                'packaged runtime differs from installed CLI: ' + name)
+    files = bundle['metadata']
+    print(f"Verified CLI installation: {len(bundle['entries'])} entries, {len(payloads)} files, "
+          f"generation {plan['declarations_sha256']}, payloads {reference(files['payloads.manifest'])['sha256']}",
+          flush=True)
+    return {'declarations': reference(declarations), 'generation': reference(files['generation.manifest']),
+            'payloads': reference(files['payloads.manifest']), 'core': reference(files['core.json'])}
+
+
+def installed_records(prefix, manifest, sample, *, parser=False, sudo_version=False, installation=None):
     """Check the installed core records and the exact inert configuration bytes."""
-    core = json.loads(contract.read_regular(prefix / 'share/darling/guest-metadata/core.json'))
+    raw_core = contract.read_regular(prefix / 'share/darling/guest-metadata/core.json')
+    if parser or sudo_version:
+        require(installation and reference(raw_core) == installation['core'], 'unverified installed CLI catalog')
+    core = json.loads(raw_core)
     require(isinstance(core, dict) and core.get('component') == 'core' and
             core.get('runtime_admitted') is False and core.get('kind') == 'darling-guest-metadata-declarations' and
             isinstance(core.get('entries'), list) and
@@ -451,9 +500,11 @@ def stage_program(checkout, source, stage, build, work, output, commands, commit
     record['policy'] = write_raw(output / contract.POLICY_COPY, policy, 8192)
     (output / contract.POLICY_COPY).chmod(0o444)
     tree = bundle / 'runtime'
-    require(contract.tree_manifest(tree) == json.loads(contract.read_regular(bundle / 'runtime-manifest.json')) and
+    manifest = contract.tree_manifest(tree)
+    require(manifest == json.loads(contract.read_regular(bundle / 'runtime-manifest.json')) and
             contract.read_regular(bundle / contract.CONFIG_EXAMPLE, 8192) ==
             contract.read_regular(HERE / contract.CONFIG_EXAMPLE, 8192), 'inspected runtime or example changed')
+    record['installation'] = verify_cli_install(prefix, build, evidence, manifest)
     write_raw(output / 'images' / contract.REPLACEMENT_IMAGE, program, contract.MAX_FILE)
     tree.rename(output / 'runtime')
     (output / 'runtime' / contract.MLDR).chmod(0o755)
@@ -795,7 +846,8 @@ def main():
             check_returning_libraries(runtime_path, runtime_manifest, signed_raw, target_raw)
             sample = contract.read_regular(HERE / contract.CONFIG_EXAMPLE, 8192)
             report.update(installed_records(stage / 'usr', runtime_manifest, sample,
-                                            parser=args.visudo_source is not None, sudo_version=version))
+                                            parser=args.visudo_source is not None, sudo_version=version,
+                                            installation=delivery['installation'] if source is not None else None))
         recheck_start = time.monotonic()
         require(sources == source_inventory(checkout, jobs=args.jobs), 'core source changed during compilation or signing')
         print(f'Core source recheck took {time.monotonic() - recheck_start:.2f}s', flush=True)

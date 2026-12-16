@@ -191,7 +191,8 @@ class PayloadControls(unittest.TestCase):
             self.core_receipt[key + '_directory'] = dict(c.SUDO_DIRECTORY if sudo_version else c.PARSER_DIRECTORY)
             self.core_inventory['replacement_target'] = dict(c.SUDO_TARGET if sudo_version else c.PARSER_TARGET)
             self.core_inventory[key + '_delivery'] = {'program': c.reference(raw), 'policy': c.reference(policy),
-                'inspection': c.reference(b'check'), 'signatures': c.reference(b'signed'), 'inputs': c.reference(b'inputs')}
+                'inspection': c.reference(b'check'), 'signatures': c.reference(b'signed'), 'inputs': c.reference(b'inputs'),
+                'installation': {name: c.reference(name.encode()) for name in ('declarations', 'generation', 'payloads', 'core')}}
         if ordinary_user_exec:
             self.core_inventory['ordinary_user_exec'] = True
             self.core_receipt['ordinary_user_exec'] = True
@@ -352,10 +353,12 @@ class PayloadControls(unittest.TestCase):
         self.assertIs(result['visudo_parser_observed'], True)
         f.validate_result(result, binding)
 
-        for case in ('program', 'argv', 'source', 'define', 'core', 'activation', 'log', 'failed', 'duplicate'):
+        for case in ('program', 'argv', 'source', 'define', 'core', 'activation', 'log', 'failed', 'duplicate', 'install'):
             changed = copy.deepcopy(self.core_inventory)
             if case == 'program':
                 changed['parser_delivery']['program'] = c.reference(b'other')
+            elif case == 'install':
+                del changed['parser_delivery']['installation']['payloads']
             elif case == 'argv':
                 changed['replacement_target']['arguments'] = ['-V']
             elif case == 'source':
@@ -1599,6 +1602,54 @@ class PayloadControls(unittest.TestCase):
         value = copy.deepcopy(self.core_receipt); value['mldr_stages']['packaged'] = value['mldr_stages']['built']
         self.write(self.core, 'core-build-receipt.json', value)
         with self.assertRaises(ValueError): c.make_binding(self.core, self.native)
+
+
+class InstalledCliControls(unittest.TestCase):
+    def test_generation_and_inspected_bytes_must_match(self):
+        build = load('cli_build_controls', HERE / 'build.py')
+        producer = load('cli_test_producer', HERE.parents[2] / 'cmake/guest-metadata-payloads.py')
+        with tempfile.TemporaryDirectory() as tmp:
+            prefix = Path(tmp)
+            metadata = prefix / 'share/darling/guest-metadata'
+            tree = prefix / 'libexec/darling'
+            author = prefix / 'guest-image/declarations.json'
+            metadata.mkdir(parents=True)
+            tree.mkdir(parents=True)
+            author.parent.mkdir()
+            generation = b'darling-guest-metadata-generation 1\n'
+            for component, name in (('cli', 'app'), ('core', 'library')):
+                (tree / name).write_bytes(name.encode())
+                row = dict(path=name, type='file', uid=0, gid=0, mode='0755')
+                raw = c.encoded(dict(format=1, kind='darling-guest-metadata-declarations', component=component,
+                                     coverage='partial', runtime_admitted=False, entries=[row]))
+                (metadata / (component + '.json')).write_bytes(raw)
+                generation += (c.reference(raw)['sha256'] + ' ' + component + '.json\n').encode()
+            (metadata / 'generation.manifest').write_bytes(generation)
+            digest = c.reference(generation)['sha256']
+            author.write_bytes(c.encoded(dict(format=1, kind='darling-complete-image-declarations',
+                coverage='unverified', installation_complete=False, runtime_admitted=False,
+                root=dict(uid=0, gid=0, mode='0755'), components=['cli', 'core'],
+                declarations_sha256=digest, regular_aliases=[])))
+            producer.produce(tree, metadata, digest)
+            entry = dict(kind='file', **c.reference(b'library'))
+            manifest = {'entries': {'alias': entry}}
+            item = dict(source='runtime', path='/library', sha256=entry['sha256'])
+            evidence = {'dependencies': {'/alias': item}, 'startup_dependencies': {'/library': dict(item)}}
+
+            def verify():
+                return build.verify_cli_install(prefix, prefix, evidence, manifest)
+
+            self.assertEqual(verify()['generation'], c.reference(generation))
+            for record in (entry, item, evidence['startup_dependencies']['/library']):
+                with mock.patch.dict(record, sha256='0' * 64), self.assertRaisesRegex(ValueError, 'runtime differs'):
+                    verify()
+            for path in (metadata / 'generation.manifest', metadata / 'payloads.manifest',
+                         metadata / 'core.json', tree / 'app', tree / 'library'):
+                original = path.read_bytes()
+                path.write_bytes(b'changed')
+                with self.subTest(path=path), self.assertRaises(ValueError):
+                    verify()
+                path.write_bytes(original)
 
 
 class LoaderPackagingControls(unittest.TestCase):

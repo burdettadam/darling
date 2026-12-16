@@ -49,7 +49,7 @@ USER_EXEC_OUTPUT = (
     'MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1',
     'MACH_USER_EXEC_POST same_pid=1 argv=1 environment=1 uid=503 gid=504 groups=0 tainted=1',
     REPLACEMENT_OUTPUT[2])
-PARSER_OUTPUT = (USER_EXEC_OUTPUT[0] + ' metadata=1 denied=1', 'stdin: parsed OK')
+PARSER_OUTPUT = (USER_EXEC_OUTPUT[0] + ' metadata=1 denied=1 library=1', 'stdin: parsed OK')
 RETURNING_EXEC_OUTPUT = (REPLACEMENT_OUTPUT[0],
     'MACH_ORDINARY_EXEC_RETURN errno=E2BIG same_pid=1 ids=1 taint_clear=1 streams=1',
     *REPLACEMENT_OUTPUT[1:])
@@ -747,11 +747,18 @@ def validate_core_profile(binding, core, inventory):
                 ['-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=OFF'] and
                 [item for item in configuration if item.startswith('-DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=')] ==
                 ['-DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=ON'] and
-                isinstance(delivery, dict) and set(delivery) == {'program', 'inputs', 'signatures', 'inspection', 'policy'} and
+                isinstance(delivery, dict) and set(delivery) == {
+                    'program', 'inputs', 'signatures', 'inspection', 'policy', 'installation'} and
                 delivery['policy'] == binding['policy_distribution'] and
                 delivery['program'] == binding['images'][REPLACEMENT_IMAGE] and
                 encoded(core.get(key + '_directory')) == encoded(SUDO_DIRECTORY if version else PARSER_DIRECTORY),
                 'upstream build or staged image differs')
+        installation = delivery['installation']
+        require(isinstance(installation, dict) and set(installation) == {'declarations', 'generation', 'payloads', 'core'},
+                'missing CLI installation records')
+        for item in installation.values():
+            validate_reference(item, MAX_INVENTORY)
+            require(item['bytes'] > 0, 'empty CLI installation record')
         for record in ('inputs', 'signatures', 'inspection'):
             validate_reference(delivery[record], MAX_INVENTORY)
             require(delivery[record]['bytes'] > 0, 'empty application build record')

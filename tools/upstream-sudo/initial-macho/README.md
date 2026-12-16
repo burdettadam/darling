@@ -22,6 +22,15 @@ a live signed successor with unchanged nonzero IDs, and clean retirement.
 A missed live snapshot fails even when the exit code matches. This does
 not qualify a normal installation, version output or privilege activation.
 
+Both upstream profiles check the normal CLI install against its CMake
+declarations, generation and payload manifests before packaging the VM loader.
+The installer checks every file, directory, link and declared alias. The
+diagnostic matches inspected runtime dependencies to those payloads and
+records the four input digests in the build inventory. It does not publish or
+select the installed tree. After dropping to 503/504 the caller opens the
+projected libSystem.B.dylib and compares stat, fstat and both attribute-list
+views of the recorded owner, mode and file identity before emitting library=1.
+
 ## Check-only upstream parser
 
 The push marker `[ci visudo-parser]` selects one Linux 7.3 job on the
