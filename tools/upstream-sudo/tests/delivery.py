@@ -254,6 +254,20 @@ class Delivery(unittest.TestCase):
         self.assertEqual(result['production_pam']['configured_services'], ['sudo'])
         self.assertEqual(result['dependencies']['/usr/bin/sudo']['sha256'], delivery.digest(self.stage / 'usr/bin/sudo'))
 
+    def test_runtime_module_modes_are_checked_independently_of_signed_bytes(self):
+        plugin = 'usr/libexec/sudo/sudoers.so'
+        archive = 'usr/libexec/sudo/sudoers.la'
+        self.write(self.stage, plugin, image('/usr/lib/libSystem.B.dylib', kind=8))
+        self.write(self.stage, archive, b'library metadata')
+        self.receipt([plugin])
+        self.assertEqual(self.inspect()['blockers'], [])
+        for name in (plugin, archive):
+            with self.subTest(name=name):
+                path = self.stage / name
+                path.chmod(0o555)
+                self.assertIn(f'Unexpected staged mode for /{name}: 555', self.inspect()['blockers'])
+                path.chmod(0o644)
+
     def test_visudo_requires_the_declared_executable_mode(self):
         (self.stage / 'usr/sbin/visudo').chmod(0o644)
         self.assertIn('Unexpected staged mode for /usr/sbin/visudo: 644', self.inspect()['blockers'])
