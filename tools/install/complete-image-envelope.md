@@ -218,6 +218,37 @@ input for any later publisher attempt. This tool has no automatic recovery,
 generation-selection, old-generation deletion, package-lifecycle, guest
 execution, or runtime-admission path.
 
+## Build a read-only CLI image offline
+
+Use a private, quiescent stage and the `image_sha256` from its completion
+receipt. The ordinary-user stream reads one file at a time, preserving
+literal symlinks and declared hard links. It uses the same native modes as
+the verifier below. The original catalogs retain the guest UID, GID and
+mode. The image contains only the physical tree.
+
+This example uses Bash and erofs-utils 1.9.1. Run it from the repository
+root with absolute paths. Use the tar stream only as image builder input.
+The tree can include absolute guest symlinks.
+
+```bash
+set -euo pipefail
+umask 077
+work=$(mktemp -d)
+extracted_tree="$work/extracted"
+python3 -I -B tools/install/stream-image-projection.py \
+  --staging "$stage" --image-sha256 "$image_sha256" |
+  mkfs.erofs --tar=f -b 4096 -T 0 -x -1 --workers=1 "$work/cli.erofs"
+fsck.erofs --extract="$extracted_tree" --no-preserve-owner --preserve-perms "$work/cli.erofs"
+python3 -I -B tools/install/verify-image-projection.py \
+  --staging "$stage" --projection "$extracted_tree" --image-sha256 "$image_sha256"
+```
+
+Keep `pipefail` enabled. Rechecking the stage can fail after streaming has
+started. Reject the output if any step fails. Extract directly into a fresh
+location because the resulting directory is read-only. This rehearsal
+does not publish or select a generation, mount the image or admit guest
+ownership.
+
 ## Check a read-only copy offline
 
 Keep the completed stage and the original receipt. From a private ordinary-user

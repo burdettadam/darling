@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Compare an ordinary read-only backing rehearsal with a completed private stage."""
 import argparse
+from contextlib import contextmanager
 import fcntl
 import importlib.util
 import os
@@ -16,51 +17,64 @@ contract = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(contract)
 
 
-def verify(stage_path, projection_path, expected):
+def ordinary_owner():
     uids, gids = os.getresuid(), os.getresgid()
     contract.require(min(uids) > 0 and min(gids) > 0 and len(set(uids)) == len(set(gids)) == 1,
                      'verification requires ordinary native IDs')
-    owner = os.geteuid(), os.getegid()
+    return os.geteuid(), os.getegid()
+
+
+def backing_mode(bundle, path, row):
+    # Native backing contains no guest set-ID or writable modes.
+    if row['type'] == 'symlink':
+        return 0o777
+    if row['type'] == 'file' and not int(bundle['entries'][path]['mode'], 8) & 0o111:
+        return 0o444
+    return 0o555
+
+
+def observe(fd, mount, owner, bundle):
+    rows = contract.inventory(fd, owner, mount, contents=True)
+    contract.check_inventory(rows, bundle, owner)
+    return rows
+
+
+@contextmanager
+def checked_stage(stage, owner, expected):
+    parser = contract.producer()
+    bundle = contract.input_bundle(stage.fd, owner, parser)
+    contract.require(contract.digest(bundle['envelope_bytes']) == expected, 'image envelope digest differs')
+    with contract.opened('tree', contract.DIRECTORY, stage.fd) as source:
+        initial = os.fstat(source)
+        mount = contract.mount_id(stage.fd)
+        contract.require(stat.S_IMODE(initial.st_mode) == 0o700, 'staged tree must be private')
+        original = observe(source, mount, owner, bundle)
+        yield source, bundle, original
+        contract.require(observe(source, mount, owner, bundle) == original and
+                         contract.input_bundle(stage.fd, owner, parser) == bundle,
+                         'verification inputs changed during comparison')
+        contract.same_named(stage.fd, 'tree', source, initial)
+        stage.revalidate()
+
+
+def verify(stage_path, projection_path, expected):
+    owner = ordinary_owner()
     with contract.BoundDirectory(stage_path, private=True) as stage, contract.BoundDirectory(projection_path) as copy:
         contract.require(stage.pins[-1][0] not in [pin[0] for pin in copy.pins] and
                          copy.pins[-1][0] not in [pin[0] for pin in stage.pins],
                          'projection and staging directories overlap')
         for directory in (stage, copy):
             fcntl.flock(directory.fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
-        parser = contract.producer()
-        bundle = contract.input_bundle(stage.fd, owner, parser)
-        contract.require(contract.digest(bundle['envelope_bytes']) == expected, 'image envelope digest differs')
-        with contract.opened('tree', contract.DIRECTORY, stage.fd) as source:
-            initial = os.fstat(source)
-            mount = contract.mount_id(stage.fd)
-            contract.require(stat.S_IMODE(initial.st_mode) == 0o700, 'staged tree must be private')
-
-            def observe(fd, mount_id):
-                rows = contract.inventory(fd, owner, mount_id, contents=True)
-                contract.check_inventory(rows, bundle, owner)
-                return rows
-
-            original = observe(source, mount)
-            projected = observe(copy.fd, contract.mount_id(copy.fd))
+        with checked_stage(stage, owner, expected) as (_, bundle, original):
+            projected = observe(copy.fd, contract.mount_id(copy.fd), owner, bundle)
             identities = {row['native'][:2] for row in original.values()}
             for path, row in projected.items():
                 contract.require(row['native'][:2] not in identities, 'projection shares a staged inode')
-                # Native backing contains no guest set-ID or writable modes.
-                # Guest ownership and permissions stay in the original catalogs.
-                mode = 0o555
-                if row['type'] == 'symlink':
-                    mode = 0o777
-                elif row['type'] == 'file' and not int(bundle['entries'][path]['mode'], 8) & 0o111:
-                    mode = 0o444
-                contract.require(stat.S_IMODE(row['native'][2]) == mode, 'projection mode differs: ' + path)
-
-            contract.require(observe(source, mount) == original and
-                             observe(copy.fd, contract.mount_id(copy.fd)) == projected and
-                             contract.input_bundle(stage.fd, owner, parser) == bundle,
+                contract.require(stat.S_IMODE(row['native'][2]) == backing_mode(bundle, path, row),
+                                 'projection mode differs: ' + path)
+            contract.require(observe(copy.fd, contract.mount_id(copy.fd), owner, bundle) == projected,
                              'verification inputs changed during comparison')
-            contract.same_named(stage.fd, 'tree', source, initial)
-            stage.revalidate()
-            copy.revalidate()
+        copy.revalidate()
     return {'status': 'matched', 'image_sha256': expected, 'entries': len(bundle['entries']),
             'regular_files': len(bundle['payloads']), 'payload_bytes': bundle['total_declared_bytes']}
 

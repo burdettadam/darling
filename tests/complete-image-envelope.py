@@ -9,6 +9,7 @@ import errno
 import fcntl
 import hashlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -16,6 +17,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 
@@ -152,6 +154,40 @@ endif()
 
     def complete(self, **more):
         return producer.complete(self.stage, self.declaration, 'a' * 32, **more)
+
+    def stream(self, checksum):
+        return subprocess.run([sys.executable, '-I', '-B', PROGRAM.with_name('stream-image-projection.py'),
+                               '--staging', self.stage, '--image-sha256', checksum],
+                              capture_output=True, timeout=20)
+
+    def test_projection_stream_uses_native_backing_modes_and_explicit_aliases(self):
+        checksum = self.complete()['image_sha256']
+        before = inventory(self.stage)
+        result = self.stream(checksum)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with tarfile.open(fileobj=io.BytesIO(result.stdout)) as archive:
+            self.assertCountEqual(archive.getnames(), ['.', *inventory(self.tree)])
+            for member in archive:
+                self.assertEqual((member.uid, member.gid), (os.geteuid(), os.getegid()))
+                self.assertEqual(member.mtime, 0)
+                self.assertEqual(member.mode, 0o777 if member.issym() else
+                                 0o444 if member.name == 'private/config' else 0o555)
+            self.assertTrue(archive.getmember('bin/tool-alias').islnk())
+            self.assertEqual(archive.getmember('bin/tool-alias').linkname, 'bin/tool')
+            self.assertEqual(archive.getmember('link').linkname, '../literal-target')
+            for name in ('bin/tool', 'private/config'):
+                self.assertEqual(archive.extractfile(name).read(), (self.tree / name).read_bytes())
+        self.assertEqual(before, inventory(self.stage))
+
+    def test_projection_stream_rejects_wrong_binding_before_output(self):
+        checksum = self.complete()['image_sha256']
+        for expected in ('0' * 64, checksum):
+            if expected == checksum:
+                (self.tree / 'private/config').write_bytes(b'changed')
+            result = self.stream(expected)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertEqual(result.stdout, b'')
+            self.assertIn(b'digest differs' if expected != checksum else b'payload differs', result.stderr)
 
     def projection(self):
         checksum = self.complete()['image_sha256']
