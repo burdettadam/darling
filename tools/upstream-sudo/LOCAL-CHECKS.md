@@ -3,10 +3,11 @@
 ## Quick managed exec feedback
 
 From a root checkout on Linux, run `bash tools/upstream-sudo/initial-macho/check-fast.sh`.
-It needs Bash, GNU timeout, Python 3, Git and a host C/C++ toolchain. It runs four
+It needs Bash, GNU timeout, Python 3, Git and a host C/C++ toolchain. It runs five
 groups of host tests without fetching submodules, installing a guest or building
 the production core. Two workers alternate through the discovered packing
-tests. The other workers run the loader tests and the remaining suites.
+tests. Dedicated workers run the loader and Debian archive tests. The last
+worker runs the shorter suites. The archive tests require dpkg-deb.
 Every suite runs and all must pass.
 
 On the public fork's `work/sudo-managed-exec` branch, use `[ci exec-fast]` in

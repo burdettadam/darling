@@ -18,7 +18,6 @@ check_suite() {
     result=0
     check_suite linking server-startup/test-build.py NativeSubmissionLink NativeDeallocationLink || result=1
     check_suite returning initial-macho/test-returning-exec.py || result=1
-    check_suite package-ownership tests/package-artifacts.py /usr/bin/dpkg-deb || result=1
     check_suite namespace erofs-backing/test-native-namespace-failure.py || result=1
     check_suite workflow composefs-backing/test-vm-contract.py -k test_managed_exec_ || result=1
     check_suite recovery composefs-backing/test-server-recovery.py \
@@ -28,6 +27,9 @@ check_suite() {
     exit "$result"
 ) >"$logs/transport" 2>&1 &
 transport=$!
+# The growing archive suite now takes about as long as a packing shard.
+check_suite package-ownership tests/package-artifacts.py /usr/bin/dpkg-deb >"$logs/packages" 2>&1 &
+packages=$!
 check_suite packing-even composefs-backing/test-startup-contract.py --packing-even >"$logs/even" 2>&1 &
 even=$!
 check_suite packing-odd composefs-backing/test-startup-contract.py --packing-odd >"$logs/odd" 2>&1 &
@@ -36,10 +38,10 @@ check_suite loader initial-macho/tests.py >"$logs/loader" 2>&1 &
 loader=$!
 
 failed=0
-for worker in "$transport" "$even" "$odd" "$loader"; do
+for worker in "$transport" "$packages" "$even" "$odd" "$loader"; do
     wait "$worker" || failed=1
 done
-for group in transport even odd loader; do
+for group in transport packages even odd loader; do
     printf '\n%s (last 32 KiB)\n' "$group"
     tail -c 32768 "$logs/$group"
 done
