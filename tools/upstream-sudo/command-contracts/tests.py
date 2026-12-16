@@ -41,6 +41,9 @@ if mode == 'diagnostic-failure':
     print('COMMAND_PROBE_RESULT case=argv failures=0')
     print('FAIL: intentional control failure')
     sys.exit(0)
+if mode == 'no-terminal-input':
+    with open(os.devnull, 'rb') as incoming:
+        os.dup2(incoming.fileno(), 0)
 if mode == 'bad-argument':
     arguments[-1] = 'changed'
 if mode == 'bad-identity':
@@ -50,7 +53,8 @@ os.execv(arguments[0], arguments)
         facade.chmod(0o755)
         cases = [(case, "forward", True) for case in
             ("argv", "environment", "pipe", "pty", "exit", "signal", "signal-pty")]
-        cases += [("argv", "no-marker", False), ("exit", "wrong-exit", False),
+        cases += [("signal-pty", "no-terminal-input", False),
+            ("argv", "no-marker", False), ("exit", "wrong-exit", False),
             ("argv", "diagnostic-failure", False), ("argv", "bad-argument", False),
             ("argv", "bad-identity", False), ("environment", "unfiltered-environment", False)]
         for case, control, expected in cases:
@@ -59,6 +63,10 @@ os.execv(arguments[0], arguments)
                 env=dict(os.environ, COMMAND_CONTROL=control))
             if (completed.returncode == 0) != expected:
                 raise AssertionError(f"{case}/{control}:\n{completed.stdout}\n{completed.stderr}")
+            if control == "no-terminal-input":
+                if ("FAIL: command probe terminal execution supplies all three terminal descriptors"
+                        not in completed.stdout or "COMMAND_SIGNAL_READY" in completed.stdout):
+                    raise AssertionError(f"unexpected terminal failure: {completed.stdout}")
             if expected and f"COMMAND_CONTRACT_RESULT case={case}" not in completed.stdout:
                 raise AssertionError(f"missing result receipt: {case}")
             print(f"PASS: host command-driver control {case}/{control}")

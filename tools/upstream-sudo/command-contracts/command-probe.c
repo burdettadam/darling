@@ -76,7 +76,7 @@ int main(int argc, char **argv)
         }
         require(used == sizeof(expected) - 1 && memcmp(input, expected, used) == 0,
             "stdin bytes and end of file reach the command");
-    } else if (strcmp(mode, "pty") == 0) {
+    } else if (strcmp(mode, "pty") == 0 || strcmp(mode, "signal-pty") == 0) {
         int terminal;
         require(isatty(STDIN_FILENO) && isatty(STDOUT_FILENO) && isatty(STDERR_FILENO),
             "terminal execution supplies all three terminal descriptors");
@@ -85,8 +85,7 @@ int main(int argc, char **argv)
         require(terminal >= 0, "the controlling terminal can be opened");
         if (terminal >= 0)
             require(close(terminal) == 0, "the controlling terminal can be closed");
-    } else if (strcmp(mode, "exit") != 0 && strcmp(mode, "signal") != 0 &&
-        strcmp(mode, "signal-pty") != 0) {
+    } else if (strcmp(mode, "exit") != 0 && strcmp(mode, "signal") != 0) {
         require(false, "case name is recognized");
     }
 

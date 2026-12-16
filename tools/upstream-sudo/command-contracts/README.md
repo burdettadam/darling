@@ -12,7 +12,7 @@ identity and behavior supplied by sudo.
 | `pipe` | Stdin reaches the command including EOF; stdin and stdout are not terminals. |
 | `pty` | The command receives terminal descriptors, an accessible controlling terminal and the foreground process group. |
 | `exit` | The command's deliberate exit status 37 is returned by sudo. |
-| `signal` and `signal-pty` | After the command announces readiness, SIGTERM sent to the sudo parent reaches the command. Its handler returns 73, which sudo preserves. Both pipe and terminal paths are covered. |
+| `signal` and `signal-pty` | After the command announces readiness, SIGTERM sent to the sudo parent reaches the command. Its handler returns 73, which sudo preserves. The terminal case also requires the same terminal and foreground checks as `pty` before announcing readiness. |
 
 Every case also verifies the runas real/effective UID and GID. Failure output,
 wrong status, a missing completion receipt, timeout or excessive output fails the
