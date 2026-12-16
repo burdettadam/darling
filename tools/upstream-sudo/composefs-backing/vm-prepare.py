@@ -46,7 +46,18 @@ class Preparation(shared.Preparation):
         return super().inside(name)
 
     def chroot(self, name, arguments, seconds=60):
-        if name == 'apt-install':
+        if name == 'apt-update':
+            # Skip translations, AppStream catalogs and command suggestions.
+            # Require a complete refresh of the package indexes even
+            # when the base image already contains older package lists.
+            arguments = arguments[:-1] + [
+                '-o', 'Acquire::Languages=none',
+                '-o', 'Acquire::IndexTargets::deb::DEP-11::DefaultEnabled=false',
+                '-o', 'Acquire::IndexTargets::deb::CNF::DefaultEnabled=false',
+                '-o', 'APT::Update::Error-Mode=any',
+            ] + arguments[-1:]
+            seconds = max(seconds, 240)
+        elif name == 'apt-install':
             arguments = arguments + ['fsverity', 'strace']
         return super().chroot(name, arguments, seconds)
 

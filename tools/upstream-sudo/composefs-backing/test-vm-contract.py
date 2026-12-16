@@ -423,6 +423,28 @@ class ContractTests(unittest.TestCase):
                         self.assertEqual([row['sha256'] for row in rows], [item['sha256'] for item in pins])
                 self.assertTrue(all((Path(tmp) / item['name']).is_file() for item in pins))
 
+    def test_managed_exec_apt_update(self):
+        prepare = api.load('composefs_prepare_test', HERE / 'vm-prepare.py')
+        stage = prepare.Preparation.__new__(prepare.Preparation)
+        apt = ['/usr/bin/apt-get', '-o', 'Acquire::AllowInsecureRepositories=false',
+               '-o', 'Acquire::Retries=1']
+        with patch.object(prepare.shared.Preparation, 'chroot') as chroot:
+            stage.chroot('apt-update', apt + ['update'], 120)
+            name, command, seconds = chroot.call_args.args
+            self.assertEqual((name, command[:len(apt)], command[-1], seconds),
+                             ('apt-update', apt, 'update', 240))
+            options = command[len(apt):-1]
+            self.assertEqual(options[::2], ['-o'] * 4)
+            self.assertCountEqual(options[1::2], [
+                'Acquire::Languages=none', 'Acquire::IndexTargets::deb::DEP-11::DefaultEnabled=false',
+                'Acquire::IndexTargets::deb::CNF::DefaultEnabled=false', 'APT::Update::Error-Mode=any'])
+            chroot.side_effect = ValueError('command failed: apt-update')
+            with self.assertRaisesRegex(ValueError, 'command failed: apt-update'):
+                stage.chroot('apt-update', apt + ['update'], 120)
+            chroot.side_effect = None
+            stage.chroot('apt-install', apt + ['install', 'gcc'], 240)
+            chroot.assert_called_with('apt-install', apt + ['install', 'gcc', 'fsverity', 'strace'], 240)
+
     def test_managed_exec_download_join(self):
         for failure in (None, 'download', 'build', 'authority'):
             with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:

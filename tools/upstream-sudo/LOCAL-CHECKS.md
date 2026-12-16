@@ -62,6 +62,11 @@ It can overlap the remaining Server build, downloads and native verification.
 All workers finish before VM preparation. Runtime library collection requires
 both the Cargo outputs and the checked native files.
 
+During Composefs VM preparation, APT skips translations, AppStream catalogs
+and command suggestions. Package indexes still require a successful refresh
+with the existing signature checks and one retry for transient failures.
+The update has 240 seconds within the same 900-second preparation limit.
+
 On runners with less than 48 GiB free before setup,
 it retains the Android and .NET cleanup step. The VM's existing free-space
 check still applies. The job summary includes available CMake configure,
