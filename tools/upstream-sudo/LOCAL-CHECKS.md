@@ -1,5 +1,30 @@
 # Focused local checks
 
+## Cached CLI development build
+
+On the same public fork branch, use `[ci cached-cli]` to request the optional
+cached CLI development workflow. It is independent of the managed VM profile
+concurrency groups. The existing `ci/Debian.Dockerfile` builds the pinned Ubuntu,
+tools, LLVM and package dependency layers through BuildKit. Only the Debian
+directory is its build context, so changes to Darling source do not invalidate
+those layers. GitHub Actions stores these layers without publishing an image.
+
+The CLI build uses the managed sudo-version CMake configuration with ccache
+enabled. The compiler cache is limited to 2 GB, keyed by the dependency
+inventory and Dockerfile, and uses compiler content hashes and preprocessor
+mode. Every run has a fresh build and install tree; the cache contains compiler
+objects only. A fresh link, install and the two native message queue tests
+must succeed. The summary reports compile wall time and cache counters.
+A cache miss builds normally, and the cache uses the existing repository
+storage quota. No larger quota or paid runner is required.
+
+This is a development feedback path, not a guest qualification. Keep the
+existing cache-free managed-exec validation for the exact candidate being
+qualified. It never restores these caches. The upstream unit-based build
+(`tools/ci/README.md`) offers a subsequent way to reuse toolchain, sysroot
+and linked CLI units; its stock package profiles are separate from this
+test-specific CLI configuration.
+
 ## Quick managed exec feedback
 
 From a root checkout on Linux, run `bash tools/upstream-sudo/initial-macho/check-fast.sh`.

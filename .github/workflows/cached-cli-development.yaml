@@ -1,0 +1,194 @@
+name: Cached CLI development build
+
+# This feedback job deliberately never produces VM qualification receipts.
+on:
+  push:
+    branches: [work/sudo-managed-exec]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cached-cli:
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/work/sudo-managed-exec' &&
+      (github.event_name == 'workflow_dispatch' ||
+       contains(github.event.head_commit.message, '[ci cached-cli]'))
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 60
+    concurrency:
+      group: cached-cli-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Reserve hosted runner space
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          free_kib=$(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}')
+          if (( free_kib < 48 * 1024 * 1024 )); then
+            sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
+          fi
+          mkdir -p "$RUNNER_TEMP/cached-cli-build" "$RUNNER_TEMP/cached-cli-objects"
+
+      # The upstream Dockerfile already orders base, tools, LLVM and package
+      # dependencies by change frequency. Its context excludes Darling sources.
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Restore or build the dependency image
+        id: image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: debian
+          file: ci/Debian.Dockerfile
+          platforms: linux/amd64
+          load: true
+          push: false
+          tags: darling-cached-cli:local
+          cache-from: type=gha,scope=burdettie-cli-toolchain-amd64-v1
+          cache-to: type=gha,scope=burdettie-cli-toolchain-amd64-v1,mode=min,ignore-error=true
+          provenance: false
+
+      - name: Fingerprint dependency image
+        id: toolchain
+        run: |
+          set -euo pipefail
+          fingerprint=$(
+            {
+              sha256sum ci/Debian.Dockerfile debian/control
+              docker run --rm --network none darling-cached-cli:local \
+                dpkg-query -W -f='${binary:Package}=${Version}\n' | LC_ALL=C sort
+            } | sha256sum | cut -d ' ' -f 1
+          )
+          [[ "$fingerprint" =~ ^[0-9a-f]{64}$ ]]
+          echo "key=$fingerprint" >> "$GITHUB_OUTPUT"
+
+      - name: Restore compiler objects
+        id: objects
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ runner.temp }}/cached-cli-objects
+          key: burdettie-cli-objects-v1-${{ steps.toolchain.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            burdettie-cli-objects-v1-${{ steps.toolchain.outputs.key }}-
+
+      - name: Materialize the selected source tree
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          git lfs version
+          unset GIT_LFS_SKIP_SMUDGE
+          python3 tools/configure-submodule-remotes.py
+          git submodule init
+          checkout_batch() {
+            local errors delay
+            local -a retry=()
+            errors=$(mktemp)
+            trap 'rm -f "$errors"' EXIT
+            for delay in 3 9 0; do
+              if git --literal-pathspecs submodule update --init --recursive --depth 1 --jobs 1 \
+                  "${retry[@]}" -- "$@" 2>"$errors"; then
+                cat "$errors" >&2
+                exit 0
+              fi
+              cat "$errors" >&2
+              if (( delay == 0 )) || ! grep -Fq 'Could not resolve host: github.com' "$errors"; then
+                exit 1
+              fi
+              retry=(--checkout --force)
+              sleep "$delay"
+            done
+          }
+          export -f checkout_batch
+          git ls-files --stage -z | python3 -c '
+          import sys
+          for row in sys.stdin.buffer.read().split(b"\0"):
+              if row.startswith(b"160000 "):
+                  sys.stdout.buffer.write(row.split(b"\t", 1)[1] + b"\0")
+          ' | xargs -0 -r -n 6 -P 4 bash -eu -c 'checkout_batch "$@"' checkout-batch
+          git lfs pull
+          bash tools/upstream-sudo/pull-submodule-lfs.sh
+          git submodule status --recursive
+          git diff --exit-code
+          git diff --cached --exit-code
+
+      - name: Compile and stage the CLI with reusable objects
+        id: build
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          # Use stable paths for cache keys. The build and install directory is
+          # empty on every run; only ccache data crosses run boundaries.
+          docker run --rm --network none \
+            --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/src" \
+            --mount "type=bind,source=$RUNNER_TEMP/cached-cli-build,target=/work" \
+            --mount "type=bind,source=$RUNNER_TEMP/cached-cli-objects,target=/objects" \
+            -e HOME=/tmp -e CCACHE_DIR=/objects -e CCACHE_CONFIGPATH=/tmp/cli-ccache.conf \
+            -e CCACHE_COMPILERCHECK=content -e CCACHE_NODIRECT=1 -e CCACHE_MAXSIZE=2G \
+            -w /src -i darling-cached-cli:local /bin/bash -se <<'CONTAINER'
+          set -euo pipefail
+          touch "$CCACHE_CONFIGPATH"
+          ccache --zero-stats
+          python3 -I -B - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          import subprocess
+
+          spec = importlib.util.spec_from_file_location(
+              'cached_cli_profile', Path('/src/tools/upstream-sudo/initial-macho/build.py'))
+          builder = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(builder)
+          config, _, _ = builder.build_profile(True, regular_file_read=True,
+              directory_descriptions=True, directory_enumeration=True, path_queries=True,
+              ordinary_replacement=True, ordinary_user_exec=True, sudo_version=True)
+          assert config.count('-DDARLING_NO_CCACHE=ON') == 1
+          config = ['-DDARLING_NO_CCACHE=OFF' if arg == '-DDARLING_NO_CCACHE=ON' else arg
+                    for arg in config]
+          subprocess.run(['cmake', '-S', '/src', '-B', '/work/build', *config], check=True)
+          PY
+          start=$SECONDS
+          if ! cmake --build /work/build --parallel 4 >/work/build.log 2>&1; then
+            tail -c 65536 /work/build.log
+            exit 1
+          fi
+          printf 'CLI build seconds: %s\n' "$((SECONDS - start))" | tee /work/build-seconds
+          ccache --show-stats --verbose
+          ccache --print-stats > /work/cache-stats
+          ccache --cleanup
+          DESTDIR=/work/stage cmake --install /work/build >/work/install.log 2>&1 || {
+            tail -c 65536 /work/install.log
+            exit 1
+          }
+          for topic in message_recv_reuse message_send_stall; do
+            ctest --test-dir /work/build --no-tests=error --output-on-failure --timeout 30 \
+              -R "^darlingserver_${topic}$"
+          done
+          CONTAINER
+          git diff --exit-code
+          git diff --cached --exit-code
+          {
+            echo '### Cached CLI development build'
+            echo 'Feedback only. Run the uncached managed-exec VM for qualification.'
+            cat "$RUNNER_TEMP/cached-cli-build/build-seconds"
+            echo 'Compiler cache counters:'
+            echo '~~~'
+            cat "$RUNNER_TEMP/cached-cli-build/cache-stats"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          misses=$(awk '$1 == "cache_miss" {print $2}' "$RUNNER_TEMP/cached-cli-build/cache-stats")
+          [[ "$misses" =~ ^[0-9]+$ ]]
+          if (( misses > 0 )); then echo "save=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Save new compiler objects
+        if: steps.build.outputs.save == 'true' && steps.objects.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ runner.temp }}/cached-cli-objects
+          key: ${{ steps.objects.outputs.cache-primary-key }}
