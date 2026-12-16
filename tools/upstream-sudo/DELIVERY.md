@@ -14,8 +14,11 @@ tools/upstream-sudo/build-and-stage.sh
 
 All other explicit recipe inputs remain required. The additional
 `build-configuration.json` binds the layout to the existing input receipt,
-generated configuration and signed-image receipt. Source verification still
-runs before and after the build. For the system layout it also binds
+generated configuration and signed-image receipt. Both layouts record the
+staged `sudo.conf` path, mode and SHA-256. System delivery checks the fresh
+stage against this record before rehearsal. Existing guest settings remain
+untouched. Source verification runs before and after the build. For the
+system layout the build receipt also binds
 `pam-policy.json`, which records the [production PAM policy](PRODUCTION-PAM.md)
 and the services selected by the generated configuration. This command stages
 files only.

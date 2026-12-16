@@ -222,12 +222,11 @@ class Delivery(unittest.TestCase):
         images = [{'path': name, 'sha256': delivery.digest(self.stage / name)}
                   for name in ('usr/bin/sudo', 'usr/sbin/visudo')]
         (self.build / 'signing-manifest.json').write_text(json.dumps({'images': images}))
-        receipt = {'format': 1, 'layout': 'system'}
-        for key, filename in (('inputs_sha256', 'input-manifest.json'), ('config_sha256', 'config.h'),
-                              ('signing_sha256', 'signing-manifest.json'),
-                              ('pam_policy_sha256', 'pam-policy.json')):
-            receipt[key] = delivery.digest(self.build / filename)
-        (self.build / 'build-configuration.json').write_text(json.dumps(receipt))
+        # Use the real receipt producer without building or running a guest image.
+        marker = """python3 - "$BUILD_DIR" "$SUDO_LAYOUT" "$STAGE_DIR" <<'PY'\n"""
+        _, script = (RECIPE / 'build-and-stage.sh').read_text().split(marker)
+        subprocess.run([sys.executable, '-I', '-B', '-', str(self.build), 'system', str(self.stage)],
+                       input=script.split('\nPY\n', 1)[0], text=True, check=True, timeout=10)
 
     def inspect(self):
         return delivery.inspect(self.stage, self.runtime, self.build, ['sudo'])
@@ -246,6 +245,24 @@ class Delivery(unittest.TestCase):
         self.assertEqual(loader['sha256'], delivery.digest(self.runtime / 'usr/lib/dyld'))
         self.assertEqual(result['production_pam']['configured_services'], ['sudo'])
         self.assertEqual(result['dependencies']['/usr/bin/sudo']['sha256'], delivery.digest(self.stage / 'usr/bin/sudo'))
+
+    def test_system_configuration_is_bound_before_delivery(self):
+        config = self.stage / 'etc/sudo.conf'
+        expected = 'Staged /etc/sudo.conf differs from its build receipt'
+        original = config.read_bytes()
+        config.write_bytes(original.upper())
+        self.assertIn(expected, self.inspect()['blockers'])
+        config.write_bytes(original)
+        config.chmod(0o600)
+        self.assertIn(expected, self.inspect()['blockers'])
+        config.chmod(0o644)
+        self.assertEqual(self.inspect()['blockers'], [])
+        path = self.build / 'build-configuration.json'
+        receipt = json.loads(path.read_text())
+        self.assertEqual(receipt.pop('sudo_configuration'),
+                         {'path': '/etc/sudo.conf', 'mode': 0o644, 'sha256': delivery.digest(config)})
+        path.write_text(json.dumps(receipt))
+        self.assertIn(expected, self.inspect()['blockers'])
 
     def test_startup_inputs_include_the_resolved_shell_loader_and_id(self):
         startup = delivery.inspect_startup(self.runtime)

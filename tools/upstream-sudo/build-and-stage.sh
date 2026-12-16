@@ -74,14 +74,15 @@ receipt = {'format': 1, 'layout': sys.argv[2], 'guest_execution': False,
            'signing_sha256': hashlib.sha256((build / 'signing-manifest.json').read_bytes()).hexdigest()}
 if sys.argv[2] == 'system':
     receipt['pam_policy_sha256'] = hashlib.sha256((build / 'pam-policy.json').read_bytes()).hexdigest()
+    guest = '/etc/sudo.conf'
 else:
     guest = '/opt/sudo-upstream/etc/sudo.conf'
-    path = Path(sys.argv[3]) / guest[1:]
-    metadata = path.lstat()
-    if path.resolve() != path or not stat.S_ISREG(metadata.st_mode) or stat.S_IMODE(metadata.st_mode) != 0o644:
-        raise SystemExit('The isolated build must produce a regular sudo.conf with mode 0644')
-    receipt['sudo_configuration'] = {'path': guest, 'mode': 0o644,
-        'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+path = Path(sys.argv[3]) / guest[1:]
+metadata = path.lstat()
+if path.resolve() != path or not stat.S_ISREG(metadata.st_mode) or stat.S_IMODE(metadata.st_mode) != 0o644:
+    raise SystemExit(f'The {sys.argv[2]} build must produce a regular sudo.conf with mode 0644')
+receipt['sudo_configuration'] = {'path': guest, 'mode': 0o644,
+                                 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
 (build / 'build-configuration.json').write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
 PY
 python3 "$recipe/manifest.py" verify --darling-source "$DARLING_SRC" \

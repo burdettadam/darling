@@ -255,6 +255,12 @@ def inspect(stage, runtime, build, services):
     for name, expected_mode in (('usr/bin/sudo', 0o4755), ('etc/sudoers', 0o440)):
         if name in files and files[name]['mode'] != expected_mode:
             blockers.append(f'Unexpected staged mode for /{name}: {files[name]["mode"]:o}')
+    # Check the fresh stage only. A pre-existing guest configuration is preserved.
+    staged = files.get('etc/sudo.conf', {})
+    if (staged.get('kind') != 'file' or staged.get('mode') != 0o644 or
+            configuration.get('sudo_configuration') != {
+                'path': '/etc/sudo.conf', 'mode': 0o644, 'sha256': staged.get('sha256')}):
+        blockers.append('Staged /etc/sudo.conf differs from its build receipt')
     for name in ('etc/sudo.conf', 'etc/sudoers'):
         if name in files and files[name]['mode'] & 0o022:
             blockers.append(f'Group/other writable configuration: /{name}')
