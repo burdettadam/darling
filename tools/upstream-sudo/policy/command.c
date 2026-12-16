@@ -625,13 +625,15 @@ static int same_selected_stat(const struct stat *left, const struct stat *right)
 }
 
 /* Darwin sys/attr.h packs fixed attributes in bit order on four-byte
- * boundaries. The 64-bit file ID follows five 32-bit words. */
+ * boundaries. The 64-bit file ID follows five 32-bit words, then the
+ * file group contributes its 32-bit link count. */
 static int selected_attributes_match(const char *path, int fd, const struct stat *state)
 {
     struct attrlist request = { .bitmapcount = ATTR_BIT_MAP_COUNT,
         .commonattr = ATTR_CMN_DEVID | ATTR_CMN_OWNERID | ATTR_CMN_GRPID |
-            ATTR_CMN_ACCESSMASK | ATTR_CMN_FILEID };
-    uint32_t by_path[7] = {0}, by_fd[7] = {0};
+            ATTR_CMN_ACCESSMASK | ATTR_CMN_FILEID,
+        .fileattr = ATTR_FILE_LINKCOUNT };
+    uint32_t by_path[8] = {0}, by_fd[8] = {0};
     if (getattrlist(path, &request, by_path, sizeof(by_path), 0) ||
             fgetattrlist(fd, &request, by_fd, sizeof(by_fd), 0))
         return 0;
@@ -640,7 +642,7 @@ static int selected_attributes_match(const char *path, int fd, const struct stat
     if (by_path[0] != sizeof(by_path) || memcmp(by_path, by_fd, sizeof(by_path)) ||
             by_path[1] != (uint32_t)state->st_dev || by_path[2] != state->st_uid ||
             by_path[3] != state->st_gid || (by_path[4] & 07777) != (state->st_mode & 07777) ||
-            file_id != state->st_ino) {
+            file_id != state->st_ino || by_path[7] != state->st_nlink) {
         errno = EIO;
         return 0;
     }

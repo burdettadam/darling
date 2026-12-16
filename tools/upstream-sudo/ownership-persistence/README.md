@@ -26,8 +26,8 @@ The program's explicit lower-owner arguments also allow ordinary native fixture
 controls without silently substituting native IDs in the guest runner.
 
 Before any writable open, the pathname and a read-only, no-follow descriptor
-must agree on device, inode, ownership and mode. In Darling the fixture also
-checks the same fields with `getattrlist` and `fgetattrlist`. It uses
+must agree on device, inode, ownership, mode and hard-link count. In Darling
+the fixture checks the same fields with `getattrlist` and `fgetattrlist`. It uses
 `getattrlistat` relative to the open directory for hard links. The fixed
 attribute layout follows the existing public directory test in
 [`policy/command.c`](../policy/command.c). Linux native controls exercise

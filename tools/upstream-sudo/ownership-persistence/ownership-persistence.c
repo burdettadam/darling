@@ -152,10 +152,10 @@ static void persistence(const char *path, uid_t uid, gid_t gid, bool prepare)
 
 static void report_object(const char *label, const char *view, const struct stat *status)
 {
-    printf("COPY_UP_OBJECT %s %s dev=%ju ino=%ju uid=%ju gid=%ju mode=%04o\n",
+    printf("COPY_UP_OBJECT %s %s dev=%ju ino=%ju uid=%ju gid=%ju mode=%04o links=%ju\n",
         label, view, (uintmax_t)status->st_dev, (uintmax_t)status->st_ino,
         (uintmax_t)status->st_uid, (uintmax_t)status->st_gid,
-        (unsigned)(status->st_mode & 07777));
+        (unsigned)(status->st_mode & 07777), (uintmax_t)status->st_nlink);
 }
 
 #ifdef __APPLE__
@@ -166,8 +166,9 @@ static bool attributes_match(int dir, const char *path, int fd, const char *labe
 {
     struct attrlist request = { .bitmapcount = ATTR_BIT_MAP_COUNT,
         .commonattr = ATTR_CMN_DEVID | ATTR_CMN_OWNERID | ATTR_CMN_GRPID |
-            ATTR_CMN_ACCESSMASK | ATTR_CMN_FILEID };
-    uint32_t words[7] = {0};
+            ATTR_CMN_ACCESSMASK | ATTR_CMN_FILEID,
+        .fileattr = ATTR_FILE_LINKCOUNT };
+    uint32_t words[8] = {0};
     uint64_t inode;
     const char *view = fd >= 0 ? "fgetattrlist" :
         dir == AT_FDCWD ? "getattrlist" : "getattrlistat";
@@ -189,10 +190,10 @@ static bool attributes_match(int dir, const char *path, int fd, const char *labe
     memcpy(&inode, &words[5], sizeof(inode));
     bool match = words[1] == (uint32_t)status->st_dev && inode == status->st_ino &&
         words[2] == status->st_uid && words[3] == status->st_gid &&
-        (words[4] & 07777) == (status->st_mode & 07777);
+        (words[4] & 07777) == (status->st_mode & 07777) && words[7] == status->st_nlink;
     if (report || !match)
-        printf("COPY_UP_OBJECT %s %s dev=%u ino=%ju uid=%u gid=%u mode=%04o\n",
-            label, view, words[1], (uintmax_t)inode, words[2], words[3], words[4] & 07777);
+        printf("COPY_UP_OBJECT %s %s dev=%u ino=%ju uid=%u gid=%u mode=%04o links=%u\n",
+            label, view, words[1], (uintmax_t)inode, words[2], words[3], words[4] & 07777, words[7]);
     return match;
 }
 #endif

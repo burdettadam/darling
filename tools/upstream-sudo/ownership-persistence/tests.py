@@ -153,7 +153,7 @@ class Fixture(unittest.TestCase):
                     for view in ('path', 'fd'):
                         self.assertIn(f'COPY_UP_OBJECT {label} {view} dev={info.st_dev} '
                                       f'ino={info.st_ino} uid={info.st_uid} gid={info.st_gid} '
-                                      'mode=0666', result.stdout)
+                                      f'mode=0666 links={info.st_nlink}', result.stdout)
                     self.assertEqual(path.read_bytes(), backing.LOWER)
                 self.assertFalse((self.links / 'renamed').exists())
 
