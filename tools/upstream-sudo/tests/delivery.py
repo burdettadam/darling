@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Host-only staged delivery checks. Synthetic images do not qualify a guest."""
+import contextlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -10,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 sys.dont_write_bytecode = True
@@ -300,6 +303,19 @@ class Delivery(unittest.TestCase):
         self.assertEqual(records['config_example']['sha256'], delivery.digest(staged))
         example = target / 'examples/sudo.conf'
         self.assertEqual(example.read_bytes(), config)
+        self.assertFalse((target / 'images').exists())
+        self.assertFalse((target / 'vm-inputs.json').exists())
+        vm_build = self.root / 'cli-build'
+        vm_output = self.root / 'vm'
+        self.write(vm_build, 'src/startup/mldr/mldr', b'other build', 0o755)
+        with self.assertRaisesRegex(ValueError, 'VM build loader differs'):
+            delivery.package_runtime(self.stage, self.runtime, self.build, receipt, vm_output, vm_build=vm_build)
+        self.assertFalse((vm_output / 'runtime-manifest.json').exists())
+        self.assertFalse((vm_output / 'images').exists())
+        self.assertEqual(loader.read_bytes(), b'installed loader')
+        with self.assertRaisesRegex(ValueError, 'separate'):
+            delivery.package_runtime(self.stage, self.runtime, self.build, receipt, vm_build / 'out', vm_build=vm_build)
+
         spec = importlib.util.spec_from_file_location('installed_pair', RECIPE / 'initial-macho/contract.py')
         api = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(api)
@@ -356,6 +372,25 @@ class Delivery(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'dependency changed'):
             package()
         self.assertFalse((target / 'runtime-manifest.json').exists())
+
+    def test_native_packaging_failure_preserves_json_and_withholds_manifest(self):
+        output = self.root / 'vm'
+        argv = ['delivery.py', 'inspect', '--stage', str(self.stage), '--runtime-root', str(self.runtime),
+                '--build', str(self.build), '--package-runtime', str(output), '--vm-build', str(self.build)]
+        report = io.StringIO()
+        with patch.object(sys, 'argv', argv), contextlib.redirect_stdout(report), \
+                patch.object(delivery, 'package_runtime', side_effect=RuntimeError('unresolved runtime dependency')):
+            self.assertEqual(delivery.main(), 1)
+        self.assertEqual(json.loads(report.getvalue())['blockers'],
+                         ['Runtime packaging failed: unresolved runtime dependency'])
+        self.assertFalse((output / 'runtime-manifest.json').exists())
+
+    def test_vm_build_requires_explicit_runtime_output(self):
+        result = subprocess.run([sys.executable, '-I', '-B', str(RECIPE / 'delivery.py'),
+                                 'inspect', '--vm-build', str(self.build)],
+                                capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('--vm-build requires --package-runtime', result.stderr)
 
     def test_package_output_cannot_change_inspection_inputs(self):
         receipt = self.inspect()

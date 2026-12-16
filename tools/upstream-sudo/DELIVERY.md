@@ -44,16 +44,30 @@ retain their original bytes while the checker reads their x86_64 slice.
 Use a separate invocation for stopped-prefix inspection. The job keeps
 the output local and the manifest outside the system phase seal.
 
-Packaging requires the installed \`libexec/darling\` directory and the matching
-\`share/darling/guest-metadata/core.json\` under the same prefix. Alongside the
-runtime tree, \`installed-records.json\` carries the checked libSystem and
+Packaging requires the installed `libexec/darling` directory and the matching
+`share/darling/guest-metadata/core.json` under the same prefix. Alongside the
+runtime tree, `installed-records.json` carries the checked libSystem and
 configuration parent declarations, plus references to the runtime manifest
-and an inert copy of the staged \`etc/sudo.conf\` at \`examples/sudo.conf\`.
+and an inert copy of the staged `etc/sudo.conf` at `examples/sudo.conf`.
 The same checks used by the returning test require the pinned example bytes.
-No owner is inferred from the copy. The package excludes both programs,
+No owner is inferred from the copy. The default package excludes both programs,
 sudoers policy and dynamically loaded plugins. It does not select a guest
 filesystem, authorize a launch or qualify the replacement. The managed VM
 still requires its own source-bound core and pinned example.
+
+For a disposable Linux VM, add `--vm-build "$SUDO_DARLING_EXPERIMENT/darling-build"`
+to the same `inspect --package-runtime` command. Use the trusted build tree
+that produced the installed CLI. This optional mode needs `patchelf` and
+uses the managed VM packager to inspect the native build with `ldd` and set
+the interpreter and RPATH on a private loader copy. The VM provider must
+supply the libraries from `native-runtime.json` under `/opt/composefs-runtime`.
+
+The two signed stage programs are copied byte for byte under `images/usr/`
+as mode 0444 data outside the runtime. `vm-inputs.json` records their hashes,
+the three loader stages and the references to the native libraries, installed
+records and runtime manifest. Check the final `runtime-manifest.json` before
+using any output. The inputs confer no guest admission, installation authority
+or permission to activate privileges.
 
 Before building a system stage, inspect the commands that start the
 existing guest prefix with the following host-only check.

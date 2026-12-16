@@ -5,6 +5,7 @@ All commands run on the host and leave the supplied runtime unchanged.
 The receipt always leaves runtime unqualified.
 """
 import argparse
+import contextlib
 import hashlib
 import importlib.util
 import json
@@ -14,6 +15,7 @@ import posixpath
 import shutil
 import stat
 import struct
+import subprocess
 import sys
 import tempfile
 
@@ -343,11 +345,53 @@ def inspect(stage, runtime, build, services):
     return receipt
 
 
-def package_runtime(stage, runtime, build, receipt, output):
+def package_vm_inputs(macho, vm_build, prefix, output, images, loader_hash):
+    """Use the managed VM loader layout without modifying installed files."""
+    api = macho.contract
+    built = vm_build / 'src/startup/mldr/mldr'
+    tree = output / 'runtime'
+    loader = tree / api.MLDR
+    # Check the original before the native packager inspects its dependencies.
+    if (prefix.name != 'usr' or built.resolve(strict=True) != built or
+            api.reference(api.read_regular(built))['sha256'] != loader_hash):
+        raise ValueError('VM build loader differs from the installed CLI')
+    for name, raw in images.items():
+        signature, _ = macho.macho_sections(x86_64_slice(raw, name))
+        if signature is None:
+            raise ValueError('Missing program signature: ' + name)
+    tool = shutil.which('patchelf', path=macho.ENVIRONMENT['PATH'])
+    if not tool:
+        raise ValueError('VM runtime packaging requires patchelf')
+    loader.chmod(0o755)  # patchelf writes only this private copy.
+    try:
+        with (output / 'packaging.log').open('x') as log, contextlib.redirect_stdout(log):
+            native, stages, _ = macho.package_loader(vm_build, prefix.parent, tree, output,
+                                                      tool, macho.Commands(output))
+    finally:
+        loader.chmod(0o555)
+    if stages['built']['sha256'] != loader_hash:
+        raise ValueError('VM build loader changed during packaging')
+    # Only inert bytes cross this boundary. Never copy owner or set-ID bits.
+    programs = {}
+    for name, raw in images.items():
+        path = output / 'images' / api.relative_name(name[1:])
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        programs[name] = macho.write_raw(path, raw, api.MAX_FILE)
+        path.chmod(0o444)
+    return {'images': programs, 'mldr_stages': stages,
+            'native_runtime': macho.write(output / 'native-runtime.json', native),
+            'guest_execution': False, 'replacement_qualified': False}
+
+
+def package_runtime(stage, runtime, build, receipt, output, *, vm_build=None):
     """Build an ordinary, non-activated loader tree from the inspected system stage."""
     if receipt['blockers']:
         raise ValueError('Cannot package an incomplete delivery')
-    if any(output.resolve().is_relative_to(root.resolve()) for root in (stage, runtime, build)):
+    sources = [stage, runtime, build]
+    if vm_build is not None:
+        vm_build = vm_build.resolve(strict=True)
+        sources.append(vm_build)
+    if any(output.resolve().is_relative_to(root.resolve()) for root in sources):
         raise ValueError('Runtime output must be separate from the inputs')
     spec = importlib.util.spec_from_file_location(
         'delivery_macho', Path(__file__).resolve().parent / 'initial-macho/build.py')
@@ -393,16 +437,20 @@ def package_runtime(stage, runtime, build, receipt, output):
                 resolved != item['path'] or api.reference(raw)['sha256'] != item['sha256']):
             raise ValueError('Inspected dependency changed: ' + name)
         if name in programs:
+            if source != 'stage' or resolved != name or receipt['files'][name[1:]]['sha256'] != item['sha256']:
+                raise ValueError('Expected the signed stage program: ' + name)
             images[name] = raw
         else:
             install(name, raw, 0o444)
+    prefix = runtime.parent.parent
+    if runtime != prefix / 'libexec/darling':
+        raise ValueError('Runtime packaging requires the installed libexec/darling tree')
+    if vm_build is not None:
+        vm = package_vm_inputs(macho, vm_build, prefix, output, images, loader_hash)
     manifest = api.tree_manifest(tree)
     macho.check_returning_libraries(tree, manifest, *(images[name] for name in programs),
                                     select_slice=x86_64_slice)
     # Keep the real install records and inert config outside the loader tree.
-    prefix = runtime.parent.parent
-    if runtime != prefix / 'libexec/darling':
-        raise ValueError('Runtime packaging requires the installed libexec/darling tree')
     expected = receipt['build_configuration']['sudo_configuration']
     config, resolved = resolve_in_root(stage, expected['path'])
     if resolved != expected['path'] or stat.S_IMODE(config.lstat().st_mode) != expected['mode']:
@@ -419,6 +467,10 @@ def package_runtime(stage, runtime, build, receipt, output):
     record_path = output / 'installed-records.json'
     macho.write(record_path, records)
     api.installed_inputs(json.loads(api.read_regular(record_path, api.MAX_RECEIPT)), manifest, tree, example)
+    if vm_build is not None:
+        vm['installed_records'] = api.reference(api.read_regular(record_path, api.MAX_RECEIPT))
+        vm['runtime_manifest'] = records['runtime_manifest']
+        macho.write(output / 'vm-inputs.json', vm)
     macho.write(output / 'runtime-manifest.json', manifest)
 
 
@@ -680,7 +732,11 @@ def main():
     parser.add_argument('--pam-service', action='append', default=[])
     mode.add_argument('--package-runtime', type=Path,
                       help='package verified program dependencies in a new private directory')
+    parser.add_argument('--vm-build', type=Path,
+                        help='prepare a VM copy using the matching trusted CLI build directory')
     args = parser.parse_args()
+    if args.vm_build and not args.package_runtime:
+        parser.error('--vm-build requires --package-runtime')
     if args.package_runtime and args.command != 'inspect':
         parser.error('--package-runtime requires a system delivery inspection')
     if args.copied_runtime_root:
@@ -709,8 +765,8 @@ def main():
     if args.package_runtime and not receipt['blockers']:
         try:
             package_runtime(args.stage.resolve(), args.runtime_root.resolve(), args.build.resolve(),
-                            receipt, args.package_runtime)
-        except (OSError, ValueError, KeyError, TypeError, struct.error) as error:
+                            receipt, args.package_runtime, vm_build=args.vm_build)
+        except (OSError, ValueError, KeyError, TypeError, struct.error, RuntimeError, subprocess.SubprocessError) as error:
             receipt['blockers'].append(f'Runtime packaging failed: {error}')
     print(json.dumps(receipt, indent=2, sort_keys=True))
     return int(bool(receipt.get('blockers')))
