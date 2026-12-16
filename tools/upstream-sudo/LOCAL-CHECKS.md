@@ -16,6 +16,11 @@ markers. The fast workflow uses the existing approval environment and a separate
 concurrency group. It cannot qualify a guest run. Keep the native observer
 and full VM checks for changes that need them.
 
+Use `[ci sudo-host]` on the same branch for the standalone sudo recipe tests.
+Combine it with `[ci exec-fast]` to run both jobs independently. This checks
+the host fixtures without a complete CLI build. Both integration layouts
+still run their full suites, including input verification and staging.
+
 Full validation installs build dependencies directly from `debian/control`
 using APT and checks them with `dpkg-checkbuilddeps`. Fetching the recursive
 source tree overlaps installation once Git LFS is available. Four workers update disjoint batches of top-level

@@ -38,3 +38,35 @@ jobs:
           echo "::$token::"
           echo "Host checks only at $GITHUB_SHA. No guest validation." >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+
+  sudo-host:
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/work/sudo-managed-exec' &&
+      github.event_name == 'push' &&
+      contains(github.event.head_commit.message, '[ci sudo-host]')
+    environment: ci-approval
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    concurrency:
+      group: sudo-host-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Run standalone sudo recipe tests
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          build="$RUNNER_TEMP/sudo-host"
+          cmake -S tools/upstream-sudo -B "$build" -DUPSTREAM_SUDO_BUILD_TEST=OFF
+          token=$(cat /proc/sys/kernel/random/uuid)
+          echo "::stop-commands::$token"
+          status=0
+          ctest --test-dir "$build" --parallel 4 --no-tests=error --output-on-failure || status=$?
+          echo "::$token::"
+          echo "Standalone host tests only at $GITHUB_SHA. Guest qualification requires integration." >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
