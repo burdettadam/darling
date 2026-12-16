@@ -154,7 +154,16 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
         if installed is None:
             continue
         require(replacement_image is not None, 'installed file requires the replacement profile')
-        rows, raw = installed
+        rows, payload = installed
+        files = [row['path'] for row in rows if row['type'] == 'file']
+        if upstream and installed is installed_library:
+            require(isinstance(payload, dict) and set(payload) == set(files) and
+                    all(isinstance(raw, bytes) and raw for raw in payload.values()),
+                    'installed startup images differ from their declarations')
+            data = payload
+        else:
+            require(len(files) == 1 and isinstance(payload, bytes), 'expected a single installed file')
+            data = {files[0]: payload}
         catalogs['core'].extend(rows)
         for entry in rows:
             name = entry['path']
@@ -165,6 +174,7 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
             if entry['type'] == 'symlink':
                 expected[name]['target'] = entry['target']
             elif entry['type'] == 'file':
+                raw = data[name]
                 contents[name] = raw
                 expected[name].update(size=len(raw), sha256=sha256(raw), sample_reads=erofs.samples(raw))
     if generation == 'b':

@@ -51,9 +51,10 @@ class AuthoredPolicy(unittest.TestCase):
         parents = [fixture.shared.spec.entry('etc', 'symlink', 0, 0, '0777', target='private/etc'),
                    fixture.shared.spec.entry('private/etc', 'directory', 0, 0, '0755')]
         config = api.installed_config(parents, (api.HERE / api.CONFIG_EXAMPLE).read_bytes())
-        rows = [fixture.shared.spec.entry(p, 'file' if p == api.SYSTEM_LIBRARY else 'directory', 0, 0, '0755')
-                for p in api.SYSTEM_PATHS]
-        library = (rows + [api.PARSER_DIRECTORY], b'library')
+        rows = [fixture.shared.spec.entry(p, 'file' if p in api.STARTUP_IMAGES else 'directory', 0, 0, '0755')
+                for p in api.STARTUP_PATHS]
+        images = {name: name.encode() for name in api.STARTUP_IMAGES}
+        library = (rows + [api.PARSER_DIRECTORY], images)
         with self.assertRaises(ValueError):
             fixture.authored(b'task', 'a', **profile, installed_library=library, installed_config=config)
         sample = b'# ordinary file fixture\n'
@@ -62,6 +63,10 @@ class AuthoredPolicy(unittest.TestCase):
         for generation in ('a', 'b'):
             policy, contents, expected = fixture.authored(b'task', generation, **profile,
                 installed_library=library, installed_config=config, installed_policy=distribution)
+            for name, raw in images.items():
+                self.assertEqual(contents[name], raw)
+                self.assertEqual(expected[name]['native_mode'], '0444')
+                self.assertEqual(expected[name]['guest_mode'], '0755')
             self.assertEqual(contents['private/etc/sudoers'], sample)
             for path, guest, native in (('private/etc/sudoers', '0440', '0444'),
                                         ('private/etc/sudoers.d', '0750', '0555')):
@@ -82,11 +87,14 @@ class AuthoredPolicy(unittest.TestCase):
         self.assertNotIn('bin/replacement', expected)
         self.assertNotIn('usr/bin/sudo', expected)
         version = dict(profile, visudo_parser=False, sudo_version=True, installed_config=config,
-                       installed_policy=distribution, installed_library=(rows + [api.SUDO_DIRECTORY], b'library'))
+                       installed_policy=distribution, installed_library=(rows + [api.SUDO_DIRECTORY], images))
         _, program, view = fixture.authored(b'task', 'a', **version)
         self.assertNotIn('usr/sbin/visudo', view)
         self.assertNotIn('bin/replacement', view)
         self.assertEqual(program['usr/bin/sudo'], image)
+        for bad in ({api.SYSTEM_LIBRARY: b'library'}, dict(images, extra=b'unexpected')):
+            with self.assertRaisesRegex(ValueError, 'installed startup images'):
+                fixture.authored(b'task', 'a', **dict(version, installed_library=(rows + [api.SUDO_DIRECTORY], bad)))
         entry = view['usr/bin/sudo']
         self.assertEqual((entry['guest_uid'], entry['guest_gid'], entry['guest_mode'], entry['native_mode']),
                          (501, 502, '0755', '0555'))

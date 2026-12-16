@@ -18,6 +18,10 @@ PAYLOAD = Path('/opt/initial-macho')
 MLDR = 'usr/libexec/darling/mldr'
 SYSTEM_LIBRARY = 'usr/lib/libSystem.B.dylib'
 SYSTEM_PATHS = ('usr', 'usr/lib', SYSTEM_LIBRARY)
+DYLD = 'usr/lib/dyld'
+KERNEL_LIBRARY = 'usr/lib/system/libsystem_kernel.dylib'
+STARTUP_IMAGES = (SYSTEM_LIBRARY, DYLD, KERNEL_LIBRARY)
+STARTUP_PATHS = tuple(sorted((*SYSTEM_PATHS, DYLD, 'usr/lib/system', KERNEL_LIBRARY)))
 CONFIG_PARENTS = ('etc', 'private/etc')
 CONFIG_EXAMPLE = 'examples/sudo.conf'
 POLICY_COPY = 'sudoers.dist'
@@ -49,7 +53,7 @@ USER_EXEC_OUTPUT = (
     'MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1',
     'MACH_USER_EXEC_POST same_pid=1 argv=1 environment=1 uid=503 gid=504 groups=0 tainted=1',
     REPLACEMENT_OUTPUT[2])
-PARSER_OUTPUT = (USER_EXEC_OUTPUT[0] + ' metadata=1 denied=1 library=1', 'stdin: parsed OK')
+PARSER_OUTPUT = (USER_EXEC_OUTPUT[0] + ' metadata=1 denied=1 library=1 startup_images=3', 'stdin: parsed OK')
 RETURNING_EXEC_OUTPUT = (REPLACEMENT_OUTPUT[0],
     'MACH_ORDINARY_EXEC_RETURN errno=E2BIG same_pid=1 ids=1 taint_clear=1 streams=1',
     *REPLACEMENT_OUTPUT[1:])
@@ -111,15 +115,36 @@ def replacement_target_profile(*, closed_stderr=False, user_exec=False):
     return result
 
 
-def installed_library(rows, raw, expected):
-    """Accept just the fixed core declarations and the manifest-bound file."""
-    required = [{'path': path, 'type': 'file' if path == SYSTEM_LIBRARY else 'directory',
-                 'uid': 0, 'gid': 0, 'mode': '0755'} for path in SYSTEM_PATHS]
+def check_installed_rows(rows, paths):
+    required = [{'path': path, 'type': 'file' if path in STARTUP_IMAGES else 'directory',
+                 'uid': 0, 'gid': 0, 'mode': '0755'} for path in paths]
     # Serialized comparison distinguishes a boolean or floating-point ID from zero.
     require(encoded(rows) == encoded(required), 'installed core ownership declarations differ')
+
+
+def installed_library(rows, raw, expected):
+    """Accept just the fixed core declarations and the manifest-bound file."""
+    check_installed_rows(rows, SYSTEM_PATHS)
     require(isinstance(raw, bytes) and 0 < len(raw) <= MAX_FILE and reference(raw) == expected,
             'installed library differs from the bound runtime')
     return rows, raw
+
+
+def installed_images(rows, manifest, runtime, *, application):
+    """Use the same verified bytes for loader packaging and the recorded filesystem."""
+    if not application:
+        name = SYSTEM_LIBRARY
+        record = manifest['entries'][name]
+        return installed_library(rows, read_regular(runtime / name), {k: record[k] for k in ('bytes', 'sha256')})
+    check_installed_rows(rows, STARTUP_PATHS)
+    images = {}
+    for name in STARTUP_IMAGES:
+        raw = read_regular(runtime / name)
+        record = manifest['entries'][name]
+        require(raw and reference(raw) == {k: record[k] for k in ('bytes', 'sha256')},
+                'installed image differs from the bound runtime: ' + name)
+        images[name] = raw
+    return rows, images
 
 
 def installed_policy(raw):
@@ -143,13 +168,12 @@ def installed_config(parents, raw):
 
 
 def installed_inputs(records, manifest, runtime, example, *, parser=False, sudo_version=False):
-    """Join an already checked runtime to its installed library and inert example."""
+    """Join an already checked runtime to its installed images and inert example."""
     require(isinstance(records, dict), 'invalid installation records')
     validate_reference(records.get('runtime_manifest'), MAX_INVENTORY)
     require(records['runtime_manifest'] == reference(encoded(manifest)), 'installed runtime manifest differs')
-    record = manifest['entries'][SYSTEM_LIBRARY]
-    library = installed_library(records.get('installed_library'), read_regular(runtime / SYSTEM_LIBRARY),
-                                {k: record[k] for k in ('bytes', 'sha256')})
+    library = installed_images(records.get('installed_library'), manifest, runtime,
+                               application=parser or sudo_version)
     sample = read_regular(example, 8192)
     require(reference(sample) == records.get('config_example'), 'returning configuration example changed')
     if parser or sudo_version:
@@ -388,8 +412,7 @@ def validate_manifest(value):
             else:
                 require(set(row) == {'kind', 'mode'}, 'invalid runtime directory fields')
     require(total == value['bytes'] and total <= MAX_RUNTIME, 'runtime byte count differs')
-    for name in (MLDR, 'usr/lib/dyld', 'usr/lib/libSystem.B.dylib',
-                 'usr/lib/system/libsystem_kernel.dylib'):
+    for name in (MLDR, *STARTUP_IMAGES):
         require(entries.get(name, {}).get('kind') == 'file', 'required runtime image is absent: ' + name)
     return value
 

@@ -1605,6 +1605,30 @@ class PayloadControls(unittest.TestCase):
 
 
 class InstalledCliControls(unittest.TestCase):
+    def test_startup_images_require_exact_installed_rows_and_runtime_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runtime = Path(tmp)
+            entries = {}
+            images = {name: name.encode() for name in c.STARTUP_IMAGES}
+            for name, raw in images.items():
+                path = runtime / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+                entries[name] = dict(kind='file', **c.reference(raw))
+            rows = [dict(path=name, type='file' if name in images else 'directory',
+                         uid=0, gid=0, mode='0755') for name in c.STARTUP_PATHS]
+            manifest = {'entries': entries}
+            self.assertEqual(c.installed_images(rows, manifest, runtime, application=True), (rows, images))
+            for bad in (rows[:-1], rows + [rows[-1]], [dict(rows[0], uid=False), *rows[1:]]):
+                with self.assertRaisesRegex(ValueError, 'ownership declarations'):
+                    c.installed_images(bad, manifest, runtime, application=True)
+            for name in images:
+                with self.subTest(path=name):
+                    (runtime / name).write_bytes(b'changed')
+                    with self.assertRaisesRegex(ValueError, 'installed image differs'):
+                        c.installed_images(rows, manifest, runtime, application=True)
+                    (runtime / name).write_bytes(images[name])
+
     def test_generation_and_inspected_bytes_must_match(self):
         build = load('cli_build_controls', HERE / 'build.py')
         producer = load('cli_test_producer', HERE.parents[2] / 'cmake/guest-metadata-payloads.py')

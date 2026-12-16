@@ -1791,7 +1791,10 @@ static int replacement_failure(const char *step)
 #error The sudo version diagnostic requires its own ordinary user profile
 #endif
 #if defined(DARLING_POLICY_VISUDO_PARSER) || defined(DARLING_POLICY_SUDO_VERSION) || defined(DARLING_POLICY_RETURNING_EXEC)
-static int check_recorded_file(const char *path, uid_t uid, gid_t gid, mode_t mode, struct stat *identity)
+#include <mach-o/loader.h>
+
+static int check_recorded_file(const char *path, uid_t uid, gid_t gid, mode_t mode,
+        unsigned image_kind, struct stat *identity)
 {
     int file = open(path, O_RDONLY | O_CLOEXEC);
     if (file < 0)
@@ -1807,6 +1810,17 @@ static int check_recorded_file(const char *path, uid_t uid, gid_t gid, mode_t mo
         failure = "recorded identity and ownership";
     } else if (!selected_attributes_match(path, file, &pathname))
         failure = "recorded file attributes";
+    if (!failure && image_kind) {
+        struct mach_header_64 header;
+        ssize_t count = pread(file, &header, sizeof(header), 0);
+        if (count < 0)
+            failure = "read installed Mach-O header";
+        else if (count != (ssize_t)sizeof(header) || header.magic != MH_MAGIC_64 ||
+                header.cputype != CPU_TYPE_X86_64 || header.filetype != image_kind) {
+            errno = ENOEXEC;
+            failure = "installed Mach-O header";
+        }
+    }
     int saved = errno;
     if (close(file) && !failure)
         return replacement_failure("close metadata fixture");
@@ -1835,7 +1849,9 @@ static int check_installed_paths(void)
         {"/etc/sudoers.d", "/private/etc/sudoers.d", S_IFDIR | 0750, 0},
     };
     struct stat logical, physical;
-    if (check_recorded_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, &logical))
+    if (check_recorded_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, MH_DYLIB, &logical) ||
+            check_recorded_file("/usr/lib/dyld", 0, 0, 0755, MH_DYLINKER, &logical) ||
+            check_recorded_file("/usr/lib/system/libsystem_kernel.dylib", 0, 0, 0755, MH_DYLIB, &logical))
         return 1;
     for (size_t i = 0; i < sizeof(paths) / sizeof(paths[0]); ++i) {
         if (stat(paths[i].logical, &logical) || stat(paths[i].physical, &physical))
@@ -1917,9 +1933,9 @@ static int ordinary_replacement_command(int closed_stderr)
         errno = EIO;
         return replacement_failure("ordinary version image metadata");
     }
-    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 non_setid=1";
+    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=3 non_setid=1";
 #elif defined(DARLING_POLICY_VISUDO_PARSER)
-    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1";
+    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=3";
 #else
     const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1";
 #endif
@@ -1963,9 +1979,9 @@ static int ordinary_replacement_returning_exec_command(void)
         return replacement_failure("returning-exec initial input");
     /* Compare the installed pair against the distinct synthetic owner. */
     struct stat control, library, example;
-    if (check_recorded_file("/private/config", 999, 888, 0, &control) ||
-            check_recorded_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, &library) ||
-            check_recorded_file("/etc/sudo.conf", 0, 0, 0644, &example))
+    if (check_recorded_file("/private/config", 999, 888, 0, 0, &control) ||
+            check_recorded_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, 0, &library) ||
+            check_recorded_file("/etc/sudo.conf", 0, 0, 0644, 0, &example))
         return 1;
     if (library.st_ino == control.st_ino || example.st_ino == control.st_ino ||
             library.st_ino == example.st_ino) {
@@ -2021,13 +2037,13 @@ static int ordinary_replacement_returning_exec_command(void)
     /* A returning exec must retain the same filesystem view. Reopen the
      * example by its physical name to exercise the installed /etc alias. */
     struct stat current;
-    if (check_recorded_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, &current))
+    if (check_recorded_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, 0, &current))
         return 1;
     if (!same_selected_stat(&library, &current)) {
         errno = EIO;
         return replacement_failure("returning-exec installed library changed");
     }
-    if (check_recorded_file("/private/etc/sudo.conf", 0, 0, 0644, &current))
+    if (check_recorded_file("/private/etc/sudo.conf", 0, 0, 0644, 0, &current))
         return 1;
     if (!same_selected_stat(&example, &current)) {
         errno = EIO;

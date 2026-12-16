@@ -442,12 +442,9 @@ def installed_records(prefix, manifest, sample, *, parser=False, sudo_version=Fa
             isinstance(core.get('entries'), list) and
             all(isinstance(row, dict) and isinstance(row.get('path'), str) for row in core['entries']),
             'expected installed core declarations')
-    rows = sorted((e for e in core['entries'] if e['path'] in contract.SYSTEM_PATHS),
-                  key=lambda e: e['path'])
-    name = contract.SYSTEM_LIBRARY
-    raw = contract.read_regular(prefix / 'libexec/darling' / name)
-    record = manifest['entries'][name]
-    contract.installed_library(rows, raw, {k: record[k] for k in ('bytes', 'sha256')})
+    paths = contract.STARTUP_PATHS if parser or sudo_version else contract.SYSTEM_PATHS
+    rows = sorted((e for e in core['entries'] if e['path'] in paths), key=lambda e: e['path'])
+    contract.installed_images(rows, manifest, prefix / 'libexec/darling', application=parser or sudo_version)
     parents = sorted((e for e in core['entries'] if e['path'] in contract.CONFIG_PARENTS),
                      key=lambda e: e['path'])
     contract.installed_config(parents, sample)
@@ -789,8 +786,8 @@ def main():
         # accidentally collecting a pre-existing host installation.
         for built, installed in (
             ('src/startup/mldr/mldr', contract.MLDR),
-            ('src/external/dyld/dyld', 'usr/lib/dyld'),
-            ('src/external/xnu/darling/src/libsystem_kernel/libsystem_kernel.dylib', 'usr/lib/system/libsystem_kernel.dylib')):
+            ('src/external/dyld/dyld', contract.DYLD),
+            ('src/external/xnu/darling/src/libsystem_kernel/libsystem_kernel.dylib', contract.KERNEL_LIBRARY)):
             require(native.regular(build / built) == native.regular(stage / 'usr/libexec/darling' / installed),
                     'installed runtime does not equal source-built image: ' + installed)
         probe = work / 'probe'; (probe / 'toolchain').mkdir(parents=True)
