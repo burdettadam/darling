@@ -57,9 +57,10 @@ VM input downloads, the authority fixture build and the native Server build
 overlap. Both kernel packages download concurrently after verification of
 the signed checksum list. Each file must match its digest. All three tasks
 must succeed before the fixture runs or VM staging begins.
-While Cargo builds the probe and mount helper, the controller verifies the
-Server and stages the selected Mach-O files. Runtime library collection waits
-for both tasks to finish successfully.
+Cargo starts the probe and mount helper after the authority compiler exits.
+It can overlap the remaining Server build, downloads and native verification.
+All workers finish before VM preparation. Runtime library collection requires
+both the Cargo outputs and the checked native files.
 
 On runners with less than 48 GiB free before setup,
 it retains the Android and .NET cleanup step. The VM's existing free-space

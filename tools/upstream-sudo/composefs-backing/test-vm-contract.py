@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check the native/authority VM boundary without launching a VM or changing mounts."""
+from concurrent.futures import ThreadPoolExecutor
 import copy
 import hashlib
 import importlib.util
@@ -428,8 +429,16 @@ class ContractTests(unittest.TestCase):
                 work = Path(tmp)
                 commands = api.shared.Commands(work)
                 barrier = threading.Barrier(3, timeout=5)
+                authority_done = threading.Event()
+                probe_started = threading.Event()
+                def probe():
+                    self.assertTrue(authority_done.is_set())
+                    probe_started.set()
+                    return 'built'
                 def download(directory, recorder, pins):
                     barrier.wait()
+                    if not failure:
+                        self.assertTrue(probe_started.wait(5))
                     recorder.run('download model', ['/bin/echo', 'verified'], 3)
                     if failure == 'download':
                         raise ValueError('download refused')
@@ -439,16 +448,26 @@ class ContractTests(unittest.TestCase):
                     def step(label, *args, **kwargs):
                         if label != 'download model':
                             barrier.wait()
-                        return run(label, *args, **kwargs)
+                        if not failure and label.startswith('build actual native Server'):
+                            self.assertTrue(probe_started.wait(5))
+                        result = run(label, *args, **kwargs)
+                        if label.startswith('compile production-linked'):
+                            authority_done.set()
+                        return result
                     with patch.object(api.shared, 'download_inputs', download), patch.object(commands, 'run', step):
-                        return api.build_server_and_download(work, commands, {'model': True},
-                            ['/bin/false' if failure == 'build' else '/bin/true'],
-                            ['/bin/false' if failure == 'authority' else '/bin/true'])
+                        with ThreadPoolExecutor(max_workers=3) as pool:
+                            inputs, future = api.build_server_and_download(pool, work, commands, {'model': True},
+                                ['/bin/false' if failure == 'build' else '/bin/true'],
+                                ['/bin/false' if failure == 'authority' else '/bin/true'], probe)
+                            self.assertEqual(future.result(), 'built')
+                            return inputs
                 if failure:
                     with self.assertRaisesRegex(ValueError, 'download refused' if failure == 'download' else 'returned 1'):
                         build_and_join()
                 else:
                     self.assertEqual(build_and_join(), {'model': True})
+                if failure == 'authority':
+                    self.assertFalse(probe_started.is_set())
                 self.assertEqual(len({r['stdout'] for r in commands.receipts}), 3)
                 self.assertTrue(all(r['process_reaped'] for r in commands.receipts))
 
@@ -472,10 +491,10 @@ class ContractTests(unittest.TestCase):
                 initial.make_binding.return_value = {'root_commit': 'other' if failure == 'commit' else 'root',
                                                      'server_commit': 'server'}
                 initial.runtime_loader.return_value = work / 'loader'
-                with patch.object(api, 'compile_probe', probe), patch.object(api, 'verify_server_build', verify), \
+                with ThreadPoolExecutor(max_workers=1) as pool, patch.object(api, 'verify_server_build', verify), \
                         patch.object(api, 'initial_macho_api', return_value=initial), \
                         patch.object(api, 'pack_runtime', return_value=({}, 'ldd')) as pack:
-                    args = (work, work, None, {}, consumer, {}, work / 'core', 'root')
+                    args = (work, work, None, consumer, {}, work / 'core', 'root', pool.submit(probe))
                     if failure:
                         with self.assertRaisesRegex(ValueError, 'different source commits' if failure == 'commit'
                                                     else failure + ' failed'):

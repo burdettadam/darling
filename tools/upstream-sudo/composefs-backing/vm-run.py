@@ -2,7 +2,7 @@
 """Run the bounded Composefs investigation using the frozen EROFS VM transport."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from functools import lru_cache
+from functools import lru_cache, partial
 import hashlib
 import importlib.util
 import json
@@ -878,30 +878,25 @@ def compile_probe(checkout, work, commands, tools, consumer):
     return build, sha256(binary)
 
 
-def build_runtime(checkout, work, commands, tools, consumer, server_sources, initial_core, commit):
+def build_runtime(checkout, work, commands, consumer, server_sources, initial_core, commit, probe):
     server_binding = initial_binding = None
     additional = (consumer,) if consumer is not None else ()
     if server_sources is None:
         require(initial_core is None, 'initial Mach-O build needs Server sources')
-        build, probe_hash = compile_probe(checkout, work, commands, tools, consumer)
     else:
-        # Cargo uses its own source and output directories. Verify and stage
-        # native files on the main thread, then join before packing libraries.
-        with ThreadPoolExecutor(max_workers=1) as pool:
-            probe = pool.submit(compile_probe, checkout, work, commands, tools, consumer)
-            server_binding = verify_server_build(checkout, work, server_sources, initial_macho=initial_core is not None)
-            additional += tuple(work / SERVER_PAYLOAD / name for name in SERVER_BINARIES)
-            if initial_core is not None:
-                initial_api = initial_macho_api()
-                initial_binding = initial_api.make_binding(initial_core, work / SERVER_PAYLOAD)
-                require(initial_binding['root_commit'] == commit and
-                        initial_binding['server_commit'] == server_binding['server_commit'],
-                        'initial Mach-O build selected different source commits')
-                initial_api.stage_payload(initial_binding, initial_core, work / SERVER_PAYLOAD,
-                                          work / INITIAL_MACHO_PAYLOAD)
-                additional += (work / SERVER_PAYLOAD / 'initial-macho-test',
-                               initial_api.runtime_loader(initial_binding, initial_core))
-            build, probe_hash = probe.result()
+        server_binding = verify_server_build(checkout, work, server_sources, initial_macho=initial_core is not None)
+        additional += tuple(work / SERVER_PAYLOAD / name for name in SERVER_BINARIES)
+        if initial_core is not None:
+            initial_api = initial_macho_api()
+            initial_binding = initial_api.make_binding(initial_core, work / SERVER_PAYLOAD)
+            require(initial_binding['root_commit'] == commit and
+                    initial_binding['server_commit'] == server_binding['server_commit'],
+                    'initial Mach-O build selected different source commits')
+            initial_api.stage_payload(initial_binding, initial_core, work / SERVER_PAYLOAD,
+                                      work / INITIAL_MACHO_PAYLOAD)
+            additional += (work / SERVER_PAYLOAD / 'initial-macho-test',
+                           initial_api.runtime_loader(initial_binding, initial_core))
+    build, probe_hash = probe.result()
     inventory, build['runtime_ldd_sha256'] = pack_runtime(work / 'composefs-probe', work, commands, additional)
     write_json(work / 'build-report.json', build)
     return build, inventory, probe_hash, server_binding, initial_binding
@@ -1153,16 +1148,15 @@ def compile_authority(commands, command):
     commands.run('compile production-linked Composefs authority fixture on host', command, 180)
 
 
-def build_server_and_download(work, commands, pins, server_command, authority_command):
-    # The serial authority compiler uses a private temporary directory and
-    # writes only the consumer. Join all three tasks before running it,
-    # inspecting either build or staging any VM inputs.
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        downloads = pool.submit(shared.download_inputs, work, commands, pins)
-        authority = pool.submit(compile_authority, commands, authority_command)
-        commands.run('build actual native Server and startup fixture on host', server_command, 920)
-        authority.result()
-        return downloads.result()
+def build_server_and_download(pool, work, commands, pins, server_command, authority_command, build_probe):
+    downloads = pool.submit(shared.download_inputs, work, commands, pins)
+    server = pool.submit(commands.run, 'build actual native Server and startup fixture on host', server_command, 920)
+    compile_authority(commands, authority_command)
+    # Cargo has private inputs and outputs. Start it once the authority
+    # compiler exits, without waiting for the Server or a slow kernel mirror.
+    probe = pool.submit(build_probe)
+    server.result()
+    return downloads.result(), probe
 
 
 def run(args):
@@ -1240,16 +1234,24 @@ def run(args):
                  '--output', str(work / SERVER_PAYLOAD)]
             if initial_mode:
                 server_command.append('--initial-macho')
-            report['upstream_inputs'] = build_server_and_download(work, commands, pins, server_command,
-                                                                  authority_command)
-        elif authority_mode:
-            compile_authority(commands, authority_command)
-        if authority_mode:
-            commands.run('ordinary Composefs capture refusal control', [str(consumer), '--ordinary-refusal'], 15)
-            require(authority_api.source_identity(checkout) == authority_before,
-                    'authority source changed during compilation')
-        build, runtime, probe_hash, server_binding, initial_binding = build_runtime(
-            checkout, work, commands, tools_before, consumer, server_sources, initial_core, commit)
+
+        # Join every worker on failure as well as success. Downloads and both
+        # native builds must pass before the control runs or staging begins.
+        build_probe = partial(compile_probe, checkout, work, commands, tools_before, consumer)
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            if server_mode:
+                report['upstream_inputs'], probe = build_server_and_download(
+                    pool, work, commands, pins, server_command, authority_command, build_probe)
+            elif authority_mode:
+                compile_authority(commands, authority_command)
+            if authority_mode:
+                commands.run('ordinary Composefs capture refusal control', [str(consumer), '--ordinary-refusal'], 15)
+                require(authority_api.source_identity(checkout) == authority_before,
+                        'authority source changed during compilation')
+            if not server_mode:
+                probe = pool.submit(build_probe)
+            build, runtime, probe_hash, server_binding, initial_binding = build_runtime(
+                checkout, work, commands, consumer, server_sources, initial_core, commit, probe)
         if initial_mode:
             timeouts = execution_timeouts(initial_macho=True, retained_memory=retained_mode,
                 ordinary_replacement=initial_binding.get('ordinary_replacement', False),
