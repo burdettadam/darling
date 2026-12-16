@@ -15,8 +15,8 @@
  * along with Darling.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-// Host-side test of the apple vector mldr puts on the initial stack of a
-// 64-bit arm64 process (stack.c). It checks that:
+// Host-side test of the apple vector mldr puts on the initial stack (stack.c).
+// On x86_64, check all four fixed entries and the terminator. On arm64, check that:
 // - "ptrauth_disabled=1" is present exactly when mldr turned the PAC keys off;
 // - the optional entries ("darling_rseq_cpu_offset=" and "ptrauth_disabled=1")
 //   are packed, so that the absence of the first does not hide the second
@@ -24,7 +24,6 @@
 // - the vector has exactly the expected entries (5 fixed ones plus each present
 //   optional one), no duplicate, and a NULL right after the last; the stack is
 //   pre-filled with 0xAA so that a missing string NUL or vector NULL shows.
-// The apple vector only has these entries on arm64; elsewhere the test skips.
 #ifndef _GNU_SOURCE
 #define _GNU_SOURCE
 #endif
@@ -144,10 +143,22 @@ static size_t build_apple_vector(bool have_rseq, bool ptrauth_disabled, char** a
 
 int main(void)
 {
-#if !defined(__aarch64__)
-	printf("SKIP: the apple vector entries are arm64 only\n");
-	return 77;
-#else
+#if defined(__x86_64__) && !defined(__ILP32__)
+	char* apple[16];
+	char calls[sizeof("elf_calls=") + 2 * sizeof(uintptr_t)];
+	char size[sizeof("elf_calls_size=") + 2 * sizeof(size_t)];
+	bool terminated;
+	size_t count = build_apple_vector(false, false, apple, 16, &terminated);
+
+	snprintf(calls, sizeof(calls), "elf_calls=%lx", (unsigned long)(uintptr_t)&_elfcalls);
+	snprintf(size, sizeof(size), "elf_calls_size=%zx", sizeof(struct elf_calls));
+	check(count == 4 && terminated, "x86_64: four entries followed by NULL");
+	check(vector_has(apple, count, "executable_path=/bin/prog"), "x86_64: executable path");
+	check(vector_has(apple, count, "kernfd=3"), "x86_64: kernel descriptor");
+	check(vector_has(apple, count, calls), "x86_64: native ELF calls address");
+	check(vector_has(apple, count, size), "x86_64: native ELF calls size");
+	return failures ? 1 : 0;
+#elif defined(__aarch64__)
 	char* apple[16];
 	size_t count;
 	bool terminated;
@@ -174,5 +185,8 @@ int main(void)
 	check(!vector_has_prefix(apple, count, "ptrauth_disabled"), "keys on, no rseq: no ptrauth_disabled");
 
 	return failures ? 1 : 0;
+#else
+	printf("SKIP: this fixture requires a native x86_64 or arm64 stack\n");
+	return 77;
 #endif
 }
