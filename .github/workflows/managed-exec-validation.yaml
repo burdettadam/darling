@@ -123,7 +123,7 @@ jobs:
                   sys.stdout.buffer.write(row.split(b"\t", 1)[1] + b"\0")
           ' | xargs -0 -r -n 6 -P 4 bash -eu -c 'checkout_batch "$@"' checkout-batch
           git lfs pull
-          git submodule foreach --recursive 'git lfs install --local && git lfs pull'
+          bash tools/upstream-sudo/pull-submodule-lfs.sh
           git submodule status --recursive
           git diff --exit-code
           git diff --cached --exit-code

@@ -394,6 +394,34 @@ class ContractTests(unittest.TestCase):
                 commands.run('oversize', ['/bin/echo', 'abcd'], 3)
             self.assertTrue(all(row['process_reaped'] for row in commands.receipts))
 
+    def test_managed_exec_kernel_downloads(self):
+        pins = [{'name': name, 'filename': name, 'url': 'https://example.invalid/' + name,
+                 'max_bytes': 32, 'sha256': api.sha256(name.encode())}
+                for name in ('kernel-image.deb', 'kernel-modules.deb')]
+        checksums = [item['sha256'] + '  ' + item['filename'] for item in pins]
+        fetch = api.shared.download_artifacts
+        with patch.object(api.shared, 'download') as transfer:
+            for items, lines in ((pins, checksums[:1]), (pins * 2, checksums)):
+                with self.assertRaises(ValueError):
+                    fetch(None, None, items, lines)
+            transfer.assert_not_called()
+
+        for corrupt in (False, True):
+            with self.subTest(corrupt=corrupt), tempfile.TemporaryDirectory() as tmp:
+                barrier = threading.Barrier(2, timeout=5)
+                def transfer(commands, url, path, limit):
+                    barrier.wait()
+                    bad = corrupt and path.name == pins[0]['name']
+                    path.write_bytes(b'wrong' if bad else path.name.encode())
+                with patch.object(api.shared, 'download', transfer):
+                    if corrupt:
+                        with self.assertRaisesRegex(ValueError, 'authenticated checksum'):
+                            fetch(None, Path(tmp), pins, checksums)
+                    else:
+                        rows = fetch(None, Path(tmp), pins, checksums)
+                        self.assertEqual([row['sha256'] for row in rows], [item['sha256'] for item in pins])
+                self.assertTrue(all((Path(tmp) / item['name']).is_file() for item in pins))
+
     def test_managed_exec_download_join(self):
         for failure in (None, 'download', 'build', 'authority'):
             with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
