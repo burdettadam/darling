@@ -155,6 +155,8 @@ jobs:
                     for arg in config]
           subprocess.run(['cmake', '-S', '/src', '-B', '/work/build', *config], check=True)
           PY
+          grep -Fx 'DARLING_SUDO_PROVIDER:STRING=shim' /work/build/CMakeCache.txt
+          grep -Fx 'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' /work/build/CMakeCache.txt
           start=$SECONDS
           if ! cmake --build /work/build --parallel 4 >/work/build.log 2>&1; then
             tail -c 65536 /work/build.log
@@ -168,6 +170,13 @@ jobs:
             tail -c 65536 /work/install.log
             exit 1
           }
+          # Inspect the installed tree before saving this build's compiler cache.
+          python3 -I -B tools/upstream-sudo/delivery.py inspect-startup \
+            --runtime-root /work/stage/usr/libexec/darling > /work/startup.json || {
+            head -c 2048 /work/startup.json
+            exit 1
+          }
+          echo 'Installed CLI startup dependencies and shellspawn service verified'
           for topic in message_recv_reuse message_send_stall; do
             ctest --test-dir /work/build --no-tests=error --output-on-failure --timeout 30 \
               -R "^darlingserver_${topic}$"
