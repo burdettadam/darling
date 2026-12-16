@@ -44,9 +44,16 @@ retain their original bytes while the checker reads their x86_64 slice.
 Use a separate invocation for stopped-prefix inspection. The job keeps
 the output local and the manifest outside the system phase seal.
 
-The package excludes both programs, the policy files and dynamically loaded
-plugins. It does not select a guest filesystem, authorize a launch or qualify
-the replacement. The managed VM still requires its own source-bound core.
+Packaging requires the installed \`libexec/darling\` directory and the matching
+\`share/darling/guest-metadata/core.json\` under the same prefix. Alongside the
+runtime tree, \`installed-records.json\` carries the checked libSystem and
+configuration parent declarations, plus references to the runtime manifest
+and an inert copy of the staged \`etc/sudo.conf\` at \`examples/sudo.conf\`.
+The same checks used by the returning test require the pinned example bytes.
+No owner is inferred from the copy. The package excludes both programs,
+sudoers policy and dynamically loaded plugins. It does not select a guest
+filesystem, authorize a launch or qualify the replacement. The managed VM
+still requires its own source-bound core and pinned example.
 
 Before building a system stage, inspect the commands that start the
 existing guest prefix with the following host-only check.

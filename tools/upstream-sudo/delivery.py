@@ -399,6 +399,24 @@ def package_runtime(stage, runtime, build, receipt, output):
     manifest = api.tree_manifest(tree)
     macho.check_returning_libraries(tree, manifest, *(images[name] for name in programs),
                                     select_slice=x86_64_slice)
+    # Keep the real install records and inert config outside the loader tree.
+    prefix = runtime.parent.parent
+    if runtime != prefix / 'libexec/darling':
+        raise ValueError('Runtime packaging requires the installed libexec/darling tree')
+    expected = receipt['build_configuration']['sudo_configuration']
+    config, resolved = resolve_in_root(stage, expected['path'])
+    if resolved != expected['path'] or stat.S_IMODE(config.lstat().st_mode) != expected['mode']:
+        raise ValueError('Staged configuration path or mode changed after inspection')
+    sample = api.read_regular(config, 8192)
+    if api.reference(sample)['sha256'] != expected['sha256']:
+        raise ValueError('Staged configuration changed after inspection')
+    records = macho.installed_records(prefix, manifest, sample)
+    records['runtime_manifest'] = api.reference(api.encoded(manifest))
+    example = output / api.CONFIG_EXAMPLE
+    example.parent.mkdir()
+    macho.write_raw(example, sample, 8192)
+    example.chmod(0o444)
+    macho.write(output / 'installed-records.json', records)
     macho.write(output / 'runtime-manifest.json', manifest)
 
 

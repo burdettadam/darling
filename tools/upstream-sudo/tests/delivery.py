@@ -250,6 +250,22 @@ class Delivery(unittest.TestCase):
         self.assertEqual(result['dependencies']['/usr/bin/sudo']['sha256'], delivery.digest(self.stage / 'usr/bin/sudo'))
 
     def test_package_runtime_includes_only_linked_images_and_the_installed_loader(self):
+        prefix = self.root / 'install/usr'
+        runtime = prefix / 'libexec/darling'
+        runtime.parent.mkdir(parents=True)
+        self.runtime.rename(runtime)
+        self.runtime = runtime
+        rows = [
+            {'path': name, 'type': kind, 'uid': 0, 'gid': 0, 'mode': '0755'}
+            for name, kind in (('usr', 'directory'), ('usr/lib', 'directory'),
+                               ('usr/lib/libSystem.B.dylib', 'file'), ('private/etc', 'directory'))]
+        rows.append({'path': 'etc', 'type': 'symlink', 'uid': 0, 'gid': 0, 'mode': '0777',
+                     'target': 'private/etc'})
+        core = {'kind': 'darling-guest-metadata-declarations', 'component': 'core',
+                'runtime_admitted': False, 'entries': rows}
+        catalog = self.write(prefix, 'share/darling/guest-metadata/core.json', json.dumps(core).encode())
+        config = (RECIPE / 'initial-macho/examples/sudo.conf').read_bytes()
+        staged = self.write(self.stage, 'etc/sudo.conf', config)
         private = '/usr/libexec/tools/libprivate.dylib'
         kernel = '/usr/lib/system/libsystem_kernel.dylib'
         mldr = '/usr/libexec/darling/mldr'
@@ -277,6 +293,12 @@ class Delivery(unittest.TestCase):
         self.assertEqual(members, {system, private, kernel, mldr, '/usr/lib/dyld'})
         self.assertEqual(delivery.digest(target / 'runtime' / private[1:]),
                          receipt['dependencies'][private]['sha256'])
+        records = json.loads((target / 'installed-records.json').read_bytes())
+        self.assertEqual(records['installed_library'], rows[:3])
+        self.assertEqual(records['config_parents'], [rows[4], rows[3]])
+        self.assertEqual(records['runtime_manifest']['sha256'], delivery.digest(target / 'runtime-manifest.json'))
+        self.assertEqual(records['config_example']['sha256'], delivery.digest(staged))
+        self.assertEqual((target / 'examples/sudo.conf').read_bytes(), config)
         with self.assertRaises(FileExistsError):
             package()
         command = [sys.executable, '-I', '-B', str(RECIPE / 'delivery.py'), 'inspect',
@@ -288,6 +310,31 @@ class Delivery(unittest.TestCase):
         report = json.loads(refused.stdout)
         self.assertIn('Runtime packaging failed', report['blockers'][0])
         self.assertEqual(report['dependencies'], receipt['dependencies'])
+        for index, key, value in ((2, 'uid', 1000), (4, 'target', 'different')):
+            target = self.root / key
+            original = rows[index][key]
+            rows[index][key] = value
+            catalog.write_text(json.dumps(core))
+            with self.assertRaisesRegex(ValueError, 'installed .* differ'):
+                package()
+            self.assertFalse((target / 'runtime-manifest.json').exists())
+            rows[index][key] = original
+        target = self.root / 'malformed'
+        catalog.write_text(json.dumps(dict(core, entries=[None])))
+        with self.assertRaisesRegex(ValueError, 'expected installed core declarations'):
+            package()
+        catalog.write_text(json.dumps(core))
+        target = self.root / 'changed-mode'
+        staged.chmod(0o600)
+        with self.assertRaisesRegex(ValueError, 'mode changed'):
+            package()
+        staged.chmod(0o644)
+        target = self.root / 'changed-config'
+        staged.write_bytes(config + b'changed')
+        with self.assertRaisesRegex(ValueError, 'configuration changed'):
+            package()
+        self.assertFalse((target / 'runtime-manifest.json').exists())
+        staged.write_bytes(config)
         target = self.root / 'mismatch'
         self.write(self.stage, private[1:], image(kind=6, install_name=private))
         with self.assertRaisesRegex(ValueError, 'dependency changed'):
