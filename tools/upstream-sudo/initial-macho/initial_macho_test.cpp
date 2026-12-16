@@ -77,6 +77,7 @@ constexpr const char* streamError = "MACH_STARTUP_STDERR\n";
 constexpr const char parserInput[] = "# read-only parser check\n";
 constexpr const char parserOutput[] = "stdin: parsed OK\n";
 constexpr const char* userExecPre = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1\n";
+constexpr const char* parserExecPre = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1\n";
 constexpr const char* userExecPost = "MACH_USER_EXEC_POST same_pid=1 argv=1 environment=1 uid=503 gid=504 groups=0 tainted=1\n";
 constexpr const char* ordinaryExecPre = "MACH_ORDINARY_EXEC_PRE ids=1 taint_clear=1 input=1\n";
 constexpr const char* ordinaryExecReturn = "MACH_ORDINARY_EXEC_RETURN errno=E2BIG same_pid=1 ids=1 taint_clear=1 streams=1\n";
@@ -1038,7 +1039,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         const bool captureRefused = caseName == "ordinary-replacement-capture-refused";
         const bool parser = caseName == "ordinary-visudo-parser";
         const bool userExec = parser || caseName == "ordinary-user-exec";
-        const char* preMarker = userExec ? userExecPre : ordinaryExecPre;
+        const char* preMarker = parser ? parserExecPre : (userExec ? userExecPre : ordinaryExecPre);
         const char* postMarker = userExec ? userExecPost : closedStderr ? ordinaryExecPostClosedStderr : ordinaryExecPost;
         const std::string beforePost = std::string(preMarker) + (returningExec ? ordinaryExecReturn : "");
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(35);

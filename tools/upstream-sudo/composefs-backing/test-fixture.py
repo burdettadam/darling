@@ -54,9 +54,20 @@ class AuthoredPolicy(unittest.TestCase):
         rows = [fixture.shared.spec.entry(p, 'file' if p == api.SYSTEM_LIBRARY else 'directory', 0, 0, '0755')
                 for p in api.SYSTEM_PATHS]
         library = (rows + [api.PARSER_DIRECTORY], b'library')
+        with self.assertRaises(ValueError):
+            fixture.authored(b'task', 'a', **profile, installed_library=library, installed_config=config)
+        sample = b'# ordinary file fixture\n'
+        distribution = ([fixture.shared.spec.entry('private/etc/sudoers', 'file', 0, 0, '0440'),
+                         fixture.shared.spec.entry('private/etc/sudoers.d', 'directory', 0, 0, '0750')], sample)
         for generation in ('a', 'b'):
             policy, contents, expected = fixture.authored(b'task', generation, **profile,
-                installed_library=library, installed_config=config)
+                installed_library=library, installed_config=config, installed_policy=distribution)
+            self.assertEqual(contents['private/etc/sudoers'], sample)
+            for path, guest, native in (('private/etc/sudoers', '0440', '0444'),
+                                        ('private/etc/sudoers.d', '0750', '0555')):
+                entry = expected[path]
+                self.assertEqual((entry['guest_uid'], entry['guest_gid'], entry['guest_mode'], entry['native_mode']),
+                                 (0, 0, guest, native))
             self.assertEqual(expected['etc']['target'], 'private/etc')
             self.assertNotIn('private/etc/master.passwd', expected)
             for path, raw in (

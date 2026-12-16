@@ -174,7 +174,8 @@ class Delivery(unittest.TestCase):
         for name in ('usr/bin/sudo', 'usr/sbin/visudo'):
             self.write(self.stage, name, image('/usr/lib/libSystem.B.dylib'))
         (self.stage / 'usr/bin/sudo').chmod(0o4755)
-        self.write(self.stage, 'etc/sudoers', b'fixture policy\n', 0o440)
+        for name in ('etc/sudoers', 'etc/sudoers.dist'):
+            self.write(self.stage, name, b'fixture policy\n', 0o440)
         directory = self.stage / 'etc/sudoers.d'
         directory.mkdir()
         directory.chmod(0o750)
@@ -417,6 +418,38 @@ class Delivery(unittest.TestCase):
         self.assertIn(expected, self.inspect()['blockers'])
         directory.symlink_to('pam.d')
         self.assertIn(expected, self.inspect()['blockers'])
+
+    def test_fresh_policy_and_distribution_copy_match_the_build(self):
+        policy = self.stage / 'etc/sudoers'
+        expected = 'Staged /etc/sudoers differs from its build receipt'
+        copy = self.stage / 'etc/sudoers.dist'
+        for path in (policy, copy):
+            path.unlink()
+            self.write(path.parent, path.name, b'changed policy\n', 0o440)
+            # A changed policy fails even if the two copies match each other.
+            self.assertIn(expected, self.inspect()['blockers'])
+
+    def test_fresh_policy_requires_regular_files_and_record(self):
+        path = self.stage / 'etc/sudoers.dist'
+        expected = 'Staged /etc/sudoers differs from its build receipt'
+        path.chmod(0o640)
+        self.assertIn(expected, self.inspect()['blockers'])
+        path.unlink()
+        path.symlink_to('sudoers')
+        self.assertIn(expected, self.inspect()['blockers'])
+        path.unlink()
+        self.write(self.stage, 'etc/sudoers.dist', b'fixture policy\n', 0o440)
+        self.assertEqual(self.inspect()['blockers'], [])
+        receipt = self.build / 'build-configuration.json'
+        record = json.loads(receipt.read_text())
+        self.assertEqual(record.pop('sudoers'), {'path': '/etc/sudoers', 'mode': 0o440,
+                                                'sha256': delivery.digest(path)})
+        receipt.write_text(json.dumps(record))
+        self.assertIn(expected, self.inspect()['blockers'])
+
+    def test_fresh_policy_directory_cannot_add_unrecorded_inputs(self):
+        self.write(self.stage, 'etc/sudoers.d/extra', b'# fixture only\n', 0o440)
+        self.assertIn('Expected empty staged directory /etc/sudoers.d', self.inspect()['blockers'])
 
     def test_system_configuration_is_bound_before_delivery(self):
         config = self.stage / 'etc/sudo.conf'

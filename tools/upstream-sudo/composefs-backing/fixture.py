@@ -106,7 +106,8 @@ def ordinary_account():
 
 
 def authored(payload, generation, *, authority=False, regular_file_read=False, directory_enumeration=False,
-             path_queries=False, replacement_image=None, installed_library=None, installed_config=None, visudo_parser=False):
+             path_queries=False, replacement_image=None, installed_library=None, installed_config=None,
+             installed_policy=None, visudo_parser=False):
     require(generation in ('a', 'b'), 'unknown authored generation')
     require(type(regular_file_read) is bool and (not regular_file_read or authority),
             'regular-file witness requires its selected authority profile')
@@ -144,8 +145,9 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
         expected[name] = {'type': 'file', 'guest_uid': 501, 'guest_gid': 502, 'guest_mode': '0755',
                          'native_mode': '0555', 'size': len(replacement_image),
                          'sha256': sha256(replacement_image), 'sample_reads': erofs.samples(replacement_image)}
+    require(visudo_parser is (installed_policy is not None), 'unexpected or missing policy distribution input')
     accounts = ordinary_account() if visudo_parser else ()
-    for installed in (installed_library, installed_config, *accounts):
+    for installed in (installed_library, installed_config, installed_policy, *accounts):
         if installed is None:
             continue
         require(replacement_image is not None, 'installed file requires the replacement profile')

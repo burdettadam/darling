@@ -178,9 +178,17 @@ class PayloadControls(unittest.TestCase):
             self.core_inventory['commands'] = [
                 dict(stage='parser-' + stage, status='completed', returncode=0, log=c.reference(data))
                 for stage, data in [('inputs', b'inputs'), ('build', b'build'), ('delivery', b'check')]]
+            policy = b'# test distribution\n'
+            # The synthetic payload is deliberately distinct from the real
+            # distribution. Pin it only for this test's two loaders.
+            for api in (c, f.contract):
+                pin = mock.patch.object(api, 'POLICY_REFERENCE', c.reference(policy))
+                pin.start()
+                self.addCleanup(pin.stop)
+            (self.core / c.POLICY_COPY).write_bytes(policy)
             self.core_receipt.update(visudo_parser=True, parser_directory=dict(c.PARSER_DIRECTORY))
             self.core_inventory.update(replacement_target=dict(c.PARSER_TARGET),
-                parser_delivery={'program': c.reference(raw), 'inspection': c.reference(b'check'),
+                parser_delivery={'program': c.reference(raw), 'policy': c.reference(policy), 'inspection': c.reference(b'check'),
                                  'signatures': c.reference(b'signed'), 'inputs': c.reference(b'inputs')})
         if ordinary_user_exec:
             self.core_inventory['ordinary_user_exec'] = True
@@ -257,13 +265,39 @@ class PayloadControls(unittest.TestCase):
         self.assertEqual([call.args[4] for call in run_case.call_args_list], [*c.CASES, c.PARSER_CASE if parser else c.USER_EXEC_CASE])
         return binding, result
 
+    def test_parser_rejects_alternative_distribution_before_staging(self):
+        original = c.POLICY_REFERENCE
+        binding, _ = self.user_result(parser=True)
+        with mock.patch.object(c, 'POLICY_REFERENCE', original):
+            with self.assertRaisesRegex(ValueError, 'unrecognized parser policy distribution'):
+                c.stage_payload(binding, self.core, self.native, self.root / 'unexpected')
+
     def test_visudo_parser_binds_cli_and_program(self):
         builder = load('parser_profile_builder', HERE / 'build.py')
         with self.assertRaises(ValueError):
             builder.build_profile(True, regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
                                   path_queries=True, ordinary_replacement=True, visudo_parser=True)
         binding, result = self.user_result(parser=True)
-        self.assertEqual(binding['format'], 15)
+        self.assertEqual(binding['format'], 16)
+        policy = self.core / c.POLICY_COPY
+        self.assertEqual(binding['policy_distribution'], c.reference(policy.read_bytes()))
+        changed = dict(binding, policy_distribution=c.reference(b'other'))
+        with self.assertRaises(ValueError):
+            c.validate_binding(changed)
+        with self.assertRaises(ValueError):
+            c.installed_policy(b'other')
+        staged = self.root / 'parser-staged'
+        c.stage_payload(binding, self.core, self.native, staged)
+        self.assertEqual((staged / c.POLICY_COPY).read_bytes(), policy.read_bytes())
+        copied = self.root / 'parser-copied'
+        c.copy_payload(binding, staged, copied)
+        self.assertEqual((copied / c.POLICY_COPY).read_bytes(), policy.read_bytes())
+        (copied / c.POLICY_COPY).unlink()
+        with self.assertRaises(ValueError):
+            c.verify_payload(binding, copied)
+        policy.write_bytes(b'changed')
+        with self.assertRaises(ValueError):
+            c.make_binding(self.core, self.native)
         self.assertEqual(result['format'], 17)
         self.assertIs(result['visudo_parser_observed'], True)
         f.validate_result(result, binding)

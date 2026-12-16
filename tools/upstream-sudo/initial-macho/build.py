@@ -410,7 +410,7 @@ def installed_records(prefix, manifest, sample, *, parser=False):
 
 
 def stage_parser(checkout, source, stage, build, work, output, commands, commit, jobs):
-    """Build the pinned system layout separately and take only the signed parser and loader dependencies."""
+    """Take the signed parser, its runtime and the verified public defaults from one fresh stage."""
     recipe = checkout / 'tools/upstream-sudo'
     prefix, resources, upstream = stage / 'usr', work / 'system-stage', work / 'system-build'
     bundle = work / 'system-runtime'
@@ -437,6 +437,13 @@ def stage_parser(checkout, source, stage, build, work, output, commands, commit,
             evidence['build_configuration']['inputs_sha256'] == record['inputs']['sha256'] and
             evidence['build_configuration']['signing_sha256'] == record['signatures']['sha256'] and
             macho_sections(program)[0] is not None, 'expected signed upstream parser from this CLI build')
+    policy = contract.read_regular(resources / 'etc' / contract.POLICY_COPY, 8192)
+    contract.installed_policy(policy)
+    require(evidence['build_configuration']['sudoers'] ==
+            {'path': '/etc/sudoers', 'mode': 0o440, 'sha256': reference(policy)['sha256']},
+            'distribution copy differs from the inspected policy')
+    record['policy'] = write_raw(output / contract.POLICY_COPY, policy, 8192)
+    (output / contract.POLICY_COPY).chmod(0o444)
     tree = bundle / 'runtime'
     require(contract.tree_manifest(tree) == json.loads(contract.read_regular(bundle / 'runtime-manifest.json')) and
             contract.read_regular(bundle / contract.CONFIG_EXAMPLE, 8192) ==

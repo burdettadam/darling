@@ -359,6 +359,18 @@ class SystemInventoryBinding(unittest.TestCase):
         policy.chmod(0o640)
         policy.write_text('different synthetically valid policy\n')
         policy.chmod(0o440)
+        self.assertIn('Staged /etc/sudoers differs from its build receipt', self.fixture.inspect()['blockers'])
+        with self.assertRaises(ValueError):
+            self.invoke('prepare')
+        self.assertFalse(self.journal.exists())
+
+        # Even a consistent new distribution and build receipt cannot
+        # replace the inventory sealed by the earlier system phase.
+        copy = self.stage / 'etc/sudoers.dist'
+        copy.chmod(0o640)
+        copy.write_bytes(policy.read_bytes())
+        copy.chmod(0o440)
+        self.fixture.receipt()
         self.assertEqual(self.fixture.inspect()['blockers'], [])
         with self.assertRaises(ValueError):
             self.invoke('prepare')

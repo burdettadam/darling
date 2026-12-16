@@ -1787,6 +1787,46 @@ static int replacement_failure(const char *step)
 #endif
 
 #ifdef DARLING_POLICY_ORDINARY_REPLACEMENT
+#ifdef DARLING_POLICY_VISUDO_PARSER
+/* The ordinary caller must see the recorded guest metadata through both
+ * names. The native backing files have different permissions. */
+static int check_installed_paths(void)
+{
+    static const struct {
+        const char *logical, *physical;
+        mode_t mode;
+        off_t size;
+    } paths[] = {
+        {"/etc/sudo.conf", "/private/etc/sudo.conf", S_IFREG | 0644, 4360},
+        {"/etc/sudoers", "/private/etc/sudoers", S_IFREG | 0440, 5053},
+        {"/etc/sudoers.d", "/private/etc/sudoers.d", S_IFDIR | 0750, 0},
+    };
+    struct stat logical, physical;
+    for (size_t i = 0; i < sizeof(paths) / sizeof(paths[0]); ++i) {
+        if (stat(paths[i].logical, &logical) || stat(paths[i].physical, &physical))
+            return replacement_failure(paths[i].logical);
+        if (!same_selected_stat(&logical, &physical) || logical.st_dev != 301 || !logical.st_ino ||
+            logical.st_uid || logical.st_gid || logical.st_mode != paths[i].mode ||
+            (S_ISREG(logical.st_mode) && logical.st_size != paths[i].size)) {
+            errno = EIO;
+            return replacement_failure(paths[i].physical);
+        }
+    }
+    int fd = open("/etc/sudoers", O_RDONLY | O_CLOEXEC);
+    if (fd >= 0) {
+        close(fd);
+        errno = EIO;
+        return replacement_failure("ordinary caller opened protected file");
+    }
+    if (errno != EACCES)
+        return replacement_failure("protected file read denial");
+    errno = 0;
+    if (stat("/etc/sudoers.d/absent", &logical) != -1 || errno != EACCES)
+        return replacement_failure("protected directory search denial");
+    return 0;
+}
+#endif
+
 static int ordinary_replacement_command(int closed_stderr)
 {
     static const char expected[] = "Darling startup input\n";
@@ -1826,7 +1866,13 @@ static int ordinary_replacement_command(int closed_stderr)
 #ifdef DARLING_POLICY_ORDINARY_USER_EXEC
     if (getgroups(0, NULL) != 0 || setgid(504) != 0 || setuid(503) != 0 || !ordinary_user_identity())
         return replacement_failure("ordinary user identity before exec");
+#ifdef DARLING_POLICY_VISUDO_PARSER
+    if (check_installed_paths())
+        return 1;
+    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1";
+#else
     const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1";
+#endif
 #else
     const char *pre_marker = "MACH_ORDINARY_EXEC_PRE ids=1 taint_clear=1 input=1";
 #endif

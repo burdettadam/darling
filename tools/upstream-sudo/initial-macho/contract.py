@@ -20,6 +20,8 @@ SYSTEM_LIBRARY = 'usr/lib/libSystem.B.dylib'
 SYSTEM_PATHS = ('usr', 'usr/lib', SYSTEM_LIBRARY)
 CONFIG_PARENTS = ('etc', 'private/etc')
 CONFIG_EXAMPLE = 'examples/sudo.conf'
+POLICY_COPY = 'sudoers.dist'
+POLICY_REFERENCE = {'bytes': 5053, 'sha256': 'b7470379a30f819b6eedab9bd723795545c244d49e96c423ec390228371b2ae7'}
 CASES = ('signed', 'unsigned', 'tampered')
 REPLACEMENT_CASE = 'ordinary-replacement'
 CLOSED_STDERR_CASE = 'ordinary-replacement-closed-stderr'
@@ -42,7 +44,7 @@ USER_EXEC_OUTPUT = (
     'MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1',
     'MACH_USER_EXEC_POST same_pid=1 argv=1 environment=1 uid=503 gid=504 groups=0 tainted=1',
     REPLACEMENT_OUTPUT[2])
-PARSER_OUTPUT = (USER_EXEC_OUTPUT[0], 'stdin: parsed OK')
+PARSER_OUTPUT = (USER_EXEC_OUTPUT[0] + ' metadata=1 denied=1', 'stdin: parsed OK')
 RETURNING_EXEC_OUTPUT = (REPLACEMENT_OUTPUT[0],
     'MACH_ORDINARY_EXEC_RETURN errno=E2BIG same_pid=1 ids=1 taint_clear=1 streams=1',
     *REPLACEMENT_OUTPUT[1:])
@@ -80,6 +82,12 @@ def reference(raw):
     return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
 
 
+def payload_meta(binding):
+    if binding.get('visudo_parser'):
+        return dict(META, policy_distribution=(POLICY_COPY, 8192))
+    return META
+
+
 def image_names(binding):
     return CASES + ((REPLACEMENT_IMAGE,) if binding.get('ordinary_replacement', False) else ())
 
@@ -107,6 +115,14 @@ def installed_library(rows, raw, expected):
     require(isinstance(raw, bytes) and 0 < len(raw) <= MAX_FILE and reference(raw) == expected,
             'installed library differs from the bound runtime')
     return rows, raw
+
+
+def installed_policy(raw):
+    """Only the unchanged public distribution file may enter the disposable guest."""
+    require(reference(raw) == POLICY_REFERENCE, 'unexpected policy distribution file')
+    # Mirror darling_declare_sudo_installation_metadata, never a live prefix.
+    return [{'path': 'private/etc/sudoers', 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0440'},
+            {'path': 'private/etc/sudoers.d', 'type': 'directory', 'uid': 0, 'gid': 0, 'mode': '0750'}], raw
 
 
 def installed_config(parents, raw):
@@ -397,12 +413,12 @@ def validate_binding(value):
                 ({'ordinary_replacement_closed_stderr'} if closed_stderr else set()) |
                 ({'ordinary_context_lifecycle'} if lifecycle else set()) |
                 ({'predecessor_native_destruction'} if destruction else set()) |
-                ({'visudo_parser'} if parser else set()) |
+                ({'visudo_parser', 'policy_distribution'} if parser else set()) |
                 ({'ordinary_user_exec'} if user else set()) |
                 ({'ordinary_inverse_lifetime'} if inverse else set()) |
                 ({'ordinary_replacement_refusal'} if refusal else set()) |
                 ({'ordinary_returning_exec'} if returning else set()) and
-            type(value['format']) is int and value['format'] == (15 if parser else 14 if user else 13 if returning else 12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
+            type(value['format']) is int and value['format'] == (16 if parser else 14 if user else 13 if returning else 12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
             (not streams or value['startup_pipe_streams'] is True) and
             (not files or (streams and value['regular_file_read'] is True)) and
             (not directories or (files and value['directory_descriptions'] is True)) and
@@ -425,7 +441,9 @@ def validate_binding(value):
     for key in ('root_commit', 'server_commit', 'xnu_commit'):
         require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{40}', value[key]),
                 'invalid initial Mach-O source identity')
-    for key, (_, maximum) in META.items():
+    if parser:
+        require(value['policy_distribution'] == POLICY_REFERENCE, 'unrecognized parser policy distribution')
+    for key, (_, maximum) in payload_meta(value).items():
         validate_reference(value[key], maximum)
     for key in ('fixture', 'mldr'):
         validate_reference(value[key])
@@ -535,7 +553,8 @@ def make_binding(core_dir, native_dir):
     if 'visudo_parser' in core:
         require(core['visudo_parser'] is True and value['format'] == 14,
                 'parser requires the separate ordinary user build')
-        value.update(format=15, visudo_parser=True)
+        value.update(format=16, visudo_parser=True,
+                     policy_distribution=reference(read_regular(core_dir / POLICY_COPY, 8192)))
     for key in ('core_inventory', 'runtime_manifest', 'native_runtime'):
         value[key] = core[key]
     validate_binding(value)
@@ -710,7 +729,8 @@ def validate_core_profile(binding, core, inventory):
                 ['-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=OFF'] and
                 [item for item in configuration if item.startswith('-DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=')] ==
                 ['-DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=ON'] and
-                isinstance(delivery, dict) and set(delivery) == {'program', 'inputs', 'signatures', 'inspection'} and
+                isinstance(delivery, dict) and set(delivery) == {'program', 'inputs', 'signatures', 'inspection', 'policy'} and
+                delivery['policy'] == binding['policy_distribution'] and
                 delivery['program'] == binding['images'][REPLACEMENT_IMAGE] and
                 encoded(core.get('parser_directory')) == encoded(PARSER_DIRECTORY),
                 'ordinary parser build or staged image differs')
@@ -803,7 +823,7 @@ def stage_payload(binding, core_dir, native_dir, destination):
     for name in image_names(binding):
         shutil.copyfile(core_dir / 'images' / name, destination / 'images' / name)
         (destination / 'images' / name).chmod(0o444)
-    for key, (leaf, _) in META.items():
+    for key, (leaf, _) in payload_meta(binding).items():
         source = native_dir / 'initial-macho-receipt.json' if key == 'fixture_receipt' else core_dir / leaf
         shutil.copyfile(source, destination / leaf)
         (destination / leaf).chmod(0o444)
@@ -828,8 +848,8 @@ def verify_payload(binding, directory):
     require(read_regular(directory / 'binding.json', MAX_RECEIPT) == encoded(binding),
             'staged initial binding differs')
     require(set(os.listdir(directory)) == {'runtime', 'images', 'initial-macho-test', 'binding.json'} |
-            {value[0] for value in META.values()}, 'unexpected initial payload member')
-    for key, (leaf, maximum) in META.items():
+            {value[0] for value in payload_meta(binding).values()}, 'unexpected initial payload member')
+    for key, (leaf, maximum) in payload_meta(binding).items():
         protected(directory / leaf, 0o444, 'file')
         raw = read_regular(directory / leaf, maximum)
         require(reference(raw) == binding[key], 'staged initial receipt differs: ' + key)
@@ -872,7 +892,7 @@ def copy_payload(binding, source, destination):
                 'binding.json': {'kind': 'file', 'mode': 0o444, **reference(encoded(binding))},
                 'initial-macho-test': {'kind': 'file', 'mode': 0o555, **binding['fixture']}}
     expected.update({'runtime/' + name: row for name, row in manifest['entries'].items()})
-    expected.update({leaf: {'kind': 'file', 'mode': 0o444, **binding[key]} for key, (leaf, _) in META.items()})
+    expected.update({leaf: {'kind': 'file', 'mode': 0o444, **binding[key]} for key, (leaf, _) in payload_meta(binding).items()})
     expected.update({'images/' + name: {'kind': 'file', 'mode': 0o444, **row} for name, row in binding['images'].items()})
     destination.mkdir(mode=0o755)
     root = os.open(source, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)

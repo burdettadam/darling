@@ -261,12 +261,17 @@ def inspect(stage, runtime, build, services):
     # Match the system-layout directory declared in darling_runtime_file_metadata.cmake.
     if files.get('etc/sudoers.d') != {'kind': 'directory', 'mode': 0o750}:
         blockers.append('Expected staged directory /etc/sudoers.d with mode 0750')
-    # Check the fresh stage only. A pre-existing guest configuration is preserved.
-    staged = files.get('etc/sudo.conf', {})
-    if (staged.get('kind') != 'file' or staged.get('mode') != 0o644 or
-            configuration.get('sudo_configuration') != {
-                'path': '/etc/sudo.conf', 'mode': 0o644, 'sha256': staged.get('sha256')}):
-        blockers.append('Staged /etc/sudo.conf differs from its build receipt')
+    elif any(name.startswith('etc/sudoers.d/') for name in files):
+        blockers.append('Expected empty staged directory /etc/sudoers.d')
+    # Only the fresh system stage must match the build. Never compare a
+    # pre-existing administrator configuration with the distribution files.
+    for name, key, mode in (('etc/sudo.conf', 'sudo_configuration', 0o644),
+                            ('etc/sudoers', 'sudoers', 0o440)):
+        staged = files.get(name, {})
+        if (staged.get('kind') != 'file' or staged.get('mode') != mode or
+                configuration.get(key) != {'path': '/' + name, 'mode': mode, 'sha256': staged.get('sha256')} or
+                (name == 'etc/sudoers' and files.get('etc/sudoers.dist') != staged)):
+            blockers.append(f'Staged /{name} differs from its build receipt')
     for name in ('etc/sudo.conf', 'etc/sudoers'):
         if name in files and files[name]['mode'] & 0o022:
             blockers.append(f'Group/other writable configuration: /{name}')
