@@ -255,7 +255,8 @@ def inspect(stage, runtime, build, services):
     for name in REQUIRED_FILES:
         if files.get(name, {}).get('kind') != 'file':
             blockers.append(f'Missing system-layout regular file: /{name}')
-    for name, expected_mode in (('usr/bin/sudo', 0o4755), ('etc/sudoers', 0o440)):
+    for name, expected_mode in (('usr/bin/sudo', 0o4755), ('usr/sbin/visudo', 0o755),
+                                ('etc/sudoers', 0o440)):
         if name in files and files[name]['mode'] != expected_mode:
             blockers.append(f'Unexpected staged mode for /{name}: {files[name]["mode"]:o}')
     # Match the system-layout directory declared in darling_runtime_file_metadata.cmake.
@@ -469,6 +470,13 @@ def package_runtime(stage, runtime, build, receipt, output, *, vm_build=None):
     example.parent.mkdir()
     macho.write_raw(example, sample, 8192)
     example.chmod(0o444)
+    # The loader tree contains inert copies. Recheck the source inventory before
+    # writing receipts so that identical bytes cannot mask a changed installation.
+    current = inventory(stage)
+    inspected = receipt['files']
+    for name in sorted(current.keys() | inspected.keys()):
+        if current.get(name) != inspected.get(name):
+            raise ValueError('Stage changed after inspection: /' + name)
     record_path = output / 'installed-records.json'
     macho.write(record_path, records)
     api.installed_inputs(json.loads(api.read_regular(record_path, api.MAX_RECEIPT)), manifest, tree, example)

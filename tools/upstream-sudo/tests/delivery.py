@@ -174,6 +174,7 @@ class Delivery(unittest.TestCase):
         for name in ('usr/bin/sudo', 'usr/sbin/visudo'):
             self.write(self.stage, name, image('/usr/lib/libSystem.B.dylib'))
         (self.stage / 'usr/bin/sudo').chmod(0o4755)
+        (self.stage / 'usr/sbin/visudo').chmod(0o755)
         for name in ('etc/sudoers', 'etc/sudoers.dist'):
             self.write(self.stage, name, b'fixture policy\n', 0o440)
         directory = self.stage / 'etc/sudoers.d'
@@ -252,6 +253,10 @@ class Delivery(unittest.TestCase):
         self.assertEqual(loader['sha256'], delivery.digest(self.runtime / 'usr/lib/dyld'))
         self.assertEqual(result['production_pam']['configured_services'], ['sudo'])
         self.assertEqual(result['dependencies']['/usr/bin/sudo']['sha256'], delivery.digest(self.stage / 'usr/bin/sudo'))
+
+    def test_visudo_requires_the_declared_executable_mode(self):
+        (self.stage / 'usr/sbin/visudo').chmod(0o644)
+        self.assertIn('Unexpected staged mode for /usr/sbin/visudo: 644', self.inspect()['blockers'])
 
     def test_package_runtime_includes_only_linked_images_and_the_installed_loader(self):
         prefix = self.root / 'install/usr'
@@ -357,6 +362,19 @@ class Delivery(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'expected installed core declarations'):
             package()
         catalog.write_text(json.dumps(core))
+        # A correct load graph alone cannot attest to the inspected installation.
+        for name, mode in (('usr/sbin/visudo', 0o644), ('etc/sudoers.d', 0o700)):
+            with self.subTest(name=name):
+                target = self.root / ('changed-' + Path(name).name)
+                path = self.stage / name
+                path.chmod(mode)
+                try:
+                    with self.assertRaisesRegex(ValueError, 'Stage changed after inspection: /' + name):
+                        package()
+                finally:
+                    path.chmod(receipt['files'][name]['mode'])
+                self.assertFalse((target / 'runtime-manifest.json').exists())
+                self.assertFalse((target / 'installed-records.json').exists())
         target = self.root / 'changed-mode'
         staged.chmod(0o600)
         with self.assertRaisesRegex(ValueError, 'mode changed'):
