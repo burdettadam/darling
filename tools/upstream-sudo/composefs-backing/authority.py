@@ -156,7 +156,7 @@ def selected_policy(generation, destination):
 
 def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumeration=False, path_queries=False,
                          replacement_image=None, installed_library=None, installed_config=None,
-                         installed_policy=None, visudo_parser=False):
+                         installed_policy=None, visudo_parser=False, sudo_version=False):
     """Budget outer cleanup from authored growth before any fixture is created."""
     limit = native.OBJECT_LIMIT
     for label, generation in GENERATIONS:
@@ -166,7 +166,7 @@ def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumerat
             regular_file_read=regular_file_read, directory_enumeration=directory_enumeration,
             path_queries=path_queries, replacement_image=replacement_image,
             installed_library=installed_library, installed_config=installed_config,
-            installed_policy=installed_policy, visudo_parser=visudo_parser)
+            installed_policy=installed_policy, visudo_parser=visudo_parser, sudo_version=sudo_version)
         growth = len(selected['entries']) - len(baseline['entries'])
         require(growth >= 0, 'negative authored fixture growth')
         # Every generation has a stage and publication; a/b also project a
@@ -177,7 +177,7 @@ def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumerat
 
 def prepare(root, checkout, payload, commands, *, regular_file_read=False, directory_enumeration=False,
             path_queries=False, replacement_image=None, installed_library=None, installed_config=None,
-            installed_policy=None, visudo_parser=False):
+            installed_policy=None, visudo_parser=False, sudo_version=False):
     code = root / 'code'
     code.mkdir(mode=0o700)
     for name in shared.spec.PROGRAMS:
@@ -193,7 +193,7 @@ def prepare(root, checkout, payload, commands, *, regular_file_read=False, direc
             regular_file_read=regular_file_read, directory_enumeration=directory_enumeration,
             path_queries=path_queries, replacement_image=replacement_image,
             installed_library=installed_library, installed_config=installed_config,
-            installed_policy=installed_policy, visudo_parser=visudo_parser)
+            installed_policy=installed_policy, visudo_parser=visudo_parser, sudo_version=sudo_version)
         if label == 'policy-only':
             for entry in policy['entries']:
                 if entry['path'] == 'private/config':
@@ -557,7 +557,9 @@ def run(args):
                     'ordinary replacement bytes differ from the bound core build')
             fixture_options['replacement_image'] = replacement
             parser = initial_binding.get('visudo_parser', False)
-            if initial_binding.get('ordinary_returning_exec', False) or parser:
+            version = initial_binding.get('sudo_version', False)
+            if initial_binding.get('ordinary_returning_exec', False) or parser or version:
+                fixture_options['sudo_version'] = version
                 fixture_options['visudo_parser'] = parser
                 directory = Path(backing.vm.INITIAL_MACHO_DIRECTORY)
                 receipt = initial_api.read_regular(directory / 'core-build-receipt.json', initial_api.MAX_RECEIPT)
@@ -565,11 +567,11 @@ def run(args):
                         'selected core receipt changed')
                 fixture_options.update(initial_api.installed_inputs(
                     json.loads(receipt), initial_manifest, directory / 'runtime',
-                    initial_api.HERE / initial_api.CONFIG_EXAMPLE, parser=parser))
-                if parser:
+                    initial_api.HERE / initial_api.CONFIG_EXAMPLE, parser=parser, sudo_version=version))
+                if parser or version:
                     policy = initial_api.read_regular(directory / initial_api.POLICY_COPY, 8192)
                     require(initial_api.reference(policy) == initial_binding['policy_distribution'],
-                            'parser distribution copy changed')
+                            'upstream distribution copy changed')
                     fixture_options['installed_policy'] = initial_api.installed_policy(policy)
         cleanup_limit = cleanup_object_limit(payload, **fixture_options)
         root = Path(tempfile.mkdtemp(prefix='darling-image-control-', dir='/root'))

@@ -77,6 +77,8 @@ constexpr const char* streamError = "MACH_STARTUP_STDERR\n";
 constexpr const char parserInput[] = "# read-only parser check\n";
 constexpr const char parserOutput[] = "stdin: parsed OK\n";
 constexpr const char* userExecPre = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1\n";
+constexpr const char* versionExecPre = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 non_setid=1\n";
+constexpr const char* versionError = "sudo: /usr/bin/sudo must be owned by uid 0 and have the setuid bit set\n";
 constexpr const char* parserExecPre = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1\n";
 constexpr const char* userExecPost = "MACH_USER_EXEC_POST same_pid=1 argv=1 environment=1 uid=503 gid=504 groups=0 tainted=1\n";
 constexpr const char* ordinaryExecPre = "MACH_ORDINARY_EXEC_PRE ids=1 taint_clear=1 input=1\n";
@@ -574,6 +576,7 @@ std::vector<int> pipeInventory(const std::vector<int>& created, const StartupPip
 enum class StreamOutcome {
     InitialRejected,
     GuestCompleted,
+    OrdinaryVersionDenied,
     ReplacementCaptureRefused,
 };
 struct StreamCapture {
@@ -605,6 +608,10 @@ struct StreamCapture {
         switch (outcome) {
             case StreamOutcome::InitialRejected:
                 require(output.empty(), "initial rejection has no guest stream output");
+                break;
+            case StreamOutcome::OrdinaryVersionDenied:
+                require(output == versionExecPre && error == std::string(streamError) + versionError,
+                    "only the ordinary caller marker and expected upstream refusal were emitted");
                 break;
             case StreamOutcome::GuestCompleted:
                 require(error == streamError, "completed guest has exact startup stderr");
@@ -734,7 +741,7 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
 
 [[noreturn]] void child(int control, char** argv, uid_t uid, gid_t gid, bool pipeStreams,
         bool regularRead, bool directoryDescriptions, bool directoryEnumeration, bool pathQueries,
-        bool ordinaryReplacement, bool closedStderr, bool returningExec, bool userExec, bool parser) {
+        bool ordinaryReplacement, bool closedStderr, bool returningExec, bool userExec, bool parser, bool version) {
     try {
         require(getpid() == 1 && getppid() == 0, "original child is PID namespace init");
         require(prctl(PR_CAP_AMBIENT, PR_CAP_AMBIENT_CLEAR_ALL, 0, 0, 0) == 0 && prctl(PR_SET_KEEPCAPS, 0) == 0 &&
@@ -773,6 +780,7 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
         execl(argv[14], argv[14],
             "/initial-policy-caller", closedStderr ? "caller-ordinary-replacement-closed-stderr" :
                 returningExec ? "caller-ordinary-replacement-returning-exec" :
+            version ? "caller-sudo-version" :
             parser ? "caller-visudo-parser" :
             userExec ? "caller-ordinary-user-exec" :
                 ordinaryReplacement ? "caller-ordinary-replacement" :
@@ -1038,8 +1046,11 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         StreamCapture streams(std::move(peers));
         const bool captureRefused = caseName == "ordinary-replacement-capture-refused";
         const bool parser = caseName == "ordinary-visudo-parser";
-        const bool userExec = parser || caseName == "ordinary-user-exec";
-        const char* preMarker = parser ? parserExecPre : (userExec ? userExecPre : ordinaryExecPre);
+        const bool version = caseName == "ordinary-sudo-version";
+        const bool userExec = parser || version || caseName == "ordinary-user-exec";
+        const bool upstream = parser || version;
+        const char* preMarker = version ? versionExecPre : parser ? parserExecPre :
+            userExec ? userExecPre : ordinaryExecPre;
         const char* postMarker = userExec ? userExecPost : closedStderr ? ordinaryExecPostClosedStderr : ordinaryExecPost;
         const std::string beforePost = std::string(preMarker) + (returningExec ? ordinaryExecReturn : "");
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(35);
@@ -1057,6 +1068,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         std::unique_ptr<OwnedContextLifecycle> lifecycle;
         std::unique_ptr<OwnedContextInverseLifetime> inverse;
         bool preReleased = false, postReleased = false, returnReleased = false;
+        bool missedVersionSnapshot = false;
         int status = 0;
         while (true) {
             if (!process && !inverseDetached) {
@@ -1191,32 +1203,39 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                         returnReleased = true;
                     }
                 }
-                // An unchanged parser has no fixture handshake. Keep its input pipe
-                // open and empty until the Server observes the signed successor
-                // and its complete, idle credential and memory snapshots.
-                bool parserReady = false;
-                if (parser && preReleased && !postReleased) {
+                // Neither program emits a fixture handshake. The parser waits
+                // on stdin. The version command can exit immediately, so a
+                // missed live observation must fail even with exact stderr.
+                bool upstreamReady = false;
+                if (upstream && preReleased && !postReleased) {
                     const auto signing = process->codeSigningState();
-                    parserReady = signing.generation > initialSigningGeneration &&
+                    upstreamReady = signing.generation > initialSigningGeneration &&
                         signing.status == dserver_cs_status_valid;
                 }
-                if (!captureRefused && !postReleased &&
-                    (parser ? parserReady : streams.output.find(postMarker) != std::string::npos)) {
-                    require(preReleased && (!returningExec || returnReleased) && streams.output == beforePost + (parser ? "" : postMarker),
+                if (!captureRefused && !postReleased && !missedVersionSnapshot &&
+                    (upstream ? upstreamReady : streams.output.find(postMarker) != std::string::npos)) {
+                    require(preReleased && (!returningExec || returnReleased) && streams.output == beforePost + (upstream ? "" : postMarker),
                         "post-exec observation follows the exact released initial image");
                     {
                         // Registry lookup owners must die before the inverse
                         // case drops the outer owners and writes X below.
                         auto currentProcess = processRegistry().lookupEntryByID(childPid);
                         auto currentThread = threadRegistry().lookupEntryByID(childPid);
-                        require(currentProcess && *currentProcess == process && currentThread && *currentThread == thread &&
-                            thread->process() == process, "selected exec retains the exact registered Process and main Thread");
+                        if (version && (!currentProcess || !currentThread))
+                            missedVersionSnapshot = true;
+                        else
+                            require(currentProcess && *currentProcess == process && currentThread && *currentThread == thread &&
+                                thread->process() == process, "selected exec retains the exact registered Process and main Thread");
                     }
-                    const int result = RetainedImageMemoryFixture::observeSelectedExecIdle(*process,
-                        completedExec, replacementLifetime);
+                    const int result = missedVersionSnapshot ? -ESRCH :
+                        RetainedImageMemoryFixture::observeSelectedExecIdle(*process, completedExec, replacementLifetime);
+                    // A lost observation is terminal. Reap and drain strictly for
+                    // failure evidence, without accepting any later snapshot.
+                    if (version && result == -ESRCH)
+                        missedVersionSnapshot = true;
                     // Signing may advance before the selected replacement becomes
-                    // idle. Only the parser polls without a guest POST barrier.
-                    require(result == 0 || result == -EAGAIN || (parser && result == -EBUSY),
+                    // idle. Both upstream programs lack a guest POST barrier.
+                    require(missedVersionSnapshot || result == 0 || result == -EAGAIN || (upstream && result == -EBUSY),
                         "observe held post-exec guest only after selected completion is idle");
                     if (!result) {
                         const auto& replacement = completedExec.memory;
@@ -1249,7 +1268,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                         }
                         if (parser)
                             writeAll(streams.peers.input.fd(), parserInput, sizeof(parserInput) - 1);
-                        else
+                        else if (!version)
                             writeAll(streams.peers.input.fd(), "X", 1);
                         streams.peers.input = FD();
                         postReleased = true;
@@ -1272,6 +1291,15 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
             }
         }
         close(control);
+        if (version) {
+            const bool denied = WIFEXITED(status) && WEXITSTATUS(status) == 1 &&
+                streams.output == beforePost && streams.error == std::string(streamError) + versionError;
+            if (!denied || missedVersionSnapshot || !postReleased)
+                fprintf(stderr, "version request: wait_status=%d expected_refusal=%d live_snapshot=%d\n",
+                    status, int(denied), int(postReleased));
+            require(denied, "ordinary version request returned an unexpected result");
+            require(!missedVersionSnapshot && postReleased, "version request ended without a live successor snapshot");
+        }
         dserver_cs_state_t signing{};
         if (inverseLifetime) {
             require(inverseDetached && inverseIdentityObserved && inverse && inverse->readyForGuestExit() &&
@@ -1294,6 +1322,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
             require(refusalProfile && preReleased && !postReleased && streams.output == ordinaryExecPre &&
                 streams.error == std::string(streamError) + "Failed to checkin with darlingserver\n",
                 "refused replacement emits only the original guest marker and terminal loader checkin error");
+        else if (version)
+            require(preReleased && postReleased, "ordinary version request observed across exec");
         else if (parser)
             require(preReleased && postReleased && streams.output == beforePost + parserOutput,
                 "the parser returned the exact syntax result after the fixed input was sent");
@@ -1311,7 +1341,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         // its same-namespace self SIGKILL, so mldr's existing terminal _exit(1)
         // remains the observed refusal. Do not change production signal code
         // or reinterpret this as an ordinary post-startup exec termination.
-        require(signing.status == expected && WIFEXITED(status) && WEXITSTATUS(status) == (signedCase && !captureRefused ? 0 : 1),
+        require(signing.status == expected && WIFEXITED(status) && WEXITSTATUS(status) == (signedCase && !captureRefused && !version ? 0 : 1),
             "observed signing classification and exact namespace-init termination");
         require(server->startupFilesystem().source() == StartupFilesystem::Source::Composefs &&
             server->installationDeclarations().state() == InstallationDeclarations::State::Empty,
@@ -1363,6 +1393,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
             }
         }
         const auto streamReceipt = pipeStreams ? streams.receipt(captureRefused ? StreamOutcome::ReplacementCaptureRefused :
+            version ? StreamOutcome::OrdinaryVersionDenied :
             signedCase ? StreamOutcome::GuestCompleted : StreamOutcome::InitialRejected) : std::string();
         const auto memoryReceipt = regularRead ?
             ",\"initial_image_memory\":{\"format\":1,\"native_process\":" + std::to_string(memory.binding.nativeProcess) +
@@ -1406,7 +1437,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 ",\"accepted_image_observed\":true,\"completed_idle\":true,\"fresh_owner_observed\":true,"
                 "\"initial_owner_retired\":true,\"replacement_owner_retired\":true,"
                 "\"pre_guest_marker\":true," +
-                (parser ? "\"parser_input_released\":true,\"parser_stdout_verified\":true," :
+                (version ? "\"non_setid_observed\":true,\"version_refusal_verified\":true," :
+                 parser ? "\"parser_input_released\":true,\"parser_stdout_verified\":true," :
                           "\"post_guest_marker\":true,\"post_guest_done\":true,") +
                 "\"restricted_startup_qualified\":false,\"selected_fork_qualified\":false,\"sudo_qualified\":false,"
                 "\"replacement_image_memory\":{\"format\":2,\"native_process\":" +
@@ -1438,7 +1470,8 @@ int main(int argc, char** argv) {
         const bool refusalProfile = argc == 26 && !strcmp(argv[25], "--ordinary-replacement-refusal");
         const bool returningProfile = argc == 26 && !strcmp(argv[25], "--ordinary-returning-exec");
         const bool parserProfile = argc == 26 && !strcmp(argv[25], "--visudo-parser");
-        const bool userProfile = parserProfile || (argc == 26 && !strcmp(argv[25], "--ordinary-user-exec"));
+        const bool versionProfile = argc == 26 && !strcmp(argv[25], "--sudo-version");
+        const bool userProfile = parserProfile || versionProfile || (argc == 26 && !strcmp(argv[25], "--ordinary-user-exec"));
         const bool closedStderr = (argc == 25 || contextLifecycle || inverseLifetime || refusalProfile || returningProfile) &&
             !strcmp(argv[24], "--ordinary-replacement-closed-stderr");
         const bool ordinaryReplacement = closedStderr || ((argc == 25 || contextLifecycle || inverseLifetime || refusalProfile || returningProfile || userProfile) &&
@@ -1453,13 +1486,14 @@ int main(int argc, char** argv) {
         const std::string caseName(argv[18]);
         const bool returningExec = caseName == "ordinary-replacement-returning-exec";
         const bool parser = caseName == "ordinary-visudo-parser";
-        const bool userExec = parser || caseName == "ordinary-user-exec";
+        const bool version = caseName == "ordinary-sudo-version";
+        const bool userExec = parser || version || caseName == "ordinary-user-exec";
         require((caseName == "signed" || caseName == "unsigned" || caseName == "tampered" ||
                 caseName == "ordinary-replacement" || caseName == "ordinary-replacement-closed-stderr" ||
                 caseName == "ordinary-replacement-inverse-lifetime" || caseName == "ordinary-replacement-capture-refused" || returningExec || userExec) &&
             ordinaryReplacement == (caseName == "ordinary-replacement" || caseName == "ordinary-replacement-closed-stderr" ||
                 caseName == "ordinary-replacement-inverse-lifetime" || caseName == "ordinary-replacement-capture-refused" || returningExec || userExec) &&
-            parserProfile == parser &&
+            parserProfile == parser && versionProfile == version &&
             userProfile == userExec &&
             closedStderr == (caseName == "ordinary-replacement-closed-stderr") &&
             inverseLifetime == (caseName == "ordinary-replacement-inverse-lifetime") &&
@@ -1530,7 +1564,7 @@ int main(int argc, char** argv) {
         if (!childPid) {
             close(pair[0]); directories.reset(); memoryChannel = FD(); replacementMemoryChannel = FD();
             child(pair[1], argv, uid, gid, pipeStreams, regularRead, directoryDescriptions, directoryEnumeration,
-                pathQueries, ordinaryReplacement, closedStderr, returningExec, userExec, parser);
+                pathQueries, ordinaryReplacement, closedStderr, returningExec, userExec, parser, version);
         }
         close(pair[1]); expectByte(pair[0], 'R');
         auto memoryChannelReceipt = regularRead ?

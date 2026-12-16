@@ -138,14 +138,14 @@ class PayloadControls(unittest.TestCase):
                         path_queries=False, ordinary_replacement=False, ordinary_replacement_closed_stderr=False,
                         ordinary_context_lifecycle=False, predecessor_native_destruction=False,
                         ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False,
-                        ordinary_returning_exec=False, ordinary_user_exec=False, visudo_parser=False):
+                        ordinary_returning_exec=False, ordinary_user_exec=False, visudo_parser=False, sudo_version=False):
         builder = load('initial_streams_builder_controls', HERE / 'build.py')
         configuration, mode, defines = builder.build_profile(True, regular_file_read=regular_file_read,
                                                             directory_descriptions=directory_descriptions,
                                                             directory_enumeration=directory_enumeration,
                                                             path_queries=path_queries,
                                                             ordinary_replacement=ordinary_replacement,
-                                                            visudo_parser=visudo_parser,
+                                                            visudo_parser=visudo_parser, sudo_version=sudo_version,
                                                             ordinary_user_exec=ordinary_user_exec,
                                                             ordinary_replacement_closed_stderr=ordinary_replacement_closed_stderr,
                                                             ordinary_context_lifecycle=ordinary_context_lifecycle,
@@ -174,9 +174,10 @@ class PayloadControls(unittest.TestCase):
             raw = b'\x03' * 64
             (self.core / 'images' / c.REPLACEMENT_IMAGE).write_bytes(raw)
             self.core_receipt['images'][c.REPLACEMENT_IMAGE] = c.reference(raw)
-        if visudo_parser:
+        if visudo_parser or sudo_version:
+            key = 'sudo' if sudo_version else 'parser'
             self.core_inventory['commands'] = [
-                dict(stage='parser-' + stage, status='completed', returncode=0, log=c.reference(data))
+                dict(stage=key + '-' + stage, status='completed', returncode=0, log=c.reference(data))
                 for stage, data in [('inputs', b'inputs'), ('build', b'build'), ('delivery', b'check')]]
             policy = b'# test distribution\n'
             # The synthetic payload is deliberately distinct from the real
@@ -186,10 +187,11 @@ class PayloadControls(unittest.TestCase):
                 pin.start()
                 self.addCleanup(pin.stop)
             (self.core / c.POLICY_COPY).write_bytes(policy)
-            self.core_receipt.update(visudo_parser=True, parser_directory=dict(c.PARSER_DIRECTORY))
-            self.core_inventory.update(replacement_target=dict(c.PARSER_TARGET),
-                parser_delivery={'program': c.reference(raw), 'policy': c.reference(policy), 'inspection': c.reference(b'check'),
-                                 'signatures': c.reference(b'signed'), 'inputs': c.reference(b'inputs')})
+            self.core_receipt['sudo_version' if sudo_version else 'visudo_parser'] = True
+            self.core_receipt[key + '_directory'] = dict(c.SUDO_DIRECTORY if sudo_version else c.PARSER_DIRECTORY)
+            self.core_inventory['replacement_target'] = dict(c.SUDO_TARGET if sudo_version else c.PARSER_TARGET)
+            self.core_inventory[key + '_delivery'] = {'program': c.reference(raw), 'policy': c.reference(policy),
+                'inspection': c.reference(b'check'), 'signatures': c.reference(b'signed'), 'inputs': c.reference(b'inputs')}
         if ordinary_user_exec:
             self.core_inventory['ordinary_user_exec'] = True
             self.core_receipt['ordinary_user_exec'] = True
@@ -240,30 +242,78 @@ class PayloadControls(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 c.validate_core_profile(binding, self.core_receipt, changed)
 
-    def user_result(self, *, parser=False):
+    def user_result(self, *, parser=False, version=False):
         binding = self.streams_binding(regular_file_read=True, directory_descriptions=True,
             directory_enumeration=True, path_queries=True, ordinary_replacement=True, ordinary_user_exec=True,
-            visudo_parser=parser)
+            visudo_parser=parser, sudo_version=version)
         rows = OrdinaryReplacementReceiptControls.result(binding)['cases']
         row = rows[-1]
         native = row['native']
-        row['name'] = native['case'] = c.PARSER_CASE if parser else c.USER_EXEC_CASE
-        row['replacement_output'] = list(c.PARSER_OUTPUT if parser else c.USER_EXEC_OUTPUT)
+        row['name'] = native['case'] = c.SUDO_CASE if version else c.PARSER_CASE if parser else c.USER_EXEC_CASE
+        row['replacement_output'] = list(f.replacement_output(row['name']))
         stdout = ('\n'.join(row['replacement_output']) + '\n').encode()
         native['startup_streams'].update(stdout_bytes=len(stdout), stdout_sha256=c.reference(stdout)['sha256'])
         native['guest_user_credentials'] = native.pop('guest_root_credentials')
         for key in ('initial_credentials', 'replacement_credentials'):
             native['ordinary_replacement'][key].update(real_uid=503, effective_uid=503, saved_uid=503,
                 real_gid=504, effective_gid=504, saved_gid=504, tainted=True)
-        if parser:
+        if parser or version:
             record = native['ordinary_replacement']
             del record['post_guest_marker'], record['post_guest_done']
-            record.update(parser_input_released=True, parser_stdout_verified=True)
+            if version:
+                stderr = f.STREAM_STDERR + c.SUDO_DIAGNOSTIC
+                row['terminal']['stderr'] = c.reference(stderr)
+                native['child_status'] = 1 << 8
+                native['startup_streams'].update(stderr_bytes=len(stderr), stderr_sha256=c.reference(stderr)['sha256'],
+                                                guest_contract_completed=False)
+                record.update(non_setid_observed=True, version_refusal_verified=True)
+            else:
+                record.update(parser_input_released=True, parser_stdout_verified=True)
         with mock.patch.object(f, 'run_case', side_effect=rows) as run_case:
             result = f.run_cases(self.root, {'initial_macho': binding}, 1001, 1001,
                                  memory_proc_root=12, ordinary_replacement=True)
-        self.assertEqual([call.args[4] for call in run_case.call_args_list], [*c.CASES, c.PARSER_CASE if parser else c.USER_EXEC_CASE])
+        self.assertEqual([call.args[4] for call in run_case.call_args_list], [*c.CASES, c.SUDO_CASE if version else c.PARSER_CASE if parser else c.USER_EXEC_CASE])
         return binding, result
+
+    def test_ordinary_sudo_version_requires_specific_refusal_and_live_identity(self):
+        with self.assertRaises(ValueError):
+            self.user_result(parser=True, version=True)
+        binding, result = self.user_result(version=True)
+        self.assertEqual((binding['format'], result['format']), (17, 18))
+        self.assertIs(result['sudo_version_refusal_observed'], True)
+        self.assertFalse(result['sudo_qualified'])
+        f.validate_result(result, binding)
+        for case in ('success', 'generic-error', 'extra-output', 'marker', 'live', 'uid', 'parser', 'qualified'):
+            changed = copy.deepcopy(result)
+            row = changed['cases'][-1]
+            native = row['native']
+            record = native['ordinary_replacement']
+            if case == 'success':
+                native['child_status'] = 0
+            elif case == 'generic-error':
+                row['terminal']['stderr'] = c.reference(f.STREAM_STDERR)
+                native['startup_streams'].update(stderr_bytes=len(f.STREAM_STDERR),
+                    stderr_sha256=c.reference(f.STREAM_STDERR)['sha256'])
+            elif case == 'extra-output':
+                row['replacement_output'].append('unexpected')
+            elif case == 'marker':
+                row['replacement_output'] = [c.PARSER_OUTPUT[0]]
+            elif case == 'live':
+                record['completed_idle'] = False
+            elif case == 'uid':
+                record['replacement_credentials']['effective_uid'] = 0
+            elif case == 'parser':
+                changed['visudo_parser_observed'] = True
+            else:
+                changed['sudo_qualified'] = True
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                f.validate_result(changed, binding)
+        for key, value in (('guest_mode', '4755'), ('guest_uid', 0), ('arguments', ['-h']),
+                           ('guest_path', '/usr/sbin/visudo')):
+            changed = copy.deepcopy(self.core_inventory)
+            changed['replacement_target'][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                c.validate_core_profile(binding, self.core_receipt, changed)
 
     def test_parser_rejects_alternative_distribution_before_staging(self):
         original = c.POLICY_REFERENCE
@@ -2122,6 +2172,8 @@ class NativeStreamReceiptControls(unittest.TestCase):
         declarations = [
             one(r'^std::atomic<unsigned> checks\{0\};$'),
             one(r'^constexpr const char\* streamError = [^\n]+;$'),
+            one(r'^constexpr const char\* versionExecPre = [^\n]+;$'),
+            one(r'^constexpr const char\* versionError = [^\n]+;$'),
             one(r'^constexpr const char\* ordinaryExecPre = [^\n]+;$'),
             one(r'^void require\(bool value, const char\* label\) \{.*?^\}'),
             one(r'^std::string streamDigest\(const std::string& bytes\) \{.*?^\}'),
@@ -2150,7 +2202,8 @@ struct StreamCapture {
 int main(int argc, char** argv) {
     if (argc != 7) return 2;
     const std::string mode(argv[1]);
-    if (mode != "initial" && mode != "completed" && mode != "refused") return 2;
+    const bool version = mode == "version";
+    if (!version && mode != "initial" && mode != "completed" && mode != "refused") return 2;
     const bool signedCase = mode != "initial", captureRefused = mode == "refused", pipeStreams = true;
     StreamCapture streams;
     streams.output = argv[2]; streams.error = argv[3];
@@ -2189,6 +2242,16 @@ int main(int argc, char** argv) {
             'stdout_sha256': hashlib.sha256(output).hexdigest(), 'stderr_sha256': hashlib.sha256(error).hexdigest(),
             'guest_contract_completed': mode == 'completed',
         })
+
+    def test_version_refusal_requires_exact_non_setid_and_error_evidence(self):
+        output = (f.replacement_output(c.SUDO_CASE)[0] + '\n').encode()
+        error = f.STREAM_STDERR + c.SUDO_DIAGNOSTIC
+        self.receipt('version', output, error)
+        self.receipt('version', output, f.STREAM_STDERR, accepted=False)
+        self.receipt('version', output, error + b'extra\n', accepted=False)
+        self.receipt('version', output + b'extra\n', error, accepted=False)
+        self.receipt('version', output, error, accepted=False, error_eof=False)
+        self.receipt('completed', output, error, accepted=False)
 
     def test_initial_rejection_preserves_empty_stdout(self):
         self.receipt('initial', b'', b'signature refusal\n')

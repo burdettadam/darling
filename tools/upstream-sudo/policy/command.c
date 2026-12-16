@@ -1787,7 +1787,10 @@ static int replacement_failure(const char *step)
 #endif
 
 #ifdef DARLING_POLICY_ORDINARY_REPLACEMENT
-#ifdef DARLING_POLICY_VISUDO_PARSER
+#if defined(DARLING_POLICY_SUDO_VERSION) && (!defined(DARLING_POLICY_ORDINARY_USER_EXEC) || defined(DARLING_POLICY_VISUDO_PARSER))
+#error The sudo version diagnostic requires its own ordinary user profile
+#endif
+#if defined(DARLING_POLICY_VISUDO_PARSER) || defined(DARLING_POLICY_SUDO_VERSION)
 /* The ordinary caller must see the recorded guest metadata through both
  * names. The native backing files have different permissions. */
 static int check_installed_paths(void)
@@ -1832,7 +1835,10 @@ static int ordinary_replacement_command(int closed_stderr)
     static const char expected[] = "Darling startup input\n";
     static const char error_marker[] = "MACH_STARTUP_STDERR\n";
     char input[sizeof(expected) - 1], token, process[32];
-#ifdef DARLING_POLICY_VISUDO_PARSER
+#ifdef DARLING_POLICY_SUDO_VERSION
+    char *const arguments[] = {"/usr/bin/sudo", "-V", NULL};
+    char *const environment[] = {"LC_ALL=C", NULL};
+#elif defined(DARLING_POLICY_VISUDO_PARSER)
     char *const arguments[] = {"/usr/sbin/visudo", "-c", "-f", "-", NULL};
     char *const environment[] = {"LC_ALL=C", NULL};
 #else
@@ -1866,9 +1872,21 @@ static int ordinary_replacement_command(int closed_stderr)
 #ifdef DARLING_POLICY_ORDINARY_USER_EXEC
     if (getgroups(0, NULL) != 0 || setgid(504) != 0 || setuid(503) != 0 || !ordinary_user_identity())
         return replacement_failure("ordinary user identity before exec");
-#ifdef DARLING_POLICY_VISUDO_PARSER
+#if defined(DARLING_POLICY_VISUDO_PARSER) || defined(DARLING_POLICY_SUDO_VERSION)
     if (check_installed_paths())
         return 1;
+#endif
+#ifdef DARLING_POLICY_SUDO_VERSION
+    struct stat image;
+    if (stat(arguments[0], &image))
+        return replacement_failure("ordinary version image stat");
+    if (image.st_dev != 301 || !image.st_ino || image.st_uid != 501 || image.st_gid != 502 ||
+        image.st_mode != (S_IFREG | 0755) || image.st_size <= 0) {
+        errno = EIO;
+        return replacement_failure("ordinary version image metadata");
+    }
+    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 non_setid=1";
+#elif defined(DARLING_POLICY_VISUDO_PARSER)
     const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1";
 #else
     const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1";
@@ -2084,7 +2102,9 @@ int main(int argc, char **argv)
         return ordinary_replacement_returning_exec_command();
 #endif
 #ifdef DARLING_POLICY_ORDINARY_REPLACEMENT
-#ifdef DARLING_POLICY_VISUDO_PARSER
+#ifdef DARLING_POLICY_SUDO_VERSION
+    if (argc == 2 && strcmp(argv[1], "caller-sudo-version") == 0)
+#elif defined(DARLING_POLICY_VISUDO_PARSER)
     if (argc == 2 && strcmp(argv[1], "caller-visudo-parser") == 0)
 #elif defined(DARLING_POLICY_ORDINARY_USER_EXEC)
     if (argc == 2 && strcmp(argv[1], "caller-ordinary-user-exec") == 0)

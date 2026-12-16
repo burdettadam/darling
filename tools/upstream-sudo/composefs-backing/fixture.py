@@ -107,7 +107,7 @@ def ordinary_account():
 
 def authored(payload, generation, *, authority=False, regular_file_read=False, directory_enumeration=False,
              path_queries=False, replacement_image=None, installed_library=None, installed_config=None,
-             installed_policy=None, visudo_parser=False):
+             installed_policy=None, visudo_parser=False, sudo_version=False):
     require(generation in ('a', 'b'), 'unknown authored generation')
     require(type(regular_file_read) is bool and (not regular_file_read or authority),
             'regular-file witness requires its selected authority profile')
@@ -135,18 +135,21 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
         enumeration_inputs(catalogs, contents, expected)
     if path_queries:
         path_query_inputs(catalogs, expected)
-    require(type(visudo_parser) is bool and (not visudo_parser or
-            (replacement_image is not None and installed_library is not None and installed_config is not None)),
-            'parser needs the bound executable, installation records and inert example')
+    require(type(visudo_parser) is bool and type(sudo_version) is bool and not (visudo_parser and sudo_version),
+            'select only one upstream program')
+    upstream = visudo_parser or sudo_version
+    require(not upstream or
+            (replacement_image is not None and installed_library is not None and installed_config is not None),
+            'upstream program needs the bound executable, installation records and inert example')
     if replacement_image is not None:
-        name = 'usr/sbin/visudo' if visudo_parser else 'bin/replacement'
+        name = 'usr/bin/sudo' if sudo_version else 'usr/sbin/visudo' if visudo_parser else 'bin/replacement'
         catalogs['core'].append(shared.spec.entry(name, uid=501, gid=502, mode='0755'))
         contents[name] = replacement_image
         expected[name] = {'type': 'file', 'guest_uid': 501, 'guest_gid': 502, 'guest_mode': '0755',
                          'native_mode': '0555', 'size': len(replacement_image),
                          'sha256': sha256(replacement_image), 'sample_reads': erofs.samples(replacement_image)}
-    require(visudo_parser is (installed_policy is not None), 'unexpected or missing policy distribution input')
-    accounts = ordinary_account() if visudo_parser else ()
+    require(upstream is (installed_policy is not None), 'unexpected or missing policy distribution input')
+    accounts = ordinary_account() if upstream else ()
     for installed in (installed_library, installed_config, installed_policy, *accounts):
         if installed is None:
             continue

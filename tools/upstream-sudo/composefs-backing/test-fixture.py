@@ -81,6 +81,17 @@ class AuthoredPolicy(unittest.TestCase):
         self.assertEqual(contents['usr/sbin/visudo'], image)
         self.assertNotIn('bin/replacement', expected)
         self.assertNotIn('usr/bin/sudo', expected)
+        version = dict(profile, visudo_parser=False, sudo_version=True, installed_config=config,
+                       installed_policy=distribution, installed_library=(rows + [api.SUDO_DIRECTORY], b'library'))
+        _, program, view = fixture.authored(b'task', 'a', **version)
+        self.assertNotIn('usr/sbin/visudo', view)
+        self.assertNotIn('bin/replacement', view)
+        self.assertEqual(program['usr/bin/sudo'], image)
+        entry = view['usr/bin/sudo']
+        self.assertEqual((entry['guest_uid'], entry['guest_gid'], entry['guest_mode'], entry['native_mode']),
+                         (501, 502, '0755', '0555'))
+        with self.assertRaises(ValueError):
+            fixture.authored(b'task', 'b', **dict(version, visudo_parser=True))
         row = expected['usr/sbin/visudo']
         self.assertEqual((row['guest_uid'], row['guest_gid'], row['guest_mode'], row['native_mode']),
                          (501, 502, '0755', '0555'))

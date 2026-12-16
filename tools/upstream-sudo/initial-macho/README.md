@@ -7,6 +7,21 @@ startup child. Its optional `caller-memory` mode checks guest identity and
 named-entry shared memory. The signed Mach-O invocation succeeds; unsigned and
 modified copies are refused by the existing signing gate.
 
+## Ordinary sudo version request
+
+On the managed integration branch the push marker `[ci sudo-version]` runs
+one Linux 7.3 job with the same CLI, installed parents, public defaults,
+ordinary account and signing controls as the parser. The isolated image
+uses only the inspected upstream sudo bytes at `/usr/bin/sudo`. The signed
+caller checks the ordinary fixture owner 501/502 and mode 0755 after dropping
+to 503/504. The CLI's shim and the staged package are left untouched.
+
+The version request must reach the upstream ownership check and exit 1.
+Binding 17 and result 18 require the exact diagnostic, no version output,
+a live signed successor with unchanged nonzero IDs, and clean retirement.
+A missed live snapshot fails even when the exit code matches. This does
+not qualify a normal installation, version output or privilege activation.
+
 ## Check-only upstream parser
 
 The push marker `[ci visudo-parser]` selects one Linux 7.3 job on the

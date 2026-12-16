@@ -58,7 +58,7 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
                   directory_enumeration=False, path_queries=False, ordinary_replacement=False,
                   ordinary_replacement_closed_stderr=False, ordinary_context_lifecycle=False,
                   ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False,
-                  ordinary_returning_exec=False, ordinary_user_exec=False, visudo_parser=False):
+                  ordinary_returning_exec=False, ordinary_user_exec=False, visudo_parser=False, sudo_version=False):
     require(type(startup_pipe_streams) is bool and type(regular_file_read) is bool and
             type(directory_descriptions) is bool and type(directory_enumeration) is bool and type(path_queries) is bool and
             (not regular_file_read or startup_pipe_streams) and
@@ -78,7 +78,8 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
             type(ordinary_returning_exec) is bool and
             (not ordinary_returning_exec or (ordinary_replacement and not ordinary_replacement_closed_stderr and
                 not ordinary_context_lifecycle and not ordinary_inverse_lifetime and not ordinary_replacement_refusal)) and
-            type(visudo_parser) is bool and (not visudo_parser or ordinary_user_exec) and type(ordinary_user_exec) is bool and
+            type(visudo_parser) is bool and type(sudo_version) is bool and not (visudo_parser and sudo_version) and
+            (not (visudo_parser or sudo_version) or ordinary_user_exec) and type(ordinary_user_exec) is bool and
             (not ordinary_user_exec or (ordinary_replacement and not ordinary_replacement_closed_stderr and
                 not ordinary_context_lifecycle and not ordinary_inverse_lifetime and
                 not ordinary_replacement_refusal and not ordinary_returning_exec)),
@@ -89,10 +90,10 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
             path_queries=path_queries)
         if ordinary_returning_exec or ordinary_user_exec:
             configuration += ('-DDSERVER_HOST_TESTS_IN_ALL=OFF', '-DDARLING_BUILD_MESSAGE_QUEUE_TESTS=ON')
-        if visudo_parser:
+        if visudo_parser or sudo_version:
             configuration = tuple('-DCOMPONENTS=cli' if item == '-DCOMPONENTS=core' else item
                                   for item in configuration) + ('-DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=ON',)
-            defines += (contract.PARSER_DEFINE,)
+            defines += (contract.SUDO_DEFINE if sudo_version else contract.PARSER_DEFINE,)
         return configuration, mode, defines + ('-DDARLING_POLICY_ORDINARY_REPLACEMENT=1',) + (
             (contract.USER_EXEC_DEFINE,) if ordinary_user_exec else ()) + (
             ('-DDARLING_POLICY_REPLACEMENT_CLOSED_STDERR=1',) if ordinary_replacement_closed_stderr else ()) + (
@@ -384,7 +385,7 @@ def macho_sections(raw):
     return signature, text
 
 
-def installed_records(prefix, manifest, sample, *, parser=False):
+def installed_records(prefix, manifest, sample, *, parser=False, sudo_version=False):
     """Check the installed core records and the exact inert configuration bytes."""
     core = json.loads(contract.read_regular(prefix / 'share/darling/guest-metadata/core.json'))
     require(isinstance(core, dict) and core.get('component') == 'core' and
@@ -402,41 +403,46 @@ def installed_records(prefix, manifest, sample, *, parser=False):
                      key=lambda e: e['path'])
     contract.installed_config(parents, sample)
     result = {'installed_library': rows, 'config_parents': parents, 'config_example': reference(sample)}
-    if parser:
-        directories = [e for e in core['entries'] if e['path'] == 'usr/sbin']
-        require(encoded(directories) == encoded([contract.PARSER_DIRECTORY]), 'installed parser parent differs')
-        result['parser_directory'] = directories[0]
+    if parser or sudo_version:
+        expected = contract.SUDO_DIRECTORY if sudo_version else contract.PARSER_DIRECTORY
+        directories = [e for e in core['entries'] if e['path'] == expected['path']]
+        require(encoded(directories) == encoded([expected]), 'installed program parent differs')
+        result['sudo_directory' if sudo_version else 'parser_directory'] = directories[0]
     return result
 
 
-def stage_parser(checkout, source, stage, build, work, output, commands, commit, jobs):
-    """Take the signed parser, its runtime and the verified public defaults from one fresh stage."""
+def stage_program(checkout, source, stage, build, work, output, commands, commit, jobs, *, sudo_version):
+    """Take only the selected signed program, its runtime and the verified public defaults from one fresh stage."""
     recipe = checkout / 'tools/upstream-sudo'
     prefix, resources, upstream = stage / 'usr', work / 'system-stage', work / 'system-build'
     bundle = work / 'system-runtime'
-    commands.run('parser-inputs', [sys.executable, '-I', '-B', recipe / 'manifest.py', 'create',
+    profile = 'sudo' if sudo_version else 'parser'
+    commands.run(profile + '-inputs', [sys.executable, '-I', '-B', recipe / 'manifest.py', 'create',
         '--darling-source', checkout, '--sudo-source', source, '--prefix', prefix,
         '--darling-commit', commit, '--sudo-commit', contract.SUDO_COMMIT], timeout=300)
     env = dict(ENVIRONMENT, DARLING_SRC=str(checkout), DARLING_PREFIX=str(prefix), SUDO_SRC=str(source),
-        SUDO_LAYOUT='system', INPUT_MANIFEST=str(work / 'parser-inputs.log'), STAGE_DIR=str(resources),
+        SUDO_LAYOUT='system', INPUT_MANIFEST=str(work / (profile + '-inputs.log')), STAGE_DIR=str(resources),
         BUILD_DIR=str(upstream), SIGNER=str(build / 'src/buildtools/adhoc-sign'), JOBS=str(jobs))
-    commands.run('parser-build', [recipe / 'build-and-stage.sh'], environment=env, timeout=900)
-    commands.run('parser-delivery', [sys.executable, '-I', '-B', recipe / 'delivery.py', 'inspect',
+    commands.run(profile + '-build', [recipe / 'build-and-stage.sh'], environment=env, timeout=900)
+    commands.run(profile + '-delivery', [sys.executable, '-I', '-B', recipe / 'delivery.py', 'inspect',
         '--stage', resources, '--build', upstream, '--runtime-root', prefix / 'libexec/darling',
         '--package-runtime', bundle], timeout=300)
-    receipt = contract.read_regular(work / 'parser-delivery.log', contract.MAX_INVENTORY)
+    receipt = contract.read_regular(work / (profile + '-delivery.log'), contract.MAX_INVENTORY)
     evidence = json.loads(receipt)
     cohort = evidence['source_cohort']
-    program = contract.read_regular(resources / 'usr/sbin/visudo')
+    # Copy only the signed bytes. A stage mode is never an execution grant.
+    name = 'usr/bin/sudo' if sudo_version else 'usr/sbin/visudo'
+    program = contract.read_regular(resources / name)
     record = {'program': reference(program), 'inspection': reference(receipt),
               'inputs': native.regular(upstream / 'input-manifest.json'),
               'signatures': native.regular(upstream / 'signing-manifest.json')}
     require(evidence['blockers'] == [] and evidence['replacement_qualified'] is False and
             cohort['darling']['commit'] == commit and cohort['sudo']['commit'] == contract.SUDO_COMMIT and
-            evidence['files']['usr/sbin/visudo'] == {'kind': 'file', 'mode': 0o755, 'sha256': record['program']['sha256']} and
+            evidence['files'][name] == {'kind': 'file', 'mode': 0o4755 if sudo_version else 0o755,
+                                        'sha256': record['program']['sha256']} and
             evidence['build_configuration']['inputs_sha256'] == record['inputs']['sha256'] and
             evidence['build_configuration']['signing_sha256'] == record['signatures']['sha256'] and
-            macho_sections(program)[0] is not None, 'expected signed upstream parser from this CLI build')
+            macho_sections(program)[0] is not None, 'expected signed upstream program from this CLI build')
     policy = contract.read_regular(resources / 'etc' / contract.POLICY_COPY, 8192)
     contract.installed_policy(policy)
     require(evidence['build_configuration']['sudoers'] ==
@@ -646,9 +652,14 @@ def main():
                         help='select a matched normal replacement and a returning native-exec cancellation/retry')
     parser.add_argument('--ordinary-user-exec', action='store_true',
                         help='check a separate ordinary replacement after a guest identity drop')
-    parser.add_argument('--visudo-source', type=Path,
+    programs = parser.add_mutually_exclusive_group()
+    programs.add_argument('--sudo-version-source', type=Path,
+                          help='unchanged upstream source for the ordinary sudo -V refusal check')
+    programs.add_argument('--visudo-source', type=Path,
                         help='checked-out upstream source for the separate ordinary stdin parser profile')
     args = parser.parse_args()
+    source = args.visudo_source or args.sudo_version_source
+    version = args.sudo_version_source is not None
     configuration, caller_mode, caller_defines = build_profile(args.startup_pipe_streams,
         regular_file_read=args.regular_file_read, directory_descriptions=args.directory_descriptions,
         directory_enumeration=args.directory_enumeration, path_queries=args.path_queries,
@@ -658,7 +669,7 @@ def main():
         ordinary_inverse_lifetime=args.ordinary_inverse_lifetime,
         ordinary_replacement_refusal=args.ordinary_replacement_refusal,
         ordinary_returning_exec=args.ordinary_returning_exec, ordinary_user_exec=args.ordinary_user_exec,
-        visudo_parser=args.visudo_source is not None)
+        visudo_parser=args.visudo_source is not None, sudo_version=version)
     checkout, work, output = (value.resolve() for value in (args.checkout, args.work, args.output))
     require(os.geteuid() != 0 and 1 <= args.jobs <= 8 and not work.exists() and not output.exists() and
             not work.is_relative_to(checkout) and not output.is_relative_to(checkout) and work != output and
@@ -709,11 +720,11 @@ def main():
             compile_log = work / 'compile-times.log'
             configuration += profile_options(compile_log)
         commands.run('configure', ['cmake', '-S', checkout, '-B', build, *configuration], timeout=900)
-        if args.visudo_source is not None:
+        if source is not None:
             cache = (build / 'CMakeCache.txt').read_text().splitlines()
             require('DARLING_SUDO_PROVIDER:STRING=shim' in cache and
                     'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' in cache,
-                    'parser requires the unmodified CLI provider and disabled activation')
+                    'upstream program requires the unmodified CLI provider and disabled activation')
         if args.profile_compiles:
             compile_log.write_bytes(b'')  # Exclude configuration probes.
         # One Make graph lets the returning profile schedule both message
@@ -753,11 +764,11 @@ def main():
         tampered = bytearray(signed_raw); tampered[text[0]] ^= 1
         (output / 'images/tampered').write_bytes(tampered)
         require(macho_sections(tampered)[0] == signature, 'tampered control changed signature structure')
-        if args.visudo_source is not None:
-            report['visudo_parser'] = True
-            target_profile = contract.PARSER_TARGET
-            target_raw, delivery = stage_parser(checkout, args.visudo_source.resolve(strict=True), stage, build,
-                                                 work, output, commands, report['root_commit'], args.jobs)
+        if source is not None:
+            report['sudo_version' if version else 'visudo_parser'] = True
+            target_profile = contract.SUDO_TARGET if version else contract.PARSER_TARGET
+            target_raw, delivery = stage_program(checkout, source.resolve(strict=True), stage, build,
+                work, output, commands, report['root_commit'], args.jobs, sudo_version=version)
             runtime_path, omitted = output / 'runtime', []
         elif args.ordinary_replacement:
             target = output / 'images' / contract.REPLACEMENT_IMAGE
@@ -775,16 +786,16 @@ def main():
                     'ordinary replacement target is unsigned or duplicates the initial caller')
         for name in contract.image_names(report):
             (output / 'images' / name).chmod(0o444)
-        if args.visudo_source is None:
+        if source is None:
             runtime_path, omitted = package_runtime(stage, output)
         runtime, mldr_stages, packaging = package_loader(
             build, stage, runtime_path, output, tools['patchelf']['path'], commands)
         runtime_manifest = contract.tree_manifest(runtime_path)
-        if args.ordinary_returning_exec or args.visudo_source is not None:
+        if args.ordinary_returning_exec or source is not None:
             check_returning_libraries(runtime_path, runtime_manifest, signed_raw, target_raw)
             sample = contract.read_regular(HERE / contract.CONFIG_EXAMPLE, 8192)
             report.update(installed_records(stage / 'usr', runtime_manifest, sample,
-                                            parser=args.visudo_source is not None))
+                                            parser=args.visudo_source is not None, sudo_version=version))
         recheck_start = time.monotonic()
         require(sources == source_inventory(checkout, jobs=args.jobs), 'core source changed during compilation or signing')
         print(f'Core source recheck took {time.monotonic() - recheck_start:.2f}s', flush=True)
@@ -794,7 +805,7 @@ def main():
         require(tools == tool_inventory(), 'native build tools changed during core build')
         inventory = {'format': 1, 'kind': 'darling-initial-macho-core-inputs', 'sources': sources,
             'tools': tools, 'configuration': list(configuration), 'commands': commands.rows,
-            'runtime_components': list(RUNTIME_COMPONENTS) if args.visudo_source is None else ['inspected-cli-dependencies'],
+            'runtime_components': list(RUNTIME_COMPONENTS) if source is None else ['inspected-cli-dependencies'],
             'omitted_link_inputs': omitted,
             'mldr_stages': mldr_stages, 'elf_packaging': packaging,
             'policy_caller': {'source': 'tools/upstream-sudo/policy/command.c',
@@ -820,8 +831,8 @@ def main():
             inventory['predecessor_native_destruction'] = True
         if args.ordinary_inverse_lifetime:
             inventory['ordinary_inverse_lifetime'] = True
-        if args.visudo_source is not None:
-            inventory['parser_delivery'] = delivery
+        if source is not None:
+            inventory['sudo_delivery' if version else 'parser_delivery'] = delivery
         if args.ordinary_user_exec:
             inventory['ordinary_user_exec'] = True
         if args.ordinary_replacement_refusal:

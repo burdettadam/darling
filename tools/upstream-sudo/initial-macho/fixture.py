@@ -72,6 +72,8 @@ MAX_CLOSED_STDERR_RESULT = 48 * 1024
 def replacement_output(name):
     require(name in contract.ORDINARY_CASES,
             'unknown ordinary replacement case')
+    if name == contract.SUDO_CASE:
+        return (contract.PARSER_OUTPUT[0] + ' non_setid=1',)
     if name == contract.PARSER_CASE:
         return contract.PARSER_OUTPUT
     if name == contract.USER_EXEC_CASE:
@@ -279,7 +281,7 @@ def validate_native_streams(value, name, stream_output, *, regular_file_read=Fal
             {'stdout_bytes', 'stderr_bytes', 'stdout_sha256', 'stderr_sha256', 'guest_contract_completed'} and
             all(value[key] is True for key in flags) and
             value['guest_contract_completed'] is (name == 'signed' or
-                (name in contract.ORDINARY_CASES and name != contract.REFUSAL_CASE)),
+                (name in contract.ORDINARY_CASES and name not in (contract.REFUSAL_CASE, contract.SUDO_CASE))),
             'startup stream handoff, guest execution or endpoint retirement is incomplete')
     stdout = ((POLICY + '\n' + MEMORY + '\n' + STAT + '\n' + STREAMS + '\n' +
                (FILES + '\n' if regular_file_read else '') +
@@ -296,7 +298,10 @@ def validate_native_streams(value, name, stream_output, *, regular_file_read=Fal
             stream_output == (STREAMS if name == 'signed' else None),
             'startup stdout is not the complete observed guest contract')
     if name == 'signed' or name in contract.ORDINARY_CASES:
-        require(reference(REFUSAL_STDERR if name == contract.REFUSAL_CASE else STREAM_STDERR) ==
+        expected_error = REFUSAL_STDERR if name == contract.REFUSAL_CASE else STREAM_STDERR
+        if name == contract.SUDO_CASE:
+            expected_error += contract.SUDO_DIAGNOSTIC
+        require(reference(expected_error) ==
                 {'bytes': value['stderr_bytes'], 'sha256': value['stderr_sha256']},
                 'startup stderr did not carry the distinct guest bytes')
     else:
@@ -442,11 +447,13 @@ def validate_native_refusal(value, markers):
 def validate_native_replacement(value, markers, *, name=contract.REPLACEMENT_CASE, ordinary_context_lifecycle=False,
                                 predecessor_native_destruction=False, ordinary_inverse_lifetime=False,
                                 ordinary_replacement_refusal=False, ordinary_returning_exec=False, ordinary_user_exec=False,
-                                visudo_parser=False):
+                                visudo_parser=False, sudo_version=False):
     require(type(ordinary_context_lifecycle) is bool, 'invalid owned context lifecycle selection')
     require(type(predecessor_native_destruction) is bool and
             (not predecessor_native_destruction or ordinary_context_lifecycle), 'invalid native destruction selection')
-    user = name in (contract.USER_EXEC_CASE, contract.PARSER_CASE)
+    user = name in (contract.USER_EXEC_CASE, contract.PARSER_CASE, contract.SUDO_CASE)
+    require(type(sudo_version) is bool and sudo_version is (name == contract.SUDO_CASE),
+            'sudo version requires its own bound request')
     require(type(visudo_parser) is bool and visudo_parser is (name == contract.PARSER_CASE),
             'parser requires its own bound request')
     require(type(ordinary_user_exec) is bool and ordinary_user_exec is user and
@@ -478,7 +485,7 @@ def validate_native_replacement(value, markers, *, name=contract.REPLACEMENT_CAS
         ({'returning_exec_observation'} if returning else set()) and value['passed'] is True and
         value['case'] == name and type(value['checks']) is int and value['checks'] > 0 and
         all(value[key] is True for key in native_true) and markers == list(expected) and
-        type(value['child_status']) is int and value['child_status'] == 0 and
+        type(value['child_status']) is int and value['child_status'] == (1 << 8 if sudo_version else 0) and
         value['public_guest_file_syscalls_qualified'] is False and value['managed_exec_qualified'] is False,
         'ordinary selected replacement execution is incomplete or widened')
     validate_native_initial_memory(value['initial_image_memory'])
@@ -490,7 +497,8 @@ def validate_native_replacement(value, markers, *, name=contract.REPLACEMENT_CAS
                 'signing_initial_generation', 'signing_generation', 'signing_status', 'signing_policy'}
     flags = {'accepted_image_observed', 'completed_idle', 'fresh_owner_observed', 'initial_owner_retired',
              'replacement_owner_retired', 'pre_guest_marker'}
-    flags.update(('parser_input_released', 'parser_stdout_verified') if visudo_parser else
+    flags.update(('non_setid_observed', 'version_refusal_verified') if sudo_version else
+                 ('parser_input_released', 'parser_stdout_verified') if visudo_parser else
                  ('post_guest_marker', 'post_guest_done'))
     unqualified = {'restricted_startup_qualified', 'selected_fork_qualified', 'sudo_qualified'}
     require(isinstance(record, dict) and set(record) == integers | flags | unqualified |
@@ -1143,7 +1151,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
     replacement = name in contract.ORDINARY_CASES
     closed_stderr = name == contract.CLOSED_STDERR_CASE
     parser = name == contract.PARSER_CASE
-    user = parser or name == contract.USER_EXEC_CASE
+    version = name == contract.SUDO_CASE
+    user = parser or version or name == contract.USER_EXEC_CASE
     inverse = name == contract.INVERSE_LIFETIME_CASE
     refused = name == contract.REFUSAL_CASE
     refusal_profile = binding.get('ordinary_replacement_refusal', False)
@@ -1167,6 +1176,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                 'ordinary replacement requires its bound image, composed profile and explicit memory owner')
         require(not closed_stderr or binding.get('ordinary_replacement_closed_stderr') is True,
                 'closed stderr requires its explicitly bound ordinary profile')
+        require(not replacement or version is binding.get('sudo_version', False),
+                'sudo version requires its own bound case')
         require(not replacement or parser is binding.get('visudo_parser', False),
                 'parser requires its own bound case')
         require(not replacement or user is binding.get('ordinary_user_exec', False),
@@ -1217,7 +1228,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
             if binding.get('ordinary_context_lifecycle', False):
                 command.append('--ordinary-context-lifecycle')
             if user:
-                command.append('--visudo-parser' if parser else '--ordinary-user-exec')
+                command.append('--sudo-version' if version else '--visudo-parser' if parser else '--ordinary-user-exec')
             if inverse:
                 command.append('--ordinary-inverse-lifetime')
             if refusal_profile:
@@ -1270,7 +1281,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                 validate_native_replacement(observed, markers, name=name,
                     ordinary_context_lifecycle=binding.get('ordinary_context_lifecycle', False),
                     predecessor_native_destruction=binding.get('predecessor_native_destruction', False),
-                    ordinary_user_exec=user, visudo_parser=parser,
+                    ordinary_user_exec=user, visudo_parser=parser, sudo_version=version,
                     ordinary_inverse_lifetime=inverse, ordinary_replacement_refusal=refusal_profile,
                     ordinary_returning_exec=returning_profile)
             result['replacement_output'] = markers
@@ -1417,6 +1428,7 @@ def validate_result(result, binding=None):
     closed_stderr = isinstance(result, dict) and 'ordinary_replacement_closed_stderr_qualified' in result
     lifecycle = isinstance(result, dict) and 'ordinary_context_lifecycle_observed' in result
     destruction = isinstance(result, dict) and 'predecessor_native_destruction_observed' in result
+    version = isinstance(result, dict) and 'sudo_version_refusal_observed' in result
     parser = isinstance(result, dict) and 'visudo_parser_observed' in result
     user = isinstance(result, dict) and 'ordinary_user_exec_observed' in result
     inverse = isinstance(result, dict) and 'ordinary_inverse_lifetime_observed' in result
@@ -1434,6 +1446,7 @@ def validate_result(result, binding=None):
         ({'ordinary_context_lifecycle_observed'} if lifecycle else set()) |
         ({'predecessor_native_destruction_observed'} if destruction else set()) |
         ({'ordinary_inverse_lifetime_observed'} if inverse else set()) |
+        ({'sudo_version_refusal_observed'} if version else set()) |
         ({'visudo_parser_observed'} if parser else set()) |
         ({'ordinary_user_exec_observed'} if user else set()) |
         ({'ordinary_replacement_refusal_observed'} if refusal else set()) |
@@ -1444,6 +1457,7 @@ def validate_result(result, binding=None):
         (not enumeration or (directories and binding is not None and result['directory_enumeration_qualified'] is True)) and
         (not paths or (enumeration and binding is not None and result['path_queries_qualified'] is True)) and
         (not replacement or (paths and binding is not None and result['ordinary_replacement_qualified'] is True)) and
+        (not version or (user and not parser and result['sudo_version_refusal_observed'] is True)) and
         (not parser or (user and result['visudo_parser_observed'] is True)) and
         (not user or (replacement and not any((closed_stderr, lifecycle, destruction, inverse, refusal, returning))
                       and result['ordinary_user_exec_observed'] is True)) and
@@ -1456,7 +1470,7 @@ def validate_result(result, binding=None):
                          result['ordinary_replacement_refusal_observed'] is True)) and
         (not returning or (replacement and not closed_stderr and not lifecycle and not destruction and not inverse and
                            not refusal and result['ordinary_returning_exec_observed'] is True)) and
-        type(result['format']) is int and result['format'] == (17 if parser else 16 if user else 15 if returning else 14 if refusal else 13 if inverse else 12 if destruction else 11 if lifecycle else 10 if closed_stderr else 9 if replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2) and result['status'] == 'completed' and
+        type(result['format']) is int and result['format'] == (18 if version else 17 if parser else 16 if user else 15 if returning else 14 if refusal else 13 if inverse else 12 if destruction else 11 if lifecycle else 10 if closed_stderr else 9 if replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2) and result['status'] == 'completed' and
         type(result['case_count']) is int and result['case_count'] == (5 if closed_stderr or refusal or returning else 4 if replacement else 3) and
         result['initial_macho_joined'] is True and result['macho_initial_execution_qualified'] is True and
         all(result[key] is False for key in contract.FALSE_SCOPES), 'initial Mach-O qualification is incomplete or widened')
@@ -1472,6 +1486,7 @@ def validate_result(result, binding=None):
                 replacement is binding.get('ordinary_replacement', False) and
                 closed_stderr is binding.get('ordinary_replacement_closed_stderr', False) and
                 lifecycle is binding.get('ordinary_context_lifecycle', False) and
+                version is binding.get('sudo_version', False) and
                 parser is binding.get('visudo_parser', False) and
                 user is binding.get('ordinary_user_exec', False) and
                 destruction is binding.get('predecessor_native_destruction', False) and
@@ -1479,7 +1494,8 @@ def validate_result(result, binding=None):
                 refusal is binding.get('ordinary_replacement_refusal', False) and
                 returning is binding.get('ordinary_returning_exec', False),
                 'initial execution does not join bound payload or startup-stream profile')
-    names = list(contract.CASES) + ([contract.PARSER_CASE if parser else contract.USER_EXEC_CASE if user else
+    names = list(contract.CASES) + ([contract.SUDO_CASE if version else
+                                    contract.PARSER_CASE if parser else contract.USER_EXEC_CASE if user else
                                     contract.INVERSE_LIFETIME_CASE if inverse else contract.REPLACEMENT_CASE] if replacement else []) + (
         [contract.CLOSED_STDERR_CASE] if closed_stderr else []) + ([contract.REFUSAL_CASE] if refusal else []) + (
         [contract.RETURNING_EXEC_CASE] if returning else [])
@@ -1511,7 +1527,7 @@ def validate_result(result, binding=None):
                 validate_native_replacement(row['native'], row['replacement_output'], name=row['name'],
                                             ordinary_context_lifecycle=lifecycle,
                                             predecessor_native_destruction=destruction,
-                                            ordinary_user_exec=user, visudo_parser=parser,
+                                            ordinary_user_exec=user, visudo_parser=parser, sudo_version=version,
                                             ordinary_inverse_lifetime=inverse,
                                             ordinary_replacement_refusal=refusal,
                                             ordinary_returning_exec=returning)
@@ -1645,6 +1661,7 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
             (not ordinary_returning_exec or (ordinary_replacement and not ordinary_replacement_closed_stderr and
                 not ordinary_context_lifecycle and not ordinary_inverse_lifetime and not ordinary_replacement_refusal)),
             'returning exec must be explicitly selected by its separate bound authority profile')
+    version = binding.get('sudo_version', False)
     parser = binding.get('visudo_parser', False)
     user = binding.get('ordinary_user_exec', False)
     require(not user or (ordinary_replacement and not any((ordinary_replacement_closed_stderr,
@@ -1653,7 +1670,7 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
     rows = [run_case(Path(root), fixture, uid, gid, name, memory_proc_root=memory_proc_root) for name in contract.CASES]
     if ordinary_replacement:
         rows.append(run_case(Path(root), fixture, uid, gid,
-                             contract.PARSER_CASE if parser else
+                             contract.SUDO_CASE if version else contract.PARSER_CASE if parser else
                              contract.USER_EXEC_CASE if user else
                              contract.INVERSE_LIFETIME_CASE if ordinary_inverse_lifetime else contract.REPLACEMENT_CASE,
                              memory_proc_root=memory_proc_root, replacement_memory=True))
@@ -1673,7 +1690,7 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
     enumeration = binding.get('directory_enumeration', False)
     paths = binding.get('path_queries', False)
     destruction = binding.get('predecessor_native_destruction', False)
-    result = {'format': 17 if parser else 16 if user else 15 if ordinary_returning_exec else 14 if ordinary_replacement_refusal else 13 if ordinary_inverse_lifetime else 12 if destruction else 11 if ordinary_context_lifecycle else 10 if ordinary_replacement_closed_stderr else 9 if ordinary_replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
+    result = {'format': 18 if version else 17 if parser else 16 if user else 15 if ordinary_returning_exec else 14 if ordinary_replacement_refusal else 13 if ordinary_inverse_lifetime else 12 if destruction else 11 if ordinary_context_lifecycle else 10 if ordinary_replacement_closed_stderr else 9 if ordinary_replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
         'case_count': len(rows), 'cases': rows, 'initial_macho_joined': passed,
         'macho_initial_execution_qualified': passed, **{key: False for key in contract.FALSE_SCOPES}}
     if streams:
@@ -1694,6 +1711,8 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
         result['ordinary_context_lifecycle_observed'] = passed
     if destruction:
         result['predecessor_native_destruction_observed'] = passed
+    if version:
+        result['sudo_version_refusal_observed'] = passed
     if parser:
         result['visudo_parser_observed'] = passed
     if user:

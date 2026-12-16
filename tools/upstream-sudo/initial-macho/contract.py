@@ -31,6 +31,11 @@ SUDO_COMMIT = 'd1b48c651cec19fe37d1f0d3299d2283fb0f88e4'
 PARSER_TARGET = {'guest_path': '/usr/sbin/visudo', 'guest_uid': 501, 'guest_gid': 502, 'guest_mode': '0755',
                  'source_commit': SUDO_COMMIT, 'arguments': ['-c', '-f', '-']}
 PARSER_DIRECTORY = {'path': 'usr/sbin', 'type': 'directory', 'uid': 0, 'gid': 0, 'mode': '0755'}
+SUDO_CASE = 'ordinary-sudo-version'
+SUDO_DEFINE = '-DDARLING_POLICY_SUDO_VERSION=1'
+SUDO_TARGET = dict(PARSER_TARGET, guest_path='/usr/bin/sudo', arguments=['-V'])
+SUDO_DIRECTORY = dict(PARSER_DIRECTORY, path='usr/bin')
+SUDO_DIAGNOSTIC = b'sudo: /usr/bin/sudo must be owned by uid 0 and have the setuid bit set\n'
 USER_EXEC_CASE = 'ordinary-user-exec'
 USER_EXEC_DEFINE = '-DDARLING_POLICY_ORDINARY_USER_EXEC=1'
 INVERSE_LIFETIME_CASE = 'ordinary-replacement-inverse-lifetime'
@@ -49,7 +54,7 @@ RETURNING_EXEC_OUTPUT = (REPLACEMENT_OUTPUT[0],
     'MACH_ORDINARY_EXEC_RETURN errno=E2BIG same_pid=1 ids=1 taint_clear=1 streams=1',
     *REPLACEMENT_OUTPUT[1:])
 RETURNING_MARKERS = dict(zip(RETURNING_EXEC_OUTPUT, ('PRE', 'RETURN', 'POST', 'DONE')))
-ORDINARY_CASES = (REPLACEMENT_CASE, CLOSED_STDERR_CASE, INVERSE_LIFETIME_CASE, REFUSAL_CASE, RETURNING_EXEC_CASE, USER_EXEC_CASE, PARSER_CASE)
+ORDINARY_CASES = (REPLACEMENT_CASE, CLOSED_STDERR_CASE, INVERSE_LIFETIME_CASE, REFUSAL_CASE, RETURNING_EXEC_CASE, USER_EXEC_CASE, PARSER_CASE, SUDO_CASE)
 REPLACEMENT_IMAGE = 'replacement'
 MAX_FILE = 64 * 1024**2
 MAX_RUNTIME = 512 * 1024**2
@@ -83,7 +88,7 @@ def reference(raw):
 
 
 def payload_meta(binding):
-    if binding.get('visudo_parser'):
+    if binding.get('visudo_parser') or binding.get('sudo_version'):
         return dict(META, policy_distribution=(POLICY_COPY, 8192))
     return META
 
@@ -137,7 +142,7 @@ def installed_config(parents, raw):
     return parents + [{'path': 'private/etc/sudo.conf', 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0644'}], raw
 
 
-def installed_inputs(records, manifest, runtime, example, *, parser=False):
+def installed_inputs(records, manifest, runtime, example, *, parser=False, sudo_version=False):
     """Join an already checked runtime to its installed library and inert example."""
     require(isinstance(records, dict), 'invalid installation records')
     validate_reference(records.get('runtime_manifest'), MAX_INVENTORY)
@@ -147,10 +152,12 @@ def installed_inputs(records, manifest, runtime, example, *, parser=False):
                                 {k: record[k] for k in ('bytes', 'sha256')})
     sample = read_regular(example, 8192)
     require(reference(sample) == records.get('config_example'), 'returning configuration example changed')
-    if parser:
-        require(encoded(records.get('parser_directory')) == encoded(PARSER_DIRECTORY),
-                'installed parser parent differs')
-        library = (library[0] + [records['parser_directory']], library[1])
+    if parser or sudo_version:
+        directory = records.get('sudo_directory' if sudo_version else 'parser_directory')
+        require(not (parser and sudo_version) and
+                encoded(directory) == encoded(SUDO_DIRECTORY if sudo_version else PARSER_DIRECTORY),
+                'installed program parent differs')
+        library = (library[0] + [directory], library[1])
     return {'installed_library': library, 'installed_config': installed_config(records.get('config_parents'), sample)}
 
 
@@ -400,6 +407,7 @@ def validate_binding(value):
     closed_stderr = 'ordinary_replacement_closed_stderr' in value
     lifecycle = 'ordinary_context_lifecycle' in value
     destruction = 'predecessor_native_destruction' in value
+    version = 'sudo_version' in value
     parser = 'visudo_parser' in value
     user = 'ordinary_user_exec' in value
     inverse = 'ordinary_inverse_lifetime' in value
@@ -414,11 +422,12 @@ def validate_binding(value):
                 ({'ordinary_context_lifecycle'} if lifecycle else set()) |
                 ({'predecessor_native_destruction'} if destruction else set()) |
                 ({'visudo_parser', 'policy_distribution'} if parser else set()) |
+                ({'sudo_version', 'policy_distribution'} if version else set()) |
                 ({'ordinary_user_exec'} if user else set()) |
                 ({'ordinary_inverse_lifetime'} if inverse else set()) |
                 ({'ordinary_replacement_refusal'} if refusal else set()) |
                 ({'ordinary_returning_exec'} if returning else set()) and
-            type(value['format']) is int and value['format'] == (16 if parser else 14 if user else 13 if returning else 12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
+            type(value['format']) is int and value['format'] == (17 if version else 16 if parser else 14 if user else 13 if returning else 12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
             (not streams or value['startup_pipe_streams'] is True) and
             (not files or (streams and value['regular_file_read'] is True)) and
             (not directories or (files and value['directory_descriptions'] is True)) and
@@ -429,6 +438,7 @@ def validate_binding(value):
             (not lifecycle or (closed_stderr and value['ordinary_context_lifecycle'] is True)) and
             (not destruction or (lifecycle and value['predecessor_native_destruction'] is True)) and
             (not parser or (user and value['visudo_parser'] is True)) and
+            (not version or (user and not parser and value['sudo_version'] is True)) and
             (not user or (replacement and not closed_stderr and not lifecycle and not destruction and
                           not inverse and not refusal and not returning and value['ordinary_user_exec'] is True)) and
             (not inverse or (replacement and not closed_stderr and not lifecycle and not destruction and
@@ -441,7 +451,7 @@ def validate_binding(value):
     for key in ('root_commit', 'server_commit', 'xnu_commit'):
         require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{40}', value[key]),
                 'invalid initial Mach-O source identity')
-    if parser:
+    if parser or version:
         require(value['policy_distribution'] == POLICY_REFERENCE, 'unrecognized parser policy distribution')
     for key, (_, maximum) in payload_meta(value).items():
         validate_reference(value[key], maximum)
@@ -550,11 +560,12 @@ def make_binding(core_dir, native_dir):
         require(core['ordinary_user_exec'] is True and value['format'] == 7,
                 'ordinary user exec requires its separate four-case replacement build')
         value.update(format=14, ordinary_user_exec=True)
-    if 'visudo_parser' in core:
-        require(core['visudo_parser'] is True and value['format'] == 14,
-                'parser requires the separate ordinary user build')
-        value.update(format=16, visudo_parser=True,
-                     policy_distribution=reference(read_regular(core_dir / POLICY_COPY, 8192)))
+    for profile, number in (('visudo_parser', 16), ('sudo_version', 17)):
+        if profile in core:
+            require(core[profile] is True and value['format'] == 14,
+                    'upstream program requires a distinct ordinary user build')
+            value[profile] = True
+            value.update(format=number, policy_distribution=reference(read_regular(core_dir / POLICY_COPY, 8192)))
     for key in ('core_inventory', 'runtime_manifest', 'native_runtime'):
         value[key] = core[key]
     validate_binding(value)
@@ -597,6 +608,7 @@ def validate_core_profile(binding, core, inventory):
     lifecycle = binding.get('ordinary_context_lifecycle', False)
     destruction = binding.get('predecessor_native_destruction', False)
     parser = binding.get('visudo_parser', False)
+    version = binding.get('sudo_version', False)
     user = binding.get('ordinary_user_exec', False)
     inverse = binding.get('ordinary_inverse_lifetime', False)
     refusal = binding.get('ordinary_replacement_refusal', False)
@@ -683,7 +695,7 @@ def validate_core_profile(binding, core, inventory):
                 [item for item in defines if item.startswith('-DDARLING_POLICY_ORDINARY_REPLACEMENT=')] ==
                     ['-DDARLING_POLICY_ORDINARY_REPLACEMENT=1'] and
                 not any(item.startswith('-DDARLING_POLICY_REPLACEMENT_TARGET=') for item in defines) and
-                inventory.get('replacement_target') == (PARSER_TARGET if parser else
+                inventory.get('replacement_target') == (SUDO_TARGET if version else PARSER_TARGET if parser else
                     replacement_target_profile(closed_stderr=closed_stderr, user_exec=user)),
                 'ordinary replacement target, caller or authored metadata differs')
     else:
@@ -719,11 +731,17 @@ def validate_core_profile(binding, core, inventory):
     else:
         require('predecessor_native_destruction' not in core and 'predecessor_native_destruction' not in inventory,
                 'unrequested native predecessor destruction observation')
-    parser_defines = [item for item in defines if item.startswith('-DDARLING_POLICY_VISUDO_PARSER=')]
-    if parser:
-        delivery = inventory.get('parser_delivery')
-        require(parser is True and user is True and core.get('visudo_parser') is True and
-                parser_defines == [PARSER_DEFINE] and
+    application_defines = [item for item in defines if item.startswith((
+        '-DDARLING_POLICY_VISUDO_PARSER=', '-DDARLING_POLICY_SUDO_VERSION='))]
+    for selected, profile, key in ((parser, 'visudo_parser', 'parser'), (version, 'sudo_version', 'sudo')):
+        if not selected:
+            require(profile not in core and key + '_directory' not in core and key + '_delivery' not in inventory,
+                    'unrequested upstream build')
+    if parser or version:
+        key = 'sudo' if version else 'parser'
+        delivery = inventory.get(key + '_delivery')
+        require(user is True and core.get('sudo_version' if version else 'visudo_parser') is True and
+                application_defines == [SUDO_DEFINE if version else PARSER_DEFINE] and
                 [item for item in configuration if item.startswith('-DCOMPONENTS=')] == ['-DCOMPONENTS=cli'] and
                 [item for item in configuration if item.startswith('-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=')] ==
                 ['-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=OFF'] and
@@ -732,23 +750,23 @@ def validate_core_profile(binding, core, inventory):
                 isinstance(delivery, dict) and set(delivery) == {'program', 'inputs', 'signatures', 'inspection', 'policy'} and
                 delivery['policy'] == binding['policy_distribution'] and
                 delivery['program'] == binding['images'][REPLACEMENT_IMAGE] and
-                encoded(core.get('parser_directory')) == encoded(PARSER_DIRECTORY),
-                'ordinary parser build or staged image differs')
-        for key in ('inputs', 'signatures', 'inspection'):
-            validate_reference(delivery[key], MAX_INVENTORY)
-            require(delivery[key]['bytes'] > 0, 'empty parser build record')
+                encoded(core.get(key + '_directory')) == encoded(SUDO_DIRECTORY if version else PARSER_DIRECTORY),
+                'upstream build or staged image differs')
+        for record in ('inputs', 'signatures', 'inspection'):
+            validate_reference(delivery[record], MAX_INVENTORY)
+            require(delivery[record]['bytes'] > 0, 'empty application build record')
         commands = inventory.get('commands')
         require(isinstance(commands, list) and all(isinstance(row, dict) for row in commands),
                 'missing upstream build commands')
-        for stage, key in (('parser-inputs', 'inputs'), ('parser-build', None), ('parser-delivery', 'inspection')):
+        for suffix, record in (('inputs', 'inputs'), ('build', None), ('delivery', 'inspection')):
+            stage = key + '-' + suffix
             rows = [row for row in commands if row.get('stage') == stage]
             require(len(rows) == 1 and rows[0].get('status') == 'completed' and
                     type(rows[0].get('returncode')) is int and rows[0]['returncode'] == 0 and
-                    (key is None or rows[0].get('log') == delivery[key]),
-                    'parser receipt differs from completed build command: ' + stage)
+                    (record is None or rows[0].get('log') == delivery[record]),
+                    'upstream receipt differs from completed build command: ' + stage)
     else:
-        require('visudo_parser' not in core and 'parser_directory' not in core and
-                'parser_delivery' not in inventory and not parser_defines, 'unrequested parser build')
+        require(not application_defines, 'unrequested application build')
     user_defines = [item for item in defines if item.startswith('-DDARLING_POLICY_ORDINARY_USER_EXEC=')]
     if user:
         require(user is True and replacement and not any((closed_stderr, lifecycle, destruction, inverse, refusal, returning))
