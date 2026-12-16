@@ -536,6 +536,83 @@ class Delivery(unittest.TestCase):
         self.assertTrue(all(row['rollback_matches'] for row in result['scenarios']))
         self.assertFalse(result['replacement_qualified'])
 
+    def test_cli_rehearsal_keeps_guest_links_and_private_configuration(self):
+        target, backup = self.root / 'target', self.root / 'backup'
+        target.mkdir()
+        backup.mkdir()
+        for name in ('etc', 'var'):
+            (target / name).symlink_to('private/' + name)
+        self.write(target, 'private/etc/sudo.conf', b'local settings')
+        self.write(target, 'private/var/db/sudo/preserved-state', b'local state')
+        self.write(target, 'usr/bin/sudo', b'shim', 0o755)
+        (self.stage / 'var/db/sudo').mkdir(parents=True)
+        before = delivery.inventory(target)
+        change = delivery.apply_files(self.stage, target, backup)
+        self.assertIn('private/etc/sudoers', change['files'])
+        self.assertEqual((target / 'etc/sudoers').read_bytes(), b'fixture policy\n')
+        self.assertEqual((target / 'etc/sudo.conf').read_bytes(), b'local settings')
+        self.assertEqual((target / 'var/db/sudo/preserved-state').read_bytes(), b'local state')
+        self.assertEqual(os.readlink(target / 'etc'), 'private/etc')
+        self.assertEqual(os.readlink(target / 'var'), 'private/var')
+        delivery.rollback_files(target, backup, change)
+        self.assertEqual(delivery.inventory(target), before)
+
+    def test_cli_rehearsal_refuses_partial_or_redirected_layout_before_copy(self):
+        target, backup = self.root / 'target', self.root / 'backup'
+        target.mkdir()
+        backup.mkdir()
+        (target / 'etc').symlink_to('private/etc')
+        (target / 'private/etc').mkdir(parents=True)
+        (target / 'private/var').mkdir()
+        (target / 'alternate').mkdir()
+        for invalid in ('missing', 'wrong', 'indirect'):
+            with self.subTest(layout=invalid):
+                if invalid == 'wrong':
+                    (target / 'var').symlink_to('alternate')
+                elif invalid == 'indirect':
+                    (target / 'var').unlink()
+                    (target / 'var').symlink_to('private/var')
+                    (target / 'private').rename(target / 'saved')
+                    (target / 'private').symlink_to('saved')
+                before = delivery.inventory(target)
+                with self.assertRaises(ValueError):
+                    delivery.apply_files(self.stage, target, backup)
+                self.assertEqual(delivery.inventory(target), before)
+                self.assertEqual(delivery.inventory(backup), {})
+
+    def test_new_directory_modes_match_stage_under_restrictive_umask(self):
+        target, backup = self.root / 'target', self.root / 'backup'
+        backup.mkdir()
+        (target / 'etc').mkdir(parents=True)
+        (target / 'etc').chmod(0o700)
+        directory = self.stage / 'etc/sudoers.d'
+        directory.mkdir()
+        directory.chmod(0o750)
+        before = delivery.inventory(target)
+        previous = os.umask(0o077)
+        try:
+            change = delivery.apply_files(self.stage, target, backup)
+        finally:
+            os.umask(previous)
+        self.assertEqual(delivery.entry(target / 'etc/sudoers.d'), delivery.entry(directory))
+        self.assertEqual(delivery.entry(target / 'etc'), before['etc'])
+        delivery.rollback_files(target, backup, change)
+        self.assertEqual(delivery.inventory(target), before)
+
+    def test_rollback_refuses_changed_cli_link_before_restoring_any_file(self):
+        target, backup = self.root / 'target', self.root / 'backup'
+        backup.mkdir()
+        for name in ('etc', 'var'):
+            (target / 'private' / name).mkdir(parents=True)
+            (target / name).symlink_to('private/' + name)
+        change = delivery.apply_files(self.stage, target, backup)
+        (target / 'etc').unlink()
+        (target / 'etc').symlink_to('private/var')
+        before = delivery.inventory(target)
+        with self.assertRaises(ValueError):
+            delivery.rollback_files(target, backup, change)
+        self.assertEqual(delivery.inventory(target), before)
+
     def test_rollback_preserves_intervening_changes_and_does_no_partial_restore(self):
         target, backup = self.root / 'target', self.root / 'backup'
         target.mkdir()

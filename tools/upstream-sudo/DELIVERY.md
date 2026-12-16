@@ -149,8 +149,13 @@ contracts. Nonterminal accounting is outside this profile's session scope.
 
 `rehearse-files` copies the stage into newly created temporary trees. It checks
 exact bytes and modes, preservation of existing configuration and unrelated
-state, and rollback for fresh and existing file trees. Rollback checks all
-installed objects before restoring any object and refuses intervening edits.
+state, and rollback for fresh and existing file trees. The fresh tree uses
+plain directories. The existing tree uses Darling's literal `etc` and `var`
+links to `private/etc` and `private/var`. The rehearsal shares the package
+producer's physical path mapping and refuses partial or redirected links.
+New directories retain staged modes regardless of umask. Existing directories
+keep their modes. Rollback checks the links, new directories and installed
+files before restoring any file.
 The supplied installed runtime is never changed. These are host file-operation
 checks, not an existing-prefix upgrade, guest restart or package-manager test.
 

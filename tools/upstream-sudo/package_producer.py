@@ -20,6 +20,7 @@ from types import SimpleNamespace
 sys.dont_write_bytecode = True
 import acceptance
 import delivery
+from delivery import target_path
 import manifest
 
 RECIPE = Path(__file__).resolve().parent
@@ -107,15 +108,7 @@ def qualified_inventory(work, checkout, source, source_sha, run_id):
 
 
 def package_path(name):
-    path = PurePosixPath(name)
-    if (not name or path.is_absolute() or '..' in path.parts or str(path) != name or
-            any(char in name for char in '\n\r\0"')):
-        raise ValueError('Unsupported package payload path: ' + name)
-    if path.parts[0] in ('etc', 'var'):
-        return str(PurePosixPath('usr/libexec/darling/private') / path)
-    if path.parts[0] == 'usr':
-        return str(PurePosixPath('usr/libexec/darling') / path)
-    raise ValueError('Unexpected top-level path in the system sudo stage: ' + name)
+    return str(PurePosixPath('usr/libexec/darling') / delivery.cli_path(name))
 
 
 def selection(work, checkout, source, source_sha, run_id):
@@ -150,16 +143,6 @@ def load_selection(path):
     if current != saved:
         raise ValueError('Package selection inputs changed after configuration')
     return saved
-
-
-def target_path(root, name):
-    path = root
-    parts = PurePosixPath(name).parts
-    for index, part in enumerate(parts):
-        path /= part
-        if index < len(parts) - 1 and os.path.lexists(path) and (path.is_symlink() or not path.is_dir()):
-            raise ValueError('Package staging has an aliased or non-directory parent: ' + name)
-    return path
 
 
 def package_root(root, selected):

@@ -444,6 +444,43 @@ def inspect_dependencies(roots, names, blockers):
     return records
 
 
+def cli_path(name):
+    path = PurePosixPath(name)
+    if (not name or path.is_absolute() or '..' in path.parts or str(path) != name or
+            any(char in name for char in '\n\r\0"')):
+        raise ValueError('Unsupported package payload path: ' + name)
+    if path.parts[0] in ('etc', 'var'):
+        return str(PurePosixPath('private') / path)
+    if path.parts[0] == 'usr':
+        return name
+    raise ValueError('Unexpected top-level path in the system sudo stage: ' + name)
+
+
+def target_path(root, name):
+    path = root
+    parts = PurePosixPath(name).parts
+    for index, part in enumerate(parts):
+        path /= part
+        if index < len(parts) - 1 and os.path.lexists(path) and (path.is_symlink() or not path.is_dir()):
+            raise ValueError('Package staging has an aliased or non-directory parent: ' + name)
+    return path
+
+
+def cli_layout(target):
+    # Accept the CLI's literal pair only. Never follow a destination link
+    # when placing files, taking backups or restoring the physical names.
+    if not any((target / name).is_symlink() for name in ('etc', 'var')):
+        return False
+    for name in ('etc', 'var'):
+        physical = cli_path(name)
+        alias = target / name
+        directory = target_path(target, physical)
+        if (not alias.is_symlink() or os.readlink(alias) != physical or
+                directory.is_symlink() or not directory.is_dir()):
+            raise ValueError(f'Invalid guest directory alias or target: {name}')
+    return True
+
+
 def copy_object(source, target):
     target.parent.mkdir(parents=True, exist_ok=True)
     if os.path.lexists(target):
@@ -459,30 +496,40 @@ def copy_object(source, target):
 def apply_files(stage, target, backup):
     """Test helper: apply exact stage bytes; preserve every existing /etc file."""
     changed = {}
-    directories = []
-    for name, value in inventory(stage).items():
-        destination = target / name
+    directories = {}
+    cli = cli_layout(target)
+    for guest, value in inventory(stage).items():
+        name = cli_path(guest) if cli else guest
+        destination = target_path(target, name)
         if value['kind'] == 'directory':
             if not os.path.lexists(destination):
-                destination.mkdir(parents=True)
-                directories.append(name)
+                destination.mkdir()
+                destination.chmod(value['mode'])
+                directories[name] = value
             elif not destination.is_dir() or destination.is_symlink():
                 raise ValueError(f'Conflicting destination directory: {name}')
             continue
-        if name.startswith('etc/') and os.path.lexists(destination):
+        if guest.startswith('etc/') and os.path.lexists(destination):
             continue
         existed = os.path.lexists(destination)
         if existed:
             copy_object(destination, backup / name)
-        copy_object(stage / name, destination)
+        copy_object(stage / guest, destination)
         changed[name] = {'existed': existed, 'installed': entry(destination)}
-    return {'files': changed, 'directories': directories}
+    return {'files': changed, 'directories': directories, 'cli': cli}
 
 
 def rollback_files(target, backup, change):
     # Check the whole set before altering anything; preserve intervening edits.
+    if cli_layout(target) != change['cli']:
+        raise ValueError('Rollback refused because the guest layout changed')
+    for name, expected in change['directories'].items():
+        path = target_path(target, name)
+        if not os.path.lexists(path) or entry(path) != expected:
+            raise ValueError(f'Rollback refused because an installed directory changed: {name}')
     for name, value in change['files'].items():
-        if not os.path.lexists(target / name) or entry(target / name) != value['installed']:
+        path = target_path(target, name)
+        if not os.path.lexists(path) or entry(path) != value['installed']:
             raise ValueError(f'Rollback refused because an installed object changed: {name}')
     for name, value in change['files'].items():
         if value['existed']:
@@ -501,7 +548,12 @@ def rehearse(stage):
             target, backup = root / 'guest', root / 'backup'
             target.mkdir()
             backup.mkdir()
-            if scenario == 'existing':
+            cli = scenario == 'existing'
+            if cli:
+                for name in ('etc', 'var'):
+                    physical = cli_path(name)
+                    (target / physical).mkdir(parents=True)
+                    (target / name).symlink_to(physical)
                 for name in ('usr/bin/sudo', 'etc/sudoers', 'etc/sudo.conf', 'etc/pam.d/sudo',
                              'var/db/sudo/preserved-state', 'home/fixture/unrelated'):
                     path = target / name
@@ -510,11 +562,13 @@ def rehearse(stage):
             before = inventory(target)
             change = apply_files(stage, target, backup)
             for name, value in inventory(stage).items():
-                if value['kind'] != 'directory' and not (name.startswith('etc/') and name in before):
-                    if entry(target / name) != value:
-                        raise ValueError(f'Installed bytes or mode changed: {name}')
+                physical = cli_path(name) if cli else name
+                if physical in before and (value['kind'] == 'directory' or name.startswith('etc/')):
+                    continue
+                if entry(target / physical) != value:
+                    raise ValueError(f'Installed bytes or mode changed: {name}')
             for name, value in before.items():
-                if name.startswith(('etc/', 'var/db/', 'home/')) and entry(target / name) != value:
+                if name != 'usr/bin/sudo' and entry(target / name) != value:
                     raise ValueError(f'Existing configuration/state changed: {name}')
             rollback_files(target, backup, change)
             if inventory(target) != before:
