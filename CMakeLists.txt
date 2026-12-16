@@ -305,7 +305,9 @@ if (Python3_Interpreter_FOUND)
 	add_test(NAME guest_metadata_declarations
 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
 			${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/guest-metadata-declarations.py)
-	set_tests_properties(guest_metadata_declarations PROPERTIES TIMEOUT 60 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
+	# The declaration suite runs many separate CMake projects. Each command
+	# retains its own 25-second limit inside the fixture.
+	set_tests_properties(guest_metadata_declarations PROPERTIES TIMEOUT 180 FAIL_REGULAR_EXPRESSION "FAIL|BLOCKED")
 	add_test(NAME framework_resource_metadata
 		COMMAND ${CMAKE_COMMAND} -E env "CMAKE=${CMAKE_COMMAND}"
 			${Python3_EXECUTABLE} -I -B ${CMAKE_SOURCE_DIR}/tests/framework-resource-metadata.py)

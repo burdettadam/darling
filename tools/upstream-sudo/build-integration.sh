@@ -83,6 +83,9 @@ run_logged() {
     cd "$work/dependencies"
     run_logged project-build-dependencies sudo -n mk-build-deps -i -r \
         -t 'apt-get --no-install-recommends -y' "$DARLING_SRC/debian/control"
+    run_logged host-test-dependencies sudo -n apt-get install -y --no-install-recommends --no-remove \
+        binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev \
+        libboost-thread-dev libboost-regex-dev libboost-program-options-dev
 )
 sudo -n apt-get clean
 (
@@ -110,10 +113,17 @@ cat "$work/results/submodules.txt"
 df -h "$work"
 
 [[ ! -e "$build" && ! -e "$SUDO_SRC" && ! -e "$BUILD_DIR" && ! -e "$STAGE_DIR" ]]
+# The CFM checks compare emitted words with the pinned Darwin assembler.
+# Keep its tools outside the CLI prefix and off the guest build's PATH.
+ppc_tools="$work/ppc-tools"
+run_logged host-assembler env PPC_TC_PREFIX="$ppc_tools" PPC_TC_WORK="$work/ppc-work" \
+    PPC_TC_JOBS="$JOBS" bash "$DARLING_SRC/tools/ppc-toolchain/build.sh" cctools
+[[ -x "$ppc_tools/bin/powerpc-apple-darwin8-as" ]]
 run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXFLAGS= \
     cmake -S "$DARLING_SRC" -B "$build" -G 'Unix Makefiles' \
         -DCMAKE_INSTALL_PREFIX="$DARLING_PREFIX" -DCOMPONENTS=cli \
         -DDARLING_ARCHS=x86_64 -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+        -DMACFORK_BUILD_REZ=ON \
         -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
         -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON \
         -DCMAKE_RULE_MESSAGES=OFF -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
@@ -131,7 +141,8 @@ cat "$work/results/installed-images.sha256"
 [[ -x "$SIGNER" ]]
 
 core_status=0
-run_logged darling-ctest ctest --test-dir "$build" --parallel "$JOBS" \
+run_logged darling-ctest env DARLING_PPC_TOOLCHAIN="$ppc_tools" \
+    ctest --test-dir "$build" --parallel "$JOBS" \
     --output-on-failure --no-tests=error --timeout 180 \
     --output-junit "$work/results/darling-ctest.xml" || core_status=$?
 printf '%s\n' "$core_status" >"$work/results/darling-ctest.status"

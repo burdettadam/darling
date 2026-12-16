@@ -36,6 +36,12 @@ if(Python3_EXECUTABLE)
 	option(MACFORK_BUILD_REZ "Build Rez for the macfork_rez test" OFF)
 	set(MACFORK_REZ "")
 	if(MACFORK_BUILD_REZ)
+		# src/CMakeLists.txt clears the implicit paths for Darwin targets.
+		# Restore the host filter so Boost cannot put -isystem /usr/include
+		# ahead of libstdc++ and break <cstdlib>'s #include_next.
+		if(DEFINED DARLING_CXX_IMPLICIT_INCLUDE_DIRECTORIES)
+			set(CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES ${DARLING_CXX_IMPLICIT_INCLUDE_DIRECTORIES})
+		endif()
 		add_subdirectory(${REZ_DIR} rez)
 		set(MACFORK_REZ $<TARGET_FILE:Rez>)
 	endif()

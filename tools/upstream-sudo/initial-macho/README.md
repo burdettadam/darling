@@ -168,16 +168,21 @@ must retain the same installation-bound payload digest and size; their freshly
 prepared native carriers are observed independently. A guest error marker alone
 cannot establish these joins.
 
-**Latest actual guest run: FAILED.**
-[Run 49116889495](https://github.com/burdettadam/darling/actions/runs/49116889495)
+**Returning exec passed on Linux 7.3.7 KVM.**
+[Run 49654907682](https://github.com/burdettadam/darling/actions/runs/49654907682)
+at `f32953f7e84d2f9e6cce99c923822534ca3bbc8f` returned the complete
+44,313-byte report. The controlled guest saw E2BIG, cancelled once and
+retried successfully in the same process. All children were reaped and the
+namespace retired.
+
+The earlier [failed run 49116889495](https://github.com/burdettadam/darling/actions/runs/49116889495)
 retained the complete result and first observer exception, while the preceding
 ordinary replacement control completed. The
 [reply-boundary correction](../RETURNING-REPLY-BOUNDARY-2026-12-13.md) moves
-observation outside sender locks and has passed short source/syntax/link/recovery
-checks; the repaired guest return/cancel/retry witness remains outstanding.
+observation outside sender locks.
 Native-only syscall controls do not qualify guest Checkout/Bind/Cancel or retry.
 Equal guest IDs do not establish saved-ID timing.
-Production sealing and restricted-startup activation remain off; general
+Production sealing and restricted-startup activation remain off. General
 managed exec, selected fork and unchanged upstream sudo remain separate gates.
 
 ### Native lifetime profiles
