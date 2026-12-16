@@ -77,9 +77,22 @@ run_logged() {
     return "$status"
 }
 
+# Only the source worker writes the checkout. Package tools use the
+# root control file and work outside the source tree. Join both workers
+# before verifying revisions, including when either worker fails.
+(
+    cd "$DARLING_SRC"
+    run_logged submodule-remotes python3 tools/configure-submodule-remotes.py
+    run_logged submodules git submodule update --init --recursive --depth=1 --jobs="$JOBS"
+    run_logged source-lfs git lfs pull
+    run_logged submodule-lfs git submodule foreach --recursive \
+        'git lfs install --local && git lfs pull'
+) &
+sources_pid=$!
+
 # Build dependency packaging happens outside the checkout so its temporary
 # .changes/.buildinfo files cannot contaminate the source receipt.
-(
+install_build_dependencies() (
     cd "$work/dependencies"
     run_logged project-build-dependencies sudo -n mk-build-deps -i -r \
         -t 'apt-get --no-install-recommends -y' "$DARLING_SRC/debian/control"
@@ -87,16 +100,16 @@ run_logged() {
         binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev \
         libboost-thread-dev libboost-regex-dev libboost-program-options-dev
 )
+install_build_dependencies &
+packages_pid=$!
+
+source_status=0
+package_status=0
+wait "$sources_pid" || source_status=$?
+wait "$packages_pid" || package_status=$?
+printf 'Source checkout status=%s, dependency status=%s\n' "$source_status" "$package_status"
+(( source_status == 0 && package_status == 0 ))
 sudo -n apt-get clean
-(
-    cd "$DARLING_SRC"
-    run_logged submodule-remotes python3 tools/configure-submodule-remotes.py
-)
-run_logged submodules git -C "$DARLING_SRC" submodule update --init --recursive \
-    --depth=1 --jobs="$JOBS"
-run_logged source-lfs git -C "$DARLING_SRC" lfs pull
-run_logged submodule-lfs git -C "$DARLING_SRC" submodule foreach --recursive \
-    'git lfs install --local && git lfs pull'
 git -C "$DARLING_SRC" submodule status --recursive >"$work/results/submodules.txt"
 python3 - "$work/results/submodules.txt" <<'PY'
 from pathlib import Path
