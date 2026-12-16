@@ -23,6 +23,12 @@ CONFIG_EXAMPLE = 'examples/sudo.conf'
 CASES = ('signed', 'unsigned', 'tampered')
 REPLACEMENT_CASE = 'ordinary-replacement'
 CLOSED_STDERR_CASE = 'ordinary-replacement-closed-stderr'
+PARSER_CASE = 'ordinary-visudo-parser'
+PARSER_DEFINE = '-DDARLING_POLICY_VISUDO_PARSER=1'
+SUDO_COMMIT = 'd1b48c651cec19fe37d1f0d3299d2283fb0f88e4'
+PARSER_TARGET = {'guest_path': '/usr/sbin/visudo', 'guest_uid': 501, 'guest_gid': 502, 'guest_mode': '0755',
+                 'source_commit': SUDO_COMMIT, 'arguments': ['-c', '-f', '-']}
+PARSER_DIRECTORY = {'path': 'usr/sbin', 'type': 'directory', 'uid': 0, 'gid': 0, 'mode': '0755'}
 USER_EXEC_CASE = 'ordinary-user-exec'
 USER_EXEC_DEFINE = '-DDARLING_POLICY_ORDINARY_USER_EXEC=1'
 INVERSE_LIFETIME_CASE = 'ordinary-replacement-inverse-lifetime'
@@ -36,11 +42,12 @@ USER_EXEC_OUTPUT = (
     'MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1',
     'MACH_USER_EXEC_POST same_pid=1 argv=1 environment=1 uid=503 gid=504 groups=0 tainted=1',
     REPLACEMENT_OUTPUT[2])
+PARSER_OUTPUT = (USER_EXEC_OUTPUT[0], 'stdin: parsed OK')
 RETURNING_EXEC_OUTPUT = (REPLACEMENT_OUTPUT[0],
     'MACH_ORDINARY_EXEC_RETURN errno=E2BIG same_pid=1 ids=1 taint_clear=1 streams=1',
     *REPLACEMENT_OUTPUT[1:])
 RETURNING_MARKERS = dict(zip(RETURNING_EXEC_OUTPUT, ('PRE', 'RETURN', 'POST', 'DONE')))
-ORDINARY_CASES = (REPLACEMENT_CASE, CLOSED_STDERR_CASE, INVERSE_LIFETIME_CASE, REFUSAL_CASE, RETURNING_EXEC_CASE, USER_EXEC_CASE)
+ORDINARY_CASES = (REPLACEMENT_CASE, CLOSED_STDERR_CASE, INVERSE_LIFETIME_CASE, REFUSAL_CASE, RETURNING_EXEC_CASE, USER_EXEC_CASE, PARSER_CASE)
 REPLACEMENT_IMAGE = 'replacement'
 MAX_FILE = 64 * 1024**2
 MAX_RUNTIME = 512 * 1024**2
@@ -114,7 +121,7 @@ def installed_config(parents, raw):
     return parents + [{'path': 'private/etc/sudo.conf', 'type': 'file', 'uid': 0, 'gid': 0, 'mode': '0644'}], raw
 
 
-def installed_inputs(records, manifest, runtime, example):
+def installed_inputs(records, manifest, runtime, example, *, parser=False):
     """Join an already checked runtime to its installed library and inert example."""
     require(isinstance(records, dict), 'invalid installation records')
     validate_reference(records.get('runtime_manifest'), MAX_INVENTORY)
@@ -124,6 +131,10 @@ def installed_inputs(records, manifest, runtime, example):
                                 {k: record[k] for k in ('bytes', 'sha256')})
     sample = read_regular(example, 8192)
     require(reference(sample) == records.get('config_example'), 'returning configuration example changed')
+    if parser:
+        require(encoded(records.get('parser_directory')) == encoded(PARSER_DIRECTORY),
+                'installed parser parent differs')
+        library = (library[0] + [records['parser_directory']], library[1])
     return {'installed_library': library, 'installed_config': installed_config(records.get('config_parents'), sample)}
 
 
@@ -373,6 +384,7 @@ def validate_binding(value):
     closed_stderr = 'ordinary_replacement_closed_stderr' in value
     lifecycle = 'ordinary_context_lifecycle' in value
     destruction = 'predecessor_native_destruction' in value
+    parser = 'visudo_parser' in value
     user = 'ordinary_user_exec' in value
     inverse = 'ordinary_inverse_lifetime' in value
     refusal = 'ordinary_replacement_refusal' in value
@@ -385,11 +397,12 @@ def validate_binding(value):
                 ({'ordinary_replacement_closed_stderr'} if closed_stderr else set()) |
                 ({'ordinary_context_lifecycle'} if lifecycle else set()) |
                 ({'predecessor_native_destruction'} if destruction else set()) |
+                ({'visudo_parser'} if parser else set()) |
                 ({'ordinary_user_exec'} if user else set()) |
                 ({'ordinary_inverse_lifetime'} if inverse else set()) |
                 ({'ordinary_replacement_refusal'} if refusal else set()) |
                 ({'ordinary_returning_exec'} if returning else set()) and
-            type(value['format']) is int and value['format'] == (14 if user else 13 if returning else 12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
+            type(value['format']) is int and value['format'] == (15 if parser else 14 if user else 13 if returning else 12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
             (not streams or value['startup_pipe_streams'] is True) and
             (not files or (streams and value['regular_file_read'] is True)) and
             (not directories or (files and value['directory_descriptions'] is True)) and
@@ -399,6 +412,7 @@ def validate_binding(value):
             (not closed_stderr or (replacement and value['ordinary_replacement_closed_stderr'] is True)) and
             (not lifecycle or (closed_stderr and value['ordinary_context_lifecycle'] is True)) and
             (not destruction or (lifecycle and value['predecessor_native_destruction'] is True)) and
+            (not parser or (user and value['visudo_parser'] is True)) and
             (not user or (replacement and not closed_stderr and not lifecycle and not destruction and
                           not inverse and not refusal and not returning and value['ordinary_user_exec'] is True)) and
             (not inverse or (replacement and not closed_stderr and not lifecycle and not destruction and
@@ -518,6 +532,10 @@ def make_binding(core_dir, native_dir):
         require(core['ordinary_user_exec'] is True and value['format'] == 7,
                 'ordinary user exec requires its separate four-case replacement build')
         value.update(format=14, ordinary_user_exec=True)
+    if 'visudo_parser' in core:
+        require(core['visudo_parser'] is True and value['format'] == 14,
+                'parser requires the separate ordinary user build')
+        value.update(format=15, visudo_parser=True)
     for key in ('core_inventory', 'runtime_manifest', 'native_runtime'):
         value[key] = core[key]
     validate_binding(value)
@@ -559,6 +577,7 @@ def validate_core_profile(binding, core, inventory):
     closed_stderr = binding.get('ordinary_replacement_closed_stderr', False)
     lifecycle = binding.get('ordinary_context_lifecycle', False)
     destruction = binding.get('predecessor_native_destruction', False)
+    parser = binding.get('visudo_parser', False)
     user = binding.get('ordinary_user_exec', False)
     inverse = binding.get('ordinary_inverse_lifetime', False)
     refusal = binding.get('ordinary_replacement_refusal', False)
@@ -645,7 +664,8 @@ def validate_core_profile(binding, core, inventory):
                 [item for item in defines if item.startswith('-DDARLING_POLICY_ORDINARY_REPLACEMENT=')] ==
                     ['-DDARLING_POLICY_ORDINARY_REPLACEMENT=1'] and
                 not any(item.startswith('-DDARLING_POLICY_REPLACEMENT_TARGET=') for item in defines) and
-                inventory.get('replacement_target') == replacement_target_profile(closed_stderr=closed_stderr, user_exec=user),
+                inventory.get('replacement_target') == (PARSER_TARGET if parser else
+                    replacement_target_profile(closed_stderr=closed_stderr, user_exec=user)),
                 'ordinary replacement target, caller or authored metadata differs')
     else:
         require('ordinary_replacement' not in core and 'ordinary_replacement' not in inventory and
@@ -680,10 +700,35 @@ def validate_core_profile(binding, core, inventory):
     else:
         require('predecessor_native_destruction' not in core and 'predecessor_native_destruction' not in inventory,
                 'unrequested native predecessor destruction observation')
-    # This selects a different native teardown order without adding a sixth
-    # case or changing the authored guest/compiler profile. Its core receipts
-    # are independently bound; the existing five-case selection cannot stand
-    # in for this profile (or be silently selected with the marker removed).
+    parser_defines = [item for item in defines if item.startswith('-DDARLING_POLICY_VISUDO_PARSER=')]
+    if parser:
+        delivery = inventory.get('parser_delivery')
+        require(parser is True and user is True and core.get('visudo_parser') is True and
+                parser_defines == [PARSER_DEFINE] and
+                [item for item in configuration if item.startswith('-DCOMPONENTS=')] == ['-DCOMPONENTS=cli'] and
+                [item for item in configuration if item.startswith('-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=')] ==
+                ['-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=OFF'] and
+                [item for item in configuration if item.startswith('-DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=')] ==
+                ['-DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=ON'] and
+                isinstance(delivery, dict) and set(delivery) == {'program', 'inputs', 'signatures', 'inspection'} and
+                delivery['program'] == binding['images'][REPLACEMENT_IMAGE] and
+                encoded(core.get('parser_directory')) == encoded(PARSER_DIRECTORY),
+                'ordinary parser build or staged image differs')
+        for key in ('inputs', 'signatures', 'inspection'):
+            validate_reference(delivery[key], MAX_INVENTORY)
+            require(delivery[key]['bytes'] > 0, 'empty parser build record')
+        commands = inventory.get('commands')
+        require(isinstance(commands, list) and all(isinstance(row, dict) for row in commands),
+                'missing upstream build commands')
+        for stage, key in (('parser-inputs', 'inputs'), ('parser-build', None), ('parser-delivery', 'inspection')):
+            rows = [row for row in commands if row.get('stage') == stage]
+            require(len(rows) == 1 and rows[0].get('status') == 'completed' and
+                    type(rows[0].get('returncode')) is int and rows[0]['returncode'] == 0 and
+                    (key is None or rows[0].get('log') == delivery[key]),
+                    'parser receipt differs from completed build command: ' + stage)
+    else:
+        require('visudo_parser' not in core and 'parser_directory' not in core and
+                'parser_delivery' not in inventory and not parser_defines, 'unrequested parser build')
     user_defines = [item for item in defines if item.startswith('-DDARLING_POLICY_ORDINARY_USER_EXEC=')]
     if user:
         require(user is True and replacement and not any((closed_stderr, lifecycle, destruction, inverse, refusal, returning))
@@ -692,6 +737,10 @@ def validate_core_profile(binding, core, inventory):
     else:
         require('ordinary_user_exec' not in core and 'ordinary_user_exec' not in inventory and not user_defines,
                 'unrequested ordinary user exec build')
+    # This selects a different native teardown order without adding a sixth
+    # case or changing the authored guest/compiler profile. Its core receipts
+    # are independently bound; the existing five-case selection cannot stand
+    # in for this profile (or be silently selected with the marker removed).
     if inverse:
         require(inverse is True and replacement and not closed_stderr and not lifecycle and not destruction and
                 core.get('ordinary_inverse_lifetime') is True and inventory.get('ordinary_inverse_lifetime') is True,

@@ -138,13 +138,14 @@ class PayloadControls(unittest.TestCase):
                         path_queries=False, ordinary_replacement=False, ordinary_replacement_closed_stderr=False,
                         ordinary_context_lifecycle=False, predecessor_native_destruction=False,
                         ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False,
-                        ordinary_returning_exec=False, ordinary_user_exec=False):
+                        ordinary_returning_exec=False, ordinary_user_exec=False, visudo_parser=False):
         builder = load('initial_streams_builder_controls', HERE / 'build.py')
         configuration, mode, defines = builder.build_profile(True, regular_file_read=regular_file_read,
                                                             directory_descriptions=directory_descriptions,
                                                             directory_enumeration=directory_enumeration,
                                                             path_queries=path_queries,
                                                             ordinary_replacement=ordinary_replacement,
+                                                            visudo_parser=visudo_parser,
                                                             ordinary_user_exec=ordinary_user_exec,
                                                             ordinary_replacement_closed_stderr=ordinary_replacement_closed_stderr,
                                                             ordinary_context_lifecycle=ordinary_context_lifecycle,
@@ -173,6 +174,14 @@ class PayloadControls(unittest.TestCase):
             raw = b'\x03' * 64
             (self.core / 'images' / c.REPLACEMENT_IMAGE).write_bytes(raw)
             self.core_receipt['images'][c.REPLACEMENT_IMAGE] = c.reference(raw)
+        if visudo_parser:
+            self.core_inventory['commands'] = [
+                dict(stage='parser-' + stage, status='completed', returncode=0, log=c.reference(data))
+                for stage, data in [('inputs', b'inputs'), ('build', b'build'), ('delivery', b'check')]]
+            self.core_receipt.update(visudo_parser=True, parser_directory=dict(c.PARSER_DIRECTORY))
+            self.core_inventory.update(replacement_target=dict(c.PARSER_TARGET),
+                parser_delivery={'program': c.reference(raw), 'inspection': c.reference(b'check'),
+                                 'signatures': c.reference(b'signed'), 'inputs': c.reference(b'inputs')})
         if ordinary_user_exec:
             self.core_inventory['ordinary_user_exec'] = True
             self.core_receipt['ordinary_user_exec'] = True
@@ -223,24 +232,89 @@ class PayloadControls(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 c.validate_core_profile(binding, self.core_receipt, changed)
 
-    def test_ordinary_user_exec_pins_both_observations_and_exact_case(self):
+    def user_result(self, *, parser=False):
         binding = self.streams_binding(regular_file_read=True, directory_descriptions=True,
-            directory_enumeration=True, path_queries=True, ordinary_replacement=True, ordinary_user_exec=True)
+            directory_enumeration=True, path_queries=True, ordinary_replacement=True, ordinary_user_exec=True,
+            visudo_parser=parser)
         rows = OrdinaryReplacementReceiptControls.result(binding)['cases']
         row = rows[-1]
         native = row['native']
-        row['name'] = native['case'] = c.USER_EXEC_CASE
-        row['replacement_output'] = list(c.USER_EXEC_OUTPUT)
-        stdout = ('\n'.join(c.USER_EXEC_OUTPUT) + '\n').encode()
+        row['name'] = native['case'] = c.PARSER_CASE if parser else c.USER_EXEC_CASE
+        row['replacement_output'] = list(c.PARSER_OUTPUT if parser else c.USER_EXEC_OUTPUT)
+        stdout = ('\n'.join(row['replacement_output']) + '\n').encode()
         native['startup_streams'].update(stdout_bytes=len(stdout), stdout_sha256=c.reference(stdout)['sha256'])
         native['guest_user_credentials'] = native.pop('guest_root_credentials')
         for key in ('initial_credentials', 'replacement_credentials'):
             native['ordinary_replacement'][key].update(real_uid=503, effective_uid=503, saved_uid=503,
                 real_gid=504, effective_gid=504, saved_gid=504, tainted=True)
+        if parser:
+            record = native['ordinary_replacement']
+            del record['post_guest_marker'], record['post_guest_done']
+            record.update(parser_input_released=True, parser_stdout_verified=True)
         with mock.patch.object(f, 'run_case', side_effect=rows) as run_case:
             result = f.run_cases(self.root, {'initial_macho': binding}, 1001, 1001,
                                  memory_proc_root=12, ordinary_replacement=True)
-        self.assertEqual([call.args[4] for call in run_case.call_args_list], [*c.CASES, c.USER_EXEC_CASE])
+        self.assertEqual([call.args[4] for call in run_case.call_args_list], [*c.CASES, c.PARSER_CASE if parser else c.USER_EXEC_CASE])
+        return binding, result
+
+    def test_visudo_parser_binds_cli_and_program(self):
+        builder = load('parser_profile_builder', HERE / 'build.py')
+        with self.assertRaises(ValueError):
+            builder.build_profile(True, regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+                                  path_queries=True, ordinary_replacement=True, visudo_parser=True)
+        binding, result = self.user_result(parser=True)
+        self.assertEqual(binding['format'], 15)
+        self.assertEqual(result['format'], 17)
+        self.assertIs(result['visudo_parser_observed'], True)
+        f.validate_result(result, binding)
+
+        for case in ('program', 'argv', 'source', 'define', 'core', 'activation', 'log', 'failed', 'duplicate'):
+            changed = copy.deepcopy(self.core_inventory)
+            if case == 'program':
+                changed['parser_delivery']['program'] = c.reference(b'other')
+            elif case == 'argv':
+                changed['replacement_target']['arguments'] = ['-V']
+            elif case == 'source':
+                changed['replacement_target']['source_commit'] = 'd' * 40
+            elif case == 'define':
+                changed['policy_caller']['defines'].remove(c.PARSER_DEFINE)
+            elif case == 'log':
+                changed['commands'][0]['log'] = c.reference(b'changed')
+            elif case == 'failed':
+                changed['commands'][1]['returncode'] = 1
+            elif case == 'duplicate':
+                changed['commands'].append(changed['commands'][-1])
+            elif case == 'core':
+                changed['configuration'].append('-DCOMPONENTS=core')
+            else:
+                changed['configuration'].append('-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON')
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                c.validate_core_profile(binding, self.core_receipt, changed)
+
+    def test_visudo_parser_requires_exact_output_and_observed_user(self):
+        binding, result = self.user_result(parser=True)
+        for case in ('ordinary', 'stdout', 'saved', 'missing', 'failed', 'stderr', 'input'):
+            changed = copy.deepcopy(result)
+            row = changed['cases'][-1]
+            if case == 'ordinary':
+                row['replacement_output'] = list(c.USER_EXEC_OUTPUT)
+            elif case == 'stdout':
+                row['replacement_output'][-1] = 'stdin: parse error'
+            elif case == 'saved':
+                row['native']['ordinary_replacement']['replacement_credentials']['saved_uid'] = 0
+            elif case == 'missing':
+                del changed['visudo_parser_observed']
+            elif case == 'failed':
+                row['native']['child_status'] = 1
+            elif case == 'input':
+                row['native']['ordinary_replacement']['parser_input_released'] = False
+            else:
+                row['native']['startup_streams']['stderr_bytes'] += 1
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                f.validate_result(changed, binding)
+
+    def test_ordinary_user_exec_pins_both_observations_and_exact_case(self):
+        binding, result = self.user_result()
         self.assertEqual(result['format'], 16)
         self.assertIs(result['ordinary_user_exec_observed'], True)
         f.validate_result(result, binding)

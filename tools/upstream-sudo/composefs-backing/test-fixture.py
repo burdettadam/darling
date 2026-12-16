@@ -38,6 +38,29 @@ class AuthoredPolicy(unittest.TestCase):
         self.assertEqual((entry['guest_uid'], entry['guest_gid'], entry['guest_mode'], entry['native_mode']),
                          (0, 0, '0644', '0444'))
 
+    def test_parser_uses_installed_parent_and_ordinary_fixture_ownership(self):
+        api = run.vm.initial_macho_api()
+        fixture = run.fixture_module
+        image = b'bounded non-executable test data for the parser'
+        profile = dict(authority=True, regular_file_read=True, directory_enumeration=True, path_queries=True,
+                       replacement_image=image, visudo_parser=True)
+        with self.assertRaises(ValueError):
+            fixture.authored(b'task', 'a', **profile)
+        parents = [fixture.shared.spec.entry('etc', 'symlink', 0, 0, '0777', target='private/etc'),
+                   fixture.shared.spec.entry('private/etc', 'directory', 0, 0, '0755')]
+        config = api.installed_config(parents, (api.HERE / api.CONFIG_EXAMPLE).read_bytes())
+        rows = [fixture.shared.spec.entry(p, 'file' if p == api.SYSTEM_LIBRARY else 'directory', 0, 0, '0755')
+                for p in api.SYSTEM_PATHS]
+        library = (rows + [api.PARSER_DIRECTORY], b'library')
+        _, contents, expected = fixture.authored(b'task', 'a', **profile,
+            installed_library=library, installed_config=config)
+        self.assertEqual(contents['usr/sbin/visudo'], image)
+        self.assertNotIn('bin/replacement', expected)
+        self.assertNotIn('usr/bin/sudo', expected)
+        row = expected['usr/sbin/visudo']
+        self.assertEqual((row['guest_uid'], row['guest_gid'], row['guest_mode'], row['native_mode']),
+                         (501, 502, '0755', '0555'))
+
     def test_returning_library_uses_only_the_installed_core_subset(self):
         api = run.vm.initial_macho_api()
         raw = b'bounded library test content'

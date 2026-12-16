@@ -7,6 +7,26 @@ startup child. Its optional `caller-memory` mode checks guest identity and
 named-entry shared memory. The signed Mach-O invocation succeeds; unsigned and
 modified copies are refused by the existing signing gate.
 
+## Check-only upstream parser
+
+The push marker `[ci visudo-parser]` selects one Linux 7.3 job on the
+managed integration branch. It uses `--ordinary-user-exec` with
+`--visudo-source` pointing to the pinned, clean upstream checkout. The
+full CLI keeps its shim. The system-layout recipe stages upstream separately.
+Only the signed parser, its loader dependencies and the checked inert
+configuration example enter the diagnostic. The parser appears at
+`/usr/sbin/visudo` with the same ordinary fixture owner 501/502 and mode
+0755 as the replacement control. Its parent comes from the CLI catalog.
+
+The caller drops to 503/504 before `execve`. The observer waits for the
+new signed image and an idle Server snapshot with the same six IDs, empty
+groups and sticky taint. It then sends a comment and EOF to
+`visudo -c -f -`. The result requires exact parser stdout, unchanged
+startup stderr, exit zero, both pipe EOFs and the existing retirement checks.
+Binding 15 and result 17 keep this four-case run separate from the ordinary
+user and returning-exec controls. A pass covers only the parser with stdin.
+Default policy ownership, normal installation and sudo remain unqualified.
+
 ## Ordinary user at replacement
 
 The separate `--ordinary-user-exec` profile retains the signed, unsigned

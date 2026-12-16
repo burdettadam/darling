@@ -1792,6 +1792,10 @@ static int ordinary_replacement_command(int closed_stderr)
     static const char expected[] = "Darling startup input\n";
     static const char error_marker[] = "MACH_STARTUP_STDERR\n";
     char input[sizeof(expected) - 1], token, process[32];
+#ifdef DARLING_POLICY_VISUDO_PARSER
+    char *const arguments[] = {"/usr/sbin/visudo", "-c", "-f", "-", NULL};
+    char *const environment[] = {"LC_ALL=C", NULL};
+#else
     char *const arguments[] = {"/bin/replacement",
 #ifdef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
         closed_stderr ? "replacement-post-closed-stderr" :
@@ -1809,6 +1813,7 @@ static int ordinary_replacement_command(int closed_stderr)
         "DARLING_REPLACEMENT_FIXTURE=ordinary-user-v1", NULL};
 #else
         "DARLING_REPLACEMENT_FIXTURE=ordinary-v1", NULL};
+#endif
 #endif
 #ifndef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
     (void)closed_stderr;
@@ -2033,7 +2038,9 @@ int main(int argc, char **argv)
         return ordinary_replacement_returning_exec_command();
 #endif
 #ifdef DARLING_POLICY_ORDINARY_REPLACEMENT
-#ifdef DARLING_POLICY_ORDINARY_USER_EXEC
+#ifdef DARLING_POLICY_VISUDO_PARSER
+    if (argc == 2 && strcmp(argv[1], "caller-visudo-parser") == 0)
+#elif defined(DARLING_POLICY_ORDINARY_USER_EXEC)
     if (argc == 2 && strcmp(argv[1], "caller-ordinary-user-exec") == 0)
 #else
     if (argc == 2 && strcmp(argv[1], "caller-ordinary-replacement") == 0)

@@ -25,6 +25,7 @@ jobs:
       (github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'push' &&
         (contains(github.event.head_commit.message, '[ci managed-exec]') ||
+         contains(github.event.head_commit.message, '[ci visudo-parser]') ||
          contains(github.event.head_commit.message, '[ci user-exec]') ||
          contains(github.event.head_commit.message, '[ci returning-exec]'))))
     runs-on: ubuntu-26.04
@@ -32,12 +33,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: ${{ fromJSON(((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci returning-exec]'))) && '["returning"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci user-exec]')) && '["user"]' || '["ordinary","inverse","refusal"]') }}
+        profile: ${{ fromJSON(((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci returning-exec]'))) && '["returning"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci user-exec]')) && '["user"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci visudo-parser]')) && '["parser"]' || '["ordinary","inverse","refusal"]') }}
     env:
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
     # The latest same-platform five-case jobs took 24-30 minutes. This focused
     # attempt has a 45-minute ceiling; existing profile limits are unchanged.
-    timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || 240 }}
+    timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser') && 45 || 240 }}
     # Only admitted jobs enter this group; an ordinary unmarked push must not
     # cancel an explicitly requested validation already in progress.
     # Each matrix profile has its own group so sibling jobs cannot cancel it.
@@ -51,9 +52,9 @@ jobs:
 
       - name: Prepare dependencies and recursive sources in parallel
         id: prepare
-        timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user') && 10 || 20 }}
+        timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser') && 10 || 20 }}
         env:
-          SOURCE_TIMEOUT: ${{ (matrix.profile == 'returning' || matrix.profile == 'user') && '8m' || '15m' }}
+          SOURCE_TIMEOUT: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser') && '8m' || '15m' }}
         run: |
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
@@ -147,8 +148,8 @@ jobs:
 
       - name: Run focused Server XNU and loader contracts
         id: focused
-        if: matrix.profile == 'ordinary' || matrix.profile == 'returning' || matrix.profile == 'user'
-        timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user') && 3 || 20 }}
+        if: matrix.profile == 'ordinary' || matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser'
+        timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser') && 3 || 20 }}
         run: |
           set -euo pipefail
           host_logs="$RUNNER_TEMP/managed-exec-host"
@@ -175,7 +176,7 @@ jobs:
             tail -c 32768 "$host_logs/$label.log"
             printf '\n::%s::\n::endgroup::\n' "$token"
           }
-          if [[ "$MANAGED_EXEC_PROFILE" == user ]]; then
+          if [[ "$MANAGED_EXEC_PROFILE" == user || "$MANAGED_EXEC_PROFILE" == parser ]]; then
             check_seconds=60
             run_check user-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
             run_check user-exec-workflow python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
@@ -255,7 +256,7 @@ jobs:
         id: core
         env:
           PROFILE_COMPILES: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[ci compile-profile]') }}
-        timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user') && 25 || 140 }}
+        timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser') && 25 || 140 }}
         run: |
           set -euo pipefail
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
@@ -264,6 +265,18 @@ jobs:
             ordinary) lifetime_options=(--ordinary-replacement-closed-stderr --ordinary-context-lifecycle) ;;
             inverse) lifetime_options=(--ordinary-inverse-lifetime) ;;
             refusal) lifetime_options=(--ordinary-replacement-refusal) ;;
+            parser)
+              # The existing system-layout dependency is a clean, detached
+              # input. Never install the system stage into the CLI.
+              source_dir="$RUNNER_TEMP/visudo-source"
+              test ! -e "$source_dir"
+              commit=d1b48c651cec19fe37d1f0d3299d2283fb0f88e4
+              git init -q "$source_dir"
+              timeout -k 5s 90 git -C "$source_dir" fetch --no-tags --depth=1 https://github.com/sudo-project/sudo.git "$commit"
+              git -C "$source_dir" checkout -q --detach FETCH_HEAD
+              test "$(git -C "$source_dir" rev-parse HEAD)" = "$commit"
+              lifetime_options=(--ordinary-user-exec --visudo-source "$source_dir")
+              core_seconds=1440 ;;
             user) lifetime_options=(--ordinary-user-exec) ; core_seconds=1440 ;;
             returning) lifetime_options=(--ordinary-returning-exec) ; core_seconds=1440 ;;
             *) exit 64 ;;
@@ -309,14 +322,14 @@ jobs:
 
       - name: Run initial Mach-O and ordinary replacement cases in the fixed VM
         id: baseline
-        timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user') && 20 || 55 }}
+        timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser') && 20 || 55 }}
         run: |
           set -euo pipefail
           composefs_cargo="$(rustup which --toolchain 1.100.1 cargo)"
           composefs_rustc="$(rustup which --toolchain 1.100.1 rustc)"
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
           vm_seconds=3000
-          if [[ "$MANAGED_EXEC_PROFILE" == returning || "$MANAGED_EXEC_PROFILE" == user ]]; then vm_seconds=1140; fi
+          if [[ "$MANAGED_EXEC_PROFILE" == returning || "$MANAGED_EXEC_PROFILE" == user || "$MANAGED_EXEC_PROFILE" == parser ]]; then vm_seconds=1140; fi
           timeout -s KILL "$vm_seconds" python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
             --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
             --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
@@ -363,6 +376,10 @@ jobs:
                        'replacement, then exercises one current replacement-capture submission refusal. '
                        'Its receipt joins the real refused submission, authenticated RPC reply, loader exit '
                        'and terminal owner/channel retirement. This is a fixture-only admission seal. ')
+          elif profile == 'parser':
+              scope = ('The CLI build retains its shim. A separate signed upstream visudo runs in check-only '
+                       'mode with comment input after the guest drops to 503:504. The temporary executable '
+                       'belongs to 501:502. This cannot qualify installed ownership, policy or sudo activation. ')
           elif profile == 'user':
               scope = ('This separately bound profile retains the initial signing controls, then checks '
                        'ordinary replacement after the guest drops to 503:504. The target belongs to 501:502. '
@@ -604,7 +621,7 @@ jobs:
           # Preserve this complete bounded result even when its enclosing native
           # report exceeds the separate head/tail or case-summary read limits.
           # This is a diagnostic copy, not another acceptance or qualification.
-          if profile in ('returning', 'user'):
+          if profile in ('returning', 'user', 'parser'):
               token = uuid.uuid4().hex
               print('::group::Complete ' + profile + ' initial Mach-O result')
               print('::stop-commands::' + token)
@@ -616,7 +633,7 @@ jobs:
                   if len(raw_native) > 2 * 1024 * 1024:
                       raise ValueError('native report exceeds 2 MiB producer bound')
                   initial_report = json.loads(raw_native)['authority']['initial_macho']
-                  if not isinstance(initial_report, dict) or type(initial_report.get('format')) is not int or initial_report['format'] != (15 if profile == 'returning' else 16):
+                  if not isinstance(initial_report, dict) or type(initial_report.get('format')) is not int or initial_report['format'] != {'returning': 15, 'user': 16, 'parser': 17}[profile]:
                       raise ValueError(profile + ' initial result format is unavailable')
                   raw_result = (json.dumps(initial_report, sort_keys=True, separators=(',', ':'),
                                            allow_nan=False) + '\n').encode()

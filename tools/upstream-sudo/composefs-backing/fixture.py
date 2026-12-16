@@ -97,7 +97,7 @@ def path_query_inputs(catalogs, expected):
 
 
 def authored(payload, generation, *, authority=False, regular_file_read=False, directory_enumeration=False,
-             path_queries=False, replacement_image=None, installed_library=None, installed_config=None):
+             path_queries=False, replacement_image=None, installed_library=None, installed_config=None, visudo_parser=False):
     require(generation in ('a', 'b'), 'unknown authored generation')
     require(type(regular_file_read) is bool and (not regular_file_read or authority),
             'regular-file witness requires its selected authority profile')
@@ -125,8 +125,11 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
         enumeration_inputs(catalogs, contents, expected)
     if path_queries:
         path_query_inputs(catalogs, expected)
+    require(type(visudo_parser) is bool and (not visudo_parser or
+            (replacement_image is not None and installed_library is not None and installed_config is not None)),
+            'parser needs the bound executable, installation records and inert example')
     if replacement_image is not None:
-        name = 'bin/replacement'
+        name = 'usr/sbin/visudo' if visudo_parser else 'bin/replacement'
         catalogs['core'].append(shared.spec.entry(name, uid=501, gid=502, mode='0755'))
         contents[name] = replacement_image
         expected[name] = {'type': 'file', 'guest_uid': 501, 'guest_gid': 502, 'guest_mode': '0755',
