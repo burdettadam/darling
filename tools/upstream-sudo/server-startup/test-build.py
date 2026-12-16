@@ -533,14 +533,21 @@ int shared() { return 0; }
                       '-DCMAKE_CXX_COMPILER=' + self.compiler, *options])
         return directory
 
+    def build_binaries(self, directory):
+        self.command([self.cmake, '--build', str(directory), '--parallel', '2',
+                      '--target', 'server-startup-binaries'])
+        self.assertTrue((directory / 'src/external/darlingserver/darlingserver').is_file())
+        self.assertTrue((directory / 'server-startup-test').is_file())
+
     def test_effective_directory_and_target_settings_compile(self):
+        model = self.root / 'CMakeLists.txt'
+        write(model, model.read_text() + 'add_server_startup_binaries()\n')
         for mode in ('ON', 'OFF'):
             with self.subTest(policy=mode):
                 directory = self.configure('fixed-' + mode, '-DMODEL_SINGLE_THREADED=' + mode)
                 result = build.compile_equivalence(self.root, directory)
                 self.assertEqual(result['shared_sources'], 1)
-                self.command([self.cmake, '--build', str(directory), '--target',
-                              'darlingserver', 'server-startup-test'])
+                self.build_binaries(directory)
                 self.assertEqual(result, build.compile_equivalence(self.root, directory))
 
     def test_three_links_use_the_same_compiled_object(self):
@@ -553,12 +560,15 @@ set_property(TARGET server-startup-test PROPERTY SOURCES
     src/external/darlingserver/tests/host/server_startup_test.cpp "$<TARGET_OBJECTS:server_common>")
 add_executable(initial-macho-test tools/upstream-sudo/initial-macho/initial_macho_test.cpp
     $<TARGET_OBJECTS:server_common>)
+add_custom_target(unrelated ALL COMMAND "${CMAKE_COMMAND}" -E false)
+add_server_startup_binaries()
 """)
-        directory = self.configure('shared')
+        directory = self.configure('shared', '-DDARLING_INITIAL_MACHO_FIXTURE=ON')
         def verify():
             return build.compile_equivalence(self.root, directory, initial_macho=True, shared_objects=True)
         result = verify()
-        self.command([self.cmake, '--build', str(directory), '--parallel', '2'])
+        self.build_binaries(directory)
+        self.assertTrue((directory / 'initial-macho-test').is_file())
         self.assertEqual(result, verify())
         self.assertEqual(len(list(directory.rglob('shared.cpp.o'))), 1)
         link = directory / 'CMakeFiles/initial-macho-test.dir/link.txt'

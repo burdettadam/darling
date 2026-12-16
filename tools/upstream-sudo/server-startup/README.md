@@ -49,9 +49,11 @@ python3 -B tools/upstream-sudo/server-startup/build.py \
 ```
 
 Both output directories must be fresh. All tracked inputs must be clean and
-every component HEAD must equal the root gitlink. Only `darlingserver` and
-`server-startup-test` are built; this does not install or run a complete CLI
-runtime and does not invoke the historical sudo ledger.
+every component HEAD must equal the root gitlink. The builder requests one
+CMake target, `server-startup-binaries`, so Make can schedule `darlingserver`,
+`server-startup-test` and the optional `initial-macho-test` under one job
+limit. This does not install or run a complete CLI runtime or invoke the
+historical sudo ledger.
 
 `NativeTarget.cmake` derives the fixture's settings from the production target
 and its owning directory. Directory definitions are evaluated when CMake

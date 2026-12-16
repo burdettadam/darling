@@ -161,5 +161,6 @@ if(DARLING_INITIAL_MACHO_FIXTURE)
     set(initial_fixture_json ",\"initial_fixture\":\"$<TARGET_FILE:initial-macho-test>\"")
 endif()
 
+add_server_startup_binaries()
 file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/server-startup-targets.json" CONTENT
     "{\"production\":\"$<TARGET_FILE:darlingserver>\",\"fixture\":\"$<TARGET_FILE:server-startup-test>\",\"production_source_count\":${production_source_count}${initial_fixture_json}}\n")

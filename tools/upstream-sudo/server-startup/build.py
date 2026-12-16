@@ -744,10 +744,9 @@ def main():
                  '-DCMAKE_CXX_COMPILER=' + tools['clang++']['path'], '-DCMAKE_BUILD_TYPE=Release',
                  '-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=OFF']
     commands = [configure, [tools['cmake']['path'], '--build', str(build), '--parallel', str(args.jobs),
-                            '--target', 'darlingserver', 'server-startup-test']]
+                            '--target', 'server-startup-binaries']]
     if args.initial_macho:
         configure.append('-DDARLING_INITIAL_MACHO_FIXTURE=ON')
-        commands[1].append('initial-macho-test')
     with (work / 'configure.log').open('xb') as log:
         subprocess.run(configure, env=ENVIRONMENT, stdout=log, stderr=subprocess.STDOUT,
                        timeout=900, check=True)

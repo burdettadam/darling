@@ -34,3 +34,13 @@ function(share_native_sources production entry)
     set_property(TARGET "${production}" PROPERTY SOURCES
         "${source_root}/${entry}" "$<TARGET_OBJECTS:server_common>")
 endfunction()
+
+# Give Unix Makefiles one dependency graph and a single parallel job budget.
+# Keep unrelated subdirectory targets out of this standalone build.
+function(add_server_startup_binaries)
+    add_custom_target(server-startup-binaries)
+    add_dependencies(server-startup-binaries darlingserver server-startup-test)
+    if(DARLING_INITIAL_MACHO_FIXTURE)
+        add_dependencies(server-startup-binaries initial-macho-test)
+    endif()
+endfunction()
