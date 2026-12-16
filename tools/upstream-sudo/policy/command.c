@@ -1851,7 +1851,9 @@ static int check_installed_paths(void)
     struct stat logical, physical;
     if (check_recorded_file("/usr/lib/libSystem.B.dylib", 0, 0, 0755, MH_DYLIB, &logical) ||
             check_recorded_file("/usr/lib/dyld", 0, 0, 0755, MH_DYLINKER, &logical) ||
-            check_recorded_file("/usr/lib/system/libsystem_kernel.dylib", 0, 0, 0755, MH_DYLIB, &logical))
+            check_recorded_file("/usr/lib/system/libsystem_kernel.dylib", 0, 0, 0755, MH_DYLIB, &logical) ||
+            check_recorded_file("/usr/lib/libutil1.0.dylib", 0, 0, 0755, MH_DYLIB, &logical) ||
+            check_recorded_file("/usr/lib/libcrypto.46.dylib", 0, 0, 0755, MH_DYLIB, &logical))
         return 1;
     for (size_t i = 0; i < sizeof(paths) / sizeof(paths[0]); ++i) {
         if (stat(paths[i].logical, &logical) || stat(paths[i].physical, &physical))
@@ -1933,9 +1935,9 @@ static int ordinary_replacement_command(int closed_stderr)
         errno = EIO;
         return replacement_failure("ordinary version image metadata");
     }
-    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=3 non_setid=1";
+    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=5 non_setid=1";
 #elif defined(DARLING_POLICY_VISUDO_PARSER)
-    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=3";
+    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=5";
 #else
     const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1";
 #endif

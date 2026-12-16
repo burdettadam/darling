@@ -192,7 +192,7 @@ class PayloadControls(unittest.TestCase):
             self.core_inventory['replacement_target'] = dict(c.SUDO_TARGET if sudo_version else c.PARSER_TARGET)
             self.core_inventory[key + '_delivery'] = {'program': c.reference(raw), 'policy': c.reference(policy),
                 'inspection': c.reference(b'check'), 'signatures': c.reference(b'signed'), 'inputs': c.reference(b'inputs'),
-                'installation': {name: c.reference(name.encode()) for name in ('declarations', 'generation', 'payloads', 'core')}}
+                'installation': {name: c.reference(name.encode()) for name in ('declarations', 'generation', 'payloads', 'core', 'cli', 'system')}}
         if ordinary_user_exec:
             self.core_inventory['ordinary_user_exec'] = True
             self.core_receipt['ordinary_user_exec'] = True
@@ -1605,6 +1605,61 @@ class PayloadControls(unittest.TestCase):
 
 
 class InstalledCliControls(unittest.TestCase):
+    def test_application_uses_the_installed_cli_and_system_catalogs(self):
+        build = load('application_catalogs', HERE / 'build.py')
+        with tempfile.TemporaryDirectory() as tmp:
+            prefix = Path(tmp)
+            metadata = prefix / 'share/darling/guest-metadata'
+            metadata.mkdir(parents=True)
+            tree = prefix / 'libexec/darling'
+            entries = {}
+            catalogs = {}
+            for component, paths in (
+                    ('core', ('usr', 'usr/lib', 'usr/lib/system', c.SYSTEM_LIBRARY, c.DYLD, c.KERNEL_LIBRARY)),
+                    ('cli', ('usr/lib/libutil1.0.dylib',)), ('system', ('usr/lib/libcrypto.46.dylib',))):
+                rows = []
+                for path in paths:
+                    directory = path in ('usr', 'usr/lib', 'usr/lib/system')
+                    rows.append(dict(path=path, type='directory' if directory else 'file', uid=0, gid=0, mode='0755'))
+                    if not directory:
+                        (tree / path).parent.mkdir(parents=True, exist_ok=True)
+                        (tree / path).write_bytes(path.encode())
+                        entries[path] = dict(kind='file', **c.reference(path.encode()))
+                catalogs[component] = rows
+            catalogs['core'].extend([c.SUDO_DIRECTORY,
+                dict(path='etc', type='symlink', target='private/etc', uid=0, gid=0, mode='0777'),
+                dict(path='private/etc', type='directory', uid=0, gid=0, mode='0755')])
+            refs = {}
+
+            def write(component):
+                raw = c.encoded(dict(kind='darling-guest-metadata-declarations', component=component,
+                                     runtime_admitted=False, entries=catalogs[component]))
+                (metadata / (component + '.json')).write_bytes(raw)
+                refs[component] = c.reference(raw)
+
+            def records():
+                return build.installed_records(prefix, {'entries': entries}, (HERE / c.CONFIG_EXAMPLE).read_bytes(),
+                                               sudo_version=True, installation=refs)
+
+            for component in catalogs:
+                write(component)
+            self.assertEqual({r['path'] for r in records()['installed_library'] if r['type'] == 'file'}, set(entries))
+            for component in ('cli', 'system'):
+                with self.subTest(component=component):
+                    with mock.patch.dict(refs, {component: c.reference(b'changed')}), self.assertRaisesRegex(
+                            ValueError, 'unverified installed'):
+                        records()
+                    with mock.patch.dict(catalogs[component][0], uid=1000):
+                        write(component)
+                        with self.assertRaisesRegex(ValueError, 'ownership declarations'):
+                            records()
+                    write(component)
+            catalogs['cli'], catalogs['system'] = catalogs['system'], catalogs['cli']
+            write('cli')
+            write('system')
+            with self.assertRaisesRegex(ValueError, 'ownership declarations'):
+                records()
+
     def test_startup_images_require_exact_installed_rows_and_runtime_bytes(self):
         with tempfile.TemporaryDirectory() as tmp:
             runtime = Path(tmp)
@@ -1641,7 +1696,7 @@ class InstalledCliControls(unittest.TestCase):
             tree.mkdir(parents=True)
             author.parent.mkdir()
             generation = b'darling-guest-metadata-generation 1\n'
-            for component, name in (('cli', 'app'), ('core', 'library')):
+            for component, name in (('cli', 'app'), ('core', 'library'), ('system', 'dependency')):
                 (tree / name).write_bytes(name.encode())
                 row = dict(path=name, type='file', uid=0, gid=0, mode='0755')
                 raw = c.encoded(dict(format=1, kind='darling-guest-metadata-declarations', component=component,
@@ -1652,7 +1707,7 @@ class InstalledCliControls(unittest.TestCase):
             digest = c.reference(generation)['sha256']
             author.write_bytes(c.encoded(dict(format=1, kind='darling-complete-image-declarations',
                 coverage='unverified', installation_complete=False, runtime_admitted=False,
-                root=dict(uid=0, gid=0, mode='0755'), components=['cli', 'core'],
+                root=dict(uid=0, gid=0, mode='0755'), components=['cli', 'core', 'system'],
                 declarations_sha256=digest, regular_aliases=[])))
             producer.produce(tree, metadata, digest)
             entry = dict(kind='file', **c.reference(b'library'))
@@ -1668,7 +1723,7 @@ class InstalledCliControls(unittest.TestCase):
                 with mock.patch.dict(record, sha256='0' * 64), self.assertRaisesRegex(ValueError, 'runtime differs'):
                     verify()
             for path in (metadata / 'generation.manifest', metadata / 'payloads.manifest',
-                         metadata / 'core.json', tree / 'app', tree / 'library'):
+                         metadata / 'core.json', metadata / 'system.json', tree / 'app', tree / 'library'):
                 original = path.read_bytes()
                 path.write_bytes(b'changed')
                 with self.subTest(path=path), self.assertRaises(ValueError):

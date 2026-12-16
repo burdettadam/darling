@@ -393,7 +393,8 @@ def verify_cli_install(prefix, build, evidence, manifest):
     owner = os.geteuid(), os.getegid()
     declarations = contract.read_regular(build / 'guest-image/declarations.json', publisher.MAX_METADATA)
     plan = envelope.authored(declarations, parser)
-    require({'cli', 'core'} <= set(plan['components']), 'expected authored CLI and core components')
+    require({'core', *contract.APPLICATION_LIBRARIES} <= set(plan['components']),
+            'missing authored application components')
     with publisher.opened(prefix / 'share/darling/guest-metadata', publisher.DIRECTORY) as metadata:
         bundle = envelope.metadata_bundle(metadata, owner, publisher.mount_id(metadata), plan, parser)
     with publisher.opened(prefix / 'libexec/darling', publisher.DIRECTORY) as tree:
@@ -428,30 +429,43 @@ def verify_cli_install(prefix, build, evidence, manifest):
           f"generation {plan['declarations_sha256']}, payloads {reference(files['payloads.manifest'])['sha256']}",
           flush=True)
     return {'declarations': reference(declarations), 'generation': reference(files['generation.manifest']),
-            'payloads': reference(files['payloads.manifest']), 'core': reference(files['core.json'])}
+            'payloads': reference(files['payloads.manifest']),
+            **{name: reference(files[name + '.json']) for name in ('core', *contract.APPLICATION_LIBRARIES)}}
 
 
 def installed_records(prefix, manifest, sample, *, parser=False, sudo_version=False, installation=None):
-    """Check the installed core records and the exact inert configuration bytes."""
-    raw_core = contract.read_regular(prefix / 'share/darling/guest-metadata/core.json')
-    if parser or sudo_version:
-        require(installation and reference(raw_core) == installation['core'], 'unverified installed CLI catalog')
-    core = json.loads(raw_core)
-    require(isinstance(core, dict) and core.get('component') == 'core' and
-            core.get('runtime_admitted') is False and core.get('kind') == 'darling-guest-metadata-declarations' and
-            isinstance(core.get('entries'), list) and
-            all(isinstance(row, dict) and isinstance(row.get('path'), str) for row in core['entries']),
-            'expected installed core declarations')
-    paths = contract.STARTUP_PATHS if parser or sudo_version else contract.SYSTEM_PATHS
-    rows = sorted((e for e in core['entries'] if e['path'] in paths), key=lambda e: e['path'])
-    contract.installed_images(rows, manifest, prefix / 'libexec/darling', application=parser or sudo_version)
-    parents = sorted((e for e in core['entries'] if e['path'] in contract.CONFIG_PARENTS),
+    """Check the installed component records and the exact inert configuration bytes."""
+    application = parser or sudo_version
+
+    def installed_entries(component):
+        raw = contract.read_regular(prefix / 'share/darling/guest-metadata' / (component + '.json'))
+        if application:
+            require(installation and reference(raw) == installation.get(component),
+                    'unverified installed CLI catalog: ' + component)
+        catalog = json.loads(raw)
+        require(isinstance(catalog, dict) and catalog.get('component') == component and
+                catalog.get('runtime_admitted') is False and
+                catalog.get('kind') == 'darling-guest-metadata-declarations' and
+                isinstance(catalog.get('entries'), list) and
+                all(isinstance(row, dict) and isinstance(row.get('path'), str) for row in catalog['entries']),
+                'expected installed ' + component + ' declarations')
+        return catalog['entries']
+
+    core = installed_entries('core')
+    paths = contract.CORE_PATHS if application else contract.SYSTEM_PATHS
+    rows = [e for e in core if e['path'] in paths]
+    if application:
+        for component, path in contract.APPLICATION_LIBRARIES.items():
+            rows.extend(e for e in installed_entries(component) if e['path'] == path)
+    rows.sort(key=lambda e: e['path'])
+    contract.installed_images(rows, manifest, prefix / 'libexec/darling', application=application)
+    parents = sorted((e for e in core if e['path'] in contract.CONFIG_PARENTS),
                      key=lambda e: e['path'])
     contract.installed_config(parents, sample)
     result = {'installed_library': rows, 'config_parents': parents, 'config_example': reference(sample)}
-    if parser or sudo_version:
+    if application:
         expected = contract.SUDO_DIRECTORY if sudo_version else contract.PARSER_DIRECTORY
-        directories = [e for e in core['entries'] if e['path'] == expected['path']]
+        directories = [e for e in core if e['path'] == expected['path']]
         require(encoded(directories) == encoded([expected]), 'installed program parent differs')
         result['sudo_directory' if sudo_version else 'parser_directory'] = directories[0]
     return result

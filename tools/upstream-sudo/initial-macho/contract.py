@@ -20,8 +20,11 @@ SYSTEM_LIBRARY = 'usr/lib/libSystem.B.dylib'
 SYSTEM_PATHS = ('usr', 'usr/lib', SYSTEM_LIBRARY)
 DYLD = 'usr/lib/dyld'
 KERNEL_LIBRARY = 'usr/lib/system/libsystem_kernel.dylib'
-STARTUP_IMAGES = (SYSTEM_LIBRARY, DYLD, KERNEL_LIBRARY)
-STARTUP_PATHS = tuple(sorted((*SYSTEM_PATHS, DYLD, 'usr/lib/system', KERNEL_LIBRARY)))
+CORE_IMAGES = (SYSTEM_LIBRARY, DYLD, KERNEL_LIBRARY)
+APPLICATION_LIBRARIES = {'cli': 'usr/lib/libutil1.0.dylib', 'system': 'usr/lib/libcrypto.46.dylib'}
+STARTUP_IMAGES = (*CORE_IMAGES, *APPLICATION_LIBRARIES.values())
+CORE_PATHS = (*SYSTEM_PATHS, DYLD, 'usr/lib/system', KERNEL_LIBRARY)
+STARTUP_PATHS = tuple(sorted((*CORE_PATHS, *APPLICATION_LIBRARIES.values())))
 CONFIG_PARENTS = ('etc', 'private/etc')
 CONFIG_EXAMPLE = 'examples/sudo.conf'
 POLICY_COPY = 'sudoers.dist'
@@ -53,7 +56,7 @@ USER_EXEC_OUTPUT = (
     'MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1',
     'MACH_USER_EXEC_POST same_pid=1 argv=1 environment=1 uid=503 gid=504 groups=0 tainted=1',
     REPLACEMENT_OUTPUT[2])
-PARSER_OUTPUT = (USER_EXEC_OUTPUT[0] + ' metadata=1 denied=1 library=1 startup_images=3', 'stdin: parsed OK')
+PARSER_OUTPUT = (USER_EXEC_OUTPUT[0] + ' metadata=1 denied=1 library=1 startup_images=5', 'stdin: parsed OK')
 RETURNING_EXEC_OUTPUT = (REPLACEMENT_OUTPUT[0],
     'MACH_ORDINARY_EXEC_RETURN errno=E2BIG same_pid=1 ids=1 taint_clear=1 streams=1',
     *REPLACEMENT_OUTPUT[1:])
@@ -119,7 +122,7 @@ def check_installed_rows(rows, paths):
     required = [{'path': path, 'type': 'file' if path in STARTUP_IMAGES else 'directory',
                  'uid': 0, 'gid': 0, 'mode': '0755'} for path in paths]
     # Serialized comparison distinguishes a boolean or floating-point ID from zero.
-    require(encoded(rows) == encoded(required), 'installed core ownership declarations differ')
+    require(encoded(rows) == encoded(required), 'installed ownership declarations differ')
 
 
 def installed_library(rows, raw, expected):
@@ -412,7 +415,7 @@ def validate_manifest(value):
             else:
                 require(set(row) == {'kind', 'mode'}, 'invalid runtime directory fields')
     require(total == value['bytes'] and total <= MAX_RUNTIME, 'runtime byte count differs')
-    for name in (MLDR, *STARTUP_IMAGES):
+    for name in (MLDR, *CORE_IMAGES):
         require(entries.get(name, {}).get('kind') == 'file', 'required runtime image is absent: ' + name)
     return value
 
@@ -777,7 +780,8 @@ def validate_core_profile(binding, core, inventory):
                 encoded(core.get(key + '_directory')) == encoded(SUDO_DIRECTORY if version else PARSER_DIRECTORY),
                 'upstream build or staged image differs')
         installation = delivery['installation']
-        require(isinstance(installation, dict) and set(installation) == {'declarations', 'generation', 'payloads', 'core'},
+        require(isinstance(installation, dict) and set(installation) == {
+                'declarations', 'generation', 'payloads', 'core', *APPLICATION_LIBRARIES},
                 'missing CLI installation records')
         for item in installation.values():
             validate_reference(item, MAX_INVENTORY)

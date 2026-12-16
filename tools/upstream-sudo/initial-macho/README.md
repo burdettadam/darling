@@ -26,13 +26,14 @@ Both upstream profiles check the normal CLI install against its CMake
 declarations, generation and payload manifests before packaging the VM loader.
 The installer checks every file, directory, link and declared alias. The
 diagnostic matches inspected runtime dependencies to those payloads and
-records the four input digests in the build inventory. It does not publish or
-select the installed tree. After dropping to 503/504 the caller opens the
-three mandatory Mach-O startup images from the installed core catalog.
-For dyld, libSystem.B.dylib and libsystem_kernel.dylib it compares stat,
-fstat and both attribute-list views of the recorded owner, mode and file
-identity. It reads each header through the same descriptor and requires
-the x86_64 dynamic linker or library type before emitting startup_images=3.
+records the plan, generation, payload and three component catalog digests
+in the build inventory. It does not publish or select the installed tree.
+After dropping to 503/504 the caller opens dyld, libSystem.B.dylib and
+libsystem_kernel.dylib from the core catalog, libutil1.0.dylib from cli
+and libcrypto.46.dylib from system. Both profiles inspect this same set.
+For each image it compares stat, fstat and both attribute-list views
+of the recorded owner, mode and file identity. It reads each header through the same descriptor and requires
+the x86_64 dynamic linker or library type before emitting startup_images=5.
 The native mldr is packaged separately. The remaining dependencies are
 checked at delivery and are outside this recorded filesystem projection.
 
