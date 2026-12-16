@@ -172,6 +172,9 @@ class Delivery(unittest.TestCase):
             self.write(self.stage, name, image('/usr/lib/libSystem.B.dylib'))
         (self.stage / 'usr/bin/sudo').chmod(0o4755)
         self.write(self.stage, 'etc/sudoers', b'fixture policy\n', 0o440)
+        directory = self.stage / 'etc/sudoers.d'
+        directory.mkdir()
+        directory.chmod(0o750)
         self.write(self.stage, 'etc/sudo.conf', b'fixture configuration\n')
         for module in sorted({row[2] for row in pam_policy.STACK}):
             self.write(self.runtime, module[1:], image('/usr/lib/libSystem.B.dylib', kind=8))
@@ -245,6 +248,16 @@ class Delivery(unittest.TestCase):
         self.assertEqual(loader['sha256'], delivery.digest(self.runtime / 'usr/lib/dyld'))
         self.assertEqual(result['production_pam']['configured_services'], ['sudo'])
         self.assertEqual(result['dependencies']['/usr/bin/sudo']['sha256'], delivery.digest(self.stage / 'usr/bin/sudo'))
+
+    def test_system_stage_requires_the_declared_policy_directory(self):
+        directory = self.stage / 'etc/sudoers.d'
+        expected = 'Expected staged directory /etc/sudoers.d with mode 0750'
+        directory.chmod(0o755)
+        self.assertIn(expected, self.inspect()['blockers'])
+        directory.rmdir()
+        self.assertIn(expected, self.inspect()['blockers'])
+        directory.symlink_to('pam.d')
+        self.assertIn(expected, self.inspect()['blockers'])
 
     def test_system_configuration_is_bound_before_delivery(self):
         config = self.stage / 'etc/sudo.conf'
@@ -603,8 +616,6 @@ class Delivery(unittest.TestCase):
         (target / 'etc').mkdir(parents=True)
         (target / 'etc').chmod(0o700)
         directory = self.stage / 'etc/sudoers.d'
-        directory.mkdir()
-        directory.chmod(0o750)
         before = delivery.inventory(target)
         previous = os.umask(0o077)
         try:

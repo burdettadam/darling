@@ -45,6 +45,7 @@ def metadata_expectations(manifest, inventory):
     for name in (*SYSTEM_IMAGES, '/etc/sudo.conf', *inventory['pam_services']):
         entries.append((name, 0, 0, stat.S_IFREG | inventory['files'][name[1:]]['mode']))
     entries.append(('/etc/sudoers', 0, 0, stat.S_IFREG | 0o440))
+    entries.append(('/etc/sudoers.d', 0, 0, stat.S_IFDIR | 0o750))
     entries.extend((name, 0, 0, stat.S_IFREG | mode) for name, mode in HELPER_MODES.items())
     return [item[0] for item in entries], ''.join(f'{uid}:{gid}:{mode:o}\n' for unused, uid, gid, mode in entries)
 

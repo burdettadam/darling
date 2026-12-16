@@ -255,6 +255,9 @@ def inspect(stage, runtime, build, services):
     for name, expected_mode in (('usr/bin/sudo', 0o4755), ('etc/sudoers', 0o440)):
         if name in files and files[name]['mode'] != expected_mode:
             blockers.append(f'Unexpected staged mode for /{name}: {files[name]["mode"]:o}')
+    # Match the system-layout directory declared in darling_runtime_file_metadata.cmake.
+    if files.get('etc/sudoers.d') != {'kind': 'directory', 'mode': 0o750}:
+        blockers.append('Expected staged directory /etc/sudoers.d with mode 0750')
     # Check the fresh stage only. A pre-existing guest configuration is preserved.
     staged = files.get('etc/sudo.conf', {})
     if (staged.get('kind') != 'file' or staged.get('mode') != 0o644 or

@@ -68,6 +68,9 @@ matrix and real session-accounting module.
 All guest commands use the existing launcher/guest-status-preserving wrapper,
 with standard input closed and bounded timeouts. CTest runs serially. A startup
 or shutdown failure is latched; a later successful cleanup cannot erase it.
+The guest stat check includes the policy include directory /etc/sudoers.d.
+Its owner, group and mode must match the CLI declaration (0:0, directory 0750)
+even when the policy file itself passes. This check leaves existing settings intact.
 Missing or failed metadata prevents authentication from being counted as
 qualified. Actual failed/skipped guest nodes are retained in the aggregate.
 

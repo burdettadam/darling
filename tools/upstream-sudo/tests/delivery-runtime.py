@@ -68,6 +68,7 @@ class ResultsControls(unittest.TestCase):
         write(self.work, 'delivery-runtime/results/prerequisites.json', self.prior)
         files = {name[1:]: {'kind': 'file', 'mode': 0o4755 if name == '/usr/bin/sudo' else 0o755,
                            'sha256': hashlib.sha256(name.encode()).hexdigest()} for name in producer.SYSTEM_IMAGES}
+        files['etc/sudoers.d'] = {'kind': 'directory', 'mode': 0o750}
         files['etc/sudo.conf'] = {'kind': 'file', 'mode': 0o644, 'sha256': 'e' * 64}
         files['etc/pam.d/sudo'] = {'kind': 'file', 'mode': 0o644, 'sha256': 'f' * 64}
         self.inventory = {'files': files, 'pam_services': {'/etc/pam.d/sudo': {'sha256': 'f' * 64}}}
@@ -245,6 +246,18 @@ class ResultsControls(unittest.TestCase):
     def test_guest_sudo_configuration_is_in_required_metadata(self):
         paths, unused = producer.metadata_expectations({'files': []}, self.inventory)
         self.assertIn('/etc/sudo.conf', paths)
+
+    def test_policy_directory_requires_guest_ownership_even_with_matching_mode(self):
+        paths, rows = producer.metadata_expectations({'files': []}, self.inventory)
+        index = paths.index('/etc/sudoers.d')
+        self.assertEqual(rows.splitlines()[index], '0:0:40750')
+        path = self.work / 'delivery-runtime/existing/results/base-metadata.txt'
+        original = path.read_bytes()
+        self.assertEqual(original.count(b'0:0:40750\n'), 1)
+        path.write_bytes(original.replace(b'0:0:40750\n', b'1000:1000:40750\n'))
+        report, unused = self.produce()
+        self.assertEqual(report['status'], 'failed')
+        self.assertTrue(any('differs in UID, GID' in reason for reason in report['problems']))
 
     def test_stat_diagnostics_distinguish_fields_and_incomplete_output(self):
         path = self.work / 'delivery-runtime/existing/results/base-metadata.txt'
