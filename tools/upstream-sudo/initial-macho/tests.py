@@ -276,6 +276,14 @@ class PayloadControls(unittest.TestCase):
         self.assertEqual([call.args[4] for call in run_case.call_args_list], [*c.CASES, c.SUDO_CASE if version else c.PARSER_CASE if parser else c.USER_EXEC_CASE])
         return binding, result
 
+    def assert_previous_startup_coverage_rejected(self, result, binding):
+        changed = copy.deepcopy(result)
+        output = changed['cases'][-1]['replacement_output']
+        self.assertIn('startup_images=5', output[0])
+        output[0] = output[0].replace('startup_images=5', 'startup_images=3')
+        with self.assertRaises(ValueError):
+            f.validate_result(changed, binding)
+
     def test_ordinary_sudo_version_requires_specific_refusal_and_live_identity(self):
         with self.assertRaises(ValueError):
             self.user_result(parser=True, version=True)
@@ -284,6 +292,7 @@ class PayloadControls(unittest.TestCase):
         self.assertIs(result['sudo_version_refusal_observed'], True)
         self.assertFalse(result['sudo_qualified'])
         f.validate_result(result, binding)
+        self.assert_previous_startup_coverage_rejected(result, binding)
         for case in ('success', 'generic-error', 'extra-output', 'marker', 'live', 'uid', 'parser', 'qualified'):
             changed = copy.deepcopy(result)
             row = changed['cases'][-1]
@@ -353,12 +362,14 @@ class PayloadControls(unittest.TestCase):
         self.assertIs(result['visudo_parser_observed'], True)
         f.validate_result(result, binding)
 
-        for case in ('program', 'argv', 'source', 'define', 'core', 'activation', 'log', 'failed', 'duplicate', 'install'):
+        for case in ('program', 'argv', 'source', 'define', 'core', 'activation', 'log', 'failed', 'duplicate', 'install', 'cli', 'system'):
             changed = copy.deepcopy(self.core_inventory)
             if case == 'program':
                 changed['parser_delivery']['program'] = c.reference(b'other')
             elif case == 'install':
                 del changed['parser_delivery']['installation']['payloads']
+            elif case in ('cli', 'system'):
+                del changed['parser_delivery']['installation'][case]
             elif case == 'argv':
                 changed['replacement_target']['arguments'] = ['-V']
             elif case == 'source':
@@ -380,6 +391,7 @@ class PayloadControls(unittest.TestCase):
 
     def test_visudo_parser_requires_exact_output_and_observed_user(self):
         binding, result = self.user_result(parser=True)
+        self.assert_previous_startup_coverage_rejected(result, binding)
         for case in ('ordinary', 'stdout', 'saved', 'missing', 'failed', 'stderr', 'input'):
             changed = copy.deepcopy(result)
             row = changed['cases'][-1]
