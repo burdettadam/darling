@@ -59,6 +59,9 @@ class Preparation(shared.Preparation):
             seconds = max(seconds, 240)
         elif name == 'apt-install':
             arguments = arguments + ['fsverity', 'strace']
+            # The compiler and runtime archives can take longer than the
+            # indexes on slow mirrors. Keep the outer preparation deadline.
+            seconds = max(seconds, 420)
         return super().chroot(name, arguments, seconds)
 
     def command(self, name, arguments, seconds):

@@ -443,7 +443,9 @@ class ContractTests(unittest.TestCase):
                 stage.chroot('apt-update', apt + ['update'], 120)
             chroot.side_effect = None
             stage.chroot('apt-install', apt + ['install', 'gcc'], 240)
-            chroot.assert_called_with('apt-install', apt + ['install', 'gcc', 'fsverity', 'strace'], 240)
+            chroot.assert_called_with('apt-install', apt + ['install', 'gcc', 'fsverity', 'strace'], 420)
+            stage.chroot('dracut', ['/usr/bin/dracut'], 180)
+            chroot.assert_called_with('dracut', ['/usr/bin/dracut'], 180)
 
     def test_managed_exec_download_join(self):
         for failure in (None, 'download', 'build', 'authority'):
