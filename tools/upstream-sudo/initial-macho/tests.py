@@ -138,13 +138,14 @@ class PayloadControls(unittest.TestCase):
                         path_queries=False, ordinary_replacement=False, ordinary_replacement_closed_stderr=False,
                         ordinary_context_lifecycle=False, predecessor_native_destruction=False,
                         ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False,
-                        ordinary_returning_exec=False):
+                        ordinary_returning_exec=False, ordinary_user_exec=False):
         builder = load('initial_streams_builder_controls', HERE / 'build.py')
         configuration, mode, defines = builder.build_profile(True, regular_file_read=regular_file_read,
                                                             directory_descriptions=directory_descriptions,
                                                             directory_enumeration=directory_enumeration,
                                                             path_queries=path_queries,
                                                             ordinary_replacement=ordinary_replacement,
+                                                            ordinary_user_exec=ordinary_user_exec,
                                                             ordinary_replacement_closed_stderr=ordinary_replacement_closed_stderr,
                                                             ordinary_context_lifecycle=ordinary_context_lifecycle,
                                                             **({'ordinary_inverse_lifetime': True} if ordinary_inverse_lifetime else {}),
@@ -166,11 +167,15 @@ class PayloadControls(unittest.TestCase):
             self.core_receipt['path_queries'] = True
         if ordinary_replacement:
             self.core_inventory.update(ordinary_replacement=True,
-                replacement_target=c.replacement_target_profile(closed_stderr=ordinary_replacement_closed_stderr))
+                replacement_target=c.replacement_target_profile(closed_stderr=ordinary_replacement_closed_stderr,
+                                                                          user_exec=ordinary_user_exec))
             self.core_receipt['ordinary_replacement'] = True
             raw = b'\x03' * 64
             (self.core / 'images' / c.REPLACEMENT_IMAGE).write_bytes(raw)
             self.core_receipt['images'][c.REPLACEMENT_IMAGE] = c.reference(raw)
+        if ordinary_user_exec:
+            self.core_inventory['ordinary_user_exec'] = True
+            self.core_receipt['ordinary_user_exec'] = True
         if ordinary_replacement_closed_stderr:
             self.core_inventory['ordinary_replacement_closed_stderr'] = True
             self.core_receipt['ordinary_replacement_closed_stderr'] = True
@@ -195,6 +200,72 @@ class PayloadControls(unittest.TestCase):
         self.write(self.core, 'core-build-receipt.json', self.core_receipt)
         self.binding = c.make_binding(self.core, self.native)
         return self.binding
+
+    def test_ordinary_user_exec_requires_a_separate_source_bound_pair(self):
+        builder = load('ordinary_user_builder', HERE / 'build.py')
+        options = dict(regular_file_read=True, directory_descriptions=True, directory_enumeration=True,
+                       path_queries=True, ordinary_replacement=True, ordinary_user_exec=True)
+        for change in (dict(ordinary_user_exec=1), dict(ordinary_replacement=False),
+                       dict(ordinary_inverse_lifetime=True), dict(ordinary_replacement_closed_stderr=True),
+                       dict(ordinary_replacement_refusal=True), dict(ordinary_returning_exec=True)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                builder.build_profile(True, **{**options, **change})
+        binding = self.streams_binding(**options)
+        self.assertEqual(binding['format'], 14)
+        self.stage()
+        for change in (dict(format=7), dict(ordinary_user_exec=1), dict(ordinary_returning_exec=True),
+                       dict(ordinary_inverse_lifetime=True), dict(ordinary_replacement=False)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                c.validate_binding({**binding, **change})
+        for key in ('policy_caller', 'replacement_target'):
+            changed = copy.deepcopy(self.core_inventory)
+            changed[key]['defines'].remove(c.USER_EXEC_DEFINE)
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                c.validate_core_profile(binding, self.core_receipt, changed)
+
+    def test_ordinary_user_exec_pins_both_observations_and_exact_case(self):
+        binding = self.streams_binding(regular_file_read=True, directory_descriptions=True,
+            directory_enumeration=True, path_queries=True, ordinary_replacement=True, ordinary_user_exec=True)
+        rows = OrdinaryReplacementReceiptControls.result(binding)['cases']
+        row = rows[-1]
+        native = row['native']
+        row['name'] = native['case'] = c.USER_EXEC_CASE
+        row['replacement_output'] = list(c.USER_EXEC_OUTPUT)
+        stdout = ('\n'.join(c.USER_EXEC_OUTPUT) + '\n').encode()
+        native['startup_streams'].update(stdout_bytes=len(stdout), stdout_sha256=c.reference(stdout)['sha256'])
+        native['guest_user_credentials'] = native.pop('guest_root_credentials')
+        for key in ('initial_credentials', 'replacement_credentials'):
+            native['ordinary_replacement'][key].update(real_uid=503, effective_uid=503, saved_uid=503,
+                real_gid=504, effective_gid=504, saved_gid=504, tainted=True)
+        with mock.patch.object(f, 'run_case', side_effect=rows) as run_case:
+            result = f.run_cases(self.root, {'initial_macho': binding}, 1001, 1001,
+                                 memory_proc_root=12, ordinary_replacement=True)
+        self.assertEqual([call.args[4] for call in run_case.call_args_list], [*c.CASES, c.USER_EXEC_CASE])
+        self.assertEqual(result['format'], 16)
+        self.assertIs(result['ordinary_user_exec_observed'], True)
+        f.validate_result(result, binding)
+        for key in ('initial_credentials', 'replacement_credentials'):
+            for field, bad in [('real_uid', 0), ('effective_uid', 0), ('saved_uid', 0),
+                               ('real_gid', 0), ('effective_gid', 0), ('saved_gid', 0),
+                               ('saved_uid', 501), ('saved_gid', 502),
+                               ('tainted', False), ('supplementary_groups', [504])]:
+                changed = copy.deepcopy(result)
+                changed['cases'][-1]['native']['ordinary_replacement'][key][field] = bad
+                with self.subTest(key=key, field=field), self.assertRaises(ValueError):
+                    f.validate_result(changed, binding)
+        for change in ('output', 'root', 'missing', 'format'):
+            changed = copy.deepcopy(result)
+            last = changed['cases'][-1]
+            if change == 'output':
+                last['replacement_output'] = list(f.REPLACEMENT_OUTPUT)
+            elif change == 'root':
+                last['native']['guest_root_credentials'] = last['native'].pop('guest_user_credentials')
+            elif change == 'missing':
+                del changed['ordinary_user_exec_observed']
+            else:
+                changed['format'] = 9
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                f.validate_result(changed, binding)
 
     def test_returning_exec_profile_binds_caller_and_selected_host_build(self):
         builder = load('initial_returning_exec_build_controls', HERE / 'build.py')

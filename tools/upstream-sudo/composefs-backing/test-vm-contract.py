@@ -551,7 +551,7 @@ class ContractTests(unittest.TestCase):
         self.assertIn("'[\"ordinary\",\"inverse\",\"refusal\"]'", workflow)
         self.assertIn('      fail-fast: false\n', workflow)
         self.assertIn('      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}\n', workflow)
-        self.assertIn("        if: matrix.profile == 'ordinary' || matrix.profile == 'returning'\n", workflow)
+        self.assertIn("        if: matrix.profile == 'ordinary' || matrix.profile == 'returning' || matrix.profile == 'user'\n", workflow)
 
     def test_managed_exec_returning_selection_is_explicit_and_single_profile(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
@@ -563,6 +563,9 @@ class ContractTests(unittest.TestCase):
         for event, choice, message, expected in (
                 ('push', '', '[ci managed-exec]', ['ordinary', 'inverse', 'refusal']),
                 ('push', '', '[ci returning-exec]', ['returning']),
+                ('push', '', '[ci user-exec]', ['user']),
+                ('push', '', '[ci user-exec] [ci returning-exec]', ['returning']),
+                ('push', '', '[ci managed-exec] [ci user-exec]', ['user']),
                 ('push', '', '[ci managed-exec] [ci returning-exec]', ['returning']),
                 ('push', 'returning', 'unmarked', ['ordinary', 'inverse', 'refusal']),
                 ('workflow_dispatch', 'all', '[ci returning-exec]', ['ordinary', 'inverse', 'refusal']),
@@ -576,7 +579,9 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(eval(expression, context), expected)
         self.assertIn('        default: all\n        type: choice\n        options: [all, returning]\n', workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci returning-exec]')", workflow)
-        self.assertIn("timeout-minutes: ${{ matrix.profile == 'returning' && 45 || 240 }}", workflow)
+        self.assertIn("timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || 240 }}", workflow)
+        self.assertIn("contains(github.event.head_commit.message, '[ci user-exec]')", workflow)
+        self.assertIn('user) lifetime_options=(--ordinary-user-exec) ; core_seconds=1440 ;;', workflow)
         self.assertIn('returning) lifetime_options=(--ordinary-returning-exec) ; core_seconds=1440 ;;', workflow)
         narrow = workflow.split('if [[ "$MANAGED_EXEC_PROFILE" == returning ]]; then\n', 1)[1]
         narrow = narrow.split('          fi\n', 1)[0]
@@ -872,6 +877,8 @@ class ContractTests(unittest.TestCase):
         too_large[-1]['error'] = 'x' * (48 * 1024)
         irreducible = modeled.returning_result(binding, too_large)
         for label, profile, initial in (('complete', 'returning', complete),
+                ('user', 'user', {'format': 16, 'status': 'failed', 'cases': []}),
+                ('user-oversized', 'user', {'format': 16, 'padding': 'x' * (32 * 1024)}),
                 ('late-failure', 'returning', failed),
                 ('irreducible', 'returning', irreducible),
                 ('oversized', 'returning', oversized), ('ordinary-unchanged', 'ordinary', complete)):
@@ -894,6 +901,16 @@ class ContractTests(unittest.TestCase):
                 self.assertIn('| baseline | failure |', summary.read_text())
                 self.assertIn('[truncated; final 32 KiB follows]', output)
                 self.assertIn('native report exceeds diagnostic read bound', output)
+                if profile == 'user':
+                    self.assertNotIn(marker, output)
+                    user_marker = '::group::Complete user initial Mach-O result\n'
+                    self.assertIn(user_marker, output)
+                    group = output.split(user_marker, 1)[1].split('::endgroup::', 1)[0]
+                    if label == 'user-oversized':
+                        self.assertIn('initial result exceeds 32 KiB export bound', group)
+                    else:
+                        self.assertIn(expected.decode(), group)
+                    continue
                 if profile != 'returning':
                     self.assertNotIn(marker, output)
                     continue

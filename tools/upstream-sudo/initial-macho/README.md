@@ -7,6 +7,22 @@ startup child. Its optional `caller-memory` mode checks guest identity and
 named-entry shared memory. The signed Mach-O invocation succeeds; unsigned and
 modified copies are refused by the existing signing gate.
 
+## Ordinary user at replacement
+
+The separate `--ordinary-user-exec` profile retains the signed, unsigned
+and tampered first launches. For its fourth case the signed caller checks
+its initial identity and empty supplementary groups, then follows shellspawn
+by dropping the group before the user. The Server checks real, effective and
+saved IDs 503/504, empty groups and sticky credential taint at both barriers.
+The signed replacement still belongs to 501/502 with mode 0755. The two
+identities must stay distinct. Binding 14 requires both images from this
+profile. Result 16 retains the four-case 32 KiB limit.
+
+The fork's managed workflow selects this case alone alongside the three
+signing controls on a `[ci user-exec]` push. Initial startup still uses
+guest ID zero. This test covers ordinary replacement only. It does not
+execute sudo or qualify privilege activation.
+
 ## Optional ordinary selected replacement
 
 Add `--ordinary-replacement` to the composed path-query build below to bind

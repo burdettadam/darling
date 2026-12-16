@@ -58,7 +58,7 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
                   directory_enumeration=False, path_queries=False, ordinary_replacement=False,
                   ordinary_replacement_closed_stderr=False, ordinary_context_lifecycle=False,
                   ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False,
-                  ordinary_returning_exec=False):
+                  ordinary_returning_exec=False, ordinary_user_exec=False):
     require(type(startup_pipe_streams) is bool and type(regular_file_read) is bool and
             type(directory_descriptions) is bool and type(directory_enumeration) is bool and type(path_queries) is bool and
             (not regular_file_read or startup_pipe_streams) and
@@ -77,15 +77,20 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
                                                   not ordinary_context_lifecycle and not ordinary_inverse_lifetime)) and
             type(ordinary_returning_exec) is bool and
             (not ordinary_returning_exec or (ordinary_replacement and not ordinary_replacement_closed_stderr and
-                not ordinary_context_lifecycle and not ordinary_inverse_lifetime and not ordinary_replacement_refusal)),
+                not ordinary_context_lifecycle and not ordinary_inverse_lifetime and not ordinary_replacement_refusal)) and
+            type(ordinary_user_exec) is bool and
+            (not ordinary_user_exec or (ordinary_replacement and not ordinary_replacement_closed_stderr and
+                not ordinary_context_lifecycle and not ordinary_inverse_lifetime and
+                not ordinary_replacement_refusal and not ordinary_returning_exec)),
             'invalid initial path/directory/file/stream selection')
     if ordinary_replacement:
         configuration, mode, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
             directory_descriptions=directory_descriptions, directory_enumeration=directory_enumeration,
             path_queries=path_queries)
-        if ordinary_returning_exec:
+        if ordinary_returning_exec or ordinary_user_exec:
             configuration += ('-DDSERVER_HOST_TESTS_IN_ALL=OFF', '-DDARLING_BUILD_MESSAGE_QUEUE_TESTS=ON')
         return configuration, mode, defines + ('-DDARLING_POLICY_ORDINARY_REPLACEMENT=1',) + (
+            (contract.USER_EXEC_DEFINE,) if ordinary_user_exec else ()) + (
             ('-DDARLING_POLICY_REPLACEMENT_CLOSED_STDERR=1',) if ordinary_replacement_closed_stderr else ()) + (
             ('-DDARLING_POLICY_RETURNING_EXEC=1',) if ordinary_returning_exec else ())
     if path_queries:
@@ -585,6 +590,8 @@ def main():
                         help='select a matched normal replacement and a terminal capture-submission refusal')
     parser.add_argument('--ordinary-returning-exec', action='store_true',
                         help='select a matched normal replacement and a returning native-exec cancellation/retry')
+    parser.add_argument('--ordinary-user-exec', action='store_true',
+                        help='check a separate ordinary replacement after a guest identity drop')
     args = parser.parse_args()
     configuration, caller_mode, caller_defines = build_profile(args.startup_pipe_streams,
         regular_file_read=args.regular_file_read, directory_descriptions=args.directory_descriptions,
@@ -594,7 +601,7 @@ def main():
         ordinary_context_lifecycle=args.ordinary_context_lifecycle,
         ordinary_inverse_lifetime=args.ordinary_inverse_lifetime,
         ordinary_replacement_refusal=args.ordinary_replacement_refusal,
-        ordinary_returning_exec=args.ordinary_returning_exec)
+        ordinary_returning_exec=args.ordinary_returning_exec, ordinary_user_exec=args.ordinary_user_exec)
     checkout, work, output = (value.resolve() for value in (args.checkout, args.work, args.output))
     require(os.geteuid() != 0 and 1 <= args.jobs <= 8 and not work.exists() and not output.exists() and
             not work.is_relative_to(checkout) and not output.is_relative_to(checkout) and work != output and
@@ -622,6 +629,8 @@ def main():
         report['predecessor_native_destruction'] = True
     if args.ordinary_inverse_lifetime:
         report['ordinary_inverse_lifetime'] = True
+    if args.ordinary_user_exec:
+        report['ordinary_user_exec'] = True
     if args.ordinary_replacement_refusal:
         report['ordinary_replacement_refusal'] = True
     if args.ordinary_returning_exec:
@@ -684,7 +693,8 @@ def main():
         require(macho_sections(tampered)[0] == signature, 'tampered control changed signature structure')
         if args.ordinary_replacement:
             target = output / 'images' / contract.REPLACEMENT_IMAGE
-            target_profile = contract.replacement_target_profile(closed_stderr=args.ordinary_replacement_closed_stderr)
+            target_profile = contract.replacement_target_profile(closed_stderr=args.ordinary_replacement_closed_stderr,
+                                                                 user_exec=args.ordinary_user_exec)
             commands.run('replacement-target', [checkout / 'tools/upstream-sudo/darling-clang',
                 '-Wall', '-Wextra', '-Werror', *target_profile['defines'],
                 checkout / target_profile['source'], '-Wl,-syslibroot,' + str(stage / 'usr/libexec/darling'),
@@ -739,6 +749,8 @@ def main():
             inventory['predecessor_native_destruction'] = True
         if args.ordinary_inverse_lifetime:
             inventory['ordinary_inverse_lifetime'] = True
+        if args.ordinary_user_exec:
+            inventory['ordinary_user_exec'] = True
         if args.ordinary_replacement_refusal:
             inventory['ordinary_replacement_refusal'] = True
         if args.ordinary_returning_exec:

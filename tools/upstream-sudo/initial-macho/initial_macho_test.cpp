@@ -74,6 +74,8 @@ std::atomic<unsigned> checks{0};
 constexpr const char* payload = "/opt/initial-macho";
 constexpr const char* streamInput = "Darling startup input\n";
 constexpr const char* streamError = "MACH_STARTUP_STDERR\n";
+constexpr const char* userExecPre = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1\n";
+constexpr const char* userExecPost = "MACH_USER_EXEC_POST same_pid=1 argv=1 environment=1 uid=503 gid=504 groups=0 tainted=1\n";
 constexpr const char* ordinaryExecPre = "MACH_ORDINARY_EXEC_PRE ids=1 taint_clear=1 input=1\n";
 constexpr const char* ordinaryExecReturn = "MACH_ORDINARY_EXEC_RETURN errno=E2BIG same_pid=1 ids=1 taint_clear=1 streams=1\n";
 constexpr const char* ordinaryExecPost = "MACH_ORDINARY_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 taint_clear=1\n";
@@ -617,8 +619,16 @@ struct StreamCapture {
             (outcome == StreamOutcome::GuestCompleted ? "true}" : "false}");
     }
 };
-void requireOrdinaryCredentials(const RetainedImageMemoryFixture::SelectedExecObservation& observed) {
+void requireOrdinaryCredentials(const RetainedImageMemoryFixture::SelectedExecObservation& observed, bool userExec = false) {
     const auto& ids = observed.credentials;
+    if (userExec) {
+        require(ids.eternal_id == observed.memory.binding.processIdentity &&
+            ids.real_uid == 503 && ids.effective_uid == 503 && ids.saved_uid == 503 &&
+            ids.real_gid == 504 && ids.effective_gid == 504 && ids.saved_gid == 504 &&
+            observed.tainted && !ids.group_count,
+            "ordinary user replacement requires all six dropped IDs, empty groups and sticky taint");
+        return;
+    }
     require(ids.eternal_id == observed.memory.binding.processIdentity &&
         !ids.real_uid && !ids.effective_uid && !ids.saved_uid &&
         !ids.real_gid && !ids.effective_gid && !ids.saved_gid && !observed.tainted && !ids.group_count,
@@ -721,7 +731,7 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
 
 [[noreturn]] void child(int control, char** argv, uid_t uid, gid_t gid, bool pipeStreams,
         bool regularRead, bool directoryDescriptions, bool directoryEnumeration, bool pathQueries,
-        bool ordinaryReplacement, bool closedStderr, bool returningExec) {
+        bool ordinaryReplacement, bool closedStderr, bool returningExec, bool userExec) {
     try {
         require(getpid() == 1 && getppid() == 0, "original child is PID namespace init");
         require(prctl(PR_CAP_AMBIENT, PR_CAP_AMBIENT_CLEAR_ALL, 0, 0, 0) == 0 && prctl(PR_SET_KEEPCAPS, 0) == 0 &&
@@ -760,6 +770,7 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
         execl(argv[14], argv[14],
             "/initial-policy-caller", closedStderr ? "caller-ordinary-replacement-closed-stderr" :
                 returningExec ? "caller-ordinary-replacement-returning-exec" :
+            userExec ? "caller-ordinary-user-exec" :
                 ordinaryReplacement ? "caller-ordinary-replacement" :
                 pathQueries ? "caller-path-queries" : directoryEnumeration ? "caller-enumeration" :
                 directoryDescriptions ? "caller-directories" :
@@ -1022,8 +1033,10 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
     try {
         StreamCapture streams(std::move(peers));
         const bool captureRefused = caseName == "ordinary-replacement-capture-refused";
-        const char* postMarker = closedStderr ? ordinaryExecPostClosedStderr : ordinaryExecPost;
-        const std::string beforePost = std::string(ordinaryExecPre) + (returningExec ? ordinaryExecReturn : "");
+        const bool userExec = caseName == "ordinary-user-exec";
+        const char* preMarker = userExec ? userExecPre : ordinaryExecPre;
+        const char* postMarker = userExec ? userExecPost : closedStderr ? ordinaryExecPostClosedStderr : ordinaryExecPost;
+        const std::string beforePost = std::string(preMarker) + (returningExec ? ordinaryExecReturn : "");
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(35);
         std::shared_ptr<Process> process;
         std::shared_ptr<Thread> thread;
@@ -1081,8 +1094,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 require(dispatched, "returning-exec sent stage observes live owners outside sender locks");
             }
             if (ordinaryReplacement && process && thread && memoryObserved) {
-                if (!preReleased && streams.output.find(ordinaryExecPre) != std::string::npos) {
-                    require(streams.output == ordinaryExecPre, "exact ordinary pre-exec guest marker");
+                if (!preReleased && streams.output.find(preMarker) != std::string::npos) {
+                    require(streams.output == preMarker, "exact ordinary pre-exec guest marker");
                     std::weak_ptr<const RetainedImageMemory> initialLifetime;
                     const int result = RetainedImageMemoryFixture::observeSelectedExecIdle(*process,
                         initialExec, initialLifetime);
@@ -1099,7 +1112,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                             (initialExec.signing.flags & CS_VALID) &&
                             initialExec.signing.generation == initialSigningGeneration,
                             "initial selected identity, owner and accepted signing match before release");
-                        requireOrdinaryCredentials(initialExec);
+                        requireOrdinaryCredentials(initialExec, userExec);
                         credentialsObserved = true;
                         if (refusalProfile)
                             require(NativeSubmissionObserver::arm(captureRefused ?
@@ -1201,7 +1214,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                             (completedExec.signing.flags & CS_VALID) && completedExec.signing.image_offset == 0 &&
                             completedExec.signing.generation > initialSigningGeneration,
                             "one exact completed attempt has a fresh matching owner and accepted thin image");
-                        requireOrdinaryCredentials(completedExec);
+                        requireOrdinaryCredentials(completedExec, userExec);
                         if (contextLifecycle) {
                             require(lifecycle != nullptr, "selected lifecycle has its own retained predecessor");
                             lifecycle->observeReplacementAndRelease();
@@ -1381,10 +1394,11 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         }
         const auto submission = refusalProfile ? submissionReceipt(captureRefused) :
             returningExec ? returningReceipt() : std::string();
-        printf("{\"passed\":true,\"case\":\"%s\",\"checks\":%u,\"child_status\":%d,\"signing_status\":%u,\"signing_policy\":%u,\"signing_initial_generation\":%llu,\"signing_generation\":%llu,\"actual_server_loop\":true,\"original_child_checkin\":true,\"actual_process_thread\":true,\"guest_root_credentials\":true,\"selected_owner_retained\":true,\"client_reaped\":true,\"registries_retired\":true,\"public_guest_file_syscalls_qualified\":false,\"managed_exec_qualified\":false%s%s%s%s}\n",
+        printf("{\"passed\":true,\"case\":\"%s\",\"checks\":%u,\"child_status\":%d,\"signing_status\":%u,\"signing_policy\":%u,\"signing_initial_generation\":%llu,\"signing_generation\":%llu,\"actual_server_loop\":true,\"original_child_checkin\":true,\"actual_process_thread\":true,\"%s\":true,\"selected_owner_retained\":true,\"client_reaped\":true,\"registries_retired\":true,\"public_guest_file_syscalls_qualified\":false,\"managed_exec_qualified\":false%s%s%s%s}\n",
             caseName.c_str(), checks.load(), status, signing.status, signing.code_signing_policy,
             static_cast<unsigned long long>(initialSigningGeneration),
-            static_cast<unsigned long long>(signing.generation), streamReceipt.c_str(), memoryReceipt.c_str(), replacementReceipt.c_str(), submission.c_str());
+            static_cast<unsigned long long>(signing.generation),
+            userExec ? "guest_user_credentials" : "guest_root_credentials", streamReceipt.c_str(), memoryReceipt.c_str(), replacementReceipt.c_str(), submission.c_str());
         fflush(stdout);
     } catch (const std::exception& error) {
         fprintf(stderr, "FAIL initial Mach-O observer: %s (errno=%d)\n", error.what(), errno); _exit(1);
@@ -1398,9 +1412,10 @@ int main(int argc, char** argv) {
         const bool inverseLifetime = argc == 26 && !strcmp(argv[25], "--ordinary-inverse-lifetime");
         const bool refusalProfile = argc == 26 && !strcmp(argv[25], "--ordinary-replacement-refusal");
         const bool returningProfile = argc == 26 && !strcmp(argv[25], "--ordinary-returning-exec");
+        const bool userProfile = argc == 26 && !strcmp(argv[25], "--ordinary-user-exec");
         const bool closedStderr = (argc == 25 || contextLifecycle || inverseLifetime || refusalProfile || returningProfile) &&
             !strcmp(argv[24], "--ordinary-replacement-closed-stderr");
-        const bool ordinaryReplacement = closedStderr || ((argc == 25 || contextLifecycle || inverseLifetime || refusalProfile || returningProfile) &&
+        const bool ordinaryReplacement = closedStderr || ((argc == 25 || contextLifecycle || inverseLifetime || refusalProfile || returningProfile || userProfile) &&
             !strcmp(argv[24], "--ordinary-replacement"));
         const bool pathQueries = (argc == 24 || ordinaryReplacement) && !strcmp(argv[23], "--path-queries");
         const bool directoryEnumeration = (argc == 23 || pathQueries) && !strcmp(argv[22], "--directory-enumeration");
@@ -1411,11 +1426,13 @@ int main(int argc, char** argv) {
         for (int index : {2, 5, 7, 10, 11, 12, 14, 15, 16}) require(argv[index][0] == '/', "absolute fixture input");
         const std::string caseName(argv[18]);
         const bool returningExec = caseName == "ordinary-replacement-returning-exec";
+        const bool userExec = caseName == "ordinary-user-exec";
         require((caseName == "signed" || caseName == "unsigned" || caseName == "tampered" ||
                 caseName == "ordinary-replacement" || caseName == "ordinary-replacement-closed-stderr" ||
-                caseName == "ordinary-replacement-inverse-lifetime" || caseName == "ordinary-replacement-capture-refused" || returningExec) &&
+                caseName == "ordinary-replacement-inverse-lifetime" || caseName == "ordinary-replacement-capture-refused" || returningExec || userExec) &&
             ordinaryReplacement == (caseName == "ordinary-replacement" || caseName == "ordinary-replacement-closed-stderr" ||
-                caseName == "ordinary-replacement-inverse-lifetime" || caseName == "ordinary-replacement-capture-refused" || returningExec) &&
+                caseName == "ordinary-replacement-inverse-lifetime" || caseName == "ordinary-replacement-capture-refused" || returningExec || userExec) &&
+            userProfile == userExec &&
             closedStderr == (caseName == "ordinary-replacement-closed-stderr") &&
             inverseLifetime == (caseName == "ordinary-replacement-inverse-lifetime") &&
             (caseName != "ordinary-replacement-capture-refused" || refusalProfile) &&
@@ -1485,7 +1502,7 @@ int main(int argc, char** argv) {
         if (!childPid) {
             close(pair[0]); directories.reset(); memoryChannel = FD(); replacementMemoryChannel = FD();
             child(pair[1], argv, uid, gid, pipeStreams, regularRead, directoryDescriptions, directoryEnumeration,
-                pathQueries, ordinaryReplacement, closedStderr, returningExec);
+                pathQueries, ordinaryReplacement, closedStderr, returningExec, userExec);
         }
         close(pair[1]); expectByte(pair[0], 'R');
         auto memoryChannelReceipt = regularRead ?

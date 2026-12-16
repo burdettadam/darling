@@ -1762,10 +1762,22 @@ static int replacement_read(void *buffer, size_t size)
     return 0;
 }
 
+#ifdef DARLING_POLICY_ORDINARY_USER_EXEC
+/* Separate ordinary-user case. Match shellspawn's group-first order. The
+ * Server also checks the saved IDs while each image waits at its barrier. */
+static int ordinary_user_identity(void)
+{
+    return getuid() == 503 && geteuid() == 503 && getgid() == 504 && getegid() == 504 &&
+        getgroups(0, NULL) == 0 && issetugid() == 1;
+}
+#endif
+
+#if !defined(DARLING_POLICY_ORDINARY_USER_EXEC) || !defined(DARLING_POLICY_REPLACEMENT_TARGET)
 static int replacement_identity(void)
 {
     return getuid() == 0 && geteuid() == 0 && getgid() == 0 && getegid() == 0 && issetugid() == 0;
 }
+#endif
 
 static int replacement_failure(const char *step)
 {
@@ -1784,12 +1796,20 @@ static int ordinary_replacement_command(int closed_stderr)
 #ifdef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
         closed_stderr ? "replacement-post-closed-stderr" :
 #endif
+#ifdef DARLING_POLICY_ORDINARY_USER_EXEC
+        "replacement-post-user", process, NULL};
+#else
         "replacement-post", process, NULL};
+#endif
     char *const environment[] = {
 #ifdef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
         closed_stderr ? "DARLING_REPLACEMENT_FIXTURE=ordinary-closed-stderr-v1" :
 #endif
+#ifdef DARLING_POLICY_ORDINARY_USER_EXEC
+        "DARLING_REPLACEMENT_FIXTURE=ordinary-user-v1", NULL};
+#else
         "DARLING_REPLACEMENT_FIXTURE=ordinary-v1", NULL};
+#endif
 #ifndef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
     (void)closed_stderr;
 #endif
@@ -1798,8 +1818,15 @@ static int ordinary_replacement_command(int closed_stderr)
         return replacement_failure("initial identity");
     if (replacement_read(input, sizeof(input)) != 0 || memcmp(input, expected, sizeof(input)) != 0)
         return replacement_failure("initial input");
+#ifdef DARLING_POLICY_ORDINARY_USER_EXEC
+    if (getgroups(0, NULL) != 0 || setgid(504) != 0 || setuid(503) != 0 || !ordinary_user_identity())
+        return replacement_failure("ordinary user identity before exec");
+    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1";
+#else
+    const char *pre_marker = "MACH_ORDINARY_EXEC_PRE ids=1 taint_clear=1 input=1";
+#endif
     if (write(STDERR_FILENO, error_marker, sizeof(error_marker) - 1) != (ssize_t)(sizeof(error_marker) - 1) ||
-            puts("MACH_ORDINARY_EXEC_PRE ids=1 taint_clear=1 input=1") < 0 || fflush(stdout) != 0)
+            puts(pre_marker) < 0 || fflush(stdout) != 0)
         return replacement_failure("pre-exec marker");
     if (replacement_read(&token, 1) != 0 || token != 'E')
         return replacement_failure("pre-exec release");
@@ -1947,6 +1974,12 @@ static int ordinary_replacement_returning_exec_command(void)
 static int ordinary_replacement_post(int argc, char **argv)
 {
     char process[32], token;
+#ifdef DARLING_POLICY_ORDINARY_USER_EXEC
+    const char *mode = "replacement-post-user", *expected_environment = "ordinary-user-v1";
+    const char *post_marker = "MACH_USER_EXEC_POST same_pid=1 argv=1 environment=1 uid=503 gid=504 groups=0 tainted=1";
+    int identity = ordinary_user_identity();
+#else
+    int identity = replacement_identity();
     const char *mode = "replacement-post", *expected_environment = "ordinary-v1";
     const char *post_marker = "MACH_ORDINARY_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 taint_clear=1";
 #ifdef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
@@ -1957,11 +1990,12 @@ static int ordinary_replacement_post(int argc, char **argv)
         post_marker = "MACH_ORDINARY_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 taint_clear=1 stderr_closed=1";
     }
 #endif
+#endif
     const char *environment = getenv("DARLING_REPLACEMENT_FIXTURE");
     int length = snprintf(process, sizeof(process), "%ld", (long)getpid());
     if (argc != 3 || strcmp(argv[0], "/bin/replacement") != 0 || strcmp(argv[1], mode) != 0 ||
             length <= 0 || (size_t)length >= sizeof(process) || strcmp(argv[2], process) != 0 ||
-            !environment || strcmp(environment, expected_environment) != 0 || !replacement_identity())
+            !environment || strcmp(environment, expected_environment) != 0 || !identity)
         return replacement_failure("post-exec arguments, environment or identity");
     for (int descriptor = 0; descriptor < 3; ++descriptor) {
         struct stat state;
@@ -1999,7 +2033,11 @@ int main(int argc, char **argv)
         return ordinary_replacement_returning_exec_command();
 #endif
 #ifdef DARLING_POLICY_ORDINARY_REPLACEMENT
+#ifdef DARLING_POLICY_ORDINARY_USER_EXEC
+    if (argc == 2 && strcmp(argv[1], "caller-ordinary-user-exec") == 0)
+#else
     if (argc == 2 && strcmp(argv[1], "caller-ordinary-replacement") == 0)
+#endif
         return ordinary_replacement_command(0);
 #ifdef DARLING_POLICY_REPLACEMENT_CLOSED_STDERR
     if (argc == 2 && strcmp(argv[1], "caller-ordinary-replacement-closed-stderr") == 0)

@@ -72,6 +72,8 @@ MAX_CLOSED_STDERR_RESULT = 48 * 1024
 def replacement_output(name):
     require(name in contract.ORDINARY_CASES,
             'unknown ordinary replacement case')
+    if name == contract.USER_EXEC_CASE:
+        return contract.USER_EXEC_OUTPUT
     if name == contract.REFUSAL_CASE:
         return REPLACEMENT_OUTPUT[:1]
     if name == contract.RETURNING_EXEC_CASE:
@@ -437,10 +439,15 @@ def validate_native_refusal(value, markers):
 
 def validate_native_replacement(value, markers, *, name=contract.REPLACEMENT_CASE, ordinary_context_lifecycle=False,
                                 predecessor_native_destruction=False, ordinary_inverse_lifetime=False,
-                                ordinary_replacement_refusal=False, ordinary_returning_exec=False):
+                                ordinary_replacement_refusal=False, ordinary_returning_exec=False, ordinary_user_exec=False):
     require(type(ordinary_context_lifecycle) is bool, 'invalid owned context lifecycle selection')
     require(type(predecessor_native_destruction) is bool and
             (not predecessor_native_destruction or ordinary_context_lifecycle), 'invalid native destruction selection')
+    user = name == contract.USER_EXEC_CASE
+    require(type(ordinary_user_exec) is bool and ordinary_user_exec is user and
+            (not user or not any((ordinary_context_lifecycle, predecessor_native_destruction,
+                                  ordinary_inverse_lifetime, ordinary_replacement_refusal, ordinary_returning_exec))),
+            'ordinary user exec requires its separately selected case')
     require(type(ordinary_inverse_lifetime) is bool and
             ordinary_inverse_lifetime is (name == contract.INVERSE_LIFETIME_CASE) and
             (not ordinary_inverse_lifetime or (not ordinary_context_lifecycle and not predecessor_native_destruction)),
@@ -457,14 +464,15 @@ def validate_native_replacement(value, markers, *, name=contract.REPLACEMENT_CAS
                 not ordinary_inverse_lifetime and not ordinary_replacement_refusal)),
             'returning exec requires its separate ordinary profile')
     expected = replacement_output(name)
+    native_true = (set(NATIVE_TRUE) - {'guest_root_credentials'} | {'guest_user_credentials'}) if user else NATIVE_TRUE
     require(isinstance(value, dict) and set(value) == {'passed', 'case', 'checks', 'child_status',
-        'signing_status', 'signing_policy', 'signing_initial_generation', 'signing_generation', *NATIVE_TRUE,
+        'signing_status', 'signing_policy', 'signing_initial_generation', 'signing_generation', *native_true,
         'public_guest_file_syscalls_qualified', 'managed_exec_qualified', 'startup_streams',
         'initial_image_memory', 'ordinary_replacement'} |
         ({'submission_observation'} if ordinary_replacement_refusal else set()) |
         ({'returning_exec_observation'} if returning else set()) and value['passed'] is True and
         value['case'] == name and type(value['checks']) is int and value['checks'] > 0 and
-        all(value[key] is True for key in NATIVE_TRUE) and markers == list(expected) and
+        all(value[key] is True for key in native_true) and markers == list(expected) and
         type(value['child_status']) is int and value['child_status'] == 0 and
         value['public_guest_file_syscalls_qualified'] is False and value['managed_exec_qualified'] is False,
         'ordinary selected replacement execution is incomplete or widened')
@@ -501,11 +509,12 @@ def validate_native_replacement(value, markers, *, name=contract.REPLACEMENT_CAS
             record['signing_status'] == 3 and record['signing_policy'] == 2,
             'replacement lacks current accepted enforced signing')
     credential_ids = {'real_uid', 'effective_uid', 'saved_uid', 'real_gid', 'effective_gid', 'saved_gid'}
+    expected_ids = {name: (503 if name.endswith('_uid') else 504) if user else 0 for name in credential_ids}
     for key in ('initial_credentials', 'replacement_credentials'):
         credentials = record[key]
         require(isinstance(credentials, dict) and set(credentials) == credential_ids | {'tainted', 'supplementary_groups'} and
-                all(type(credentials[name]) is int and credentials[name] == 0 for name in credential_ids) and
-                credentials['tainted'] is False and credentials['supplementary_groups'] == [],
+                all(type(credentials[name]) is int and credentials[name] == expected_ids[name] for name in credential_ids) and
+                credentials['tainted'] is user and credentials['supplementary_groups'] == [],
                 'ordinary replacement changed the observed initial credentials or taint')
     memory = record['replacement_image_memory']
     fields = {'format', 'native_process', 'process_identity', 'image_sequence',
@@ -1126,6 +1135,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
     paths = binding.get('path_queries', False)
     replacement = name in contract.ORDINARY_CASES
     closed_stderr = name == contract.CLOSED_STDERR_CASE
+    user = name == contract.USER_EXEC_CASE
     inverse = name == contract.INVERSE_LIFETIME_CASE
     refused = name == contract.REFUSAL_CASE
     refusal_profile = binding.get('ordinary_replacement_refusal', False)
@@ -1149,6 +1159,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                 'ordinary replacement requires its bound image, composed profile and explicit memory owner')
         require(not closed_stderr or binding.get('ordinary_replacement_closed_stderr') is True,
                 'closed stderr requires its explicitly bound ordinary profile')
+        require(not replacement or user is binding.get('ordinary_user_exec', False),
+                'ordinary user exec requires its own bound case')
         require(not replacement or inverse is binding.get('ordinary_inverse_lifetime', False),
                 'inverse lifetime case does not join its separately bound ordinary profile')
         require(not refused or refusal_profile,
@@ -1194,6 +1206,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
             command.append('--ordinary-replacement-closed-stderr' if closed_stderr else '--ordinary-replacement')
             if binding.get('ordinary_context_lifecycle', False):
                 command.append('--ordinary-context-lifecycle')
+            if user:
+                command.append('--ordinary-user-exec')
             if inverse:
                 command.append('--ordinary-inverse-lifetime')
             if refusal_profile:
@@ -1246,6 +1260,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                 validate_native_replacement(observed, markers, name=name,
                     ordinary_context_lifecycle=binding.get('ordinary_context_lifecycle', False),
                     predecessor_native_destruction=binding.get('predecessor_native_destruction', False),
+                    ordinary_user_exec=user,
                     ordinary_inverse_lifetime=inverse, ordinary_replacement_refusal=refusal_profile,
                     ordinary_returning_exec=returning_profile)
             result['replacement_output'] = markers
@@ -1392,6 +1407,7 @@ def validate_result(result, binding=None):
     closed_stderr = isinstance(result, dict) and 'ordinary_replacement_closed_stderr_qualified' in result
     lifecycle = isinstance(result, dict) and 'ordinary_context_lifecycle_observed' in result
     destruction = isinstance(result, dict) and 'predecessor_native_destruction_observed' in result
+    user = isinstance(result, dict) and 'ordinary_user_exec_observed' in result
     inverse = isinstance(result, dict) and 'ordinary_inverse_lifetime_observed' in result
     refusal = isinstance(result, dict) and 'ordinary_replacement_refusal_observed' in result
     returning = isinstance(result, dict) and 'ordinary_returning_exec_observed' in result
@@ -1407,6 +1423,7 @@ def validate_result(result, binding=None):
         ({'ordinary_context_lifecycle_observed'} if lifecycle else set()) |
         ({'predecessor_native_destruction_observed'} if destruction else set()) |
         ({'ordinary_inverse_lifetime_observed'} if inverse else set()) |
+        ({'ordinary_user_exec_observed'} if user else set()) |
         ({'ordinary_replacement_refusal_observed'} if refusal else set()) |
         ({'ordinary_returning_exec_observed'} if returning else set()) and
         (not streams or result['startup_pipe_streams_qualified'] is True) and
@@ -1415,6 +1432,8 @@ def validate_result(result, binding=None):
         (not enumeration or (directories and binding is not None and result['directory_enumeration_qualified'] is True)) and
         (not paths or (enumeration and binding is not None and result['path_queries_qualified'] is True)) and
         (not replacement or (paths and binding is not None and result['ordinary_replacement_qualified'] is True)) and
+        (not user or (replacement and not any((closed_stderr, lifecycle, destruction, inverse, refusal, returning))
+                      and result['ordinary_user_exec_observed'] is True)) and
         (not closed_stderr or (replacement and result['ordinary_replacement_closed_stderr_qualified'] is True)) and
         (not lifecycle or (closed_stderr and result['ordinary_context_lifecycle_observed'] is True)) and
         (not destruction or (lifecycle and result['predecessor_native_destruction_observed'] is True)) and
@@ -1424,7 +1443,7 @@ def validate_result(result, binding=None):
                          result['ordinary_replacement_refusal_observed'] is True)) and
         (not returning or (replacement and not closed_stderr and not lifecycle and not destruction and not inverse and
                            not refusal and result['ordinary_returning_exec_observed'] is True)) and
-        type(result['format']) is int and result['format'] == (15 if returning else 14 if refusal else 13 if inverse else 12 if destruction else 11 if lifecycle else 10 if closed_stderr else 9 if replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2) and result['status'] == 'completed' and
+        type(result['format']) is int and result['format'] == (16 if user else 15 if returning else 14 if refusal else 13 if inverse else 12 if destruction else 11 if lifecycle else 10 if closed_stderr else 9 if replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2) and result['status'] == 'completed' and
         type(result['case_count']) is int and result['case_count'] == (5 if closed_stderr or refusal or returning else 4 if replacement else 3) and
         result['initial_macho_joined'] is True and result['macho_initial_execution_qualified'] is True and
         all(result[key] is False for key in contract.FALSE_SCOPES), 'initial Mach-O qualification is incomplete or widened')
@@ -1440,12 +1459,14 @@ def validate_result(result, binding=None):
                 replacement is binding.get('ordinary_replacement', False) and
                 closed_stderr is binding.get('ordinary_replacement_closed_stderr', False) and
                 lifecycle is binding.get('ordinary_context_lifecycle', False) and
+                user is binding.get('ordinary_user_exec', False) and
                 destruction is binding.get('predecessor_native_destruction', False) and
                 inverse is binding.get('ordinary_inverse_lifetime', False) and
                 refusal is binding.get('ordinary_replacement_refusal', False) and
                 returning is binding.get('ordinary_returning_exec', False),
                 'initial execution does not join bound payload or startup-stream profile')
-    names = list(contract.CASES) + ([contract.INVERSE_LIFETIME_CASE if inverse else contract.REPLACEMENT_CASE] if replacement else []) + (
+    names = list(contract.CASES) + ([contract.USER_EXEC_CASE if user else
+                                    contract.INVERSE_LIFETIME_CASE if inverse else contract.REPLACEMENT_CASE] if replacement else []) + (
         [contract.CLOSED_STDERR_CASE] if closed_stderr else []) + ([contract.REFUSAL_CASE] if refusal else []) + (
         [contract.RETURNING_EXEC_CASE] if returning else [])
     require(isinstance(result['cases'], list) and [row.get('name') for row in result['cases']] == names,
@@ -1476,6 +1497,7 @@ def validate_result(result, binding=None):
                 validate_native_replacement(row['native'], row['replacement_output'], name=row['name'],
                                             ordinary_context_lifecycle=lifecycle,
                                             predecessor_native_destruction=destruction,
+                                            ordinary_user_exec=user,
                                             ordinary_inverse_lifetime=inverse,
                                             ordinary_replacement_refusal=refusal,
                                             ordinary_returning_exec=returning)
@@ -1609,9 +1631,14 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
             (not ordinary_returning_exec or (ordinary_replacement and not ordinary_replacement_closed_stderr and
                 not ordinary_context_lifecycle and not ordinary_inverse_lifetime and not ordinary_replacement_refusal)),
             'returning exec must be explicitly selected by its separate bound authority profile')
+    user = binding.get('ordinary_user_exec', False)
+    require(not user or (ordinary_replacement and not any((ordinary_replacement_closed_stderr,
+            ordinary_context_lifecycle, ordinary_inverse_lifetime, ordinary_replacement_refusal, ordinary_returning_exec))),
+            'ordinary user exec requires a separate replacement profile')
     rows = [run_case(Path(root), fixture, uid, gid, name, memory_proc_root=memory_proc_root) for name in contract.CASES]
     if ordinary_replacement:
         rows.append(run_case(Path(root), fixture, uid, gid,
+                             contract.USER_EXEC_CASE if user else
                              contract.INVERSE_LIFETIME_CASE if ordinary_inverse_lifetime else contract.REPLACEMENT_CASE,
                              memory_proc_root=memory_proc_root, replacement_memory=True))
     if ordinary_replacement_closed_stderr:
@@ -1630,7 +1657,7 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
     enumeration = binding.get('directory_enumeration', False)
     paths = binding.get('path_queries', False)
     destruction = binding.get('predecessor_native_destruction', False)
-    result = {'format': 15 if ordinary_returning_exec else 14 if ordinary_replacement_refusal else 13 if ordinary_inverse_lifetime else 12 if destruction else 11 if ordinary_context_lifecycle else 10 if ordinary_replacement_closed_stderr else 9 if ordinary_replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
+    result = {'format': 16 if user else 15 if ordinary_returning_exec else 14 if ordinary_replacement_refusal else 13 if ordinary_inverse_lifetime else 12 if destruction else 11 if ordinary_context_lifecycle else 10 if ordinary_replacement_closed_stderr else 9 if ordinary_replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
         'case_count': len(rows), 'cases': rows, 'initial_macho_joined': passed,
         'macho_initial_execution_qualified': passed, **{key: False for key in contract.FALSE_SCOPES}}
     if streams:
@@ -1651,6 +1678,8 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
         result['ordinary_context_lifecycle_observed'] = passed
     if destruction:
         result['predecessor_native_destruction_observed'] = passed
+    if user:
+        result['ordinary_user_exec_observed'] = passed
     if ordinary_inverse_lifetime:
         result['ordinary_inverse_lifetime_observed'] = passed
     if ordinary_replacement_refusal:
