@@ -11,6 +11,9 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
+#ifdef __APPLE__
+#include <sys/attr.h>
+#endif
 
 static unsigned checks, failures;
 static const char persistent_bytes[] = "Darling persistent ownership payload.\n";
@@ -155,28 +158,77 @@ static void report_object(const char *label, const char *view, const struct stat
         (unsigned)(status->st_mode & 07777));
 }
 
-/* Only inspect a failed regular-file precondition. Never retry a writable open
- * or let a second observation replace the original assertion. */
+#ifdef __APPLE__
+/* Same Darwin fixed attribute request as policy/command.c. Keep the file ID
+ * four-byte aligned on the wire and read it without an unaligned cast. */
+static bool attributes_match(int dir, const char *path, int fd, const char *label,
+    const struct stat *status, bool report)
+{
+    struct attrlist request = { .bitmapcount = ATTR_BIT_MAP_COUNT,
+        .commonattr = ATTR_CMN_DEVID | ATTR_CMN_OWNERID | ATTR_CMN_GRPID |
+            ATTR_CMN_ACCESSMASK | ATTR_CMN_FILEID };
+    uint32_t words[7] = {0};
+    uint64_t inode;
+    const char *view = fd >= 0 ? "fgetattrlist" :
+        dir == AT_FDCWD ? "getattrlist" : "getattrlistat";
+    int result;
+    if (fd >= 0)
+        result = fgetattrlist(fd, &request, words, sizeof(words), 0);
+    else if (dir == AT_FDCWD)
+        result = getattrlist(path, &request, words, sizeof(words), FSOPT_NOFOLLOW);
+    else
+        result = getattrlistat(dir, path, &request, words, sizeof(words), FSOPT_NOFOLLOW);
+    if (result != 0) {
+        printf("COPY_UP_OBJECT %s %s errno=%d\n", label, view, errno);
+        return false;
+    }
+    if (words[0] != sizeof(words)) {
+        printf("COPY_UP_OBJECT %s %s length=%u\n", label, view, words[0]);
+        return false;
+    }
+    memcpy(&inode, &words[5], sizeof(inode));
+    bool match = words[1] == (uint32_t)status->st_dev && inode == status->st_ino &&
+        words[2] == status->st_uid && words[3] == status->st_gid &&
+        (words[4] & 07777) == (status->st_mode & 07777);
+    if (report || !match)
+        printf("COPY_UP_OBJECT %s %s dev=%u ino=%ju uid=%u gid=%u mode=%04o\n",
+            label, view, words[1], (uintmax_t)inode, words[2], words[3], words[4] & 07777);
+    return match;
+}
+#endif
+
+/* No writable open until the independent owner and object checks pass. */
 static bool lower_identity(int dir, const char *path, const char *label,
     const struct stat *status, uid_t uid, gid_t gid)
 {
     struct stat opened;
-    int fd;
-    if (identity(status, uid, gid, 0666))
-        return true;
-    report_object(label, "path", status);
-    fd = openat(dir, path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK | O_NOCTTY);
+    bool valid = identity(status, uid, gid, 0666);
+#ifdef __APPLE__
+    valid = check(attributes_match(dir, path, -1, label, status, !valid),
+        "Darwin pathname attributes agree with the no-follow stat") && valid;
+#endif
+    if (!valid)
+        report_object(label, "path", status);
+    int fd = openat(dir, path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK | O_NOCTTY);
     if (fd < 0) {
         printf("COPY_UP_OBJECT %s openat errno=%d\n", label, errno);
-        return false;
+        return check(false, "the copy-up object opens for read-only inspection");
     }
-    if (fstat(fd, &opened) == 0)
-        report_object(label, "fd", &opened);
-    else
+    if (fstat(fd, &opened) == 0) {
+        valid = check(opened.st_dev == status->st_dev && opened.st_ino == status->st_ino &&
+            opened.st_mode == status->st_mode && opened.st_uid == status->st_uid &&
+            opened.st_gid == status->st_gid, "read-only descriptor and path identify the same object") && valid;
+#ifdef __APPLE__
+        valid = check(attributes_match(dir, path, fd, label, &opened, !valid),
+            "Darwin descriptor attributes agree with fstat") && valid;
+#endif
+        if (!valid)
+            report_object(label, "fd", &opened);
+    } else {
         printf("COPY_UP_OBJECT %s fstat errno=%d\n", label, errno);
-    if (close(fd) < 0)
-        printf("COPY_UP_OBJECT %s close errno=%d\n", label, errno);
-    return false;
+        valid = check(false, "metadata is readable on the inspection descriptor");
+    }
+    return check(close(fd) == 0, "the inspection descriptor closes") && valid;
 }
 
 static void copy_up(const char *path, uid_t uid, gid_t gid, bool prepare)

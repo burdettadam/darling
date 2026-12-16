@@ -25,10 +25,15 @@ remain. The CMake entry point fixes the expected lower-file UID/GID to `0:0`.
 The program's explicit lower-owner arguments also allow ordinary native fixture
 controls without silently substituting native IDs in the guest runner.
 
-On an ownership or mode mismatch for a regular file, `COPY_UP_OBJECT` records
-the pathname result and a separate read-only, no-follow descriptor observation
-or its error. Compare device and inode within that guest mount and phase.
-The observations cannot turn a failure into a pass or authorize a write.
+Before any writable open, the pathname and a read-only, no-follow descriptor
+must agree on device, inode, ownership and mode. In Darling the fixture also
+checks the same fields with `getattrlist` and `fgetattrlist`. It uses
+`getattrlistat` relative to the open directory for hard links. The fixed
+attribute layout follows the existing public directory test in
+[`policy/command.c`](../policy/command.c). Linux native controls exercise
+the stat checks only. On mismatch, `COPY_UP_OBJECT` reports the individual
+observations or errors. Compare identifiers within the same mount and phase.
+Agreement between the APIs cannot replace the independent owner requirement.
 
 `guest-files.copy-up-links` adds two already hard-linked trusted lower files in
 the dedicated `links` directory. Both must report guest owner/group `0:0`, mode
