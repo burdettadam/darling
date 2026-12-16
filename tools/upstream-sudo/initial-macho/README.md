@@ -149,8 +149,10 @@ created by this selection.
 Before writing the returning build receipt, the builder checks that both
 executables request `/usr/lib/dyld` exactly once. It matches the packaged
 loader to the runtime manifest and checks its Mach-O type and linker ID.
-It follows required absolute `/usr/lib/` imports from the caller,
-replacement and loader through the packaged libraries. It reports the
+It follows required absolute imports from the caller, replacement and loader
+through the packaged libraries, including private libraries under `/usr/libexec`
+and framework binaries. Only paths in the bound runtime manifest can satisfy
+these imports. It reports the
 importing image and missing path when a library is absent. The check
 follows re-exports, upward dependencies
 and manifest aliases. It skips optional weak imports and leaves dynamic

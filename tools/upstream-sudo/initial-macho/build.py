@@ -395,7 +395,7 @@ def returning_install_records(stage, manifest):
 
 
 def check_returning_libraries(runtime, manifest, caller, replacement):
-    """Check the dynamic linker and required absolute /usr/lib imports."""
+    """Check the dynamic linker and all required absolute imports in the runtime manifest."""
     entries = contract.validate_manifest(manifest)['entries']
     pending, seen = [], set()
     loader = 'usr/lib/dyld'
@@ -429,8 +429,8 @@ def check_returning_libraries(runtime, manifest, caller, replacement):
             end = raw.find(b'\0', cursor + offset, cursor + length)
             require(end > cursor + offset, 'invalid dylib name in ' + consumer)
             path = raw[cursor + offset:end].decode('utf-8')
-            if not path.startswith('/usr/lib/'):
-                continue
+            if not path.startswith('/'):
+                continue  # Contextual install names require the dynamic loader.
             # Resolve only through the already validated, bounded manifest.
             name = path[1:]
             while entries.get(name, {}).get('kind') == 'symlink':

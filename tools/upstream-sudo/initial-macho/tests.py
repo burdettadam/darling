@@ -1490,6 +1490,26 @@ class ReturningLibraryControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'replacement.*libmissing'):
             self.check(self.image(2, self.linker, (0xc, '/usr/lib/libmissing.dylib')))
 
+    def test_required_imports_outside_usr_lib_use_the_same_manifest(self):
+        path = '/usr/libexec/tools/libhelper.dylib'
+        target = self.image(2, self.linker, (0xc, path))
+        with self.assertRaisesRegex(ValueError, 'replacement.*' + re.escape(path)):
+            self.check(target)
+        helper = self.runtime / path[1:]
+        helper.parent.mkdir()
+        framework = '/System/Library/Frameworks/Example.framework/Example'
+        helper.write_bytes(self.image(6, (0x8000001f, framework)))
+        with self.assertRaisesRegex(ValueError, 'libhelper.*' + re.escape(framework)):
+            self.check(target)
+        library = self.runtime / framework[1:]
+        library.parent.mkdir(parents=True)
+        library.write_bytes(self.image(6, (0x80000018, '/opt/optional.dylib')))
+        self.check(target)
+        manifest = c.tree_manifest(self.runtime)
+        helper.write_bytes(self.image(6))
+        with self.assertRaisesRegex(ValueError, 'packaged library changed.*libhelper'):
+            self.builder.check_returning_libraries(self.runtime, manifest, self.caller, target)
+
     def test_missing_transitive_library_names_its_consumer(self):
         for command in (0xc, 0x8000001f, 0x80000023):
             with self.subTest(command=command):
