@@ -6,6 +6,7 @@ The receipt always leaves runtime unqualified.
 """
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -342,6 +343,65 @@ def inspect(stage, runtime, build, services):
     return receipt
 
 
+def package_runtime(stage, runtime, build, receipt, output):
+    """Build an ordinary, non-activated loader tree from the inspected system stage."""
+    if receipt['blockers']:
+        raise ValueError('Cannot package an incomplete delivery')
+    if any(output.resolve().is_relative_to(root.resolve()) for root in (stage, runtime, build)):
+        raise ValueError('Runtime output must be separate from the inputs')
+    spec = importlib.util.spec_from_file_location(
+        'delivery_macho', Path(__file__).resolve().parent / 'initial-macho/build.py')
+    macho = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(macho)
+    api = macho.contract
+    programs = ('/usr/bin/sudo', '/usr/sbin/visudo')
+    roots = [('stage', stage), ('runtime', runtime)]
+    problems = []
+    closure = inspect_dependencies(roots, programs, problems)
+    if problems:
+        raise ValueError(problems[0])
+    inputs = api.read_regular(build / 'input-manifest.json', api.MAX_INVENTORY)
+    if api.reference(inputs)['sha256'] != receipt['build_configuration']['inputs_sha256']:
+        raise ValueError('Runtime input manifest changed after inspection')
+    loader = '/' + api.MLDR
+    loader_hash = json.loads(inputs)['runtime']['files']['libexec/darling' + loader]
+    output.mkdir(mode=0o700)
+    tree = output / 'runtime'
+    tree.mkdir(mode=0o755)
+    total = 0
+
+    def install(name, raw, mode):
+        nonlocal total
+        total += len(raw)
+        if total > api.MAX_RUNTIME:
+            raise ValueError('Application runtime exceeds the bootstrap size limit')
+        dest = tree / api.relative_name(name[1:])
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        macho.write_raw(dest, raw, api.MAX_FILE)
+        dest.chmod(mode)
+
+    path, _ = resolve_in_root(runtime, loader)
+    raw = api.read_regular(path)
+    if api.reference(raw)['sha256'] != loader_hash or not path.stat().st_mode & 0o111:
+        raise ValueError('Installed native loader differs from the input manifest')
+    install(loader, raw, 0o555)
+    images = {}
+    for name, item in closure.items():
+        source, path, resolved = virtual_file(roots, name)
+        raw = api.read_regular(path)
+        if (item != receipt['dependencies'].get(name) or source != item['source'] or
+                resolved != item['path'] or api.reference(raw)['sha256'] != item['sha256']):
+            raise ValueError('Inspected dependency changed: ' + name)
+        if name in programs:
+            images[name] = raw
+        else:
+            install(name, raw, 0o444)
+    manifest = api.tree_manifest(tree)
+    macho.check_returning_libraries(tree, manifest, *(images[name] for name in programs),
+                                    select_slice=x86_64_slice)
+    macho.write(output / 'runtime-manifest.json', manifest)
+
+
 def inspect_startup(runtime):
     """Inspect the pre-install commands without consulting any staged files."""
     blockers = []
@@ -593,11 +653,16 @@ def main():
     parser.add_argument('command', choices=('inspect', 'inspect-startup', 'rehearse-files'))
     parser.add_argument('--stage', type=Path)
     parser.add_argument('--runtime-root', type=Path)
-    parser.add_argument('--copied-runtime-root', type=Path,
-                        help='also check installed inputs in a stopped NonRoot prefix')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--copied-runtime-root', type=Path,
+                      help='also check installed inputs in a stopped NonRoot prefix')
     parser.add_argument('--build', type=Path)
     parser.add_argument('--pam-service', action='append', default=[])
+    mode.add_argument('--package-runtime', type=Path,
+                      help='package verified program dependencies in a new private directory')
     args = parser.parse_args()
+    if args.package_runtime and args.command != 'inspect':
+        parser.error('--package-runtime requires a system delivery inspection')
     if args.copied_runtime_root:
         if args.command == 'rehearse-files' or not args.runtime_root or not args.copied_runtime_root.is_dir():
             parser.error('--copied-runtime-root requires an inspection and an existing prefix directory')
@@ -621,6 +686,12 @@ def main():
         receipt = rehearse(args.stage.resolve())
     if args.copied_runtime_root:
         check_copied_runtime(receipt, copied, installed)
+    if args.package_runtime and not receipt['blockers']:
+        try:
+            package_runtime(args.stage.resolve(), args.runtime_root.resolve(), args.build.resolve(),
+                            receipt, args.package_runtime)
+        except (OSError, ValueError, KeyError, TypeError, struct.error) as error:
+            receipt['blockers'].append(f'Runtime packaging failed: {error}')
     print(json.dumps(receipt, indent=2, sort_keys=True))
     return int(bool(receipt.get('blockers')))
 

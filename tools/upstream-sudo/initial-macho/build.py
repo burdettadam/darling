@@ -394,7 +394,7 @@ def returning_install_records(stage, manifest):
     return {'installed_library': rows, 'config_parents': parents, 'config_example': reference(sample)}
 
 
-def check_returning_libraries(runtime, manifest, caller, replacement):
+def check_returning_libraries(runtime, manifest, caller, replacement, *, select_slice=None):
     """Check the dynamic linker and all required absolute imports in the runtime manifest."""
     entries = contract.validate_manifest(manifest)['entries']
     pending, seen = [], set()
@@ -407,6 +407,10 @@ def check_returning_libraries(runtime, manifest, caller, replacement):
         return raw
 
     def collect(consumer, raw, kind):
+        # Delivery may carry universal binaries. Check the full manifest bytes
+        # before selecting the target slice. Core fixtures remain thin-only.
+        if select_slice is not None:
+            raw = select_slice(raw, consumer)
         _, commands = macho_commands(raw, kind)
         # Both executables must request the packaged dyld. Only dyld
         # identifies itself, and libraries carry neither linker command.

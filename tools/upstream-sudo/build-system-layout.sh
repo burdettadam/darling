@@ -32,6 +32,7 @@ printf 'not-run\n' >"$work/results/delivery-files.status"
 inventory_status=0
 python3 "$recipe/delivery.py" inspect --stage "$work/sudo-system-stage" \
     --build "$work/sudo-system-build" --runtime-root "$DARLING_ROOT" \
+    --package-runtime "$work/sudo-system-runtime" \
     >"$work/logs/delivery-inventory.json" 2>&1 || inventory_status=$?
 cat "$work/logs/delivery-inventory.json"
 printf '%s\n' "$inventory_status" >"$work/results/delivery-inventory.status"

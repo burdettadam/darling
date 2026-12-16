@@ -34,6 +34,20 @@ python3 tools/upstream-sudo/delivery.py rehearse-files \
   --stage "$SUDO_DARLING_EXPERIMENT/sudo-system-stage"
 ```
 
+The system job adds `--package-runtime "$SUDO_DARLING_EXPERIMENT/sudo-system-runtime"` to
+`inspect`. Use a fresh directory outside the stage, build and runtime roots.
+The packager rechecks the two programs' linked dependencies against the
+delivery inventory and checks the installed native loader against the build
+inputs. It writes the loader and linked files under `runtime/`, then verifies
+the Mach-O imports and writes `runtime-manifest.json` last. Universal files
+retain their original bytes while the checker reads their x86_64 slice.
+Use a separate invocation for stopped-prefix inspection. The job keeps
+the output local and the manifest outside the system phase seal.
+
+The package excludes both programs, the policy files and dynamically loaded
+plugins. It does not select a guest filesystem, authorize a launch or qualify
+the replacement. The managed VM still requires its own source-bound core.
+
 Before building a system stage, inspect the commands that start the
 existing guest prefix with the following host-only check.
 

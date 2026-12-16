@@ -215,7 +215,7 @@ class Delivery(unittest.TestCase):
         path.chmod(mode)
         return path
 
-    def receipt(self):
+    def receipt(self, extra_images=()):
         try:
             policy = pam_policy.expected_receipt(self.build / 'config.h')
         except ValueError:
@@ -223,7 +223,7 @@ class Delivery(unittest.TestCase):
         else:
             (self.build / 'pam-policy.json').write_text(json.dumps(policy))
         images = [{'path': name, 'sha256': delivery.digest(self.stage / name)}
-                  for name in ('usr/bin/sudo', 'usr/sbin/visudo')]
+                  for name in ('usr/bin/sudo', 'usr/sbin/visudo', *extra_images)]
         (self.build / 'signing-manifest.json').write_text(json.dumps({'images': images}))
         # Use the real receipt producer without building or running a guest image.
         marker = """python3 - "$BUILD_DIR" "$SUDO_LAYOUT" "$STAGE_DIR" <<'PY'\n"""
@@ -248,6 +248,67 @@ class Delivery(unittest.TestCase):
         self.assertEqual(loader['sha256'], delivery.digest(self.runtime / 'usr/lib/dyld'))
         self.assertEqual(result['production_pam']['configured_services'], ['sudo'])
         self.assertEqual(result['dependencies']['/usr/bin/sudo']['sha256'], delivery.digest(self.stage / 'usr/bin/sudo'))
+
+    def test_package_runtime_includes_only_linked_images_and_the_installed_loader(self):
+        private = '/usr/libexec/tools/libprivate.dylib'
+        kernel = '/usr/lib/system/libsystem_kernel.dylib'
+        mldr = '/usr/libexec/darling/mldr'
+        system = '/usr/lib/libSystem.B.dylib'
+        self.write(self.runtime, kernel[1:], image(kind=6, install_name=kernel))
+        helper = image(kernel, kind=6, install_name=private)
+        self.write(self.stage, private[1:], universal((0x01000007, 3, helper)))
+        self.write(self.stage, 'usr/sbin/visudo', image(system, private), 0o755)
+        loader = self.write(self.runtime, mldr[1:], b'installed loader', 0o755)
+        inputs = self.build / 'input-manifest.json'
+        data = json.loads(inputs.read_text())
+        data['runtime']['files']['libexec/darling' + mldr] = delivery.digest(loader)
+        inputs.write_text(json.dumps(data))
+        self.receipt([private[1:]])
+        receipt = self.inspect()
+        self.assertFalse(receipt['blockers'])
+        target = self.root / 'bundle'
+
+        def package():
+            delivery.package_runtime(self.stage, self.runtime, self.build, receipt, target)
+
+        package()
+        manifest = json.loads((target / 'runtime-manifest.json').read_text())
+        members = {'/' + k for k, v in manifest['entries'].items() if v['kind'] == 'file'}
+        self.assertEqual(members, {system, private, kernel, mldr, '/usr/lib/dyld'})
+        self.assertEqual(delivery.digest(target / 'runtime' / private[1:]),
+                         receipt['dependencies'][private]['sha256'])
+        with self.assertRaises(FileExistsError):
+            package()
+        command = [sys.executable, '-I', '-B', str(RECIPE / 'delivery.py'), 'inspect',
+                   '--stage', str(self.stage), '--runtime-root', str(self.runtime),
+                   '--build', str(self.build), '--package-runtime', str(target)]
+        refused = subprocess.run(command, capture_output=True, text=True, timeout=10)
+        self.assertEqual(refused.returncode, 1)
+        self.assertEqual(refused.stderr, '')
+        report = json.loads(refused.stdout)
+        self.assertIn('Runtime packaging failed', report['blockers'][0])
+        self.assertEqual(report['dependencies'], receipt['dependencies'])
+        target = self.root / 'mismatch'
+        self.write(self.stage, private[1:], image(kind=6, install_name=private))
+        with self.assertRaisesRegex(ValueError, 'dependency changed'):
+            package()
+        self.assertFalse((target / 'runtime-manifest.json').exists())
+
+    def test_package_output_cannot_change_inspection_inputs(self):
+        receipt = self.inspect()
+        for source in (self.stage, self.runtime, self.build):
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, 'separate'):
+                delivery.package_runtime(self.stage, self.runtime, self.build, receipt, source / 'output')
+            self.assertFalse((source / 'output').exists())
+        copied = self.root / 'copy'
+        copied.mkdir()
+        result = subprocess.run([sys.executable, '-I', '-B', str(RECIPE / 'delivery.py'), 'inspect',
+            '--stage', str(self.stage), '--runtime-root', str(self.runtime), '--build', str(self.build),
+            '--copied-runtime-root', str(copied), '--package-runtime', str(copied / 'output')],
+            capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('--copied-runtime-root', result.stderr)
+        self.assertEqual(list(copied.iterdir()), [])
 
     def test_system_stage_requires_the_declared_policy_directory(self):
         directory = self.stage / 'etc/sudoers.d'
