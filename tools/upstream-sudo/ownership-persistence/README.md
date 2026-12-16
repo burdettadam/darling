@@ -35,6 +35,14 @@ the stat checks only. On mismatch, `COPY_UP_OBJECT` reports the individual
 observations or errors. Compare identifiers within the same mount and phase.
 Agreement between the APIs cannot replace the independent owner requirement.
 
+Opening for write can itself trigger copy-up. Before changing the bytes, the
+fixture checks the writable descriptor against the current name and checks
+both names again for a linked file. It repeats these checks after the write
+and requires the alias to return the new bytes before rename. This compares
+live objects at each step without assuming that copy-up retains a lower inode
+number. The native test simulates a changed mode on the writable descriptor
+and requires the original bytes and both names to survive.
+
 `guest-files.copy-up-links` adds two already hard-linked trusted lower files in
 the dedicated `links` directory. Both must report guest owner/group `0:0`, mode
 `0666`, link count two and one live device/inode pair before the first writable

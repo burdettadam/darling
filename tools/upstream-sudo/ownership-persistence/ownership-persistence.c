@@ -197,11 +197,13 @@ static bool attributes_match(int dir, const char *path, int fd, const char *labe
 }
 #endif
 
-/* No writable open until the independent owner and object checks pass. */
-static bool lower_identity(int dir, const char *path, const char *label,
+/* A writable open can itself copy up the file. Compare the current name
+ * with that open descriptor, never with the previous layer's inode. */
+static bool copy_up_identity(int dir, const char *path, const char *label, int fd,
     const struct stat *status, uid_t uid, gid_t gid)
 {
     struct stat opened;
+    bool inspect = fd < 0;
     bool valid = identity(status, uid, gid, 0666);
 #ifdef __APPLE__
     valid = check(attributes_match(dir, path, -1, label, status, !valid),
@@ -209,15 +211,19 @@ static bool lower_identity(int dir, const char *path, const char *label,
 #endif
     if (!valid)
         report_object(label, "path", status);
-    int fd = openat(dir, path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK | O_NOCTTY);
+    if (inspect)
+        fd = openat(dir, path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK | O_NOCTTY);
     if (fd < 0) {
         printf("COPY_UP_OBJECT %s openat errno=%d\n", label, errno);
         return check(false, "the copy-up object opens for read-only inspection");
     }
     if (fstat(fd, &opened) == 0) {
+        if (!inspect)
+            valid = identity(&opened, uid, gid, 0666) && valid;
         valid = check(opened.st_dev == status->st_dev && opened.st_ino == status->st_ino &&
             opened.st_mode == status->st_mode && opened.st_uid == status->st_uid &&
-            opened.st_gid == status->st_gid, "read-only descriptor and path identify the same object") && valid;
+            opened.st_gid == status->st_gid && opened.st_nlink == status->st_nlink,
+            "descriptor and path identify the same object with matching metadata") && valid;
 #ifdef __APPLE__
         valid = check(attributes_match(dir, path, fd, label, &opened, !valid),
             "Darwin descriptor attributes agree with fstat") && valid;
@@ -226,47 +232,51 @@ static bool lower_identity(int dir, const char *path, const char *label,
             report_object(label, "fd", &opened);
     } else {
         printf("COPY_UP_OBJECT %s fstat errno=%d\n", label, errno);
-        valid = check(false, "metadata is readable on the inspection descriptor");
+        valid = check(false, "metadata is readable on the copy-up descriptor");
     }
-    return check(close(fd) == 0, "the inspection descriptor closes") && valid;
+    if (inspect)
+        valid = check(close(fd) == 0, "the inspection descriptor closes") && valid;
+    return valid;
+}
+
+static bool single_object(const char *path, int fd, uid_t uid, gid_t gid)
+{
+    struct stat status;
+    return check(lstat(path, &status) == 0 && S_ISREG(status.st_mode),
+        "the selected copy-up object is a regular file") &&
+        copy_up_identity(AT_FDCWD, path, "single", fd, &status, uid, gid);
 }
 
 static void copy_up(const char *path, uid_t uid, gid_t gid, bool prepare)
 {
     int fd;
-    struct stat status;
-    if (!check(lstat(path, &status) == 0 && S_ISREG(status.st_mode),
-        "the selected copy-up object is a regular file") ||
-        !lower_identity(AT_FDCWD, path, "single", &status, uid, gid))
+    if (!single_object(path, -1, uid, gid))
         return;
     fd = open(path, (prepare ? O_RDWR : O_RDONLY) | O_NOFOLLOW | O_CLOEXEC);
     if (!check(fd >= 0, "the public fixture opens through its ordinary guest pathname"))
         return;
-    if (check(fstat(fd, &status) == 0 && S_ISREG(status.st_mode),
-        "the opened copy-up object remains a regular file"))
-        identity(&status, uid, gid, 0666);
-    if (prepare) {
-        if (bytes_match(fd, lower_bytes))
-            write_bytes(fd, changed_bytes);
-        if (check(fstat(fd, &status) == 0, "metadata is readable after copy-up"))
-            identity(&status, uid, gid, 0666);
-    }
+    if (!single_object(path, fd, uid, gid))
+        goto out;
+    if (prepare && (!bytes_match(fd, lower_bytes) || !write_bytes(fd, changed_bytes) ||
+            !single_object(path, fd, uid, gid)))
+        goto out;
     bytes_match(fd, changed_bytes);
+out:
     check(close(fd) == 0, "the copy-up descriptor closes");
 }
 
-static bool linked_pair(int dir, const char *second, uid_t uid, gid_t gid)
+static bool linked_pair(int dir, const char *second, int source_fd, uid_t uid, gid_t gid)
 {
     struct stat source, alias;
     bool valid = true;
     if (!check(fstatat(dir, "source", &source, AT_SYMLINK_NOFOLLOW) == 0 &&
         S_ISREG(source.st_mode), "the first copy-up name is a regular file"))
         return false;
-    valid = lower_identity(dir, "source", "source", &source, uid, gid) && valid;
+    valid = copy_up_identity(dir, "source", "source", source_fd, &source, uid, gid) && valid;
     if (!check(fstatat(dir, second, &alias, AT_SYMLINK_NOFOLLOW) == 0 &&
         S_ISREG(alias.st_mode), "the second copy-up name is a regular file"))
         return false;
-    valid = lower_identity(dir, second, second, &alias, uid, gid) && valid;
+    valid = copy_up_identity(dir, second, second, -1, &alias, uid, gid) && valid;
     valid = check(source.st_nlink == 2 && alias.st_nlink == 2,
         "the copied-up object retains exactly two hard links") && valid;
     valid = check(source.st_dev == alias.st_dev && source.st_ino == alias.st_ino,
@@ -274,17 +284,16 @@ static bool linked_pair(int dir, const char *second, uid_t uid, gid_t gid)
     return valid;
 }
 
-static void linked_contents(int dir, const char *name, uid_t uid, gid_t gid)
+static bool linked_contents(int dir, const char *name, uid_t uid, gid_t gid)
 {
     struct stat status;
     int fd = openat(dir, name, O_RDONLY | O_NOFOLLOW | O_CLOEXEC);
     if (!check(fd >= 0, "a copy-up alias opens without following a symbolic link"))
-        return;
-    if (check(fstat(fd, &status) == 0 && S_ISREG(status.st_mode),
-        "the opened alias remains a regular file"))
-        identity(&status, uid, gid, 0666);
-    bytes_match(fd, changed_bytes);
-    check(close(fd) == 0, "the copy-up alias descriptor closes");
+        return false;
+    bool valid = check(fstat(fd, &status) == 0 && S_ISREG(status.st_mode),
+        "the opened alias remains a regular file") && identity(&status, uid, gid, 0666);
+    valid = bytes_match(fd, changed_bytes) && valid;
+    return check(close(fd) == 0, "the copy-up alias descriptor closes") && valid;
 }
 
 static void copy_up_links(const char *path, uid_t uid, gid_t gid, bool prepare)
@@ -300,7 +309,7 @@ static void copy_up_links(const char *path, uid_t uid, gid_t gid, bool prepare)
         valid = identity(&status, uid, gid, 0777);
     /* Root owns the inert files, but this isolated parent deliberately grants
      * ordinary users rename permission. No guest-root entry is involved. */
-    valid = linked_pair(dir, prepare ? "alias" : "renamed", uid, gid) && valid;
+    valid = linked_pair(dir, prepare ? "alias" : "renamed", -1, uid, gid) && valid;
     if (!valid)
         goto out;
     if (prepare) {
@@ -313,20 +322,18 @@ static void copy_up_links(const char *path, uid_t uid, gid_t gid, bool prepare)
         fd = openat(dir, "source", O_RDWR | O_NOFOLLOW | O_CLOEXEC);
         if (!check(fd >= 0, "one trusted lower hard link opens for an ordinary write"))
             goto out;
-        if (!bytes_match(fd, lower_bytes))
+        if (!linked_pair(dir, "alias", fd, uid, gid) || !bytes_match(fd, lower_bytes) ||
+            !write_bytes(fd, changed_bytes))
             goto out;
-        write_bytes(fd, changed_bytes);
-        if (check(fstat(fd, &status) == 0 && S_ISREG(status.st_mode),
-            "the written copy-up descriptor remains a regular file"))
-            identity(&status, uid, gid, 0666);
-        linked_pair(dir, "alias", uid, gid);
-        linked_contents(dir, "alias", uid, gid);
+        valid = linked_pair(dir, "alias", fd, uid, gid);
+        if (!linked_contents(dir, "alias", uid, gid) || !valid)
+            goto out;
         check(renameat(dir, "alias", dir, "renamed") == 0,
             "the second hard link can be renamed in the writable fixture directory");
         check(close(fd) == 0, "the written copy-up descriptor closes");
         fd = -1;
     }
-    linked_pair(dir, "renamed", uid, gid);
+    linked_pair(dir, "renamed", -1, uid, gid);
     linked_contents(dir, "source", uid, gid);
     linked_contents(dir, "renamed", uid, gid);
     errno = 0;

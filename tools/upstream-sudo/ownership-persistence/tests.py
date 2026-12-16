@@ -163,6 +163,32 @@ class Fixture(unittest.TestCase):
         self.assertEqual((self.links / 'source').read_bytes(), backing.LOWER)
         self.assertTrue((self.links / 'alias').exists())
 
+    def test_changed_metadata_on_writable_open_stops_before_mutation(self):
+        # Model a changed upper mode only on the newly opened writable fd.
+        # The real lower path and read-only observations must pass first.
+        self.binary = self.work / 'changed-mode'
+        subprocess.run([os.environ.get('CC', 'cc'), '-std=c11', '-Wall', '-Wextra', '-Werror',
+                        str(ROOT / 'ownership-persistence.c'), '-Wl,--wrap=fstat',
+                        '-x', 'c', '-', '-o', str(self.binary)], text=True, check=True, input=r"""
+#include <fcntl.h>
+#include <sys/stat.h>
+int __real_fstat(int, struct stat *);
+int __wrap_fstat(int fd, struct stat *s) {
+    int result = __real_fstat(fd, s);
+    if (!result && (fcntl(fd, F_GETFL) & O_ACCMODE) == O_RDWR)
+        s->st_mode &= ~S_IWOTH;
+    return result;
+}
+""")
+        for case, path in [('copy-up', self.lower), ('copy-up-links', self.links / 'source')]:
+            with self.subTest(case=case):
+                result = self.invoke('prepare', case, False)
+                self.assertIn('PASS: ownership and mode match the independent expectation', result.stdout)
+                self.assertIn('FAIL: descriptor and path identify the same object', result.stdout)
+                self.assertEqual(path.read_bytes(), backing.LOWER)
+                self.assertTrue((self.links / 'alias').samefile(self.links / 'source'))
+                self.assertFalse((self.links / 'renamed').exists())
+
     def test_nonwritable_parent_does_not_qualify_ordinary_rename(self):
         self.links.chmod(0o555)
         self.invoke('prepare', 'copy-up-links', False)
