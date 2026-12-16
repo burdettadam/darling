@@ -19,7 +19,7 @@ cmake -S "$recipe" -B "$work/system-recipe-ctest" \
     >"$work/logs/system-layout-configure.log" 2>&1 || build_status=$?
 cat "$work/logs/system-layout-configure.log"
 if (( build_status == 0 )); then
-    ctest --test-dir "$work/system-recipe-ctest" --output-on-failure --no-tests=error \
+    ctest --test-dir "$work/system-recipe-ctest" --parallel 4 --output-on-failure --no-tests=error \
         --output-junit "$work/system-layout/results/ctest.xml" \
         >"$work/logs/system-layout-ctest.log" 2>&1 || build_status=$?
     cat "$work/logs/system-layout-ctest.log"

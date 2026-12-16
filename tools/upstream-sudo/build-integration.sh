@@ -116,7 +116,7 @@ run_logged configure env CFLAGS= CXXFLAGS= CPPFLAGS= LDFLAGS= OBJCFLAGS= OBJCXXF
         -DDARLING_ARCHS=x86_64 -DCMAKE_BUILD_TYPE=RelWithDebInfo \
         -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
         -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON \
-        -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+        -DCMAKE_RULE_MESSAGES=OFF -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
 run_logged darling-build cmake --build "$build" --parallel "$JOBS"
 # A normal complete install qualifies the matched server, libraries and dyld.
 # There is deliberately no short timeout around installation.
@@ -154,7 +154,7 @@ run_logged sudo-recipe-configure cmake -S "$recipe" -B "$work/recipe-ctest" \
     -DINPUT_MANIFEST="$INPUT_MANIFEST" -DSIGNER="$SIGNER" \
     -DSUDO_BUILD_DIR="$BUILD_DIR" -DSUDO_STAGE_DIR="$STAGE_DIR"
 recipe_status=0
-run_logged sudo-recipe-ctest ctest --test-dir "$work/recipe-ctest" \
+run_logged sudo-recipe-ctest ctest --test-dir "$work/recipe-ctest" --parallel 4 \
     --output-on-failure --no-tests=error \
     --output-junit "$work/results/sudo-recipe-ctest.xml" || recipe_status=$?
 printf '%s\n' "$recipe_status" >"$work/results/sudo-recipe-ctest.status"

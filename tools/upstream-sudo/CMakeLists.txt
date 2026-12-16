@@ -121,5 +121,6 @@ if(UPSTREAM_SUDO_BUILD_TEST)
 			"SUDO_LAYOUT=${SUDO_LAYOUT}"
 			${SH_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/build-and-stage.sh)
 	set_tests_properties(upstream_sudo_build PROPERTIES
-		FIXTURES_REQUIRED upstream_sudo_inputs TIMEOUT 1800)
+		# The build launches its own parallel Make and writes the live stage.
+		FIXTURES_REQUIRED upstream_sudo_inputs RUN_SERIAL TRUE TIMEOUT 1800)
 endif()
