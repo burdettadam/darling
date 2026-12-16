@@ -36,8 +36,13 @@ root LFS pull runs after checkout. Both workflows then pull LFS data in up
 to four submodules at a time, including nested repositories. All pulls must
 finish before the final revision and tree checks.
 The core builder reads all tracked inputs before and after compilation using
-up to four workers. Each dependency worker parses every assigned depfile and
-checks each distinct absolute prerequisite spelling once per scan. Aliases
+up to four workers. Each scan requests the checkout path, commit and tree in
+one Git invocation per repository. The same workers check sibling repositories
+in groups of up to four. The parent merges their indexes in order and checks
+the combined size and duplicate paths.
+
+Each dependency worker parses every assigned depfile and checks each
+distinct absolute prerequisite spelling once per scan. Aliases
 and relative paths in different build directories stay distinct. Inconsistent
 worker records fail the build. Look for `Core` timings in the build step log.
 The Release build omits per-rule progress messages and keeps diagnostics.

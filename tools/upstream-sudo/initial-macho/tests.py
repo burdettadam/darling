@@ -2,6 +2,7 @@
 """Bounded payload/receipt controls; synthetic bytes never qualify execution."""
 import base64
 import copy
+from functools import partial
 import gzip
 import hashlib
 import importlib.util
@@ -1951,6 +1952,31 @@ class CoreDependencyControls(unittest.TestCase):
     def inventory(self):
         return self.builder.compiled_inventory(self.checkout, self.build, {'files': self.files})
 
+    def test_repository_inputs_bind_the_checkout_commit_and_tree(self):
+        repo = self.checkout / 'nested repository'
+        repo.mkdir()
+        git = partial(self.builder.git, repo)
+        git('init', '-q')
+        tracked = repo / 'tracked'
+        tracked.write_bytes(b'initial')
+        git('add', 'tracked')
+        git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+            'commit', '-q', '-m', 'fixture')
+        commit = git('rev-parse', 'HEAD').decode().strip()
+        tree = git('rev-parse', 'HEAD^{tree}').decode().strip()
+        inspect = partial(self.builder.repository_inputs, self.checkout)
+        link = (repo.name, commit)
+        self.assertEqual(inspect(link), (repo.name, repo, {'commit': commit, 'tree': tree},
+                                         git('ls-files', '--stage', '-z')))
+        with self.assertRaisesRegex(ValueError, 'selected gitlink'):
+            inspect((repo.name, tree))
+        (repo / 'empty').mkdir()
+        with self.assertRaisesRegex(ValueError, 'unmaterialized'):
+            inspect((repo.name + '/empty', commit))
+        tracked.write_bytes(b'edited')
+        with self.assertRaisesRegex(ValueError, 'dirty core source'):
+            inspect(link)
+
     def test_parallel_source_inventory_matches_serial_and_rereads_every_batch(self):
         child = self.checkout / 'module 0'
         child.mkdir()
@@ -1969,7 +1995,8 @@ class CoreDependencyControls(unittest.TestCase):
         child_rows = b''.join(entry('100644', index) for index in range(1025)) + entry('120000', 'alias')
         def git(path, command, *args):
             if command == 'rev-parse':
-                return os.fsencode(path) if args[0] == '--show-toplevel' else b'abc'
+                self.assertEqual(args, ('--show-toplevel', 'HEAD', 'HEAD^{tree}'))
+                return os.fsencode(path) + b'\nabc\ndef\n'
             if command == 'ls-files':
                 return {self.checkout: root_rows, child: child_rows}.get(path, b'')
             self.assertEqual(command, 'status')

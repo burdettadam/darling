@@ -188,31 +188,40 @@ def source_batches(pool, read, entries):
                                    for i in range(offset, stop, SOURCE_BATCH_SIZE)))
 
 
+def repository_inputs(checkout, link):
+    relative, expected = link
+    directory = checkout if relative == '.' else checkout / relative
+    # Split from the right so a newline in the checkout path stays in the path.
+    identity = git(directory, 'rev-parse', '--show-toplevel', 'HEAD', 'HEAD^{tree}')
+    top, commit, tree = identity.decode().rstrip('\n').rsplit('\n', 2)
+    require(Path(top).resolve() == directory.resolve(), 'unmaterialized core source repository: ' + relative)
+    require(not git(directory, 'status', '--porcelain', '--untracked-files=no').strip(),
+            'dirty core source repository: ' + relative)
+    require(expected is None or commit == expected, 'core repository differs from selected gitlink: ' + relative)
+    return relative, directory, {'commit': commit, 'tree': tree}, git(directory, 'ls-files', '--stage', '-z')
+
+
 def collect_sources(checkout, pool):
-    # Gitlink traversal, clean-tree checks and global bounds stay in the
-    # parent. Workers receive only index rows, never file contents.
+    # Inspect sibling repositories in bounded groups on the same workers as
+    # file hashing. Only the parent expands gitlinks and merges in index order.
     repositories, files, queue = {}, {}, [('.', None)]
+    inspect = partial(repository_inputs, checkout)
     total = 0
     while queue:
-        relative, expected = queue.pop(0)
-        directory = checkout if relative == '.' else checkout / relative
-        require(Path(git(directory, 'rev-parse', '--show-toplevel').decode().strip()).resolve() == directory.resolve(),
-                'unmaterialized core source repository: ' + relative)
-        require(not git(directory, 'status', '--porcelain', '--untracked-files=no').strip(),
-                'dirty core source repository: ' + relative)
-        commit = git(directory, 'rev-parse', 'HEAD').decode().strip()
-        require(expected is None or commit == expected, 'core repository differs from selected gitlink: ' + relative)
-        repositories[relative] = {'commit': commit, 'tree': git(directory, 'rev-parse', 'HEAD^{tree}').decode().strip()}
-        entries = git(directory, 'ls-files', '--stage', '-z').split(b'\0')
-        if entries and not entries[-1]:
-            entries.pop()
-        read = partial(source_batch, directory, relative)
-        for rows, links, size in source_batches(pool, read, entries):
-            total += size
-            require(total <= 8 * 1024**3, 'materialized core source exceeds bound')
-            require(files.keys().isdisjoint(rows), 'duplicate tracked core source')
-            files.update(rows)
-            queue.extend(links)
+        batch, queue = queue[:4], queue[4:]
+        inputs = pool.map(inspect, batch) if pool and len(batch) > 1 else map(inspect, batch)
+        for relative, directory, identity, index in inputs:
+            repositories[relative] = identity
+            entries = index.split(b'\0')
+            if entries and not entries[-1]:
+                entries.pop()
+            read = partial(source_batch, directory, relative)
+            for rows, links, size in source_batches(pool, read, entries):
+                total += size
+                require(total <= 8 * 1024**3, 'materialized core source exceeds bound')
+                require(files.keys().isdisjoint(rows), 'duplicate tracked core source')
+                files.update(rows)
+                queue.extend(links)
     require(len(repositories) >= 5 and len(files) >= 1000 and
             'src/startup/mldr/initial_image.c' in files and 'tools/upstream-sudo/policy/command.c' in files,
             'core source closure is incomplete')
