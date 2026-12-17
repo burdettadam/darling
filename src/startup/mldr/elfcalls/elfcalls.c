@@ -190,4 +190,7 @@ void elfcalls_make(struct elf_calls* calls)
 #endif
 	calls->selected_runtime_root_contract = MLDR_SELECTED_RUNTIME_ROOT_CONTRACT;
 	calls->selected_runtime_root = __mldr_selected_runtime_root;
+	calls->reserved_guest_hwcap = NULL;
+	calls->native_fork_with_child_handle = __mldr_native_fork_with_child_handle;
+	calls->native_fork_child_pidfd = __mldr_native_fork_child_pidfd;
 }
