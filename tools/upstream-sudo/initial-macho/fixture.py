@@ -1141,7 +1141,8 @@ def require_live_refusal_actor(actor):
             'refusal channel EOF followed actor death rather than live Server cleanup')
 
 
-def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacement_memory=False):
+def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacement_memory=False,
+             selected_fork_channels=False):
     binding = fixture['initial_macho']
     streams = binding.get('startup_pipe_streams', False)
     files = binding.get('regular_file_read', False)
@@ -1164,6 +1165,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
     if replacement:
         result['replacement_image'] = binding['images'][contract.REPLACEMENT_IMAGE]
     actor = case_root = pin = prefix = prefix_pin = memory_owner = replacement_owner = native_exec_observer = None
+    selected_channels = None
     replacement_close_attempted = False
     commands = []
     try:
@@ -1217,6 +1219,10 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                 replacement_owner = server.ReplacementImageMemoryOwner(memory_proc_root, uid, gid,
                     contract.PAYLOAD / 'runtime' / contract.MLDR, binding['mldr'],
                     observe_standard_descriptors=replacement, dispose_standard_descriptors=replacement)
+        if selected_fork_channels:
+            require(files and memory_proc_root is not None,
+                    'selected fork channels require the managed regular-file fixture')
+            selected_channels = server.SelectedForkChannels()
         if directories:
             command.append('--directory-descriptions')
         if enumeration:
@@ -1238,7 +1244,10 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
         result['command'] = reference(encoded(command))
         actor = InitialActor(command, memory_owner_socket=memory_owner.child if memory_owner else None,
                              initial_image_memory=files,
-                             replacement_memory_socket=replacement_owner.child if replacement_owner else None)
+                             replacement_memory_socket=replacement_owner.child if replacement_owner else None,
+                             selected_fork_sockets=selected_channels.child_endpoints if selected_channels else None)
+        if selected_channels is not None:
+            selected_channels.retire_child_endpoints()
         if memory_owner is not None:
             memory_owner.child.close()
         if replacement_owner is not None:
@@ -1398,6 +1407,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
         if actor is not None:
             result['actor_diagnostics'] = actor.diagnostics(collect_stderr=True)
     finally:
+        if selected_channels is not None:
+            selected_channels.close()
         owners = (memory_owner, None if replacement_close_attempted else replacement_owner)
         cleanup = server.retire_case(result, actor, owners, prefix=prefix, prefix_pin=prefix_pin,
                                      case_root=case_root, pin=pin, uid=uid, gid=gid)
