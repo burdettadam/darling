@@ -1478,7 +1478,7 @@ def validate_result(result, binding=None):
         ({'visudo_parser_observed'} if parser else set()) |
         ({'ordinary_user_exec_observed'} if user else set()) |
         ({'ordinary_replacement_refusal_observed'} if refusal else set()) |
-        ({'ordinary_returning_exec_observed'} if returning else set()) and
+        ({'ordinary_returning_exec_observed'} if returning else set()) |
         ({'selected_fork_observed'} if selected else set()) and
         (not streams or result['startup_pipe_streams_qualified'] is True) and
         (not files or (streams and binding is not None and result['regular_file_read_qualified'] is True)) and
