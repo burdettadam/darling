@@ -41,6 +41,9 @@ if (NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "aarch64")
 endif()
 
 add_executable(mldr ${mldr_sources})
+if(DARLING_TEST_SELECTED_FORK_CHANNELS)
+	target_compile_definitions(mldr PRIVATE DARLING_TEST_SELECTED_FORK_CHANNELS=1)
+endif()
 
 # the emulation layer, with the guest architectures src/startup/CMakeLists.txt chose for this host
 if (DARLING_EMU_GUESTS)

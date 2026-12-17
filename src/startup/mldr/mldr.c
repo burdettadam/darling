@@ -931,6 +931,41 @@ const char* __mldr_selected_runtime_root(void) {
 	return mldr_load_results.selected_startup_admitted ? mldr_load_results.root_path : NULL;
 }
 
+#ifdef DARLING_TEST_SELECTED_FORK_CHANNELS
+int __mldr_selected_fork_channels(int fds[2]) {
+	static bool consumed;
+	static const char* const names[2] = {
+		"DARLING_SELECTED_FORK_INITIAL_MEMORY_OWNER_FD",
+		"DARLING_SELECTED_FORK_REPLACEMENT_MEMORY_OWNER_FD"
+	};
+	int selected[2];
+	if (!fds || !mldr_load_results.selected_startup_admitted || consumed)
+		return -EOPNOTSUPP;
+	for (size_t index = 0; index < 2; ++index) {
+		const char* text = getenv(names[index]);
+		char* end = NULL;
+		if (!text || !*text) return -EOPNOTSUPP;
+		errno = 0;
+		long value = strtol(text, &end, 10);
+		if (errno || !end || *end || value <= 2 || value > INT32_MAX)
+			return -EINVAL;
+		int type = 0;
+		socklen_t length = sizeof(type);
+		if (fcntl((int)value, F_GETFD) < 0 ||
+			getsockopt((int)value, SOL_SOCKET, SO_TYPE, &type, &length) < 0 ||
+			length != sizeof(type) || type != SOCK_SEQPACKET)
+			return -EBADF;
+		selected[index] = (int)value;
+	}
+	if (selected[0] == selected[1]) return -EINVAL;
+	if (unsetenv(names[0]) || unsetenv(names[1])) return -errno;
+	consumed = true;
+	fds[0] = selected[0];
+	fds[1] = selected[1];
+	return 0;
+}
+#endif
+
 int __mldr_inherited_nofile_limit(unsigned int limits[2]) {
 	if (!have_inherited_nofile) {
 		return -1;

@@ -18,6 +18,10 @@
 
 #include <darlingserver/rpc.h>
 
+#ifdef DARLING_TEST_SELECTED_FORK_CHANNELS
+extern int __mldr_selected_fork_channels(int fds[2]);
+#endif
+
 static void* dlopen_simple(const char* name)
 {
 	return dlopen_host(name);
@@ -194,4 +198,9 @@ void elfcalls_make(struct elf_calls* calls)
 	calls->native_fork_with_child_handle = __mldr_native_fork_with_child_handle;
 	calls->native_fork_child_pidfd = __mldr_native_fork_child_pidfd;
 	calls->native_fork_cancel_child_handle = __mldr_native_fork_cancel_child_handle;
+#ifdef DARLING_TEST_SELECTED_FORK_CHANNELS
+	calls->selected_fork_channels = __mldr_selected_fork_channels;
+#else
+	calls->selected_fork_channels = NULL;
+#endif
 }

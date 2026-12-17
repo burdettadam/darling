@@ -121,6 +121,9 @@ struct elf_calls
 	int (*native_fork_with_child_handle)(int* parent_channel);
 	int (*native_fork_child_pidfd)(int parent_channel);
 	int (*native_fork_cancel_child_handle)(int parent_channel);
+	// Selected native startup keeps its two inherited child channels outside
+	// the Server-authored guest environment. Transfer them once to libkernel.
+	int (*selected_fork_channels)(int fds[2]);
 };
 
 // Only the emulated ARM64 loader publishes this extension and its full size.
