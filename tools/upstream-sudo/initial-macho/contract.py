@@ -453,7 +453,7 @@ def validate_binding(value):
                 ({'ordinary_user_exec'} if user else set()) |
                 ({'ordinary_inverse_lifetime'} if inverse else set()) |
                 ({'ordinary_replacement_refusal'} if refusal else set()) |
-                ({'ordinary_returning_exec'} if returning else set()) and
+                ({'ordinary_returning_exec'} if returning else set()) |
                 ({'selected_fork'} if selected else set()) and
             type(value['format']) is int and value['format'] == (18 if selected else 17 if version else 16 if parser else 14 if user else 13 if returning else 12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
             (not streams or value['startup_pipe_streams'] is True) and

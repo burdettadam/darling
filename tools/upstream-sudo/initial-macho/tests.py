@@ -1617,6 +1617,34 @@ class PayloadControls(unittest.TestCase):
         with self.assertRaises(ValueError): c.make_binding(self.core, self.native)
 
 
+    def test_selected_fork_binding_and_receipt_are_exact(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True,
+                             directory_enumeration=True, path_queries=True)
+        old = copy.deepcopy(self.binding)
+        c.validate_binding(old)
+        selected = copy.deepcopy(old)
+        selected.update(format=18, selected_fork=True)
+        c.validate_binding(selected)
+        result = PathQueryReceiptControls.result(old)
+        result['binding'] = c.reference(c.encoded(selected))
+        result['format'] = 19
+        result['selected_fork_observed'] = True
+        result['cases'][0]['selected_fork_output'] = 'MACH_SELECTED_FORK_DONE child=1 cwd=1 offset=1 metadata=1'
+        f.validate_result(result, selected)
+        for changed in ('missing-flag', 'wrong-marker', 'old-format', 'extra-field'):
+            altered = copy.deepcopy(result)
+            if changed == 'missing-flag':
+                altered.pop('selected_fork_observed')
+            elif changed == 'wrong-marker':
+                altered['cases'][0]['selected_fork_output'] = 'MACH_SELECTED_FORK_DONE child=1 cwd=1 offset=0 metadata=1'
+            elif changed == 'old-format':
+                altered['format'] = 7
+            else:
+                altered['cases'][1]['selected_fork_output'] = result['cases'][0]['selected_fork_output']
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                f.validate_result(altered, selected)
+
+
 class InstalledCliControls(unittest.TestCase):
     def test_application_uses_the_installed_cli_and_system_catalogs(self):
         build = load('application_catalogs', HERE / 'build.py')
