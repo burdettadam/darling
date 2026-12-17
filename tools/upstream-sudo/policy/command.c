@@ -46,6 +46,14 @@
 #include <grp.h>
 #endif
 
+#ifdef DARLING_POLICY_SELECTED_FORK
+#include <errno.h>
+#include <fcntl.h>
+#include <stdlib.h>
+#include <sys/stat.h>
+#include <sys/wait.h>
+#endif
+
 #ifdef DARLING_POLICY_PUBLIC_ENUMERATION
 #include <dirent.h>
 #include <stdint.h>
@@ -2121,6 +2129,46 @@ static int ordinary_replacement_post(int argc, char **argv)
 }
 #endif
 
+#ifdef DARLING_POLICY_SELECTED_FORK
+static int selected_fork_command(void)
+{
+    char name[] = "/tmp/darling-selected-fork-XXXXXX";
+    char parent_cwd[1024], child_cwd[1024];
+    struct stat before, after;
+    int fd = -1, status = 0;
+    pid_t child = -1;
+    const char *failure = NULL;
+    if (!getcwd(parent_cwd, sizeof(parent_cwd)) || (fd = mkstemp(name)) < 0 ||
+            unlink(name) != 0 || write(fd, "AB", 2) != 2 || lseek(fd, 0, SEEK_SET) != 0 ||
+            fstat(fd, &before) != 0) {
+        failure = "prepare inherited file";
+        goto done;
+    }
+    child = fork();
+    if (child < 0) { failure = "fork"; goto done; }
+    if (child == 0) {
+        char first = 0;
+        int okay = getcwd(child_cwd, sizeof(child_cwd)) &&
+            strcmp(child_cwd, parent_cwd) == 0 && read(fd, &first, 1) == 1 && first == 'A' &&
+            fstat(fd, &after) == 0 && before.st_dev == after.st_dev &&
+            before.st_ino == after.st_ino && before.st_size == after.st_size &&
+            before.st_mode == after.st_mode && before.st_uid == after.st_uid &&
+            before.st_gid == after.st_gid;
+        _exit(okay ? 0 : 1);
+    }
+    if (waitpid(child, &status, 0) != child || !WIFEXITED(status) || WEXITSTATUS(status) != 0 ||
+            lseek(fd, 0, SEEK_CUR) != 1) failure = "child inheritance";
+done:
+    if (fd >= 0 && close(fd) != 0 && !failure) failure = "close inherited file";
+    if (failure) {
+        fprintf(stderr, "FAIL selected fork: %s (errno=%d)\n", failure, errno);
+        return 1;
+    }
+    puts("MACH_SELECTED_FORK_DONE child=1 cwd=1 offset=1 metadata=1");
+    return fflush(stdout) == 0 ? 0 : 1;
+}
+#endif
+
 int main(int argc, char **argv)
 {
 #ifdef DARLING_POLICY_REPLACEMENT_TARGET
@@ -2203,6 +2251,9 @@ int main(int argc, char **argv)
 #endif
 #ifdef DARLING_POLICY_PUBLIC_PATH_QUERIES
         if (!result && path_queries) result = path_query_command();
+#ifdef DARLING_POLICY_SELECTED_FORK
+        if (!result && path_queries) result = selected_fork_command();
+#endif
 #endif
         return result;
     }
