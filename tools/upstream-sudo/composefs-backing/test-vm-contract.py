@@ -691,8 +691,10 @@ class ContractTests(unittest.TestCase):
         root = HERE.parents[2]
         workflow = (root / '.github/workflows/cached-cli-development.yaml').read_text()
         dockerfile = (root / 'ci/Debian.Dockerfile').read_text()
+        validation = (root / '.github/workflows/managed-exec-validation.yaml').read_text()
         self.assertIn('options: [make, ninja]', workflow)
         self.assertIn('actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1', workflow)
+        self.assertIn('actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1', validation)
         self.assertIn('actions/cache/restore@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1', workflow)
         self.assertIn('actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1', workflow)
         self.assertNotIn('\\\\n', workflow)
