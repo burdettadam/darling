@@ -668,6 +668,7 @@ class ContractTests(unittest.TestCase):
         self.assertIn('default: preprocessed', cached)
         self.assertIn('preprocessed) cache_mode_env=CCACHE_NODIRECT=1', cached)
         self.assertIn('direct) cache_mode_env=CCACHE_DIRECT=1', cached)
+        self.assertIn('if (( misses >= 64 )); then echo "save=true"', cached)
         # Test the actual shell namespace selection, not a second model of it.
         start = cached.index('          case "$CACHE_MODE" in')
         stop = cached.index('          echo "prefix=$prefix" >> "$GITHUB_OUTPUT"', start)
@@ -685,6 +686,56 @@ class ContractTests(unittest.TestCase):
         result = subprocess.run(['bash', '-eu', '-c', selector], text=True, capture_output=True,
             env={**os.environ, 'CACHE_MODE': 'direct', 'fingerprint': fingerprint, 'GITHUB_SHA': 'invalid'})
         self.assertNotEqual(result.returncode, 0)
+
+    def test_cached_cli_ninja_generator_is_opt_in_and_stage_timings_are_reported(self):
+        root = HERE.parents[2]
+        workflow = (root / '.github/workflows/cached-cli-development.yaml').read_text()
+        dockerfile = (root / 'ci/Debian.Dockerfile').read_text()
+        validation = (root / '.github/workflows/managed-exec-validation.yaml').read_text()
+        self.assertIn('options: [make, ninja]', workflow)
+        self.assertIn('actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1', workflow)
+        self.assertIn('actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1', validation)
+        self.assertIn('actions/cache/restore@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1', workflow)
+        self.assertIn('actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1', workflow)
+        self.assertNotIn('\\\\n', workflow)
+        self.assertIn("contains(github.event.head_commit.message, '[ci cached-cli-ninja]')", workflow)
+        self.assertIn("inputs.generator == 'ninja'", workflow)
+        self.assertIn('    BUILD_GENERATOR: ${{', workflow)
+        self.assertIn('            -e BUILD_GENERATOR="$BUILD_GENERATOR"', workflow)
+        self.assertIn('config = list(config)', workflow)
+        self.assertIn("config[config.index('Unix Makefiles')] = 'Ninja'", workflow)
+        self.assertIn('ninja-build', dockerfile)
+        for metric in ('Dependency image seconds:', 'CMake configure seconds:',
+                       'Git checkout seconds:', 'LFS materialization seconds:',
+                       'Source preparation seconds:', 'Install and contract seconds:'):
+            self.assertIn(metric, workflow)
+
+        selected = next(line for line in workflow.splitlines()
+                        if line.startswith('      BUILD_GENERATOR: '))
+        expression = selected.split('${{ ', 1)[1].rsplit(' }}', 1)[0]
+        expression = expression.replace('&&', ' and ').replace('||', ' or ')
+        for event, generator, message, expected in (
+                ('push', 'make', '[ci cached-cli]', 'make'),
+                ('push', 'make', '[ci cached-cli-direct]', 'make'),
+                ('push', 'make', '[ci cached-cli-ninja]', 'ninja'),
+                ('workflow_dispatch', 'make', '', 'make'),
+                ('workflow_dispatch', 'ninja', '', 'ninja')):
+            with self.subTest(event=event, generator=generator, message=message):
+                context = {'__builtins__': {},
+                    'contains': lambda value, fragment: fragment in value,
+                    'inputs': SimpleNamespace(generator=generator),
+                    'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
+                        head_commit=SimpleNamespace(message=message)))}
+                self.assertEqual(eval(expression, context), expected)
+
+        builder = api.load('cached_cli_ninja_config_test', HERE.parent / 'initial-macho' / 'build.py')
+        config, _, _ = builder.build_profile(True, regular_file_read=True,
+            directory_descriptions=True, directory_enumeration=True, path_queries=True,
+            ordinary_replacement=True, ordinary_user_exec=True, sudo_version=True)
+        self.assertIsInstance(config, tuple)
+        config = list(config)
+        config[config.index('Unix Makefiles')] = 'Ninja'
+        self.assertEqual(config[config.index('-G') + 1], 'Ninja')
 
     def _managed_exec_case_summaries(self, cases, *, result_format=None, namespace_reaped=None,
                                    link_projection=None, submission_projection=None):
