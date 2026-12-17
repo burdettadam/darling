@@ -723,6 +723,10 @@ class Actor:
         events = self.selector.select(remaining)
         require(events, 'startup actor protocol deadline expired')
         for key, unused in events:
+            if getattr(key.data, '_selected_fork_initial', False):
+                self.selector.unregister(key.fd)
+                key.data.dispatch(self)
+                continue
             if key.data is self._native_exec_observer:
                 if key.data.active:
                     key.data.dispatch(self)

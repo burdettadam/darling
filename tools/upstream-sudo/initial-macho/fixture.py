@@ -1182,7 +1182,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
     if replacement:
         result['replacement_image'] = binding['images'][contract.REPLACEMENT_IMAGE]
     actor = case_root = pin = prefix = prefix_pin = memory_owner = replacement_owner = native_exec_observer = None
-    selected_channels = None
+    selected_channels = selected_initial_owner = None
     replacement_close_attempted = False
     commands = []
     try:
@@ -1306,6 +1306,9 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
             if replacement_owner is not None:
                 actor.serve_memory_replacements(replacement_owner, result['initial_image_memory_handoff'])
                 result['replacement_image_memory_transport'] = replacement_owner.proof
+            if selected_channels is not None:
+                selected_initial_owner = selected_channels.serve_initial(actor, memory_proc_root, uid, gid,
+                    contract.PAYLOAD / 'runtime' / contract.MLDR, binding['mldr'])
         if replacement:
             if returning:
                 observe_returning_exec_controls(actor, native_exec_observer,
@@ -1348,6 +1351,9 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
             enumeration_output = output[7] if enumeration else None
             path_query_output = output[8] if paths else None
             if selected_fork:
+                require(selected_initial_owner is not None and selected_initial_owner.proof is not None and
+                        selected_initial_owner.proof['scope'] == 'selected-fork-initial-image',
+                        'selected fork child did not complete its independently bound memory capture')
                 result['selected_fork_output'] = output[9]
             result['native'] = validate_native(observed, name, policy, memory, metadata,
                                               startup_streams=streams, stream_output=stream_output,
@@ -1436,6 +1442,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
         if actor is not None:
             result['actor_diagnostics'] = actor.diagnostics(collect_stderr=True)
     finally:
+        if selected_initial_owner is not None:
+            selected_initial_owner.close()
         if selected_channels is not None:
             selected_channels.close()
         owners = (memory_owner, None if replacement_close_attempted else replacement_owner)
@@ -1717,6 +1725,7 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
             ordinary_context_lifecycle, ordinary_inverse_lifetime, ordinary_replacement_refusal, ordinary_returning_exec))),
             'ordinary user exec requires a separate replacement profile')
     rows = [run_case(Path(root), fixture, uid, gid, name, memory_proc_root=memory_proc_root,
+                     replacement_memory=name == 'signed' and selected_fork,
                      selected_fork_channels=name == 'signed' and binding.get('selected_fork', False))
             for name in contract.CASES]
     if ordinary_replacement:

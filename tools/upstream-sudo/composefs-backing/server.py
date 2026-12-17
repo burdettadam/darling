@@ -23,6 +23,7 @@ import stat
 import struct
 import subprocess
 import tempfile
+from types import SimpleNamespace
 
 
 HERE = Path(__file__).resolve().parent
@@ -356,6 +357,11 @@ class SelectedForkChannels:
         for endpoint in self.initial + self.replacement:
             endpoint.close()
 
+    def serve_initial(self, actor, proc_root, uid, gid, source, expected):
+        owner = SelectedForkInitialMemoryOwner(proc_root, uid, gid, source, expected, self.initial[0])
+        actor.selector.register(owner.parent, startup.selectors.EVENT_READ, owner)
+        return owner
+
 
 class InitialImageMemoryOwner(FixtureMemoryOwner):
     """One source-bound post-exec initial image held at first native check-in."""
@@ -433,17 +439,20 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
             require(not select.select([actor.pidfd, actor.launchd_pidfd], [], [], 0)[0],
                     'initial memory target retired before capture')
             status = native.host_status(actor.launchd_pid)
-            require(int(status['PPid']) == actor.pid and
-                    status['NSpid'].split() == [str(actor.launchd_pid), '1'],
+            expected_parent = getattr(actor, 'memory_parent_pid', actor.pid)
+            expected_namespace = getattr(actor, 'memory_namespace', [actor.launchd_pid, 1])
+            require(int(status['PPid']) == expected_parent and
+                    [int(item) for item in status['NSpid'].split()] == expected_namespace,
                     'initial memory target is not the held original actor child')
             ordinary_credentials = startup.ordinary_credentials(actor.launchd_pid, self.uid, self.gid)
             outer_child, child_namespaces = self._pidfd_identity(actor.launchd_pidfd)
             outer_actor, actor_namespaces = self._pidfd_identity(actor.pidfd)
-            require(child_namespaces[1:] == [actor.launchd_pid, 1] and actor_namespaces[1:] == [actor.pid],
+            require(child_namespaces[1:] == expected_namespace and actor_namespaces[1:] == [actor.pid],
                     'initial memory pidfd namespace translation differs')
             directory = os.open(str(outer_child), native.DIRECTORY, dir_fd=self.proc_root)
             before = dict(line.split(':', 1) for line in self._text(directory, 'status').splitlines() if ':' in line)
-            require(int(before['Pid']) == outer_child and int(before['PPid']) == outer_actor and
+            expected_outer_parent = getattr(actor, 'memory_outer_parent_pid', outer_actor)
+            require(int(before['Pid']) == outer_child and int(before['PPid']) == expected_outer_parent and
                     [int(item) for item in before['NSpid'].split()] == child_namespaces,
                     'initial memory outer process directory differs from its exact pidfd')
             executable = os.open('exe', os.O_RDONLY | os.O_CLOEXEC, dir_fd=directory)
@@ -456,7 +465,7 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
             yield directory, outer_actor, outer_child, ordinary_credentials, private_readonly
             require(shared.identity(image_before) == shared.identity(os.stat('exe', dir_fd=directory)) and
                     not select.select([actor.pidfd, actor.launchd_pidfd], [], [], 0)[0] and
-                    int(native.host_status(actor.launchd_pid)['PPid']) == actor.pid,
+                    int(native.host_status(actor.launchd_pid)['PPid']) == expected_parent,
                     'initial original child or held image changed during capture')
         finally:
             for descriptor in (directory, executable):
@@ -570,6 +579,74 @@ class InitialImageMemoryOwner(FixtureMemoryOwner):
     def close(self):
         try:
             super().close()
+        finally:
+            self._close_source()
+
+
+class SelectedForkInitialMemoryOwner(InitialImageMemoryOwner):
+    """One selected fork child, bound by its typed request and live ancestry."""
+    _selected_fork_initial = True
+
+    def __init__(self, proc_root, uid, gid, source, expected, endpoint):
+        super().__init__(proc_root, uid, gid, source, expected)
+        unused_parent, unused_child = self.parent, self.child
+        self.parent = endpoint
+        self.child = None
+        self.identity = endpoint.fileno(), os.fstat(endpoint.fileno()).st_ino
+        unused_parent.close()
+        unused_child.close()
+
+    def dispatch(self, actor):
+        # Peek only to discover the candidate. The inherited capture path
+        # consumes and authenticates the exact frame and peer credentials.
+        frame = self.parent.recv(MEMORY_OWNER_FRAME.size, socket.MSG_PEEK)
+        require(len(frame) == MEMORY_OWNER_FRAME.size,
+                'selected fork initial request has invalid size')
+        version, child, identity, sequence = MEMORY_OWNER_FRAME.unpack(frame)
+        require(version == 1 and child > 1 and child != actor.launchd_pid and
+                0 < identity < (1 << 64) - 1 and sequence == 0,
+                'selected fork initial request has invalid child binding')
+        child_pidfd = parent_pidfd = None
+        try:
+            child_pidfd = os.pidfd_open(child)
+            status = native.host_status(child)
+            namespace = [int(item) for item in status['NSpid'].split()]
+            parent = int(status['PPid'])
+            require(len(namespace) == 2 and namespace[0] == child and namespace[1] > 1 and
+                    parent > 1 and parent != actor.pid,
+                    'selected fork child is outside the held launchd namespace')
+            parent_pidfd = os.pidfd_open(parent)
+            ancestor = parent
+            for _ in range(64):
+                if ancestor == actor.launchd_pid:
+                    break
+                ancestor = int(native.host_status(ancestor)['PPid'])
+                require(ancestor > 1, 'selected fork child has no held launchd ancestor')
+            require(ancestor == actor.launchd_pid and
+                    not select.select([actor.pidfd, actor.launchd_pidfd, child_pidfd, parent_pidfd], [], [], 0)[0],
+                    'selected fork child ancestry is not live and held')
+            outer_parent, parent_namespaces = self._pidfd_identity(parent_pidfd)
+            require(parent_namespaces[1] == parent and
+                    int(native.host_status(child)['PPid']) == parent,
+                    'selected fork child parent changed before capture')
+            bound = SimpleNamespace(pid=actor.pid, pidfd=actor.pidfd, launchd_pid=child,
+                                    launchd_pidfd=child_pidfd, _native_exec_observer=None,
+                                    memory_parent_pid=parent,
+                                    memory_outer_parent_pid=outer_parent,
+                                    memory_namespace=namespace)
+            self.proof = self.capture(bound)
+            self.proof['scope'] = 'selected-fork-initial-image'
+            self.proof['held_launchd_ancestor'] = actor.launchd_pid
+            return self.proof
+        finally:
+            if parent_pidfd is not None:
+                os.close(parent_pidfd)
+            if child_pidfd is not None:
+                os.close(child_pidfd)
+
+    def close(self):
+        try:
+            self.parent.close()
         finally:
             self._close_source()
 
