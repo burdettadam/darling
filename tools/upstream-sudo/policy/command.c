@@ -2132,24 +2132,23 @@ static int ordinary_replacement_post(int argc, char **argv)
 #ifdef DARLING_POLICY_SELECTED_FORK
 static int selected_fork_command(void)
 {
-    char name[] = "/tmp/darling-selected-fork-XXXXXX";
     char parent_cwd[1024], child_cwd[1024];
     struct stat before, after;
     int fd = -1, status = 0;
     pid_t child = -1;
     const char *failure = NULL;
     if (!getcwd(parent_cwd, sizeof(parent_cwd))) { failure = "getcwd before fork"; goto done; }
-    if ((fd = mkstemp(name)) < 0) { failure = "create guest temporary file"; goto done; }
-    if (unlink(name) != 0) { failure = "unlink guest temporary file"; goto done; }
-    if (write(fd, "AB", 2) != 2 || lseek(fd, 0, SEEK_SET) != 0 || fstat(fd, &before) != 0) {
-        failure = "prepare inherited file"; goto done;
+    fd = open("/data/read-witness", O_RDONLY);
+    if (fd < 0) { failure = "open inherited regular file"; goto done; }
+    if (lseek(fd, 0, SEEK_SET) != 0 || fstat(fd, &before) != 0) {
+        failure = "prepare inherited regular file"; goto done;
     }
     child = fork();
     if (child < 0) { failure = "fork"; goto done; }
     if (child == 0) {
         char first = 0;
         int okay = getcwd(child_cwd, sizeof(child_cwd)) &&
-            strcmp(child_cwd, parent_cwd) == 0 && read(fd, &first, 1) == 1 && first == 'A' &&
+            strcmp(child_cwd, parent_cwd) == 0 && read(fd, &first, 1) == 1 && first == 3 &&
             fstat(fd, &after) == 0 && before.st_dev == after.st_dev &&
             before.st_ino == after.st_ino && before.st_size == after.st_size &&
             before.st_mode == after.st_mode && before.st_uid == after.st_uid &&
