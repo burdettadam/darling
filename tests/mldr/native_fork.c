@@ -39,6 +39,14 @@ static socket_bitmap_t bitmap = {
 };
 
 static int thread_resets;
+
+struct foreign_receipt { int channel; int result; };
+static void* receive_from_foreign_thread(void* opaque)
+{
+	struct foreign_receipt* receipt = opaque;
+	receipt->result = __mldr_native_fork_child_pidfd(receipt->channel);
+	return NULL;
+}
 static void fail(const char* message);
 int __mldr_test_receive_child(int socket, pid_t expected);
 
@@ -201,6 +209,12 @@ static void test_child_handle(void)
 		_exit(fcntl(channel, F_GETFD) == -1 && errno == EBADF ? 0 : 1);
 	if (sibling < 0 || wait_for(sibling))
 		fail("unrelated child kept the handle channel");
+	struct foreign_receipt foreign = { .channel = channel, .result = 0 };
+	pthread_t receiver;
+	if (pthread_create(&receiver, NULL, receive_from_foreign_thread, &foreign) ||
+		pthread_join(receiver, NULL) || foreign.result != -EPERM ||
+		fcntl(channel, F_GETFD) != FD_CLOEXEC)
+		fail("a different native thread must not consume the issuer's child handle");
 	int handle = __mldr_native_fork_child_pidfd(channel);
 	if (handle < 0 || fcntl(handle, F_GETFD) != FD_CLOEXEC ||
 			fcntl(channel, F_GETFD) != -1 || errno != EBADF ||

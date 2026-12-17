@@ -32,7 +32,9 @@ int __mldr_native_fork(void);
 int __mldr_native_fork_with_child_handle(int* parent_channel);
 
 // Consume and close the channel. Return a caller-owned CLOEXEC pidfd, or a
-// negative Linux errno. The parent must consume every successful channel once.
+// negative Linux errno. Only the native thread that issued fork may consume
+// its child receipt; a foreign-thread attempt leaves the channel available.
+// The parent must consume every successful channel once.
 int __mldr_native_fork_child_pidfd(int parent_channel);
 
 // Provided by the loader: called around the fork to keep its own state

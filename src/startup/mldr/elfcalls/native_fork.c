@@ -38,6 +38,7 @@ struct fork_channel {
 	int reader;
 	int receiving;
 	pid_t child;
+	pid_t issuer;
 	struct fork_channel* next;
 };
 static struct fork_channel* channels;
@@ -153,6 +154,10 @@ int __mldr_native_fork_child_pidfd(int parent_channel)
 		__mldr_socket_bitmap_postfork_parent();
 		return -EBADF;
 	}
+	if (selected->issuer != (pid_t)syscall(SYS_gettid)) {
+		__mldr_socket_bitmap_postfork_parent();
+		return -EPERM;
+	}
 	selected->receiving = 1;
 	__mldr_socket_bitmap_postfork_parent();
 
@@ -195,6 +200,9 @@ static int native_fork(int* parent_channel)
 			return -error;
 		}
 	}
+	// Keep the exact native issuer through libc's atfork callbacks. A later
+	// thread cannot consume its returned child handle as its own observation.
+	pid_t issuer = (pid_t)syscall(SYS_gettid);
 	int result = fork();
 	int saved_errno = errno;
 	if (result == 0) {
@@ -231,6 +239,7 @@ static int native_fork(int* parent_channel)
 			} else {
 				channel->reader = pair[0];
 				channel->child = result;
+				channel->issuer = issuer;
 				channel->next = channels;
 				channels = channel;
 				*parent_channel = pair[0];
