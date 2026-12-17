@@ -1037,7 +1037,7 @@ def _memory_channel_descriptors(pid, value, channel, field, occupied):
 
 
 def instance_observation(actor, initial, uid, gid, outer_namespace, *, memory_owner_channel=None,
-                         replacement_memory_channel=None):
+                         replacement_memory_channel=None, selected_fork_channels=()):
     require(initial.get('phase') == 'instance' and type(initial.get('host_pid')) is int and
             initial['host_pid'] == actor.pid and initial.get('launchd_waiting') is True and
             initial.get('real_startup_directories') is True,
@@ -1063,14 +1063,36 @@ def instance_observation(actor, initial, uid, gid, outer_namespace, *, memory_ow
         require(replacement_memory_channel[1] != memory_owner_channel[1],
                 'replacement and initial memory channels alias the same socket')
     memory_channels += replacement_channels
+    require(type(selected_fork_channels) is tuple and len(selected_fork_channels) in (0, 2),
+            'selected fork startup requires exactly two child channels')
+    selected_descriptors = []
+    selected_inodes = set()
+    for channel in selected_fork_channels:
+        require(type(channel) is tuple and len(channel) == 2 and
+                all(type(number) is int and number > 0 for number in channel),
+                'selected fork child channel identity is absent')
+        descriptor, inode = channel
+        require(descriptor > 2 and descriptor not in controls + legacy + memory_channels + selected_descriptors and
+                inode not in selected_inodes and
+                os.readlink(f'/proc/{actor.pid}/fd/{descriptor}') == f'socket:[{inode}]',
+                'selected fork child channel differs from its retained endpoint')
+        selected_descriptors.append(descriptor)
+        selected_inodes.add(inode)
+    if selected_descriptors:
+        require(initial.get('selected_fork_channel_fds') == selected_descriptors,
+                'startup selected fork receipt differs from inherited child channels')
+    else:
+        require('selected_fork_channel_fds' not in initial,
+                'unrequested startup selected fork receipt')
     child_control = initial.get('child_control_fd')
     require(type(child_control) is int and child_control > 2, 'launchd control descriptor is absent')
     child_status = native.host_status(actor.launchd_pid)
     require(child_status['NSpid'].split() == [str(actor.launchd_pid), '1'],
             'launchd is not PID 1 in the newly cloned child PID namespace')
     return {'namespace': namespace, 'owner_credentials': owner_identity,
-            'owner_descriptors': descriptor_observation(actor.pid, [0, 1, 2] + controls + legacy + memory_channels,
-                socket_fds=controls + memory_channels, path_fds=legacy),
+            'owner_descriptors': descriptor_observation(actor.pid,
+                [0, 1, 2] + controls + legacy + memory_channels + selected_descriptors,
+                socket_fds=controls + memory_channels + selected_descriptors, path_fds=legacy),
             'launchd_credentials': ordinary_credentials(actor.launchd_pid, uid, gid),
             'launchd_descriptors': descriptor_observation(actor.launchd_pid,
                 [0, 1, 2, child_control], socket_fds=[child_control]),

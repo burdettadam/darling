@@ -1029,9 +1029,11 @@ def observation_summary(initial, instance, ready, owner, *, startup_streams=Fals
     return result
 
 
-def validate_external(value, *, startup_streams=False, regular_file_read=False, replacement_memory=False, startup_null=False):
+def validate_external(value, *, startup_streams=False, regular_file_read=False, replacement_memory=False,
+                      startup_null=False, selected_fork=False):
     require(type(startup_streams) is bool and type(regular_file_read) is bool and
-            type(replacement_memory) is bool and type(startup_null) is bool and
+            type(replacement_memory) is bool and type(startup_null) is bool and type(selected_fork) is bool and
+            (not selected_fork or regular_file_read) and
             (not startup_null or replacement_memory) and (not regular_file_read or startup_streams) and
             (not replacement_memory or regular_file_read), 'invalid independent startup stream/file selection')
     require(isinstance(value, dict) and set(value) == {'host_pid', 'child_pid', 'server_credentials',
@@ -1056,7 +1058,7 @@ def validate_external(value, *, startup_streams=False, regular_file_read=False, 
             row.get('groups') == [1001] and isinstance(row.get('capabilities'), dict) and row['capabilities'] and
             not any(row['capabilities'].values()) and row.get('no_new_privileges') == 1,
             'independent native credentials differ')
-    for key, count in (('server_descriptors', (21 if regular_file_read else 20 if startup_streams else 14) + int(replacement_memory) + int(startup_null)),
+    for key, count in (('server_descriptors', (21 if regular_file_read else 20 if startup_streams else 14) + int(replacement_memory) + int(startup_null) + 2 * int(selected_fork)),
                        ('child_descriptors', 4)):
         row = value[key]
         require(isinstance(row, list) and len(row) == count and row == sorted(set(row)) and row[:3] == [0, 1, 2] and
@@ -1259,6 +1261,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
             if returning_profile:
                 command.append('--ordinary-returning-exec')
         result['command'] = reference(encoded(command))
+        selected_channel_identities = tuple((endpoint.fileno(), os.fstat(endpoint.fileno()).st_ino)
+                                            for endpoint in selected_channels.child_endpoints) if selected_channels else ()
         actor = InitialActor(command, memory_owner_socket=memory_owner.child if memory_owner else None,
                              initial_image_memory=files,
                              replacement_memory_socket=replacement_owner.child if replacement_owner else None,
@@ -1272,15 +1276,20 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
         initial = actor.receive()
         instance = startup.instance_observation(actor, initial, uid, gid, namespace,
             memory_owner_channel=memory_owner.identity if memory_owner else None,
-            replacement_memory_channel=replacement_owner.identity if replacement_owner else None)
+            replacement_memory_channel=replacement_owner.identity if replacement_owner else None,
+            selected_fork_channels=selected_channel_identities)
         actor.release(b'M'); ready = actor.receive(seconds=35)
         owner = server.owner_observation(actor, ready, initial, inputs, prefix, uid, gid, instance['namespace'],
                                          startup_streams=streams, initial_image_memory=files,
                                          replacement_memory=replacement_memory, startup_null=replacement)
+        for descriptor, inode in selected_channel_identities:
+            require(owner['descriptors']['targets'][str(descriptor)] == f'socket:[{inode}]',
+                    'selected fork channel changed before native readiness')
         result['external'] = observation_summary(initial, instance, ready, owner, startup_streams=streams,
                                                  regular_file_read=files, replacement_memory=replacement_memory, startup_null=replacement)
         validate_external(result['external'], startup_streams=streams, regular_file_read=files,
-                          replacement_memory=replacement_memory, startup_null=replacement)
+                          replacement_memory=replacement_memory, startup_null=replacement,
+                          selected_fork=selected_fork)
         result.update(independent_startup_observed=True, same_uid_sibling_refused=True)
         probe.call('remove-ref', inputs['repo'], 'a')
         live = startup.gc_observation(probe, inputs['repo'], inputs['image']['digest'], inputs['parts'], inputs['built']['images'], retained=True)
@@ -1583,7 +1592,8 @@ def validate_result(result, binding=None):
                             directory_enumeration=enumeration, enumeration_output=row.get('enumeration_output'),
                             path_queries=paths, path_query_output=row.get('path_query_output'))
         validate_external(row['external'], startup_streams=streams, regular_file_read=files,
-                          replacement_memory=replacement_memory, startup_null=ordinary)
+                          replacement_memory=replacement_memory, startup_null=ordinary,
+                          selected_fork=selected and row['name'] == 'signed')
         if files:
             server.validate_initial_image_memory_handoff(row['initial_image_memory_handoff'], row['external'],
                                                          row['native']['initial_image_memory'], binding)

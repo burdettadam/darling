@@ -1593,6 +1593,8 @@ int main(int argc, char** argv) {
         if (replacementMemoryChannelDescriptor >= 0)
             memoryChannelReceipt += ",\"replacement_memory_owner_channel_fds\":[" +
                 std::to_string(replacementMemoryChannelDescriptor) + ']';
+        if (selectedFork)
+            memoryChannelReceipt += ",\"selected_fork_channel_fds\":" + jsonNumbers(selectedDescriptors);
         printf("{\"phase\":\"instance\",\"host_pid\":%d,\"launchd_pid\":%d,\"native_client_pid\":%d,\"launchd_waiting\":true,\"protocol_fds\":[%d],\"child_control_fd\":%d,\"startup_directory_fds\":%s,\"real_startup_directories\":true,\"prefix_writable_overlay\":true,\"prefix_native_uid\":%u,\"prefix_native_gid\":%u,\"prefix_native_mode\":448%s}\n",
             serverPid, childPid, childPid, pair[0], pair[1], jsonNumbers(directoryFds).c_str(), uid, gid, memoryChannelReceipt.c_str());
         fflush(stdout); expectByte(STDIN_FILENO, 'M');

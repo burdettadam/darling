@@ -924,6 +924,12 @@ def validate_ready(ready, initial, owner=None, *, counted_read=False, startup_st
         require('replacement_memory_owner_channel_fds' not in ready and
                 'replacement_memory_owner_channel_fds' not in initial,
                 'unrequested actual Server replacement-memory channel')
+    if 'selected_fork_channel_fds' in initial:
+        sizes['selected_fork_channel_fds'] = 2
+        require(ready.get('selected_fork_channel_fds') == initial['selected_fork_channel_fds'],
+                'actual Server replaced its selected fork channels')
+    else:
+        require('selected_fork_channel_fds' not in ready, 'unrequested selected fork channels')
     if startup_streams:
         sizes['startup_pipe_fds'] = 6
     else:
@@ -983,7 +989,9 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
     roots, controls = ready['root_fds'], ready['protocol_fds']
     legacy, pidfds = ready['startup_directory_fds'], ready['child_guard_fds'] + ready['startup_process_fds']
     namespace_fds, servers = ready['namespace_reservation_fds'], ready['server_fds']
-    channels = ready.get('memory_owner_channel_fds', []) + ready.get('replacement_memory_owner_channel_fds', [])
+    channels = (ready.get('memory_owner_channel_fds', []) +
+                ready.get('replacement_memory_owner_channel_fds', []) +
+                ready.get('selected_fork_channel_fds', []))
     pipes = ready.get('startup_pipe_fds', [])
     nulls = ready.get('startup_null_fds', [])
     observed = startup.descriptor_observation(actor.pid,

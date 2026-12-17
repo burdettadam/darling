@@ -1656,6 +1656,8 @@ class PayloadControls(unittest.TestCase):
         result['format'] = 19
         result['selected_fork_observed'] = True
         result['cases'][0]['selected_fork_output'] = 'MACH_SELECTED_FORK_DONE child=1 cwd=1 offset=1 metadata=1'
+        descriptors = result['cases'][0]['external']['server_descriptors']
+        descriptors.extend((max(descriptors) + 1, max(descriptors) + 2))
         f.validate_result(result, selected)
         for changed in ('missing-flag', 'wrong-marker', 'old-format', 'extra-field'):
             altered = copy.deepcopy(result)
