@@ -17,6 +17,9 @@ You should have received a copy of the GNU General Public License
 along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 */
 
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
 #include <errno.h>
 #include <poll.h>
 #include <stdlib.h>
@@ -34,6 +37,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 struct fork_channel {
 	int reader;
 	int receiving;
+	pid_t child;
 	struct fork_channel* next;
 };
 static struct fork_channel* channels;
@@ -73,14 +77,14 @@ static int publish_child(int socket)
 #endif
 }
 
-static int receive_child(int socket)
+static int receive_child(int socket, pid_t expected)
 {
 	struct pollfd source = { .fd = socket, .events = POLLIN };
 	char byte;
 	struct iovec iov = { &byte, sizeof(byte) };
-	union child_control control;
+	union { struct cmsghdr align; char data[CMSG_SPACE(sizeof(int)) + CMSG_SPACE(sizeof(struct ucred))]; } control;
 	struct msghdr msg = { .msg_iov = &iov, .msg_iovlen = 1,
-		.msg_control = control.data, .msg_controllen = CMSG_LEN(sizeof(int)) };
+		.msg_control = control.data, .msg_controllen = sizeof(control.data) };
 	// A signal (including an unrelated SIGCHLD) must not cancel another
 	// fork or renew the timeout. Never wait with the bitmap locked.
 	struct timespec start, now;
@@ -100,18 +104,44 @@ static int receive_child(int socket)
 	} while (received < 0 && errno == EINTR);
 	if (received < 0)
 		return -errno;
-	struct cmsghdr* header = CMSG_FIRSTHDR(&msg);
-	if (!header || header->cmsg_level != SOL_SOCKET || header->cmsg_type != SCM_RIGHTS ||
-			header->cmsg_len != CMSG_LEN(sizeof(int)))
-		return received == 0 ? -EPIPE : -EPROTO;
-	int fd;
-	memcpy(&fd, CMSG_DATA(header), sizeof(fd));
-	if (received != 1 || byte != 'P' || (msg.msg_flags & (MSG_TRUNC | MSG_CTRUNC))) {
+	if (received == 0)
+		return -EPIPE;
+	int fd = -1;
+	pid_t sender = -1;
+	int rights = 0, credentials_seen = 0, malformed = 0;
+	for (struct cmsghdr* header = CMSG_FIRSTHDR(&msg); header; header = CMSG_NXTHDR(&msg, header)) {
+		if (header->cmsg_level != SOL_SOCKET || header->cmsg_len < CMSG_LEN(0)) {
+			malformed = 1; continue;
+		}
+		if (header->cmsg_type == SCM_RIGHTS) {
+			size_t bytes = header->cmsg_len - CMSG_LEN(0);
+			if (!bytes || bytes % sizeof(int)) malformed = 1;
+			for (size_t index = 0; index + sizeof(int) <= bytes; index += sizeof(int)) {
+				int received_fd;
+				memcpy(&received_fd, (char*)CMSG_DATA(header) + index, sizeof(received_fd));
+				if (++rights == 1) fd = received_fd;
+				else close(received_fd);
+			}
+		} else if (header->cmsg_type == SCM_CREDENTIALS &&
+				header->cmsg_len == CMSG_LEN(sizeof(struct ucred))) {
+			struct ucred credentials;
+			memcpy(&credentials, CMSG_DATA(header), sizeof(credentials));
+			credentials_seen++;
+			sender = credentials.pid;
+		} else malformed = 1;
+	}
+	if (received != 1 || byte != 'P' || rights != 1 || credentials_seen != 1 ||
+			malformed || sender != expected ||
+			(msg.msg_flags & (MSG_TRUNC | MSG_CTRUNC))) {
 		close(fd);
 		return -EPROTO;
 	}
 	return fd;
 }
+
+#ifdef MLDR_NATIVE_FORK_TEST
+int __mldr_test_receive_child(int socket, pid_t expected) { return receive_child(socket, expected); }
+#endif
 
 int __mldr_native_fork_child_pidfd(int parent_channel)
 {
@@ -126,7 +156,7 @@ int __mldr_native_fork_child_pidfd(int parent_channel)
 	selected->receiving = 1;
 	__mldr_socket_bitmap_postfork_parent();
 
-	int fd = receive_child(parent_channel);
+	int fd = receive_child(parent_channel, selected->child);
 	__mldr_socket_bitmap_prefork();
 	struct fork_channel** slot = &channels;
 	while (*slot != selected)
@@ -154,6 +184,16 @@ static int native_fork(int* parent_channel)
 		__mldr_socket_bitmap_postfork_parent();
 		free(channel);
 		return -error;
+	}
+	if (channel) {
+		int enabled = 1;
+		if (setsockopt(pair[0], SOL_SOCKET, SO_PASSCRED, &enabled, sizeof(enabled)) < 0) {
+			int error = errno;
+			close(pair[0]); close(pair[1]);
+			__mldr_socket_bitmap_postfork_parent();
+			free(channel);
+			return -error;
+		}
 	}
 	int result = fork();
 	int saved_errno = errno;
@@ -190,6 +230,7 @@ static int native_fork(int* parent_channel)
 				free(channel);
 			} else {
 				channel->reader = pair[0];
+				channel->child = result;
 				channel->next = channels;
 				channels = channel;
 				*parent_channel = pair[0];

@@ -185,6 +185,7 @@ target_link_options(mldr_socket_bitmap_test PRIVATE -pthread)
 add_test(NAME mldr_socket_bitmap COMMAND mldr_socket_bitmap_test)
 
 add_executable(mldr_native_fork_test ${CMAKE_SOURCE_DIR}/tests/mldr/native_fork.c elfcalls/native_fork.c socket_bitmap.c)
+target_compile_definitions(mldr_native_fork_test PRIVATE MLDR_NATIVE_FORK_TEST)
 target_include_directories(mldr_native_fork_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_options(mldr_native_fork_test PRIVATE -pthread)
 target_link_options(mldr_native_fork_test PRIVATE -pthread)

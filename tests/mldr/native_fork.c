@@ -16,6 +16,7 @@
 #include <linux/filter.h>
 #include <linux/seccomp.h>
 #include <sys/prctl.h>
+#include <sys/socket.h>
 #include <sys/resource.h>
 #include <sys/syscall.h>
 #include <sys/uio.h>
@@ -38,6 +39,37 @@ static socket_bitmap_t bitmap = {
 };
 
 static int thread_resets;
+static void fail(const char* message);
+int __mldr_test_receive_child(int socket, pid_t expected);
+
+static void test_child_sender_binding(void)
+{
+	int pair[2];
+	if (socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, pair)) fail("sender socketpair");
+	int enabled = 1;
+	if (setsockopt(pair[0], SOL_SOCKET, SO_PASSCRED, &enabled, sizeof(enabled))) fail("sender credentials");
+	int fd = syscall(SYS_pidfd_open, getpid(), 0);
+	if (fd < 0) fail("sender pidfd");
+	char byte = 'P';
+	struct iovec iov = { &byte, 1 };
+	union { struct cmsghdr align; char data[CMSG_SPACE(sizeof(int))]; } control = {0};
+	struct msghdr msg = { .msg_iov = &iov, .msg_iovlen = 1,
+		.msg_control = control.data, .msg_controllen = sizeof(control.data) };
+	struct cmsghdr* header = CMSG_FIRSTHDR(&msg);
+	header->cmsg_level = SOL_SOCKET; header->cmsg_type = SCM_RIGHTS;
+	header->cmsg_len = CMSG_LEN(sizeof(fd));
+	memcpy(CMSG_DATA(header), &fd, sizeof(fd));
+	if (sendmsg(pair[1], &msg, 0) != 1 ||
+		__mldr_test_receive_child(pair[0], getpid() + 1) != -EPROTO)
+		fail("foreign sender must not satisfy the returned fork PID");
+	int duplicates[2] = {fd, fd};
+	header->cmsg_len = CMSG_LEN(sizeof(duplicates));
+	memcpy(CMSG_DATA(header), duplicates, sizeof(duplicates));
+	if (sendmsg(pair[1], &msg, 0) != 1 ||
+		__mldr_test_receive_child(pair[0], getpid()) != -EPROTO)
+		fail("multiple received descriptors must be refused");
+	close(fd); close(pair[0]); close(pair[1]);
+}
 
 // The same hooks mldr.c provides for its own bitmap.
 void __mldr_socket_bitmap_prefork(void) { socket_bitmap_fork_prepare(&bitmap); }
@@ -397,6 +429,7 @@ int main(void)
 	test_stress();
 	test_ptracer();
 	test_child_handle();
+	test_child_sender_binding();
 	test_concurrent_handles();
 
 	printf("PASS\n");
