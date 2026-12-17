@@ -617,7 +617,11 @@ class ContractTests(unittest.TestCase):
                 ('push', '', '[ci managed-exec] [ci returning-exec]', ['returning']),
                 ('push', 'returning', 'unmarked', ['ordinary', 'inverse', 'refusal']),
                 ('workflow_dispatch', 'all', '[ci returning-exec]', ['ordinary', 'inverse', 'refusal']),
-                ('workflow_dispatch', 'returning', '', ['returning'])):
+                ('workflow_dispatch', 'returning', '', ['returning']),
+                ('workflow_dispatch', 'user', '', ['user']),
+                ('workflow_dispatch', 'parser', '', ['parser']),
+                ('workflow_dispatch', 'version', '', ['version']),
+                ('workflow_dispatch', 'version', '[ci returning-exec]', ['version'])):
             with self.subTest(event=event, choice=choice, message=message):
                 context = {'__builtins__': {}, 'fromJSON': json.loads,
                     'contains': lambda value, fragment: fragment in value,
@@ -625,7 +629,7 @@ class ContractTests(unittest.TestCase):
                     'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
                         head_commit=SimpleNamespace(message=message)))}
                 self.assertEqual(eval(expression, context), expected)
-        self.assertIn('        default: all\n        type: choice\n        options: [all, returning]\n', workflow)
+        self.assertIn('        default: all\n        type: choice\n        options: [all, returning, user, parser, version]\n', workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci returning-exec]')", workflow)
         self.assertIn("timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 45 || 240 }}", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci user-exec]')", workflow)
