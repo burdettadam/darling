@@ -222,6 +222,8 @@ class DebianHooks(unittest.TestCase):
         self.root = Path(temporary.name)
         (self.root / 'bin').mkdir()
         (self.root / 'tools/upstream-sudo').mkdir(parents=True)
+        (self.root / 'tools/debian').mkdir(parents=True)
+        (self.root / 'tools/debian/restore-guest-modes.py').write_text('import sys\n')
         self.debian = self.root / 'debian/darling-cli/DEBIAN'
         self.debian.mkdir(parents=True)
         (self.debian / 'conffiles').write_text('/etc/existing-setting\n')

@@ -219,7 +219,10 @@ override_dh_link:
 	dh_link -Xzoneinfo
 
 override_dh_fixperms:
-	dh_fixperms -Xusr/bin/darling -Xusr/bin/darlingserver -Xusr/libexec/darling/usr/libexec/darling/mldr
+	# The guest image has authored modes in its installation catalogs. Keep
+	# those modes through Debian packaging, including data under libexec.
+	dh_fixperms -Xusr/bin/darling -Xusr/bin/darlingserver -Xusr/libexec/darling
+	python3 tools/debian/restore-guest-modes.py $$(dh_listpackages)
 ifeq ($(DARLING_SUDO_PROVIDER),qualified-stage)
 	set -e; packages=$$(dh_listpackages); for package in $$packages; do \
 		if [ "$$package" = darling-cli ]; then \
