@@ -6,6 +6,7 @@
 #include <stddef.h>
 
 #define DARLING_ELFCALLS_HAS_ARM64_GUEST_HWCAP 1
+#define DARLING_ELFCALLS_HAS_NATIVE_FORK_HANDLE 1
 #define MLDR_SELECTED_RUNTIME_ROOT_CONTRACT UINT64_C(0x4453524f4f540001)
 
 struct darling_thread_create_callbacks {
@@ -113,11 +114,17 @@ struct elf_calls
 	// tables do not expose this extension.
 	uint64_t selected_runtime_root_contract;
 	const char* (*selected_runtime_root)(void);
+
+	// Keep the old emulated ARM64 guest_hwcap slot empty on native hosts.
+	// Both fork callbacks require a table large enough for the complete pair.
+	uint64_t (*reserved_guest_hwcap)(unsigned int word);
+	int (*native_fork_with_child_handle)(int* parent_channel);
+	int (*native_fork_child_pidfd)(int parent_channel);
 };
 
 // Only the emulated ARM64 loader publishes this extension and its full size.
 struct arm64_elf_calls {
-	struct elf_calls common;
+	unsigned char common_prefix[offsetof(struct elf_calls, reserved_guest_hwcap)];
 	// Linux guest HWCAP (word 0) and HWCAP2 (word 1).
 	uint64_t (*guest_hwcap)(unsigned int word);
 };

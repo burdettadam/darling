@@ -5,6 +5,8 @@
 #define _GNU_SOURCE
 #endif
 #include <errno.h>
+#include <fcntl.h>
+#include <poll.h>
 #include <pthread.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -14,11 +16,18 @@
 #include <linux/filter.h>
 #include <linux/seccomp.h>
 #include <sys/prctl.h>
+#include <sys/resource.h>
 #include <sys/syscall.h>
 #include <sys/uio.h>
 #include <sys/wait.h>
 #include "socket_bitmap.h"
+#include "elfcalls/elfcalls.h"
 #include "elfcalls/native_fork.h"
+
+_Static_assert(offsetof(struct arm64_elf_calls, guest_hwcap) ==
+	offsetof(struct elf_calls, selected_runtime_root) + sizeof(void*), "keep the ARM64 callback offset");
+_Static_assert(sizeof(struct arm64_elf_calls) == offsetof(struct elf_calls, native_fork_with_child_handle),
+	"emulated table must end before the native fork callbacks");
 
 #define HIGHEST 1023
 #define STRESS_FORKS 200
@@ -110,6 +119,9 @@ static void test_failure(void)
 			printf("native fork returned %d instead of %d\n", result, -EAGAIN);
 			_exit(1);
 		}
+		int channel = 42;
+		if (__mldr_native_fork_with_child_handle(&channel) != -EAGAIN || channel != -1)
+			_exit(1);
 		_exit(thread_resets == 0 && bitmap_unlocked() ? 0 : 1);
 	}
 
@@ -118,6 +130,108 @@ static void test_failure(void)
 		printf("SKIP: cannot install a seccomp filter, failed fork not tested\n");
 	else if (status != 0)
 		fail("a failed fork was not reported as -EAGAIN with the bitmap unlocked");
+}
+
+static int parent_callbacks, child_callbacks, exit_in_callback, exhaust_fds;
+static void after_parent(void) { ++parent_callbacks; }
+static void after_child(void)
+{
+	if (exit_in_callback)
+		_exit(42);
+	if (exhaust_fds && setrlimit(RLIMIT_NOFILE, &(struct rlimit){0, 0}) != 0)
+		_exit(43);
+	++child_callbacks;
+}
+
+static void test_child_handle(void)
+{
+	int channel, gate[2];
+	if (pthread_atfork(NULL, after_parent, after_child) || pipe(gate))
+		fail("install fork callback or create gate");
+	if (__mldr_native_fork_with_child_handle(NULL) != -EINVAL)
+		fail("missing channel output");
+	int pid = __mldr_native_fork_with_child_handle(&channel);
+	if (pid < 0)
+		fail("fork with child handle");
+	if (pid == 0) {
+		char byte;
+		close(gate[1]);
+		_exit(channel == -1 && child_callbacks == 1 && thread_resets == 1 && bitmap_unlocked() &&
+			read(gate[0], &byte, 1) == 1 ? 0 : 1);
+	}
+	close(gate[0]);
+	if (parent_callbacks != 1 || child_callbacks || !bitmap_unlocked() ||
+			fcntl(channel, F_GETFD) != FD_CLOEXEC)
+		fail("parent callback, bitmap or channel flags");
+	// A second fork must discard the earlier reader even on the legacy path.
+	int sibling = __mldr_native_fork();
+	if (!sibling)
+		_exit(fcntl(channel, F_GETFD) == -1 && errno == EBADF ? 0 : 1);
+	if (sibling < 0 || wait_for(sibling))
+		fail("unrelated child kept the handle channel");
+	int handle = __mldr_native_fork_child_pidfd(channel);
+	if (handle < 0 || fcntl(handle, F_GETFD) != FD_CLOEXEC ||
+			fcntl(channel, F_GETFD) != -1 || errno != EBADF ||
+			__mldr_native_fork_child_pidfd(channel) != -EBADF)
+		fail("expected one CLOEXEC pidfd and consumption of the channel");
+	struct pollfd watch = { .fd = handle, .events = POLLIN };
+	if (poll(&watch, 1, 0) != 0 || write(gate[1], "x", 1) != 1 || wait_for(pid) ||
+			poll(&watch, 1, 1000) != 1 || !(watch.revents & POLLIN))
+		fail("child lifetime did not track the gated child");
+	close(gate[1]);
+	close(handle);
+
+	exit_in_callback = 1;
+	pid = __mldr_native_fork_with_child_handle(&channel);
+	exit_in_callback = 0;
+	if (pid <= 0 || wait_for(pid) != 42 || __mldr_native_fork_child_pidfd(channel) != -EPIPE)
+		fail("early callback exit must give the parent EOF");
+
+	exhaust_fds = 1;
+	pid = __mldr_native_fork_with_child_handle(&channel);
+	if (!pid)
+		_exit(0);
+	exhaust_fds = 0;
+	if (pid < 0 || wait_for(pid) != 127 || __mldr_native_fork_child_pidfd(channel) != -EPIPE)
+		fail("failed pidfd publication must exit before check-in and give the parent EOF");
+	pid = __mldr_native_fork();
+	if (!pid) {
+		if (setrlimit(RLIMIT_NOFILE, &(struct rlimit){0, 0}) != 0)
+			_exit(1);
+		_exit(__mldr_native_fork_with_child_handle(&channel) == -EMFILE &&
+			channel == -1 && bitmap_unlocked() ? 0 : 1);
+	}
+	if (pid < 0 || wait_for(pid))
+		fail("channel allocation failure must release the bitmap");
+}
+
+static void* fork_and_reap(void* unused)
+{
+	(void)unused;
+	for (int i = 0; i < 12; ++i) {
+		int channel;
+		pid_t child = __mldr_native_fork_with_child_handle(&channel);
+		if (child == 0)
+			_exit(0);
+		if (child < 0 || wait_for(child) != 0)
+			fail("concurrent fork");
+		// Receipt must still work after waitpid has released the numeric PID.
+		int handle = __mldr_native_fork_child_pidfd(channel);
+		struct pollfd watch = { .fd = handle, .events = POLLIN };
+		if (handle < 0 || poll(&watch, 1, 1000) != 1 || !(watch.revents & POLLIN))
+			fail("post-reap pidfd");
+		close(handle);
+	}
+	return NULL;
+}
+
+static void test_concurrent_handles(void)
+{
+	pthread_t thread;
+	if (pthread_create(&thread, NULL, fork_and_reap, NULL))
+		fail("create concurrent fork thread");
+	fork_and_reap(NULL);
+	pthread_join(thread, NULL);
 }
 
 static int ready_pipe[2];
@@ -282,6 +396,8 @@ int main(void)
 	test_waits_for_update();
 	test_stress();
 	test_ptracer();
+	test_child_handle();
+	test_concurrent_handles();
 
 	printf("PASS\n");
 	return 0;

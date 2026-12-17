@@ -25,6 +25,16 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 // in the parent, 0 in the child, or a negative Linux errno.
 int __mldr_native_fork(void);
 
+// Opt-in native fork. Only the successful parent receives a channel; every
+// other return leaves it at -1. Publication failure exits the child with 127
+// before guest check-in. This observes the child after libc callbacks,
+// not a kernel birth event or permission to inherit protected guest state.
+int __mldr_native_fork_with_child_handle(int* parent_channel);
+
+// Consume and close the channel. Return a caller-owned CLOEXEC pidfd, or a
+// negative Linux errno. The parent must consume every successful channel once.
+int __mldr_native_fork_child_pidfd(int parent_channel);
+
 // Provided by the loader: called around the fork to keep its own state
 // consistent in both processes.
 void __mldr_socket_bitmap_prefork(void);
