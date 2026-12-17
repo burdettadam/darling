@@ -1,0 +1,1 @@
+Temporary trigger for the opt-in Ninja generator benchmark. This file is removed after the run is queued.
