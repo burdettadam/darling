@@ -65,14 +65,21 @@ jobs:
           if (( free_kib < 48 * 1024 * 1024 )); then
             sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
           fi
-          sudo -n apt-get update
+          # Most hosted images already include Git LFS. Only serialize the
+          # package index refresh when checkout actually needs that package.
+          refresh_index=true
           if ! git lfs version; then
+            sudo -n apt-get update
             sudo -n apt-get install -y --no-install-recommends git-lfs
+            refresh_index=false
           fi
+          export refresh_index
 
-          # Package operations stay serialized. Only the source worker writes
-          # the checkout. Join both workers even when one fails.
+          # APT, the root checkout and the detached sudo checkout have
+          # disjoint write sets. Wait for every worker, including failures.
           bash -euo pipefail <<'PACKAGES' &
+          started=$SECONDS
+          if [[ "$refresh_index" == true ]]; then sudo -n apt-get update; fi
           sudo -n apt-get install -y --no-install-recommends dpkg-dev \
             erofs-utils gcc g++ linux-libc-dev pkg-config libssl-dev libjitterentropy3-dev qemu-system-x86 qemu-utils \
             gnupg gpgv curl e2fsprogs acl clang cmake make bison flex libxml2-dev patchelf
@@ -85,10 +92,12 @@ jobs:
           rustup toolchain install 1.100.1 --profile minimal
           test -c /dev/kvm
           sudo -n setfacl -m "u:$(id -u):rw" /dev/kvm
+          printf 'dependencies completed in %ss\n' "$((SECONDS - started))"
           PACKAGES
           packages_pid=$!
 
           timeout -k 5s "$SOURCE_TIMEOUT" bash -euo pipefail <<'SOURCES' &
+          started=$SECONDS
           unset GIT_LFS_SKIP_SMUDGE
           python3 tools/configure-submodule-remotes.py
           # Initialize the parent config once before workers select pinned
@@ -130,13 +139,34 @@ jobs:
           git submodule status --recursive
           git diff --exit-code
           git diff --cached --exit-code
+          printf 'sources completed in %ss\n' "$((SECONDS - started))"
           SOURCES
           sources_pid=$!
 
+          phases=(dependencies sources)
+          if [[ "$MANAGED_EXEC_PROFILE" == parser || "$MANAGED_EXEC_PROFILE" == version ]]; then
+            bash -euo pipefail <<'SUDO_SOURCE' &
+          started=$SECONDS
+          source_dir="$RUNNER_TEMP/visudo-source"
+          test ! -e "$source_dir"
+          commit=d1b48c651cec19fe37d1f0d3299d2283fb0f88e4
+          git init -q "$source_dir"
+          timeout -k 5s 90 git -C "$source_dir" fetch --no-tags --depth=1 https://github.com/sudo-project/sudo.git "$commit"
+          git -C "$source_dir" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$source_dir" rev-parse HEAD)" = "$commit"
+          printf 'upstream sudo source completed in %ss\n' "$((SECONDS - started))"
+          SUDO_SOURCE
+            sudo_source_pid=$!
+            phases+=(sudo_source)
+          fi
+
           failed=0
-          for phase in dependencies sources; do
-            pid=$packages_pid
-            if [[ "$phase" == sources ]]; then pid=$sources_pid; fi
+          for phase in "${phases[@]}"; do
+            case "$phase" in
+              dependencies) pid=$packages_pid ;;
+              sources) pid=$sources_pid ;;
+              sudo_source) pid=$sudo_source_pid ;;
+            esac
             if wait "$pid"; then
               echo "$phase=success" >> "$GITHUB_OUTPUT"
             else
@@ -267,15 +297,12 @@ jobs:
             inverse) lifetime_options=(--ordinary-inverse-lifetime) ;;
             refusal) lifetime_options=(--ordinary-replacement-refusal) ;;
             parser|version)
-              # The existing system-layout dependency is a clean, detached
-              # input. Never install the system stage into the CLI.
+              # The preparation step joined the detached source fetch.
+              # Recheck the exact clean input immediately before using it.
               source_dir="$RUNNER_TEMP/visudo-source"
-              test ! -e "$source_dir"
               commit=d1b48c651cec19fe37d1f0d3299d2283fb0f88e4
-              git init -q "$source_dir"
-              timeout -k 5s 90 git -C "$source_dir" fetch --no-tags --depth=1 https://github.com/sudo-project/sudo.git "$commit"
-              git -C "$source_dir" checkout -q --detach FETCH_HEAD
               test "$(git -C "$source_dir" rev-parse HEAD)" = "$commit"
+              test -z "$(git -C "$source_dir" status --porcelain)"
               if [[ "$MANAGED_EXEC_PROFILE" == version ]]; then
                 lifetime_options=(--ordinary-user-exec --sudo-version-source "$source_dir")
               else
@@ -346,6 +373,7 @@ jobs:
         env:
           DEPENDENCIES_OUTCOME: ${{ steps.prepare.outputs.dependencies || steps.prepare.outcome }}
           SOURCES_OUTCOME: ${{ steps.prepare.outputs.sources || 'skipped' }}
+          SUDO_SOURCE_OUTCOME: ${{ steps.prepare.outputs.sudo_source || 'skipped' }}
           FOCUSED_OUTCOME: ${{ steps.focused.outcome }}
           CORE_OUTCOME: ${{ steps.core.outcome }}
           NATIVE_HOST_OUTCOME: ${{ steps.native_host.outcome }}
@@ -366,7 +394,7 @@ jobs:
           profile = os.environ.get('MANAGED_EXEC_PROFILE', 'ordinary')
           summary = ['# Managed exec validation: ' + profile, '', 'Source: `' + os.environ['GITHUB_SHA'] + '`.', '',
                      '| Stage | Outcome |', '| --- | --- |']
-          for name in ('dependencies', 'sources', 'focused', 'core', 'native_host', 'baseline'):
+          for name in ('dependencies', 'sources', 'sudo_source', 'focused', 'core', 'native_host', 'baseline'):
               outcome = os.environ.get(name.upper() + '_OUTCOME', '')
               if outcome not in ('success', 'failure', 'cancelled', 'skipped'):
                   outcome = 'unavailable'
@@ -423,6 +451,40 @@ jobs:
                       stage, seconds = row.get('stage'), row.get('elapsed_seconds')
                       if stage in ('configure', 'build', 'install') and type(seconds) in (float, int) and 0 <= seconds <= 8100:
                           summary.append(f'- Core {stage}: {seconds:.1f} s')
+              except (OSError, ValueError):
+                  pass
+          # VM setup has overlapping commands. Individual durations are
+          # useful for identifying slow inputs, but must not be added together.
+          timings = vm / 'commands.json'
+          if timings.is_file() and not timings.is_symlink():
+              try:
+                  with timings.open('rb') as stream:
+                      rows = json.loads(stream.read(262144))
+                  stages = {
+                      'build actual native Server and startup fixture on host': 'Native fixture build',
+                      'compile production-linked Composefs authority fixture on host': 'Composefs fixture build',
+                      'download kernel-modules.deb': 'Kernel modules download',
+                      'download kernel-image.deb': 'Kernel image download',
+                      'download rootfs.tar.xz': 'Root filesystem download',
+                      'build pinned source-FD-only Composefs probe': 'Composefs probe build',
+                      'build dedicated static Composefs mount helper': 'Composefs helper build',
+                      'prepare verity-enabled ext4 VM disk in private namespaces': 'VM disk preparation',
+                      'boot isolated Composefs Linux 7.3 investigation': 'VM boot and test',
+                      'materialize completed VM disk': 'VM output materialization',
+                      'replay completed disk journal': 'VM journal replay',
+                  }
+                  measured = []
+                  for row in rows if isinstance(rows, list) else ():
+                      if not isinstance(row, dict):
+                          continue
+                      stage, seconds = row.get('stage'), row.get('elapsed_seconds')
+                      if isinstance(stage, str) and stage in stages and type(seconds) in (float, int) and 0 <= seconds <= 8100:
+                          measured.append((seconds, stages[stage]))
+                  if measured:
+                      summary += ['', '### VM command durations (may overlap)', '',
+                                  '| Command | Seconds |', '| --- | ---: |']
+                      for seconds, stage in sorted(measured, reverse=True):
+                          summary.append(f'| {stage} | {seconds:.1f} |')
               except (OSError, ValueError):
                   pass
           Path(os.environ['GITHUB_STEP_SUMMARY']).write_text('\n'.join(summary) + '\n')
