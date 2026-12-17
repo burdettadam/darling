@@ -698,8 +698,9 @@ class ContractTests(unittest.TestCase):
         self.assertIn('config = list(config)', workflow)
         self.assertIn("config[config.index('Unix Makefiles')] = 'Ninja'", workflow)
         self.assertIn('ninja-build', dockerfile)
-        for metric in ('Dependency image seconds:', 'Git checkout seconds:',
-                       'LFS materialization seconds:', 'Source preparation seconds:'):
+        for metric in ('Dependency image seconds:', 'CMake configure seconds:',
+                       'Git checkout seconds:', 'LFS materialization seconds:',
+                       'Source preparation seconds:', 'Install and contract seconds:'):
             self.assertIn(metric, workflow)
 
         selected = next(line for line in workflow.splitlines()
