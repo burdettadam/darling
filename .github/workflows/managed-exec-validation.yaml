@@ -477,7 +477,7 @@ jobs:
                   for row in rows if isinstance(rows, list) else ():
                       if not isinstance(row, dict):
                           continue
-                      stage, seconds = row.get('stage'), row.get('elapsed_seconds')
+                      stage, seconds = row.get('label'), row.get('elapsed_seconds')
                       if isinstance(stage, str) and stage in stages and type(seconds) in (float, int) and 0 <= seconds <= 8100:
                           measured.append((seconds, stages[stage]))
                   if measured:
