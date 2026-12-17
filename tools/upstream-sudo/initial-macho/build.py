@@ -58,7 +58,8 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
                   directory_enumeration=False, path_queries=False, ordinary_replacement=False,
                   ordinary_replacement_closed_stderr=False, ordinary_context_lifecycle=False,
                   ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False,
-                  ordinary_returning_exec=False, ordinary_user_exec=False, visudo_parser=False, sudo_version=False):
+                  ordinary_returning_exec=False, ordinary_user_exec=False, visudo_parser=False, sudo_version=False,
+                  selected_fork=False):
     require(type(startup_pipe_streams) is bool and type(regular_file_read) is bool and
             type(directory_descriptions) is bool and type(directory_enumeration) is bool and type(path_queries) is bool and
             (not regular_file_read or startup_pipe_streams) and
@@ -78,6 +79,10 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
             type(ordinary_returning_exec) is bool and
             (not ordinary_returning_exec or (ordinary_replacement and not ordinary_replacement_closed_stderr and
                 not ordinary_context_lifecycle and not ordinary_inverse_lifetime and not ordinary_replacement_refusal)) and
+            type(selected_fork) is bool and (not selected_fork or (path_queries and ordinary_replacement and
+                not ordinary_returning_exec and not ordinary_user_exec and not ordinary_context_lifecycle and
+                not ordinary_inverse_lifetime and not ordinary_replacement_refusal and not visudo_parser and
+                not sudo_version)) and
             type(visudo_parser) is bool and type(sudo_version) is bool and not (visudo_parser and sudo_version) and
             (not (visudo_parser or sudo_version) or ordinary_user_exec) and type(ordinary_user_exec) is bool and
             (not ordinary_user_exec or (ordinary_replacement and not ordinary_replacement_closed_stderr and
@@ -90,11 +95,15 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
             path_queries=path_queries)
         if ordinary_returning_exec or ordinary_user_exec:
             configuration += ('-DDSERVER_HOST_TESTS_IN_ALL=OFF', '-DDARLING_BUILD_MESSAGE_QUEUE_TESTS=ON')
+        if selected_fork:
+            configuration += ('-DDARLING_TEST_FORK_BIRTH=ON', '-DDARLING_TEST_SELECTED_FORK_CHANNELS=ON',
+                              '-DDARLING_SELECTED_FORK_BINDING_READY=ON')
         if visudo_parser or sudo_version:
             configuration = tuple('-DCOMPONENTS=cli' if item == '-DCOMPONENTS=core' else item
                                   for item in configuration) + ('-DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=ON',)
             defines += (contract.SUDO_DEFINE if sudo_version else contract.PARSER_DEFINE,)
         return configuration, mode, defines + ('-DDARLING_POLICY_ORDINARY_REPLACEMENT=1',) + (
+            ('-DDARLING_POLICY_SELECTED_FORK=1',) if selected_fork else ()) + (
             (contract.USER_EXEC_DEFINE,) if ordinary_user_exec else ()) + (
             ('-DDARLING_POLICY_REPLACEMENT_CLOSED_STDERR=1',) if ordinary_replacement_closed_stderr else ()) + (
             ('-DDARLING_POLICY_RETURNING_EXEC=1',) if ordinary_returning_exec else ())
@@ -721,6 +730,8 @@ def main():
                         help='select a matched normal replacement and a terminal capture-submission refusal')
     parser.add_argument('--ordinary-returning-exec', action='store_true',
                         help='select a matched normal replacement and a returning native-exec cancellation/retry')
+    parser.add_argument('--selected-fork', action='store_true',
+                        help='select the isolated managed selected child resource case')
     parser.add_argument('--ordinary-user-exec', action='store_true',
                         help='check a separate ordinary replacement after a guest identity drop')
     programs = parser.add_mutually_exclusive_group()
@@ -740,7 +751,8 @@ def main():
         ordinary_inverse_lifetime=args.ordinary_inverse_lifetime,
         ordinary_replacement_refusal=args.ordinary_replacement_refusal,
         ordinary_returning_exec=args.ordinary_returning_exec, ordinary_user_exec=args.ordinary_user_exec,
-        visudo_parser=args.visudo_source is not None, sudo_version=version)
+        visudo_parser=args.visudo_source is not None, sudo_version=version,
+        selected_fork=args.selected_fork)
     checkout, work, output = (value.resolve() for value in (args.checkout, args.work, args.output))
     require(os.geteuid() != 0 and 1 <= args.jobs <= 8 and not work.exists() and not output.exists() and
             not work.is_relative_to(checkout) and not output.is_relative_to(checkout) and work != output and
@@ -774,6 +786,8 @@ def main():
         report['ordinary_replacement_refusal'] = True
     if args.ordinary_returning_exec:
         report['ordinary_returning_exec'] = True
+    if args.selected_fork:
+        report['selected_fork'] = True
     started = time.monotonic()
     try:
         sources = source_inventory(checkout, jobs=args.jobs)
@@ -911,6 +925,8 @@ def main():
             inventory['ordinary_replacement_refusal'] = True
         if args.ordinary_returning_exec:
             inventory['ordinary_returning_exec'] = True
+        if args.selected_fork:
+            inventory['selected_fork'] = True
         # This stays in build-result.json even if packing or writing refuses a
         # bound. Counts and exact sizes diagnose the limit without dumping inputs.
         sizing = {'section_counts': {'source_repositories': len(repositories), 'source_files': len(sources['files']),

@@ -10,7 +10,7 @@ on:
         required: true
         default: all
         type: choice
-        options: [all, returning, user, parser, version, fork, birth]
+        options: [all, returning, user, parser, version, fork, birth, selected]
       profile_compiles:
         description: Measure compiler CPU time by target (diagnostic overhead)
         type: boolean
@@ -29,7 +29,7 @@ jobs:
        (github.ref == 'refs/heads/work/ordinary-birth-integration-20261217' &&
         github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') ||
        (github.ref == 'refs/heads/work/selected-fork-wiring-candidate-20261217' &&
-        github.event_name == 'workflow_dispatch' && inputs.profile == 'birth')) &&
+        github.event_name == 'workflow_dispatch' && (inputs.profile == 'birth' || inputs.profile == 'selected'))) &&
       (github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'push' &&
         (contains(github.event.head_commit.message, '[ci managed-exec]') ||
@@ -44,12 +44,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: ${{ fromJSON(((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci returning-exec]'))) && '["returning"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'user') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci user-exec]'))) && '["user"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'parser') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci visudo-parser]'))) && '["parser"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]'))) && '["version"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'fork') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-fork]'))) && '["fork"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-birth]'))) && '["birth"]' || '["ordinary","inverse","refusal"]') }}
+        profile: ${{ fromJSON((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected') && '["selected"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci returning-exec]'))) && '["returning"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'user') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci user-exec]'))) && '["user"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'parser') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci visudo-parser]'))) && '["parser"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]'))) && '["version"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'fork') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-fork]'))) && '["fork"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-birth]'))) && '["birth"]' || '["ordinary","inverse","refusal"]') }}
     env:
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
     # The latest same-platform five-case jobs took 24-30 minutes. This focused
     # attempt has a 45-minute ceiling; existing profile limits are unchanged.
-    timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}
+    timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version' || matrix.profile == 'selected') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}
     # Only admitted jobs enter this group; an ordinary unmarked push must not
     # cancel an explicitly requested validation already in progress.
     # Each matrix profile has its own group so sibling jobs cannot cancel it.
@@ -200,7 +200,7 @@ jobs:
 
       - name: Run focused Server XNU and loader contracts
         id: focused
-        if: matrix.profile == 'ordinary' || matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version'
+        if: matrix.profile == 'ordinary' || matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version' || matrix.profile == 'selected'
         timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 3 || 20 }}
         run: |
           set -euo pipefail
@@ -318,7 +318,7 @@ jobs:
         id: core
         env:
           PROFILE_COMPILES: ${{ (github.event_name == 'workflow_dispatch' && inputs.profile_compiles) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci compile-profile]')) }}
-        timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 25 || 140 }}
+        timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version' || matrix.profile == 'selected') && 25 || 140 }}
         run: |
           set -euo pipefail
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
@@ -342,6 +342,7 @@ jobs:
               core_seconds=1440 ;;
             user) lifetime_options=(--ordinary-user-exec) ; core_seconds=1440 ;;
             returning) lifetime_options=(--ordinary-returning-exec) ; core_seconds=1440 ;;
+            selected) lifetime_options=(--selected-fork) ; core_seconds=1440 ;;
             *) exit 64 ;;
           esac
           if [[ "$PROFILE_COMPILES" == true ]]; then
@@ -387,14 +388,14 @@ jobs:
       - name: Run initial Mach-O and ordinary replacement cases in the fixed VM
         if: matrix.profile != 'fork' && matrix.profile != 'birth'
         id: baseline
-        timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 20 || 55 }}
+        timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version' || matrix.profile == 'selected') && 20 || 55 }}
         run: |
           set -euo pipefail
           composefs_cargo="$(rustup which --toolchain 1.100.1 cargo)"
           composefs_rustc="$(rustup which --toolchain 1.100.1 rustc)"
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
           vm_seconds=3000
-          if [[ "$MANAGED_EXEC_PROFILE" == returning || "$MANAGED_EXEC_PROFILE" == user || "$MANAGED_EXEC_PROFILE" == parser || "$MANAGED_EXEC_PROFILE" == version ]]; then vm_seconds=1140; fi
+          if [[ "$MANAGED_EXEC_PROFILE" == returning || "$MANAGED_EXEC_PROFILE" == user || "$MANAGED_EXEC_PROFILE" == parser || "$MANAGED_EXEC_PROFILE" == version || "$MANAGED_EXEC_PROFILE" == selected ]]; then vm_seconds=1140; fi
           timeout -s KILL "$vm_seconds" python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
             --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
             --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
@@ -725,7 +726,7 @@ jobs:
           # Preserve this complete bounded result even when its enclosing native
           # report exceeds the separate head/tail or case-summary read limits.
           # This is a diagnostic copy, not another acceptance or qualification.
-          if profile in ('returning', 'user', 'parser', 'version'):
+          if profile in ('returning', 'user', 'parser', 'version', 'selected'):
               token = uuid.uuid4().hex
               print('::group::Complete ' + profile + ' initial Mach-O result')
               print('::stop-commands::' + token)
@@ -737,7 +738,7 @@ jobs:
                   if len(raw_native) > 2 * 1024 * 1024:
                       raise ValueError('native report exceeds 2 MiB producer bound')
                   initial_report = json.loads(raw_native)['authority']['initial_macho']
-                  if not isinstance(initial_report, dict) or type(initial_report.get('format')) is not int or initial_report['format'] != {'returning': 15, 'user': 16, 'parser': 17, 'version': 18}[profile]:
+                  if not isinstance(initial_report, dict) or type(initial_report.get('format')) is not int or initial_report['format'] != {'returning': 15, 'user': 16, 'parser': 17, 'version': 18, 'selected': 19}[profile]:
                       raise ValueError(profile + ' initial result format is unavailable')
                   raw_result = (json.dumps(initial_report, sort_keys=True, separators=(',', ':'),
                                            allow_nan=False) + '\n').encode()
