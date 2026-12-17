@@ -439,6 +439,7 @@ def validate_binding(value):
     inverse = 'ordinary_inverse_lifetime' in value
     refusal = 'ordinary_replacement_refusal' in value
     returning = 'ordinary_returning_exec' in value
+    selected = 'selected_fork' in value
     require(set(value) == fields | ({'startup_pipe_streams'} if streams else set()) |
                 ({'regular_file_read'} if files else set()) |
                 ({'directory_descriptions'} if directories else set()) |
@@ -453,7 +454,8 @@ def validate_binding(value):
                 ({'ordinary_inverse_lifetime'} if inverse else set()) |
                 ({'ordinary_replacement_refusal'} if refusal else set()) |
                 ({'ordinary_returning_exec'} if returning else set()) and
-            type(value['format']) is int and value['format'] == (17 if version else 16 if parser else 14 if user else 13 if returning else 12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
+                ({'selected_fork'} if selected else set()) and
+            type(value['format']) is int and value['format'] == (18 if selected else 17 if version else 16 if parser else 14 if user else 13 if returning else 12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
             (not streams or value['startup_pipe_streams'] is True) and
             (not files or (streams and value['regular_file_read'] is True)) and
             (not directories or (files and value['directory_descriptions'] is True)) and
@@ -472,7 +474,8 @@ def validate_binding(value):
             (not refusal or (replacement and not closed_stderr and not lifecycle and not destruction and not inverse and
                              value['ordinary_replacement_refusal'] is True)) and
             (not returning or (replacement and not closed_stderr and not lifecycle and not destruction and
-                               not inverse and not refusal and value['ordinary_returning_exec'] is True)),
+                               not inverse and not refusal and value['ordinary_returning_exec'] is True)) and
+            (not selected or (paths and not replacement and value['selected_fork'] is True)),
             'invalid initial Mach-O binding schema')
     for key in ('root_commit', 'server_commit', 'xnu_commit'):
         require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{40}', value[key]),
@@ -639,9 +642,23 @@ def validate_core_profile(binding, core, inventory):
     inverse = binding.get('ordinary_inverse_lifetime', False)
     refusal = binding.get('ordinary_replacement_refusal', False)
     returning = binding.get('ordinary_returning_exec', False)
+    selected = binding.get('selected_fork', False)
     configuration = inventory.get('configuration', [])
     caller = inventory.get('policy_caller', {})
     defines = caller.get('defines', [])
+    if selected:
+        require(paths and core.get('selected_fork') is True and inventory.get('selected_fork') is True and
+                [item for item in defines if item.startswith('-DDARLING_POLICY_SELECTED_FORK=')] ==
+                    ['-DDARLING_POLICY_SELECTED_FORK=1'] and caller.get('mode') == 'caller-path-queries' and
+                all([item for item in configuration if item.startswith('-D' + option + '=')] ==
+                    ['-D' + option + '=ON'] for option in
+                    ('DARLING_TEST_SELECTED_FORK_CHANNELS', 'DARLING_TEST_FORK_BIRTH',
+                     'DARLING_SELECTED_FORK_BINDING_READY')),
+                'selected fork guest and runtime configuration differ')
+    else:
+        require('selected_fork' not in core and 'selected_fork' not in inventory and
+                '-DDARLING_POLICY_SELECTED_FORK=1' not in defines,
+                'unrequested selected fork build')
     if streams:
         require(core.get('startup_pipe_streams') is True and inventory.get('startup_pipe_streams') is True,
                 'initial startup-stream profile does not join its core build')
