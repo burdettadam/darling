@@ -1476,7 +1476,8 @@ int main(int argc, char** argv) {
             !strcmp(argv[24], "--ordinary-replacement-closed-stderr");
         const bool ordinaryReplacement = closedStderr || ((argc == 25 || contextLifecycle || inverseLifetime || refusalProfile || returningProfile || userProfile) &&
             !strcmp(argv[24], "--ordinary-replacement"));
-        const bool pathQueries = (argc == 24 || ordinaryReplacement) && !strcmp(argv[23], "--path-queries");
+        const bool selectedFork = argc == 25 && !strcmp(argv[24], "--selected-fork");
+        const bool pathQueries = (argc == 24 || selectedFork || ordinaryReplacement) && !strcmp(argv[23], "--path-queries");
         const bool directoryEnumeration = (argc == 23 || pathQueries) && !strcmp(argv[22], "--directory-enumeration");
         const bool directoryDescriptions = (argc == 22 || directoryEnumeration) && !strcmp(argv[21], "--directory-descriptions");
         const bool regularRead = (argc == 21 || directoryDescriptions) && !strcmp(argv[20], "--regular-file-read");
@@ -1500,6 +1501,7 @@ int main(int argc, char** argv) {
             (caseName != "ordinary-replacement-capture-refused" || refusalProfile) &&
             (!refusalProfile || (caseName == "ordinary-replacement" || caseName == "ordinary-replacement-capture-refused")) &&
             (!returningExec || returningProfile) && (!returningProfile || (caseName == "ordinary-replacement" || returningExec)) &&
+            (!selectedFork || (caseName == "signed" && pathQueries && !ordinaryReplacement)) &&
             std::string(argv[14]) == std::string(payload) + "/runtime/usr/libexec/darling/mldr" &&
             std::string(argv[15]) == std::string(payload) + "/runtime" &&
             std::string(argv[16]) == std::string(payload) + "/images/" + (ordinaryReplacement ? "signed" : caseName),
@@ -1548,11 +1550,29 @@ int main(int argc, char** argv) {
                 "consume native-only replacement channel carrier");
         }
         const int replacementMemoryChannelDescriptor = replacementMemoryChannel.fd();
+        std::vector<int> selectedDescriptors;
+        for (const char* key : {"DARLING_SELECTED_FORK_INITIAL_MEMORY_OWNER_FD",
+                                "DARLING_SELECTED_FORK_REPLACEMENT_MEMORY_OWNER_FD"}) {
+            const char* carrier = getenv(key);
+            require(selectedFork == (carrier && *carrier), "selected fork channel selection differs from bound case");
+            if (selectedFork) {
+                char* end = nullptr; errno = 0;
+                const long descriptor = strtol(carrier, &end, 10);
+                require(!errno && end && !*end && descriptor > 2 && descriptor <= INT32_MAX &&
+                    std::to_string(descriptor) == carrier, "canonical selected fork channel descriptor");
+                selectedDescriptors.push_back(static_cast<int>(descriptor));
+            }
+        }
+        require(!selectedFork || (selectedDescriptors[0] != selectedDescriptors[1] &&
+            getenv("DARLING_TEST_SELECTED_FORK_CHANNELS") &&
+            !strcmp(getenv("DARLING_TEST_SELECTED_FORK_CHANNELS"), "1")),
+            "selected fork channels require explicit fixture marker");
         require(!ordinaryReplacement || replacementMemoryChannelDescriptor >= 0,
             "explicit ordinary replacement has its independently supervised memory channel");
         auto initialDescriptors = std::vector<int>{0, 1, 2};
         if (regularRead) initialDescriptors.push_back(memoryChannelDescriptor);
         if (replacementMemoryChannelDescriptor >= 0) initialDescriptors.push_back(replacementMemoryChannelDescriptor);
+        initialDescriptors.insert(initialDescriptors.end(), selectedDescriptors.begin(), selectedDescriptors.end());
         std::sort(initialDescriptors.begin(), initialDescriptors.end());
         require(setgroups(1, &gid) == 0 && prctl(PR_SET_PDEATHSIG, SIGKILL) == 0 && getppid() == supervisor &&
             prctl(PR_SET_DUMPABLE, 0) == 0 && descriptors() == initialDescriptors, "single-threaded confined startup");
@@ -1563,6 +1583,7 @@ int main(int argc, char** argv) {
         require(childPid >= 0, "clone original selected startup child");
         if (!childPid) {
             close(pair[0]); directories.reset(); memoryChannel = FD(); replacementMemoryChannel = FD();
+            for (int descriptor : selectedDescriptors) close(descriptor);
             child(pair[1], argv, uid, gid, pipeStreams, regularRead, directoryDescriptions, directoryEnumeration,
                 pathQueries, ordinaryReplacement, closedStderr, returningExec, userExec, parser, version);
         }
