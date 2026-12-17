@@ -5,6 +5,13 @@ on:
   push:
     branches: [work/sudo-managed-exec]
   workflow_dispatch:
+    inputs:
+      cache_mode:
+        description: Compiler cache comparison (development feedback only)
+        default: preprocessed
+        required: true
+        type: choice
+        options: [preprocessed, direct]
 
 permissions:
   contents: read
@@ -16,10 +23,13 @@ jobs:
       github.event.repository.private == false &&
       github.ref == 'refs/heads/work/sudo-managed-exec' &&
       (github.event_name == 'workflow_dispatch' ||
-       contains(github.event.head_commit.message, '[ci cached-cli]'))
+       contains(github.event.head_commit.message, '[ci cached-cli]') ||
+       contains(github.event.head_commit.message, '[ci cached-cli-direct]'))
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 60
+    env:
+      CACHE_MODE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.cache_mode == 'direct') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cached-cli-direct]'))) && 'direct' || 'preprocessed' }}
     concurrency:
       group: cached-cli-${{ github.ref }}
       cancel-in-progress: false
@@ -69,23 +79,37 @@ jobs:
             } | sha256sum | cut -d ' ' -f 1
           )
           [[ "$fingerprint" =~ ^[0-9a-f]{64}$ ]]
-          echo "key=$fingerprint" >> "$GITHUB_OUTPUT"
+          # Direct mode is an opt-in same-revision experiment: newly added
+          # headers in later revisions must not reuse a direct-mode manifest.
+          # Keep the established preprocessed cache namespace unchanged.
+          case "$CACHE_MODE" in
+            preprocessed) prefix="burdettie-cli-objects-v1-$fingerprint-" ;;
+            direct)
+              [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+              prefix="burdettie-cli-direct-v1-$fingerprint-$GITHUB_SHA-" ;;
+            *) exit 64 ;;
+          esac
+          echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
 
       - name: Restore compiler objects
         id: objects
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ${{ runner.temp }}/cached-cli-objects
-          key: burdettie-cli-objects-v1-${{ steps.toolchain.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: ${{ steps.toolchain.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            burdettie-cli-objects-v1-${{ steps.toolchain.outputs.key }}-
+            ${{ steps.toolchain.outputs.prefix }}
 
       - name: Materialize the selected source tree
         timeout-minutes: 12
         run: |
           set -euo pipefail
           git lfs version
-          unset GIT_LFS_SKIP_SMUDGE
+          # Defer LFS materialization until all pinned Git trees are present.
+          # The existing parallel recursive pulls then materialize every object
+          # before any source verification or build starts.
+          export GIT_LFS_SKIP_SMUDGE=1
+          checkout_started=$SECONDS
           python3 tools/configure-submodule-remotes.py
           git submodule init
           checkout_batch() {
@@ -114,8 +138,12 @@ jobs:
               if row.startswith(b"160000 "):
                   sys.stdout.buffer.write(row.split(b"\t", 1)[1] + b"\0")
           ' | xargs -0 -r -n 6 -P 4 bash -eu -c 'checkout_batch "$@"' checkout-batch
+          printf 'Git checkout seconds: %s\\n' "$((SECONDS - checkout_started))"
+          unset GIT_LFS_SKIP_SMUDGE
+          lfs_started=$SECONDS
           git lfs pull
           bash tools/upstream-sudo/pull-submodule-lfs.sh
+          printf 'LFS materialization seconds: %s\\n' "$((SECONDS - lfs_started))"
           git submodule status --recursive
           git diff --exit-code
           git diff --cached --exit-code
@@ -127,13 +155,18 @@ jobs:
           set -euo pipefail
           # Use stable paths for cache keys. The build and install directory is
           # empty on every run; only ccache data crosses run boundaries.
+          case "$CACHE_MODE" in
+            preprocessed) cache_mode_env=CCACHE_NODIRECT=1 ;;
+            direct) cache_mode_env=CCACHE_DIRECT=1 ;;
+            *) exit 64 ;;
+          esac
           docker run --rm --network none \
             --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/src" \
             --mount "type=bind,source=$RUNNER_TEMP/cached-cli-build,target=/work" \
             --mount "type=bind,source=$RUNNER_TEMP/cached-cli-objects,target=/objects" \
             -e HOME=/tmp -e CCACHE_DIR=/objects -e CCACHE_CONFIGPATH=/tmp/cli-ccache.conf \
-            -e CCACHE_COMPILERCHECK=content -e CCACHE_NODIRECT=1 -e CCACHE_MAXSIZE=2G \
+            -e CCACHE_COMPILERCHECK=content -e "$cache_mode_env" -e CCACHE_MAXSIZE=2G \
             -w /src -i darling-cached-cli:local /bin/bash -se <<'CONTAINER'
           set -euo pipefail
           touch "$CCACHE_CONFIGPATH"
@@ -187,6 +220,7 @@ jobs:
           {
             echo '### Cached CLI development build'
             echo 'Feedback only. Run the uncached managed-exec VM for qualification.'
+            printf 'Compiler cache mode: %s\\n' "$CACHE_MODE"
             cat "$RUNNER_TEMP/cached-cli-build/build-seconds"
             echo 'Compiler cache counters:'
             echo '~~~'

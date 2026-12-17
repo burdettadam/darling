@@ -648,6 +648,44 @@ class ContractTests(unittest.TestCase):
         self.assertIn('exit "$failed"', narrow)
         self.assertNotIn('run-host.sh', narrow)
 
+    def test_managed_exec_performance_choices_preserve_source_and_cache_boundaries(self):
+        root = HERE.parents[2]
+        workflow = (root / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        cached = (root / '.github/workflows/cached-cli-development.yaml').read_text()
+        for source in (workflow, cached):
+            # All Git trees are selected before LFS pulls; no build can start
+            # with the checkout intentionally left in pointer-only mode.
+            select = source.index('export GIT_LFS_SKIP_SMUDGE=1')
+            reset = source.index('unset GIT_LFS_SKIP_SMUDGE', select)
+            self.assertLess(select, source.index('submodule update --init --recursive', select))
+            self.assertLess(source.index('submodule update --init --recursive', select), reset)
+            self.assertLess(reset, source.index('git lfs pull', reset))
+            self.assertLess(source.index('git lfs pull', reset),
+                            source.index('bash tools/upstream-sudo/pull-submodule-lfs.sh', reset))
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.profile_compiles", workflow)
+        self.assertIn("contains(github.event.head_commit.message, '[ci compile-profile]')", workflow)
+        self.assertNotIn('actions/cache/', workflow)
+        self.assertIn('default: preprocessed', cached)
+        self.assertIn('preprocessed) cache_mode_env=CCACHE_NODIRECT=1', cached)
+        self.assertIn('direct) cache_mode_env=CCACHE_DIRECT=1', cached)
+        # Test the actual shell namespace selection, not a second model of it.
+        start = cached.index('          case "$CACHE_MODE" in')
+        stop = cached.index('          echo "prefix=$prefix" >> "$GITHUB_OUTPUT"', start)
+        selector = textwrap.dedent(cached[start:stop]) + 'printf "%s" "$prefix"'
+        fingerprint = 'b' * 64
+        for mode, revision, expected in (
+                ('preprocessed', 'a' * 40, 'burdettie-cli-objects-v1-' + fingerprint + '-'),
+                ('direct', 'a' * 40, 'burdettie-cli-direct-v1-' + fingerprint + '-' + 'a' * 40 + '-'),
+                ('direct', 'c' * 40, 'burdettie-cli-direct-v1-' + fingerprint + '-' + 'c' * 40 + '-')):
+            with self.subTest(mode=mode, revision=revision):
+                result = subprocess.run(['bash', '-eu', '-c', selector], text=True, check=True,
+                    capture_output=True, env={**os.environ, 'CACHE_MODE': mode,
+                        'fingerprint': fingerprint, 'GITHUB_SHA': revision})
+                self.assertEqual(result.stdout.strip(), expected)
+        result = subprocess.run(['bash', '-eu', '-c', selector], text=True, capture_output=True,
+            env={**os.environ, 'CACHE_MODE': 'direct', 'fingerprint': fingerprint, 'GITHUB_SHA': 'invalid'})
+        self.assertNotEqual(result.returncode, 0)
+
     def _managed_exec_case_summaries(self, cases, *, result_format=None, namespace_reaped=None,
                                    link_projection=None, submission_projection=None):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
