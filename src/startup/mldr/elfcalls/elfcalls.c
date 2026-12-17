@@ -194,4 +194,5 @@ void elfcalls_make(struct elf_calls* calls)
 	calls->native_fork_with_child_handle = __mldr_native_fork_with_child_handle;
 	calls->native_fork_child_pidfd = __mldr_native_fork_child_pidfd;
 	calls->native_fork_cancel_child_handle = __mldr_native_fork_cancel_child_handle;
+	calls->native_fork_with_child_resources = __mldr_native_fork_with_child_resources;
 }

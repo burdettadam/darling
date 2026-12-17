@@ -121,6 +121,8 @@ struct elf_calls
 	int (*native_fork_with_child_handle)(int* parent_channel);
 	int (*native_fork_child_pidfd)(int parent_channel);
 	int (*native_fork_cancel_child_handle)(int parent_channel);
+	int (*native_fork_with_child_resources)(int* parent_channel, int initial_child_fd,
+		int replacement_child_fd);
 };
 
 // Only the emulated ARM64 loader publishes this extension and its full size.

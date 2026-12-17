@@ -69,6 +69,7 @@ int __mldr_native_fork(void) { return -1; }
 int __mldr_native_fork_with_child_handle(int* parent_channel) { (void)parent_channel; return -1; }
 int __mldr_native_fork_child_pidfd(int parent_channel) { (void)parent_channel; return -1; }
 int __mldr_native_fork_cancel_child_handle(int parent_channel) { (void)parent_channel; return -1; }
+int __mldr_native_fork_with_child_resources(int* parent_channel, int initial_child_fd, int replacement_child_fd) { (void)parent_channel; (void)initial_child_fd; (void)replacement_child_fd; return -1; }
 void __mldr_socket_bitmap_postfork_child(void) {}
 const char* __mldr_selected_runtime_root(void) { return NULL; }
 

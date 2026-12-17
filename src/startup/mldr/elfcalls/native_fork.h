@@ -30,6 +30,11 @@ int __mldr_native_fork(void);
 // before guest check-in. This observes the child after libc callbacks,
 // not a kernel birth event or permission to inherit protected guest state.
 int __mldr_native_fork_with_child_handle(int* parent_channel);
+// Optional resource handoff. The caller supplies distinct, already validated
+// child endpoints and transfers ownership on valid invocation. Parent copies
+// close after fork; child copies remain available for check-in.
+int __mldr_native_fork_with_child_resources(int* parent_channel, int initial_child_fd,
+		int replacement_child_fd);
 
 // Consume and close the channel. Return a caller-owned CLOEXEC pidfd, or a
 // negative Linux errno. Only the native thread that issued fork may consume

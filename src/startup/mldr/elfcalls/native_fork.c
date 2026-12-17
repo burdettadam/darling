@@ -195,21 +195,26 @@ int __mldr_native_fork_cancel_child_handle(int parent_channel)
 	return 0;
 }
 
-static int native_fork(int* parent_channel)
+static int native_fork(int* parent_channel, int initial_child_fd, int replacement_child_fd)
 {
 	struct fork_channel* channel = NULL;
 	int pair[2];
 	if (parent_channel) {
 		*parent_channel = -1;
 		channel = calloc(1, sizeof(*channel));
-		if (!channel)
+		if (!channel) {
+			if (initial_child_fd >= 0) close(initial_child_fd);
+			if (replacement_child_fd >= 0) close(replacement_child_fd);
 			return -ENOMEM;
+		}
 	}
 	__mldr_socket_bitmap_prefork();
 	if (channel && socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, pair) < 0) {
 		int error = errno;
 		__mldr_socket_bitmap_postfork_parent();
 		free(channel);
+		if (initial_child_fd >= 0) close(initial_child_fd);
+		if (replacement_child_fd >= 0) close(replacement_child_fd);
 		return -error;
 	}
 	if (channel) {
@@ -219,6 +224,8 @@ static int native_fork(int* parent_channel)
 			close(pair[0]); close(pair[1]);
 			__mldr_socket_bitmap_postfork_parent();
 			free(channel);
+			if (initial_child_fd >= 0) close(initial_child_fd);
+			if (replacement_child_fd >= 0) close(replacement_child_fd);
 			return -error;
 		}
 	}
@@ -253,6 +260,8 @@ static int native_fork(int* parent_channel)
 		__mldr_thread_postfork_child();
 		__mldr_socket_bitmap_postfork_child();
 	} else {
+		if (initial_child_fd >= 0) close(initial_child_fd);
+		if (replacement_child_fd >= 0) close(replacement_child_fd);
 		if (channel) {
 			close(pair[1]);
 			if (result < 0) {
@@ -275,10 +284,19 @@ static int native_fork(int* parent_channel)
 
 int __mldr_native_fork(void)
 {
-	return native_fork(NULL);
+	return native_fork(NULL, -1, -1);
 }
 
 int __mldr_native_fork_with_child_handle(int* parent_channel)
 {
-	return parent_channel ? native_fork(parent_channel) : -EINVAL;
+	return parent_channel ? native_fork(parent_channel, -1, -1) : -EINVAL;
+}
+
+int __mldr_native_fork_with_child_resources(int* parent_channel, int initial_child_fd,
+		int replacement_child_fd)
+{
+	if (!parent_channel || initial_child_fd < 0 || replacement_child_fd < 0 ||
+		initial_child_fd == replacement_child_fd)
+		return -EINVAL;
+	return native_fork(parent_channel, initial_child_fd, replacement_child_fd);
 }

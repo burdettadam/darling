@@ -453,6 +453,29 @@ static void test_ptracer(void)
 
 int main(void)
 {
+	int initial[2], replacement[2], channel = -1;
+	if (socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, initial) ||
+			socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, replacement))
+		fail("resource socketpair");
+	int child = __mldr_native_fork_with_child_resources(&channel, initial[1], replacement[1]);
+	if (child < 0) fail("resource fork");
+	if (child == 0) {
+		if (fcntl(initial[1], F_GETFD) < 0 || fcntl(replacement[1], F_GETFD) < 0 ||
+				write(initial[1], "i", 1) != 1 || write(replacement[1], "r", 1) != 1)
+			_exit(1);
+		_exit(0);
+	}
+	if (fcntl(initial[1], F_GETFD) != -1 || errno != EBADF ||
+			fcntl(replacement[1], F_GETFD) != -1 || errno != EBADF)
+		fail("parent retained child endpoints");
+	char byte;
+	if (read(initial[0], &byte, 1) != 1 || byte != 'i' ||
+			read(replacement[0], &byte, 1) != 1 || byte != 'r' || wait_for(child) != 0)
+		fail("child resource endpoints did not survive");
+	close(initial[0]); close(replacement[0]);
+	int pidfd = __mldr_native_fork_child_pidfd(channel);
+	if (pidfd < 0) fail("resource child receipt");
+	close(pidfd);
 	test_success();
 	test_failure();
 	test_waits_for_update();
