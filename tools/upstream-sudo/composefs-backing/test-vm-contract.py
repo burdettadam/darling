@@ -668,6 +668,7 @@ class ContractTests(unittest.TestCase):
         self.assertIn('default: preprocessed', cached)
         self.assertIn('preprocessed) cache_mode_env=CCACHE_NODIRECT=1', cached)
         self.assertIn('direct) cache_mode_env=CCACHE_DIRECT=1', cached)
+        self.assertIn('if (( misses >= 64 )); then echo "save=true"', cached)
         # Test the actual shell namespace selection, not a second model of it.
         start = cached.index('          case "$CACHE_MODE" in')
         stop = cached.index('          echo "prefix=$prefix" >> "$GITHUB_OUTPUT"', start)
