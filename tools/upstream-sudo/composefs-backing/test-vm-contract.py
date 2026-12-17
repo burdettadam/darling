@@ -594,7 +594,7 @@ class ContractTests(unittest.TestCase):
         self.assertIn("'[\"ordinary\",\"inverse\",\"refusal\"]'", workflow)
         self.assertIn('      fail-fast: false\n', workflow)
         self.assertIn('      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}\n', workflow)
-        self.assertIn("        if: matrix.profile == 'ordinary' || matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version'\n", workflow)
+        self.assertIn("        if: matrix.profile == 'ordinary' || matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version' || matrix.profile == 'selected'\n", workflow)
 
     def test_managed_exec_returning_selection_is_explicit_and_single_profile(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
@@ -627,6 +627,7 @@ class ContractTests(unittest.TestCase):
                 ('push', '', '[ci ordinary-fork]', ['fork']),
                 ('push', '', '[ci ordinary-fork] [ci sudo-version]', ['version']),
                 ('workflow_dispatch', 'version', '', ['version']),
+                ('workflow_dispatch', 'selected', '', ['selected']),
                 ('workflow_dispatch', 'version', '[ci returning-exec]', ['version'])):
             with self.subTest(event=event, choice=choice, message=message):
                 context = {'__builtins__': {}, 'fromJSON': json.loads,
@@ -635,9 +636,9 @@ class ContractTests(unittest.TestCase):
                     'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
                         head_commit=SimpleNamespace(message=message)))}
                 self.assertEqual(eval(expression, context), expected)
-        self.assertIn('        default: all\n        type: choice\n        options: [all, returning, user, parser, version, fork, birth]\n', workflow)
+        self.assertIn('        default: all\n        type: choice\n        options: [all, returning, user, parser, version, fork, birth, selected]\n', workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci returning-exec]')", workflow)
-        self.assertIn("timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
+        self.assertIn("timeout-minutes: ${{ matrix.profile == 'selected' && 90 || (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci user-exec]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci visudo-parser]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci sudo-version]')", workflow)
