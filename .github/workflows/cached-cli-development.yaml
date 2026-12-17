@@ -173,6 +173,14 @@ jobs:
           git diff --cached --exit-code
           printf '%s\\n' "$((SECONDS - source_started))" > "$RUNNER_TEMP/cached-cli-build/source-total-seconds"
 
+      - name: Check cached CLI workflow contracts
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
+            ContractTests.test_managed_exec_performance_choices_preserve_source_and_cache_boundaries \
+            ContractTests.test_cached_cli_ninja_generator_is_opt_in_and_stage_timings_are_reported
+
       - name: Compile and stage the CLI with reusable objects
         id: build
         timeout-minutes: 40
