@@ -741,7 +741,8 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
 
 [[noreturn]] void child(int control, char** argv, uid_t uid, gid_t gid, bool pipeStreams,
         bool regularRead, bool directoryDescriptions, bool directoryEnumeration, bool pathQueries,
-        bool ordinaryReplacement, bool closedStderr, bool returningExec, bool userExec, bool parser, bool version) {
+        bool ordinaryReplacement, bool closedStderr, bool returningExec, bool userExec, bool parser, bool version,
+        const std::vector<int>& selectedDescriptors) {
     try {
         require(getpid() == 1 && getppid() == 0, "original child is PID namespace init");
         require(prctl(PR_CAP_AMBIENT, PR_CAP_AMBIENT_CLEAR_ALL, 0, 0, 0) == 0 && prctl(PR_SET_KEEPCAPS, 0) == 0 &&
@@ -751,12 +752,15 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
         require(syscall(SYS_capset, &header, empty) == 0 && prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) == 0 &&
             prctl(PR_SET_DUMPABLE, 1) == 0 && prctl(PR_SET_PDEATHSIG, SIGKILL) == 0, "ordinary child confinement");
         ordinaryIdentity(uid, gid, true);
-        require(descriptors() == std::vector<int>({0, 1, 2, control}), "original child has only startup control descriptor");
+        auto expectedDescriptors = std::vector<int>{0, 1, 2, control};
+        expectedDescriptors.insert(expectedDescriptors.end(), selectedDescriptors.begin(), selectedDescriptors.end());
+        std::sort(expectedDescriptors.begin(), expectedDescriptors.end());
+        require(descriptors() == expectedDescriptors, "original child has only startup control and selected channels");
         const char ready = 'R';
         require(send(control, &ready, 1, MSG_NOSIGNAL) == 1, "announce waiting original child");
         if (pipeStreams) {
             okay(StartupComposefsChild::receivePipeStreams(control), "install explicit owned startup streams");
-            require(descriptors() == std::vector<int>({0, 1, 2, control}), "stream installation closes temporary aliases");
+            require(descriptors() == expectedDescriptors, "stream installation closes temporary aliases");
         }
         expectByte(control, '.');
         // Only the selected coordinator can release this phase. No executable
@@ -774,6 +778,16 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
             setenv("__mldr_DYLD_ROOT_PATH", argv[15], 1) == 0 &&
             setenv(MLDR_INITIAL_IMAGE_ENV_NAME, carrier.c_str(), 1) == 0,
             "only explicit first-launch loader environment");
+        if (!selectedDescriptors.empty()) {
+            require(selectedDescriptors.size() == 2, "exact selected child channel count");
+            for (int descriptor : selectedDescriptors)
+                require(fcntl(descriptor, F_SETFD, 0) == 0, "carry selected channel into Mach-O caller");
+            require(setenv("DARLING_SELECTED_FORK_INITIAL_MEMORY_OWNER_FD",
+                        std::to_string(selectedDescriptors[0]).c_str(), 1) == 0 &&
+                    setenv("DARLING_SELECTED_FORK_REPLACEMENT_MEMORY_OWNER_FD",
+                        std::to_string(selectedDescriptors[1]).c_str(), 1) == 0,
+                "name selected channels for the Mach-O caller");
+        }
         // The packaged ELF interpreter/RPATH point at the copied native
         // runtime. Direct exec preserves /proc/self/exe for mldr's unchanged
         // layout retry path. argv[1] is diagnostic: the sealed FD supplies it.
@@ -1586,9 +1600,9 @@ int main(int argc, char** argv) {
         require(childPid >= 0, "clone original selected startup child");
         if (!childPid) {
             close(pair[0]); directories.reset(); memoryChannel = FD(); replacementMemoryChannel = FD();
-            for (int descriptor : selectedDescriptors) close(descriptor);
             child(pair[1], argv, uid, gid, pipeStreams, regularRead, directoryDescriptions, directoryEnumeration,
-                pathQueries, ordinaryReplacement, closedStderr, returningExec, userExec, parser, version);
+                pathQueries, ordinaryReplacement, closedStderr, returningExec, userExec, parser, version,
+                selectedDescriptors);
         }
         close(pair[1]); expectByte(pair[0], 'R');
         auto memoryChannelReceipt = regularRead ?
@@ -1688,6 +1702,8 @@ int main(int argc, char** argv) {
             ordinaryReplacement, closedStderr, contextLifecycle, inverseLifetime, refusalProfile, returningExec,
             std::move(pipePeers)).detach();
         okay(childGuard.allowReady(), "release original child only after actual Server readiness");
+        for (int descriptor : selectedDescriptors)
+            require(close(descriptor) == 0, "retire Server copy of selected child channel");
         server->start(); throw std::runtime_error("actual Server loop returned");
     } catch (const std::exception& error) {
         fprintf(stderr, "FAIL initial Mach-O startup: %s (errno=%d)\n", error.what(), errno); return 1;
