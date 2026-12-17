@@ -47,6 +47,12 @@ static void* receive_from_foreign_thread(void* opaque)
 	receipt->result = __mldr_native_fork_child_pidfd(receipt->channel);
 	return NULL;
 }
+static void* cancel_from_foreign_thread(void* opaque)
+{
+	struct foreign_receipt* receipt = opaque;
+	receipt->result = __mldr_native_fork_cancel_child_handle(receipt->channel);
+	return NULL;
+}
 static void fail(const char* message);
 int __mldr_test_receive_child(int socket, pid_t expected);
 
@@ -226,6 +232,16 @@ static void test_child_handle(void)
 		fail("child lifetime did not track the gated child");
 	close(gate[1]);
 	close(handle);
+
+	pid = __mldr_native_fork_with_child_handle(&channel);
+	if (!pid) _exit(0);
+	if (pid < 0) fail("fork for channel cancellation");
+	foreign = (struct foreign_receipt){ .channel = channel, .result = 0 };
+	if (pthread_create(&receiver, NULL, cancel_from_foreign_thread, &foreign) ||
+		pthread_join(receiver, NULL) || foreign.result != -EPERM ||
+		__mldr_native_fork_cancel_child_handle(channel) != 0 ||
+		fcntl(channel, F_GETFD) != -1 || errno != EBADF || wait_for(pid) != 0)
+		fail("only the issuer cancels an unused channel without waiting for publication");
 
 	exit_in_callback = 1;
 	pid = __mldr_native_fork_with_child_handle(&channel);

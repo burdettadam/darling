@@ -36,6 +36,9 @@ int __mldr_native_fork_with_child_handle(int* parent_channel);
 // its child receipt; a foreign-thread attempt leaves the channel available.
 // The parent must consume every successful channel once.
 int __mldr_native_fork_child_pidfd(int parent_channel);
+// Cancel an unused channel on the issuing native thread without waiting for
+// a child that may still be held at its initial stop.
+int __mldr_native_fork_cancel_child_handle(int parent_channel);
 
 // Provided by the loader: called around the fork to keep its own state
 // consistent in both processes.

@@ -173,6 +173,28 @@ int __mldr_native_fork_child_pidfd(int parent_channel)
 	return fd;
 }
 
+int __mldr_native_fork_cancel_child_handle(int parent_channel)
+{
+	__mldr_socket_bitmap_prefork();
+	struct fork_channel** slot = &channels;
+	while (*slot && (*slot)->reader != parent_channel)
+		slot = &(*slot)->next;
+	if (!*slot || (*slot)->receiving) {
+		__mldr_socket_bitmap_postfork_parent();
+		return -EBADF;
+	}
+	if ((*slot)->issuer != (pid_t)syscall(SYS_gettid)) {
+		__mldr_socket_bitmap_postfork_parent();
+		return -EPERM;
+	}
+	struct fork_channel* selected = *slot;
+	*slot = selected->next;
+	close(selected->reader);
+	__mldr_socket_bitmap_postfork_parent();
+	free(selected);
+	return 0;
+}
+
 static int native_fork(int* parent_channel)
 {
 	struct fork_channel* channel = NULL;

@@ -120,6 +120,7 @@ struct elf_calls
 	uint64_t (*reserved_guest_hwcap)(unsigned int word);
 	int (*native_fork_with_child_handle)(int* parent_channel);
 	int (*native_fork_child_pidfd)(int parent_channel);
+	int (*native_fork_cancel_child_handle)(int parent_channel);
 };
 
 // Only the emulated ARM64 loader publishes this extension and its full size.
