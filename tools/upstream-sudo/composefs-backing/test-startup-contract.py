@@ -1836,6 +1836,7 @@ class SelectedForkActorHandoffTests(unittest.TestCase):
                 for endpoint in pair:
                     endpoint.setsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED, 1)
             program = ('import os, socket; '
+                'assert os.environ["DARLING_TEST_SELECTED_FORK_CHANNELS"]=="1"; '
                 'keys=("DARLING_SELECTED_FORK_INITIAL_MEMORY_OWNER_FD", '
                 '"DARLING_SELECTED_FORK_REPLACEMENT_MEMORY_OWNER_FD"); '
                 'fds=[int(os.environ[k]) for k in keys]; '
@@ -1846,6 +1847,14 @@ class SelectedForkActorHandoffTests(unittest.TestCase):
                               selected_fork_sockets=(pairs[0][1], pairs[1][1]))
             output, error = actor.process.communicate(timeout=5)
             self.assertEqual((actor.process.returncode, output, error), (0, b'', b''))
+
+            ordinary = api.Actor([sys.executable, '-c',
+                'import os; assert "DARLING_TEST_SELECTED_FORK_CHANNELS" not in os.environ; '
+                'assert "DARLING_SELECTED_FORK_INITIAL_MEMORY_OWNER_FD" not in os.environ; '
+                'assert "DARLING_SELECTED_FORK_REPLACEMENT_MEMORY_OWNER_FD" not in os.environ'],
+                instance=False)
+            output, error = ordinary.process.communicate(timeout=5)
+            self.assertEqual((ordinary.process.returncode, output, error), (0, b'', b''))
         finally:
             for pair in pairs:
                 for endpoint in pair:

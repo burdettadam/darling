@@ -677,6 +677,7 @@ class Actor:
                     'selected fork channels alias an existing capture channel')
             inherited += tuple(endpoint.fileno() for endpoint in selected_fork_sockets)
             environment = {**environment,
+                'DARLING_TEST_SELECTED_FORK_CHANNELS': '1',
                 'DARLING_SELECTED_FORK_INITIAL_MEMORY_OWNER_FD': str(selected_fork_sockets[0].fileno()),
                 'DARLING_SELECTED_FORK_REPLACEMENT_MEMORY_OWNER_FD': str(selected_fork_sockets[1].fileno())}
         # Reserve the event loop before a child can outlive failed setup.
