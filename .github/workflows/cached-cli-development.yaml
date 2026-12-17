@@ -12,6 +12,12 @@ on:
         required: true
         type: choice
         options: [preprocessed, direct]
+      generator:
+        description: CMake build generator (development feedback only)
+        default: make
+        required: true
+        type: choice
+        options: [make, ninja]
 
 permissions:
   contents: read
@@ -24,12 +30,14 @@ jobs:
       github.ref == 'refs/heads/work/sudo-managed-exec' &&
       (github.event_name == 'workflow_dispatch' ||
        contains(github.event.head_commit.message, '[ci cached-cli]') ||
-       contains(github.event.head_commit.message, '[ci cached-cli-direct]'))
+       contains(github.event.head_commit.message, '[ci cached-cli-direct]') ||
+       contains(github.event.head_commit.message, '[ci cached-cli-ninja]'))
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 60
     env:
       CACHE_MODE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.cache_mode == 'direct') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cached-cli-direct]'))) && 'direct' || 'preprocessed' }}
+      BUILD_GENERATOR: ${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cached-cli-ninja]'))) && 'ninja' || 'make' }}
     concurrency:
       group: cached-cli-${{ github.ref }}
       cancel-in-progress: false
@@ -51,6 +59,9 @@ jobs:
       # The upstream Dockerfile already orders base, tools, LLVM and package
       # dependencies by change frequency. Its context excludes Darling sources.
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Start dependency image timer
+        run: date +%s > "$RUNNER_TEMP/toolchain-image-start"
+
       - name: Restore or build the dependency image
         id: image
         env:
@@ -66,6 +77,14 @@ jobs:
           cache-from: type=gha,scope=burdettie-cli-toolchain-amd64-v1
           cache-to: type=gha,scope=burdettie-cli-toolchain-amd64-v1,mode=min,ignore-error=true
           provenance: false
+
+      - name: Record dependency image duration
+        id: image_time
+        run: |
+          set -euo pipefail
+          started=$(cat "$RUNNER_TEMP/toolchain-image-start")
+          [[ "$started" =~ ^[0-9]+$ ]]
+          echo "seconds=$(( $(date +%s) - started ))" >> "$GITHUB_OUTPUT"
 
       - name: Fingerprint dependency image
         id: toolchain
@@ -109,6 +128,7 @@ jobs:
           # The existing parallel recursive pulls then materialize every object
           # before any source verification or build starts.
           export GIT_LFS_SKIP_SMUDGE=1
+          source_started=$SECONDS
           checkout_started=$SECONDS
           python3 tools/configure-submodule-remotes.py
           git submodule init
@@ -138,12 +158,17 @@ jobs:
               if row.startswith(b"160000 "):
                   sys.stdout.buffer.write(row.split(b"\t", 1)[1] + b"\0")
           ' | xargs -0 -r -n 6 -P 4 bash -eu -c 'checkout_batch "$@"' checkout-batch
-          printf 'Git checkout seconds: %s\\n' "$((SECONDS - checkout_started))"
+          git_checkout_seconds=$((SECONDS - checkout_started))
+          printf 'Git checkout seconds: %s\\n' "$git_checkout_seconds"
+          printf '%s\\n' "$git_checkout_seconds" > "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds"
           unset GIT_LFS_SKIP_SMUDGE
           lfs_started=$SECONDS
           git lfs pull
           bash tools/upstream-sudo/pull-submodule-lfs.sh
-          printf 'LFS materialization seconds: %s\\n' "$((SECONDS - lfs_started))"
+          lfs_seconds=$((SECONDS - lfs_started))
+          printf 'LFS materialization seconds: %s\\n' "$lfs_seconds"
+          printf '%s\\n' "$lfs_seconds" > "$RUNNER_TEMP/cached-cli-build/lfs-seconds"
+          printf '%s\\n' "$((SECONDS - source_started))" > "$RUNNER_TEMP/cached-cli-build/source-total-seconds"
           git submodule status --recursive
           git diff --exit-code
           git diff --cached --exit-code
@@ -166,6 +191,7 @@ jobs:
             --mount "type=bind,source=$RUNNER_TEMP/cached-cli-build,target=/work" \
             --mount "type=bind,source=$RUNNER_TEMP/cached-cli-objects,target=/objects" \
             -e HOME=/tmp -e CCACHE_DIR=/objects -e CCACHE_CONFIGPATH=/tmp/cli-ccache.conf \
+            -e BUILD_GENERATOR="$BUILD_GENERATOR" \
             -e CCACHE_COMPILERCHECK=content -e "$cache_mode_env" -e CCACHE_MAXSIZE=2G \
             -w /src -i darling-cached-cli:local /bin/bash -se <<'CONTAINER'
           set -euo pipefail
@@ -173,6 +199,7 @@ jobs:
           ccache --zero-stats
           python3 -I -B - <<'PY'
           import importlib.util
+          import os
           from pathlib import Path
           import subprocess
 
@@ -183,6 +210,10 @@ jobs:
           config, _, _ = builder.build_profile(True, regular_file_read=True,
               directory_descriptions=True, directory_enumeration=True, path_queries=True,
               ordinary_replacement=True, ordinary_user_exec=True, sudo_version=True)
+          generator = os.environ.get('BUILD_GENERATOR', 'make')
+          assert generator in ('make', 'ninja')
+          if generator == 'ninja':
+              config[config.index('Unix Makefiles')] = 'Ninja'
           assert config.count('-DDARLING_NO_CCACHE=ON') == 1
           config = ['-DDARLING_NO_CCACHE=OFF' if arg == '-DDARLING_NO_CCACHE=ON' else arg
                     for arg in config]
@@ -221,6 +252,11 @@ jobs:
             echo '### Cached CLI development build'
             echo 'Feedback only. Run the uncached managed-exec VM for qualification.'
             printf 'Compiler cache mode: %s\\n' "$CACHE_MODE"
+            printf 'CMake generator: %s\\n' "$BUILD_GENERATOR"
+            printf 'Dependency image seconds: %s\\n' '${{ steps.image_time.outputs.seconds }}'
+            printf 'Git checkout seconds: %s\\n' "$(cat "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds")"
+            printf 'LFS materialization seconds: %s\\n' "$(cat "$RUNNER_TEMP/cached-cli-build/lfs-seconds")"
+            printf 'Source preparation seconds: %s\\n' "$(cat "$RUNNER_TEMP/cached-cli-build/source-total-seconds")"
             cat "$RUNNER_TEMP/cached-cli-build/build-seconds"
             echo 'Compiler cache counters:'
             echo '~~~'
