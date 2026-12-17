@@ -352,7 +352,8 @@ jobs:
             --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
             --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 \
             --startup-pipe-streams --regular-file-read --directory-descriptions \
-            --directory-enumeration --path-queries --ordinary-replacement \
+            --directory-enumeration --path-queries \
+            $([[ "$MANAGED_EXEC_PROFILE" == selected ]] || printf '%s' '--ordinary-replacement') \
             "${lifetime_options[@]}" </dev/null
 
       - name: Run native message queue contracts from the production build

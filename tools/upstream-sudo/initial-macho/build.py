@@ -79,7 +79,7 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
             type(ordinary_returning_exec) is bool and
             (not ordinary_returning_exec or (ordinary_replacement and not ordinary_replacement_closed_stderr and
                 not ordinary_context_lifecycle and not ordinary_inverse_lifetime and not ordinary_replacement_refusal)) and
-            type(selected_fork) is bool and (not selected_fork or (path_queries and ordinary_replacement and
+            type(selected_fork) is bool and (not selected_fork or (path_queries and not ordinary_replacement and
                 not ordinary_returning_exec and not ordinary_user_exec and not ordinary_context_lifecycle and
                 not ordinary_inverse_lifetime and not ordinary_replacement_refusal and not visudo_parser and
                 not sudo_version)) and
@@ -95,9 +95,6 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
             path_queries=path_queries)
         if ordinary_returning_exec or ordinary_user_exec:
             configuration += ('-DDSERVER_HOST_TESTS_IN_ALL=OFF', '-DDARLING_BUILD_MESSAGE_QUEUE_TESTS=ON')
-        if selected_fork:
-            configuration += ('-DDARLING_TEST_FORK_BIRTH=ON', '-DDARLING_TEST_SELECTED_FORK_CHANNELS=ON',
-                              '-DDARLING_SELECTED_FORK_BINDING_READY=ON')
         if visudo_parser or sudo_version:
             configuration = tuple('-DCOMPONENTS=cli' if item == '-DCOMPONENTS=core' else item
                                   for item in configuration) + ('-DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=ON',)
@@ -110,8 +107,11 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
     if path_queries:
         configuration, _, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
             directory_descriptions=directory_descriptions, directory_enumeration=directory_enumeration)
-        return (configuration + ('-DDARLING_TEST_PUBLIC_PATH_QUERIES=ON',), 'caller-path-queries',
-                defines + ('-DDARLING_POLICY_PUBLIC_PATH_QUERIES=1',))
+        selected_configuration = ('-DDARLING_TEST_FORK_BIRTH=ON', '-DDARLING_TEST_SELECTED_FORK_CHANNELS=ON',
+                                  '-DDARLING_SELECTED_FORK_BINDING_READY=ON') if selected_fork else ()
+        selected_define = ('-DDARLING_POLICY_SELECTED_FORK=1',) if selected_fork else ()
+        return (configuration + ('-DDARLING_TEST_PUBLIC_PATH_QUERIES=ON',) + selected_configuration,
+                'caller-path-queries', defines + ('-DDARLING_POLICY_PUBLIC_PATH_QUERIES=1',) + selected_define)
     if directory_enumeration:
         configuration, _, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
                                                   directory_descriptions=directory_descriptions)
