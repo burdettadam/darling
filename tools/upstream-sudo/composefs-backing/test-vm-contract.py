@@ -672,6 +672,8 @@ class ContractTests(unittest.TestCase):
         self.assertIn('steps.toolchain.outputs.preprocessed_prefix', cached)
         self.assertIn('steps.objects.outputs.cache-matched-key', cached)
         self.assertIn('if [[ "$CACHE_MODE" == direct && "$CACHE_MATCHED_KEY" == "$PREPROCESSED_PREFIX"* ]]; then', cached)
+        self.assertIn('if [[ "$CACHE_MODE" == direct ]]; then', cached)
+        self.assertIn('cache_hit_direct', cached)
         # Test the actual shell namespace selection, not a second model of it.
         start = cached.index('          case "$CACHE_MODE" in')
         stop = cached.index('          echo "prefix=$prefix" >> "$GITHUB_OUTPUT"', start)
