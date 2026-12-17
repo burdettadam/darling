@@ -695,14 +695,41 @@ class ContractTests(unittest.TestCase):
         self.assertIn("inputs.generator == 'ninja'", workflow)
         self.assertIn('    BUILD_GENERATOR: ${{', workflow)
         self.assertIn('            -e BUILD_GENERATOR="$BUILD_GENERATOR"', workflow)
-        self.assertIn("config = list(config)", workflow)
+        self.assertIn('config = list(config)', workflow)
         self.assertIn("config[config.index('Unix Makefiles')] = 'Ninja'", workflow)
         self.assertIn('ninja-build', dockerfile)
         for metric in ('Dependency image seconds:', 'Git checkout seconds:',
                        'LFS materialization seconds:', 'Source preparation seconds:'):
             self.assertIn(metric, workflow)
 
-        selected = re.search(r'^      BUILD_GENERATOR: \\${\\{ (.+) \\}\\}
+        selected = next(line for line in workflow.splitlines()
+                        if line.startswith('      BUILD_GENERATOR: '))
+        expression = selected.split('${{ ', 1)[1].rsplit(' }}', 1)[0]
+        expression = expression.replace('&&', ' and ').replace('||', ' or ')
+        for event, generator, message, expected in (
+                ('push', 'make', '[ci cached-cli]', 'make'),
+                ('push', 'make', '[ci cached-cli-direct]', 'make'),
+                ('push', 'make', '[ci cached-cli-ninja]', 'ninja'),
+                ('workflow_dispatch', 'make', '', 'make'),
+                ('workflow_dispatch', 'ninja', '', 'ninja')):
+            with self.subTest(event=event, generator=generator, message=message):
+                context = {'__builtins__': {},
+                    'contains': lambda value, fragment: fragment in value,
+                    'inputs': SimpleNamespace(generator=generator),
+                    'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
+                        head_commit=SimpleNamespace(message=message)))}
+                self.assertEqual(eval(expression, context), expected)
+
+        builder = api.load('cached_cli_ninja_config_test', HERE.parent / 'initial-macho' / 'build.py')
+        config, _, _ = builder.build_profile(True, regular_file_read=True,
+            directory_descriptions=True, directory_enumeration=True, path_queries=True,
+            ordinary_replacement=True, ordinary_user_exec=True, sudo_version=True)
+        self.assertIsInstance(config, tuple)
+        config = list(config)
+        config[config.index('Unix Makefiles')] = 'Ninja'
+        self.assertEqual(config[config.index('-G') + 1], 'Ninja')
+
+    def _managed_exec_case_summaries(self, cases, *, result_format=None, namespace_reaped=None,
                                    link_projection=None, submission_projection=None):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
         profile = ('returning' if result_format == 15 else 'refusal' if result_format == 14
