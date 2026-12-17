@@ -231,7 +231,8 @@ class InitialActor(startup.Actor):
 
 def validate_native(value, name, policy, memory, metadata, *, startup_streams=False, stream_output=None,
                     regular_file_read=False, file_output=None, directory_descriptions=False, directory_output=None,
-                    directory_enumeration=False, enumeration_output=None, path_queries=False, path_query_output=None):
+                    directory_enumeration=False, enumeration_output=None, path_queries=False, path_query_output=None,
+                    selected_fork=False):
     require(type(startup_streams) is bool and type(regular_file_read) is bool and
             type(directory_descriptions) is bool and type(directory_enumeration) is bool and type(path_queries) is bool and
             (not regular_file_read or startup_streams) and (not directory_descriptions or regular_file_read) and
@@ -258,7 +259,8 @@ def validate_native(value, name, policy, memory, metadata, *, startup_streams=Fa
     if startup_streams:
         validate_native_streams(value.get('startup_streams'), name, stream_output,
                                 regular_file_read=regular_file_read, directory_descriptions=directory_descriptions,
-                                directory_enumeration=directory_enumeration, path_queries=path_queries)
+                                directory_enumeration=directory_enumeration, path_queries=path_queries,
+                                selected_fork=selected_fork)
     else:
         require(stream_output is None, 'unrequested initial startup stream output')
     if regular_file_read:
@@ -286,7 +288,7 @@ def validate_native(value, name, policy, memory, metadata, *, startup_streams=Fa
 
 
 def validate_native_streams(value, name, stream_output, *, regular_file_read=False, directory_descriptions=False,
-                            directory_enumeration=False, path_queries=False):
+                            directory_enumeration=False, path_queries=False, selected_fork=False):
     flags = ('stdin_payload_sent', 'stdin_peer_closed', 'stdout_eof', 'stderr_eof')
     require(isinstance(value, dict) and set(value) == set(flags) |
             {'stdout_bytes', 'stderr_bytes', 'stdout_sha256', 'stderr_sha256', 'guest_contract_completed'} and
@@ -298,7 +300,8 @@ def validate_native_streams(value, name, stream_output, *, regular_file_read=Fal
                (FILES + '\n' if regular_file_read else '') +
                (DIRECTORIES + '\n' if directory_descriptions else '') +
                (ENUMERATION + '\n' if directory_enumeration else '') +
-               (PATH_QUERIES + '\n' if path_queries else '')).encode('ascii')
+               (PATH_QUERIES + '\n' if path_queries else '') +
+               ('MACH_SELECTED_FORK_DONE child=1 cwd=1 offset=1 metadata=1\n' if selected_fork else '')).encode('ascii')
               if name == 'signed' else b'')
     if name in contract.ORDINARY_CASES:
         stdout = ('\n'.join(replacement_output(name)) + '\n').encode('ascii')
@@ -1342,7 +1345,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                                               regular_file_read=files, file_output=file_output,
                                               directory_descriptions=directories, directory_output=directory_output,
                                               directory_enumeration=enumeration, enumeration_output=enumeration_output,
-                                              path_queries=paths, path_query_output=path_query_output)
+                                              path_queries=paths, path_query_output=path_query_output,
+                                              selected_fork=selected_fork)
         result.update(policy_output=policy, memory_output=memory, stat_output=metadata)
         if streams:
             result['stream_output'] = stream_output
