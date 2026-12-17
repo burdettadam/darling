@@ -10,6 +10,7 @@ from pathlib import Path
 import signal
 import stat
 import sys
+import socket
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -1824,6 +1825,31 @@ class AuthoredObjectPartition(unittest.TestCase):
         inputs[3][extra['path']] = extra['size']
         with self.assertRaisesRegex(ValueError, 'external object sharing partition differs'):
             self.partition(inputs)
+
+
+class SelectedForkActorHandoffTests(unittest.TestCase):
+    def test_exact_child_endpoints_reach_actor(self):
+        pairs = [socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET | socket.SOCK_CLOEXEC)
+                 for unused in range(2)]
+        try:
+            for pair in pairs:
+                for endpoint in pair:
+                    endpoint.setsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED, 1)
+            program = ('import os, socket; '
+                'keys=("DARLING_SELECTED_FORK_INITIAL_MEMORY_OWNER_FD", '
+                '"DARLING_SELECTED_FORK_REPLACEMENT_MEMORY_OWNER_FD"); '
+                'fds=[int(os.environ[k]) for k in keys]; '
+                'assert len(set(fds))==2; '
+                'assert all(socket.socket(fileno=fd).getsockopt(socket.SOL_SOCKET, socket.SO_TYPE)=='
+                'socket.SOCK_SEQPACKET for fd in fds)')
+            actor = api.Actor([sys.executable, '-c', program], instance=False,
+                              selected_fork_sockets=(pairs[0][1], pairs[1][1]))
+            output, error = actor.process.communicate(timeout=5)
+            self.assertEqual((actor.process.returncode, output, error), (0, b'', b''))
+        finally:
+            for pair in pairs:
+                for endpoint in pair:
+                    endpoint.close()
 
 
 if __name__ == '__main__':

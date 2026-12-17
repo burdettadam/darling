@@ -11,6 +11,7 @@ import importlib.util
 from pathlib import Path
 import shutil
 import signal
+import socket
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -1319,6 +1320,23 @@ class ActualServerEvidence(unittest.TestCase):
         value['prefix_cleanup']['exact_root_retired'] = False
         with self.assertRaises(ValueError):
             api.validate_result(value)
+
+
+class SelectedForkChannelTests(unittest.TestCase):
+    def test_fresh_typed_pairs_and_one_shot_retirement(self):
+        channels = api.SelectedForkChannels()
+        try:
+            children = channels.child_endpoints
+            self.assertEqual(len({s.fileno() for s in children}), 2)
+            self.assertTrue(all(s.getsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED) == 1
+                                and s.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) == socket.SOCK_SEQPACKET
+                                and not s.get_inheritable() for s in children))
+            self.assertNotEqual(channels.initial[0].fileno(), channels.replacement[0].fileno())
+            channels.retire_child_endpoints()
+            self.assertTrue(all(s.fileno() == -1 for s in children))
+            self.assertTrue(all(s.fileno() >= 0 for s in (channels.initial[0], channels.replacement[0])))
+        finally:
+            channels.close()
 
 
 if __name__ == '__main__':

@@ -628,7 +628,7 @@ class Actor:
     _stdout_eof = False
 
     def __init__(self, command, *, instance=True, memory_owner_socket=None, initial_image_memory=False,
-                 replacement_memory_socket=None):
+                 replacement_memory_socket=None, selected_fork_sockets=None):
         require(type(initial_image_memory) is bool and (not initial_image_memory or memory_owner_socket is not None),
                 'initial image memory requires its exact typed channel')
         require(replacement_memory_socket is None or initial_image_memory,
@@ -660,6 +660,25 @@ class Actor:
             inherited += (replacement_memory_socket.fileno(),)
             environment = {**environment,
                 'DARLING_REPLACEMENT_MEMORY_OWNER_FD': str(replacement_memory_socket.fileno())}
+        if selected_fork_sockets is not None:
+            require(type(selected_fork_sockets) is tuple and len(selected_fork_sockets) == 2,
+                    'selected fork requires two private child channels')
+            identities = []
+            for endpoint in selected_fork_sockets:
+                require(isinstance(endpoint, socket.socket) and endpoint.family == socket.AF_UNIX and
+                        endpoint.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) == socket.SOCK_SEQPACKET and
+                        endpoint.getsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED) == 1 and
+                        endpoint.fileno() > 2 and not os.get_inheritable(endpoint.fileno()),
+                        'selected fork channel is not a private typed socket')
+                state = os.fstat(endpoint.fileno())
+                identities.append((state.st_dev, state.st_ino))
+            require(identities[0] != identities[1] and
+                    not set(endpoint.fileno() for endpoint in selected_fork_sockets).intersection(inherited),
+                    'selected fork channels alias an existing capture channel')
+            inherited += tuple(endpoint.fileno() for endpoint in selected_fork_sockets)
+            environment = {**environment,
+                'DARLING_SELECTED_FORK_INITIAL_MEMORY_OWNER_FD': str(selected_fork_sockets[0].fileno()),
+                'DARLING_SELECTED_FORK_REPLACEMENT_MEMORY_OWNER_FD': str(selected_fork_sockets[1].fileno())}
         # Reserve the event loop before a child can outlive failed setup.
         self.selector = selectors.DefaultSelector()
         try:

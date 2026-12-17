@@ -317,6 +317,46 @@ class FixtureMemoryOwner:
             self.child.close()
 
 
+class SelectedForkChannels:
+    """One unused pair of supervisor endpoints for a selected guest child.
+
+    Provision before actor launch. The actor receives only child endpoints;
+    the supervisor retains service endpoints until an observed child binds
+    them. Channel creation alone never authorizes a capture or publication.
+    """
+    def __init__(self):
+        self.initial = self._pair()
+        try:
+            self.replacement = self._pair()
+        except BaseException:
+            for endpoint in self.initial:
+                endpoint.close()
+            raise
+        first = os.fstat(self.initial[1].fileno())
+        second = os.fstat(self.replacement[1].fileno())
+        require((first.st_dev, first.st_ino) != (second.st_dev, second.st_ino),
+                'selected fork channels must be distinct')
+
+    @staticmethod
+    def _pair():
+        pair = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET | socket.SOCK_CLOEXEC)
+        for endpoint in pair:
+            endpoint.setsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED, 1)
+        return pair
+
+    @property
+    def child_endpoints(self):
+        return self.initial[1], self.replacement[1]
+
+    def retire_child_endpoints(self):
+        self.initial[1].close()
+        self.replacement[1].close()
+
+    def close(self):
+        for endpoint in self.initial + self.replacement:
+            endpoint.close()
+
+
 class InitialImageMemoryOwner(FixtureMemoryOwner):
     """One source-bound post-exec initial image held at first native check-in."""
     def __init__(self, proc_root, uid, gid, source, expected):
