@@ -200,11 +200,38 @@ jobs:
             --mount "type=bind,source=$RUNNER_TEMP/cached-cli-objects,target=/objects" \
             -e HOME=/tmp -e CCACHE_DIR=/objects -e CCACHE_CONFIGPATH=/tmp/cli-ccache.conf \
             -e BUILD_GENERATOR="$BUILD_GENERATOR" \
+            -e CACHE_MODE="$CACHE_MODE" \
             -e CCACHE_COMPILERCHECK=content -e "$cache_mode_env" -e CCACHE_MAXSIZE=2G \
             -w /src -i darling-cached-cli:local /bin/bash -se <<'CONTAINER'
           set -euo pipefail
           touch "$CCACHE_CONFIGPATH"
           ccache --zero-stats
+          if [[ "$CACHE_MODE" == direct ]]; then
+            seed_probe_dir=$(mktemp -d)
+            mkdir -p "$seed_probe_dir/cache"
+            cat > "$seed_probe_dir/header.h" <<'HEADER'
+          #define SEED_VALUE 17
+          HEADER
+            cat > "$seed_probe_dir/source.c" <<'SOURCE'
+          #include "header.h"
+          int seed_value(void) { return SEED_VALUE; }
+          SOURCE
+            (
+              cd "$seed_probe_dir"
+              env -u CCACHE_DIRECT -u CCACHE_NODIRECT CCACHE_NODIRECT=1 \
+                CCACHE_DIR="$seed_probe_dir/cache" ccache clang -c source.c -o first.o
+              env -u CCACHE_DIRECT -u CCACHE_NODIRECT CCACHE_DIRECT=1 \
+                CCACHE_DIR="$seed_probe_dir/cache" ccache clang -c source.c -o seeded.o
+              CCACHE_DIR="$seed_probe_dir/cache" ccache --zero-stats
+              env -u CCACHE_NODIRECT CCACHE_DIRECT=1 \
+                CCACHE_DIR="$seed_probe_dir/cache" ccache clang -c source.c -o direct.o
+              CCACHE_DIR="$seed_probe_dir/cache" ccache --print-stats > stats
+              cat stats
+              awk '$1 == "cache_hit_direct" && $2 >= 1 { found=1 } END { exit !found }' stats
+            )
+            rm -rf "$seed_probe_dir"
+            echo 'Preprocessed cache seeding produced a direct-mode manifest'
+          fi
           configure_started=$SECONDS
           python3 -I -B - <<'PY'
           import importlib.util
