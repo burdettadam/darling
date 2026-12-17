@@ -1560,6 +1560,9 @@ int main(int argc, char** argv) {
                 const long descriptor = strtol(carrier, &end, 10);
                 require(!errno && end && !*end && descriptor > 2 && descriptor <= INT32_MAX &&
                     std::to_string(descriptor) == carrier, "canonical selected fork channel descriptor");
+                const int flags = fcntl(static_cast<int>(descriptor), F_GETFD);
+                require(flags >= 0 && fcntl(static_cast<int>(descriptor), F_SETFD, flags | FD_CLOEXEC) == 0,
+                    "selected fork channel returns to close-on-exec after startup inheritance");
                 selectedDescriptors.push_back(static_cast<int>(descriptor));
             }
         }
