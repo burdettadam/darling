@@ -213,6 +213,11 @@ override_dh_clean:
 	dh_clean -X.orig -X.bak -X~
 	rm -rf debbuild debbuild-native
 
+# Keep the guest's authored zoneinfo link identical to the metadata catalog.
+# dh_link otherwise rewrites the absolute host target relative to the guest tree.
+override_dh_link:
+	dh_link -Xzoneinfo
+
 override_dh_fixperms:
 	dh_fixperms -Xusr/bin/darling -Xusr/bin/darlingserver -Xusr/libexec/darling/usr/libexec/darling/mldr
 ifeq ($(DARLING_SUDO_PROVIDER),qualified-stage)

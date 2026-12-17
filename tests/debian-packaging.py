@@ -112,6 +112,20 @@ class Packaging(unittest.TestCase):
             self.assertEqual((package / 'DEBIAN' / name).read_bytes(),
                              (ROOT / ('debian/darling-core.' + name)).read_bytes())
 
+    def test_dh_link_preserves_guest_zoneinfo(self):
+        package = self.root / 'debian/darling-core'
+        zoneinfo = package / 'usr/libexec/darling/private/var/db/timezone/zoneinfo'
+        host_link = package / 'usr/lib/host-test-link'
+        zoneinfo.parent.mkdir(parents=True)
+        host_link.parent.mkdir(parents=True, exist_ok=True)
+        zoneinfo.symlink_to('/usr/share/zoneinfo')
+        host_link.symlink_to('/usr/share/host-test')
+
+        result = self.make('override_dh_link')
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual(os.readlink(zoneinfo), '/usr/share/zoneinfo')
+        self.assertEqual(os.readlink(host_link), '../share/host-test')
+
     def test_only_the_native_package_is_architecture_specific(self):
         packages = {}
         for stanza in (self.root / 'debian/control').read_text().split('\n\n'):
