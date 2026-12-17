@@ -218,16 +218,21 @@ jobs:
           SOURCE
             (
               cd "$seed_probe_dir"
+              # Seed only this scratch cache. The build cache stays revision-scoped.
+              export CCACHE_DIR="$seed_probe_dir/cache"
               env -u CCACHE_DIRECT -u CCACHE_NODIRECT CCACHE_NODIRECT=1 \
-                CCACHE_DIR="$seed_probe_dir/cache" ccache clang -c source.c -o first.o
+                ccache clang -c source.c -o first.o
+              ccache --zero-stats
               env -u CCACHE_DIRECT -u CCACHE_NODIRECT CCACHE_DIRECT=1 \
-                CCACHE_DIR="$seed_probe_dir/cache" ccache clang -c source.c -o seeded.o
-              CCACHE_DIR="$seed_probe_dir/cache" ccache --zero-stats
+                ccache clang -c source.c -o seeded.o
+              ccache --print-stats > stats
+              awk '$1 == "preprocessed_cache_hit" && $2 == 1 { found=1 } END { exit !found }' stats
+              ccache --zero-stats
               env -u CCACHE_NODIRECT CCACHE_DIRECT=1 \
-                CCACHE_DIR="$seed_probe_dir/cache" ccache clang -c source.c -o direct.o
-              CCACHE_DIR="$seed_probe_dir/cache" ccache --print-stats > stats
+                ccache clang -c source.c -o direct.o
+              ccache --print-stats > stats
               cat stats
-              awk '$1 == "cache_hit_direct" && $2 >= 1 { found=1 } END { exit !found }' stats
+              awk '$1 == "direct_cache_hit" && $2 == 1 { found=1 } END { exit !found }' stats
             )
             rm -rf "$seed_probe_dir"
             echo 'Preprocessed cache seeding produced a direct-mode manifest'

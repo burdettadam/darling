@@ -669,11 +669,21 @@ class ContractTests(unittest.TestCase):
         self.assertIn('preprocessed) cache_mode_env=CCACHE_NODIRECT=1', cached)
         self.assertIn('direct) cache_mode_env=CCACHE_DIRECT=1', cached)
         self.assertIn('if (( misses >= 64 )); then echo "save=true"', cached)
-        self.assertIn('steps.toolchain.outputs.preprocessed_prefix', cached)
-        self.assertIn('steps.objects.outputs.cache-matched-key', cached)
-        self.assertIn('if [[ "$CACHE_MODE" == direct && "$CACHE_MATCHED_KEY" == "$PREPROCESSED_PREFIX"* ]]; then', cached)
-        self.assertIn('if [[ "$CACHE_MODE" == direct ]]; then', cached)
-        self.assertIn('cache_hit_direct', cached)
+        # Only the selected namespace may be restored, even in direct mode.
+        prefix = '${{ steps.toolchain.outputs.prefix }}'
+        self.assertIn('key: ' + prefix + '${{ github.run_id }}-${{ github.run_attempt }}', cached)
+        restore = cached.split('restore-keys: |', 1)[1].split('\n      - name:', 1)[0]
+        self.assertEqual(restore.strip(), prefix)
+        self.assertIn('key: ${{ steps.objects.outputs.cache-primary-key }}', cached)
+        # Prove seeding in a scratch cache without importing another revision's manifests.
+        probe = cached.split('if [[ "$CACHE_MODE" == direct ]]; then', 1)[1].split('          fi', 1)[0]
+        offset = 0
+        for step in ('seed_probe_dir=$(mktemp -d)', 'export CCACHE_DIR="$seed_probe_dir/cache"',
+                     'CCACHE_NODIRECT=1', '-o first.o', 'ccache --zero-stats', 'CCACHE_DIRECT=1',
+                     '-o seeded.o', 'ccache --print-stats', '"preprocessed_cache_hit" && $2 == 1',
+                     'ccache --zero-stats', 'CCACHE_DIRECT=1', '-o direct.o', 'ccache --print-stats',
+                     '"direct_cache_hit" && $2 == 1'):
+            offset = probe.index(step, offset) + len(step)
         # Test the actual shell namespace selection, not a second model of it.
         start = cached.index('          case "$CACHE_MODE" in')
         stop = cached.index('          echo "prefix=$prefix" >> "$GITHUB_OUTPUT"', start)
