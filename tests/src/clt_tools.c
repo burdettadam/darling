@@ -83,6 +83,23 @@ int main(void)
 	check(code == 0 && strstr(out, "tool-ran arg") != NULL, "xcrun runs a tool found on PATH");
 	free(out);
 
+	char resolved[1024], expected[1026];
+	int pathResolved = realpath(path, resolved) != NULL;
+	check(pathResolved, "resolve test tool path");
+	if (pathResolved)
+	{
+		snprintf(expected, sizeof(expected), "%s\n", resolved);
+		snprintf(command, sizeof(command), "PATH=%s:$PATH %s --find xcrun-test-tool 2>&1", dir, xcrun);
+		out = run(command, &code);
+		check(code == 0 && strcmp(out, expected) == 0, "--find prints the tool path without running it");
+		free(out);
+
+		snprintf(command, sizeof(command), "PATH=%s:$PATH %s -f xcrun-test-tool 2>&1", dir, xcrun);
+		out = run(command, &code);
+		check(code == 0 && strcmp(out, expected) == 0, "-f prints the same tool path");
+		free(out);
+	}
+
 	unlink(path);
 	rmdir(dir);
 	printf(g_failures ? "FAILED\n" : "PASSED\n");
