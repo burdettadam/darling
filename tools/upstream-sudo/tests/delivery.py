@@ -174,6 +174,7 @@ class Delivery(unittest.TestCase):
         for name in ('usr/bin/sudo', 'usr/sbin/visudo'):
             self.write(self.stage, name, image('/usr/lib/libSystem.B.dylib'))
         (self.stage / 'usr/bin/sudo').chmod(0o4755)
+        (self.stage / 'usr/bin/sudoedit').symlink_to('sudo')
         (self.stage / 'usr/sbin/visudo').chmod(0o755)
         for name in ('etc/sudoers', 'etc/sudoers.dist'):
             self.write(self.stage, name, b'fixture policy\n', 0o440)
@@ -267,6 +268,45 @@ class Delivery(unittest.TestCase):
                 path.chmod(0o555)
                 self.assertIn(f'Unexpected staged mode for /{name}: 555', self.inspect()['blockers'])
                 path.chmod(0o644)
+
+    def test_signed_runtime_tools_and_library_require_executable_modes(self):
+        tools = ('usr/bin/cvtsudoers', 'usr/bin/sudoreplay', 'usr/sbin/sudo_logsrvd',
+                 'usr/sbin/sudo_sendlog')
+        library = 'usr/libexec/sudo/libsudo_util.0.dylib'
+        for name in tools:
+            self.write(self.stage, name, image('/usr/lib/libSystem.B.dylib'), 0o755)
+        self.write(self.stage, library, image('/usr/lib/libSystem.B.dylib', kind=6), 0o755)
+        (self.stage / 'usr/libexec/sudo/libsudo_util.dylib').symlink_to('libsudo_util.0.dylib')
+        self.receipt((*tools, library))
+        self.assertEqual(self.inspect()['blockers'], [])
+        for name in (*tools, library):
+            with self.subTest(name=name):
+                path = self.stage / name
+                path.chmod(0o644)
+                self.assertIn(f'Unexpected staged mode for /{name}: 644', self.inspect()['blockers'])
+                path.chmod(0o755)
+
+    def test_stage_aliases_must_match_the_installed_relative_targets(self):
+        library = 'usr/libexec/sudo/libsudo_util.0.dylib'
+        self.write(self.stage, library, image('/usr/lib/libSystem.B.dylib', kind=6), 0o755)
+        self.receipt([library])
+        self.write(self.stage, 'usr/share/man/man8/sudo.8', b'manual')
+        (self.stage / 'usr/bin/sudoedit').unlink()
+        for name, target in (('usr/bin/sudoedit', 'sudo'),
+                             ('usr/libexec/sudo/libsudo_util.dylib', 'libsudo_util.0.dylib'),
+                             ('usr/share/man/man8/sudoedit.8', 'sudo.8')):
+            with self.subTest(name=name):
+                path = self.stage / name
+                message = f'Unexpected staged link for /{name}'
+                self.assertIn(message, self.inspect()['blockers'])
+                path.symlink_to('./' + target)
+                self.assertIn(message, self.inspect()['blockers'])
+                path.unlink()
+                path.symlink_to(target)
+                self.assertNotIn(message, self.inspect()['blockers'])
+        self.assertEqual(self.inspect()['blockers'], [])
+        (self.stage / 'usr/share/man/man8/sudo.8').unlink()
+        self.assertIn('Unexpected staged link for /usr/share/man/man8/sudoedit.8', self.inspect()['blockers'])
 
     def test_visudo_requires_the_declared_executable_mode(self):
         (self.stage / 'usr/sbin/visudo').chmod(0o644)

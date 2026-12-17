@@ -255,15 +255,27 @@ def inspect(stage, runtime, build, services):
     for name in REQUIRED_FILES:
         if files.get(name, {}).get('kind') != 'file':
             blockers.append(f'Missing system-layout regular file: /{name}')
-    # The signing receipt covers bytes. Check the module and libtool data
-    # modes declared by darling_declare_sudo_runtime_metadata separately.
-    expected_modes = {'usr/bin/sudo': 0o4755, 'usr/sbin/visudo': 0o755, 'etc/sudoers': 0o440}
+    # Signing covers image bytes, not the modes or literal link targets
+    # declared by darling_runtime_file_metadata.cmake.
+    expected_modes = {'usr/bin/sudo': 0o4755, 'etc/sudoers': 0o440}
+    for name in ('usr/bin/cvtsudoers', 'usr/bin/sudoreplay', 'usr/sbin/visudo',
+                 'usr/sbin/sudo_logsrvd', 'usr/sbin/sudo_sendlog', 'usr/libexec/sudo/libsudo_util.0.dylib'):
+        expected_modes[name] = 0o755
     for name in files:
         if name.rpartition('/')[0] == 'usr/libexec/sudo' and name.endswith(('.so', '.la')):
             expected_modes[name] = 0o644
     for name, expected_mode in expected_modes.items():
         if name in files and files[name]['mode'] != expected_mode:
             blockers.append(f'Unexpected staged mode for /{name}: {files[name]["mode"]:o}')
+    for name, target in (('usr/bin/sudoedit', 'sudo'),
+                         ('usr/libexec/sudo/libsudo_util.dylib', 'libsudo_util.0.dylib'),
+                         ('usr/share/man/man8/sudoedit.8', 'sudo.8')):
+        source = str(PurePosixPath(name).with_name(target))
+        if name not in files and source not in files:
+            continue
+        if (files.get(source, {}).get('kind') != 'file' or
+                files.get(name) != {'kind': 'symlink', 'mode': 0o777, 'target': target}):
+            blockers.append(f'Unexpected staged link for /{name}')
     # Match the system-layout directory declared in darling_runtime_file_metadata.cmake.
     if files.get('etc/sudoers.d') != {'kind': 'directory', 'mode': 0o750}:
         blockers.append('Expected staged directory /etc/sudoers.d with mode 0750')
