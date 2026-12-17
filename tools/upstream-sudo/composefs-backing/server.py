@@ -1249,7 +1249,7 @@ def cleanup_prefix(path, pin, uid, gid):
     mount = native.mount_id(pin)
     rows, diagnostic = [], None
     directories = {'mount', 'upper', 'work', 'work/work',
-                   'upper/private', 'upper/private/var', 'upper/private/var/log'}
+                   'upper/private', 'upper/private/tmp', 'upper/private/var', 'upper/private/var/log'}
     def visit(fd, prefix):
         nonlocal diagnostic
         require(prefix.count('/') <= 3 and native.mount_id(fd) == mount,

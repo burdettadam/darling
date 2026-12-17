@@ -2138,11 +2138,11 @@ static int selected_fork_command(void)
     int fd = -1, status = 0;
     pid_t child = -1;
     const char *failure = NULL;
-    if (!getcwd(parent_cwd, sizeof(parent_cwd)) || (fd = mkstemp(name)) < 0 ||
-            unlink(name) != 0 || write(fd, "AB", 2) != 2 || lseek(fd, 0, SEEK_SET) != 0 ||
-            fstat(fd, &before) != 0) {
-        failure = "prepare inherited file";
-        goto done;
+    if (!getcwd(parent_cwd, sizeof(parent_cwd))) { failure = "getcwd before fork"; goto done; }
+    if ((fd = mkstemp(name)) < 0) { failure = "create guest temporary file"; goto done; }
+    if (unlink(name) != 0) { failure = "unlink guest temporary file"; goto done; }
+    if (write(fd, "AB", 2) != 2 || lseek(fd, 0, SEEK_SET) != 0 || fstat(fd, &before) != 0) {
+        failure = "prepare inherited file"; goto done;
     }
     child = fork();
     if (child < 0) { failure = "fork"; goto done; }

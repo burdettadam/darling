@@ -161,8 +161,10 @@ class AuthoredPolicy(unittest.TestCase):
                     authority=True, regular_file_read=True, directory_enumeration=True, path_queries=True)
                 self.assertEqual(actual_contents, contents)
                 self.assertEqual(selected['regular_aliases'], baseline['regular_aliases'])
-                self.assertEqual(set(actual) - set(expected), {'path-query-dangling'})
-                self.assertEqual(len(selected['entries']), len(baseline['entries']) + 1)
+                self.assertEqual(set(actual) - set(expected), {'path-query-dangling', 'private/tmp', 'tmp'})
+                self.assertEqual(len(selected['entries']), len(baseline['entries']) + 3)
+                self.assertEqual(actual['private/tmp']['guest_mode'], '1777')
+                self.assertEqual(actual['tmp']['target'], 'private/tmp')
                 for index, values in enumerate(((501, 999, '0400'), (502, 999, '0400'),
                         (999, 504, '0040'), (999, 505, '0040'), (999, 503, '0040'))):
                     path = fixture.ENUMERATION_ROOT + '/' + fixture.enumeration_name(index)

@@ -135,6 +135,14 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
         enumeration_inputs(catalogs, contents, expected)
     if path_queries:
         path_query_inputs(catalogs, expected)
+        # Match the installed Darling guest's /tmp -> /private/tmp layout.
+        # The selected fork probe needs an ordinary writable guest file.
+        catalogs['core'].extend((shared.spec.entry('private/tmp', 'directory', 0, 0, '1777'),
+                                 shared.spec.entry('tmp', 'symlink', 0, 0, '0777', target='private/tmp')))
+        expected['private/tmp'] = {'type': 'directory', 'guest_uid': 0, 'guest_gid': 0,
+                                   'guest_mode': '1777', 'native_mode': '0555'}
+        expected['tmp'] = {'type': 'symlink', 'guest_uid': 0, 'guest_gid': 0,
+                           'guest_mode': '0777', 'native_mode': '0777', 'target': 'private/tmp'}
     require(type(visudo_parser) is bool and type(sudo_version) is bool and not (visudo_parser and sudo_version),
             'select only one upstream program')
     upstream = visudo_parser or sudo_version
