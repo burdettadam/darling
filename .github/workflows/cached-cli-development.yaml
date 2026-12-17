@@ -159,19 +159,19 @@ jobs:
                   sys.stdout.buffer.write(row.split(b"\t", 1)[1] + b"\0")
           ' | xargs -0 -r -n 6 -P 4 bash -eu -c 'checkout_batch "$@"' checkout-batch
           git_checkout_seconds=$((SECONDS - checkout_started))
-          printf 'Git checkout seconds: %s\\n' "$git_checkout_seconds"
-          printf '%s\\n' "$git_checkout_seconds" > "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds"
+          printf 'Git checkout seconds: %s\n' "$git_checkout_seconds"
+          printf '%s\n' "$git_checkout_seconds" > "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds"
           unset GIT_LFS_SKIP_SMUDGE
           lfs_started=$SECONDS
           git lfs pull
           bash tools/upstream-sudo/pull-submodule-lfs.sh
           lfs_seconds=$((SECONDS - lfs_started))
-          printf 'LFS materialization seconds: %s\\n' "$lfs_seconds"
-          printf '%s\\n' "$lfs_seconds" > "$RUNNER_TEMP/cached-cli-build/lfs-seconds"
+          printf 'LFS materialization seconds: %s\n' "$lfs_seconds"
+          printf '%s\n' "$lfs_seconds" > "$RUNNER_TEMP/cached-cli-build/lfs-seconds"
           git submodule status --recursive
           git diff --exit-code
           git diff --cached --exit-code
-          printf '%s\\n' "$((SECONDS - source_started))" > "$RUNNER_TEMP/cached-cli-build/source-total-seconds"
+          printf '%s\n' "$((SECONDS - source_started))" > "$RUNNER_TEMP/cached-cli-build/source-total-seconds"
 
       - name: Check cached CLI workflow contracts
         timeout-minutes: 3
@@ -260,12 +260,12 @@ jobs:
           {
             echo '### Cached CLI development build'
             echo 'Feedback only. Run the uncached managed-exec VM for qualification.'
-            printf 'Compiler cache mode: %s\\n' "$CACHE_MODE"
-            printf 'CMake generator: %s\\n' "$BUILD_GENERATOR"
-            printf 'Dependency image seconds: %s\\n' '${{ steps.image_time.outputs.seconds }}'
-            printf 'Git checkout seconds: %s\\n' "$(cat "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds")"
-            printf 'LFS materialization seconds: %s\\n' "$(cat "$RUNNER_TEMP/cached-cli-build/lfs-seconds")"
-            printf 'Source preparation seconds: %s\\n' "$(cat "$RUNNER_TEMP/cached-cli-build/source-total-seconds")"
+            printf 'Compiler cache mode: %s\n' "$CACHE_MODE"
+            printf 'CMake generator: %s\n' "$BUILD_GENERATOR"
+            printf 'Dependency image seconds: %s\n' '${{ steps.image_time.outputs.seconds }}'
+            printf 'Git checkout seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds")"
+            printf 'LFS materialization seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/lfs-seconds")"
+            printf 'Source preparation seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/source-total-seconds")"
             cat "$RUNNER_TEMP/cached-cli-build/build-seconds"
             echo 'Compiler cache counters:'
             echo '~~~'
