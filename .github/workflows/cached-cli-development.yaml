@@ -205,6 +205,7 @@ jobs:
           set -euo pipefail
           touch "$CCACHE_CONFIGPATH"
           ccache --zero-stats
+          configure_started=$SECONDS
           python3 -I -B - <<'PY'
           import importlib.util
           import os
@@ -228,6 +229,7 @@ jobs:
                     for arg in config]
           subprocess.run(['cmake', '-S', '/src', '-B', '/work/build', *config], check=True)
           PY
+          printf '%s\n' "$((SECONDS - configure_started))" | tee /work/configure-seconds
           grep -Fx 'DARLING_SUDO_PROVIDER:STRING=shim' /work/build/CMakeCache.txt
           grep -Fx 'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' /work/build/CMakeCache.txt
           start=$SECONDS
@@ -239,6 +241,7 @@ jobs:
           ccache --show-stats --verbose
           ccache --print-stats > /work/cache-stats
           ccache --cleanup
+          post_build_started=$SECONDS
           DESTDIR=/work/stage cmake --install /work/build >/work/install.log 2>&1 || {
             tail -c 65536 /work/install.log
             exit 1
@@ -254,6 +257,7 @@ jobs:
             ctest --test-dir /work/build --no-tests=error --output-on-failure --timeout 30 \
               -R "^darlingserver_${topic}$"
           done
+          printf '%s\n' "$((SECONDS - post_build_started))" | tee /work/post-build-seconds
           CONTAINER
           git diff --exit-code
           git diff --cached --exit-code
@@ -263,6 +267,8 @@ jobs:
             printf 'Compiler cache mode: %s\n' "$CACHE_MODE"
             printf 'CMake generator: %s\n' "$BUILD_GENERATOR"
             printf 'Dependency image seconds: %s\n' '${{ steps.image_time.outputs.seconds }}'
+            printf 'CMake configure seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/configure-seconds")"
+            printf 'Install and contract seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/post-build-seconds")"
             printf 'Git checkout seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds")"
             printf 'LFS materialization seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/lfs-seconds")"
             printf 'Source preparation seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/source-total-seconds")"
