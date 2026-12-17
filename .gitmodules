@@ -57,7 +57,7 @@
 	url = ../bomutils.git
 [submodule "src/external/installer"]
 	path = src/external/installer
-	url = ../darling-installer.git
+	url = https://github.com/burdettadam/darling-installer.git
 [submodule "src/external/liblzma"]
 	path = src/external/liblzma
 	url = https://github.com/burdettadam/darling-liblzma.git
