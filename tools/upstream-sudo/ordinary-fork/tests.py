@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Host controls for the ordinary fork diagnostic, never guest evidence."""
+import hashlib
+import io
 from pathlib import Path
+import tempfile
 import runpy
 import unittest
 
 HERE = Path(__file__).resolve().parent
 validate = runpy.run_path(str(HERE / 'run.py'))['validate']
+report = runpy.run_path(str(HERE / 'failure.py'))['report']
 BOOT = {'exit_code': 0, 'process_reaped': True}
 DIGEST = 'e' * 64
 ROWS = ['FORK_BOOT 7.3.7-070307-generic', 'FORK_IMAGES ' + DIGEST, 'FORK_IDENTITY_COMPLETE',
@@ -37,6 +41,29 @@ class ForkTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate(BOOT | change, serial(ROWS), DIGEST)
 
+    def test_complete_failed_build_and_explicit_overflow(self):
+        # Parallel make can continue long after another target failed.
+        raw = (b'first.cpp:18:2: error: early compiler failure\n::error::literal build output\n'
+               + b'other successful compilation\n' * 1800 + b'gmake: *** [Makefile:146: all] Error 2\n')
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'build.log'
+            path.write_bytes(raw)
+            for limit, status in ((len(raw), 0), (16384, 1)):
+                with self.subTest(limit=limit):
+                    output = io.BytesIO()
+                    self.assertEqual(report(path, output, limit), status)
+                    body = output.getvalue()
+                    token = body.splitlines()[1].removeprefix(b'::stop-commands::')
+                    self.assertRegex(token, rb'^[0-9a-f]{32}$')
+                    self.assertTrue(body.endswith(b'::' + token + b'::\n::endgroup::\n'))
+                    self.assertIn(b'early compiler failure', body)
+                    if status:
+                        self.assertIn(b'FORK_BUILD_TRUNCATED', body)
+                        self.assertNotIn(b'FORK_BUILD_END', body)
+                    else:
+                        header = f'FORK_BUILD_BEGIN bytes={len(raw)} sha256={hashlib.sha256(raw).hexdigest()}\n'
+                        self.assertIn(header.encode() + raw + b'\nFORK_BUILD_END\n', body)
+
     def test_focused_workflow(self):
         workflow = (HERE.parents[2] / '.github/workflows/managed-exec-validation.yaml').read_text()
         self.assertEqual(workflow.count("        if: matrix.profile == 'fork'\n"), 1)
@@ -44,7 +71,8 @@ class ForkTest(unittest.TestCase):
         self.assertIn("        if: always() && matrix.profile != 'fork'", workflow)
         self.assertIn('bash tools/upstream-sudo/ordinary-fork/build.sh', workflow)
         build = (HERE / 'build.sh').read_text()
-        for marker in ('DARLING_TEST_ORDINARY_FORK_OPERATIONS:BOOL=ON', 'DARLING_SUDO_PROVIDER:STRING=shim',
+        for marker in ('-DCOMPONENTS=cli -DDARLING_ARCHS=x86_64', 'trap report_failure EXIT',
+                       'ordinary-fork/failure.py', 'DARLING_TEST_ORDINARY_FORK_OPERATIONS:BOOL=ON', 'DARLING_SUDO_PROVIDER:STRING=shim',
                        'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF',
                        'cmp "$build/src/startup/mldr/mldr"', 'git rev-parse HEAD:src/external/$module'):
             self.assertIn(marker, build)

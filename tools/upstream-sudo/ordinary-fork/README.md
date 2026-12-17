@@ -6,7 +6,7 @@ branch can also request it with `[ci ordinary-fork]`. The job requires
 the usual CI environment approval. It adds Ubuntu's `busybox-static` and
 `cpio` to the existing managed VM dependencies for a minimal initramfs.
 
-The workflow builds the normal CLI from the checked-out pins with
+The workflow builds the x86_64 CLI from the checked-out pins with
 `DARLING_TEST_ORDINARY_FORK_OPERATIONS=ON`. It checks the launcher, both
 loader installations, Server and guest inputs in a networkless VM.
 The ordinary UID 1000 shell starts four batches of eight children.
@@ -17,3 +17,9 @@ replacement qualification remain unchanged.
 
 Run `python3 -I -B tools/upstream-sudo/ordinary-fork/tests.py` for host
 receipt controls. Host tests alone cannot produce the guest report.
+
+On a configure, build or install failure, the job prints the existing
+compiler and linker error windows followed by the transcript between
+`FORK_BUILD_BEGIN` and `FORK_BUILD_END`. The header records the original
+byte count and SHA-256. Above 32 MiB, `FORK_BUILD_TRUNCATED` and a workflow
+error identify incomplete transport. The original build failure is retained.

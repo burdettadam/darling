@@ -18,9 +18,24 @@ verify_source() {
 }
 verify_source
 build="$work/build"
-trap 'rc=$?; if (( rc )); then tail -c 16384 "$work/build.log" || :; fi' EXIT
-cmake -S . -B "$build" -DCMAKE_INSTALL_PREFIX=/usr -DDARLING_TEST_ORDINARY_FORK_OPERATIONS=ON \
-    -DDARLING_NO_CCACHE=ON -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF >"$work/build.log" 2>&1
+report_failure() {
+    local rc=$?
+    trap - EXIT
+    if (( rc )); then
+        python3 -I -B tools/upstream-sudo/ordinary-fork/failure.py "$work/build.log" ||
+            echo "::error::Incomplete ordinary CLI build log transport"
+    fi
+    exit "$rc"
+}
+trap report_failure EXIT
+# Fresh CMake defaults select stock (including GUI) and both Intel slices.
+# Match the ordinary x86_64 CLI installation used in the guest control.
+cmake -S . -B "$build" -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
+    -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=ON \
+    -DDARLING_TEST_ORDINARY_FORK_OPERATIONS=ON -DDARLING_NO_CCACHE=ON \
+    -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF >"$work/build.log" 2>&1
+grep -Fx 'COMPONENTS:STRING=cli' "$build/CMakeCache.txt"
+grep -Fx 'DARLING_ARCHS:STRING=x86_64' "$build/CMakeCache.txt"
 grep -Fx 'DARLING_TEST_ORDINARY_FORK_OPERATIONS:BOOL=ON' "$build/CMakeCache.txt"
 grep -Fx 'DARLING_SUDO_PROVIDER:STRING=shim' "$build/CMakeCache.txt"
 grep -Fx 'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' "$build/CMakeCache.txt"
