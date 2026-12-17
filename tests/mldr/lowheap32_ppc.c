@@ -66,6 +66,8 @@ int __mldr_create_process_lifetime_pipe(int* fds) { (void)fds; return -1; }
 void __mldr_close_process_lifetime_pipe(int fd) { (void)fd; }
 int __mldr_inherited_nofile_limit(unsigned int limits[2]) { (void)limits; return -1; }
 int __mldr_native_fork(void) { return -1; }
+int __mldr_native_fork_with_child_handle(int* parent_channel) { (void)parent_channel; return -1; }
+int __mldr_native_fork_child_pidfd(int parent_channel) { (void)parent_channel; return -1; }
 void __mldr_socket_bitmap_postfork_child(void) {}
 const char* __mldr_selected_runtime_root(void) { return NULL; }
 
