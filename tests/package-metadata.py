@@ -200,6 +200,27 @@ class PackageMetadata(unittest.TestCase):
             self.finalize()
         self.assert_no_records()
 
+    def test_zoneinfo_repair_preserves_unexpected_and_untrusted_links(self):
+        relative = 'private/var/db/timezone/zoneinfo'
+        link = self.lower / relative
+        link.parent.mkdir(parents=True)
+        self.write_catalog('core', self.core_entries + [
+            self.entry(relative, 'symlink', target='/usr/share/zoneinfo',
+                       uid=0, gid=0, mode='0777')])
+        old_target = '../../../../../../share/zoneinfo'
+        for action, target, message in (
+                ('configure', '/some/other/target', 'different installed symlink target'),
+                ('triggered', old_target, 'different installed symlink target'),
+                ('configure', old_target, 'requires protected installation directories')):
+            with self.subTest(action=action, target=target):
+                link.symlink_to(target)
+                result = self.run_script('darling-core.postinst', action)
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+                self.assertIn(message, result.stderr)
+                self.assertEqual(os.readlink(link), target)
+                self.assert_no_records()
+                link.unlink()
+
     def test_manifest_symlinks_preserve_referent(self):
         for name in (GENERATION, PAYLOADS):
             with self.subTest(name=name):

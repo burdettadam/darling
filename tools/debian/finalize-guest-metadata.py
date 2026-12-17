@@ -13,6 +13,7 @@ import fcntl
 import hashlib
 import importlib.util
 import os
+import secrets
 from pathlib import Path
 import stat
 import sys
@@ -30,12 +31,19 @@ def load_producer():
 
 
 @contextmanager
-def directory(producer, path, readable=False):
+def directory(producer, path, readable=False, *, trusted=False):
     producer.require(os.path.isabs(path) and os.path.normpath(path) == path and
                      len(path) <= 4095 and len(path.split('/')) <= 65,
                      'installation path must be canonical and absolute')
     descriptor = os.open('/', producer.PATH_FLAGS)
     try:
+        def check_owner():
+            info = os.fstat(descriptor)
+            producer.require(info.st_uid == 0 and not info.st_mode & 0o022,
+                             'zoneinfo migration requires protected installation directories')
+
+        if trusted:
+            check_owner()
         parts = path.split('/')[1:]
         if not parts or parts == ['']:
             if readable:
@@ -51,6 +59,8 @@ def directory(producer, path, readable=False):
                 replacement = os.open(part, flags, dir_fd=descriptor)
                 os.close(descriptor)
                 descriptor = replacement
+                if trusted:
+                    check_owner()
         yield descriptor
     finally:
         os.close(descriptor)
@@ -92,7 +102,56 @@ def validate_nonfiles(producer, lower, entries):
                     path + ' changed its installed name while checking')
 
 
-def finalize(prefix, producer=None):
+ZONEINFO = 'private/var/db/timezone/zoneinfo'
+ZONEINFO_TARGET = '/usr/share/zoneinfo'
+LEGACY_ZONEINFO_TARGET = '../../../../../../share/zoneinfo'
+
+
+def repair_zoneinfo(producer, lower_path, lower, entries):
+    # dpkg can retain the older dh_link spelling during an upgrade. Only repair
+    # that exact packaged link, and keep the normal literal-target validation.
+    declaration = entries.get(ZONEINFO)
+    if (declaration is None or declaration['type'] != 'symlink' or
+            declaration['target'] != ZONEINFO_TARGET or
+            (declaration['uid'], declaration['gid']) != (0, 0)):
+        return
+    with producer.physical_parent(lower, ZONEINFO) as (parent, leaf):
+        current = os.stat(leaf, dir_fd=parent, follow_symlinks=False)
+        if (not stat.S_ISLNK(current.st_mode) or
+                os.readlink(leaf, dir_fd=parent) != LEGACY_ZONEINFO_TARGET):
+            return
+        parent_before = os.fstat(parent)
+        parent_path = lower_path + '/' + ZONEINFO.rsplit('/', 1)[0]
+        with directory(producer, parent_path, trusted=True) as checked_parent:
+            parent_checked = os.fstat(checked_parent)
+            producer.require((parent_checked.st_dev, parent_checked.st_ino) ==
+                             (parent_before.st_dev, parent_before.st_ino),
+                             'zoneinfo installation directory changed before migration')
+            with producer.opened(leaf, os.O_PATH | os.O_NOFOLLOW | os.O_CLOEXEC,
+                                 parent=checked_parent) as descriptor:
+                before = os.fstat(descriptor)
+                producer.require(stat.S_ISLNK(before.st_mode) and before.st_uid == 0 and
+                                 before.st_gid == 0 and
+                                 os.readlink('', dir_fd=descriptor) == LEGACY_ZONEINFO_TARGET,
+                                 'zoneinfo migration requires the old package link')
+                pending = '.zoneinfo-' + secrets.token_hex(16)
+                os.symlink(ZONEINFO_TARGET, pending, dir_fd=checked_parent)
+                try:
+                    new_link = os.stat(pending, dir_fd=checked_parent, follow_symlinks=False)
+                    producer.require((new_link.st_uid, new_link.st_gid) == (before.st_uid, before.st_gid),
+                                     'zoneinfo migration cannot preserve link ownership')
+                    producer.require(producer.observation(before) == producer.observation(
+                        os.stat(leaf, dir_fd=checked_parent, follow_symlinks=False)),
+                        'zoneinfo link changed before migration')
+                    os.replace(pending, leaf, src_dir_fd=checked_parent, dst_dir_fd=checked_parent)
+                finally:
+                    try:
+                        os.unlink(pending, dir_fd=checked_parent)
+                    except FileNotFoundError:
+                        pass
+
+
+def finalize(prefix, producer=None, *, repair_legacy_zoneinfo=False):
     producer = load_producer() if producer is None else producer
     producer.require(os.path.isabs(prefix) and os.path.normpath(prefix) == prefix,
                      'installation prefix must be canonical and absolute')
@@ -111,6 +170,8 @@ def finalize(prefix, producer=None):
         producer.manifest_entries(generation)
         expected = hashlib.sha256(generation).hexdigest()
         with directory(producer, lower_path) as lower:
+            if repair_legacy_zoneinfo:
+                repair_zoneinfo(producer, lower_path, lower, entries)
             validate_nonfiles(producer, lower, entries)
             producer.require(installed_catalogs(producer, catalog) == catalogs,
                              'installed catalog set changed before finalization')
@@ -137,10 +198,11 @@ def finalize(prefix, producer=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--prefix', default='/usr')
+    parser.add_argument('--repair-legacy-zoneinfo', action='store_true')
     args = parser.parse_args()
     sys.dont_write_bytecode = True
     try:
-        result = finalize(args.prefix)
+        result = finalize(args.prefix, repair_legacy_zoneinfo=args.repair_legacy_zoneinfo)
     except (OSError, ValueError, UnicodeError, RecursionError) as error:
         print('Darling package metadata: ' + str(error), file=sys.stderr)
         return 1

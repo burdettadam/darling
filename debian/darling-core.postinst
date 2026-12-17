@@ -7,7 +7,11 @@ darling_root=${darling_root%/}
 bash "$darling_root/usr/lib/darling/shutdown-user.sh" "$darling_root/usr"
 
 case "$1" in
-    configure|triggered)
+    configure)
+        /usr/bin/python3 -I "$darling_root/usr/lib/darling/finalize-guest-metadata.py" \
+            --prefix "$darling_root/usr" --repair-legacy-zoneinfo
+        ;;
+    triggered)
         /usr/bin/python3 -I "$darling_root/usr/lib/darling/finalize-guest-metadata.py" \
             --prefix "$darling_root/usr"
         ;;
