@@ -69,6 +69,16 @@ add_subdirectory("${DARLING_CHECKOUT}/src/external/bootstrap_cmds" src/external/
 
 get_target_property(production_sources darlingserver SOURCES)
 list(LENGTH production_sources production_source_count)
+# SOURCES retains the conditional birth observer expression even when it
+# evaluates to no translation unit. The command gate below counts only real
+# compiler entries, so the reported target count must use the same membership.
+if(NOT DARLING_TEST_FORK_BIRTH)
+    list(FIND production_sources
+        "$<$<BOOL:${DARLING_TEST_FORK_BIRTH}>:src/native-fork-birth.cpp>" inactive_birth_source)
+    if(NOT inactive_birth_source EQUAL -1)
+        math(EXPR production_source_count "${production_source_count} - 1")
+    endif()
+endif()
 set(fixture_sources)
 set(excluded_main 0)
 foreach(source IN LISTS production_sources)
