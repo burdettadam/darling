@@ -168,6 +168,16 @@ static void test_failure(void)
 		int channel = 42;
 		if (__mldr_native_fork_with_child_handle(&channel) != -EAGAIN || channel != -1)
 			_exit(1);
+		int initial[2], replacement[2];
+		if (socketpair(AF_UNIX, SOCK_SEQPACKET, 0, initial) ||
+				socketpair(AF_UNIX, SOCK_SEQPACKET, 0, replacement))
+			_exit(1);
+		channel = 42;
+		if (__mldr_native_fork_with_child_resources(&channel, initial[1], replacement[1]) != -EAGAIN ||
+				channel != -1 || fcntl(initial[1], F_GETFD) != -1 || errno != EBADF ||
+				fcntl(replacement[1], F_GETFD) != -1 || errno != EBADF)
+			_exit(1);
+		close(initial[0]); close(replacement[0]);
 		_exit(thread_resets == 0 && bitmap_unlocked() ? 0 : 1);
 	}
 
@@ -453,6 +463,13 @@ static void test_ptracer(void)
 
 int main(void)
 {
+	int invalid[2];
+	if (socketpair(AF_UNIX, SOCK_SEQPACKET, 0, invalid)) fail("invalid argument pair");
+	if (__mldr_native_fork_with_child_resources(NULL, invalid[0], invalid[1]) != -EINVAL ||
+			__mldr_native_fork_with_child_resources(&invalid[0], invalid[1], invalid[1]) != -EINVAL ||
+			fcntl(invalid[0], F_GETFD) < 0 || fcntl(invalid[1], F_GETFD) < 0)
+		fail("invalid resource ownership");
+	close(invalid[0]); close(invalid[1]);
 	int initial[2], replacement[2], channel = -1;
 	if (socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, initial) ||
 			socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, replacement))
