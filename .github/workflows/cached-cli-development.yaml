@@ -212,6 +212,7 @@ jobs:
               ordinary_replacement=True, ordinary_user_exec=True, sudo_version=True)
           generator = os.environ.get('BUILD_GENERATOR', 'make')
           assert generator in ('make', 'ninja')
+          config = list(config)
           if generator == 'ninja':
               config[config.index('Unix Makefiles')] = 'Ninja'
           assert config.count('-DDARLING_NO_CCACHE=ON') == 1
