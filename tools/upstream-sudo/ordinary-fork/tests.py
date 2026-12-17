@@ -72,13 +72,14 @@ class ForkTest(unittest.TestCase):
         self.assertIn('    branches: [work/sudo-managed-exec]\n', workflow)
         guard = workflow.split('    if: >-\n', 1)[1].split('    runs-on:', 1)[0]
         guard = ' '.join(guard.split()).replace('&&', ' and ').replace('||', ' or ')
-        branch = 'refs/heads/work/ordinary-birth-integration-20261217'
-        for ref in (branch, branch + '-copy', 'refs/heads/work/sudo-managed-exec'):
+        branches = ('refs/heads/work/ordinary-birth-integration-20261217',
+                    'refs/heads/work/selected-fork-wiring-candidate-20261217')
+        for ref in (*branches, branches[1] + '-copy', 'refs/heads/work/sudo-managed-exec'):
             for event in ('push', 'workflow_dispatch'):
                 for profile in ('fork', 'birth'):
                     with self.subTest(ref=ref, event=event, profile=profile):
                         expected = ref == 'refs/heads/work/sudo-managed-exec' or (
-                            ref == branch and event == 'workflow_dispatch' and profile == 'birth')
+                            ref in branches and event == 'workflow_dispatch' and profile == 'birth')
                         github = SimpleNamespace(repository='burdettadam/darling', ref=ref, event_name=event,
                             event=SimpleNamespace(repository=SimpleNamespace(private=False),
                                 head_commit=SimpleNamespace(message='[ci ordinary-' + profile + ']')))

@@ -27,6 +27,8 @@ jobs:
       github.event.repository.private == false &&
       (github.ref == 'refs/heads/work/sudo-managed-exec' ||
        (github.ref == 'refs/heads/work/ordinary-birth-integration-20261217' &&
+        github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') ||
+       (github.ref == 'refs/heads/work/selected-fork-wiring-candidate-20261217' &&
         github.event_name == 'workflow_dispatch' && inputs.profile == 'birth')) &&
       (github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'push' &&
