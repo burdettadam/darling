@@ -1059,7 +1059,7 @@ def validate_external(value, *, startup_streams=False, regular_file_read=False, 
             not any(row['capabilities'].values()) and row.get('no_new_privileges') == 1,
             'independent native credentials differ')
     for key, count in (('server_descriptors', (21 if regular_file_read else 20 if startup_streams else 14) + int(replacement_memory) + int(startup_null) + 2 * int(selected_fork)),
-                       ('child_descriptors', 4)):
+                       ('child_descriptors', 4 + 2 * int(selected_fork))):
         row = value[key]
         require(isinstance(row, list) and len(row) == count and row == sorted(set(row)) and row[:3] == [0, 1, 2] and
             all(type(item) is int and item >= 0 for item in row), 'initial descriptor inventory differs')

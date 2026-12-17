@@ -1089,13 +1089,18 @@ def instance_observation(actor, initial, uid, gid, outer_namespace, *, memory_ow
     child_status = native.host_status(actor.launchd_pid)
     require(child_status['NSpid'].split() == [str(actor.launchd_pid), '1'],
             'launchd is not PID 1 in the newly cloned child PID namespace')
+    child_descriptors = descriptor_observation(actor.launchd_pid,
+        [0, 1, 2, child_control] + selected_descriptors,
+        socket_fds=[child_control] + selected_descriptors)
+    for descriptor, inode in selected_fork_channels:
+        require(child_descriptors['targets'][str(descriptor)] == f'socket:[{inode}]',
+                'selected fork channel changed in the initial child')
     return {'namespace': namespace, 'owner_credentials': owner_identity,
             'owner_descriptors': descriptor_observation(actor.pid,
                 [0, 1, 2] + controls + legacy + memory_channels + selected_descriptors,
                 socket_fds=controls + memory_channels + selected_descriptors, path_fds=legacy),
             'launchd_credentials': ordinary_credentials(actor.launchd_pid, uid, gid),
-            'launchd_descriptors': descriptor_observation(actor.launchd_pid,
-                [0, 1, 2, child_control], socket_fds=[child_control]),
+            'launchd_descriptors': child_descriptors,
             'launchd_waiting_before_mount': True, 'child_pid_namespace_init': True,
             'real_startup_directories': True, 'slave_transition_in_existing_instance': True,
             'shared_master_topology_reproduced': False}

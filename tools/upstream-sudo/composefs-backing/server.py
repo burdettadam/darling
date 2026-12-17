@@ -1043,11 +1043,17 @@ def owner_observation(actor, ready, initial, inputs, prefix, uid, gid, namespace
             stat.S_IMODE(prefix_state.st_mode) == 0o700 and stat.S_ISDIR(prefix_state.st_mode) and
             stat.S_ISSOCK(socket_state.st_mode) and stat.S_IMODE(socket_state.st_mode) == 0o600,
             'actual Server writable-prefix or listener ownership differs')
+    selected = initial.get('selected_fork_channel_fds', [])
+    client_descriptors = startup.descriptor_observation(actor.launchd_pid,
+        [0, 1, 2, initial['child_control_fd']] + selected,
+        socket_fds=[initial['child_control_fd']] + selected)
+    for descriptor in selected:
+        require(client_descriptors['targets'][str(descriptor)] == observed['targets'][str(descriptor)],
+                'selected fork channel differs between Server and initial child')
     value = {'independent_credentials': startup.ordinary_credentials(actor.pid, uid, gid),
         'client_credentials': startup.ordinary_credentials(actor.launchd_pid, uid, gid),
         'descriptors': observed, 'pidfd_processes': processes,
-        'client_descriptors': startup.descriptor_observation(actor.launchd_pid,
-            [0, 1, 2, initial['child_control_fd']], socket_fds=[initial['child_control_fd']]),
+        'client_descriptors': client_descriptors,
         'namespace_unchanged': True, 'initial_process_lifetime_retained': True,
         'legacy_directories_separate_from_private_image': True, 'client_has_no_backing_descriptor': True,
         'legacy_prefix_has_no_private_payload': True, 'namespace_reservation_exclusive': True,
