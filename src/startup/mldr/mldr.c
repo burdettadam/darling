@@ -939,7 +939,11 @@ int __mldr_selected_fork_channels(int fds[2]) {
 		"DARLING_SELECTED_FORK_REPLACEMENT_MEMORY_OWNER_FD"
 	};
 	int selected[2];
-	if (!fds || !mldr_load_results.selected_startup_admitted || consumed)
+	/* An owned initial image is checked in before guest code runs. Its
+	 * selected filesystem admission is enforced by Server's fork prepare. */
+	bool initial_image_admitted = mldr_load_results.has_initial_image &&
+		!mldr_load_results.has_exec_transition && !mldr_load_results.exec_path_is_guest;
+	if (!fds || (!mldr_load_results.selected_startup_admitted && !initial_image_admitted) || consumed)
 		return -EOPNOTSUPP;
 	for (size_t index = 0; index < 2; ++index) {
 		const char* text = getenv(names[index]);

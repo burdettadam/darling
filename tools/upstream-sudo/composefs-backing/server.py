@@ -600,6 +600,9 @@ class SelectedForkInitialMemoryOwner(InitialImageMemoryOwner):
         # Peek only to discover the candidate. The inherited capture path
         # consumes and authenticates the exact frame and peer credentials.
         frame = self.parent.recv(MEMORY_OWNER_FRAME.size, socket.MSG_PEEK)
+        if not frame:
+            self.close()
+            return None
         require(len(frame) == MEMORY_OWNER_FRAME.size,
                 'selected fork initial request has invalid size')
         version, child, identity, sequence = MEMORY_OWNER_FRAME.unpack(frame)
