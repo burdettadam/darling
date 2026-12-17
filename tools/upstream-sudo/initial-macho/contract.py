@@ -585,6 +585,11 @@ def make_binding(core_dir, native_dir):
                     'predecessor_native_destruction', 'ordinary_inverse_lifetime', 'ordinary_replacement_refusal')),
                 'returning exec requires its separate ordinary profile')
         value.update(format=13, ordinary_returning_exec=True)
+    if 'selected_fork' in core:
+        require(core['selected_fork'] is True and value.get('path_queries') is True and
+                value.get('ordinary_replacement') is not True and value['format'] == 6,
+                'selected fork requires its separate path-query build')
+        value.update(format=18, selected_fork=True)
     if 'ordinary_user_exec' in core:
         require(core['ordinary_user_exec'] is True and value['format'] == 7,
                 'ordinary user exec requires its separate four-case replacement build')

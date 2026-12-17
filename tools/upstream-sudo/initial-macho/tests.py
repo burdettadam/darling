@@ -1393,6 +1393,26 @@ class PayloadControls(unittest.TestCase):
         c.validate_binding(old)
         with self.assertRaises(ValueError): c.validate_core_profile(old, self.core_receipt, self.core_inventory)
 
+    def test_selected_fork_binding_joins_only_the_path_query_build(self):
+        self.streams_binding(regular_file_read=True, directory_descriptions=True,
+                             directory_enumeration=True, path_queries=True)
+        self.core_receipt['selected_fork'] = True
+        self.core_inventory['selected_fork'] = True
+        builder = load('selected_binding_build', HERE / 'build.py')
+        configuration, mode, defines = builder.build_profile(True, regular_file_read=True,
+            directory_descriptions=True, directory_enumeration=True, path_queries=True, selected_fork=True)
+        self.core_inventory['configuration'] = list(configuration)
+        self.core_inventory['policy_caller'].update(mode=mode, defines=list(defines))
+        raw = c.pack_core_inventory(self.core_inventory)
+        (self.core / 'core-build-inventory.json').write_bytes(raw)
+        self.core_receipt['core_inventory'] = c.reference(raw)
+        self.write(self.core, 'core-build-receipt.json', self.core_receipt)
+        selected = c.make_binding(self.core, self.native)
+        self.assertEqual((selected['format'], selected['selected_fork']), (18, True))
+        c.validate_core_profile(selected, self.core_receipt, self.core_inventory)
+        old = copy.deepcopy(selected); del old['selected_fork']; old['format'] = 6
+        with self.assertRaises(ValueError): c.validate_core_profile(old, self.core_receipt, self.core_inventory)
+
     def test_path_query_receipt_requires_exact_marker_hashes_and_complete_cleanup(self):
         self.streams_binding(regular_file_read=True, directory_descriptions=True,
                              directory_enumeration=True, path_queries=True)
