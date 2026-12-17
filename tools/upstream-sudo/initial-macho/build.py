@@ -107,7 +107,7 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
     if path_queries:
         configuration, _, defines = build_profile(startup_pipe_streams, regular_file_read=regular_file_read,
             directory_descriptions=directory_descriptions, directory_enumeration=directory_enumeration)
-        selected_configuration = ('-DDARLING_TEST_FORK_BIRTH=ON', '-DDARLING_TEST_SELECTED_FORK_CHANNELS=ON',
+        selected_configuration = ('-DDARLING_TEST_ORDINARY_FORK_OPERATIONS=ON', '-DDARLING_TEST_FORK_BIRTH=ON', '-DDARLING_TEST_SELECTED_FORK_CHANNELS=ON',
                                   '-DDARLING_SELECTED_FORK_BINDING_READY=ON') if selected_fork else ()
         selected_define = ('-DDARLING_POLICY_SELECTED_FORK=1',) if selected_fork else ()
         return (configuration + ('-DDARLING_TEST_PUBLIC_PATH_QUERIES=ON',) + selected_configuration,

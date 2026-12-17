@@ -1618,6 +1618,12 @@ class PayloadControls(unittest.TestCase):
 
 
     def test_selected_fork_binding_and_receipt_are_exact(self):
+        builder = load('initial_selected_fork_build_controls', HERE / 'build.py')
+        configuration, mode, defines = builder.build_profile(True, regular_file_read=True,
+            directory_descriptions=True, directory_enumeration=True, path_queries=True, selected_fork=True)
+        self.assertEqual(mode, 'caller-path-queries')
+        self.assertIn('-DDARLING_TEST_ORDINARY_FORK_OPERATIONS=ON', configuration)
+        self.assertIn('-DDARLING_POLICY_SELECTED_FORK=1', defines)
         self.streams_binding(regular_file_read=True, directory_descriptions=True,
                              directory_enumeration=True, path_queries=True)
         old = copy.deepcopy(self.binding)

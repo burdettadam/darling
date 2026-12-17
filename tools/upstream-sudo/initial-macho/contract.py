@@ -652,7 +652,7 @@ def validate_core_profile(binding, core, inventory):
                     ['-DDARLING_POLICY_SELECTED_FORK=1'] and caller.get('mode') == 'caller-path-queries' and
                 all([item for item in configuration if item.startswith('-D' + option + '=')] ==
                     ['-D' + option + '=ON'] for option in
-                    ('DARLING_TEST_SELECTED_FORK_CHANNELS', 'DARLING_TEST_FORK_BIRTH',
+                    ('DARLING_TEST_ORDINARY_FORK_OPERATIONS', 'DARLING_TEST_SELECTED_FORK_CHANNELS', 'DARLING_TEST_FORK_BIRTH',
                      'DARLING_SELECTED_FORK_BINDING_READY')),
                 'selected fork guest and runtime configuration differ')
     else:
