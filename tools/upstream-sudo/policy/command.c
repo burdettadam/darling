@@ -616,6 +616,13 @@ cleanup:
 #endif
 
 #ifdef DARLING_POLICY_PUBLIC_DIRECTORY
+/* Always attempt the reset, including when unwinding an earlier failure. */
+static int reset_absent_thread_cwd(int (*thread_fchdir)(int))
+{
+    errno = 0;
+    return thread_fchdir(-1) == -1 && errno == EBADF;
+}
+
 static int same_selected_stat(const struct stat *left, const struct stat *right)
 {
     return left->st_dev == right->st_dev && left->st_ino == right->st_ino &&
@@ -683,8 +690,8 @@ static int directory_command(void)
 #define DIR_REQUIRE(condition, label) \
     do { if (!(condition)) { failure = label; failure_errno = errno; goto cleanup; } } while (0)
 
-    DIR_REQUIRE(thread_fchdir && thread_chdir && thread_fchdir(-1) == 0,
-        "existing exported thread cwd entry points");
+    DIR_REQUIRE(thread_fchdir && thread_chdir && reset_absent_thread_cwd(thread_fchdir),
+        "reset without a thread cwd reports EBADF");
     root = open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
     directory = open("/private", O_RDONLY);
     data = open("/data", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
@@ -860,8 +867,8 @@ static int directory_command(void)
         "clearing thread cwd restores the independently changed process cwd");
 
 cleanup:
-    if (thread_fchdir && thread_fchdir(-1) && !failure) {
-        failure = "clear thread cwd during cleanup"; failure_errno = errno;
+    if (thread_fchdir && !reset_absent_thread_cwd(thread_fchdir) && !failure) {
+        failure = "thread cwd remains absent during cleanup"; failure_errno = errno;
     }
     if ((chdir("/") || !selected_cwd_is("/")) && !failure) {
         failure = "restore process cwd during cleanup"; failure_errno = errno;
@@ -1526,8 +1533,8 @@ static int path_query_command(void)
     group_count = getgroups(0, NULL);
     QUERY_REQUIRE(group_count >= 0 && group_count <= 64 &&
         getgroups(group_count, original_groups) == group_count, "retain bounded original guest groups");
-    QUERY_REQUIRE(thread_fchdir && thread_chdir && thread_fchdir(-1) == 0,
-        "exported thread cwd controls");
+    QUERY_REQUIRE(thread_fchdir && thread_chdir && reset_absent_thread_cwd(thread_fchdir),
+        "reset without a thread cwd reports EBADF");
     root = open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
     directory = open(enumeration_root, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
     file = open("/bin/task", O_RDONLY | O_CLOEXEC);
@@ -1723,8 +1730,8 @@ cleanup:
             getgid() != 0 || getegid() != 0)) {
         if (!failure) { failure = "restore guest identities"; saved_errno = errno; }
     }
-    if (thread_fchdir && thread_fchdir(-1) != 0 && !failure) {
-        failure = "clear thread query directory"; saved_errno = errno;
+    if (thread_fchdir && !reset_absent_thread_cwd(thread_fchdir) && !failure) {
+        failure = "thread cwd remains absent during cleanup"; saved_errno = errno;
     }
     if (root >= 0 && fchdir(root) != 0 && !failure) {
         failure = "restore process query directory"; saved_errno = errno;
