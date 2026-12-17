@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Run only the ordinary CLI fork diagnostic. No selected filesystem admission."""
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location('fork_vm', HERE.parent / 'composefs-backing/vm-run.py')
+vm = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(vm)
+require = vm.require
+
+
+def validate(boot, serial, images):
+    require(boot['exit_code'] == 0 and boot['process_reaped'] is True, 'QEMU failed or was not reaped')
+    lines = serial.decode('utf-8').splitlines()
+    rows = [line for line in lines if line.startswith('FORK_')]
+    require(len(rows) == 38 and rows[:3] == [
+            'FORK_BOOT ' + vm.RELEASE, 'FORK_IMAGES ' + images, 'FORK_IDENTITY_COMPLETE']
+            and rows[-3:] == ['FORK_OVERLAP_COMPLETE', 'FORK_SHUTDOWN_COMPLETE', 'FORK_DONE 0'],
+            'missing, extra or out-of-order guest records')
+    children = []
+    for index, line in enumerate(rows[3:-3], 1):
+        match = re.fullmatch(r'FORK_WAIT ' + str(index) + r' ([1-9][0-9]{0,6})', line)
+        require(match is not None, 'invalid successful wait record')
+        children.append(int(match[1]))
+    require(len(set(children)) == 32, 'repeated child identity')
+    require(lines and lines[-1].endswith('reboot: Power down') and b'FAIL:' not in serial,
+            'guest failure or missing power down')
+    return children
+
+
+def stage(work, commands):
+    root = work / 'stage/usr'
+    runtime, _ = vm.pack_runtime(root / 'bin/darling', work, commands,
+        (root / 'bin/darlingserver', root / 'libexec/darling/bin/mldr',
+         Path('/usr/bin/setpriv'), Path('/usr/bin/timeout')))
+    commands.run('stage ordinary CLI', ['/bin/bash', HERE / 'stage.sh', work], 180)
+    vm.runtime_sources_stable(runtime)
+    return vm.file_digest(work / 'stage/trial/expected.sha256')
+
+
+def kernel_image(work, commands):
+    pins = json.loads(vm.read_file(vm.EROFS / 'vm-kernel.json'))
+    require(pins['kernel']['release'] == vm.RELEASE, 'unexpected kernel release')
+    # This initramfs has no disk, modules or distribution rootfs.
+    images = [item for item in pins['kernel']['artifacts'] if item['name'] == 'kernel-image.deb']
+    require(len(images) == 1, 'expected one signed image pin')
+    pins['kernel']['artifacts'] = images
+    vm.shared.download_families(work, commands, pins, ('kernel',))
+    commands.run('extract authenticated kernel', ['/usr/bin/dpkg-deb', '-x',
+                 work / 'downloads/kernel-image.deb', work / 'linux'], 90)
+    return work / 'linux/boot' / ('vmlinuz-' + vm.RELEASE)
+
+
+def main():
+    require(os.getuid() != 0 and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted'
+            and os.environ.get('GITHUB_REPOSITORY') == vm.REPOSITORY
+            and os.environ.get('GITHUB_REF') == vm.MANAGED_EXEC_REF
+            and os.environ.get('GITHUB_WORKFLOW') == vm.MANAGED_EXEC_WORKFLOW
+            and os.environ.get('MANAGED_EXEC_PROFILE') == 'fork', 'unexpected fork profile context')
+    work = Path(os.environ['RUNNER_TEMP']) / 'ordinary-fork'
+    commands = vm.shared.Commands(work)
+    serial = work / 'serial.log'
+    report = {'format': 1, 'profile': 'fork', 'status': 'failed',
+              'selected_fork_qualified': False, 'sudo_qualified': False}
+    try:
+        for name in ('HEAD', 'HEAD:src/external/xnu', 'HEAD:src/external/darlingserver'):
+            report[name] = subprocess.check_output(['git', 'rev-parse', name], text=True).strip()
+        require(report['HEAD'] == os.environ['GITHUB_SHA'], 'checkout changed')
+        kernel = kernel_image(work, commands)
+        images = stage(work, commands)
+        report.update(kernel_sha256=vm.file_digest(kernel), images_sha256=images,
+                      initrd_sha256=vm.file_digest(work / 'initrd'),
+                      mldr_sha256=vm.file_digest(work / 'stage/usr/libexec/darling/bin/mldr'))
+        boot, _, _ = commands.run('boot ordinary CLI fork guest',
+            ['/usr/bin/qemu-system-x86_64', '-machine', 'q35,accel=kvm', '-cpu', 'host',
+             '-smp', '2', '-m', '2560', '-kernel', kernel, '-initrd', work / 'initrd',
+             '-append', 'console=ttyS0,115200 rdinit=/init panic=1 quiet',
+             '-nic', 'none', '-nodefaults', '-display', 'none', '-monitor', 'none',
+             '-serial', 'file:' + str(serial), '-no-reboot'],
+            360, allowed=None, watched=((serial, vm.shared.MAX_SERIAL),))
+        report.update(qemu_exit_code=boot['exit_code'], qemu_process_reaped=boot['process_reaped'])
+        raw = vm.read_file(serial, vm.shared.MAX_SERIAL)
+        report['serial_sha256'] = vm.sha256(raw)
+        report['children'] = validate(boot, raw, images)
+        report.update(status='passed', shutdown=True)
+    finally:
+        vm.write_json(work / 'commands.json', commands.receipts)
+        vm.write_json(work / 'fork-report.json', report)
+        print(json.dumps(report, sort_keys=True))
+        if report['status'] == 'failed':
+            # Escape command syntax and retain full bounded files in the work
+            # directory. No CI artifact or privileged qualification is produced.
+            paths = [serial]
+            if commands.receipts:
+                paths.append(work / commands.receipts[-1]['stderr'])
+            for path in paths:
+                if path.is_file():
+                    with path.open('rb') as stream:
+                        stream.seek(max(0, path.stat().st_size - 16384))
+                        print(path.name, repr(stream.read()))
+
+
+if __name__ == '__main__':
+    main()

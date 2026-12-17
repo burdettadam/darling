@@ -243,11 +243,15 @@ def download_artifacts(commands, downloads, artifacts, checksums):
 
 
 def download_inputs(work, commands, pins):
+    return download_families(work, commands, pins, ('kernel', 'rootfs'))
+
+
+def download_families(work, commands, pins, families):
     require(pins.get('format') == 1, 'VM artifact pin format differs')
     downloads = work / 'downloads'
     downloads.mkdir(mode=0o700)
     results = {}
-    for family in ('kernel', 'rootfs'):
+    for family in families:
         contract = pins[family]
         fingerprint = contract['signer_fingerprint']
         require(re.fullmatch('[0-9A-F]{40}', fingerprint) is not None, 'invalid upstream signer pin')
