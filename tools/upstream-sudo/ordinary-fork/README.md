@@ -1,8 +1,8 @@
 # Ordinary CLI fork diagnostic
 
-Request only the `fork` profile of Managed exec validation on Linux 7.3
+Request the `fork` or `birth` profile of Managed exec validation on Linux 7.3
 on `burdettadam/darling` branch `work/sudo-managed-exec`. A push on that
-branch can also request it with `[ci ordinary-fork]`. The job requires
+branch can also request it with `[ci ordinary-fork]` or `[ci ordinary-birth]`. The job requires
 the usual CI environment approval. It adds Ubuntu's `busybox-static` and
 `cpio` to the existing managed VM dependencies for a minimal initramfs.
 
@@ -23,3 +23,9 @@ compiler and linker error windows followed by the transcript between
 `FORK_BUILD_BEGIN` and `FORK_BUILD_END`. The header records the original
 byte count and SHA-256. Above 32 MiB, `FORK_BUILD_TRUNCATED` and a workflow
 error identify incomplete transport. The original build failure is retained.
+
+Only `birth` enables `DARLING_TEST_FORK_BIRTH` on both Server and XNU.
+It uses the same ordinary guest checks and records the compiled object
+hashes. The review branch `work/ordinary-birth-integration-20261217`
+accepts only manual dispatch of `birth`. Push triggers remain restricted
+to `work/sudo-managed-exec`. Neither profile selects a managed filesystem.

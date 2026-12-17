@@ -620,6 +620,9 @@ class ContractTests(unittest.TestCase):
                 ('workflow_dispatch', 'returning', '', ['returning']),
                 ('workflow_dispatch', 'user', '', ['user']),
                 ('workflow_dispatch', 'parser', '', ['parser']),
+                ('workflow_dispatch', 'birth', '[ci ordinary-fork]', ['birth']),
+                ('push', '', '[ci ordinary-birth]', ['birth']),
+                ('push', '', '[ci ordinary-fork] [ci ordinary-birth]', ['fork']),
                 ('workflow_dispatch', 'fork', '', ['fork']),
                 ('push', '', '[ci ordinary-fork]', ['fork']),
                 ('push', '', '[ci ordinary-fork] [ci sudo-version]', ['version']),
@@ -632,9 +635,9 @@ class ContractTests(unittest.TestCase):
                     'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
                         head_commit=SimpleNamespace(message=message)))}
                 self.assertEqual(eval(expression, context), expected)
-        self.assertIn('        default: all\n        type: choice\n        options: [all, returning, user, parser, version, fork]\n', workflow)
+        self.assertIn('        default: all\n        type: choice\n        options: [all, returning, user, parser, version, fork, birth]\n', workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci returning-exec]')", workflow)
-        self.assertIn("timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 45 || matrix.profile == 'fork' && 75 || 240 }}", workflow)
+        self.assertIn("timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci user-exec]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci visudo-parser]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci sudo-version]')", workflow)

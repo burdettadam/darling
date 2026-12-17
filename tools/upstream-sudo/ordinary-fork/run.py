@@ -56,21 +56,52 @@ def kernel_image(work, commands):
     return work / 'linux/boot' / ('vmlinuz-' + vm.RELEASE)
 
 
+def compiled_profile(build, profile):
+    # Inspect the CLI objects, excluding host-test and dyld variants of
+    # the same sources. A cache option alone cannot establish compilation.
+    expected = {'mldr': {'native_fork.c'}, 'darlingserver': {'call.cpp'},
+                'emulation': {'fork.c', 'elfcalls_wrapper.c'}}
+    if profile == 'birth':
+        expected['darlingserver'].add('native-fork-birth.cpp')
+    objects = {}
+    for row in json.loads((build / 'compile_commands.json').read_bytes()):
+        name = Path(row['file']).name
+        for target, names in expected.items():
+            if name not in names or f'CMakeFiles/{target}.dir/' not in row['output']:
+                continue
+            flags = row['command'].split()
+            require(('-DDARLING_TEST_FORK_BIRTH=1' in flags) == (profile == 'birth' and target != 'mldr')
+                    and ('-DDARLING_TEST_ORDINARY_FORK_OPERATIONS=1' in flags) == (target == 'emulation'),
+                    'unexpected fork options for ' + name)
+            require(name not in objects, 'duplicate fork object for ' + name)
+            objects[name] = vm.file_digest(build / row['output'])
+    require(set(objects) == set.union(*expected.values()), 'missing ordinary fork object')
+    return objects
+
+
+def admitted(ref, event, profile):
+    return ((ref == vm.MANAGED_EXEC_REF and event in ('workflow_dispatch', 'push')
+             and profile in ('fork', 'birth')) or
+            (ref == 'refs/heads/work/ordinary-birth-integration-20261217'
+             and event == 'workflow_dispatch' and profile == 'birth'))
+
+
 def main():
+    profile = os.environ.get('MANAGED_EXEC_PROFILE')
     require(os.getuid() != 0 and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted'
             and os.environ.get('GITHUB_REPOSITORY') == vm.REPOSITORY
-            and os.environ.get('GITHUB_REF') == vm.MANAGED_EXEC_REF
-            and os.environ.get('GITHUB_WORKFLOW') == vm.MANAGED_EXEC_WORKFLOW
-            and os.environ.get('MANAGED_EXEC_PROFILE') == 'fork', 'unexpected fork profile context')
+            and admitted(os.environ.get('GITHUB_REF'), os.environ.get('GITHUB_EVENT_NAME'), profile)
+            and os.environ.get('GITHUB_WORKFLOW') == vm.MANAGED_EXEC_WORKFLOW, 'unexpected fork profile context')
     work = Path(os.environ['RUNNER_TEMP']) / 'ordinary-fork'
     commands = vm.shared.Commands(work)
     serial = work / 'serial.log'
-    report = {'format': 1, 'profile': 'fork', 'status': 'failed',
+    report = {'format': 1, 'profile': profile, 'status': 'failed',
               'selected_fork_qualified': False, 'sudo_qualified': False}
     try:
         for name in ('HEAD', 'HEAD:src/external/xnu', 'HEAD:src/external/darlingserver'):
             report[name] = subprocess.check_output(['git', 'rev-parse', name], text=True).strip()
         require(report['HEAD'] == os.environ['GITHUB_SHA'], 'checkout changed')
+        report['objects'] = compiled_profile(work / 'build', profile)
         kernel = kernel_image(work, commands)
         images = stage(work, commands)
         report.update(kernel_sha256=vm.file_digest(kernel), images_sha256=images,

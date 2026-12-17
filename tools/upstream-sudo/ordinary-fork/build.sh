@@ -3,7 +3,11 @@
 # profile: its pre-fork refusal is a separate, required boundary.
 set -euo pipefail
 test "$RUNNER_ENVIRONMENT" = github-hosted
-test "$MANAGED_EXEC_PROFILE" = fork
+case "$MANAGED_EXEC_PROFILE" in
+    fork) birth=OFF ;;
+    birth) birth=ON ;;
+    *) exit 64 ;;
+esac
 test "$(id -u)" != 0
 work="$RUNNER_TEMP/ordinary-fork"
 mkdir -m700 "$work"
@@ -32,11 +36,15 @@ trap report_failure EXIT
 # Match the ordinary x86_64 CLI installation used in the guest control.
 cmake -S . -B "$build" -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
     -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=ON \
-    -DDARLING_TEST_ORDINARY_FORK_OPERATIONS=ON -DDARLING_NO_CCACHE=ON \
+    -DDARLING_TEST_ORDINARY_FORK_OPERATIONS=ON -DDARLING_TEST_FORK_BIRTH:BOOL="$birth" \
+    -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DDARLING_NO_CCACHE=ON \
     -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF >"$work/build.log" 2>&1
 grep -Fx 'COMPONENTS:STRING=cli' "$build/CMakeCache.txt"
 grep -Fx 'DARLING_ARCHS:STRING=x86_64' "$build/CMakeCache.txt"
 grep -Fx 'DARLING_TEST_ORDINARY_FORK_OPERATIONS:BOOL=ON' "$build/CMakeCache.txt"
+grep -Fx "DARLING_TEST_FORK_BIRTH:BOOL=$birth" "$build/CMakeCache.txt"
+grep -Fx 'DARLING_COMPOSEFS_INSTALLATION_ROOT:PATH=' "$build/CMakeCache.txt"
+grep -Fx 'DARLING_TEST_PUBLIC_PATH_QUERIES:BOOL=OFF' "$build/CMakeCache.txt"
 grep -Fx 'DARLING_SUDO_PROVIDER:STRING=shim' "$build/CMakeCache.txt"
 grep -Fx 'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' "$build/CMakeCache.txt"
 cmake --build "$build" --parallel 4 >>"$work/build.log" 2>&1

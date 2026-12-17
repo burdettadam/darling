@@ -2,13 +2,16 @@
 """Host controls for the ordinary fork diagnostic, never guest evidence."""
 import hashlib
 import io
+import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import runpy
 import unittest
 
 HERE = Path(__file__).resolve().parent
-validate = runpy.run_path(str(HERE / 'run.py'))['validate']
+api = runpy.run_path(str(HERE / 'run.py'))
+validate = api['validate']
 report = runpy.run_path(str(HERE / 'failure.py'))['report']
 BOOT = {'exit_code': 0, 'process_reaped': True}
 DIGEST = 'e' * 64
@@ -64,14 +67,62 @@ class ForkTest(unittest.TestCase):
                         header = f'FORK_BUILD_BEGIN bytes={len(raw)} sha256={hashlib.sha256(raw).hexdigest()}\n'
                         self.assertIn(header.encode() + raw + b'\nFORK_BUILD_END\n', body)
 
+    def test_review_branch_only_accepts_birth_dispatch(self):
+        workflow = (HERE.parents[2] / '.github/workflows/managed-exec-validation.yaml').read_text()
+        self.assertIn('    branches: [work/sudo-managed-exec]\n', workflow)
+        guard = workflow.split('    if: >-\n', 1)[1].split('    runs-on:', 1)[0]
+        guard = ' '.join(guard.split()).replace('&&', ' and ').replace('||', ' or ')
+        branch = 'refs/heads/work/ordinary-birth-integration-20261217'
+        for ref in (branch, branch + '-copy', 'refs/heads/work/sudo-managed-exec'):
+            for event in ('push', 'workflow_dispatch'):
+                for profile in ('fork', 'birth'):
+                    with self.subTest(ref=ref, event=event, profile=profile):
+                        expected = ref == 'refs/heads/work/sudo-managed-exec' or (
+                            ref == branch and event == 'workflow_dispatch' and profile == 'birth')
+                        github = SimpleNamespace(repository='burdettadam/darling', ref=ref, event_name=event,
+                            event=SimpleNamespace(repository=SimpleNamespace(private=False),
+                                head_commit=SimpleNamespace(message='[ci ordinary-' + profile + ']')))
+                        context = {'__builtins__': {}, 'github': github, 'false': False,
+                                   'inputs': SimpleNamespace(profile=profile),
+                                   'contains': lambda source, value: value in source}
+                        self.assertEqual(eval(guard, context), expected)
+                        self.assertEqual(api['admitted'](ref, event, profile), expected)
+
+    def test_compiled_profiles_require_matching_server_and_xnu(self):
+        with tempfile.TemporaryDirectory() as directory:
+            build = Path(directory)
+            commands = build / 'compile_commands.json'
+            for profile in ('fork', 'birth'):
+                rows = []
+                sources = [('mldr', 'native_fork.c'), ('emulation', 'fork.c'),
+                           ('emulation', 'elfcalls_wrapper.c'), ('darlingserver', 'call.cpp')]
+                if profile == 'birth':
+                    sources.append(('darlingserver', 'native-fork-birth.cpp'))
+                for target, name in sources:
+                    path = build / f'CMakeFiles/{target}.dir/{name}.o'
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(name.encode())
+                    flags = '-DDARLING_TEST_ORDINARY_FORK_OPERATIONS=1' if target == 'emulation' else ''
+                    if profile == 'birth' and target != 'mldr':
+                        flags += ' -DDARLING_TEST_FORK_BIRTH=1'
+                    rows.append({'file': name, 'output': str(path.relative_to(build).as_posix()), 'command': flags})
+                commands.write_text(json.dumps(rows))
+                self.assertEqual(len(api['compiled_profile'](build, profile)), len(sources))
+                rows[1]['command'] = ''
+                commands.write_text(json.dumps(rows))
+                with self.assertRaises(ValueError):
+                    api['compiled_profile'](build, profile)
+
     def test_focused_workflow(self):
         workflow = (HERE.parents[2] / '.github/workflows/managed-exec-validation.yaml').read_text()
-        self.assertEqual(workflow.count("        if: matrix.profile == 'fork'\n"), 1)
-        self.assertEqual(workflow.count("        if: matrix.profile != 'fork'\n"), 3)
-        self.assertIn("        if: always() && matrix.profile != 'fork'", workflow)
+        self.assertEqual(workflow.count("        if: matrix.profile == 'fork' || matrix.profile == 'birth'\n"), 1)
+        self.assertEqual(workflow.count("        if: matrix.profile != 'fork' && matrix.profile != 'birth'\n"), 3)
+        self.assertIn("        if: always() && matrix.profile != 'fork' && matrix.profile != 'birth'", workflow)
         self.assertIn('bash tools/upstream-sudo/ordinary-fork/build.sh', workflow)
         build = (HERE / 'build.sh').read_text()
-        for marker in ('-DCOMPONENTS=cli -DDARLING_ARCHS=x86_64', 'trap report_failure EXIT',
+        for marker in ('fork) birth=OFF ;;', 'birth) birth=ON ;;', 'DARLING_TEST_FORK_BIRTH:BOOL="$birth"',
+                       'DARLING_COMPOSEFS_INSTALLATION_ROOT:PATH=', 'DARLING_TEST_PUBLIC_PATH_QUERIES:BOOL=OFF',
+                       '-DCOMPONENTS=cli -DDARLING_ARCHS=x86_64', 'trap report_failure EXIT',
                        'ordinary-fork/failure.py', 'DARLING_TEST_ORDINARY_FORK_OPERATIONS:BOOL=ON', 'DARLING_SUDO_PROVIDER:STRING=shim',
                        'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF',
                        'cmp "$build/src/startup/mldr/mldr"', 'git rev-parse HEAD:src/external/$module'):
