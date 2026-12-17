@@ -168,10 +168,10 @@ jobs:
           lfs_seconds=$((SECONDS - lfs_started))
           printf 'LFS materialization seconds: %s\\n' "$lfs_seconds"
           printf '%s\\n' "$lfs_seconds" > "$RUNNER_TEMP/cached-cli-build/lfs-seconds"
-          printf '%s\\n' "$((SECONDS - source_started))" > "$RUNNER_TEMP/cached-cli-build/source-total-seconds"
           git submodule status --recursive
           git diff --exit-code
           git diff --cached --exit-code
+          printf '%s\\n' "$((SECONDS - source_started))" > "$RUNNER_TEMP/cached-cli-build/source-total-seconds"
 
       - name: Compile and stage the CLI with reusable objects
         id: build
