@@ -280,7 +280,9 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           misses=$(awk '$1 == "cache_miss" {print $2}' "$RUNNER_TEMP/cached-cli-build/cache-stats")
           [[ "$misses" =~ ^[0-9]+$ ]]
-          if (( misses > 0 )); then echo "save=true" >> "$GITHUB_OUTPUT"; fi
+          # Avoid storing another full cache snapshot for a handful of misses.
+          # The measured warm cache had only 6 misses across 15,569 calls.
+          if (( misses >= 64 )); then echo "save=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Save new compiler objects
         if: steps.build.outputs.save == 'true' && steps.objects.outputs.cache-hit != 'true'
