@@ -357,8 +357,9 @@ class SelectedForkChannels:
         for endpoint in self.initial + self.replacement:
             endpoint.close()
 
-    def serve_initial(self, actor, proc_root, uid, gid, source, expected):
-        owner = SelectedForkInitialMemoryOwner(proc_root, uid, gid, source, expected, self.initial[0])
+    def serve_initial(self, actor, proc_root, uid, gid, source, expected, *, retain_child=False):
+        owner = SelectedForkInitialMemoryOwner(proc_root, uid, gid, source, expected,
+                                                self.initial[0], retain_child=retain_child)
         actor.selector.register(owner.parent, startup.selectors.EVENT_READ, owner)
         return owner
 
@@ -587,7 +588,12 @@ class SelectedForkInitialMemoryOwner(InitialImageMemoryOwner):
     """One selected fork child, bound by its typed request and live ancestry."""
     _selected_fork_initial = True
 
-    def __init__(self, proc_root, uid, gid, source, expected, endpoint):
+    def __init__(self, proc_root, uid, gid, source, expected, endpoint, *, retain_child=False):
+        require(type(retain_child) is bool, 'selected child retention must be explicit')
+        self._retain_child = retain_child
+        self.child_pid = None
+        self.child_pidfd = None
+        self.process_identity = None
         super().__init__(proc_root, uid, gid, source, expected)
         unused_parent, unused_child = self.parent, self.child
         self.parent = endpoint
@@ -640,6 +646,15 @@ class SelectedForkInitialMemoryOwner(InitialImageMemoryOwner):
             self.proof = self.capture(bound)
             self.proof['scope'] = 'selected-fork-initial-image'
             self.proof['held_launchd_ancestor'] = actor.launchd_pid
+            if self._retain_child:
+                request = self.proof['request']
+                require(request['child_pid'] == child and request['process_identity'] == identity and
+                        request['image_sequence'] == 0 and
+                        not select.select([child_pidfd, actor.launchd_pidfd], [], [], 0)[0],
+                        'selected child changed before retention')
+                self.child_pid, self.child_pidfd = child, child_pidfd
+                self.process_identity = identity
+                child_pidfd = None
             return self.proof
         finally:
             if parent_pidfd is not None:
@@ -651,7 +666,12 @@ class SelectedForkInitialMemoryOwner(InitialImageMemoryOwner):
         try:
             self.parent.close()
         finally:
-            self._close_source()
+            try:
+                if self.child_pidfd is not None:
+                    os.close(self.child_pidfd)
+                    self.child_pidfd = None
+            finally:
+                self._close_source()
 
 
 class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
