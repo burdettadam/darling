@@ -1303,7 +1303,9 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 if (std::chrono::steady_clock::now() >= streamDeadline) {
                     const auto outputTail = streams.output.substr(streams.output.size() > 256 ? streams.output.size() - 256 : 0);
                     const auto errorTail = streams.error.substr(streams.error.size() > 256 ? streams.error.size() - 256 : 0);
-                    fprintf(stderr, "final stream state: output_eof=%d error_eof=%d output_tail=%.*s error_tail=%.*s\n",
+                    fprintf(stderr, "final stream state: wait_status=%d exited=%d exit_code=%d signaled=%d signal=%d output_eof=%d error_eof=%d output_tail=%.*s error_tail=%.*s\n",
+                        status, int(WIFEXITED(status)), WIFEXITED(status) ? WEXITSTATUS(status) : -1,
+                        int(WIFSIGNALED(status)), WIFSIGNALED(status) ? WTERMSIG(status) : -1,
                         int(streams.outputEof), int(streams.errorEof), int(outputTail.size()), outputTail.c_str(),
                         int(errorTail.size()), errorTail.c_str());
                     require(false, "final stream closure exposes EOF");
