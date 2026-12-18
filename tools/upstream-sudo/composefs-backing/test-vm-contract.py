@@ -423,6 +423,39 @@ class ContractTests(unittest.TestCase):
                         self.assertEqual([row['sha256'] for row in rows], [item['sha256'] for item in pins])
                 self.assertTrue(all((Path(tmp) / item['name']).is_file() for item in pins))
 
+    def test_managed_exec_archive_cache_verifies_or_fetches_fresh_bytes(self):
+        name = 'rootfs.tar.xz'
+        raw = b'upstream archive fixture'
+        item = {'name': name, 'filename': name, 'url': 'https://example.invalid/' + name,
+                'max_bytes': 64, 'sha256': api.sha256(raw)}
+        checksums = [item['sha256'] + '  ' + name]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cache, output = root / 'cache', root / 'downloads'
+            cache.mkdir(); output.mkdir()
+            path = cache / name
+            for kind in ('valid', 'corrupt', 'oversized', 'symlink', 'absent'):
+                with self.subTest(kind=kind):
+                    target = output / name
+                    if path.exists() or path.is_symlink():
+                        path.unlink()
+                    if kind == 'symlink':
+                        other = root / 'other'; other.write_bytes(raw); path.symlink_to(other)
+                    elif kind != 'absent':
+                        path.write_bytes(raw if kind == 'valid' else
+                                         b'x' * (65 if kind == 'oversized' else 2))
+                    def transfer(commands, url, destination, limit):
+                        destination.write_bytes(raw)
+                    with patch.object(api.shared, 'download', side_effect=transfer) as download:
+                        with self.assertRaisesRegex(ValueError, 'signed checksum'):
+                            api.shared.download_artifacts(None, output, [item], [], cache=cache)
+                        download.assert_not_called()
+                        rows = api.shared.download_artifacts(None, output, [item], checksums, cache=cache)
+                        self.assertEqual(download.call_count, 0 if kind == 'valid' else 1)
+                    self.assertEqual(target.read_bytes(), raw)
+                    self.assertEqual(rows[0]['sha256'], item['sha256'])
+                    target.unlink()
+
     def test_managed_exec_download_families_parallel(self):
         from types import SimpleNamespace
         families = ('kernel', 'rootfs')
@@ -769,7 +802,18 @@ class ContractTests(unittest.TestCase):
                             source.index('bash tools/upstream-sudo/pull-submodule-lfs.sh', reset))
         self.assertIn("github.event_name == 'workflow_dispatch' && inputs.profile_compiles", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci compile-profile]')", workflow)
-        self.assertNotIn('actions/cache/', workflow)
+        # Qualification still has no compiler, build, runtime, VM disk or
+        # receipt cache. Only explicit, independently re-verified upstream
+        # archive bytes may be cached by the opt-in experiment.
+        self.assertEqual(workflow.count('actions/cache/'), 2)
+        self.assertIn("inputs.archive_cache", workflow)
+        self.assertIn("env.VM_ARCHIVE_CACHE == 'true'", workflow)
+        for block in workflow.split('uses: actions/cache/')[1:]:
+            paths = block.split('path: |', 1)[1].split('key:', 1)[0]
+            self.assertEqual([line.strip() for line in paths.splitlines() if line.strip()],
+                ['${{ runner.temp }}/vm-archive-cache/' + name for name in
+                    ('kernel-image.deb', 'kernel-modules.deb', 'rootfs.tar.xz')])
+            self.assertIn("hashFiles('tools/upstream-sudo/erofs-backing/vm-kernel.json')", block)
         self.assertIn('default: preprocessed', cached)
         self.assertIn('preprocessed) cache_mode_env=CCACHE_NODIRECT=1', cached)
         self.assertIn('direct) cache_mode_env=CCACHE_DIRECT=1', cached)
