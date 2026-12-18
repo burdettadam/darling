@@ -54,8 +54,8 @@ jobs:
     - run: echo "Approved"
 
   build-webkit:
+    if: github.repository == 'darlinghq/darling' && (!cancelled() && (needs.approval.result == 'success' || needs.approval.result == 'skipped'))
     needs: approval
-    if: ${{ github.repository == 'darlinghq/darling' && !cancelled() && (needs.approval.result == 'success' || needs.approval.result == 'skipped') }}
     name: Build WebKit packages
     runs-on: ubuntu-latest
     # A single job, not a matrix over the slices. Packaging lipos the slices

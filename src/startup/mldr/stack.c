@@ -52,6 +52,8 @@
 #define __user
 
 #define EXECUTABLE_PATH "executable_path="
+#define EXECUTABLE_CDHASH "executable_cdhash="
+#define EXECUTABLE_BOOTHASH "executable_boothash="
 
 #if defined(GEN_32BIT) && DARLING_EMU_GUEST_PPC
 // the words of a PowerPC guest's stack are big-endian
@@ -168,8 +170,12 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 	intptr_t rseq_cpu_offset = 0;
 	char __user* ptrauth_user = NULL;
 #endif
-	size_t applep_index;
-	char __user* applep_contents[MLDR_APPLEP_COUNT] = {0};
+	const bool executable_hashes = lr->executable_cdhash[0] != '\0';
+	const size_t cdhash_size = sizeof(EXECUTABLE_CDHASH) - 1 + sizeof(lr->executable_cdhash);
+	const size_t boothash_size = sizeof(EXECUTABLE_BOOTHASH) - 1 + sizeof(lr->executable_boothash);
+	const size_t applep_count = MLDR_APPLEP_COUNT + (executable_hashes ? 2 : 0);
+	size_t applep_index = 0;
+	char __user* applep_contents[MLDR_APPLEP_COUNT + 2] = {0};
 
 #define user_long_count(_val) (((_val) + (sizeof(user_long_t) - 1)) / sizeof(user_long_t))
 
@@ -224,9 +230,16 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 	// 1 user_long_t for the argument count
 	// `argc`-count pointers for arguments (+1 for NULL)
 	// `envc`-count pointers for env vars (+1 for NULL)
-	// `sizeof(applep_contents) / sizeof(*applep_contents)`-count pointers for applep arguments (already includes NULL)
-	// space for exepath, kernfd, and elfcalls
-	sp -= 1 + 1 + (lr->argc + 1) + (lr->envc + 1) + (sizeof(applep_contents) / sizeof(*applep_contents)) + user_long_count(exepath_len + sizeof(EXECUTABLE_PATH) + sizeof(kernfd) + sizeof(elfcalls) + MLDR_TSD_SLOT_SIZE + MLDR_ELFCALLS_SIZE_SIZE + MLDR_RSEQ_CPU_SIZE + MLDR_PTRAUTH_SIZE);
+	// applep_count pointers for applep arguments (already includes NULL)
+	const size_t optional_string_size = MLDR_TSD_SLOT_SIZE + MLDR_ELFCALLS_SIZE_SIZE + MLDR_RSEQ_CPU_SIZE + MLDR_PTRAUTH_SIZE;
+	sp -= 1 + 1 + (lr->argc + 1) + (lr->envc + 1) + MLDR_APPLEP_COUNT +
+		user_long_count(exepath_len + sizeof(EXECUTABLE_PATH) + sizeof(kernfd) + sizeof(elfcalls) +
+			optional_string_size);
+	if (executable_hashes) {
+		// Preserve the entry stack's alignment when adding the pointers and strings.
+		const size_t hash_space = 2 * sizeof(user_long_t) + cdhash_size + boothash_size;
+		sp -= user_long_count((hash_space + 15) & ~(size_t)15);
+	}
 
 	exepath_user = (char __user*) lr->stack_top - exepath_len - sizeof(EXECUTABLE_PATH);
 	memcpy(exepath_user, EXECUTABLE_PATH, sizeof(EXECUTABLE_PATH)-1);
@@ -293,11 +306,10 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 	}
 #endif
 
-	applep_contents[0] = exepath_user;
-	applep_contents[1] = kernfd_user;
-	applep_contents[2] = elfcalls_user;
-	applep_contents[3] = elfcalls_size_user;
-	applep_index = 4;
+	applep_contents[applep_index++] = exepath_user;
+	applep_contents[applep_index++] = kernfd_user;
+	applep_contents[applep_index++] = elfcalls_user;
+	applep_contents[applep_index++] = elfcalls_size_user;
 #if defined(MLDR_ARM64_APPLEP) || defined(MLDR_EMULATED_ARM64_APPLEP)
 	if (tsd_slot_user)
 		applep_contents[applep_index++] = tsd_slot_user;
@@ -308,6 +320,14 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 	if (ptrauth_user)
 		applep_contents[applep_index++] = ptrauth_user;
 #endif
+	if (executable_hashes) {
+		char* cdhash_user = elfcalls_user - optional_string_size - cdhash_size;
+		char* boothash_user = cdhash_user - boothash_size;
+		snprintf(cdhash_user, cdhash_size, EXECUTABLE_CDHASH "%s", lr->executable_cdhash);
+		snprintf(boothash_user, boothash_size, EXECUTABLE_BOOTHASH "%s", lr->executable_boothash);
+		applep_contents[applep_index++] = cdhash_user;
+		applep_contents[applep_index++] = boothash_user;
+	}
 	applep_contents[applep_index] = NULL;
 
 	if (lr->emulated_arm64)
@@ -370,7 +390,7 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 
 	applep = envp; // envp is now at the end of env pointers
 
-	for (int i = 0; i < sizeof(applep_contents)/sizeof(applep_contents[0]); i++)
+	for (size_t i = 0; i < applep_count; i++)
 	{
 		if (__put_user((user_long_t)(unsigned long) applep_contents[i], applep++))
 		{

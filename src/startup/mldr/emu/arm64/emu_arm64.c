@@ -5,6 +5,7 @@
 
 #include "emu_arm64.h"
 #include "emu_arm64_backend.h"
+#include "emu_arm64_hostlib.h"
 #include "emu_arm64_signals.h"
 #include "emu_arm64_vm.h"
 #include "../../loader.h"
@@ -21,6 +22,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/file.h>
 #include <sys/ioctl.h>
 #include <sys/epoll.h>
 #include <sys/mman.h>
@@ -35,6 +37,7 @@
 #include <sys/sysinfo.h>
 #include <sys/stat.h>
 #include <sys/time.h>
+#include <sys/vfs.h>
 #include <unistd.h>
 #if defined(SYS_openat2) && __has_include(<linux/openat2.h>)
 #include <linux/openat2.h>
@@ -255,18 +258,9 @@ uintptr_t emu_arm64_elfcalls(const struct elf_calls* calls)
 	elfcalls = (void*)guest;
 	memcpy(&elfcalls->socket_address, calls->dserver_socket_address(), sizeof(elfcalls->socket_address));
 	for (size_t i = 0; i < ELFCALL_COUNT; ++i) {
-		// Native ELF symbol addresses cannot be called by the ARM64 CPU
-		// until the host-call bridge supports their signatures. The guest
-		// libsystem_kernel tests these slots before opting into vDSO calls.
-		if (i == ELFCALL_INDEX(dlopen) || i == ELFCALL_INDEX(dlsym))
-			continue;
 		const uint32_t number = ELFCALL_BASE + i;
-		uint32_t* code = elfcalls->stubs[i];
-		code[0] = 0xd2800008 | ((number & 0xffff) << 5); // movz x8, lo16
-		code[1] = 0xf2a00008 | ((number >> 16) << 5);    // movk x8, hi16, lsl #16
-		code[2] = 0xd4000001;                           // svc #0
-		code[3] = 0xd65f03c0;                           // ret
-		elfcalls->table[i] = (uintptr_t)code;
+		emu_arm64_write_call_stub(elfcalls->stubs[i], number);
+		elfcalls->table[i] = (uintptr_t)elfcalls->stubs[i];
 	}
 	// Managed native startup has no emulated admission or callback bridge.
 	// These slots are metadata and an unavailable native callback, not stubs.
@@ -428,12 +422,14 @@ static long fork_guest(void)
 	// Drain JIT callbacks before freezing the mappings. VM invalidation
 	// takes the backend lock, so take it only after locking the VM.
 	prepare_cpu_fork(process);
+	emu_arm64_hostlib_fork_lock();
 	emu_arm64_vm_fork_lock(&guest_vm);
 	lock_cpu_fork(process);
 	const long result = host_elfcalls->native_fork();
 	const bool child = result == 0;
 	finish_cpu_fork(current_thread->memory.cpu, child);
 	emu_arm64_vm_fork_finish(&guest_vm, child);
+	emu_arm64_hostlib_fork_unlock(child);
 	if (child)
 		fork_lock = (pthread_mutex_t)PTHREAD_MUTEX_INITIALIZER;
 	else
@@ -442,10 +438,35 @@ static long fork_guest(void)
 	return result;
 }
 
+static void abort_host_lookup(const char* operation, uintptr_t address)
+{
+	char name[PATH_MAX];
+	if (emu_arm64_vm_read_string(&guest_vm, address, name, sizeof(name)) != 0)
+		strcpy(name, "<invalid guest string>");
+	fprintf(stderr, "mldr: ARM64 ELF %s failed for %s\n", operation, name);
+	abort();
+}
+
 static long dispatch_elfcall(uint32_t index, struct darling_emu_arm64_state* state)
 {
 	const uint64_t* x = state->x;
 	switch (index) {
+	case ELFCALL_INDEX(dlopen):
+		return emu_arm64_hostlib_open(&guest_vm, x[0]);
+	case ELFCALL_INDEX(dlsym):
+		return emu_arm64_hostlib_symbol(&guest_vm, x[0], x[1]);
+	case ELFCALL_INDEX(dlopen_fatal): {
+		const uintptr_t token = emu_arm64_hostlib_open(&guest_vm, x[0]);
+		if (!token)
+			abort_host_lookup("library load", x[0]);
+		return token;
+	}
+	case ELFCALL_INDEX(dlsym_fatal): {
+		const uintptr_t stub = emu_arm64_hostlib_symbol(&guest_vm, x[0], x[1]);
+		if (!stub)
+			abort_host_lookup("symbol lookup", x[1]);
+		return stub;
+	}
 	case ELFCALL_INDEX(darling_thread_create):
 		return create_thread(state);
 	case ELFCALL_INDEX(darling_thread_terminate):
@@ -457,6 +478,19 @@ static long dispatch_elfcall(uint32_t index, struct darling_emu_arm64_state* sta
 		return host_elfcalls->darling_thread_terminate((void*)x[0], x[1], x[2]);
 	case ELFCALL_INDEX(get_errno):
 		return host_elfcalls->get_errno();
+	case ELFCALL_INDEX(shm_open):
+	case ELFCALL_INDEX(shm_unlink): {
+		// libsystem_kernel already converted the flags and scoped the name.
+		char name[PATH_MAX];
+		const int error = emu_arm64_vm_read_string(&guest_vm, x[0], name, sizeof(name));
+		if (error) {
+			errno = -error;
+			return -1;
+		}
+		if (index == ELFCALL_INDEX(shm_open))
+			return host_elfcalls->shm_open(name, (int)x[1], (unsigned short)x[2]);
+		return host_elfcalls->shm_unlink(name);
+	}
 	case ELFCALL_INDEX(dserver_socket_address):
 		return (uintptr_t)&elfcalls->socket_address;
 	case ELFCALL_INDEX(dserver_per_thread_socket):
@@ -519,7 +553,7 @@ static long fd_pair_result(int result, uintptr_t address, const int fds[2])
 	return -EFAULT;
 }
 
-enum arm64_file_op { ARM64_READ, ARM64_PREAD, ARM64_WRITE, ARM64_GETDENTS64 };
+enum arm64_file_op { ARM64_READ, ARM64_PREAD, ARM64_WRITE, ARM64_PWRITE, ARM64_GETDENTS64 };
 
 static size_t max_rw_count(void)
 {
@@ -533,7 +567,7 @@ static long file_io(enum arm64_file_op operation, const uint64_t* x)
 	const size_t max_io = max_rw_count();
 	const uint64_t count = operation == ARM64_GETDENTS64 ? (uint32_t)x[2] : x[2];
 	const size_t size = count > max_io ? max_io : (size_t)count;
-	const bool writing = operation == ARM64_WRITE;
+	const bool writing = operation == ARM64_WRITE || operation == ARM64_PWRITE;
 	if (!emu_arm64_vm_access(&guest_vm, x[1], size, writing ? PROT_READ : PROT_WRITE))
 		return -EFAULT;
 
@@ -554,7 +588,8 @@ static long file_io(enum arm64_file_op operation, const uint64_t* x)
 		if (!emu_arm64_vm_read(&guest_vm, x[1], buffer, size, false))
 			result = -EFAULT;
 		else
-			result = io_result(write(fd, buffer, size));
+			result = io_result(operation == ARM64_WRITE ? write(fd, buffer, size) :
+				pwrite(fd, buffer, size, (off_t)x[3]));
 	} else {
 		if (operation == ARM64_GETDENTS64) {
 			// The two Linux ABIs share the linux_dirent64 layout.
@@ -803,6 +838,33 @@ static long file_stat(const uint64_t* x, bool by_fd)
 		.atime_sec = st.st_atim.tv_sec, .atime_nsec = st.st_atim.tv_nsec,
 		.mtime_sec = st.st_mtim.tv_sec, .mtime_nsec = st.st_mtim.tv_nsec,
 		.ctime_sec = st.st_ctim.tv_sec, .ctime_nsec = st.st_ctim.tv_nsec,
+	};
+	return emu_arm64_vm_write(&guest_vm, dest, &guest, sizeof(guest)) ? 0 : -EFAULT;
+}
+
+// Linux asm-generic/statfs.h with 64-bit words and the AArch64 alignment rules.
+struct arm64_linux_statfs {
+	int64_t type, bsize;
+	uint64_t blocks, bfree, bavail, files, ffree;
+	int32_t fsid[2];
+	int64_t namelen, frsize, flags, spare[4];
+};
+_Static_assert(sizeof(struct arm64_linux_statfs) == 120, "AArch64 statfs layout");
+
+static long file_statfs(int fd, uint64_t dest)
+{
+	if (!emu_arm64_vm_access(&guest_vm, dest, sizeof(struct arm64_linux_statfs), PROT_WRITE))
+		return -EFAULT;
+
+	struct statfs info;
+	if (fstatfs(fd, &info) < 0)
+		return -errno;
+
+	const struct arm64_linux_statfs guest = {
+		.type = info.f_type, .bsize = info.f_bsize, .blocks = info.f_blocks,
+		.bfree = info.f_bfree, .bavail = info.f_bavail, .files = info.f_files,
+		.ffree = info.f_ffree, .fsid = { info.f_fsid.__val[0], info.f_fsid.__val[1] },
+		.namelen = info.f_namelen, .frsize = info.f_frsize, .flags = info.f_flags,
 	};
 	return emu_arm64_vm_write(&guest_vm, dest, &guest, sizeof(guest)) ? 0 : -EFAULT;
 }
@@ -1118,6 +1180,12 @@ static long linux_syscall(struct darling_emu_arm64_state* state)
 			return -EFAULT;
 		return result;
 	}
+	case 32: // flock
+		return io_result(flock((int)x[0], (int)x[1]));
+	case 44: // fstatfs
+		return file_statfs((int)x[0], x[1]);
+	case 46: // ftruncate
+		return io_result(ftruncate((int)x[0], (off_t)x[1]));
 	case 48: { // faccessat
 		char path[PATH_MAX];
 		int error = emu_arm64_vm_read_string(&guest_vm, x[1], path, sizeof(path));
@@ -1150,6 +1218,8 @@ static long linux_syscall(struct darling_emu_arm64_state* state)
 		return file_io(ARM64_WRITE, x);
 	case 67: // pread64
 		return file_io(ARM64_PREAD, x);
+	case 68: // pwrite64
+		return file_io(ARM64_PWRITE, x);
 	case 78: { // readlinkat
 		char path[PATH_MAX];
 		int error = emu_arm64_vm_read_string(&guest_vm, x[1], path, sizeof(path));
@@ -1453,6 +1523,9 @@ static int guest_fault_signal(const struct darling_emu_arm64_exit* stop, siginfo
 	return info->si_signo;
 }
 
+static bool run_hostlib_callback(const struct darling_emu_arm64_state* caller, uintptr_t entry,
+	const uint64_t args[3], uint64_t* result);
+
 static struct darling_emu_arm64_exit run_guest(struct darling_emu_arm64_state* state, bool callback)
 {
 	struct emu_arm64_thread* thread = current_thread;
@@ -1489,7 +1562,15 @@ static struct darling_emu_arm64_exit run_guest(struct darling_emu_arm64_state* s
 		if (stop.reason != DARLING_EMU_ARM64_SVC || stop.immediate != 0 ||
 			(callback && stop.address == (uintptr_t)&elfcalls->callback_return))
 			return stop;
-		if (state->x[8] == 22) { // epoll_pwait
+		if (state->x[8] - DARLING_EMU_DLSYM_SYSCALL_BASE < DARLING_EMU_DLSYM_MAX_SLOTS) {
+			uintptr_t fault_address;
+			const int error = emu_arm64_hostlib_dispatch(&guest_vm, state, stop.address, &fault_address,
+				run_hostlib_callback);
+			if (error == -EFAULT)
+				return (struct darling_emu_arm64_exit){ DARLING_EMU_ARM64_READ_FAULT, 0, fault_address };
+			if (error)
+				return (struct darling_emu_arm64_exit){ DARLING_EMU_ARM64_ILLEGAL, 0, stop.address };
+		} else if (state->x[8] == 22) { // epoll_pwait
 			const uint64_t return_mask = thread->signals.mask;
 			action = (struct emu_arm64_sigaction){0};
 			state->x[0] = epoll_pwait_guest(state->x, &thread->signals, &action, &info);
@@ -1515,6 +1596,25 @@ static struct darling_emu_arm64_exit run_guest(struct darling_emu_arm64_state* s
 				state->x[0] = result;
 		}
 	}
+}
+
+static bool run_hostlib_callback(const struct darling_emu_arm64_state* caller, uintptr_t entry,
+	const uint64_t args[3], uint64_t* result)
+{
+	// A synchronous callback enters below the interrupted function's red zone.
+	if (caller->sp < 128 || (caller->sp & 15) ||
+		!emu_arm64_vm_access(&guest_vm, entry, sizeof(uint32_t), PROT_EXEC))
+		return false;
+	struct darling_emu_arm64_state state = *caller;
+	memcpy(state.x, args, 3 * sizeof(*args));
+	state.x[30] = (uintptr_t)&elfcalls->callback_return;
+	state.sp -= 128;
+	state.pc = entry;
+	const struct darling_emu_arm64_exit stop = run_guest(&state, true);
+	if (stop.reason != DARLING_EMU_ARM64_SVC || stop.address != (uintptr_t)&elfcalls->callback_return)
+		return false;
+	*result = state.x[0];
+	return true;
 }
 
 void emu_arm64_adopt_thread(struct emu_arm64_thread* thread, uintptr_t sp)
