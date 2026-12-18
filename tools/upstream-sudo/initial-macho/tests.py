@@ -1681,6 +1681,37 @@ class PayloadControls(unittest.TestCase):
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 f.validate_result(altered, selected)
 
+        child_binding = copy.deepcopy(selected)
+        child_binding.update(format=19, selected_child_exec=True)
+        child_binding['images'][c.REPLACEMENT_IMAGE] = c.reference(b'selected-child-replacement-image-v1' * 2)
+        child_result = copy.deepcopy(result)
+        child_result.update(format=20, binding=c.reference(c.encoded(child_binding)),
+                            selected_child_exec_observed=True)
+        child_row = child_result['cases'][0]
+        child_row['selected_fork_output'] = 'MACH_SELECTED_CHILD_EXEC_DONE child=1 cwd=1 offset=1 metadata=1'
+        child_row['selected_child_exec_output'] = [
+            'MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1',
+            'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1']
+        child_row['selected_child_release'] = {'child_pid': 71, 'process_identity': 72,
+            'signal': 'SIGUSR1', 'pidfd_bound': True, 'sent': True}
+        child_row['selected_child_replacement_transport'] = {'format': 2,
+            'scope': 'replacement-selected-image', 'capture_count': 1,
+            'actor_channel_eof': True, 'supervisor_source_retired': True,
+            'supervisor_channel_retired': True, 'child_pid': 71, 'process_identity': 72,
+            'last_capture': {'format': 2, 'child_pid': 71, 'process_identity': 72,
+                             'image_sequence': 1, 'one_response_sent': True}}
+        child_row['selected_child_native_exec_observation'] = {'child_pid': 71,
+            'captures': [{}, {}], 'samples': [{}, {}], 'detach': {}, 'signal_mask_restored': True}
+        child_stdout = ('\n'.join((f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES,
+                                   f.DIRECTORIES, f.ENUMERATION, f.PATH_QUERIES,
+                                   *child_row['selected_child_exec_output'], child_row['selected_fork_output'])) + '\n').encode('ascii')
+        child_row['native']['startup_streams'].update(
+            stdout_bytes=len(child_stdout), stdout_sha256=c.reference(child_stdout)['sha256'])
+        f.validate_result(child_result, child_binding)
+        child_row['selected_child_release']['child_pid'] += 1
+        with self.assertRaises(ValueError):
+            f.validate_result(child_result, child_binding)
+
     def test_selected_child_exec_is_a_separate_bound_profile(self):
         builder = load('initial_selected_child_exec_build_controls', HERE / 'build.py')
         options = dict(regular_file_read=True, directory_descriptions=True,

@@ -50,6 +50,7 @@
 #ifdef DARLING_POLICY_SELECTED_FORK
 #include <errno.h>
 #include <fcntl.h>
+#include <signal.h>
 #include <stdlib.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
@@ -2158,20 +2159,11 @@ static int selected_child_replacement_post(int argc, char **argv)
 #endif
 #if defined(DARLING_POLICY_SELECTED_FORK) && !defined(DARLING_POLICY_REPLACEMENT_TARGET)
 #ifdef DARLING_POLICY_SELECTED_CHILD_EXEC
-static int selected_child_release(void)
+static volatile sig_atomic_t selected_child_released;
+
+static void selected_child_release_handler(int signal_number)
 {
-    const char *carrier = getenv("DARLING_SELECTED_CHILD_EXEC_RELEASE_FD");
-    char *end = NULL, token = 0;
-    struct stat state;
-    long descriptor;
-    if (!carrier || !*carrier) return -1;
-    errno = 0;
-    descriptor = strtol(carrier, &end, 10);
-    if (errno || !end || *end || descriptor <= STDERR_FILENO || descriptor > 1024 ||
-            fstat((int)descriptor, &state) != 0 || !S_ISSOCK(state.st_mode) ||
-            fcntl((int)descriptor, F_GETFD) < 0)
-        return -1;
-    return read((int)descriptor, &token, 1) == 1 && token == 'E' ? 0 : -1;
+    if (signal_number == SIGUSR1) selected_child_released = 1;
 }
 #endif
 static int selected_fork_command(void)
@@ -2181,12 +2173,30 @@ static int selected_fork_command(void)
     int fd = -1, status = 0;
     pid_t child = -1;
     const char *failure = NULL;
+#ifdef DARLING_POLICY_SELECTED_CHILD_EXEC
+    struct sigaction release_action = {0}, old_action;
+    sigset_t release_set, old_mask, wait_mask;
+    int release_armed = 0;
+#endif
     if (!getcwd(parent_cwd, sizeof(parent_cwd))) { failure = "getcwd before fork"; goto done; }
     fd = open("/data/read-witness", O_RDONLY);
     if (fd < 0) { failure = "open inherited regular file"; goto done; }
     if (lseek(fd, 0, SEEK_SET) != 0 || fstat(fd, &before) != 0) {
         failure = "prepare inherited regular file"; goto done;
     }
+#ifdef DARLING_POLICY_SELECTED_CHILD_EXEC
+    if (sigemptyset(&release_set) != 0 || sigaddset(&release_set, SIGUSR1) != 0 ||
+            sigprocmask(SIG_BLOCK, &release_set, &old_mask) != 0) {
+        failure = "block selected child release before fork"; goto done;
+    }
+    release_action.sa_handler = selected_child_release_handler;
+    if (sigemptyset(&release_action.sa_mask) != 0 ||
+            sigaction(SIGUSR1, &release_action, &old_action) != 0) {
+        sigprocmask(SIG_SETMASK, &old_mask, NULL);
+        failure = "arm selected child release before fork"; goto done;
+    }
+    release_armed = 1;
+#endif
     child = fork();
     if (child < 0) { failure = "fork"; goto done; }
     if (child == 0) {
@@ -2218,11 +2228,21 @@ static int selected_fork_command(void)
             char *const arguments[] = {"/bin/replacement", "selected-child-post", process, NULL};
             if (length <= 0 || (size_t)length >= sizeof(process) ||
                     puts("MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1") < 0 ||
-                    fflush(stdout) != 0 || selected_child_release() != 0)
+                    fflush(stdout) != 0)
                 stage = 6;
             else {
-                execve(arguments[0], arguments, environment);
-                stage = 7;
+                wait_mask = old_mask;
+                if (sigdelset(&wait_mask, SIGUSR1) != 0) stage = 6;
+                while (stage == 0 && !selected_child_released) {
+                    errno = 0;
+                    if (sigsuspend(&wait_mask) != -1 || errno != EINTR) stage = 6;
+                }
+                if (stage == 0 && (sigprocmask(SIG_SETMASK, &old_mask, NULL) != 0 ||
+                        sigaction(SIGUSR1, &old_action, NULL) != 0)) stage = 6;
+                if (stage == 0) {
+                    execve(arguments[0], arguments, environment);
+                    stage = 7;
+                }
             }
         }
 #endif
@@ -2236,6 +2256,14 @@ static int selected_fork_command(void)
         failure = "child inheritance";
     }
 done:
+#ifdef DARLING_POLICY_SELECTED_CHILD_EXEC
+    if (release_armed) {
+        int action_result = sigaction(SIGUSR1, &old_action, NULL);
+        int mask_result = sigprocmask(SIG_SETMASK, &old_mask, NULL);
+        if ((action_result != 0 || mask_result != 0) && !failure)
+            failure = "restore selected fork signal state";
+    }
+#endif
     if (fd >= 0 && close(fd) != 0 && !failure) failure = "close inherited file";
     if (failure) {
         fprintf(stderr, "FAIL selected fork: %s (errno=%d)\n", failure, errno);

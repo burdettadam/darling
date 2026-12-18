@@ -742,7 +742,6 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
 [[noreturn]] void child(int control, char** argv, uid_t uid, gid_t gid, bool pipeStreams,
         bool regularRead, bool directoryDescriptions, bool directoryEnumeration, bool pathQueries,
         bool ordinaryReplacement, bool closedStderr, bool returningExec, bool userExec, bool parser, bool version,
-        bool selectedChildExec,
         const std::vector<int>& selectedDescriptors) {
     try {
         require(getpid() == 1 && getppid() == 0, "original child is PID namespace init");
@@ -788,10 +787,6 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
                     setenv("DARLING_SELECTED_FORK_REPLACEMENT_MEMORY_OWNER_FD",
                         std::to_string(selectedDescriptors[1]).c_str(), 1) == 0,
                 "name selected channels for the Mach-O caller");
-            if (selectedChildExec)
-                require(setenv("DARLING_SELECTED_CHILD_EXEC_RELEASE_FD",
-                            std::to_string(selectedDescriptors[1]).c_str(), 1) == 0,
-                    "name separately bound selected child release channel");
         }
         // The packaged ELF interpreter/RPATH point at the copied native
         // runtime. Direct exec preserves /proc/self/exe for mldr's unchanged
@@ -1638,7 +1633,7 @@ int main(int argc, char** argv) {
             close(pair[0]); directories.reset(); memoryChannel = FD(); replacementMemoryChannel = FD();
             child(pair[1], argv, uid, gid, pipeStreams, regularRead, directoryDescriptions, directoryEnumeration,
                 pathQueries, ordinaryReplacement, closedStderr, returningExec, userExec, parser, version,
-                selectedChildExec, selectedDescriptors);
+                selectedDescriptors);
         }
         close(pair[1]); expectByte(pair[0], 'R');
         auto memoryChannelReceipt = regularRead ?

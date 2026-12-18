@@ -14,7 +14,6 @@ from pathlib import Path
 import re
 import selectors
 import signal
-import socket
 import stat
 import subprocess
 import tempfile
@@ -1350,10 +1349,15 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                         memory_proc_root, uid, gid, contract.PAYLOAD / 'runtime' / contract.MLDR, binding['mldr'])
                     selected_exec_observer = actor.observe_selected_native_execs(selected_replacement_owner)
                     selected_replacement_owner.bind_selected_observer(actor, selected_exec_observer)
-                    require(selected_replacement_owner.parent.send(b'E', socket.MSG_NOSIGNAL) == 1,
-                            'selected child exec channel release failed')
-                    result['selected_child_release'] = {'channel_fd': selected_replacement_owner.identity[0],
-                        'channel_inode': selected_replacement_owner.identity[1], 'token': 'E', 'sent': True}
+                    require(type(selected_initial_owner.child_pid) is int and
+                            selected_initial_owner.child_pidfd is not None and
+                            selected_initial_owner.process_identity ==
+                                selected_replacement_owner.proof['process_identity'],
+                            'selected child release lost its retained process identity')
+                    signal.pidfd_send_signal(selected_initial_owner.child_pidfd, signal.SIGUSR1)
+                    result['selected_child_release'] = {'child_pid': selected_initial_owner.child_pid,
+                        'process_identity': selected_initial_owner.process_identity,
+                        'signal': 'SIGUSR1', 'pidfd_bound': True, 'sent': True}
         if replacement:
             if returning:
                 observe_returning_exec_controls(actor, native_exec_observer,
@@ -1650,8 +1654,9 @@ def validate_result(result, binding=None):
                     transport['capture_count'] == 1 and transport['actor_channel_eof'] is True and
                     transport['supervisor_source_retired'] is True and
                     transport['supervisor_channel_retired'] is True and
-                    release == {'channel_fd': transport['channel_fd'],
-                                'channel_inode': transport['channel_inode'], 'token': 'E', 'sent': True} and
+                    release == {'child_pid': transport['child_pid'],
+                                'process_identity': transport['process_identity'],
+                                'signal': 'SIGUSR1', 'pidfd_bound': True, 'sent': True} and
                     capture['format'] == 2 and capture['child_pid'] == transport['child_pid'] and
                     capture['process_identity'] == transport['process_identity'] and
                     capture['image_sequence'] == 1 and capture['one_response_sent'] is True and
