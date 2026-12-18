@@ -1160,8 +1160,8 @@ def compile_authority(commands, command):
     commands.run('compile production-linked Composefs authority fixture on host', command, 180)
 
 
-def build_server_and_download(pool, work, commands, pins, server_command, authority_command, build_probe):
-    downloads = pool.submit(shared.download_inputs, work, commands, pins)
+def build_server_and_download(pool, work, commands, pins, server_command, authority_command, build_probe, *, cache=None):
+    downloads = pool.submit(shared.download_inputs, work, commands, pins, **({'cache': cache} if cache else {}))
     server = pool.submit(commands.run, 'build actual native Server and startup fixture on host', server_command, 920)
     compile_authority(commands, authority_command)
     # Cargo has private inputs and outputs. Start it once the authority
@@ -1279,7 +1279,8 @@ def run(args):
         with ThreadPoolExecutor(max_workers=3) as pool:
             if server_mode:
                 report['upstream_inputs'], probe = build_server_and_download(
-                    pool, work, commands, pins, server_command, authority_command, build_probe)
+                    pool, work, commands, pins, server_command, authority_command, build_probe,
+                    cache=getattr(args, 'download_cache', None))
             elif authority_mode:
                 compile_authority(commands, authority_command)
             if authority_mode:
@@ -1325,7 +1326,8 @@ def run(args):
                 'elf': static_helper_elf(retained_raw), 'kernel_parameter': RETAINED_MEMORY_PARAMETER,
                 'runtime_qualified': False}
         if not server_mode:
-            report['upstream_inputs'] = shared.download_inputs(work, commands, pins)
+            report['upstream_inputs'] = shared.download_inputs(work, commands, pins,
+                **({'cache': args.download_cache} if getattr(args, 'download_cache', None) else {}))
             kernel, report['kernel_features'], payload = prepare_host_inputs(work, commands, pins, tools_before)
         contract = {'format': 1, 'kind': 'darling-composefs-vm-input', 'nonce': secrets.token_hex(16),
             'root_commit': commit, 'actor_uid': 1001, 'actor_gid': 1001, 'source_files': before,
@@ -1448,6 +1450,8 @@ def run(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--download-cache', type=Path,
+                        help='optional read-only archive cache; fresh signer and checksums still required')
     parser.add_argument('--cargo', type=Path, required=True)
     parser.add_argument('--rustc', type=Path, required=True)
     parser.add_argument('--authority', action='store_true', help='join the source-bound Darling authority consumer')

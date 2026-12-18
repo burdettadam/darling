@@ -212,7 +212,41 @@ def download(commands, url, target, limit):
     require(0 < target.stat().st_size <= limit, 'download size differs: ' + target.name)
 
 
-def download_artifacts(commands, downloads, artifacts, checksums):
+def copy_cached_archive(cache, artifact, target):
+    """Copy only bounded regular archive bytes; never trust a cache receipt."""
+    if cache is None:
+        return False
+    started = time.monotonic()
+    try:
+        descriptor = os.open(cache / artifact['name'], os.O_RDONLY | os.O_NOFOLLOW |
+                             os.O_CLOEXEC | os.O_NONBLOCK)
+    except OSError:
+        return False
+    try:
+        before = os.fstat(descriptor)
+        if (not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or
+                not 0 < before.st_size <= artifact['max_bytes']):
+            return False
+        digest = hashlib.sha256()
+        remaining = before.st_size
+        with target.open('xb') as output:
+            while remaining:
+                block = os.read(descriptor, min(remaining, 1024 * 1024))
+                if not block:
+                    break
+                digest.update(block)
+                output.write(block)
+                remaining -= len(block)
+        if remaining or os.read(descriptor, 1) or digest.hexdigest() != artifact['sha256']:
+            target.unlink()
+            return False
+        print(f"Verified cached archive {artifact['name']} in {time.monotonic() - started:.2f}s", flush=True)
+        return True
+    finally:
+        os.close(descriptor)
+
+
+def download_artifacts(commands, downloads, artifacts, checksums, *, cache=None):
     # Verify the whole list against the signed manifest before starting any
     # transfers. Each worker must have an exclusive output path.
     names = [item['name'] for item in artifacts]
@@ -230,7 +264,8 @@ def download_artifacts(commands, downloads, artifacts, checksums):
 
     def fetch(artifact):
         path = downloads / artifact['name']
-        download(commands, artifact['url'], path, artifact['max_bytes'])
+        if not copy_cached_archive(cache, artifact, path):
+            download(commands, artifact['url'], path, artifact['max_bytes'])
         digest = file_digest(path)
         require(digest == artifact['sha256'], 'download differs from its authenticated checksum')
         return {'filename': artifact['filename'], 'url': artifact['url'],
@@ -242,11 +277,11 @@ def download_artifacts(commands, downloads, artifacts, checksums):
         return list(pool.map(fetch, artifacts))
 
 
-def download_inputs(work, commands, pins):
-    return download_families(work, commands, pins, ('kernel', 'rootfs'))
+def download_inputs(work, commands, pins, *, cache=None):
+    return download_families(work, commands, pins, ('kernel', 'rootfs'), cache=cache)
 
 
-def download_families(work, commands, pins, families):
+def download_families(work, commands, pins, families, *, cache=None):
     require(pins.get('format') == 1, 'VM artifact pin format differs')
     downloads = work / 'downloads'
     downloads.mkdir(mode=0o700)
@@ -291,7 +326,7 @@ def download_families(work, commands, pins, families):
         require(len(valid) == 1 and fingerprint in (valid[0][2], valid[0][-1]),
                 'upstream manifest lacks the expected valid signature')
         checksums = read_file(manifest).decode('utf-8').splitlines()
-        artifacts = download_artifacts(commands, downloads, contract['artifacts'], checksums)
+        artifacts = download_artifacts(commands, downloads, contract['artifacts'], checksums, cache=cache)
         return family, {'signer_fingerprint': fingerprint,
                         'manifest_sha256': file_digest(manifest),
                         'signature_sha256': file_digest(signature), 'artifacts': artifacts}
