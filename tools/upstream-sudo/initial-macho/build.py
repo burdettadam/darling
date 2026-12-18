@@ -14,6 +14,7 @@ import multiprocessing
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import stat
 import struct
@@ -134,13 +135,14 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
     return CONFIGURATION, POLICY_CALLER_MODE, POLICY_CALLER_DEFINES
 
 
-def tool_inventory():
+def tool_inventory(generator='make'):
     result = native.tool_inventory()
-    path = shutil.which('patchelf', path=ENVIRONMENT['PATH'])
-    require(path is not None, 'missing explicit ELF packaging tool: patchelf')
-    resolved = Path(path).resolve(strict=True)
-    result['patchelf'] = {'path': path, 'resolved_path': str(resolved), **native.regular(resolved),
-        'version': native.run([path, '--version'], timeout=20).decode('utf-8').splitlines()[0]}
+    for name in ('patchelf', 'ninja') if generator == 'ninja' else ('patchelf',):
+        path = shutil.which(name, path=ENVIRONMENT['PATH'])
+        require(path is not None, 'missing explicit build/packaging tool: ' + name)
+        resolved = Path(path).resolve(strict=True)
+        result[name] = {'path': path, 'resolved_path': str(resolved), **native.regular(resolved),
+            'version': native.run([path, '--version'], timeout=20).decode('utf-8').splitlines()[0]}
     return result
 
 
@@ -266,7 +268,47 @@ class Commands:
             (self.work / 'commands.json').write_bytes(encoded(self.rows))
 
 
-def scan_dependencies(checkout, build, sources, depfiles):
+def ninja_dependency_directories(build):
+    """Bind actual compiler outputs to their recorded invocation directory.
+
+    CMake Ninja normally runs the compiler from the top-level build tree,
+    unlike Unix Makefiles. Do not infer relative dependency paths from target
+    directories. Reject missing evidence for built C/C++ translation units.
+    """
+    rows = json.loads(contract.read_regular(build / 'compile_commands.json', MAX_SOURCE_FILE))
+    require(isinstance(rows, list) and rows, 'missing Ninja compiler command inventory')
+    directories = {}
+    for row in rows:
+        cwd = Path(row['directory']).resolve(strict=True)
+        require(cwd.is_relative_to(build), 'Ninja compiler working directory outside build')
+        tokens = row.get('arguments') or shlex.split(row['command'])
+        output = row.get('output')
+        if output is None:
+            require('-o' in tokens and tokens.index('-o') + 1 < len(tokens),
+                    'Ninja compiler command lacks explicit output')
+            output = tokens[tokens.index('-o') + 1]
+        target = (cwd / output).resolve()
+        require(target.is_relative_to(build), 'Ninja compiler output outside build')
+        if not target.is_file():  # EXCLUDE_FROM_ALL and other unbuilt targets
+            continue
+        if '-MF' in tokens:
+            index = tokens.index('-MF') + 1
+            require(index < len(tokens), 'missing Ninja compiler depfile argument')
+            depfile = (cwd / tokens[index]).resolve()
+        else:
+            depfile = Path(str(target) + '.d')
+        if not depfile.is_file():
+            require(Path(row['file']).suffix.lower() not in
+                    ('.c', '.cc', '.cpp', '.cxx', '.c++', '.m', '.mm'),
+                    'missing retained Ninja compiler depfile: ' + str(target))
+            continue
+        require(depfile.is_relative_to(build), 'Ninja depfile outside build')
+        require(directories.setdefault(depfile, cwd) == cwd, 'ambiguous Ninja dependency directory')
+    require(directories, 'no retained Ninja compiler dependency files')
+    return directories
+
+
+def scan_dependencies(checkout, build, sources, depfiles, depfile_directories=None):
     project, generated, system, mappings = {}, {}, {}, {}
 
     # Each depfile is parsed and recorded. Resolve a repeated prerequisite
@@ -282,7 +324,12 @@ def scan_dependencies(checkout, build, sources, depfiles):
                 absolute = spelling
             else:
                 if directory is None:
-                    directory = native.dependency_directory(depfile, build)
+                    if depfile_directories is None:
+                        directory = native.dependency_directory(depfile, build)
+                    else:
+                        require(depfile in depfile_directories,
+                                'unknown Ninja relative dependency working directory')
+                        directory = depfile_directories[depfile]
                 absolute = str(directory / spelling)
             if absolute in seen:
                 continue
@@ -319,30 +366,32 @@ def scan_dependencies(checkout, build, sources, depfiles):
     return project, generated, system, mappings
 
 
-def initialize_scan(checkout, build, sources):
+def initialize_scan(checkout, build, sources, depfile_directories=None):
     # Called only in forked workers. Inherit the large, read-only source
     # inventory without serializing it again for every batch.
     global scan_inputs
-    scan_inputs = checkout, build, sources
+    scan_inputs = checkout, build, sources, depfile_directories
 
 
 def scan_batch(paths):
-    return scan_dependencies(*scan_inputs, paths)
+    checkout, build, sources, directories = scan_inputs
+    return scan_dependencies(checkout, build, sources, paths, directories)
 
 
-def compiled_inventory(checkout, build, sources, *, jobs=1):
+def compiled_inventory(checkout, build, sources, *, jobs=1, generator='make'):
+    directories = ninja_dependency_directories(build) if generator == 'ninja' else None
     depfiles = sorted(build.rglob('*.d'))
     require(depfiles, 'core compiler dependency files are absent')
     workers = min(jobs, len(depfiles), 4)
     if workers == 1:
-        project, generated, system, mappings = scan_dependencies(checkout, build, sources, depfiles)
+        project, generated, system, mappings = scan_dependencies(checkout, build, sources, depfiles, directories)
     else:
         project, generated, system, mappings = combined = ({}, {}, {}, {})
         # The Linux builder is single threaded here. Check every dependency
         # and retain the original depfile path in exceptions from workers.
         batches = [depfiles[i::workers] for i in range(workers)]
         with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context('fork'),
-                                 initializer=initialize_scan, initargs=(checkout, build, sources)) as executor:
+                                 initializer=initialize_scan, initargs=(checkout, build, sources, directories)) as executor:
             for partial in executor.map(scan_batch, batches):
                 for destination, entries in zip(combined, partial):
                     for key, value in entries.items():
@@ -354,6 +403,9 @@ def compiled_inventory(checkout, build, sources, *, jobs=1):
                     '**/build.make', '**/DependInfo.cmake', 'build-mig'):
         for path in sorted(build.glob(pattern)):
             generated[str(path.relative_to(build))] = native.regular(path, MAX_SOURCE_FILE)
+    if generator == 'ninja':
+        for name in ('build.ninja', 'CMakeFiles/rules.ninja', '.ninja_deps', '.ninja_log'):
+            generated[name] = native.regular(build / name, MAX_SOURCE_FILE)
     required = ('src/startup/mldr/mldr.c', 'src/startup/mldr/initial_image.c',
                 'src/startup/mldr/loader.c')
     require(all(name in project for name in required) and
@@ -741,6 +793,7 @@ def main():
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=4)
+    parser.add_argument('--generator', choices=('make', 'ninja'), default='make')
     parser.add_argument('--profile-compiles', action='store_true', help='report aggregate compiler CPU by target')
     parser.add_argument('--startup-pipe-streams', action='store_true',
                         help='build the separately bound initial owned-pipe guest profile')
@@ -789,6 +842,8 @@ def main():
         ordinary_returning_exec=args.ordinary_returning_exec, ordinary_user_exec=args.ordinary_user_exec,
         visudo_parser=args.visudo_source is not None, sudo_version=version,
         selected_fork=args.selected_fork, selected_child_exec=args.selected_child_exec)
+    if args.generator == 'ninja':
+        configuration = tuple('Ninja' if value == 'Unix Makefiles' else value for value in configuration)
     checkout, work, output = (value.resolve() for value in (args.checkout, args.work, args.output))
     require(os.geteuid() != 0 and 1 <= args.jobs <= 8 and not work.exists() and not output.exists() and
             not work.is_relative_to(checkout) and not output.is_relative_to(checkout) and work != output and
@@ -835,7 +890,7 @@ def main():
             server_commit=repositories['src/external/darlingserver']['commit'],
             xnu_commit=repositories['src/external/xnu']['commit'],
             source_files=len(sources['files']), source_repositories=len(repositories), source_bytes=sources['bytes'])
-        tools = tool_inventory()
+        tools = tool_inventory(args.generator)
         require(tools['clang']['path'] == '/usr/bin/clang' and tools['clang++']['path'] == '/usr/bin/clang++',
                 'core build requires the explicit system Clang toolchain')
         build, stage = work / 'build', work / 'stage'
@@ -850,9 +905,9 @@ def main():
                     'upstream program requires the unmodified CLI provider and disabled activation')
         if args.profile_compiles:
             compile_log.write_bytes(b'')  # Exclude configuration probes.
-        # One Make graph lets the returning profile schedule both message
-        # tests alongside the core under the same job limit.
-        commands.run('build', ['cmake', '--build', build, '--parallel', args.jobs], timeout=7200)
+        # Retain Ninja's actual compiler depfiles for the source-bound scan.
+        build_options = ['--', '-d', 'keepdepfile'] if args.generator == 'ninja' else []
+        commands.run('build', ['cmake', '--build', build, '--parallel', args.jobs, *build_options], timeout=7200)
         if args.profile_compiles:
             report_compile_times(compile_log)
         install_environment = {**ENVIRONMENT, 'DESTDIR': str(stage)}
@@ -928,9 +983,9 @@ def main():
         require(sources == source_inventory(checkout, jobs=args.jobs), 'core source changed during compilation or signing')
         print(f'Core source recheck took {time.monotonic() - recheck_start:.2f}s', flush=True)
         scan_start = time.monotonic()
-        compiled = compiled_inventory(checkout, build, sources, jobs=args.jobs)
+        compiled = compiled_inventory(checkout, build, sources, jobs=args.jobs, generator=args.generator)
         print(f'Core dependency inventory took {time.monotonic() - scan_start:.2f}s', flush=True)
-        require(tools == tool_inventory(), 'native build tools changed during core build')
+        require(tools == tool_inventory(args.generator), 'native build tools changed during core build')
         inventory = {'format': 1, 'kind': 'darling-initial-macho-core-inputs', 'sources': sources,
             'tools': tools, 'configuration': list(configuration), 'commands': commands.rows,
             'runtime_components': list(RUNTIME_COMPONENTS) if source is None else ['inspected-cli-dependencies'],
