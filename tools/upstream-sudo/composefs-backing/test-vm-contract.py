@@ -538,12 +538,14 @@ class ContractTests(unittest.TestCase):
                     'Initial directory enumeration on Linux 7.3')
         managed = ('refs/heads/work/sudo-managed-exec', 'Managed exec validation on Linux 7.3')
         selected = (api.SELECTED_FORK_REF, api.MANAGED_EXEC_WORKFLOW)
+        merged = (api.SELECTED_MERGE_REF, api.MANAGED_EXEC_WORKFLOW)
         initial = {'authority': True, 'server_startup': True, 'initial_macho': True}
-        for pair in (original, managed, selected):
+        for pair in (original, managed, selected, merged):
             with self.subTest(pair=pair):
                 self.assertTrue(api.workflow_allowed(*pair, **initial))
         for pair in ((original[0], managed[1]), (managed[0], original[1]),
                      (selected[0], original[1]),
+                     (merged[0], original[1]),
                      (api.AUTHORITY_REF, managed[1]), (managed[0], api.AUTHORITY_WORKFLOW),
                      ('refs/heads/work/sudo-managed-exec-other', managed[1]),
                      ('refs/tags/work/sudo-managed-exec', managed[1]),
@@ -557,6 +559,7 @@ class ContractTests(unittest.TestCase):
                 self.assertTrue(api.workflow_allowed(*expected, **options))
                 self.assertFalse(api.workflow_allowed(*managed, **options))
                 self.assertFalse(api.workflow_allowed(*selected, **options))
+                self.assertFalse(api.workflow_allowed(*merged, **options))
                 self.assertFalse(api.workflow_allowed(*original, **options))
         for options in ({'server_startup': True}, {'initial_macho': True},
                         {'authority': True, 'initial_macho': True}):

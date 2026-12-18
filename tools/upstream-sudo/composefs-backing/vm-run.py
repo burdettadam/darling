@@ -31,6 +31,7 @@ INITIAL_MACHO_WORKFLOW = 'Initial directory enumeration on Linux 7.3'
 MANAGED_EXEC_REF = 'refs/heads/work/sudo-managed-exec'
 MANAGED_EXEC_WORKFLOW = 'Managed exec validation on Linux 7.3'
 SELECTED_FORK_REF = 'refs/heads/work/selected-ci-profile-20261217'
+SELECTED_MERGE_REF = 'refs/heads/work/selected-upstream-merge-20261217'
 MANAGED_EXEC_WORKFLOW_SOURCE = '.github/workflows/managed-exec-validation.yaml'
 SERVER = 'src/external/darlingserver'
 RUST_VERSION = '1.100.1'
@@ -136,7 +137,8 @@ def workflow_allowed(ref, workflow, *, authority=False, server_startup=False, in
     # cohort with the workflow of another, or extend the ordinary profiles.
     return (ref, workflow) == expected or (initial_macho and
         (ref, workflow) in ((MANAGED_EXEC_REF, MANAGED_EXEC_WORKFLOW),
-                            (SELECTED_FORK_REF, MANAGED_EXEC_WORKFLOW)))
+                            (SELECTED_FORK_REF, MANAGED_EXEC_WORKFLOW),
+                            (SELECTED_MERGE_REF, MANAGED_EXEC_WORKFLOW)))
 
 
 def execution_timeouts(*, initial_macho=False, retained_memory=False, ordinary_replacement=False,
