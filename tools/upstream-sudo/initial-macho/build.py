@@ -405,6 +405,20 @@ def macho_sections(raw):
     return signature, text
 
 
+def check_cli_inventory(publisher, rows, bundle, owner):
+    """Report only bounded relative install names on a failed staging check."""
+    try:
+        publisher.check_inventory(rows, bundle, owner)
+    except ValueError:
+        expected = set(bundle['entries']) | {''}
+        actual = set(rows)
+        for label, paths in (('undeclared', actual - expected), ('absent', expected - actual)):
+            if paths:
+                sample = [name[:240] for name in sorted(paths)[:48]]
+                print(f'CLI install {label} ({len(paths)}): {json.dumps(sample)}', file=sys.stderr)
+        raise
+
+
 def verify_cli_install(prefix, build, evidence, manifest):
     """Join the inspected application to the whole installed CLI before VM loader packaging."""
     envelope = load('initial_cli_envelope', HERE.parents[1] / 'install/complete-image-envelope.py')
@@ -419,7 +433,7 @@ def verify_cli_install(prefix, build, evidence, manifest):
         bundle = envelope.metadata_bundle(metadata, owner, publisher.mount_id(metadata), plan, parser)
     with publisher.opened(prefix / 'libexec/darling', publisher.DIRECTORY) as tree:
         rows = publisher.inventory(tree, owner, publisher.mount_id(tree), contents=True)
-        publisher.check_inventory(rows, bundle, owner)
+        check_cli_inventory(publisher, rows, bundle, owner)
 
     # Resolve aliases using the inspector's physical path. System-stage objects
     # are checked separately and must not be attributed to the installed shim.

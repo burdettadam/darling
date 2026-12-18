@@ -33,6 +33,23 @@ c = load('initial_contract_controls', HERE / 'contract.py')
 f = load('initial_fixture_controls', HERE / 'fixture.py')
 
 
+class InstallControls(unittest.TestCase):
+    def test_namespace_failure_retains_rejection_and_bounds_names(self):
+        builder = load('cli_inventory_controls', HERE / 'build.py')
+        publisher = load('cli_inventory_publisher', HERE.parents[1] / 'install/publish-image-generation.py')
+        rows = dict.fromkeys(['', 'common'] + [f'usr/{n:02d}' for n in range(50)])
+        bundle = {'entries': {'common': {}, 'missing': {}}}
+        with mock.patch.object(sys, 'stderr') as stream:
+            with self.assertRaisesRegex(ValueError, 'physical namespace'):
+                builder.check_cli_inventory(publisher, rows, bundle, (0, 0))
+        output = ''.join(call.args[0] for call in stream.write.call_args_list)
+        self.assertIn('undeclared (50)', output)
+        self.assertIn('usr/47', output)
+        self.assertNotIn('usr/48', output)
+        self.assertIn('absent (1): ["missing"]', output)
+        self.assertNotIn('common', output)
+
+
 class PayloadControls(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix='initial-macho-contract-')
