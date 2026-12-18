@@ -769,7 +769,7 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(eval(expression, context), grouped)
         self.assertIn('        default: all\n        type: choice\n        options: [all, returning, user, parser, version, fork, birth, selected, childexec]\n', workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci returning-exec]')", workflow)
-        self.assertIn("timeout-minutes: ${{ (github.event_name == 'workflow_dispatch' && inputs.group_related) && 180 || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
+        self.assertIn("timeout-minutes: ${{ ((github.event_name == 'workflow_dispatch' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))) && 180 || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci user-exec]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci visudo-parser]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci sudo-version]')", workflow)
@@ -782,11 +782,15 @@ class ContractTests(unittest.TestCase):
         self.assertIn('user) lifetime_options=(--ordinary-user-exec) ; core_seconds=1440 ;;', workflow)
         self.assertIn('returning) lifetime_options=(--ordinary-returning-exec) ; core_seconds=1440 ;;', workflow)
         narrow = workflow.split('if [[ "$MANAGED_EXEC_PROFILE" == returning ]]; then\n', 1)[1]
-        narrow = narrow.split('          fi\n', 1)[0]
+        narrow = narrow.split('\n          fi\n', 1)[0]
         self.assertIn('run_check returning-exec-contract ', narrow)
         self.assertIn('run_check native-exec-return ', narrow)
         self.assertEqual(narrow.count('NativeExecControls.test_exec_return_'), 5)
         self.assertIn('exit "$failed"', narrow)
+        self.assertIn('if [[ "$RELATED_PROFILES" == true ]]; then', narrow)
+        self.assertIn('run_check user-exec-contract ', narrow)
+        self.assertIn('run_check user-exec-workflow ', narrow)
+        self.assertIn("contains(github.event.head_commit.message, '[ci grouped-profiles]')", workflow)
         self.assertNotIn('run-host.sh', narrow)
 
     def test_same_run_crate_archive_seed_is_lock_bound_and_excludes_build_outputs(self):

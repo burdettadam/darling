@@ -87,21 +87,21 @@ jobs:
     env:
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
       VM_ARCHIVE_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.archive_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci vm-archive-cache]'))) && 'true' || 'false' }}
-      PREFETCH_ARCHIVES: ${{ github.event_name == 'workflow_dispatch' && inputs.prefetch_archives && 'true' || 'false' }}
-      RELATED_PROFILES: ${{ github.event_name == 'workflow_dispatch' && inputs.group_related && 'true' || 'false' }}
+      PREFETCH_ARCHIVES: ${{ ((github.event_name == 'workflow_dispatch' && inputs.prefetch_archives) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-archives]'))) && 'true' || 'false' }}
+      RELATED_PROFILES: ${{ ((github.event_name == 'workflow_dispatch' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))) && 'true' || 'false' }}
       PAIR_PARSER: ${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && 'true' || 'false' }}
-      SHARE_CRATES: ${{ github.event_name == 'workflow_dispatch' && inputs.share_crates && 'true' || 'false' }}
+      SHARE_CRATES: ${{ ((github.event_name == 'workflow_dispatch' && inputs.share_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-crates]'))) && 'true' || 'false' }}
       SHARE_NATIVE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.share_native) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-native]'))) && 'true' || 'false' }}
       SHARE_UPSTREAM: ${{ ((github.event_name == 'workflow_dispatch' && inputs.share_upstream) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-upstream]'))) && 'true' || 'false' }}
       CORE_GENERATOR: ${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && 'ninja' || 'make' }}
     # The latest same-platform five-case jobs took 24-30 minutes. This focused
     # attempt has a 45-minute ceiling; existing profile limits are unchanged.
-    timeout-minutes: ${{ (github.event_name == 'workflow_dispatch' && inputs.group_related) && 180 || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}
+    timeout-minutes: ${{ ((github.event_name == 'workflow_dispatch' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))) && 180 || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}
     # Only admitted jobs enter this group; an ordinary unmarked push must not
     # cancel an explicitly requested validation already in progress.
     # Each matrix profile has its own group so sibling jobs cannot cancel it.
     concurrency:
-      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ github.event_name == 'workflow_dispatch' && inputs.group_related && '-related' || '' }}
+      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))) && '-related' || '' }}
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -233,7 +233,7 @@ jobs:
       - name: Run focused Server XNU and loader contracts
         id: focused
         if: matrix.profile == 'ordinary' || matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version' || matrix.profile == 'selected' || matrix.profile == 'childexec'
-        timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 3 || 20 }}
+        timeout-minutes: ${{ env.RELATED_PROFILES == 'true' && matrix.profile == 'returning' && 6 || (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 3 || 20 }}
         run: |
           set -euo pipefail
           host_logs="$RUNNER_TEMP/managed-exec-host"
@@ -312,6 +312,10 @@ jobs:
               NativeExecControls.test_exec_return_successful_exec_cannot_supply_error_pair \
               NativeExecControls.test_exec_return_missing_pair_deadline_wakes_blocked_child_wait \
               NativeExecControls.test_exec_return_abort_retires_child_without_a_pair
+            if [[ "$RELATED_PROFILES" == true ]]; then
+              run_check user-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+              run_check user-exec-workflow python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
+            fi
             exit "$failed"
           fi
           queue_check initial-macho-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
