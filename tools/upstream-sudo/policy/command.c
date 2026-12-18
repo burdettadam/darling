@@ -2242,7 +2242,7 @@ int main(int argc, char **argv)
 #if defined(DARLING_POLICY_REPLACEMENT_TARGET) && defined(DARLING_POLICY_SELECTED_CHILD_EXEC)
     return selected_child_replacement_post(argc, argv);
 #endif
-#ifdef DARLING_POLICY_REPLACEMENT_TARGET
+#if defined(DARLING_POLICY_REPLACEMENT_TARGET) && !defined(DARLING_POLICY_SELECTED_CHILD_EXEC)
     return ordinary_replacement_post(argc, argv);
 #endif
 #ifdef DARLING_POLICY_RETURNING_EXEC
