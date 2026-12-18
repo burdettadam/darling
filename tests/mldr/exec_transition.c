@@ -72,13 +72,13 @@ static char events[128];
 #if MLDR_HAS_PTRAUTH_RESULT
 // Upstream reports PAC state before constructing the apple vector. Keep the
 // complete ordered path checked for both that ABI and older source controls.
-#define IMAGE_SETUP_EVENTS "ASDNU"
-#define INITIAL_LAUNCH_EVENTS "LKVRQIASDNUG"
-#define MANAGED_LAUNCH_EVENTS "LVBRQIASDNUCG"
+#define IMAGE_SETUP_EVENTS "ASDNUP"
+#define INITIAL_LAUNCH_EVENTS "LKVRQIASDNUPG"
+#define MANAGED_LAUNCH_EVENTS "LVBRQIASDNUPCG"
 #else
-#define IMAGE_SETUP_EVENTS "DNUA"
-#define INITIAL_LAUNCH_EVENTS "LKVRQISDNUAG"
-#define MANAGED_LAUNCH_EVENTS "LVBRQISDNUACG"
+#define IMAGE_SETUP_EVENTS "DNUAP"
+#define INITIAL_LAUNCH_EVENTS "LKVRQISDNUAPG"
+#define MANAGED_LAUNCH_EVENTS "LVBRQISDNUAPCG"
 #endif
 static size_t event_count;
 static unsigned legacy_calls, begin_calls, complete_calls, lifetime_creations, close_calls;
@@ -152,6 +152,9 @@ int dserver_rpc_set_executable_path(const char* path, uint64_t size) {
 }
 int dserver_rpc_set_executable_uuid(const void* uuid) {
     event('U'); arguments_ok &= uuid != NULL; return fail_stage == 5 ? -EIO : 0;
+}
+int dserver_rpc_set_executable_platform(uint32_t platform) {
+    event('P'); arguments_ok &= platform == 1; return 0;
 }
 
 static int controlled_prctl(int option, ...) { (void)option; return 0; }
@@ -267,6 +270,7 @@ static void setup_stack32(const char* path, struct load_results* lr) { (void)pat
 static void load(const char* path, int architecture, bool dylinker, char** argv, struct load_results* lr) {
     (void)path; (void)architecture; (void)dylinker; (void)argv;
     event('L');
+    lr->platform = 1;
     if (fail_stage == 6) controlled_exit(1);
     setup_space(lr, true);
     event('Q'); // The unchanged image-load/code-signing boundary is controlled.

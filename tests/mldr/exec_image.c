@@ -104,6 +104,18 @@ int dserver_rpc_cs_register_image(int fd, uint64_t offset, uint32_t* flags) {
     *flags = CS_VALID;
     return 0;
 }
+int dserver_rpc_cs_has_launch_requirement(bool* required) {
+    require(required != NULL, "launch requirement query boundary");
+    *required = false;
+    return 0;
+}
+int dserver_rpc_cs_register_launch_image(int fd, uint64_t offset, uint32_t* flags) {
+    return dserver_rpc_cs_register_image(fd, offset, flags);
+}
+int dserver_rpc_cs_get_executable_hashes(void* hashes) {
+    require(hashes != NULL, "executable hash query boundary");
+    return -ENOENT;
+}
 int dserver_rpc_get_system_config(void* output, uint64_t size) {
     require(size == sizeof(dserver_system_config_t), "system configuration boundary");
     memset(output, 0, size); return 0;

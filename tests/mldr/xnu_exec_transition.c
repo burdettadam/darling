@@ -367,6 +367,30 @@ static int dserver_rpc_checkout(int read_fd, bool managed
     return observed.checkout_error ? -observed.checkout_error : 0;
 }
 
+static int dserver_rpc_selected_spawn_exec_checkout(int pipe_fd, int image_fd,
+    int32_t policy, uint64_t ticket, void* requirement, uint64_t size,
+    uint64_t* attempt, uint64_t* identity, uint64_t* generation) {
+    (void)pipe_fd; (void)image_fd; (void)policy; (void)ticket;
+    (void)requirement; (void)size; (void)attempt; (void)identity; (void)generation;
+    setup_failure("unexpected selected spawn options checkout");
+    return -ENOTSUP;
+}
+
+static int dserver_rpc_spawn_exec_checkout(int pipe_fd, int32_t policy,
+    uint64_t ticket, void* requirement, uint64_t size, uint64_t* generation,
+    uint64_t* attempt, uint64_t* identity) {
+    (void)pipe_fd; (void)policy; (void)ticket; (void)requirement;
+    (void)size; (void)generation; (void)attempt; (void)identity;
+    setup_failure("unexpected ordinary spawn options checkout");
+    return -ENOTSUP;
+}
+
+static int dserver_rpc_spawn_exec_cancel(uint64_t generation) {
+    (void)generation;
+    setup_failure("unexpected spawn options cancellation");
+    return -ENOTSUP;
+}
+
 #ifdef DARLING_TEST_PUBLIC_PATH_QUERIES
 #include "xnu_exec_selected.h"
 #endif
@@ -593,11 +617,13 @@ static long native_call(long number, uintptr_t first, uintptr_t second, uintptr_
     return -observed.exec_error;
 }
 
+#define NATIVE1(n,a) native_call((n),(uintptr_t)(a),0,0,0)
+#define LINUX_SYSCALL0(n) native_call((n),0,0,0,0)
 #define NATIVE2(n,a,b) native_call((n),(uintptr_t)(a),(uintptr_t)(b),0,0)
 #define NATIVE3(n,a,b,c) native_call((n),(uintptr_t)(a),(uintptr_t)(b),(uintptr_t)(c),0)
 #define NATIVE4(n,a,b,c,d) native_call((n),(uintptr_t)(a),(uintptr_t)(b),(uintptr_t)(c),(uintptr_t)(d))
 #define SELECT_NATIVE(_1,_2,_3,_4,NAME,...) NAME
-#define LINUX_SYSCALL(n,...) SELECT_NATIVE(__VA_ARGS__,NATIVE4,NATIVE3,NATIVE2)(n,__VA_ARGS__)
+#define LINUX_SYSCALL(n,...) SELECT_NATIVE(__VA_ARGS__,NATIVE4,NATIVE3,NATIVE2,NATIVE1)(n,__VA_ARGS__)
 #include XNU_EXECVE_INC
 
 static const char* arguments[] = {"guest-program", "argument", NULL};

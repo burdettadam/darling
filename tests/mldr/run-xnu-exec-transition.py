@@ -173,6 +173,8 @@ def main():
         names = names[:-1] + ("capture_standard_descriptors", names[-1])
     if "static int relocate_exec_descriptor(" in text:
         names = names[:-1] + ("relocate_exec_descriptor", names[-1])
+    if "long sys_execve_with_spawn_options(" in text:
+        names = names[:-1] + ("sys_execve_with_spawn_options", names[-1])
     extracted = extract(text, source, names)
     print(f"SOURCE {source} sha256={hashlib.sha256(data).hexdigest()} protocol_adapter={protocol}", flush=True)
     with tempfile.TemporaryDirectory(prefix="darling-xnu-exec-") as directory:

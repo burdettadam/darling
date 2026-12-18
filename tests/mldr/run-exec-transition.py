@@ -326,6 +326,7 @@ def main():
         (work / 'image-load.inc').write_text(function(source, 'load') +
             function(source, 'load_from_fd', optional=True) + function(source, 'load_fat'))
         (work / 'image-gate.inc').write_text(function(source, 'own_code_signing_state') +
+            function(source, 'format_executable_hash', optional=True) +
             function(source, 'code_signing_problem') + function(source, 'code_signing_gate'))
         server = root / 'src/external/darlingserver'
         subprocess.run(['python3', '-B', str(server / 'scripts/generate-rpc-wrappers.py'),
