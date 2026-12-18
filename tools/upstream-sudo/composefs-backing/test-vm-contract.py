@@ -766,7 +766,7 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(eval(expression, context), expected)
         self.assertIn('        default: all\n        type: choice\n        options: [all, returning, user, parser, version, fork, birth, selected, childexec]\n', workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci returning-exec]')", workflow)
-        self.assertIn("timeout-minutes: ${{ (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
+        self.assertIn("timeout-minutes: ${{ (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci user-exec]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci visudo-parser]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci sudo-version]')", workflow)
@@ -785,6 +785,21 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(narrow.count('NativeExecControls.test_exec_return_'), 5)
         self.assertIn('exit "$failed"', narrow)
         self.assertNotIn('run-host.sh', narrow)
+
+    def test_managed_exec_pair_keeps_separate_vm_invocations_and_diagnostics(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        self.assertIn("      pair_parser:\n", workflow)
+        self.assertIn('lifetime_options+=(--paired-parser-root "$RUNNER_TEMP/paired-parser")', workflow)
+        paired = workflow.split('      - name: Run independent visudo parser cases', 1)[1].split('      - name:', 1)[0]
+        self.assertIn("!cancelled() && env.PAIR_PARSER == 'true'", paired)
+        self.assertIn("steps.core.outcome == 'success' && steps.native_host.outcome == 'success'", paired)
+        self.assertIn('export RUNNER_TEMP="$RUNNER_TEMP/paired-parser"', paired)
+        self.assertIn('export MANAGED_EXEC_PROFILE=parser', paired)
+        self.assertIn('--initial-macho-build "$RUNNER_TEMP/initial-macho-core"', paired)
+        self.assertIn('--work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"', paired)
+        self.assertIn('export BASELINE_OUTCOME="$PAIRED_PARSER_OUTCOME"', workflow)
+        self.assertIn("with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a')", workflow)
+        self.assertIn("'parser': 21, 'version': 18", workflow)
 
     def test_managed_exec_performance_choices_preserve_source_and_cache_boundaries(self):
         root = HERE.parents[2]

@@ -20,6 +20,10 @@ on:
         description: Experiment with cache of signed upstream VM archives only
         type: boolean
         default: false
+      pair_parser:
+        description: Also qualify visudo in its own fresh VM after the version profile
+        type: boolean
+        default: false
       profile_compiles:
         description: Measure compiler CPU time by target (diagnostic overhead)
         type: boolean
@@ -63,15 +67,16 @@ jobs:
     env:
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
       VM_ARCHIVE_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.archive_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci vm-archive-cache]'))) && 'true' || 'false' }}
+      PAIR_PARSER: ${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && 'true' || 'false' }}
       CORE_GENERATOR: ${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && 'ninja' || 'make' }}
     # The latest same-platform five-case jobs took 24-30 minutes. This focused
     # attempt has a 45-minute ceiling; existing profile limits are unchanged.
-    timeout-minutes: ${{ (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}
+    timeout-minutes: ${{ (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}
     # Only admitted jobs enter this group; an ordinary unmarked push must not
     # cancel an explicitly requested validation already in progress.
     # Each matrix profile has its own group so sibling jobs cannot cancel it.
     concurrency:
-      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}
+      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -96,6 +101,10 @@ jobs:
           # package index refresh when checkout actually needs that package.
           if [[ "$CORE_GENERATOR" == ninja && "$MANAGED_EXEC_PROFILE" != version && "$MANAGED_EXEC_PROFILE" != parser ]]; then
             echo 'Experimental Ninja supported only for version and parser qualification' >&2
+            exit 64
+          fi
+          if [[ "$PAIR_PARSER" == true && "$MANAGED_EXEC_PROFILE" != version ]]; then
+            echo 'Paired qualification requires the version profile' >&2
             exit 64
           fi
           refresh_index=true
@@ -371,7 +380,7 @@ jobs:
         id: core
         env:
           PROFILE_COMPILES: ${{ (github.event_name == 'workflow_dispatch' && inputs.profile_compiles) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci compile-profile]')) }}
-        timeout-minutes: ${{ (matrix.profile == 'selected' || matrix.profile == 'childexec') && 45 || (matrix.profile == 'parser' || matrix.profile == 'version') && 45 || (matrix.profile == 'returning' || matrix.profile == 'user') && 25 || 140 }}
+        timeout-minutes: ${{ (matrix.profile == 'version' && env.PAIR_PARSER == 'true') && 55 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 45 || (matrix.profile == 'parser' || matrix.profile == 'version') && 45 || (matrix.profile == 'returning' || matrix.profile == 'user') && 25 || 140 }}
         run: |
           set -euo pipefail
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
@@ -405,6 +414,10 @@ jobs:
           fi
           if [[ "$PROFILE_COMPILES" == true ]]; then
             lifetime_options+=(--profile-compiles)
+          fi
+          if [[ "$PAIR_PARSER" == true ]]; then
+            lifetime_options+=(--paired-parser-root "$RUNNER_TEMP/paired-parser")
+            core_seconds=3000
           fi
           timeout -s KILL "$core_seconds" python3 -I -B tools/upstream-sudo/initial-macho/build.py \
             --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
@@ -479,6 +492,28 @@ jobs:
             --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
             --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${archive_options[@]}" </dev/null
 
+      - name: Run independent visudo parser cases in a fresh fixed VM
+        if: ${{ !cancelled() && env.PAIR_PARSER == 'true' && steps.core.outcome == 'success' && steps.native_host.outcome == 'success' }}
+        id: paired_parser
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          composefs_cargo="$(rustup which --toolchain 1.100.1 cargo)"
+          composefs_rustc="$(rustup which --toolchain 1.100.1 rustc)"
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          archive_options=()
+          if [[ "$VM_ARCHIVE_CACHE" == true ]]; then
+            archive_options=(--download-cache "$RUNNER_TEMP/vm-archive-cache")
+          fi
+          # The VM controller insists its work directory is directly under
+          # RUNNER_TEMP. Use the dedicated fresh parser root for this process.
+          export RUNNER_TEMP="$RUNNER_TEMP/paired-parser"
+          export MANAGED_EXEC_PROFILE=parser
+          timeout -s KILL 1140 python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
+            --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
+            --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
+            --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${archive_options[@]}" </dev/null
+
       - name: Collect verified public archives after a successful VM run
         if: env.VM_ARCHIVE_CACHE == 'true' && steps.baseline.outcome == 'success' && steps.vm_archives.outputs.cache-hit != 'true'
         id: vm_archive_collect
@@ -516,8 +551,10 @@ jobs:
           CORE_OUTCOME: ${{ steps.core.outcome }}
           NATIVE_HOST_OUTCOME: ${{ steps.native_host.outcome }}
           BASELINE_OUTCOME: ${{ steps.baseline.outcome }}
+          PAIRED_PARSER_OUTCOME: ${{ steps.paired_parser.outcome }}
         run: |
           set -euo pipefail
+          diagnostics() {
           python3 -I -B - <<'PY'
           import hashlib
           import json
@@ -576,6 +613,8 @@ jobs:
                       'broader exec coverage and unmodified sudo remain separate gates. Production selection remains off.',
                       '', 'No caches or artifact uploads are used. Bounded log excerpts follow in this step; '
                       'each focused control also has a bounded log group in its execution step.']
+          if profile == 'parser' and os.environ.get('PAIR_PARSER') == 'true':
+              summary += ['', 'Shared configure/build/install timings below refer to the same fresh version build, not a second compilation. Parser packaging and guest execution are independent.']
           # The builder already measures commands. Publish only short, known
           # timing fields, including when a later step failed.
           timings = core / 'commands.json'
@@ -625,7 +664,8 @@ jobs:
                           summary.append(f'| {stage} | {seconds:.1f} |')
               except (OSError, ValueError):
                   pass
-          Path(os.environ['GITHUB_STEP_SUMMARY']).write_text('\n'.join(summary) + '\n')
+          with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as summary_file:
+              summary_file.write('\n'.join(summary) + '\n\n')
 
           # Project small per-case receipts before the bounded raw report excerpt.
           # Missing/invalid input is diagnostic only; original stage outcomes stand.
@@ -908,3 +948,13 @@ jobs:
               print('::' + token + '::')
               print('::endgroup::')
           PY
+          }
+          diagnostics
+          if [[ "$PAIR_PARSER" == true ]]; then
+            (
+              export RUNNER_TEMP="$RUNNER_TEMP/paired-parser"
+              export MANAGED_EXEC_PROFILE=parser
+              export BASELINE_OUTCOME="$PAIRED_PARSER_OUTCOME"
+              diagnostics
+            )
+          fi

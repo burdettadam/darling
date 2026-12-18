@@ -33,6 +33,51 @@ c = load('initial_contract_controls', HERE / 'contract.py')
 f = load('initial_fixture_controls', HERE / 'fixture.py')
 
 
+class PairedCoreControls(unittest.TestCase):
+    def test_pair_uses_one_build_state_and_distinct_profile_destinations(self):
+        builder = load('paired_core_controls', HERE / 'build.py')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            args = ['build.py', '--checkout', str(root / 'checkout'),
+                    '--work', str(root / 'version-work'), '--output', str(root / 'version-output'),
+                    '--startup-pipe-streams', '--regular-file-read', '--directory-descriptions',
+                    '--directory-enumeration', '--path-queries', '--ordinary-replacement',
+                    '--ordinary-user-exec', '--sudo-version-source', str(root / 'sudo'),
+                    '--paired-parser-root', str(root / 'parser')]
+            state = object()
+            with mock.patch.object(sys, 'argv', args), mock.patch.object(builder, 'build', return_value=state) as run:
+                builder.main()
+            first, second = run.call_args_list
+            self.assertEqual(first.kwargs, {})
+            self.assertEqual(second.kwargs, {'shared': state})
+            version, parser = first.args[0], second.args[0]
+            self.assertEqual(version.sudo_version_source, root / 'sudo')
+            self.assertIsNone(version.visudo_source)
+            self.assertIsNone(parser.sudo_version_source)
+            self.assertEqual(parser.visudo_source, root / 'sudo')
+            self.assertEqual(parser.work, root / 'parser/initial-macho-core-build')
+            self.assertEqual(parser.output, root / 'parser/initial-macho-core')
+            for invalid in (args + ['--profile-compiles'],
+                            args[:-1] + [str(root / 'version-work/nested')]):
+                with mock.patch.object(sys, 'argv', invalid), mock.patch.object(builder, 'build') as run:
+                    with self.assertRaises(ValueError):
+                        builder.main()
+                    run.assert_not_called()
+
+    def test_version_and_parser_share_configuration_not_caller_defines(self):
+        builder = load('paired_core_profile', HERE / 'build.py')
+        options = dict(regular_file_read=True, directory_descriptions=True,
+                       directory_enumeration=True, path_queries=True,
+                       ordinary_replacement=True, ordinary_user_exec=True)
+        version = builder.build_profile(True, sudo_version=True, **options)
+        parser = builder.build_profile(True, visudo_parser=True, **options)
+        self.assertEqual(version[:2], parser[:2])
+        self.assertIn(c.SUDO_DEFINE, version[2])
+        self.assertNotIn(c.PARSER_DEFINE, version[2])
+        self.assertIn(c.PARSER_DEFINE, parser[2])
+        self.assertNotIn(c.SUDO_DEFINE, parser[2])
+
+
 class InstallControls(unittest.TestCase):
     def test_namespace_failure_retains_rejection_and_bounds_names(self):
         builder = load('cli_inventory_controls', HERE / 'build.py')

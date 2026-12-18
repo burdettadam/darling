@@ -828,7 +828,28 @@ def main():
                           help='unchanged upstream source for the ordinary sudo -V refusal check')
     programs.add_argument('--visudo-source', type=Path,
                         help='checked-out upstream source for the separate ordinary stdin parser profile')
+    parser.add_argument('--paired-parser-root', type=Path,
+                        help='package a separate parser profile from this fresh version build')
     args = parser.parse_args()
+    pair = args.paired_parser_root
+    if pair is not None:
+        require(args.sudo_version_source is not None and not args.profile_compiles,
+                'paired parser requires the version profile without compiler profiling')
+        pair = pair.resolve()
+        checkout, work, output = (path.resolve() for path in (args.checkout, args.work, args.output))
+        require(not pair.exists() and all(not pair.is_relative_to(path) and
+                not path.is_relative_to(pair) for path in (checkout, work, output)),
+                'paired parser requires a fresh separate root')
+    shared = build(args)
+    if pair is not None:
+        parser_args = argparse.Namespace(**vars(args))
+        parser_args.visudo_source, parser_args.sudo_version_source = args.sudo_version_source, None
+        parser_args.work = pair / 'initial-macho-core-build'
+        parser_args.output = pair / 'initial-macho-core'
+        build(parser_args, shared=shared)
+
+
+def build(args, *, shared=None):
     source = args.visudo_source or args.sudo_version_source
     version = args.sudo_version_source is not None
     configuration, caller_mode, caller_defines = build_profile(args.startup_pipe_streams,
@@ -894,10 +915,31 @@ def main():
         require(tools['clang']['path'] == '/usr/bin/clang' and tools['clang++']['path'] == '/usr/bin/clang++',
                 'core build requires the explicit system Clang toolchain')
         build, stage = work / 'build', work / 'stage'
+        if shared is not None:
+            require(args.visudo_source is not None and not args.profile_compiles and
+                    shared['configuration'] == configuration and shared['sources'] == sources and
+                    shared['tools'] == tools and shared['checkout'] == checkout,
+                    'paired parser requires identical fresh core inputs')
+            build, stage = shared['build'], shared['stage']
+            # The shared objects exist only inside this invocation. Copy the
+            # actual common command logs, never a previous run's receipt.
+            require([row['stage'] for row in shared['commands']] == ['configure', 'build', 'install'] and
+                    all(row['status'] == 'completed' and row['returncode'] == 0 for row in shared['commands']),
+                    'shared core commands did not complete')
+            print('Reusing this invocation\'s freshly built CLI for separate parser packaging', flush=True)
+            for row in shared['commands']:
+                label = row['stage']
+                log = shared['work'] / (label + '.log')
+                require(reference(contract.read_regular(log, MAX_SOURCE_FILE)) == row['log'],
+                        'shared core command log changed: ' + label)
+                shutil.copyfile(log, work / log.name)
+                commands.rows.append(dict(row))
+            (work / 'commands.json').write_bytes(encoded(commands.rows))
         if args.profile_compiles:
             compile_log = work / 'compile-times.log'
             configuration += profile_options(compile_log)
-        commands.run('configure', ['cmake', '-S', checkout, '-B', build, *configuration], timeout=900)
+        if shared is None:
+            commands.run('configure', ['cmake', '-S', checkout, '-B', build, *configuration], timeout=900)
         if source is not None:
             cache = (build / 'CMakeCache.txt').read_text().splitlines()
             require('DARLING_SUDO_PROVIDER:STRING=shim' in cache and
@@ -907,11 +949,13 @@ def main():
             compile_log.write_bytes(b'')  # Exclude configuration probes.
         # Retain Ninja's actual compiler depfiles for the source-bound scan.
         build_options = ['--', '-d', 'keepdepfile'] if args.generator == 'ninja' else []
-        commands.run('build', ['cmake', '--build', build, '--parallel', args.jobs, *build_options], timeout=7200)
-        if args.profile_compiles:
-            report_compile_times(compile_log)
-        install_environment = {**ENVIRONMENT, 'DESTDIR': str(stage)}
-        commands.run('install', ['cmake', '--install', build], environment=install_environment, timeout=900)
+        if shared is None:
+            commands.run('build', ['cmake', '--build', build, '--parallel', args.jobs, *build_options], timeout=7200)
+            if args.profile_compiles:
+                report_compile_times(compile_log)
+            install_environment = {**ENVIRONMENT, 'DESTDIR': str(stage)}
+            commands.run('install', ['cmake', '--install', build], environment=install_environment, timeout=900)
+        common_commands = [dict(row) for row in commands.rows]
         # Prove staging retained the exact built loader/kernel/dyld, instead of
         # accidentally collecting a pre-existing host installation.
         for built, installed in (
@@ -986,6 +1030,8 @@ def main():
         compiled = compiled_inventory(checkout, build, sources, jobs=args.jobs, generator=args.generator)
         print(f'Core dependency inventory took {time.monotonic() - scan_start:.2f}s', flush=True)
         require(tools == tool_inventory(args.generator), 'native build tools changed during core build')
+        if shared is not None:
+            require(compiled == shared['compiled'], 'shared core compiled inputs changed between profiles')
         inventory = {'format': 1, 'kind': 'darling-initial-macho-core-inputs', 'sources': sources,
             'tools': tools, 'configuration': list(configuration), 'commands': commands.rows,
             'runtime_components': list(RUNTIME_COMPONENTS) if source is None else ['inspected-cli-dependencies'],
@@ -1042,6 +1088,9 @@ def main():
             status='completed', elapsed_seconds=round(time.monotonic() - started, 3))
         write(output / 'core-build-receipt.json', report, contract.MAX_RECEIPT)
         print(json.dumps(report, sort_keys=True))
+        return {'configuration': configuration, 'sources': sources, 'tools': tools,
+                'checkout': checkout, 'build': build, 'stage': stage, 'work': work,
+                'commands': common_commands, 'compiled': compiled}
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         report.update(error=type(error).__name__ + ': ' + str(error), elapsed_seconds=round(time.monotonic() - started, 3))
         raise
