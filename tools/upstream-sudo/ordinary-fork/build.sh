@@ -78,4 +78,5 @@ trap - EXIT
 verify_source
 cmp "$build/src/startup/mldr/mldr" "$work/stage/usr/libexec/darling/bin/mldr"
 sha256sum "$build/src/startup/mldr/mldr" "$work/pins"
+bash tools/upstream-sudo/ci-kvm-ready.sh
 python3 -I -B tools/upstream-sudo/ordinary-fork/run.py

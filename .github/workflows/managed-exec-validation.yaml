@@ -477,6 +477,7 @@ jobs:
         timeout-minutes: ${{ (matrix.profile == 'selected' || matrix.profile == 'childexec') && 30 || (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 20 || 55 }}
         run: |
           set -euo pipefail
+          bash tools/upstream-sudo/ci-kvm-ready.sh
           composefs_cargo="$(rustup which --toolchain 1.100.1 cargo)"
           composefs_rustc="$(rustup which --toolchain 1.100.1 rustc)"
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
@@ -498,6 +499,7 @@ jobs:
         timeout-minutes: 20
         run: |
           set -euo pipefail
+          bash tools/upstream-sudo/ci-kvm-ready.sh
           composefs_cargo="$(rustup which --toolchain 1.100.1 cargo)"
           composefs_rustc="$(rustup which --toolchain 1.100.1 rustc)"
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
