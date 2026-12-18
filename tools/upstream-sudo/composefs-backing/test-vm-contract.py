@@ -844,9 +844,13 @@ class ContractTests(unittest.TestCase):
                 context = {'__builtins__': {},
                     'contains': lambda value, fragment: fragment in value,
                     'inputs': SimpleNamespace(generator=generator),
+                    'matrix': SimpleNamespace(generator=''),
                     'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
                         head_commit=SimpleNamespace(message=message)))}
                 self.assertEqual(eval(expression, context), expected)
+                for matrix_generator in ('make', 'ninja'):
+                    context['matrix'] = SimpleNamespace(generator=matrix_generator)
+                    self.assertEqual(eval(expression, context), matrix_generator)
 
         builder = api.load('cached_cli_ninja_config_test', HERE.parent / 'initial-macho' / 'build.py')
         config, _, _ = builder.build_profile(True, regular_file_read=True,
@@ -872,6 +876,17 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(workflow.count('"$recipe/build-and-stage.sh"'), 1)
         self.assertIn("('usr/bin/sudo', 0o4755), ('usr/sbin/visudo', 0o755)", workflow)
         self.assertIn('ci-target-closure.py /work/build', workflow)
+        self.assertIn("[ci benchmark-cli]", workflow)
+        matrix_line = next(line for line in workflow.splitlines() if 'include: ${{ fromJSON(' in line)
+        arms = json.loads("[" + matrix_line.split("&& '[", 1)[1].split("]' ||", 1)[0] + "]")
+        self.assertEqual([(arm['scope'], arm['generator'], arm['variant']) for arm in arms],
+                         [('benchmark', 'make', 'full'), ('benchmark', 'ninja', 'full'),
+                          ('benchmark', 'make', 'reduced')])
+        self.assertIn("assert scope == 'benchmark'", workflow)
+        self.assertIn("-DDARLING_SKIP_UNITS=libressl-2.2.9;libressl-2.5.5;libressl-2.6.5", workflow)
+        validation = (root / '.github/workflows/managed-exec-validation.yaml').read_text()
+        self.assertNotIn('DARLING_SKIP_UNITS', validation)
+        self.assertIn('Dependency fingerprint:', workflow)
         closure = api.load('ci_target_closure_test', root / 'tools/upstream-sudo/ci-target-closure.py')
         with tempfile.TemporaryDirectory() as directory:
             reply = Path(directory)
