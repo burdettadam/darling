@@ -767,6 +767,38 @@ bool launcherStatHasExited(const char* stat)
 	return parseStat(stat, &state, &parent) && (state == 'Z' || state == 'X');
 }
 
+bool launcherWaitForDescendants(const pid_t* pids, size_t count, unsigned retries)
+{
+	for (size_t i = 0; i < count; i++)
+	{
+		char path[64];
+		snprintf(path, sizeof(path), "/proc/%d/stat", pids[i]);
+		for (;;)
+		{
+			char* record;
+			size_t length;
+			if (!readProcFile(AT_FDCWD, path, 4096, &record, &length))
+			{
+				if (errno == ENOENT || errno == ESRCH)
+					break;
+				return false;
+			}
+			bool exited = launcherStatHasExited(record);
+			free(record);
+			if (exited)
+				break;
+			if (!retries)
+			{
+				errno = ETIMEDOUT;
+				return false;
+			}
+			retries--;
+			usleep(10000);
+		}
+	}
+	return true;
+}
+
 int launcherCollectDescendants(const char* procPath, pid_t root, pid_t* out, size_t max)
 {
 	enum { MAX_PROCESSES = 1 << 18 };

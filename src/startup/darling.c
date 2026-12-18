@@ -558,6 +558,7 @@ int main(int argc, char ** argv)
 		// the tree is still whole.
 		pid_t* descendants = NULL;
 		int descendantCount = 0;
+		bool snapshotComplete = true;
 		if (g_mode == LAUNCHER_MODE_NONROOT)
 		{
 			const size_t maxDescendants = 4096;
@@ -565,6 +566,8 @@ int main(int argc, char ** argv)
 			descendants = malloc(maxDescendants * sizeof(pid_t));
 			if (descendants != NULL)
 				descendantCount = launcherCollectDescendants("/proc", pidInit, descendants, maxDescendants);
+			snapshotComplete = descendants != NULL && descendantCount >= 0 &&
+				(size_t)descendantCount < maxDescendants;
 			if (descendantCount < 0)
 				descendantCount = 0;
 		}
@@ -575,9 +578,9 @@ int main(int argc, char ** argv)
 			if (descendants[i] != launchd_pid)
 				kill(descendants[i], SIGKILL);
 		}
-		free(descendants);
 		if (kill(pidInit, SIGKILL) != 0 && errno != ESRCH)
 		{
+			free(descendants);
 			fprintf(stderr, "Failed to shutdown Darling container: %s\n", strerror(errno));
 			return 1;
 		}
@@ -589,6 +592,16 @@ int main(int argc, char ** argv)
 		// every process of the container is.
 		waitForProcessExit(launchdFd, launchd_pid);
 		waitForProcessExit(serverFd, pidInit);
+		// In nonroot mode there is no PID namespace teardown to wait for
+		// the other signaled processes before a caller restarts the prefix.
+		bool stopped = launcherWaitForDescendants(descendants, descendantCount, 1000);
+		if (!stopped)
+			fprintf(stderr, "Cannot confirm Darling descendant exit: %s\n", strerror(errno));
+		if (!snapshotComplete)
+			fprintf(stderr, "Incomplete Darling descendant list during shutdown\n");
+		free(descendants);
+		if (!stopped || !snapshotComplete)
+			return 1;
 		return 0;
 	}
 

@@ -134,9 +134,13 @@ static void testDescendants(void)
 	CHECK(launcherCollectDescendants("/proc", other, pids, 16) == 0);
 	CHECK(launcherCollectDescendants("/nonexistent-proc", 1, pids, 16) == -1);
 
+	pid_t snapshot[] = {child, grandchild, other};
 	kill(grandchild, SIGKILL);
 	kill(child, SIGKILL);
+	CHECK(launcherWaitForDescendants(snapshot, 2, 100));
+	CHECK(!launcherWaitForDescendants(snapshot, 3, 0));
 	kill(other, SIGKILL);
+	CHECK(launcherWaitForDescendants(snapshot, 3, 100));
 	waitpid(child, NULL, 0);
 	waitpid(other, NULL, 0);
 }
