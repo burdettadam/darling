@@ -33,7 +33,7 @@ FAMILIES = {
     'groff-static': ('groff', 'groff', 'cli', 404),
     'file-magic': ('file', 'file/file', 'cli', 325),
     'pcre-manuals': ('pcre', 'pcre', 'cli', 51),
-    'system-resources': ('files', 'files', 'system', 305),
+    'system-resources': ('files', 'files', 'system', 352),
 }
 PARENTS = ('Library', 'System', 'System/Library', 'usr', 'usr/bin', 'usr/lib', 'usr/share')
 SHARED_DIRECTORIES = ('usr/share/doc', 'usr/share/man', 'usr/share/man/man1', 'usr/share/man/man3',
@@ -285,7 +285,7 @@ class ResourceMetadata(unittest.TestCase):
         self.assertFalse((omitted / 'libexec/darling/usr/share/locale').exists())
         self.assertFalse(any(name.startswith('usr/share/locale') for name in self.records(omitted)))
 
-    def test_actual_producers_keep_native_outputs_and_complete_6558_entries(self):
+    def test_actual_producers_keep_native_outputs_and_complete_6605_entries(self):
         self.assertNotEqual(os.geteuid(), 0, 'use an ordinary native installer for this control')
         baseline = self.configure(policy=False)
         previous = self.fixture.install(baseline)
@@ -296,7 +296,7 @@ class ResourceMetadata(unittest.TestCase):
             self.assertEqual(len(inventory['outputs']), FAMILIES[family][3])
             expected.update((entry['path'], entry) for entry in inventory['outputs'])
             components.update((entry['path'], FAMILIES[family][2]) for entry in inventory['outputs'])
-        self.assertEqual(len(expected), 6558)
+        self.assertEqual(len(expected), 6605)
         self.assertEqual(set(native), set(expected), 'the unchanged producer namespace differs from the authored family')
         project = self.configure(complete=True)
         for component in (None, 'core', 'system', 'cli_python_common', 'cli', 'unrelated'):
@@ -323,7 +323,7 @@ class ResourceMetadata(unittest.TestCase):
                     plan = project.build / 'guest-image/declarations.json'
                     completed = self.stage(destination, 'completed')
                     receipt = envelope.complete(completed, plan, 'a' * 32)
-                    self.assertEqual(receipt['entry_count'], 6558)
+                    self.assertEqual(receipt['entry_count'], 6605)
                     for flag in envelope.contract.FALSE_QUALIFICATIONS:
                         self.assertIs(receipt[flag], False)
                     for kind in ('extra', 'bytes', 'link'):
@@ -427,7 +427,7 @@ class ResourceMetadata(unittest.TestCase):
         self.assertNotEqual(os.geteuid(), 0, 'use an ordinary native installer for this control')
         inventory = INVENTORIES['system-resources']
         expected = {entry['path'] for entry in inventory['outputs']}
-        self.assertEqual(len(expected), 305)
+        self.assertEqual(len(expected), 352)
         baseline = self.configure(families=('system-resources',), policy=False)
         native = native_snapshot(self.fixture.install(baseline) / 'libexec/darling')
         self.assertEqual(set(native), expected | set(ALL_PARENTS))
@@ -448,11 +448,13 @@ class ResourceMetadata(unittest.TestCase):
                 selected = self.fixture.install(project, 'system')
                 records = self.records(selected)
                 self.assertEqual(set(records), expected)
-                self.assertEqual(sum(entry['type'] == 'file' for entry in records.values()), 292)
-                self.assertEqual(sum(entry['type'] == 'directory' for entry in records.values()), 13)
+                self.assertEqual(sum(entry['type'] == 'file' for entry in records.values()), 338)
+                self.assertEqual(sum(entry['type'] == 'directory' for entry in records.values()), 14)
                 modes = {mode: sum(entry['mode'] == mode for entry in records.values())
                          for mode in ('0600', '0700', '0644', '0755')}
-                self.assertEqual(modes, {'0600': 258, '0700': 6, '0644': 34, '0755': 7})
+                self.assertEqual(modes, {'0600': 303, '0700': 6, '0644': 35, '0755': 8})
+                self.assertEqual(records['System/Library/Templates/Data.symlink-patterns']['mode'], '0644')
+                self.assertEqual(records[defaults + '/groups/_accessoryupdater.plist']['mode'], '0600')
                 self.assertEqual(records[defaults]['mode'], '0700')
                 self.assertEqual(records[defaults + '/users/root.plist']['mode'], '0600')
                 for name, entry in records.items():

@@ -621,18 +621,20 @@ class InstalledLibraryMetadata(unittest.TestCase):
         hook = 'darling_declare_external_program_metadata()\n'
         self.assertIn(hook, (ROOT / 'src/CMakeLists.txt').read_text())
         body = ('include(darling_runtime_file_metadata)\n'
-                'foreach(module IN ITEMS basic_cmds awk sqlite bzip2)\n'
+                'foreach(module IN ITEMS basic_cmds awk bc sqlite bzip2)\n'
                 'file(MAKE_DIRECTORY external/${module})\n'
                 'file(WRITE external/${module}/CMakeLists.txt "")\n'
                 'add_subdirectory(external/${module})\nendforeach()\n'
-                'foreach(t IN ITEMS mesg uudecode uuencode write awkexe)\n'
+                'foreach(t IN ITEMS mesg bc write awkexe)\n'
                 'add_custom_target(${t})\nendforeach()\n'
                 # A target exported by a prebuilt unit has no local installer.
                 'add_executable(nc IMPORTED)\n')
         enabled = self.configure(body + 'add_custom_target(sqlite)\nadd_custom_target(bzip2)\n' + hook)
         cli = self.fixture.catalog(enabled.build, 'cli')
-        self.assertEqual(set(cli), {'usr/bin/awk', 'usr/bin/mesg', 'usr/bin/uudecode',
-                                    'usr/bin/uuencode', 'usr/bin/write'})
+        self.assertEqual(set(cli), {'usr/bin/awk', 'usr/bin/mesg', 'usr/bin/bc',
+                                    'usr/bin/dc', 'usr/bin/write'})
+        self.assertEqual(cli['usr/bin/dc'], dict(path='usr/bin/dc', type='symlink', target='bc',
+                                                 uid=0, gid=0, mode='0777'))
         groups = ROOT / 'src/external/files/System/Library/DirectoryServices/DefaultLocalDB/Default/groups'
         tty = plistlib.loads((groups / 'tty.plist').read_bytes())
         self.assertIn('tty', tty['name'])
@@ -640,9 +642,12 @@ class InstalledLibraryMetadata(unittest.TestCase):
         self.assertEqual(cli['usr/bin/write'], {'path': 'usr/bin/write', 'type': 'file',
                                                'uid': 0, 'gid': 4, 'mode': '2755'})
         for path, entry in cli.items():
-            if path != 'usr/bin/write':
-                self.assertEqual((entry['uid'], entry['gid'], entry['mode']), (0, 0, '0755'))
-        self.configure(body.replace('uuencode write awkexe', 'uuencode awkexe') + hook,
+            if path not in ('usr/bin/write', 'usr/bin/dc'):
+                self.assertEqual((entry['type'], entry['uid'], entry['gid'], entry['mode']),
+                                 ('file', 0, 0, '0755'))
+        self.configure(body.replace('mesg bc write', 'mesg write') + hook,
+                       expect=False, error_prefix='missing selected target bc')
+        self.configure(body.replace('bc write awkexe', 'bc awkexe') + hook,
                        expect=False, error_prefix='missing selected target write')
         for component, path in [('system', 'bin/bzip2'), ('cli_gui_common', 'usr/bin/sqlite3')]:
             self.assertEqual(self.fixture.catalog(enabled.build, component), {
@@ -664,11 +669,15 @@ class InstalledLibraryMetadata(unittest.TestCase):
                 'file(WRITE external/${module}/CMakeLists.txt "")\n'
                 'add_subdirectory(external/${module})\nendforeach()\n'
                 'add_custom_target(iconv)\n')
+        self.configure(body + hook, expect=False, error_prefix='missing selected target system_containermanager')
+        body += 'add_custom_target(system_containermanager)\n'
         self.configure(body + hook, expect=False, error_prefix='missing selected target charset')
         body += 'add_custom_target(charset)\n'
         selected = self.configure(body + hook)
         core = self.fixture.catalog(selected.build)
         system = self.fixture.catalog(selected.build, 'system')
+        container = 'usr/lib/system/libsystem_containermanager.dylib'
+        self.assertEqual(core[container], dict(path=container, type='file', uid=0, gid=0, mode='0755'))
         self.assertEqual(core['usr/lib/libc.dylib']['target'], 'libSystem.dylib')
         self.assertEqual(core['usr/lib/libSystem.dylib']['target'], 'libSystem.B.dylib')
         self.assertEqual(system['usr/bin/bzcat']['target'], '../../bin/bzip2')
