@@ -363,6 +363,14 @@ class SelectedForkChannels:
         actor.selector.register(owner.parent, startup.selectors.EVENT_READ, owner)
         return owner
 
+    def serve_replacement(self, actor, initial_owner, proc_root, uid, gid, source, expected):
+        require(initial_owner.child_pidfd is not None and initial_owner.proof is not None,
+                'selected replacement requires a retained, captured fork child')
+        owner = SelectedForkReplacementImageMemoryOwner(proc_root, uid, gid, source, expected,
+                                                         self.replacement[0], initial_owner, actor)
+        actor.serve_selected_memory_replacements(owner, initial_owner.proof)
+        return owner
+
 
 class InitialImageMemoryOwner(FixtureMemoryOwner):
     """One source-bound post-exec initial image held at first native check-in."""
@@ -593,6 +601,10 @@ class SelectedForkInitialMemoryOwner(InitialImageMemoryOwner):
         self._retain_child = retain_child
         self.child_pid = None
         self.child_pidfd = None
+        self.parent_pid = None
+        self.parent_pidfd = None
+        self.outer_parent_pid = None
+        self.namespace = None
         self.process_identity = None
         super().__init__(proc_root, uid, gid, source, expected)
         unused_parent, unused_child = self.parent, self.child
@@ -654,7 +666,10 @@ class SelectedForkInitialMemoryOwner(InitialImageMemoryOwner):
                         'selected child changed before retention')
                 self.child_pid, self.child_pidfd = child, child_pidfd
                 self.process_identity = identity
+                self.parent_pid, self.parent_pidfd = parent, parent_pidfd
+                self.outer_parent_pid, self.namespace = outer_parent, namespace
                 child_pidfd = None
+                parent_pidfd = None
             return self.proof
         finally:
             if parent_pidfd is not None:
@@ -670,6 +685,9 @@ class SelectedForkInitialMemoryOwner(InitialImageMemoryOwner):
                 if self.child_pidfd is not None:
                     os.close(self.child_pidfd)
                     self.child_pidfd = None
+                if self.parent_pidfd is not None:
+                    os.close(self.parent_pidfd)
+                    self.parent_pidfd = None
             finally:
                 self._close_source()
 
@@ -701,7 +719,7 @@ class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
         require(self._actor is None and self.proof is None and self.source_fd is not None,
                 'replacement memory owner has already been bound or retired')
         require(isinstance(initial, dict) and initial.get('format') == 1 and
-                initial.get('scope') == 'initial-selected-image' and
+                initial.get('scope') == getattr(self, '_initial_scope', 'initial-selected-image') and
                 initial.get('actor_pid') == actor.pid and
                 initial.get('child_pid') == actor.launchd_pid and
                 initial.get('source_identity') == self.source_identity and
@@ -842,6 +860,65 @@ class ReplacementImageMemoryOwner(InitialImageMemoryOwner):
 
     def close(self):
         super().close()
+        self._actor = None
+        if self.proof is not None:
+            self.proof.update(supervisor_source_retired=True, supervisor_channel_retired=True)
+
+
+class _SelectedChildActor:
+    """Project the held fork child onto the existing exact-child capture API."""
+
+    def __init__(self, actor, initial_owner):
+        self._actor = actor
+        self.pid, self.pidfd = actor.pid, actor.pidfd
+        self.launchd_pid, self.launchd_pidfd = initial_owner.child_pid, initial_owner.child_pidfd
+        self.memory_parent_pid = initial_owner.parent_pid
+        self.memory_outer_parent_pid = initial_owner.outer_parent_pid
+        self.memory_namespace = initial_owner.namespace
+        self._native_exec_observer = None
+
+    def __getattr__(self, name):
+        return getattr(self._actor, name)
+
+
+class SelectedForkReplacementImageMemoryOwner(ReplacementImageMemoryOwner):
+    """Reuse ordinary replacement capture for one retained selected fork child."""
+
+    def __init__(self, proc_root, uid, gid, source, expected, endpoint, initial_owner, actor):
+        require(initial_owner.child_pidfd is not None and initial_owner.parent_pidfd is not None and
+                initial_owner.process_identity is not None and initial_owner.proof is not None and
+                initial_owner.proof['request']['process_identity'] == initial_owner.process_identity,
+                'selected replacement has no exact retained child identity')
+        self._initial_scope = 'selected-fork-initial-image'
+        super().__init__(proc_root, uid, gid, source, expected,
+                         observe_standard_descriptors=True, dispose_standard_descriptors=True)
+        unused_parent, unused_child = self.parent, self.child
+        self.parent, self.child = endpoint, None
+        self.identity = endpoint.fileno(), os.fstat(endpoint.fileno()).st_ino
+        unused_parent.close()
+        unused_child.close()
+        self.selected_actor = _SelectedChildActor(actor, initial_owner)
+        self._supervisor_actor = actor
+
+    def bind_selected_initial(self, actor, initial):
+        require(actor is self._supervisor_actor, 'selected replacement actor changed')
+        self.bind_initial(self.selected_actor, initial)
+
+    def bind_selected_observer(self, actor, observer):
+        require(actor is self._supervisor_actor and observer is actor._native_exec_observer,
+                'selected replacement observer changed')
+        self.selected_actor._native_exec_observer = observer
+        self.bind_native_exec_observer(self.selected_actor, observer)
+
+    def dispatch(self, actor):
+        require(actor is self._supervisor_actor, 'selected replacement dispatch changed actor')
+        return super().dispatch(self.selected_actor)
+
+    def close(self):
+        try:
+            self.parent.close()
+        finally:
+            self._close_source()
         self._actor = None
         if self.proof is not None:
             self.proof.update(supervisor_source_retired=True, supervisor_channel_retired=True)

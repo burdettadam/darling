@@ -767,6 +767,31 @@ class Actor:
             raise
         return observer
 
+    def observe_selected_native_execs(self, source_owner):
+        selected = source_owner.selected_actor
+        require(self._native_exec_observer is None and self._replacement_memory_owner is not None and
+                self._replacement_memory_owner is source_owner and
+                selected.pid == self.pid and selected.launchd_pidfd is not None and
+                source_owner.source_fd is not None,
+                'selected native exec requires its retained fork child and replacement source')
+        def validate_image():
+            with source_owner._bound_image_directory(selected) as image:
+                unused_directory, outer_actor, outer_child, unused_credentials, unused_readonly = image
+                return outer_actor, outer_child
+        observer = native_exec.NativeExecObserver(selected.launchd_pid, selected.launchd_pidfd, self.pid,
+            validate_image, source_owner.source_identity, source_owner.source_reference)
+        self._native_exec_observer = observer
+        selected._native_exec_observer = observer
+        try:
+            self._native_exec_key = observer.fileno()
+            self.selector.register(self._native_exec_key, selectors.EVENT_READ, observer)
+        except BaseException:
+            observer.close()
+            self._native_exec_observer = None
+            selected._native_exec_observer = None
+            raise
+        return observer
+
     def _retire_native_exec_service(self):
         if self._native_exec_key is not None and not self._native_exec_observer.active:
             try:
@@ -779,6 +804,14 @@ class Actor:
         require(self._replacement_memory_configured and self._replacement_memory_owner is None,
                 'replacement memory service requires its configured unused channel')
         owner.bind_initial(self, initial_proof)
+        self.selector.register(owner.parent, selectors.EVENT_READ, owner)
+        self._replacement_memory_owner = owner
+
+    def serve_selected_memory_replacements(self, owner, initial_proof):
+        require(self._replacement_memory_owner is None and self._native_exec_observer is None and
+                owner.selected_actor.pid == self.pid,
+                'selected replacement service already has an owner or observer')
+        owner.bind_selected_initial(self, initial_proof)
         self.selector.register(owner.parent, selectors.EVENT_READ, owner)
         self._replacement_memory_owner = owner
 
