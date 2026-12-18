@@ -16,6 +16,10 @@ on:
         type: choice
         default: make
         options: [make, ninja]
+      archive_cache:
+        description: Experiment with cache of signed upstream VM archives only
+        type: boolean
+        default: false
       profile_compiles:
         description: Measure compiler CPU time by target (diagnostic overhead)
         type: boolean
@@ -58,6 +62,7 @@ jobs:
         profile: ${{ fromJSON((github.event_name == 'workflow_dispatch' && inputs.profile == 'childexec') && '["childexec"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'selected') && '["selected"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci returning-exec]'))) && '["returning"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'user') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci user-exec]'))) && '["user"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'parser') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci visudo-parser]'))) && '["parser"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]'))) && '["version"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'fork') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-fork]'))) && '["fork"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-birth]'))) && '["birth"]' || '["ordinary","inverse","refusal"]') }}
     env:
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
+      VM_ARCHIVE_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.archive_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci vm-archive-cache]'))) && 'true' || 'false' }}
       CORE_GENERATOR: ${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && 'ninja' || 'make' }}
     # The latest same-platform five-case jobs took 24-30 minutes. This focused
     # attempt has a 45-minute ceiling; existing profile limits are unchanged.
@@ -439,6 +444,20 @@ jobs:
           done
           exit "$failed"
 
+      # Only public upstream archives are eligible. No build, runtime,
+      # guest disk, trusted receipt, keyring or signature is restored.
+      - name: Restore optional upstream VM archive cache
+        if: env.VM_ARCHIVE_CACHE == 'true' && matrix.profile != 'fork' && matrix.profile != 'birth'
+        id: vm_archives
+        continue-on-error: true
+        uses: actions/cache/restore@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: |
+            ${{ runner.temp }}/vm-archive-cache/kernel-image.deb
+            ${{ runner.temp }}/vm-archive-cache/kernel-modules.deb
+            ${{ runner.temp }}/vm-archive-cache/rootfs.tar.xz
+          key: vm-public-archives-v1-${{ runner.os }}-${{ hashFiles('tools/upstream-sudo/erofs-backing/vm-kernel.json') }}
+
       - name: Run initial Mach-O and ordinary replacement cases in the fixed VM
         if: matrix.profile != 'fork' && matrix.profile != 'birth'
         id: baseline
@@ -451,10 +470,40 @@ jobs:
           vm_seconds=3000
           if [[ "$MANAGED_EXEC_PROFILE" == returning || "$MANAGED_EXEC_PROFILE" == user || "$MANAGED_EXEC_PROFILE" == parser || "$MANAGED_EXEC_PROFILE" == version ]]; then vm_seconds=1140; fi
           if [[ "$MANAGED_EXEC_PROFILE" == selected || "$MANAGED_EXEC_PROFILE" == childexec ]]; then vm_seconds=1740; fi
+          archive_options=()
+          if [[ "$VM_ARCHIVE_CACHE" == true ]]; then
+            archive_options=(--download-cache "$RUNNER_TEMP/vm-archive-cache")
+          fi
           timeout -s KILL "$vm_seconds" python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
             --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
             --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
-            --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" </dev/null
+            --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${archive_options[@]}" </dev/null
+
+      - name: Collect verified public archives after a successful VM run
+        if: env.VM_ARCHIVE_CACHE == 'true' && steps.baseline.outcome == 'success' && steps.vm_archives.outputs.cache-hit != 'true'
+        id: vm_archive_collect
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          source="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/downloads"
+          destination="$RUNNER_TEMP/vm-archive-cache"
+          mkdir -p "$destination"
+          for file in kernel-image.deb kernel-modules.deb rootfs.tar.xz; do
+            test -f "$source/$file" && test ! -L "$source/$file"
+            test ! -e "$destination/$file" && test ! -L "$destination/$file"
+            cp -- "$source/$file" "$destination/$file"
+          done
+
+      - name: Save optional upstream VM archive cache
+        if: steps.vm_archive_collect.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: |
+            ${{ runner.temp }}/vm-archive-cache/kernel-image.deb
+            ${{ runner.temp }}/vm-archive-cache/kernel-modules.deb
+            ${{ runner.temp }}/vm-archive-cache/rootfs.tar.xz
+          key: vm-public-archives-v1-${{ runner.os }}-${{ hashFiles('tools/upstream-sudo/erofs-backing/vm-kernel.json') }}
 
       - name: Preserve bounded diagnostics and qualification limits
         if: always() && matrix.profile != 'fork' && matrix.profile != 'birth'
