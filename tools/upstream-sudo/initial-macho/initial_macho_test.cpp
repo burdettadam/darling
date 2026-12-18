@@ -953,7 +953,7 @@ bool sameSigningState(const dserver_cs_state_t& a, const dserver_cs_state_t& b) 
     SAME_SIGNING(version); SAME_SIGNING(size); SAME_SIGNING(status); SAME_SIGNING(signer);
     SAME_SIGNING(flags); SAME_SIGNING(darling_flags); SAME_SIGNING(code_signing_policy); SAME_SIGNING(csr_active_config);
     SAME_SIGNING(hash_type); SAME_SIGNING(platform); SAME_SIGNING(runtime_version);
-    SAME_SIGNING(entitlements_length); SAME_SIGNING(der_entitlements_length); SAME_SIGNING(reserved);
+    SAME_SIGNING(entitlements_length); SAME_SIGNING(der_entitlements_length); SAME_SIGNING(audit_pidversion);
     SAME_SIGNING(generation); SAME_SIGNING(image_offset); SAME_SIGNING(code_limit);
     SAME_SIGNING(exec_seg_base); SAME_SIGNING(exec_seg_limit); SAME_SIGNING(exec_seg_flags);
 #undef SAME_SIGNING
