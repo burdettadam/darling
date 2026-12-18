@@ -888,7 +888,7 @@ def compile_probe(checkout, work, commands, tools, consumer):
     return build, sha256(binary)
 
 
-def reuse_paired_server(checkout, work, origin, server_sources, commit):
+def reuse_paired_server(checkout, work, origin, server_sources, commit, *, primary='sudo_version', selected_fork=False):
     """Copy only the previous successful invocation's verified native payload, never guest state."""
     previous = json.loads(read_file(origin / 'report.json', MAX_SOURCE))
     require(previous.get('status') == 'completed' and previous.get('root_commit') == commit and
@@ -896,10 +896,13 @@ def reuse_paired_server(checkout, work, origin, server_sources, commit):
             previous.get('github_run_attempt') == os.environ['GITHUB_RUN_ATTEMPT'] and
             previous.get('server_startup_build_stable') is True and
             previous.get('initial_macho_stable') is True and previous.get('source_stable') is True and
-            previous.get('initial_macho', {}).get('sudo_version') is True,
-            'previous paired version run did not complete its native build checks')
+            primary in ('sudo_version', 'ordinary_context_lifecycle', 'ordinary_returning_exec', 'selected_fork') and
+            previous.get('initial_macho', {}).get(primary) is True and
+            (previous.get('initial_macho', {}).get('selected_fork') is True) == selected_fork and
+            not previous.get('initial_macho', {}).get('selected_child_exec', False),
+            'previous primary run did not complete its native build checks')
     binding = verify_server_build(checkout, origin, server_sources, previous['server_startup'],
-                                  initial_macho=True)
+                                  initial_macho=True, **({'selected_fork': True} if selected_fork else {}))
     destination = work / SERVER_PAYLOAD
     destination.mkdir(mode=0o700)
     # The original build directory remains the provenance origin; the new VM
@@ -1276,14 +1279,28 @@ def run(args):
             require(core_profile.get('root_commit') == commit and
                     ('selected_fork' not in core_profile or selected_fork),
                     'selected native Server build profile differs from its bound core receipt')
+        reuse_primary = 'sudo_version'
         if server_origin is not None:
-            require(initial_mode and server_mode and not selected_fork and
+            paired = (initial_mode and server_mode and not selected_fork and
                     os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF and parent.name == 'paired-parser' and
                     os.environ.get('MANAGED_EXEC_PROFILE') == 'parser' and
                     core_profile.get('visudo_parser') is True and
                     server_origin == parent.parent / name and
-                    server_origin.resolve(strict=True) == server_origin,
-                    'native build reuse requires the exact preceding same-run paired version work')
+                    server_origin.resolve(strict=True) == server_origin)
+            profile = os.environ.get('MANAGED_EXEC_PROFILE')
+            related_profiles = {'inverse': ('ordinary_inverse_lifetime', 'ordinary_context_lifecycle'),
+                                'refusal': ('ordinary_replacement_refusal', 'ordinary_context_lifecycle'),
+                                'user': ('ordinary_user_exec', 'ordinary_returning_exec'),
+                                'childexec': ('selected_child_exec', 'selected_fork')}
+            related = (initial_mode and server_mode and os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF
+                       and profile in related_profiles and parent.name == profile
+                       and parent.parent.name == 'related-profiles'
+                       and core_profile.get(related_profiles[profile][0]) is True
+                       and server_origin == parent.parent.parent / name
+                       and server_origin.resolve(strict=True) == server_origin)
+            require(paired or related, 'native build reuse requires the exact preceding same-run primary work')
+            if related:
+                reuse_primary = related_profiles[profile][1]
         before = source_inventory(checkout, authority=authority_mode,
                                   server_startup=server_mode, initial_macho=initial_mode, retained_memory=retained_mode)
         tools_before = tool_inventory(args.cargo, args.rustc, authority=authority_mode)
@@ -1319,7 +1336,8 @@ def run(args):
             if selected_fork:
                 server_command.append('--selected-fork')
             if server_origin is not None:
-                reuse_paired_server(checkout, work, server_origin, server_sources, commit)
+                reuse_paired_server(checkout, work, server_origin, server_sources, commit,
+                                    primary=reuse_primary, selected_fork=selected_fork)
                 server_command = None
                 report['same_run_server_build_reused'] = True
 

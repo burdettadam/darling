@@ -32,6 +32,15 @@ on:
         type: choice
         default: '0'
         options: ['0', '1', '2']
+      compile_tuning:
+        description: Experimental C/C++ Release flags (cold development benchmark only)
+        type: choice
+        default: baseline
+        options: [baseline, o1, o2, o2-lines]
+      lfs_cache:
+        description: Reuse only verified LFS object bytes in development feedback (128 MiB maximum)
+        type: boolean
+        default: false
       feedback_target:
         description: Exact component target for the loader development scope
         type: choice
@@ -80,6 +89,8 @@ jobs:
       BUILD_GENERATOR: ${{ matrix.generator || (github.event_name == 'workflow_dispatch' && inputs.generator == 'make' && 'make') || 'ninja' }}
       BUILD_VARIANT: ${{ matrix.variant }}
       CACHE_REPLAY: ${{ ((github.event_name == 'workflow_dispatch' && inputs.replay_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cache-replay]'))) && 'true' || 'false' }}
+      COMPILE_TUNING: ${{ github.event_name == 'workflow_dispatch' && inputs.compile_tuning || 'baseline' }}
+      LFS_CACHE: ${{ github.event_name == 'workflow_dispatch' && inputs.lfs_cache && 'true' || 'false' }}
       BUILD_JOBS: ${{ github.event_name == 'workflow_dispatch' && inputs.build_jobs || '4' }}
       LINK_JOBS: ${{ github.event_name == 'workflow_dispatch' && inputs.link_jobs || '0' }}
       FEEDBACK_TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.feedback_target || 'loader' }}
@@ -113,6 +124,11 @@ jobs:
             sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
           fi
           mkdir -p "$RUNNER_TEMP/cached-cli-build" "$RUNNER_TEMP/cached-cli-objects"
+          case "$COMPILE_TUNING" in baseline|o1|o2|o2-lines) ;; *) exit 64 ;; esac
+          if [[ "$COMPILE_TUNING" != baseline && "$BUILD_SCOPE" != benchmark && "$BUILD_SCOPE" != profile ]]; then
+            echo 'Tuning requires a cold development experiment' >&2
+            exit 64
+          fi
           case "$BUILD_JOBS" in 4|6|8) ;; *) exit 64 ;; esac
           case "$LINK_JOBS" in 0|1|2) ;; *) exit 64 ;; esac
           case "$SOURCE_BATCH" in 1|3|6) ;; *) exit 64 ;; esac
@@ -216,12 +232,30 @@ jobs:
           echo "seconds=$(( $(date +%s) - started ))" >> "$GITHUB_OUTPUT"
           printf 'Compiler cache matched key: %s\n' "${MATCHED_KEY:-none}"
 
+      - name: Restore bounded development LFS objects
+        if: env.LFS_CACHE == 'true' && env.BUILD_SCOPE != 'contracts'
+        id: lfs_objects
+        uses: actions/cache/restore@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: ${{ runner.temp }}/cli-lfs-cache/objects
+          key: cli-lfs-v1-${{ runner.os }}-${{ hashFiles('.gitmodules') }}-${{ github.sha }}
+          restore-keys: |
+            cli-lfs-v1-${{ runner.os }}-${{ hashFiles('.gitmodules') }}-
+
       - name: Materialize the selected source tree
         if: env.BUILD_SCOPE != 'contracts'
         timeout-minutes: 12
         run: |
           set -euo pipefail
           git lfs version
+          if [[ "$LFS_CACHE" == true ]]; then
+            mkdir -p "$RUNNER_TEMP/cli-lfs-cache/objects"
+            # Only object bytes are restored; not Git metadata or configuration.
+            cache="$RUNNER_TEMP/cli-lfs-cache"
+            [[ -z "$(find "$cache" -type l -print -quit)" ]]
+            [[ "$(du -sk "$cache" | cut -f1)" -le 131072 ]]
+            export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=lfs.storage GIT_CONFIG_VALUE_0="$cache"
+          fi
           # Defer LFS materialization until all pinned Git trees are present.
           # The existing parallel recursive pulls then materialize every object
           # before any source verification or build starts.
@@ -237,6 +271,10 @@ jobs:
           lfs_started=$SECONDS
           git lfs pull
           bash tools/upstream-sudo/pull-submodule-lfs.sh
+          if [[ "$LFS_CACHE" == true ]]; then
+            git lfs fsck --objects HEAD
+            git submodule foreach --recursive 'git lfs fsck --objects HEAD'
+          fi
           lfs_seconds=$((SECONDS - lfs_started))
           printf 'LFS materialization seconds: %s\n' "$lfs_seconds"
           printf '%s\n' "$lfs_seconds" > "$RUNNER_TEMP/cached-cli-build/lfs-seconds"
@@ -246,12 +284,32 @@ jobs:
           git diff --exit-code
           git diff --cached --exit-code
           printf '%s\n' "$((SECONDS - source_started))" > "$RUNNER_TEMP/cached-cli-build/source-total-seconds"
+          du -sk .git/modules 2>/dev/null | tee "$RUNNER_TEMP/cached-cli-build/git-module-kib" || true
           if [[ "$BUILD_SCOPE" == benchmark ]]; then
             sha256sum src/external/files/README.md
             python3 -I -B cmake/verify-resource-source.py \
               --inventory cmake/resource-source-inventories/system-resources.json \
               --source-root src/external/files --family system-resources --component system
           fi
+
+      - name: Bound development LFS cache before saving
+        if: env.LFS_CACHE == 'true' && env.BUILD_SCOPE != 'contracts' && steps.lfs_objects.outputs.cache-matched-key == ''
+        id: lfs_bound
+        run: |
+          set -euo pipefail
+          cache="$RUNNER_TEMP/cli-lfs-cache/objects"
+          if [[ -d "$cache" && -z "$(find "$cache" -type l -print -quit)" &&
+                "$(du -sk "$cache" | cut -f1)" -le 131072 ]]; then
+            echo 'save=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save bounded development LFS object seed
+        if: steps.lfs_bound.outputs.save == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: ${{ runner.temp }}/cli-lfs-cache/objects
+          key: ${{ steps.lfs_objects.outputs.cache-primary-key }}
 
       - name: Fetch pinned upstream sudo for paired staging
         if: env.BUILD_SCOPE == 'sudo-pair' || env.BUILD_SCOPE == 'benchmark'
@@ -303,7 +361,7 @@ jobs:
             -e BUILD_GENERATOR="$BUILD_GENERATOR" -e BUILD_SCOPE="$BUILD_SCOPE" \
             -e CACHE_MODE="$CACHE_MODE" -e BUILD_VARIANT="$BUILD_VARIANT" \
             -e CACHE_REPLAY="$CACHE_REPLAY" -e BUILD_JOBS="$BUILD_JOBS" -e LINK_JOBS="$LINK_JOBS" \
-            -e FEEDBACK_TARGET="$FEEDBACK_TARGET" \
+            -e FEEDBACK_TARGET="$FEEDBACK_TARGET" -e COMPILE_TUNING="$COMPILE_TUNING" \
             -e CCACHE_COMPILERCHECK=content -e "$cache_mode_env" -e CCACHE_MAXSIZE=2G \
             -w /src -i darling-cached-cli:local /bin/bash -se <<'CONTAINER'
           set -euo pipefail
@@ -373,6 +431,11 @@ jobs:
           if scope not in ('benchmark', 'profile', 'dependencies'):
               config = ['-DDARLING_NO_CCACHE=OFF' if arg == '-DDARLING_NO_CCACHE=ON' else arg
                         for arg in config]
+          tuning = os.environ['COMPILE_TUNING']
+          if tuning != 'baseline':
+              assert scope in ('benchmark', 'profile')
+              flags = {'o1': '-O1', 'o2': '-O2', 'o2-lines': '-O2 -gline-tables-only'}[tuning]
+              config.extend([f'-DCMAKE_{language}_FLAGS_RELEASE:STRING={flags}' for language in ('C', 'CXX')])
           if scope == 'profile':
               config.extend(builder.profile_options(Path('/work/compile-times.log')))
           variant = os.environ['BUILD_VARIANT']
@@ -553,6 +616,9 @@ jobs:
             echo 'Feedback only. Run the uncached managed-exec VM for qualification.'
             printf 'Compiler cache mode: %s\n' "$CACHE_MODE"
             printf 'CMake generator: %s\n' "$BUILD_GENERATOR"
+            printf 'Compiler tuning: %s\n' "$COMPILE_TUNING"
+            printf 'Source LFS cache: %s\n' "$LFS_CACHE"
+            if [[ -f "$RUNNER_TEMP/cached-cli-build/git-module-kib" ]]; then cat "$RUNNER_TEMP/cached-cli-build/git-module-kib"; fi
             printf 'Dependency image seconds: %s\n' '${{ steps.image_time.outputs.seconds }}'
             printf 'CMake configure seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/configure-seconds")"
             printf 'Install and contract seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/post-build-seconds")"

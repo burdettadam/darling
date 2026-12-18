@@ -54,7 +54,16 @@ class GraphTests(unittest.TestCase):
         self.assertNotIn('CACHE_REPLAY', qualification)
         self.assertNotIn('DARLING_SKIP_UNITS', qualification)
         self.assertIn('archive_options=(--download-cache "$previous_downloads")', qualification)
-        self.assertEqual(qualification.count('bash tools/upstream-sudo/ci-kvm-ready.sh'), 2)
+        readiness = 'bash tools/upstream-sudo/ci-kvm-ready.sh'
+        self.assertEqual(qualification.count(readiness), 4)
+        for section in ("Prepare dependencies and recursive sources in parallel",
+                        "Run initial Mach-O and ordinary replacement cases in the fixed VM",
+                        "Run independent visudo parser cases in a fresh fixed VM",
+                        "Qualify related callers in independently initialized VMs"):
+            block = qualification.split('- name: ' + section, 1)[1].split('\n      - name:', 1)[0]
+            self.assertIn(readiness, block)
+        self.assertNotIn('COMPILE_TUNING', qualification)
+        self.assertNotIn('cli-lfs-cache', qualification)
 
     def test_exact_feedback_targets(self):
         records = {'a': {'name': 'mldr'}, 'b': {'name': 'pam.2'},

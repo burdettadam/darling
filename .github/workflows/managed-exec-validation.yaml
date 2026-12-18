@@ -123,7 +123,8 @@ jobs:
             echo 'Paired qualification requires the version profile' >&2
             exit 64
           fi
-          if [[ ("$SHARE_UPSTREAM" == true || "$SHARE_NATIVE" == true) && "$PAIR_PARSER" != true ]]; then exit 64; fi
+          if [[ "$SHARE_UPSTREAM" == true && "$PAIR_PARSER" != true ]]; then exit 64; fi
+          if [[ "$SHARE_NATIVE" == true && "$PAIR_PARSER" != true && "$RELATED_PROFILES" != true ]]; then exit 64; fi
           refresh_index=true
           if ! git lfs version; then
             sudo -n apt-get update
@@ -525,6 +526,8 @@ jobs:
       - name: Qualify related callers in independently initialized VMs
         if: ${{ !cancelled() && env.RELATED_PROFILES == 'true' && steps.core.outcome == 'success' && steps.native_host.outcome == 'success' }}
         id: related_vms
+        env:
+          PRIMARY_OUTCOME: ${{ steps.baseline.outcome }}
         timeout-minutes: 105
         run: |
           set -euo pipefail
@@ -542,6 +545,10 @@ jobs:
           if [[ -d "$downloads" && ! -L "$downloads" ]]; then
             archive_options=(--download-cache "$downloads")
           fi
+          native_options=()
+          if [[ "$SHARE_NATIVE" == true && "$PRIMARY_OUTCOME" == success ]]; then
+            native_options=(--reuse-server-build "$parent/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
+          fi
           failed=0
           for profile in "${profiles[@]}"; do
             status=success
@@ -555,7 +562,7 @@ jobs:
               timeout -s KILL "$timeout_seconds" python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
                 --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
                 --retained-memory-probe --cargo "$cargo" --rustc "$rustc" \
-                --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${archive_options[@]}" </dev/null
+                --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${archive_options[@]}" "${native_options[@]}" </dev/null
             ); then
               status=failure
               failed=1

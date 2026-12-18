@@ -816,6 +816,15 @@ class ContractTests(unittest.TestCase):
                 inspect.assert_called_once_with({'bound': True}, work / api.SERVER_PAYLOAD)
                 self.assertFalse((work / 'run.qcow2').exists())
                 self.assertEqual((work / api.SERVER_PAYLOAD / 'darlingserver').read_bytes(), b'darlingserver')
+                (origin / 'report.json').write_text(json.dumps({**report,
+                    'initial_macho': {'ordinary_context_lifecycle': True}}))
+                related_work = root / 'inverse'
+                related_work.mkdir()
+                self.assertEqual(api.reuse_paired_server(root, related_work, origin, {}, 'a' * 40,
+                    primary='ordinary_context_lifecycle'), {'bound': True})
+                with self.assertRaises(ValueError):
+                    api.reuse_paired_server(root, related_work, origin, {}, 'a' * 40,
+                        primary='ordinary_returning_exec')
                 for field, value in (('status', 'blocked'), ('github_run_id', '43'),
                                      ('server_startup_build_stable', False)):
                     (origin / 'report.json').write_text(json.dumps({**report, field: value}))
@@ -968,6 +977,11 @@ class ContractTests(unittest.TestCase):
         root = HERE.parents[2]
         workflow = (root / '.github/workflows/cached-cli-development.yaml').read_text()
         self.assertIn('options: [build, contracts, loader, sudo-pair, dependencies, benchmark, profile]', workflow)
+        self.assertIn('options: [baseline, o1, o2, o2-lines]', workflow)
+        self.assertIn("assert scope in ('benchmark', 'profile')", workflow)
+        self.assertIn('git lfs fsck --objects HEAD', workflow)
+        self.assertIn('path: ${{ runner.temp }}/cli-lfs-cache/objects', workflow)
+        self.assertIn('-le 131072', workflow)
         self.assertIn('docker run --rm --network none', workflow)
         self.assertIn("if scope not in ('benchmark', 'profile', 'dependencies')", workflow)
         self.assertIn("if scope == 'profile':", workflow)
