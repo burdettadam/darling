@@ -12,6 +12,12 @@ on:
         required: true
         type: choice
         options: [preprocessed, direct]
+      scope:
+        description: Run just workflow contracts or the full development build
+        default: build
+        required: true
+        type: choice
+        options: [build, contracts, loader]
       generator:
         description: CMake build generator (development feedback only)
         default: make
@@ -27,15 +33,17 @@ jobs:
     if: >-
       github.repository == 'burdettadam/darling' &&
       github.event.repository.private == false &&
-      github.ref == 'refs/heads/work/sudo-managed-exec' &&
+      (github.ref == 'refs/heads/work/sudo-managed-exec' ||
+       (github.ref == 'refs/heads/work/ci-feedback-optimization-20261217' && github.event_name == 'workflow_dispatch')) &&
       (github.event_name == 'workflow_dispatch' ||
        contains(github.event.head_commit.message, '[ci cached-cli]') ||
        contains(github.event.head_commit.message, '[ci cached-cli-direct]') ||
        contains(github.event.head_commit.message, '[ci cached-cli-ninja]'))
     runs-on: ubuntu-26.04
     environment: ci-approval
-    timeout-minutes: 60
+    timeout-minutes: 75
     env:
+      BUILD_SCOPE: ${{ github.event_name == 'workflow_dispatch' && inputs.scope == 'contracts' && 'contracts' || github.event_name == 'workflow_dispatch' && inputs.scope == 'loader' && 'loader' || 'build' }}
       CACHE_MODE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.cache_mode == 'direct') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cached-cli-direct]'))) && 'direct' || 'preprocessed' }}
       BUILD_GENERATOR: ${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cached-cli-ninja]'))) && 'ninja' || 'make' }}
     concurrency:
@@ -46,7 +54,16 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check cached CLI workflow contracts
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
+            ContractTests.test_managed_exec_performance_choices_preserve_source_and_cache_boundaries \
+            ContractTests.test_cached_cli_ninja_generator_is_opt_in_and_stage_timings_are_reported
+
       - name: Reserve hosted runner space
+        if: env.BUILD_SCOPE != 'contracts'
         run: |
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
@@ -59,10 +76,13 @@ jobs:
       # The upstream Dockerfile already orders base, tools, LLVM and package
       # dependencies by change frequency. Its context excludes Darling sources.
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        if: env.BUILD_SCOPE != 'contracts'
       - name: Start dependency image timer
+        if: env.BUILD_SCOPE != 'contracts'
         run: date +%s > "$RUNNER_TEMP/toolchain-image-start"
 
       - name: Restore or build the dependency image
+        if: env.BUILD_SCOPE != 'contracts'
         id: image
         env:
           DOCKER_BUILD_RECORD_UPLOAD: 'false'
@@ -79,6 +99,7 @@ jobs:
           provenance: false
 
       - name: Record dependency image duration
+        if: env.BUILD_SCOPE != 'contracts'
         id: image_time
         run: |
           set -euo pipefail
@@ -87,6 +108,7 @@ jobs:
           echo "seconds=$(( $(date +%s) - started ))" >> "$GITHUB_OUTPUT"
 
       - name: Fingerprint dependency image
+        if: env.BUILD_SCOPE != 'contracts'
         id: toolchain
         run: |
           set -euo pipefail
@@ -109,8 +131,12 @@ jobs:
             *) exit 64 ;;
           esac
           echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
+          fallback=""
+          case "$CACHE_MODE" in direct) fallback="burdettie-cli-objects-v1-$fingerprint-" ;; esac
+          echo "fallback=$fallback" >> "$GITHUB_OUTPUT"
 
       - name: Restore compiler objects
+        if: env.BUILD_SCOPE != 'contracts'
         id: objects
         uses: actions/cache/restore@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
         with:
@@ -118,8 +144,10 @@ jobs:
           key: ${{ steps.toolchain.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             ${{ steps.toolchain.outputs.prefix }}
+            ${{ steps.toolchain.outputs.fallback }}
 
       - name: Materialize the selected source tree
+        if: env.BUILD_SCOPE != 'contracts'
         timeout-minutes: 12
         run: |
           set -euo pipefail
@@ -173,17 +201,13 @@ jobs:
           git diff --cached --exit-code
           printf '%s\n' "$((SECONDS - source_started))" > "$RUNNER_TEMP/cached-cli-build/source-total-seconds"
 
-      - name: Check cached CLI workflow contracts
-        timeout-minutes: 3
-        run: |
-          set -euo pipefail
-          python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
-            ContractTests.test_managed_exec_performance_choices_preserve_source_and_cache_boundaries \
-            ContractTests.test_cached_cli_ninja_generator_is_opt_in_and_stage_timings_are_reported
-
       - name: Compile and stage the CLI with reusable objects
+        if: env.BUILD_SCOPE != 'contracts'
         id: build
-        timeout-minutes: 40
+        timeout-minutes: 55
+        env:
+          CACHE_MATCHED_KEY: ${{ steps.objects.outputs.cache-matched-key }}
+          PREPROCESSED_PREFIX: ${{ steps.toolchain.outputs.fallback }}
         run: |
           set -euo pipefail
           # Use stable paths for cache keys. The build and install directory is
@@ -199,7 +223,7 @@ jobs:
             --mount "type=bind,source=$RUNNER_TEMP/cached-cli-build,target=/work" \
             --mount "type=bind,source=$RUNNER_TEMP/cached-cli-objects,target=/objects" \
             -e HOME=/tmp -e CCACHE_DIR=/objects -e CCACHE_CONFIGPATH=/tmp/cli-ccache.conf \
-            -e BUILD_GENERATOR="$BUILD_GENERATOR" \
+            -e BUILD_GENERATOR="$BUILD_GENERATOR" -e BUILD_SCOPE="$BUILD_SCOPE" \
             -e CACHE_MODE="$CACHE_MODE" \
             -e CCACHE_COMPILERCHECK=content -e "$cache_mode_env" -e CCACHE_MAXSIZE=2G \
             -w /src -i darling-cached-cli:local /bin/bash -se <<'CONTAINER'
@@ -216,6 +240,8 @@ jobs:
           #include "header.h"
           int seed_value(void) { return SEED_VALUE; }
           SOURCE
+            # ccache may decline direct mode when a header is too new.
+            sleep 2
             (
               cd "$seed_probe_dir"
               # Seed only this scratch cache. The build cache stays revision-scoped.
@@ -265,6 +291,14 @@ jobs:
           grep -Fx 'DARLING_SUDO_PROVIDER:STRING=shim' /work/build/CMakeCache.txt
           grep -Fx 'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' /work/build/CMakeCache.txt
           start=$SECONDS
+          if [[ "$BUILD_SCOPE" == loader ]]; then
+            cmake --build /work/build --parallel 4 --target mldr > /work/build.log 2>&1 || {
+              tail -c 65536 /work/build.log
+              exit 1
+            }
+            printf "Loader build seconds: %s\n" "$((SECONDS - start))" | tee /work/build-seconds
+            exit 0
+          fi
           if ! cmake --build /work/build --parallel 4 >/work/build.log 2>&1; then
             tail -c 65536 /work/build.log
             exit 1
@@ -291,6 +325,15 @@ jobs:
           done
           printf '%s\n' "$((SECONDS - post_build_started))" | tee /work/post-build-seconds
           CONTAINER
+          if [[ "$BUILD_SCOPE" == loader ]]; then
+            git diff --exit-code
+            git diff --cached --exit-code
+            {
+              echo "### Loader-only development feedback (no installation or VM qualification)"
+              cat "$RUNNER_TEMP/cached-cli-build/build-seconds"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           git diff --exit-code
           git diff --cached --exit-code
           {
@@ -314,10 +357,15 @@ jobs:
           [[ "$misses" =~ ^[0-9]+$ ]]
           # Avoid storing another full cache snapshot for a handful of misses.
           # Measured warm caches had 6-33 misses across 15,569 calls.
-          if (( misses >= 64 )); then echo "save=true" >> "$GITHUB_OUTPUT"; fi
+          # Persist direct manifests on the first seeded run, even with few misses.
+          if [[ "$CACHE_MODE" == direct && -n "$PREPROCESSED_PREFIX" && "$CACHE_MATCHED_KEY" == "$PREPROCESSED_PREFIX"* ]]; then
+            echo "save=true" >> "$GITHUB_OUTPUT"
+          else
+            if (( misses >= 64 )); then echo "save=true" >> "$GITHUB_OUTPUT"; fi
+          fi
 
       - name: Save new compiler objects
-        if: steps.build.outputs.save == 'true' && steps.objects.outputs.cache-hit != 'true'
+        if: env.BUILD_SCOPE == 'build' && steps.build.outputs.save == 'true' && steps.objects.outputs.cache-hit != 'true'
         uses: actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
         with:
           path: ${{ runner.temp }}/cached-cli-objects

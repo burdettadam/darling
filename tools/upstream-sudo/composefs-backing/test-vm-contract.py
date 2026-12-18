@@ -423,6 +423,50 @@ class ContractTests(unittest.TestCase):
                         self.assertEqual([row['sha256'] for row in rows], [item['sha256'] for item in pins])
                 self.assertTrue(all((Path(tmp) / item['name']).is_file() for item in pins))
 
+    def test_managed_exec_download_families_parallel(self):
+        from types import SimpleNamespace
+        families = ('kernel', 'rootfs')
+        names = ('kernel-image.deb', 'rootfs.tar.xz')
+        fingerprint = 'A' * 40
+        pins = {'format': 1}
+        for family, name in zip(families, names):
+            pins[family] = {'signer_fingerprint': fingerprint,
+                'manifest_url': 'https://example.invalid/' + family + '.checksums',
+                'signature_url': 'https://example.invalid/' + family + '.checksums.gpg',
+                'artifacts': [{'name': name, 'filename': name,
+                    'url': 'https://example.invalid/' + name, 'max_bytes': 32,
+                    'sha256': api.sha256(name.encode())}]}
+
+        for corrupt in (False, True):
+            with self.subTest(corrupt=corrupt), tempfile.TemporaryDirectory() as tmp:
+                barrier = threading.Barrier(2, timeout=5)
+                def transfer(commands, url, path, limit):
+                    if path.name.endswith('.asc'):
+                        barrier.wait()
+                    if path.name.endswith('.checksums'):
+                        family = path.name.split('.')[0]
+                        item = pins[family]['artifacts'][0]
+                        path.write_text(item['sha256'] + '  ' + item['filename'] + '\n')
+                    else:
+                        bad = corrupt and path.name == names[0]
+                        path.write_bytes(b'wrong' if bad else path.name.encode())
+
+                def command(label, argv, seconds):
+                    if label.startswith('identify '):
+                        return None, ('pub:::::::::\nfpr:::::::::' + fingerprint + ':\n').encode(), b''
+                    if label.startswith('verify '):
+                        return None, ('[GNUPG:] VALIDSIG ' + fingerprint + '\n').encode(), b''
+                    return None, b'', b''
+
+                with patch.object(api.shared, 'download', transfer):
+                    if corrupt:
+                        with self.assertRaisesRegex(ValueError, 'authenticated checksum'):
+                            api.shared.download_families(Path(tmp), SimpleNamespace(run=command), pins, families)
+                    else:
+                        result = api.shared.download_families(Path(tmp), SimpleNamespace(run=command), pins, families)
+                        self.assertEqual(tuple(result), families)
+                self.assertTrue(all((Path(tmp) / 'downloads' / name).is_file() for name in names))
+
     def test_managed_exec_apt_update(self):
         prepare = api.load('composefs_prepare_test', HERE / 'vm-prepare.py')
         stage = prepare.Preparation.__new__(prepare.Preparation)
@@ -689,11 +733,15 @@ class ContractTests(unittest.TestCase):
         self.assertIn('preprocessed) cache_mode_env=CCACHE_NODIRECT=1', cached)
         self.assertIn('direct) cache_mode_env=CCACHE_DIRECT=1', cached)
         self.assertIn('if (( misses >= 64 )); then echo "save=true"', cached)
-        # Only the selected namespace may be restored, even in direct mode.
+        # Direct caches may seed only from the toolchain-matched preprocessed namespace.
         prefix = '${{ steps.toolchain.outputs.prefix }}'
         self.assertIn('key: ' + prefix + '${{ github.run_id }}-${{ github.run_attempt }}', cached)
         restore = cached.split('restore-keys: |', 1)[1].split('\n      - name:', 1)[0]
-        self.assertEqual(restore.strip(), prefix)
+        self.assertEqual([line.strip() for line in restore.strip().splitlines()], [prefix, '${{ steps.toolchain.outputs.fallback }}'])
+        self.assertIn('fallback="burdettie-cli-objects-v1-$fingerprint-"', cached)
+        self.assertIn('steps.objects.outputs.cache-matched-key', cached)
+        self.assertIn('"$CACHE_MATCHED_KEY" == "$PREPROCESSED_PREFIX"*', cached)
+        self.assertIn('options: [build, contracts, loader]', cached)
         self.assertIn('key: ${{ steps.objects.outputs.cache-primary-key }}', cached)
         # Prove seeding in a scratch cache without importing another revision's manifests.
         probe = cached.split('if [[ "$CACHE_MODE" == direct ]]; then', 1)[1].split('          fi', 1)[0]
