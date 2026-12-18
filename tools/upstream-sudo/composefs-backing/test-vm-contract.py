@@ -683,7 +683,11 @@ class ContractTests(unittest.TestCase):
         self.assertIn('[[ "$RUNNER_ENVIRONMENT" == github-hosted ]]', workflow)
         self.assertIn("'[\"ordinary\",\"inverse\",\"refusal\"]'", workflow)
         self.assertIn('      fail-fast: false\n', workflow)
-        self.assertIn('      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}\n', workflow)
+        self.assertIn('      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{', workflow)
+        self.assertIn("&& '-ninja' || '' }}", workflow)
+        self.assertIn("options: [make, ninja]", workflow)
+        self.assertIn("default: make", workflow)
+        self.assertIn('lifetime_options+=(--generator ninja)', workflow)
         self.assertIn("        if: matrix.profile == 'ordinary' || matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version' || matrix.profile == 'selected' || matrix.profile == 'childexec'\n", workflow)
 
     def test_managed_exec_returning_selection_is_explicit_and_single_profile(self):
