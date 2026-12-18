@@ -2147,16 +2147,26 @@ static int selected_fork_command(void)
     if (child < 0) { failure = "fork"; goto done; }
     if (child == 0) {
         char first = 0;
-        int okay = getcwd(child_cwd, sizeof(child_cwd)) &&
-            strcmp(child_cwd, parent_cwd) == 0 && read(fd, &first, 1) == 1 && first == 3 &&
-            fstat(fd, &after) == 0 && before.st_dev == after.st_dev &&
-            before.st_ino == after.st_ino && before.st_size == after.st_size &&
-            before.st_mode == after.st_mode && before.st_uid == after.st_uid &&
-            before.st_gid == after.st_gid;
-        _exit(okay ? 0 : 1);
+        int stage = 0;
+        if (!getcwd(child_cwd, sizeof(child_cwd)) || strcmp(child_cwd, parent_cwd) != 0)
+            stage = 2;
+        else if (read(fd, &first, 1) != 1 || first != 3)
+            stage = 3;
+        else if (fstat(fd, &after) != 0)
+            stage = 4;
+        else if (before.st_dev != after.st_dev || before.st_ino != after.st_ino ||
+                before.st_size != after.st_size || before.st_mode != after.st_mode ||
+                before.st_uid != after.st_uid || before.st_gid != after.st_gid)
+            stage = 5;
+        _exit(stage);
     }
-    if (waitpid(child, &status, 0) != child || !WIFEXITED(status) || WEXITSTATUS(status) != 0 ||
-            lseek(fd, 0, SEEK_CUR) != 1) failure = "child inheritance";
+    pid_t reaped = waitpid(child, &status, 0);
+    off_t offset = lseek(fd, 0, SEEK_CUR);
+    if (reaped != child || !WIFEXITED(status) || WEXITSTATUS(status) != 0 || offset != 1) {
+        fprintf(stderr, "selected fork child detail: reaped=%ld status=%d exit=%d offset=%ld\n",
+            (long)reaped, status, WIFEXITED(status) ? WEXITSTATUS(status) : -1, (long)offset);
+        failure = "child inheritance";
+    }
 done:
     if (fd >= 0 && close(fd) != 0 && !failure) failure = "close inherited file";
     if (failure) {
