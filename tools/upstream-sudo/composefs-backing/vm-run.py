@@ -1171,6 +1171,24 @@ def build_server_and_download(pool, work, commands, pins, server_command, author
     return downloads.result(), probe
 
 
+def prepare_host_inputs(work, commands, pins, tools_before):
+    # Work on independent, freshly downloaded kernel and payload paths.
+    extracted = work / 'kernel-extract'
+    extracted.mkdir(mode=0o700)
+    for package in ('kernel-image.deb', 'kernel-modules.deb'):
+        commands.run('inspect selected ' + package, ['/usr/bin/dpkg-deb', '-x',
+                     str(work / 'downloads' / package), str(extracted)], 120)
+    require(pins['kernel']['release'] == RELEASE, 'shared kernel pin changed')
+    config_raw = read_file(extracted / ('boot/config-' + RELEASE))
+    kernel = {'release': RELEASE, 'image_sha256': file_digest(extracted / ('boot/vmlinuz-' + RELEASE)),
+              'config_sha256': sha256(config_raw)}
+    features = kernel_features(config_raw)
+    payload = work / 'native-payload'
+    commands.run('compile inert native payload on host', [tools_before['gcc']['path'], '-std=c11',
+        '-O2', '-Wall', '-Wextra', '-Werror', str(EROFS / 'payload.c'), '-o', str(payload)], 30)
+    return kernel, features, payload
+
+
 def run(args):
     report = {'format': 1, 'kind': 'darling-composefs-linux73-host-run', 'status': 'blocked',
               'vm_launched': False, 'native_launched': False, **UNQUALIFIED}
@@ -1270,9 +1288,15 @@ def run(args):
                         'authority source changed during compilation')
             if not server_mode:
                 probe = pool.submit(build_probe)
+            # Kernel extraction and inert payload compilation have separate
+            # inputs/outputs from runtime packaging. Join before any VM staging.
+            if server_mode:
+                host_inputs = pool.submit(prepare_host_inputs, work, commands, pins, tools_before)
             build, runtime, probe_hash, server_binding, initial_binding = build_runtime(
                 checkout, work, commands, consumer, server_sources, initial_core, commit, probe,
                 selected_fork=selected_fork)
+            if server_mode:
+                kernel, report['kernel_features'], payload = host_inputs.result()
         if initial_mode:
             timeouts = execution_timeouts(initial_macho=True, retained_memory=retained_mode,
                 ordinary_replacement=initial_binding.get('ordinary_replacement', False),
@@ -1302,19 +1326,7 @@ def run(args):
                 'runtime_qualified': False}
         if not server_mode:
             report['upstream_inputs'] = shared.download_inputs(work, commands, pins)
-        extracted = work / 'kernel-extract'
-        extracted.mkdir(mode=0o700)
-        for package in ('kernel-image.deb', 'kernel-modules.deb'):
-            commands.run('inspect selected ' + package, ['/usr/bin/dpkg-deb', '-x',
-                         str(work / 'downloads' / package), str(extracted)], 120)
-        require(pins['kernel']['release'] == RELEASE, 'shared kernel pin changed')
-        config_raw = read_file(extracted / ('boot/config-' + RELEASE))
-        kernel = {'release': RELEASE, 'image_sha256': file_digest(extracted / ('boot/vmlinuz-' + RELEASE)),
-                  'config_sha256': sha256(config_raw)}
-        report['kernel_features'] = kernel_features(config_raw)
-        payload = work / 'native-payload'
-        commands.run('compile inert native payload on host', [tools_before['gcc']['path'], '-std=c11',
-            '-O2', '-Wall', '-Wextra', '-Werror', str(EROFS / 'payload.c'), '-o', str(payload)], 30)
+            kernel, report['kernel_features'], payload = prepare_host_inputs(work, commands, pins, tools_before)
         contract = {'format': 1, 'kind': 'darling-composefs-vm-input', 'nonce': secrets.token_hex(16),
             'root_commit': commit, 'actor_uid': 1001, 'actor_gid': 1001, 'source_files': before,
             'source_digest': sha256(encoded(before)), 'probe_sha256': probe_hash,

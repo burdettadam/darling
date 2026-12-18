@@ -13,11 +13,11 @@ on:
         type: choice
         options: [preprocessed, direct]
       scope:
-        description: Run just workflow contracts or the full development build
+        description: Development feedback, paired sudo staging, dependency graph, or cold benchmark
         default: build
         required: true
         type: choice
-        options: [build, contracts, loader]
+        options: [build, contracts, loader, sudo-pair, dependencies, benchmark, profile]
       generator:
         description: CMake build generator (development feedback only)
         default: make
@@ -43,7 +43,7 @@ jobs:
     environment: ci-approval
     timeout-minutes: 75
     env:
-      BUILD_SCOPE: ${{ github.event_name == 'workflow_dispatch' && inputs.scope == 'contracts' && 'contracts' || github.event_name == 'workflow_dispatch' && inputs.scope == 'loader' && 'loader' || 'build' }}
+      BUILD_SCOPE: ${{ github.event_name == 'workflow_dispatch' && inputs.scope || 'build' }}
       CACHE_MODE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.cache_mode == 'direct') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cached-cli-direct]'))) && 'direct' || 'preprocessed' }}
       BUILD_GENERATOR: ${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cached-cli-ninja]'))) && 'ninja' || 'make' }}
     concurrency:
@@ -60,7 +60,8 @@ jobs:
           set -euo pipefail
           python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
             ContractTests.test_managed_exec_performance_choices_preserve_source_and_cache_boundaries \
-            ContractTests.test_cached_cli_ninja_generator_is_opt_in_and_stage_timings_are_reported
+            ContractTests.test_cached_cli_ninja_generator_is_opt_in_and_stage_timings_are_reported \
+            ContractTests.test_cached_cli_extended_development_scopes
 
       - name: Reserve hosted runner space
         if: env.BUILD_SCOPE != 'contracts'
@@ -136,7 +137,7 @@ jobs:
           echo "fallback=$fallback" >> "$GITHUB_OUTPUT"
 
       - name: Restore compiler objects
-        if: env.BUILD_SCOPE != 'contracts'
+        if: contains(fromJSON('["build","loader","sudo-pair"]'), env.BUILD_SCOPE)
         id: objects
         uses: actions/cache/restore@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
         with:
@@ -201,6 +202,31 @@ jobs:
           git diff --cached --exit-code
           printf '%s\n' "$((SECONDS - source_started))" > "$RUNNER_TEMP/cached-cli-build/source-total-seconds"
 
+      - name: Fetch pinned upstream sudo for paired staging
+        if: env.BUILD_SCOPE == 'sudo-pair'
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          source_dir="$RUNNER_TEMP/cached-cli-build/sudo-source"
+          commit=$(python3 -I -B - <<'PYTHON'
+          import ast
+          from pathlib import Path
+          tree = ast.parse(Path('tools/upstream-sudo/initial-macho/contract.py').read_text())
+          values = [ast.literal_eval(node.value) for node in tree.body
+                    if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name)
+                        and target.id == 'SUDO_COMMIT' for target in node.targets)]
+          assert len(values) == 1
+          print(values[0])
+          PYTHON
+          )
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
+          test ! -e "$source_dir"
+          git init -q "$source_dir"
+          timeout -k 5s 90 git -C "$source_dir" fetch --no-tags --depth=1 https://github.com/sudo-project/sudo.git "$commit"
+          git -C "$source_dir" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$source_dir" rev-parse HEAD)" = "$commit"
+          printf '%s\n' "$commit" > "$RUNNER_TEMP/cached-cli-build/sudo-commit"
+
       - name: Compile and stage the CLI with reusable objects
         if: env.BUILD_SCOPE != 'contracts'
         id: build
@@ -231,6 +257,7 @@ jobs:
           touch "$CCACHE_CONFIGPATH"
           ccache --zero-stats
           if [[ "$CACHE_MODE" == direct ]]; then
+            if [[ "$BUILD_SCOPE" != benchmark && "$BUILD_SCOPE" != profile && "$BUILD_SCOPE" != dependencies ]]; then
             seed_probe_dir=$(mktemp -d)
             mkdir -p "$seed_probe_dir/cache"
             cat > "$seed_probe_dir/header.h" <<'HEADER'
@@ -262,6 +289,7 @@ jobs:
             )
             rm -rf "$seed_probe_dir"
             echo 'Preprocessed cache seeding produced a direct-mode manifest'
+            fi
           fi
           configure_started=$SECONDS
           python3 -I -B - <<'PY'
@@ -283,14 +311,27 @@ jobs:
           if generator == 'ninja':
               config[config.index('Unix Makefiles')] = 'Ninja'
           assert config.count('-DDARLING_NO_CCACHE=ON') == 1
-          config = ['-DDARLING_NO_CCACHE=OFF' if arg == '-DDARLING_NO_CCACHE=ON' else arg
-                    for arg in config]
+          scope = os.environ['BUILD_SCOPE']
+          assert scope in ('build', 'loader', 'sudo-pair', 'dependencies', 'benchmark', 'profile')
+          if scope not in ('benchmark', 'profile', 'dependencies'):
+              config = ['-DDARLING_NO_CCACHE=OFF' if arg == '-DDARLING_NO_CCACHE=ON' else arg
+                        for arg in config]
+          if scope == 'profile':
+              config.extend(builder.profile_options(Path('/work/compile-times.log')))
+          if scope == 'dependencies':
+              query = Path('/work/build/.cmake/api/v1/query/codemodel-v2')
+              query.parent.mkdir(parents=True)
+              query.touch()
           subprocess.run(['cmake', '-S', '/src', '-B', '/work/build', *config], check=True)
           PY
           printf '%s\n' "$((SECONDS - configure_started))" | tee /work/configure-seconds
           grep -Fx 'DARLING_SUDO_PROVIDER:STRING=shim' /work/build/CMakeCache.txt
           grep -Fx 'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' /work/build/CMakeCache.txt
           start=$SECONDS
+          if [[ "$BUILD_SCOPE" == dependencies ]]; then
+            python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build > /work/target-closure.txt
+            exit 0
+          fi
           if [[ "$BUILD_SCOPE" == loader ]]; then
             cmake --build /work/build --parallel 4 --target mldr > /work/build.log 2>&1 || {
               tail -c 65536 /work/build.log
@@ -304,6 +345,16 @@ jobs:
             exit 1
           fi
           printf 'CLI build seconds: %s\n' "$((SECONDS - start))" | tee /work/build-seconds
+          if [[ "$BUILD_SCOPE" == profile ]]; then
+            python3 -I -B - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          spec = importlib.util.spec_from_file_location('profile_report', Path('/src/tools/upstream-sudo/initial-macho/build.py'))
+          builder = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(builder)
+          builder.report_compile_times(Path('/work/compile-times.log'))
+          PY
+          fi
           ccache --show-stats --verbose
           ccache --print-stats > /work/cache-stats
           ccache --cleanup
@@ -319,12 +370,56 @@ jobs:
             exit 1
           }
           echo 'Installed CLI startup dependencies and shellspawn service verified'
+          if [[ "$BUILD_SCOPE" == sudo-pair ]]; then
+            sudo_started=$SECONDS
+            recipe=/src/tools/upstream-sudo
+            sudo_commit=$(cat /work/sudo-commit)
+            python3 -I -B "$recipe/manifest.py" create --darling-source /src \
+              --sudo-source /work/sudo-source --prefix /work/stage/usr \
+              --darling-commit "$(git -C /src rev-parse HEAD)" --sudo-commit "$sudo_commit" > /work/sudo-inputs.json
+            DARLING_SRC=/src DARLING_PREFIX=/work/stage/usr SUDO_SRC=/work/sudo-source \
+              SUDO_LAYOUT=system INPUT_MANIFEST=/work/sudo-inputs.json STAGE_DIR=/work/sudo-stage \
+              BUILD_DIR=/work/sudo-build SIGNER=/work/build/src/buildtools/adhoc-sign JOBS=4 \
+              "$recipe/build-and-stage.sh" > /work/sudo-build.log 2>&1 || {
+                tail -c 32768 /work/sudo-build.log
+                for log in configure-output build-output install-output; do
+                  if [[ -f "/work/sudo-build/$log.log" ]]; then tail -c 8192 "/work/sudo-build/$log.log"; fi
+                done
+                exit 1
+              }
+            python3 -I -B "$recipe/delivery.py" inspect --stage /work/sudo-stage \
+              --build /work/sudo-build --runtime-root /work/stage/usr/libexec/darling \
+              --package-runtime /work/sudo-runtime --include-policy-plugin > /work/sudo-delivery.json
+            python3 -I -B - <<'PY'
+          import json
+          from pathlib import Path
+          receipt = json.loads(Path('/work/sudo-delivery.json').read_text())
+          assert receipt['blockers'] == [] and receipt['replacement_qualified'] is False
+          for name, mode in [('usr/bin/sudo', 0o4755), ('usr/sbin/visudo', 0o755)]:
+              entry = receipt['files'][name]
+              assert entry['kind'] == 'file' and entry['mode'] == mode and len(entry['sha256']) == 64
+          print('Both upstream sudo and visudo staged and inspected (not executed)')
+          PY
+            printf '%s\n' "$((SECONDS - sudo_started))" > /work/sudo-pair-seconds
+          fi
           for topic in message_recv_reuse message_send_stall; do
             ctest --test-dir /work/build --no-tests=error --output-on-failure --timeout 30 \
               -R "^darlingserver_${topic}$"
           done
           printf '%s\n' "$((SECONDS - post_build_started))" | tee /work/post-build-seconds
           CONTAINER
+          if [[ "$BUILD_SCOPE" == dependencies ]]; then
+            git diff --exit-code
+            git diff --cached --exit-code
+            {
+              echo '### Configured target closure (investigation only)'
+              printf 'CMake configure seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/configure-seconds")"
+              echo '~~~'
+              cat "$RUNNER_TEMP/cached-cli-build/target-closure.txt"
+              echo '~~~'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if [[ "$BUILD_SCOPE" == loader ]]; then
             git diff --exit-code
             git diff --cached --exit-code
@@ -337,7 +432,16 @@ jobs:
           git diff --exit-code
           git diff --cached --exit-code
           {
-            echo '### Cached CLI development build'
+            echo '### CLI development build'
+            printf 'Scope: %s\n' "$BUILD_SCOPE"
+            printf 'Revision: %s\n' "$GITHUB_SHA"
+            if [[ "$BUILD_SCOPE" == benchmark || "$BUILD_SCOPE" == profile ]]; then
+              echo 'Cold compiler build (dependency image may be cached; no compiler object reuse).'
+            fi
+            if [[ "$BUILD_SCOPE" == sudo-pair ]]; then
+              printf 'Paired sudo staging seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/sudo-pair-seconds")"
+              echo 'sudo and visudo staged and inspected, not executed.'
+            fi
             echo 'Feedback only. Run the uncached managed-exec VM for qualification.'
             printf 'Compiler cache mode: %s\n' "$CACHE_MODE"
             printf 'CMake generator: %s\n' "$BUILD_GENERATOR"
@@ -353,6 +457,7 @@ jobs:
             cat "$RUNNER_TEMP/cached-cli-build/cache-stats"
             echo '~~~'
           } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$BUILD_SCOPE" == benchmark || "$BUILD_SCOPE" == profile ]]; then exit 0; fi
           misses=$(awk '$1 == "cache_miss" {print $2}' "$RUNNER_TEMP/cached-cli-build/cache-stats")
           [[ "$misses" =~ ^[0-9]+$ ]]
           # Avoid storing another full cache snapshot for a handful of misses.
@@ -365,7 +470,7 @@ jobs:
           fi
 
       - name: Save new compiler objects
-        if: env.BUILD_SCOPE == 'build' && steps.build.outputs.save == 'true' && steps.objects.outputs.cache-hit != 'true'
+        if: (env.BUILD_SCOPE == 'build' || env.BUILD_SCOPE == 'sudo-pair') && steps.build.outputs.save == 'true' && steps.objects.outputs.cache-hit != 'true'
         uses: actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
         with:
           path: ${{ runner.temp }}/cached-cli-objects

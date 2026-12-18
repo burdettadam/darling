@@ -539,6 +539,43 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(len({r['stdout'] for r in commands.receipts}), 3)
                 self.assertTrue(all(r['process_reaped'] for r in commands.receipts))
 
+    def test_managed_exec_host_inputs_preserve_kernel_binding(self):
+        config = (b'CONFIG_FS_VERITY=y\nCONFIG_OVERLAY_FS=m\nCONFIG_EROFS_FS=m\n'
+                  b'CONFIG_EROFS_FS_BACKED_BY_FILE=y\n')
+        for failure in (None, 'pin', 'features', 'extract', 'compile'):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as directory:
+                work = Path(directory)
+                labels = []
+                def step(label, *args, **kwargs):
+                    labels.append(label)
+                    if failure == 'extract' and label.endswith('kernel-modules.deb'):
+                        raise ValueError('extract refused')
+                    if label.endswith('kernel-image.deb'):
+                        boot = work / 'kernel-extract/boot'
+                        boot.mkdir()
+                        (boot / ('config-' + api.RELEASE)).write_bytes(config if failure != 'features' else b'')
+                        (boot / ('vmlinuz-' + api.RELEASE)).write_bytes(b'kernel')
+                    if label.startswith('compile'):
+                        if failure == 'compile':
+                            raise ValueError('compile refused')
+                        (work / 'native-payload').write_bytes(b'payload')
+                recorder = SimpleNamespace(run=step)
+                pins = {'kernel': {'release': 'wrong' if failure == 'pin' else api.RELEASE}}
+                tools = {'gcc': {'path': '/usr/bin/gcc'}}
+                if failure:
+                    with self.assertRaises(ValueError):
+                        api.prepare_host_inputs(work, recorder, pins, tools)
+                    if failure != 'compile':
+                        self.assertFalse((work / 'native-payload').exists())
+                else:
+                    kernel, features, payload = api.prepare_host_inputs(work, recorder, pins, tools)
+                    self.assertEqual(kernel, {'release': api.RELEASE, 'image_sha256': api.sha256(b'kernel'),
+                        'config_sha256': api.sha256(config)})
+                    self.assertEqual(features['CONFIG_EROFS_FS_BACKED_BY_FILE'], 'y')
+                    self.assertEqual(payload.read_bytes(), b'payload')
+                    self.assertEqual(labels, ['inspect selected kernel-image.deb',
+                        'inspect selected kernel-modules.deb', 'compile inert native payload on host'])
+
     def test_managed_exec_packs_only_after_probe_and_native_checks(self):
         for failure in (None, 'probe', 'server', 'commit'):
             with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
@@ -741,7 +778,7 @@ class ContractTests(unittest.TestCase):
         self.assertIn('fallback="burdettie-cli-objects-v1-$fingerprint-"', cached)
         self.assertIn('steps.objects.outputs.cache-matched-key', cached)
         self.assertIn('"$CACHE_MATCHED_KEY" == "$PREPROCESSED_PREFIX"*', cached)
-        self.assertIn('options: [build, contracts, loader]', cached)
+        self.assertIn('options: [build, contracts, loader, sudo-pair, dependencies, benchmark, profile]', cached)
         self.assertIn('key: ${{ steps.objects.outputs.cache-primary-key }}', cached)
         # Prove seeding in a scratch cache without importing another revision's manifests.
         probe = cached.split('if [[ "$CACHE_MODE" == direct ]]; then', 1)[1].split('          fi', 1)[0]
@@ -819,6 +856,39 @@ class ContractTests(unittest.TestCase):
         config = list(config)
         config[config.index('Unix Makefiles')] = 'Ninja'
         self.assertEqual(config[config.index('-G') + 1], 'Ninja')
+
+    def test_cached_cli_extended_development_scopes(self):
+        root = HERE.parents[2]
+        workflow = (root / '.github/workflows/cached-cli-development.yaml').read_text()
+        self.assertIn('options: [build, contracts, loader, sudo-pair, dependencies, benchmark, profile]', workflow)
+        self.assertIn('docker run --rm --network none', workflow)
+        self.assertIn("if scope not in ('benchmark', 'profile', 'dependencies')", workflow)
+        self.assertIn("if scope == 'profile':", workflow)
+        self.assertIn("builder.profile_options(Path('/work/compile-times.log'))", workflow)
+        self.assertIn('if: contains(fromJSON(', workflow)
+        self.assertIn('["build","loader","sudo-pair"]', workflow)
+        self.assertIn('if: (env.BUILD_SCOPE == \'build\' || env.BUILD_SCOPE == \'sudo-pair\')', workflow)
+        self.assertIn('receipt[\'replacement_qualified\'] is False', workflow)
+        self.assertEqual(workflow.count('"$recipe/build-and-stage.sh"'), 1)
+        self.assertIn("('usr/bin/sudo', 0o4755), ('usr/sbin/visudo', 0o755)", workflow)
+        self.assertIn('ci-target-closure.py /work/build', workflow)
+        closure = api.load('ci_target_closure_test', root / 'tools/upstream-sudo/ci-target-closure.py')
+        with tempfile.TemporaryDirectory() as directory:
+            reply = Path(directory)
+            targets = []
+            for identifier, name, dependencies in (('a', 'mldr', ['b', 'c']),
+                    ('b', 'lib', ['c']), ('c', 'common', ['a']), ('d', 'other', [])):
+                filename = identifier + '.json'
+                (reply / filename).write_text(json.dumps({'id': identifier,
+                    'dependencies': [{'id': dep} for dep in dependencies]}))
+                targets.append({'id': identifier, 'name': name, 'jsonFile': filename})
+            model = {'configurations': [{'targets': targets}]}
+            records, result = closure.closures(model, reply, ('mldr', 'lib', 'missing'))
+            self.assertEqual(set(records), {'a', 'b', 'c', 'd'})
+            self.assertEqual(result, {'mldr': {'a', 'b', 'c'}, 'lib': {'a', 'b', 'c'}, 'missing': set()})
+            (reply / 'c.json').write_text(json.dumps({'id': 'c', 'dependencies': [{'id': 'missing'}]}))
+            with self.assertRaisesRegex(ValueError, 'unknown dependency'):
+                closure.closures(model, reply, ('mldr',))
 
     def _managed_exec_case_summaries(self, cases, *, result_format=None, namespace_reaped=None,
                                    link_projection=None, submission_projection=None):
