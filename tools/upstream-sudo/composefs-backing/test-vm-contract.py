@@ -539,6 +539,43 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(len({r['stdout'] for r in commands.receipts}), 3)
                 self.assertTrue(all(r['process_reaped'] for r in commands.receipts))
 
+    def test_managed_exec_host_inputs_preserve_kernel_binding(self):
+        config = (b'CONFIG_FS_VERITY=y\nCONFIG_OVERLAY_FS=m\nCONFIG_EROFS_FS=m\n'
+                  b'CONFIG_EROFS_FS_BACKED_BY_FILE=y\n')
+        for failure in (None, 'pin', 'features', 'extract', 'compile'):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as directory:
+                work = Path(directory)
+                labels = []
+                def step(label, *args, **kwargs):
+                    labels.append(label)
+                    if failure == 'extract' and label.endswith('kernel-modules.deb'):
+                        raise ValueError('extract refused')
+                    if label.endswith('kernel-image.deb'):
+                        boot = work / 'kernel-extract/boot'
+                        boot.mkdir()
+                        (boot / ('config-' + api.RELEASE)).write_bytes(config if failure != 'features' else b'')
+                        (boot / ('vmlinuz-' + api.RELEASE)).write_bytes(b'kernel')
+                    if label.startswith('compile'):
+                        if failure == 'compile':
+                            raise ValueError('compile refused')
+                        (work / 'native-payload').write_bytes(b'payload')
+                recorder = SimpleNamespace(run=step)
+                pins = {'kernel': {'release': 'wrong' if failure == 'pin' else api.RELEASE}}
+                tools = {'gcc': {'path': '/usr/bin/gcc'}}
+                if failure:
+                    with self.assertRaises(ValueError):
+                        api.prepare_host_inputs(work, recorder, pins, tools)
+                    if failure != 'compile':
+                        self.assertFalse((work / 'native-payload').exists())
+                else:
+                    kernel, features, payload = api.prepare_host_inputs(work, recorder, pins, tools)
+                    self.assertEqual(kernel, {'release': api.RELEASE, 'image_sha256': api.sha256(b'kernel'),
+                        'config_sha256': api.sha256(config)})
+                    self.assertEqual(features['CONFIG_EROFS_FS_BACKED_BY_FILE'], 'y')
+                    self.assertEqual(payload.read_bytes(), b'payload')
+                    self.assertEqual(labels, ['inspect selected kernel-image.deb',
+                        'inspect selected kernel-modules.deb', 'compile inert native payload on host'])
+
     def test_managed_exec_packs_only_after_probe_and_native_checks(self):
         for failure in (None, 'probe', 'server', 'commit'):
             with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
@@ -825,7 +862,7 @@ class ContractTests(unittest.TestCase):
         workflow = (root / '.github/workflows/cached-cli-development.yaml').read_text()
         self.assertIn('options: [build, contracts, loader, sudo-pair, dependencies, benchmark, profile]', workflow)
         self.assertIn('docker run --rm --network none', workflow)
-        self.assertIn('if scope not in (\"benchmark\", \"profile\", \"dependencies\")'.replace('"', "'"), workflow)
+        self.assertIn("if scope not in ('benchmark', 'profile', 'dependencies')", workflow)
         self.assertIn("if scope == 'profile':", workflow)
         self.assertIn("builder.profile_options(Path('/work/compile-times.log'))", workflow)
         self.assertIn('if: contains(fromJSON(', workflow)
