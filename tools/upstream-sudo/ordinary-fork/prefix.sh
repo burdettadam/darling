@@ -50,6 +50,13 @@ package_check() {
     done
     if kill -0 "$runner" 2>/dev/null; then
         echo "package: $1 still running after $seconds seconds"
+        log_path="$DPREFIX/private/var/log/dserver.log"
+        if [ -f "$log_path" ] && [ ! -L "$log_path" ]; then
+            # Only numeric process/thread IDs and operation names leave the VM.
+            tail -c 262144 "$log_path" |
+                sed -nE 's/.*Received call #[0-9]+ \(([a-zA-Z0-9_]+)\) from PID ([0-9]+) .*TID ([0-9]+) .*/rpc \2 \3 \1/p' |
+                tail -48
+        fi
         for proc in /proc/[0-9]*; do
             [ -e "$proc/exe" ] || continue
             read -r pid name state parent rest <"$proc/stat" || continue
@@ -60,6 +67,8 @@ package_check() {
     wait "$runner"
 }
 check_service
+# Only the first, disposable package-preparation session needs RPC diagnostics.
+export DSERVER_LOG_LEVEL=debug
 for phase in prepare verify; do
     log="$HOME/$phase.log"
     guest /opt/ownership "$phase" persistence /opt/persist-ordinary /unused 1000 1000 0 0 >"$log" 2>&1 ||
@@ -94,6 +103,7 @@ for phase in prepare verify; do
     assert_stopped
     if [ "$phase" = prepare ]; then
         (set -C; umask 077; printf '%s\n' 'root ALL=(ALL' >"$DPREFIX/opt/invalid-sudoers")
+        unset DSERVER_LOG_LEVEL
         echo FORK_PREPARE_STOPPED
     fi
 done
