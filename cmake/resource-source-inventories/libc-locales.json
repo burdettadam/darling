@@ -3,7 +3,7 @@
   "kind": "darling-resource-source-inventory",
   "family": "libc-locales",
   "source_repository": "https://github.com/burdettadam/darling-Libc.git",
-  "source_commit": "17773d855960ebfc35169fadb7060c89c46037fa",
+  "source_commit": "5271e83b47c4fa3bee59986bf2f2a3c7ed41e17d",
   "policy": {
     "directory": {
       "uid": 0,
@@ -12566,9 +12566,9 @@
       "path": "CMakeLists.txt",
       "type": "file",
       "git_mode": "100644",
-      "git_blob": "e8ace8e5b2cbc90847fe1a42c803d67c96b06959",
-      "sha256": "de06a43057c93ccb32057205b8d26ccfe7358b848eadf8d1f0746ca245506aec",
-      "size": 10516
+      "git_blob": "071fc693aab3097ba8648f91d1e4a672658eef9a",
+      "sha256": "ead22d0c05dbb8f844a5073e4c9ba9d2957b1815d0c83a7529f56ad5fd944917",
+      "size": 10448
     },
     {
       "path": "locale/CMakeLists.txt",
