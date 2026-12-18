@@ -1289,8 +1289,14 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                     }
                 }
             }
-            pid_t ended = waitpid(childPid, &status, WNOHANG);
-            if (ended == childPid) break;
+            // The Server's fork observer traces this child from another thread.
+            // Keep its ptrace stops with that thread; this wait owns only the
+            // fixture's final child status.
+            pid_t ended = waitpid(childPid, &status, WNOHANG | __WNOTHREAD);
+            if (ended == childPid) {
+                require(WIFEXITED(status) || WIFSIGNALED(status), "original Mach-O child reached a terminal wait status");
+                break;
+            }
             require((ended == 0 || (ended < 0 && errno == EINTR)) && std::chrono::steady_clock::now() < deadline,
                 "bounded original Mach-O child execution and reap");
             std::this_thread::yield();
