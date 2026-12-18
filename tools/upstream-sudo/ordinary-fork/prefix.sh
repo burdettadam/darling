@@ -55,7 +55,8 @@ package_check() {
             # Keep the most recent calls for each task launched by this check.
             # Idle services can otherwise displace the blocked caller entirely.
             tail -c 4194304 "$log_path" |
-                sed -nE 's/.*Received call #[0-9]+ \(([a-zA-Z0-9_]+)\) from PID ([0-9]+) .*TID ([0-9]+) .*/\2 \3 \1/p' |
+                sed -nE -e 's/.*Received call #[0-9]+ \(([a-zA-Z0-9_]+)\) from PID ([0-9]+) .*TID ([0-9]+) .*/\2 \3 \1/p' \
+                    -e 's/.* ([0-9]+)\([0-9]+\):([0-9]+)\([0-9]+\): Mach send id=(-?[0-9]+) receiver=(-?[0-9]+)$/\1 \2 mach:\3:ns\4/p' |
                 awk -v first="$runner" '
                     $1 >= first {
                         key = $1 "/" $2
@@ -75,7 +76,8 @@ package_check() {
         for proc in /proc/[0-9]*; do
             [ -e "$proc/exe" ] || continue
             read -r pid name state parent rest <"$proc/stat" || continue
-            printf 'task %s %s state=%s parent=%s wait=%s\n' "$pid" "$name" "$state" "$parent" \
+            ns=$(awk '/^NSpid:/ {print $NF}' "$proc/status" 2>/dev/null || :)
+            printf 'task %s %s state=%s parent=%s ns=%s wait=%s\n' "$pid" "$name" "$state" "$parent" "$ns" \
                 "$(cat "$proc/wchan" 2>/dev/null || :)"
         done
     fi
