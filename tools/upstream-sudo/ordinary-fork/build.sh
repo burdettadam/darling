@@ -61,6 +61,15 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/ownership-persistence/ownership-persistence.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/ownership"
     "$SIGNER" "$work/ownership"
+    mkdir "$work/pam-stage"
+    for action in stage verify; do
+        python3 -I -B "$recipe/pam_policy.py" "$action" --stage "$work/pam-stage" \
+            --config "$BUILD_DIR/config.h" --receipt "$work/pam-service.json"
+    done
+    "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/pam-contracts/ordinary-pty.c" \
+        -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -lpam -lutil -o "$work/pam-tty"
+    "$SIGNER" "$work/pam-tty"
+    sha256sum "$work/pam-tty" "$work/pam-stage/etc/pam.d/sudo"
     sha256sum "$INPUT_MANIFEST" "$work/ownership" "$STAGE_DIR/opt/sudo-upstream/"{bin/sudo,sbin/visudo}
 fi
 trap - EXIT

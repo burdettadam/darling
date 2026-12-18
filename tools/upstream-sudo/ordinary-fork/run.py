@@ -17,16 +17,17 @@ require = vm.require
 def validate(boot, serial, images, *, prefix=False):
     require(boot['exit_code'] == 0 and boot['process_reaped'] is True, 'QEMU failed or was not reaped')
     lines = serial.decode('utf-8').splitlines()
-    rows = [line for line in lines if line.startswith(('FORK_', 'OWNERSHIP_PERSISTENCE_RESULT'))]
+    rows = [line for line in lines if line.startswith(('FORK_', 'OWNERSHIP_PERSISTENCE_RESULT', 'PAM_PTY_'))]
     if prefix:
-        require(len(rows) == 45 and rows[35:43] == [
+        require(len(rows) == 47 and rows[35:45] == [
             'FORK_OVERLAP_COMPLETE',
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=prepare checks=30 failures=0',
             'FORK_PREPARE_STOPPED',
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=verify checks=19 failures=0',
-            'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED', 'FORK_RESTART_STOPPED'],
+            'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
+            'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1', 'PAM_PTY_SESSION_OK', 'FORK_RESTART_STOPPED'],
             'missing or incorrect prefix restart, policy or refusal result')
-        rows = rows[:36] + rows[43:]
+        rows = rows[:36] + rows[45:]
     require(len(rows) == 38 and rows[:3] == [
             'FORK_BOOT ' + vm.RELEASE, 'FORK_IMAGES ' + images, 'FORK_IDENTITY_COMPLETE']
             and rows[-3:] == ['FORK_OVERLAP_COMPLETE', 'FORK_SHUTDOWN_COMPLETE', 'FORK_DONE 0'],
@@ -132,6 +133,9 @@ def main():
         if profile == 'fork':
             report.update(persistence_across_restart=True, visudo_valid_invalid=True,
                           ordinary_sudo_refusal=True, copy_up_qualified=False,
+                          ordinary_pty_accounting=True, authentication_qualified=False,
+                          pam_service_sha256=vm.file_digest(work / 'stage/trial/pam-service'),
+                          pam_probe_sha256=vm.file_digest(work / 'stage/trial/pam-tty'),
                           sudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/bin/sudo'),
                           visudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/sbin/visudo'))
         report.update(status='passed', shutdown=True)

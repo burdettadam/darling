@@ -44,9 +44,13 @@ class ForkTest(unittest.TestCase):
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=prepare checks=30 failures=0',
             'FORK_PREPARE_STOPPED',
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=verify checks=19 failures=0',
-            'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED', 'FORK_RESTART_STOPPED']
+            'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
+            'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1', 'PAM_PTY_SESSION_OK', 'FORK_RESTART_STOPPED']
         rows = ROWS[:-3] + extra + ROWS[-3:]
         self.assertEqual(validate(BOOT, serial(rows), DIGEST, prefix=True), list(range(101, 133)))
+        for field in (b'active=1', b'close_code=0', b'retired=1'):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                validate(BOOT, serial(rows).replace(field, field[:-1] + b'2'), DIGEST, prefix=True)
         for line in extra:
             with self.subTest(line=line), self.assertRaises(ValueError):
                 validate(BOOT, serial([r for r in rows if r != line]), DIGEST, prefix=True)

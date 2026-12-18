@@ -14,6 +14,11 @@ The report requires 32 distinct successful waits, Darling shutdown,
 guest power-off and QEMU reaping. The fork profile also builds unchanged
 upstream sudo in the isolated layout. It checks ordinary ownership across a
 prefix restart, valid and invalid visudo input, and the non-setuid refusal.
+A separate ordinary PAM caller uses the staged sudo service and a real PTY.
+An observer process reads the live utmpx record without disturbing the
+session module's stream. The caller must close the session, verify retirement
+or restoration of the previous entry, and finish without a conversation.
+This does not exercise authentication or credential establishment.
 The birth profile runs only the original fork checks. Neither profile tests
 overlay copy-up or privileged execution.
 The selected fork refusal, production sudo provider and managed

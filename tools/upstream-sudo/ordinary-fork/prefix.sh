@@ -13,7 +13,7 @@ assert_stopped
 test ! -L "$DPREFIX/opt"
 mkdir -p "$DPREFIX/opt"
 app=/opt/sudo-upstream
-for name in ownership sudo-upstream; do
+for name in ownership pam-tty sudo-upstream; do
     test ! -e "$DPREFIX/opt/$name" && test ! -L "$DPREFIX/opt/$name" || exit 1
     cp -R "/trial/$name" "$DPREFIX/opt/"
 done
@@ -22,6 +22,23 @@ for file in bin/sudo sbin/visudo libexec/sudo/libsudo_util.0.dylib etc/sudoers e
     cmp "/trial/sudo-upstream/$file" "$DPREFIX$app/$file"
 done
 cmp /trial/ownership "$DPREFIX/opt/ownership"
+cmp /trial/pam-tty "$DPREFIX/opt/pam-tty"
+for path in "$DPREFIX/private" "$DPREFIX/private/etc" "$DPREFIX/private/etc/pam.d"; do
+    test -d "$path"
+    test ! -L "$path"
+done
+service="$DPREFIX/private/etc/pam.d/sudo"
+test ! -L "$service"
+if [ ! -e "$service" ]; then
+    (set -C; umask 022; cat /trial/pam-service >"$service")
+fi
+check_service() {
+    test ! -L "$service"
+    test -f "$service"
+    test "$(stat -c '%u:%g %a' "$service")" = '1000:1000 644'
+    cmp /trial/pam-service "$service"
+}
+check_service
 for phase in prepare verify; do
     log="$HOME/$phase.log"
     guest /opt/ownership "$phase" persistence /opt/persist-ordinary /unused 1000 1000 0 0 >"$log" 2>&1 ||
@@ -44,6 +61,11 @@ for phase in prepare verify; do
             grep -qxF "sudo: $app/bin/sudo must be owned by uid 0 and have the setuid bit set" "$HOME/version.log" ||
             { cat "$HOME/version.log"; exit 1; }
         echo FORK_SUDO_REFUSED
+        check_service
+        guest /opt/pam-tty >"$HOME/pty.log" 2>&1 || { cat "$HOME/pty.log"; exit 1; }
+        grep -Fx 'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1' "$HOME/pty.log"
+        grep -Fx 'PAM_PTY_SESSION_OK' "$HOME/pty.log"
+        check_service
     fi
     cmp /usr/libexec/darling/usr/bin/sudo "$DPREFIX/usr/bin/sudo"
     /usr/bin/timeout -k 5 35 /usr/bin/darling shutdown </dev/null
