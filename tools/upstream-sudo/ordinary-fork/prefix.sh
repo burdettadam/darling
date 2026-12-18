@@ -38,13 +38,34 @@ check_service() {
     test "$(stat -c '%u:%g %a' "$service")" = '1000:1000 644'
     cmp /trial/pam-service "$service"
 }
+# Preserve the guest exit status. Snapshot task states before the existing
+# launcher deadline, while the stalled child and its parent are still alive.
+package_check() {
+    guest /bin/sh /Volumes/SystemRoot/trial/package.sh "$1" &
+    runner=$!
+    seconds=0
+    while kill -0 "$runner" 2>/dev/null && [ "$seconds" -lt 40 ]; do
+        sleep 1
+        seconds=$((seconds + 1))
+    done
+    if kill -0 "$runner" 2>/dev/null; then
+        echo "package: $1 still running after $seconds seconds"
+        for proc in /proc/[0-9]*; do
+            [ -e "$proc/exe" ] || continue
+            read -r pid name state parent rest <"$proc/stat" || continue
+            printf 'task %s %s state=%s parent=%s wait=%s\n' "$pid" "$name" "$state" "$parent" \
+                "$(cat "$proc/wchan" 2>/dev/null || :)"
+        done
+    fi
+    wait "$runner"
+}
 check_service
 for phase in prepare verify; do
     log="$HOME/$phase.log"
     guest /opt/ownership "$phase" persistence /opt/persist-ordinary /unused 1000 1000 0 0 >"$log" 2>&1 ||
         { cat "$log"; exit 1; }
     grep -Ex "OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=$phase checks=[1-9][0-9]* failures=0" "$log"
-    guest /bin/sh /Volumes/SystemRoot/trial/package.sh "$phase"
+    package_check "$phase"
     if [ "$phase" = verify ]; then
         guest "$app/sbin/visudo" -c -f "$app/etc/sudoers" >"$HOME/valid.log" 2>&1 ||
             { cat "$HOME/valid.log"; exit 1; }
