@@ -55,7 +55,7 @@ jobs:
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
     # The latest same-platform five-case jobs took 24-30 minutes. This focused
     # attempt has a 45-minute ceiling; existing profile limits are unchanged.
-    timeout-minutes: ${{ (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}
+    timeout-minutes: ${{ (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || matrix.profile == 'version' && 65 || (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}
     # Only admitted jobs enter this group; an ordinary unmarked push must not
     # cancel an explicitly requested validation already in progress.
     # Each matrix profile has its own group so sibling jobs cannot cancel it.
@@ -324,7 +324,7 @@ jobs:
         id: core
         env:
           PROFILE_COMPILES: ${{ (github.event_name == 'workflow_dispatch' && inputs.profile_compiles) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci compile-profile]')) }}
-        timeout-minutes: ${{ (matrix.profile == 'selected' || matrix.profile == 'childexec') && 45 || (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 25 || 140 }}
+        timeout-minutes: ${{ (matrix.profile == 'selected' || matrix.profile == 'childexec') && 45 || matrix.profile == 'version' && 45 || (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser') && 25 || 140 }}
         run: |
           set -euo pipefail
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
@@ -341,11 +341,13 @@ jobs:
               test "$(git -C "$source_dir" rev-parse HEAD)" = "$commit"
               test -z "$(git -C "$source_dir" status --porcelain)"
               if [[ "$MANAGED_EXEC_PROFILE" == version ]]; then
+                # The version benchmark builds the full CLI before VM startup.
+                core_seconds=2400
                 lifetime_options=(--ordinary-user-exec --sudo-version-source "$source_dir")
               else
+                core_seconds=1440
                 lifetime_options=(--ordinary-user-exec --visudo-source "$source_dir")
-              fi
-              core_seconds=1440 ;;
+              fi ;;
             user) lifetime_options=(--ordinary-user-exec) ; core_seconds=1440 ;;
             returning) lifetime_options=(--ordinary-returning-exec) ; core_seconds=1440 ;;
             selected) lifetime_options=(--selected-fork) ; core_seconds=2400 ;;
