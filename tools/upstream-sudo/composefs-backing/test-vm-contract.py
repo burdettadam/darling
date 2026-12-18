@@ -786,6 +786,39 @@ class ContractTests(unittest.TestCase):
         self.assertIn('exit "$failed"', narrow)
         self.assertNotIn('run-host.sh', narrow)
 
+    def test_paired_native_reuse_requires_completed_same_run_and_copies_only_host_payload(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            origin, work = root / 'version', root / 'parser'
+            origin.mkdir(); work.mkdir()
+            payload = origin / api.SERVER_PAYLOAD
+            payload.mkdir()
+            projections = origin / 'server-startup-build/build'
+            projections.mkdir(parents=True)
+            for name in ('build-receipt.json', 'build-inventory.json', 'runtime.json',
+                        'darlingserver', 'server-startup-test', 'initial-macho-receipt.json', 'initial-macho-test'):
+                (payload / name).write_bytes(name.encode())
+            for name in ('native-deallocation-link.json', 'native-submission-link.json'):
+                (projections / name).write_bytes(b'projection')
+            (origin / 'run.qcow2').write_bytes(b'not a cached payload')
+            report = dict(status='completed', root_commit='a' * 40, github_run_id='42', github_run_attempt='1',
+                          server_startup_build_stable=True, initial_macho_stable=True, source_stable=True,
+                          initial_macho={'sudo_version': True}, server_startup={'bound': True})
+            (origin / 'report.json').write_text(json.dumps(report))
+            with patch.dict(os.environ, {'GITHUB_RUN_ID': '42', 'GITHUB_RUN_ATTEMPT': '1'}), \
+                    patch.object(api, 'verify_server_build', return_value={'bound': True}) as verify, \
+                    patch.object(api, 'server_payload') as inspect:
+                self.assertEqual(api.reuse_paired_server(root, work, origin, {}, 'a' * 40), {'bound': True})
+                verify.assert_called_once_with(root, origin, {}, {'bound': True}, initial_macho=True)
+                inspect.assert_called_once_with({'bound': True}, work / api.SERVER_PAYLOAD)
+                self.assertFalse((work / 'run.qcow2').exists())
+                self.assertEqual((work / api.SERVER_PAYLOAD / 'darlingserver').read_bytes(), b'darlingserver')
+                for field, value in (('status', 'blocked'), ('github_run_id', '43'),
+                                     ('server_startup_build_stable', False)):
+                    (origin / 'report.json').write_text(json.dumps({**report, field: value}))
+                    with self.assertRaises(ValueError):
+                        api.reuse_paired_server(root, work, origin, {}, 'a' * 40)
+
     def test_managed_exec_pair_keeps_separate_vm_invocations_and_diagnostics(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
         self.assertIn("      pair_parser:\n", workflow)

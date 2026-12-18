@@ -563,7 +563,7 @@ def installed_records(prefix, manifest, sample, *, parser=False, sudo_version=Fa
     return result
 
 
-def stage_program(checkout, source, stage, build, work, output, commands, commit, jobs, *, sudo_version):
+def stage_program(checkout, source, stage, build, work, output, commands, commit, jobs, *, sudo_version, shared_program=None):
     """Take only the selected signed program, its runtime and the verified public defaults from one fresh stage."""
     recipe = checkout / 'tools/upstream-sudo'
     prefix, resources, upstream = stage / 'usr', work / 'system-stage', work / 'system-build'
@@ -575,7 +575,27 @@ def stage_program(checkout, source, stage, build, work, output, commands, commit
     env = dict(ENVIRONMENT, DARLING_SRC=str(checkout), DARLING_PREFIX=str(prefix), SUDO_SRC=str(source),
         SUDO_LAYOUT='system', INPUT_MANIFEST=str(work / (profile + '-inputs.log')), STAGE_DIR=str(resources),
         BUILD_DIR=str(upstream), SIGNER=str(build / 'src/buildtools/adhoc-sign'), JOBS=str(jobs))
-    commands.run(profile + '-build', [recipe / 'build-and-stage.sh'], environment=env, timeout=900)
+    if shared_program is None:
+        commands.run(profile + '-build', [recipe / 'build-and-stage.sh'], environment=env, timeout=900)
+    else:
+        require(not sudo_version, 'the version profile must create the fresh upstream stage')
+        prior_work = shared_program['work']
+        resources, upstream = prior_work / 'system-stage', prior_work / 'system-build'
+        delivery = shared_program['delivery']
+        actual_inputs = native.regular(upstream / 'input-manifest.json')
+        require(actual_inputs == delivery['inputs'] == native.regular(work / 'parser-inputs.log') and
+                native.regular(upstream / 'signing-manifest.json') == delivery['signatures'],
+                'shared upstream inputs or signatures changed')
+        row = shared_program['build_command']
+        log = prior_work / 'sudo-build.log'
+        require(row['stage'] == 'sudo-build' and row['status'] == 'completed' and
+                row['returncode'] == 0 and row['log'] == native.regular(log, MAX_SOURCE_FILE),
+                'shared upstream build command or log changed')
+        shutil.copyfile(log, work / log.name)
+        commands.rows.append(dict(row))
+        commands.run('parser-verify-shared-build', [sys.executable, '-I', '-B', recipe / 'manifest.py', 'verify',
+            '--darling-source', checkout, '--sudo-source', source, '--prefix', prefix,
+            '--manifest', upstream / 'input-manifest.json'], timeout=300)
     commands.run(profile + '-delivery', [sys.executable, '-I', '-B', recipe / 'delivery.py', 'inspect',
         '--stage', resources, '--build', upstream, '--runtime-root', prefix / 'libexec/darling',
         '--package-runtime', bundle, *(['--include-policy-plugin'] if sudo_version else [])], timeout=300)
@@ -828,10 +848,13 @@ def main():
                           help='unchanged upstream source for the ordinary sudo -V refusal check')
     programs.add_argument('--visudo-source', type=Path,
                         help='checked-out upstream source for the separate ordinary stdin parser profile')
+    parser.add_argument('--share-upstream-program', action='store_true',
+                        help='reuse only the fresh signed upstream stage within the paired invocation')
     parser.add_argument('--paired-parser-root', type=Path,
                         help='package a separate parser profile from this fresh version build')
     args = parser.parse_args()
     pair = args.paired_parser_root
+    require(not args.share_upstream_program or pair is not None, 'shared upstream build requires paired parser')
     if pair is not None:
         require(args.sudo_version_source is not None and not args.profile_compiles,
                 'paired parser requires the version profile without compiler profiling')
@@ -990,7 +1013,8 @@ def build(args, *, shared=None):
             report['sudo_version' if version else 'visudo_parser'] = True
             target_profile = contract.SUDO_TARGET if version else contract.PARSER_TARGET
             target_raw, delivery = stage_program(checkout, source.resolve(strict=True), stage, build,
-                work, output, commands, report['root_commit'], args.jobs, sudo_version=version)
+                work, output, commands, report['root_commit'], args.jobs, sudo_version=version,
+                shared_program=shared['program'] if shared is not None and args.share_upstream_program else None)
             runtime_path, omitted = output / 'runtime', []
         elif args.ordinary_replacement or args.selected_child_exec:
             target = output / 'images' / contract.REPLACEMENT_IMAGE
@@ -1064,6 +1088,10 @@ def build(args, *, shared=None):
             inventory['ordinary_inverse_lifetime'] = True
         if source is not None:
             inventory['sudo_delivery' if version else 'parser_delivery'] = delivery
+            if shared is not None and args.share_upstream_program:
+                inventory['parser_shared_sudo_build'] = {
+                    'inputs': delivery['inputs'], 'signatures': delivery['signatures'],
+                    'build_log': shared['program']['build_command']['log']}
         if args.ordinary_user_exec:
             inventory['ordinary_user_exec'] = True
         if args.ordinary_replacement_refusal:
@@ -1090,7 +1118,10 @@ def build(args, *, shared=None):
         print(json.dumps(report, sort_keys=True))
         return {'configuration': configuration, 'sources': sources, 'tools': tools,
                 'checkout': checkout, 'build': build, 'stage': stage, 'work': work,
-                'commands': common_commands, 'compiled': compiled}
+                'commands': common_commands, 'compiled': compiled,
+                'program': {'work': work, 'delivery': delivery,
+                    'build_command': next(row for row in commands.rows if row['stage'] == 'sudo-build')}
+                    if version else None}
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         report.update(error=type(error).__name__ + ': ' + str(error), elapsed_seconds=round(time.monotonic() - started, 3))
         raise

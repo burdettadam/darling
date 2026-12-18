@@ -24,6 +24,14 @@ on:
         description: Also qualify visudo in its own fresh VM after the version profile
         type: boolean
         default: false
+      share_native:
+        description: Experiment with native Server build reuse after successful version VM
+        default: false
+        type: boolean
+      share_upstream:
+        description: Experiment with one signed upstream build in the paired invocation
+        default: false
+        type: boolean
       profile_compiles:
         description: Measure compiler CPU time by target (diagnostic overhead)
         type: boolean
@@ -68,6 +76,8 @@ jobs:
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
       VM_ARCHIVE_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.archive_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci vm-archive-cache]'))) && 'true' || 'false' }}
       PAIR_PARSER: ${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && 'true' || 'false' }}
+      SHARE_NATIVE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.share_native) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-native]'))) && 'true' || 'false' }}
+      SHARE_UPSTREAM: ${{ ((github.event_name == 'workflow_dispatch' && inputs.share_upstream) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-upstream]'))) && 'true' || 'false' }}
       CORE_GENERATOR: ${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && 'ninja' || 'make' }}
     # The latest same-platform five-case jobs took 24-30 minutes. This focused
     # attempt has a 45-minute ceiling; existing profile limits are unchanged.
@@ -103,6 +113,7 @@ jobs:
             echo 'Paired qualification requires the version profile' >&2
             exit 64
           fi
+          if [[ ("$SHARE_UPSTREAM" == true || "$SHARE_NATIVE" == true) && "$PAIR_PARSER" != true ]]; then exit 64; fi
           refresh_index=true
           if ! git lfs version; then
             sudo -n apt-get update
@@ -413,6 +424,7 @@ jobs:
           fi
           if [[ "$PAIR_PARSER" == true ]]; then
             lifetime_options+=(--paired-parser-root "$RUNNER_TEMP/paired-parser")
+            if [[ "$SHARE_UPSTREAM" == true ]]; then lifetime_options+=(--share-upstream-program); fi
             core_seconds=3000
           fi
           timeout -s KILL "$core_seconds" python3 -I -B tools/upstream-sudo/initial-macho/build.py \
@@ -492,6 +504,8 @@ jobs:
       - name: Run independent visudo parser cases in a fresh fixed VM
         if: ${{ !cancelled() && env.PAIR_PARSER == 'true' && steps.core.outcome == 'success' && steps.native_host.outcome == 'success' }}
         id: paired_parser
+        env:
+          VERSION_OUTCOME: ${{ steps.baseline.outcome }}
         timeout-minutes: 20
         run: |
           set -euo pipefail
@@ -509,6 +523,10 @@ jobs:
           if [[ -d "$previous_downloads" && ! -L "$previous_downloads" ]]; then
             archive_options=(--download-cache "$previous_downloads")
           fi
+          native_options=()
+          if [[ "$SHARE_NATIVE" == true && "$VERSION_OUTCOME" == success ]]; then
+            native_options=(--reuse-server-build "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
+          fi
           # The VM controller insists its work directory is directly under
           # RUNNER_TEMP. Use the dedicated fresh parser root for this process.
           export RUNNER_TEMP="$RUNNER_TEMP/paired-parser"
@@ -516,7 +534,7 @@ jobs:
           timeout -s KILL 1140 python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
             --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
             --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
-            --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${archive_options[@]}" </dev/null
+            --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${archive_options[@]}" "${native_options[@]}" </dev/null
 
       - name: Collect verified public archives after a successful VM run
         if: env.VM_ARCHIVE_CACHE == 'true' && steps.baseline.outcome == 'success' && steps.vm_archives.outputs.cache-hit != 'true'

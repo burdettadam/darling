@@ -840,6 +840,9 @@ def validate_core_profile(binding, core, inventory):
         if not selected:
             require(profile not in core and key + '_directory' not in core and key + '_delivery' not in inventory,
                     'unrequested upstream build')
+    shared_program = inventory.get('parser_shared_sudo_build')
+    require('parser_shared_sudo_build' not in inventory or
+            (parser and isinstance(shared_program, dict)), 'unrequested shared upstream stage')
     if parser or version:
         key = 'sudo' if version else 'parser'
         delivery = inventory.get(key + '_delivery')
@@ -870,8 +873,20 @@ def validate_core_profile(binding, core, inventory):
         commands = inventory.get('commands')
         require(isinstance(commands, list) and all(isinstance(row, dict) for row in commands),
                 'missing upstream build commands')
-        for suffix, record in (('inputs', 'inputs'), ('build', None), ('delivery', 'inspection')):
-            stage = key + '-' + suffix
+        stages = [(key + '-inputs', 'inputs'), (key + '-build', None), (key + '-delivery', 'inspection')]
+        if shared_program is not None:
+            require(set(shared_program) == {'inputs', 'signatures', 'build_log'} and
+                    shared_program['inputs'] == delivery['inputs'] and
+                    shared_program['signatures'] == delivery['signatures'] and
+                    not any(row.get('stage') == 'parser-build' for row in commands),
+                    'shared upstream build bindings differ')
+            validate_reference(shared_program['build_log'], MAX_FILE)
+            shared_rows = [row for row in commands if row.get('stage') == 'sudo-build']
+            require(len(shared_rows) == 1 and shared_rows[0].get('log') == shared_program['build_log'],
+                    'shared upstream build log differs')
+            stages = [(key + '-inputs', 'inputs'), ('sudo-build', None),
+                      ('parser-verify-shared-build', None), (key + '-delivery', 'inspection')]
+        for stage, record in stages:
             rows = [row for row in commands if row.get('stage') == stage]
             require(len(rows) == 1 and rows[0].get('status') == 'completed' and
                     type(rows[0].get('returncode')) is int and rows[0]['returncode'] == 0 and

@@ -888,15 +888,51 @@ def compile_probe(checkout, work, commands, tools, consumer):
     return build, sha256(binary)
 
 
+def reuse_paired_server(checkout, work, origin, server_sources, commit):
+    """Copy only the previous successful invocation's verified native payload, never guest state."""
+    previous = json.loads(read_file(origin / 'report.json', MAX_SOURCE))
+    require(previous.get('status') == 'completed' and previous.get('root_commit') == commit and
+            previous.get('github_run_id') == os.environ['GITHUB_RUN_ID'] and
+            previous.get('github_run_attempt') == os.environ['GITHUB_RUN_ATTEMPT'] and
+            previous.get('server_startup_build_stable') is True and
+            previous.get('initial_macho_stable') is True and previous.get('source_stable') is True and
+            previous.get('initial_macho', {}).get('sudo_version') is True,
+            'previous paired version run did not complete its native build checks')
+    binding = verify_server_build(checkout, origin, server_sources, previous['server_startup'],
+                                  initial_macho=True)
+    destination = work / SERVER_PAYLOAD
+    destination.mkdir(mode=0o700)
+    # The original build directory remains the provenance origin; the new VM
+    # gets a distinct verified payload with only these known native files.
+    for name, maximum in (('build-receipt.json', MAX_SERVER_RECEIPT),
+                          ('build-inventory.json', MAX_SERVER_INVENTORY),
+                          ('runtime.json', MAX_SERVER_INVENTORY),
+                          ('darlingserver', MAX_PROBE), ('server-startup-test', MAX_PROBE),
+                          ('initial-macho-receipt.json', MAX_SERVER_RECEIPT),
+                          ('initial-macho-test', MAX_PROBE)):
+        path = destination / name
+        path.write_bytes(read_file(origin / SERVER_PAYLOAD / name, maximum))
+        path.chmod(0o755 if name in (*SERVER_BINARIES, 'initial-macho-test') else 0o444)
+    server_payload(binding, destination)
+    projection = work / 'server-startup-build/build'
+    projection.mkdir(parents=True, mode=0o700)
+    for name, maximum in (('native-deallocation-link.json', 16 * 1024),
+                          ('native-submission-link.json', 64 * 1024)):
+        (projection / name).write_bytes(read_file(origin / 'server-startup-build/build' / name, maximum))
+    return binding
+
+
 def build_runtime(checkout, work, commands, consumer, server_sources, initial_core, commit, probe,
-                  *, selected_fork=False):
+                  *, selected_fork=False, server_origin=None):
     server_binding = initial_binding = None
     additional = (consumer,) if consumer is not None else ()
     if server_sources is None:
         require(initial_core is None, 'initial Mach-O build needs Server sources')
     else:
-        server_binding = verify_server_build(checkout, work, server_sources,
+        server_binding = verify_server_build(checkout, server_origin or work, server_sources,
             initial_macho=initial_core is not None, selected_fork=selected_fork)
+        if server_origin is not None:
+            server_payload(server_binding, work / SERVER_PAYLOAD)
         additional += tuple(work / SERVER_PAYLOAD / name for name in SERVER_BINARIES)
         if initial_core is not None:
             initial_api = initial_macho_api()
@@ -1162,12 +1198,13 @@ def compile_authority(commands, command):
 
 def build_server_and_download(pool, work, commands, pins, server_command, authority_command, build_probe, *, cache=None):
     downloads = pool.submit(shared.download_inputs, work, commands, pins, **({'cache': cache} if cache else {}))
-    server = pool.submit(commands.run, 'build actual native Server and startup fixture on host', server_command, 920)
+    server = pool.submit(commands.run, 'build actual native Server and startup fixture on host', server_command, 920) if server_command is not None else None
     compile_authority(commands, authority_command)
     # Cargo has private inputs and outputs. Start it once the authority
     # compiler exits, without waiting for the Server or a slow kernel mirror.
     probe = pool.submit(build_probe)
-    server.result()
+    if server is not None:
+        server.result()
     return downloads.result(), probe
 
 
@@ -1199,6 +1236,7 @@ def run(args):
         initial_core = getattr(args, 'initial_macho_build', None)
         initial_mode = initial_core is not None
         selected_fork = False
+        server_origin = getattr(args, 'reuse_server_build', None)
         retained_mode = getattr(args, 'retained_memory_probe', False)
         require(not retained_mode or initial_mode, '--retained-memory-probe requires --initial-macho-build')
         approved_workflow = workflow_allowed(os.environ.get('GITHUB_REF'), os.environ.get('GITHUB_WORKFLOW'),
@@ -1238,6 +1276,14 @@ def run(args):
             require(core_profile.get('root_commit') == commit and
                     ('selected_fork' not in core_profile or selected_fork),
                     'selected native Server build profile differs from its bound core receipt')
+        if server_origin is not None:
+            require(initial_mode and server_mode and not selected_fork and
+                    os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF and parent.name == 'paired-parser' and
+                    os.environ.get('MANAGED_EXEC_PROFILE') == 'parser' and
+                    core_profile.get('visudo_parser') is True and
+                    server_origin == parent.parent / name and
+                    server_origin.resolve(strict=True) == server_origin,
+                    'native build reuse requires the exact preceding same-run paired version work')
         before = source_inventory(checkout, authority=authority_mode,
                                   server_startup=server_mode, initial_macho=initial_mode, retained_memory=retained_mode)
         tools_before = tool_inventory(args.cargo, args.rustc, authority=authority_mode)
@@ -1272,6 +1318,10 @@ def run(args):
                 server_command.append('--initial-macho')
             if selected_fork:
                 server_command.append('--selected-fork')
+            if server_origin is not None:
+                reuse_paired_server(checkout, work, server_origin, server_sources, commit)
+                server_command = None
+                report['same_run_server_build_reused'] = True
 
         # Join every worker on failure as well as success. Downloads and both
         # native builds must pass before the control runs or staging begins.
@@ -1295,7 +1345,7 @@ def run(args):
                 host_inputs = pool.submit(prepare_host_inputs, work, commands, pins, tools_before)
             build, runtime, probe_hash, server_binding, initial_binding = build_runtime(
                 checkout, work, commands, consumer, server_sources, initial_core, commit, probe,
-                selected_fork=selected_fork)
+                selected_fork=selected_fork, server_origin=server_origin)
             if server_mode:
                 kernel, report['kernel_features'], payload = host_inputs.result()
         if initial_mode:
@@ -1399,8 +1449,10 @@ def run(args):
                     for name, item in runtime.items()), 'VM inputs changed during execution')
         runtime_sources_stable(runtime)
         if server_mode:
-            verify_server_build(checkout, work, server_sources, server_binding,
+            verify_server_build(checkout, server_origin or work, server_sources, server_binding,
                 initial_macho=initial_mode, selected_fork=selected_fork)
+            if server_origin is not None:
+                server_payload(server_binding, work / SERVER_PAYLOAD)
             server_runtime_matches(server_binding, work / SERVER_PAYLOAD, runtime)
             report.update(server_startup_build_stable=True, server_startup_stable=True)
         if initial_mode:
@@ -1452,6 +1504,8 @@ if __name__ == '__main__':
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--download-cache', type=Path,
                         help='optional read-only archive cache; fresh signer and checksums still required')
+    parser.add_argument('--reuse-server-build', type=Path,
+                        help='opt-in exact preceding same-run native Server build for a paired parser VM')
     parser.add_argument('--cargo', type=Path, required=True)
     parser.add_argument('--rustc', type=Path, required=True)
     parser.add_argument('--authority', action='store_true', help='join the source-bound Darling authority consumer')

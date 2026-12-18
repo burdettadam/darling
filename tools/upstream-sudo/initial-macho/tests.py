@@ -466,6 +466,27 @@ class PayloadControls(unittest.TestCase):
             with self.subTest(case=case), self.assertRaises(ValueError):
                 c.validate_core_profile(binding, self.core_receipt, changed)
 
+    def test_shared_upstream_parser_requires_actual_build_and_independent_verification(self):
+        binding, _ = self.user_result(parser=True)
+        changed = copy.deepcopy(self.core_inventory)
+        delivery = changed['parser_delivery']
+        build = changed['commands'][1]
+        self.assertEqual(build['stage'], 'parser-build')
+        build['stage'] = 'sudo-build'
+        changed['commands'].append(dict(stage='parser-verify-shared-build', status='completed', returncode=0))
+        changed['parser_shared_sudo_build'] = dict(inputs=delivery['inputs'],
+            signatures=delivery['signatures'], build_log=build['log'])
+        c.validate_core_profile(binding, self.core_receipt, changed)
+        for field in ('inputs', 'signatures', 'build_log'):
+            bad = copy.deepcopy(changed)
+            bad['parser_shared_sudo_build'][field] = c.reference(b'wrong')
+            with self.assertRaises(ValueError):
+                c.validate_core_profile(binding, self.core_receipt, bad)
+        bad = copy.deepcopy(changed)
+        bad['commands'].pop()
+        with self.assertRaises(ValueError):
+            c.validate_core_profile(binding, self.core_receipt, bad)
+
     def test_visudo_invalid_requires_distinct_syntax_failure(self):
         binding, result = self.user_result(parser=True)
         for case in ('absent', 'success', 'signal', 'diagnostic', 'duplicate'):
