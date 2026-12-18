@@ -399,6 +399,7 @@ function(darling_declare_external_program_metadata)
     _darling_external_programs(cli_python_common BerkeleyDB usr/bin db_archive db_checkpoint db_codegen
         db_deadlock db_dump db_hotbackup db_load db_printlog db_recover db_stat db_upgrade db_verify)
 
+    _darling_external_program(core configd darling_configd usr/libexec/configd)
     _darling_external_programs(core corefoundation usr/bin plconvert)
     _darling_external_programs(core libnotify usr/bin notifyutil)
     _darling_external_programs(core libnotify usr/sbin notifyd)
@@ -414,6 +415,7 @@ function(darling_declare_external_program_metadata)
     _darling_external_programs(system liblzma usr/bin xz)
     _darling_external_program(system libressl-3.3.6 openssl_3_3_6 usr/bin/openssl)
     _darling_external_programs(system tcsh bin tcsh)
+    _darling_external_programs(system unar usr/bin unar lsar)
     _darling_external_programs(system zsh bin zsh)
 
     if(COMPONENT_cli)

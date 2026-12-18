@@ -149,6 +149,7 @@ function(darling_declare_manual_metadata)
     _darling_manual_pages(system libarchive/libarchive man5 cpio.5 libarchive-formats.5 mtree.5 tar.5)
     _darling_manual_pages(system libressl-3.3.6 man1 openssl.1)
     _darling_manual_pages(system tcsh man1 tcsh.1)
+    _darling_manual_pages(system unar man1 unar.1 lsar.1)
     _darling_manual_pages(system zsh man1 zsh.1 zshall.1 zshbuiltins.1 zshcompctl.1 zshcompsys.1
         zshcompwid.1 zshcontrib.1 zshexpn.1 zshmisc.1 zshmodules.1 zshoptions.1 zshparam.1 zshroadmap.1
         zshtcpsys.1 zshzftpsys.1 zshzle.1)

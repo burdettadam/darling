@@ -161,6 +161,7 @@ function(darling_declare_system_file_metadata)
     _darling_selected_data(core external/libnotify private/etc notify.conf)
     _darling_selected_data(core external/syslog "${daemons}" com.apple.aslmanager.plist com.apple.syslogd.plist)
     _darling_selected_data(core external/libnotify "${daemons}" com.apple.notifyd.plist)
+    _darling_selected_data(core external/configd "${daemons}" com.apple.configd.plist)
     _darling_selected_data(core external/mDNSResponder "${daemons}" com.apple.mDNSResponder.plist)
 
     _darling_selected_data(system external/bash private/etc bashrc profile)
