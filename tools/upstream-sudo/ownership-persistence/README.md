@@ -14,7 +14,10 @@ the first name and sets mode `0440`. The runner stops the guest, checks for
 surviving processes, restarts that same prefix and runs the verification case.
 The restarted guest must observe the same owner, group, mode and bytes, two
 names for one file object, the absent old name, and `EACCES` on a new writable
-open. The test compares device/inode identity between the two live aliases; it
+open. Before and after restart, Darwin
+`fgetattrlist` on the open file and `getattrlistat` on both names must agree
+with `fstat` on ownership, permissions, device, file ID and link count.
+The test compares device/inode identity between the two live aliases. It
 does not assume that a mount's device number stays constant across restart.
 
 `guest-files.copy-up` starts from a dedicated runtime file with expected guest

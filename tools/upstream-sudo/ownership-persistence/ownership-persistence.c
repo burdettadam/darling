@@ -101,6 +101,11 @@ static int directory(const char *path, uid_t uid, gid_t gid, bool prepare)
     return fd;
 }
 
+#ifdef __APPLE__
+static bool attributes_match(int dir, const char *path, int fd, const char *label,
+    const struct stat *status, bool report);
+#endif
+
 static void persistence(const char *path, uid_t uid, gid_t gid, bool prepare)
 {
     int dir = directory(path, uid, gid, prepare), fd, denied;
@@ -127,6 +132,14 @@ static void persistence(const char *path, uid_t uid, gid_t gid, bool prepare)
             "the persistent object is a regular file")) {
             identity(&current, uid, gid, 0440);
             check(current.st_nlink == 2, "both persistent hard links are retained");
+#ifdef __APPLE__
+            check(attributes_match(dir, "renamed", fd, "persistent-fd", &current, false),
+                "persistent descriptor attributes agree with fstat");
+            check(attributes_match(dir, "renamed", -1, "persistent-name", &current, false),
+                "renamed file attributes agree with the open object");
+            check(attributes_match(dir, "alias", -1, "persistent-alias", &current, false),
+                "persistent alias attributes agree with the open object");
+#endif
             if (check(fstatat(dir, "alias", &alias, AT_SYMLINK_NOFOLLOW) == 0,
                 "the persistent alias is present"))
                 check(S_ISREG(alias.st_mode) && current.st_dev == alias.st_dev &&
