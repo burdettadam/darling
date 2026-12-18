@@ -63,7 +63,7 @@ CASE_TRUE = ('initial_descriptor_contract', 'independent_startup_observed', 'sam
              'root_fixture_removed', 'prefix_fixture_removed', 'payload_unchanged')
 MAX_RESULT = 24 * 1024
 MAX_REPLACEMENT_RESULT = 32 * 1024
-# Five-case formats 10, 14 and 15 retain independently joined replacement receipts. Keep
+# Five-case formats 10, 14, 15 and 21 retain independently joined replacement receipts. Keep
 # the older four-case bound; this selected aggregate still uses the unchanged
 # 250 KiB namespace and 256 KiB child-to-parent transport contracts.
 MAX_CLOSED_STDERR_RESULT = 48 * 1024
@@ -74,6 +74,8 @@ def replacement_output(name):
             'unknown ordinary replacement case')
     if name == contract.SUDO_CASE:
         return (contract.PARSER_OUTPUT[0] + ' non_setid=1 policy_bundle=1 pam_service=1',)
+    if name == contract.INVALID_PARSER_CASE:
+        return contract.PARSER_OUTPUT[:1]
     if name == contract.PARSER_CASE:
         return contract.PARSER_OUTPUT
     if name == contract.USER_EXEC_CASE:
@@ -316,7 +318,7 @@ def validate_native_streams(value, name, stream_output, *, regular_file_read=Fal
             {'stdout_bytes', 'stderr_bytes', 'stdout_sha256', 'stderr_sha256', 'guest_contract_completed'} and
             all(value[key] is True for key in flags) and
             value['guest_contract_completed'] is (name == 'signed' or
-                (name in contract.ORDINARY_CASES and name not in (contract.REFUSAL_CASE, contract.SUDO_CASE))),
+                (name in contract.ORDINARY_CASES and name not in (contract.REFUSAL_CASE, contract.SUDO_CASE, contract.INVALID_PARSER_CASE))),
             'startup stream handoff, guest execution or endpoint retirement is incomplete')
     stdout = ((POLICY + '\n' + MEMORY + '\n' + STAT + '\n' + STREAMS + '\n' +
                (FILES + '\n' if regular_file_read else '') +
@@ -344,6 +346,8 @@ def validate_native_streams(value, name, stream_output, *, regular_file_read=Fal
         expected_error = REFUSAL_STDERR if name == contract.REFUSAL_CASE else STREAM_STDERR
         if name == contract.SUDO_CASE:
             expected_error += contract.SUDO_DIAGNOSTIC
+        elif name == contract.INVALID_PARSER_CASE:
+            expected_error += contract.PARSER_DIAGNOSTIC
         require(reference(expected_error) ==
                 {'bytes': value['stderr_bytes'], 'sha256': value['stderr_sha256']},
                 'startup stderr did not carry the distinct guest bytes')
@@ -494,10 +498,10 @@ def validate_native_replacement(value, markers, *, name=contract.REPLACEMENT_CAS
     require(type(ordinary_context_lifecycle) is bool, 'invalid owned context lifecycle selection')
     require(type(predecessor_native_destruction) is bool and
             (not predecessor_native_destruction or ordinary_context_lifecycle), 'invalid native destruction selection')
-    user = name in (contract.USER_EXEC_CASE, contract.PARSER_CASE, contract.SUDO_CASE)
+    user = name in (contract.USER_EXEC_CASE, *contract.PARSER_CASES, contract.SUDO_CASE)
     require(type(sudo_version) is bool and sudo_version is (name == contract.SUDO_CASE),
             'sudo version requires its own bound request')
-    require(type(visudo_parser) is bool and visudo_parser is (name == contract.PARSER_CASE),
+    require(type(visudo_parser) is bool and visudo_parser is (name in contract.PARSER_CASES),
             'parser requires its own bound request')
     require(type(ordinary_user_exec) is bool and ordinary_user_exec is user and
             (not user or not any((ordinary_context_lifecycle, predecessor_native_destruction,
@@ -528,7 +532,7 @@ def validate_native_replacement(value, markers, *, name=contract.REPLACEMENT_CAS
         ({'returning_exec_observation'} if returning else set()) and value['passed'] is True and
         value['case'] == name and type(value['checks']) is int and value['checks'] > 0 and
         all(value[key] is True for key in native_true) and markers == list(expected) and
-        type(value['child_status']) is int and value['child_status'] == (1 << 8 if sudo_version else 0) and
+        type(value['child_status']) is int and value['child_status'] == (1 << 8 if sudo_version or name == contract.INVALID_PARSER_CASE else 0) and
         value['public_guest_file_syscalls_qualified'] is False and value['managed_exec_qualified'] is False,
         'ordinary selected replacement execution is incomplete or widened')
     validate_native_initial_memory(value['initial_image_memory'])
@@ -1205,7 +1209,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
     paths = binding.get('path_queries', False)
     replacement = name in contract.ORDINARY_CASES
     closed_stderr = name == contract.CLOSED_STDERR_CASE
-    parser = name == contract.PARSER_CASE
+    parser = name in contract.PARSER_CASES
     version = name == contract.SUDO_CASE
     user = parser or version or name == contract.USER_EXEC_CASE
     inverse = name == contract.INVERSE_LIFETIME_CASE
@@ -1599,8 +1603,8 @@ def validate_result(result, binding=None):
         (not returning or (replacement and not closed_stderr and not lifecycle and not destruction and not inverse and
                            not refusal and result['ordinary_returning_exec_observed'] is True)) and
         (not selected_child_exec or (selected and result['selected_child_exec_observed'] is True)) and
-        type(result['format']) is int and result['format'] == (20 if selected_child_exec else 19 if selected else 18 if version else 17 if parser else 16 if user else 15 if returning else 14 if refusal else 13 if inverse else 12 if destruction else 11 if lifecycle else 10 if closed_stderr else 9 if replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2) and result['status'] == 'completed' and
-        type(result['case_count']) is int and result['case_count'] == (5 if closed_stderr or refusal or returning else 4 if replacement else 3) and
+        type(result['format']) is int and result['format'] == (20 if selected_child_exec else 19 if selected else 18 if version else 21 if parser else 16 if user else 15 if returning else 14 if refusal else 13 if inverse else 12 if destruction else 11 if lifecycle else 10 if closed_stderr else 9 if replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2) and result['status'] == 'completed' and
+        type(result['case_count']) is int and result['case_count'] == (5 if closed_stderr or refusal or returning or parser else 4 if replacement else 3) and
         result['initial_macho_joined'] is True and result['macho_initial_execution_qualified'] is True and
         all(result[key] is False for key in contract.FALSE_SCOPES), 'initial Mach-O qualification is incomplete or widened')
     contract.validate_reference(result['binding'], contract.MAX_RECEIPT)
@@ -1625,8 +1629,8 @@ def validate_result(result, binding=None):
                 selected is binding.get('selected_fork', False) and
                 selected_child_exec is binding.get('selected_child_exec', False),
                 'initial execution does not join bound payload or startup-stream profile')
-    names = list(contract.CASES) + ([contract.SUDO_CASE if version else
-                                    contract.PARSER_CASE if parser else contract.USER_EXEC_CASE if user else
+    names = list(contract.CASES) + (list(contract.PARSER_CASES) if parser else [contract.SUDO_CASE if version else
+                                    contract.USER_EXEC_CASE if user else
                                     contract.INVERSE_LIFETIME_CASE if inverse else contract.REPLACEMENT_CASE] if replacement else []) + (
         [contract.CLOSED_STDERR_CASE] if closed_stderr else []) + ([contract.REFUSAL_CASE] if refusal else []) + (
         [contract.RETURNING_EXEC_CASE] if returning else [])
@@ -1751,7 +1755,7 @@ def validate_result(result, binding=None):
             if ordinary:
                 require(row['replacement_image'] == binding['images'][contract.REPLACEMENT_IMAGE],
                         'executed replacement image does not join core build')
-    require(len(encoded(result)) <= (MAX_CLOSED_STDERR_RESULT if closed_stderr or refusal or returning else
+    require(len(encoded(result)) <= (MAX_CLOSED_STDERR_RESULT if closed_stderr or refusal or returning or parser else
                                     MAX_REPLACEMENT_RESULT if replacement else MAX_RESULT),
             'initial execution receipt exceeds bounded transport profile')
     return result
@@ -1840,9 +1844,13 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
                      replacement_memory=name == 'signed' and selected_fork,
                      selected_fork_channels=name == 'signed' and binding.get('selected_fork', False))
             for name in contract.CASES]
-    if ordinary_replacement:
+    if parser:
+        for name in contract.PARSER_CASES:
+            rows.append(run_case(Path(root), fixture, uid, gid, name,
+                                 memory_proc_root=memory_proc_root, replacement_memory=True))
+    elif ordinary_replacement:
         rows.append(run_case(Path(root), fixture, uid, gid,
-                             contract.SUDO_CASE if version else contract.PARSER_CASE if parser else
+                             contract.SUDO_CASE if version else
                              contract.USER_EXEC_CASE if user else
                              contract.INVERSE_LIFETIME_CASE if ordinary_inverse_lifetime else contract.REPLACEMENT_CASE,
                              memory_proc_root=memory_proc_root, replacement_memory=True))
@@ -1862,7 +1870,7 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
     enumeration = binding.get('directory_enumeration', False)
     paths = binding.get('path_queries', False)
     destruction = binding.get('predecessor_native_destruction', False)
-    result = {'format': 20 if selected_child_exec else 19 if selected_fork else 18 if version else 17 if parser else 16 if user else 15 if ordinary_returning_exec else 14 if ordinary_replacement_refusal else 13 if ordinary_inverse_lifetime else 12 if destruction else 11 if ordinary_context_lifecycle else 10 if ordinary_replacement_closed_stderr else 9 if ordinary_replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
+    result = {'format': 20 if selected_child_exec else 19 if selected_fork else 18 if version else 21 if parser else 16 if user else 15 if ordinary_returning_exec else 14 if ordinary_replacement_refusal else 13 if ordinary_inverse_lifetime else 12 if destruction else 11 if ordinary_context_lifecycle else 10 if ordinary_replacement_closed_stderr else 9 if ordinary_replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
         'case_count': len(rows), 'cases': rows, 'initial_macho_joined': passed,
         'macho_initial_execution_qualified': passed, **{key: False for key in contract.FALSE_SCOPES}}
     if streams:

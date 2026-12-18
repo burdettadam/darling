@@ -290,10 +290,22 @@ class PayloadControls(unittest.TestCase):
                 record.update(non_setid_observed=True, version_refusal_verified=True)
             else:
                 record.update(parser_input_released=True, parser_stdout_verified=True)
+                invalid = copy.deepcopy(row)
+                invalid['name'] = invalid['native']['case'] = c.INVALID_PARSER_CASE
+                invalid['replacement_output'] = list(c.PARSER_OUTPUT[:1])
+                output = (c.PARSER_OUTPUT[0] + '\n').encode()
+                error = f.STREAM_STDERR + c.PARSER_DIAGNOSTIC
+                invalid['terminal']['stderr'] = c.reference(error)
+                invalid['native']['child_status'] = 1 << 8
+                invalid['native']['startup_streams'].update(
+                    stdout_bytes=len(output), stdout_sha256=c.reference(output)['sha256'],
+                    stderr_bytes=len(error), stderr_sha256=c.reference(error)['sha256'],
+                    guest_contract_completed=False)
+                rows.insert(-1, invalid)
         with mock.patch.object(f, 'run_case', side_effect=rows) as run_case:
             result = f.run_cases(self.root, {'initial_macho': binding}, 1001, 1001,
                                  memory_proc_root=12, ordinary_replacement=True)
-        self.assertEqual([call.args[4] for call in run_case.call_args_list], [*c.CASES, c.SUDO_CASE if version else c.PARSER_CASE if parser else c.USER_EXEC_CASE])
+        self.assertEqual([call.args[4] for call in run_case.call_args_list], [*c.CASES, *c.PARSER_CASES] if parser else [*c.CASES, c.SUDO_CASE if version else c.USER_EXEC_CASE])
         return binding, result
 
     def assert_previous_startup_coverage_rejected(self, result, binding):
@@ -378,7 +390,7 @@ class PayloadControls(unittest.TestCase):
         policy.write_bytes(b'changed')
         with self.assertRaises(ValueError):
             c.make_binding(self.core, self.native)
-        self.assertEqual(result['format'], 17)
+        self.assertEqual(result['format'], 21)
         self.assertIs(result['visudo_parser_observed'], True)
         f.validate_result(result, binding)
 
@@ -408,6 +420,24 @@ class PayloadControls(unittest.TestCase):
                 changed['configuration'].append('-DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION=ON')
             with self.subTest(case=case), self.assertRaises(ValueError):
                 c.validate_core_profile(binding, self.core_receipt, changed)
+
+    def test_visudo_invalid_requires_distinct_syntax_failure(self):
+        binding, result = self.user_result(parser=True)
+        for case in ('absent', 'success', 'signal', 'diagnostic', 'duplicate'):
+            changed = copy.deepcopy(result)
+            rows = changed['cases']
+            native = rows[-2]['native']
+            if case == 'absent':
+                rows.pop(-2)
+                changed['case_count'] -= 1
+            elif case == 'duplicate':
+                rows[-2] = copy.deepcopy(rows[-1])
+            elif case == 'diagnostic':
+                native['startup_streams']['stderr_sha256'] = 'a' * 64
+            else:
+                native['child_status'] = 0 if case == 'success' else 1
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                f.validate_result(changed, binding)
 
     def test_visudo_parser_requires_exact_output_and_observed_user(self):
         binding, result = self.user_result(parser=True)
@@ -2515,6 +2545,8 @@ class NativeStreamReceiptControls(unittest.TestCase):
             one(r'^std::atomic<unsigned> checks\{0\};$'),
             one(r'^constexpr const char\* streamError = [^\n]+;$'),
             one(r'^constexpr const char\* versionExecPre = [^\n]+;$'),
+            one(r'^constexpr const char\* parserExecPre = [^\n]+;$'),
+            one(r'^constexpr const char parserError\[\] = [^\n]+;$'),
             one(r'^constexpr const char\* versionError = [^\n]+;$'),
             one(r'^constexpr const char\* ordinaryExecPre = [^\n]+;$'),
             one(r'^void require\(bool value, const char\* label\) \{.*?^\}'),
@@ -2545,7 +2577,8 @@ int main(int argc, char** argv) {
     if (argc != 7) return 2;
     const std::string mode(argv[1]);
     const bool version = mode == "version";
-    if (!version && mode != "initial" && mode != "completed" && mode != "refused") return 2;
+    const bool invalidPolicy = mode == "invalid";
+    if (!version && !invalidPolicy && mode != "initial" && mode != "completed" && mode != "refused") return 2;
     const bool signedCase = mode != "initial", captureRefused = mode == "refused", pipeStreams = true;
     StreamCapture streams;
     streams.output = argv[2]; streams.error = argv[3];
@@ -2584,6 +2617,13 @@ int main(int argc, char** argv) {
             'stdout_sha256': hashlib.sha256(output).hexdigest(), 'stderr_sha256': hashlib.sha256(error).hexdigest(),
             'guest_contract_completed': mode == 'completed',
         })
+
+    def test_invalid_policy_requires_exact_syntax_diagnostic(self):
+        output = (c.PARSER_OUTPUT[0] + '\n').encode()
+        error = f.STREAM_STDERR + c.PARSER_DIAGNOSTIC
+        self.receipt('invalid', output, error)
+        self.receipt('invalid', output, f.STREAM_STDERR, accepted=False)
+        self.receipt('invalid', output, error.replace(b'1:14', b'1:15'), accepted=False)
 
     def test_version_refusal_requires_exact_non_setid_and_error_evidence(self):
         output = (f.replacement_output(c.SUDO_CASE)[0] + '\n').encode()

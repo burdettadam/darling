@@ -777,7 +777,7 @@ jobs:
                   if len(raw_native) > 2 * 1024 * 1024:
                       raise ValueError('native report exceeds 2 MiB producer bound')
                   initial_report = json.loads(raw_native)['authority']['initial_macho']
-                  if not isinstance(initial_report, dict) or type(initial_report.get('format')) is not int or initial_report['format'] != {'returning': 15, 'user': 16, 'parser': 17, 'version': 18, 'selected': 19, 'childexec': 20}[profile]:
+                  if not isinstance(initial_report, dict) or type(initial_report.get('format')) is not int or initial_report['format'] != {'returning': 15, 'user': 16, 'parser': 21, 'version': 18, 'selected': 19, 'childexec': 20}[profile]:
                       raise ValueError(profile + ' initial result format is unavailable')
                   raw_result = (json.dumps(initial_report, sort_keys=True, separators=(',', ':'),
                                            allow_nan=False) + '\n').encode()

@@ -74,7 +74,9 @@ std::atomic<unsigned> checks{0};
 constexpr const char* payload = "/opt/initial-macho";
 constexpr const char* streamInput = "Darling startup input\n";
 constexpr const char* streamError = "MACH_STARTUP_STDERR\n";
-constexpr const char parserInput[] = "# read-only parser check\n";
+constexpr const char parserInput[] = "root ALL=(ALL) /usr/bin/true\n";
+constexpr const char invalidParserInput[] = "root ALL=(ALL\n";
+constexpr const char parserError[] = "stdin:1:14: syntax error\nroot ALL=(ALL\n             ^\n";
 constexpr const char parserOutput[] = "stdin: parsed OK\n";
 constexpr const char* userExecPre = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1\n";
 constexpr const char* versionExecPre = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=5 non_setid=1 policy_bundle=1 pam_service=1\n";
@@ -577,6 +579,7 @@ enum class StreamOutcome {
     InitialRejected,
     GuestCompleted,
     OrdinaryVersionDenied,
+    InvalidPolicyRejected,
     ReplacementCaptureRefused,
 };
 struct StreamCapture {
@@ -608,6 +611,10 @@ struct StreamCapture {
         switch (outcome) {
             case StreamOutcome::InitialRejected:
                 require(output.empty(), "initial rejection has no guest stream output");
+                break;
+            case StreamOutcome::InvalidPolicyRejected:
+                require(output == parserExecPre && error == std::string(streamError) + parserError,
+                    "visudo rejected the malformed rule at the expected position");
                 break;
             case StreamOutcome::OrdinaryVersionDenied:
                 require(output == versionExecPre && error == std::string(streamError) + versionError,
@@ -1060,7 +1067,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
     try {
         StreamCapture streams(std::move(peers));
         const bool captureRefused = caseName == "ordinary-replacement-capture-refused";
-        const bool parser = caseName == "ordinary-visudo-parser";
+        const bool invalidPolicy = caseName == "ordinary-visudo-invalid";
+        const bool parser = invalidPolicy || caseName == "ordinary-visudo-parser";
         const bool version = caseName == "ordinary-sudo-version";
         const bool userExec = parser || version || caseName == "ordinary-user-exec";
         const bool upstream = parser || version;
@@ -1283,7 +1291,9 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                             inverse->releaseFixtureContextOwners(process, thread);
                             inverseDetached = true;
                         }
-                        if (parser)
+                        if (invalidPolicy)
+                            writeAll(streams.peers.input.fd(), invalidParserInput, sizeof(invalidParserInput) - 1);
+                        else if (parser)
                             writeAll(streams.peers.input.fd(), parserInput, sizeof(parserInput) - 1);
                         else if (!version)
                             writeAll(streams.peers.input.fd(), "X", 1);
@@ -1361,7 +1371,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         else if (version)
             require(preReleased && postReleased, "ordinary version request observed across exec");
         else if (parser)
-            require(preReleased && postReleased && streams.output == beforePost + parserOutput,
+            require(preReleased && postReleased && streams.output == beforePost + (invalidPolicy ? "" : parserOutput),
                 "the parser returned the exact syntax result after the fixed input was sent");
         else if (ordinaryReplacement)
             require(preReleased && postReleased && streams.output ==
@@ -1383,7 +1393,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         // its same-namespace self SIGKILL, so mldr's existing terminal _exit(1)
         // remains the observed refusal. Do not change production signal code
         // or reinterpret this as an ordinary post-startup exec termination.
-        require(signing.status == expected && WIFEXITED(status) && WEXITSTATUS(status) == (signedCase && !captureRefused && !version ? 0 : 1),
+        require(signing.status == expected && WIFEXITED(status) && WEXITSTATUS(status) == (signedCase && !captureRefused && !version && !invalidPolicy ? 0 : 1),
             "observed signing classification and exact namespace-init termination");
         require(server->startupFilesystem().source() == StartupFilesystem::Source::Composefs &&
             server->installationDeclarations().state() == InstallationDeclarations::State::Empty,
@@ -1435,6 +1445,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
             }
         }
         const auto streamReceipt = pipeStreams ? streams.receipt(captureRefused ? StreamOutcome::ReplacementCaptureRefused :
+            invalidPolicy ? StreamOutcome::InvalidPolicyRejected :
             version ? StreamOutcome::OrdinaryVersionDenied :
             signedCase ? StreamOutcome::GuestCompleted : StreamOutcome::InitialRejected) : std::string();
         const auto memoryReceipt = regularRead ?
@@ -1531,7 +1542,8 @@ int main(int argc, char** argv) {
         for (int index : {2, 5, 7, 10, 11, 12, 14, 15, 16}) require(argv[index][0] == '/', "absolute fixture input");
         const std::string caseName(argv[18]);
         const bool returningExec = caseName == "ordinary-replacement-returning-exec";
-        const bool parser = caseName == "ordinary-visudo-parser";
+        const bool invalidPolicy = caseName == "ordinary-visudo-invalid";
+        const bool parser = invalidPolicy || caseName == "ordinary-visudo-parser";
         const bool version = caseName == "ordinary-sudo-version";
         const bool userExec = parser || version || caseName == "ordinary-user-exec";
         require((caseName == "signed" || caseName == "unsigned" || caseName == "tampered" ||

@@ -1107,7 +1107,7 @@ class ContractTests(unittest.TestCase):
         irreducible = modeled.returning_result(binding, too_large)
         for label, profile, initial in (('complete', 'returning', complete),
                 ('user', 'user', {'format': 16, 'status': 'failed', 'cases': []}),
-                ('parser', 'parser', {'format': 17, 'status': 'failed', 'cases': []}),
+                ('parser', 'parser', {'format': 21, 'status': 'failed', 'cases': []}),
                 ('version', 'version', {'format': 18, 'status': 'failed', 'cases': []}),
                 ('user-oversized', 'user', {'format': 16, 'padding': 'x' * (32 * 1024)}),
                 ('late-failure', 'returning', failed),
