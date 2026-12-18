@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 import selectors
 import signal
+import socket
 import stat
 import subprocess
 import tempfile
@@ -1349,8 +1350,10 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                         memory_proc_root, uid, gid, contract.PAYLOAD / 'runtime' / contract.MLDR, binding['mldr'])
                     selected_exec_observer = actor.observe_selected_native_execs(selected_replacement_owner)
                     selected_replacement_owner.bind_selected_observer(actor, selected_exec_observer)
-                    require(os.write(actor.process.stdin.fileno(), b'E') == 1,
-                            'selected child exec release write failed')
+                    require(selected_replacement_owner.parent.send(b'E', socket.MSG_NOSIGNAL) == 1,
+                            'selected child exec channel release failed')
+                    result['selected_child_release'] = {'channel_fd': selected_replacement_owner.identity[0],
+                        'channel_inode': selected_replacement_owner.identity[1], 'token': 'E', 'sent': True}
         if replacement:
             if returning:
                 observe_returning_exec_controls(actor, native_exec_observer,
@@ -1627,7 +1630,7 @@ def validate_result(result, binding=None):
             ({'replacement_image', 'replacement_output', 'replacement_standard_slots', 'native_exec_observation'} if ordinary else set()) |
             ({'native_exec_return_observation', 'returning_exec_controls'} if returned else set()) |
             ({'selected_fork_output'} if selected and row.get('name') == 'signed' else set()) |
-            ({'selected_child_exec_output', 'selected_child_replacement_transport',
+            ({'selected_child_exec_output', 'selected_child_release', 'selected_child_replacement_transport',
               'selected_child_native_exec_observation'} if selected_child_exec and row.get('name') == 'signed' else set()) |
             ({'actor_output_bytes'} if row.get('name') == contract.CLOSED_STDERR_CASE else set()) and row['status'] == 'completed' and
             all(row[key] is True for key in CASE_TRUE), 'initial execution case or cleanup incomplete')
@@ -1639,6 +1642,7 @@ def validate_result(result, binding=None):
                 transport = row['selected_child_replacement_transport']
                 capture = transport['last_capture']
                 observation = row['selected_child_native_exec_observation']
+                release = row['selected_child_release']
                 require(row['selected_child_exec_output'] == [
                     'MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1',
                     'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1'] and
@@ -1646,6 +1650,8 @@ def validate_result(result, binding=None):
                     transport['capture_count'] == 1 and transport['actor_channel_eof'] is True and
                     transport['supervisor_source_retired'] is True and
                     transport['supervisor_channel_retired'] is True and
+                    release == {'channel_fd': transport['channel_fd'],
+                                'channel_inode': transport['channel_inode'], 'token': 'E', 'sent': True} and
                     capture['format'] == 2 and capture['child_pid'] == transport['child_pid'] and
                     capture['process_identity'] == transport['process_identity'] and
                     capture['image_sequence'] == 1 and capture['one_response_sent'] is True and

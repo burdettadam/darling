@@ -1764,11 +1764,10 @@ cleanup:
 }
 #endif
 
-#if defined(DARLING_POLICY_ORDINARY_REPLACEMENT) || defined(DARLING_POLICY_REPLACEMENT_TARGET) || \
-    defined(DARLING_POLICY_SELECTED_CHILD_EXEC)
+#if defined(DARLING_POLICY_ORDINARY_REPLACEMENT) || defined(DARLING_POLICY_REPLACEMENT_TARGET)
 /* The optional ordinary case uses the existing standard-input pipe as a
  * bounded observer barrier. It never runs the path-query credential changes. */
-#if !defined(DARLING_POLICY_REPLACEMENT_TARGET) || !defined(DARLING_POLICY_SELECTED_CHILD_EXEC)
+#ifndef DARLING_POLICY_SELECTED_CHILD_EXEC
 static int replacement_read(void *buffer, size_t size)
 {
     size_t used = 0;
@@ -1780,8 +1779,6 @@ static int replacement_read(void *buffer, size_t size)
     return 0;
 }
 #endif
-
-#if defined(DARLING_POLICY_ORDINARY_REPLACEMENT) || defined(DARLING_POLICY_REPLACEMENT_TARGET)
 
 #ifdef DARLING_POLICY_ORDINARY_USER_EXEC
 /* Separate ordinary-user case. Match shellspawn's group-first order. The
@@ -1805,7 +1802,6 @@ static int replacement_failure(const char *step)
     fprintf(stderr, "FAIL ordinary replacement: %s (errno=%d)\n", step, errno);
     return 1;
 }
-#endif
 #endif
 
 #ifdef DARLING_POLICY_ORDINARY_REPLACEMENT
@@ -2161,6 +2157,23 @@ static int selected_child_replacement_post(int argc, char **argv)
 }
 #endif
 #if defined(DARLING_POLICY_SELECTED_FORK) && !defined(DARLING_POLICY_REPLACEMENT_TARGET)
+#ifdef DARLING_POLICY_SELECTED_CHILD_EXEC
+static int selected_child_release(void)
+{
+    const char *carrier = getenv("DARLING_SELECTED_CHILD_EXEC_RELEASE_FD");
+    char *end = NULL, token = 0;
+    struct stat state;
+    long descriptor;
+    if (!carrier || !*carrier) return -1;
+    errno = 0;
+    descriptor = strtol(carrier, &end, 10);
+    if (errno || !end || *end || descriptor <= STDERR_FILENO || descriptor > 1024 ||
+            fstat((int)descriptor, &state) != 0 || !S_ISSOCK(state.st_mode) ||
+            fcntl((int)descriptor, F_GETFD) < 0)
+        return -1;
+    return read((int)descriptor, &token, 1) == 1 && token == 'E' ? 0 : -1;
+}
+#endif
 static int selected_fork_command(void)
 {
     char parent_cwd[1024], child_cwd[1024];
@@ -2199,13 +2212,13 @@ static int selected_fork_command(void)
             stage = 5;
 #ifdef DARLING_POLICY_SELECTED_CHILD_EXEC
         if (stage == 0) {
-            char token, process[32];
+            char process[32];
             char *const environment[] = {"DARLING_REPLACEMENT_FIXTURE=selected-child-v1", NULL};
             int length = snprintf(process, sizeof(process), "%ld", (long)getpid());
             char *const arguments[] = {"/bin/replacement", "selected-child-post", process, NULL};
             if (length <= 0 || (size_t)length >= sizeof(process) ||
                     puts("MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1") < 0 ||
-                    fflush(stdout) != 0 || replacement_read(&token, 1) != 0 || token != 'E')
+                    fflush(stdout) != 0 || selected_child_release() != 0)
                 stage = 6;
             else {
                 execve(arguments[0], arguments, environment);

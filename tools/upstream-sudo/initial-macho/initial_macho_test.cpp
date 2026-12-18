@@ -742,6 +742,7 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
 [[noreturn]] void child(int control, char** argv, uid_t uid, gid_t gid, bool pipeStreams,
         bool regularRead, bool directoryDescriptions, bool directoryEnumeration, bool pathQueries,
         bool ordinaryReplacement, bool closedStderr, bool returningExec, bool userExec, bool parser, bool version,
+        bool selectedChildExec,
         const std::vector<int>& selectedDescriptors) {
     try {
         require(getpid() == 1 && getppid() == 0, "original child is PID namespace init");
@@ -787,6 +788,10 @@ FD sealedImage(const char* source, const DeclarationGeneration& expected) {
                     setenv("DARLING_SELECTED_FORK_REPLACEMENT_MEMORY_OWNER_FD",
                         std::to_string(selectedDescriptors[1]).c_str(), 1) == 0,
                 "name selected channels for the Mach-O caller");
+            if (selectedChildExec)
+                require(setenv("DARLING_SELECTED_CHILD_EXEC_RELEASE_FD",
+                            std::to_string(selectedDescriptors[1]).c_str(), 1) == 0,
+                    "name separately bound selected child release channel");
         }
         // The packaged ELF interpreter/RPATH point at the copied native
         // runtime. Direct exec preserves /proc/self/exe for mldr's unchanged
@@ -1085,7 +1090,6 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         std::unique_ptr<OwnedContextLifecycle> lifecycle;
         std::unique_ptr<OwnedContextInverseLifetime> inverse;
         bool preReleased = false, postReleased = false, returnReleased = false;
-        bool selectedChildReleased = false;
         bool missedVersionSnapshot = false;
         int status = 0;
         while (true) {
@@ -1122,13 +1126,6 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 }
             }
             if (pipeStreams) streams.drain();
-            if (selectedChildExec && !selectedChildReleased &&
-                    streams.output.find("MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1\n") != std::string::npos) {
-                expectByte(STDIN_FILENO, 'E', 5000);
-                writeAll(streams.peers.input.fd(), "E", 1);
-                streams.peers.input = FD();
-                selectedChildReleased = true;
-            }
             if (returningExec && preReleased) {
                 const bool dispatched = NativeSubmissionObserver::dispatchReturningStages();
                 if (!dispatched)
@@ -1376,7 +1373,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 beforePost + postMarker + ordinaryExecDone && (!returningExec || returnReleased),
                 "one pre-image and one post-image guest complete the bounded ordinary replacement handshake");
         if (selectedChildExec)
-            require(selectedChildReleased && streams.output.find(
+            require(streams.output.find(
                 "MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1\n"
                 "MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1\n"
                 "MACH_SELECTED_CHILD_EXEC_DONE child=1 cwd=1 offset=1 metadata=1\n") != std::string::npos,
@@ -1641,7 +1638,7 @@ int main(int argc, char** argv) {
             close(pair[0]); directories.reset(); memoryChannel = FD(); replacementMemoryChannel = FD();
             child(pair[1], argv, uid, gid, pipeStreams, regularRead, directoryDescriptions, directoryEnumeration,
                 pathQueries, ordinaryReplacement, closedStderr, returningExec, userExec, parser, version,
-                selectedDescriptors);
+                selectedChildExec, selectedDescriptors);
         }
         close(pair[1]); expectByte(pair[0], 'R');
         auto memoryChannelReceipt = regularRead ?
@@ -1731,7 +1728,7 @@ int main(int argc, char** argv) {
         fflush(stdout); expectByte(STDIN_FILENO, 'G');
         if (pipeStreams) {
             writeAll(pipePeers.input.fd(), streamInput, strlen(streamInput));
-            if (!ordinaryReplacement && !selectedChildExec) pipePeers.input = FD();
+            if (!ordinaryReplacement) pipePeers.input = FD();
             for (int descriptor : {pipePeers.output.fd(), pipePeers.error.fd()}) {
                 const int flags = fcntl(descriptor, F_GETFL);
                 require(flags >= 0 && fcntl(descriptor, F_SETFL, flags | O_NONBLOCK) == 0, "nonblocking supervisor stream collection");
