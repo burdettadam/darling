@@ -2241,7 +2241,7 @@ static int selected_fork_command(void)
                         sigaction(SIGUSR1, &old_action, NULL) != 0)) stage = 6;
                 if (stage == 0) {
                     execve(arguments[0], arguments, environment);
-                    stage = 7;
+                    stage = errno > 0 && errno < 150 ? 100 + errno : 250;
                 }
             }
         }
