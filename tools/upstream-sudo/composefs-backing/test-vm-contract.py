@@ -903,7 +903,7 @@ class ContractTests(unittest.TestCase):
             env={**os.environ, 'CACHE_MODE': 'direct', 'fingerprint': fingerprint, 'GITHUB_SHA': 'invalid'})
         self.assertNotEqual(result.returncode, 0)
 
-    def test_cached_cli_ninja_generator_is_opt_in_and_stage_timings_are_reported(self):
+    def test_cached_cli_ninja_generator_defaults_and_stage_timings_are_reported(self):
         root = HERE.parents[2]
         workflow = (root / '.github/workflows/cached-cli-development.yaml').read_text()
         dockerfile = (root / 'ci/Debian.Dockerfile').read_text()
@@ -915,7 +915,10 @@ class ContractTests(unittest.TestCase):
         self.assertIn('actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1', workflow)
         self.assertNotIn('\\\\n', workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci cached-cli-ninja]')", workflow)
-        self.assertIn("inputs.generator == 'ninja'", workflow)
+        self.assertIn("inputs.generator == 'make'", workflow)
+        self.assertIn("default: ninja", workflow)
+        self.assertIn("default: make", validation)
+        self.assertIn("os.environ.get('BUILD_GENERATOR', 'ninja')", workflow)
         self.assertIn('    BUILD_GENERATOR: ${{', workflow)
         self.assertIn('            -e BUILD_GENERATOR="$BUILD_GENERATOR"', workflow)
         self.assertIn('config = list(config)', workflow)
@@ -931,8 +934,9 @@ class ContractTests(unittest.TestCase):
         expression = selected.split('${{ ', 1)[1].rsplit(' }}', 1)[0]
         expression = expression.replace('&&', ' and ').replace('||', ' or ')
         for event, generator, message, expected in (
-                ('push', 'make', '[ci cached-cli]', 'make'),
-                ('push', 'make', '[ci cached-cli-direct]', 'make'),
+                ('push', 'make', '[ci cached-cli]', 'ninja'),
+                ('push', 'make', '[ci cached-cli-direct]', 'ninja'),
+                ('push', 'make', '[ci cache-replay]', 'ninja'),
                 ('push', 'make', '[ci cached-cli-ninja]', 'ninja'),
                 ('workflow_dispatch', 'make', '', 'make'),
                 ('workflow_dispatch', 'ninja', '', 'ninja')):

@@ -43,8 +43,8 @@ on:
         default: '6'
         options: ['3', '6']
       generator:
-        description: CMake build generator (development feedback only)
-        default: make
+        description: CMake build generator (development feedback only; Make is the comparison baseline)
+        default: ninja
         required: true
         type: choice
         options: [make, ninja]
@@ -77,7 +77,7 @@ jobs:
     env:
       BUILD_SCOPE: ${{ matrix.scope || github.event_name == 'workflow_dispatch' && inputs.scope || 'build' }}
       CACHE_MODE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.cache_mode == 'direct') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cached-cli-direct]'))) && 'direct' || 'preprocessed' }}
-      BUILD_GENERATOR: ${{ matrix.generator || ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cached-cli-ninja]'))) && 'ninja' || 'make' }}
+      BUILD_GENERATOR: ${{ matrix.generator || (github.event_name == 'workflow_dispatch' && inputs.generator == 'make' && 'make') || 'ninja' }}
       BUILD_VARIANT: ${{ matrix.variant }}
       CACHE_REPLAY: ${{ ((github.event_name == 'workflow_dispatch' && inputs.replay_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cache-replay]'))) && 'true' || 'false' }}
       BUILD_JOBS: ${{ github.event_name == 'workflow_dispatch' && inputs.build_jobs || '4' }}
@@ -98,7 +98,7 @@ jobs:
           set -euo pipefail
           python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
             ContractTests.test_managed_exec_performance_choices_preserve_source_and_cache_boundaries \
-            ContractTests.test_cached_cli_ninja_generator_is_opt_in_and_stage_timings_are_reported \
+            ContractTests.test_cached_cli_ninja_generator_defaults_and_stage_timings_are_reported \
             ContractTests.test_cached_cli_extended_development_scopes
           python3 -I -B tools/upstream-sudo/test-ci-target-closure.py
 
@@ -382,7 +382,7 @@ jobs:
           config, _, _ = builder.build_profile(True, regular_file_read=True,
               directory_descriptions=True, directory_enumeration=True, path_queries=True,
               ordinary_replacement=True, ordinary_user_exec=True, sudo_version=True)
-          generator = os.environ.get('BUILD_GENERATOR', 'make')
+          generator = os.environ.get('BUILD_GENERATOR', 'ninja')
           assert generator in ('make', 'ninja')
           config = list(config)
           if generator == 'ninja':
