@@ -22,6 +22,10 @@ on:
         description: Repeat a full development build at identical paths with the warmed compiler cache
         type: boolean
         default: false
+      tune_parallel:
+        description: Compare warm direct-cache compilation and linker concurrency on the same runner
+        type: boolean
+        default: false
       build_jobs:
         description: Development compile concurrency (benchmark only)
         type: choice
@@ -77,6 +81,7 @@ jobs:
        contains(github.event.head_commit.message, '[ci cached-cli-direct]') ||
        contains(github.event.head_commit.message, '[ci cached-cli-preprocessed]') ||
        contains(github.event.head_commit.message, '[ci source-cache]') ||
+       contains(github.event.head_commit.message, '[ci parallel-cli]') ||
        contains(github.event.head_commit.message, '[ci cached-cli-ninja]') ||
        contains(github.event.head_commit.message, '[ci cache-replay]') ||
        contains(github.event.head_commit.message, '[ci benchmark-cli]') ||
@@ -95,6 +100,7 @@ jobs:
       BUILD_GENERATOR: ${{ matrix.generator || (github.event_name == 'workflow_dispatch' && inputs.generator == 'make' && 'make') || 'ninja' }}
       BUILD_VARIANT: ${{ matrix.variant }}
       CACHE_REPLAY: ${{ ((github.event_name == 'workflow_dispatch' && inputs.replay_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cache-replay]'))) && 'true' || 'false' }}
+      PARALLEL_TUNE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.tune_parallel) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-cli]'))) && 'true' || 'false' }}
       COMPILE_TUNING: ${{ github.event_name == 'workflow_dispatch' && inputs.compile_tuning || 'baseline' }}
       GIT_SEED: ${{ ((github.event_name == 'workflow_dispatch' && inputs.git_seed) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]'))) && 'true' || 'false' }}
       LFS_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.lfs_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]'))) && 'true' || 'false' }}
@@ -144,6 +150,10 @@ jobs:
           if [[ "$CACHE_REPLAY" == true && ("$BUILD_SCOPE" != build || "$BUILD_VARIANT" != full) ]]; then
             echo 'Cache replay requires a full development build' >&2
             exit 64
+          fi
+          if [[ "$PARALLEL_TUNE" == true ]]; then
+            [[ "$BUILD_SCOPE" == build && "$BUILD_VARIANT" == full && "$BUILD_GENERATOR" == ninja &&
+               "$CACHE_MODE" == direct && "$COMPILE_TUNING" == baseline && "$CACHE_REPLAY" == false ]]
           fi
           # Record hardware and allocation so cross-cloud wall time is not
           # mistaken for a generator-only speedup.
@@ -405,7 +415,7 @@ jobs:
             -e HOME=/tmp -e CCACHE_DIR=/objects -e CCACHE_CONFIGPATH=/tmp/cli-ccache.conf \
             -e BUILD_GENERATOR="$BUILD_GENERATOR" -e BUILD_SCOPE="$BUILD_SCOPE" \
             -e CACHE_MODE="$CACHE_MODE" -e BUILD_VARIANT="$BUILD_VARIANT" \
-            -e CACHE_REPLAY="$CACHE_REPLAY" -e BUILD_JOBS="$BUILD_JOBS" -e LINK_JOBS="$LINK_JOBS" \
+            -e CACHE_REPLAY="$CACHE_REPLAY" -e PARALLEL_TUNE="$PARALLEL_TUNE" -e BUILD_JOBS="$BUILD_JOBS" -e LINK_JOBS="$LINK_JOBS" \
             -e FEEDBACK_TARGET="$FEEDBACK_TARGET" -e COMPILE_TUNING="$COMPILE_TUNING" \
             -e CCACHE_COMPILERCHECK=content -e "$cache_mode_env" -e CCACHE_MAXSIZE=2G \
             -w /src -i darling-cached-cli:local /bin/bash -se <<'CONTAINER'
@@ -621,6 +631,49 @@ jobs:
                 -R "^darlingserver_${topic}$"
             done
           fi
+          if [[ "$PARALLEL_TUNE" == true ]]; then
+            # Compare on one host using the same warmed cache and canonical
+            # absolute paths. Every arm starts with a clean build and install.
+            printf 'jobs\tlink_pool\tconfigure_s\tbuild_s\tinstall_test_s\tdirect_hits\tmisses\n' > /work/parallel-tune.tsv
+            tune_arm() {
+              BUILD_JOBS=$1
+              LINK_JOBS=$2
+              rm -rf -- /work/build /work/stage
+              ccache --zero-stats
+              local started configure_seconds build_seconds post_seconds hits misses
+              started=$SECONDS
+              configure_cli
+              configure_seconds=$((SECONDS - started))
+              started=$SECONDS
+              cmake --build /work/build --parallel "$BUILD_JOBS" > /work/tune-build.log 2>&1 || {
+                tail -c 65536 /work/tune-build.log; return 1;
+              }
+              build_seconds=$((SECONDS - started))
+              ccache --print-stats > /work/tune-stats
+              hits=$(awk '$1 == "direct_cache_hit" {print $2}' /work/tune-stats)
+              misses=$(awk '$1 == "cache_miss" {print $2}' /work/tune-stats)
+              [[ "$hits" =~ ^[0-9]+$ && "$misses" =~ ^[0-9]+$ ]]
+              started=$SECONDS
+              DESTDIR=/work/stage cmake --install /work/build >/work/tune-install.log 2>&1
+              python3 -I -B tools/upstream-sudo/delivery.py inspect-startup \
+                --runtime-root /work/stage/usr/libexec/darling >/work/tune-startup.json
+              for topic in message_recv_reuse message_send_stall; do
+                ctest --test-dir /work/build --no-tests=error --output-on-failure --timeout 30 \
+                  -R "^darlingserver_${topic}$"
+              done
+              post_seconds=$((SECONDS - started))
+              printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$BUILD_JOBS" "$LINK_JOBS" "$configure_seconds" "$build_seconds" "$post_seconds" "$hits" "$misses" >> /work/parallel-tune.tsv
+            }
+            for jobs in 4 6 8; do tune_arm "$jobs" 0; done
+            winner=$(awk 'NR > 1 { total=$3+$4+$5; if (NR==2 || total<best) {best=total; jobs=$1} } END {print jobs}' /work/parallel-tune.tsv)
+            case "$winner" in 4|6|8) ;; *) exit 64 ;; esac
+            for pool in 1 2; do tune_arm "$winner" "$pool"; done
+            # Repeat the default and best observed setting to expose timing noise.
+            best=$(awk 'NR > 1 { total=$3+$4+$5; if (NR==2 || total<best) {best=total; jobs=$1; pool=$2} } END {print jobs, pool}' /work/parallel-tune.tsv)
+            read -r winner pool <<< "$best"
+            tune_arm 4 0
+            if [[ "$winner" != 4 || "$pool" != 0 ]]; then tune_arm "$winner" "$pool"; fi
+          fi
           CONTAINER
           if [[ "$BUILD_SCOPE" == dependencies ]]; then
             git diff --exit-code
@@ -679,6 +732,12 @@ jobs:
               echo 'Replay compiler cache counters:'
               echo '~~~'
               cat "$RUNNER_TEMP/cached-cli-build/cache-replay-stats"
+              echo '~~~'
+            fi
+            if [[ "$PARALLEL_TUNE" == true ]]; then
+              echo 'Warm direct-cache concurrency benchmark (seconds; same runner and source):'
+              echo '~~~'
+              cat "$RUNNER_TEMP/cached-cli-build/parallel-tune.tsv"
               echo '~~~'
             fi
             echo 'Compiler cache counters:'
