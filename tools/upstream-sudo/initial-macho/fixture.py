@@ -1602,7 +1602,8 @@ def validate_result(result, binding=None):
                             regular_file_read=files, file_output=row.get('file_output'),
                             directory_descriptions=directories, directory_output=row.get('directory_output'),
                             directory_enumeration=enumeration, enumeration_output=row.get('enumeration_output'),
-                            path_queries=paths, path_query_output=row.get('path_query_output'))
+                            path_queries=paths, path_query_output=row.get('path_query_output'),
+                            selected_fork=selected and row['name'] == 'signed')
         validate_external(row['external'], startup_streams=streams, regular_file_read=files,
                           replacement_memory=replacement_memory, startup_null=ordinary,
                           selected_fork=selected and row['name'] == 'signed')

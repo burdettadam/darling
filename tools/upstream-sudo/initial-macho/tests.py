@@ -1656,17 +1656,24 @@ class PayloadControls(unittest.TestCase):
         result['format'] = 19
         result['selected_fork_observed'] = True
         result['cases'][0]['selected_fork_output'] = 'MACH_SELECTED_FORK_DONE child=1 cwd=1 offset=1 metadata=1'
+        selected_stdout = ('\n'.join((f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES,
+                                      f.DIRECTORIES, f.ENUMERATION, f.PATH_QUERIES,
+                                      result['cases'][0]['selected_fork_output'])) + '\n').encode('ascii')
+        result['cases'][0]['native']['startup_streams'].update(
+            stdout_bytes=len(selected_stdout), stdout_sha256=c.reference(selected_stdout)['sha256'])
         descriptors = result['cases'][0]['external']['server_descriptors']
         descriptors.extend((max(descriptors) + 1, max(descriptors) + 2))
         child_descriptors = result['cases'][0]['external']['child_descriptors']
         child_descriptors.extend((max(child_descriptors) + 1, max(child_descriptors) + 2))
         f.validate_result(result, selected)
-        for changed in ('missing-flag', 'wrong-marker', 'old-format', 'extra-field'):
+        for changed in ('missing-flag', 'wrong-marker', 'missing-stream-marker', 'old-format', 'extra-field'):
             altered = copy.deepcopy(result)
             if changed == 'missing-flag':
                 altered.pop('selected_fork_observed')
             elif changed == 'wrong-marker':
                 altered['cases'][0]['selected_fork_output'] = 'MACH_SELECTED_FORK_DONE child=1 cwd=1 offset=0 metadata=1'
+            elif changed == 'missing-stream-marker':
+                altered['cases'][0]['native'] = PathQueryReceiptControls.native()
             elif changed == 'old-format':
                 altered['format'] = 7
             else:
