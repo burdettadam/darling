@@ -2148,8 +2148,15 @@ static int selected_fork_command(void)
     if (child == 0) {
         char first = 0;
         int stage = 0;
-        if (!getcwd(child_cwd, sizeof(child_cwd)) || strcmp(child_cwd, parent_cwd) != 0)
+        errno = 0;
+        char *child_cwd_result = getcwd(child_cwd, sizeof(child_cwd));
+        int child_cwd_errno = errno;
+        if (!child_cwd_result || strcmp(child_cwd, parent_cwd) != 0) {
+            fprintf(stderr, "selected fork cwd detail: result=%d errno=%d parent=%s child=%s\n",
+                child_cwd_result != NULL, child_cwd_errno, parent_cwd,
+                child_cwd_result ? child_cwd : "(unavailable)");
             stage = 2;
+        }
         else if (read(fd, &first, 1) != 1 || first != 3)
             stage = 3;
         else if (fstat(fd, &after) != 0)
