@@ -13,6 +13,10 @@
 #include <unistd.h>
 #ifdef __APPLE__
 #include <sys/attr.h>
+#include <limits.h>
+#include "../policy/legacy-stat.h"
+
+_Static_assert(sizeof(((struct stat *)0)->st_ino) == 8, "modern stat ABI required");
 #endif
 
 static unsigned checks, failures;
@@ -133,6 +137,18 @@ static void persistence(const char *path, uid_t uid, gid_t gid, bool prepare)
             identity(&current, uid, gid, 0440);
             check(current.st_nlink == 2, "both persistent hard links are retained");
 #ifdef __APPLE__
+            const char *names[] = {"renamed", "alias"};
+            for (size_t i = 0; i < sizeof(names) / sizeof(names[0]); ++i) {
+                char absolute[PATH_MAX];
+                int n = snprintf(absolute, sizeof(absolute), "%s/%s", path, names[i]);
+                if (!check(n > 0 && (size_t)n < sizeof(absolute), "persistent pathname is complete"))
+                    continue;
+                check(legacy_stat_matches(absolute, fd, current.st_dev, current.st_uid, current.st_gid,
+                        current.st_mode, current.st_nlink, current.st_size),
+                    "legacy stat and fstat agree with the modern open object");
+                check(attributes_match(AT_FDCWD, absolute, -1, names[i], &current, false),
+                    "absolute getattrlist agrees with the open object");
+            }
             check(attributes_match(dir, "renamed", fd, "persistent-fd", &current, false),
                 "persistent descriptor attributes agree with fstat");
             check(attributes_match(dir, "renamed", -1, "persistent-name", &current, false),

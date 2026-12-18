@@ -17,6 +17,9 @@ names for one file object, the absent old name, and `EACCES` on a new writable
 open. Before and after restart, Darwin
 `fgetattrlist` on the open file and `getattrlistat` on both names must agree
 with `fstat` on ownership, permissions, device, file ID and link count.
+Absolute `getattrlist` calls check both names too. The SDK's legacy `stat`
+and `fstat` must agree on their 32-bit inode and match the modern descriptor's
+owner, group, mode, device, size and link count.
 The test compares device/inode identity between the two live aliases. It
 does not assume that a mount's device number stays constant across restart.
 

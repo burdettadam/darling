@@ -13,7 +13,7 @@ assert_stopped
 test ! -L "$DPREFIX/opt"
 mkdir -p "$DPREFIX/opt"
 app=/opt/sudo-upstream
-for name in ownership pam-tty sudo-upstream; do
+for name in ownership pam-tty command-probe sudo-upstream; do
     test ! -e "$DPREFIX/opt/$name" && test ! -L "$DPREFIX/opt/$name" || exit 1
     cp -R "/trial/$name" "$DPREFIX/opt/"
 done
@@ -68,6 +68,8 @@ for phase in prepare verify; do
     grep -Ex "OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=$phase checks=[1-9][0-9]* failures=0" "$log"
     package_check "$phase"
     if [ "$phase" = verify ]; then
+        cmp /trial/command-probe "$DPREFIX/opt/command-probe"
+        guest /bin/sh /Volumes/SystemRoot/trial/commands.sh
         cmp /trial/sudo-upstream/libexec/sudo/sudoers.so "$DPREFIX$app/libexec/sudo/sudoers.so"
         check_service
         guest /opt/pam-tty dependencies >"$HOME/dependencies.log" 2>&1 ||

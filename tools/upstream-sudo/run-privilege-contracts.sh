@@ -350,6 +350,7 @@ prepare_ownership() {
     [[ ! -e "$DARLING_ROOT$ownership_guest_dir" && ! -L "$DARLING_ROOT$ownership_guest_dir" ]] || return 1
     BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror \
         "$recipe/ownership-persistence/ownership-persistence.c" \
+        "$recipe/policy/legacy-stat.c" \
         -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/bin/ownership-persistence" || return
     "$SIGNER" "$work/bin/ownership-persistence" || return
     sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$ownership_guest_dir" || return

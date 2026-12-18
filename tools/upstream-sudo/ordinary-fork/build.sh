@@ -72,8 +72,12 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         --sudo-commit d1b48c651cec19fe37d1f0d3299d2283fb0f88e4 >"$INPUT_MANIFEST"
     "$recipe/build-and-stage.sh" >>"$work/build.log" 2>&1
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/ownership-persistence/ownership-persistence.c" \
+        "$recipe/policy/legacy-stat.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/ownership"
     "$SIGNER" "$work/ownership"
+    "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/command-contracts/command-probe.c" \
+        -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/command-probe"
+    "$SIGNER" "$work/command-probe"
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror -c \
         "$recipe/ordinary-fork/program.c" -o "$work/program.o"
     mkdir "$work/pam-stage"
