@@ -208,23 +208,50 @@ jobs:
           mkdir -p "$host_logs"
           failed=0
           check_seconds=180
-          run_check() {
-            local label="$1" status=0 token
+          # Keep each worker's output and scratch files separate. Only the
+          # independent Python suites below are queued; native builds stay serial.
+          pids=()
+          labels=()
+          run_worker() {
+            local label="$1" status=0 scratch
             shift
-            printf 'COMMAND %s:' "$label"
-            printf ' %q' "$@"
-            printf '\n'
-            if timeout -s KILL "$check_seconds" "$@" > "$host_logs/$label.log" 2>&1; then
-              status=0
-            else
-              status=$?
-              failed=1
-            fi
+            scratch="$(mktemp -d /tmp/darling-ci.XXXXXXXX)" || return 1
+            printf 'COMMAND %s:' "$label" > "$host_logs/$label.log"
+            printf ' %q' "$@" >> "$host_logs/$label.log"
+            printf '\n' >> "$host_logs/$label.log"
+            TMPDIR="$scratch" timeout -s KILL "$check_seconds" "$@" >> "$host_logs/$label.log" 2>&1 || status=$?
+            rm -rf -- "$scratch"
+            return "$status"
+          }
+          report_check() {
+            local label="$1" status="$2" token
+            if (( status != 0 )); then failed=1; fi
             printf '%s\t%s\n' "$label" "$status" >> "$host_logs/results.tsv"
             token="$(cat /proc/sys/kernel/random/uuid)"
             printf '::group::%s (exit %s; last 32 KiB)\n::stop-commands::%s\n' "$label" "$status" "$token"
             tail -c 32768 "$host_logs/$label.log"
             printf '\n::%s::\n::endgroup::\n' "$token"
+          }
+          run_check() {
+            local label="$1" status=0
+            run_worker "$@" || status=$?
+            report_check "$label" "$status"
+          }
+          join_checks() {
+            local i status
+            for i in "${!pids[@]}"; do
+              status=0
+              wait "${pids[$i]}" || status=$?
+              report_check "${labels[$i]}" "$status"
+            done
+            pids=()
+            labels=()
+          }
+          queue_check() {
+            run_worker "$@" &
+            pids+=("$!")
+            labels+=("$1")
+            if (( ${#pids[@]} >= 2 )); then join_checks; fi
           }
           if [[ "$MANAGED_EXEC_PROFILE" == user || "$MANAGED_EXEC_PROFILE" == parser || "$MANAGED_EXEC_PROFILE" == version ]]; then
             check_seconds=60
@@ -253,21 +280,23 @@ jobs:
               NativeExecControls.test_exec_return_abort_retires_child_without_a_pair
             exit "$failed"
           fi
-          run_check initial-macho-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
-          run_check returning-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
+          queue_check initial-macho-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+          queue_check returning-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
+          join_checks
           run_check native-deallocation-observer sh tools/upstream-sudo/initial-macho/test-native-deallocation.sh
-          run_check server-startup-build python3 -I -B tools/upstream-sudo/server-startup/test-build.py
-          run_check build-diagnostics python3 -I -B tools/upstream-sudo/tests/build-diagnostics.py
-          run_check vm-contract python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
-          run_check startup-receipt python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py ExactDetailCompaction
-          run_check native-exec-observer python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py
-          run_check admit-standard-slot-observation python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py \
+          queue_check server-startup-build python3 -I -B tools/upstream-sudo/server-startup/test-build.py
+          queue_check build-diagnostics python3 -I -B tools/upstream-sudo/tests/build-diagnostics.py
+          queue_check vm-contract python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py
+          queue_check startup-receipt python3 -I -B tools/upstream-sudo/composefs-backing/test-startup-contract.py ExactDetailCompaction
+          queue_check native-exec-observer python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py
+          queue_check admit-standard-slot-observation python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py \
             AdmitStandardSlotObservation
-          run_check memory-owner-channel python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py \
+          queue_check memory-owner-channel python3 -I -B tools/upstream-sudo/composefs-backing/test-server-contract.py \
             ActualServerEvidence.test_initial_owner_channel_retirement_requires_actual_peer_eof \
             ActualServerEvidence.test_replacement_channel_native_eof_retires_without_another_capture \
             ActualServerEvidence.test_replacement_eof_keeps_exact_flags_controls_and_initial_refusal \
             ActualServerEvidence.test_memory_owner_request_binds_the_actual_sender_and_retires_unexpected_fds
+          join_checks
           run_check server-executable-preparation sh "$server_source/tests/run-executable-preparation.sh"
           run_check server-native-work sh "$server_source/tests/run-native-work.sh"
           run_check server-retained-image-transport sh "$server_source/tests/run-retained-image-transport.sh"
