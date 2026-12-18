@@ -276,6 +276,34 @@ class NativeExecControls(unittest.TestCase):
         finally:
             child.close()
 
+    def test_fork_handoff_precedes_first_observed_exec(self):
+        with self.child() as child:
+            memory = os.stat('/proc/' + str(child.pid) + '/mem')
+            proof = {'scope': 'selected-fork-initial-image', 'format': 1,
+                'child_pid': child.pid, 'actor_pid': os.getpid(),
+                'outer_actor_pid': os.getpid(), 'outer_child_pid': child.pid,
+                'source_identity': child.source_identity(), 'source_executable': child.reference,
+                'request': {'format': 1, 'child_pid': child.pid,
+                            'process_identity': 91, 'image_sequence': 0},
+                'memory_identity': [memory.st_dev, memory.st_ino], 'one_response_sent': True,
+                'original_child_pidfd_bound': True, 'supervisor_memory_retired': True,
+                'actor_channel_eof': True}
+            with self.assertRaises(RuntimeError):
+                child.observer.bind_fork_initial(proof, 92)
+            child.observer.bind_fork_initial(proof, 91)
+            with self.assertRaises(RuntimeError):
+                child.observer.bind_fork_initial(proof, 91)
+            child.execute()
+            child.capture(2, 1)
+            child.sample(2)
+            child.sample(3)
+            receipt = child.observer.receipt()
+            self.assertEqual(receipt['scope'], 'selected-fork-native-exec')
+            self.assertEqual([row['generation'] for row in receipt['events']], [1])
+            self.assertEqual([row['generation'] for row in receipt['captures']], [None, 1])
+            self.assertEqual(receipt['detach']['generation'], 1)
+            self.assertTrue(receipt['signal_mask_restored'])
+
     def test_real_exec_captures_samples_and_owned_detach(self):
         with self.child() as child:
             child.execute(); child.capture(1, 0)

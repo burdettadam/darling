@@ -1701,13 +1701,19 @@ class PayloadControls(unittest.TestCase):
             'last_capture': {'format': 2, 'child_pid': 71, 'process_identity': 72,
                              'image_sequence': 1, 'one_response_sent': True}}
         child_row['selected_child_native_exec_observation'] = {'child_pid': 71,
-            'captures': [{}, {}], 'samples': [{}, {}], 'detach': {}, 'signal_mask_restored': True}
+            'scope': 'selected-fork-native-exec', 'events': [{'generation': 1}],
+            'captures': [{'origin': 'fork', 'generation': None}, {'generation': 1}],
+            'samples': [{}, {}], 'detach': {}, 'signal_mask_restored': True}
         child_stdout = ('\n'.join((f.POLICY, f.MEMORY, f.STAT, f.STREAMS, f.FILES,
                                    f.DIRECTORIES, f.ENUMERATION, f.PATH_QUERIES,
                                    *child_row['selected_child_exec_output'], child_row['selected_fork_output'])) + '\n').encode('ascii')
         child_row['native']['startup_streams'].update(
             stdout_bytes=len(child_stdout), stdout_sha256=c.reference(child_stdout)['sha256'])
         f.validate_result(child_result, child_binding)
+        child_row['selected_child_native_exec_observation']['captures'][0]['generation'] = 1
+        with self.assertRaises(ValueError):
+            f.validate_result(child_result, child_binding)
+        child_row['selected_child_native_exec_observation']['captures'][0]['generation'] = None
         child_row['selected_child_release']['child_pid'] += 1
         with self.assertRaises(ValueError):
             f.validate_result(child_result, child_binding)

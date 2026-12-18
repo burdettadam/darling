@@ -802,13 +802,18 @@ def validate_refused_exec_observation(value, native, initial, transport, slots):
 
 def validate_native_exec_observation(value, native, initial, transport, slots):
     """Join the owned Linux observer's evidence; no privilege qualification."""
+    return _validate_exec_handoff(value, native['ordinary_replacement']['native_process'],
+                                  initial, transport, slots, forked=False)
+
+
+def _validate_exec_handoff(value, pid, initial, transport, slots, *, forked):
     fields = {'format', 'scope', 'actor_pid', 'child_pid', 'outer_actor_pid', 'outer_child_pid',
         'tracer_pid', 'tracer_tid', 'source_identity', 'source_executable', 'events', 'captures',
         'samples', 'detach', 'signal_mask_restored', 'restricted_startup_qualified',
         'continuous_quiescence_qualified', 'mach_observer_retirement_qualified'}
     require(isinstance(value, dict) and set(value) == fields and
             type(value['format']) is int and value['format'] == 1 and
-            value['scope'] == 'ordinary-fixture-native-exec' and
+            value['scope'] == ('selected-fork-native-exec' if forked else 'ordinary-fixture-native-exec') and
             all(type(value[key]) is int and value[key] > 0 for key in
                 ('actor_pid', 'child_pid', 'outer_actor_pid', 'outer_child_pid', 'tracer_pid', 'tracer_tid')) and
             value['signal_mask_restored'] is True and
@@ -819,17 +824,17 @@ def validate_native_exec_observation(value, native, initial, transport, slots):
             all(type(item) is int and item >= 0 for item in value['source_identity']) and
             value['source_identity'][1] > 0, 'native exec observer source identity is invalid')
     contract.validate_reference(value['source_executable'], server.MAX_BINARY)
-    completed, capture = native['ordinary_replacement'], transport['last_capture']
+    capture = transport['last_capture']
     require(value['tracer_pid'] == value['tracer_tid'] == initial['supervisor_pid'] and
             value['actor_pid'] == initial['actor_pid'] == transport['actor_pid'] and
-            value['child_pid'] == initial['child_pid'] == transport['child_pid'] == completed['native_process'] and
+            value['child_pid'] == initial['child_pid'] == transport['child_pid'] == pid and
             value['outer_actor_pid'] == initial['outer_actor_pid'] == capture['outer_actor_pid'] and
             value['outer_child_pid'] == initial['outer_child_pid'] == capture['outer_child_pid'] and
             value['source_identity'] == initial['source_identity'] == transport['source_identity'] and
             value['source_executable'] == initial['source_executable'] == transport['source_executable'],
             'native exec observer differs from its retained child, source or memory owners')
     events = value['events']
-    require(isinstance(events, list) and 2 <= len(events) <= 18,
+    require(isinstance(events, list) and (1 if forked else 2) <= len(events) <= 18,
             'native exec event count is absent or exceeds the bounded layout retries')
     for generation, event in enumerate(events, 1):
         require(isinstance(event, dict) and set(event) == {'generation', 'child_pid', 'former_tid', 'wait_status'} and
@@ -843,11 +848,13 @@ def validate_native_exec_observation(value, native, initial, transport, slots):
             'native exec observer must join exactly the initial and replacement captures')
     for observed, expected, memory in ((captures[0], initial['request'], initial['memory_identity']),
                                       (captures[1], capture, capture['memory_identity'])):
+        inherited = forked and observed is captures[0]
         require(isinstance(observed, dict) and set(observed) == {'format', 'child_pid', 'process_identity',
-                'image_sequence', 'generation', 'memory_identity'} and
+                'image_sequence', 'generation', 'memory_identity'} | ({'origin'} if inherited else set()) and
                 all(type(observed[key]) is int and observed[key] == expected[key] for key in
                     ('format', 'child_pid', 'process_identity', 'image_sequence')) and
-                type(observed['generation']) is int and 1 <= observed['generation'] <= len(events) and
+                (observed['origin'] == 'fork' and observed['generation'] is None if inherited else
+                 type(observed['generation']) is int and 1 <= observed['generation'] <= len(events)) and
                 isinstance(observed['memory_identity'], list) and len(observed['memory_identity']) == 2 and
                 all(type(item) is int and item >= 0 for item in observed['memory_identity']) and
                 observed['memory_identity'][1] > 0 and
@@ -855,7 +862,9 @@ def validate_native_exec_observation(value, native, initial, transport, slots):
                 'native exec event does not join the exact captured memory and image')
     require(captures[0]['format'] == 1 and captures[0]['image_sequence'] == 0 and
             captures[1]['format'] == 2 and
-            captures[0]['generation'] < captures[1]['generation'] == len(events),
+            captures[0]['process_identity'] == captures[1]['process_identity'] and
+            (forked or captures[0]['generation'] < captures[1]['generation']) and
+            captures[1]['generation'] == len(events),
             'replacement memory did not consume a fresh native exec generation')
     samples = value['samples']
     require(isinstance(samples, list) and len(samples) == 2,
@@ -1265,7 +1274,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
             if replacement_memory:
                 replacement_owner = server.ReplacementImageMemoryOwner(memory_proc_root, uid, gid,
                     contract.PAYLOAD / 'runtime' / contract.MLDR, binding['mldr'],
-                    observe_standard_descriptors=replacement, dispose_standard_descriptors=replacement)
+                    observe_standard_descriptors=replacement or selected_child_exec,
+                    dispose_standard_descriptors=replacement or selected_child_exec)
         if selected_fork_channels:
             require(files and memory_proc_root is not None,
                     'selected fork channels require the managed regular-file fixture')
@@ -1349,6 +1359,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                         memory_proc_root, uid, gid, contract.PAYLOAD / 'runtime' / contract.MLDR, binding['mldr'])
                     selected_exec_observer = actor.observe_selected_native_execs(selected_replacement_owner)
                     selected_replacement_owner.bind_selected_observer(actor, selected_exec_observer)
+                    selected_exec_observer.bind_fork_initial(selected_initial_owner.proof,
+                                                             selected_replacement_owner.proof['process_identity'])
                     require(type(selected_initial_owner.child_pid) is int and
                             selected_initial_owner.child_pidfd is not None and
                             selected_initial_owner.process_identity ==
@@ -1412,7 +1424,11 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                         'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1'],
                         'selected child exec guest checkpoints differ')
                     result['selected_child_replacement_transport'] = selected_replacement_owner.proof
-                    result['selected_child_native_exec_observation'] = selected_exec_observer.receipt()
+                    result['selected_child_native_exec_observation'] = _validate_exec_handoff(
+                        selected_exec_observer.receipt(), selected_initial_owner.child_pid,
+                        selected_initial_owner.proof, selected_replacement_owner.proof,
+                        {'admit': selected_replacement_owner.standard_slots,
+                         'confirm': selected_replacement_owner.confirmed_standard_slots}, forked=True)
             result['native'] = validate_native(observed, name, policy, memory, metadata,
                                               startup_streams=streams, stream_output=stream_output,
                                               regular_file_read=files, file_output=file_output,
@@ -1661,7 +1677,11 @@ def validate_result(result, binding=None):
                     capture['process_identity'] == transport['process_identity'] and
                     capture['image_sequence'] == 1 and capture['one_response_sent'] is True and
                     observation['child_pid'] == transport['child_pid'] and
+                    observation['scope'] == 'selected-fork-native-exec' and
                     len(observation['captures']) == len(observation['samples']) == 2 and
+                    observation['captures'][0]['origin'] == 'fork' and
+                    observation['captures'][0]['generation'] is None and
+                    observation['captures'][1]['generation'] == len(observation['events']) > 0 and
                     observation['detach'] is not None and observation['signal_mask_restored'] is True,
                     'selected child replacement evidence is incomplete')
         if ordinary:

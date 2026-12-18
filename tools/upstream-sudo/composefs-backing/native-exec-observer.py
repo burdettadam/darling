@@ -482,6 +482,31 @@ class NativeExecObserver:
             if self._attached and self._held and (not self._observe_exec_returns or self._last_error is None):
                 self._resume()
 
+    def bind_fork_initial(self, proof, process_identity):
+        """Join the completed fork handoff before release, without inventing an exec event."""
+        self._thread()
+        require(self._attached and self._state == 'running' and not self._events and
+                not self._captures and not self._terminal_refusal and not self._observe_exec_returns,
+                'fork handoff requires a fresh replacement observer')
+        request = proof['request']
+        memory = proof['memory_identity']
+        require(proof['scope'] == 'selected-fork-initial-image' and proof['format'] == 1 and
+                proof['actor_pid'] == self.actor_pid and proof['child_pid'] == self.child_pid and
+                proof['source_identity'] == list(self.source_identity) and
+                proof['source_executable'] == self.source_executable and
+                type(process_identity) is int and 0 < process_identity < (1 << 64) - 1 and
+                request == {'format': 1, 'child_pid': self.child_pid,
+                            'process_identity': process_identity, 'image_sequence': 0} and
+                proof['one_response_sent'] is True and proof['original_child_pidfd_bound'] is True and
+                proof['supervisor_memory_retired'] is True and proof['actor_channel_eof'] is True and
+                len(memory) == 2 and all(type(v) is int and v >= 0 for v in memory) and memory[1] > 0,
+                'inherited image does not match the retained fork handoff')
+        self._source()
+        require(self._outer_ids == (proof['outer_actor_pid'], proof['outer_child_pid']),
+                'fork handoff outer identities changed')
+        self._captures.append({**request, 'origin': 'fork', 'generation': None,
+                               'memory_identity': list(memory)})
+
     def begin_capture(self, binding):
         require(self._held and len(self._captures) < 2, 'native capture requires its held bounded scope')
         generation = self._events[-1].generation
@@ -564,7 +589,8 @@ class NativeExecObserver:
             require(self._detach is not None and self._mask_restored and not self._attached and
                     len(self._captures) == len(self._samples) == 2,
                     'native observer has no completed detached receipt')
-            outcome = {'format': 1, 'scope': 'ordinary-fixture-native-exec'}
+            outcome = {'format': 1, 'scope': 'selected-fork-native-exec' if
+                       self._captures[0].get('origin') == 'fork' else 'ordinary-fixture-native-exec'}
         return copy.deepcopy({**outcome,
             'actor_pid': self.actor_pid, 'child_pid': self.child_pid,
             'outer_actor_pid': self._outer_ids[0], 'outer_child_pid': self._outer_ids[1],
