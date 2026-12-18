@@ -2155,7 +2155,8 @@ static int selected_fork_command(void)
             fprintf(stderr, "selected fork cwd detail: result=%d errno=%d parent=%s child=%s\n",
                 child_cwd_result != NULL, child_cwd_errno, parent_cwd,
                 child_cwd_result ? child_cwd : "(unavailable)");
-            stage = 2;
+            /* _exit need not flush a child's stdio. Reaping still carries the result. */
+            stage = child_cwd_result ? 2 : 32 + (child_cwd_errno > 0 && child_cwd_errno < 128 ? child_cwd_errno : 0);
         }
         else if (read(fd, &first, 1) != 1 || first != 3)
             stage = 3;
@@ -2170,8 +2171,8 @@ static int selected_fork_command(void)
     pid_t reaped = waitpid(child, &status, 0);
     off_t offset = lseek(fd, 0, SEEK_CUR);
     if (reaped != child || !WIFEXITED(status) || WEXITSTATUS(status) != 0 || offset != 1) {
-        fprintf(stderr, "selected fork child detail: reaped=%ld status=%d exit=%d offset=%ld\n",
-            (long)reaped, status, WIFEXITED(status) ? WEXITSTATUS(status) : -1, (long)offset);
+        fprintf(stderr, "selected fork child detail: reaped=%ld status=%d exit=%d offset=%ld parent_cwd=%s\n",
+            (long)reaped, status, WIFEXITED(status) ? WEXITSTATUS(status) : -1, (long)offset, parent_cwd);
         failure = "child inheritance";
     }
 done:
