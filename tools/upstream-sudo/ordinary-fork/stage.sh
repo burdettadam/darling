@@ -18,5 +18,18 @@ chmod 755 usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
 ln -s usr/lib lib
 ln -s ../usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 lib64/
 find usr -type f -perm /6000 -exec chmod ug-s {} +
+if [[ $2 == fork ]]; then
+    app=../sudo-stage/opt/sudo-upstream
+    install -Dm755 "$app/bin/sudo" trial/sudo-upstream/bin/sudo
+    install -Dm755 "$app/sbin/visudo" trial/sudo-upstream/sbin/visudo
+    install -Dm755 "$app/libexec/sudo/libsudo_util.0.dylib" trial/sudo-upstream/libexec/sudo/libsudo_util.0.dylib
+    install -Dm644 "$app/etc/sudo.conf" trial/sudo-upstream/etc/sudo.conf
+    install -Dm644 "$app/etc/sudoers" trial/sudo-upstream/etc/sudoers
+    install -m755 ../ownership trial/ownership
+    install -m644 "$here/prefix.sh" trial/
+fi
 sha256sum usr/bin/{darling,darlingserver} usr/libexec/darling/{bin/{mldr,bash},sbin/launchd,usr/libexec/{darling/mldr,shellspawn},usr/lib/system/libsystem_kernel.dylib,usr/bin/{true,id}} trial/*.sh >trial/expected.sha256
+if [[ $2 == fork ]]; then
+    sha256sum trial/ownership trial/sudo-upstream/{bin/sudo,sbin/visudo,etc/sudoers,etc/sudo.conf,libexec/sudo/libsudo_util.0.dylib} >>trial/expected.sha256
+fi
 find . -mindepth 1 -print0 | cpio --null --quiet -o -H newc --owner=0:0 | gzip -1 >../initrd

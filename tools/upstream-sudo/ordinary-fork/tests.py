@@ -39,6 +39,22 @@ class ForkTest(unittest.TestCase):
             with self.subTest(old=old), self.assertRaises(ValueError):
                 validate(BOOT, serial(ROWS).replace(old.encode(), new.encode()), DIGEST)
 
+    def test_prefix_requires_restart_and_both_policy_results(self):
+        extra = [
+            'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=prepare checks=30 failures=0',
+            'FORK_PREPARE_STOPPED',
+            'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=verify checks=19 failures=0',
+            'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED', 'FORK_RESTART_STOPPED']
+        rows = ROWS[:-3] + extra + ROWS[-3:]
+        self.assertEqual(validate(BOOT, serial(rows), DIGEST, prefix=True), list(range(101, 133)))
+        for line in extra:
+            with self.subTest(line=line), self.assertRaises(ValueError):
+                validate(BOOT, serial([r for r in rows if r != line]), DIGEST, prefix=True)
+        with self.assertRaises(ValueError):
+            validate(BOOT, serial(rows).replace(b'failures=0', b'failures=1'), DIGEST, prefix=True)
+        with self.assertRaises(ValueError):
+            validate(BOOT, serial(rows), DIGEST)
+
     def test_failed_qemu(self):
         for change in ({'exit_code': 1}, {'process_reaped': False}):
             with self.assertRaises(ValueError):

@@ -49,6 +49,20 @@ grep -Fx 'DARLING_SUDO_PROVIDER:STRING=shim' "$build/CMakeCache.txt"
 grep -Fx 'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' "$build/CMakeCache.txt"
 cmake --build "$build" --parallel 4 >>"$work/build.log" 2>&1
 DESTDIR="$work/stage" cmake --install "$build" >>"$work/build.log" 2>&1
+if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
+    recipe="$PWD/tools/upstream-sudo"
+    export DARLING_SRC="$PWD" DARLING_PREFIX="$work/stage/usr" SUDO_SRC="$RUNNER_TEMP/visudo-source"
+    export INPUT_MANIFEST="$work/inputs.json" BUILD_DIR="$work/sudo-build" STAGE_DIR="$work/sudo-stage"
+    export SUDO_LAYOUT=isolated SIGNER="$build/src/buildtools/adhoc-sign"
+    python3 -I -B "$recipe/manifest.py" create --darling-source "$PWD" --sudo-source "$SUDO_SRC" \
+        --prefix "$DARLING_PREFIX" --darling-commit "$GITHUB_SHA" \
+        --sudo-commit d1b48c651cec19fe37d1f0d3299d2283fb0f88e4 >"$INPUT_MANIFEST"
+    "$recipe/build-and-stage.sh" >>"$work/build.log" 2>&1
+    "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/ownership-persistence/ownership-persistence.c" \
+        -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/ownership"
+    "$SIGNER" "$work/ownership"
+    sha256sum "$INPUT_MANIFEST" "$work/ownership" "$STAGE_DIR/opt/sudo-upstream/"{bin/sudo,sbin/visudo}
+fi
 trap - EXIT
 verify_source
 cmp "$build/src/startup/mldr/mldr" "$work/stage/usr/libexec/darling/bin/mldr"

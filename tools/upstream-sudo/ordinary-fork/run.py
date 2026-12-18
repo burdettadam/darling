@@ -14,10 +14,19 @@ spec.loader.exec_module(vm)
 require = vm.require
 
 
-def validate(boot, serial, images):
+def validate(boot, serial, images, *, prefix=False):
     require(boot['exit_code'] == 0 and boot['process_reaped'] is True, 'QEMU failed or was not reaped')
     lines = serial.decode('utf-8').splitlines()
-    rows = [line for line in lines if line.startswith('FORK_')]
+    rows = [line for line in lines if line.startswith(('FORK_', 'OWNERSHIP_PERSISTENCE_RESULT'))]
+    if prefix:
+        require(len(rows) == 45 and rows[35:43] == [
+            'FORK_OVERLAP_COMPLETE',
+            'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=prepare checks=30 failures=0',
+            'FORK_PREPARE_STOPPED',
+            'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=verify checks=19 failures=0',
+            'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED', 'FORK_RESTART_STOPPED'],
+            'missing or incorrect prefix restart, policy or refusal result')
+        rows = rows[:36] + rows[43:]
     require(len(rows) == 38 and rows[:3] == [
             'FORK_BOOT ' + vm.RELEASE, 'FORK_IMAGES ' + images, 'FORK_IDENTITY_COMPLETE']
             and rows[-3:] == ['FORK_OVERLAP_COMPLETE', 'FORK_SHUTDOWN_COMPLETE', 'FORK_DONE 0'],
@@ -33,12 +42,12 @@ def validate(boot, serial, images):
     return children
 
 
-def stage(work, commands):
+def stage(work, commands, profile):
     root = work / 'stage/usr'
     runtime, _ = vm.pack_runtime(root / 'bin/darling', work, commands,
         (root / 'bin/darlingserver', root / 'libexec/darling/bin/mldr',
          Path('/usr/bin/setpriv'), Path('/usr/bin/timeout')))
-    commands.run('stage ordinary CLI', ['/bin/bash', HERE / 'stage.sh', work], 180)
+    commands.run('stage ordinary CLI', ['/bin/bash', HERE / 'stage.sh', work, profile], 180)
     vm.runtime_sources_stable(runtime)
     return vm.file_digest(work / 'stage/trial/expected.sha256')
 
@@ -105,7 +114,7 @@ def main():
         require(report['HEAD'] == os.environ['GITHUB_SHA'], 'checkout changed')
         report['objects'] = compiled_profile(work / 'build', profile)
         kernel = kernel_image(work, commands)
-        images = stage(work, commands)
+        images = stage(work, commands, profile)
         report.update(kernel_sha256=vm.file_digest(kernel), images_sha256=images,
                       initrd_sha256=vm.file_digest(work / 'initrd'),
                       mldr_sha256=vm.file_digest(work / 'stage/usr/libexec/darling/bin/mldr'))
@@ -119,7 +128,12 @@ def main():
         report.update(qemu_exit_code=boot['exit_code'], qemu_process_reaped=boot['process_reaped'])
         raw = vm.read_file(serial, vm.shared.MAX_SERIAL)
         report['serial_sha256'] = vm.sha256(raw)
-        report['children'] = validate(boot, raw, images)
+        report['children'] = validate(boot, raw, images, prefix=profile == 'fork')
+        if profile == 'fork':
+            report.update(persistence_across_restart=True, visudo_valid_invalid=True,
+                          ordinary_sudo_refusal=True, copy_up_qualified=False,
+                          sudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/bin/sudo'),
+                          visudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/sbin/visudo'))
         report.update(status='passed', shutdown=True)
     finally:
         vm.write_json(work / 'commands.json', commands.receipts)

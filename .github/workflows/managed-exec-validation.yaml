@@ -171,7 +171,7 @@ jobs:
           sources_pid=$!
 
           phases=(dependencies sources)
-          if [[ "$MANAGED_EXEC_PROFILE" == parser || "$MANAGED_EXEC_PROFILE" == version ]]; then
+          if [[ "$MANAGED_EXEC_PROFILE" == parser || "$MANAGED_EXEC_PROFILE" == version || "$MANAGED_EXEC_PROFILE" == fork ]]; then
             bash -euo pipefail <<'SUDO_SOURCE' &
           started=$SECONDS
           source_dir="$RUNNER_TEMP/visudo-source"

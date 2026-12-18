@@ -11,7 +11,11 @@ The workflow builds the x86_64 CLI from the checked-out pins with
 loader installations, Server and guest inputs in a networkless VM.
 The ordinary UID 1000 shell starts four batches of eight children.
 The report requires 32 distinct successful waits, Darling shutdown,
-guest power-off and QEMU reaping. This tests ordinary fork only.
+guest power-off and QEMU reaping. The fork profile also builds unchanged
+upstream sudo in the isolated layout. It checks ordinary ownership across a
+prefix restart, valid and invalid visudo input, and the non-setuid refusal.
+The birth profile runs only the original fork checks. Neither profile tests
+overlay copy-up or privileged execution.
 The selected fork refusal, production sudo provider and managed
 replacement qualification remain unchanged.
 

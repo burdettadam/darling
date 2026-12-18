@@ -19,5 +19,6 @@ grep -F 'uid=1000(ubuntu) gid=1000(ubuntu)' /trial/home/identity.log
 echo FORK_IDENTITY_COMPLETE
 guest /bin/sh /Volumes/SystemRoot/trial/stress.sh
 /usr/bin/timeout -k 5 35 /usr/bin/darling shutdown </dev/null
+if [ -f /trial/prefix.sh ]; then . /trial/prefix.sh; fi
 trap - EXIT
 echo FORK_SHUTDOWN_COMPLETE
