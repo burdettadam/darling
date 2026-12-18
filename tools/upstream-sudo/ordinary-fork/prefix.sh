@@ -52,10 +52,25 @@ package_check() {
         echo "package: $1 still running after $seconds seconds"
         log_path="$DPREFIX/private/var/log/dserver.log"
         if [ -f "$log_path" ] && [ ! -L "$log_path" ]; then
-            # Only numeric process/thread IDs and operation names leave the VM.
-            tail -c 262144 "$log_path" |
-                sed -nE 's/.*Received call #[0-9]+ \(([a-zA-Z0-9_]+)\) from PID ([0-9]+) .*TID ([0-9]+) .*/rpc \2 \3 \1/p' |
-                tail -48
+            # Keep the most recent calls for each task launched by this check.
+            # Idle services can otherwise displace the blocked caller entirely.
+            tail -c 4194304 "$log_path" |
+                sed -nE 's/.*Received call #[0-9]+ \(([a-zA-Z0-9_]+)\) from PID ([0-9]+) .*TID ([0-9]+) .*/\2 \3 \1/p' |
+                awk -v first="$runner" '
+                    $1 >= first {
+                        key = $1 "/" $2
+                        if (!(key in count) && ++tasks > 64) next
+                        sub(/^dserver_callnum_/, "", $3)
+                        recent[key, count[key]++ % 12] = $3
+                    }
+                    END {
+                        for (key in count) {
+                            printf "rpc %s %d", key, count[key]
+                            for (i = count[key] > 12 ? count[key]-12 : 0; i < count[key]; i++)
+                                printf " %s", recent[key, i % 12]
+                            print ""
+                        }
+                    }' | tail -c 8192
         fi
         for proc in /proc/[0-9]*; do
             [ -e "$proc/exe" ] || continue
