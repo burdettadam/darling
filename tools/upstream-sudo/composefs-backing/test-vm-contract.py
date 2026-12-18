@@ -918,7 +918,8 @@ class ContractTests(unittest.TestCase):
         self.assertIn('steps.objects.outputs.cache-matched-key', cached)
         self.assertIn('"$CACHE_MATCHED_KEY" == "$PREPROCESSED_PREFIX"*', cached)
         self.assertIn('options: [build, contracts, loader, sudo-pair, dependencies, benchmark, profile]', cached)
-        self.assertIn('key: ${{ steps.objects.outputs.cache-primary-key }}', cached)
+        self.assertIn('key: ${{ steps.cache_time.outputs.save-key }}', cached)
+        self.assertIn('CACHE_PRIMARY_KEY: ${{ steps.objects.outputs.cache-primary-key }}', cached)
         # Prove seeding in a scratch cache without importing another revision's manifests.
         probe = cached.split('if [[ "$CACHE_MODE" == direct ]]; then', 1)[1].split('          fi', 1)[0]
         offset = 0

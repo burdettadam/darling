@@ -2,6 +2,9 @@
 import importlib.util
 from pathlib import Path
 import tempfile
+import os
+import subprocess
+import textwrap
 import unittest
 
 spec = importlib.util.spec_from_file_location('ci_target_closure', Path(__file__).with_name('ci-target-closure.py'))
@@ -22,6 +25,37 @@ class GraphTests(unittest.TestCase):
         self.assertIn("assert scope == 'sudo-pair'", workflow)
         self.assertIn("matrix.scope == '' && steps.build.outputs.save", workflow)
         self.assertNotIn('DARLING_SKIP_UNITS', (root / '.github/workflows/managed-exec-validation.yaml').read_text())
+
+    def test_cold_direct_bootstraps_portable_cache_only_for_normal_full_build(self):
+        root = Path(__file__).resolve().parents[2]
+        workflow = (root / '.github/workflows/cached-cli-development.yaml').read_text()
+        step = workflow.split('      - name: Record compiler cache restore result', 1)[1]
+        script = textwrap.dedent(step.split('        run: |\n', 1)[1].split('\n      - name:', 1)[0])
+        prefix = 'burdettie-cli-objects-v1-' + 'a' * 64 + '-'
+        base = dict(CACHE_MODE='direct', MATCHED_KEY='', CACHE_PRIMARY_KEY='direct-key',
+                    PREPROCESSED_PREFIX=prefix, BUILD_SCOPE='build', BUILD_VARIANT='full',
+                    CACHE_REPLAY='false', PARALLEL_TUNE='false', GITHUB_RUN_ID='42',
+                    GITHUB_RUN_ATTEMPT='2')
+        cases = [({}, True), ({'BUILD_SCOPE': 'sudo-pair'}, True),
+                 ({'MATCHED_KEY': prefix + '1-1'}, False),
+                 ({'MATCHED_KEY': 'direct-key'}, False),
+                 ({'CACHE_REPLAY': 'true'}, False), ({'PARALLEL_TUNE': 'true'}, False),
+                 ({'CACHE_MODE': 'preprocessed'}, False), ({'BUILD_SCOPE': 'loader'}, False),
+                 ({'BUILD_VARIANT': 'focused'}, False)]
+        for overrides, bootstrap in cases:
+            with self.subTest(overrides=overrides), tempfile.TemporaryDirectory() as directory:
+                tmp = Path(directory)
+                (tmp / 'compiler-cache-start').write_text('0')
+                output, exported = tmp / 'output', tmp / 'env'
+                output.touch()
+                exported.touch()
+                env = dict(os.environ, **base)
+                env.update(overrides, RUNNER_TEMP=directory,
+                           GITHUB_OUTPUT=str(output), GITHUB_ENV=str(exported))
+                subprocess.run(['bash', '-c', script], env=env, check=True, capture_output=True)
+                self.assertIn('save-key=' + (prefix + '42-2' if bootstrap else 'direct-key'),
+                              output.read_text().splitlines())
+                self.assertEqual(exported.read_text(), 'CACHE_MODE=preprocessed\n' if bootstrap else '')
 
     def test_exact_artifact_candidates_keep_ambiguity_and_missing(self):
         details = {'a': {'artifacts': [{'path': 'a/libpam.2.dylib'}]},

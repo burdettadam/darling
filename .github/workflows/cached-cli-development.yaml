@@ -244,11 +244,25 @@ jobs:
         id: cache_time
         env:
           MATCHED_KEY: ${{ steps.objects.outputs.cache-matched-key }}
+          CACHE_PRIMARY_KEY: ${{ steps.objects.outputs.cache-primary-key }}
+          PREPROCESSED_PREFIX: ${{ steps.toolchain.outputs.fallback }}
         run: |
           set -euo pipefail
           started=$(cat "$RUNNER_TEMP/compiler-cache-start")
           echo "seconds=$(( $(date +%s) - started ))" >> "$GITHUB_OUTPUT"
           printf 'Compiler cache matched key: %s\n' "${MATCHED_KEY:-none}"
+          save_key="$CACHE_PRIMARY_KEY"
+          # Bootstrap a cross-revision seed on a new toolchain rather than
+          # stranding all cold objects in a single-revision direct cache.
+          if [[ "$CACHE_MODE" == direct && -z "$MATCHED_KEY" &&
+                ( "$BUILD_SCOPE" == build || "$BUILD_SCOPE" == sudo-pair ) &&
+                "$BUILD_VARIANT" == full && "$CACHE_REPLAY" == false && "$PARALLEL_TUNE" == false ]]; then
+            [[ "$PREPROCESSED_PREFIX" =~ ^burdettie-cli-objects-v1-[a-f0-9]{64}-$ ]]
+            save_key="$PREPROCESSED_PREFIX$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            echo "CACHE_MODE=preprocessed" >> "$GITHUB_ENV"
+            echo 'No compatible seed: building portable preprocessed objects first'
+          fi
+          echo "save-key=$save_key" >> "$GITHUB_OUTPUT"
 
       - name: Restore optional pinned Git pack seed
         if: env.GIT_SEED == 'true' && env.BUILD_SCOPE != 'contracts'
@@ -762,4 +776,4 @@ jobs:
         uses: actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
         with:
           path: ${{ runner.temp }}/cached-cli-objects
-          key: ${{ steps.objects.outputs.cache-primary-key }}
+          key: ${{ steps.cache_time.outputs.save-key }}
