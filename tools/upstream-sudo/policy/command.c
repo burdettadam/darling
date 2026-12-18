@@ -422,9 +422,23 @@ static int startup_stream_command(void)
         dup2(alias, STDOUT_FILENO) == STDOUT_FILENO, "owned pipe alias survives original close");
     output_open = 1;
     STREAM_REQUIRE(close(alias) == 0, "close final temporary output alias"); alias = -1;
+#ifdef DARLING_POLICY_SELECTED_CHILD_EXEC
+    /* The later fork/exec case needs the original input pipe at EOF.
+     * Keep an alias across the closed-slot test so open cannot reuse fd 0. */
+    alias = dup(STDIN_FILENO);
+    STREAM_REQUIRE(alias >= 3, "retain startup input for child exec");
+#endif
     STREAM_REQUIRE(close(STDIN_FILENO) == 0, "close input endpoint");
     errno = 0;
     STREAM_REQUIRE(read(STDIN_FILENO, input, 1) == -1 && errno == EBADF, "closed input stays invalid");
+#ifdef DARLING_POLICY_SELECTED_CHILD_EXEC
+    STREAM_REQUIRE(dup2(alias, STDIN_FILENO) == STDIN_FILENO &&
+        fstat(STDIN_FILENO, &alias_state) == 0 && S_ISFIFO(alias_state.st_mode) &&
+        alias_state.st_dev == streams[0].st_dev && alias_state.st_ino == streams[0].st_ino &&
+        fcntl(STDIN_FILENO, F_GETFD) == 0 && read(STDIN_FILENO, input, 1) == 0,
+        "restore the original input pipe at EOF");
+    STREAM_REQUIRE(close(alias) == 0, "close temporary input alias"); alias = -1;
+#endif
     used = 0;
     while (used < sizeof(error_marker) - 1) {
         ssize_t count = write(STDERR_FILENO, error_marker + used, sizeof(error_marker) - 1 - used);
@@ -2170,6 +2184,9 @@ static int selected_child_replacement_post(int argc, char **argv)
                 fcntl(descriptor, F_GETFD) != 0)
             return replacement_failure("selected child inherited standard streams");
     }
+    char token;
+    if (read(STDIN_FILENO, &token, 1) != 0)
+        return replacement_failure("selected child inherited stdin EOF");
     if (puts("MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 groups=0 tainted=1 streams=1") < 0 ||
             fflush(stdout) != 0)
         return replacement_failure("selected child post-exec marker");
@@ -2202,6 +2219,9 @@ static int selected_fork_command(void)
     if (!getcwd(parent_cwd, sizeof(parent_cwd))) { failure = "getcwd before fork"; goto done; }
     fd = open("/data/read-witness", O_RDONLY);
     if (fd < 0) { failure = "open inherited regular file"; goto done; }
+#ifdef DARLING_POLICY_SELECTED_CHILD_EXEC
+    if (fd < 3) { failure = "regular file reused a standard stream"; goto done; }
+#endif
     if (lseek(fd, 0, SEEK_SET) != 0 || fstat(fd, &before) != 0) {
         failure = "prepare inherited regular file"; goto done;
     }
