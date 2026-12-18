@@ -23,6 +23,7 @@ if [[ $2 == fork ]]; then
     install -Dm755 "$app/bin/sudo" trial/sudo-upstream/bin/sudo
     install -Dm755 "$app/sbin/visudo" trial/sudo-upstream/sbin/visudo
     install -Dm755 "$app/libexec/sudo/libsudo_util.0.dylib" trial/sudo-upstream/libexec/sudo/libsudo_util.0.dylib
+    install -Dm755 "$app/libexec/sudo/sudoers.so" trial/sudo-upstream/libexec/sudo/sudoers.so
     install -Dm644 "$app/etc/sudo.conf" trial/sudo-upstream/etc/sudo.conf
     install -Dm644 "$app/etc/sudoers" trial/sudo-upstream/etc/sudoers
     install -m755 ../ownership ../pam-tty trial/
@@ -33,6 +34,6 @@ sha256sum usr/bin/{darling,darlingserver} usr/libexec/darling/{bin/{mldr,bash},s
 if [[ $2 == fork ]]; then
     sha256sum usr/libexec/darling/{usr/bin/installer,Library/Developer/DarlingCLT/usr/bin/{ld,xcrun}} \
         trial/program.o >>trial/expected.sha256
-    sha256sum trial/ownership trial/pam-tty trial/pam-service trial/sudo-upstream/{bin/sudo,sbin/visudo,etc/sudoers,etc/sudo.conf,libexec/sudo/libsudo_util.0.dylib} >>trial/expected.sha256
+    sha256sum trial/ownership trial/pam-tty trial/pam-service trial/sudo-upstream/{bin/sudo,sbin/visudo,etc/sudoers,etc/sudo.conf,libexec/sudo/libsudo_util.0.dylib,libexec/sudo/sudoers.so} >>trial/expected.sha256
 fi
 find . -mindepth 1 -print0 | cpio --null --quiet -o -H newc --owner=0:0 | gzip -1 >../initrd

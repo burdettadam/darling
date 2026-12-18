@@ -18,7 +18,7 @@ for name in ownership pam-tty sudo-upstream; do
     cp -R "/trial/$name" "$DPREFIX/opt/"
 done
 test ! -u "$DPREFIX$app/bin/sudo"
-for file in bin/sudo sbin/visudo libexec/sudo/libsudo_util.0.dylib etc/sudoers etc/sudo.conf; do
+for file in bin/sudo sbin/visudo libexec/sudo/libsudo_util.0.dylib libexec/sudo/sudoers.so etc/sudoers etc/sudo.conf; do
     cmp "/trial/sudo-upstream/$file" "$DPREFIX$app/$file"
 done
 cmp /trial/ownership "$DPREFIX/opt/ownership"
@@ -50,51 +50,6 @@ package_check() {
     done
     if kill -0 "$runner" 2>/dev/null; then
         echo "package: $1 still running after $seconds seconds"
-        log_path="$DPREFIX/private/var/log/dserver.log"
-        if [ -f "$log_path" ] && [ ! -L "$log_path" ]; then
-            # Keep service threads separately: the receiver usually predates
-            # the package process. Never include message bodies or arguments.
-            routes=$(tail -c 4194304 "$log_path" |
-                sed -nE -e 's/.*Received call #[0-9]+ \(([a-zA-Z0-9_]+)\) from PID ([0-9]+) .*TID ([0-9]+) .*/\2 \3 \1/p' \
-                    -e 's/.* ([0-9]+)\([0-9]+\):([0-9]+)\([0-9]+\): Mach send id=(-?[0-9]+) receiver=(-?[0-9]+)$/\1 \2 mach:\3:ns\4/p' |
-                awk -v first="$runner" '
-                    {
-                        key = $1 "/" $2
-                        if ($1 >= first && $3 ~ /^mach:-?[0-9]+:ns[0-9]+$/) {
-                            split($3, route, ":ns")
-                            receiver[route[2]] = 1
-                        }
-                        if (!(key in count) && ++tasks[$1 >= first] > 256) next
-                        pid[key] = $1
-                        sub(/^dserver_callnum_/, "", $3)
-                        recent[key, count[key]++ % 12] = $3
-                    }
-                    function emit(key, i) {
-                        printf "rpc %s %d", key, count[key]
-                        for (i = count[key] > 12 ? count[key]-12 : 0; i < count[key]; i++)
-                            printf " %s", recent[key, i % 12]
-                        print ""
-                    }
-                    END {
-                        # DARLING_NONROOT uses the VM PID namespace. Print
-                        # callers last to preserve them under the byte cap.
-                        for (key in count)
-                            if (pid[key] < first && (pid[key] in receiver)) emit(key)
-                        for (key in count)
-                            if (pid[key] >= first) emit(key)
-                    }' | tail -c 8192)
-            printf '%s\n' "$routes"
-            printf '%s\n' "$routes" | awk -v first="$runner" '
-                $1 == "rpc" && $2 ~ /^[0-9]+\/[0-9]+$/ {
-                    split($2, ids, "/")
-                    if (ids[1]+0 < first && ++n <= 24) print ids[1], ids[2]
-                }' | while read -r owner tid; do
-                    thread=/proc/$owner/task/$tid
-                    [ -r "$thread/wchan" ] || continue
-                    printf 'receiver %s/%s wait=%s\n' "$owner" "$tid" \
-                        "$(cat "$thread/wchan" 2>/dev/null || :)"
-                done
-        fi
         for proc in /proc/[0-9]*; do
             [ -e "$proc/exe" ] || continue
             read -r pid name state parent rest <"$proc/stat" || continue
@@ -106,8 +61,6 @@ package_check() {
     wait "$runner"
 }
 check_service
-# Only the first, disposable package-preparation session needs RPC diagnostics.
-export DSERVER_LOG_LEVEL=debug
 for phase in prepare verify; do
     log="$HOME/$phase.log"
     guest /opt/ownership "$phase" persistence /opt/persist-ordinary /unused 1000 1000 0 0 >"$log" 2>&1 ||
@@ -115,6 +68,11 @@ for phase in prepare verify; do
     grep -Ex "OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=$phase checks=[1-9][0-9]* failures=0" "$log"
     package_check "$phase"
     if [ "$phase" = verify ]; then
+        cmp /trial/sudo-upstream/libexec/sudo/sudoers.so "$DPREFIX$app/libexec/sudo/sudoers.so"
+        check_service
+        guest /opt/pam-tty dependencies >"$HOME/dependencies.log" 2>&1 ||
+            { cat "$HOME/dependencies.log"; exit 1; }
+        grep -Fx FORK_POLICY_DEPENDENCIES "$HOME/dependencies.log"
         guest "$app/sbin/visudo" -c -f "$app/etc/sudoers" >"$HOME/valid.log" 2>&1 ||
             { cat "$HOME/valid.log"; exit 1; }
         grep -Fx "$app/etc/sudoers: parsed OK" "$HOME/valid.log"
@@ -142,7 +100,6 @@ for phase in prepare verify; do
     assert_stopped
     if [ "$phase" = prepare ]; then
         (set -C; umask 077; printf '%s\n' 'root ALL=(ALL' >"$DPREFIX/opt/invalid-sudoers")
-        unset DSERVER_LOG_LEVEL
         echo FORK_PREPARE_STOPPED
     fi
 done

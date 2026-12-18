@@ -45,7 +45,7 @@ class ForkTest(unittest.TestCase):
             'FORK_PACKAGE_prepare', 'FORK_PREPARE_STOPPED',
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=verify checks=19 failures=0',
             'FORK_PACKAGE_verify', 'FORK_LINKED_automatic', 'FORK_LINKED_explicit',
-            'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
+            'FORK_POLICY_DEPENDENCIES', 'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
             'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1', 'PAM_PTY_SESSION_OK', 'FORK_RESTART_STOPPED']
         rows = ROWS[:-3] + extra + ROWS[-3:]
         self.assertEqual(validate(BOOT, serial(rows), DIGEST, prefix=True), list(range(101, 133)))

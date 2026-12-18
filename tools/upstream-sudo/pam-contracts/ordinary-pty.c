@@ -12,16 +12,7 @@
 
 #include "terminal-accounting.h"
 
-static int forbid_conversation(int count, const struct pam_message **messages,
-                               struct pam_response **responses, void *data)
-{
-    (void)count;
-    (void)messages;
-    (void)responses;
-    int *calls = data;
-    ++*calls;
-    return PAM_CONV_ERR;
-}
+#include "../policy/runtime-dependencies.h"
 
 /* The PAM module owns its utmpx stream until close. A fresh process can
  * inspect the live record without resetting that stream in the PAM caller. */
@@ -79,7 +70,7 @@ static int check_session(const char *terminal)
 
     pam_handle_t *handle = NULL;
     int calls = 0;
-    const struct pam_conv conversation = { forbid_conversation, &calls };
+    const struct pam_conv conversation = { reject_pam_prompt, &calls };
     int status = pam_start("sudo", "ubuntu", &conversation, &handle);
     if (status != PAM_SUCCESS)
         return 21;
@@ -117,6 +108,12 @@ int main(int argc, char **argv)
 {
     if (getuid() != 1000 || geteuid() != 1000 || getgid() != 1000 || getegid() != 1000)
         return 10;
+    if (argc == 2 && strcmp(argv[1], "dependencies") == 0) {
+        if (check_policy_bundle("/opt/sudo-upstream/libexec/sudo/sudoers.so") || check_pam_service())
+            return 36;
+        puts("FORK_POLICY_DEPENDENCIES");
+        return 0;
+    }
     if (argc == 3 && strcmp(argv[1], "observe") == 0) {
         struct utmpx live = {0};
         if (!active_accounting(argv[2], &live))
