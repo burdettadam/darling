@@ -53,6 +53,8 @@ endfunction()
 function(darling_declare_runtime_library_metadata)
     get_property(selected_producers DIRECTORY PROPERTY SUBDIRECTORIES)
 
+    _darling_library(cli_gui_common libCoreEntitlements CoreEntitlements libCoreEntitlements.dylib)
+    _darling_library(cli_gui_common libspindump spindump libspindump.dylib)
     _darling_library(cli external/apr apr libapr-1.0.dylib)
     _darling_library(cli external/apr aprutil libaprutil-1.0.dylib)
     _darling_aliases(cli external/apr usr/lib libapr-1.0.dylib libapr-1.dylib)
