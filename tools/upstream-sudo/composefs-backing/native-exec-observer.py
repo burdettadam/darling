@@ -325,7 +325,8 @@ class NativeExecObserver:
         if os.WIFEXITED(status) or os.WIFSIGNALED(status):
             self._attached, self._state = False, 'exited'
             if not self._terminal_refusal:
-                raise RuntimeError('native observed child exited before owned detach')
+                raise RuntimeError('native observed child exited before owned detach: ' +
+                                   str(os.waitstatus_to_exitcode(status)))
             # This distinct fixture mode observes the real terminal wait event.
             # Neither abort cleanup nor an incomplete capture can supply it.
             require(os.WIFEXITED(status) and os.WEXITSTATUS(status) == 1 and
