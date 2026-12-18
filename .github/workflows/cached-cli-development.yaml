@@ -39,11 +39,12 @@ jobs:
        contains(github.event.head_commit.message, '[ci cached-cli]') ||
        contains(github.event.head_commit.message, '[ci cached-cli-direct]') ||
        contains(github.event.head_commit.message, '[ci cached-cli-ninja]') ||
-       contains(github.event.head_commit.message, '[ci benchmark-cli]'))
+       contains(github.event.head_commit.message, '[ci benchmark-cli]') ||
+       contains(github.event.head_commit.message, '[ci warm-cli]'))
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci benchmark-cli]') && '[{"scope":"benchmark","generator":"make","variant":"full"},{"scope":"benchmark","generator":"ninja","variant":"full"},{"scope":"benchmark","generator":"make","variant":"reduced"}]' || '[{"scope":"","generator":"","variant":"full"}]') }}
+        include: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci benchmark-cli]') && '[{"scope":"benchmark","generator":"make","variant":"full"},{"scope":"benchmark","generator":"ninja","variant":"full"},{"scope":"benchmark","generator":"make","variant":"reduced"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci warm-cli]') && '[{"scope":"sudo-pair","generator":"make","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"focused"}]' || '[{"scope":"","generator":"","variant":"full"}]') }}
     name: cached-cli (${{ matrix.generator || 'selected' }}, ${{ matrix.variant }})
     runs-on: ubuntu-26.04
     environment: ci-approval
@@ -69,6 +70,7 @@ jobs:
             ContractTests.test_managed_exec_performance_choices_preserve_source_and_cache_boundaries \
             ContractTests.test_cached_cli_ninja_generator_is_opt_in_and_stage_timings_are_reported \
             ContractTests.test_cached_cli_extended_development_scopes
+          python3 -I -B tools/upstream-sudo/test-ci-target-closure.py
 
       - name: Reserve hosted runner space
         if: env.BUILD_SCOPE != 'contracts'
@@ -80,6 +82,11 @@ jobs:
             sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
           fi
           mkdir -p "$RUNNER_TEMP/cached-cli-build" "$RUNNER_TEMP/cached-cli-objects"
+          # Record hardware and allocation so cross-cloud wall time is not
+          # mistaken for a generator-only speedup.
+          printf 'Runner image: %s / %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
+          printf 'Available processors: %s\n' "$(nproc)"
+          awk -F: '/^model name/{print "CPU model:" $2; exit}' /proc/cpuinfo
 
       # The upstream Dockerfile already orders base, tools, LLVM and package
       # dependencies by change frequency. Its context excludes Darling sources.
@@ -103,7 +110,7 @@ jobs:
           push: false
           tags: darling-cached-cli:local
           cache-from: type=gha,scope=burdettie-cli-toolchain-amd64-v1
-          cache-to: ${{ env.BUILD_SCOPE != 'benchmark' && 'type=gha,scope=burdettie-cli-toolchain-amd64-v1,mode=min,ignore-error=true' || '' }}
+          cache-to: ${{ env.BUILD_SCOPE != 'benchmark' && matrix.scope == '' && 'type=gha,scope=burdettie-cli-toolchain-amd64-v1,mode=min,ignore-error=true' || '' }}
           provenance: false
 
       - name: Record dependency image duration
@@ -334,13 +341,19 @@ jobs:
           if scope == 'profile':
               config.extend(builder.profile_options(Path('/work/compile-times.log')))
           variant = os.environ['BUILD_VARIANT']
-          assert variant in ('full', 'reduced')
+          assert variant in ('full', 'reduced', 'focused')
           if variant == 'reduced':
               assert scope == 'benchmark'
               # src/CMakeLists.txt explicitly lists these three legacy versions
               # as unused by anything we build. Never omit units in qualification.
               config.append('-DDARLING_SKIP_UNITS=libressl-2.2.9;libressl-2.5.5;libressl-2.6.5')
-          if scope in ('dependencies', 'benchmark'):
+          if variant == 'focused':
+              assert scope == 'sudo-pair'
+              # These are independent leaf units in tools/ci/units.json.
+              # Keep system_cmds, shell/file commands and all linked libraries.
+              # This is a stage-only experiment; do not change qualification.
+              config.append('-DDARLING_SKIP_UNITS=libressl-2.2.9;libressl-2.5.5;libressl-2.6.5;curl;installer;openssh;vim')
+          if scope in ('dependencies', 'benchmark', 'sudo-pair'):
               query = Path('/work/build/.cmake/api/v1/query/codemodel-v2')
               query.parent.mkdir(parents=True)
               query.touch()
@@ -350,7 +363,7 @@ jobs:
           grep -Fx 'DARLING_SUDO_PROVIDER:STRING=shim' /work/build/CMakeCache.txt
           grep -Fx 'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' /work/build/CMakeCache.txt
           start=$SECONDS
-          if [[ "$BUILD_SCOPE" == dependencies || "$BUILD_SCOPE" == benchmark ]]; then
+          if [[ "$BUILD_SCOPE" == dependencies || "$BUILD_SCOPE" == benchmark || "$BUILD_SCOPE" == sudo-pair ]]; then
             if python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build > /work/target-closure.txt; then
               cat /work/target-closure.txt
             elif [[ "$BUILD_SCOPE" == dependencies ]]; then
@@ -373,6 +386,9 @@ jobs:
             exit 1
           fi
           printf 'CLI build seconds: %s\n' "$((SECONDS - start))" | tee /work/build-seconds
+          if [[ "$BUILD_GENERATOR" == ninja ]]; then
+            python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build --ninja-timings || echo 'Warning: Ninja timing report unavailable'
+          fi
           if [[ "$BUILD_SCOPE" == profile ]]; then
             python3 -I -B - <<'PY'
           import importlib.util
@@ -500,7 +516,7 @@ jobs:
           fi
 
       - name: Save new compiler objects
-        if: (env.BUILD_SCOPE == 'build' || env.BUILD_SCOPE == 'sudo-pair') && steps.build.outputs.save == 'true' && steps.objects.outputs.cache-hit != 'true'
+        if: (env.BUILD_SCOPE == 'build' || env.BUILD_SCOPE == 'sudo-pair') && matrix.scope == '' && steps.build.outputs.save == 'true' && steps.objects.outputs.cache-hit != 'true'
         uses: actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
         with:
           path: ${{ runner.temp }}/cached-cli-objects
