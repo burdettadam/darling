@@ -875,6 +875,7 @@ class _SelectedChildActor:
         self.memory_parent_pid = initial_owner.parent_pid
         self.memory_outer_parent_pid = initial_owner.outer_parent_pid
         self.memory_namespace = initial_owner.namespace
+        self.process_identity = initial_owner.process_identity
         self._native_exec_observer = None
 
     def __getattr__(self, name):
@@ -901,7 +902,9 @@ class SelectedForkReplacementImageMemoryOwner(ReplacementImageMemoryOwner):
         self._supervisor_actor = actor
 
     def bind_selected_initial(self, actor, initial):
-        require(actor is self._supervisor_actor, 'selected replacement actor changed')
+        require(actor is self._supervisor_actor and
+                initial.get('request', {}).get('process_identity') == self.selected_actor.process_identity,
+                'selected replacement actor or process identity changed')
         self.bind_initial(self.selected_actor, initial)
 
     def bind_selected_observer(self, actor, observer):
