@@ -1540,6 +1540,9 @@ static int path_query_command(void)
 
     QUERY_REQUIRE(getuid() == 0 && geteuid() == 0 && getgid() == 0 && getegid() == 0,
         "initial guest identities before path-query checks");
+#ifdef DARLING_POLICY_SELECTED_CHILD_EXEC
+    QUERY_REQUIRE(issetugid() == 0, "clean identity before path-query credential changes");
+#endif
     group_count = getgroups(0, NULL);
     QUERY_REQUIRE(group_count >= 0 && group_count <= 64 &&
         getgroups(group_count, original_groups) == group_count, "retain bounded original guest groups");
@@ -1791,7 +1794,7 @@ static int ordinary_user_identity(void)
 }
 #endif
 
-#if !defined(DARLING_POLICY_ORDINARY_USER_EXEC) || !defined(DARLING_POLICY_REPLACEMENT_TARGET)
+#if !defined(DARLING_POLICY_SELECTED_CHILD_EXEC) && (!defined(DARLING_POLICY_ORDINARY_USER_EXEC) || !defined(DARLING_POLICY_REPLACEMENT_TARGET))
 static int replacement_identity(void)
 {
     return getuid() == 0 && geteuid() == 0 && getgid() == 0 && getegid() == 0 && issetugid() == 0;
@@ -2133,6 +2136,19 @@ static int ordinary_replacement_post(int argc, char **argv)
 }
 #endif
 
+#ifdef DARLING_POLICY_SELECTED_CHILD_EXEC
+/* Unlike the ordinary replacement, this caller ran the permission checks.
+ * Restoring equal IDs does not erase that history at fork or ordinary exec. */
+static const char *selected_child_identity_error(void)
+{
+    if (getuid() != 0 || geteuid() != 0) return "restored user IDs";
+    if (getgid() != 0 || getegid() != 0) return "restored group IDs";
+    if (getgroups(0, NULL) != 0) return "restored supplementary groups";
+    if (issetugid() != 1) return "credential change history";
+    return NULL;
+}
+#endif
+
 #if defined(DARLING_POLICY_REPLACEMENT_TARGET) && defined(DARLING_POLICY_SELECTED_CHILD_EXEC)
 static int selected_child_replacement_post(int argc, char **argv)
 {
@@ -2140,18 +2156,21 @@ static int selected_child_replacement_post(int argc, char **argv)
     const char *environment = getenv("DARLING_REPLACEMENT_FIXTURE");
     int length = snprintf(process, sizeof(process), "%ld", (long)getpid());
     if (argc != 3 || strcmp(argv[0], "/bin/replacement") != 0 ||
-            strcmp(argv[1], "selected-child-post") != 0 || length <= 0 ||
-            (size_t)length >= sizeof(process) || strcmp(argv[2], process) != 0 ||
-            !environment || strcmp(environment, "selected-child-v1") != 0 ||
-            !replacement_identity())
-        return replacement_failure("selected child post-exec identity");
+            strcmp(argv[1], "selected-child-post") != 0)
+        return replacement_failure("selected child post-exec arguments");
+    if (length <= 0 || (size_t)length >= sizeof(process) || strcmp(argv[2], process) != 0)
+        return replacement_failure("selected child post-exec PID");
+    if (!environment || strcmp(environment, "selected-child-v1") != 0)
+        return replacement_failure("selected child post-exec environment");
+    const char *identity_error = selected_child_identity_error();
+    if (identity_error) return replacement_failure(identity_error);
     for (int descriptor = 0; descriptor < 3; ++descriptor) {
         struct stat state;
         if (fstat(descriptor, &state) != 0 || !S_ISFIFO(state.st_mode) ||
                 fcntl(descriptor, F_GETFD) != 0)
             return replacement_failure("selected child inherited standard streams");
     }
-    if (puts("MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1") < 0 ||
+    if (puts("MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 groups=0 tainted=1 streams=1") < 0 ||
             fflush(stdout) != 0)
         return replacement_failure("selected child post-exec marker");
     return 0;
@@ -2177,6 +2196,8 @@ static int selected_fork_command(void)
     struct sigaction release_action = {0}, old_action;
     sigset_t release_set, old_mask, wait_mask;
     int release_armed = 0;
+    failure = selected_child_identity_error();
+    if (failure) goto done;
 #endif
     if (!getcwd(parent_cwd, sizeof(parent_cwd))) { failure = "getcwd before fork"; goto done; }
     fd = open("/data/read-witness", O_RDONLY);
@@ -2221,6 +2242,10 @@ static int selected_fork_command(void)
                 before.st_uid != after.st_uid || before.st_gid != after.st_gid)
             stage = 5;
 #ifdef DARLING_POLICY_SELECTED_CHILD_EXEC
+        if (stage == 0 && (failure = selected_child_identity_error()) != NULL) {
+            fprintf(stderr, "FAIL selected child before exec: %s\n", failure);
+            stage = 8;
+        }
         if (stage == 0) {
             char process[32];
             char *const environment[] = {"DARLING_REPLACEMENT_FIXTURE=selected-child-v1", NULL};

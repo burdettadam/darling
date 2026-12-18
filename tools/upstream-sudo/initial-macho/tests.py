@@ -1691,7 +1691,7 @@ class PayloadControls(unittest.TestCase):
         child_row['selected_fork_output'] = 'MACH_SELECTED_CHILD_EXEC_DONE child=1 cwd=1 offset=1 metadata=1'
         child_row['selected_child_exec_output'] = [
             'MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1',
-            'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1']
+            'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 groups=0 tainted=1 streams=1']
         child_row['selected_child_release'] = {'child_pid': 71, 'process_identity': 72,
             'signal': 'SIGUSR1', 'pidfd_bound': True, 'sent': True}
         child_row['selected_child_replacement_transport'] = {'format': 2,

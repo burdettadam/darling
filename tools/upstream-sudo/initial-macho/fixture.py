@@ -222,7 +222,7 @@ class InitialActor(startup.Actor):
                 continue
             if raw.startswith(b'MACH_SELECTED_CHILD_EXEC_POST '):
                 require(selected_child_exec and child_ready is not None and child_post is None and
-                        raw == b'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1',
+                        raw == b'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 groups=0 tainted=1 streams=1',
                         'unexpected selected child post-image result')
                 child_post = raw.decode('ascii')
                 continue
@@ -324,7 +324,7 @@ def validate_native_streams(value, name, stream_output, *, regular_file_read=Fal
                (ENUMERATION + '\n' if directory_enumeration else '') +
                (PATH_QUERIES + '\n' if path_queries else '') +
                ('MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1\n'
-                'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1\n'
+                'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 groups=0 tainted=1 streams=1\n'
                 'MACH_SELECTED_CHILD_EXEC_DONE child=1 cwd=1 offset=1 metadata=1\n' if selected_child_exec else
                 'MACH_SELECTED_FORK_DONE child=1 cwd=1 offset=1 metadata=1\n' if selected_fork else '')).encode('ascii')
               if name == 'signed' else b'')
@@ -1421,7 +1421,7 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                     result['selected_child_exec_output'] = list(output[10:12])
                     require(result['selected_child_exec_output'] == [
                         'MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1',
-                        'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1'],
+                        'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 groups=0 tainted=1 streams=1'],
                         'selected child exec guest checkpoints differ')
                     result['selected_child_replacement_transport'] = selected_replacement_owner.proof
                     result['selected_child_native_exec_observation'] = _validate_exec_handoff(
@@ -1665,7 +1665,7 @@ def validate_result(result, binding=None):
                 release = row['selected_child_release']
                 require(row['selected_child_exec_output'] == [
                     'MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1',
-                    'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1'] and
+                    'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 groups=0 tainted=1 streams=1'] and
                     transport['format'] == 2 and transport['scope'] == 'replacement-selected-image' and
                     transport['capture_count'] == 1 and transport['actor_channel_eof'] is True and
                     transport['supervisor_source_retired'] is True and

@@ -1370,7 +1370,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         if (selectedChildExec)
             require(streams.output.find(
                 "MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1\n"
-                "MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1\n"
+                "MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 groups=0 tainted=1 streams=1\n"
                 "MACH_SELECTED_CHILD_EXEC_DONE child=1 cwd=1 offset=1 metadata=1\n") != std::string::npos,
                 "selected child replacement completes the exact guest stream handshake");
         if (contextLifecycle)
