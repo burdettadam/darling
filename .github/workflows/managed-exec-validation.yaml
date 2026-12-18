@@ -122,6 +122,7 @@ jobs:
           fi
           export refresh_index
 
+          python3 -I -B tools/upstream-sudo/test-ci-checkout.py
           # APT, the root checkout and the detached sudo checkout have
           # disjoint write sets. Wait for every worker, including failures.
           bash -euo pipefail <<'PACKAGES' &
@@ -143,8 +144,7 @@ jobs:
           fi
           sudo -n apt-get clean
           rustup toolchain install 1.100.1 --profile minimal
-          test -c /dev/kvm
-          sudo -n setfacl -m "u:$(id -u):rw" /dev/kvm
+          bash tools/upstream-sudo/ci-kvm-ready.sh
           printf 'dependencies completed in %ss\n' "$((SECONDS - started))"
           PACKAGES
           packages_pid=$!
@@ -159,45 +159,16 @@ jobs:
           python3 tools/configure-submodule-remotes.py
           # Initialize the parent config once before workers select pinned
           # revisions. Keep each recursive tree in one worker, including LFS.
-          git submodule init
-          # A brief runner DNS outage can exhaust Git's immediate clone
-          # retry. Back off only the affected batch, within SOURCE_TIMEOUT.
-          checkout_batch() {
-            local errors delay
-            local -a retry=()
-            errors=$(mktemp)
-            trap 'rm -f "$errors"' EXIT
-            for delay in 3 9 0; do
-              if git --literal-pathspecs submodule update --init --recursive --depth 1 --jobs 1 \
-                  "${retry[@]}" -- "$@" 2>"$errors"; then
-                cat "$errors" >&2
-                exit 0
-              fi
-              cat "$errors" >&2
-              if (( delay == 0 )) || ! grep -Fq 'Could not resolve host: github.com' "$errors"; then
-                exit 1
-              fi
-              echo "Retrying submodule batch after DNS failure in ${delay}s" >&2
-              # Git can leave a clone at the pinned HEAD without checking
-              # out its files. Re-materialize only this batch on the fresh runner.
-              retry=(--checkout --force)
-              sleep "$delay"
-            done
-          }
-          export -f checkout_batch
-          git ls-files --stage -z | python3 -c '
-          import sys
-          for row in sys.stdin.buffer.read().split(b"\0"):
-              if row.startswith(b"160000 "):
-                  sys.stdout.buffer.write(row.split(b"\t", 1)[1] + b"\0")
-          ' | xargs -0 -r -n 6 -P 4 bash -eu -c 'checkout_batch "$@"' checkout-batch
+          bash tools/upstream-sudo/ci-checkout-submodules.sh 6
           printf 'Git checkout seconds: %s\\n' "$((SECONDS - checkout_started))"
           unset GIT_LFS_SKIP_SMUDGE
           lfs_started=$SECONDS
           git lfs pull
           bash tools/upstream-sudo/pull-submodule-lfs.sh
           printf 'LFS materialization seconds: %s\\n' "$((SECONDS - lfs_started))"
-          git submodule status --recursive
+          pins=$(git submodule status --recursive)
+          printf '%s\n' "$pins"
+          if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
           git diff --exit-code
           git diff --cached --exit-code
           printf 'sources completed in %ss\n' "$((SECONDS - started))"
@@ -374,6 +345,7 @@ jobs:
           exit "$failed"
 
       - name: Build ordinary CLI and wait for 32 children in Linux 7.3
+        id: ordinary_fork
         if: matrix.profile == 'fork' || matrix.profile == 'birth'
         timeout-minutes: 55
         run: |
@@ -561,6 +533,14 @@ jobs:
             ${{ runner.temp }}/vm-archive-cache/kernel-modules.deb
             ${{ runner.temp }}/vm-archive-cache/rootfs.tar.xz
           key: vm-public-archives-v1-${{ runner.os }}-${{ hashFiles('tools/upstream-sudo/erofs-backing/vm-kernel.json') }}
+
+      - name: Preserve bounded ordinary fork diagnostics
+        if: always() && (matrix.profile == 'fork' || matrix.profile == 'birth')
+        timeout-minutes: 2
+        env:
+          FORK_OUTCOME: ${{ steps.ordinary_fork.outcome }}
+        run: |
+          python3 -I -B tools/upstream-sudo/ordinary-fork/diagnostics.py "$RUNNER_TEMP/ordinary-fork" "$FORK_OUTCOME"
 
       - name: Preserve bounded diagnostics and qualification limits
         if: always() && matrix.profile != 'fork' && matrix.profile != 'birth'

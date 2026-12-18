@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Network-free controls for the actual checkout worker and bounded diagnostics."""
+import json
+import os
+from pathlib import Path
+import runpy
+import subprocess
+import tempfile
+import unittest
+
+HERE = Path(__file__).resolve().parent
+WORKER = HERE / 'ci-checkout-submodules.sh'
+snapshot = runpy.run_path(str(HERE / 'ordinary-fork/diagnostics.py'))['snapshot']
+
+
+class CheckoutControls(unittest.TestCase):
+    def run_worker(self, failure):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            git = root / 'git'
+            git.write_text("""#!/bin/bash
+set -eu
+case "$1" in
+    submodule) exit 0 ;;
+    ls-files) printf '160000 abc 0\\ta\\000160000 def 0\\tb\\000'; exit 0 ;;
+esac
+path="${!#}"
+printf '%s %s %s\\n' "$path" "$GIT_HTTP_LOW_SPEED_TIME" "$*" >> "$TRACE"
+if [[ "$path" == b && ! -e "$TRACE.retry" ]]; then
+    touch "$TRACE.retry"
+    printf '%s\\n' "$FAILURE" >&2
+    exit 1
+fi
+""")
+            sleep = root / 'sleep'
+            sleep.write_text('#!/bin/sh\nexit 0\n')
+            for tool in (git, sleep):
+                tool.chmod(0o755)
+            trace = root / 'trace'
+            result = subprocess.run(['bash', WORKER, '6'], env={**os.environ,
+                'PATH': str(root) + ':' + os.environ['PATH'], 'TRACE': str(trace),
+                'GIT_LFS_SKIP_SMUDGE': '1', 'FAILURE': failure}, capture_output=True, text=True)
+            return result, trace.read_text().splitlines()
+
+    def test_transport_retry_only_failed_module(self):
+        for error in ('Connection timed out after 300022 milliseconds',
+                      'Could not resolve host: github.com', 'Operation too slow'):
+            with self.subTest(error=error):
+                result, rows = self.run_worker(error)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(len([row for row in rows if row.startswith('a ')]), 1)
+                self.assertEqual(len([row for row in rows if row.startswith('b ')]), 2)
+                self.assertIn('--checkout --force -- b', rows[-1])
+                self.assertTrue(all(row.split()[1] == '45' for row in rows))
+
+    def test_no_retry_for_bad_revision(self):
+        result, rows = self.run_worker('fatal: reference is not a tree')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(len(rows), 2)
+        self.assertNotIn('--force', '\n'.join(rows))
+
+    def test_diagnostics_bound_and_no_qualification_claim(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.assertEqual(snapshot(root, 'skipped')['files'], {})
+            (root / 'serial.log').write_bytes(b'a' * 100000 + b'END')
+            (root / 'fork-report.json').write_text(json.dumps({'status': 'failed'}))
+            (root / 'commands.json').write_bytes(b'x' * (1024 * 1024 + 1))
+            (root / 'build.log').symlink_to(root / 'serial.log')
+            report = snapshot(root, 'failure')
+            self.assertEqual(report['scope'], 'diagnostic-only')
+            self.assertEqual(len(report['files']['serial.log']['tail']), 32768)
+            self.assertTrue(report['files']['serial.log']['tail'].endswith('END'))
+            self.assertNotIn('json', report['files']['commands.json'])
+            self.assertNotIn('build.log', report['files'])
+            self.assertNotIn('tail', snapshot(root, 'success')['files']['serial.log'])
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -843,8 +843,8 @@ class ContractTests(unittest.TestCase):
             # with the checkout intentionally left in pointer-only mode.
             select = source.index('export GIT_LFS_SKIP_SMUDGE=1')
             reset = source.index('unset GIT_LFS_SKIP_SMUDGE', select)
-            self.assertLess(select, source.index('submodule update --init --recursive', select))
-            self.assertLess(source.index('submodule update --init --recursive', select), reset)
+            self.assertLess(select, source.index('bash tools/upstream-sudo/ci-checkout-submodules.sh', select))
+            self.assertLess(source.index('bash tools/upstream-sudo/ci-checkout-submodules.sh', select), reset)
             self.assertLess(reset, source.index('git lfs pull', reset))
             self.assertLess(source.index('git lfs pull', reset),
                             source.index('bash tools/upstream-sudo/pull-submodule-lfs.sh', reset))

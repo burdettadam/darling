@@ -19,15 +19,19 @@ def validate(boot, serial, images, *, prefix=False):
     lines = serial.decode('utf-8').splitlines()
     rows = [line for line in lines if line.startswith(('FORK_', 'OWNERSHIP_PERSISTENCE_RESULT', 'PAM_PTY_'))]
     if prefix:
-        require(len(rows) == 51 and rows[35:-2] == [
+        expected_prefix = [
             'FORK_OVERLAP_COMPLETE',
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=prepare checks=30 failures=0',
             'FORK_PACKAGE_prepare', 'FORK_PREPARE_STOPPED',
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=verify checks=19 failures=0',
             'FORK_PACKAGE_verify', 'FORK_LINKED_automatic', 'FORK_LINKED_explicit',
             'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
-            'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1', 'PAM_PTY_SESSION_OK', 'FORK_RESTART_STOPPED'],
-            'missing or incorrect prefix restart, policy or refusal result')
+            'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1', 'PAM_PTY_SESSION_OK', 'FORK_RESTART_STOPPED']
+        observed_prefix = rows[35:-2]
+        mismatch = next((expected.split(' ', 1)[0] for index, expected in enumerate(expected_prefix)
+                         if index >= len(observed_prefix) or observed_prefix[index] != expected), 'record count')
+        require(len(rows) == 51 and observed_prefix == expected_prefix,
+                'missing or incorrect prefix restart, policy or refusal result: ' + mismatch)
         rows = rows[:36] + rows[-2:]
     require(len(rows) == 38 and rows[:3] == [
             'FORK_BOOT ' + vm.RELEASE, 'FORK_IMAGES ' + images, 'FORK_IDENTITY_COMPLETE']

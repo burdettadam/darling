@@ -41,7 +41,7 @@ on:
         description: Submodule checkout paths per worker batch
         type: choice
         default: '6'
-        options: ['3', '6']
+        options: ['1', '3', '6']
       generator:
         description: CMake build generator (development feedback only; Make is the comparison baseline)
         default: ninja
@@ -101,6 +101,7 @@ jobs:
             ContractTests.test_cached_cli_ninja_generator_defaults_and_stage_timings_are_reported \
             ContractTests.test_cached_cli_extended_development_scopes
           python3 -I -B tools/upstream-sudo/test-ci-target-closure.py
+          python3 -I -B tools/upstream-sudo/test-ci-checkout.py
 
       - name: Reserve hosted runner space
         if: env.BUILD_SCOPE != 'contracts'
@@ -114,7 +115,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/cached-cli-build" "$RUNNER_TEMP/cached-cli-objects"
           case "$BUILD_JOBS" in 4|6|8) ;; *) exit 64 ;; esac
           case "$LINK_JOBS" in 0|1|2) ;; *) exit 64 ;; esac
-          case "$SOURCE_BATCH" in 3|6) ;; *) exit 64 ;; esac
+          case "$SOURCE_BATCH" in 1|3|6) ;; *) exit 64 ;; esac
           case "$FEEDBACK_TARGET" in loader|server|pam|installer) ;; *) exit 64 ;; esac
           if [[ "$CACHE_REPLAY" == true && ("$BUILD_SCOPE" != build || "$BUILD_VARIANT" != full) ]]; then
             echo 'Cache replay requires a full development build' >&2
@@ -228,33 +229,7 @@ jobs:
           source_started=$SECONDS
           checkout_started=$SECONDS
           python3 tools/configure-submodule-remotes.py
-          git submodule init
-          checkout_batch() {
-            local errors delay
-            local -a retry=()
-            errors=$(mktemp)
-            trap 'rm -f "$errors"' EXIT
-            for delay in 3 9 0; do
-              if git --literal-pathspecs submodule update --init --recursive --depth 1 --jobs 1 \
-                  "${retry[@]}" -- "$@" 2>"$errors"; then
-                cat "$errors" >&2
-                exit 0
-              fi
-              cat "$errors" >&2
-              if (( delay == 0 )) || ! grep -Fq 'Could not resolve host: github.com' "$errors"; then
-                exit 1
-              fi
-              retry=(--checkout --force)
-              sleep "$delay"
-            done
-          }
-          export -f checkout_batch
-          git ls-files --stage -z | python3 -c '
-          import sys
-          for row in sys.stdin.buffer.read().split(b"\0"):
-              if row.startswith(b"160000 "):
-                  sys.stdout.buffer.write(row.split(b"\t", 1)[1] + b"\0")
-          ' | xargs -0 -r -n "$SOURCE_BATCH" -P 4 bash -eu -c 'checkout_batch "$@"' checkout-batch
+          bash tools/upstream-sudo/ci-checkout-submodules.sh "$SOURCE_BATCH"
           git_checkout_seconds=$((SECONDS - checkout_started))
           printf 'Git checkout seconds: %s\n' "$git_checkout_seconds"
           printf '%s\n' "$git_checkout_seconds" > "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds"
@@ -265,7 +240,9 @@ jobs:
           lfs_seconds=$((SECONDS - lfs_started))
           printf 'LFS materialization seconds: %s\n' "$lfs_seconds"
           printf '%s\n' "$lfs_seconds" > "$RUNNER_TEMP/cached-cli-build/lfs-seconds"
-          git submodule status --recursive
+          pins=$(git submodule status --recursive)
+          printf '%s\n' "$pins"
+          if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
           git diff --exit-code
           git diff --cached --exit-code
           printf '%s\n' "$((SECONDS - source_started))" > "$RUNNER_TEMP/cached-cli-build/source-total-seconds"
