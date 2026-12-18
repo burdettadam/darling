@@ -1434,7 +1434,7 @@ class ContractTests(unittest.TestCase):
                 'runtime': json.loads((directory / 'runtime.json').read_bytes()), 'tools': tools,
                 'compiled_project_inputs': project, 'generated_inputs': {'generated/header.h': generated, **projections},
                 'system_inputs': {str(system_path): {**system, 'resolved_path': str(system_path)}},
-                'configuration': {'target_summary': targets}, 'initial_macho': initial}
+                'configuration': {'commands': [['cmake']], 'target_summary': targets}, 'initial_macho': initial}
             build.update(source_digest=api.sha256(api.encoded(sources)), source_files=2,
                          compiled_project_inputs=2, generated_inputs=3, system_inputs=1,
                          build_inventory=artifact(directory / 'build-inventory.json', api.encoded(inventory)))

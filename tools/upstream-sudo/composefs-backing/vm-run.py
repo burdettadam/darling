@@ -507,7 +507,8 @@ def server_build_api():
     return load('composefs_native_server_build', HERE.parent / 'server-startup/build.py')
 
 
-def verify_server_build(checkout, work, expected_sources, expected=None, *, initial_macho=False):
+def verify_server_build(checkout, work, expected_sources, expected=None, *, initial_macho=False,
+                        selected_fork=False):
     """Rehash the full native closure before staging and after VM execution."""
     directory, build = work / SERVER_PAYLOAD, work / 'server-startup-build/build'
     receipt_raw = read_file(directory / 'build-receipt.json', MAX_SERVER_RECEIPT)
@@ -548,6 +549,9 @@ def verify_server_build(checkout, work, expected_sources, expected=None, *, init
                 observed(path) == {key: entry[key] for key in ('bytes', 'sha256')},
                 'native Server system build input changed')
     targets = inventory['configuration']['target_summary']
+    configure = inventory['configuration']['commands'][0]
+    require(('-DDARLING_TEST_FORK_BIRTH=ON' in configure) is selected_fork,
+            'native Server fork birth selection differs from the bound core profile')
     for kind, name in (('production', 'darlingserver'), ('fixture', 'server-startup-test')):
         path = Path(targets[kind])
         require(path.is_absolute() and path.is_relative_to(build) and
@@ -880,13 +884,15 @@ def compile_probe(checkout, work, commands, tools, consumer):
     return build, sha256(binary)
 
 
-def build_runtime(checkout, work, commands, consumer, server_sources, initial_core, commit, probe):
+def build_runtime(checkout, work, commands, consumer, server_sources, initial_core, commit, probe,
+                  *, selected_fork=False):
     server_binding = initial_binding = None
     additional = (consumer,) if consumer is not None else ()
     if server_sources is None:
         require(initial_core is None, 'initial Mach-O build needs Server sources')
     else:
-        server_binding = verify_server_build(checkout, work, server_sources, initial_macho=initial_core is not None)
+        server_binding = verify_server_build(checkout, work, server_sources,
+            initial_macho=initial_core is not None, selected_fork=selected_fork)
         additional += tuple(work / SERVER_PAYLOAD / name for name in SERVER_BINARIES)
         if initial_core is not None:
             initial_api = initial_macho_api()
@@ -1170,6 +1176,7 @@ def run(args):
         server_mode = args.server_startup
         initial_core = getattr(args, 'initial_macho_build', None)
         initial_mode = initial_core is not None
+        selected_fork = False
         retained_mode = getattr(args, 'retained_memory_probe', False)
         require(not retained_mode or initial_mode, '--retained-memory-probe requires --initial-macho-build')
         approved_workflow = workflow_allowed(os.environ.get('GITHUB_REF'), os.environ.get('GITHUB_WORKFLOW'),
@@ -1204,6 +1211,11 @@ def run(args):
         if initial_mode:
             require(initial_core.is_absolute() and initial_core.resolve(strict=True) == initial_core and
                     initial_core.is_dir(), 'initial Mach-O build directory must be canonical')
+            core_profile = json.loads(read_file(initial_core / 'core-build-receipt.json', MAX_SERVER_RECEIPT))
+            selected_fork = core_profile.get('selected_fork') is True
+            require(core_profile.get('root_commit') == commit and
+                    ('selected_fork' not in core_profile or selected_fork),
+                    'selected native Server build profile differs from its bound core receipt')
         before = source_inventory(checkout, authority=authority_mode,
                                   server_startup=server_mode, initial_macho=initial_mode, retained_memory=retained_mode)
         tools_before = tool_inventory(args.cargo, args.rustc, authority=authority_mode)
@@ -1236,6 +1248,8 @@ def run(args):
                  '--output', str(work / SERVER_PAYLOAD)]
             if initial_mode:
                 server_command.append('--initial-macho')
+            if selected_fork:
+                server_command.append('--selected-fork')
 
         # Join every worker on failure as well as success. Downloads and both
         # native builds must pass before the control runs or staging begins.
@@ -1253,7 +1267,8 @@ def run(args):
             if not server_mode:
                 probe = pool.submit(build_probe)
             build, runtime, probe_hash, server_binding, initial_binding = build_runtime(
-                checkout, work, commands, consumer, server_sources, initial_core, commit, probe)
+                checkout, work, commands, consumer, server_sources, initial_core, commit, probe,
+                selected_fork=selected_fork)
         if initial_mode:
             timeouts = execution_timeouts(initial_macho=True, retained_memory=retained_mode,
                 ordinary_replacement=initial_binding.get('ordinary_replacement', False),
@@ -1366,7 +1381,8 @@ def run(args):
                     for name, item in runtime.items()), 'VM inputs changed during execution')
         runtime_sources_stable(runtime)
         if server_mode:
-            verify_server_build(checkout, work, server_sources, server_binding, initial_macho=initial_mode)
+            verify_server_build(checkout, work, server_sources, server_binding,
+                initial_macho=initial_mode, selected_fork=selected_fork)
             server_runtime_matches(server_binding, work / SERVER_PAYLOAD, runtime)
             report.update(server_startup_build_stable=True, server_startup_stable=True)
         if initial_mode:

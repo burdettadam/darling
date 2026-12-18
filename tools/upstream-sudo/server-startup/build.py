@@ -725,7 +725,10 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=min(os.cpu_count() or 1, 4))
     parser.add_argument('--initial-macho', action='store_true')
+    parser.add_argument('--selected-fork', action='store_true')
     args = parser.parse_args()
+    require(not args.selected_fork or args.initial_macho,
+            'selected fork native fixture requires the initial Mach-O profile')
     checkout = args.checkout.resolve(strict=True)
     work, output = args.work.resolve(), args.output.resolve()
     require(0 < args.jobs <= 8, 'bounded parallelism is required')
@@ -747,6 +750,8 @@ def main():
                             '--target', 'server-startup-binaries']]
     if args.initial_macho:
         configure.append('-DDARLING_INITIAL_MACHO_FIXTURE=ON')
+    if args.selected_fork:
+        configure.append('-DDARLING_TEST_FORK_BIRTH=ON')
     with (work / 'configure.log').open('xb') as log:
         subprocess.run(configure, env=ENVIRONMENT, stdout=log, stderr=subprocess.STDOUT,
                        timeout=900, check=True)
