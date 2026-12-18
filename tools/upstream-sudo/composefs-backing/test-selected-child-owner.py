@@ -4,6 +4,7 @@ import copy
 import importlib.util
 from pathlib import Path
 from types import SimpleNamespace
+import time
 import unittest
 
 
@@ -57,6 +58,44 @@ class SelectedChildOwnerTests(unittest.TestCase):
         self.owner.bind_selected_initial(self.owner._supervisor_actor, self.initial)
         with self.assertRaises(ValueError):
             self.owner.bind_selected_initial(self.owner._supervisor_actor, self.initial)
+
+    def test_services_original_and_selected_channels_independently(self):
+        class Selector:
+            def __init__(self):
+                self.events = []
+                self.retired = []
+
+            def get_map(self):
+                return {1: True}
+
+            def select(self, unused):
+                return [(SimpleNamespace(fd=fd, data=owner), None)
+                        for fd, owner in self.events]
+
+            def unregister(self, fd):
+                self.retired.append(fd)
+
+            def register(self, fd, unused, owner):
+                self.events.append((fd, owner))
+
+        called = []
+        original = SimpleNamespace(parent=11, dispatch=lambda actor: called.append(('original', actor)) or False)
+        selected = SimpleNamespace(parent=12, selected_actor=SimpleNamespace(pid=41),
+            bind_selected_initial=lambda actor, initial: called.append(('bound', actor, initial)),
+            dispatch=lambda actor: called.append(('selected', actor)) or False)
+        selector = Selector()
+        actor = SimpleNamespace(pid=41, selector=selector, _replacement_memory_owner=original,
+            _selected_replacement_memory_owner=None, _native_exec_observer=None,
+            _retire_native_exec_service=lambda: None)
+        server.startup.Actor.serve_selected_memory_replacements(actor, selected, self.initial)
+        self.assertIs(actor._replacement_memory_owner, original)
+        self.assertIs(actor._selected_replacement_memory_owner, selected)
+        selector.events.insert(0, (11, original))
+        server.startup.Actor._read(actor, time.monotonic() + 1)
+        self.assertEqual([entry[0] for entry in called], ['bound', 'original', 'selected'])
+        self.assertEqual(selector.retired, [11, 12])
+        with self.assertRaises(ValueError):
+            server.startup.Actor.serve_selected_memory_replacements(actor, selected, self.initial)
 
 
 if __name__ == '__main__':

@@ -705,6 +705,7 @@ class Actor:
         self.launchd_reaped = False
         self._replacement_memory_configured = replacement_memory_socket is not None
         self._replacement_memory_owner = None
+        self._selected_replacement_memory_owner = None
         self._native_exec_observer = None
         self._native_exec_key = None
         try:
@@ -732,7 +733,7 @@ class Actor:
                     key.data.dispatch(self)
                 self._retire_native_exec_service()
                 continue
-            if key.data is self._replacement_memory_owner:
+            if key.data is self._replacement_memory_owner or key.data is self._selected_replacement_memory_owner:
                 if not key.data.dispatch(self):
                     self.selector.unregister(key.fd)
                 self._retire_native_exec_service()
@@ -769,8 +770,8 @@ class Actor:
 
     def observe_selected_native_execs(self, source_owner):
         selected = source_owner.selected_actor
-        require(self._native_exec_observer is None and self._replacement_memory_owner is not None and
-                self._replacement_memory_owner is source_owner and
+        require(self._native_exec_observer is None and
+                self._selected_replacement_memory_owner is source_owner and
                 selected.pid == self.pid and selected.launchd_pidfd is not None and
                 source_owner.source_fd is not None,
                 'selected native exec requires its retained fork child and replacement source')
@@ -808,12 +809,12 @@ class Actor:
         self._replacement_memory_owner = owner
 
     def serve_selected_memory_replacements(self, owner, initial_proof):
-        require(self._replacement_memory_owner is None and self._native_exec_observer is None and
-                owner.selected_actor.pid == self.pid,
+        require(self._selected_replacement_memory_owner is None and self._native_exec_observer is None and
+                owner is not self._replacement_memory_owner and owner.selected_actor.pid == self.pid,
                 'selected replacement service already has an owner or observer')
         owner.bind_selected_initial(self, initial_proof)
         self.selector.register(owner.parent, selectors.EVENT_READ, owner)
-        self._replacement_memory_owner = owner
+        self._selected_replacement_memory_owner = owner
 
     def _wait_for_line(self, deadline):
         # Stderr and observer channels can outlive stdout. They cannot
