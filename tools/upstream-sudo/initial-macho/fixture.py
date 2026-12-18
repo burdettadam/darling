@@ -308,9 +308,13 @@ def validate_native_streams(value, name, stream_output, *, regular_file_read=Fal
     for channel in ('stdout', 'stderr'):
         contract.validate_reference({'bytes': value[channel + '_bytes'], 'sha256': value[channel + '_sha256']},
                                     startup.MAX_OUTPUT)
-    require(reference(stdout) == {'bytes': value['stdout_bytes'], 'sha256': value['stdout_sha256']} and
+    expected_stdout = reference(stdout)
+    observed_stdout = {'bytes': value['stdout_bytes'], 'sha256': value['stdout_sha256']}
+    require(expected_stdout == observed_stdout and
             stream_output == (STREAMS if name == 'signed' else None),
-            'startup stdout is not the complete observed guest contract')
+            f'startup stdout is not the complete observed guest contract: case={name} '
+            f'expected={expected_stdout} observed={observed_stdout} '
+            f'stream_marker={stream_output == (STREAMS if name == "signed" else None)}')
     if name == 'signed' or name in contract.ORDINARY_CASES:
         expected_error = REFUSAL_STDERR if name == contract.REFUSAL_CASE else STREAM_STDERR
         if name == contract.SUDO_CASE:
