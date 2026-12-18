@@ -7,6 +7,7 @@ import runpy
 import subprocess
 import tempfile
 import unittest
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 WORKER = HERE / 'ci-checkout-submodules.sh'
@@ -58,6 +59,24 @@ fi
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(len(rows), 2)
         self.assertNotIn('--force', '\n'.join(rows))
+
+    def test_archive_prefetch_marks_only_completed_downloads(self):
+        prefetch = runpy.run_path(str(HERE / 'ci-prefetch-vm.py'))['prefetch']
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def download(work, commands, pins):
+                (work / 'downloads').mkdir()
+                commands.receipts.append({'status': 'completed'})
+            fake = SimpleNamespace(Commands=lambda work: SimpleNamespace(receipts=[]), download_inputs=download)
+            prefetch(root / 'success', fake, {})
+            self.assertTrue((root / 'success/complete').is_file())
+            self.assertTrue((root / 'success/commands.json').is_file())
+            def fail(*args):
+                raise ValueError('download refused')
+            fake.download_inputs = fail
+            with self.assertRaises(ValueError):
+                prefetch(root / 'failure', fake, {})
+            self.assertFalse((root / 'failure/complete').exists())
 
     def test_diagnostics_bound_and_no_qualification_claim(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -24,8 +24,16 @@ on:
         description: Also qualify visudo in its own fresh VM after the version profile
         type: boolean
         default: false
+      prefetch_archives:
+        description: Fetch verified public VM archives while the core is compiling (experimental)
+        type: boolean
+        default: false
       group_related:
         description: Qualify compatible related callers from one freshly built core (experimental)
+        type: boolean
+        default: false
+      share_crates:
+        description: Reuse verified Cargo.lock crate archives only within the related or paired run
         type: boolean
         default: false
       share_native:
@@ -79,8 +87,10 @@ jobs:
     env:
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
       VM_ARCHIVE_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.archive_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci vm-archive-cache]'))) && 'true' || 'false' }}
+      PREFETCH_ARCHIVES: ${{ github.event_name == 'workflow_dispatch' && inputs.prefetch_archives && 'true' || 'false' }}
       RELATED_PROFILES: ${{ github.event_name == 'workflow_dispatch' && inputs.group_related && 'true' || 'false' }}
       PAIR_PARSER: ${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && 'true' || 'false' }}
+      SHARE_CRATES: ${{ github.event_name == 'workflow_dispatch' && inputs.share_crates && 'true' || 'false' }}
       SHARE_NATIVE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.share_native) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-native]'))) && 'true' || 'false' }}
       SHARE_UPSTREAM: ${{ ((github.event_name == 'workflow_dispatch' && inputs.share_upstream) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-upstream]'))) && 'true' || 'false' }}
       CORE_GENERATOR: ${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && 'ninja' || 'make' }}
@@ -124,7 +134,7 @@ jobs:
             exit 64
           fi
           if [[ "$SHARE_UPSTREAM" == true && "$PAIR_PARSER" != true ]]; then exit 64; fi
-          if [[ "$SHARE_NATIVE" == true && "$PAIR_PARSER" != true && "$RELATED_PROFILES" != true ]]; then exit 64; fi
+          if [[ ("$SHARE_NATIVE" == true || "$SHARE_CRATES" == true) && "$PAIR_PARSER" != true && "$RELATED_PROFILES" != true ]]; then exit 64; fi
           refresh_index=true
           if ! git lfs version; then
             sudo -n apt-get update
@@ -414,6 +424,12 @@ jobs:
             if [[ "$SHARE_UPSTREAM" == true ]]; then lifetime_options+=(--share-upstream-program); fi
             core_seconds=3000
           fi
+          prefetch_pid=
+          if [[ "$PREFETCH_ARCHIVES" == true && "$VM_ARCHIVE_CACHE" != true ]]; then
+            timeout -k 5s 180s python3 -I -B tools/upstream-sudo/ci-prefetch-vm.py &
+            prefetch_pid=$!
+            trap 'if [[ -n "$prefetch_pid" ]]; then kill "$prefetch_pid" 2>/dev/null || true; wait "$prefetch_pid" 2>/dev/null || true; fi' EXIT
+          fi
           timeout -s KILL "$core_seconds" python3 -I -B tools/upstream-sudo/initial-macho/build.py \
             --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
             --output "$RUNNER_TEMP/initial-macho-core" --jobs 4 \
@@ -421,6 +437,10 @@ jobs:
             --directory-enumeration --path-queries \
             $([[ "$MANAGED_EXEC_PROFILE" == selected || "$MANAGED_EXEC_PROFILE" == childexec ]] || printf '%s' '--ordinary-replacement') \
             "${lifetime_options[@]}" </dev/null
+          if [[ -n "$prefetch_pid" ]]; then
+            if ! wait "$prefetch_pid"; then echo 'Optional archive prefetch failed; VM will download independently'; fi
+            prefetch_pid=
+          fi
 
       - name: Run native message queue contracts from the production build
         if: matrix.profile != 'fork' && matrix.profile != 'birth'
@@ -483,6 +503,9 @@ jobs:
           if [[ "$VM_ARCHIVE_CACHE" == true ]]; then
             archive_options=(--download-cache "$RUNNER_TEMP/vm-archive-cache")
           fi
+          if [[ "$PREFETCH_ARCHIVES" == true && -f "$RUNNER_TEMP/cli-vm-prefetch/complete" ]]; then
+            archive_options=(--download-cache "$RUNNER_TEMP/cli-vm-prefetch/downloads")
+          fi
           timeout -s KILL "$vm_seconds" python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
             --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
             --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
@@ -513,6 +536,9 @@ jobs:
           native_options=()
           if [[ "$SHARE_NATIVE" == true && "$VERSION_OUTCOME" == success ]]; then
             native_options=(--reuse-server-build "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
+          fi
+          if [[ "$SHARE_CRATES" == true && "$VERSION_OUTCOME" == success ]]; then
+            native_options+=(--reuse-crate-archives "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
           fi
           # The VM controller insists its work directory is directly under
           # RUNNER_TEMP. Use the dedicated fresh parser root for this process.
@@ -548,6 +574,9 @@ jobs:
           native_options=()
           if [[ "$SHARE_NATIVE" == true && "$PRIMARY_OUTCOME" == success ]]; then
             native_options=(--reuse-server-build "$parent/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
+          fi
+          if [[ "$SHARE_CRATES" == true && "$PRIMARY_OUTCOME" == success ]]; then
+            native_options+=(--reuse-crate-archives "$parent/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
           fi
           failed=0
           for profile in "${profiles[@]}"; do

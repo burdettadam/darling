@@ -16,6 +16,7 @@ import stat
 import struct
 import subprocess
 import sys
+import tomllib
 
 
 HERE = Path(__file__).resolve().parent
@@ -827,7 +828,48 @@ def runtime_sources_stable(inventory):
                 'host source runtime changed after packaging')
 
 
-def compile_probe(checkout, work, commands, tools, consumer):
+def seed_locked_crates(lock, origin, target):
+    """Seed only immutable crates.io archives matching the checked-in Cargo.lock."""
+    packages = tomllib.loads(read_file(lock, 1024 * 1024).decode())['package']
+    expected = {}
+    for package in packages:
+        if package.get('source') != 'registry+https://github.com/rust-lang/crates.io-index':
+            continue
+        filename = package['name'] + '-' + package['version'] + '.crate'
+        checksum = package['checksum']
+        require(re.fullmatch(r'[A-Za-z0-9_.+-]+\.crate', filename) and
+                re.fullmatch(r'[a-f0-9]{64}', checksum) and filename not in expected,
+                'invalid locked crate name or checksum')
+        expected[filename] = checksum
+    source = origin / 'cargo-home/registry/cache'
+    if not source.is_dir():
+        return 0
+    require(source.resolve(strict=True) == source, 'crate archive cache is not canonical')
+    total = count = 0
+    for index in sorted(source.iterdir()):
+        if not re.fullmatch(r'index\.crates\.io-[a-f0-9]{16}', index.name):
+            continue
+        require(index.is_dir() and not index.is_symlink(), 'invalid crate archive index')
+        for filename, checksum in expected.items():
+            path = index / filename
+            if not path.exists():
+                continue
+            require(path.is_file() and not path.is_symlink(), 'invalid crate archive')
+            size = path.stat().st_size
+            if size > 16 * 1024**2 or total + size > 128 * 1024**2:
+                continue
+            raw = read_file(path, 16 * 1024**2)
+            require(sha256(raw) == checksum, 'cached crate differs from lock: ' + filename)
+            destination = target / 'registry/cache' / index.name / filename
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            with destination.open('xb') as archive:
+                archive.write(raw)
+            count += 1
+            total += len(raw)
+    return count
+
+
+def compile_probe(checkout, work, commands, tools, consumer, *, crate_origin=None):
     cargo, rustc = (tools['rust'][name]['path'] for name in ('cargo', 'rustc'))
     environment = ['/usr/bin/env', 'CARGO_HOME=' + str(work / 'cargo-home'),
                    'CARGO_TARGET_DIR=' + str(work / 'cargo-target'), 'RUSTC=' + rustc]
@@ -836,6 +878,9 @@ def compile_probe(checkout, work, commands, tools, consumer):
     patch_config = dependency.cargo_config(dependency_source, work)
     config_args = ['--config', str(patch_config)]
     lock_before = file_digest(manifest.parent / 'Cargo.lock')
+    if crate_origin is not None:
+        count = seed_locked_crates(manifest.parent / 'Cargo.lock', crate_origin, work / 'cargo-home')
+        print(f'Verified same-run locked crate archives reused: {count}', flush=True)
     _, raw, _ = commands.run('record resolved Rust dependency graph', environment +
         [cargo, 'metadata', '--locked', '--format-version', '1', '--manifest-path', str(manifest)] + config_args, 180)
     metadata = json.loads(raw)
@@ -1240,6 +1285,7 @@ def run(args):
         initial_mode = initial_core is not None
         selected_fork = False
         server_origin = getattr(args, 'reuse_server_build', None)
+        crate_origin = getattr(args, 'reuse_crate_archives', None)
         retained_mode = getattr(args, 'retained_memory_probe', False)
         require(not retained_mode or initial_mode, '--retained-memory-probe requires --initial-macho-build')
         approved_workflow = workflow_allowed(os.environ.get('GITHUB_REF'), os.environ.get('GITHUB_WORKFLOW'),
@@ -1301,6 +1347,14 @@ def run(args):
             require(paired or related, 'native build reuse requires the exact preceding same-run primary work')
             if related:
                 reuse_primary = related_profiles[profile][1]
+        if crate_origin is not None:
+            profile = os.environ.get('MANAGED_EXEC_PROFILE')
+            expected_origin = (parent.parent / name if parent.name == 'paired-parser' and profile == 'parser'
+                               else parent.parent.parent / name if parent.parent.name == 'related-profiles' and
+                               parent.name == profile and profile in ('inverse', 'refusal', 'user', 'childexec') else None)
+            require(initial_mode and os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF and
+                    crate_origin == expected_origin and crate_origin.resolve(strict=True) == crate_origin,
+                    'crate reuse requires the exact preceding same-run primary work')
         before = source_inventory(checkout, authority=authority_mode,
                                   server_startup=server_mode, initial_macho=initial_mode, retained_memory=retained_mode)
         tools_before = tool_inventory(args.cargo, args.rustc, authority=authority_mode)
@@ -1343,7 +1397,8 @@ def run(args):
 
         # Join every worker on failure as well as success. Downloads and both
         # native builds must pass before the control runs or staging begins.
-        build_probe = partial(compile_probe, checkout, work, commands, tools_before, consumer)
+        build_probe = partial(compile_probe, checkout, work, commands, tools_before, consumer,
+                              **({'crate_origin': crate_origin} if crate_origin is not None else {}))
         with ThreadPoolExecutor(max_workers=3) as pool:
             if server_mode:
                 report['upstream_inputs'], probe = build_server_and_download(
@@ -1524,6 +1579,8 @@ if __name__ == '__main__':
                         help='optional read-only archive cache; fresh signer and checksums still required')
     parser.add_argument('--reuse-server-build', type=Path,
                         help='opt-in exact preceding same-run native Server build for a paired parser VM')
+    parser.add_argument('--reuse-crate-archives', type=Path,
+                        help='opt-in locked immutable crate archives from this run only')
     parser.add_argument('--cargo', type=Path, required=True)
     parser.add_argument('--rustc', type=Path, required=True)
     parser.add_argument('--authority', action='store_true', help='join the source-bound Darling authority consumer')

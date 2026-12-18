@@ -789,6 +789,30 @@ class ContractTests(unittest.TestCase):
         self.assertIn('exit "$failed"', narrow)
         self.assertNotIn('run-host.sh', narrow)
 
+    def test_same_run_crate_archive_seed_is_lock_bound_and_excludes_build_outputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            lock = root / 'Cargo.lock'
+            origin = root / 'prior'
+            index = origin / 'cargo-home/registry/cache/index.crates.io-0123456789abcdef'
+            index.mkdir(parents=True)
+            data = b'locked package bytes'
+            lock.write_text('[[package]]\nname = "example"\nversion = "1.0.0"\n'
+                            'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+                            'checksum = "' + api.sha256(data) + '"\n')
+            (index / 'example-1.0.0.crate').write_bytes(data)
+            (index / 'unlocked-2.0.0.crate').write_bytes(b'unlocked')
+            (origin / 'cargo-target').mkdir()
+            (origin / 'cargo-target/compiled').write_bytes(b'not an archive')
+            target = root / 'new-cargo-home'
+            self.assertEqual(api.seed_locked_crates(lock, origin, target), 1)
+            self.assertEqual((target / 'registry/cache' / index.name / 'example-1.0.0.crate').read_bytes(), data)
+            self.assertFalse((target / 'registry/cache' / index.name / 'unlocked-2.0.0.crate').exists())
+            self.assertFalse((target / 'cargo-target').exists())
+            (index / 'example-1.0.0.crate').write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError, 'cached crate differs from lock'):
+                api.seed_locked_crates(lock, origin, root / 'different')
+
     def test_paired_native_reuse_requires_completed_same_run_and_copies_only_host_payload(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
