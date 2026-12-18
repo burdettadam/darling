@@ -14,6 +14,12 @@ The report requires 32 distinct successful waits, Darling shutdown,
 guest power-off and QEMU reaping. The fork profile also builds unchanged
 upstream sudo in the isolated layout. It checks ordinary ownership across a
 prefix restart, valid and invalid visudo input, and the non-setuid refusal.
+The ordinary guest builds a compressed package containing a cross-compiled
+Mach-O object and installs it under a disposable target. Before and after
+restart it checks the installed bytes and pkgutil receipt. It then uses
+the installed xcrun and ld with automatic and explicit sysroots and runs
+both outputs as the ordinary user. Compilation takes place on the build host.
+
 A separate ordinary PAM caller uses the staged sudo service and a real PTY.
 An observer process reads the live utmpx record without disturbing the
 session module's stream. The caller must close the session, verify retirement

@@ -19,15 +19,16 @@ def validate(boot, serial, images, *, prefix=False):
     lines = serial.decode('utf-8').splitlines()
     rows = [line for line in lines if line.startswith(('FORK_', 'OWNERSHIP_PERSISTENCE_RESULT', 'PAM_PTY_'))]
     if prefix:
-        require(len(rows) == 47 and rows[35:45] == [
+        require(len(rows) == 51 and rows[35:-2] == [
             'FORK_OVERLAP_COMPLETE',
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=prepare checks=30 failures=0',
-            'FORK_PREPARE_STOPPED',
+            'FORK_PACKAGE_prepare', 'FORK_PREPARE_STOPPED',
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=verify checks=19 failures=0',
+            'FORK_PACKAGE_verify', 'FORK_LINKED_automatic', 'FORK_LINKED_explicit',
             'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
             'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1', 'PAM_PTY_SESSION_OK', 'FORK_RESTART_STOPPED'],
             'missing or incorrect prefix restart, policy or refusal result')
-        rows = rows[:36] + rows[45:]
+        rows = rows[:36] + rows[-2:]
     require(len(rows) == 38 and rows[:3] == [
             'FORK_BOOT ' + vm.RELEASE, 'FORK_IMAGES ' + images, 'FORK_IDENTITY_COMPLETE']
             and rows[-3:] == ['FORK_OVERLAP_COMPLETE', 'FORK_SHUTDOWN_COMPLETE', 'FORK_DONE 0'],
@@ -45,9 +46,11 @@ def validate(boot, serial, images, *, prefix=False):
 
 def stage(work, commands, profile):
     root = work / 'stage/usr'
-    runtime, _ = vm.pack_runtime(root / 'bin/darling', work, commands,
-        (root / 'bin/darlingserver', root / 'libexec/darling/bin/mldr',
-         Path('/usr/bin/setpriv'), Path('/usr/bin/timeout')))
+    binaries = [root / 'bin/darlingserver', root / 'libexec/darling/bin/mldr',
+                Path('/usr/bin/setpriv'), Path('/usr/bin/timeout')]
+    if profile == 'fork':
+        binaries.append(root / 'libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld')
+    runtime, _ = vm.pack_runtime(root / 'bin/darling', work, commands, binaries)
     commands.run('stage ordinary CLI', ['/bin/bash', HERE / 'stage.sh', work, profile], 180)
     vm.runtime_sources_stable(runtime)
     return vm.file_digest(work / 'stage/trial/expected.sha256')
@@ -134,6 +137,8 @@ def main():
             report.update(persistence_across_restart=True, visudo_valid_invalid=True,
                           ordinary_sudo_refusal=True, copy_up_qualified=False,
                           ordinary_pty_accounting=True, authentication_qualified=False,
+                          package_receipt_after_restart=True, linked_sysroots=['automatic', 'explicit'],
+                          object_sha256=vm.file_digest(work / 'stage/trial/program.o'),
                           pam_service_sha256=vm.file_digest(work / 'stage/trial/pam-service'),
                           pam_probe_sha256=vm.file_digest(work / 'stage/trial/pam-tty'),
                           sudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/bin/sudo'),

@@ -61,6 +61,8 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/ownership-persistence/ownership-persistence.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/ownership"
     "$SIGNER" "$work/ownership"
+    "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror -c \
+        "$recipe/ordinary-fork/program.c" -o "$work/program.o"
     mkdir "$work/pam-stage"
     for action in stage verify; do
         python3 -I -B "$recipe/pam_policy.py" "$action" --stage "$work/pam-stage" \

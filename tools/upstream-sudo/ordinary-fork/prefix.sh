@@ -44,6 +44,7 @@ for phase in prepare verify; do
     guest /opt/ownership "$phase" persistence /opt/persist-ordinary /unused 1000 1000 0 0 >"$log" 2>&1 ||
         { cat "$log"; exit 1; }
     grep -Ex "OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=$phase checks=[1-9][0-9]* failures=0" "$log"
+    guest /bin/sh /Volumes/SystemRoot/trial/package.sh "$phase"
     if [ "$phase" = verify ]; then
         guest "$app/sbin/visudo" -c -f "$app/etc/sudoers" >"$HOME/valid.log" 2>&1 ||
             { cat "$HOME/valid.log"; exit 1; }

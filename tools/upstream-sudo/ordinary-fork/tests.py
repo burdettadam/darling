@@ -42,12 +42,17 @@ class ForkTest(unittest.TestCase):
     def test_prefix_requires_restart_and_both_policy_results(self):
         extra = [
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=prepare checks=30 failures=0',
-            'FORK_PREPARE_STOPPED',
+            'FORK_PACKAGE_prepare', 'FORK_PREPARE_STOPPED',
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=verify checks=19 failures=0',
+            'FORK_PACKAGE_verify', 'FORK_LINKED_automatic', 'FORK_LINKED_explicit',
             'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
             'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1', 'PAM_PTY_SESSION_OK', 'FORK_RESTART_STOPPED']
         rows = ROWS[:-3] + extra + ROWS[-3:]
         self.assertEqual(validate(BOOT, serial(rows), DIGEST, prefix=True), list(range(101, 133)))
+        for old, new in (('FORK_LINKED_explicit', 'FORK_LINKED_automatic'),
+                         ('FORK_PACKAGE_verify', 'FORK_PACKAGE_prepare')):
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                validate(BOOT, serial(rows).replace(old.encode(), new.encode()), DIGEST, prefix=True)
         for field in (b'active=1', b'close_code=0', b'retired=1'):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 validate(BOOT, serial(rows).replace(field, field[:-1] + b'2'), DIGEST, prefix=True)
