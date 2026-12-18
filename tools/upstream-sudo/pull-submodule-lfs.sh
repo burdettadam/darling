@@ -5,6 +5,14 @@ set -euo pipefail
 git submodule foreach --quiet --recursive 'printf "%s\0" "$PWD"' |
     xargs -0 -r -P 4 -n 1 bash -euc '
         cd -- "$1"
+        # Inspect the selected commit, not history or the smudged worktree.
+        # The OID-bearing output cannot be empty for a filename containing
+        # only whitespace. A failed listing is fatal, never a skip.
+        objects=$(git lfs ls-files --include="" --exclude="" HEAD)
+        if [[ -z "$objects" ]]; then
+            printf "No LFS objects in %s\n" "$PWD"
+            exit 0
+        fi
         printf "Pulling LFS objects in %s\n" "$PWD"
         git lfs install --local
         git lfs pull
