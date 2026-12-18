@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       cache_mode:
-        description: Compiler cache comparison (development feedback only)
-        default: preprocessed
+        description: Same-revision direct cache (fastest replay) or preprocessed seed refresh
+        default: direct
         required: true
         type: choice
-        options: [preprocessed, direct]
+        options: [direct, preprocessed]
       scope:
         description: Development feedback, paired sudo staging, dependency graph, or cold benchmark
         default: build
@@ -75,6 +75,8 @@ jobs:
       (github.event_name == 'workflow_dispatch' ||
        contains(github.event.head_commit.message, '[ci cached-cli]') ||
        contains(github.event.head_commit.message, '[ci cached-cli-direct]') ||
+       contains(github.event.head_commit.message, '[ci cached-cli-preprocessed]') ||
+       contains(github.event.head_commit.message, '[ci source-cache]') ||
        contains(github.event.head_commit.message, '[ci cached-cli-ninja]') ||
        contains(github.event.head_commit.message, '[ci cache-replay]') ||
        contains(github.event.head_commit.message, '[ci benchmark-cli]') ||
@@ -88,14 +90,14 @@ jobs:
     environment: ci-approval
     timeout-minutes: 75
     env:
-      BUILD_SCOPE: ${{ matrix.scope || github.event_name == 'workflow_dispatch' && inputs.scope || 'build' }}
-      CACHE_MODE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.cache_mode == 'direct') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cached-cli-direct]'))) && 'direct' || 'preprocessed' }}
+      BUILD_SCOPE: ${{ matrix.scope || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]') && 'dependencies') || github.event_name == 'workflow_dispatch' && inputs.scope || 'build' }}
+      CACHE_MODE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.cache_mode == 'preprocessed') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci cached-cli-preprocessed]') || contains(github.event.head_commit.message, '[ci benchmark-cli]') || contains(github.event.head_commit.message, '[ci warm-cli]')))) && 'preprocessed' || 'direct' }}
       BUILD_GENERATOR: ${{ matrix.generator || (github.event_name == 'workflow_dispatch' && inputs.generator == 'make' && 'make') || 'ninja' }}
       BUILD_VARIANT: ${{ matrix.variant }}
       CACHE_REPLAY: ${{ ((github.event_name == 'workflow_dispatch' && inputs.replay_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cache-replay]'))) && 'true' || 'false' }}
       COMPILE_TUNING: ${{ github.event_name == 'workflow_dispatch' && inputs.compile_tuning || 'baseline' }}
-      GIT_SEED: ${{ github.event_name == 'workflow_dispatch' && inputs.git_seed && 'true' || 'false' }}
-      LFS_CACHE: ${{ github.event_name == 'workflow_dispatch' && inputs.lfs_cache && 'true' || 'false' }}
+      GIT_SEED: ${{ ((github.event_name == 'workflow_dispatch' && inputs.git_seed) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]'))) && 'true' || 'false' }}
+      LFS_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.lfs_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]'))) && 'true' || 'false' }}
       BUILD_JOBS: ${{ github.event_name == 'workflow_dispatch' && inputs.build_jobs || '4' }}
       LINK_JOBS: ${{ github.event_name == 'workflow_dispatch' && inputs.link_jobs || '0' }}
       FEEDBACK_TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.feedback_target || 'loader' }}
@@ -196,7 +198,7 @@ jobs:
             } | sha256sum | cut -d ' ' -f 1
           )
           [[ "$fingerprint" =~ ^[0-9a-f]{64}$ ]]
-          # Direct mode is an opt-in same-revision experiment: newly added
+          # Direct mode is revision-scoped: newly added
           # headers in later revisions must not reuse a direct-mode manifest.
           # Keep the established preprocessed cache namespace unchanged.
           case "$CACHE_MODE" in

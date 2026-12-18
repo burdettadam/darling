@@ -745,6 +745,8 @@ class ContractTests(unittest.TestCase):
                 ('push', 'returning', 'unmarked', ['ordinary', 'inverse', 'refusal']),
                 ('workflow_dispatch', 'all', '[ci returning-exec]', ['ordinary', 'inverse', 'refusal']),
                 ('workflow_dispatch', 'returning', '', ['returning']),
+                ('workflow_dispatch', 'returning-and-user', '', ['returning']),
+                ('push', '', '[ci returning-and-user]', ['returning']),
                 ('workflow_dispatch', 'user', '', ['user']),
                 ('workflow_dispatch', 'parser', '', ['parser']),
                 ('workflow_dispatch', 'birth', '[ci ordinary-fork]', ['birth']),
@@ -767,9 +769,9 @@ class ContractTests(unittest.TestCase):
                 context['inputs'].group_related = True
                 grouped = ['ordinary'] if event == 'workflow_dispatch' and choice == 'all' else expected
                 self.assertEqual(eval(expression, context), grouped)
-        self.assertIn('        default: all\n        type: choice\n        options: [all, returning, user, parser, version, fork, birth, selected, childexec]\n', workflow)
+        self.assertIn('        default: all\n        type: choice\n        options: [all, returning, user, returning-and-user, parser, version, fork, birth, selected, childexec]\n', workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci returning-exec]')", workflow)
-        self.assertIn("timeout-minutes: ${{ ((github.event_name == 'workflow_dispatch' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))) && 180 || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
+        self.assertIn("timeout-minutes: ${{ ((github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && 180 || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci user-exec]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci visudo-parser]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci sudo-version]')", workflow)
@@ -902,7 +904,8 @@ class ContractTests(unittest.TestCase):
                 ['${{ runner.temp }}/vm-archive-cache/' + name for name in
                     ('kernel-image.deb', 'kernel-modules.deb', 'rootfs.tar.xz')])
             self.assertIn("hashFiles('tools/upstream-sudo/erofs-backing/vm-kernel.json')", block)
-        self.assertIn('default: preprocessed', cached)
+        self.assertIn('default: direct', cached)
+        self.assertIn('options: [direct, preprocessed]', cached)
         self.assertIn('preprocessed) cache_mode_env=CCACHE_NODIRECT=1', cached)
         self.assertIn('direct) cache_mode_env=CCACHE_DIRECT=1', cached)
         self.assertIn('if (( misses >= 64 )); then echo "save=true"', cached)
@@ -942,6 +945,41 @@ class ContractTests(unittest.TestCase):
         result = subprocess.run(['bash', '-eu', '-c', selector], text=True, capture_output=True,
             env={**os.environ, 'CACHE_MODE': 'direct', 'fingerprint': fingerprint, 'GITHUB_SHA': 'invalid'})
         self.assertNotEqual(result.returncode, 0)
+
+    def test_validated_cache_and_combined_profile_defaults(self):
+        root = HERE.parents[2]
+        cached = (root / '.github/workflows/cached-cli-development.yaml').read_text()
+        validation = (root / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        def evaluate(source, key, event, profile='', mode='', message=''):
+            line = next(line for line in source.splitlines() if line.startswith('      ' + key + ': '))
+            expr = line.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ')
+            context = {'__builtins__': {}, 'contains': lambda value, fragment: fragment in value,
+                'inputs': SimpleNamespace(profile=profile, cache_mode=mode, group_related=False,
+                    share_native=False, share_crates=False, prefetch_archives=False, git_seed=False, lfs_cache=False),
+                'matrix': SimpleNamespace(scope=''),
+                'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
+                    head_commit=SimpleNamespace(message=message)))}
+            return eval(expr, context)
+        for event, mode, message, expected in (
+                ('push', '', '[ci cached-cli]', 'direct'),
+                ('push', '', '[ci cached-cli-direct]', 'direct'),
+                ('push', '', '[ci cached-cli-preprocessed]', 'preprocessed'),
+                ('push', '', '[ci warm-cli]', 'preprocessed'),
+                ('workflow_dispatch', 'direct', '', 'direct'),
+                ('workflow_dispatch', 'preprocessed', '', 'preprocessed')):
+            self.assertEqual(evaluate(cached, 'CACHE_MODE', event, mode=mode, message=message), expected)
+        for key in ('RELATED_PROFILES', 'PREFETCH_ARCHIVES', 'SHARE_CRATES', 'SHARE_NATIVE'):
+            self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'returning-and-user'), 'true')
+            self.assertEqual(evaluate(validation, key, 'push', message='[ci returning-and-user]'), 'true')
+            self.assertEqual(evaluate(validation, key, 'push',
+                message='[ci returning-exec] [ci grouped-profiles]'), 'true')
+            for profile in ('all', 'returning', 'user', 'parser', 'version', 'selected', 'fork'):
+                self.assertEqual(evaluate(validation, key, 'workflow_dispatch', profile), 'false')
+            self.assertEqual(evaluate(validation, key, 'push', message='[ci returning-exec]'), 'false')
+        self.assertEqual(evaluate(cached, 'BUILD_SCOPE', 'push', message='[ci source-cache]'), 'dependencies')
+        for key in ('GIT_SEED', 'LFS_CACHE'):
+            self.assertEqual(evaluate(cached, key, 'push', message='[ci source-cache]'), 'true')
+            self.assertEqual(evaluate(cached, key, 'push', message='[ci cached-cli]'), 'false')
 
     def test_cached_cli_ninja_generator_defaults_and_stage_timings_are_reported(self):
         root = HERE.parents[2]
