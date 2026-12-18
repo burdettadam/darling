@@ -1068,6 +1068,8 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         const char* postMarker = userExec ? userExecPost : closedStderr ? ordinaryExecPostClosedStderr : ordinaryExecPost;
         const std::string beforePost = std::string(preMarker) + (returningExec ? ordinaryExecReturn : "");
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(35);
+        FD childExit(static_cast<int>(syscall(SYS_pidfd_open, childPid, 0)));
+        require(childExit.fd() >= 0, "observe original child exit through a pidfd");
         std::shared_ptr<Process> process;
         std::shared_ptr<Thread> thread;
         bool inverseDetached = false, inverseIdentityObserved = false;
@@ -1289,16 +1291,20 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                     }
                 }
             }
-            // The Server's fork observer traces this child from another thread.
-            // Keep its ptrace stops with that thread; this wait owns only the
-            // fixture's final child status.
-            pid_t ended = waitpid(childPid, &status, WNOHANG | __WNOTHREAD);
-            if (ended == childPid) {
-                require(WIFEXITED(status) || WIFSIGNALED(status), "original Mach-O child reached a terminal wait status");
+            // This observer is a sibling of the thread that cloned the child.
+            // Wait for the pidfd to signal actual exit before reaping: a plain
+            // waitpid here could consume the Server's ptrace stop instead.
+            struct pollfd exitEvent{childExit.fd(), POLLIN, 0};
+            int ready = poll(&exitEvent, 1, 0);
+            require((ready >= 0 || errno == EINTR) && !(exitEvent.revents & (POLLERR | POLLNVAL)) &&
+                    std::chrono::steady_clock::now() < deadline,
+                "bounded original Mach-O child execution and reap");
+            if (ready > 0 && (exitEvent.revents & POLLIN)) {
+                pid_t ended = waitpid(childPid, &status, WNOHANG);
+                require(ended == childPid && (WIFEXITED(status) || WIFSIGNALED(status)),
+                    "original Mach-O child reached a terminal wait status");
                 break;
             }
-            require((ended == 0 || (ended < 0 && errno == EINTR)) && std::chrono::steady_clock::now() < deadline,
-                "bounded original Mach-O child execution and reap");
             std::this_thread::yield();
         }
         if (captureRefused) streams.peers.input = FD();
