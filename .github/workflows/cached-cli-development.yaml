@@ -18,6 +18,30 @@ on:
         required: true
         type: choice
         options: [build, contracts, loader, sudo-pair, dependencies, benchmark, profile]
+      replay_cache:
+        description: Repeat a full development build at identical paths with the warmed compiler cache
+        type: boolean
+        default: false
+      build_jobs:
+        description: Development compile concurrency (benchmark only)
+        type: choice
+        default: '4'
+        options: ['4', '6', '8']
+      link_jobs:
+        description: Development Ninja link pool size (0 uses generator default)
+        type: choice
+        default: '0'
+        options: ['0', '1', '2']
+      feedback_target:
+        description: Exact component target for the loader development scope
+        type: choice
+        default: loader
+        options: [loader, server, pam, installer]
+      source_batch:
+        description: Submodule checkout paths per worker batch
+        type: choice
+        default: '6'
+        options: ['3', '6']
       generator:
         description: CMake build generator (development feedback only)
         default: make
@@ -39,6 +63,7 @@ jobs:
        contains(github.event.head_commit.message, '[ci cached-cli]') ||
        contains(github.event.head_commit.message, '[ci cached-cli-direct]') ||
        contains(github.event.head_commit.message, '[ci cached-cli-ninja]') ||
+       contains(github.event.head_commit.message, '[ci cache-replay]') ||
        contains(github.event.head_commit.message, '[ci benchmark-cli]') ||
        contains(github.event.head_commit.message, '[ci warm-cli]'))
     strategy:
@@ -54,6 +79,11 @@ jobs:
       CACHE_MODE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.cache_mode == 'direct') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cached-cli-direct]'))) && 'direct' || 'preprocessed' }}
       BUILD_GENERATOR: ${{ matrix.generator || ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cached-cli-ninja]'))) && 'ninja' || 'make' }}
       BUILD_VARIANT: ${{ matrix.variant }}
+      CACHE_REPLAY: ${{ ((github.event_name == 'workflow_dispatch' && inputs.replay_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cache-replay]'))) && 'true' || 'false' }}
+      BUILD_JOBS: ${{ github.event_name == 'workflow_dispatch' && inputs.build_jobs || '4' }}
+      LINK_JOBS: ${{ github.event_name == 'workflow_dispatch' && inputs.link_jobs || '0' }}
+      FEEDBACK_TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.feedback_target || 'loader' }}
+      SOURCE_BATCH: ${{ github.event_name == 'workflow_dispatch' && inputs.source_batch || '6' }}
     concurrency:
       group: cached-cli-${{ github.ref }}-${{ matrix.generator || 'selected' }}-${{ matrix.variant }}
       cancel-in-progress: false
@@ -82,6 +112,14 @@ jobs:
             sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
           fi
           mkdir -p "$RUNNER_TEMP/cached-cli-build" "$RUNNER_TEMP/cached-cli-objects"
+          case "$BUILD_JOBS" in 4|6|8) ;; *) exit 64 ;; esac
+          case "$LINK_JOBS" in 0|1|2) ;; *) exit 64 ;; esac
+          case "$SOURCE_BATCH" in 3|6) ;; *) exit 64 ;; esac
+          case "$FEEDBACK_TARGET" in loader|server|pam|installer) ;; *) exit 64 ;; esac
+          if [[ "$CACHE_REPLAY" == true && ("$BUILD_SCOPE" != build || "$BUILD_VARIANT" != full) ]]; then
+            echo 'Cache replay requires a full development build' >&2
+            exit 64
+          fi
           # Record hardware and allocation so cross-cloud wall time is not
           # mistaken for a generator-only speedup.
           printf 'Runner image: %s / %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
@@ -151,6 +189,10 @@ jobs:
           case "$CACHE_MODE" in direct) fallback="burdettie-cli-objects-v1-$fingerprint-" ;; esac
           echo "fallback=$fallback" >> "$GITHUB_OUTPUT"
 
+      - name: Start compiler cache restore timer
+        if: contains(fromJSON('["build","loader","sudo-pair"]'), env.BUILD_SCOPE)
+        run: date +%s > "$RUNNER_TEMP/compiler-cache-start"
+
       - name: Restore compiler objects
         if: contains(fromJSON('["build","loader","sudo-pair"]'), env.BUILD_SCOPE)
         id: objects
@@ -161,6 +203,17 @@ jobs:
           restore-keys: |
             ${{ steps.toolchain.outputs.prefix }}
             ${{ steps.toolchain.outputs.fallback }}
+
+      - name: Record compiler cache restore result
+        if: contains(fromJSON('["build","loader","sudo-pair"]'), env.BUILD_SCOPE)
+        id: cache_time
+        env:
+          MATCHED_KEY: ${{ steps.objects.outputs.cache-matched-key }}
+        run: |
+          set -euo pipefail
+          started=$(cat "$RUNNER_TEMP/compiler-cache-start")
+          echo "seconds=$(( $(date +%s) - started ))" >> "$GITHUB_OUTPUT"
+          printf 'Compiler cache matched key: %s\n' "${MATCHED_KEY:-none}"
 
       - name: Materialize the selected source tree
         if: env.BUILD_SCOPE != 'contracts'
@@ -201,7 +254,7 @@ jobs:
           for row in sys.stdin.buffer.read().split(b"\0"):
               if row.startswith(b"160000 "):
                   sys.stdout.buffer.write(row.split(b"\t", 1)[1] + b"\0")
-          ' | xargs -0 -r -n 6 -P 4 bash -eu -c 'checkout_batch "$@"' checkout-batch
+          ' | xargs -0 -r -n "$SOURCE_BATCH" -P 4 bash -eu -c 'checkout_batch "$@"' checkout-batch
           git_checkout_seconds=$((SECONDS - checkout_started))
           printf 'Git checkout seconds: %s\n' "$git_checkout_seconds"
           printf '%s\n' "$git_checkout_seconds" > "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds"
@@ -272,6 +325,8 @@ jobs:
             -e HOME=/tmp -e CCACHE_DIR=/objects -e CCACHE_CONFIGPATH=/tmp/cli-ccache.conf \
             -e BUILD_GENERATOR="$BUILD_GENERATOR" -e BUILD_SCOPE="$BUILD_SCOPE" \
             -e CACHE_MODE="$CACHE_MODE" -e BUILD_VARIANT="$BUILD_VARIANT" \
+            -e CACHE_REPLAY="$CACHE_REPLAY" -e BUILD_JOBS="$BUILD_JOBS" -e LINK_JOBS="$LINK_JOBS" \
+            -e FEEDBACK_TARGET="$FEEDBACK_TARGET" \
             -e CCACHE_COMPILERCHECK=content -e "$cache_mode_env" -e CCACHE_MAXSIZE=2G \
             -w /src -i darling-cached-cli:local /bin/bash -se <<'CONTAINER'
           set -euo pipefail
@@ -313,7 +368,7 @@ jobs:
             fi
           fi
           if [[ "$BUILD_SCOPE" == benchmark ]]; then sha256sum /src/src/external/files/README.md; fi
-          configure_started=$SECONDS
+          configure_cli() {
           python3 -I -B - <<'PY'
           import importlib.util
           import os
@@ -332,6 +387,9 @@ jobs:
           config = list(config)
           if generator == 'ninja':
               config[config.index('Unix Makefiles')] = 'Ninja'
+              link_jobs = os.environ['LINK_JOBS']
+              if link_jobs != '0':
+                  config.extend(['-DCMAKE_JOB_POOLS=ci_link=' + link_jobs, '-DCMAKE_JOB_POOL_LINK=ci_link'])
           assert config.count('-DDARLING_NO_CCACHE=ON') == 1
           scope = os.environ['BUILD_SCOPE']
           assert scope in ('build', 'loader', 'sudo-pair', 'dependencies', 'benchmark', 'profile')
@@ -353,12 +411,15 @@ jobs:
               # Keep system_cmds, shell/file commands and all linked libraries.
               # This is a stage-only experiment; do not change qualification.
               config.append('-DDARLING_SKIP_UNITS=libressl-2.2.9;libressl-2.5.5;libressl-2.6.5;curl;installer;openssh;vim')
-          if scope in ('dependencies', 'benchmark', 'sudo-pair'):
+          if scope in ('dependencies', 'benchmark', 'sudo-pair', 'loader'):
               query = Path('/work/build/.cmake/api/v1/query/codemodel-v2')
               query.parent.mkdir(parents=True)
               query.touch()
           subprocess.run(['cmake', '-S', '/src', '-B', '/work/build', *config], check=True)
           PY
+          }
+          configure_started=$SECONDS
+          configure_cli
           printf '%s\n' "$((SECONDS - configure_started))" | tee /work/configure-seconds
           grep -Fx 'DARLING_SUDO_PROVIDER:STRING=shim' /work/build/CMakeCache.txt
           grep -Fx 'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' /work/build/CMakeCache.txt
@@ -374,19 +435,22 @@ jobs:
             if [[ "$BUILD_SCOPE" == dependencies ]]; then exit 0; fi
           fi
           if [[ "$BUILD_SCOPE" == loader ]]; then
-            cmake --build /work/build --parallel 4 --target mldr > /work/build.log 2>&1 || {
+            target=$(python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build --feedback-target "$FEEDBACK_TARGET")
+            printf 'Focused development target: %s\n' "$target"
+            cmake --build /work/build --parallel "$BUILD_JOBS" --target "$target" > /work/build.log 2>&1 || {
               tail -c 65536 /work/build.log
               exit 1
             }
-            printf "Loader build seconds: %s\n" "$((SECONDS - start))" | tee /work/build-seconds
+            printf "Focused target build seconds: %s\n" "$((SECONDS - start))" | tee /work/build-seconds
             exit 0
           fi
-          if ! cmake --build /work/build --parallel 4 >/work/build.log 2>&1; then
+          if ! cmake --build /work/build --parallel "$BUILD_JOBS" >/work/build.log 2>&1; then
             tail -c 65536 /work/build.log
             exit 1
           fi
           printf 'CLI build seconds: %s\n' "$((SECONDS - start))" | tee /work/build-seconds
           if [[ "$BUILD_GENERATOR" == ninja ]]; then
+            ninja --version
             python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build --ninja-timings || echo 'Warning: Ninja timing report unavailable'
           fi
           if [[ "$BUILD_SCOPE" == profile ]]; then
@@ -451,6 +515,27 @@ jobs:
               -R "^darlingserver_${topic}$"
           done
           printf '%s\n' "$((SECONDS - post_build_started))" | tee /work/post-build-seconds
+          # Replay at the same stable absolute paths, from fresh build and stage
+          # directories; only compiler objects persist. This is development feedback.
+          if [[ "$CACHE_REPLAY" == true ]]; then
+            test "$BUILD_SCOPE" = build
+            rm -rf -- /work/build /work/stage
+            ccache --zero-stats
+            configure_cli
+            replay_started=$SECONDS
+            cmake --build /work/build --parallel "$BUILD_JOBS" >/work/cache-replay.log 2>&1 || {
+              tail -c 65536 /work/cache-replay.log; exit 1;
+            }
+            printf '%s\n' "$((SECONDS - replay_started))" > /work/cache-replay-seconds
+            ccache --print-stats > /work/cache-replay-stats
+            DESTDIR=/work/stage cmake --install /work/build >/work/cache-replay-install.log 2>&1
+            python3 -I -B tools/upstream-sudo/delivery.py inspect-startup \
+              --runtime-root /work/stage/usr/libexec/darling >/work/cache-replay-startup.json
+            for topic in message_recv_reuse message_send_stall; do
+              ctest --test-dir /work/build --no-tests=error --output-on-failure --timeout 30 \
+                -R "^darlingserver_${topic}$"
+            done
+          fi
           CONTAINER
           if [[ "$BUILD_SCOPE" == dependencies ]]; then
             git diff --exit-code
@@ -468,7 +553,7 @@ jobs:
             git diff --exit-code
             git diff --cached --exit-code
             {
-              echo "### Loader-only development feedback (no installation or VM qualification)"
+              echo "### Focused development feedback: $FEEDBACK_TARGET (no installation or VM qualification)"
               cat "$RUNNER_TEMP/cached-cli-build/build-seconds"
             } >> "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -498,6 +583,15 @@ jobs:
             printf 'LFS materialization seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/lfs-seconds")"
             printf 'Source preparation seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/source-total-seconds")"
             cat "$RUNNER_TEMP/cached-cli-build/build-seconds"
+            printf 'Compiler cache restore seconds: %s\n' '${{ steps.cache_time.outputs.seconds }}'
+            printf 'Compiler jobs: %s; Ninja link pool: %s\n' "$BUILD_JOBS" "$LINK_JOBS"
+            if [[ "$CACHE_REPLAY" == true ]]; then
+              printf 'Fresh cache replay build seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/cache-replay-seconds")"
+              echo 'Replay compiler cache counters:'
+              echo '~~~'
+              cat "$RUNNER_TEMP/cached-cli-build/cache-replay-stats"
+              echo '~~~'
+            fi
             echo 'Compiler cache counters:'
             echo '~~~'
             cat "$RUNNER_TEMP/cached-cli-build/cache-stats"

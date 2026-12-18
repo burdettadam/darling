@@ -99,10 +99,6 @@ jobs:
           fi
           # Most hosted images already include Git LFS. Only serialize the
           # package index refresh when checkout actually needs that package.
-          if [[ "$CORE_GENERATOR" == ninja && "$MANAGED_EXEC_PROFILE" != version && "$MANAGED_EXEC_PROFILE" != parser ]]; then
-            echo 'Experimental Ninja supported only for version and parser qualification' >&2
-            exit 64
-          fi
           if [[ "$PAIR_PARSER" == true && "$MANAGED_EXEC_PROFILE" != version ]]; then
             echo 'Paired qualification requires the version profile' >&2
             exit 64
@@ -506,6 +502,12 @@ jobs:
           archive_options=()
           if [[ "$VM_ARCHIVE_CACHE" == true ]]; then
             archive_options=(--download-cache "$RUNNER_TEMP/vm-archive-cache")
+          fi
+          # Reuse only the public archive bytes from this run, never VM disks,
+          # keys, signatures, build products or qualification evidence.
+          previous_downloads="$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/downloads"
+          if [[ -d "$previous_downloads" && ! -L "$previous_downloads" ]]; then
+            archive_options=(--download-cache "$previous_downloads")
           fi
           # The VM controller insists its work directory is directly under
           # RUNNER_TEMP. Use the dedicated fresh parser root for this process.

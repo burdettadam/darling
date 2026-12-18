@@ -34,7 +34,15 @@ report_failure() {
 trap report_failure EXIT
 # Fresh CMake defaults select stock (including GUI) and both Intel slices.
 # Match the ordinary x86_64 CLI installation used in the guest control.
-cmake -S . -B "$build" -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
+generator="${CORE_GENERATOR:-make}"
+case "$generator" in
+    make) cmake_generator='Unix Makefiles' ;;
+    ninja) cmake_generator=Ninja ;;
+    *) exit 64 ;;
+esac
+echo "Ordinary CLI generator: $cmake_generator"
+started=$SECONDS
+cmake -S . -B "$build" -G "$cmake_generator" -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
     -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=ON \
     -DDARLING_TEST_ORDINARY_FORK_OPERATIONS=ON -DDARLING_TEST_FORK_BIRTH:BOOL="$birth" \
     -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DDARLING_NO_CCACHE=ON \
@@ -47,8 +55,13 @@ grep -Fx 'DARLING_COMPOSEFS_INSTALLATION_ROOT:PATH=' "$build/CMakeCache.txt"
 grep -Fx 'DARLING_TEST_PUBLIC_PATH_QUERIES:BOOL=OFF' "$build/CMakeCache.txt"
 grep -Fx 'DARLING_SUDO_PROVIDER:STRING=shim' "$build/CMakeCache.txt"
 grep -Fx 'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' "$build/CMakeCache.txt"
+printf 'Ordinary CLI configure seconds: %s\n' "$((SECONDS - started))"
+started=$SECONDS
 cmake --build "$build" --parallel 4 >>"$work/build.log" 2>&1
+printf 'Ordinary CLI build seconds: %s\n' "$((SECONDS - started))"
+started=$SECONDS
 DESTDIR="$work/stage" cmake --install "$build" >>"$work/build.log" 2>&1
+printf 'Ordinary CLI install seconds: %s\n' "$((SECONDS - started))"
 if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     recipe="$PWD/tools/upstream-sudo"
     export DARLING_SRC="$PWD" DARLING_PREFIX="$work/stage/usr" SUDO_SRC="$RUNNER_TEMP/visudo-source"

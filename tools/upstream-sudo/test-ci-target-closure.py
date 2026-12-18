@@ -40,6 +40,44 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(api.leaf_candidates(details, {'curl': {'dir': 'src/external/curl', 'leaf': True}},
                                              {'a'}), {'curl': (2, 1)})
 
+    def test_development_replay_and_runner_boundaries(self):
+        root = Path(__file__).resolve().parents[2]
+        cached = (root / '.github/workflows/cached-cli-development.yaml').read_text()
+        qualification = (root / '.github/workflows/managed-exec-validation.yaml').read_text()
+        self.assertIn("runs-on: ubuntu-26.04", cached)
+        self.assertIn("runs-on: ubuntu-26.04", qualification)
+        self.assertIn('rm -rf -- /work/build /work/stage', cached)
+        self.assertIn('ccache --zero-stats', cached)
+        self.assertIn('cache-replay-stats', cached)
+        self.assertIn('case "$BUILD_JOBS" in 4|6|8)', cached)
+        self.assertIn('--feedback-target "$FEEDBACK_TARGET"', cached)
+        self.assertNotIn('CACHE_REPLAY', qualification)
+        self.assertNotIn('DARLING_SKIP_UNITS', qualification)
+        self.assertIn('archive_options=(--download-cache "$previous_downloads")', qualification)
+        self.assertEqual(qualification.count('bash tools/upstream-sudo/ci-kvm-ready.sh'), 2)
+
+    def test_exact_feedback_targets(self):
+        records = {'a': {'name': 'mldr'}, 'b': {'name': 'pam.2'},
+                   'c': {'name': 'darlingserver'}, 'd': {'name': 'installer'}}
+        for profile, name in api.FEEDBACK_TARGETS.items():
+            self.assertEqual(api.feedback_target(records, profile), name)
+        with self.assertRaisesRegex(ValueError, 'absent or ambiguous'):
+            api.feedback_target({}, 'loader')
+        with self.assertRaisesRegex(ValueError, 'absent or ambiguous'):
+            api.feedback_target({**records, 'e': {'name': 'mldr'}}, 'loader')
+
+    def test_ninja_v7_and_unknown_schema(self):
+        with tempfile.TemporaryDirectory() as root:
+            log = Path(root) / '.ninja_log'
+            log.write_text('# ninja log v7\n0\t20\t0\tCMakeFiles/a.dir/a.o\t0123abcd\n')
+            self.assertEqual(api.ninja_timings(log), {'a': [1, 20]})
+            log.write_text('# ninja log v99\n')
+            with self.assertRaisesRegex(ValueError, 'unsupported Ninja timing log'):
+                api.ninja_timings(log)
+            log.write_text('# ninja log v7\ntruncated\n')
+            with self.assertRaisesRegex(ValueError, 'malformed Ninja timing row'):
+                api.ninja_timings(log)
+
     def test_ninja_timing_deduplicates_multi_output_edges(self):
         with tempfile.TemporaryDirectory() as root:
             log = Path(root) / '.ninja_log'

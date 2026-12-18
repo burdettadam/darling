@@ -81,12 +81,13 @@ def ninja_timings(path):
     # hash and start/end; these are summed edge elapsed times, not wall time.
     totals, seen = defaultdict(lambda: [0, 0]), set()
     with path.open() as stream:
-        if stream.readline().strip() not in ('# ninja log v5', '# ninja log v6'):
-            raise ValueError('unsupported Ninja timing log')
+        header = stream.readline().strip()
+        if header not in ('# ninja log v5', '# ninja log v6', '# ninja log v7'):
+            raise ValueError('unsupported Ninja timing log: ' + repr(header[:80]))
         for line in stream:
             fields = line.rstrip('\n').split('\t')
             if len(fields) != 5:
-                continue
+                raise ValueError('malformed Ninja timing row')
             start, end, _, output, command = fields
             start, end = int(start), int(end)
             if end < start:
@@ -103,10 +104,25 @@ def ninja_timings(path):
     return dict(totals)
 
 
+FEEDBACK_TARGETS = {'loader': 'mldr', 'server': 'darlingserver', 'pam': 'pam.2',
+                    'installer': 'installer'}
+
+
+def feedback_target(records, profile):
+    """Build only an exact configured CMake target and let Ninja/Make resolve its dependencies."""
+    name = FEEDBACK_TARGETS[profile]
+    matches = [record for record in records.values() if record['name'] == name]
+    if len(matches) != 1:
+        raise ValueError('development target absent or ambiguous: ' + name)
+    return name
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
-    parser.add_argument('--ninja-timings', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--ninja-timings', action='store_true')
+    mode.add_argument('--feedback-target', choices=tuple(FEEDBACK_TARGETS))
     args = parser.parse_args()
     if args.ninja_timings:
         totals = ninja_timings(args.build / '.ninja_log')
@@ -121,6 +137,9 @@ def main():
     index = json.loads(indexes[0].read_text())
     model = json.loads((reply / index['reply']['codemodel-v2']['jsonFile']).read_text())
     records, details, dependencies = target_graph(model, reply)
+    if args.feedback_target is not None:
+        print(feedback_target(records, args.feedback_target))
+        return
     seeds = ('mldr', 'dyld', 'adhoc-sign', 'darlingserver', 'shellspawn', 'system_kernel',
              'libsystem_kernel', 'pam', 'util', 'crypto', 'ssl', 'OpenDirectory', 'system', 'System')
     result = {seed: reachable(dependencies,
