@@ -661,14 +661,19 @@ class InstalledLibraryMetadata(unittest.TestCase):
 
     def test_selected_runtime_libraries_keep_physical_paths_and_literal_links(self):
         hook = ('darling_declare_runtime_data_metadata()\ninclude(darling_runtime_library_metadata)\n'
-                'darling_declare_runtime_library_metadata()\n')
+                'darling_declare_runtime_library_metadata()\n'
+                'include(darling_manual_metadata)\ndarling_declare_manual_metadata()\n')
         self.assertIn(hook, (ROOT / 'src/CMakeLists.txt').read_text())
         body = ('include(darling_runtime_file_metadata)\n'
                 'foreach(module IN ITEMS libsystem bzip2 libiconv tcsh icu/darling)\n'
                 'file(MAKE_DIRECTORY external/${module})\n'
                 'file(WRITE external/${module}/CMakeLists.txt "")\n'
                 'add_subdirectory(external/${module})\nendforeach()\n'
-                'add_custom_target(iconv)\n')
+                'add_custom_target(iconv)\nadd_custom_target(iconv_tool)\n'
+                'foreach(module IN ITEMS BIG5 DECHanyu DECKanji EUC EUCTW GBK2K HZ ISO2022 JOHAB MSKanji '
+                'UES UTF1632 UTF7 UTF8 UTF8MAC VIQR ZW iconv_none iconv_std mapper_646 '
+                'mapper_none mapper_serial mapper_parallel mapper_std mapper_zone)\n'
+                'add_custom_target(libiconv_module_${module})\nendforeach()\n')
         self.configure(body + hook, expect=False, error_prefix='missing selected target system_containermanager')
         body += 'add_custom_target(system_containermanager)\n'
         self.configure(body + hook, expect=False, error_prefix='missing selected target charset')
@@ -683,7 +688,19 @@ class InstalledLibraryMetadata(unittest.TestCase):
         self.assertEqual(system['usr/bin/bzcat']['target'], '../../bin/bzip2')
         self.assertEqual(system['usr/lib/libiconv.dylib']['target'], 'libiconv.2.dylib')
         self.assertEqual(system['usr/lib/libiconv.2.dylib']['mode'], '0755')
-        self.assertEqual(system['usr/lib/charset.alias']['mode'], '0644')
+        self.assertNotIn('usr/lib/charset.alias', system)
+        for page in ('man1/mkcsmapper.1', 'man1/mkesdb.1', 'man3/iconv.3'):
+            self.assertEqual(system['usr/share/man/' + page]['mode'], '0644')
+        self.assertEqual(system['usr/bin/iconv']['mode'], '0755')
+        tables = [v for k, v in system.items() if k.startswith('usr/share/i18n/') and v['type'] == 'file']
+        self.assertEqual(len(tables), 700)
+        self.assertTrue(all((v['uid'], v['gid'], v['mode']) == (0, 0, '0644') for v in tables))
+        for name in ('esdb/esdb.dir.db', 'csmapper/mapper.dir', 'csmapper/APPLE/ARABIC%UCS.mps'):
+            self.assertIn('usr/share/i18n/' + name, system)
+        modules = [v for k, v in system.items() if k.startswith('usr/lib/i18n/')]
+        self.assertEqual(len(modules), 25)
+        self.assertTrue(all(v['mode'] == '0755' for v in modules))
+        self.assertIn('usr/lib/i18n/libUTF8MAC.dylib', system)
         self.assertEqual(system['usr/share/local/ru_UA/LC_MESSAGES/tcsh.cat']['mode'], '0644')
         self.assertEqual(core['usr/share/icu/icudt78l.dat']['mode'], '0644')
         self.assertNotIn('usr/share/icu/icudt78b.dat', core)

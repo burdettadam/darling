@@ -68,7 +68,15 @@ function(darling_declare_runtime_data_metadata)
         endif()
     endif()
     if("${CMAKE_CURRENT_SOURCE_DIR}/external/libiconv" IN_LIST selected_producers)
-        _darling_runtime_data(system usr/lib charset.alias)
+        include(darling_citrus_tables)
+        _darling_runtime_target(system iconv_tool usr/bin/iconv 0755)
+        _darling_runtime_dirs(system usr/lib/i18n)
+        foreach(module IN ITEMS
+            BIG5 DECHanyu DECKanji EUC EUCTW GBK2K HZ ISO2022 JOHAB MSKanji UES UTF1632 UTF7 UTF8
+            UTF8MAC VIQR ZW iconv_none iconv_std mapper_646 mapper_none mapper_serial
+            mapper_parallel mapper_std mapper_zone)
+            _darling_runtime_target(system "libiconv_module_${module}" "usr/lib/i18n/lib${module}.dylib" 0755)
+        endforeach()
     endif()
     if("${CMAKE_CURRENT_SOURCE_DIR}/external/tcsh" IN_LIST selected_producers)
         # The tcsh producer uses "local" and renames each installed catalog.

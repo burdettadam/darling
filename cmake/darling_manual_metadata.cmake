@@ -52,6 +52,8 @@ function(darling_declare_manual_metadata)
     _darling_manual_pages(cli installer man8 installer.8)
     _darling_manual_pages(cli less man1 less.1 lessecho.1)
     _darling_manual_link(cli less man1 more.1 less.1)
+    _darling_manual_pages(system libiconv man1 mkcsmapper.1 mkesdb.1)
+    _darling_manual_pages(system libiconv man3 iconv.3)
     _darling_manual_pages(cli libpcap man3 pcap.3pcap pcap_activate.3pcap pcap_breakloop.3pcap
         pcap_can_set_rfmon.3pcap pcap_close.3pcap pcap_compile.3pcap pcap_create.3pcap
         pcap_datalink.3pcap pcap_datalink_name_to_val.3pcap pcap_datalink_val_to_name.3pcap
