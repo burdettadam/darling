@@ -741,7 +741,7 @@ class ContractTests(unittest.TestCase):
         self.assertIn('fallback="burdettie-cli-objects-v1-$fingerprint-"', cached)
         self.assertIn('steps.objects.outputs.cache-matched-key', cached)
         self.assertIn('"$CACHE_MATCHED_KEY" == "$PREPROCESSED_PREFIX"*', cached)
-        self.assertIn('options: [build, contracts, loader]', cached)
+        self.assertIn('options: [build, contracts, loader, sudo-pair, dependencies, benchmark, profile]', cached)
         self.assertIn('key: ${{ steps.objects.outputs.cache-primary-key }}', cached)
         # Prove seeding in a scratch cache without importing another revision's manifests.
         probe = cached.split('if [[ "$CACHE_MODE" == direct ]]; then', 1)[1].split('          fi', 1)[0]
@@ -819,6 +819,39 @@ class ContractTests(unittest.TestCase):
         config = list(config)
         config[config.index('Unix Makefiles')] = 'Ninja'
         self.assertEqual(config[config.index('-G') + 1], 'Ninja')
+
+    def test_cached_cli_extended_development_scopes(self):
+        root = HERE.parents[2]
+        workflow = (root / '.github/workflows/cached-cli-development.yaml').read_text()
+        self.assertIn('options: [build, contracts, loader, sudo-pair, dependencies, benchmark, profile]', workflow)
+        self.assertIn('docker run --rm --network none', workflow)
+        self.assertIn('if scope not in (\"benchmark\", \"profile\", \"dependencies\")'.replace('"', "'"), workflow)
+        self.assertIn("if scope == 'profile':", workflow)
+        self.assertIn("builder.profile_options(Path('/work/compile-times.log'))", workflow)
+        self.assertIn('if: contains(fromJSON(', workflow)
+        self.assertIn('["build","loader","sudo-pair"]', workflow)
+        self.assertIn('if: (env.BUILD_SCOPE == \'build\' || env.BUILD_SCOPE == \'sudo-pair\')', workflow)
+        self.assertIn('receipt[\'replacement_qualified\'] is False', workflow)
+        self.assertEqual(workflow.count('"$recipe/build-and-stage.sh"'), 1)
+        self.assertIn("('usr/bin/sudo', 0o4755), ('usr/sbin/visudo', 0o755)", workflow)
+        self.assertIn('ci-target-closure.py /work/build', workflow)
+        closure = api.load('ci_target_closure_test', root / 'tools/upstream-sudo/ci-target-closure.py')
+        with tempfile.TemporaryDirectory() as directory:
+            reply = Path(directory)
+            targets = []
+            for identifier, name, dependencies in (('a', 'mldr', ['b', 'c']),
+                    ('b', 'lib', ['c']), ('c', 'common', ['a']), ('d', 'other', [])):
+                filename = identifier + '.json'
+                (reply / filename).write_text(json.dumps({'id': identifier,
+                    'dependencies': [{'id': dep} for dep in dependencies]}))
+                targets.append({'id': identifier, 'name': name, 'jsonFile': filename})
+            model = {'configurations': [{'targets': targets}]}
+            records, result = closure.closures(model, reply, ('mldr', 'lib', 'missing'))
+            self.assertEqual(set(records), {'a', 'b', 'c', 'd'})
+            self.assertEqual(result, {'mldr': {'a', 'b', 'c'}, 'lib': {'a', 'b', 'c'}, 'missing': set()})
+            (reply / 'c.json').write_text(json.dumps({'id': 'c', 'dependencies': [{'id': 'missing'}]}))
+            with self.assertRaisesRegex(ValueError, 'unknown dependency'):
+                closure.closures(model, reply, ('mldr',))
 
     def _managed_exec_case_summaries(self, cases, *, result_format=None, namespace_reaped=None,
                                    link_projection=None, submission_projection=None):
