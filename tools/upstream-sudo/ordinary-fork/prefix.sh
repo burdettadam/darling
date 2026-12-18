@@ -52,26 +52,48 @@ package_check() {
         echo "package: $1 still running after $seconds seconds"
         log_path="$DPREFIX/private/var/log/dserver.log"
         if [ -f "$log_path" ] && [ ! -L "$log_path" ]; then
-            # Keep the most recent calls for each task launched by this check.
-            # Idle services can otherwise displace the blocked caller entirely.
-            tail -c 4194304 "$log_path" |
+            # Keep service threads separately: the receiver usually predates
+            # the package process. Never include message bodies or arguments.
+            routes=$(tail -c 4194304 "$log_path" |
                 sed -nE -e 's/.*Received call #[0-9]+ \(([a-zA-Z0-9_]+)\) from PID ([0-9]+) .*TID ([0-9]+) .*/\2 \3 \1/p' \
                     -e 's/.* ([0-9]+)\([0-9]+\):([0-9]+)\([0-9]+\): Mach send id=(-?[0-9]+) receiver=(-?[0-9]+)$/\1 \2 mach:\3:ns\4/p' |
                 awk -v first="$runner" '
-                    $1 >= first {
+                    {
                         key = $1 "/" $2
-                        if (!(key in count) && ++tasks > 64) next
+                        if ($1 >= first && $3 ~ /^mach:-?[0-9]+:ns[0-9]+$/) {
+                            split($3, route, ":ns")
+                            receiver[route[2]] = 1
+                        }
+                        if (!(key in count) && ++tasks[$1 >= first] > 256) next
+                        pid[key] = $1
                         sub(/^dserver_callnum_/, "", $3)
                         recent[key, count[key]++ % 12] = $3
                     }
+                    function emit(key, i) {
+                        printf "rpc %s %d", key, count[key]
+                        for (i = count[key] > 12 ? count[key]-12 : 0; i < count[key]; i++)
+                            printf " %s", recent[key, i % 12]
+                        print ""
+                    }
                     END {
-                        for (key in count) {
-                            printf "rpc %s %d", key, count[key]
-                            for (i = count[key] > 12 ? count[key]-12 : 0; i < count[key]; i++)
-                                printf " %s", recent[key, i % 12]
-                            print ""
-                        }
-                    }' | tail -c 8192
+                        # DARLING_NONROOT uses the VM PID namespace. Print
+                        # callers last to preserve them under the byte cap.
+                        for (key in count)
+                            if (pid[key] < first && (pid[key] in receiver)) emit(key)
+                        for (key in count)
+                            if (pid[key] >= first) emit(key)
+                    }' | tail -c 8192)
+            printf '%s\n' "$routes"
+            printf '%s\n' "$routes" | awk -v first="$runner" '
+                $1 == "rpc" && $2 ~ /^[0-9]+\/[0-9]+$/ {
+                    split($2, ids, "/")
+                    if (ids[1]+0 < first && ++n <= 24) print ids[1], ids[2]
+                }' | while read -r owner tid; do
+                    thread=/proc/$owner/task/$tid
+                    [ -r "$thread/wchan" ] || continue
+                    printf 'receiver %s/%s wait=%s\n' "$owner" "$tid" \
+                        "$(cat "$thread/wchan" 2>/dev/null || :)"
+                done
         fi
         for proc in /proc/[0-9]*; do
             [ -e "$proc/exe" ] || continue
