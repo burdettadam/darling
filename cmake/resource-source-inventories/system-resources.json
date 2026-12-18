@@ -3,7 +3,7 @@
   "kind": "darling-resource-source-inventory",
   "family": "system-resources",
   "source_repository": "https://github.com/burdettadam/darling-files.git",
-  "source_commit": "ca7a2a109065148dfa5ac308651392dee9d5bf0a",
+  "source_commit": "3f913225e7e513f7ad1eaf0d894c3429dbca70ca",
   "policy": {
     "directory": {
       "uid": 0,
@@ -24,7 +24,7 @@
   "trees": [
     {
       "path": "Library",
-      "git_tree": "ba8995081bed41758811ca7c490544f16c110ee3",
+      "git_tree": "ec8435d7c710668ea906b77564a5cf3297b321bb",
       "entries": [
         {
           "path": "",
@@ -38,9 +38,9 @@
           "path": "Documentation/Acknowledgements.rtf",
           "type": "file",
           "git_mode": "100644",
-          "git_blob": "ff398313b6e26cd7bfc34a6e64ee65d993134f5b",
-          "sha256": "d7c3ca386d5d0b5cbb50344da93808c311cf75a5814a0909863ffcb1c4e28150",
-          "size": 1225883
+          "git_blob": "c6f213ef56ae77da6434aa5d6778460dee98d849",
+          "sha256": "a0148bc3d66d89359ac3e170dead256ffa05bee8a0eee409c8687257523865cd",
+          "size": 1371845
         },
         {
           "path": "Documentation/Makefile",
@@ -66,7 +66,7 @@
     },
     {
       "path": "System",
-      "git_tree": "a284660601ff7b77eead05fec6dd7e4fd4e19602",
+      "git_tree": "a3b11895c27df511aa9a7a7a0418433952443a7c",
       "entries": [
         {
           "path": "",
@@ -189,6 +189,14 @@
           "type": "directory"
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_accessoryupdater.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "67a3c817199cb1409fd01d4548e7f5a848de1856",
+          "sha256": "626ca5ff567ec979f7d62bc088807f0e53a9a01430637fca09b5c92a903792b4",
+          "size": 744
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_amavisd.plist",
           "type": "file",
           "git_mode": "100644",
@@ -208,9 +216,17 @@
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_analyticsusers.plist",
           "type": "file",
           "git_mode": "100644",
-          "git_blob": "3e2f97c5401bcaa1adf4db26a0a66f96a698f31f",
-          "sha256": "32a404676c87308f2365959ba3a300a39a72c76abc6828cd432af3617e48ac8b",
-          "size": 1125
+          "git_blob": "f81d3246b5e8a3a4fe9f8199724f969893d7e1aa",
+          "sha256": "1a1c5a64e8c78fa94c2e0f1f65e967b1322850127ca9747bf5b1edfe693f78c0",
+          "size": 1172
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_aonsensed.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d2c261432b9f302e22af50d08950f313b6bf1ea0",
+          "sha256": "32f40e24e1a47c0ae96934962b1dc3b2372440e7283e6191bb6d219aea4159db",
+          "size": 720
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_appinstalld.plist",
@@ -301,6 +317,38 @@
           "size": 577
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_audiomxd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d41cd56d54c9d061c289a9c60b38e936cc28dbf8",
+          "sha256": "049ac87de936a2070a5234955a4338e72ec3cad01893ba00d3ac26f98502a23f",
+          "size": 577
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_avphidbridge.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "26b420a947566860174163de9ab0b5d541946c37",
+          "sha256": "06a9f98abdd02e4afd530d3b77c2b579416445946aed849a16f8a694f77de09f",
+          "size": 745
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_backgroundassets.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9da28e32424c63461947df106dce3cc652e9ccb5",
+          "sha256": "560493f1256d284148f5401eb7dbec01d30f17d398a8454142d334906f79c6dd",
+          "size": 746
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_biome.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9aaad4216a9b83d82fc7a42bace7ca332b9d9a94",
+          "sha256": "5b5f14fb9983747cb78a0a48950acdc80a1026a0e3c5749ce0de5ca90d100062",
+          "size": 704
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_calendar.plist",
           "type": "file",
           "git_mode": "100644",
@@ -365,6 +413,14 @@
           "size": 716
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_corespeechd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "807bff69b166371ef7ba1d9262a57571013e8644",
+          "sha256": "1e2a0b4d805e0e589a2e17b76d12c8451403dad7a468d9b1123be0715885bfbf",
+          "size": 721
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_ctkd.plist",
           "type": "file",
           "git_mode": "100644",
@@ -389,6 +445,14 @@
           "size": 544
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_darwindaemon.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d28d93a55d8cccff599a82b0d1415c08059d4f80",
+          "sha256": "9b86663c4db8624e1ce6af1142dd0570638b3809fbd54b74d66a279f5d0399ef",
+          "size": 726
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_datadetectors.plist",
           "type": "file",
           "git_mode": "100644",
@@ -408,8 +472,8 @@
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_detachedsig.plist",
           "type": "file",
           "git_mode": "100644",
-          "git_blob": "63dcbc3f99d7bfa27d1c9693aa3c182b624982cc",
-          "sha256": "07d1f0a29607768eb078ce2c1a4bbc59cf561e259618d48c92a834367b154c2c",
+          "git_blob": "f4e8758a92ce90c4c642e95e1d31f97b9b8ac9b6",
+          "sha256": "36402b3e9c8b9267a5d124dadb2c997e1852f07046007a0b0c6cc29cf3800674",
           "size": 726
         },
         {
@@ -435,6 +499,14 @@
           "git_blob": "9a53d21e56c6b7355599e66633c647f6c6445270",
           "sha256": "4071576c725369df673b427afd9f4cf28e114ea635d7979ba156969b1e18ab4d",
           "size": 556
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_diagnosticservicesd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "eb843ba145aadfed801dc823431f5128d7607f05",
+          "sha256": "ced3ca32510a796d7981821c7c00f3ae6e35d7a33efe1a1aaf0a0d7e0e13a30f",
+          "size": 737
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_diskimagesiod.plist",
@@ -469,12 +541,28 @@
           "size": 561
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_dpaudio.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e77700489ecf2d0925adace733ec01f5e7dfe049",
+          "sha256": "f0f04c77b60093fdffa9af9de459b85c8cb2e3db6da43e69e0d0aa93247c4692",
+          "size": 708
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_driverkit.plist",
           "type": "file",
           "git_mode": "100644",
           "git_blob": "839733f6dd4c9a71e750dec40697602d1d69038b",
           "sha256": "aed76ee282608cc1daecb1fcba124b3bd46c7ef5ca0f9adb3013fbd71dc51bfd",
           "size": 716
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_eligibilityd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "52f3cb2356a393afb2da5cc6c4a3ade0f13ab763",
+          "sha256": "f2f108829b45b096110090ed8d78682e14e0cb324fbf164b00d4a691fd81ac1c",
+          "size": 725
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_eppc.plist",
@@ -499,14 +587,6 @@
           "git_blob": "e82e7f28df129d4f340f64867e4afca717567d24",
           "sha256": "3be87e947714f5d8b74a9872b0b36d4c23b3ceba0ef7a3480370d78c5e8843e7",
           "size": 707
-        },
-        {
-          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_fud.plist",
-          "type": "file",
-          "git_mode": "100644",
-          "git_blob": "49a53a9df83fe591f2da4cfa9bf91b030a1ace5c",
-          "sha256": "c3a7a987b0bcc52fac1c9f5b6fcb6974ad68539c579311e7f9da140c9d9b04c5",
-          "size": 716
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_gamecontrollerd.plist",
@@ -685,6 +765,22 @@
           "size": 556
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_mds_stores.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b3e9c39f64483d0786887f3a2d1bfd533f1a4eb4",
+          "sha256": "47e674c319b70c7cb14708104a3ad4b8f89d26f25efca873148548c9ba385f68",
+          "size": 736
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_mmaintenanced.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "ccfb6e51d9c4c8e337159320fd1743415850fcec",
+          "sha256": "4d749b39ed6d04985e0804b6a998ed43f985d925aade6e813cb8ff6176ff54ee",
+          "size": 728
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_mobileasset.plist",
           "type": "file",
           "git_mode": "100644",
@@ -693,12 +789,36 @@
           "size": 549
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_mobilegestalthelper.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6208a8711a31319abbfa644b068b5f0fa777a69a",
+          "sha256": "6be5812ff272a03e0b6dfaf63b554b3d86f4bbbbfd1f9c9a7f21532a2156c039",
+          "size": 560
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_modelmanagerd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a80b2f77b1578c0dd6c40c0acb637f5b8bedd098",
+          "sha256": "6104aa350f476c3591fa659d5653d57e476ad2c46aadd8a778db69b695dc16e9",
+          "size": 719
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_mysql.plist",
           "type": "file",
           "git_mode": "100644",
           "git_blob": "988555ea35c4fc1ec523aa1a0d12bb5a1631030e",
           "sha256": "492f81d566d77e02e9c468a53d80055d487a33e4efccbdcd41a997f83609a130",
           "size": 571
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_naturallanguaged.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "468be88d0356954d083eaf3b12ffbfc879ae6c3c",
+          "sha256": "90dbb9c28d58018520958ded304dacbffc2c228df43298cc9457ec67101ac6a1",
+          "size": 737
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_nearbyd.plist",
@@ -731,6 +851,22 @@
           "git_blob": "5e13a688057ae8968f4425f9b050f1512e340b0d",
           "sha256": "cf80bbd07e0479a3f04005f1b31f433a0e7b563517b8e4c6bf206c4aa5969533",
           "size": 554
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_neuralengine.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "19c6c820339787e987d5c968b1a7229d68a48084",
+          "sha256": "0b8e656d1f1113d999e0aca7802414dbfc83d5d78af8b6904aa061c7ce5d45cb",
+          "size": 730
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_notification_proxy.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "db84b027f484aa08ed83780013456e1d3f09411e",
+          "sha256": "ea802b1dfc79923975a9914255d9bbb9f92b04e036d3a89698fd1b7fbee95f2a",
+          "size": 558
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_nsurlsessiond.plist",
@@ -805,6 +941,14 @@
           "size": 752
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_reportsystemmemory.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "0301cd20295c5f079dbbc15e6bb48bbf45878dbe",
+          "sha256": "0dd1f6dbc54e4b6aa16004537e76f47f7d4ac540a382faea78fe0346d20d6c44",
+          "size": 734
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_rmd.plist",
           "type": "file",
           "git_mode": "100644",
@@ -845,12 +989,28 @@
           "size": 589
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_sntpd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "429c00b69ab371980f751ea017fd7de8314f4cc3",
+          "sha256": "00c2d7e5a4abad8bb60a20f1335c0e3457d0da02d1034a8b9f853d8347cffe8b",
+          "size": 799
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_softwareupdate.plist",
           "type": "file",
           "git_mode": "100644",
           "git_blob": "11ae1e3c23aabdcb244058e5943e418b629898e9",
           "sha256": "ccfe8321c91cff0c161588fb5757977ab8cb1d16582ef3736432db04246e9e6a",
           "size": 740
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_spinandd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a245fe8b0cc9ed9fa93d296deb193444ff9f942d",
+          "sha256": "3f85439de642534e128ddf3dc854e96fa77e27e78fdd15310ef7f0ab58615ebd",
+          "size": 710
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_spotlight.plist",
@@ -877,6 +1037,22 @@
           "size": 542
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_swtransparencyd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "c487e0a85b6b6e386554ad884df4bd392d379312",
+          "sha256": "ee893e4cadca94f9a8d8b7b872ffbb90412980afd00d97a6e6bb5ce5263e9cd4",
+          "size": 740
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_systemstatusd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2a2390e8cf9feb31458cc3d583ac829cc67f262f",
+          "sha256": "f3130bd1ba5a89c1447f0e1e8058f5fd9b714c274e3827e99ef3ca6f67538f0d",
+          "size": 727
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_taskgated.plist",
           "type": "file",
           "git_mode": "100644",
@@ -891,6 +1067,14 @@
           "git_blob": "41a700a152df98f5c9d44dd32947b573f950d906",
           "sha256": "efe4130daceb455e22d3ff436b08a1e25395b0ad628df0b64bc82dc1f87e32c4",
           "size": 742
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_terminusd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "52b41cfbad9e7ab4d33dca7e65e0e44871fb791a",
+          "sha256": "8fe5f06b58a6e4b52321cbf74ea2ae3877514b654a4999382fecfc83fae7bae4",
+          "size": 548
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/_timed.plist",
@@ -1056,9 +1240,9 @@
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/certusers.plist",
           "type": "file",
           "git_mode": "100644",
-          "git_blob": "e9e5dbf9c604ca6254b41729086e591d7db1226b",
-          "sha256": "b7a23e657ac5aff33818490ca112638564bb5daada650913f9c7d23e169c83c2",
-          "size": 1134
+          "git_blob": "f6b6353a9b7c39459c35c813ad0d7da430bcdb22",
+          "sha256": "6c3cdc3bb6ea8b5a5127a3b136d803adef71d7faa29c3111059d18ef635829bd",
+          "size": 1205
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/groups/com.apple.access_disabled.plist",
@@ -1317,6 +1501,14 @@
           "type": "directory"
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_accessoryupdater.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "1ac3a19c2be97de428584e42463edb616244afa6",
+          "sha256": "9ce409d2f1e3e823d35b178e6a5cb9db22d662a352f8e05b79d74afc03186239",
+          "size": 770
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_amavisd.plist",
           "type": "file",
           "git_mode": "100644",
@@ -1331,6 +1523,14 @@
           "git_blob": "681d2c05c78f2e8764d2ac740a1c5c7b1a1b89cf",
           "sha256": "7c83c002992022adaa2a4d9f7ddb69d7780a6f5d941f009ff5de4da058b2457a",
           "size": 760
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_aonsensed.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "76c879817eb9bcb2691d5c1ca84e90a1014a30a8",
+          "sha256": "699b67fc1aa653c8402a0acd9608def4fd0e84c2721c888c391686b1773dfdcc",
+          "size": 755
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_appinstalld.plist",
@@ -1413,12 +1613,44 @@
           "size": 772
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_audiomxd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e67af7cd15abd09652dc644936466eb3a2989c56",
+          "sha256": "3df6486eb93fcfff8661e31d594f0a1b5cef79c82f1d2a46056e430cbe00d920",
+          "size": 763
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_avbdeviced.plist",
           "type": "file",
           "git_mode": "100644",
           "git_blob": "c08c75b04fef70d80f07c7ab76755ba38f360183",
           "sha256": "a5f665f222e261c0181122b07963026373597edf1be72dcf31c9d92b36b3f17a",
           "size": 761
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_avphidbridge.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "13211040f4727e80c687e00985deb4f3f87e916f",
+          "sha256": "cd2bcdd92d685cbab7062773f2be7c7e74a22ac4f77adfc3a19ed4557fb74880",
+          "size": 762
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_backgroundassets.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "14f9abbbed2492f46791723c89ca0c01733a5f91",
+          "sha256": "faa29498b265e555722c02604e1de7e755386140b9d9435a5d08d35150dbd43f",
+          "size": 758
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_biome.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "2e3d822a3abd6a4811421eabbad985d0e0a000b7",
+          "sha256": "efbf161fa6592f15e423133b0c0f353b78cc3f8a40152e9975b2163fd0ace3d3",
+          "size": 730
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_calendar.plist",
@@ -1480,17 +1712,25 @@
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_coreml.plist",
           "type": "file",
           "git_mode": "100644",
-          "git_blob": "e71e0d7b06ba4e99b439e58168d05dbb45ce14ef",
-          "sha256": "f791bc98585dd16b7dad9cf434989014d23f542ef9acdba22eac140dd5ad01ba",
-          "size": 738
+          "git_blob": "4b1e430cef3dae051af2c268706234b4587ff5bf",
+          "sha256": "a889ba1e11689e42b0871bcacc2cedab1d9d79735574fe39e8bcd74ea10c763f",
+          "size": 742
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_corespeechd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "188bff31a6bfeef4a90ecbbad2364403a5d7b90c",
+          "sha256": "73bdeb1ab98d1905a8e6bc6d7b9b753498e034849053e642ce882072b10c9d05",
+          "size": 747
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_ctkd.plist",
           "type": "file",
           "git_mode": "100644",
-          "git_blob": "30e977082f1d99c5e3d044f054b089f6762825fb",
-          "sha256": "127eed7d40e1f93cb69b3c6227888aaa8e21df9c2bbed0f464241dba4278e42d",
-          "size": 742
+          "git_blob": "4d9b846b89e8f8733753eab3e465780c809bc73e",
+          "sha256": "e07037ba5468fd10d09c051bedf30857b07a898ea55dd5bec7edcb95cae2b68d",
+          "size": 744
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_cvmsroot.plist",
@@ -1515,6 +1755,14 @@
           "git_blob": "fc1ae3c35ff41c62f58983530cecc960ea552e1f",
           "sha256": "01ea13497b40d787623f90612bfceedef515f2a0a464f466e35d9437e6346400",
           "size": 775
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_darwindaemon.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "bc5a6fb0aa5556d81f47e1976a90ad3156ec44fd",
+          "sha256": "0fa6df8132c43c6e7a3ef0399fc1d640666fb5b3b0dc6941b5a833c040f21368",
+          "size": 752
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_datadetectors.plist",
@@ -1547,6 +1795,14 @@
           "git_blob": "1da6774df1a06ad534ebff323ab80a88a25b07aa",
           "sha256": "793659c37b7beeb5c3fb215f1a67d2ac87b49b9687ad43d4168bb304ad8e4562",
           "size": 750
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_diagnosticservicesd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "b9e1090da057ed45d1ceaa816f6b96dd365c0197",
+          "sha256": "03e8688b2b1c277ba2635e5d443f0cf978d85d7352dc4b2b6db69c8777b93036",
+          "size": 755
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_diskimagesiod.plist",
@@ -1605,6 +1861,14 @@
           "size": 735
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_eligibilityd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e613e13377bd330e9e2ab85e69440502b0f72e62",
+          "sha256": "fa0362c51058a0ec1a1297f9a7895b1bdb8a4737a0f794cf053e09d93bfa306e",
+          "size": 760
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_eppc.plist",
           "type": "file",
           "git_mode": "100644",
@@ -1635,14 +1899,6 @@
           "git_blob": "e88f03a8ce3b651130fafc4779de8b0141173395",
           "sha256": "9de2ec2c443e95658e4ed46ab2a6e72ff4d290aed6dfdba80783d409a7dd4f2f",
           "size": 751
-        },
-        {
-          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_fud.plist",
-          "type": "file",
-          "git_mode": "100644",
-          "git_blob": "54134694f9dd812154e8245ee50f86bab42c37a3",
-          "sha256": "392e35d029117d3d3389defc9c636b54493dca7c39bd0a5065214250c7961276",
-          "size": 742
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_gamecontrollerd.plist",
@@ -1861,6 +2117,22 @@
           "size": 750
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_mds_stores.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "032c3ee6020be5b0fbe85b89709bf2d547abbbae",
+          "sha256": "12853d8e3ceec0f883852c8450b0332709901d7f9dc5c007338f28bd250c94dc",
+          "size": 763
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_mmaintenanced.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "5c5a970b656786ee81deb170de5b4104553a1ace",
+          "sha256": "5763d6ebc872922146cffca852508abccf8def7b089560f97700de9901935330",
+          "size": 754
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_mobileasset.plist",
           "type": "file",
           "git_mode": "100644",
@@ -1869,12 +2141,36 @@
           "size": 741
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_mobilegestalthelper.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "cf65074bfef15fa7dae7ba1798cbd9419d56f7f5",
+          "sha256": "445853f356f3392b8374529720ebcefbe5fe5a9d702b916327ce9b50b2ec4a5d",
+          "size": 755
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_modelmanagerd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9be6a9e443ee6d46d8e40fd206a0f62ddff3ab7e",
+          "sha256": "b27b88a5e9608f0c959ced4ba39c6beebaaec7b2f82d62df36cd1c834d79e493",
+          "size": 754
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_mysql.plist",
           "type": "file",
           "git_mode": "100644",
           "git_blob": "9389dc423cb9b13f1d0b59fc7fa7f7e7c1f2b869",
           "sha256": "553096a7a4247cdd90fd624cf80613ddddcd13b1f62a20eaa4181fe168ff9765",
           "size": 766
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_naturallanguaged.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "d982dc69ec2d658b8704796b8428d3ad04f2eb91",
+          "sha256": "119f74f5c2c5b8c3f1fc234ccba5350acbe3faa551aff18bd0506a277bd098ff",
+          "size": 782
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_nearbyd.plist",
@@ -1907,6 +2203,22 @@
           "git_blob": "64b68da110bae8e15cf94a21b5d20f0bf79624b0",
           "sha256": "a5f991603ab585d568f695b1a13d6fb62700d157d8d7fc7315ea92922825d9d4",
           "size": 751
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_neuralengine.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "45c1ce8330001aa95f02c109aa6b676565dbb12e",
+          "sha256": "f7df335004fc1a1a18b19709c875d2518319078c70281d72cd39081d83a0d445",
+          "size": 756
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_notification_proxy.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "42f04120c0bf1c6fb11a98ab14def395deff4840",
+          "sha256": "f506d32884eab074cac2ce10847e1d5a678ce891e8e64b0fe436329f39ca0215",
+          "size": 753
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_nsurlsessiond.plist",
@@ -1965,6 +2277,14 @@
           "size": 787
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_reportsystemmemory.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "e9b883383c507f423f60145c4edeb722385e5dec",
+          "sha256": "84bc887f4e925c364e54dd9750fe4f51fe334ebed82732efbe0badc459e5d110",
+          "size": 753
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_rmd.plist",
           "type": "file",
           "git_mode": "100644",
@@ -2005,12 +2325,28 @@
           "size": 794
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_sntpd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "9417210cba54a668f0f48f6e62653879b59b004e",
+          "sha256": "19f31cfb64339bd47f7f5fc0f33781d55305e50aa6e7514bdb0aaba2d8008294",
+          "size": 740
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_softwareupdate.plist",
           "type": "file",
           "git_mode": "100644",
           "git_blob": "d1634db1b8dce32abd6cae89e9aaa0d13d77ee87",
           "sha256": "fc11c6f17747b8be4f7ff343696f449c2f372dc93516c109946f8299cbcab4aa",
           "size": 775
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_spinandd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "fe672ee08dea586aa9deb78b4eecc916eea5bd27",
+          "sha256": "63425406f092288fff056b3a5adc0bdc2308ba9608e302c0a1b20c67ae82087b",
+          "size": 739
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_spotlight.plist",
@@ -2037,6 +2373,22 @@
           "size": 737
         },
         {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_swtransparencyd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "eac23f45f8328d85d3161f2c1fcf5583a16bee98",
+          "sha256": "6769353a88ee3a8607fd5d51684ff8f52814950551a634714f7d06583653eb26",
+          "size": 775
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_systemstatusd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6ee2dfa37446010fd4de24b4ad5763acf7e31f36",
+          "sha256": "2f002f6f82c33aac6b57b4d9b0697a8144e7b695ed10f2b7135709b645659767",
+          "size": 751
+        },
+        {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_taskgated.plist",
           "type": "file",
           "git_mode": "100644",
@@ -2051,6 +2403,14 @@
           "git_blob": "1ea3f6772e72cc1e855c7fba668b764af25e3400",
           "sha256": "462e0b5dd17c12f8aaf7a20b2055bb9c79e1230114eab1a9e7fd7cff77647c52",
           "size": 783
+        },
+        {
+          "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_terminusd.plist",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "6da4ad2971d9dae78f699769dd5db8137d5b12d7",
+          "sha256": "076b81391b23fade9b3660bee310cda087d44579d60e8a3ac67e3a2be90cab90",
+          "size": 740
         },
         {
           "path": "Library/DirectoryServices/DefaultLocalDB/Default/users/_timed.plist",
@@ -2195,12 +2555,32 @@
           "git_blob": "bb576f054f78d836b95eab870be592ddd53397d5",
           "sha256": "7723e485ae6e3aade3ee9a91571999577becc1f9446c80d6e51d2b493c8d3f9e",
           "size": 844
+        },
+        {
+          "path": "Library/Templates",
+          "type": "directory"
+        },
+        {
+          "path": "Library/Templates/Data.symlink-patterns",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "59ee3200f4e2ecc371948e58241bbd602ca1e3f2",
+          "sha256": "c83e5a9fd1a10be678b969006d91ef470dda9f7ec2fa5f1ebeadfa027176ff6d",
+          "size": 1874
+        },
+        {
+          "path": "Library/Templates/Makefile",
+          "type": "file",
+          "git_mode": "100644",
+          "git_blob": "a71942afd683619db2f6af41884993d1fc854865",
+          "sha256": "44c92c5d5469e1531e7bd801859e629b398df6cb9b35a9306de57e40feaba900",
+          "size": 281
         }
       ]
     },
     {
       "path": "usr",
-      "git_tree": "42b841bc8bba160f32ab0464a4b0415cf1adf9a9",
+      "git_tree": "41a9327618797992c4965176af2be53c25395622",
       "entries": [
         {
           "path": "",
@@ -2214,9 +2594,9 @@
           "path": "share/Makefile",
           "type": "file",
           "git_mode": "100644",
-          "git_blob": "bad02b6efa9e445a9c49fd7c5137dce688c3682a",
-          "sha256": "1f4540762b5caedae5c8af083f483ebe9b46b5e21d576ac81505c3564f5fbbde",
-          "size": 175
+          "git_blob": "7dc4fbed7c4be9ccd6db0de855341873c095fdb0",
+          "sha256": "e7a6baae9e81aa1a8e9ceb4e26858e1c2225b8a94f437069f1bedb56afaf126c",
+          "size": 214
         },
         {
           "path": "share/dict",
@@ -2266,9 +2646,9 @@
           "path": "share/dict/web2",
           "type": "file",
           "git_mode": "100644",
-          "git_blob": "4be557ed63be643afaf898197f7dcbabb37630f1",
-          "sha256": "69d1a74371b98676d3312727115b13fefaf57d561561b6ee347d13b1eea0d0c9",
-          "size": 2493109
+          "git_blob": "8bfe1bd09808cd4b8f88dadedc1ac697120e3c8d",
+          "sha256": "be41ad97963bf8dabedd5871d5d691596175269d540956b0f9965a885c2bbab9",
+          "size": 2493885
         },
         {
           "path": "share/dict/web2a",
@@ -2282,9 +2662,9 @@
           "path": "share/firmlinks",
           "type": "file",
           "git_mode": "100644",
-          "git_blob": "4aa171a0b4e1fbd9d3e7d0552b4577d147757db7",
-          "sha256": "2b51e462a3032df0ae5ef15ed03c22b161cb545aab62dbc69c37ff9277a9f1a0",
-          "size": 680
+          "git_blob": "4ad6aef686a6c45657f588714ff25f8936552d65",
+          "sha256": "bc50f9530f2136668bc8e8327fbe68d548229f10454ce66b06ac87db9726978b",
+          "size": 689
         },
         {
           "path": "share/man",
@@ -2414,9 +2794,9 @@
           "path": "share/man/man7/hier.7",
           "type": "file",
           "git_mode": "100644",
-          "git_blob": "59bb04368a12852c7581721fabbaa1f329530cc4",
-          "sha256": "7d805bc22eeb76091a294b6f962acf1c56b40daf1da5fe95c2c3995e39d3ebef",
-          "size": 5653
+          "git_blob": "dfea4601307f797df04fa1247f189b9e334ff340",
+          "sha256": "585ca72b72348f7f292476298aa9f208381a410671b3913479a41284e65f41ff",
+          "size": 5573
         },
         {
           "path": "share/man/man7/hostname.7",
@@ -2446,9 +2826,9 @@
           "path": "share/man/man7/operator.7",
           "type": "file",
           "git_mode": "100644",
-          "git_blob": "dbe6976f66c329ff0369c9a4ece111750450c765",
-          "sha256": "3bed56387ea6d0ce5bd69afcc1e061e39a263b424fdb310d1fdd71779dea29ea",
-          "size": 2737
+          "git_blob": "6178a70e72b535ec7422afad0e92676e3b4b84a1",
+          "sha256": "3332be398aee6d7262a1edd3e9e1e5f89e04ed6f932a18ab72434edef4723797",
+          "size": 2741
         },
         {
           "path": "share/man/man8",
@@ -2542,9 +2922,9 @@
           "path": "share/misc/operator",
           "type": "file",
           "git_mode": "100644",
-          "git_blob": "003c436d055fcf236eb7d8b7c183ec291ca1c5b3",
-          "sha256": "d8fdf8729784dfefc0ca8ee8f26b1d0e6b8c62851ead1c39f83cdc78bb91c6ae",
-          "size": 425
+          "git_blob": "0a6ca705ea2017dbd6b3456780cbc813a94a49c1",
+          "sha256": "52e38a1ac4c42b6e73060e274bf02d02b74d647f977eca768d0bd9590335a492",
+          "size": 427
         },
         {
           "path": "share/sandbox",
@@ -2590,17 +2970,17 @@
       "path": "README.md",
       "type": "file",
       "git_mode": "100644",
-      "git_blob": "fead6865966d5817ab9430c24d9470b4e9ccc21e",
-      "sha256": "c0a2c9ae9309c94c1c0968c422ea2412784112f26cbfff42af7658c11425d53f",
+      "git_blob": "89e954ce9ec53f6b31e85a259d6cb20df4626b51",
+      "sha256": "d87508c66ae7b6c65f409f1a5e36471d75c5bdcd0e59bdd53564d8a4c01ff1b5",
       "size": 439
     },
     {
       "path": "hierarchy.osx",
       "type": "file",
       "git_mode": "100644",
-      "git_blob": "081219fdc8be5b54dba553643add96a5f2c40fcc",
-      "sha256": "0c3224094aa1a1a087e838e09101220fc412412969b11f153de1e77763962f36",
-      "size": 5626
+      "git_blob": "4b322bc4dbf32757512b9ee52c29eade87d55972",
+      "sha256": "d1c6c3f51c6ede8e562998a6b6b3d755642492437138ec13ad9d2c4f88553da1",
+      "size": 6164
     }
   ],
   "outputs": [
@@ -2700,6 +3080,12 @@
       "mode": "0700"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_accessoryupdater.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_accessoryupdater.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_amavisd.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_amavisd.plist",
@@ -2715,6 +3101,12 @@
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_analyticsusers.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_analyticsusers.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_aonsensed.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_aonsensed.plist",
       "mode": "0600"
     },
     {
@@ -2784,6 +3176,30 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_audiomxd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_audiomxd.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_avphidbridge.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_avphidbridge.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_backgroundassets.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_backgroundassets.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_biome.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_biome.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_calendar.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_calendar.plist",
@@ -2832,6 +3248,12 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_corespeechd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_corespeechd.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_ctkd.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_ctkd.plist",
@@ -2847,6 +3269,12 @@
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_cvs.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_cvs.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_darwindaemon.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_darwindaemon.plist",
       "mode": "0600"
     },
     {
@@ -2886,6 +3314,12 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_diagnosticservicesd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_diagnosticservicesd.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_diskimagesiod.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_diskimagesiod.plist",
@@ -2910,9 +3344,21 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_dpaudio.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_dpaudio.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_driverkit.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_driverkit.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_eligibilityd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_eligibilityd.plist",
       "mode": "0600"
     },
     {
@@ -2931,12 +3377,6 @@
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_fpsd.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_fpsd.plist",
-      "mode": "0600"
-    },
-    {
-      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_fud.plist",
-      "type": "file",
-      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_fud.plist",
       "mode": "0600"
     },
     {
@@ -3072,15 +3512,45 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_mds_stores.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_mds_stores.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_mmaintenanced.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_mmaintenanced.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_mobileasset.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_mobileasset.plist",
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_mobilegestalthelper.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_mobilegestalthelper.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_modelmanagerd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_modelmanagerd.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_mysql.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_mysql.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_naturallanguaged.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_naturallanguaged.plist",
       "mode": "0600"
     },
     {
@@ -3105,6 +3575,18 @@
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_networkd.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_networkd.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_neuralengine.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_neuralengine.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_notification_proxy.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_notification_proxy.plist",
       "mode": "0600"
     },
     {
@@ -3162,6 +3644,12 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_reportsystemmemory.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_reportsystemmemory.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_rmd.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_rmd.plist",
@@ -3192,9 +3680,21 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_sntpd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_sntpd.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_softwareupdate.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_softwareupdate.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_spinandd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_spinandd.plist",
       "mode": "0600"
     },
     {
@@ -3216,6 +3716,18 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_swtransparencyd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_swtransparencyd.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_systemstatusd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_systemstatusd.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_taskgated.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_taskgated.plist",
@@ -3225,6 +3737,12 @@
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_teamsserver.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_teamsserver.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_terminusd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/groups/_terminusd.plist",
       "mode": "0600"
     },
     {
@@ -3544,6 +4062,12 @@
       "mode": "0700"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_accessoryupdater.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_accessoryupdater.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_amavisd.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_amavisd.plist",
@@ -3553,6 +4077,12 @@
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_analyticsd.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_analyticsd.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_aonsensed.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_aonsensed.plist",
       "mode": "0600"
     },
     {
@@ -3616,9 +4146,33 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_audiomxd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_audiomxd.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_avbdeviced.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_avbdeviced.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_avphidbridge.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_avphidbridge.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_backgroundassets.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_backgroundassets.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_biome.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_biome.plist",
       "mode": "0600"
     },
     {
@@ -3670,6 +4224,12 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_corespeechd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_corespeechd.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_ctkd.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_ctkd.plist",
@@ -3694,6 +4254,12 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_darwindaemon.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_darwindaemon.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_datadetectors.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_datadetectors.plist",
@@ -3715,6 +4281,12 @@
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_devicemgr.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_devicemgr.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_diagnosticservicesd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_diagnosticservicesd.plist",
       "mode": "0600"
     },
     {
@@ -3760,6 +4332,12 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_eligibilityd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_eligibilityd.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_eppc.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_eppc.plist",
@@ -3781,12 +4359,6 @@
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_ftp.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_ftp.plist",
-      "mode": "0600"
-    },
-    {
-      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_fud.plist",
-      "type": "file",
-      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_fud.plist",
       "mode": "0600"
     },
     {
@@ -3952,15 +4524,45 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_mds_stores.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_mds_stores.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_mmaintenanced.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_mmaintenanced.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_mobileasset.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_mobileasset.plist",
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_mobilegestalthelper.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_mobilegestalthelper.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_modelmanagerd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_modelmanagerd.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_mysql.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_mysql.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_naturallanguaged.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_naturallanguaged.plist",
       "mode": "0600"
     },
     {
@@ -3985,6 +4587,18 @@
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_networkd.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_networkd.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_neuralengine.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_neuralengine.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_notification_proxy.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_notification_proxy.plist",
       "mode": "0600"
     },
     {
@@ -4030,6 +4644,12 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_reportsystemmemory.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_reportsystemmemory.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_rmd.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_rmd.plist",
@@ -4060,9 +4680,21 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_sntpd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_sntpd.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_softwareupdate.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_softwareupdate.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_spinandd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_spinandd.plist",
       "mode": "0600"
     },
     {
@@ -4084,6 +4716,18 @@
       "mode": "0600"
     },
     {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_swtransparencyd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_swtransparencyd.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_systemstatusd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_systemstatusd.plist",
+      "mode": "0600"
+    },
+    {
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_taskgated.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_taskgated.plist",
@@ -4093,6 +4737,12 @@
       "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_teamsserver.plist",
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_teamsserver.plist",
+      "mode": "0600"
+    },
+    {
+      "path": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_terminusd.plist",
+      "type": "file",
+      "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/_terminusd.plist",
       "mode": "0600"
     },
     {
@@ -4202,6 +4852,15 @@
       "type": "file",
       "source": "System/Library/DirectoryServices/DefaultLocalDB/Default/users/root.plist",
       "mode": "0600"
+    },
+    {
+      "path": "System/Library/Templates",
+      "type": "directory"
+    },
+    {
+      "path": "System/Library/Templates/Data.symlink-patterns",
+      "type": "file",
+      "source": "System/Library/Templates/Data.symlink-patterns"
     },
     {
       "path": "usr/share/dict",
@@ -4387,6 +5046,7 @@
     "System/Library/DirectoryServices/DefaultLocalDB/Default/Makefile",
     "System/Library/DirectoryServices/DefaultLocalDB/Default/groups.py",
     "System/Library/DirectoryServices/DefaultLocalDB/Default/users.py",
+    "System/Library/Templates/Makefile",
     "usr/share/Makefile",
     "usr/share/dict/Makefile",
     "usr/share/firmlinks",

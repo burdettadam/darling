@@ -3,7 +3,7 @@
   "kind": "darling-resource-source-inventory",
   "family": "pcre-manuals",
   "source_repository": "https://github.com/darlinghq/darling-pcre.git",
-  "source_commit": "6f67e33869a2b08da9465034c41e64e16fc7faf9",
+  "source_commit": "57553a9d98bff1711a8e9a450379879b737b4044",
   "policy": {
     "directory": {
       "uid": 0,
