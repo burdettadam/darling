@@ -550,6 +550,13 @@ def stage_program(checkout, source, stage, build, work, output, commands, commit
             contract.read_regular(bundle / contract.CONFIG_EXAMPLE, 8192) ==
             contract.read_regular(HERE / contract.CONFIG_EXAMPLE, 8192), 'inspected runtime or example changed')
     record['installation'] = verify_cli_install(prefix, build, evidence, manifest)
+    if sudo_version:
+        # Reuse the inspected stage before discarding the hosted build. The
+        # rehearsal operates only on temporary copies, never the VM runtime.
+        commands.run('sudo-rehearsal', [sys.executable, '-I', '-B', recipe / 'delivery.py',
+            'rehearse-files', '--stage', resources], timeout=120)
+        rehearsal = contract.read_regular(work / 'sudo-rehearsal.log', 4096)
+        print('Host file rehearsal: ' + json.dumps(json.loads(rehearsal), sort_keys=True), flush=True)
     write_raw(output / 'images' / contract.REPLACEMENT_IMAGE, program, contract.MAX_FILE)
     tree.rename(output / 'runtime')
     (output / 'runtime' / contract.MLDR).chmod(0o755)

@@ -160,6 +160,12 @@ resolved within their guest tree. Missing libraries, malformed metadata and
 unresolved contextual load paths remain failures. This conservative inspector
 requires every declared dylib dependency, including weak loads, to be present.
 
+The system layout requires signing records for sudo, visudo and the dynamically
+loaded sudoers policy bundle. Inspection follows the bundle's direct PAM load
+through the same guest library checks as the executable dependencies. The
+managed version benchmark also runs the file rehearsal below on that stage.
+Its host result leaves guest policy loading and authentication unqualified.
+
 Dependency inspection accepts a thin x86_64 image or selects exactly one x86_64
 slice from a universal image. Both byte orders and 32/64-bit fat architecture
 tables are supported, with a 128-entry inspection bound. Truncated tables,

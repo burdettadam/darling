@@ -173,6 +173,9 @@ class Delivery(unittest.TestCase):
             path.mkdir()
         for name in ('usr/bin/sudo', 'usr/sbin/visudo'):
             self.write(self.stage, name, image('/usr/lib/libSystem.B.dylib'))
+        pam = '/usr/lib/libpam.2.dylib'
+        self.write(self.runtime, pam[1:], image('/usr/lib/libSystem.B.dylib', kind=6, install_name=pam))
+        self.write(self.stage, 'usr/libexec/sudo/sudoers.so', image(pam, kind=8))
         (self.stage / 'usr/bin/sudo').chmod(0o4755)
         (self.stage / 'usr/bin/sudoedit').symlink_to('sudo')
         (self.stage / 'usr/sbin/visudo').chmod(0o755)
@@ -221,13 +224,15 @@ class Delivery(unittest.TestCase):
         path.chmod(mode)
         return path
 
-    def receipt(self, extra_images=()):
+    def receipt(self, extra_images=(), *, include_plugin=True):
         try:
             policy = pam_policy.expected_receipt(self.build / 'config.h')
         except ValueError:
             pass  # Invalid build settings must remain an inspection failure.
         else:
             (self.build / 'pam-policy.json').write_text(json.dumps(policy))
+        if include_plugin:
+            extra_images = (*extra_images, 'usr/libexec/sudo/sudoers.so')
         images = [{'path': name, 'sha256': delivery.digest(self.stage / name)}
                   for name in ('usr/bin/sudo', 'usr/sbin/visudo', *extra_images)]
         (self.build / 'signing-manifest.json').write_text(json.dumps({'images': images}))
@@ -246,6 +251,7 @@ class Delivery(unittest.TestCase):
         self.assertFalse(result['guest_execution'])
         self.assertFalse(result['replacement_qualified'])
         self.assertEqual(set(result['dependencies']), {'/usr/bin/sudo', '/usr/sbin/visudo',
+                                                       '/usr/libexec/sudo/sudoers.so', '/usr/lib/libpam.2.dylib',
                                                        '/usr/lib/libSystem.B.dylib', '/usr/lib/dyld'} |
                          {row[2] for row in pam_policy.STACK})
         self.assertEqual(result['dependencies']['/usr/bin/sudo']['dylinker'], '/usr/lib/dyld')
@@ -255,12 +261,25 @@ class Delivery(unittest.TestCase):
         self.assertEqual(result['production_pam']['configured_services'], ['sudo'])
         self.assertEqual(result['dependencies']['/usr/bin/sudo']['sha256'], delivery.digest(self.stage / 'usr/bin/sudo'))
 
+    def test_system_delivery_requires_signed_policy_bundle_with_pam(self):
+        plugin = 'usr/libexec/sudo/sudoers.so'
+        self.receipt(include_plugin=False)
+        with self.assertRaisesRegex(ValueError, 'sudoers.so'):
+            self.inspect()
+        (self.stage / plugin).unlink()
+        with self.assertRaisesRegex(ValueError, 'sudoers.so'):
+            self.inspect()
+        for raw in (image('/usr/lib/libpam.2.dylib'), image('/usr/lib/libSystem.B.dylib', kind=8)):
+            with self.subTest(raw=raw[:16]):
+                self.write(self.stage, plugin, raw)
+                self.receipt()
+                self.assertIn('Expected a PAM-linked sudoers bundle: /' + plugin, self.inspect()['blockers'])
+
     def test_runtime_module_modes_are_checked_independently_of_signed_bytes(self):
         plugin = 'usr/libexec/sudo/sudoers.so'
         archive = 'usr/libexec/sudo/sudoers.la'
-        self.write(self.stage, plugin, image('/usr/lib/libSystem.B.dylib', kind=8))
         self.write(self.stage, archive, b'library metadata')
-        self.receipt([plugin])
+        self.receipt()
         self.assertEqual(self.inspect()['blockers'], [])
         for name in (plugin, archive):
             with self.subTest(name=name):
@@ -735,7 +754,7 @@ class Delivery(unittest.TestCase):
 
     def test_missing_service_or_dependency_is_a_failure(self):
         for root, name in ((self.stage, 'etc/pam.d/sudo'), (self.runtime, 'usr/lib/pam/pam_opendirectory.so.2'),
-                           (self.runtime, 'usr/lib/libSystem.B.dylib')):
+                           (self.runtime, 'usr/lib/libpam.2.dylib'), (self.runtime, 'usr/lib/libSystem.B.dylib')):
             with self.subTest(name=name):
                 path = root / name
                 saved = path.read_bytes()

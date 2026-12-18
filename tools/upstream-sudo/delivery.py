@@ -26,7 +26,9 @@ import pam_policy
 from manifest import GUEST_LIBRARIES, SHELLSPAWN_PLIST, STARTUP_LIBRARIES, check_shellspawn_plist
 
 
-REQUIRED_FILES = ('usr/bin/sudo', 'usr/sbin/visudo', 'etc/sudoers', 'etc/sudo.conf')
+POLICY_PLUGIN = '/usr/libexec/sudo/sudoers.so'
+REQUIRED_IMAGES = ('usr/bin/sudo', 'usr/sbin/visudo', POLICY_PLUGIN[1:])
+REQUIRED_FILES = (*REQUIRED_IMAGES, 'etc/sudoers', 'etc/sudo.conf')
 DYLIB_COMMANDS = (0xC, 0x80000018, 0x8000001F, 0x80000023)
 LC_LOAD_DYLINKER, LC_ID_DYLINKER = 0xE, 0xF
 DYLD = '/usr/lib/dyld'
@@ -306,15 +308,17 @@ def inspect(stage, runtime, build, services):
         if files.get(name, {}).get('sha256') != image['sha256']:
             raise ValueError(f'Staged signed image differs from its build: {name}')
         pending.append('/' + name)
-    if not {'usr/bin/sudo', 'usr/sbin/visudo'}.issubset({image['path'] for image in images}):
-        raise ValueError('Signing receipt must include sudo and visudo')
+    signed_paths = {image['path'] for image in images}
+    missing = set(REQUIRED_IMAGES) - signed_paths
+    if missing:
+        raise ValueError('Signing receipt lacks required images: ' + ', '.join(sorted(missing)))
     staged_images = set()
     for name, value in files.items():
         if value['kind'] == 'file':
             with (stage / name).open('rb') as stream:
                 if stream.read(4) in MACHO_MAGICS:
                     staged_images.add(name)
-    if staged_images != {image['path'] for image in images}:
+    if staged_images != signed_paths:
         raise ValueError('Staged Mach-O image set differs from the signing receipt')
 
     roots = [('stage', stage), ('runtime', runtime)]
@@ -590,6 +594,9 @@ def inspect_dependencies(roots, names, blockers):
         try:
             label, path, resolved = virtual_file(roots, name)
             info = runtime_image(path.read_bytes(), name)
+            # sudo loads its policy dynamically, outside the executable's load commands.
+            if name == POLICY_PLUGIN and (info['filetype'] != 8 or '/usr/lib/libpam.2.dylib' not in info['loads']):
+                raise ValueError('Expected a PAM-linked sudoers bundle: ' + name)
             if name in GUEST_LIBRARIES or name in STARTUP_LIBRARIES or name == DYLD:
                 check_guest_identity(name, info)
             if name in STARTUP_LIBRARIES:
