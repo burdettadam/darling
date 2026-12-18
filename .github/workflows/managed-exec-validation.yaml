@@ -762,6 +762,38 @@ jobs:
                           summary.append(f'| {stage} | {seconds:.1f} |')
               except (OSError, ValueError):
                   pass
+          # The private preparation controller already measures each command.
+          # Expose the bounded timing projection, not cached image state or receipts.
+          prepare_report = vm / 'prepare-report.json'
+          if prepare_report.is_file() and not prepare_report.is_symlink() and prepare_report.stat().st_size <= 1024 * 1024:
+              try:
+                  value = json.loads(prepare_report.read_text())
+                  labels = {
+                      'rootfs-extract': 'Root filesystem extraction',
+                      'kernel-image-extract': 'Kernel extraction',
+                      'kernel-modules-extract': 'Kernel modules extraction',
+                      'apt-update': 'Guest package index refresh',
+                      'apt-install': 'Guest dependency installation',
+                      'depmod': 'Kernel module dependency scan',
+                      'dracut': 'Initramfs generation',
+                      'ext4-image': 'Fresh ext4 image assembly',
+                      'verify-ext4-feature': 'Ext4 feature validation',
+                      'remove-rootfs': 'Temporary root cleanup',
+                  }
+                  measured = []
+                  for row in value.get('commands', []) if isinstance(value, dict) else ():
+                      if not isinstance(row, dict):
+                          continue
+                      label, seconds = row.get('name'), row.get('duration_seconds')
+                      if isinstance(label, str) and label in labels and type(seconds) in (float, int) and 0 <= seconds <= 8100:
+                          measured.append((seconds, labels[label]))
+                  if measured:
+                      summary += ['', '### Fresh VM image preparation durations', '',
+                                  '| Operation | Seconds |', '| --- | ---: |']
+                      for seconds, label in sorted(measured, reverse=True):
+                          summary.append(f'| {label} | {seconds:.1f} |')
+              except (OSError, ValueError, TypeError):
+                  pass
           with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as summary_file:
               summary_file.write('\n'.join(summary) + '\n\n')
 

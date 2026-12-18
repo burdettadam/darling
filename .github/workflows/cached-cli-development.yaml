@@ -37,6 +37,10 @@ on:
         type: choice
         default: baseline
         options: [baseline, o1, o2, o2-lines]
+      git_seed:
+        description: Experiment with bounded, pin-verified top-level Git object packs
+        type: boolean
+        default: false
       lfs_cache:
         description: Reuse only verified LFS object bytes in development feedback (128 MiB maximum)
         type: boolean
@@ -90,6 +94,7 @@ jobs:
       BUILD_VARIANT: ${{ matrix.variant }}
       CACHE_REPLAY: ${{ ((github.event_name == 'workflow_dispatch' && inputs.replay_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cache-replay]'))) && 'true' || 'false' }}
       COMPILE_TUNING: ${{ github.event_name == 'workflow_dispatch' && inputs.compile_tuning || 'baseline' }}
+      GIT_SEED: ${{ github.event_name == 'workflow_dispatch' && inputs.git_seed && 'true' || 'false' }}
       LFS_CACHE: ${{ github.event_name == 'workflow_dispatch' && inputs.lfs_cache && 'true' || 'false' }}
       BUILD_JOBS: ${{ github.event_name == 'workflow_dispatch' && inputs.build_jobs || '4' }}
       LINK_JOBS: ${{ github.event_name == 'workflow_dispatch' && inputs.link_jobs || '0' }}
@@ -113,6 +118,7 @@ jobs:
             ContractTests.test_cached_cli_extended_development_scopes
           python3 -I -B tools/upstream-sudo/test-ci-target-closure.py
           python3 -I -B tools/upstream-sudo/test-ci-checkout.py
+          python3 -I -B tools/upstream-sudo/test-ci-git-seed.py
 
       - name: Reserve hosted runner space
         if: env.BUILD_SCOPE != 'contracts'
@@ -232,6 +238,16 @@ jobs:
           echo "seconds=$(( $(date +%s) - started ))" >> "$GITHUB_OUTPUT"
           printf 'Compiler cache matched key: %s\n' "${MATCHED_KEY:-none}"
 
+      - name: Restore optional pinned Git pack seed
+        if: env.GIT_SEED == 'true' && env.BUILD_SCOPE != 'contracts'
+        id: git_seed
+        uses: actions/cache/restore@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: ${{ runner.temp }}/cli-git-seed
+          key: cli-git-seed-v1-${{ runner.os }}-${{ hashFiles('.gitmodules') }}-${{ github.sha }}
+          restore-keys: |
+            cli-git-seed-v1-${{ runner.os }}-${{ hashFiles('.gitmodules') }}-
+
       - name: Restore bounded development LFS objects
         if: env.LFS_CACHE == 'true' && env.BUILD_SCOPE != 'contracts'
         id: lfs_objects
@@ -263,6 +279,11 @@ jobs:
           source_started=$SECONDS
           checkout_started=$SECONDS
           python3 tools/configure-submodule-remotes.py
+          if [[ "$GIT_SEED" == true ]]; then
+            seed_started=$SECONDS
+            python3 -I -B tools/upstream-sudo/ci-git-seed.py restore "$RUNNER_TEMP/cli-git-seed"
+            printf 'Git seed validation and materialization seconds: %s\n' "$((SECONDS - seed_started))"
+          fi
           bash tools/upstream-sudo/ci-checkout-submodules.sh "$SOURCE_BATCH"
           git_checkout_seconds=$((SECONDS - checkout_started))
           printf 'Git checkout seconds: %s\n' "$git_checkout_seconds"
@@ -291,6 +312,28 @@ jobs:
               --inventory cmake/resource-source-inventories/system-resources.json \
               --source-root src/external/files --family system-resources --component system
           fi
+
+      - name: Generate bounded Git seed from fresh selected sources
+        if: env.GIT_SEED == 'true' && env.BUILD_SCOPE != 'contracts' && steps.git_seed.outputs.cache-matched-key == ''
+        id: git_seed_build
+        timeout-minutes: 4
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          started=$SECONDS
+          python3 -I -B tools/upstream-sudo/ci-git-seed.py save "$RUNNER_TEMP/cli-git-seed"
+          printf 'Git seed preparation seconds: %s\n' "$((SECONDS - started))"
+          if [[ -n "$(find "$RUNNER_TEMP/cli-git-seed" -maxdepth 1 -name '*.pack' -print -quit)" ]]; then
+            echo 'save=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save only bounded pinned Git packs
+        if: steps.git_seed_build.outputs.save == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
+        with:
+          path: ${{ runner.temp }}/cli-git-seed
+          key: ${{ steps.git_seed.outputs.cache-primary-key }}
 
       - name: Bound development LFS cache before saving
         if: env.LFS_CACHE == 'true' && env.BUILD_SCOPE != 'contracts' && steps.lfs_objects.outputs.cache-matched-key == ''
@@ -618,6 +661,7 @@ jobs:
             printf 'CMake generator: %s\n' "$BUILD_GENERATOR"
             printf 'Compiler tuning: %s\n' "$COMPILE_TUNING"
             printf 'Source LFS cache: %s\n' "$LFS_CACHE"
+            printf 'Pinned Git seed: %s\n' "$GIT_SEED"
             if [[ -f "$RUNNER_TEMP/cached-cli-build/git-module-kib" ]]; then cat "$RUNNER_TEMP/cached-cli-build/git-module-kib"; fi
             printf 'Dependency image seconds: %s\n' '${{ steps.image_time.outputs.seconds }}'
             printf 'CMake configure seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/configure-seconds")"

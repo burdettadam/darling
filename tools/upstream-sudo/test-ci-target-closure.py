@@ -64,6 +64,10 @@ class GraphTests(unittest.TestCase):
             self.assertIn(readiness, block)
         self.assertNotIn('COMPILE_TUNING', qualification)
         self.assertNotIn('cli-lfs-cache', qualification)
+        self.assertNotIn('cli-git-seed', qualification)
+        self.assertIn('ci-git-seed.py restore', cached)
+        self.assertIn('ci-git-seed.py save', cached)
+        self.assertIn('path: ${{ runner.temp }}/cli-git-seed', cached)
 
     def test_exact_feedback_targets(self):
         records = {'a': {'name': 'mldr'}, 'b': {'name': 'pam.2'},
