@@ -2155,6 +2155,44 @@ class CoreDependencyControls(unittest.TestCase):
     def inventory(self):
         return self.builder.compiled_inventory(self.checkout, self.build, {'files': self.files})
 
+    def ninja_fixture(self):
+        target = self.depfile.with_suffix('')
+        target.write_bytes(b'object')
+        row = {'directory': str(self.build), 'file': str(self.checkout / 'src/startup/mldr/mldr.c'),
+               'command': 'clang -c source.c -o ' + str(target.relative_to(self.build))}
+        skipped = {**row, 'output': 'not-built.o'}
+        (self.build / 'compile_commands.json').write_text(json.dumps([row, skipped]))
+        for name in ('build.ninja', 'CMakeFiles/rules.ninja', '.ninja_deps', '.ninja_log'):
+            path = self.build / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(name.encode())
+        self.depfile.write_text(f'caller.o: {self.inputs} generated.h\n')
+        (self.build / 'generated.h').write_text('Ninja working directory')
+        (self.build / 'lib/generated.h').write_text('wrong Make working directory')
+
+    def test_ninja_inventory_binds_actual_command_directory_and_graph(self):
+        self.ninja_fixture()
+        result = self.builder.compiled_inventory(self.checkout, self.build, {'files': self.files}, generator='ninja')
+        self.assertEqual(result['generated_inputs']['generated.h'], c.reference(b'Ninja working directory'))
+        self.assertNotIn('lib/generated.h', result['generated_inputs'])
+        self.assertIn('.ninja_deps', result['generated_inputs'])
+        custom = self.build / 'lib/custom.d'
+        custom.write_text(f'custom: {self.inputs}\n')
+        with mock.patch.dict(sys.modules, {self.builder.__name__: self.builder}):
+            parallel = self.builder.compiled_inventory(self.checkout, self.build, {'files': self.files},
+                                                       generator='ninja', jobs=4)
+        self.assertEqual(result['compiled_project_inputs'], parallel['compiled_project_inputs'])
+        self.assertIn('lib/custom.d', parallel['generated_inputs'])
+        custom.write_text('custom: generated.h\n')
+        with self.assertRaisesRegex(RuntimeError, 'unknown Ninja relative dependency working directory'):
+            self.builder.compiled_inventory(self.checkout, self.build, {'files': self.files}, generator='ninja')
+
+    def test_ninja_rejects_missing_built_depfile(self):
+        self.ninja_fixture()
+        self.depfile.unlink()
+        with self.assertRaisesRegex(ValueError, 'missing retained Ninja compiler depfile'):
+            self.builder.ninja_dependency_directories(self.build)
+
     def test_repository_inputs_bind_the_checkout_commit_and_tree(self):
         repo = self.checkout / 'nested repository'
         repo.mkdir()
