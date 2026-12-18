@@ -7,6 +7,9 @@ set(CarbonCore_SRCS
 	StringCompare.cpp
 	MacMemory.cpp
 	MacRecordHeap.c
+	Collections.cpp
+	LegacyText.cpp
+	MixedModeCallable.c
 	MacLocales.cpp
 	UnicodeUtilities.cpp
 	Script.cpp
@@ -15,6 +18,7 @@ set(CarbonCore_SRCS
 	CodeFragments.cpp
 	FileManager.cpp
 	FileManagerHFS.cpp
+	FileManagerVolumes.cpp
 	DateTimeUtils.cpp
 	DateTimeStrings.cpp
 	FixMath.cpp
