@@ -2629,7 +2629,9 @@ int main(int argc, char** argv) {
         output = (f.replacement_output(c.SUDO_CASE)[0] + '\n').encode()
         error = f.STREAM_STDERR + c.SUDO_DIAGNOSTIC
         self.receipt('version', output, error)
-        self.assertIn(b' policy_bundle=1 pam_service=1', output)
+        self.assertIn(b' policy_bundle=1 pam_service=1 stat_abis=2 hardlinks=1', output)
+        for marker in (b' stat_abis=2', b' hardlinks=1'):
+            self.receipt('version', output.replace(marker, b''), error, accepted=False)
         self.receipt('version', output.replace(b' pam_service=1', b''), error, accepted=False)
         self.receipt('version', output.replace(b' policy_bundle=1', b''), error, accepted=False)
         self.receipt('version', output, f.STREAM_STDERR, accepted=False)

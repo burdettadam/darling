@@ -1828,6 +1828,10 @@ static int replacement_failure(const char *step)
 #endif
 #if defined(DARLING_POLICY_VISUDO_PARSER) || defined(DARLING_POLICY_SUDO_VERSION) || defined(DARLING_POLICY_RETURNING_EXEC)
 #include <mach-o/loader.h>
+#ifdef DARLING_POLICY_SUDO_VERSION
+#include "legacy-stat.h"
+_Static_assert(sizeof(((struct stat *)0)->st_ino) == 8, "inode64 stat ABI required");
+#endif
 
 static int check_recorded_file(const char *path, uid_t uid, gid_t gid, mode_t mode,
         unsigned image_kind, struct stat *identity)
@@ -1846,6 +1850,11 @@ static int check_recorded_file(const char *path, uid_t uid, gid_t gid, mode_t mo
         failure = "recorded identity and ownership";
     } else if (!selected_attributes_match(path, file, &pathname))
         failure = "recorded file attributes";
+#ifdef DARLING_POLICY_SUDO_VERSION
+    else if (!legacy_stat_matches(path, file, pathname.st_dev, pathname.st_uid, pathname.st_gid,
+                pathname.st_mode, pathname.st_nlink, pathname.st_size))
+        failure = "legacy pathname and descriptor ownership";
+#endif
     if (!failure && image_kind) {
         struct mach_header_64 header;
         ssize_t count = pread(file, &header, sizeof(header), 0);
@@ -1919,6 +1928,23 @@ static int check_installed_paths(void)
 #ifdef DARLING_POLICY_SUDO_VERSION
 #include <dlfcn.h>
 #include <security/pam_appl.h>
+
+/* The two names are authored hard links. A third file has identical bytes
+ * and metadata but a distinct file identity. Never execute any of them. */
+static int check_link_ownership(struct stat *original)
+{
+    struct stat alias, independent;
+    if (check_recorded_file("/bin/task", 124, 457, 06755, 0, original) ||
+            check_recorded_file("/bin/task-alias", 124, 457, 06755, 0, &alias) ||
+            check_recorded_file("/bin/task-independent", 124, 457, 06755, 0, &independent))
+        return 1;
+    if (!same_selected_stat(original, &alias) || original->st_nlink != 2 ||
+            independent.st_ino == original->st_ino || independent.st_nlink != 1) {
+        errno = EIO;
+        return replacement_failure("hard link and independent file identity");
+    }
+    return 0;
+}
 
 static int reject_pam_prompt(int count, const struct pam_message **messages,
                              struct pam_response **responses, void *data)
@@ -2032,6 +2058,11 @@ static int ordinary_replacement_command(int closed_stderr)
     if (replacement_read(input, sizeof(input)) != 0 || memcmp(input, expected, sizeof(input)) != 0)
         return replacement_failure("initial input");
 #ifdef DARLING_POLICY_ORDINARY_USER_EXEC
+#ifdef DARLING_POLICY_SUDO_VERSION
+    struct stat before_drop, after_drop;
+    if (check_link_ownership(&before_drop))
+        return 1;
+#endif
     if (getgroups(0, NULL) != 0 || setgid(504) != 0 || setuid(503) != 0 || !ordinary_user_identity())
         return replacement_failure("ordinary user identity before exec");
 #if defined(DARLING_POLICY_VISUDO_PARSER) || defined(DARLING_POLICY_SUDO_VERSION)
@@ -2039,6 +2070,12 @@ static int ordinary_replacement_command(int closed_stderr)
         return 1;
 #endif
 #ifdef DARLING_POLICY_SUDO_VERSION
+    if (check_link_ownership(&after_drop))
+        return 1;
+    if (!same_selected_stat(&before_drop, &after_drop)) {
+        errno = EIO;
+        return replacement_failure("ownership after identity change");
+    }
     if (check_policy_bundle() || check_pam_service())
         return 1;
     if (!ordinary_user_identity())
@@ -2051,7 +2088,7 @@ static int ordinary_replacement_command(int closed_stderr)
         errno = EIO;
         return replacement_failure("ordinary version image metadata");
     }
-    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=5 non_setid=1 policy_bundle=1 pam_service=1";
+    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=5 non_setid=1 policy_bundle=1 pam_service=1 stat_abis=2 hardlinks=1";
 #elif defined(DARLING_POLICY_VISUDO_PARSER)
     const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=5";
 #else

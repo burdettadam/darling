@@ -358,6 +358,7 @@ def source_names():
         'src/startup/mldr/initial_image.h', 'src/startup/mldr/CMakeLists.txt',
         'tests/mldr/initial_image.c', 'tests/mldr/exec_image.c',
         'tests/mldr/run-exec-transition.py', 'tools/upstream-sudo/policy/command.c',
+        'tools/upstream-sudo/policy/legacy-stat.c', 'tools/upstream-sudo/policy/legacy-stat.h',
         'tools/upstream-sudo/darling-clang',
         'tools/upstream-sudo/composefs-backing/recover-server.py',
         'tools/upstream-sudo/composefs-backing/recover-selection.py',

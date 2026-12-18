@@ -876,7 +876,7 @@ def main():
         commands.run('policy-caller', [checkout / 'tools/upstream-sudo/darling-clang', '-Wall', '-Wextra', '-Werror',
             *caller_defines,
             checkout / 'tools/upstream-sudo/policy/command.c', '-Wl,-syslibroot,' + str(stage / 'usr/libexec/darling'),
-            *(['-lpam'] if version else []), '-o', unsigned], environment=probe_environment, timeout=120)
+            *([checkout / 'tools/upstream-sudo/policy/legacy-stat.c', '-lpam'] if version else []), '-o', unsigned], environment=probe_environment, timeout=120)
         raw = contract.read_regular(unsigned)
         require(macho_sections(raw)[0] is None, 'unsigned control unexpectedly carries a code signature')
         signed = output / 'images/signed'; shutil.copyfile(unsigned, signed)
