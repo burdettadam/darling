@@ -250,8 +250,13 @@ def download_families(work, commands, pins, families):
     require(pins.get('format') == 1, 'VM artifact pin format differs')
     downloads = work / 'downloads'
     downloads.mkdir(mode=0o700)
-    results = {}
-    for family in families:
+    families = tuple(families)
+    require(len(families) == len(set(families)) and all(
+        family in ('kernel', 'rootfs') for family in families), 'invalid VM download families')
+    names = [item['name'] for family in families for item in pins[family]['artifacts']]
+    require(len(names) == len(set(names)), 'duplicate VM download destination across families')
+
+    def fetch_family(family):
         contract = pins[family]
         fingerprint = contract['signer_fingerprint']
         require(re.fullmatch('[0-9A-F]{40}', fingerprint) is not None, 'invalid upstream signer pin')
@@ -287,10 +292,13 @@ def download_families(work, commands, pins, families):
                 'upstream manifest lacks the expected valid signature')
         checksums = read_file(manifest).decode('utf-8').splitlines()
         artifacts = download_artifacts(commands, downloads, contract['artifacts'], checksums)
-        results[family] = {'signer_fingerprint': fingerprint,
-                           'manifest_sha256': file_digest(manifest),
-                           'signature_sha256': file_digest(signature), 'artifacts': artifacts}
-    return results
+        return family, {'signer_fingerprint': fingerprint,
+                        'manifest_sha256': file_digest(manifest),
+                        'signature_sha256': file_digest(signature), 'artifacts': artifacts}
+
+    # Homes and artifact names are disjoint; join all workers even on failure.
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        return dict(pool.map(fetch_family, families))
 
 
 def verify_preparation(work, report, contract):
