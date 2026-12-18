@@ -1300,7 +1300,14 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
             const auto streamDeadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
             while (!streams.outputEof || !streams.errorEof) {
                 streams.drain();
-                require(std::chrono::steady_clock::now() < streamDeadline, "final stream closure exposes EOF");
+                if (std::chrono::steady_clock::now() >= streamDeadline) {
+                    const auto outputTail = streams.output.substr(streams.output.size() > 256 ? streams.output.size() - 256 : 0);
+                    const auto errorTail = streams.error.substr(streams.error.size() > 256 ? streams.error.size() - 256 : 0);
+                    fprintf(stderr, "final stream state: output_eof=%d error_eof=%d output_tail=%.*s error_tail=%.*s\n",
+                        int(streams.outputEof), int(streams.errorEof), int(outputTail.size()), outputTail.c_str(),
+                        int(errorTail.size()), errorTail.c_str());
+                    require(false, "final stream closure exposes EOF");
+                }
                 std::this_thread::yield();
             }
         }
