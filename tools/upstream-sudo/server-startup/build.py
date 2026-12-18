@@ -186,7 +186,9 @@ def compile_equivalence(checkout, build, *, initial_macho=False, shared_objects=
         require(len(owners) == 1 and output.is_relative_to(build), 'native target object escapes build')
         target = owners[0]
         source = (directory / row['file']).resolve()
-        require(source.is_relative_to(checkout) and source.suffix == '.cpp',
+        relative_source = str(source.relative_to(checkout)) if source.is_relative_to(checkout) else ''
+        c_source = relative_source == 'src/external/darlingserver/rpc/rpc-ring-memory.c'
+        require(source.is_relative_to(checkout) and (source.suffix == '.cpp' or c_source),
                 'unexpected native Server translation unit')
         require(arguments.count('-c') == 1 and arguments.index('-c') + 1 < len(arguments) and
                 Path(arguments[arguments.index('-c') + 1]).is_absolute() and
@@ -230,7 +232,15 @@ def compile_equivalence(checkout, build, *, initial_macho=False, shared_objects=
             index = args.index('-c') + 1
             return args[:index] + args[index + 1:]
         for key, args in common.items():
-            require(options(args) == options(production[main]), 'shared Server options differ: ' + key)
+            if key == server + 'rpc/rpc-ring-memory.c':
+                # C and C++ use distinct compilers and language standards, while
+                # their definitions, include order and other options must agree.
+                def common_options(words):
+                    return [word for word in options(words)[1:] if not word.startswith('-std=')]
+                require(common_options(args) == common_options(production[main]),
+                        'shared Server options differ: ' + key)
+            else:
+                require(options(args) == options(production[main]), 'shared Server options differ: ' + key)
         for name, units in commands.items():
             require(len(units) == 1 and not set(units).intersection(common), 'unexpected private Server sources')
             cwd = build / server if name == 'darlingserver' else build

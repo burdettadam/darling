@@ -413,6 +413,30 @@ class CompileCommands(unittest.TestCase):
         self.assertEqual(result['shared_sources'], 1)
         self.assertEqual(result['production_sources'], 2)
 
+    def test_known_c_ring_source_keeps_exact_membership_and_flags(self):
+        rows = copy.deepcopy(self.rows)
+        server = self.root / 'src/external/darlingserver'
+        source = server / 'rpc/rpc-ring-memory.c'
+        for target in ('darlingserver', 'server-startup-test'):
+            template = next(row for row in rows if target + '.dir' in row['arguments'][row['arguments'].index('-o') + 1]
+                            and row['file'].endswith('/src/server.cpp'))
+            row = copy.deepcopy(template)
+            row['file'] = str(source)
+            row['arguments'][0] = '/usr/bin/cc'
+            row['arguments'][row['arguments'].index('-std=c++17')] = '-std=c11'
+            row['arguments'][-1] = str(source)
+            rows.append(row)
+        self.assertEqual(self.verify(rows)['shared_sources'], 2)
+        bad_source = copy.deepcopy(rows)
+        bad_source[-1]['file'] = str(server / 'rpc/unreviewed.c')
+        bad_source[-1]['arguments'][-1] = bad_source[-1]['file']
+        with self.assertRaisesRegex(RuntimeError, 'unexpected native Server translation unit'):
+            self.verify(bad_source)
+        bad_flags = copy.deepcopy(rows)
+        bad_flags[-1]['arguments'].insert(1, '-DOTHER')
+        with self.assertRaisesRegex(RuntimeError, 'compiler options differ'):
+            self.verify(bad_flags)
+
     def test_definition_compiler_and_language_changes_refused(self):
         for old, new in (('-DDSERVER_SINGLE_THREADED=1', '-DDSERVER_SINGLE_THREADED=0'),
                          ('-DDARLING', '-DOTHER'), ('/usr/bin/c++', '/usr/bin/other-c++'),
@@ -469,7 +493,7 @@ class CMakeScopeModel(unittest.TestCase):
         self.assertIsNotNone(self.cmake, 'CMake is required; set CMAKE to its absolute path if needed')
         self.assertIsNotNone(self.compiler, 'G++ is required for the CMake scope model')
         write(self.root / 'CMakeLists.txt', '''cmake_minimum_required(VERSION 3.20)
-project(native_scope_model CXX)
+project(native_scope_model C CXX)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_compile_definitions(ROOT_DEFINITION=1)
 add_compile_options(-DROOT_OPTION=1)
@@ -554,8 +578,11 @@ int shared() { return 0; }
         model = self.root / 'CMakeLists.txt'
         entry = self.root / 'tools/upstream-sudo/initial-macho/initial_macho_test.cpp'
         write(entry, 'int shared(); int main() { return shared(); }\n')
+        write(self.root / 'src/external/darlingserver/rpc/rpc-ring-memory.c',
+              'int ring_memory(void) { return 0; }\n')
         write(model, model.read_text() + """
-share_native_sources(darlingserver src/darlingserver.cpp src/external/darlingserver/src/shared.cpp)
+share_native_sources(darlingserver src/darlingserver.cpp
+    src/external/darlingserver/src/shared.cpp src/external/darlingserver/rpc/rpc-ring-memory.c)
 set_property(TARGET server-startup-test PROPERTY SOURCES
     src/external/darlingserver/tests/host/server_startup_test.cpp "$<TARGET_OBJECTS:server_common>")
 add_executable(initial-macho-test tools/upstream-sudo/initial-macho/initial_macho_test.cpp
@@ -567,6 +594,7 @@ add_server_startup_binaries()
         def verify():
             return build.compile_equivalence(self.root, directory, initial_macho=True, shared_objects=True)
         result = verify()
+        self.assertEqual(result['shared_sources'], 2)
         self.build_binaries(directory)
         self.assertTrue((directory / 'initial-macho-test').is_file())
         self.assertEqual(result, verify())
