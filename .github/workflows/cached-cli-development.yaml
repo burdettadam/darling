@@ -38,16 +38,23 @@ jobs:
       (github.event_name == 'workflow_dispatch' ||
        contains(github.event.head_commit.message, '[ci cached-cli]') ||
        contains(github.event.head_commit.message, '[ci cached-cli-direct]') ||
-       contains(github.event.head_commit.message, '[ci cached-cli-ninja]'))
+       contains(github.event.head_commit.message, '[ci cached-cli-ninja]') ||
+       contains(github.event.head_commit.message, '[ci benchmark-cli]'))
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci benchmark-cli]') && '[{"scope":"benchmark","generator":"make","variant":"full"},{"scope":"benchmark","generator":"ninja","variant":"full"},{"scope":"benchmark","generator":"make","variant":"reduced"}]' || '[{"scope":"","generator":"","variant":"full"}]') }}
+    name: cached-cli (${{ matrix.generator || 'selected' }}, ${{ matrix.variant }})
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 75
     env:
-      BUILD_SCOPE: ${{ github.event_name == 'workflow_dispatch' && inputs.scope || 'build' }}
+      BUILD_SCOPE: ${{ matrix.scope || github.event_name == 'workflow_dispatch' && inputs.scope || 'build' }}
       CACHE_MODE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.cache_mode == 'direct') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cached-cli-direct]'))) && 'direct' || 'preprocessed' }}
-      BUILD_GENERATOR: ${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cached-cli-ninja]'))) && 'ninja' || 'make' }}
+      BUILD_GENERATOR: ${{ matrix.generator || ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cached-cli-ninja]'))) && 'ninja' || 'make' }}
+      BUILD_VARIANT: ${{ matrix.variant }}
     concurrency:
-      group: cached-cli-${{ github.ref }}
+      group: cached-cli-${{ github.ref }}-${{ matrix.generator || 'selected' }}-${{ matrix.variant }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -96,7 +103,7 @@ jobs:
           push: false
           tags: darling-cached-cli:local
           cache-from: type=gha,scope=burdettie-cli-toolchain-amd64-v1
-          cache-to: type=gha,scope=burdettie-cli-toolchain-amd64-v1,mode=min,ignore-error=true
+          cache-to: ${{ env.BUILD_SCOPE != 'benchmark' && 'type=gha,scope=burdettie-cli-toolchain-amd64-v1,mode=min,ignore-error=true' || '' }}
           provenance: false
 
       - name: Record dependency image duration
@@ -132,6 +139,7 @@ jobs:
             *) exit 64 ;;
           esac
           echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
+          echo "fingerprint=$fingerprint" >> "$GITHUB_OUTPUT"
           fallback=""
           case "$CACHE_MODE" in direct) fallback="burdettie-cli-objects-v1-$fingerprint-" ;; esac
           echo "fallback=$fallback" >> "$GITHUB_OUTPUT"
@@ -201,9 +209,15 @@ jobs:
           git diff --exit-code
           git diff --cached --exit-code
           printf '%s\n' "$((SECONDS - source_started))" > "$RUNNER_TEMP/cached-cli-build/source-total-seconds"
+          if [[ "$BUILD_SCOPE" == benchmark ]]; then
+            sha256sum src/external/files/README.md
+            python3 -I -B cmake/verify-resource-source.py \
+              --inventory cmake/resource-source-inventories/system-resources.json \
+              --source-root src/external/files --family system-resources --component system
+          fi
 
       - name: Fetch pinned upstream sudo for paired staging
-        if: env.BUILD_SCOPE == 'sudo-pair'
+        if: env.BUILD_SCOPE == 'sudo-pair' || env.BUILD_SCOPE == 'benchmark'
         timeout-minutes: 3
         run: |
           set -euo pipefail
@@ -250,7 +264,7 @@ jobs:
             --mount "type=bind,source=$RUNNER_TEMP/cached-cli-objects,target=/objects" \
             -e HOME=/tmp -e CCACHE_DIR=/objects -e CCACHE_CONFIGPATH=/tmp/cli-ccache.conf \
             -e BUILD_GENERATOR="$BUILD_GENERATOR" -e BUILD_SCOPE="$BUILD_SCOPE" \
-            -e CACHE_MODE="$CACHE_MODE" \
+            -e CACHE_MODE="$CACHE_MODE" -e BUILD_VARIANT="$BUILD_VARIANT" \
             -e CCACHE_COMPILERCHECK=content -e "$cache_mode_env" -e CCACHE_MAXSIZE=2G \
             -w /src -i darling-cached-cli:local /bin/bash -se <<'CONTAINER'
           set -euo pipefail
@@ -291,6 +305,7 @@ jobs:
             echo 'Preprocessed cache seeding produced a direct-mode manifest'
             fi
           fi
+          if [[ "$BUILD_SCOPE" == benchmark ]]; then sha256sum /src/src/external/files/README.md; fi
           configure_started=$SECONDS
           python3 -I -B - <<'PY'
           import importlib.util
@@ -318,7 +333,14 @@ jobs:
                         for arg in config]
           if scope == 'profile':
               config.extend(builder.profile_options(Path('/work/compile-times.log')))
-          if scope == 'dependencies':
+          variant = os.environ['BUILD_VARIANT']
+          assert variant in ('full', 'reduced')
+          if variant == 'reduced':
+              assert scope == 'benchmark'
+              # src/CMakeLists.txt explicitly lists these three legacy versions
+              # as unused by anything we build. Never omit units in qualification.
+              config.append('-DDARLING_SKIP_UNITS=libressl-2.2.9;libressl-2.5.5;libressl-2.6.5')
+          if scope in ('dependencies', 'benchmark'):
               query = Path('/work/build/.cmake/api/v1/query/codemodel-v2')
               query.parent.mkdir(parents=True)
               query.touch()
@@ -328,9 +350,15 @@ jobs:
           grep -Fx 'DARLING_SUDO_PROVIDER:STRING=shim' /work/build/CMakeCache.txt
           grep -Fx 'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' /work/build/CMakeCache.txt
           start=$SECONDS
-          if [[ "$BUILD_SCOPE" == dependencies ]]; then
-            python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build > /work/target-closure.txt
-            exit 0
+          if [[ "$BUILD_SCOPE" == dependencies || "$BUILD_SCOPE" == benchmark ]]; then
+            if python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build > /work/target-closure.txt; then
+              cat /work/target-closure.txt
+            elif [[ "$BUILD_SCOPE" == dependencies ]]; then
+              exit 1
+            else
+              echo 'Warning: target graph unavailable; continuing standalone benchmark'
+            fi
+            if [[ "$BUILD_SCOPE" == dependencies ]]; then exit 0; fi
           fi
           if [[ "$BUILD_SCOPE" == loader ]]; then
             cmake --build /work/build --parallel 4 --target mldr > /work/build.log 2>&1 || {
@@ -370,7 +398,7 @@ jobs:
             exit 1
           }
           echo 'Installed CLI startup dependencies and shellspawn service verified'
-          if [[ "$BUILD_SCOPE" == sudo-pair ]]; then
+          if [[ "$BUILD_SCOPE" == sudo-pair || "$BUILD_SCOPE" == benchmark ]]; then
             sudo_started=$SECONDS
             recipe=/src/tools/upstream-sudo
             sudo_commit=$(cat /work/sudo-commit)
@@ -434,11 +462,13 @@ jobs:
           {
             echo '### CLI development build'
             printf 'Scope: %s\n' "$BUILD_SCOPE"
+            printf 'Build variant: %s\n' "$BUILD_VARIANT"
             printf 'Revision: %s\n' "$GITHUB_SHA"
+            printf 'Dependency fingerprint: %s\n' '${{ steps.toolchain.outputs.fingerprint }}'
             if [[ "$BUILD_SCOPE" == benchmark || "$BUILD_SCOPE" == profile ]]; then
               echo 'Cold compiler build (dependency image may be cached; no compiler object reuse).'
             fi
-            if [[ "$BUILD_SCOPE" == sudo-pair ]]; then
+            if [[ "$BUILD_SCOPE" == sudo-pair || "$BUILD_SCOPE" == benchmark ]]; then
               printf 'Paired sudo staging seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/sudo-pair-seconds")"
               echo 'sudo and visudo staged and inspected, not executed.'
             fi
@@ -456,7 +486,7 @@ jobs:
             echo '~~~'
             cat "$RUNNER_TEMP/cached-cli-build/cache-stats"
             echo '~~~'
-          } >> "$GITHUB_STEP_SUMMARY"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
           if [[ "$BUILD_SCOPE" == benchmark || "$BUILD_SCOPE" == profile ]]; then exit 0; fi
           misses=$(awk '$1 == "cache_miss" {print $2}' "$RUNNER_TEMP/cached-cli-build/cache-stats")
           [[ "$misses" =~ ^[0-9]+$ ]]
