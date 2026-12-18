@@ -1697,6 +1697,12 @@ class PayloadControls(unittest.TestCase):
         selected.update(format=19, selected_fork=True, selected_child_exec=True)
         selected['images'][c.REPLACEMENT_IMAGE] = c.reference(b'selected-child-replacement-image-v1' * 2)
         c.validate_binding(selected)
+        with mock.patch.object(f, 'run_case', side_effect=RuntimeError('stop after selection')) as run_case:
+            with self.assertRaisesRegex(RuntimeError, 'stop after selection'):
+                f.run_cases(self.root, {'initial_macho': selected}, 1001, 1001, memory_proc_root=12)
+        self.assertEqual(run_case.call_args.args[4], 'signed')
+        self.assertIs(run_case.call_args.kwargs['replacement_memory'], True)
+        self.assertIs(run_case.call_args.kwargs['selected_fork_channels'], True)
         for change in ('old-format', 'missing-parent', 'missing-image'):
             altered = copy.deepcopy(selected)
             if change == 'old-format': altered['format'] = 18

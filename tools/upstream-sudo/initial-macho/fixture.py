@@ -1812,7 +1812,7 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
             ordinary_context_lifecycle, ordinary_inverse_lifetime, ordinary_replacement_refusal, ordinary_returning_exec))),
             'ordinary user exec requires a separate replacement profile')
     rows = [run_case(Path(root), fixture, uid, gid, name, memory_proc_root=memory_proc_root,
-                     replacement_memory=name == 'signed' and selected_fork and not selected_child_exec,
+                     replacement_memory=name == 'signed' and selected_fork,
                      selected_fork_channels=name == 'signed' and binding.get('selected_fork', False))
             for name in contract.CASES]
     if ordinary_replacement:
