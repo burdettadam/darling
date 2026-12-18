@@ -539,13 +539,15 @@ class ContractTests(unittest.TestCase):
         managed = ('refs/heads/work/sudo-managed-exec', 'Managed exec validation on Linux 7.3')
         selected = (api.SELECTED_FORK_REF, api.MANAGED_EXEC_WORKFLOW)
         merged = (api.SELECTED_MERGE_REF, api.MANAGED_EXEC_WORKFLOW)
+        childexec = (api.SELECTED_CHILD_EXEC_REF, api.MANAGED_EXEC_WORKFLOW)
         initial = {'authority': True, 'server_startup': True, 'initial_macho': True}
-        for pair in (original, managed, selected, merged):
+        for pair in (original, managed, selected, merged, childexec):
             with self.subTest(pair=pair):
                 self.assertTrue(api.workflow_allowed(*pair, **initial))
         for pair in ((original[0], managed[1]), (managed[0], original[1]),
                      (selected[0], original[1]),
                      (merged[0], original[1]),
+                     (childexec[0], original[1]),
                      (api.AUTHORITY_REF, managed[1]), (managed[0], api.AUTHORITY_WORKFLOW),
                      ('refs/heads/work/sudo-managed-exec-other', managed[1]),
                      ('refs/tags/work/sudo-managed-exec', managed[1]),
@@ -560,6 +562,7 @@ class ContractTests(unittest.TestCase):
                 self.assertFalse(api.workflow_allowed(*managed, **options))
                 self.assertFalse(api.workflow_allowed(*selected, **options))
                 self.assertFalse(api.workflow_allowed(*merged, **options))
+                self.assertFalse(api.workflow_allowed(*childexec, **options))
                 self.assertFalse(api.workflow_allowed(*original, **options))
         for options in ({'server_startup': True}, {'initial_macho': True},
                         {'authority': True, 'initial_macho': True}):
@@ -600,7 +603,7 @@ class ContractTests(unittest.TestCase):
         self.assertIn("'[\"ordinary\",\"inverse\",\"refusal\"]'", workflow)
         self.assertIn('      fail-fast: false\n', workflow)
         self.assertIn('      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}\n', workflow)
-        self.assertIn("        if: matrix.profile == 'ordinary' || matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version' || matrix.profile == 'selected'\n", workflow)
+        self.assertIn("        if: matrix.profile == 'ordinary' || matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version' || matrix.profile == 'selected' || matrix.profile == 'childexec'\n", workflow)
 
     def test_managed_exec_returning_selection_is_explicit_and_single_profile(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
@@ -634,6 +637,7 @@ class ContractTests(unittest.TestCase):
                 ('push', '', '[ci ordinary-fork] [ci sudo-version]', ['version']),
                 ('workflow_dispatch', 'version', '', ['version']),
                 ('workflow_dispatch', 'selected', '', ['selected']),
+                ('workflow_dispatch', 'childexec', '', ['childexec']),
                 ('workflow_dispatch', 'version', '[ci returning-exec]', ['version'])):
             with self.subTest(event=event, choice=choice, message=message):
                 context = {'__builtins__': {}, 'fromJSON': json.loads,
@@ -642,9 +646,9 @@ class ContractTests(unittest.TestCase):
                     'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
                         head_commit=SimpleNamespace(message=message)))}
                 self.assertEqual(eval(expression, context), expected)
-        self.assertIn('        default: all\n        type: choice\n        options: [all, returning, user, parser, version, fork, birth, selected]\n', workflow)
+        self.assertIn('        default: all\n        type: choice\n        options: [all, returning, user, parser, version, fork, birth, selected, childexec]\n', workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci returning-exec]')", workflow)
-        self.assertIn("timeout-minutes: ${{ matrix.profile == 'selected' && 90 || (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
+        self.assertIn("timeout-minutes: ${{ (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci user-exec]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci visudo-parser]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci sudo-version]')", workflow)
