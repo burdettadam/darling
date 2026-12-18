@@ -410,7 +410,7 @@ def package_vm_inputs(macho, vm_build, prefix, output, images, loader_hash):
             'guest_execution': False, 'replacement_qualified': False}
 
 
-def package_runtime(stage, runtime, build, receipt, output, *, vm_build=None):
+def package_runtime(stage, runtime, build, receipt, output, *, vm_build=None, include_policy_plugin=False):
     """Build an ordinary, non-activated loader tree from the inspected system stage."""
     if receipt['blockers']:
         raise ValueError('Cannot package an incomplete delivery')
@@ -428,7 +428,9 @@ def package_runtime(stage, runtime, build, receipt, output, *, vm_build=None):
     programs = ('/usr/bin/sudo', '/usr/sbin/visudo')
     roots = [('stage', stage), ('runtime', runtime)]
     problems = []
-    closure = inspect_dependencies(roots, programs, problems)
+    # A dynamically loaded bundle is a dependency root, never an executable.
+    requested = (*programs, POLICY_PLUGIN) if include_policy_plugin else programs
+    closure = inspect_dependencies(roots, requested, problems)
     if problems:
         raise ValueError(problems[0])
     inputs = api.read_regular(build / 'input-manifest.json', api.MAX_INVENTORY)
@@ -463,6 +465,9 @@ def package_runtime(stage, runtime, build, receipt, output, *, vm_build=None):
         if (item != receipt['dependencies'].get(name) or source != item['source'] or
                 resolved != item['path'] or api.reference(raw)['sha256'] != item['sha256']):
             raise ValueError('Inspected dependency changed: ' + name)
+        if name == POLICY_PLUGIN and (source != 'stage' or resolved != name or
+                receipt['files'][name[1:]]['sha256'] != item['sha256']):
+            raise ValueError('Expected the signed stage policy plugin')
         if name in programs:
             if source != 'stage' or resolved != name or receipt['files'][name[1:]]['sha256'] != item['sha256']:
                 raise ValueError('Expected the signed stage program: ' + name)
@@ -769,9 +774,13 @@ def main():
     parser.add_argument('--pam-service', action='append', default=[])
     mode.add_argument('--package-runtime', type=Path,
                       help='package verified program dependencies in a new private directory')
+    parser.add_argument('--include-policy-plugin', action='store_true',
+                        help='include the signed sudoers bundle and its dependencies in the ordinary runtime')
     parser.add_argument('--vm-build', type=Path,
                         help='prepare a VM copy using the matching trusted CLI build directory')
     args = parser.parse_args()
+    if args.include_policy_plugin and not args.package_runtime:
+        parser.error('--include-policy-plugin requires --package-runtime')
     if args.vm_build and not args.package_runtime:
         parser.error('--vm-build requires --package-runtime')
     if args.package_runtime and args.command != 'inspect':
@@ -802,7 +811,8 @@ def main():
     if args.package_runtime and not receipt['blockers']:
         try:
             package_runtime(args.stage.resolve(), args.runtime_root.resolve(), args.build.resolve(),
-                            receipt, args.package_runtime, vm_build=args.vm_build)
+                            receipt, args.package_runtime, vm_build=args.vm_build,
+                            include_policy_plugin=args.include_policy_plugin)
         except (OSError, ValueError, KeyError, TypeError, struct.error, RuntimeError, subprocess.SubprocessError) as error:
             receipt['blockers'].append(f'Runtime packaging failed: {error}')
     print(json.dumps(receipt, indent=2, sort_keys=True))

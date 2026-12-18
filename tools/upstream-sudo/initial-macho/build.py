@@ -520,7 +520,7 @@ def stage_program(checkout, source, stage, build, work, output, commands, commit
     commands.run(profile + '-build', [recipe / 'build-and-stage.sh'], environment=env, timeout=900)
     commands.run(profile + '-delivery', [sys.executable, '-I', '-B', recipe / 'delivery.py', 'inspect',
         '--stage', resources, '--build', upstream, '--runtime-root', prefix / 'libexec/darling',
-        '--package-runtime', bundle], timeout=300)
+        '--package-runtime', bundle, *(['--include-policy-plugin'] if sudo_version else [])], timeout=300)
     receipt = contract.read_regular(work / (profile + '-delivery.log'), contract.MAX_INVENTORY)
     evidence = json.loads(receipt)
     cohort = evidence['source_cohort']

@@ -2565,6 +2565,8 @@ int main(int argc, char** argv) {
         output = (f.replacement_output(c.SUDO_CASE)[0] + '\n').encode()
         error = f.STREAM_STDERR + c.SUDO_DIAGNOSTIC
         self.receipt('version', output, error)
+        self.assertIn(b' policy_bundle=1', output)
+        self.receipt('version', output.replace(b' policy_bundle=1', b''), error, accepted=False)
         self.receipt('version', output, f.STREAM_STDERR, accepted=False)
         self.receipt('version', output, error + b'extra\n', accepted=False)
         self.receipt('version', output + b'extra\n', error, accepted=False)

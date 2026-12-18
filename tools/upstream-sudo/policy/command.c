@@ -1916,6 +1916,35 @@ static int check_installed_paths(void)
 }
 #endif
 
+#ifdef DARLING_POLICY_SUDO_VERSION
+#include <dlfcn.h>
+
+/* Resolve only exports on this bundle. Do not call plugin callbacks. */
+static int check_policy_bundle(void)
+{
+    void *handle = dlopen("/usr/libexec/sudo/sudoers.so", RTLD_NOW | RTLD_LOCAL | RTLD_FIRST);
+    if (!handle) {
+        const char *error = dlerror();
+        fprintf(stderr, "FAIL opening policy bundle: %.256s\n", error ? error : "unknown error");
+        return 1;
+    }
+    const char *exports[] = {"sudoers_policy", "sudoers_io", "sudoers_audit"};
+    int failed = 0;
+    for (size_t i = 0; i < sizeof(exports) / sizeof(exports[0]); ++i) {
+        if (!dlsym(handle, exports[i])) {
+            fprintf(stderr, "FAIL resolving policy bundle export %s\n", exports[i]);
+            failed = 1;
+            break;
+        }
+    }
+    if (dlclose(handle) != 0) {
+        fputs("FAIL closing policy bundle\n", stderr);
+        return 1;
+    }
+    return failed;
+}
+#endif
+
 static int ordinary_replacement_command(int closed_stderr)
 {
     static const char expected[] = "Darling startup input\n";
@@ -1963,6 +1992,10 @@ static int ordinary_replacement_command(int closed_stderr)
         return 1;
 #endif
 #ifdef DARLING_POLICY_SUDO_VERSION
+    if (check_policy_bundle())
+        return 1;
+    if (!ordinary_user_identity())
+        return replacement_failure("ordinary user identity after bundle load");
     struct stat image;
     if (stat(arguments[0], &image))
         return replacement_failure("ordinary version image stat");
@@ -1971,7 +2004,7 @@ static int ordinary_replacement_command(int closed_stderr)
         errno = EIO;
         return replacement_failure("ordinary version image metadata");
     }
-    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=5 non_setid=1";
+    const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=5 non_setid=1 policy_bundle=1";
 #elif defined(DARLING_POLICY_VISUDO_PARSER)
     const char *pre_marker = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=5";
 #else

@@ -373,6 +373,24 @@ class Delivery(unittest.TestCase):
         manifest = json.loads((target / 'runtime-manifest.json').read_text())
         members = {'/' + k for k, v in manifest['entries'].items() if v['kind'] == 'file'}
         self.assertEqual(members, {system, private, kernel, mldr, '/usr/lib/dyld'})
+        selected = self.root / 'with-policy'
+        delivery.package_runtime(self.stage, self.runtime, self.build, receipt, selected,
+                                 include_policy_plugin=True)
+        entries = json.loads((selected / 'runtime-manifest.json').read_bytes())['entries']
+        extra = {'/usr/libexec/sudo/sudoers.so', '/usr/lib/libpam.2.dylib'}
+        self.assertEqual({'/' + name for name, row in entries.items() if row['kind'] == 'file'},
+                         members | extra)
+        for name in extra:
+            self.assertEqual(entries[name[1:]]['mode'], 0o444)
+            self.assertEqual(delivery.digest(selected / 'runtime' / name[1:]),
+                             receipt['dependencies'][name]['sha256'])
+        plugin = self.stage / 'usr/libexec/sudo/sudoers.so'
+        original = plugin.read_bytes()
+        plugin.write_bytes(original + b'changed')
+        with self.assertRaisesRegex(ValueError, 'Inspected dependency changed'):
+            delivery.package_runtime(self.stage, self.runtime, self.build, receipt, self.root / 'changed-plugin',
+                                     include_policy_plugin=True)
+        plugin.write_bytes(original)
         self.assertEqual(delivery.digest(target / 'runtime' / private[1:]),
                          receipt['dependencies'][private]['sha256'])
         records = json.loads((target / 'installed-records.json').read_bytes())
