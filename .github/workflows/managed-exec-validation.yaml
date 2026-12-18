@@ -31,6 +31,8 @@ jobs:
        (github.ref == 'refs/heads/work/selected-fork-wiring-candidate-20261217' &&
         github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') ||
        (github.ref == 'refs/heads/work/selected-ci-profile-20261217' &&
+        github.event_name == 'workflow_dispatch' && inputs.profile == 'selected') ||
+       (github.ref == 'refs/heads/work/selected-upstream-merge-20261217' &&
         github.event_name == 'workflow_dispatch' && inputs.profile == 'selected')) &&
       (github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'push' &&
