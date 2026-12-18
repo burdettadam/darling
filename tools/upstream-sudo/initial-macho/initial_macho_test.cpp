@@ -77,7 +77,7 @@ constexpr const char* streamError = "MACH_STARTUP_STDERR\n";
 constexpr const char parserInput[] = "# read-only parser check\n";
 constexpr const char parserOutput[] = "stdin: parsed OK\n";
 constexpr const char* userExecPre = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1\n";
-constexpr const char* versionExecPre = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=5 non_setid=1 policy_bundle=1\n";
+constexpr const char* versionExecPre = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=5 non_setid=1 policy_bundle=1 pam_service=1\n";
 constexpr const char* versionError = "sudo: /usr/bin/sudo must be owned by uid 0 and have the setuid bit set\n";
 constexpr const char* parserExecPre = "MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1 metadata=1 denied=1 library=1 startup_images=5\n";
 constexpr const char* userExecPost = "MACH_USER_EXEC_POST same_pid=1 argv=1 environment=1 uid=503 gid=504 groups=0 tainted=1\n";

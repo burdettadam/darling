@@ -377,7 +377,7 @@ class Delivery(unittest.TestCase):
         delivery.package_runtime(self.stage, self.runtime, self.build, receipt, selected,
                                  include_policy_plugin=True)
         entries = json.loads((selected / 'runtime-manifest.json').read_bytes())['entries']
-        extra = {'/usr/libexec/sudo/sudoers.so', '/usr/lib/libpam.2.dylib'}
+        extra = {'/usr/libexec/sudo/sudoers.so', '/usr/lib/libpam.2.dylib'} | {row[2] for row in pam_policy.STACK}
         self.assertEqual({'/' + name for name, row in entries.items() if row['kind'] == 'file'},
                          members | extra)
         for name in extra:

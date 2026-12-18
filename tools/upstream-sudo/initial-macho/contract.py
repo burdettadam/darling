@@ -25,6 +25,11 @@ APPLICATION_LIBRARIES = {'cli': 'usr/lib/libutil1.0.dylib', 'system': 'usr/lib/l
 STARTUP_IMAGES = (*CORE_IMAGES, *APPLICATION_LIBRARIES.values())
 CORE_PATHS = (*SYSTEM_PATHS, DYLD, 'usr/lib/system', KERNEL_LIBRARY)
 STARTUP_PATHS = tuple(sorted((*CORE_PATHS, *APPLICATION_LIBRARIES.values())))
+PAM_SERVICE = 'private/etc/pam.d/sudo'
+PAM_SERVICE_REFERENCE = {'bytes': 501, 'sha256': '7a80831ab90d8f8cfac7fc979350fe87ba9cdbe7ba1f0f8e25d813175387c265'}
+PAM_PATHS = {'private/etc/pam.d': '0755', 'usr/lib/pam': '0755',
+             'usr/lib/pam/pam_deny.so.2': '0644', 'usr/lib/pam/pam_opendirectory.so.2': '0444',
+             'usr/lib/pam/pam_uwtmp.so.2': '0444'}
 CONFIG_PARENTS = ('etc', 'private/etc')
 CONFIG_EXAMPLE = 'examples/sudo.conf'
 POLICY_COPY = 'sudoers.dist'
@@ -156,6 +161,24 @@ def installed_images(rows, manifest, runtime, *, application):
     return rows, images
 
 
+def pam_inputs(rows, service, manifest, runtime):
+    """Join the staged service to the installed module bytes used by dyld."""
+    expected = [dict(path=path, type='directory' if mode == '0755' else 'file', uid=0, gid=0, mode=mode)
+                for path, mode in sorted(PAM_PATHS.items())]
+    require(encoded(rows) == encoded(expected), 'installed PAM declarations differ')
+    require(isinstance(service, str) and reference(service.encode()) == PAM_SERVICE_REFERENCE,
+            'unexpected staged PAM service')
+    images = {PAM_SERVICE: service.encode()}
+    for row in rows:
+        if row['type'] == 'file':
+            name = row['path']
+            raw = read_regular(runtime / name)
+            require(manifest['entries'].get(name) == dict(kind='file', mode=0o444, **reference(raw)),
+                    'installed PAM module differs: ' + name)
+            images[name] = raw
+    return rows + [dict(path=PAM_SERVICE, type='file', uid=0, gid=0, mode='0644')], images
+
+
 def installed_policy(raw):
     """Only the unchanged public distribution file may enter the disposable guest."""
     require(reference(raw) == POLICY_REFERENCE, 'unexpected policy distribution file')
@@ -183,6 +206,9 @@ def installed_inputs(records, manifest, runtime, example, *, parser=False, sudo_
     require(records['runtime_manifest'] == reference(encoded(manifest)), 'installed runtime manifest differs')
     library = installed_images(records.get('installed_library'), manifest, runtime,
                                application=parser or sudo_version)
+    if sudo_version:
+        rows, data = pam_inputs(records.get('pam_rows'), records.get('pam_service'), manifest, runtime)
+        library = (library[0] + rows, {**library[1], **data})
     sample = read_regular(example, 8192)
     require(reference(sample) == records.get('config_example'), 'returning configuration example changed')
     if parser or sudo_version:
@@ -828,7 +854,8 @@ def validate_core_profile(binding, core, inventory):
                 'upstream build or staged image differs')
         installation = delivery['installation']
         require(isinstance(installation, dict) and set(installation) == {
-                'declarations', 'generation', 'payloads', 'core', *APPLICATION_LIBRARIES},
+                'declarations', 'generation', 'payloads', 'core', *APPLICATION_LIBRARIES,
+                *(('cli_gui_common',) if version else ())},
                 'missing CLI installation records')
         for item in installation.values():
             validate_reference(item, MAX_INVENTORY)

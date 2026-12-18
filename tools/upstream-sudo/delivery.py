@@ -429,7 +429,10 @@ def package_runtime(stage, runtime, build, receipt, output, *, vm_build=None, in
     roots = [('stage', stage), ('runtime', runtime)]
     problems = []
     # A dynamically loaded bundle is a dependency root, never an executable.
-    requested = (*programs, POLICY_PLUGIN) if include_policy_plugin else programs
+    requested = programs
+    if include_policy_plugin:
+        modules = sorted({module for _, _, module in pam_policy.STACK})
+        requested = (*programs, POLICY_PLUGIN, *modules)
     closure = inspect_dependencies(roots, requested, problems)
     if problems:
         raise ValueError(problems[0])

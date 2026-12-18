@@ -211,6 +211,8 @@ class PayloadControls(unittest.TestCase):
             self.core_inventory[key + '_delivery'] = {'program': c.reference(raw), 'policy': c.reference(policy),
                 'inspection': c.reference(b'check'), 'signatures': c.reference(b'signed'), 'inputs': c.reference(b'inputs'),
                 'installation': {name: c.reference(name.encode()) for name in ('declarations', 'generation', 'payloads', 'core', 'cli', 'system')}}
+            if sudo_version:
+                self.core_inventory['sudo_delivery']['installation']['cli_gui_common'] = c.reference(b'pam')
         if ordinary_user_exec:
             self.core_inventory['ordinary_user_exec'] = True
             self.core_receipt['ordinary_user_exec'] = True
@@ -1788,6 +1790,9 @@ class InstalledCliControls(unittest.TestCase):
                         (tree / path).write_bytes(path.encode())
                         entries[path] = dict(kind='file', **c.reference(path.encode()))
                 catalogs[component] = rows
+            catalogs['cli_gui_common'] = [
+                dict(path=name, type='directory' if mode == '0755' else 'file', uid=0, gid=0, mode=mode)
+                for name, mode in sorted(c.PAM_PATHS.items())]
             catalogs['core'].extend([c.SUDO_DIRECTORY,
                 dict(path='etc', type='symlink', target='private/etc', uid=0, gid=0, mode='0777'),
                 dict(path='private/etc', type='directory', uid=0, gid=0, mode='0755')])
@@ -1806,6 +1811,25 @@ class InstalledCliControls(unittest.TestCase):
             for component in catalogs:
                 write(component)
             self.assertEqual({r['path'] for r in records()['installed_library'] if r['type'] == 'file'}, set(entries))
+            pam_rows = records()['pam_rows']
+            service = (HERE.parent / 'pam.d/sudo').read_text()
+            manifest = {'entries': {}}
+            for row in pam_rows:
+                if row['type'] == 'file':
+                    path = tree / row['path']
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(row['path'].encode())
+                    manifest['entries'][row['path']] = dict(kind='file', mode=0o444, **c.reference(path.read_bytes()))
+            rows, files = c.pam_inputs(pam_rows, service, manifest, tree)
+            self.assertEqual(files[c.PAM_SERVICE], service.encode())
+            self.assertEqual(len(files), 4)
+            with self.assertRaisesRegex(ValueError, 'PAM service'):
+                c.pam_inputs(pam_rows, service + 'changed', manifest, tree)
+            with self.assertRaisesRegex(ValueError, 'PAM declarations'):
+                c.pam_inputs(pam_rows[1:], service, manifest, tree)
+            path.write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError, 'PAM module'):
+                c.pam_inputs(pam_rows, service, manifest, tree)
             for component in ('cli', 'system'):
                 with self.subTest(component=component):
                     with mock.patch.dict(refs, {component: c.reference(b'changed')}), self.assertRaisesRegex(
@@ -2565,7 +2589,8 @@ int main(int argc, char** argv) {
         output = (f.replacement_output(c.SUDO_CASE)[0] + '\n').encode()
         error = f.STREAM_STDERR + c.SUDO_DIAGNOSTIC
         self.receipt('version', output, error)
-        self.assertIn(b' policy_bundle=1', output)
+        self.assertIn(b' policy_bundle=1 pam_service=1', output)
+        self.receipt('version', output.replace(b' pam_service=1', b''), error, accepted=False)
         self.receipt('version', output.replace(b' policy_bundle=1', b''), error, accepted=False)
         self.receipt('version', output, f.STREAM_STDERR, accepted=False)
         self.receipt('version', output, error + b'extra\n', accepted=False)

@@ -73,7 +73,7 @@ def replacement_output(name):
     require(name in contract.ORDINARY_CASES,
             'unknown ordinary replacement case')
     if name == contract.SUDO_CASE:
-        return (contract.PARSER_OUTPUT[0] + ' non_setid=1 policy_bundle=1',)
+        return (contract.PARSER_OUTPUT[0] + ' non_setid=1 policy_bundle=1 pam_service=1',)
     if name == contract.PARSER_CASE:
         return contract.PARSER_OUTPUT
     if name == contract.USER_EXEC_CASE:

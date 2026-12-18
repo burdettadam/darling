@@ -419,7 +419,7 @@ def check_cli_inventory(publisher, rows, bundle, owner):
         raise
 
 
-def verify_cli_install(prefix, build, evidence, manifest):
+def verify_cli_install(prefix, build, evidence, manifest, *, sudo_version=False):
     """Join the inspected application to the whole installed CLI before VM loader packaging."""
     envelope = load('initial_cli_envelope', HERE.parents[1] / 'install/complete-image-envelope.py')
     publisher = envelope.contract
@@ -458,13 +458,16 @@ def verify_cli_install(prefix, build, evidence, manifest):
             installed = payloads[item['path'][1:]]
         require(entry['sha256'] == installed['sha256'] and str(entry['bytes']) == installed['size'],
                 'packaged runtime differs from installed CLI: ' + name)
+    components = ('core', *contract.APPLICATION_LIBRARIES)
+    if sudo_version:
+        components += ('cli_gui_common',)
     files = bundle['metadata']
     print(f"Verified CLI installation: {len(bundle['entries'])} entries, {len(payloads)} files, "
           f"generation {plan['declarations_sha256']}, payloads {reference(files['payloads.manifest'])['sha256']}",
           flush=True)
     return {'declarations': reference(declarations), 'generation': reference(files['generation.manifest']),
             'payloads': reference(files['payloads.manifest']),
-            **{name: reference(files[name + '.json']) for name in ('core', *contract.APPLICATION_LIBRARIES)}}
+            **{name: reference(files[name + '.json']) for name in components}}
 
 
 def installed_records(prefix, manifest, sample, *, parser=False, sudo_version=False, installation=None):
@@ -497,6 +500,9 @@ def installed_records(prefix, manifest, sample, *, parser=False, sudo_version=Fa
                      key=lambda e: e['path'])
     contract.installed_config(parents, sample)
     result = {'installed_library': rows, 'config_parents': parents, 'config_example': reference(sample)}
+    if sudo_version:
+        result['pam_rows'] = sorted((row for row in installed_entries('cli_gui_common')
+                                     if row['path'] in contract.PAM_PATHS), key=lambda row: row['path'])
     if application:
         expected = contract.SUDO_DIRECTORY if sudo_version else contract.PARSER_DIRECTORY
         directories = [e for e in core if e['path'] == expected['path']]
@@ -549,8 +555,13 @@ def stage_program(checkout, source, stage, build, work, output, commands, commit
     require(manifest == json.loads(contract.read_regular(bundle / 'runtime-manifest.json')) and
             contract.read_regular(bundle / contract.CONFIG_EXAMPLE, 8192) ==
             contract.read_regular(HERE / contract.CONFIG_EXAMPLE, 8192), 'inspected runtime or example changed')
-    record['installation'] = verify_cli_install(prefix, build, evidence, manifest)
+    record['installation'] = verify_cli_install(prefix, build, evidence, manifest, sudo_version=sudo_version)
     if sudo_version:
+        service = contract.read_regular(resources / 'etc/pam.d/sudo', 8192)
+        require(reference(service) == contract.PAM_SERVICE_REFERENCE and
+                evidence['pam_services']['/etc/pam.d/sudo'] == {
+                    'source': 'stage', 'path': '/etc/pam.d/sudo', 'sha256': reference(service)['sha256']},
+                'staged PAM service differs from inspected service')
         # Reuse the inspected stage before discarding the hosted build. The
         # rehearsal operates only on temporary copies, never the VM runtime.
         commands.run('sudo-rehearsal', [sys.executable, '-I', '-B', recipe / 'delivery.py',
@@ -865,7 +876,7 @@ def main():
         commands.run('policy-caller', [checkout / 'tools/upstream-sudo/darling-clang', '-Wall', '-Wextra', '-Werror',
             *caller_defines,
             checkout / 'tools/upstream-sudo/policy/command.c', '-Wl,-syslibroot,' + str(stage / 'usr/libexec/darling'),
-            '-o', unsigned], environment=probe_environment, timeout=120)
+            *(['-lpam'] if version else []), '-o', unsigned], environment=probe_environment, timeout=120)
         raw = contract.read_regular(unsigned)
         require(macho_sections(raw)[0] is None, 'unsigned control unexpectedly carries a code signature')
         signed = output / 'images/signed'; shutil.copyfile(unsigned, signed)
@@ -910,6 +921,9 @@ def main():
             report.update(installed_records(stage / 'usr', runtime_manifest, sample,
                                             parser=args.visudo_source is not None, sudo_version=version,
                                             installation=delivery['installation'] if source is not None else None))
+        if version:
+            report['pam_service'] = contract.read_regular(work / 'system-stage/etc/pam.d/sudo', 8192).decode()
+            contract.pam_inputs(report['pam_rows'], report['pam_service'], runtime_manifest, runtime_path)
         recheck_start = time.monotonic()
         require(sources == source_inventory(checkout, jobs=args.jobs), 'core source changed during compilation or signing')
         print(f'Core source recheck took {time.monotonic() - recheck_start:.2f}s', flush=True)
