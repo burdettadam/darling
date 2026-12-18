@@ -807,6 +807,23 @@ def report_compile_times(log):
         print(f'Compile target {target}: {count} calls, {cpu:.2f} CPU s, {wall:.2f} summed elapsed s', flush=True)
 
 
+def related_profiles(args):
+    """Exact caller variants that use an identical core CMake configuration."""
+    require(not args.profile_compiles and args.sudo_version_source is None and args.visudo_source is None
+            and args.paired_parser_root is None and not args.share_upstream_program,
+            'related profiles require an ordinary or selected core without upstream staging')
+    if args.ordinary_context_lifecycle:
+        return [('inverse', {'ordinary_replacement_closed_stderr': False, 'ordinary_context_lifecycle': False,
+                             'ordinary_inverse_lifetime': True}),
+                ('refusal', {'ordinary_replacement_closed_stderr': False, 'ordinary_context_lifecycle': False,
+                             'ordinary_replacement_refusal': True})]
+    if args.ordinary_returning_exec:
+        return [('user', {'ordinary_returning_exec': False, 'ordinary_user_exec': True})]
+    if args.selected_fork and not args.selected_child_exec:
+        return [('childexec', {'selected_child_exec': True})]
+    raise ValueError('unsupported primary for related profiles')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--checkout', type=Path, required=True)
@@ -852,7 +869,16 @@ def main():
                         help='reuse only the fresh signed upstream stage within the paired invocation')
     parser.add_argument('--paired-parser-root', type=Path,
                         help='package a separate parser profile from this fresh version build')
+    parser.add_argument('--related-profiles-root', type=Path,
+                        help='package compatible independent callers from this fresh core build')
     args = parser.parse_args()
+    related = args.related_profiles_root
+    variants = related_profiles(args) if related is not None else []
+    if related is not None:
+        related = related.resolve()
+        require(not related.exists() and all(not related.is_relative_to(path.resolve()) and
+                not path.resolve().is_relative_to(related) for path in (args.checkout, args.work, args.output)),
+                'related profiles require a fresh separate root')
     pair = args.paired_parser_root
     require(not args.share_upstream_program or pair is not None, 'shared upstream build requires paired parser')
     if pair is not None:
@@ -870,6 +896,11 @@ def main():
         parser_args.work = pair / 'initial-macho-core-build'
         parser_args.output = pair / 'initial-macho-core'
         build(parser_args, shared=shared)
+    for profile, overrides in variants:
+        variant = argparse.Namespace(**{**vars(args), **overrides})
+        variant.work = related / profile / 'initial-macho-core-build'
+        variant.output = related / profile / 'initial-macho-core'
+        build(variant, shared=shared)
 
 
 def build(args, *, shared=None):
@@ -939,17 +970,18 @@ def build(args, *, shared=None):
                 'core build requires the explicit system Clang toolchain')
         build, stage = work / 'build', work / 'stage'
         if shared is not None:
-            require(args.visudo_source is not None and not args.profile_compiles and
+            related = getattr(args, 'related_profiles_root', None) is not None and source is None
+            require((args.visudo_source is not None or related) and not args.profile_compiles and
                     shared['configuration'] == configuration and shared['sources'] == sources and
                     shared['tools'] == tools and shared['checkout'] == checkout,
-                    'paired parser requires identical fresh core inputs')
+                    'shared caller requires identical fresh core inputs')
             build, stage = shared['build'], shared['stage']
             # The shared objects exist only inside this invocation. Copy the
             # actual common command logs, never a previous run's receipt.
             require([row['stage'] for row in shared['commands']] == ['configure', 'build', 'install'] and
                     all(row['status'] == 'completed' and row['returncode'] == 0 for row in shared['commands']),
                     'shared core commands did not complete')
-            print('Reusing this invocation\'s freshly built CLI for separate parser packaging', flush=True)
+            print('Reusing this invocation\'s freshly built CLI for separate caller packaging', flush=True)
             for row in shared['commands']:
                 label = row['stage']
                 log = shared['work'] / (label + '.log')

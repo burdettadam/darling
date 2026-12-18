@@ -24,6 +24,10 @@ on:
         description: Also qualify visudo in its own fresh VM after the version profile
         type: boolean
         default: false
+      group_related:
+        description: Qualify compatible related callers from one freshly built core (experimental)
+        type: boolean
+        default: false
       share_native:
         description: Experiment with native Server build reuse after successful version VM
         default: false
@@ -71,22 +75,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: ${{ fromJSON((github.event_name == 'workflow_dispatch' && inputs.profile == 'childexec') && '["childexec"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'selected') && '["selected"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci returning-exec]'))) && '["returning"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'user') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci user-exec]'))) && '["user"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'parser') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci visudo-parser]'))) && '["parser"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]'))) && '["version"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'fork') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-fork]'))) && '["fork"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-birth]'))) && '["birth"]' || '["ordinary","inverse","refusal"]') }}
+        profile: ${{ fromJSON((github.event_name == 'workflow_dispatch' && inputs.group_related && inputs.profile == 'all') && '["ordinary"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'childexec') && '["childexec"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'selected') && '["selected"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci returning-exec]'))) && '["returning"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'user') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci user-exec]'))) && '["user"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'parser') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci visudo-parser]'))) && '["parser"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]'))) && '["version"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'fork') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-fork]'))) && '["fork"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-birth]'))) && '["birth"]' || '["ordinary","inverse","refusal"]') }}
     env:
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
       VM_ARCHIVE_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.archive_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci vm-archive-cache]'))) && 'true' || 'false' }}
+      RELATED_PROFILES: ${{ github.event_name == 'workflow_dispatch' && inputs.group_related && 'true' || 'false' }}
       PAIR_PARSER: ${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && 'true' || 'false' }}
       SHARE_NATIVE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.share_native) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-native]'))) && 'true' || 'false' }}
       SHARE_UPSTREAM: ${{ ((github.event_name == 'workflow_dispatch' && inputs.share_upstream) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-upstream]'))) && 'true' || 'false' }}
       CORE_GENERATOR: ${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && 'ninja' || 'make' }}
     # The latest same-platform five-case jobs took 24-30 minutes. This focused
     # attempt has a 45-minute ceiling; existing profile limits are unchanged.
-    timeout-minutes: ${{ (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}
+    timeout-minutes: ${{ (github.event_name == 'workflow_dispatch' && inputs.group_related) && 180 || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}
     # Only admitted jobs enter this group; an ordinary unmarked push must not
     # cancel an explicitly requested validation already in progress.
     # Each matrix profile has its own group so sibling jobs cannot cancel it.
     concurrency:
-      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}
+      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ github.event_name == 'workflow_dispatch' && inputs.group_related && '-related' || '' }}
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -109,6 +114,11 @@ jobs:
           fi
           # Most hosted images already include Git LFS. Only serialize the
           # package index refresh when checkout actually needs that package.
+          if [[ "$RELATED_PROFILES" == true ]]; then
+            [[ "$GITHUB_REF" == refs/heads/work/sudo-managed-exec ]]
+            case "$MANAGED_EXEC_PROFILE" in ordinary|returning|selected) ;; *) exit 64 ;; esac
+            [[ "$PAIR_PARSER" == false ]]
+          fi
           if [[ "$PAIR_PARSER" == true && "$MANAGED_EXEC_PROFILE" != version ]]; then
             echo 'Paired qualification requires the version profile' >&2
             exit 64
@@ -359,7 +369,7 @@ jobs:
         id: core
         env:
           PROFILE_COMPILES: ${{ (github.event_name == 'workflow_dispatch' && inputs.profile_compiles) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci compile-profile]')) }}
-        timeout-minutes: ${{ (matrix.profile == 'version' && env.PAIR_PARSER == 'true') && 55 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 45 || (matrix.profile == 'parser' || matrix.profile == 'version') && 45 || (matrix.profile == 'returning' || matrix.profile == 'user') && 25 || 140 }}
+        timeout-minutes: ${{ env.RELATED_PROFILES == 'true' && 65 || (matrix.profile == 'version' && env.PAIR_PARSER == 'true') && 55 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 45 || (matrix.profile == 'parser' || matrix.profile == 'version') && 45 || (matrix.profile == 'returning' || matrix.profile == 'user') && 25 || 140 }}
         run: |
           set -euo pipefail
           export PATH=/usr/sbin:/usr/bin:/sbin:/bin
@@ -393,6 +403,10 @@ jobs:
           fi
           if [[ "$PROFILE_COMPILES" == true ]]; then
             lifetime_options+=(--profile-compiles)
+          fi
+          if [[ "$RELATED_PROFILES" == true ]]; then
+            lifetime_options+=(--related-profiles-root "$RUNNER_TEMP/related-profiles")
+            core_seconds=3600
           fi
           if [[ "$PAIR_PARSER" == true ]]; then
             lifetime_options+=(--paired-parser-root "$RUNNER_TEMP/paired-parser")
@@ -508,6 +522,48 @@ jobs:
             --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
             --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${archive_options[@]}" "${native_options[@]}" </dev/null
 
+      - name: Qualify related callers in independently initialized VMs
+        if: ${{ !cancelled() && env.RELATED_PROFILES == 'true' && steps.core.outcome == 'success' && steps.native_host.outcome == 'success' }}
+        id: related_vms
+        timeout-minutes: 105
+        run: |
+          set -euo pipefail
+          case "$MANAGED_EXEC_PROFILE" in
+            ordinary) profiles=(inverse refusal) ;;
+            returning) profiles=(user) ;;
+            selected) profiles=(childexec) ;;
+            *) exit 64 ;;
+          esac
+          parent="$RUNNER_TEMP"
+          cargo="$(rustup which --toolchain 1.100.1 cargo)"
+          rustc="$(rustup which --toolchain 1.100.1 rustc)"
+          archive_options=()
+          downloads="$parent/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/downloads"
+          if [[ -d "$downloads" && ! -L "$downloads" ]]; then
+            archive_options=(--download-cache "$downloads")
+          fi
+          failed=0
+          for profile in "${profiles[@]}"; do
+            status=success
+            if ! (
+              export RUNNER_TEMP="$parent/related-profiles/$profile"
+              export MANAGED_EXEC_PROFILE="$profile"
+              bash tools/upstream-sudo/ci-kvm-ready.sh || exit 1
+              export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+              timeout_seconds=3000
+              case "$profile" in user) timeout_seconds=1140 ;; childexec) timeout_seconds=1740 ;; esac
+              timeout -s KILL "$timeout_seconds" python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
+                --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
+                --retained-memory-probe --cargo "$cargo" --rustc "$rustc" \
+                --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${archive_options[@]}" </dev/null
+            ); then
+              status=failure
+              failed=1
+            fi
+            printf '%s=%s\n' "$profile" "$status" >> "$GITHUB_OUTPUT"
+          done
+          exit "$failed"
+
       - name: Collect verified public archives after a successful VM run
         if: env.VM_ARCHIVE_CACHE == 'true' && steps.baseline.outcome == 'success' && steps.vm_archives.outputs.cache-hit != 'true'
         id: vm_archive_collect
@@ -554,6 +610,10 @@ jobs:
           NATIVE_HOST_OUTCOME: ${{ steps.native_host.outcome }}
           BASELINE_OUTCOME: ${{ steps.baseline.outcome }}
           PAIRED_PARSER_OUTCOME: ${{ steps.paired_parser.outcome }}
+          RELATED_INVERSE: ${{ steps.related_vms.outputs.inverse }}
+          RELATED_REFUSAL: ${{ steps.related_vms.outputs.refusal }}
+          RELATED_USER: ${{ steps.related_vms.outputs.user }}
+          RELATED_CHILDEXEC: ${{ steps.related_vms.outputs.childexec }}
         run: |
           set -euo pipefail
           diagnostics() {
@@ -952,6 +1012,24 @@ jobs:
           PY
           }
           diagnostics
+          if [[ "$RELATED_PROFILES" == true ]]; then
+            parent="$RUNNER_TEMP"
+            case "$MANAGED_EXEC_PROFILE" in
+              ordinary) profiles=(inverse refusal) ;;
+              returning) profiles=(user) ;;
+              selected) profiles=(childexec) ;;
+              *) profiles=() ;;
+            esac
+            for profile in "${profiles[@]}"; do
+              (
+                export RUNNER_TEMP="$parent/related-profiles/$profile"
+                export MANAGED_EXEC_PROFILE="$profile"
+                outcome="RELATED_${profile^^}"
+                export BASELINE_OUTCOME="${!outcome:-skipped}"
+                diagnostics
+              )
+            done
+          fi
           if [[ "$PAIR_PARSER" == true ]]; then
             (
               export RUNNER_TEMP="$RUNNER_TEMP/paired-parser"

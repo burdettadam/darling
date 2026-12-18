@@ -760,13 +760,16 @@ class ContractTests(unittest.TestCase):
             with self.subTest(event=event, choice=choice, message=message):
                 context = {'__builtins__': {}, 'fromJSON': json.loads,
                     'contains': lambda value, fragment: fragment in value,
-                    'inputs': SimpleNamespace(profile=choice),
+                    'inputs': SimpleNamespace(profile=choice, group_related=False),
                     'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
                         head_commit=SimpleNamespace(message=message)))}
                 self.assertEqual(eval(expression, context), expected)
+                context['inputs'].group_related = True
+                grouped = ['ordinary'] if event == 'workflow_dispatch' and choice == 'all' else expected
+                self.assertEqual(eval(expression, context), grouped)
         self.assertIn('        default: all\n        type: choice\n        options: [all, returning, user, parser, version, fork, birth, selected, childexec]\n', workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci returning-exec]')", workflow)
-        self.assertIn("timeout-minutes: ${{ (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
+        self.assertIn("timeout-minutes: ${{ (github.event_name == 'workflow_dispatch' && inputs.group_related) && 180 || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci user-exec]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci visudo-parser]')", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci sudo-version]')", workflow)

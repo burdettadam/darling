@@ -78,6 +78,46 @@ class PairedCoreControls(unittest.TestCase):
         self.assertNotIn(c.SUDO_DEFINE, parser[2])
 
 
+    def test_related_groups_use_same_configuration_and_distinct_caller_outputs(self):
+        builder = load('related_core_controls', HERE / 'build.py')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            common = ['build.py', '--checkout', str(root / 'checkout'), '--work', str(root / 'base-work'),
+                      '--output', str(root / 'base-output'), '--startup-pipe-streams',
+                      '--regular-file-read', '--directory-descriptions', '--directory-enumeration',
+                      '--path-queries', '--related-profiles-root', str(root / 'related')]
+            groups = [
+                (['--ordinary-replacement', '--ordinary-replacement-closed-stderr',
+                  '--ordinary-context-lifecycle'], ['inverse', 'refusal']),
+                (['--ordinary-replacement', '--ordinary-returning-exec'], ['user']),
+                (['--selected-fork'], ['childexec'])]
+            for flags, profiles in groups:
+                with self.subTest(profiles=profiles):
+                    state = object()
+                    with mock.patch.object(sys, 'argv', common + flags), mock.patch.object(builder, 'build', return_value=state) as run:
+                        builder.main()
+                    calls = run.call_args_list
+                    self.assertEqual(len(calls), 1 + len(profiles))
+                    primary = calls[0].args[0]
+                    import inspect
+                    def config(args):
+                        values = {name: getattr(args, name) for name in inspect.signature(builder.build_profile).parameters
+                                  if hasattr(args, name)}
+                        return builder.build_profile(**values)
+                    for profile, call in zip(profiles, calls[1:]):
+                        variant = call.args[0]
+                        self.assertEqual(call.kwargs, {'shared': state})
+                        self.assertEqual(variant.work, root / 'related' / profile / 'initial-macho-core-build')
+                        self.assertEqual(variant.output, root / 'related' / profile / 'initial-macho-core')
+                        self.assertEqual(config(primary)[0], config(variant)[0])
+            for flags in (['--ordinary-replacement'], ['--selected-fork', '--profile-compiles'],
+                          ['--selected-fork', '--selected-child-exec']):
+                with mock.patch.object(sys, 'argv', common + flags), mock.patch.object(builder, 'build') as run:
+                    with self.assertRaises(ValueError):
+                        builder.main()
+                    run.assert_not_called()
+
+
 class InstallControls(unittest.TestCase):
     def test_namespace_failure_retains_rejection_and_bounds_names(self):
         builder = load('cli_inventory_controls', HERE / 'build.py')
