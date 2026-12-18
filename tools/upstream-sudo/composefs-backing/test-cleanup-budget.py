@@ -24,14 +24,14 @@ OPTIONS = {'regular_file_read': True, 'directory_enumeration': True}
 
 
 class CleanupBudgetTests(unittest.TestCase):
-    def test_path_query_budget_covers_only_one_new_link_per_tree(self):
+    def test_path_query_budget_covers_dangling_link_and_tmp_layout_per_tree(self):
         options = dict(OPTIONS, path_queries=True)
         limit = authority.cleanup_object_limit(PAYLOAD, **options)
-        self.assertEqual(limit, 1080)
+        self.assertEqual(limit, 1072 + 8 * 3)
         for index, generation in enumerate(('a', 'a', 'a', 'b', 'b', 'b', 'a', 'a')):
             _, contents, expected = fixture.authored(PAYLOAD, generation, authority=True, **options)
             fixture.project(self.root / ('copy-' + str(index)), contents, expected)
-        self.assertEqual(len(native.inventory(self.root, object_limit=limit)), 953)
+        self.assertEqual(len(native.inventory(self.root, object_limit=limit)), 945 + 8 * 3)
         native.cleanup(self.root, self.pin, object_limit=limit)
         self.assertFalse(self.root.exists())
 
@@ -64,6 +64,17 @@ class CleanupBudgetTests(unittest.TestCase):
                 self.assertEqual(authority.cleanup_object_limit(PAYLOAD,
                     regular_file_read=regular_file_read), 256)
         self.assertEqual(authority.cleanup_object_limit(PAYLOAD, **OPTIONS), 1072)
+
+    def test_repository_growth_counts_distinct_new_bytes_once_across_images(self):
+        image = b'ordinary replacement' * 256
+        options = dict(OPTIONS, path_queries=True, replacement_image=image)
+        limit = authority.cleanup_object_limit(PAYLOAD, **options)
+        self.assertEqual(limit, 1096 + 8 + 2)
+        rows = [fixture.shared.spec.entry('bin/extra')]
+        for data, extra in ((image, 0), (PAYLOAD, 0), (b'different' * 512, 2)):
+            with self.subTest(extra=extra, size=len(data)):
+                self.assertEqual(authority.cleanup_object_limit(
+                    PAYLOAD, installed_library=(rows, data), **options), limit + 8 + extra)
 
     def test_expanded_budget_removes_complete_and_partial_fixtures(self):
         limit = authority.cleanup_object_limit(PAYLOAD, **OPTIONS)

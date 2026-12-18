@@ -159,10 +159,11 @@ def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumerat
                          installed_policy=None, visudo_parser=False, sudo_version=False):
     """Budget outer cleanup from authored growth before any fixture is created."""
     limit = native.OBJECT_LIMIT
+    baseline_contents, selected_contents = set(), set()
     for label, generation in GENERATIONS:
-        baseline, _, _ = backing.fixture_module.authored(payload, generation, authority=True,
+        baseline, original, _ = backing.fixture_module.authored(payload, generation, authority=True,
             regular_file_read=regular_file_read)
-        selected, _, _ = backing.fixture_module.authored(payload, generation, authority=True,
+        selected, contents, _ = backing.fixture_module.authored(payload, generation, authority=True,
             regular_file_read=regular_file_read, directory_enumeration=directory_enumeration,
             path_queries=path_queries, replacement_image=replacement_image,
             installed_library=installed_library, installed_config=installed_config,
@@ -172,7 +173,13 @@ def cleanup_object_limit(payload, *, regular_file_read=False, directory_enumerat
         # Every generation has a stage and publication; a/b also project a
         # native tree. Per-tree inventories retain the ordinary object bound.
         limit += growth * (2 if label == 'policy-only' else 3)
-    return limit
+        if label != 'policy-only':
+            baseline_contents.update(original.values())
+            selected_contents.update(contents.values())
+    # Both images share one ComposeFS repository. Each distinct new payload
+    # can add one objects/xx/<digest suffix> file and at most one shard.
+    # Inline data and shard collisions can only reduce that count.
+    return limit + 2 * len(selected_contents - baseline_contents)
 
 
 def cleanup_roots(root, pin, generations, generation_pin, limit):
