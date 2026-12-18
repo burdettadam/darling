@@ -1055,7 +1055,8 @@ std::string returningReceipt() {
 
 void observe(Server* server, pid_t childPid, int control, std::string caseName,
         bool pipeStreams, bool regularRead, bool ordinaryReplacement, bool closedStderr,
-        bool contextLifecycle, bool inverseLifetime, bool refusalProfile, bool returningExec, StartupPipePeers peers) {
+        bool contextLifecycle, bool inverseLifetime, bool refusalProfile, bool returningExec,
+        bool selectedChildExec, StartupPipePeers peers) {
     try {
         StreamCapture streams(std::move(peers));
         const bool captureRefused = caseName == "ordinary-replacement-capture-refused";
@@ -1084,6 +1085,7 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
         std::unique_ptr<OwnedContextLifecycle> lifecycle;
         std::unique_ptr<OwnedContextInverseLifetime> inverse;
         bool preReleased = false, postReleased = false, returnReleased = false;
+        bool selectedChildReleased = false;
         bool missedVersionSnapshot = false;
         int status = 0;
         while (true) {
@@ -1120,6 +1122,13 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                 }
             }
             if (pipeStreams) streams.drain();
+            if (selectedChildExec && !selectedChildReleased &&
+                    streams.output.find("MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1\n") != std::string::npos) {
+                expectByte(STDIN_FILENO, 'E', 5000);
+                writeAll(streams.peers.input.fd(), "E", 1);
+                streams.peers.input = FD();
+                selectedChildReleased = true;
+            }
             if (returningExec && preReleased) {
                 const bool dispatched = NativeSubmissionObserver::dispatchReturningStages();
                 if (!dispatched)
@@ -1366,6 +1375,12 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
             require(preReleased && postReleased && streams.output ==
                 beforePost + postMarker + ordinaryExecDone && (!returningExec || returnReleased),
                 "one pre-image and one post-image guest complete the bounded ordinary replacement handshake");
+        if (selectedChildExec)
+            require(selectedChildReleased && streams.output.find(
+                "MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1\n"
+                "MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1\n"
+                "MACH_SELECTED_CHILD_EXEC_DONE child=1 cwd=1 offset=1 metadata=1\n") != std::string::npos,
+                "selected child replacement completes the exact guest stream handshake");
         if (contextLifecycle)
             require(lifecycle && lifecycle->completed(),
                 "selected owned context control completed before the ordinary guest exited");
@@ -1511,13 +1526,16 @@ int main(int argc, char** argv) {
             !strcmp(argv[24], "--ordinary-replacement-closed-stderr");
         const bool ordinaryReplacement = closedStderr || ((argc == 25 || contextLifecycle || inverseLifetime || refusalProfile || returningProfile || userProfile) &&
             !strcmp(argv[24], "--ordinary-replacement"));
-        const bool selectedFork = argc == 25 && !strcmp(argv[24], "--selected-fork");
+        const bool selectedFork = (argc == 25 || argc == 26) && !strcmp(argv[24], "--selected-fork");
+        const bool selectedChildExec = argc == 26 && selectedFork && !strcmp(argv[25], "--selected-child-exec");
         const bool pathQueries = (argc == 24 || selectedFork || ordinaryReplacement) && !strcmp(argv[23], "--path-queries");
         const bool directoryEnumeration = (argc == 23 || pathQueries) && !strcmp(argv[22], "--directory-enumeration");
         const bool directoryDescriptions = (argc == 22 || directoryEnumeration) && !strcmp(argv[21], "--directory-descriptions");
         const bool regularRead = (argc == 21 || directoryDescriptions) && !strcmp(argv[20], "--regular-file-read");
         const bool pipeStreams = (argc == 20 || regularRead) && !strcmp(argv[19], "--startup-pipe-streams");
-        require((argc == 19 || pipeStreams) && !strcmp(argv[1], "--installed") && !strcmp(argv[13], "--initial-macho"), "fixed initial fixture arguments");
+        require((argc == 19 || pipeStreams) && !strcmp(argv[1], "--installed") && !strcmp(argv[13], "--initial-macho") &&
+            (argc != 26 || contextLifecycle || inverseLifetime || refusalProfile || returningProfile ||
+                parserProfile || versionProfile || userProfile || selectedChildExec), "fixed initial fixture arguments");
         for (int index : {2, 5, 7, 10, 11, 12, 14, 15, 16}) require(argv[index][0] == '/', "absolute fixture input");
         const std::string caseName(argv[18]);
         const bool returningExec = caseName == "ordinary-replacement-returning-exec";
@@ -1713,7 +1731,7 @@ int main(int argc, char** argv) {
         fflush(stdout); expectByte(STDIN_FILENO, 'G');
         if (pipeStreams) {
             writeAll(pipePeers.input.fd(), streamInput, strlen(streamInput));
-            if (!ordinaryReplacement) pipePeers.input = FD();
+            if (!ordinaryReplacement && !selectedChildExec) pipePeers.input = FD();
             for (int descriptor : {pipePeers.output.fd(), pipePeers.error.fd()}) {
                 const int flags = fcntl(descriptor, F_GETFL);
                 require(flags >= 0 && fcntl(descriptor, F_SETFL, flags | O_NONBLOCK) == 0, "nonblocking supervisor stream collection");
@@ -1721,6 +1739,7 @@ int main(int argc, char** argv) {
         }
         std::thread(observe, server, childPid, pair[0], caseName, pipeStreams, regularRead,
             ordinaryReplacement, closedStderr, contextLifecycle, inverseLifetime, refusalProfile, returningExec,
+            selectedChildExec,
             std::move(pipePeers)).detach();
         okay(childGuard.allowReady(), "release original child only after actual Server readiness");
         for (int descriptor : selectedDescriptors)

@@ -101,11 +101,14 @@ def payload_meta(binding):
 
 
 def image_names(binding):
-    return CASES + ((REPLACEMENT_IMAGE,) if binding.get('ordinary_replacement', False) else ())
+    return CASES + ((REPLACEMENT_IMAGE,) if binding.get('ordinary_replacement', False) or
+                    binding.get('selected_child_exec', False) else ())
 
 
-def replacement_target_profile(*, closed_stderr=False, user_exec=False):
-    require(type(closed_stderr) is bool and type(user_exec) is bool and not (user_exec and closed_stderr), 'invalid replacement target profile')
+def replacement_target_profile(*, closed_stderr=False, user_exec=False, selected_child_exec=False):
+    require(type(closed_stderr) is bool and type(user_exec) is bool and type(selected_child_exec) is bool and
+            not (user_exec and closed_stderr) and not (selected_child_exec and (closed_stderr or user_exec)),
+            'invalid replacement target profile')
     result = {'source': 'tools/upstream-sudo/policy/command.c', 'mode': 'replacement-post',
             'defines': ['-DDARLING_POLICY_REPLACEMENT_TARGET=1'],
             'guest_path': '/bin/replacement', 'guest_uid': 501, 'guest_gid': 502, 'guest_mode': '0755'}
@@ -115,6 +118,9 @@ def replacement_target_profile(*, closed_stderr=False, user_exec=False):
     if closed_stderr:
         result['modes'] = [result.pop('mode'), 'replacement-post-closed-stderr']
         result['defines'].append('-DDARLING_POLICY_REPLACEMENT_CLOSED_STDERR=1')
+    if selected_child_exec:
+        result['mode'] = 'selected-child-post'
+        result['defines'].append('-DDARLING_POLICY_SELECTED_CHILD_EXEC=1')
     return result
 
 
@@ -440,6 +446,7 @@ def validate_binding(value):
     refusal = 'ordinary_replacement_refusal' in value
     returning = 'ordinary_returning_exec' in value
     selected = 'selected_fork' in value
+    selected_child_exec = 'selected_child_exec' in value
     require(set(value) == fields | ({'startup_pipe_streams'} if streams else set()) |
                 ({'regular_file_read'} if files else set()) |
                 ({'directory_descriptions'} if directories else set()) |
@@ -454,8 +461,9 @@ def validate_binding(value):
                 ({'ordinary_inverse_lifetime'} if inverse else set()) |
                 ({'ordinary_replacement_refusal'} if refusal else set()) |
                 ({'ordinary_returning_exec'} if returning else set()) |
-                ({'selected_fork'} if selected else set()) and
-            type(value['format']) is int and value['format'] == (18 if selected else 17 if version else 16 if parser else 14 if user else 13 if returning else 12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
+                ({'selected_fork'} if selected else set()) |
+                ({'selected_child_exec'} if selected_child_exec else set()) and
+            type(value['format']) is int and value['format'] == (19 if selected_child_exec else 18 if selected else 17 if version else 16 if parser else 14 if user else 13 if returning else 12 if refusal else 11 if inverse else 10 if destruction else 9 if lifecycle else 8 if closed_stderr else 7 if replacement else 6 if paths else 5 if enumeration else 4 if directories else 3 if files else 2 if streams else 1) and
             (not streams or value['startup_pipe_streams'] is True) and
             (not files or (streams and value['regular_file_read'] is True)) and
             (not directories or (files and value['directory_descriptions'] is True)) and
@@ -475,7 +483,8 @@ def validate_binding(value):
                              value['ordinary_replacement_refusal'] is True)) and
             (not returning or (replacement and not closed_stderr and not lifecycle and not destruction and
                                not inverse and not refusal and value['ordinary_returning_exec'] is True)) and
-            (not selected or (paths and not replacement and value['selected_fork'] is True)),
+            (not selected or (paths and not replacement and value['selected_fork'] is True)) and
+            (not selected_child_exec or (selected and value['selected_child_exec'] is True)),
             'invalid initial Mach-O binding schema')
     for key in ('root_commit', 'server_commit', 'xnu_commit'):
         require(isinstance(value[key], str) and re.fullmatch('[0-9a-f]{40}', value[key]),
@@ -590,6 +599,10 @@ def make_binding(core_dir, native_dir):
                 value.get('ordinary_replacement') is not True and value['format'] == 6,
                 'selected fork requires its separate path-query build')
         value.update(format=18, selected_fork=True)
+    if 'selected_child_exec' in core:
+        require(core['selected_child_exec'] is True and value.get('selected_fork') is True and
+                value['format'] == 18, 'selected child exec requires its separate selected fork build')
+        value.update(format=19, selected_child_exec=True)
     if 'ordinary_user_exec' in core:
         require(core['ordinary_user_exec'] is True and value['format'] == 7,
                 'ordinary user exec requires its separate four-case replacement build')
@@ -648,6 +661,7 @@ def validate_core_profile(binding, core, inventory):
     refusal = binding.get('ordinary_replacement_refusal', False)
     returning = binding.get('ordinary_returning_exec', False)
     selected = binding.get('selected_fork', False)
+    selected_child_exec = binding.get('selected_child_exec', False)
     configuration = inventory.get('configuration', [])
     caller = inventory.get('policy_caller', {})
     defines = caller.get('defines', [])
@@ -664,6 +678,17 @@ def validate_core_profile(binding, core, inventory):
         require('selected_fork' not in core and 'selected_fork' not in inventory and
                 '-DDARLING_POLICY_SELECTED_FORK=1' not in defines,
                 'unrequested selected fork build')
+    if selected_child_exec:
+        require(selected and core.get('selected_child_exec') is True and
+                inventory.get('selected_child_exec') is True and
+                [item for item in defines if item.startswith('-DDARLING_POLICY_SELECTED_CHILD_EXEC=')] ==
+                    ['-DDARLING_POLICY_SELECTED_CHILD_EXEC=1'] and
+                inventory.get('replacement_target') == replacement_target_profile(selected_child_exec=True),
+                'selected child replacement target or caller differs')
+    else:
+        require('selected_child_exec' not in core and 'selected_child_exec' not in inventory and
+                '-DDARLING_POLICY_SELECTED_CHILD_EXEC=1' not in defines,
+                'unrequested selected child exec build')
     if streams:
         require(core.get('startup_pipe_streams') is True and inventory.get('startup_pipe_streams') is True,
                 'initial startup-stream profile does not join its core build')
@@ -748,7 +773,7 @@ def validate_core_profile(binding, core, inventory):
                 'ordinary replacement target, caller or authored metadata differs')
     else:
         require('ordinary_replacement' not in core and 'ordinary_replacement' not in inventory and
-                'replacement_target' not in inventory and
+                (selected_child_exec or 'replacement_target' not in inventory) and
                 not any(item.startswith(('-DDARLING_POLICY_ORDINARY_REPLACEMENT=',
                                          '-DDARLING_POLICY_REPLACEMENT_TARGET=')) for item in defines),
                 'unrequested ordinary replacement build')

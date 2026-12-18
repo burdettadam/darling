@@ -567,11 +567,12 @@ def run(args):
             'regular_file_read': initial_enabled and initial_binding.get('regular_file_read', False),
             'directory_enumeration': initial_enabled and initial_binding.get('directory_enumeration', False),
             'path_queries': initial_enabled and initial_binding.get('path_queries', False)}
-        if initial_enabled and initial_binding.get('ordinary_replacement', False):
+        if initial_enabled and (initial_binding.get('ordinary_replacement', False) or
+                                initial_binding.get('selected_child_exec', False)):
             initial_api = backing.vm.initial_macho_api()
             replacement = initial_api.read_regular(Path(backing.vm.INITIAL_MACHO_DIRECTORY) / 'images/replacement')
             require(initial_api.reference(replacement) == initial_binding['images']['replacement'],
-                    'ordinary replacement bytes differ from the bound core build')
+                    'replacement bytes differ from the bound core build')
             fixture_options['replacement_image'] = replacement
             parser = initial_binding.get('visudo_parser', False)
             version = initial_binding.get('sudo_version', False)

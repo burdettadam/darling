@@ -1681,6 +1681,30 @@ class PayloadControls(unittest.TestCase):
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 f.validate_result(altered, selected)
 
+    def test_selected_child_exec_is_a_separate_bound_profile(self):
+        builder = load('initial_selected_child_exec_build_controls', HERE / 'build.py')
+        options = dict(regular_file_read=True, directory_descriptions=True,
+                       directory_enumeration=True, path_queries=True, selected_fork=True)
+        with self.assertRaises(ValueError):
+            builder.build_profile(True, selected_child_exec=True, **{**options, 'selected_fork': False})
+        configuration, mode, defines = builder.build_profile(True, selected_child_exec=True, **options)
+        self.assertEqual(mode, 'caller-path-queries')
+        self.assertIn('-DDARLING_POLICY_SELECTED_CHILD_EXEC=1', defines)
+        self.assertIn('-DDARLING_TEST_SELECTED_FORK_CHANNELS=ON', configuration)
+        self.streams_binding(regular_file_read=True, directory_descriptions=True,
+                             directory_enumeration=True, path_queries=True)
+        selected = copy.deepcopy(self.binding)
+        selected.update(format=19, selected_fork=True, selected_child_exec=True)
+        selected['images'][c.REPLACEMENT_IMAGE] = c.reference(b'selected-child-replacement-image-v1' * 2)
+        c.validate_binding(selected)
+        for change in ('old-format', 'missing-parent', 'missing-image'):
+            altered = copy.deepcopy(selected)
+            if change == 'old-format': altered['format'] = 18
+            if change == 'missing-parent': del altered['selected_fork']
+            if change == 'missing-image': del altered['images'][c.REPLACEMENT_IMAGE]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                c.validate_binding(altered)
+
 
 class InstalledCliControls(unittest.TestCase):
     def test_application_uses_the_installed_cli_and_system_catalogs(self):

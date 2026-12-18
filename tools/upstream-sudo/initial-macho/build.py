@@ -59,7 +59,7 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
                   ordinary_replacement_closed_stderr=False, ordinary_context_lifecycle=False,
                   ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False,
                   ordinary_returning_exec=False, ordinary_user_exec=False, visudo_parser=False, sudo_version=False,
-                  selected_fork=False):
+                  selected_fork=False, selected_child_exec=False):
     require(type(startup_pipe_streams) is bool and type(regular_file_read) is bool and
             type(directory_descriptions) is bool and type(directory_enumeration) is bool and type(path_queries) is bool and
             (not regular_file_read or startup_pipe_streams) and
@@ -79,6 +79,7 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
             type(ordinary_returning_exec) is bool and
             (not ordinary_returning_exec or (ordinary_replacement and not ordinary_replacement_closed_stderr and
                 not ordinary_context_lifecycle and not ordinary_inverse_lifetime and not ordinary_replacement_refusal)) and
+            type(selected_child_exec) is bool and (not selected_child_exec or selected_fork) and
             type(selected_fork) is bool and (not selected_fork or (path_queries and not ordinary_replacement and
                 not ordinary_returning_exec and not ordinary_user_exec and not ordinary_context_lifecycle and
                 not ordinary_inverse_lifetime and not ordinary_replacement_refusal and not visudo_parser and
@@ -109,7 +110,8 @@ def build_profile(startup_pipe_streams=False, *, regular_file_read=False, direct
             directory_descriptions=directory_descriptions, directory_enumeration=directory_enumeration)
         selected_configuration = ('-DDARLING_TEST_ORDINARY_FORK_OPERATIONS=ON', '-DDARLING_TEST_FORK_BIRTH=ON', '-DDARLING_TEST_SELECTED_FORK_CHANNELS=ON',
                                   '-DDARLING_SELECTED_FORK_BINDING_READY=ON') if selected_fork else ()
-        selected_define = ('-DDARLING_POLICY_SELECTED_FORK=1',) if selected_fork else ()
+        selected_define = (('-DDARLING_POLICY_SELECTED_FORK=1',) if selected_fork else ()) + (
+            ('-DDARLING_POLICY_SELECTED_CHILD_EXEC=1',) if selected_child_exec else ())
         return (configuration + ('-DDARLING_TEST_PUBLIC_PATH_QUERIES=ON',) + selected_configuration,
                 'caller-path-queries', defines + ('-DDARLING_POLICY_PUBLIC_PATH_QUERIES=1',) + selected_define)
     if directory_enumeration:
@@ -732,6 +734,8 @@ def main():
                         help='select a matched normal replacement and a returning native-exec cancellation/retry')
     parser.add_argument('--selected-fork', action='store_true',
                         help='select the isolated managed selected child resource case')
+    parser.add_argument('--selected-child-exec', action='store_true',
+                        help='extend selected fork with a separately bound child replacement image')
     parser.add_argument('--ordinary-user-exec', action='store_true',
                         help='check a separate ordinary replacement after a guest identity drop')
     programs = parser.add_mutually_exclusive_group()
@@ -752,7 +756,7 @@ def main():
         ordinary_replacement_refusal=args.ordinary_replacement_refusal,
         ordinary_returning_exec=args.ordinary_returning_exec, ordinary_user_exec=args.ordinary_user_exec,
         visudo_parser=args.visudo_source is not None, sudo_version=version,
-        selected_fork=args.selected_fork)
+        selected_fork=args.selected_fork, selected_child_exec=args.selected_child_exec)
     checkout, work, output = (value.resolve() for value in (args.checkout, args.work, args.output))
     require(os.geteuid() != 0 and 1 <= args.jobs <= 8 and not work.exists() and not output.exists() and
             not work.is_relative_to(checkout) and not output.is_relative_to(checkout) and work != output and
@@ -788,6 +792,8 @@ def main():
         report['ordinary_returning_exec'] = True
     if args.selected_fork:
         report['selected_fork'] = True
+    if args.selected_child_exec:
+        report['selected_child_exec'] = True
     started = time.monotonic()
     try:
         sources = source_inventory(checkout, jobs=args.jobs)
@@ -855,10 +861,11 @@ def main():
             target_raw, delivery = stage_program(checkout, source.resolve(strict=True), stage, build,
                 work, output, commands, report['root_commit'], args.jobs, sudo_version=version)
             runtime_path, omitted = output / 'runtime', []
-        elif args.ordinary_replacement:
+        elif args.ordinary_replacement or args.selected_child_exec:
             target = output / 'images' / contract.REPLACEMENT_IMAGE
             target_profile = contract.replacement_target_profile(closed_stderr=args.ordinary_replacement_closed_stderr,
-                                                                 user_exec=args.ordinary_user_exec)
+                                                                 user_exec=args.ordinary_user_exec,
+                                                                 selected_child_exec=args.selected_child_exec)
             commands.run('replacement-target', [checkout / 'tools/upstream-sudo/darling-clang',
                 '-Wall', '-Wextra', '-Werror', *target_profile['defines'],
                 checkout / target_profile['source'], '-Wl,-syslibroot,' + str(stage / 'usr/libexec/darling'),
@@ -910,6 +917,8 @@ def main():
             inventory['path_queries'] = True
         if args.ordinary_replacement:
             inventory.update(ordinary_replacement=True, replacement_target=target_profile)
+        if args.selected_child_exec:
+            inventory.update(selected_child_exec=True, replacement_target=target_profile)
         if args.ordinary_replacement_closed_stderr:
             inventory['ordinary_replacement_closed_stderr'] = True
         if args.ordinary_context_lifecycle:

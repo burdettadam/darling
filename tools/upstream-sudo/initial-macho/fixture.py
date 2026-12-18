@@ -148,7 +148,7 @@ class InitialActor(startup.Actor):
 
     def receive_execution(self, *, seconds=45, startup_streams=False, regular_file_read=False,
                           directory_descriptions=False, directory_enumeration=False, path_queries=False,
-                          selected_fork=False):
+                          selected_fork=False, selected_child_exec=False):
         """Consume the signed guest's identity and memory result, then its observer.
 
         The existing instance and readiness phases still use Actor.receive and
@@ -162,6 +162,7 @@ class InitialActor(startup.Actor):
                 (not path_queries or directory_enumeration), 'invalid startup stream/file/directory/path output selection')
         deadline, policy, memory, metadata = time.monotonic() + seconds, None, None, None
         streams = files = directories = enumeration = queries = selected = None
+        child_ready = child_post = None
         while True:
             raw = self._output_line(deadline)
             if raw.startswith(b'POLICY_COMMAND '):
@@ -213,12 +214,32 @@ class InitialActor(startup.Actor):
                         'unexpected, premature or repeated selected fork receipt')
                 selected = raw.decode('ascii')
                 continue
+            if raw.startswith(b'MACH_SELECTED_CHILD_EXEC_READY '):
+                require(selected_child_exec and queries == PATH_QUERIES and child_ready is None and
+                        raw == b'MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1',
+                        'unexpected selected child exec readiness')
+                child_ready = raw.decode('ascii')
+                continue
+            if raw.startswith(b'MACH_SELECTED_CHILD_EXEC_POST '):
+                require(selected_child_exec and child_ready is not None and child_post is None and
+                        raw == b'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1',
+                        'unexpected selected child post-image result')
+                child_post = raw.decode('ascii')
+                continue
+            if raw.startswith(b'MACH_SELECTED_CHILD_EXEC_DONE '):
+                require(selected_child_exec and child_post is not None and selected is None and
+                        raw == b'MACH_SELECTED_CHILD_EXEC_DONE child=1 cwd=1 offset=1 metadata=1',
+                        'unexpected selected child exec completion')
+                selected = raw.decode('ascii')
+                continue
             value = self._decode_record(raw, 'unexpected final initial-image output')
             require(not selected_fork or selected is not None,
                     'selected fork receipt missing before final initial-image record')
             if path_queries:
                 if selected_fork:
-                    return value, policy, memory, metadata, streams, files, directories, enumeration, queries, selected
+                    return (value, policy, memory, metadata, streams, files, directories, enumeration, queries,
+                            selected, child_ready, child_post) if selected_child_exec else (
+                            value, policy, memory, metadata, streams, files, directories, enumeration, queries, selected)
                 return value, policy, memory, metadata, streams, files, directories, enumeration, queries
             if directory_enumeration:
                 return value, policy, memory, metadata, streams, files, directories, enumeration
@@ -232,7 +253,7 @@ class InitialActor(startup.Actor):
 def validate_native(value, name, policy, memory, metadata, *, startup_streams=False, stream_output=None,
                     regular_file_read=False, file_output=None, directory_descriptions=False, directory_output=None,
                     directory_enumeration=False, enumeration_output=None, path_queries=False, path_query_output=None,
-                    selected_fork=False):
+                    selected_fork=False, selected_child_exec=False):
     require(type(startup_streams) is bool and type(regular_file_read) is bool and
             type(directory_descriptions) is bool and type(directory_enumeration) is bool and type(path_queries) is bool and
             (not regular_file_read or startup_streams) and (not directory_descriptions or regular_file_read) and
@@ -260,7 +281,7 @@ def validate_native(value, name, policy, memory, metadata, *, startup_streams=Fa
         validate_native_streams(value.get('startup_streams'), name, stream_output,
                                 regular_file_read=regular_file_read, directory_descriptions=directory_descriptions,
                                 directory_enumeration=directory_enumeration, path_queries=path_queries,
-                                selected_fork=selected_fork)
+                                selected_fork=selected_fork, selected_child_exec=selected_child_exec)
     else:
         require(stream_output is None, 'unrequested initial startup stream output')
     if regular_file_read:
@@ -288,7 +309,8 @@ def validate_native(value, name, policy, memory, metadata, *, startup_streams=Fa
 
 
 def validate_native_streams(value, name, stream_output, *, regular_file_read=False, directory_descriptions=False,
-                            directory_enumeration=False, path_queries=False, selected_fork=False):
+                            directory_enumeration=False, path_queries=False, selected_fork=False,
+                            selected_child_exec=False):
     flags = ('stdin_payload_sent', 'stdin_peer_closed', 'stdout_eof', 'stderr_eof')
     require(isinstance(value, dict) and set(value) == set(flags) |
             {'stdout_bytes', 'stderr_bytes', 'stdout_sha256', 'stderr_sha256', 'guest_contract_completed'} and
@@ -301,7 +323,10 @@ def validate_native_streams(value, name, stream_output, *, regular_file_read=Fal
                (DIRECTORIES + '\n' if directory_descriptions else '') +
                (ENUMERATION + '\n' if directory_enumeration else '') +
                (PATH_QUERIES + '\n' if path_queries else '') +
-               ('MACH_SELECTED_FORK_DONE child=1 cwd=1 offset=1 metadata=1\n' if selected_fork else '')).encode('ascii')
+               ('MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1\n'
+                'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1\n'
+                'MACH_SELECTED_CHILD_EXEC_DONE child=1 cwd=1 offset=1 metadata=1\n' if selected_child_exec else
+                'MACH_SELECTED_FORK_DONE child=1 cwd=1 offset=1 metadata=1\n' if selected_fork else '')).encode('ascii')
               if name == 'signed' else b'')
     if name in contract.ORDINARY_CASES:
         stdout = ('\n'.join(replacement_output(name)) + '\n').encode('ascii')
@@ -1180,13 +1205,14 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
     returning = name == contract.RETURNING_EXEC_CASE
     returning_profile = binding.get('ordinary_returning_exec', False)
     selected_fork = name == 'signed' and binding.get('selected_fork', False)
+    selected_child_exec = selected_fork and binding.get('selected_child_exec', False)
     image_name = 'signed' if replacement else name
     result = {'name': name, 'status': 'failed', 'image': binding['images'][image_name],
               **{key: False for key in CASE_TRUE}}
     if replacement:
         result['replacement_image'] = binding['images'][contract.REPLACEMENT_IMAGE]
     actor = case_root = pin = prefix = prefix_pin = memory_owner = replacement_owner = native_exec_observer = None
-    selected_channels = selected_initial_owner = None
+    selected_channels = selected_initial_owner = selected_replacement_owner = selected_exec_observer = None
     replacement_close_attempted = False
     commands = []
     try:
@@ -1252,6 +1278,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
             command.append('--path-queries')
         if selected_fork:
             command.append('--selected-fork')
+        if selected_child_exec:
+            command.append('--selected-child-exec')
         if replacement:
             command.append('--ordinary-replacement-closed-stderr' if closed_stderr else '--ordinary-replacement')
             if binding.get('ordinary_context_lifecycle', False):
@@ -1312,7 +1340,17 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                 result['replacement_image_memory_transport'] = replacement_owner.proof
             if selected_channels is not None:
                 selected_initial_owner = selected_channels.serve_initial(actor, memory_proc_root, uid, gid,
-                    contract.PAYLOAD / 'runtime' / contract.MLDR, binding['mldr'])
+                    contract.PAYLOAD / 'runtime' / contract.MLDR, binding['mldr'], retain_child=selected_child_exec)
+                if selected_child_exec:
+                    deadline = time.monotonic() + 35
+                    while selected_initial_owner.proof is None:
+                        actor._read(deadline)
+                    selected_replacement_owner = selected_channels.serve_replacement(actor, selected_initial_owner,
+                        memory_proc_root, uid, gid, contract.PAYLOAD / 'runtime' / contract.MLDR, binding['mldr'])
+                    selected_exec_observer = actor.observe_selected_native_execs(selected_replacement_owner)
+                    selected_replacement_owner.bind_selected_observer(actor, selected_exec_observer)
+                    require(os.write(actor.process.stdin.fileno(), b'E') == 1,
+                            'selected child exec release write failed')
         if replacement:
             if returning:
                 observe_returning_exec_controls(actor, native_exec_observer,
@@ -1347,7 +1385,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
         else:
             output = actor.receive_execution(startup_streams=streams, regular_file_read=files,
                                              directory_descriptions=directories, directory_enumeration=enumeration,
-                                             path_queries=paths, selected_fork=selected_fork)
+                                             path_queries=paths, selected_fork=selected_fork,
+                                             selected_child_exec=selected_child_exec)
             observed, policy, memory, metadata = output[:4]
             stream_output = output[4] if streams else None
             file_output = output[5] if files else None
@@ -1359,13 +1398,21 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
                         selected_initial_owner.proof['scope'] == 'selected-fork-initial-image',
                         'selected fork child did not complete its independently bound memory capture')
                 result['selected_fork_output'] = output[9]
+                if selected_child_exec:
+                    result['selected_child_exec_output'] = list(output[10:12])
+                    require(result['selected_child_exec_output'] == [
+                        'MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1',
+                        'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1'],
+                        'selected child exec guest checkpoints differ')
+                    result['selected_child_replacement_transport'] = selected_replacement_owner.proof
+                    result['selected_child_native_exec_observation'] = selected_exec_observer.receipt()
             result['native'] = validate_native(observed, name, policy, memory, metadata,
                                               startup_streams=streams, stream_output=stream_output,
                                               regular_file_read=files, file_output=file_output,
                                               directory_descriptions=directories, directory_output=directory_output,
                                               directory_enumeration=enumeration, enumeration_output=enumeration_output,
                                               path_queries=paths, path_query_output=path_query_output,
-                                              selected_fork=selected_fork)
+                                              selected_fork=selected_fork, selected_child_exec=selected_child_exec)
         result.update(policy_output=policy, memory_output=memory, stat_output=metadata)
         if streams:
             result['stream_output'] = stream_output
@@ -1446,6 +1493,8 @@ def run_case(root, fixture, uid, gid, name, *, memory_proc_root=None, replacemen
         if actor is not None:
             result['actor_diagnostics'] = actor.diagnostics(collect_stderr=True)
     finally:
+        if selected_replacement_owner is not None:
+            selected_replacement_owner.close()
         if selected_initial_owner is not None:
             selected_initial_owner.close()
         if selected_channels is not None:
@@ -1487,6 +1536,7 @@ def validate_result(result, binding=None):
     refusal = isinstance(result, dict) and 'ordinary_replacement_refusal_observed' in result
     returning = isinstance(result, dict) and 'ordinary_returning_exec_observed' in result
     selected = isinstance(result, dict) and 'selected_fork_observed' in result
+    selected_child_exec = isinstance(result, dict) and 'selected_child_exec_observed' in result
     require(isinstance(result, dict) and set(result) == {'format', 'status', 'binding', 'case_count', 'cases',
         'initial_macho_joined', 'macho_initial_execution_qualified', *contract.FALSE_SCOPES} |
         ({'startup_pipe_streams_qualified'} if streams else set()) |
@@ -1504,7 +1554,8 @@ def validate_result(result, binding=None):
         ({'ordinary_user_exec_observed'} if user else set()) |
         ({'ordinary_replacement_refusal_observed'} if refusal else set()) |
         ({'ordinary_returning_exec_observed'} if returning else set()) |
-        ({'selected_fork_observed'} if selected else set()) and
+        ({'selected_fork_observed'} if selected else set()) |
+        ({'selected_child_exec_observed'} if selected_child_exec else set()) and
         (not streams or result['startup_pipe_streams_qualified'] is True) and
         (not files or (streams and binding is not None and result['regular_file_read_qualified'] is True)) and
         (not directories or (files and binding is not None and result['directory_descriptions_qualified'] is True)) and
@@ -1524,7 +1575,8 @@ def validate_result(result, binding=None):
                          result['ordinary_replacement_refusal_observed'] is True)) and
         (not returning or (replacement and not closed_stderr and not lifecycle and not destruction and not inverse and
                            not refusal and result['ordinary_returning_exec_observed'] is True)) and
-        type(result['format']) is int and result['format'] == (19 if selected else 18 if version else 17 if parser else 16 if user else 15 if returning else 14 if refusal else 13 if inverse else 12 if destruction else 11 if lifecycle else 10 if closed_stderr else 9 if replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2) and result['status'] == 'completed' and
+        (not selected_child_exec or (selected and result['selected_child_exec_observed'] is True)) and
+        type(result['format']) is int and result['format'] == (20 if selected_child_exec else 19 if selected else 18 if version else 17 if parser else 16 if user else 15 if returning else 14 if refusal else 13 if inverse else 12 if destruction else 11 if lifecycle else 10 if closed_stderr else 9 if replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2) and result['status'] == 'completed' and
         type(result['case_count']) is int and result['case_count'] == (5 if closed_stderr or refusal or returning else 4 if replacement else 3) and
         result['initial_macho_joined'] is True and result['macho_initial_execution_qualified'] is True and
         all(result[key] is False for key in contract.FALSE_SCOPES), 'initial Mach-O qualification is incomplete or widened')
@@ -1547,7 +1599,8 @@ def validate_result(result, binding=None):
                 inverse is binding.get('ordinary_inverse_lifetime', False) and
                 refusal is binding.get('ordinary_replacement_refusal', False) and
                 returning is binding.get('ordinary_returning_exec', False) and
-                selected is binding.get('selected_fork', False),
+                selected is binding.get('selected_fork', False) and
+                selected_child_exec is binding.get('selected_child_exec', False),
                 'initial execution does not join bound payload or startup-stream profile')
     names = list(contract.CASES) + ([contract.SUDO_CASE if version else
                                     contract.PARSER_CASE if parser else contract.USER_EXEC_CASE if user else
@@ -1574,11 +1627,32 @@ def validate_result(result, binding=None):
             ({'replacement_image', 'replacement_output', 'replacement_standard_slots', 'native_exec_observation'} if ordinary else set()) |
             ({'native_exec_return_observation', 'returning_exec_controls'} if returned else set()) |
             ({'selected_fork_output'} if selected and row.get('name') == 'signed' else set()) |
+            ({'selected_child_exec_output', 'selected_child_replacement_transport',
+              'selected_child_native_exec_observation'} if selected_child_exec and row.get('name') == 'signed' else set()) |
             ({'actor_output_bytes'} if row.get('name') == contract.CLOSED_STDERR_CASE else set()) and row['status'] == 'completed' and
             all(row[key] is True for key in CASE_TRUE), 'initial execution case or cleanup incomplete')
         if selected and row['name'] == 'signed':
-            require(row['selected_fork_output'] == 'MACH_SELECTED_FORK_DONE child=1 cwd=1 offset=1 metadata=1',
+            require(row['selected_fork_output'] == ('MACH_SELECTED_CHILD_EXEC_DONE child=1 cwd=1 offset=1 metadata=1'
+                    if selected_child_exec else 'MACH_SELECTED_FORK_DONE child=1 cwd=1 offset=1 metadata=1'),
                     'selected child receipt does not match the bound guest result')
+            if selected_child_exec:
+                transport = row['selected_child_replacement_transport']
+                capture = transport['last_capture']
+                observation = row['selected_child_native_exec_observation']
+                require(row['selected_child_exec_output'] == [
+                    'MACH_SELECTED_CHILD_EXEC_READY cwd=1 offset=1 metadata=1',
+                    'MACH_SELECTED_CHILD_EXEC_POST same_pid=1 argv=1 environment=1 ids=1 streams=1'] and
+                    transport['format'] == 2 and transport['scope'] == 'replacement-selected-image' and
+                    transport['capture_count'] == 1 and transport['actor_channel_eof'] is True and
+                    transport['supervisor_source_retired'] is True and
+                    transport['supervisor_channel_retired'] is True and
+                    capture['format'] == 2 and capture['child_pid'] == transport['child_pid'] and
+                    capture['process_identity'] == transport['process_identity'] and
+                    capture['image_sequence'] == 1 and capture['one_response_sent'] is True and
+                    observation['child_pid'] == transport['child_pid'] and
+                    len(observation['captures']) == len(observation['samples']) == 2 and
+                    observation['detach'] is not None and observation['signal_mask_restored'] is True,
+                    'selected child replacement evidence is incomplete')
         if ordinary:
             if refused:
                 validate_native_refusal(row['native'], row['replacement_output'])
@@ -1603,7 +1677,8 @@ def validate_result(result, binding=None):
                             directory_descriptions=directories, directory_output=row.get('directory_output'),
                             directory_enumeration=enumeration, enumeration_output=row.get('enumeration_output'),
                             path_queries=paths, path_query_output=row.get('path_query_output'),
-                            selected_fork=selected and row['name'] == 'signed')
+                            selected_fork=selected and row['name'] == 'signed',
+                            selected_child_exec=selected_child_exec and row['name'] == 'signed')
         validate_external(row['external'], startup_streams=streams, regular_file_read=files,
                           replacement_memory=replacement_memory, startup_null=ordinary,
                           selected_fork=selected and row['name'] == 'signed')
@@ -1698,6 +1773,7 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
               ordinary_inverse_lifetime=False, ordinary_replacement_refusal=False, ordinary_returning_exec=False):
     binding = contract.validate_binding(fixture['initial_macho'])
     selected_fork = binding.get('selected_fork', False)
+    selected_child_exec = binding.get('selected_child_exec', False)
     require(type(ordinary_replacement) is bool and ordinary_replacement is binding.get('ordinary_replacement', False),
             'ordinary replacement must be explicitly selected by its bound authority profile')
     require(type(ordinary_replacement_closed_stderr) is bool and
@@ -1730,7 +1806,7 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
             ordinary_context_lifecycle, ordinary_inverse_lifetime, ordinary_replacement_refusal, ordinary_returning_exec))),
             'ordinary user exec requires a separate replacement profile')
     rows = [run_case(Path(root), fixture, uid, gid, name, memory_proc_root=memory_proc_root,
-                     replacement_memory=name == 'signed' and selected_fork,
+                     replacement_memory=name == 'signed' and selected_fork and not selected_child_exec,
                      selected_fork_channels=name == 'signed' and binding.get('selected_fork', False))
             for name in contract.CASES]
     if ordinary_replacement:
@@ -1755,7 +1831,7 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
     enumeration = binding.get('directory_enumeration', False)
     paths = binding.get('path_queries', False)
     destruction = binding.get('predecessor_native_destruction', False)
-    result = {'format': 19 if selected_fork else 18 if version else 17 if parser else 16 if user else 15 if ordinary_returning_exec else 14 if ordinary_replacement_refusal else 13 if ordinary_inverse_lifetime else 12 if destruction else 11 if ordinary_context_lifecycle else 10 if ordinary_replacement_closed_stderr else 9 if ordinary_replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
+    result = {'format': 20 if selected_child_exec else 19 if selected_fork else 18 if version else 17 if parser else 16 if user else 15 if ordinary_returning_exec else 14 if ordinary_replacement_refusal else 13 if ordinary_inverse_lifetime else 12 if destruction else 11 if ordinary_context_lifecycle else 10 if ordinary_replacement_closed_stderr else 9 if ordinary_replacement else 7 if paths else 6 if enumeration else 5 if directories else 4 if files else 3 if streams else 2, 'status': 'completed' if passed else 'failed', 'binding': reference(encoded(binding)),
         'case_count': len(rows), 'cases': rows, 'initial_macho_joined': passed,
         'macho_initial_execution_qualified': passed, **{key: False for key in contract.FALSE_SCOPES}}
     if streams:
@@ -1790,6 +1866,8 @@ def run_cases(root, fixture, uid, gid, *, memory_proc_root=None, ordinary_replac
         result['ordinary_returning_exec_observed'] = passed
     if selected_fork:
         result['selected_fork_observed'] = passed
+    if selected_child_exec:
+        result['selected_child_exec_observed'] = passed
     if passed:
         validate_result(result, binding)
     elif ordinary_returning_exec:
