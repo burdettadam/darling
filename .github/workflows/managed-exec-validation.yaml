@@ -781,7 +781,7 @@ jobs:
                       raise ValueError(profile + ' initial result format is unavailable')
                   raw_result = (json.dumps(initial_report, sort_keys=True, separators=(',', ':'),
                                            allow_nan=False) + '\n').encode()
-                  limit = 48 if profile == 'returning' else 32
+                  limit = 48 if profile in ('returning', 'parser') else 32
                   if len(raw_result) > limit * 1024:
                       raise ValueError(f'initial result exceeds {limit} KiB export bound')
                   print(json.dumps({'format': 1, 'scope': 'diagnostic-only',

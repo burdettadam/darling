@@ -1108,6 +1108,8 @@ class ContractTests(unittest.TestCase):
         for label, profile, initial in (('complete', 'returning', complete),
                 ('user', 'user', {'format': 16, 'status': 'failed', 'cases': []}),
                 ('parser', 'parser', {'format': 21, 'status': 'failed', 'cases': []}),
+                ('parser-five', 'parser', {'format': 21, 'padding': 'x' * (35 * 1024)}),
+                ('parser-oversized', 'parser', {'format': 21, 'padding': 'x' * (48 * 1024)}),
                 ('version', 'version', {'format': 18, 'status': 'failed', 'cases': []}),
                 ('user-oversized', 'user', {'format': 16, 'padding': 'x' * (32 * 1024)}),
                 ('late-failure', 'returning', failed),
@@ -1137,7 +1139,10 @@ class ContractTests(unittest.TestCase):
                     user_marker = f'::group::Complete {profile} initial Mach-O result\n'
                     self.assertIn(user_marker, output)
                     group = output.split(user_marker, 1)[1].split('::endgroup::', 1)[0]
-                    if label == 'user-oversized':
+                    if label == 'parser-oversized':
+                        self.assertIn('initial result exceeds 48 KiB export bound', group)
+                        self.assertNotIn('initial_result_sha256', group)
+                    elif label == 'user-oversized':
                         self.assertIn('initial result exceeds 32 KiB export bound', group)
                     else:
                         self.assertIn(expected.decode(), group)
