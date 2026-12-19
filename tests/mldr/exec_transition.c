@@ -669,6 +669,14 @@ static void termination_controls(void) {
     }
 }
 
+static bool retry_stack_string(const char* value, const char* expected) {
+    uintptr_t address = (uintptr_t)value;
+    uintptr_t limit = (uintptr_t)stack_storage + sizeof(stack_storage);
+    size_t length = strlen(expected) + 1;
+    return address >= (uintptr_t)stack_storage && address >= mldr_load_results.stack_top &&
+        address < limit && length <= limit - address && !memcmp(value, expected, length);
+}
+
 // Linux supplied the contiguous argument strings on the final self-exec.
 // Inspect the actual loader's move and the stack left by start_thread.
 static void retry_startup(int argc, char** argv, bool separate) {
@@ -696,7 +704,8 @@ static void retry_startup(int argc, char** argv, bool separate) {
             "post-retry guest vector lengths");
     char** args = (char**)&words[2];
     for (size_t i = 0; i < count; ++i) {
-        require(argv[i] == base && args[i] == base && !strcmp(base, expected[i]),
+        require(!strcmp(base, expected[i]) && argv[i] == args[i] &&
+                retry_stack_string(args[i], expected[i]),
                 "moved argument bytes and guest pointers");
         base += strlen(expected[i]) + 1;
     }
@@ -705,7 +714,7 @@ static void retry_startup(int argc, char** argv, bool separate) {
         require(!base[i], "cleared suffix after moving argument strings");
     char** env = args + count + 1;
     for (size_t i = 0; i < entries; ++i)
-        require(env[i] && env[i] == original_environment[i] && !strcmp(env[i], kept[i]),
+        require(env[i] == original_environment[i] && retry_stack_string(env[i], kept[i]),
                 "post-retry guest environment order and bytes");
     require(!env[entries] && !original_environment[entries] && !!getenv("NATIVE_ONLY") == separate,
             "guest environment ends before any separate native addition");

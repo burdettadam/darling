@@ -70,15 +70,10 @@ static bool vector_matches(const void* stack, size_t cursor, bool big_endian,
         char* const* original, size_t count, uintptr_t limit) {
     for (size_t i = 0; i < count; ++i) {
         uintptr_t pointer = stack_word(stack, cursor + i, big_endian);
-#if MLDR_METADATA_32
-        /* The guest needs its own low-address copy, including each NUL. */
+        /* The guest needs its own stack copy, including each NUL. */
         size_t length = strlen(original[i]) + 1;
         if (pointer < (uintptr_t)stack || pointer >= limit || length > limit - pointer ||
             memcmp((const void*)pointer, original[i], length)) return false;
-#else
-        (void)limit;
-        if (pointer != (uintptr_t)original[i]) return false;
-#endif
     }
     return stack_word(stack, cursor + count, big_endian) == 0;
 }
@@ -89,7 +84,7 @@ static void run_case(bool emulated, bool dylinker, bool big_endian, struct load_
         MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (memory == MAP_FAILED || (MLDR_METADATA_32 && (uintptr_t)memory + size > UINT32_MAX)) abort();
     memset(memory, 0xa5, size);
-    /* setup_stack32 relocates strings by rewriting the pointer arrays. */
+    /* Stack construction relocates strings by rewriting the pointer arrays. */
     char* arguments[input.argc + 1];
     char* environment[input.envc + 1];
     memcpy(arguments, input.argv, sizeof(arguments));
