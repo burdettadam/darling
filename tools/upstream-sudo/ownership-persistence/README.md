@@ -184,6 +184,28 @@ controls also passed ASan/UBSan with leak checking disabled in this executor.
 CMake discovery retained the original cases and registered exactly the new
 third case, with lower-owner arguments fixed at `0:0` for all guest invocations.
 
+## Native remount control
+
+The default `development-declarations.py` run includes destructive rejection
+checks on a separate private tree. For a disposable Linux VM, the same C++
+fixture also supports two ordinary-user invocations across an external remount.
+
+* Prepare the same metadata and private tree as the Python control. Use an
+  indexed OverlayFS mount at `private` with a read-only lower, a sibling
+  `private/stage` outside the fixture subtree and a separate persistent
+  `store`. Stage and store must be empty caller-owned directories with mode 0700.
+* Run `check --mounted-seed GENERATION_SHA256 PAYLOADS_SHA256` with the
+  two manifest digests. Require success and save the emitted `FIRST_INODE`.
+  Verify the original lower bytes and links, the edited upper link pair and
+  absence of the old alias in the merged tree.
+* Remount with the same lower, upper, work directory and options. Run
+  `check --mounted-resume FIRST_INODE` with the saved decimal value.
+  This process opens fresh pins for the renamed tree and checks the clean
+  store. The original catalog describes the pre-edit installation only.
+
+The fixture performs no mounts. This tests native Server persistence only.
+Darling guest ownership and command execution require separate validation.
+
 ## Provenance
 
 The fixture was independently written from Apple's public API manuals for

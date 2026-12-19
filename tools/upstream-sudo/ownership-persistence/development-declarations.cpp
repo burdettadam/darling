@@ -3,6 +3,8 @@
 #include <darlingserver/metadata-parser.hpp>
 #include <darlingserver/recorded-stat-projection.hpp>
 #include "filesystem_authority_support.hpp"
+#include <charconv>
+#include <cstring>
 
 using namespace ComponentTest;
 
@@ -13,19 +15,32 @@ static FD directory(const char* path) {
 }
 
 int main(int argc, char** argv) {
-	if (argc != 3 || !getuid() || !getgid()) return 2;
+	if (!getuid() || !getgid()) return 2;
+	const bool seed = argc == 4 && std::string(argv[1]) == "--mounted-seed";
+	const bool resume = argc == 3 && std::string(argv[1]) == "--mounted-resume";
+	if (!seed && argc != 3) return 2;
+	const bool mounted = seed || resume;
+	uint64_t inode = 0;
+	if (resume) {
+		const auto end = argv[2] + std::strlen(argv[2]);
+		const auto parsed = std::from_chars(argv[2], end, inode);
+		if (parsed.ec != std::errc{} || parsed.ptr != end || !inode) return 2;
+	}
 	const std::string subtree = "opt/darling-ownership-contracts";
-	auto lower = directory("private"), catalog = directory("metadata"), root = directory(("private/" + subtree).c_str());
-	auto stage = directory("stage"), store = directory("store");
+	auto root = directory(("private/" + subtree).c_str());
+	auto stage = directory(mounted ? "private/stage" : "stage"), store = directory("store");
 	InstallationDeclarations input;
-	okay(InstallationDeclarations::snapshotAt(lower.fd(), catalog.fd(), input), "capture producer declarations");
 	DevelopmentDeclarations expected{};
 	expected.subtree = subtree;
-	require(MetadataParsing::decodeDigest(argv[1], expected.generation) &&
-		MetadataParsing::decodeDigest(argv[2], expected.payloadGeneration), "producer digests");
+	if (!resume) {
+		auto lower = directory("private"), catalog = directory("metadata");
+		okay(InstallationDeclarations::snapshotAt(lower.fd(), catalog.fd(), input), "capture producer declarations");
+		require(MetadataParsing::decodeDigest(argv[argc - 2], expected.generation) &&
+			MetadataParsing::decodeDigest(argv[argc - 1], expected.payloadGeneration), "producer digests");
+	}
 	auto regular = metadata(Kind::Regular, 0, 0, 0666);
 	expected.seeds = {{"", metadata(Kind::Directory, 0, 0, 0755)}, {"links", metadata(Kind::Directory, 0, 0, 0777)},
-		{"lower", regular}, {"links/source", regular}, {"links/alias", regular}};
+		{"lower", regular}, {"links/source", regular}, {resume ? "links/renamed" : "links/alias", regular}};
 	expected.regularAliases = {{"links/alias", "links/source"}};
 	WritableObjectPins pins;
 	for (const auto& seed : expected.seeds) {
@@ -36,70 +51,85 @@ int main(int argc, char** argv) {
 		pins.emplace(seed.path, std::move(pin));
 	}
 	auto config = volume();
+	if (mounted) config.handleProfile = Records::NativeHandleProfile::IdentityOnly;
 	config.writableFileNumbers = true;
 	config.writableReporting = GuestReportingSelection{INT32_MAX, {GuestStatSource::BackingObservation, 0, 0}};
-	FilesystemAuthority a;
-	auto start = [&] { return seedDeclaredDevelopment(root.fd(), stage.fd(), store.fd(), config, expected, input, pins, a); };
-	expected.generation[0] ^= 1;
-	check(start() == -ESTALE, "reject different declaration generation");
-	expected.generation[0] ^= 1;
-	expected.payloadGeneration[0] ^= 1;
-	check(start() == -ESTALE, "reject different payload generation");
-	expected.payloadGeneration[0] ^= 1;
-	expected.seeds.front().metadata.uid = getuid();
-	check(start() == -ESTALE, "native owner cannot replace authored root");
-	expected.seeds.front().metadata.uid = 0;
-	expected.regularAliases.clear();
-	check(start() == -ESTALE, "reject missing alias group");
-	expected.regularAliases = {{"links/alias", "links/source"}};
-	std::swap(pins.at("lower"), pins.at("links/source"));
-	check(start() == -ESTALE, "identical payloads cannot substitute for pinned objects");
-	std::swap(pins.at("lower"), pins.at("links/source"));
-	char original;
-	require(pread(pins.at("lower")->descriptor(), &original, 1, 0) == 1 && original != 'X', "original byte");
-	FD writable(openat(root.fd(), "lower", O_WRONLY | O_NOFOLLOW | O_CLOEXEC));
-	require(pwrite(writable.fd(), "X", 1, 0) == 1, "change private bytes");
-	check(start() == -ESTALE, "reject modified payload on the same inode");
-	require(pwrite(writable.fd(), &original, 1, 0) == 1, "restore private bytes");
-	writable = FD();
-	require(fchmod(root.fd(), 0755) == 0, "set public directory mode");
-	check(start() == -EPERM, "catalog cannot admit a nonprivate backing root");
-	require(fchmod(root.fd(), 0700) == 0, "restore private directory mode");
-	okay(start(), "match installer snapshot before fresh private seed");
 	auto user = credentials();
 	RecordedReference top, links, file, alias;
-	okay(a.root(top), "root");
-	okay(a.lookup(top, "links", user, links), "declared directory");
-	okay(a.open(links, "source", user, DataAccess::ReadWrite, file), "open source");
-	okay(a.write(file, user, 0, bytes("changed")), "write source");
-	okay(a.rename(links, "alias", links, "renamed", user), "rename alias");
-	okay(a.open(links, "renamed", user, DataAccess::Read, alias), "open renamed alias");
-	darling_recorded_path_stat first{}, second{};
-	okay(developmentWritablePathStat(status(a, file), first), "held stat");
-	okay(developmentWritablePathStat(status(a, alias), second), "alias stat");
-	check(first.fields.uid == 0 && first.fields.gid == 0 && first.fields.permissions == 0666 &&
-		first.fields.links == 2 && second.fields.inode == first.fields.inode && second.fields.uid == 0 &&
-		second.fields.gid == 0 && second.fields.permissions == 0666 && second.fields.links == 2 &&
-		read(a, alias).substr(0, 7) == "changed", "ordinary write and rename preserve installer metadata");
-	top.reset(); links.reset(); file.reset(); alias.reset();
-	okay(a.close(), "orderly private close");
-	// Resume from the clean store. The original installation bytes and
-	// pathname set are deliberately no longer current after the write.
-	auto moved = pins.extract("links/alias");
-	moved.key() = "links/renamed";
-	pins.insert(std::move(moved));
+	if (!resume) {
+		FilesystemAuthority a;
+		auto start = [&] { return seedDeclaredDevelopment(root.fd(), stage.fd(), store.fd(), config, expected, input, pins, a); };
+		// Keep destructive negative controls off the pristine copy-up fixture.
+		if (!mounted) {
+			expected.generation[0] ^= 1;
+			check(start() == -ESTALE, "reject different declaration generation");
+			expected.generation[0] ^= 1;
+			expected.payloadGeneration[0] ^= 1;
+			check(start() == -ESTALE, "reject different payload generation");
+			expected.payloadGeneration[0] ^= 1;
+			expected.seeds.front().metadata.uid = getuid();
+			check(start() == -ESTALE, "native owner cannot replace authored root");
+			expected.seeds.front().metadata.uid = 0;
+			expected.regularAliases.clear();
+			check(start() == -ESTALE, "reject missing alias group");
+			expected.regularAliases = {{"links/alias", "links/source"}};
+			std::swap(pins.at("lower"), pins.at("links/source"));
+			check(start() == -ESTALE, "identical payloads cannot substitute for pinned objects");
+			std::swap(pins.at("lower"), pins.at("links/source"));
+			char original;
+			require(pread(pins.at("lower")->descriptor(), &original, 1, 0) == 1 && original != 'X', "original byte");
+			FD writable(openat(root.fd(), "lower", O_WRONLY | O_NOFOLLOW | O_CLOEXEC));
+			require(pwrite(writable.fd(), "X", 1, 0) == 1, "change private bytes");
+			check(start() == -ESTALE, "reject modified payload on the same inode");
+			require(pwrite(writable.fd(), &original, 1, 0) == 1, "restore private bytes");
+			writable = FD();
+			require(fchmod(root.fd(), 0755) == 0, "set public directory mode");
+			check(start() == -EPERM, "catalog cannot admit a nonprivate backing root");
+			require(fchmod(root.fd(), 0700) == 0, "restore private directory mode");
+		}
+		okay(start(), "match installer snapshot before fresh private seed");
+		okay(a.root(top), "root");
+		okay(a.lookup(top, "links", user, links), "declared directory");
+		okay(a.open(links, "source", user, DataAccess::ReadWrite, file), "open source");
+		okay(a.write(file, user, 0, bytes("changed")), "write source");
+		okay(a.rename(links, "alias", links, "renamed", user), "rename alias");
+		okay(a.open(links, "renamed", user, DataAccess::Read, alias), "open renamed alias");
+		darling_recorded_path_stat first{}, second{};
+		okay(developmentWritablePathStat(status(a, file), first), "held stat");
+		okay(developmentWritablePathStat(status(a, alias), second), "alias stat");
+		check(first.fields.uid == 0 && first.fields.gid == 0 && first.fields.permissions == 0666 &&
+			first.fields.links == 2 && second.fields.inode == first.fields.inode && second.fields.uid == 0 &&
+			second.fields.gid == 0 && second.fields.permissions == 0666 && second.fields.links == 2 &&
+			read(a, alias).substr(0, 7) == "changed", "ordinary write and rename preserve installer metadata");
+		top.reset(); links.reset(); file.reset(); alias.reset();
+		okay(a.close(), "orderly private close");
+		inode = first.fields.inode;
+		if (seed) {
+			std::printf("FIRST_INODE=%llu\n", static_cast<unsigned long long>(inode));
+			return finish("mounted seed");
+		}
+		// Resume from the clean store. The original installation bytes and
+		// pathname set are deliberately no longer current after the write.
+		auto moved = pins.extract("links/alias");
+		moved.key() = "links/renamed";
+		pins.insert(std::move(moved));
+	}
 	FilesystemAuthority resumed;
 	okay(FilesystemAuthority::resumeDevelopment(root.fd(), stage.fd(), store.fd(), config, {}, resumed, &pins),
-		"resume with surviving retained objects");
+		"resume with retained objects");
 	okay(resumed.root(top), "resumed root");
 	okay(resumed.lookup(top, "links", user, links), "resumed directory");
 	okay(resumed.open(links, "renamed", user, DataAccess::Read, alias), "resumed alias");
-	darling_recorded_path_stat after{};
+	okay(resumed.open(links, "source", user, DataAccess::Read, file), "resumed source");
+	darling_recorded_path_stat after{}, source{};
+	okay(developmentWritablePathStat(status(resumed, file), source), "resumed source metadata");
+	check(source.fields.inode == inode && source.fields.links == 2 && read(resumed, file) == read(resumed, alias),
+		"both resumed names retain the same file number and bytes");
 	okay(developmentWritablePathStat(status(resumed, alias), after), "resumed metadata");
-	check(after.fields.inode == first.fields.inode && after.fields.links == 2 && after.fields.uid == 0 &&
+	check(after.fields.inode == inode && after.fields.links == 2 && after.fields.uid == 0 &&
 		after.fields.gid == 0 && after.fields.permissions == 0666 && read(resumed, alias).substr(0, 7) == "changed",
 		"clean resume retains edited payload and original guest owner");
-	top.reset(); links.reset(); alias.reset();
+	top.reset(); links.reset(); file.reset(); alias.reset();
 	okay(resumed.close(), "close resumed authority");
 	return finish("development declarations");
 }
