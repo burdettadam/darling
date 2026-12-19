@@ -35,6 +35,7 @@ SELECTED_FORK_REF = 'refs/heads/work/selected-ci-profile-20261217'
 SELECTED_MERGE_REF = 'refs/heads/work/selected-upstream-merge-20261217'
 SELECTED_CHILD_EXEC_REF = 'refs/heads/work/selected-child-exec-integration-20261217'
 MANAGED_EXEC_WORKFLOW_SOURCE = '.github/workflows/managed-exec-validation.yaml'
+KVM_READY_HELPER = 'tools/upstream-sudo/ci-kvm-ready.sh'
 SERVER = 'src/external/darlingserver'
 RUST_VERSION = '1.100.1'
 UPSTREAM_REV = '9e20e108876790b34500e24607a76ff2e5377fc5'
@@ -190,7 +191,7 @@ def source_names(authority=False, *, server_startup=False, initial_macho=False, 
     require(not retained_memory or initial_macho, 'Retained memory profile requires initial Mach-O')
     if initial_macho:
         return tuple(sorted(set(SERVER_STARTUP_SOURCE_NAMES + initial_macho_api().source_names() +
-                                (MANAGED_EXEC_WORKFLOW_SOURCE,) +
+                                (MANAGED_EXEC_WORKFLOW_SOURCE, KVM_READY_HELPER) +
                                 (RETAINED_MEMORY_SOURCES if retained_memory else ()))))
     if server_startup:
         return SERVER_STARTUP_SOURCE_NAMES
@@ -1087,8 +1088,18 @@ def build_runtime(checkout, work, commands, consumer, server_sources, initial_co
     return build, inventory, probe_hash, server_binding, initial_binding
 
 
-def coordinated_boot_command(work, argv, watch_seconds, lock):
-    """Serialize only QEMU, allowing isolated preparations to overlap."""
+def coordinated_boot_command(work, argv, watch_seconds, lock, *, ready_script=None):
+    """Refresh hosted access immediately before QEMU, inside the boot lock."""
+    if ready_script is not None:
+        require(ready_script.is_absolute() and ready_script.resolve(strict=True) == ready_script and
+                ready_script.is_file(), 'invalid KVM readiness helper')
+        # The caller admits this only on a verified hosted run. Commands.run
+        # uses a scrubbed environment; forward just the required hosted marker.
+        # Refresh and open-test the existing device in the same locked lane.
+        argv = ['/usr/bin/env', 'RUNNER_ENVIRONMENT=github-hosted', '/bin/bash', '-c',
+                '/usr/bin/timeout -k 2s 15s /bin/bash "$1" || exit $?; shift; exec "$@"',
+                'kvm-ready', str(ready_script), *argv]
+        watch_seconds += 20
     if lock is None:
         return argv, watch_seconds
     require(work.parent.parent.name == 'related-profiles' and
@@ -1650,13 +1661,20 @@ def run(args):
             '-F', 'raw', '-b', str(work / 'base.raw'), str(work / 'run.qcow2')], 30)
         commandline = vm_commandline(contract, input_sha)
         serial = work / 'serial.log'
+        ready_script = (checkout / KVM_READY_HELPER if initial_mode and
+                        os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' else None)
+        if ready_script is not None:
+            require(file_digest(ready_script) == before[KVM_READY_HELPER],
+                    'KVM readiness helper changed before launch')
         boot_argv, watch_seconds = coordinated_boot_command(work,
             ['/usr/bin/timeout', '-s', 'KILL', str(timeouts['qemu']), '/usr/bin/qemu-system-x86_64',
              '-machine', 'q35,accel=kvm', '-cpu', 'host', '-smp', '2', '-m', '2048',
              '-kernel', str(work / 'kernel'), '-initrd', str(work / 'initrd'), '-append', commandline,
              '-drive', 'file=' + str(work / 'run.qcow2') + ',format=qcow2,if=virtio,cache=none',
              '-nic', 'none', '-display', 'none', '-monitor', 'none', '-serial', 'file:' + str(serial),
-             '-no-reboot'], timeouts['watch'], getattr(args, 'related_boot_lock', None))
+             '-no-reboot'], timeouts['watch'], getattr(args, 'related_boot_lock', None),
+            ready_script=ready_script)
+        report['kvm_prelaunch_refresh_requested'] = ready_script is not None
         report['related_boot_serialized'] = getattr(args, 'related_boot_lock', None) is not None
         report['vm_launched'] = True
         boot, _, boot_stderr = commands.run('boot isolated Composefs Linux 7.3 investigation',

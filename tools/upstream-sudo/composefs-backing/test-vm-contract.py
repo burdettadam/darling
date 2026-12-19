@@ -838,6 +838,31 @@ class ContractTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 api.coordinated_boot_command(work, argv, 110, lock)
 
+    def test_hosted_kvm_refresh_runs_inside_lock_before_boot(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'related-profiles'
+            work = root / 'refusal' / 'composefs-vm-1-1'
+            work.mkdir(parents=True)
+            lock = root / 'boot.lock'
+            lock.touch(mode=0o600)
+            helper = root / 'ready.sh'
+            marker = root / 'ready'
+            helper.write_text('test "$RUNNER_ENVIRONMENT" = github-hosted || exit 1\n'
+                              f'if /usr/bin/flock -n {lock} true; then exit 9; fi\n'
+                              f'touch {marker}\n')
+            argv = ['/usr/bin/test', '-f', str(marker)]
+            command, deadline = api.coordinated_boot_command(work, argv, 110, lock, ready_script=helper)
+            self.assertEqual(deadline, 1030)
+            self.assertEqual(command[0], '/usr/bin/flock')
+            self.assertEqual(command[-len(argv):], argv)
+            result = subprocess.run(command, capture_output=True, timeout=5)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(marker.exists())
+            helper.write_text('exit 9\n')
+            marker.unlink()
+            self.assertEqual(subprocess.run(command, timeout=5).returncode, 9)
+            self.assertFalse(marker.exists())
+
     def test_missing_serial_retains_qemu_exit_and_bounded_diagnostic(self):
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)
