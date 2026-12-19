@@ -125,8 +125,10 @@ with its optional `--mount-info` argument. It retains the mounted prefix's
 descriptor, reads its conventional mount ID and matches the pinned server's
 actual mountinfo record. Numeric filesystem type, filesystem name, source,
 per-mount options and superblock options are recorded separately from selection.
-An `index` value is known only when those actual options include it; omission
-remains unknown. A FUSE type does not identify the daemon implementation or its
+For kernel OverlayFS the verifier compares the observed `index`, `nfs_export`,
+`uuid`, `metacopy`, `redirect_dir` and `xino` values across both starts. An
+omission remains unknown. A change in value or visibility fails verification.
+Older receipts are checked directly against their recorded mount options. A FUSE type does not identify the daemon implementation or its
 version. The collector binds both observations to the exact source/run/runtime
 receipt, compiled observer hash, command arguments and original output logs.
 

@@ -1043,14 +1043,34 @@ class AdditionalEvidenceControls(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.verify_ownership()
 
+    def change_mount_options(self, stage, options):
+        report = self.mount_reports[stage]
+        report['observation']['mount_info']['super_options'] = options
+        self.write(report['log'], report['observation'])
+        report['log_sha256'] = hashlib.sha256((self.work / report['log']).read_bytes()).hexdigest()
+        self.write('privilege-contracts/results/ownership-mount-' + stage + '.json', report)
+
+    def test_overlay_profile_across_restart(self):
+        self.ownership()
+        self.change_mount_options('startup', 'rw,index=on,xino=on')
+        self.change_mount_options('restarted', 'rw,xino=on,index=on')
+        self.assertEqual(len(self.verify_ownership()), 32)
+        for options in ('rw,index=off,xino=on', 'rw,index=on,xino=off',
+                        'rw,xino=on', 'rw,index=unknown,xino=on',
+                        'rw,index=on,index=on,xino=on', 'rw,index=on,index=off,xino=on'):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                self.change_mount_options('restarted', options)
+                self.verify_ownership()
+
     def test_an_omitted_index_option_remains_unknown(self):
         self.ownership()
-        for stage, report in self.mount_reports.items():
-            report['observation']['mount_info']['super_options'] = 'rw'
-            self.write(report['log'], report['observation'])
-            report['log_sha256'] = hashlib.sha256((self.work / report['log']).read_bytes()).hexdigest()
-            self.write('privilege-contracts/results/ownership-mount-' + stage + '.json', report)
+        for stage in self.mount_reports:
+            self.change_mount_options(stage, 'rw')
         self.assertEqual(len(self.verify_ownership()), 32)
+        self.mount_reports['startup']['observed_overlay_options'] = {'index': 'off'}
+        self.change_mount_options('startup', 'rw')
+        with self.assertRaisesRegex(ValueError, 'differ from actual mountinfo'):
+            self.verify_ownership()
 
     def test_runtime_and_future_package_outputs_have_independent_phases(self):
         self.assertEqual(ledger.PHASE_FOR_STATUS['delivery-runtime'], 'delivery-runtime')

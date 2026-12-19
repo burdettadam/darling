@@ -310,6 +310,17 @@ def mounted_observation(output, prefix, uid, gid, mode):
     return value
 
 
+def overlay_options(observation):
+    mounted = observation['mount_info']
+    if mounted['filesystem_type'] != 'overlay':
+        return None
+    path = Path(__file__).resolve().parent.parent / 'managed-volume-backend/run.py'
+    spec = importlib.util.spec_from_file_location('ownership_volume_backend', path)
+    backend = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(backend)
+    return backend.observed_overlay_options(mounted['super_options'])
+
+
 def observe_mounted(args):
     work, prefix = args.experiment, args.prefix
     if (work is None or prefix != work / 'privilege-contracts/prefix' or
@@ -357,12 +368,14 @@ def observe_mounted(args):
         'selection_sha256': hashlib.sha256(json.dumps(selection, sort_keys=True).encode()).hexdigest(),
         'observer_sha256': digest(observer), 'command': command, 'status': 0,
         'log': relative, 'log_sha256': digest(work / relative), 'observation': observed,
+        'observed_overlay_options': overlay_options(observed),
         'guest_ownership_qualified': False}
 
 
 def verify_mounted(work, source_sha, run_id, receipt_hash, selection):
     evidence = {}
     native_expected = None
+    initial_options = None
     probes = (work / 'privilege-contracts/results/probes.sha256').read_text().splitlines()
     observer = str(work / 'privilege-contracts/bin/lifecycle-mode')
     inventory = [line.split('  ', 1)[0] for line in probes if line.endswith('  ' + observer)]
@@ -394,6 +407,16 @@ def verify_mounted(work, source_sha, run_id, receipt_hash, selection):
                 mounted_observation((work / log).read_text(), prefix, uid, gid, selection.get('selected_mode')) !=
                 report.get('observation')):
             raise ValueError('Mounted observations do not match their exact command and log')
+        # Recompute from the log-matched raw observation even for older
+        # receipts which predate the derived options field.
+        options = overlay_options(report['observation'])
+        if report.get('observed_overlay_options', options) != options:
+            raise ValueError('Reported overlay options differ from actual mountinfo')
+        if stage == 'startup':
+            initial_options = options
+        elif initial_options != options:
+            changed = [key for key in options if options[key] != initial_options[key]]
+            raise ValueError('Observed overlay options changed across restart: ' + ', '.join(changed))
         evidence[relative] = digest(work / relative)
         evidence[log] = digest(work / log)
     return evidence

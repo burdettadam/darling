@@ -382,6 +382,20 @@ def entries(record):
     return result
 
 
+def observed_overlay_options(super_options):
+    """Keep omitted kernel options unknown, independently of the requested profile."""
+    parts = super_options.split(',')
+    observed = {}
+    for name in ('index', 'nfs_export', 'uuid', 'metacopy', 'redirect_dir', 'xino'):
+        values = [part.split('=', 1)[1] for part in parts if part.startswith(name + '=')]
+        if len(values) > 1:
+            raise ValueError('Duplicated observed mount option: ' + name)
+        observed[name] = values[0] if values else None
+    if observed['index'] not in (None, 'on', 'off'):
+        raise ValueError('Invalid observed overlay index option')
+    return observed
+
+
 def mount_info(record):
     line = record.get('mountinfo')
     if not isinstance(line, str) or len(line) >= 65536 or not line.endswith('\n') or line.count('\n') != 1:
@@ -407,13 +421,7 @@ def mount_info(record):
               'mount_source': decode(after[1]), 'super_options': decode(after[2]),
               'filesystem_magic': record['filesystem_magic'], 'filesystem_id': fsid,
               'object': record['object']}
-    observed = {}
-    for name in ('index', 'nfs_export', 'uuid', 'metacopy', 'redirect_dir', 'xino'):
-        values = [part.split('=', 1)[1] for part in result['super_options'].split(',') if part.startswith(name + '=')]
-        if len(values) > 1:
-            raise ValueError('Duplicated observed mount option: ' + name)
-        observed[name] = values[0] if values else None
-    result['observed_options'] = observed
+    result['observed_options'] = observed_overlay_options(result['super_options'])
     return result
 
 
