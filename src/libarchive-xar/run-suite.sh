@@ -1,17 +1,14 @@
 #!/bin/bash
-# Guest-only wrapper for the existing suite. Use the candidate for both
-# installer and pkgutil so they see the same isolated receipt directory.
+# Run the installed command and its installed receipt utility in a fresh prefix.
 set -eu
 fixtures=$1
-installer=$2
-suite=$3
-tools=$(mktemp -d /tmp/xar-tools.XXXXXX)
-trap 'rm -rf "$tools"' EXIT
-cp "$installer" "$tools/pkgutil"
-export PATH="$tools:$PATH"
+suite=$2
+test /usr/bin/pkgutil -ef /usr/bin/installer
+test /usr/sbin/installer -ef /usr/bin/installer
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
 # Preserve the absolute fixture paths used when building the packages.
 if [ ! -d "$fixtures" ]; then
     cp -R "/Volumes/SystemRoot$fixtures" "$fixtures"
 fi
 test -f "$fixtures/choices.pkg"
-/bin/bash "$suite" run "$fixtures" "$installer"
+/bin/bash "$suite" run "$fixtures" /usr/sbin/installer

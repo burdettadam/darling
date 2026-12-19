@@ -1,4 +1,4 @@
-# Isolated guest executable. Never replace the SDK headers or installed dylib here.
+# Keep the SDK and installed libarchive dylib unchanged.
 include(darling_exe)
 find_package(Git REQUIRED)
 find_program(XAR_TAR_EXECUTABLE tar)
@@ -57,30 +57,36 @@ target_compile_definitions(guest-xar-probe PRIVATE EXPECTED_ARCHIVE_VERSION=3008
     PLATFORM_CONFIG_H="${CMAKE_CURRENT_BINARY_DIR}/config.h")
 target_link_libraries(guest-xar-probe expat lzma z bz2 iconv)
 
-# Compile a separate installer from the same CLI sources. Keep the installed
-# installer, GUI, SDK and production receipt database untouched.
+# Keep the existing installer target, install rules, receipt path and aliases.
+# The GUI target has its own source list and stays on the original reader.
+if(DARLING_INSTALLER_LIBARCHIVE AND NOT TARGET installer)
+    message(FATAL_ERROR "The libarchive installer requires the CLI component")
+endif()
 if(TARGET installer)
-    get_target_property(engine installer SOURCES)
     get_target_property(port installer SOURCE_DIR)
-    list(FILTER engine INCLUDE REGEX "\\.(cpp|mm)$")
-    list(FILTER engine EXCLUDE REGEX "(^|/)XARArchive\\.cpp$")
-    set(cli_sources)
-    foreach(unit IN LISTS engine)
-        get_filename_component(unit_path "${unit}" ABSOLUTE BASE_DIR "${port}")
-        list(APPEND cli_sources "${unit_path}")
-    endforeach()
-    add_darling_executable(guest-xar-installer adapter.cpp ${cli_sources} ${sources})
-    add_darling_executable(guest-xar-reader adapter.cpp reader-test.cpp
-        "${port}/src/archive/FileReader.cpp" ${sources})
-    foreach(candidate IN ITEMS guest-xar-installer guest-xar-reader)
+    add_darling_executable(guest-xar-reader reader-test.cpp "${port}/src/archive/FileReader.cpp")
+    target_compile_options(guest-xar-reader PRIVATE -nostdinc
+        "$<$<COMPILE_LANGUAGE:CXX>:-nostdinc++>" "$<$<COMPILE_LANGUAGE:CXX>:-std=c++11>")
+    target_compile_definitions(guest-xar-reader PRIVATE _FILE_OFFSET_BITS=64)
+    target_link_libraries(guest-xar-reader lzma z bz2 iconv xml2 cxx)
+    set(consumers guest-xar-reader)
+    if(DARLING_INSTALLER_LIBARCHIVE)
+        cmake_policy(SET CMP0079 NEW)
+        get_target_property(engine installer SOURCES)
+        get_target_property(imported installer IMPORTED)
+        if(imported OR NOT "src/archive/XARArchive.cpp" IN_LIST engine)
+            message(FATAL_ERROR "Expected a source build of the pinned installer")
+        endif()
+        list(REMOVE_ITEM engine src/archive/XARArchive.cpp)
+        set_property(TARGET installer PROPERTY SOURCES "${engine}")
+        list(APPEND consumers installer)
+    endif()
+    foreach(candidate IN LISTS consumers)
+        target_sources(${candidate} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/adapter.cpp" ${sources})
         target_include_directories(${candidate} BEFORE PRIVATE "${reader}"
             "${port}/src" "${port}/src/archive" "${CMAKE_SOURCE_DIR}/src/external/icu/icuSources/common")
-        target_compile_options(${candidate} PRIVATE -nostdinc
-            "$<$<COMPILE_LANGUAGE:CXX>:-nostdinc++>" "$<$<COMPILE_LANGUAGE:CXX>:-std=c++11>")
-        target_compile_definitions(${candidate} PRIVATE _FILE_OFFSET_BITS=64
-            PLATFORM_CONFIG_H="${CMAKE_CURRENT_BINARY_DIR}/config.h"
-            RECEIPTS_DIR="/tmp/xar-test-receipts")
-        target_link_libraries(${candidate} expat lzma z bz2 iconv xml2 cxx)
+        target_compile_options(${candidate} PRIVATE "$<$<COMPILE_LANGUAGE:C>:-nostdinc>")
+        target_compile_definitions(${candidate} PRIVATE PLATFORM_CONFIG_H="${CMAKE_CURRENT_BINARY_DIR}/config.h")
+        target_link_libraries(${candidate} expat)
     endforeach()
-    target_link_libraries(guest-xar-installer CoreFoundation Foundation)
 endif()
