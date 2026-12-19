@@ -61,6 +61,9 @@ class ForkTest(unittest.TestCase):
             'FORK_PACKAGE_remove', 'FORK_SUDO_PACKAGE_removed', 'FORK_RESTART_STOPPED']
         rows = ROWS[:-3] + extra + ROWS[-3:]
         self.assertEqual(validate(BOOT, serial(rows), DIGEST, prefix=True), list(range(101, 133)))
+        interrupted = rows[:rows.index('FORK_VISUDO_EDIT')] + ['FORK_DONE 1']
+        with self.assertRaisesRegex(ValueError, 'FORK_VISUDO_EDIT$'):
+            validate(BOOT, serial(interrupted), DIGEST, prefix=True)
         preserved = serial(rows).replace(b'FORK_PAM_SERVICE_installed', b'FORK_PAM_SERVICE_preserved')
         self.assertEqual(validate(BOOT, preserved, DIGEST, prefix=True), list(range(101, 133)))
         for old, new in (('FORK_PAM_SERVICE_installed', 'FORK_PAM_SERVICE_skipped'),

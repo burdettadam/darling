@@ -44,7 +44,9 @@ def validate(boot, serial, images, *, prefix=False):
             'FORK_PACKAGE_upgrade', 'FORK_SUDO_PACKAGE_upgrade',
             'FORK_PACKAGE_restore', 'FORK_SUDO_PACKAGE_restore',
             'FORK_PACKAGE_remove', 'FORK_SUDO_PACKAGE_removed', 'FORK_RESTART_STOPPED']
-        observed_prefix = rows[35:-2]
+        # Early failures can omit the shutdown marker. Do not truncate the
+        # last successful probe when locating the first missing result.
+        observed_prefix = rows[35:35 + len(expected_prefix)]
         mismatch = next((expected.split(' ', 1)[0] for index, expected in enumerate(expected_prefix)
                          if index >= len(observed_prefix) or observed_prefix[index] != expected), 'record count')
         require(len(rows) == 37 + len(expected_prefix) and observed_prefix == expected_prefix,

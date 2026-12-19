@@ -29,7 +29,7 @@ report the pinned version with -V. No log service is started.
 The installed visudo also edits a disposable document with no authorization
 rules. Its editor checks the temporary pathname, an empty environment value
 and a multiline value. While the editor is running, a competing visudo must
-exit with status 1 and the exact busy diagnostic. After the first edit, a new
+exit with status 1 and report the isolated sudo.conf ownership warning followed\nby the exact busy diagnostic. After the first edit, a new
 visudo edits the replacement file. The guest verifies both sets of bytes,
 successful reparsing and temporary file cleanup after each edit. The runner compares both installed policy files
 with their original bytes.

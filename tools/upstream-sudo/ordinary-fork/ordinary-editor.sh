@@ -17,7 +17,11 @@ case "$DARLING_EDIT_PASS" in
         rc=0
         DARLING_EDIT_PASS=contender /opt/sudo-upstream/sbin/visudo -f "$document" \
             </dev/null >/opt/visudo-check/contender.log 2>&1 || rc=$?
-        if [ "$rc" != 1 ] || [ "$(cat /opt/visudo-check/contender.log)" != "visudo: $document busy, try again later" ]; then
+        # The isolated package belongs to the ordinary guest. Require both
+        # upstream diagnostics in order, including the ownership refusal.
+        if [ "$rc" != 1 ] || ! printf '%s\n' \
+            'visudo: /opt/sudo-upstream/etc/sudo.conf is owned by uid 1000, should be 0' \
+            "visudo: $document busy, try again later" | /usr/bin/cmp - /opt/visudo-check/contender.log; then
             echo "FAIL: competing visudo status=$rc" >&2
             cat /opt/visudo-check/contender.log >&2
             exit 1
