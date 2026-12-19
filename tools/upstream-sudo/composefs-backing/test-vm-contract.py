@@ -786,15 +786,25 @@ class ContractTests(unittest.TestCase):
         self.assertIn('returning) lifetime_options=(--ordinary-returning-exec) ; core_seconds=1440 ;;', workflow)
         narrow = workflow.split('if [[ "$MANAGED_EXEC_PROFILE" == returning ]]; then\n', 1)[1]
         narrow = narrow.split('\n          fi\n', 1)[0]
-        self.assertIn('run_check returning-exec-contract ', narrow)
-        self.assertIn('run_check native-exec-return ', narrow)
+        self.assertIn('profile_check returning-exec-contract ', narrow)
+        self.assertIn('profile_check native-exec-return ', narrow)
         self.assertEqual(narrow.count('NativeExecControls.test_exec_return_'), 5)
         self.assertIn('exit "$failed"', narrow)
         self.assertIn('if [[ "$RELATED_PROFILES" == true ]]; then', narrow)
-        self.assertIn('run_check user-exec-contract ', narrow)
-        self.assertIn('run_check user-exec-workflow ', narrow)
+        self.assertIn('profile_check user-exec-contract ', narrow)
+        self.assertIn('profile_check user-exec-workflow ', narrow)
         self.assertIn("contains(github.event.head_commit.message, '[ci grouped-profiles]')", workflow)
         self.assertNotIn('run-host.sh', narrow)
+        self.assertIn('join_checks', narrow)
+        self.assertIn('PARALLEL_HOST_CHECKS', workflow)
+        # Each sibling retains its own workdir and explicit result, with a
+        # resource-gated opt-in and serial fallback.
+        related = workflow.split('      - name: Qualify related callers', 1)[1].split('      - name:', 1)[0]
+        self.assertIn('available_kib >= 8*1024*1024', related)
+        self.assertIn('free_kib >= 28*1024*1024', related)
+        self.assertIn('RUNNER_TEMP="$parent/related-profiles/$profile"', related)
+        self.assertIn('wait "${pids[$i]}"', related)
+        self.assertIn('if ! run_related "$profile"', related)
 
     def test_same_run_crate_archive_seed_is_lock_bound_and_excludes_build_outputs(self):
         with tempfile.TemporaryDirectory() as directory:

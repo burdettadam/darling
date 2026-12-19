@@ -9,6 +9,7 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 import importlib.util
+import itertools
 import json
 import multiprocessing
 import os
@@ -178,27 +179,35 @@ def source_batch(directory, relative, entries):
     return files, links, total
 
 
-def source_inventory(checkout, *, jobs=1):
+def source_inventory(checkout, *, jobs=1, wide=False):
     """Retain both Git blob IDs and materialized hashes, including LFS.
 
     Each pass reads the complete tracked tree afresh, including gitlinks.
     """
     if jobs == 1:
-        return collect_sources(checkout, None)
+        return collect_sources(checkout, None, wide=wide)
     with ProcessPoolExecutor(max_workers=min(jobs, 4), mp_context=multiprocessing.get_context('fork')) as pool:
-        return collect_sources(checkout, pool)
+        return collect_sources(checkout, pool, wide=wide)
 
 
-def source_batches(pool, read, entries):
-    if pool is None or len(entries) <= SOURCE_BATCH_SIZE:
-        yield read(entries)
-        return
-    # Limit work submitted ahead of the aggregate size and duplicate checks.
-    window = 8 * SOURCE_BATCH_SIZE
-    for offset in range(0, len(entries), window):
-        stop = min(offset + window, len(entries))
-        yield from pool.map(read, (entries[i:i + SOURCE_BATCH_SIZE]
-                                   for i in range(offset, stop, SOURCE_BATCH_SIZE)))
+def source_task(task):
+    return source_batch(*task)
+
+
+def source_batches(pool, inputs):
+    # Schedule small sibling repositories alongside chunks of larger ones;
+    # previously a small repository was hashed serially while workers idled.
+    # Keep the same bounded window, materialized bytes and deterministic order.
+    def tasks():
+        for relative, directory, index in inputs:
+            entries = index.split(b'\0')
+            if entries and not entries[-1]:
+                entries.pop()
+            for offset in range(0, len(entries), SOURCE_BATCH_SIZE):
+                yield directory, relative, entries[offset:offset + SOURCE_BATCH_SIZE]
+    pending = iter(tasks())
+    while window := list(itertools.islice(pending, 8)):
+        yield from (pool.map(source_task, window) if pool is not None else map(source_task, window))
 
 
 def repository_inputs(checkout, link):
@@ -214,7 +223,7 @@ def repository_inputs(checkout, link):
     return relative, directory, {'commit': commit, 'tree': tree}, git(directory, 'ls-files', '--stage', '-z')
 
 
-def collect_sources(checkout, pool):
+def collect_sources(checkout, pool, *, wide=False):
     # Inspect sibling repositories in bounded groups on the same workers as
     # file hashing. Only the parent expands gitlinks and merges in index order.
     repositories, files, queue = {}, {}, [('.', None)]
@@ -223,18 +232,33 @@ def collect_sources(checkout, pool):
     while queue:
         batch, queue = queue[:4], queue[4:]
         inputs = pool.map(inspect, batch) if pool and len(batch) > 1 else map(inspect, batch)
+        selected = []
         for relative, directory, identity, index in inputs:
             repositories[relative] = identity
-            entries = index.split(b'\0')
-            if entries and not entries[-1]:
-                entries.pop()
-            read = partial(source_batch, directory, relative)
-            for rows, links, size in source_batches(pool, read, entries):
-                total += size
-                require(total <= 8 * 1024**3, 'materialized core source exceeds bound')
-                require(files.keys().isdisjoint(rows), 'duplicate tracked core source')
-                files.update(rows)
-                queue.extend(links)
+            selected.append((relative, directory, index))
+        def batches():
+            if wide:
+                yield from source_batches(pool, selected)
+            else:
+                for relative, directory, index in selected:
+                    entries = index.split(b'\0')
+                    if entries and not entries[-1]:
+                        entries.pop()
+                    read = partial(source_batch, directory, relative)
+                    if pool is None or len(entries) <= SOURCE_BATCH_SIZE:
+                        yield read(entries)
+                        continue
+                    window = 8 * SOURCE_BATCH_SIZE
+                    for offset in range(0, len(entries), window):
+                        stop = min(offset + window, len(entries))
+                        yield from pool.map(read, (entries[i:i + SOURCE_BATCH_SIZE]
+                                                   for i in range(offset, stop, SOURCE_BATCH_SIZE)))
+        for rows, links, size in batches():
+            total += size
+            require(total <= 8 * 1024**3, 'materialized core source exceeds bound')
+            require(files.keys().isdisjoint(rows), 'duplicate tracked core source')
+            files.update(rows)
+            queue.extend(links)
     require(len(repositories) >= 5 and len(files) >= 1000 and
             'src/startup/mldr/initial_image.c' in files and 'tools/upstream-sudo/policy/command.c' in files,
             'core source closure is incomplete')
@@ -831,6 +855,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=4)
     parser.add_argument('--generator', choices=('make', 'ninja'), default='make')
+    parser.add_argument('--wide-source-batches', action='store_true', help='experiment with interleaved sibling source hashing')
     parser.add_argument('--profile-compiles', action='store_true', help='report aggregate compiler CPU by target')
     parser.add_argument('--startup-pipe-streams', action='store_true',
                         help='build the separately bound initial owned-pipe guest profile')
@@ -958,7 +983,7 @@ def build(args, *, shared=None):
         report['selected_child_exec'] = True
     started = time.monotonic()
     try:
-        sources = source_inventory(checkout, jobs=args.jobs)
+        sources = source_inventory(checkout, jobs=args.jobs, wide=getattr(args, 'wide_source_batches', False))
         print(f'Core initial source inventory took {time.monotonic() - started:.2f}s', flush=True)
         repositories = sources['repositories']
         report.update(root_commit=repositories['.']['commit'],
@@ -1080,7 +1105,7 @@ def build(args, *, shared=None):
             report['pam_service'] = contract.read_regular(work / 'system-stage/etc/pam.d/sudo', 8192).decode()
             contract.pam_inputs(report['pam_rows'], report['pam_service'], runtime_manifest, runtime_path)
         recheck_start = time.monotonic()
-        require(sources == source_inventory(checkout, jobs=args.jobs), 'core source changed during compilation or signing')
+        require(sources == source_inventory(checkout, jobs=args.jobs, wide=getattr(args, 'wide_source_batches', False)), 'core source changed during compilation or signing')
         print(f'Core source recheck took {time.monotonic() - recheck_start:.2f}s', flush=True)
         scan_start = time.monotonic()
         compiled = compiled_inventory(checkout, build, sources, jobs=args.jobs, generator=args.generator)

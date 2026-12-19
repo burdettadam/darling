@@ -115,6 +115,10 @@ class GraphTests(unittest.TestCase):
         self.assertIn("env.CLOSURE_STAGE != 'true'", workflow)
         self.assertIn("receipt['replacement_qualified'] is False", workflow)
         self.assertNotIn('CLOSURE_STAGE', (root / '.github/workflows/managed-exec-validation.yaml').read_text())
+        marker = "contains(github.event.head_commit.message, '[ci image-restore]') && '"
+        arms = json.loads(workflow.split(marker, 1)[1].split("'", 1)[0])
+        self.assertEqual([arm['source_variant'] for arm in arms], ['image-export', 'image-restore-only'])
+        self.assertIn("cache-to: ${{ (matrix.source_variant == 'image-export'", workflow)
 
     def test_lfs_seed_verifies_real_object_bytes(self):
         root = Path(__file__).resolve().parent

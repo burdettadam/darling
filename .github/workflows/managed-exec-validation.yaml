@@ -28,6 +28,18 @@ on:
         description: Fetch verified public VM archives while the core is compiling (experimental)
         type: boolean
         default: false
+      wide_source_batches:
+        description: Experiment with interleaved independent repository hashing
+        type: boolean
+        default: false
+      parallel_related:
+        description: Experiment with simultaneous independent related VMs when hosted resources permit
+        type: boolean
+        default: false
+      parallel_host_checks:
+        description: Experiment with concurrent focused Python contract checks
+        type: boolean
+        default: false
       group_related:
         description: Qualify compatible related callers from one freshly built core (experimental)
         type: boolean
@@ -100,6 +112,8 @@ jobs:
       VM_ARCHIVE_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.archive_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci vm-archive-cache]'))) && 'true' || 'false' }}
       PREFETCH_ARCHIVES: ${{ (((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.prefetch_archives) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-archives]'))) && 'true' || 'false' }}
       RELATED_PROFILES: ${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && 'true' || 'false' }}
+      PARALLEL_RELATED: ${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && 'true' || 'false' }}
+      PARALLEL_HOST_CHECKS: ${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_host_checks) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-host-checks]'))) && 'true' || 'false' }}
       PAIR_PARSER: ${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && 'true' || 'false' }}
       SHARE_CRATES: ${{ (((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-crates]'))) && 'true' || 'false' }}
       SHARE_NATIVE: ${{ (((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_native) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-native]'))) && 'true' || 'false' }}
@@ -114,7 +128,7 @@ jobs:
     # cancel an explicitly requested validation already in progress.
     # Each matrix profile has its own group so sibling jobs cannot cancel it.
     concurrency:
-      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && '-related' || '' }}
+      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && '-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && '-parallel-related' || '' }}
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -261,7 +275,7 @@ jobs:
           pids=()
           labels=()
           run_worker() {
-            local label="$1" status=0 scratch
+            local label="$1" status=0 scratch started=$SECONDS
             shift
             scratch="$(mktemp -d /tmp/darling-ci.XXXXXXXX)" || return 1
             printf 'COMMAND %s:' "$label" > "$host_logs/$label.log"
@@ -269,12 +283,14 @@ jobs:
             printf '\n' >> "$host_logs/$label.log"
             TMPDIR="$scratch" timeout -s KILL "$check_seconds" "$@" >> "$host_logs/$label.log" 2>&1 || status=$?
             rm -rf -- "$scratch"
+            printf '%ss\n' "$((SECONDS - started))" > "$host_logs/$label.seconds"
             return "$status"
           }
           report_check() {
             local label="$1" status="$2" token
             if (( status != 0 )); then failed=1; fi
             printf '%s\t%s\n' "$label" "$status" >> "$host_logs/results.tsv"
+            if [[ -f "$host_logs/$label.seconds" ]]; then printf 'Contract %s elapsed: %s\n' "$label" "$(cat "$host_logs/$label.seconds")"; fi
             token="$(cat /proc/sys/kernel/random/uuid)"
             printf '::group::%s (exit %s; last 32 KiB)\n::stop-commands::%s\n' "$label" "$status" "$token"
             tail -c 32768 "$host_logs/$label.log"
@@ -301,35 +317,40 @@ jobs:
             labels+=("$1")
             if (( ${#pids[@]} >= 2 )); then join_checks; fi
           }
+          profile_check() {
+            if [[ "$PARALLEL_HOST_CHECKS" == true ]]; then queue_check "$@"; else run_check "$@"; fi
+          }
           if [[ "$MANAGED_EXEC_PROFILE" == user || "$MANAGED_EXEC_PROFILE" == parser || "$MANAGED_EXEC_PROFILE" == version ]]; then
             check_seconds=60
-            run_check user-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
-            run_check user-exec-workflow python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
+            profile_check user-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+            profile_check user-exec-workflow python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
+            join_checks
             exit "$failed"
           fi
           if [[ "$MANAGED_EXEC_PROFILE" == returning ]]; then
             check_seconds=60
-            run_check returning-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
-            run_check namespace-failure-transport python3 -I -B tools/upstream-sudo/erofs-backing/test-native-namespace-failure.py
-            run_check vm-setup python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
+            profile_check returning-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/test-returning-exec.py
+            profile_check namespace-failure-transport python3 -I -B tools/upstream-sudo/erofs-backing/test-native-namespace-failure.py
+            profile_check vm-setup python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
               ContractTests.test_managed_exec_download_join RuntimeTests \
               ContractTests.test_initial_server_build_rechecks_the_same_optional_source_profile
-            run_check returning-reply-link python3 -I -B tools/upstream-sudo/server-startup/test-build.py \
+            profile_check returning-reply-link python3 -I -B tools/upstream-sudo/server-startup/test-build.py \
               NativeSubmissionLink NativeDeallocationLink CMakeScopeModel.test_three_links_use_the_same_compiled_object
-            run_check returning-reply-recovery python3 -I -B tools/upstream-sudo/composefs-backing/test-server-recovery.py \
+            profile_check returning-reply-recovery python3 -I -B tools/upstream-sudo/composefs-backing/test-server-recovery.py \
               ServerRecovery.test_shared_object_receipt_requires_matching_pairs \
               ServerRecovery.test_native_submission_proof_requires_exact_sources_objects_and_real_routes \
               ServerRecovery.test_native_reply_entry_accepts_only_the_exact_generated_helper_hop
-            run_check native-exec-return python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py \
+            profile_check native-exec-return python3 -I -B tools/upstream-sudo/composefs-backing/test-native-exec-observer.py \
               NativeExecControls.test_exec_return_e2big_pair_preserves_signals_and_fresh_exec \
               NativeExecControls.test_exec_return_wrong_real_errno_cannot_complete \
               NativeExecControls.test_exec_return_successful_exec_cannot_supply_error_pair \
               NativeExecControls.test_exec_return_missing_pair_deadline_wakes_blocked_child_wait \
               NativeExecControls.test_exec_return_abort_retires_child_without_a_pair
             if [[ "$RELATED_PROFILES" == true ]]; then
-              run_check user-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
-              run_check user-exec-workflow python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
+              profile_check user-exec-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
+              profile_check user-exec-workflow python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
             fi
+            join_checks
             exit "$failed"
           fi
           queue_check initial-macho-contract python3 -I -B tools/upstream-sudo/initial-macho/tests.py
@@ -397,6 +418,7 @@ jobs:
         if: matrix.profile != 'fork' && matrix.profile != 'birth'
         id: core
         env:
+          WIDE_SOURCE_BATCHES: ${{ (github.event_name == 'workflow_dispatch' && inputs.wide_source_batches) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci wide-source-batches]')) }}
           PROFILE_COMPILES: ${{ (github.event_name == 'workflow_dispatch' && inputs.profile_compiles) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci compile-profile]')) }}
         timeout-minutes: ${{ env.RELATED_PROFILES == 'true' && 65 || (matrix.profile == 'version' && env.PAIR_PARSER == 'true') && 55 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 45 || (matrix.profile == 'parser' || matrix.profile == 'version') && 45 || (matrix.profile == 'returning' || matrix.profile == 'user') && 25 || 140 }}
         run: |
@@ -429,6 +451,9 @@ jobs:
           esac
           if [[ "$CORE_GENERATOR" == ninja ]]; then
             lifetime_options+=(--generator ninja)
+          fi
+          if [[ "$WIDE_SOURCE_BATCHES" == true ]]; then
+            lifetime_options+=(--wide-source-batches)
           fi
           if [[ "$PROFILE_COMPILES" == true ]]; then
             lifetime_options+=(--profile-compiles)
@@ -608,10 +633,8 @@ jobs:
           if [[ "$SHARE_CRATES" == true && "$PRIMARY_OUTCOME" == success ]]; then
             native_options+=(--reuse-crate-archives "$parent/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
           fi
-          failed=0
-          for profile in "${profiles[@]}"; do
-            status=success
-            if ! (
+          run_related() (
+            local profile="$1"
               export RUNNER_TEMP="$parent/related-profiles/$profile"
               export MANAGED_EXEC_PROFILE="$profile"
               bash tools/upstream-sudo/ci-kvm-ready.sh || exit 1
@@ -622,12 +645,45 @@ jobs:
                 --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
                 --retained-memory-probe --cargo "$cargo" --rustc "$rustc" \
                 --work "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${archive_options[@]}" "${native_options[@]}" </dev/null
-            ); then
-              status=failure
-              failed=1
+          )
+          failed=0
+          parallel=false
+          # Each VM uses two vCPUs and 2 GiB guest RAM; retain headroom for
+          # private preparation, host processes, and the independent disk floors.
+          free_kib=$(df -Pk "$parent" | awk 'END {print $4}')
+          available_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+          if [[ "$PARALLEL_RELATED" == true && "$PRIMARY_OUTCOME" == success &&
+                "${#profiles[@]}" == 2 ]] && (( $(nproc) >= 4 && available_kib >= 8*1024*1024 && free_kib >= 28*1024*1024 )); then
+            parallel=true
+          fi
+          printf 'Related concurrency: %s (available RAM %s KiB; free disk %s KiB)\n' "$parallel" "$available_kib" "$free_kib"
+          started=$SECONDS
+          pids=()
+          for profile in "${profiles[@]}"; do
+            if [[ "$parallel" == true ]]; then
+              run_related "$profile" >"$parent/related-profiles/$profile/parallel-vm.log" 2>&1 &
+              pids+=("$!")
+            else
+              status=success
+              if ! run_related "$profile"; then status=failure; failed=1; fi
+              printf '%s=%s\n' "$profile" "$status" >> "$GITHUB_OUTPUT"
             fi
-            printf '%s=%s\n' "$profile" "$status" >> "$GITHUB_OUTPUT"
           done
+          if [[ "$parallel" == true ]]; then
+            for i in "${!pids[@]}"; do
+              profile="${profiles[$i]}"
+              status=success
+              if ! wait "${pids[$i]}"; then status=failure; failed=1; fi
+              printf '%s=%s\n' "$profile" "$status" >> "$GITHUB_OUTPUT"
+              # The complete per-profile evidence remains in its own workdir.
+              printf 'Related VM %s: %s\n' "$profile" "$status"
+              token="$(cat /proc/sys/kernel/random/uuid)"
+              printf '::stop-commands::%s\n' "$token"
+              tail -c 65536 "$parent/related-profiles/$profile/parallel-vm.log"
+              printf '\n::%s::\n' "$token"
+            done
+          fi
+          printf 'Related VMs elapsed: %ss\n' "$((SECONDS - started))"
           exit "$failed"
 
       - name: Collect verified public archives after a successful VM run

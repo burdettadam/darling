@@ -2352,9 +2352,11 @@ class CoreDependencyControls(unittest.TestCase):
                 sys.modules, {self.builder.__name__: self.builder}):
             snapshot = self.builder.source_inventory(self.checkout)
             self.assertEqual(snapshot, self.builder.source_inventory(self.checkout, jobs=4))
+            self.assertEqual(snapshot, self.builder.source_inventory(self.checkout, jobs=4, wide=True))
             self.assertEqual(snapshot['files']['module 0/alias']['target'], '0')
             (child / '1024').write_bytes(b'edit')
             self.assertNotEqual(snapshot, self.builder.source_inventory(self.checkout, jobs=4))
+            self.assertNotEqual(snapshot, self.builder.source_inventory(self.checkout, jobs=4, wide=True))
             (child / '1024').unlink()
             with self.assertRaises(FileNotFoundError):
                 self.builder.source_inventory(self.checkout, jobs=4)
