@@ -90,6 +90,8 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         "$DARLING_SRC/src/external/xnu/darling/tests/getattrlist-basic-metadata.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/attributes"
     "$SIGNER" "$work/attributes"
+    source "$recipe/ordinary-ipc/build.sh"
+    build_ordinary_ipc "$BUILD_DIR" "$DARLING_PREFIX/libexec/darling" "$work"
     "$recipe/darling-clang" -std=c11 -U_DARWIN_C_SOURCE -U_DARWIN_UNLIMITED_GETGROUPS \
         -Wall -Wextra -Werror "$recipe/groups/guest-groups.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/guest-groups"

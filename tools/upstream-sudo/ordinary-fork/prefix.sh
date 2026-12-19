@@ -14,10 +14,24 @@ test ! -L "$DPREFIX/opt"
 mkdir -p "$DPREFIX/opt"
 app=/opt/sudo-upstream
 test ! -e "$DPREFIX$app" && test ! -L "$DPREFIX$app" || exit 1
-for name in attributes guest-groups ownership account pam-tty command-probe; do
+for name in mach-ipc-contract mach-portsets mach-ool-descriptors attributes guest-groups ownership account pam-tty command-probe; do
     test ! -e "$DPREFIX/opt/$name" && test ! -L "$DPREFIX/opt/$name" || exit 1
     cp -R "/trial/$name" "$DPREFIX/opt/"
 done
+check_ipc() {
+    ipc_case=$1 ipc_marker=$2 ipc_binary=$3
+    shift 3
+    ipc_log="$HOME/ipc-$ipc_case.log"
+    cmp "/trial/$ipc_binary" "$DPREFIX/opt/$ipc_binary"
+    if GUEST_TEST_TIMEOUT=30 guest "/opt/$ipc_binary" "$@" >"$ipc_log" 2>&1 &&
+        grep -qxF "$ipc_marker" "$ipc_log" && ! grep -qF FAIL "$ipc_log"; then
+        echo "FORK_IPC_$ipc_case"
+    else
+        echo "FAIL: Mach IPC $ipc_case"
+        cat "$ipc_log"
+        failed=1
+    fi
+}
 check_installed_sudo() {
     test ! -L "$DPREFIX$app"
     for dir in bin sbin etc etc/pam.d libexec libexec/sudo; do
@@ -159,6 +173,10 @@ for phase in prepare verify; do
             cat "$HOME/groups.log"
             failed=1
         fi
+        check_ipc payload-trailers-timeouts 'PASS: Mach IPC payload, trailers and timeouts' mach-ipc-contract payload
+        check_ipc cross-process 'PASS: Mach IPC cross-process payload and trailers' mach-ipc-contract fork
+        check_ipc port-sets PASS mach-portsets
+        check_ipc out-of-line 'PASS: mach out-of-line descriptors' mach-ool-descriptors
         test "$failed" = 0
     fi
     cmp /usr/libexec/darling/usr/bin/sudo "$DPREFIX/usr/bin/sudo"

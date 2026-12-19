@@ -134,17 +134,10 @@ PY
 # Every step must explicitly propagate failure because this function is called
 # in a conditional context, where bash does not apply errexit.
 prepare_ipc() {
-    local fixture name source
-    local -a libraries
-    for fixture in mach-ipc-contract:mach_ipc_contract.c mach-portsets:mach_portset_extract_member.c mach-ool-descriptors:mach-ool-descriptors.c; do
-        name=${fixture%%:*}
-        source=${fixture#*:}
-        libraries=()
-        [[ $name != mach-ipc-contract ]] || libraries=(-lbsm)
-        BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
-            "$DARLING_SRC/tests/src/$source" -Wl,-syslibroot,"$DARLING_ROOT" \
-            "${libraries[@]}" -o "$work/bin/$name" || return
-        "$SIGNER" "$work/bin/$name" || return
+    local name
+    source "$recipe/ordinary-ipc/build.sh" || return
+    build_ordinary_ipc "$work/build" "$DARLING_ROOT" "$work/bin" || return
+    for name in mach-ipc-contract mach-portsets mach-ool-descriptors; do
         sudo -n install -o 0 -g 0 -m 0755 "$work/bin/$name" "$DARLING_ROOT$guest_dir/$name" || return
         cmp "$work/bin/$name" "$DARLING_ROOT$guest_dir/$name" || return
         file "$work/bin/$name" || return
