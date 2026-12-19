@@ -19,13 +19,19 @@ With the corresponding guest runtime installed, run the executable from
 the host through Darling. Adjust the build path for a multi-config generator.
 
 ```sh
-timeout 120 darling shell "/Volumes/SystemRoot$PWD/build/src/libarchive-xar/guest-xar-probe" </dev/null
+python3 src/libarchive-xar/fixtures.py build/nested.xar
+timeout 120 darling shell "/Volumes/SystemRoot$PWD/build/src/libarchive-xar/guest-xar-probe" \
+  "/Volumes/SystemRoot$PWD/build/nested.xar" </dev/null
 ```
 
 Require exit zero, libarchive 3.8.11 and PASS. The test checks the entry name,
 size, bytes and EOF for both stored and zlib-compressed content, plus
-rejection of a truncated TOC and bad magic. Fixtures are synthesized in
-memory from the [public XAR format](https://github.com/mackyle/xar/wiki/xarformat).
+rejection of a truncated TOC and bad magic. The separate nested fixture checks paths, permissions,
+multiple heap offsets and gzip data wrapped with deflate and bzip2. It reads
+each member twice in separate passes, first as contiguous blocks and then
+in 31-byte stream reads. Both paths must stop at the declared member size.
+A successful run still leaves installer random-access reads and rewind
+behavior to be tested separately. Fixtures are synthesized by the tests from the [public XAR format](https://github.com/mackyle/xar/wiki/xarformat).
 No archive members are written to disk. Reset with
 `cmake -S . -B build -DDARLING_XAR_SOURCE=`.
 

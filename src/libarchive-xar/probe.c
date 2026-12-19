@@ -81,7 +81,9 @@ done:
     return archive_read_free(a) == ARCHIVE_OK && ok;
 }
 
-int main(void)
+int check_package(const char *path);
+
+int main(int argc, char **argv)
 {
     unsigned char bytes[1024];
     printf("%s\n", archive_version_string());
@@ -99,6 +101,10 @@ int main(void)
         if (!check(bytes, length, 1))
             return 1;
     }
+    if (argc > 2 || (argc == 2 && !check_package(argv[1])))
+        return 1;
+    if (argc == 2)
+        puts("PASS: nested paths, modes, deflate and bzip2 members with inner gzip");
     puts("PASS: stored and compressed XAR entries, invalid magic and truncated TOC rejected");
     return 0;
 }

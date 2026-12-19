@@ -25,7 +25,7 @@ jobs:
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           sudo -n apt-get update
-          sudo -n apt-get install -y --no-install-recommends git-lfs ninja-build clang cmake make bison flex libxml2-dev patchelf libssl-dev libjitterentropy3-dev dpkg-dev
+          sudo -n apt-get install -y --no-install-recommends git-lfs libexpat1-dev libbz2-dev zlib1g-dev ninja-build clang cmake make bison flex libxml2-dev patchelf libssl-dev libjitterentropy3-dev dpkg-dev
           sudo -n apt-get -y --no-install-recommends --no-remove build-dep ./
           dpkg-checkbuilddeps debian/control
           git clone --depth 1 --branch v3.8.11 https://github.com/libarchive/libarchive.git "$RUNNER_TEMP/upstream"
@@ -36,6 +36,22 @@ jobs:
           bash tools/upstream-sudo/pull-submodule-lfs.sh
           git submodule status --recursive > "$RUNNER_TEMP/pins"
           awk '/^[^ ]/ {print; bad=1} END {exit bad || !NR}' "$RUNNER_TEMP/pins"
+      - name: Verify the same release with host Expat and nested members
+        run: |
+          set -euo pipefail
+          upstream="$RUNNER_TEMP/upstream"
+          host="$RUNNER_TEMP/host"
+          test "$(git -C "$upstream" rev-parse HEAD)" = 03036ffa409a2aa1c5bbad35be2202641a040fda
+          cmake -S "$upstream" -B "$host" -G Ninja -DENABLE_LIBXML2=OFF -DENABLE_EXPAT=ON -DENABLE_TEST=OFF
+          cmake --build "$host" --target archive --parallel 4
+          grep -E '^#define HAVE_EXPAT_H 1' "$host/config.h"
+          cc -Wall -Wextra -Werror -DEXPECTED_ARCHIVE_VERSION=3008011 -I"$upstream/libarchive" \
+            src/libarchive-xar/{probe,nested}.c -L"$host/libarchive" -Wl,-rpath,"$host/libarchive" \
+            -larchive -lz -o "$host/probe"
+          python3 src/libarchive-xar/fixtures.py "$RUNNER_TEMP/nested.xar"
+          "$host/probe" "$RUNNER_TEMP/nested.xar"
+          head -c 100 "$RUNNER_TEMP/nested.xar" > "$RUNNER_TEMP/short.xar"
+          if "$host/probe" "$RUNNER_TEMP/short.xar"; then exit 1; else test "$?" = 1; fi
       - name: Build the Mach-O probe before the full CLI
         run: |
           set -euo pipefail
@@ -54,7 +70,9 @@ jobs:
           set -euo pipefail
           export DPREFIX="$RUNNER_TEMP/xar-prefix"
           trap 'darling shutdown || true' EXIT
-          timeout -k 5s 120 darling shell "/Volumes/SystemRoot$RUNNER_TEMP/build/src/libarchive-xar/guest-xar-probe" </dev/null >"$RUNNER_TEMP/report" 2>&1 || { cat "$RUNNER_TEMP/report"; exit 1; }
+          timeout -k 5s 120 darling shell "/Volumes/SystemRoot$RUNNER_TEMP/build/src/libarchive-xar/guest-xar-probe" "/Volumes/SystemRoot$RUNNER_TEMP/nested.xar" </dev/null >"$RUNNER_TEMP/report" 2>&1 || { cat "$RUNNER_TEMP/report"; exit 1; }
           tr -d '\r' <"$RUNNER_TEMP/report" | tee "$RUNNER_TEMP/results"
           grep -Fx 'libarchive 3.8.11' "$RUNNER_TEMP/results"
           grep -Fx 'PASS: stored and compressed XAR entries, invalid magic and truncated TOC rejected' "$RUNNER_TEMP/results"
+          grep -Fx 'PASS: contiguous XAR data blocks' "$RUNNER_TEMP/results"
+          grep -Fx 'PASS: nested paths, modes, deflate and bzip2 members with inner gzip' "$RUNNER_TEMP/results"

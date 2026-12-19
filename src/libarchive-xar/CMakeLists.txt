@@ -28,7 +28,8 @@ list(LENGTH sources count)
 if(NOT count EQUAL 123 OR NOT "archive_read_support_format_xar.c" IN_LIST sources)
     message(FATAL_ERROR "Unexpected upstream libarchive source list")
 endif()
-list(APPEND sources archive_disk_acl_darwin.c)
+# The common RAR5 reader references the upstream portable BLAKE2 implementation.
+list(APPEND sources archive_disk_acl_darwin.c archive_blake2sp_ref.c archive_blake2s_ref.c)
 list(TRANSFORM sources PREPEND "${reader}/")
 
 # Keep the guest ABI and libSystem feature choices from the existing port.
@@ -39,7 +40,7 @@ string(REPLACE "3.3.2" "3.8.11" features "${features}")
 string(REPLACE "3003002" "3008011" features "${features}")
 file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/config.h" "${features}\n#define HAVE_EXPAT_H 1\n")
 
-add_darling_executable(guest-xar-probe probe.c ${sources})
+add_darling_executable(guest-xar-probe probe.c nested.c ${sources})
 target_include_directories(guest-xar-probe BEFORE PRIVATE "${reader}"
     "${CMAKE_SOURCE_DIR}/src/external/icu/icuSources/common")
 target_compile_options(guest-xar-probe PRIVATE -nostdinc)
