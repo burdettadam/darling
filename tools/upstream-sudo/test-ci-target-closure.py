@@ -108,8 +108,10 @@ class GraphTests(unittest.TestCase):
         self.assertEqual([(a['scope'], a['source_variant']) for a in arms],
                          [('sudo-pair', 'closure-stage'), ('dependencies', 'priority'),
                           ('profile', 'compile-profile')])
-        self.assertIn('Candidate CLI installation or startup inspection: incomplete', workflow)
-        self.assertIn('Residual full build seconds:', workflow)
+        script = (root / 'tools/upstream-sudo/ci-closure-stage.sh').read_text()
+        self.assertIn('source /src/tools/upstream-sudo/ci-closure-stage.sh', workflow)
+        self.assertIn('Candidate CLI installation or startup inspection: incomplete', script)
+        self.assertIn('Residual full build seconds:', script)
         self.assertIn("env.CLOSURE_STAGE != 'true'", workflow)
         self.assertIn("receipt['replacement_qualified'] is False", workflow)
         self.assertNotIn('CLOSURE_STAGE', (root / '.github/workflows/managed-exec-validation.yaml').read_text())
