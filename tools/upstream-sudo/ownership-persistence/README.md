@@ -6,6 +6,13 @@ credential rule. Its ordinary executable must enter with the invoking guest
 user's real and effective UID/GID; neither the sudo shim nor a set-ID image is
 used. Native host controls are separate from guest acceptance.
 
+Run `python3 -IB development-declarations.py` as an ordinary Linux user on a
+filesystem supporting opaque handles. This local control compares the CMake
+producer receipt with Server's eager declaration snapshot on an independent
+private tree. The caller supplies all expected metadata and retained objects.
+The snapshot can reject mismatches. It cannot authorize a guest operation.
+The control closes and resumes the store in one process without remounting.
+
 ## Guest cases
 
 `guest-files.persistence` prepares a new private directory, selects the caller's
