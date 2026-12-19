@@ -86,6 +86,15 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         "$recipe/policy/legacy-stat.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/ownership"
     "$SIGNER" "$work/ownership"
+    "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
+        "$DARLING_SRC/src/external/xnu/darling/tests/getattrlist-basic-metadata.c" \
+        -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/attributes"
+    "$SIGNER" "$work/attributes"
+    "$recipe/darling-clang" -std=c11 -U_DARWIN_C_SOURCE -U_DARWIN_UNLIMITED_GETGROUPS \
+        -Wall -Wextra -Werror "$recipe/groups/guest-groups.c" \
+        -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/guest-groups"
+    "$SIGNER" "$work/guest-groups"
+    cc -std=c11 -Wall -Wextra -Werror "$recipe/contracts/native-credentials.c" -o "$work/native-credentials"
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/command-contracts/command-probe.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/command-probe"
     "$SIGNER" "$work/command-probe"

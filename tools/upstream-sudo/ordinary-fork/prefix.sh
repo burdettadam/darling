@@ -14,7 +14,7 @@ test ! -L "$DPREFIX/opt"
 mkdir -p "$DPREFIX/opt"
 app=/opt/sudo-upstream
 test ! -e "$DPREFIX$app" && test ! -L "$DPREFIX$app" || exit 1
-for name in ownership account pam-tty command-probe; do
+for name in attributes guest-groups ownership account pam-tty command-probe; do
     test ! -e "$DPREFIX/opt/$name" && test ! -L "$DPREFIX/opt/$name" || exit 1
     cp -R "/trial/$name" "$DPREFIX/opt/"
 done
@@ -134,6 +134,32 @@ for phase in prepare verify; do
         grep -Fx 'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1' "$HOME/pty.log"
         grep -Fx 'PAM_PTY_SESSION_OK' "$HOME/pty.log"
         check_service
+        cmp /trial/attributes "$DPREFIX/opt/attributes"
+        cmp /trial/guest-groups "$DPREFIX/opt/guest-groups"
+        # Keep both independent observations even if the first one fails.
+        failed=0
+        if guest /opt/attributes >"$HOME/attributes.log" 2>&1 &&
+            grep -qxF 'PASS: getattrlist basic metadata' "$HOME/attributes.log" &&
+            ! grep -qF 'FAIL:' "$HOME/attributes.log"; then
+            echo FORK_ATTRIBUTES_OK
+        else
+            cat "$HOME/attributes.log"
+            failed=1
+        fi
+        # The Linux init drops all supplementary groups before starting Darling.
+        /trial/native-credentials 1000 1000 none
+        if guest /opt/guest-groups 1000 1000 1000 1000 /Volumes/SystemRoot/trial/native-credentials \
+                1000 1000 none >"$HOME/groups.log" 2>&1 &&
+            grep -qxE 'GROUP_CONTRACT_RESULT checks=[1-9][0-9]* failures=0' "$HOME/groups.log" &&
+            grep -qxF 'PASS: native IDs ruid=1000 euid=1000 suid=1000 rgid=1000 egid=1000 sgid=1000' "$HOME/groups.log" &&
+            grep -qxF 'PASS: native supplementary-group multiset is unchanged (expected=0 observed=0)' "$HOME/groups.log" &&
+            ! grep -qF 'FAIL:' "$HOME/groups.log"; then
+            echo FORK_GROUPS_NORMAL_OK
+        else
+            cat "$HOME/groups.log"
+            failed=1
+        fi
+        test "$failed" = 0
     fi
     cmp /usr/libexec/darling/usr/bin/sudo "$DPREFIX/usr/bin/sudo"
     /usr/bin/timeout -k 5 35 /usr/bin/darling shutdown </dev/null
