@@ -43,3 +43,26 @@ COPYING and original source notices into the build directory. Retain them
 with any redistribution (BSD 2-clause with individual file exceptions,
 including BSD 3-clause). The integration uses the existing Darling guest
 configuration and public libarchive API. No private Apple code was used.
+
+## Installer offset experiment
+
+[Run 50504422222](https://github.com/burdettadam/darling/actions/runs/50504422222)
+passed the host and guest C probes at 496533cd0aefc230443b2da9ad150cba0ed1efc6.
+The following separate host check uses the installer's MemoryReader with
+small members (64 KiB maximum). It verifies reads after closing the XAR,
+including a partial final read, rewind, full reread and EOF. It deliberately
+uses contiguous data blocks because a local libarchive 3.7.4 stream read
+returned 862 bytes for an 851-byte member. Both APIs passed on 3.8.11.
+
+With host libarchive development files and the installer submodule present,
+run from the Darling root, using the nested fixture generated above.
+
+```sh
+c++ -std=c++11 -Wall -Wextra -Werror -Isrc/external/installer/src/archive \
+  src/libarchive-xar/offsets.cpp -larchive -o build/xar-offsets
+build/xar-offsets build/nested.xar
+```
+
+The fixture limit belongs only to this test. Large payloads need a bounded
+reader that supports backward reads without keeping the full member in RAM.
+No installer backend or package acceptance rules change here.
