@@ -1254,3 +1254,31 @@ jobs:
               diagnostics
             )
           fi
+
+  host-recipe:
+    name: Ordinary host package isolation and saved-ID review
+    if: >-
+      github.repository == 'burdettadam/darling' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/work/sudo-managed-exec' &&
+      github.event_name == 'push' &&
+      contains(github.event.head_commit.message, '[ci host-recipe]')
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check committed inputs and ordinary host controls
+        run: |
+          set -euo pipefail
+          test "$(id -u)" != 0
+          uname -r
+          git submodule update --init --depth 1 --jobs 2 -- src/external/darlingserver src/external/xnu
+          recipe=tools/upstream-sudo
+          python3 -I -B "$recipe/credential-saved-ids/decision.py" \
+            --source-root "$PWD" --source-sha "$GITHUB_SHA" >"$RUNNER_TEMP/development-review.json"
+          cmake -S "$recipe" -B "$RUNNER_TEMP/host-recipe"
+          ctest --test-dir "$RUNNER_TEMP/host-recipe" --no-tests=error --output-on-failure \
+            --timeout 90 -R '^upstream_sudo_(package_isolation|saved_id_review|saved_id_decision)$'

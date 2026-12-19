@@ -94,6 +94,13 @@ class DecisionControls(unittest.TestCase):
         self.sha = commit(self.root)
         with self.assertRaisesRegex(ValueError, 'development input changed'): self.record()
 
+    def test_sourced_ipc_builder_is_bound_to_the_runner(self):
+        path = self.root / 'tools/upstream-sudo/ordinary-ipc/build.sh'
+        path.write_bytes(path.read_bytes() + b'\n# modified helper\n')
+        self.sha = commit(self.root)
+        with self.assertRaisesRegex(ValueError, 'development input changed: .*ordinary-ipc/build'):
+            self.record()
+
     def test_runtime_and_native_qualification_cannot_be_promoted(self):
         original = self.decision()
         for key in ('runtime_qualified', 'native_target_qualified'):

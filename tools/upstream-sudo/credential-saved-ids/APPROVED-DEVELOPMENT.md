@@ -144,3 +144,18 @@ All 14 wrapper controls passed. In an ordinary Linux 7.3.7 VM, both the
 ownership comparison and the version probe reported guest and launcher
 exit 1. Neither failure qualifies the saved-ID contract. The original review,
 component bindings, required guest gate and production restrictions stand.
+
+## Development input review, 19 December 2026
+
+Two reviewers compared Darling `f57a7d5dd32c9abf6dbaa99d2f5f457942b73b1d`
+through `7442d2b8ff3d108d58c2f6d9be51a5caa65de58a` and their component pins.
+The runner now sources the shared IPC builder, so the decision also binds
+that script. The legacy stat helper links only into the ownership fixture.
+
+Server `27f840d16e1ca5271e62c19cddf310acabfe33ff` updates IPC, executable
+hashes, audit version and work intervals. XNU
+`6113f31589cfed07b435ad2c0e602496e49293c4` adds sources, optional fork
+controls off by default, and syscall entries 375 and 499. Entries 126 and
+127, paired handlers, server credential implementation and saved-ID fixture
+are unchanged. This review retains the development rule only. Guest
+qualification and production review remain outstanding.

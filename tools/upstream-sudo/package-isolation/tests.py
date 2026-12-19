@@ -360,8 +360,12 @@ static int child_lifetime(bool force)
     else passed = passed && WIFEXITED(status) && WEXITSTATUS(status) == 0;
     if (passed) {
         struct pollfd reaped = { .fd = lifetime, .events = POLLIN };
-        passed = poll(&reaped, 1, 0) > 0 && (reaped.revents & POLLHUP) &&
+        int count = poll(&reaped, 1, 0);
+        passed = count > 0 && (reaped.revents & POLLHUP) &&
                  wait_dead(lifetime, 1000) && !still_running(lifetime);
+        if (!passed)
+            fprintf(stderr, "reaped pidfd: force=%d poll=%d revents=%#x required POLLHUP=%#x\n",
+                    force, count, (unsigned)reaped.revents, (unsigned)POLLHUP);
     }
     close(ready[0]); close(release[1]);
     if (lifetime >= 0) close(lifetime);
