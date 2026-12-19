@@ -161,7 +161,8 @@ jobs:
             ContractTests.test_managed_exec_performance_choices_preserve_source_and_cache_boundaries \
             ContractTests.test_cached_cli_ninja_generator_defaults_and_stage_timings_are_reported \
             ContractTests.test_cached_cli_extended_development_scopes \
-            ContractTests.test_dependency_only_feedback_restores_without_default_export
+            ContractTests.test_dependency_only_feedback_restores_without_default_export \
+            ContractTests.test_validated_cache_and_combined_profile_defaults
           python3 -I -B tools/upstream-sudo/test-ci-target-closure.py
           python3 -I -B tools/upstream-sudo/test-ci-checkout.py
           python3 -I -B tools/upstream-sudo/test-ci-git-seed.py

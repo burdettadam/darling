@@ -1224,16 +1224,32 @@ class ContractTests(unittest.TestCase):
         root = HERE.parents[2]
         cached = (root / '.github/workflows/cached-cli-development.yaml').read_text()
         validation = (root / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
-        def evaluate(source, key, event, profile='', mode='', message='', group=False):
+        def expression(line):
+            return line.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ')
+
+        def evaluate(source, key, event, profile='', mode='', message='', group=False,
+                     pair=False, shared_upstream=True, scope='', variant='', first_timeout='55'):
             line = next(line for line in source.splitlines() if line.startswith('      ' + key + ': '))
-            expr = line.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ')
             context = {'__builtins__': {}, 'contains': lambda value, fragment: fragment in value,
+                'fromJSON': json.loads,
                 'inputs': SimpleNamespace(profile=profile, cache_mode=mode, group_related=group,
-                    share_native=False, share_crates=False, share_helpers=False, share_initrd=False, prefetch_archives=False, git_seed=False, lfs_cache=False),
-                'matrix': SimpleNamespace(scope='', source_variant=''),
+                    pair_parser=pair, share_upstream=shared_upstream,
+                    share_native=False, share_crates=False, share_helpers=False, share_initrd=False,
+                    prefetch_archives=False, parallel_host_checks=False, fast_source_retry=False,
+                    source_first_timeout=first_timeout, git_seed=False, lfs_cache=False),
+                'matrix': SimpleNamespace(scope=scope, source_variant=variant),
                 'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
                     head_commit=SimpleNamespace(message=message)))}
-            return eval(expr, context)
+            if source == validation:
+                selector = next(row for row in source.splitlines() if 'profile: ${{ fromJSON(' in row)
+                selected = eval(expression(selector), context)
+                results = []
+                for chosen in selected:
+                    context['matrix'].profile = chosen
+                    results.append(eval(expression(line), context))
+                self.assertEqual(len(set(results)), 1, f'{key}: matrix profiles disagree for test input')
+                return results[0]
+            return eval(expression(line), context)
         for event, mode, message, expected in (
                 ('push', '', '[ci cached-cli]', 'direct'),
                 ('push', '', '[ci cached-cli-direct]', 'direct'),
@@ -1248,13 +1264,31 @@ class ContractTests(unittest.TestCase):
             self.assertEqual(evaluate(validation, key, 'push',
                 message='[ci returning-exec] [ci grouped-profiles]'), 'true')
             for profile in ('all', 'returning', 'user', 'parser', 'version', 'selected', 'fork'):
-                self.assertEqual(evaluate(validation, key, 'workflow_dispatch', profile), 'false')
+                expected = 'true' if key == 'PREFETCH_ARCHIVES' and profile == 'user' else 'false'
+                self.assertEqual(evaluate(validation, key, 'workflow_dispatch', profile), expected)
             self.assertEqual(evaluate(validation, key, 'push', message='[ci returning-exec]'), 'false')
         for key in ('PREFETCH_ARCHIVES', 'SHARE_CRATES', 'SHARE_NATIVE'):
             self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'selected', group=True), 'true')
             self.assertEqual(evaluate(validation, key, 'push', message='[ci selected-group]'), 'true')
         for key in ('SHARE_INITRD', 'SHARE_HELPERS'):
             self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'selected', group=True), 'false')
+        for key in ('PREFETCH_ARCHIVES', 'SHARE_CRATES', 'SHARE_NATIVE', 'SHARE_UPSTREAM'):
+            self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'version', pair=True), 'true')
+            self.assertEqual(evaluate(validation, key, 'push', message='[ci sudo-version] [ci paired-programs]'), 'true')
+            self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'version'), 'false')
+        for key in ('SHARE_HELPERS', 'SHARE_INITRD'):
+            self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'version', pair=True), 'false')
+        self.assertEqual(evaluate(validation, 'SHARE_UPSTREAM', 'workflow_dispatch', 'version',
+                                  pair=True, shared_upstream=False), 'false')
+        self.assertEqual(evaluate(validation, 'PARALLEL_HOST_CHECKS', 'workflow_dispatch', 'user'), 'true')
+        self.assertEqual(evaluate(validation, 'PARALLEL_HOST_CHECKS', 'push', message='[ci user-exec]'), 'true')
+        self.assertEqual(evaluate(validation, 'PARALLEL_HOST_CHECKS', 'workflow_dispatch', 'returning'), 'false')
+        self.assertEqual(evaluate(validation, 'CI_SOURCE_FIRST_TIMEOUT', 'push', message='[ci user-exec]'), '150')
+        self.assertEqual(evaluate(validation, 'CI_SOURCE_FIRST_TIMEOUT', 'push', message='[ci user-exec] [ci fast-source-qualification]'), '55')
+        self.assertEqual(evaluate(cached, 'CI_SOURCE_FIRST_TIMEOUT', 'push', message='[ci cached-cli]'), '55')
+        self.assertEqual(evaluate(cached, 'CI_SOURCE_FIRST_TIMEOUT', 'workflow_dispatch', first_timeout='150'), '150')
+        self.assertEqual(evaluate(cached, 'CI_SOURCE_FIRST_TIMEOUT', 'push', scope='dependencies', variant='retry-150'), '150')
+        self.assertEqual(evaluate(cached, 'CI_SOURCE_FIRST_TIMEOUT', 'push', scope='dependencies', variant='retry-55'), '55')
         self.assertEqual(evaluate(cached, 'BUILD_SCOPE', 'push', message='[ci source-cache]'), 'dependencies')
         for key in ('GIT_SEED', 'LFS_CACHE'):
             self.assertEqual(evaluate(cached, key, 'push', message='[ci source-cache]'), 'true')

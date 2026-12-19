@@ -148,6 +148,17 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Validate workflow selectors before expensive setup
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
+            ContractTests.test_validated_cache_and_combined_profile_defaults \
+            ContractTests.test_managed_exec_returning_selection_is_explicit_and_single_profile \
+            ContractTests.test_validated_paired_upstream_build_is_default_only_for_explicit_pair \
+            ContractTests.test_native_worker_budget_only_applies_to_fresh_server_build \
+            ContractTests.test_hosted_kvm_refresh_runs_inside_lock_before_boot
+
       - name: Prepare dependencies and recursive sources in parallel
         id: prepare
         timeout-minutes: ${{ (matrix.profile == 'returning' || matrix.profile == 'user' || matrix.profile == 'parser' || matrix.profile == 'version') && 10 || 20 }}
