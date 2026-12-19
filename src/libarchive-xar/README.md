@@ -1,9 +1,9 @@
 # Guest XAR reader experiment
 
 The opt-in build compiles libarchive 3.8.11 with a small mode-presence
-patch, guest Expat and zlib. It produces a Mach-O format probe, a Reader
-test and a separate installer. The SDK, installed libarchive.2.dylib and
-default installer stay unchanged. These checks cover package reading and
+patch, guest Expat and zlib. It provides a Mach-O format probe, a Reader
+test and an optional backend for the standard CLI installer. The SDK,
+installed libarchive.2.dylib and GUI stay unchanged. These checks cover package reading and
 installation. Dylib compatibility and package trust remain separate work.
 
 Use a configured Darling build with the system and CLI components, guest
@@ -34,7 +34,7 @@ in 31-byte stream reads. Both paths must stop at the declared member size.
 A successful run still leaves installer random-access reads and rewind
 behavior to be tested separately. Fixtures are synthesized by the tests from the [public XAR format](https://github.com/mackyle/xar/wiki/xarformat).
 No archive members are written to disk. Reset with
-`cmake -S . -B build -DDARLING_XAR_SOURCE=`.
+`cmake -S . -B build -DDARLING_INSTALLER_LIBARCHIVE=OFF -DDARLING_XAR_SOURCE=`.
 
 ## Provenance
 
@@ -68,22 +68,26 @@ The fixture limit belongs only to this test. Large payloads need a bounded
 reader that supports backward reads without keeping the full member in RAM.
 No installer backend or package acceptance rules change here.
 
-## Experimental flat-package installer
+## Standard CLI installer
 
-With the same build options, build the two additional targets explicitly.
+The source path alone enables the probes. To switch the CLI in the same
+build tree, configure the option explicitly and rebuild the normal target.
 
 ```sh
-cmake --build build --target guest-xar-reader guest-xar-installer
+cmake -S . -B build -DDARLING_INSTALLER_LIBARCHIVE=ON
+cmake --build build --target guest-xar-reader installer
 python3 src/libarchive-xar/package.py build
 head -c 1200000 build/large.pkg > build/cut.pkg
 ```
 
-The fork workflow runs both binaries in a disposable prefix. The installer
-uses the CLI source list with the XAR translation unit exchanged. Its
-receipts go under /tmp/xar-test-receipts in the guest. Use only a fresh
-test prefix and an empty destination. The generated package contains one
-regular file and no scripts. The workflow checks its bytes, mode and receipt.
-No default target, installed executable or GUI switches to this backend.
+The option defaults to OFF. When enabled it requires a source-built CLI
+and the pinned checkout above. The existing installer target replaces
+XARArchive.cpp with the adapter and pinned sources. Existing install rules
+provide /usr/bin/installer, /usr/sbin/installer and /usr/bin/pkgutil.
+Receipts use /private/var/db/receipts in a fresh guest prefix. To revert,
+set DARLING_INSTALLER_LIBARCHIVE to OFF, rebuild and reinstall the CLI.
+Do not remove the legacy translation unit from the installer submodule
+while the default build and GUI still use it.
 
 Each lookup opens an independent libarchive cursor over the source Reader.
 A 64 KiB input buffer and contiguous data blocks feed a temporary file for
@@ -111,7 +115,18 @@ export in the build tree. Updating the pin requires checking this patch.
 
 The fork workflow builds fixtures on Linux with bsdtar from libarchive-tools.
 It runs the unchanged `tests/installer.sh` in a separate guest prefix.
-`run-suite.sh` places a copy of the candidate named `pkgutil` first on
-PATH so the installer and receipt queries share the test receipt database.
+`run-suite.sh` checks that both aliases resolve to the installed binary.
+The suite uses the installed commands and normal guest receipt database.
 The suite chooses the appropriate Distribution checks for the JavaScriptCore
 availability it observes. The CLI build alone cannot qualify both paths.
+
+## Isolated sudo package delivery
+
+The hosted job runs the fork's existing upstream sudo recipe against the
+same build and verified source manifest. It creates a script-free XAR
+package from the isolated stage, installs into an empty test directory,
+and compares regular-file bytes and modes, link targets, signed image
+hashes and the package receipt. The fixture strips special permission bits
+and copies hard links as separate files. It tests transport of staged
+files only. It does not execute sudo, change the system sudo installation,
+or qualify ownership, set-ID behavior, authentication or policy.
