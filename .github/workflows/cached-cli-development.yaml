@@ -41,6 +41,10 @@ on:
         type: choice
         default: baseline
         options: [baseline, o1, o2, o2-lines]
+      overlap_checkout:
+        description: Overlap uncached pinned Git checkout with dependency-image preparation
+        type: boolean
+        default: false
       git_seed:
         description: Experiment with bounded, pin-verified top-level Git object packs
         type: boolean
@@ -81,6 +85,7 @@ jobs:
        contains(github.event.head_commit.message, '[ci cached-cli-direct]') ||
        contains(github.event.head_commit.message, '[ci cached-cli-preprocessed]') ||
        contains(github.event.head_commit.message, '[ci source-cache]') ||
+       contains(github.event.head_commit.message, '[ci overlap-cli]') ||
        contains(github.event.head_commit.message, '[ci parallel-cli]') ||
        contains(github.event.head_commit.message, '[ci cached-cli-ninja]') ||
        contains(github.event.head_commit.message, '[ci cache-replay]') ||
@@ -95,13 +100,14 @@ jobs:
     environment: ci-approval
     timeout-minutes: 75
     env:
-      BUILD_SCOPE: ${{ matrix.scope || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]') && 'dependencies') || github.event_name == 'workflow_dispatch' && inputs.scope || 'build' }}
+      BUILD_SCOPE: ${{ matrix.scope || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci source-cache]') || contains(github.event.head_commit.message, '[ci overlap-cli]')) && 'dependencies') || github.event_name == 'workflow_dispatch' && inputs.scope || 'build' }}
       CACHE_MODE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.cache_mode == 'preprocessed') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci cached-cli-preprocessed]') || contains(github.event.head_commit.message, '[ci benchmark-cli]') || contains(github.event.head_commit.message, '[ci warm-cli]')))) && 'preprocessed' || 'direct' }}
       BUILD_GENERATOR: ${{ matrix.generator || (github.event_name == 'workflow_dispatch' && inputs.generator == 'make' && 'make') || 'ninja' }}
       BUILD_VARIANT: ${{ matrix.variant }}
       CACHE_REPLAY: ${{ ((github.event_name == 'workflow_dispatch' && inputs.replay_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cache-replay]'))) && 'true' || 'false' }}
       PARALLEL_TUNE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.tune_parallel) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-cli]'))) && 'true' || 'false' }}
       COMPILE_TUNING: ${{ github.event_name == 'workflow_dispatch' && inputs.compile_tuning || 'baseline' }}
+      OVERLAP_CHECKOUT: ${{ ((github.event_name == 'workflow_dispatch' && inputs.overlap_checkout) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-cli]'))) && 'true' || 'false' }}
       GIT_SEED: ${{ ((github.event_name == 'workflow_dispatch' && inputs.git_seed) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]'))) && 'true' || 'false' }}
       LFS_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.lfs_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]'))) && 'true' || 'false' }}
       BUILD_JOBS: ${{ github.event_name == 'workflow_dispatch' && inputs.build_jobs || '4' }}
@@ -109,7 +115,7 @@ jobs:
       FEEDBACK_TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.feedback_target || 'loader' }}
       SOURCE_BATCH: ${{ github.event_name == 'workflow_dispatch' && inputs.source_batch || '6' }}
     concurrency:
-      group: cached-cli-${{ github.ref }}-${{ matrix.generator || 'selected' }}-${{ matrix.variant }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]')) && '-source' || '' }}
+      group: cached-cli-${{ github.ref }}-${{ matrix.generator || 'selected' }}-${{ matrix.variant }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]')) && '-source' || '' }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-cli]')) && '-overlap' || '' }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -155,11 +161,27 @@ jobs:
             [[ "$BUILD_SCOPE" == build && "$BUILD_VARIANT" == full && "$BUILD_GENERATOR" == ninja &&
                "$CACHE_MODE" == direct && "$COMPILE_TUNING" == baseline && "$CACHE_REPLAY" == false ]]
           fi
+          if [[ "$OVERLAP_CHECKOUT" == true ]]; then
+            [[ "$GIT_SEED" == false && "$LFS_CACHE" == false && "$BUILD_VARIANT" == full ]]
+            [[ "$BUILD_SCOPE" == build || "$BUILD_SCOPE" == dependencies ]]
+          fi
           # Record hardware and allocation so cross-cloud wall time is not
           # mistaken for a generator-only speedup.
           printf 'Runner image: %s / %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
           printf 'Available processors: %s\n' "$(nproc)"
           awk -F: '/^model name/{print "CPU model:" $2; exit}' /proc/cpuinfo
+
+      - name: Start independent pinned Git checkout
+        if: env.OVERLAP_CHECKOUT == 'true'
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/cached-cli-build/overlap"
+          mkdir "$dir"
+          date +%s > "$dir/start"
+          # No Git/LFS cache mutation, Docker context, or compiler objects are
+          # shared by this child. Redirect all descriptors before detaching.
+          nohup bash tools/upstream-sudo/ci-overlap-checkout.sh "$dir" "$SOURCE_BATCH" \
+            </dev/null >"$dir/log" 2>&1 &
 
       # The upstream Dockerfile already orders base, tools, LLVM and package
       # dependencies by change frequency. Its context excludes Darling sources.
@@ -305,14 +327,27 @@ jobs:
           export GIT_LFS_SKIP_SMUDGE=1
           source_started=$SECONDS
           checkout_started=$SECONDS
-          python3 tools/configure-submodule-remotes.py
-          if [[ "$GIT_SEED" == true ]]; then
-            seed_started=$SECONDS
-            python3 -I -B tools/upstream-sudo/ci-git-seed.py restore "$RUNNER_TEMP/cli-git-seed"
-            printf 'Git seed validation and materialization seconds: %s\n' "$((SECONDS - seed_started))"
+          if [[ "$OVERLAP_CHECKOUT" == true ]]; then
+            dir="$RUNNER_TEMP/cached-cli-build/overlap"
+            timeout 630s bash -c 'until [[ -f "$1/status" ]]; do sleep 1; done' _ "$dir" || {
+              tail -c 65536 "$dir/log"; exit 1;
+            }
+            tail -c 65536 "$dir/log"
+            [[ "$(cat "$dir/status")" == 0 ]]
+            git_checkout_seconds=$(cat "$dir/seconds")
+            [[ "$git_checkout_seconds" =~ ^[0-9]+$ ]]
+            checkout_wait_seconds=$((SECONDS - checkout_started))
+            printf 'Git checkout wait seconds: %s\n' "$checkout_wait_seconds"
+          else
+            python3 tools/configure-submodule-remotes.py
+            if [[ "$GIT_SEED" == true ]]; then
+              seed_started=$SECONDS
+              python3 -I -B tools/upstream-sudo/ci-git-seed.py restore "$RUNNER_TEMP/cli-git-seed"
+              printf 'Git seed validation and materialization seconds: %s\n' "$((SECONDS - seed_started))"
+            fi
+            bash tools/upstream-sudo/ci-checkout-submodules.sh "$SOURCE_BATCH"
+            git_checkout_seconds=$((SECONDS - checkout_started))
           fi
-          bash tools/upstream-sudo/ci-checkout-submodules.sh "$SOURCE_BATCH"
-          git_checkout_seconds=$((SECONDS - checkout_started))
           printf 'Git checkout seconds: %s\n' "$git_checkout_seconds"
           printf '%s\n' "$git_checkout_seconds" > "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds"
           unset GIT_LFS_SKIP_SMUDGE
@@ -332,7 +367,13 @@ jobs:
           if grep -q '^[+U-]' <<< "$pins"; then exit 1; fi
           git diff --exit-code
           git diff --cached --exit-code
-          printf '%s\n' "$((SECONDS - source_started))" > "$RUNNER_TEMP/cached-cli-build/source-total-seconds"
+          source_seconds=$((SECONDS - source_started))
+          if [[ "$OVERLAP_CHECKOUT" == true ]]; then
+            # Record both source effort and the critical-path wall time.
+            source_seconds=$((source_seconds + git_checkout_seconds - checkout_wait_seconds))
+            printf '%s\n' "$(( $(date +%s) - $(cat "$dir/start") ))" > "$RUNNER_TEMP/cached-cli-build/overlap-total-seconds"
+          fi
+          printf '%s\n' "$source_seconds" > "$RUNNER_TEMP/cached-cli-build/source-total-seconds"
           du -sk .git/modules 2>/dev/null | tee "$RUNNER_TEMP/cached-cli-build/git-module-kib" || true
           if [[ "$BUILD_SCOPE" == benchmark ]]; then
             sha256sum src/external/files/README.md
@@ -700,6 +741,10 @@ jobs:
               printf 'Git checkout seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds")"
               printf 'LFS materialization seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/lfs-seconds")"
               printf 'Source preparation seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/source-total-seconds")"
+              printf 'Dependency image seconds: %s\n' '${{ steps.image_time.outputs.seconds }}'
+              if [[ -f "$RUNNER_TEMP/cached-cli-build/overlap-total-seconds" ]]; then
+                printf 'Overlapped image and source wall seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/overlap-total-seconds")"
+              fi
               printf 'Git seed matched key: %s\n' '${{ steps.git_seed.outputs.cache-matched-key }}'
               printf 'LFS seed matched key: %s\n' '${{ steps.lfs_objects.outputs.cache-matched-key }}'
               printf 'CMake configure seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/configure-seconds")"
@@ -746,6 +791,9 @@ jobs:
             printf 'Git checkout seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds")"
             printf 'LFS materialization seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/lfs-seconds")"
             printf 'Source preparation seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/source-total-seconds")"
+            if [[ -f "$RUNNER_TEMP/cached-cli-build/overlap-total-seconds" ]]; then
+              printf 'Overlapped image and source wall seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/overlap-total-seconds")"
+            fi
             cat "$RUNNER_TEMP/cached-cli-build/build-seconds"
             printf 'Compiler cache restore seconds: %s\n' '${{ steps.cache_time.outputs.seconds }}'
             printf 'Compiler jobs: %s; Ninja link pool: %s\n' "$BUILD_JOBS" "$LINK_JOBS"

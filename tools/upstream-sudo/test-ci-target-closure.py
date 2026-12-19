@@ -103,6 +103,26 @@ class GraphTests(unittest.TestCase):
             self.assertIn('pool = ci_link', (build / 'build.ninja').read_text())
             subprocess.run(['cmake', '--build', str(build)], check=True, capture_output=True)
 
+    def test_checkout_overlap_reports_failure_without_hiding_status(self):
+        helper = Path(__file__).resolve().with_name('ci-overlap-checkout.sh')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            tools = root / 'tools/upstream-sudo'
+            tools.mkdir(parents=True)
+            (root / 'tools/configure-submodule-remotes.py').write_text('pass\n')
+            script = tools / 'ci-checkout-submodules.sh'
+            for rc in (0, 7):
+                with self.subTest(rc=rc):
+                    state = root / str(rc)
+                    state.mkdir()
+                    (state / 'start').touch()
+                    script.write_text('test "$GIT_LFS_SKIP_SMUDGE" = 1 || exit 9\n'
+                                      'test "$1" = 6 || exit 10\n' + f'exit {rc}\n')
+                    result = subprocess.run(['bash', str(helper), str(state), '6'], cwd=root)
+                    self.assertEqual(result.returncode, rc)
+                    self.assertEqual((state / 'status').read_text().strip(), str(rc))
+                    self.assertTrue((state / 'seconds').read_text().strip().isdigit())
+
     def test_exact_artifact_candidates_keep_ambiguity_and_missing(self):
         details = {'a': {'artifacts': [{'path': 'a/libpam.2.dylib'}]},
                    'b': {'artifacts': [{'path': 'b/libpam.2.dylib'}]},
