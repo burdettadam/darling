@@ -61,11 +61,20 @@ scratch=/opt/visudo-check
 mkdir "$scratch"
 document="$scratch/sample file"
 printf '%s\n' 'Defaults editor=/opt/ordinary-editor.sh' >"$document"
-DARLING_EDITOR_EMPTY='' DARLING_EDITOR_TEXT='first line
+edit_document() {
+    DARLING_EDIT_PASS="$1" DARLING_EDITOR_EMPTY='' DARLING_EDITOR_TEXT='first line
 second line = two words' "$visudo" -f "$document" </dev/null
-test ! -e "$document.tmp" && test ! -L "$document.tmp" || exit 1
+    test ! -e "$document.tmp" && test ! -L "$document.tmp" || exit 1
+}
+edit_document first
 printf '%s\n' 'Defaults editor=/opt/ordinary-editor.sh' '# ordinary editor completed' |
     /usr/bin/cmp - "$document"
 "$visudo" -c -f "$document" >"$out/recheck"
 grep -Fx "$document: parsed OK" "$out/recheck"
 echo FORK_VISUDO_EDIT
+edit_document second
+printf '%s\n' 'Defaults editor=/opt/ordinary-editor.sh' '# ordinary editor completed' '# second edit completed' |
+    /usr/bin/cmp - "$document"
+"$visudo" -c -f "$document" >"$out/recheck-second"
+grep -Fx "$document: parsed OK" "$out/recheck-second"
+echo FORK_VISUDO_LOCK_REEDIT

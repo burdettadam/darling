@@ -33,7 +33,7 @@ def validate(boot, serial, images, *, prefix=False):
             'FORK_PACKAGE_verify', 'FORK_LINKED_automatic', 'FORK_LINKED_explicit',
             'FORK_SUDO_PACKAGE_verify',
             'FORK_DIRECT_argv', 'FORK_DIRECT_pipe', 'FORK_DIRECT_exit', 'FORK_DIRECT_signal',
-            'FORK_DIRECT_pty', 'FORK_DIRECT_pty_exit', 'FORK_VISUDO_EDIT',
+            'FORK_DIRECT_pty', 'FORK_DIRECT_pty_exit', 'FORK_VISUDO_EDIT', 'FORK_VISUDO_LOCK_REEDIT',
             'FORK_DIRECTORY checks=21 failures=0', 'FORK_PAM_ACCOUNT checks=18 failures=0',
             'FORK_POLICY_DEPENDENCIES', 'FORK_PLUGIN_EXPORTS audit_json group_file system_group',
             'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
@@ -181,7 +181,7 @@ def main():
         report['children'] = validate(boot, raw, images, prefix=profile == 'fork')
         if profile == 'fork':
             report.update(persistence_across_restart=True, visudo_valid_invalid=True,
-                          visudo_ordinary_edit=True, ordinary_sudo_refusal=True, copy_up_qualified=False,
+                          visudo_ordinary_edit=True, visudo_lock_and_reedit=True, ordinary_sudo_refusal=True, copy_up_qualified=False,
                           ordinary_pty_accounting=True, authentication_qualified=False,
                           package_receipt_after_restart=True,
                           isolated_sudo_package_after_restart=True, normal_path_qualified=False,
