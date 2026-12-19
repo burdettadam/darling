@@ -790,6 +790,20 @@ class LiveRuntimeControls(unittest.TestCase):
 
 
 class AdditionalEvidenceControls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        path = Path(ledger.__file__).with_name('ownership-persistence') / 'backing.py'
+        spec = importlib.util.spec_from_file_location('lower_backing', path)
+        backing = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(backing)
+        with tempfile.TemporaryDirectory() as runtime:
+            lower = Path(runtime) / backing.FIXTURE
+            (lower / 'links').mkdir(parents=True)
+            (lower / 'lower').write_bytes(backing.LOWER)
+            (lower / 'links/source').write_bytes(backing.LOWER)
+            os.link(lower / 'links/source', lower / 'links/alias')
+            cls.declarations = backing.lower_declarations(runtime)
+
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix='sudo-extra-evidence-')
         self.addCleanup(temporary.cleanup)
@@ -834,6 +848,7 @@ class AdditionalEvidenceControls(unittest.TestCase):
         links_before = {'format': 1, 'runtime': '/usr/libexec/darling', 'guest': links_guest,
             'guest_ownership_qualified': False, 'directory': {'st_uid': 0, 'st_gid': 0, 'st_mode': 0o40777,
                 'st_dev': 1, 'st_ino': 19}, 'lower': {'source': lower, 'alias': dict(lower)}}
+        links_before['declarations'] = self.declarations
         links_selection = {'format': 1, 'guest': links_guest, 'prefix': selection['prefix'],
             'selected_mode': 'overlayfs', 'upper_names_absent_before_preparation': True,
             'lower_snapshot_sha256': hashlib.sha256(json.dumps(links_before, sort_keys=True).encode()).hexdigest(),
@@ -878,6 +893,30 @@ class AdditionalEvidenceControls(unittest.TestCase):
         stages, unused_before, unused_selection, unused_after = self.ownership()
         self.assertEqual(len(stages), 19)
         self.assertEqual(len(self.verify_ownership()), 32)
+
+    def test_rehashed_selection_cannot_substitute_copy_up_declarations(self):
+        root = self.work / 'privilege-contracts/results'
+        for key in ('catalog', 'generation', 'payloads', None):
+            self.ownership()
+            path = root / 'ownership-links-lower-before.json'
+            before = json.loads(path.read_text())
+            if key is None:
+                del before['declarations']
+            else:
+                before['declarations'][key] = '{}'
+            path.write_text(json.dumps(before))
+            selection = root / 'ownership-links-selection.json'
+            value = json.loads(selection.read_text())
+            value['lower_snapshot_sha256'] = hashlib.sha256(json.dumps(before, sort_keys=True).encode()).hexdigest()
+            selection.write_text(json.dumps(value))
+            # Keep both later receipts internally consistent with this selection.
+            for stage in ('prepared', 'verified'):
+                upper = root / ('ownership-links-backing-' + stage + '.json')
+                record = json.loads(upper.read_text())
+                record['selection_sha256'] = hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+                upper.write_text(json.dumps(record))
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'catalog|generation|payload|declaration'):
+                self.verify_ownership()
 
     def test_each_missing_or_failed_ownership_stage_is_rejected(self):
         stages, unused_before, unused_selection, unused_after = self.ownership()

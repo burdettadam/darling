@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Native fixture and backing-receipt controls; never guest acceptance."""
+import hashlib
 import importlib.util
+import json
 import os
 from pathlib import Path
 import shutil
@@ -334,10 +336,11 @@ class LinkBackingReceipts(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.work = Path(temporary.name)
         self.runtime, self.prefix = self.work / 'runtime', self.work / 'prefix'
-        self.guest = '/opt/ownership/links'
+        self.guest = '/opt/darling-ownership-contracts/links'
         self.lower = self.runtime / self.guest.lstrip('/')
         self.upper = self.prefix / self.guest.lstrip('/')
         self.lower.mkdir(parents=True)
+        (self.lower.parent / 'lower').write_bytes(backing.LOWER)
         self.lower.chmod(0o777)
         self.upper.mkdir(parents=True)
         (self.lower / 'source').write_bytes(backing.LOWER)
@@ -356,6 +359,28 @@ class LinkBackingReceipts(unittest.TestCase):
     def verify(self):
         return backing.verify_links(self.runtime, self.prefix, self.guest, self.receipt,
                                     self.selection, self.mode, expected_owner=self.owner)
+
+    def test_rehashed_guest_identity_or_admission_change_is_rejected(self):
+        for field in ('uid', 'gid', 'mode', 'runtime_admitted'):
+            evidence = dict(self.receipt['declarations'])
+            catalog = json.loads(evidence['catalog'])
+            if field == 'runtime_admitted':
+                catalog[field] = True
+            else:
+                catalog['entries'][0][field] = '0755' if field == 'mode' else 501
+            evidence['catalog'] = json.dumps(catalog)
+            digest = hashlib.sha256(evidence['catalog'].encode()).hexdigest()
+            evidence['generation'] = f'darling-guest-metadata-generation 1\n{digest} ownership.json\n'
+            payloads = json.loads(evidence['payloads'])
+            payloads['declarations'] = hashlib.sha256(evidence['generation'].encode()).hexdigest()
+            evidence['payloads'] = json.dumps(payloads)
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'declaration'):
+                backing.check_declarations(evidence)
+
+    def test_single_lower_payload_is_bound_to_the_same_generation(self):
+        (self.lower.parent / 'lower').write_bytes(backing.CHANGED)
+        with self.assertRaisesRegex(ValueError, 'payload inventory'):
+            self.verify()
 
     def test_real_distinct_upper_hard_links_and_unchanged_lower(self):
         result = self.verify()

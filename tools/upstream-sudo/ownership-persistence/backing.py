@@ -10,6 +10,9 @@ import re
 import stat
 import subprocess
 import sys
+import tempfile
+
+sys.dont_write_bytecode = True
 
 
 LOWER = b'Darling copy-up lower payload.\n'
@@ -133,7 +136,59 @@ def link_pair(root, guest, second, payload, *, expected_owner=None, exact_links=
     return {'source': first, second: other}
 
 
+FIXTURE = 'opt/darling-ownership-contracts'
+PAYLOAD_TOOL = Path(__file__).resolve().parents[3] / 'cmake/guest-metadata-payloads.py'
+
+
+def check_declarations(evidence):
+    """Require the installer contract independently of the backing owner's IDs."""
+    if not isinstance(evidence, dict) or set(evidence) != {'catalog', 'generation', 'payloads'} or not all(
+            isinstance(value, str) and value.isascii() for value in evidence.values()):
+        raise ValueError('Missing copy-up declarations or payloads')
+    spec = importlib.util.spec_from_file_location('ownership_payloads', PAYLOAD_TOOL)
+    producer = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(producer)
+    catalog = evidence['catalog'].encode('ascii')
+    generation = evidence['generation'].encode('ascii')
+    if producer.manifest_entries(generation) != {'ownership.json': hashlib.sha256(catalog).hexdigest()}:
+        raise ValueError('Ownership catalog differs from its generation')
+    entries = producer.parse_declarations([('ownership.json', catalog)])
+    paths = {FIXTURE + '/' + name for name in ('lower', 'links/source', 'links/alias')}
+    directory = FIXTURE + '/links'
+    if set(entries) != paths | {directory}:
+        raise ValueError('Unexpected copy-up declaration set')
+    for path, entry in entries.items():
+        kind, mode = ('directory', '0777') if path == directory else ('file', '0666')
+        if (entry['type'], entry['uid'], entry['gid'], entry['mode']) != (kind, 0, 0, mode):
+            raise ValueError('Wrong guest copy-up declaration: ' + path)
+    payloads = json.loads(evidence['payloads'], object_pairs_hook=producer.unique_pairs)
+    files = [{'path': path, 'size': str(len(LOWER)), 'sha256': hashlib.sha256(LOWER).hexdigest()}
+             for path in sorted(paths, key=lambda p: hashlib.sha256(p.encode('ascii')).hexdigest())]
+    expected = {'format': 1, 'kind': 'darling-guest-payloads',
+                'declarations': hashlib.sha256(generation).hexdigest(), 'files': files}
+    if payloads != expected or type(payloads['format']) is not int:
+        raise ValueError('Wrong copy-up payload inventory')
+
+
+def lower_declarations(runtime):
+    here = Path(__file__).resolve().parent
+    with tempfile.TemporaryDirectory(prefix='ownership-catalog-') as build:
+        subprocess.run(['cmake', '-S', str(here / 'lower'), '-B', build],
+                       check=True, stdout=subprocess.DEVNULL, timeout=30)
+        catalog = Path(build) / 'guest-metadata'
+        generation = catalog / 'generation.manifest'
+        subprocess.run([sys.executable, '-I', '-B', str(PAYLOAD_TOOL),
+                        '--lower', str(runtime), '--catalog-directory', str(catalog),
+                        '--declarations', digest(generation)], check=True, stdout=subprocess.DEVNULL, timeout=30)
+        result = {key: (catalog / name).read_bytes().decode('ascii') for key, name in (
+            ('catalog', 'ownership.json'), ('generation', 'generation.manifest'), ('payloads', 'payloads.manifest'))}
+        check_declarations(result)
+        return result
+
+
 def snapshot_links(runtime, guest, *, expected_owner=(0, 0)):
+    if guest != '/' + FIXTURE + '/links':
+        raise ValueError('Hard-link snapshot requires the declared fixture directory')
     directory = contained_path(runtime, guest)
     state = directory.lstat()
     if (not stat.S_ISDIR(state.st_mode) or (state.st_uid, state.st_gid,
@@ -145,6 +200,7 @@ def snapshot_links(runtime, guest, *, expected_owner=(0, 0)):
     return {'format': 1, 'runtime': str(Path(runtime).absolute()), 'guest': guest,
         'directory': {key: getattr(state, key) for key in fields},
         'lower': link_pair(runtime, guest, 'alias', LOWER, expected_owner=expected_owner),
+        'declarations': lower_declarations(runtime),
         'guest_ownership_qualified': False}
 
 

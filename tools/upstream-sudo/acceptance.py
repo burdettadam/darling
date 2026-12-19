@@ -891,6 +891,7 @@ def ownership_evidence(work, source_sha, run_id, receipt_hash):
     spec = importlib.util.spec_from_file_location('ownership_mounted_results', path)
     producer = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(producer)
+    producer.check_declarations(links_before.get('declarations'))
     checksums.update(producer.verify_mounted(work, source_sha, run_id, receipt_hash, selected))
     return checksums
 

@@ -67,6 +67,13 @@ a policy, executable, authentication input or product installation change.
 
 ## Backing-store and lifecycle evidence
 
+Before startup the runner uses the installation metadata producer to declare
+the three inert files and writable link directory in a temporary catalog.
+The hard-link receipt includes the catalog, generation and payload hashes.
+Selection and verification reproduce these records from the lower tree.
+The catalog remains outside the installed runtime and carries no runtime
+authority. Native link identity and independent guest checks remain required.
+
 The runner snapshots the lower file's native identity, ownership, mode, link
 count, size, modification time and complete-file hash before guest startup.
 After the preceding ordinary API suites, the runner stops the initialized
