@@ -37,14 +37,14 @@ class GraphTests(unittest.TestCase):
         prefix = 'burdettie-cli-objects-v1-' + 'a' * 64 + '-'
         base = dict(CACHE_MODE='direct', MATCHED_KEY='', CACHE_PRIMARY_KEY='direct-key',
                     PREPROCESSED_PREFIX=prefix, BUILD_SCOPE='build', BUILD_VARIANT='full',
-                    CACHE_REPLAY='false', PARALLEL_TUNE='false', REFRESH_PORTABLE='false', GITHUB_RUN_ID='42',
+                    CACHE_REPLAY='false', PARALLEL_TUNE='false', REFRESH_PORTABLE='false', CLOSURE_STAGE='false', GITHUB_RUN_ID='42',
                     GITHUB_RUN_ATTEMPT='2')
         cases = [({}, True), ({'BUILD_SCOPE': 'sudo-pair'}, True),
                  ({'MATCHED_KEY': prefix + '1-1'}, False),
                  ({'MATCHED_KEY': 'direct-key'}, False),
                  ({'CACHE_REPLAY': 'true'}, False), ({'PARALLEL_TUNE': 'true'}, False),
                  ({'CACHE_MODE': 'preprocessed'}, False), ({'BUILD_SCOPE': 'loader'}, False),
-                 ({'BUILD_VARIANT': 'focused'}, False)]
+                 ({'BUILD_VARIANT': 'focused'}, False), ({'CLOSURE_STAGE': 'true'}, False)]
         for overrides, bootstrap in cases:
             with self.subTest(overrides=overrides), tempfile.TemporaryDirectory() as directory:
                 tmp = Path(directory)
@@ -75,7 +75,8 @@ class GraphTests(unittest.TestCase):
                  (None, {'CACHE_REPLAY': 'true'}, False),
                  (None, {'PARALLEL_TUNE': 'true'}, False),
                  (None, {'BUILD_SCOPE': 'loader'}, False),
-                 (None, {'BUILD_VARIANT': 'focused'}, False)]
+                 (None, {'BUILD_VARIANT': 'focused'}, False),
+                 (None, {'CLOSURE_STAGE': 'true'}, False)]
         for stamp, overrides, refresh in cases:
             with self.subTest(stamp=stamp, overrides=overrides), tempfile.TemporaryDirectory() as directory:
                 tmp = Path(directory)
@@ -90,7 +91,7 @@ class GraphTests(unittest.TestCase):
                 env = dict(os.environ, CACHE_MODE='direct', MATCHED_KEY=prefix + '1-1',
                            CACHE_PRIMARY_KEY='direct-key', PREPROCESSED_PREFIX=prefix,
                            BUILD_SCOPE='build', BUILD_VARIANT='full', CACHE_REPLAY='false',
-                           PARALLEL_TUNE='false', REFRESH_PORTABLE='true', GITHUB_RUN_ID='42',
+                           PARALLEL_TUNE='false', REFRESH_PORTABLE='true', CLOSURE_STAGE='false', GITHUB_RUN_ID='42',
                            GITHUB_RUN_ATTEMPT='2', RUNNER_TEMP=directory,
                            GITHUB_OUTPUT=str(output), GITHUB_ENV=str(exported))
                 env.update(overrides)
