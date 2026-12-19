@@ -1070,6 +1070,15 @@ class ContractTests(unittest.TestCase):
         self.assertIn("inputs.source_first_timeout", retry)
         self.assertTrue(retry.endswith("|| '55' }}"))
 
+    def test_validated_paired_upstream_build_is_default_only_for_explicit_pair(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        option = workflow.split('      share_upstream:\n', 1)[1].split('      profile_compiles:', 1)[0]
+        self.assertIn('default: true', option)
+        row = next(line for line in workflow.splitlines() if line.startswith('      SHARE_UPSTREAM:'))
+        self.assertIn("inputs.profile == 'version' && inputs.pair_parser && inputs.share_upstream", row)
+        self.assertIn("contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')", row)
+        self.assertIn('if [[ "$SHARE_UPSTREAM" == true && "$PAIR_PARSER" != true ]]; then exit 64; fi', workflow)
+
     def test_validated_version_parser_pair_reuses_only_proven_inputs(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
         scoped = "inputs.profile == 'version' && inputs.pair_parser"

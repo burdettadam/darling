@@ -69,8 +69,8 @@ on:
         type: boolean
         default: false
       share_upstream:
-        description: Experiment with one signed upstream build in the paired invocation
-        default: false
+        description: Reuse the validated signed upstream build for an explicit version/parser pair
+        default: true
         type: boolean
       profile_compiles:
         description: Measure compiler CPU time by target (diagnostic overhead)
@@ -130,7 +130,7 @@ jobs:
       SHARE_NATIVE: ${{ ((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_native) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-native]'))) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 'true' || 'false' }}
       SHARE_INITRD: ${{ (((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_initrd) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-initrd]'))) && 'true' || 'false' }}
       SHARE_HELPERS: ${{ (((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_helpers) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-helpers]'))) && 'true' || 'false' }}
-      SHARE_UPSTREAM: ${{ ((github.event_name == 'workflow_dispatch' && inputs.share_upstream) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-upstream]'))) && 'true' || 'false' }}
+      SHARE_UPSTREAM: ${{ ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser && inputs.share_upstream) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-upstream]'))) && 'true' || 'false' }}
       CORE_GENERATOR: ${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && 'ninja' || 'make' }}
     # The latest same-platform five-case jobs took 24-30 minutes. This focused
     # attempt has a 45-minute ceiling; existing profile limits are unchanged.
