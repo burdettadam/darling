@@ -1,6 +1,7 @@
 // Ordinary component control. No guest route, mount operation or authorization.
 #include <darlingserver/development-declarations.hpp>
 #include <darlingserver/metadata-parser.hpp>
+#include <darlingserver/filesystem-path-resolver.hpp>
 #include <darlingserver/recorded-stat-projection.hpp>
 #include "filesystem_authority_support.hpp"
 #include <charconv>
@@ -12,6 +13,28 @@ static FD directory(const char* path) {
 	FD fd(open(path, O_DIRECTORY | O_RDONLY | O_NOFOLLOW | O_CLOEXEC));
 	require(fd.fd() >= 0, path);
 	return fd;
+}
+
+static void checkNames(FilesystemAuthority& authority, const RecordedReference& held,
+	const OperationCredentials& user, const char* other, uint64_t inode) {
+	PathContext context;
+	okay(PathContext::create(authority, context), "create path context");
+	PathResolver paths(std::move(context));
+	darling_recorded_path_stat descriptor{};
+	okay(developmentWritablePathStat(status(authority, held), descriptor), "project open file");
+	check(darling_recorded_path_stat_valid_transport(&descriptor) && descriptor.fields.inode == inode &&
+		descriptor.fields.uid == 0 && descriptor.fields.gid == 0 && descriptor.fields.permissions == 0666 &&
+		descriptor.fields.links == 2, "descriptor preserves declared metadata");
+	for (auto path : {"/links/source", other}) {
+		RecordedStatus record{};
+		darling_recorded_path_stat named{};
+		okay(paths.status(path, user, PathFinalSymlink::Follow, record), "resolve named status");
+		okay(developmentWritablePathStat(record, named), "project named status");
+		check(darling_recorded_path_stat_valid_transport(&named) && named.fields.inode == inode &&
+			named.fields.device == descriptor.fields.device && named.fields.uid == 0 && named.fields.gid == 0 &&
+			named.fields.permissions == 0666 && named.fields.links == 2 && named.fields.size == descriptor.fields.size,
+			"path and open file agree on identity, owner, permissions, links and size");
+	}
 }
 
 int main(int argc, char** argv) {
@@ -90,9 +113,22 @@ int main(int argc, char** argv) {
 		okay(start(), "match installer snapshot before fresh private seed");
 		okay(a.root(top), "root");
 		okay(a.lookup(top, "links", user, links), "declared directory");
-		okay(a.open(links, "source", user, DataAccess::ReadWrite, file), "open source");
-		okay(a.write(file, user, 0, bytes("changed")), "write source");
-		okay(a.rename(links, "alias", links, "renamed", user), "rename alias");
+		{
+			PathContext context;
+			okay(PathContext::create(a, context), "create directory-relative context");
+			PathResolver paths(std::move(context));
+			RecordedReference original;
+			okay(paths.open("source", user, DataAccess::Read, PathFinalSymlink::Reject, original, &links), "open lower source");
+			darling_recorded_path_stat lower{};
+			okay(developmentWritablePathStat(status(a, original), lower), "lower stat");
+			checkNames(a, original, user, "/links/alias", lower.fields.inode);
+			original.reset();
+			okay(paths.open("source", user, DataAccess::ReadWrite, PathFinalSymlink::Reject, file, &links), "open source");
+			okay(a.write(file, user, 0, bytes("changed")), "write source");
+			okay(a.syncFile(file), "synchronize edited source");
+			okay(paths.rename("alias", &links, "renamed", &links, user), "rename alias");
+			checkNames(a, file, user, "/links/renamed", lower.fields.inode);
+		}
 		okay(a.open(links, "renamed", user, DataAccess::Read, alias), "open renamed alias");
 		darling_recorded_path_stat first{}, second{};
 		okay(developmentWritablePathStat(status(a, file), first), "held stat");
@@ -121,6 +157,7 @@ int main(int argc, char** argv) {
 	okay(resumed.lookup(top, "links", user, links), "resumed directory");
 	okay(resumed.open(links, "renamed", user, DataAccess::Read, alias), "resumed alias");
 	okay(resumed.open(links, "source", user, DataAccess::Read, file), "resumed source");
+	checkNames(resumed, file, user, "/links/renamed", inode);
 	darling_recorded_path_stat after{}, source{};
 	okay(developmentWritablePathStat(status(resumed, file), source), "resumed source metadata");
 	check(source.fields.inode == inode && source.fields.links == 2 && read(resumed, file) == read(resumed, alias),

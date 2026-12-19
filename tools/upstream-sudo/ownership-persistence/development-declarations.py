@@ -39,7 +39,7 @@ with tempfile.TemporaryDirectory(prefix='ownership-declarations-') as tmp:
         (work / 'metadata' / name).write_bytes(receipt[key].encode('ascii'))
     populate(work / 'private', True)
     sources = ('guest-metadata', 'protected-installation', 'startup-directories', 'filesystem-authority',
-               'filesystem-records', 'filesystem-object', 'readable-object', 'utility')
+               'filesystem-path-context', 'filesystem-path-resolver', 'filesystem-records', 'filesystem-object', 'readable-object', 'utility')
     subprocess.run([os.environ.get('CXX', 'c++'), '-std=c++17', '-Wall', '-Wextra', '-Werror', '-pthread',
                     '-I', server / 'include', '-I', server / 'internal-include', '-I', server / 'tests/host',
                     here / 'development-declarations.cpp', *(server / 'src' / (s + '.cpp') for s in sources),
