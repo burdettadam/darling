@@ -48,6 +48,11 @@ the stat checks only. On mismatch, `COPY_UP_OBJECT` reports the individual
 observations or errors. Compare identifiers within the same mount and phase.
 Agreement between the APIs cannot replace the independent owner requirement.
 
+Read-only inspection checks the exact lower payload before opening for
+write. The first descriptor remains open while the second hard-link name
+and descriptor are checked. The probe closes both before requesting a
+writable descriptor and repeats the byte check on that descriptor.
+
 Opening for write can itself trigger copy-up. Before changing the bytes, the
 fixture checks the writable descriptor against the current name and checks
 both names again for a linked file. It repeats these checks after the write

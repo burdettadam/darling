@@ -129,6 +129,37 @@ class Fixture(unittest.TestCase):
         self.invoke('prepare', 'copy-up', False)
         self.assertEqual(alias.read_bytes(), backing.LOWER)
 
+    def test_bad_lower_bytes_stop_before_any_writable_open(self):
+        self.binary = self.case / 'inspect-before-write'
+        subprocess.run([os.environ.get('CC', 'cc'), '-std=c11', '-Wall', '-Wextra', '-Werror',
+                        str(ROOT / 'ownership-persistence.c'), '-Wl,--wrap=open,--wrap=openat',
+                        '-x', 'c', '-', '-o', str(self.binary)], text=True, check=True, input=r"""
+#include <fcntl.h>
+#include <unistd.h>
+int __real_open(const char *, int, ...);
+int __real_openat(int, const char *, int, ...);
+static void check_open(int flags) {
+    if ((flags & O_ACCMODE) != O_RDONLY || (flags & O_CREAT))
+        _exit(91);
+}
+int __wrap_open(const char *name, int flags, ...) {
+    check_open(flags);
+    return __real_open(name, flags);
+}
+int __wrap_openat(int dir, const char *name, int flags, ...) {
+    check_open(flags);
+    return __real_openat(dir, name, flags);
+}
+""")
+        for case, path in [('copy-up', self.lower), ('copy-up-links', self.links / 'source')]:
+            with self.subTest(case=case):
+                path.write_bytes(b'wrong bytes')
+                result = self.invoke('prepare', case, False)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn('FAIL: file contents and length remain exact', result.stdout)
+                self.assertEqual(path.read_bytes(), b'wrong bytes')
+                self.assertFalse((self.links / 'renamed').exists())
+
     def test_corrupt_copy_up_bytes_are_detected(self):
         self.invoke('prepare', 'copy-up')
         self.lower.write_bytes(b'wrong bytes\n')
