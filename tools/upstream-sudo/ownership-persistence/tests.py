@@ -123,6 +123,12 @@ class Fixture(unittest.TestCase):
         alias.chmod(0o440)
         self.invoke('verify', 'persistence', False)
 
+    def test_single_copy_up_rejects_alias_before_writing(self):
+        alias = self.case / 'extra'
+        os.link(self.lower, alias)
+        self.invoke('prepare', 'copy-up', False)
+        self.assertEqual(alias.read_bytes(), backing.LOWER)
+
     def test_corrupt_copy_up_bytes_are_detected(self):
         self.invoke('prepare', 'copy-up')
         self.lower.write_bytes(b'wrong bytes\n')
@@ -256,6 +262,17 @@ class BackingReceipts(unittest.TestCase):
         self.assertTrue(value['lower_unchanged'])
         self.assertTrue(value['distinct_upper_present'])
         self.assertFalse(value['guest_ownership_qualified'])
+
+    def test_single_lower_requires_one_link(self):
+        os.link(self.lower, self.lower.with_name('extra'))
+        with self.assertRaises(ValueError):
+            backing.snapshot(self.runtime, self.guest, expected_owner=self.owner)
+
+    def test_same_bytes_replacement_changes_upper_receipt(self):
+        before = self.verify()
+        self.upper.rename(self.upper.with_name('original'))
+        self.upper.write_bytes(backing.CHANGED)
+        self.assertNotEqual(before, self.verify())
 
     def test_lower_mutation_is_rejected(self):
         self.lower.write_bytes(backing.CHANGED)

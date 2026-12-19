@@ -816,7 +816,7 @@ class AdditionalEvidenceControls(unittest.TestCase):
         path.write_text(json.dumps(value, sort_keys=True) if isinstance(value, dict) else value)
         return path
 
-    def ownership(self):
+    def ownership(self, **lower_changes):
         stages = ('build', 'stop-initialized', 'mode-selection', 'mode-startup', 'prepare-persistence',
             'prepare-copy-up', 'stop-prepared', 'backing-prepared', 'restart', 'configure', 'ctest',
             'stop-verified', 'backing-verified', 'links-selection', 'prepare-copy-up-links',
@@ -828,8 +828,9 @@ class AdditionalEvidenceControls(unittest.TestCase):
         guest = '/opt/darling-ownership-contracts/lower'
         before = {'format': 1, 'runtime': '/usr/libexec/darling', 'guest': guest,
             'guest_ownership_qualified': False, 'lower': {'st_uid': 0, 'st_gid': 0, 'st_mode': 0o100666,
-                'st_dev': 1, 'st_ino': 2, 'st_size': 29, 'st_nlink': 1, 'st_mtime_ns': 3,
+                'st_dev': 1, 'st_ino': 2, 'st_size': len(b'Darling copy-up lower payload.\n'), 'st_nlink': 1, 'st_mtime_ns': 3,
                 'sha256': hashlib.sha256(b'Darling copy-up lower payload.\n').hexdigest()}}
+        before['lower'].update(lower_changes)
         selection = {'format': 1, 'guest': guest, 'prefix': str(self.work / 'privilege-contracts/prefix'),
             'selected_mode': 'overlayfs', 'upper_absent_before_preparation': True,
             'lower_snapshot_sha256': hashlib.sha256(json.dumps(before, sort_keys=True).encode()).hexdigest(),
@@ -837,6 +838,7 @@ class AdditionalEvidenceControls(unittest.TestCase):
         after = {'format': 1, 'filesystem_mode': 'overlayfs', 'guest': guest,
             'selection_sha256': hashlib.sha256(json.dumps(selection, sort_keys=True).encode()).hexdigest(),
             'lower_unchanged': True, 'distinct_upper_present': True,
+            'upper_identity': {'st_dev': 1, 'st_ino': 3},
             'upper_sha256': hashlib.sha256(b'Darling copy-up modified payload.\n').hexdigest(),
             'guest_ownership_qualified': False}
         self.write('privilege-contracts/results/ownership-lower-before.json', before)
@@ -942,6 +944,26 @@ class AdditionalEvidenceControls(unittest.TestCase):
                     self.write('privilege-contracts/results/ownership-backing-' + name + '.json', after)
                 with self.assertRaises(ValueError):
                     self.verify_ownership()
+
+    def test_single_copy_up_requires_stable_distinct_upper_identity(self):
+        for change in ({'st_nlink': 2}, {'st_size': 29}, {'st_ino': 20}):
+            with self.subTest(change=change):
+                self.ownership(**change)
+                with self.assertRaises(ValueError):
+                    self.verify_ownership()
+        for inode in (2, 30, True, -1):
+            with self.subTest(inode=inode):
+                _, _, _, after = self.ownership()
+                after['upper_identity'] = {'st_dev': 1, 'st_ino': inode}
+                for phase in ('prepared', 'verified'):
+                    self.write('privilege-contracts/results/ownership-backing-' + phase + '.json', after)
+                with self.assertRaises(ValueError):
+                    self.verify_ownership()
+        _, _, _, after = self.ownership()
+        after['upper_identity'] = {'st_dev': 1, 'st_ino': 90}
+        self.write('privilege-contracts/results/ownership-backing-verified.json', after)
+        with self.assertRaises(ValueError):
+            self.verify_ownership()
 
     def test_lower_native_owner_and_exact_initial_absence_are_required(self):
         unused_stages, before, selection, unused_after = self.ownership()

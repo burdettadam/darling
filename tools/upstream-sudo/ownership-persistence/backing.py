@@ -65,6 +65,8 @@ def snapshot(runtime, guest, *, expected_owner=(0, 0)):
     # native ownership expectation through this Python interface only.
     path = named_file(runtime, guest)
     info = metadata(path)
+    if info['st_nlink'] != 1:
+        raise ValueError('The single lower fixture must have exactly one name')
     if path.read_bytes() != LOWER or (info['st_uid'], info['st_gid'],
             stat.S_IMODE(info['st_mode'])) != (*expected_owner, 0o666):
         raise ValueError('Lower fixture must contain the recorded payload at native 0:0:0666')
@@ -121,6 +123,7 @@ def verify(runtime, prefix, guest, recorded, selection, *, expected_owner=(0, 0)
     return {'format': 1, 'filesystem_mode': mode, 'guest': guest,
             'selection_sha256': hashlib.sha256(json.dumps(selection, sort_keys=True).encode()).hexdigest(),
             'lower_unchanged': True, 'distinct_upper_present': True,
+            'upper_identity': {key: info[key] for key in ('st_dev', 'st_ino')},
             'upper_sha256': info['sha256'], 'guest_ownership_qualified': False}
 
 

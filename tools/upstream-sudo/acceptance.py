@@ -815,10 +815,27 @@ def ownership_evidence(work, source_sha, run_id, receipt_hash):
     selected = read(root + 'ownership-mode-selection.json')
     prepared = read(root + 'ownership-backing-prepared.json')
     verified = read(root + 'ownership-backing-verified.json')
+    if any(not isinstance(value, dict) for value in (before, selected, prepared, verified)):
+        raise ValueError('Single copy-up requires complete receipt records')
     guest = '/opt/darling-ownership-contracts/lower'
+
+    def identity(record):
+        fields = ('st_dev', 'st_ino')
+        if not isinstance(record, dict) or any(
+                type(record.get(key)) is not int or record[key] < 0 for key in fields):
+            raise ValueError('Copy-up evidence lacks a native device and inode')
+        return tuple(record[key] for key in fields)
+
     lower = before.get('lower', {})
+    lower_id = identity(lower)
+    upper = prepared.get('upper_identity')
+    upper_id = identity(upper)
+    if set(upper) != {'st_dev', 'st_ino'} or upper_id == lower_id:
+        raise ValueError('Single copy-up requires a distinct upper object')
     if (before.get('format') != 1 or before.get('runtime') != '/usr/libexec/darling' or
             before.get('guest') != guest or before.get('guest_ownership_qualified') is not False or
+            type(lower.get('st_nlink')) is not int or lower['st_nlink'] != 1 or
+            lower.get('st_size') != len(b'Darling copy-up lower payload.\n') or
             (lower.get('st_uid'), lower.get('st_gid'), lower.get('st_mode'), lower.get('sha256')) !=
             (0, 0, stat.S_IFREG | 0o666, hashlib.sha256(b'Darling copy-up lower payload.\n').hexdigest())):
         raise ValueError('Ownership lower-object receipt does not describe the required native fixture')
@@ -829,7 +846,10 @@ def ownership_evidence(work, source_sha, run_id, receipt_hash):
         'guest_ownership_qualified': False}
     if selected != wanted_selection or mode not in ('overlayfs', 'fuse-overlayfs'):
         raise ValueError('Ownership evidence lacks the exact initial overlay selection and upper absence')
+    if identity(verified.get('upper_identity')) != upper_id:
+        raise ValueError('Single copy-up upper object changed across restart')
     wanted_after = {'format': 1, 'filesystem_mode': mode, 'guest': guest,
+        'upper_identity': upper,
         'selection_sha256': hashlib.sha256(json.dumps(selected, sort_keys=True).encode()).hexdigest(),
         'lower_unchanged': True, 'distinct_upper_present': True,
         'upper_sha256': hashlib.sha256(b'Darling copy-up modified payload.\n').hexdigest(),
@@ -876,7 +896,7 @@ def ownership_evidence(work, source_sha, run_id, receipt_hash):
     upper_pairs = []
     for observed in (links_prepared, links_verified):
         upper_pair = pair(observed.get('upper'), 'renamed', b'Darling copy-up modified payload.\n', exact_links=False)
-        if (upper_pair['st_dev'], upper_pair['st_ino']) == (lower_pair['st_dev'], lower_pair['st_ino']):
+        if identity(upper_pair) == identity(lower_pair):
             raise ValueError('Hard-link upper receipt aliases the lower object')
         wanted_links_after = {'format': 1, 'guest': links_guest, 'filesystem_mode': mode,
             'selection_sha256': hashlib.sha256(json.dumps(links_selected, sort_keys=True).encode()).hexdigest(),
@@ -885,6 +905,8 @@ def ownership_evidence(work, source_sha, run_id, receipt_hash):
         if observed != wanted_links_after:
             raise ValueError('Hard-link preservation has incomplete backing evidence')
         upper_pairs.append({key: value for key, value in upper_pair.items() if key != 'st_nlink'})
+    if len({lower_id, upper_id, identity(lower_pair), identity(upper_pairs[0])}) != 4:
+        raise ValueError('Single and linked copy-up fixtures share a backing object')
     if upper_pairs[0] != upper_pairs[1]:
         raise ValueError('The observed upper object changed across restart')
     path = Path(__file__).with_name('ownership-persistence') / 'backing.py'

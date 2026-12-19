@@ -274,6 +274,7 @@ static bool single_object(const char *path, int fd, uid_t uid, gid_t gid)
     struct stat status;
     return check(lstat(path, &status) == 0 && S_ISREG(status.st_mode),
         "the selected copy-up object is a regular file") &&
+        check(status.st_nlink == 1, "the single copy-up object has exactly one public name") &&
         copy_up_identity(AT_FDCWD, path, "single", fd, &status, uid, gid);
 }
 
