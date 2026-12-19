@@ -22,9 +22,10 @@ def validate(boot, serial, images, *, prefix=False):
         expected_prefix = [
             'FORK_OVERLAP_COMPLETE',
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=prepare checks=36 failures=0',
-            'FORK_PACKAGE_prepare', 'FORK_PREPARE_STOPPED',
+            'FORK_PACKAGE_prepare', 'FORK_SUDO_PACKAGE_prepare', 'FORK_PREPARE_STOPPED',
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=verify checks=25 failures=0',
             'FORK_PACKAGE_verify', 'FORK_LINKED_automatic', 'FORK_LINKED_explicit',
+            'FORK_SUDO_PACKAGE_verify',
             'FORK_DIRECT_argv', 'FORK_DIRECT_pipe', 'FORK_DIRECT_exit', 'FORK_DIRECT_signal',
             'FORK_DIRECT_pty', 'FORK_DIRECT_pty_exit',
             'FORK_POLICY_DEPENDENCIES', 'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
@@ -32,7 +33,7 @@ def validate(boot, serial, images, *, prefix=False):
         observed_prefix = rows[35:-2]
         mismatch = next((expected.split(' ', 1)[0] for index, expected in enumerate(expected_prefix)
                          if index >= len(observed_prefix) or observed_prefix[index] != expected), 'record count')
-        require(len(rows) == 58 and observed_prefix == expected_prefix,
+        require(len(rows) == 60 and observed_prefix == expected_prefix,
                 'missing or incorrect prefix restart, policy or refusal result: ' + mismatch)
         rows = rows[:36] + rows[-2:]
     require(len(rows) == 38 and rows[:3] == [
@@ -143,7 +144,9 @@ def main():
             report.update(persistence_across_restart=True, visudo_valid_invalid=True,
                           ordinary_sudo_refusal=True, copy_up_qualified=False,
                           ordinary_pty_accounting=True, authentication_qualified=False,
-                          package_receipt_after_restart=True, linked_sysroots=['automatic', 'explicit'],
+                          package_receipt_after_restart=True,
+                          isolated_sudo_package_after_restart=True, normal_path_qualified=False,
+                          linked_sysroots=['automatic', 'explicit'],
                           object_sha256=vm.file_digest(work / 'stage/trial/program.o'),
                           pam_service_sha256=vm.file_digest(work / 'stage/trial/pam-service'),
                           pam_probe_sha256=vm.file_digest(work / 'stage/trial/pam-tty'),

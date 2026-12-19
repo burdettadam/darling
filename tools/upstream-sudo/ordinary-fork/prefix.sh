@@ -13,14 +13,28 @@ assert_stopped
 test ! -L "$DPREFIX/opt"
 mkdir -p "$DPREFIX/opt"
 app=/opt/sudo-upstream
-for name in ownership pam-tty command-probe sudo-upstream; do
+test ! -e "$DPREFIX$app" && test ! -L "$DPREFIX$app" || exit 1
+for name in ownership pam-tty command-probe; do
     test ! -e "$DPREFIX/opt/$name" && test ! -L "$DPREFIX/opt/$name" || exit 1
     cp -R "/trial/$name" "$DPREFIX/opt/"
 done
-test ! -u "$DPREFIX$app/bin/sudo"
-for file in bin/sudo sbin/visudo libexec/sudo/libsudo_util.0.dylib libexec/sudo/sudoers.so etc/sudoers etc/sudo.conf; do
-    cmp "/trial/sudo-upstream/$file" "$DPREFIX$app/$file"
-done
+check_installed_sudo() {
+    test ! -L "$DPREFIX$app"
+    for dir in bin sbin etc libexec libexec/sudo; do
+        test -d "$DPREFIX$app/$dir"
+        test ! -L "$DPREFIX$app/$dir"
+    done
+    for file in bin/sudo sbin/visudo libexec/sudo/libsudo_util.0.dylib libexec/sudo/sudoers.so etc/sudoers etc/sudo.conf; do
+        path="$DPREFIX$app/$file"
+        test -f "$path"
+        test ! -L "$path"
+        test ! -u "$path"
+        test ! -g "$path"
+        test "$(stat -c '%u:%g %a' "$path")" = "1000:1000 $(stat -c '%a' "/trial/sudo-upstream/$file")"
+        cmp "/trial/sudo-upstream/$file" "$path"
+    done
+    echo "FORK_SUDO_PACKAGE_$1"
+}
 cmp /trial/ownership "$DPREFIX/opt/ownership"
 cmp /trial/pam-tty "$DPREFIX/opt/pam-tty"
 for path in "$DPREFIX/private" "$DPREFIX/private/etc" "$DPREFIX/private/etc/pam.d"; do
@@ -67,6 +81,7 @@ for phase in prepare verify; do
         { cat "$log"; exit 1; }
     grep -Ex "OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=$phase checks=[1-9][0-9]* failures=0" "$log"
     package_check "$phase"
+    check_installed_sudo "$phase"
     if [ "$phase" = verify ]; then
         cmp /trial/command-probe "$DPREFIX/opt/command-probe"
         guest /bin/sh /Volumes/SystemRoot/trial/commands.sh

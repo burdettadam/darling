@@ -42,9 +42,10 @@ class ForkTest(unittest.TestCase):
     def test_prefix_requires_restart_and_both_policy_results(self):
         extra = [
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=prepare checks=36 failures=0',
-            'FORK_PACKAGE_prepare', 'FORK_PREPARE_STOPPED',
+            'FORK_PACKAGE_prepare', 'FORK_SUDO_PACKAGE_prepare', 'FORK_PREPARE_STOPPED',
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=verify checks=25 failures=0',
             'FORK_PACKAGE_verify', 'FORK_LINKED_automatic', 'FORK_LINKED_explicit',
+            'FORK_SUDO_PACKAGE_verify',
             'FORK_DIRECT_argv', 'FORK_DIRECT_pipe', 'FORK_DIRECT_exit', 'FORK_DIRECT_signal',
             'FORK_DIRECT_pty', 'FORK_DIRECT_pty_exit',
             'FORK_POLICY_DEPENDENCIES', 'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
