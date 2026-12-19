@@ -140,14 +140,19 @@ def link_pair(root, guest, second, payload, *, expected_owner=None, exact_links=
 
 
 FIXTURE = 'opt/darling-ownership-contracts'
+PUBLISHER = Path(__file__).resolve().parents[3] / 'tools/install/publish-image-generation.py'
+ALIASES = ('links/alias', 'links/source')
 PAYLOAD_TOOL = Path(__file__).resolve().parents[3] / 'cmake/guest-metadata-payloads.py'
 
 
 def check_declarations(evidence):
     """Require the installer contract independently of the backing owner's IDs."""
-    if not isinstance(evidence, dict) or set(evidence) != {'catalog', 'generation', 'payloads'} or not all(
-            isinstance(value, str) and value.isascii() for value in evidence.values()):
+    if not isinstance(evidence, dict) or set(evidence) != {
+            'catalog', 'generation', 'payloads', 'regular_aliases'} or not all(
+            isinstance(evidence[key], str) and evidence[key].isascii() for key in ('catalog', 'generation', 'payloads')):
         raise ValueError('Missing copy-up declarations or payloads')
+    if evidence['regular_aliases'] != [list(ALIASES)]:
+        raise ValueError('Unexpected copy-up alias declaration')
     spec = importlib.util.spec_from_file_location('ownership_payloads', PAYLOAD_TOOL)
     producer = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(producer)
@@ -158,10 +163,10 @@ def check_declarations(evidence):
     entries = producer.parse_declarations([('ownership.json', catalog)])
     paths = {FIXTURE + '/' + name for name in ('lower', 'links/source', 'links/alias')}
     directory = FIXTURE + '/links'
-    if set(entries) != paths | {directory}:
+    if set(entries) != paths | {FIXTURE, directory}:
         raise ValueError('Unexpected copy-up declaration set')
     for path, entry in entries.items():
-        kind, mode = ('directory', '0777') if path == directory else ('file', '0666')
+        kind, mode = ('file', '0666') if path in paths else ('directory', '0755' if path == FIXTURE else '0777')
         if (entry['type'], entry['uid'], entry['gid'], entry['mode']) != (kind, 0, 0, mode):
             raise ValueError('Wrong guest copy-up declaration: ' + path)
     payloads = json.loads(evidence['payloads'], object_pairs_hook=producer.unique_pairs)
@@ -172,8 +177,31 @@ def check_declarations(evidence):
     if payloads != expected or type(payloads['format']) is not int:
         raise ValueError('Wrong copy-up payload inventory')
 
+    # The publisher treats the root separately and uses subtree-relative paths.
+    return {'root': entries[FIXTURE],
+            'entries': {p[len(FIXTURE) + 1:]: v for p, v in entries.items() if p != FIXTURE},
+            'payloads': {v['path'][len(FIXTURE) + 1:]: v for v in files},
+            'aliases': {name: ALIASES for name in ALIASES}}
 
-def lower_declarations(runtime):
+
+def verify_lower_tree(runtime, declarations, owner):
+    spec = importlib.util.spec_from_file_location('ownership_publisher', PUBLISHER)
+    publisher = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(publisher)
+    root = contained_path(runtime, '/' + FIXTURE)
+    with publisher.opened(root, publisher.DIRECTORY) as fd:
+        rows = publisher.inventory(fd, owner, publisher.mount_id(fd), contents=True,
+                                   limit=len(declarations['entries']))
+        publisher.check_inventory(rows, declarations, owner)
+        state = os.fstat(fd)
+        if publisher.observation(state) != rows['']['native'] or publisher.observation(root.lstat()) != rows['']['native']:
+            raise ValueError('Copy-up fixture root changed during inventory')
+        if stat.S_IMODE(state.st_mode) != int(declarations['root']['mode'], 8):
+            raise ValueError('Wrong copy-up fixture root mode')
+        return state
+
+
+def lower_declarations(runtime, *, expected_owner):
     here = Path(__file__).resolve().parent
     with tempfile.TemporaryDirectory(prefix='ownership-catalog-') as build:
         subprocess.run(['cmake', '-S', str(here / 'lower'), '-B', build],
@@ -185,8 +213,9 @@ def lower_declarations(runtime):
                         '--declarations', digest(generation)], check=True, stdout=subprocess.DEVNULL, timeout=30)
         result = {key: (catalog / name).read_bytes().decode('ascii') for key, name in (
             ('catalog', 'ownership.json'), ('generation', 'generation.manifest'), ('payloads', 'payloads.manifest'))}
-        check_declarations(result)
-        return result
+        result['regular_aliases'] = [list(ALIASES)]
+        declarations = check_declarations(result)
+        return result, verify_lower_tree(runtime, declarations, expected_owner)
 
 
 def snapshot_links(runtime, guest, *, expected_owner=(0, 0)):
@@ -199,11 +228,13 @@ def snapshot_links(runtime, guest, *, expected_owner=(0, 0)):
         raise ValueError('The isolated lower directory must permit ordinary-user rename')
     if contained_path(runtime, guest + '/renamed').exists():
         raise ValueError('The lower rename destination must be absent')
+    declarations, root = lower_declarations(runtime, expected_owner=expected_owner)
     fields = ('st_dev', 'st_ino', 'st_uid', 'st_gid', 'st_mode')
     return {'format': 1, 'runtime': str(Path(runtime).absolute()), 'guest': guest,
+        'root': {key: getattr(root, key) for key in fields},
         'directory': {key: getattr(state, key) for key in fields},
         'lower': link_pair(runtime, guest, 'alias', LOWER, expected_owner=expected_owner),
-        'declarations': lower_declarations(runtime),
+        'declarations': declarations,
         'guest_ownership_qualified': False}
 
 

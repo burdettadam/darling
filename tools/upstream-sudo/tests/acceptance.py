@@ -802,7 +802,8 @@ class AdditionalEvidenceControls(unittest.TestCase):
             (lower / 'lower').write_bytes(backing.LOWER)
             (lower / 'links/source').write_bytes(backing.LOWER)
             os.link(lower / 'links/source', lower / 'links/alias')
-            cls.declarations = backing.lower_declarations(runtime)
+            lower.chmod(0o755)
+            cls.declarations, _ = backing.lower_declarations(runtime, expected_owner=(os.getuid(), os.getgid()))
 
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix='sudo-extra-evidence-')
@@ -850,6 +851,7 @@ class AdditionalEvidenceControls(unittest.TestCase):
         links_before = {'format': 1, 'runtime': '/usr/libexec/darling', 'guest': links_guest,
             'guest_ownership_qualified': False, 'directory': {'st_uid': 0, 'st_gid': 0, 'st_mode': 0o40777,
                 'st_dev': 1, 'st_ino': 19}, 'lower': {'source': lower, 'alias': dict(lower)}}
+        links_before['root'] = dict(links_before['directory'], st_ino=18, st_mode=0o40755)
         links_before['declarations'] = self.declarations
         links_selection = {'format': 1, 'guest': links_guest, 'prefix': selection['prefix'],
             'selected_mode': 'overlayfs', 'upper_names_absent_before_preparation': True,
@@ -898,7 +900,7 @@ class AdditionalEvidenceControls(unittest.TestCase):
 
     def test_rehashed_selection_cannot_substitute_copy_up_declarations(self):
         root = self.work / 'privilege-contracts/results'
-        for key in ('catalog', 'generation', 'payloads', None):
+        for key in ('catalog', 'generation', 'payloads', 'regular_aliases', None):
             self.ownership()
             path = root / 'ownership-links-lower-before.json'
             before = json.loads(path.read_text())

@@ -877,7 +877,15 @@ def ownership_evidence(work, source_sha, run_id, receipt_hash):
             raise ValueError('Hard-link evidence describes separate objects or wrong bytes')
         return first
 
+    fixture_root = links_before.get('root')
     directory = links_before.get('directory', {})
+    if (not isinstance(fixture_root, dict) or not isinstance(directory, dict) or
+            set(fixture_root) != {'st_dev', 'st_ino', 'st_uid', 'st_gid', 'st_mode'} or
+            any(type(v) is not int for v in fixture_root.values()) or
+            (fixture_root['st_uid'], fixture_root['st_gid'], fixture_root['st_mode']) !=
+            (0, 0, stat.S_IFDIR | 0o755) or fixture_root['st_dev'] != directory.get('st_dev') or
+            fixture_root['st_ino'] == directory.get('st_ino')):
+        raise ValueError('Missing or invalid copy-up fixture root')
     if (links_before.get('format') != 1 or links_before.get('runtime') != '/usr/libexec/darling' or
             links_before.get('guest') != links_guest or links_before.get('guest_ownership_qualified') is not False or
             (directory.get('st_uid'), directory.get('st_gid'), directory.get('st_mode')) !=

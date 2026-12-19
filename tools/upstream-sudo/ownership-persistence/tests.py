@@ -357,6 +357,7 @@ class LinkBackingReceipts(unittest.TestCase):
         self.lower = self.runtime / self.guest.lstrip('/')
         self.upper = self.prefix / self.guest.lstrip('/')
         self.lower.mkdir(parents=True)
+        self.lower.parent.chmod(0o755)
         (self.lower.parent / 'lower').write_bytes(backing.LOWER)
         self.lower.chmod(0o777)
         self.upper.mkdir(parents=True)
@@ -393,6 +394,41 @@ class LinkBackingReceipts(unittest.TestCase):
             evidence['payloads'] = json.dumps(payloads)
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'declaration'):
                 backing.check_declarations(evidence)
+
+    def test_complete_data_tree_and_alias_group(self):
+        evidence = self.receipt['declarations']
+        declared = backing.check_declarations(evidence)
+        self.assertEqual(declared['root']['mode'], '0755')
+        self.assertEqual(set(declared['entries']), {'lower', 'links', 'links/source', 'links/alias'})
+        self.assertEqual(evidence['regular_aliases'], [['links/alias', 'links/source']])
+        with self.assertRaisesRegex(ValueError, 'alias declaration'):
+            backing.check_declarations(dict(evidence, regular_aliases=[['links/alias', 'lower']]))
+
+    def test_lower_tree_cannot_include_an_undeclared_probe(self):
+        (self.lower.parent / 'ownership-persistence').write_bytes(b'unexpected')
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_replaced_root_does_not_inherit_the_original_receipt(self):
+        root = self.lower.parent
+        original = self.work / 'original'
+        root.rename(original)
+        root.mkdir()
+        root.chmod(0o755)
+        for name in ('lower', 'links'):
+            (original / name).rename(root / name)
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_root_mode_is_independent_of_link_directory(self):
+        self.lower.parent.chmod(0o777)
+        with self.assertRaisesRegex(ValueError, 'root mode'):
+            self.verify()
+
+    def test_single_payload_alias_outside_the_subtree_is_rejected(self):
+        os.link(self.lower.parent / 'lower', self.work / 'external')
+        with self.assertRaisesRegex(ValueError, 'hard-link topology'):
+            self.verify()
 
     def test_single_lower_payload_is_bound_to_the_same_generation(self):
         (self.lower.parent / 'lower').write_bytes(backing.CHANGED)
@@ -488,6 +524,7 @@ if [[ $2 == /usr/bin/id ]]; then
     if [[ -v DARLING_NOOVERLAYFS ]]; then exit 99; fi
     exit "${RESTART_FAILURE:-0}"
 fi
+[[ $2 == /opt/ownership-probe/ownership-persistence ]] || exit 98
 printf 'prepare:%s\\n' "$4" >>"$EVENTS"
 if [[ $4 == copy-up ]]; then exit "${PREPARE_FAILURE:-0}"; fi
 if [[ $4 == copy-up-links ]]; then exit "${LINKS_PREPARE_FAILURE:-0}"; fi
@@ -509,6 +546,7 @@ DARLING_ROOT=$work/runtime
 DPREFIX=$work/prefix
 launcher=/native-test-double
 ownership_guest_dir=/opt/ownership
+ownership_probe_dir=/opt/ownership-probe
 ownership_root=/private/var/tmp/ownership
 host_uid=101
 host_gid=202

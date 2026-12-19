@@ -68,7 +68,11 @@ a policy, executable, authentication input or product installation change.
 ## Backing-store and lifecycle evidence
 
 Before startup the runner uses the installation metadata producer to declare
-the three inert files and writable link directory in a temporary catalog.
+the fixture root (0:0, mode 0755), three inert files and writable link directory
+in a temporary catalog. The signed probe runs from the separate
+`/opt/darling-ownership-probe` directory. The image publisher's inventory
+checks the complete data subtree against the declarations and explicit
+hard-link group, including the absence of external aliases.
 The hard-link receipt includes the catalog, generation and payload hashes.
 Selection and verification reproduce these records from the lower tree.
 The catalog remains outside the installed runtime and carries no runtime

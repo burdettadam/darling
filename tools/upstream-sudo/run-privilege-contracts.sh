@@ -18,6 +18,7 @@ work="$SUDO_DARLING_EXPERIMENT/privilege-contracts"
 guest_dir=/opt/darling-privilege-contracts
 group_guest_dir=/opt/darling-group-contracts
 ownership_guest_dir=/opt/darling-ownership-contracts
+ownership_probe_dir=/opt/darling-ownership-probe
 ownership_root=/private/var/tmp/darling-ownership-persistence
 [[ ! -e "$work" && ! -e "$DARLING_ROOT$guest_dir" ]]
 mkdir -p "$work/bin" "$work/logs" "$work/results" "$work/build/toolchain"
@@ -340,6 +341,7 @@ printf 'not-run\n' >"$SUDO_DARLING_EXPERIMENT/results/credential-fork-boundary.s
 # Persistent guest metadata is checked by an ordinary image across a real
 # stop/restart. A separate lower file must copy up without changing the runtime.
 prepare_ownership() {
+    [[ ! -e "$DARLING_ROOT$ownership_probe_dir" && ! -L "$DARLING_ROOT$ownership_probe_dir" ]] || return 1
     [[ ! -e "$DARLING_ROOT$ownership_guest_dir" && ! -L "$DARLING_ROOT$ownership_guest_dir" ]] || return 1
     BUILD_DIR="$work/build" "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror \
         "$recipe/ownership-persistence/ownership-persistence.c" \
@@ -347,10 +349,11 @@ prepare_ownership() {
         -Wl,-syslibroot,"$DARLING_ROOT" -o "$work/bin/ownership-persistence" || return
     "$SIGNER" "$work/bin/ownership-persistence" || return
     sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$ownership_guest_dir" || return
+    sudo -n install -d -o 0 -g 0 -m 0755 "$DARLING_ROOT$ownership_probe_dir" || return
     sudo -n install -o 0 -g 0 -m 0755 "$work/bin/ownership-persistence" \
-        "$DARLING_ROOT$ownership_guest_dir/ownership-persistence" || return
-    cmp "$work/bin/ownership-persistence" "$DARLING_ROOT$ownership_guest_dir/ownership-persistence" || return
-    [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$ownership_guest_dir/ownership-persistence") == 0:0:755 ]] || return
+        "$DARLING_ROOT$ownership_probe_dir/ownership-persistence" || return
+    cmp "$work/bin/ownership-persistence" "$DARLING_ROOT$ownership_probe_dir/ownership-persistence" || return
+    [[ $(stat -c '%u:%g:%a' "$DARLING_ROOT$ownership_probe_dir/ownership-persistence") == 0:0:755 ]] || return
     printf 'Darling copy-up lower payload.\n' >"$work/copy-up-lower" || return
     sudo -n install -o 0 -g 0 -m 0666 "$work/copy-up-lower" \
         "$DARLING_ROOT$ownership_guest_dir/lower" || return
@@ -731,7 +734,7 @@ run_ownership_sequence() {
         operation_status=0
         lower="$ownership_guest_dir/lower"
         [[ $case != copy-up-links ]] || lower="$ownership_guest_dir/links"
-        "$contracts/run-contract.sh" "$launcher" "$ownership_guest_dir/ownership-persistence" \
+        "$contracts/run-contract.sh" "$launcher" "$ownership_probe_dir/ownership-persistence" \
             prepare "$case" "$ownership_root" "$lower" \
             "$host_uid" "$host_gid" 0 0 >"$work/logs/ownership-prepare-$case.log" 2>&1 || operation_status=$?
         cat "$work/logs/ownership-prepare-$case.log" || return
@@ -749,7 +752,7 @@ run_ownership_sequence() {
     observe_ownership_mount restarted || mount_status=1
     cmake -S "$recipe/ownership-persistence" -B "$work/ownership-ctest" \
         -DGUEST_RUNNER="$contracts/run-contract.sh;$launcher" \
-        -DGUEST_OWNERSHIP_BINARY="$ownership_guest_dir/ownership-persistence" \
+        -DGUEST_OWNERSHIP_BINARY="$ownership_probe_dir/ownership-persistence" \
         -DGUEST_PERSISTENT_ROOT="$ownership_root" -DGUEST_COPY_UP_FILE="$ownership_guest_dir/lower" \
         -DGUEST_COPY_UP_LINK_DIRECTORY="$ownership_guest_dir/links" \
         -DGUEST_REAL_UID="$host_uid" -DGUEST_REAL_GID="$host_gid" \
