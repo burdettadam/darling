@@ -861,6 +861,16 @@ class ContractTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         api.reuse_paired_server(root, work, origin, {}, 'a' * 40)
 
+    def test_cli_metadata_covers_new_openssh_and_dstools_install_targets(self):
+        metadata = (HERE.parents[2] / 'cmake/darling_runtime_file_metadata.cmake').read_text()
+        ssh = re.search(r'_darling_external_programs\(cli openssh usr/libexec ([^)]*)\)', metadata)
+        self.assertIsNotNone(ssh)
+        self.assertTrue({'ssh-sk-helper', 'sshd-auth', 'sshd-session'} <= set(ssh.group(1).split()))
+        self.assertIn('_darling_external_programs(cli DSTools usr/sbin dseditgroup)', metadata)
+        # Declarations remain producer-gated and use the existing executable mode.
+        self.assertIn('IN_LIST selected_producers', metadata)
+        self.assertIn('_darling_runtime_target("${component}" "${target}" "${path}" 0755)', metadata)
+
     def test_group_markers_admit_exact_compatible_profiles(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
         matrix = next(line for line in workflow.splitlines() if 'profile: ${{ fromJSON' in line)
