@@ -1393,6 +1393,15 @@ def prepare_host_inputs(work, commands, pins, tools_before):
     return kernel, features, payload
 
 
+def native_server_worker_options(jobs, server_origin):
+    """Limit only the fresh native CMake producer, never reuse or qualification."""
+    if jobs is None:
+        return []
+    require(type(jobs) is int and jobs in (3, 4) and server_origin is None,
+            'native worker tuning requires a fresh bounded Server build')
+    return ['--jobs', str(jobs)]
+
+
 def run(args):
     report = {'format': 1, 'kind': 'darling-composefs-linux73-host-run', 'status': 'blocked',
               'vm_launched': False, 'native_launched': False, **UNQUALIFIED}
@@ -1510,6 +1519,10 @@ def run(args):
             server_command = ['/usr/bin/python3', '-I', '-B', str(checkout / SERVER_STARTUP / 'build.py'),
                  '--checkout', str(checkout), '--work', str(work / 'server-startup-build'),
                  '--output', str(work / SERVER_PAYLOAD)]
+            native_jobs = getattr(args, 'native_server_jobs', None)
+            server_command.extend(native_server_worker_options(native_jobs, server_origin))
+            if native_jobs is not None:
+                report['native_server_jobs'] = native_jobs
             if initial_mode:
                 server_command.append('--initial-macho')
             if selected_fork:
@@ -1722,6 +1735,8 @@ if __name__ == '__main__':
                         help='optional read-only archive cache; fresh signer and checksums still required')
     parser.add_argument('--reuse-server-build', type=Path,
                         help='opt-in exact preceding same-run native Server build for a paired parser VM')
+    parser.add_argument('--native-server-jobs', type=int, choices=(3, 4),
+                        help='benchmark bounded Server compilation parallelism')
     parser.add_argument('--related-boot-lock', type=Path,
                         help='serialize KVM boot while related VM preparation overlaps')
     parser.add_argument('--pristine-packages-first', action='store_true',

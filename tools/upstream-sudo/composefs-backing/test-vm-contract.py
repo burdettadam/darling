@@ -806,6 +806,21 @@ class ContractTests(unittest.TestCase):
         self.assertIn('wait "${pids[$i]}"', related)
         self.assertIn('if ! run_related "$profile"', related)
 
+    def test_native_worker_budget_only_applies_to_fresh_server_build(self):
+        self.assertEqual(api.native_server_worker_options(None, None), [])
+        self.assertEqual(api.native_server_worker_options(3, None), ['--jobs', '3'])
+        self.assertEqual(api.native_server_worker_options(4, None), ['--jobs', '4'])
+        for jobs, origin in ((2, None), (8, None), (3, Path('/old-build'))):
+            with self.assertRaises(ValueError):
+                api.native_server_worker_options(jobs, origin)
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        row = next(line for line in workflow.splitlines() if 'native_jobs: ' in line)
+        self.assertIn("'[3,4]' || '[0]'", row)
+        self.assertIn("'[ci user-exec]'", row)
+        baseline = workflow.split('      - name: Run initial Mach-O', 1)[1].split('      - name:', 1)[0]
+        self.assertIn('--native-server-jobs "$NATIVE_SERVER_JOBS"', baseline)
+        self.assertIn("format('-native-jobs-{0}', matrix.native_jobs)", workflow)
+
     def test_related_kvm_boot_lock_only_wraps_qemu_and_preserves_timeout(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / 'related-profiles'
