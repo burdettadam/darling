@@ -52,13 +52,20 @@ jobs:
           "$host/probe" "$RUNNER_TEMP/nested.xar"
           head -c 100 "$RUNNER_TEMP/nested.xar" > "$RUNNER_TEMP/short.xar"
           if "$host/probe" "$RUNNER_TEMP/short.xar"; then exit 1; else test "$?" = 1; fi
+          python3 src/libarchive-xar/package.py "$RUNNER_TEMP"
+          head -c 1200000 "$RUNNER_TEMP/large.pkg" > "$RUNNER_TEMP/cut.pkg"
+          port=src/external/installer/src/archive
+          c++ -std=c++11 -Wall -Wextra -Werror -I"$port" -I"$upstream/libarchive" -isystem /usr/include/libxml2 \
+            src/libarchive-xar/{adapter,reader-test}.cpp "$port/FileReader.cpp" \
+            -L"$host/libarchive" -Wl,-rpath,"$host/libarchive" -larchive -o "$host/reader"
+          (ulimit -v 49152; "$host/reader" "$RUNNER_TEMP/large.pkg" "$RUNNER_TEMP/expected.gz" "$RUNNER_TEMP/cut.pkg")
       - name: Build the Mach-O probe before the full CLI
         run: |
           set -euo pipefail
           cmake -S . -B "$RUNNER_TEMP/build" -G Ninja -DCMAKE_INSTALL_PREFIX=/usr \
             -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 -DSWIFT_TOOLCHAIN=OFF \
             -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON -DDARLING_XAR_SOURCE="$RUNNER_TEMP/upstream"
-          cmake --build "$RUNNER_TEMP/build" --target guest-xar-probe --parallel 4
+          cmake --build "$RUNNER_TEMP/build" --target guest-xar-probe guest-xar-reader guest-xar-installer --parallel 4
           file "$RUNNER_TEMP/build/src/libarchive-xar/guest-xar-probe" | grep -F 'Mach-O 64-bit x86_64'
       - name: Install matching CLI on the disposable runner
         run: |
@@ -76,3 +83,16 @@ jobs:
           grep -Fx 'PASS: stored and compressed XAR entries, invalid magic and truncated TOC rejected' "$RUNNER_TEMP/results"
           grep -Fx 'PASS: contiguous XAR data blocks' "$RUNNER_TEMP/results"
           grep -Fx 'PASS: nested paths, modes, deflate and bzip2 members with inner gzip' "$RUNNER_TEMP/results"
+      - name: Check the guest Reader and a complete script-free package install
+        run: |
+          set -euo pipefail
+          export DPREFIX="$RUNNER_TEMP/xar-install-prefix"
+          trap 'darling shutdown || true' EXIT
+          root="/Volumes/SystemRoot$RUNNER_TEMP"
+          bin="$root/build/src/libarchive-xar"
+          mkdir "$RUNNER_TEMP/destination"
+          timeout -k 5s 180 darling shell "$bin/guest-xar-reader" "$root/large.pkg" "$root/expected.gz" "$root/cut.pkg" </dev/null
+          timeout -k 5s 180 darling shell "$bin/guest-xar-installer" -pkg "$root/large.pkg" -target "$root/destination" </dev/null
+          cmp "$RUNNER_TEMP/expected.bin" "$RUNNER_TEMP/destination/example.bin"
+          test "$(stat -c %a "$RUNNER_TEMP/destination/example.bin")" = 644
+          timeout -k 5s 60 darling shell /bin/sh -c 'test -s /tmp/xar-test-receipts/org.darling.test.xarreader.plist' </dev/null

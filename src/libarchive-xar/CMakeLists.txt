@@ -47,3 +47,31 @@ target_compile_options(guest-xar-probe PRIVATE -nostdinc)
 target_compile_definitions(guest-xar-probe PRIVATE EXPECTED_ARCHIVE_VERSION=3008011
     PLATFORM_CONFIG_H="${CMAKE_CURRENT_BINARY_DIR}/config.h")
 target_link_libraries(guest-xar-probe expat lzma z bz2 iconv)
+
+# Compile a separate installer from the same CLI sources. Keep the installed
+# installer, GUI, SDK and production receipt database untouched.
+if(TARGET installer)
+    get_target_property(engine installer SOURCES)
+    get_target_property(port installer SOURCE_DIR)
+    list(FILTER engine INCLUDE REGEX "\\.(cpp|mm)$")
+    list(FILTER engine EXCLUDE REGEX "(^|/)XARArchive\\.cpp$")
+    set(cli_sources)
+    foreach(unit IN LISTS engine)
+        get_filename_component(unit_path "${unit}" ABSOLUTE BASE_DIR "${port}")
+        list(APPEND cli_sources "${unit_path}")
+    endforeach()
+    add_darling_executable(guest-xar-installer adapter.cpp ${cli_sources} ${sources})
+    add_darling_executable(guest-xar-reader adapter.cpp reader-test.cpp
+        "${port}/src/archive/FileReader.cpp" ${sources})
+    foreach(candidate IN ITEMS guest-xar-installer guest-xar-reader)
+        target_include_directories(${candidate} BEFORE PRIVATE "${reader}"
+            "${port}/src" "${port}/src/archive" "${CMAKE_SOURCE_DIR}/src/external/icu/icuSources/common")
+        target_compile_options(${candidate} PRIVATE -nostdinc
+            "$<$<COMPILE_LANGUAGE:CXX>:-nostdinc++>" "$<$<COMPILE_LANGUAGE:CXX>:-std=c++11>")
+        target_compile_definitions(${candidate} PRIVATE _FILE_OFFSET_BITS=64
+            PLATFORM_CONFIG_H="${CMAKE_CURRENT_BINARY_DIR}/config.h"
+            RECEIPTS_DIR="/tmp/xar-test-receipts")
+        target_link_libraries(${candidate} expat lzma z bz2 iconv xml2 cxx)
+    endforeach()
+    target_link_libraries(guest-xar-installer CoreFoundation Foundation)
+endif()
