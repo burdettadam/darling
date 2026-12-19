@@ -40,11 +40,12 @@ def validate(boot, serial, images, *, prefix=False):
             'FORK_ATTRIBUTES_OK', 'FORK_FILE_IDENTITY_OK', 'FORK_GROUPS_NORMAL_OK',
             *('FORK_IPC_' + case for case in IPC_CASES),
             'FORK_PACKAGE_upgrade', 'FORK_SUDO_PACKAGE_upgrade',
-            'FORK_PACKAGE_restore', 'FORK_SUDO_PACKAGE_restore', 'FORK_RESTART_STOPPED']
+            'FORK_PACKAGE_restore', 'FORK_SUDO_PACKAGE_restore',
+            'FORK_PACKAGE_remove', 'FORK_SUDO_PACKAGE_removed', 'FORK_RESTART_STOPPED']
         observed_prefix = rows[35:-2]
         mismatch = next((expected.split(' ', 1)[0] for index, expected in enumerate(expected_prefix)
                          if index >= len(observed_prefix) or observed_prefix[index] != expected), 'record count')
-        require(len(rows) == 74 and observed_prefix == expected_prefix,
+        require(len(rows) == 76 and observed_prefix == expected_prefix,
                 'missing or incorrect prefix restart, policy or refusal result: ' + mismatch)
         rows = rows[:36] + rows[-2:]
     require(len(rows) == 38 and rows[:3] == [
@@ -165,7 +166,7 @@ def main():
                           ordinary_pty_accounting=True, authentication_qualified=False,
                           package_receipt_after_restart=True,
                           isolated_sudo_package_after_restart=True, normal_path_qualified=False,
-                          isolated_package_revisions=[1, 2, 1],
+                          isolated_package_revisions=[1, 2, 1], isolated_package_removed=True,
                           linked_sysroots=['automatic', 'explicit'],
                           object_sha256=vm.file_digest(work / 'stage/trial/program.o'),
                           pam_service_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/etc/pam.d/sudo'),

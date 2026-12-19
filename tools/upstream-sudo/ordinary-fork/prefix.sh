@@ -178,6 +178,12 @@ for phase in prepare verify; do
             check_service
             cmp /usr/libexec/darling/usr/bin/sudo "$DPREFIX/usr/bin/sudo"
         done
+        package_check remove
+        check_service
+        test ! -L "$DPREFIX$app" && test ! -L "$DPREFIX$app/bin" || exit 1
+        test "$(cat "$DPREFIX$app/bin/unrelated")" = preserve
+        test ! -e "$DPREFIX$app/bin/sudo" && test ! -L "$DPREFIX$app/bin/sudo" || exit 1
+        echo FORK_SUDO_PACKAGE_removed
     fi
     cmp /usr/libexec/darling/usr/bin/sudo "$DPREFIX/usr/bin/sudo"
     /usr/bin/timeout -k 5 35 /usr/bin/darling shutdown </dev/null

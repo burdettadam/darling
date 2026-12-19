@@ -5,7 +5,7 @@ umask 022
 d=/opt/cli-install
 phase=$1
 case "$phase" in
-    prepare|verify|restore) revision=1 ;;
+    prepare|verify|restore|remove) revision=1 ;;
     upgrade) revision=2 ;;
     *) exit 64 ;;
 esac
@@ -15,23 +15,24 @@ install_payload() (
     id=$1 target=$2 count=$3
     shift 3
     work="$d/$id"
+    set -- "$@" revision
+    count=$((count + 1))
     if [ "$phase" = prepare ]; then
         mkdir "$target"
     fi
     if [ "$phase" = prepare ] || [ "$phase" = upgrade ]; then
         mkdir "$work/package-$revision"
-        printf 'revision %s\n' "$revision" >"$work/revision"
-        set -- "$@" revision
-        count=$((count + 1))
-        (cd "$work"; printf '%s\n' "$@" | /usr/bin/cpio -o -H odc) >"$work/archive"
+        printf 'revision %s\n' "$revision" >"$work/root/revision"
+        /usr/bin/mkbom "$work/root" "$work/package-$revision/Bom"
+        (cd "$work/root"; printf '%s\n' "$@" | /usr/bin/cpio -o -H odc) >"$work/archive"
         size=$(/usr/bin/wc -c <"$work/archive")
         echo "package: compress $id"
         /usr/bin/gzip -c "$work/archive" >"$work/package-$revision/Payload"
         printf '<pkg-info format-version="2" identifier="%s" version="%s" install-location="/" auth="none"><payload installKBytes="%s" numberOfFiles="%s"/></pkg-info>\n' "$id" "$revision" "$(((size + 1023) / 1024))" "$count" >"$work/package-$revision/PackageInfo"
         echo "package: create XAR"
-        (cd "$work/package-$revision"; /usr/bin/xar -cf "$work/application-$revision.pkg" PackageInfo Payload)
+        (cd "$work/package-$revision"; /usr/bin/xar -cf "$work/application-$revision.pkg" PackageInfo Payload Bom)
     fi
-    if [ "$phase" != verify ]; then
+    if [ "$phase" != verify ] && [ "$phase" != remove ]; then
         echo "package: $phase $id revision $revision"
         /usr/sbin/installer -pkg "$work/application-$revision.pkg" -target "$target"
     fi
@@ -41,14 +42,36 @@ install_payload() (
         /usr/bin/grep -Fx "$field" "$work/receipt"
     done
     printf 'revision %s\n' "$revision" | /usr/bin/cmp - "$target/revision"
+    /usr/bin/pkgutil --files "$id" >"$work/files"
+    test "$(/usr/bin/wc -l <"$work/files")" -eq "$#" ||
+        { /bin/cat "$work/files"; exit 1; }
+    for entry do
+        /usr/bin/grep -Fx "$target/$entry" "$work/files" >/dev/null ||
+            { echo "package: missing $entry"; /bin/cat "$work/files"; exit 1; }
+    done
+    if [ "$phase" = remove ]; then
+        # A shared directory must survive alongside its unowned contents.
+        (set -C; printf 'preserve\n' >"$target/bin/unrelated")
+        /usr/bin/uninstaller "$id"
+        for entry do
+            [ "$entry" = bin ] && continue
+            test ! -e "$target/$entry" && test ! -L "$target/$entry" ||
+                { echo "package: retained $entry"; exit 1; }
+        done
+        printf 'preserve\n' | /usr/bin/cmp - "$target/bin/unrelated"
+        rc=0
+        /usr/bin/pkgutil --pkg-info "$id" >"$work/removed" 2>&1 || rc=$?
+        test "$rc" = 1
+        /usr/bin/grep -Fx 'No such package is installed' "$work/removed"
+    fi
 )
 
 object=org.darling.project.cli-install
 sudo_id=org.darling.project.sudo-ordinary
 if [ "$phase" = prepare ]; then
-    mkdir "$d" "$d/$object"
-    /bin/cp /Volumes/SystemRoot/trial/program.o "$d/$object/program.o"
-    /bin/cp -R /Volumes/SystemRoot/trial/sudo-upstream "$d/$sudo_id"
+    mkdir "$d" "$d/$object" "$d/$object/root" "$d/$sudo_id"
+    /bin/cp /Volumes/SystemRoot/trial/program.o "$d/$object/root/program.o"
+    /bin/cp -R /Volumes/SystemRoot/trial/sudo-upstream "$d/$sudo_id/root"
 fi
 case "$phase" in
     prepare|verify) install_payload "$object" "$d/target" 1 program.o ;;

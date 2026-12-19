@@ -33,7 +33,7 @@ if [[ $2 == fork ]]; then
 fi
 sha256sum usr/bin/{darling,darlingserver} usr/libexec/darling/{bin/{mldr,bash},sbin/launchd,usr/libexec/{darling/mldr,shellspawn},usr/lib/system/libsystem_kernel.dylib,usr/bin/{true,id}} trial/*.sh >trial/expected.sha256
 if [[ $2 == fork ]]; then
-    sha256sum usr/libexec/darling/{usr/bin/installer,Library/Developer/DarlingCLT/usr/bin/{ld,xcrun}} \
+    sha256sum usr/libexec/darling/{usr/bin/{installer,mkbom},Library/Developer/DarlingCLT/usr/bin/{ld,xcrun}} \
         trial/program.o >>trial/expected.sha256
     sha256sum trial/mach-{ipc-contract,portsets,ool-descriptors} >>trial/expected.sha256
     sha256sum trial/file-identity trial/attributes trial/guest-groups trial/native-credentials >>trial/expected.sha256
