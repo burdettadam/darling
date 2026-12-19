@@ -35,6 +35,7 @@ if [[ $2 == fork ]]; then
     install -m755 ../mach-{ipc-contract,portsets,ool-descriptors} trial/
     install -m755 ../fcntl-ofd-locks ../file-identity ../attributes ../guest-groups ../native-credentials ../ownership ../account ../pam-tty ../command-probe trial/
     install -Dm644 ../pam-stage/etc/pam.d/sudo trial/sudo-upstream/etc/pam.d/sudo
+    install -m755 "$here/ordinary-editor.sh" trial/
     install -m644 "$here/prefix.sh" "$here/package.sh" "$here/commands.sh" ../program.o trial/
 fi
 sha256sum usr/bin/{darling,darlingserver} usr/libexec/darling/{bin/{mldr,bash},sbin/launchd,usr/libexec/{darling/mldr,shellspawn},usr/lib/system/libsystem_kernel.dylib,usr/bin/{true,id}} trial/*.sh >trial/expected.sha256

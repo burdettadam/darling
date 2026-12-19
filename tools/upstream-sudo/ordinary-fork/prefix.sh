@@ -14,7 +14,7 @@ test ! -L "$DPREFIX/opt"
 mkdir -p "$DPREFIX/opt"
 app=/opt/sudo-upstream
 test ! -e "$DPREFIX$app" && test ! -L "$DPREFIX$app" || exit 1
-for name in fcntl-ofd-locks file-identity mach-ipc-contract mach-portsets mach-ool-descriptors attributes guest-groups ownership account pam-tty command-probe; do
+for name in fcntl-ofd-locks file-identity mach-ipc-contract mach-portsets mach-ool-descriptors attributes guest-groups ownership account pam-tty command-probe ordinary-editor.sh; do
     test ! -e "$DPREFIX/opt/$name" && test ! -L "$DPREFIX/opt/$name" || exit 1
     cp -R "/trial/$name" "$DPREFIX/opt/"
 done
@@ -117,7 +117,10 @@ for phase in prepare verify; do
     check_installed_sudo "$phase"
     if [ "$phase" = verify ]; then
         cmp /trial/command-probe "$DPREFIX/opt/command-probe"
+        cmp /trial/ordinary-editor.sh "$DPREFIX/opt/ordinary-editor.sh"
         guest /bin/sh /Volumes/SystemRoot/trial/commands.sh
+        cmp /trial/sudo-upstream/etc/sudoers "$DPREFIX$app/etc/sudoers"
+        cmp /trial/sudo-upstream/etc/sudo.conf "$DPREFIX$app/etc/sudo.conf"
         cmp /trial/sudo-upstream/libexec/sudo/sudoers.so "$DPREFIX$app/libexec/sudo/sudoers.so"
         check_service
         cmp /trial/account "$DPREFIX/opt/account"

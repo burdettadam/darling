@@ -22,6 +22,11 @@ The disposable package includes all six upstream executables, the utility
 library, the policy plugin and the relative sudoedit and library symlinks.
 After restart cvtsudoers, sudoreplay, sudo_logsrvd and sudo_sendlog must each
 report the pinned version with -V. No log service is started.
+The installed visudo also edits a disposable document with no authorization
+rules. Its editor checks the temporary pathname, an empty environment value
+and a multiline value. The guest verifies the updated bytes, successful reparse
+and temporary file cleanup. The runner compares both installed policy files
+with their original bytes.
 After restart the same ordinary user runs the file identity contract under
 `/opt`, including descriptor lifetime through unlink and pathname reuse.
 The shared probe runner requires both successful exit and the exact result.

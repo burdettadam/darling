@@ -53,3 +53,19 @@ COMMAND_PROBE_RESULT case=exit failures=0' ]; then
 fi
 echo FORK_DIRECT_pty
 echo FORK_DIRECT_pty_exit
+
+# Exercise upstream's lock, child exec, reparse and rename on an uninstalled
+# document containing only the editor selection. The installed files stay put.
+visudo=/opt/sudo-upstream/sbin/visudo
+scratch=/opt/visudo-check
+mkdir "$scratch"
+document="$scratch/sample file"
+printf '%s\n' 'Defaults editor=/opt/ordinary-editor.sh' >"$document"
+DARLING_EDITOR_EMPTY='' DARLING_EDITOR_TEXT='first line
+second line = two words' "$visudo" -f "$document" </dev/null
+test ! -e "$document.tmp" && test ! -L "$document.tmp" || exit 1
+printf '%s\n' 'Defaults editor=/opt/ordinary-editor.sh' '# ordinary editor completed' |
+    /usr/bin/cmp - "$document"
+"$visudo" -c -f "$document" >"$out/recheck"
+grep -Fx "$document: parsed OK" "$out/recheck"
+echo FORK_VISUDO_EDIT
