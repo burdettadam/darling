@@ -148,12 +148,58 @@ def sudo_candidate_targets(records, details, paths):
     return sorted(names)
 
 
+def install_target_candidates(model, reply, records, details, build):
+    """Discover explicit full-install producers; never infer runtime qualification."""
+    configuration = model['configurations'][0]
+    by_name = defaultdict(list)
+    by_artifact = defaultdict(set)
+    for identifier, record in records.items():
+        by_name[record['name']].append(identifier)
+        for item in details[identifier].get('artifacts', []):
+            path = Path(item['path'])
+            path = path if path.is_absolute() else build / path
+            by_artifact[path].add(identifier)
+    selected, unknown = set(), 0
+    for directory in configuration.get('directories', []):
+        data = json.loads((reply / directory['jsonFile']).read_text())
+        for rule in data.get('installers', []):
+            if rule.get('isExcludeFromAll') or rule.get('isOptional'):
+                continue
+            kind = rule.get('type')
+            if kind == 'target':
+                identifier = rule.get('targetId')
+                index = rule.get('targetIndex')
+                targets = configuration['targets']
+                if identifier in records and type(index) is int and 0 <= index < len(targets) and targets[index]['id'] == identifier:
+                    selected.add(identifier)
+                else:
+                    unknown += 1
+            elif kind == 'file':
+                # install(FILES/PROGRAMS) may refer to build artifacts by
+                # absolute path. Do not interpret source-relative aliases.
+                for item in rule.get('paths', []):
+                    path = Path(item if isinstance(item, str) else item['from'])
+                    if path.is_absolute() and path.is_relative_to(build):
+                        selected.update(by_artifact[path])
+                        if not by_artifact[path]:
+                            unknown += 1
+            elif kind in ('script', 'code', 'directory', 'runtimeDependencySet',
+                          'importedRuntimeArtifacts', 'fileSet'):
+                unknown += 1
+    names = {records[i]['name'] for i in selected
+             if len(by_name[records[i]['name']]) == 1
+             and re.fullmatch(r'[A-Za-z0-9_.+-]+', records[i]['name'])
+             and not records[i]['name'].startswith('-')}
+    print(f'Explicit install producers: {len(names)}; unresolved or dynamic rules: {unknown}', file=sys.stderr)
+    return names
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--ninja-timings', action='store_true')
-    mode.add_argument('--feedback-target', choices=(*FEEDBACK_TARGETS, 'sudo-closure'))
+    mode.add_argument('--feedback-target', choices=(*FEEDBACK_TARGETS, 'sudo-closure', 'sudo-install-closure'))
     args = parser.parse_args()
     if args.ninja_timings:
         totals = ninja_timings(args.build / '.ninja_log')
@@ -169,8 +215,11 @@ def main():
     model = json.loads((reply / index['reply']['codemodel-v2']['jsonFile']).read_text())
     records, details, dependencies = target_graph(model, reply)
     if args.feedback_target is not None:
-        if args.feedback_target == 'sudo-closure':
-            print('\n'.join(sudo_candidate_targets(records, details, load_manifest_paths())))
+        if args.feedback_target in ('sudo-closure', 'sudo-install-closure'):
+            names = set(sudo_candidate_targets(records, details, load_manifest_paths()))
+            if args.feedback_target == 'sudo-install-closure':
+                names.update(install_target_candidates(model, reply, records, details, args.build.resolve()))
+            print('\n'.join(sorted(names)))
         else:
             print(feedback_target(records, args.feedback_target))
         return

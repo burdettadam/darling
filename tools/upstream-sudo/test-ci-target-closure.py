@@ -16,6 +16,28 @@ spec.loader.exec_module(api)
 
 
 class GraphTests(unittest.TestCase):
+    def test_install_candidates_use_exact_producer_ids_and_paths(self):
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reply = root / 'reply'
+            reply.mkdir()
+            records = {'a': {'id': 'a', 'name': 'darling-coredump'},
+                       'b': {'id': 'b', 'name': 'generated-tool'},
+                       'c': {'id': 'c', 'name': 'optional-tool'}}
+            model = {'configurations': [{'targets': list(records.values()),
+                                        'directories': [{'jsonFile': 'dir.json'}]}]}
+            details = {'a': {}, 'b': {'artifacts': [{'path': 'bin/generated-tool'}]}, 'c': {}}
+            rules = [{'type': 'target', 'targetId': 'a', 'targetIndex': 0},
+                     {'type': 'target', 'targetId': 'c', 'targetIndex': 2, 'isOptional': True},
+                     {'type': 'target', 'targetId': 'c', 'targetIndex': 1},
+                     {'type': 'file', 'paths': [{'from': str(root / 'bin/generated-tool'), 'to': 'tool'}]},
+                     {'type': 'file', 'paths': ['bin/optional-tool']},
+                     {'type': 'script'}]
+            (reply / 'dir.json').write_text(json.dumps({'installers': rules}))
+            self.assertEqual(api.install_target_candidates(model, reply, records, details, root),
+                             {'darling-coredump', 'generated-tool'})
+
     def test_warm_matrix_keeps_focused_build_out_of_qualification(self):
         import json
         root = Path(__file__).resolve().parents[2]

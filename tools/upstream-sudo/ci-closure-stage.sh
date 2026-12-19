@@ -3,7 +3,7 @@
 # Never a qualification path. The caller owns set -euo pipefail and /work.
 closure_installed=false
 if [[ "$CLOSURE_STAGE" == true ]]; then
-  targets=$(python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build --feedback-target sudo-closure)
+  targets=$(python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build --feedback-target sudo-install-closure)
   mapfile -t target_list <<< "$targets"
   [[ "${#target_list[@]}" -gt 0 && -n "${target_list[0]}" ]]
   cmake --build /work/build --parallel "$BUILD_JOBS" --target "${target_list[@]}" >/work/closure-build.log 2>&1 || {
