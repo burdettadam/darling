@@ -970,6 +970,58 @@ def reuse_paired_server(checkout, work, origin, server_sources, commit, *, prima
     return binding
 
 
+def reuse_paired_helpers(work, origin, commit, before, tools, authority):
+    """Reuse three immutable host binaries, not the earlier VM or its results."""
+    previous = json.loads(read_file(origin / 'report.json', MAX_SOURCE))
+    require(previous.get('status') == 'completed' and previous.get('root_commit') == commit and
+            previous.get('github_run_id') == os.environ['GITHUB_RUN_ID'] and
+            previous.get('github_run_attempt') == os.environ['GITHUB_RUN_ATTEMPT'] and
+            all(previous.get(key) is True for key in
+                ('source_stable', 'tools_stable', 'authority_source_stable', 'consumer_stable',
+                 'mount_helper_stable', 'initial_macho_stable', 'server_startup_build_stable')),
+            'previous same-run helper inputs or execution did not complete')
+    expected_sources = source_receipt(before, authority)
+    for name in ('sources-before.json', 'sources-after.json'):
+        require(json.loads(read_file(origin / name, MAX_SOURCE)) == expected_sources,
+                'shared helper sources differ')
+    for name in ('tools-before.json', 'tools-after.json'):
+        require(json.loads(read_file(origin / name, MAX_SOURCE)) == tools,
+                'shared helper toolchain differs')
+    raw = read_file(origin / 'guest-input.json', MAX_SOURCE)
+    value = json.loads(raw)
+    validate_contract(value)
+    require(sha256(raw) == previous['input_sha256'] and value['root_commit'] == commit and
+            value['source_files'] == before and value['source_digest'] == previous['source_digest'] and
+            value['authority'] == previous['authority'] and
+            {key: value['authority'][key] for key in ('server_commit', 'source_files', 'source_digest')} ==
+            expected_sources['authority'], 'shared helper input binding differs')
+    build = json.loads(read_file(origin / 'build-report.json', MAX_SOURCE))
+    require(build == value['build'] == previous['build'] and build['compilers'] == tools['rust'],
+            'shared helper build receipt differs')
+    consumer_api = authority_controller()
+    artifacts = (
+        ('composefs-probe', MAX_PROBE, value['probe_sha256'], previous['probe_sha256']),
+        (MOUNT_HELPER, MAX_PROBE, value['mount_helper_sha256'], previous['mount_helper_sha256']),
+        ('authority-consumer', consumer_api.MAX_CONSUMER, value['authority']['consumer_sha256'],
+         previous['authority']['consumer_sha256']),
+    )
+    verified = {}
+    for name, limit, expected, reported in artifacts:
+        data = read_file(origin / name, limit)
+        require(data.startswith(b'\x7fELF') and sha256(data) == expected == reported,
+                'shared helper binary differs: ' + name)
+        verified[name] = data
+    require(static_helper_elf(verified[MOUNT_HELPER]) == build['mount_helper']['elf'],
+            'shared mount helper ELF binding differs')
+    for name, data in verified.items():
+        with (work / name).open('xb') as output:
+            output.write(data)
+        (work / name).chmod(0o555)
+    # Runtime dependencies are freshly enumerated for the new profile.
+    build.pop('runtime_ldd_sha256')
+    return build, value['probe_sha256']
+
+
 def build_runtime(checkout, work, commands, consumer, server_sources, initial_core, commit, probe,
                   *, selected_fork=False, server_origin=None):
     server_binding = initial_binding = None
@@ -1247,7 +1299,8 @@ def compile_authority(commands, command):
 def build_server_and_download(pool, work, commands, pins, server_command, authority_command, build_probe, *, cache=None):
     downloads = pool.submit(shared.download_inputs, work, commands, pins, **({'cache': cache} if cache else {}))
     server = pool.submit(commands.run, 'build actual native Server and startup fixture on host', server_command, 920) if server_command is not None else None
-    compile_authority(commands, authority_command)
+    if authority_command is not None:
+        compile_authority(commands, authority_command)
     # Cargo has private inputs and outputs. Start it once the authority
     # compiler exits, without waiting for the Server or a slow kernel mirror.
     probe = pool.submit(build_probe)
@@ -1286,6 +1339,9 @@ def run(args):
         selected_fork = False
         server_origin = getattr(args, 'reuse_server_build', None)
         crate_origin = getattr(args, 'reuse_crate_archives', None)
+        reuse_helpers = getattr(args, 'reuse_host_helpers', False)
+        require(not reuse_helpers or (server_origin is not None and authority_mode and initial_mode),
+                'helper reuse requires validated same-run Server reuse')
         retained_mode = getattr(args, 'retained_memory_probe', False)
         require(not retained_mode or initial_mode, '--retained-memory-probe requires --initial-macho-build')
         approved_workflow = workflow_allowed(os.environ.get('GITHUB_REF'), os.environ.get('GITHUB_WORKFLOW'),
@@ -1399,6 +1455,11 @@ def run(args):
         # native builds must pass before the control runs or staging begins.
         build_probe = partial(compile_probe, checkout, work, commands, tools_before, consumer,
                               **({'crate_origin': crate_origin} if crate_origin is not None else {}))
+        if reuse_helpers:
+            shared_probe = reuse_paired_helpers(work, server_origin, commit, before, tools_before, authority_before)
+            authority_command = None
+            build_probe = lambda: shared_probe
+            report['same_run_host_helpers_reused'] = True
         with ThreadPoolExecutor(max_workers=3) as pool:
             if server_mode:
                 report['upstream_inputs'], probe = build_server_and_download(
@@ -1579,6 +1640,8 @@ if __name__ == '__main__':
                         help='optional read-only archive cache; fresh signer and checksums still required')
     parser.add_argument('--reuse-server-build', type=Path,
                         help='opt-in exact preceding same-run native Server build for a paired parser VM')
+    parser.add_argument('--reuse-host-helpers', action='store_true',
+                        help='reuse verified probe, mount helper and authority binary from same-run Server origin')
     parser.add_argument('--reuse-crate-archives', type=Path,
                         help='opt-in locked immutable crate archives from this run only')
     parser.add_argument('--cargo', type=Path, required=True)

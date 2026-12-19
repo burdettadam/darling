@@ -861,6 +861,56 @@ class ContractTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         api.reuse_paired_server(root, work, origin, {}, 'a' * 40)
 
+    def test_shared_helpers_bind_sources_tools_receipts_and_binary_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            origin, fresh = root / 'origin', root / 'fresh'
+            origin.mkdir()
+            fresh.mkdir()
+            before = {'source': '1' * 64}
+            authority = {'server_commit': 'a' * 40, 'source_files': {}, 'source_digest': '2' * 64}
+            tools = {'rust': {'cargo': 'pinned'}}
+            binary = b'\x7fELF' + b'fixture'
+            digest = api.sha256(binary)
+            bound_authority = {**authority, 'consumer_sha256': digest}
+            build = {'compilers': tools['rust'], 'mount_helper': {'elf': {'fixture': True}},
+                     'runtime_ldd_sha256': {'old': 'receipt'}}
+            value = {'root_commit': 'a' * 40, 'source_files': before, 'source_digest': '3' * 64,
+                     'authority': bound_authority, 'build': build, 'probe_sha256': digest,
+                     'mount_helper_sha256': digest}
+            raw = api.encoded(value)
+            (origin / 'guest-input.json').write_bytes(raw)
+            (origin / 'build-report.json').write_text(json.dumps(build))
+            for name in ('sources-before.json', 'sources-after.json'):
+                (origin / name).write_text(json.dumps(api.source_receipt(before, authority)))
+            for name in ('tools-before.json', 'tools-after.json'):
+                (origin / name).write_text(json.dumps(tools))
+            for name in ('composefs-probe', api.MOUNT_HELPER, 'authority-consumer'):
+                (origin / name).write_bytes(binary)
+            (origin / 'run.qcow2').write_bytes(b'guest state must not be reused')
+            previous = dict(status='completed', root_commit='a' * 40, github_run_id='42',
+                            github_run_attempt='1', input_sha256=api.sha256(raw),
+                            source_digest=value['source_digest'], authority=bound_authority,
+                            build=build, probe_sha256=digest, mount_helper_sha256=digest)
+            previous.update({key: True for key in ('source_stable', 'tools_stable',
+                'authority_source_stable', 'consumer_stable', 'mount_helper_stable',
+                'initial_macho_stable', 'server_startup_build_stable')})
+            (origin / 'report.json').write_text(json.dumps(previous))
+            with patch.dict(os.environ, {'GITHUB_RUN_ID': '42', 'GITHUB_RUN_ATTEMPT': '1'}), \
+                    patch.object(api, 'validate_contract'), \
+                    patch.object(api, 'static_helper_elf', return_value={'fixture': True}), \
+                    patch.object(api, 'authority_controller', return_value=SimpleNamespace(MAX_CONSUMER=4096)):
+                result, probe = api.reuse_paired_helpers(fresh, origin, 'a' * 40, before, tools, authority)
+                self.assertEqual(probe, digest)
+                self.assertNotIn('runtime_ldd_sha256', result)
+                self.assertEqual({path.name for path in fresh.iterdir()},
+                                 {'composefs-probe', api.MOUNT_HELPER, 'authority-consumer'})
+                with self.assertRaisesRegex(ValueError, 'toolchain differs'):
+                    api.reuse_paired_helpers(fresh, origin, 'a' * 40, before, {'rust': {}}, authority)
+                (origin / 'composefs-probe').write_bytes(b'changed')
+                with self.assertRaisesRegex(ValueError, 'binary differs'):
+                    api.reuse_paired_helpers(fresh, origin, 'a' * 40, before, tools, authority)
+
     def test_managed_exec_pair_keeps_separate_vm_invocations_and_diagnostics(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
         self.assertIn("      pair_parser:\n", workflow)
