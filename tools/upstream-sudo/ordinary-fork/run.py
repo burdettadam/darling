@@ -31,12 +31,13 @@ def validate(boot, serial, images, *, prefix=False):
             'FORK_SUDO_PACKAGE_verify',
             'FORK_DIRECT_argv', 'FORK_DIRECT_pipe', 'FORK_DIRECT_exit', 'FORK_DIRECT_signal',
             'FORK_DIRECT_pty', 'FORK_DIRECT_pty_exit',
+            'FORK_DIRECTORY checks=21 failures=0',
             'FORK_POLICY_DEPENDENCIES', 'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
             'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1', 'PAM_PTY_SESSION_OK', 'FORK_RESTART_STOPPED']
         observed_prefix = rows[35:-2]
         mismatch = next((expected.split(' ', 1)[0] for index, expected in enumerate(expected_prefix)
                          if index >= len(observed_prefix) or observed_prefix[index] != expected), 'record count')
-        require(len(rows) == 61 and observed_prefix == expected_prefix,
+        require(len(rows) == 62 and observed_prefix == expected_prefix,
                 'missing or incorrect prefix restart, policy or refusal result: ' + mismatch)
         rows = rows[:36] + rows[-2:]
     require(len(rows) == 38 and rows[:3] == [
@@ -154,6 +155,8 @@ def main():
                           pam_service_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/etc/pam.d/sudo'),
                           packaged_pam_service=('installed' if b'FORK_PAM_SERVICE_installed' in raw.splitlines()
                                                 else 'preserved'),
+                          caller_directory_nodes=['/Local/Default', '/Search'],
+                          account_probe_sha256=vm.file_digest(work / 'stage/trial/account'),
                           pam_probe_sha256=vm.file_digest(work / 'stage/trial/pam-tty'),
                           policy_bundle_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/libexec/sudo/sudoers.so'),
                           persistence_stat_abis=['legacy', 'modern'],

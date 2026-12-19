@@ -14,7 +14,7 @@ test ! -L "$DPREFIX/opt"
 mkdir -p "$DPREFIX/opt"
 app=/opt/sudo-upstream
 test ! -e "$DPREFIX$app" && test ! -L "$DPREFIX$app" || exit 1
-for name in ownership pam-tty command-probe; do
+for name in ownership account pam-tty command-probe; do
     test ! -e "$DPREFIX/opt/$name" && test ! -L "$DPREFIX/opt/$name" || exit 1
     cp -R "/trial/$name" "$DPREFIX/opt/"
 done
@@ -103,6 +103,11 @@ for phase in prepare verify; do
         guest /bin/sh /Volumes/SystemRoot/trial/commands.sh
         cmp /trial/sudo-upstream/libexec/sudo/sudoers.so "$DPREFIX$app/libexec/sudo/sudoers.so"
         check_service
+        cmp /trial/account "$DPREFIX/opt/account"
+        guest /opt/account >"$HOME/directory.log" 2>&1 ||
+            { cat "$HOME/directory.log"; exit 1; }
+        grep -Fx 'FORK_DIRECTORY checks=21 failures=0' "$HOME/directory.log" ||
+            { cat "$HOME/directory.log"; exit 1; }
         guest /opt/pam-tty dependencies >"$HOME/dependencies.log" 2>&1 ||
             { cat "$HOME/dependencies.log"; exit 1; }
         grep -Fx FORK_POLICY_DEPENDENCIES "$HOME/dependencies.log"

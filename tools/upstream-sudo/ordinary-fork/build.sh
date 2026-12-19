@@ -80,6 +80,11 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     "$SIGNER" "$work/command-probe"
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror -c \
         "$recipe/ordinary-fork/program.c" -o "$work/program.o"
+    "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/ordinary-fork/account.c" \
+        "$recipe/account-contracts/"{installed-groups,account-directory}.c \
+        -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -framework CoreFoundation -framework OpenDirectory \
+        -o "$work/account"
+    "$SIGNER" "$work/account"
     mkdir "$work/pam-stage"
     for action in stage verify; do
         python3 -I -B "$recipe/pam_policy.py" "$action" --stage "$work/pam-stage" \

@@ -25,19 +25,19 @@ static bool value(ODRecordRef record, CFStringRef attribute, const char *expecte
     return same;
 }
 
-static void user_record(ODNodeRef node, const char *name, uid_t uid, gid_t gid, unsigned index)
+static void user_record(ODNodeRef node, const char *name, uid_t uid, gid_t gid,
+    const char *home, const char *shell)
 {
     struct passwd pw, *found = NULL;
-    char buffer[32768], user_id[32], group_id[32], home[160];
+    char buffer[32768], user_id[32], group_id[32];
     CFErrorRef error = NULL;
     int status = getpwnam_r(name, &pw, buffer, sizeof(buffer), &found);
     snprintf(user_id, sizeof(user_id), "%ju", (uintmax_t)uid);
     snprintf(group_id, sizeof(group_id), "%ju", (uintmax_t)gid);
-    snprintf(home, sizeof(home), "/Users/%s", name);
     bool baseline = status == 0 && found && found->pw_name && !strcmp(found->pw_name, name) &&
         found->pw_uid == uid && found->pw_gid == gid && found->pw_dir && !strcmp(found->pw_dir, home) &&
-        found->pw_shell && !strcmp(found->pw_shell, index == 2 ? "/usr/bin/false" : "/bin/sh");
-    account_check(baseline, "the OD comparison starts with the staged Libinfo user record");
+        found->pw_shell && !strcmp(found->pw_shell, shell);
+    account_check(baseline, "the OD comparison starts with the expected Libinfo user record");
     if (!baseline) return;
     CFStringRef username = CFStringCreateWithCString(NULL, name, kCFStringEncodingUTF8);
     account_check(username != NULL, "the public account name converts to a framework string");
@@ -53,7 +53,7 @@ static void user_record(ODNodeRef node, const char *name, uid_t uid, gid_t gid, 
             value(record, kODAttributeTypeNFSHomeDirectory, found->pw_dir) &&
             value(record, kODAttributeTypeUserShell, found->pw_shell) &&
             value(record, kODAttributeTypeMetaNodeLocation, "/Local/Default"),
-            "OD attributes agree with Libinfo and the staged public fields");
+            "OD attributes agree with Libinfo and the expected public fields");
         CFRelease(record);
     }
     CFStringRef number = CFStringCreateWithCString(NULL, user_id, kCFStringEncodingUTF8);
@@ -81,17 +81,38 @@ static void user_record(ODNodeRef node, const char *name, uid_t uid, gid_t gid, 
     CFRelease(username);
 }
 
-void account_directory(const char *const names[4], uid_t uid, gid_t gid)
+static ODNodeRef open_node(unsigned index)
 {
     const CFStringRef node_names[] = {CFSTR("/Local/Default"), CFSTR("/Search")};
+    CFErrorRef error = NULL;
+    ODNodeRef node = ODNodeCreateWithName(NULL, NULL, node_names[index], &error);
+    account_check(node && !error, "the real local or search directory node opens");
+    if (error) CFRelease(error);
+    return node;
+}
+
+void account_directory_user(const char *name, uid_t uid, gid_t gid, const char *home, const char *shell)
+{
+    for (unsigned index = 0; index < 2; ++index) {
+        ODNodeRef node = open_node(index);
+        if (!node) continue;
+        user_record(node, name, uid, gid, home, shell);
+        CFRelease(node);
+    }
+}
+
+void account_directory(const char *const names[4], uid_t uid, gid_t gid)
+{
     for (unsigned index = 0; index < 2; ++index) {
         CFErrorRef error = NULL;
-        ODNodeRef node = ODNodeCreateWithName(NULL, NULL, node_names[index], &error);
-        account_check(node && !error, "the real local or search directory node opens");
-        if (error) { CFRelease(error); error = NULL; }
+        ODNodeRef node = open_node(index);
         if (!node) continue;
-        for (unsigned user = 0; user < 3; ++user)
-            user_record(node, names[user], uid + user, gid, user);
+        for (unsigned user = 0; user < 3; ++user) {
+            char home[160];
+            snprintf(home, sizeof(home), "/Users/%s", names[user]);
+            user_record(node, names[user], uid + user, gid, home,
+                user == 2 ? "/usr/bin/false" : "/bin/sh");
+        }
         CFStringRef missing = CFStringCreateWithCString(NULL, names[3], kCFStringEncodingUTF8);
         account_check(missing != NULL, "the absent account name converts to a framework string");
         if (missing) {
