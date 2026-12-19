@@ -53,7 +53,9 @@ class ForkTest(unittest.TestCase):
             'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1', 'PAM_PTY_SESSION_OK',
             'FORK_ATTRIBUTES_OK', 'FORK_FILE_IDENTITY_OK', 'FORK_GROUPS_NORMAL_OK',
             'FORK_IPC_payload-trailers-timeouts', 'FORK_IPC_cross-process',
-            'FORK_IPC_port-sets', 'FORK_IPC_out-of-line', 'FORK_RESTART_STOPPED']
+            'FORK_IPC_port-sets', 'FORK_IPC_out-of-line',
+            'FORK_PACKAGE_upgrade', 'FORK_SUDO_PACKAGE_upgrade',
+            'FORK_PACKAGE_restore', 'FORK_SUDO_PACKAGE_restore', 'FORK_RESTART_STOPPED']
         rows = ROWS[:-3] + extra + ROWS[-3:]
         self.assertEqual(validate(BOOT, serial(rows), DIGEST, prefix=True), list(range(101, 133)))
         preserved = serial(rows).replace(b'FORK_PAM_SERVICE_installed', b'FORK_PAM_SERVICE_preserved')
@@ -65,6 +67,8 @@ class ForkTest(unittest.TestCase):
                          ('FORK_DIRECT_signal', 'FORK_DIRECT_exit'),
                          ('FORK_DIRECT_pty_exit', 'FORK_DIRECT_pty'),
                          ('FORK_LINKED_explicit', 'FORK_LINKED_automatic'),
+                         ('FORK_PACKAGE_upgrade', 'FORK_PACKAGE_restore'),
+                         ('FORK_SUDO_PACKAGE_restore', 'FORK_SUDO_PACKAGE_upgrade'),
                          ('FORK_PACKAGE_verify', 'FORK_PACKAGE_prepare')):
             with self.subTest(old=old), self.assertRaises(ValueError):
                 validate(BOOT, serial(rows).replace(old.encode(), new.encode()), DIGEST, prefix=True)

@@ -171,6 +171,13 @@ for phase in prepare verify; do
         check_probe IPC_port-sets PASS mach-portsets
         check_probe IPC_out-of-line 'PASS: mach out-of-line descriptors' mach-ool-descriptors
         test "$failed" = 0
+        # Reinstall the saved v1 archive after v2. Keep both providers unchanged.
+        for action in upgrade restore; do
+            package_check "$action"
+            check_installed_sudo "$action"
+            check_service
+            cmp /usr/libexec/darling/usr/bin/sudo "$DPREFIX/usr/bin/sudo"
+        done
     fi
     cmp /usr/libexec/darling/usr/bin/sudo "$DPREFIX/usr/bin/sudo"
     /usr/bin/timeout -k 5 35 /usr/bin/darling shutdown </dev/null

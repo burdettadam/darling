@@ -4,7 +4,11 @@ set -eu
 umask 022
 d=/opt/cli-install
 phase=$1
-case "$phase" in prepare|verify) ;; *) exit 64 ;; esac
+case "$phase" in
+    prepare|verify|restore) revision=1 ;;
+    upgrade) revision=2 ;;
+    *) exit 64 ;;
+esac
 
 # Build from ordinary-user files and install only into fresh disposable targets.
 install_payload() (
@@ -12,22 +16,31 @@ install_payload() (
     shift 3
     work="$d/$id"
     if [ "$phase" = prepare ]; then
-        mkdir "$work/package" "$target"
+        mkdir "$target"
+    fi
+    if [ "$phase" = prepare ] || [ "$phase" = upgrade ]; then
+        mkdir "$work/package-$revision"
+        printf 'revision %s\n' "$revision" >"$work/revision"
+        set -- "$@" revision
+        count=$((count + 1))
         (cd "$work"; printf '%s\n' "$@" | /usr/bin/cpio -o -H odc) >"$work/archive"
         size=$(/usr/bin/wc -c <"$work/archive")
         echo "package: compress $id"
-        /usr/bin/gzip -c "$work/archive" >"$work/package/Payload"
-        printf '<pkg-info format-version="2" identifier="%s" version="1" install-location="/" auth="none"><payload installKBytes="%s" numberOfFiles="%s"/></pkg-info>\n' "$id" "$(((size + 1023) / 1024))" "$count" >"$work/package/PackageInfo"
+        /usr/bin/gzip -c "$work/archive" >"$work/package-$revision/Payload"
+        printf '<pkg-info format-version="2" identifier="%s" version="%s" install-location="/" auth="none"><payload installKBytes="%s" numberOfFiles="%s"/></pkg-info>\n' "$id" "$revision" "$(((size + 1023) / 1024))" "$count" >"$work/package-$revision/PackageInfo"
         echo "package: create XAR"
-        (cd "$work/package"; /usr/bin/xar -cf "$work/application.pkg" PackageInfo Payload)
-        echo "package: run installer"
-        /usr/sbin/installer -pkg "$work/application.pkg" -target "$target"
+        (cd "$work/package-$revision"; /usr/bin/xar -cf "$work/application-$revision.pkg" PackageInfo Payload)
+    fi
+    if [ "$phase" != verify ]; then
+        echo "package: $phase $id revision $revision"
+        /usr/sbin/installer -pkg "$work/application-$revision.pkg" -target "$target"
     fi
     echo "package: verify receipt for $id"
     /usr/bin/pkgutil --pkg-info "$id" >"$work/receipt"
-    for field in "package-id: $id" "version: 1" "location: $target/"; do
+    for field in "package-id: $id" "version: $revision" "location: $target/"; do
         /usr/bin/grep -Fx "$field" "$work/receipt"
     done
+    printf 'revision %s\n' "$revision" | /usr/bin/cmp - "$target/revision"
 )
 
 object=org.darling.project.cli-install
@@ -37,7 +50,9 @@ if [ "$phase" = prepare ]; then
     /bin/cp /Volumes/SystemRoot/trial/program.o "$d/$object/program.o"
     /bin/cp -R /Volumes/SystemRoot/trial/sudo-upstream "$d/$sudo_id"
 fi
-install_payload "$object" "$d/target" 1 program.o
+case "$phase" in
+    prepare|verify) install_payload "$object" "$d/target" 1 program.o ;;
+esac
 /usr/bin/cmp /Volumes/SystemRoot/trial/program.o "$d/target/program.o"
 install_payload "$sudo_id" /opt/sudo-upstream 7 bin bin/sudo sbin sbin/visudo \
     etc etc/sudoers etc/sudo.conf etc/pam.d etc/pam.d/sudo libexec libexec/sudo \
