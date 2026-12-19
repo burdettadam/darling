@@ -11,6 +11,10 @@ on:
         default: all
         type: choice
         options: [all, returning, user, returning-and-user, parser, version, fork, birth, selected, childexec, refusal]
+      default_fork:
+        description: Run the fork profile with the default CLI fork implementation
+        type: boolean
+        default: false
       generator:
         description: Experimental Ninja qualification or baseline Make
         type: choice
@@ -437,6 +441,8 @@ jobs:
 
       - name: Build ordinary CLI and wait for 32 children in Linux 7.3
         id: ordinary_fork
+        env:
+          DEFAULT_FORK: ${{ github.event_name == 'workflow_dispatch' && inputs.profile == 'fork' && inputs.default_fork }}
         if: matrix.profile == 'fork' || matrix.profile == 'birth'
         timeout-minutes: 55
         run: |

@@ -8,6 +8,13 @@ case "$MANAGED_EXEC_PROFILE" in
     birth) birth=ON ;;
     *) exit 64 ;;
 esac
+case "${DEFAULT_FORK:-false}" in
+    false) fork_options=(-DDARLING_TEST_ORDINARY_FORK_OPERATIONS=ON) ;;
+    true)
+        [[ $MANAGED_EXEC_PROFILE == fork && $GITHUB_EVENT_NAME == workflow_dispatch ]]
+        fork_options=() ;;
+    *) exit 64 ;;
+esac
 test "$(id -u)" != 0
 work="$RUNNER_TEMP/ordinary-fork"
 mkdir -m700 "$work"
@@ -44,12 +51,16 @@ echo "Ordinary CLI generator: $cmake_generator"
 started=$SECONDS
 cmake -S . -B "$build" -G "$cmake_generator" -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
     -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=ON \
-    -DDARLING_TEST_ORDINARY_FORK_OPERATIONS=ON -DDARLING_TEST_FORK_BIRTH:BOOL="$birth" \
+    "${fork_options[@]}" -DDARLING_TEST_FORK_BIRTH:BOOL="$birth" \
     -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DDARLING_NO_CCACHE=ON \
     -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF >"$work/build.log" 2>&1
 grep -Fx 'COMPONENTS:STRING=cli' "$build/CMakeCache.txt"
 grep -Fx 'DARLING_ARCHS:STRING=x86_64' "$build/CMakeCache.txt"
-grep -Fx 'DARLING_TEST_ORDINARY_FORK_OPERATIONS:BOOL=ON' "$build/CMakeCache.txt"
+if [[ ${DEFAULT_FORK:-false} == true ]]; then
+    grep -Fx 'DARLING_TEST_ORDINARY_FORK_OPERATIONS:BOOL=OFF' "$build/CMakeCache.txt"
+else
+    grep -Fx 'DARLING_TEST_ORDINARY_FORK_OPERATIONS:BOOL=ON' "$build/CMakeCache.txt"
+fi
 grep -Fx "DARLING_TEST_FORK_BIRTH:BOOL=$birth" "$build/CMakeCache.txt"
 grep -Fx 'DARLING_COMPOSEFS_INSTALLATION_ROOT:PATH=' "$build/CMakeCache.txt"
 grep -Fx 'DARLING_TEST_PUBLIC_PATH_QUERIES:BOOL=OFF' "$build/CMakeCache.txt"

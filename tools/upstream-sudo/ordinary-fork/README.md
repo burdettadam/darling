@@ -7,7 +7,11 @@ the usual CI environment approval. It adds Ubuntu's `busybox-static` and
 `cpio` to the existing managed VM dependencies for a minimal initramfs.
 
 The workflow builds the x86_64 CLI from the checked-out pins with
-`DARLING_TEST_ORDINARY_FORK_OPERATIONS=ON`. It checks the launcher, both
+`DARLING_TEST_ORDINARY_FORK_OPERATIONS=ON` by default. Dispatching only `fork`
+with `default_fork=true` leaves that option unset and requires the normal OFF
+cache value and no operation definition in the compiled objects. The report
+identifies the implementation. Both choices run identical guest checks.
+The workflow checks the launcher, both
 loader installations, Server and guest inputs in a networkless VM.
 The ordinary UID 1000 shell starts four batches of eight children.
 The report requires 32 distinct successful waits, Darling shutdown,

@@ -80,7 +80,8 @@ def kernel_image(work, commands):
     return work / 'linux/boot' / ('vmlinuz-' + vm.RELEASE)
 
 
-def compiled_profile(build, profile):
+def compiled_profile(build, profile, *, default_fork=False):
+    require(not default_fork or profile == 'fork', 'birth requires explicit fork operations')
     # Inspect the CLI objects, excluding host-test and dyld variants of
     # the same sources. A cache option alone cannot establish compilation.
     expected = {'mldr': {'native_fork.c'}, 'darlingserver': {'call.cpp'},
@@ -94,9 +95,12 @@ def compiled_profile(build, profile):
             if name not in names or f'CMakeFiles/{target}.dir/' not in row['output']:
                 continue
             flags = row['command'].split()
-            require(('-DDARLING_TEST_FORK_BIRTH=1' in flags) == (profile == 'birth' and target != 'mldr')
-                    and ('-DDARLING_TEST_ORDINARY_FORK_OPERATIONS=1' in flags) == (target == 'emulation'),
-                    'unexpected fork options for ' + name)
+            for option, enabled in (
+                    ('DARLING_TEST_FORK_BIRTH', profile == 'birth' and target != 'mldr'),
+                    ('DARLING_TEST_ORDINARY_FORK_OPERATIONS', target == 'emulation' and not default_fork)):
+                definitions = [flag for flag in flags if flag.split('=')[0] == '-D' + option]
+                require(definitions == (['-D' + option + '=1'] if enabled else []),
+                        'unexpected ' + option + ' for ' + name)
             require(name not in objects, 'duplicate fork object for ' + name)
             objects[name] = vm.file_digest(build / row['output'])
     require(set(objects) == set.union(*expected.values()), 'missing ordinary fork object')
@@ -127,7 +131,11 @@ def main():
         for name in ('HEAD', 'HEAD:src/external/xnu', 'HEAD:src/external/darlingserver'):
             report[name] = subprocess.check_output(['git', 'rev-parse', name], text=True).strip()
         require(report['HEAD'] == os.environ['GITHUB_SHA'], 'checkout changed')
-        report['objects'] = compiled_profile(work / 'build', profile)
+        selection = os.environ.get('DEFAULT_FORK', 'false')
+        require(selection == 'false' or (selection == 'true' and profile == 'fork' and
+                os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'), 'unexpected fork selection')
+        report['objects'] = compiled_profile(work / 'build', profile, default_fork=selection == 'true')
+        report['fork_implementation'] = 'cli-default' if selection == 'true' else 'operation'
         kernel = kernel_image(work, commands)
         images = stage(work, commands, profile)
         report.update(kernel_sha256=vm.file_digest(kernel), images_sha256=images,

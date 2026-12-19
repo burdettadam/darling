@@ -144,6 +144,16 @@ class ForkTest(unittest.TestCase):
                     rows.append({'file': name, 'output': str(path.relative_to(build).as_posix()), 'command': flags})
                 commands.write_text(json.dumps(rows))
                 self.assertEqual(len(api['compiled_profile'](build, profile)), len(sources))
+                with self.assertRaises(ValueError):
+                    api['compiled_profile'](build, profile, default_fork=True)
+                if profile == 'fork':
+                    plain = [dict(row, command='') for row in rows]
+                    commands.write_text(json.dumps(plain))
+                    self.assertEqual(len(api['compiled_profile'](build, profile, default_fork=True)), len(sources))
+                    plain[1]['command'] = '-DDARLING_TEST_ORDINARY_FORK_OPERATIONS=0'
+                    commands.write_text(json.dumps(plain))
+                    with self.assertRaises(ValueError):
+                        api['compiled_profile'](build, profile, default_fork=True)
                 rows[1]['command'] = ''
                 commands.write_text(json.dumps(rows))
                 with self.assertRaises(ValueError):
@@ -155,6 +165,8 @@ class ForkTest(unittest.TestCase):
         self.assertEqual(workflow.count("        if: matrix.profile != 'fork' && matrix.profile != 'birth'\n"), 3)
         self.assertIn("        if: always() && matrix.profile != 'fork' && matrix.profile != 'birth'", workflow)
         self.assertIn('bash tools/upstream-sudo/ordinary-fork/build.sh', workflow)
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.profile == 'fork' && inputs.default_fork", workflow)
+        self.assertIn('DARLING_TEST_ORDINARY_FORK_OPERATIONS:BOOL=OFF', (HERE / 'build.sh').read_text())
         build = (HERE / 'build.sh').read_text()
         for marker in ('fork) birth=OFF ;;', 'birth) birth=ON ;;', 'DARLING_TEST_FORK_BIRTH:BOOL="$birth"',
                        'DARLING_COMPOSEFS_INSTALLATION_ROOT:PATH=', 'DARLING_TEST_PUBLIC_PATH_QUERIES:BOOL=OFF',
