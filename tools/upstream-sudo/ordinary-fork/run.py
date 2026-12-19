@@ -36,6 +36,7 @@ def validate(boot, serial, images, *, prefix=False):
             'FORK_DIRECT_pty', 'FORK_DIRECT_pty_exit',
             'FORK_DIRECTORY checks=21 failures=0', 'FORK_PAM_ACCOUNT checks=18 failures=0',
             'FORK_POLICY_DEPENDENCIES', 'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
+            'FORK_TOOL_cvtsudoers', 'FORK_TOOL_sudoreplay', 'FORK_TOOL_sudo_logsrvd', 'FORK_TOOL_sudo_sendlog',
             'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1', 'PAM_PTY_SESSION_OK',
             'FORK_ATTRIBUTES_OK', 'FORK_FILE_IDENTITY_OK', 'FORK_OFD_LOCKS_OK', 'FORK_GROUPS_NORMAL_OK',
             *('FORK_IPC_' + case for case in IPC_CASES),
@@ -45,7 +46,7 @@ def validate(boot, serial, images, *, prefix=False):
         observed_prefix = rows[35:-2]
         mismatch = next((expected.split(' ', 1)[0] for index, expected in enumerate(expected_prefix)
                          if index >= len(observed_prefix) or observed_prefix[index] != expected), 'record count')
-        require(len(rows) == 77 and observed_prefix == expected_prefix,
+        require(len(rows) == 37 + len(expected_prefix) and observed_prefix == expected_prefix,
                 'missing or incorrect prefix restart, policy or refusal result: ' + mismatch)
         rows = rows[:36] + rows[-2:]
     require(len(rows) == 38 and rows[:3] == [
@@ -166,6 +167,7 @@ def main():
                           ordinary_pty_accounting=True, authentication_qualified=False,
                           package_receipt_after_restart=True,
                           isolated_sudo_package_after_restart=True, normal_path_qualified=False,
+                          isolated_tool_versions='1.9.17p2', isolated_package_links_verified=True,
                           isolated_package_revisions=[1, 2, 1], isolated_package_removed=True,
                           linked_sysroots=['automatic', 'explicit'],
                           object_sha256=vm.file_digest(work / 'stage/trial/program.o'),

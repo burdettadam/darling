@@ -18,6 +18,10 @@ The report requires 32 distinct successful waits, Darling shutdown,
 guest power-off and QEMU reaping. The fork profile also builds unchanged
 upstream sudo in the isolated layout. It checks ordinary ownership across a
 prefix restart, valid and invalid visudo input, and the non-setuid refusal.
+The disposable package includes all six upstream executables, the utility
+library, the policy plugin and the relative sudoedit and library symlinks.
+After restart cvtsudoers, sudoreplay, sudo_logsrvd and sudo_sendlog must each
+report the pinned version with -V. No log service is started.
 After restart the same ordinary user runs the file identity contract under
 `/opt`, including descriptor lifetime through unlink and pathname reuse.
 The shared probe runner requires both successful exit and the exact result.

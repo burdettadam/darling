@@ -38,7 +38,10 @@ check_installed_sudo() {
         test -d "$DPREFIX$app/$dir"
         test ! -L "$DPREFIX$app/$dir"
     done
-    for file in bin/sudo sbin/visudo libexec/sudo/libsudo_util.0.dylib libexec/sudo/sudoers.so etc/sudoers etc/sudo.conf etc/pam.d/sudo; do
+    test "$(readlink "$DPREFIX$app/bin/sudoedit")" = sudo
+    test "$(readlink "$DPREFIX$app/libexec/sudo/libsudo_util.dylib")" = libsudo_util.0.dylib
+    for file in bin/sudo bin/cvtsudoers bin/sudoreplay sbin/visudo sbin/sudo_logsrvd sbin/sudo_sendlog \
+            libexec/sudo/libsudo_util.0.dylib libexec/sudo/sudoers.so etc/sudoers etc/sudo.conf etc/pam.d/sudo; do
         path="$DPREFIX$app/$file"
         test -f "$path"
         test ! -L "$path"
@@ -143,6 +146,20 @@ for phase in prepare verify; do
             grep -qxF "sudo: $app/bin/sudo must be owned by uid 0 and have the setuid bit set" "$HOME/version.log" ||
             { cat "$HOME/version.log"; exit 1; }
         echo FORK_SUDO_REFUSED
+        # Only query the version. Never start a service or connect to a log server.
+        failed_tool=0
+        for tool in bin/cvtsudoers bin/sudoreplay sbin/sudo_logsrvd sbin/sudo_sendlog; do
+            name=${tool##*/}
+            if guest "$app/$tool" -V >"$HOME/$name.log" 2>&1 &&
+                grep -qxF "$name version 1.9.17p2" "$HOME/$name.log"; then
+                echo "FORK_TOOL_$name"
+            else
+                echo "FAIL: $name version"
+                cat "$HOME/$name.log"
+                failed_tool=1
+            fi
+        done
+        test "$failed_tool" = 0
         check_service
         guest /opt/pam-tty >"$HOME/pty.log" 2>&1 || { cat "$HOME/pty.log"; exit 1; }
         grep -Fx 'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1' "$HOME/pty.log"
