@@ -1,12 +1,13 @@
 # Guest XAR reader experiment
 
-This opt-in target compiles upstream libarchive 3.8.11 into a separate Mach-O
-test executable with guest Expat and zlib. It leaves the SDK, installed
-libarchive.2.dylib, command-line tools and installer unchanged. It does
-not test dylib compatibility, receipts, package trust or installation.
+The opt-in build compiles libarchive 3.8.11 with a small mode-presence
+patch, guest Expat and zlib. It produces a Mach-O format probe, a Reader
+test and a separate installer. The SDK, installed libarchive.2.dylib and
+default installer stay unchanged. These checks cover package reading and
+installation. Dylib compatibility and package trust remain separate work.
 
 Use a configured Darling build with the system and CLI components, guest
-executables, initialized submodules, Git and tar. From the Darling root,
+executables, initialized submodules, Git, tar and patch. From the Darling root,
 with a separate writable directory available next to the checkout, run
 
 ```sh
@@ -94,9 +95,23 @@ parse the table of contents again.
 
 The large fixture orders metadata after the payload in the XAR heap. Tests
 exercise backward seeks, independent reader lifetimes, case-insensitive
-lookup, short final reads, full rereads and truncated input. The original
-installer uses 0644 when permissions are absent. libarchive reports 0777
-both for missing permissions and explicit 0777, so this candidate falls
-back for either. Resolve that ambiguity before replacing the default
-backend. Package signature policy, scripts, upgrades and distribution
-packages are outside this fixture's coverage.
+lookup, short final reads, full rereads and truncated input. The large fixture also distinguishes
+absent permissions from explicit 0000, 0640 and 0777 values.
+
+## Mode presence and regression coverage
+
+The public libarchive API reports 0777 for both missing and explicit 0777
+modes. The pinned reader already recognizes the distinction while parsing.
+`mode.patch` retains its HAS_MODE flag on the current reader before the
+entry metadata is freed. The adapter queries the flag only after reading
+a matching header. An omitted mode leaves the installer free to choose its
+0644 default. This private accessor is confined to the candidate build.
+The workflow patches a disposable host checkout and CMake patches a fresh
+export in the build tree. Updating the pin requires checking this patch.
+
+The fork workflow builds fixtures on Linux with bsdtar from libarchive-tools.
+It runs the unchanged `tests/installer.sh` in a separate guest prefix.
+`run-suite.sh` places a copy of the candidate named `pkgutil` first on
+PATH so the installer and receipt queries share the test receipt database.
+The suite chooses the appropriate Distribution checks for the JavaScriptCore
+availability it observes. The CLI build alone cannot qualify both paths.

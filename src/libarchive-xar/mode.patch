@@ -18,7 +18,7 @@
 +}
 +
 +/* Private to the Darling candidate, immediately after a successful header. */
-+__LA_DECL int darling_xar_has_mode(struct archive *);
++__attribute__((visibility("default"))) int darling_xar_has_mode(struct archive *);
 +int
 +darling_xar_has_mode(struct archive *input)
 +{
