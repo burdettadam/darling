@@ -158,6 +158,9 @@ def main():
         raw = vm.read_file(serial, vm.shared.MAX_SERIAL)
         if os.environ.get('GITHUB_REF') == 'refs/heads/work/libarchive-3.8.11-xar-qualification':
             require(b'XAR_CANDIDATE_ROUNDTRIP_OK' in raw.splitlines(), 'missing XAR round trip')
+            for package in (b'org.darling.project.cli-install', b'org.darling.project.sudo-ordinary'):
+                require(raw.splitlines().count(b'XAR_NATIVE_MATCH ' + package) == 1,
+                        'missing native package comparison')
             report['archive_candidate_sha256'] = vm.file_digest(work / 'stage/trial/xar-roundtrip')
             print('XAR_CANDIDATE_ROUNDTRIP_OK')
         report['serial_sha256'] = vm.sha256(raw)

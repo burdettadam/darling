@@ -20,6 +20,10 @@ install_payload() (
         printf '<pkg-info format-version="2" identifier="%s" version="1" install-location="/" auth="none"><payload installKBytes="%s" numberOfFiles="%s"/></pkg-info>\n' "$id" "$(((size + 1023) / 1024))" "$count" >"$work/package/PackageInfo"
         echo "package: create XAR"
         (cd "$work/package"; /usr/bin/xar -cf "$work/application.pkg" PackageInfo Payload)
+        if [ -f /Volumes/SystemRoot/trial/xar-roundtrip ]; then
+            (cd "$work/package"; /Volumes/SystemRoot/trial/xar-roundtrip "$work/application.pkg")
+            echo "XAR_NATIVE_MATCH $id"
+        fi
         echo "package: run installer"
         /usr/sbin/installer -pkg "$work/application.pkg" -target "$target"
     fi

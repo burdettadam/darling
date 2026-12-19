@@ -68,11 +68,59 @@ done:
     return ok;
 }
 
-int main(void)
+/* Compare the native xar output with the original files, without extracting. */
+static int compare_package(const char *path)
+{
+    struct archive *r = archive_read_new();
+    struct archive_entry *entry;
+    FILE *source = NULL;
+    int ok = 0, status, seen = 0;
+    CHECK(r && archive_read_support_format_xar(r) == ARCHIVE_OK);
+    CHECK(archive_read_open_filename(r, path, 65536) == ARCHIVE_OK);
+    while ((status = archive_read_next_header(r, &entry)) == ARCHIVE_OK) {
+        const char *name = archive_entry_pathname(entry);
+        CHECK(name && archive_entry_filetype(entry) == AE_IFREG);
+        int bit = !strcmp(name, "PackageInfo") ? 1 : !strcmp(name, "Payload") ? 2 : 0;
+        CHECK(bit && !(seen & bit));
+        source = fopen(bit == 1 ? "PackageInfo" : "Payload", "rb");
+        CHECK(source);
+        const void *block;
+        size_t size;
+        la_int64_t offset, total = 0;
+        int rc;
+        while ((rc = archive_read_data_block(r, &block, &size, &offset)) == ARCHIVE_OK) {
+            CHECK(offset == total && size > 0);
+            const unsigned char *bytes = block;
+            while (size) {
+                unsigned char original[8192];
+                size_t n = size < sizeof(original) ? size : sizeof(original);
+                CHECK(fread(original, 1, n, source) == n && !memcmp(bytes, original, n));
+                total += n;
+                bytes += n;
+                size -= n;
+            }
+        }
+        CHECK(rc == ARCHIVE_EOF && total == archive_entry_size(entry));
+        CHECK(fgetc(source) == EOF && !ferror(source));
+        fclose(source);
+        source = NULL;
+        seen |= bit;
+    }
+    CHECK(status == ARCHIVE_EOF && seen == 3 && archive_read_close(r) == ARCHIVE_OK);
+    ok = 1;
+done:
+    if (source) fclose(source);
+    if (r) archive_read_free(r);
+    return ok;
+}
+
+int main(int argc, char **argv)
 {
     printf("%s\n", archive_version_string());
 #ifdef DARLING_ARCHIVE_CANDIDATE
     if (archive_version_number() != 3008011) return 1;
 #endif
+    if (argc == 2) return !compare_package(argv[1]);
+    if (argc != 1) return 2;
     return !(roundtrip("none") && roundtrip("gzip") && roundtrip("bzip2"));
 }

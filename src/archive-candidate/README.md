@@ -30,3 +30,9 @@ See [COPYING](https://github.com/libarchive/libarchive/blob/03036ffa409a2aa1c5bb
 for the BSD license, individual file terms and copyright notices. Retain
 the applicable notices if distributing compiled artifacts. No upstream
 source is vendored here.
+
+On the qualification branch, the fork VM also runs the executable from
+each package source directory with the native XAR path as its argument.
+It requires exactly one PackageInfo and one Payload, and compares each
+entry with its source file in bounded blocks before installation. The VM
+report requires separate matches for the object and sudo fixtures.
