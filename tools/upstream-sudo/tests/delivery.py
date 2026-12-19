@@ -164,6 +164,9 @@ class ImageMetadata(unittest.TestCase):
 
 
 class Delivery(unittest.TestCase):
+    tools = ('usr/bin/cvtsudoers', 'usr/bin/sudoreplay', 'usr/sbin/sudo_logsrvd', 'usr/sbin/sudo_sendlog')
+    library = 'usr/libexec/sudo/libsudo_util.0.dylib'
+
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix='delivery-test-')
         self.addCleanup(temporary.cleanup)
@@ -179,6 +182,11 @@ class Delivery(unittest.TestCase):
         (self.stage / 'usr/bin/sudo').chmod(0o4755)
         (self.stage / 'usr/bin/sudoedit').symlink_to('sudo')
         (self.stage / 'usr/sbin/visudo').chmod(0o755)
+        for name in self.tools:
+            self.write(self.stage, name, image('/usr/lib/libSystem.B.dylib'), 0o755)
+        self.write(self.stage, self.library, image('/usr/lib/libSystem.B.dylib', kind=6,
+                                                  install_name='/' + self.library), 0o755)
+        (self.stage / 'usr/libexec/sudo/libsudo_util.dylib').symlink_to('libsudo_util.0.dylib')
         for name in ('etc/sudoers', 'etc/sudoers.dist'):
             self.write(self.stage, name, b'fixture policy\n', 0o440)
         directory = self.stage / 'etc/sudoers.d'
@@ -224,7 +232,7 @@ class Delivery(unittest.TestCase):
         path.chmod(mode)
         return path
 
-    def receipt(self, extra_images=(), *, include_plugin=True):
+    def receipt(self, extra_images=(), *, include_plugin=True, omit=None):
         try:
             policy = pam_policy.expected_receipt(self.build / 'config.h')
         except ValueError:
@@ -234,7 +242,8 @@ class Delivery(unittest.TestCase):
         if include_plugin:
             extra_images = (*extra_images, 'usr/libexec/sudo/sudoers.so')
         images = [{'path': name, 'sha256': delivery.digest(self.stage / name)}
-                  for name in ('usr/bin/sudo', 'usr/sbin/visudo', *extra_images)]
+                  for name in ('usr/bin/sudo', 'usr/sbin/visudo', *self.tools, self.library, *extra_images)
+                  if name != omit]
         (self.build / 'signing-manifest.json').write_text(json.dumps({'images': images}))
         # Use the real receipt producer without building or running a guest image.
         marker = """python3 - "$BUILD_DIR" "$SUDO_LAYOUT" "$STAGE_DIR" <<'PY'\n"""
@@ -253,7 +262,8 @@ class Delivery(unittest.TestCase):
         self.assertEqual(set(result['dependencies']), {'/usr/bin/sudo', '/usr/sbin/visudo',
                                                        '/usr/libexec/sudo/sudoers.so', '/usr/lib/libpam.2.dylib',
                                                        '/usr/lib/libSystem.B.dylib', '/usr/lib/dyld'} |
-                         {row[2] for row in pam_policy.STACK})
+                         {row[2] for row in pam_policy.STACK} |
+                         {'/' + name for name in (*self.tools, self.library)})
         self.assertEqual(result['dependencies']['/usr/bin/sudo']['dylinker'], '/usr/lib/dyld')
         loader = result['dependencies']['/usr/lib/dyld']
         self.assertEqual(loader['dylinker_id'], '/usr/lib/dyld')
@@ -288,17 +298,27 @@ class Delivery(unittest.TestCase):
                 self.assertIn(f'Unexpected staged mode for /{name}: 555', self.inspect()['blockers'])
                 path.chmod(0o644)
 
+    def test_system_delivery_requires_all_ordinary_images_even_when_unstaged(self):
+        for name in (*self.tools, self.library):
+            with self.subTest(name=name):
+                path = self.stage / name
+                path.rename(self.root / 'omitted')
+                self.receipt(omit=name)
+                with self.assertRaisesRegex(ValueError, 'Signing receipt lacks required images: ' + name):
+                    self.inspect()
+                (self.root / 'omitted').rename(path)
+
+    def test_signed_utility_library_must_match_the_system_install_name_and_type(self):
+        for kind, install_name in ((6, '/opt/sudo-upstream/libexec/sudo/libsudo_util.0.dylib'), (8, None)):
+            with self.subTest(kind=kind):
+                self.write(self.stage, self.library, image(kind=kind, install_name=install_name), 0o755)
+                self.receipt()
+                self.assertIn('Unexpected guest image type or install name: /' + self.library,
+                              self.inspect()['blockers'])
+
     def test_signed_runtime_tools_and_library_require_executable_modes(self):
-        tools = ('usr/bin/cvtsudoers', 'usr/bin/sudoreplay', 'usr/sbin/sudo_logsrvd',
-                 'usr/sbin/sudo_sendlog')
-        library = 'usr/libexec/sudo/libsudo_util.0.dylib'
-        for name in tools:
-            self.write(self.stage, name, image('/usr/lib/libSystem.B.dylib'), 0o755)
-        self.write(self.stage, library, image('/usr/lib/libSystem.B.dylib', kind=6), 0o755)
-        (self.stage / 'usr/libexec/sudo/libsudo_util.dylib').symlink_to('libsudo_util.0.dylib')
-        self.receipt((*tools, library))
         self.assertEqual(self.inspect()['blockers'], [])
-        for name in (*tools, library):
+        for name in (*self.tools, self.library):
             with self.subTest(name=name):
                 path = self.stage / name
                 path.chmod(0o644)
@@ -306,9 +326,7 @@ class Delivery(unittest.TestCase):
                 path.chmod(0o755)
 
     def test_stage_aliases_must_match_the_installed_relative_targets(self):
-        library = 'usr/libexec/sudo/libsudo_util.0.dylib'
-        self.write(self.stage, library, image('/usr/lib/libSystem.B.dylib', kind=6), 0o755)
-        self.receipt([library])
+        (self.stage / 'usr/libexec/sudo/libsudo_util.dylib').unlink()
         self.write(self.stage, 'usr/share/man/man8/sudo.8', b'manual')
         (self.stage / 'usr/bin/sudoedit').unlink()
         for name, target in (('usr/bin/sudoedit', 'sudo'),

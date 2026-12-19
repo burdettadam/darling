@@ -27,7 +27,10 @@ from manifest import GUEST_LIBRARIES, SHELLSPAWN_PLIST, STARTUP_LIBRARIES, check
 
 
 POLICY_PLUGIN = '/usr/libexec/sudo/sudoers.so'
-REQUIRED_IMAGES = ('usr/bin/sudo', 'usr/sbin/visudo', POLICY_PLUGIN[1:])
+UTILITY_LIBRARY = '/usr/libexec/sudo/libsudo_util.0.dylib'
+ORDINARY_IMAGES = ('usr/bin/cvtsudoers', 'usr/bin/sudoreplay', 'usr/sbin/visudo',
+                   'usr/sbin/sudo_logsrvd', 'usr/sbin/sudo_sendlog', UTILITY_LIBRARY[1:])
+REQUIRED_IMAGES = ('usr/bin/sudo', *ORDINARY_IMAGES, POLICY_PLUGIN[1:])
 REQUIRED_FILES = (*REQUIRED_IMAGES, 'etc/sudoers', 'etc/sudo.conf')
 DYLIB_COMMANDS = (0xC, 0x80000018, 0x8000001F, 0x80000023)
 LC_LOAD_DYLINKER, LC_ID_DYLINKER = 0xE, 0xF
@@ -260,8 +263,7 @@ def inspect(stage, runtime, build, services):
     # Signing covers image bytes, not the modes or literal link targets
     # declared by darling_runtime_file_metadata.cmake.
     expected_modes = {'usr/bin/sudo': 0o4755, 'etc/sudoers': 0o440}
-    for name in ('usr/bin/cvtsudoers', 'usr/bin/sudoreplay', 'usr/sbin/visudo',
-                 'usr/sbin/sudo_logsrvd', 'usr/sbin/sudo_sendlog', 'usr/libexec/sudo/libsudo_util.0.dylib'):
+    for name in ORDINARY_IMAGES:
         expected_modes[name] = 0o755
     for name in files:
         if name.rpartition('/')[0] == 'usr/libexec/sudo' and name.endswith(('.so', '.la')):
@@ -605,7 +607,7 @@ def inspect_dependencies(roots, names, blockers):
             # sudo loads its policy dynamically, outside the executable's load commands.
             if name == POLICY_PLUGIN and (info['filetype'] != 8 or '/usr/lib/libpam.2.dylib' not in info['loads']):
                 raise ValueError('Expected a PAM-linked sudoers bundle: ' + name)
-            if name in GUEST_LIBRARIES or name in STARTUP_LIBRARIES or name == DYLD:
+            if name in GUEST_LIBRARIES or name in STARTUP_LIBRARIES or name in (DYLD, UTILITY_LIBRARY):
                 check_guest_identity(name, info)
             if name in STARTUP_LIBRARIES:
                 if not path.stat().st_mode & 0o111:
