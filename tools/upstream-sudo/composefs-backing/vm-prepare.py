@@ -27,6 +27,23 @@ shared = load('composefs_shared_vm_prepare', HERE.parent / 'erofs-backing/vm-pre
 require, regular, encoded, digest = shared.require, shared.regular, shared.encoded, shared.digest
 
 
+def matching_initrd_seed(work, value, seed_sha, packages):
+    """Return only the bounded boot archive for an identical package and kernel cohort."""
+    raw = regular(work / 'initrd-seed.json', shared.MAX_SOURCE, contents=True)
+    require(digest(raw) == seed_sha, 'boot archive seed manifest differs')
+    seed = json.loads(raw)
+    require(set(seed) == {'root_commit', 'source_digest', 'kernel', 'packages_sha256', 'initrd'} and
+            all(seed[key] == value[key] for key in ('root_commit', 'source_digest', 'kernel')),
+            'boot archive seed source or kernel differs')
+    previous_packages = regular(work / 'initrd-seed-packages', shared.MAX_SOURCE, contents=True)
+    require(digest(previous_packages) == seed['packages_sha256'], 'seed package inventory differs')
+    if previous_packages != packages:
+        return None
+    image = regular(work / 'initrd-seed-image', 512 * 1024**2, contents=True)
+    require(seed['initrd'] == {'bytes': len(image), 'sha256': digest(image)}, 'seed boot archive differs')
+    return image
+
+
 class Preparation(shared.Preparation):
     """Adapt only the fixed payload, packages and ext4 feature of shared staging."""
     def __init__(self, args, report, value, probe, runtime, consumer, helper,
@@ -62,6 +79,20 @@ class Preparation(shared.Preparation):
             # The compiler and runtime archives can take longer than the
             # indexes on slow mirrors. Keep the outer preparation deadline.
             seconds = max(seconds, 420)
+        elif name == 'dracut' and getattr(self.args, 'initrd_seed_sha256', None):
+            inventories = [row for row in self.report['commands'] if row.get('name') == 'package-inventory']
+            require(len(inventories) == 1 and inventories[0].get('exit_code') == 0,
+                    'current guest package inventory missing')
+            packages = regular(self.work / inventories[0]['log'], shared.MAX_SOURCE, contents=True)
+            require(inventories[0]['sha256'] == digest(packages) and inventories[0]['bytes'] == len(packages),
+                    'current package inventory bytes differ')
+            image = matching_initrd_seed(self.work, self.value, self.args.initrd_seed_sha256, packages)
+            destination = self.inside('boot/initrd.img-' + shared.RELEASE)
+            if image is not None and not destination.exists() and not destination.is_symlink():
+                shared.write_new(destination, image, 0o444)
+                self.report['same_run_initrd_reused'] = True
+                return
+            self.report['same_run_initrd_reused'] = False
         return super().chroot(name, arguments, seconds)
 
     def command(self, name, arguments, seconds):
@@ -302,4 +333,5 @@ if __name__ == '__main__':
     parser.add_argument('--input-sha256', required=True)
     parser.add_argument('--owner-uid', type=int, required=True)
     parser.add_argument('--owner-gid', type=int, required=True)
+    parser.add_argument('--initrd-seed-sha256', help='same-run boot archive manifest digest; fresh package inventory must match')
     raise SystemExit(run(parser.parse_args()))

@@ -503,6 +503,7 @@ class ContractTests(unittest.TestCase):
     def test_managed_exec_apt_update(self):
         prepare = api.load('composefs_prepare_test', HERE / 'vm-prepare.py')
         stage = prepare.Preparation.__new__(prepare.Preparation)
+        stage.args = SimpleNamespace(initrd_seed_sha256=None)
         apt = ['/usr/bin/apt-get', '-o', 'Acquire::AllowInsecureRepositories=false',
                '-o', 'Acquire::Retries=1']
         with patch.object(prepare.shared.Preparation, 'chroot') as chroot:
@@ -882,6 +883,62 @@ class ContractTests(unittest.TestCase):
                      next(line for line in workflow.splitlines() if 'group: managed-exec-validation-' in line)):
             self.assertIn('[ci ordinary-group]', line)
             self.assertIn('[ci selected-group]', line)
+
+    def test_prior_initrd_seed_uses_only_verified_same_run_boot_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            origin, work = root / 'prior', root / 'fresh'
+            origin.mkdir()
+            work.mkdir()
+            before = {'source': '1' * 64}
+            kernel = {'image_sha256': '2' * 64}
+            commit = 'a' * 40
+            packages, image = b'package\t1\n', b'boot archive'
+            source_digest = api.sha256(api.encoded(before))
+            prior = {'status': 'completed', 'root_commit': commit, 'github_run_id': '42',
+                     'github_run_attempt': '1', 'source_stable': True, 'tools_stable': True,
+                     'base_and_boot_artifacts_stable': True, 'expected_kernel': kernel,
+                     'source_digest': source_digest, 'input_sha256': 'b' * 64}
+            log = 'prepare-08-package-inventory.log'
+            prep = {'status': 'passed', 'input_sha256': prior['input_sha256'],
+                    'root_commit': commit, 'source_digest': source_digest,
+                    'artifacts': {'initrd': {'bytes': len(image), 'sha256': api.sha256(image)}},
+                    'commands': [{'name': 'package-inventory', 'exit_code': 0, 'process_reaped': True,
+                                  'log': log, 'bytes': len(packages), 'sha256': api.sha256(packages)}]}
+            (origin / 'report.json').write_text(json.dumps(prior))
+            (origin / 'prepare-report.json').write_text(json.dumps(prep))
+            (origin / log).write_bytes(packages)
+            (origin / 'initrd').write_bytes(image)
+            (origin / 'base.raw').write_bytes(b'never reused')
+            with patch.dict(os.environ, {'GITHUB_RUN_ID': '42', 'GITHUB_RUN_ATTEMPT': '1'}):
+                digest = api.stage_paired_initrd(work, origin, commit, before, kernel)
+                self.assertEqual(digest, api.sha256((work / 'initrd-seed.json').read_bytes()))
+                self.assertEqual({x.name for x in work.iterdir()},
+                                 {'initrd-seed.json', 'initrd-seed-packages', 'initrd-seed-image'})
+                (origin / log).write_bytes(b'changed')
+                with self.assertRaisesRegex(ValueError, 'package inventory bytes differ'):
+                    api.stage_paired_initrd(work, origin, commit, before, kernel)
+
+    def test_initrd_seed_requires_exact_current_guest_packages_and_kernel(self):
+        prepare = api.load('prepare_seed_contract_test', HERE / 'vm-prepare.py')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            image, packages = b'boot archive', b'pkg\t1.0\n'
+            value = {'root_commit': 'a' * 40, 'source_digest': 'b' * 64,
+                     'kernel': {'image_sha256': 'c' * 64}}
+            seed = {**value, 'packages_sha256': api.sha256(packages),
+                    'initrd': {'bytes': len(image), 'sha256': api.sha256(image)}}
+            raw = api.encoded(seed)
+            (root / 'initrd-seed.json').write_bytes(raw)
+            (root / 'initrd-seed-packages').write_bytes(packages)
+            (root / 'initrd-seed-image').write_bytes(image)
+            self.assertEqual(prepare.matching_initrd_seed(root, value, api.sha256(raw), packages), image)
+            self.assertIsNone(prepare.matching_initrd_seed(root, value, api.sha256(raw), b'pkg\t2.0\n'))
+            with self.assertRaisesRegex(ValueError, 'source or kernel differs'):
+                prepare.matching_initrd_seed(root, {**value, 'kernel': {}}, api.sha256(raw), packages)
+            (root / 'initrd-seed-image').write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError, 'boot archive differs'):
+                prepare.matching_initrd_seed(root, value, api.sha256(raw), packages)
 
     def test_shared_helpers_bind_sources_tools_receipts_and_binary_bytes(self):
         with tempfile.TemporaryDirectory() as directory:

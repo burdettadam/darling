@@ -1022,6 +1022,43 @@ def reuse_paired_helpers(work, origin, commit, before, tools, authority):
     return build, value['probe_sha256']
 
 
+def stage_paired_initrd(work, origin, commit, before, kernel):
+    """Stage only a previously generated boot archive and its package inventory."""
+    previous = json.loads(read_file(origin / 'report.json', MAX_SOURCE))
+    preparation = json.loads(read_file(origin / 'prepare-report.json', MAX_SOURCE))
+    require(previous.get('status') == 'completed' and previous.get('root_commit') == commit and
+            previous.get('github_run_id') == os.environ['GITHUB_RUN_ID'] and
+            previous.get('github_run_attempt') == os.environ['GITHUB_RUN_ATTEMPT'] and
+            previous.get('source_stable') is True and previous.get('tools_stable') is True and
+            previous.get('base_and_boot_artifacts_stable') is True and
+            previous.get('expected_kernel') == kernel and
+            previous.get('source_digest') == sha256(encoded(before)) and
+            preparation.get('status') == 'passed' and
+            preparation.get('input_sha256') == previous.get('input_sha256') and
+            preparation.get('root_commit') == commit and
+            preparation.get('source_digest') == previous['source_digest'],
+            'previous boot archive did not complete its same-run bindings')
+    commands = [row for row in preparation['commands'] if row.get('name') == 'package-inventory']
+    require(len(commands) == 1 and commands[0].get('exit_code') == 0 and
+            commands[0].get('process_reaped') is True and
+            re.fullmatch(r'prepare-[0-9]+-package-inventory\.log', commands[0].get('log', '')),
+            'previous package inventory log differs')
+    packages = read_file(origin / commands[0]['log'], MAX_SOURCE)
+    require(commands[0]['sha256'] == sha256(packages) and commands[0]['bytes'] == len(packages),
+            'previous package inventory bytes differ')
+    raw = read_file(origin / 'initrd', 512 * 1024**2)
+    require(preparation['artifacts']['initrd'] == {'bytes': len(raw), 'sha256': sha256(raw)},
+            'previous boot archive differs')
+    seed = {'root_commit': commit, 'source_digest': previous['source_digest'], 'kernel': kernel,
+            'packages_sha256': sha256(packages), 'initrd': preparation['artifacts']['initrd']}
+    for name, data in (('initrd-seed.json', encoded(seed)), ('initrd-seed-packages', packages),
+                       ('initrd-seed-image', raw)):
+        with (work / name).open('xb') as output:
+            output.write(data)
+        (work / name).chmod(0o444)
+    return sha256(encoded(seed))
+
+
 def build_runtime(checkout, work, commands, consumer, server_sources, initial_core, commit, probe,
                   *, selected_fork=False, server_origin=None):
     server_binding = initial_binding = None
@@ -1339,6 +1376,9 @@ def run(args):
         selected_fork = False
         server_origin = getattr(args, 'reuse_server_build', None)
         crate_origin = getattr(args, 'reuse_crate_archives', None)
+        reuse_initrd = getattr(args, 'reuse_prepared_initrd', False)
+        require(not reuse_initrd or (server_origin is not None and initial_mode and authority_mode),
+                'initramfs reuse requires the exact same-run Server origin')
         reuse_helpers = getattr(args, 'reuse_host_helpers', False)
         require(not reuse_helpers or (server_origin is not None and authority_mode and initial_mode),
                 'helper reuse requires validated same-run Server reuse')
@@ -1543,14 +1583,19 @@ def run(args):
         report.update({key: contract[key] for key in ('nonce', 'source_digest', 'probe_sha256',
                       'probe_runtime_sha256', 'payload_sha256', 'build', 'runtime_files')})
         report.update(input_sha256=input_sha, expected_kernel=kernel)
+        seed_args = []
+        if reuse_initrd:
+            seed_args = ['--initrd-seed-sha256', stage_paired_initrd(work, server_origin, commit, before, kernel)]
         commands.run('prepare verity-enabled ext4 VM disk in private namespaces',
             ['/usr/bin/sudo', '-n', '/usr/bin/timeout', '-s', 'KILL', '900', '/usr/bin/unshare',
              '--mount', '--pid', '--fork', '--kill-child=KILL', '--propagation', 'private',
              '/usr/bin/python3', '-I', '-B', str(HERE / 'vm-prepare.py'), '--checkout', str(checkout),
              '--work', str(work), '--input-sha256', input_sha, '--owner-uid', str(uids[0]),
-             '--owner-gid', str(gids[0])], 920, restores_work_owner=True)
+             '--owner-gid', str(gids[0]), *seed_args], 920, restores_work_owner=True)
         preparation = json.loads(read_file(work / 'prepare-report.json'))
         verify_preparation(work, preparation, contract)
+        if reuse_initrd:
+            report['same_run_initrd_reused'] = preparation.get('same_run_initrd_reused') is True
         require(shared.mount_snapshot() == mounts_before, 'VM preparation changed host mounts')
         report['preparation_cleanup_observed'] = True
         commands.run('create disposable VM overlay', ['/usr/bin/qemu-img', 'create', '-f', 'qcow2',
@@ -1640,6 +1685,8 @@ if __name__ == '__main__':
                         help='optional read-only archive cache; fresh signer and checksums still required')
     parser.add_argument('--reuse-server-build', type=Path,
                         help='opt-in exact preceding same-run native Server build for a paired parser VM')
+    parser.add_argument('--reuse-prepared-initrd', action='store_true',
+                        help='reuse a same-run boot archive only if the fresh guest package inventory matches')
     parser.add_argument('--reuse-host-helpers', action='store_true',
                         help='reuse verified probe, mount helper and authority binary from same-run Server origin')
     parser.add_argument('--reuse-crate-archives', type=Path,

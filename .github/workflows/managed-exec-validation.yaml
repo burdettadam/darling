@@ -40,6 +40,10 @@ on:
         description: Experiment with native Server build reuse after successful version VM
         default: false
         type: boolean
+      share_initrd:
+        description: Experiment with same-run initramfs reuse after fresh package inventory verification
+        type: boolean
+        default: false
       share_helpers:
         description: Reuse verified host probe and helper binaries within a paired or related run
         type: boolean
@@ -99,6 +103,7 @@ jobs:
       PAIR_PARSER: ${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && 'true' || 'false' }}
       SHARE_CRATES: ${{ (((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-crates]'))) && 'true' || 'false' }}
       SHARE_NATIVE: ${{ (((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_native) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-native]'))) && 'true' || 'false' }}
+      SHARE_INITRD: ${{ ((github.event_name == 'workflow_dispatch' && inputs.share_initrd) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-initrd]'))) && 'true' || 'false' }}
       SHARE_HELPERS: ${{ (((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_helpers) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-helpers]'))) && 'true' || 'false' }}
       SHARE_UPSTREAM: ${{ ((github.event_name == 'workflow_dispatch' && inputs.share_upstream) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-upstream]'))) && 'true' || 'false' }}
       CORE_GENERATOR: ${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && 'ninja' || 'make' }}
@@ -142,7 +147,7 @@ jobs:
             exit 64
           fi
           if [[ "$SHARE_UPSTREAM" == true && "$PAIR_PARSER" != true ]]; then exit 64; fi
-          if [[ "$SHARE_HELPERS" == true && "$SHARE_NATIVE" != true ]]; then exit 64; fi
+          if [[ ("$SHARE_HELPERS" == true || "$SHARE_INITRD" == true) && "$SHARE_NATIVE" != true ]]; then exit 64; fi
           if [[ ("$SHARE_NATIVE" == true || "$SHARE_CRATES" == true) && "$PAIR_PARSER" != true && "$RELATED_PROFILES" != true ]]; then exit 64; fi
           refresh_index=true
           if ! git lfs version; then
@@ -550,6 +555,9 @@ jobs:
           if [[ "$SHARE_NATIVE" == true && "$VERSION_OUTCOME" == success ]]; then
             native_options=(--reuse-server-build "$RUNNER_TEMP/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
           fi
+          if [[ "$SHARE_INITRD" == true && "$VERSION_OUTCOME" == success ]]; then
+            native_options+=(--reuse-prepared-initrd)
+          fi
           if [[ "$SHARE_HELPERS" == true && "$VERSION_OUTCOME" == success ]]; then
             native_options+=(--reuse-host-helpers)
           fi
@@ -590,6 +598,9 @@ jobs:
           native_options=()
           if [[ "$SHARE_NATIVE" == true && "$PRIMARY_OUTCOME" == success ]]; then
             native_options=(--reuse-server-build "$parent/composefs-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
+          fi
+          if [[ "$SHARE_INITRD" == true && "$PRIMARY_OUTCOME" == success ]]; then
+            native_options+=(--reuse-prepared-initrd)
           fi
           if [[ "$SHARE_HELPERS" == true && "$PRIMARY_OUTCOME" == success ]]; then
             native_options+=(--reuse-host-helpers)
