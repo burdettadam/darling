@@ -861,6 +861,18 @@ class ContractTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         api.reuse_paired_server(root, work, origin, {}, 'a' * 40)
 
+    def test_group_markers_admit_exact_compatible_profiles(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        matrix = next(line for line in workflow.splitlines() if 'profile: ${{ fromJSON' in line)
+        self.assertIn("'[\\\"ordinary\\\",\\\"selected\\\"]'".replace('\\\"', '"'), matrix)
+        self.assertIn("'[\\\"ordinary\\\"]'".replace('\\\"', '"'), matrix)
+        self.assertIn("'[\\\"selected\\\"]'".replace('\\\"', '"'), matrix)
+        for line in (next(line for line in workflow.splitlines() if 'RELATED_PROFILES:' in line),
+                     next(line for line in workflow.splitlines() if 'timeout-minutes: ${{ ((github.event_name' in line),
+                     next(line for line in workflow.splitlines() if 'group: managed-exec-validation-' in line)):
+            self.assertIn('[ci ordinary-group]', line)
+            self.assertIn('[ci selected-group]', line)
+
     def test_shared_helpers_bind_sources_tools_receipts_and_binary_bytes(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
