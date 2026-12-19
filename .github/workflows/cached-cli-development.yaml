@@ -22,6 +22,10 @@ on:
         description: Build candidate sudo dependency closure, test its installation, then finish full build only if needed
         type: boolean
         default: false
+      publish_dependency_image:
+        description: Publish the dependency image cache even for dependency-only feedback
+        type: boolean
+        default: false
       refresh_portable:
         description: Refresh a portable compiler seed older than seven days during a normal full build
         type: boolean
@@ -148,7 +152,8 @@ jobs:
           python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py \
             ContractTests.test_managed_exec_performance_choices_preserve_source_and_cache_boundaries \
             ContractTests.test_cached_cli_ninja_generator_defaults_and_stage_timings_are_reported \
-            ContractTests.test_cached_cli_extended_development_scopes
+            ContractTests.test_cached_cli_extended_development_scopes \
+            ContractTests.test_dependency_only_feedback_restores_without_default_export
           python3 -I -B tools/upstream-sudo/test-ci-target-closure.py
           python3 -I -B tools/upstream-sudo/test-ci-checkout.py
           python3 -I -B tools/upstream-sudo/test-ci-git-seed.py
@@ -228,7 +233,10 @@ jobs:
           push: false
           tags: darling-cached-cli:local
           cache-from: type=gha,scope=burdettie-cli-toolchain-amd64-v1
-          cache-to: ${{ (matrix.source_variant == 'image-export' || (env.BUILD_SCOPE != 'benchmark' && matrix.scope == '')) && 'type=gha,scope=burdettie-cli-toolchain-amd64-v1,mode=min,ignore-error=true' || '' }}
+          # Dependency-only checks can restore or build locally without
+          # publishing a redundant cache. Normal CLI builds still publish
+          # toolchain changes; the explicit comparison arms are unchanged.
+          cache-to: ${{ (matrix.source_variant == 'image-export' || (matrix.scope == '' && env.BUILD_SCOPE != 'benchmark' && (env.BUILD_SCOPE != 'dependencies' || (github.event_name == 'workflow_dispatch' && inputs.publish_dependency_image)))) && 'type=gha,scope=burdettie-cli-toolchain-amd64-v1,mode=min,ignore-error=true' || '' }}
           provenance: false
 
       - name: Record dependency image duration

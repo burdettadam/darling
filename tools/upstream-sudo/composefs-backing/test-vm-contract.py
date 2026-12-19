@@ -1208,6 +1208,14 @@ class ContractTests(unittest.TestCase):
         config[config.index('Unix Makefiles')] = 'Ninja'
         self.assertEqual(config[config.index('-G') + 1], 'Ninja')
 
+    def test_dependency_only_feedback_restores_without_default_export(self):
+        workflow = (HERE.parents[2] / '.github/workflows/cached-cli-development.yaml').read_text()
+        self.assertIn('cache-from: type=gha,scope=burdettie-cli-toolchain-amd64-v1', workflow)
+        self.assertIn("matrix.source_variant == 'image-export'", workflow)
+        self.assertIn("matrix.scope == '' && env.BUILD_SCOPE != 'benchmark' && (env.BUILD_SCOPE != 'dependencies'", workflow)
+        self.assertIn("inputs.publish_dependency_image", workflow)
+        self.assertIn('publish_dependency_image:\n', workflow)
+
     def test_cached_cli_extended_development_scopes(self):
         root = HERE.parents[2]
         workflow = (root / '.github/workflows/cached-cli-development.yaml').read_text()
