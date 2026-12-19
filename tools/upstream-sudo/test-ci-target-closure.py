@@ -1,5 +1,7 @@
 """Local tests for development-only CMake artifact and Ninja timing diagnostics."""
 import importlib.util
+import hashlib
+import shutil
 from pathlib import Path
 import tempfile
 import os
@@ -56,6 +58,50 @@ class GraphTests(unittest.TestCase):
                 self.assertIn('save-key=' + (prefix + '42-2' if bootstrap else 'direct-key'),
                               output.read_text().splitlines())
                 self.assertEqual(exported.read_text(), 'CACHE_MODE=preprocessed\n' if bootstrap else '')
+
+    def test_lfs_seed_verifies_real_object_bytes(self):
+        root = Path(__file__).resolve().parent
+        spec = importlib.util.spec_from_file_location('ci_lfs', root / 'ci-lfs-objects.py')
+        lfs = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(lfs)
+        with tempfile.TemporaryDirectory() as directory:
+            objects = Path(directory) / 'objects'
+            objects.mkdir()
+            self.assertEqual(lfs.verify(objects), (0, 0))
+            data = b'actual LFS content'
+            oid = hashlib.sha256(data).hexdigest()
+            blob = objects / oid[:2] / oid[2:4] / oid
+            blob.parent.mkdir(parents=True)
+            blob.write_bytes(data)
+            self.assertEqual(lfs.verify(objects), (1, len(data)))
+            blob.write_bytes(b'corrupt')
+            with self.assertRaisesRegex(ValueError, 'hash mismatch'):
+                lfs.verify(objects)
+            blob.unlink()
+            blob.symlink_to('/dev/null')
+            with self.assertRaisesRegex(ValueError, 'Symlink'):
+                lfs.verify(objects)
+
+    @unittest.skipUnless(shutil.which('cmake') and shutil.which('ninja'), 'CMake/Ninja not installed')
+    def test_link_pool_survives_dependency_global_override(self):
+        helper = Path(__file__).resolve().with_name('ci-link-pool.cmake')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'CMakeLists.txt').write_text(
+                'cmake_minimum_required(VERSION 3.24)\nproject(test C)\n'
+                'set_property(GLOBAL PROPERTY JOB_POOLS dependency_pool=1)\n'
+                'add_executable(test main.c)\n')
+            (root / 'main.c').write_text('int main(void) { return 0; }\n')
+            build = root / 'build'
+            subprocess.run(['cmake', '-S', str(root), '-B', str(build), '-G', 'Ninja',
+                            '-DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=' + str(helper),
+                            '-DBURDETTIE_CI_LINK_JOBS=2', '-DCMAKE_JOB_POOL_LINK=ci_link'],
+                           check=True, capture_output=True)
+            pools = (build / 'CMakeFiles/rules.ninja').read_text()
+            self.assertIn('pool dependency_pool', pools)
+            self.assertIn('pool ci_link', pools)
+            self.assertIn('pool = ci_link', (build / 'build.ninja').read_text())
+            subprocess.run(['cmake', '--build', str(build)], check=True, capture_output=True)
 
     def test_exact_artifact_candidates_keep_ambiguity_and_missing(self):
         details = {'a': {'artifacts': [{'path': 'a/libpam.2.dylib'}]},

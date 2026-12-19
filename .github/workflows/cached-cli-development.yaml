@@ -109,7 +109,7 @@ jobs:
       FEEDBACK_TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.feedback_target || 'loader' }}
       SOURCE_BATCH: ${{ github.event_name == 'workflow_dispatch' && inputs.source_batch || '6' }}
     concurrency:
-      group: cached-cli-${{ github.ref }}-${{ matrix.generator || 'selected' }}-${{ matrix.variant }}
+      group: cached-cli-${{ github.ref }}-${{ matrix.generator || 'selected' }}-${{ matrix.variant }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]')) && '-source' || '' }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -296,6 +296,7 @@ jobs:
             cache="$RUNNER_TEMP/cli-lfs-cache"
             [[ -z "$(find "$cache" -type l -print -quit)" ]]
             [[ "$(du -sk "$cache" | cut -f1)" -le 131072 ]]
+            python3 -I -B tools/upstream-sudo/ci-lfs-objects.py "$cache/objects"
             export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=lfs.storage GIT_CONFIG_VALUE_0="$cache"
           fi
           # Defer LFS materialization until all pinned Git trees are present.
@@ -319,8 +320,9 @@ jobs:
           git lfs pull
           bash tools/upstream-sudo/pull-submodule-lfs.sh
           if [[ "$LFS_CACHE" == true ]]; then
-            git lfs fsck --objects HEAD
-            git submodule foreach --recursive 'git lfs fsck --objects HEAD'
+            # SHA-256-check the actual object store; the repository also contains
+            # literal pointer examples that are not filter=lfs tracked objects.
+            python3 -I -B tools/upstream-sudo/ci-lfs-objects.py "$cache/objects"
           fi
           lfs_seconds=$((SECONDS - lfs_started))
           printf 'LFS materialization seconds: %s\n' "$lfs_seconds"
@@ -493,7 +495,8 @@ jobs:
               config[config.index('Unix Makefiles')] = 'Ninja'
               link_jobs = os.environ['LINK_JOBS']
               if link_jobs != '0':
-                  config.extend(['-DCMAKE_JOB_POOLS=ci_link=' + link_jobs, '-DCMAKE_JOB_POOL_LINK=ci_link'])
+                  config.extend(['-DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=/src/tools/upstream-sudo/ci-link-pool.cmake',
+                                 '-DBURDETTIE_CI_LINK_JOBS=' + link_jobs, '-DCMAKE_JOB_POOL_LINK=ci_link'])
           assert config.count('-DDARLING_NO_CCACHE=ON') == 1
           scope = os.environ['BUILD_SCOPE']
           assert scope in ('build', 'loader', 'sudo-pair', 'dependencies', 'benchmark', 'profile')
@@ -676,7 +679,7 @@ jobs:
                   -R "^darlingserver_${topic}$"
               done
               post_seconds=$((SECONDS - started))
-              printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$BUILD_JOBS" "$LINK_JOBS" "$configure_seconds" "$build_seconds" "$post_seconds" "$hits" "$misses" >> /work/parallel-tune.tsv
+              printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$BUILD_JOBS" "$LINK_JOBS" "$configure_seconds" "$build_seconds" "$post_seconds" "$hits" "$misses" | tee -a /work/parallel-tune.tsv
             }
             for jobs in 4 6 8; do tune_arm "$jobs" 0; done
             winner=$(awk 'NR > 1 { total=$3+$4+$5; if (NR==2 || total<best) {best=total; jobs=$1} } END {print jobs}' /work/parallel-tune.tsv)
@@ -694,6 +697,11 @@ jobs:
             git diff --cached --exit-code
             {
               echo '### Configured target closure (investigation only)'
+              printf 'Git checkout seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/git-checkout-seconds")"
+              printf 'LFS materialization seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/lfs-seconds")"
+              printf 'Source preparation seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/source-total-seconds")"
+              printf 'Git seed matched key: %s\n' '${{ steps.git_seed.outputs.cache-matched-key }}'
+              printf 'LFS seed matched key: %s\n' '${{ steps.lfs_objects.outputs.cache-matched-key }}'
               printf 'CMake configure seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/configure-seconds")"
               echo '~~~'
               cat "$RUNNER_TEMP/cached-cli-build/target-closure.txt"
