@@ -1054,6 +1054,22 @@ class ContractTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'binary differs'):
                     api.reuse_paired_helpers(fresh, origin, 'a' * 40, before, tools, authority)
 
+    def test_validated_user_host_parallelism_and_development_retry_defaults(self):
+        root = HERE.parents[2]
+        managed = (root / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        cached = (root / '.github/workflows/cached-cli-development.yaml').read_text()
+        for name in ('PARALLEL_HOST_CHECKS', 'PREFETCH_ARCHIVES'):
+            line = next(row for row in managed.splitlines() if row.startswith('      ' + name + ':'))
+            self.assertIn("matrix.profile == 'user'", line)
+        retry = next(row for row in managed.splitlines() if row.startswith('      CI_SOURCE_FIRST_TIMEOUT:'))
+        self.assertIn("inputs.fast_source_retry", retry)
+        self.assertIn("&& '55' || '150'", retry)
+        retry = next(row for row in cached.splitlines() if row.startswith('      CI_SOURCE_FIRST_TIMEOUT:'))
+        self.assertIn("matrix.source_variant == 'retry-55'", retry)
+        self.assertIn("matrix.scope != '' && '150'", retry)
+        self.assertIn("inputs.source_first_timeout", retry)
+        self.assertTrue(retry.endswith("|| '55' }}"))
+
     def test_validated_version_parser_pair_reuses_only_proven_inputs(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
         scoped = "inputs.profile == 'version' && inputs.pair_parser"

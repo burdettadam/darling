@@ -70,6 +70,11 @@ on:
         type: choice
         default: loader
         options: [loader, server, pam, installer, sudo-closure]
+      source_first_timeout:
+        description: First pinned Git attempt in seconds; retries keep the full 150-second deadline
+        type: choice
+        default: '55'
+        options: ['55', '150']
       source_batch:
         description: Submodule checkout paths per worker batch
         type: choice
@@ -127,7 +132,7 @@ jobs:
       BUILD_GENERATOR: ${{ matrix.generator || (github.event_name == 'workflow_dispatch' && inputs.generator == 'make' && 'make') || 'ninja' }}
       BUILD_VARIANT: ${{ matrix.variant }}
       CLOSURE_STAGE: ${{ (matrix.source_variant == 'closure-stage' || (github.event_name == 'workflow_dispatch' && inputs.closure_stage) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci closure-stage]'))) && 'true' || 'false' }}
-      CI_SOURCE_FIRST_TIMEOUT: ${{ matrix.source_variant == 'retry-55' && '55' || '150' }}
+      CI_SOURCE_FIRST_TIMEOUT: ${{ matrix.source_variant == 'retry-55' && '55' || (matrix.scope != '' && '150') || (github.event_name == 'workflow_dispatch' && inputs.source_first_timeout) || '55' }}
       CI_SOURCE_PRIORITY: ${{ (matrix.source_variant == 'priority' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-priority]'))) && '1' || '0' }}
       REFRESH_PORTABLE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.refresh_portable) || (github.event_name == 'push' && matrix.scope == '')) && 'true' || 'false' }}
       CACHE_REPLAY: ${{ ((github.event_name == 'workflow_dispatch' && inputs.replay_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cache-replay]'))) && 'true' || 'false' }}
@@ -810,7 +815,7 @@ jobs:
               printf 'LFS materialization seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/lfs-seconds")"
               printf 'Source preparation seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/source-total-seconds")"
               printf 'Dependency image seconds: %s\n' '${{ steps.image_time.outputs.seconds }}'
-              printf 'Source worker batch: %s; LFS cache: %s; checkout overlap: %s\n' "$SOURCE_BATCH" "$LFS_CACHE" "$OVERLAP_CHECKOUT"
+              printf 'Source worker batch: %s; LFS cache: %s; checkout overlap: %s; first retry deadline: %ss\n' "$SOURCE_BATCH" "$LFS_CACHE" "$OVERLAP_CHECKOUT" "$CI_SOURCE_FIRST_TIMEOUT"
               if [[ -f "$RUNNER_TEMP/cached-cli-build/overlap-total-seconds" ]]; then
                 printf 'Overlapped image and source wall seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/overlap-total-seconds")"
               fi
@@ -853,6 +858,7 @@ jobs:
             printf 'CMake generator: %s\n' "$BUILD_GENERATOR"
             printf 'Compiler tuning: %s\n' "$COMPILE_TUNING"
             printf 'Source LFS cache: %s\n' "$LFS_CACHE"
+            printf 'First checkout attempt deadline: %ss\n' "$CI_SOURCE_FIRST_TIMEOUT"
             printf 'Pinned Git seed: %s\n' "$GIT_SEED"
             if [[ -f "$RUNNER_TEMP/cached-cli-build/git-module-kib" ]]; then cat "$RUNNER_TEMP/cached-cli-build/git-module-kib"; fi
             printf 'Dependency image seconds: %s\n' '${{ steps.image_time.outputs.seconds }}'
