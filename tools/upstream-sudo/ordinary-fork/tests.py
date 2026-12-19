@@ -109,20 +109,22 @@ class ForkTest(unittest.TestCase):
 
     def test_review_branch_only_accepts_birth_dispatch(self):
         workflow = (HERE.parents[2] / '.github/workflows/managed-exec-validation.yaml').read_text()
-        self.assertIn('    branches: [work/sudo-managed-exec]\n', workflow)
+        self.assertIn('    branches: [work/sudo-managed-exec, work/libarchive-3.8.11-xar-qualification]\n', workflow)
         guard = workflow.split('    if: >-\n', 1)[1].split('    runs-on:', 1)[0]
         guard = ' '.join(guard.split()).replace('&&', ' and ').replace('||', ' or ')
         branches = ('refs/heads/work/ordinary-birth-integration-20261217',
                     'refs/heads/work/selected-fork-wiring-candidate-20261217')
-        for ref in (*branches, branches[1] + '-copy', 'refs/heads/work/sudo-managed-exec'):
+        candidate = 'refs/heads/work/libarchive-3.8.11-xar-qualification'
+        for ref in (candidate, candidate + '-copy', *branches, branches[1] + '-copy', 'refs/heads/work/sudo-managed-exec'):
             for event in ('push', 'workflow_dispatch'):
                 for profile in ('fork', 'birth'):
                     with self.subTest(ref=ref, event=event, profile=profile):
                         expected = ref == 'refs/heads/work/sudo-managed-exec' or (
-                            ref in branches and event == 'workflow_dispatch' and profile == 'birth')
+                            ref in branches and event == 'workflow_dispatch' and profile == 'birth') or (
+                            ref == candidate and event == 'push' and profile == 'fork')
                         github = SimpleNamespace(repository='burdettadam/darling', ref=ref, event_name=event,
                             event=SimpleNamespace(repository=SimpleNamespace(private=False),
-                                head_commit=SimpleNamespace(message='[ci ordinary-' + profile + ']')))
+                                head_commit=SimpleNamespace(message='[ci ordinary-' + profile + '] [ci qualification-ninja]')))
                         context = {'__builtins__': {}, 'github': github, 'false': False,
                                    'inputs': SimpleNamespace(profile=profile),
                                    'contains': lambda source, value: value in source}

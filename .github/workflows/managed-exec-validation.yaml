@@ -2,7 +2,7 @@ name: Managed exec validation on Linux 7.3
 
 on:
   push:
-    branches: [work/sudo-managed-exec]
+    branches: [work/sudo-managed-exec, work/libarchive-3.8.11-xar-qualification]
   workflow_dispatch:
     inputs:
       profile:
@@ -95,6 +95,8 @@ jobs:
       github.repository == 'burdettadam/darling' &&
       github.event.repository.private == false &&
       (github.ref == 'refs/heads/work/sudo-managed-exec' ||
+       (github.ref == 'refs/heads/work/libarchive-3.8.11-xar-qualification' &&
+        github.event_name == 'push' && github.event.head_commit.message == '[ci ordinary-fork] [ci qualification-ninja]') ||
        (github.ref == 'refs/heads/work/ordinary-birth-integration-20261217' &&
         github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') ||
        (github.ref == 'refs/heads/work/selected-fork-wiring-candidate-20261217' &&

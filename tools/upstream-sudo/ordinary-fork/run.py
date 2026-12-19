@@ -113,7 +113,8 @@ def compiled_profile(build, profile, *, default_fork=False):
 
 
 def admitted(ref, event, profile):
-    return ((ref == vm.MANAGED_EXEC_REF and event in ('workflow_dispatch', 'push')
+    return ((ref == 'refs/heads/work/libarchive-3.8.11-xar-qualification' and event == 'push' and profile == 'fork') or
+            (ref == vm.MANAGED_EXEC_REF and event in ('workflow_dispatch', 'push')
              and profile in ('fork', 'birth')) or
             (ref == 'refs/heads/work/ordinary-birth-integration-20261217'
              and event == 'workflow_dispatch' and profile == 'birth') or
@@ -155,6 +156,10 @@ def main():
             360, allowed=None, watched=((serial, vm.shared.MAX_SERIAL),))
         report.update(qemu_exit_code=boot['exit_code'], qemu_process_reaped=boot['process_reaped'])
         raw = vm.read_file(serial, vm.shared.MAX_SERIAL)
+        if os.environ.get('GITHUB_REF') == 'refs/heads/work/libarchive-3.8.11-xar-qualification':
+            require(b'XAR_CANDIDATE_ROUNDTRIP_OK' in raw.splitlines(), 'missing XAR round trip')
+            report['archive_candidate_sha256'] = vm.file_digest(work / 'stage/trial/xar-roundtrip')
+            print('XAR_CANDIDATE_ROUNDTRIP_OK')
         report['serial_sha256'] = vm.sha256(raw)
         report['children'] = validate(boot, raw, images, prefix=profile == 'fork')
         if profile == 'fork':

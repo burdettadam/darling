@@ -47,6 +47,11 @@ case "$generator" in
     ninja) cmake_generator=Ninja ;;
     *) exit 64 ;;
 esac
+if [[ $GITHUB_REF == refs/heads/work/libarchive-3.8.11-xar-qualification ]]; then
+    candidate="$work/libarchive"
+    git clone --depth 1 --branch v3.8.11 https://github.com/libarchive/libarchive.git "$candidate"
+    fork_options+=("-DDARLING_LIBARCHIVE_CANDIDATE=$candidate")
+fi
 echo "Ordinary CLI generator: $cmake_generator"
 started=$SECONDS
 cmake -S . -B "$build" -G "$cmake_generator" -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
@@ -78,6 +83,11 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     export DARLING_SRC="$PWD" DARLING_PREFIX="$work/stage/usr" SUDO_SRC="$RUNNER_TEMP/visudo-source"
     export INPUT_MANIFEST="$work/inputs.json" BUILD_DIR="$work/sudo-build" STAGE_DIR="$work/sudo-stage"
     export SUDO_LAYOUT=isolated SIGNER="$build/src/buildtools/adhoc-sign"
+    if [[ -n ${candidate:-} ]]; then
+        cmake --build "$build" --target archive-xar-roundtrip --parallel 4 2>&1 | tee -a "$work/build.log"
+        cp "$build/src/archive-candidate/archive-xar-roundtrip" "$work/xar-roundtrip"
+        "$SIGNER" "$work/xar-roundtrip"
+    fi
     python3 -I -B "$recipe/manifest.py" create --darling-source "$PWD" --sudo-source "$SUDO_SRC" \
         --prefix "$DARLING_PREFIX" --darling-commit "$GITHUB_SHA" \
         --sudo-commit d1b48c651cec19fe37d1f0d3299d2283fb0f88e4 >"$INPUT_MANIFEST"

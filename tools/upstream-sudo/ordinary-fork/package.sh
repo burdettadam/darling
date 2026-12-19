@@ -33,6 +33,10 @@ install_payload() (
 object=org.darling.project.cli-install
 sudo_id=org.darling.project.sudo-ordinary
 if [ "$phase" = prepare ]; then
+    if [ -f /Volumes/SystemRoot/trial/xar-roundtrip ]; then
+        /Volumes/SystemRoot/trial/xar-roundtrip
+        echo XAR_CANDIDATE_ROUNDTRIP_OK
+    fi
     mkdir "$d" "$d/$object"
     /bin/cp /Volumes/SystemRoot/trial/program.o "$d/$object/program.o"
     /bin/cp -R /Volumes/SystemRoot/trial/sudo-upstream "$d/$sudo_id"

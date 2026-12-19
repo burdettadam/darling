@@ -39,4 +39,8 @@ if [[ $2 == fork ]]; then
     sha256sum trial/attributes trial/guest-groups trial/native-credentials >>trial/expected.sha256
     sha256sum trial/command-probe trial/ownership trial/account trial/pam-tty trial/sudo-upstream/{bin/sudo,sbin/visudo,etc/sudoers,etc/sudo.conf,etc/pam.d/sudo,libexec/sudo/libsudo_util.0.dylib,libexec/sudo/sudoers.so} >>trial/expected.sha256
 fi
+if [[ -f ../xar-roundtrip ]]; then
+    install -m755 ../xar-roundtrip trial/
+    sha256sum trial/xar-roundtrip >>trial/expected.sha256
+fi
 find . -mindepth 1 -print0 | cpio --null --quiet -o -H newc --owner=0:0 | gzip -1 >../initrd
