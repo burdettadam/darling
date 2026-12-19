@@ -4,6 +4,7 @@ import hashlib
 import shutil
 from pathlib import Path
 import tempfile
+import time
 import os
 import subprocess
 import textwrap
@@ -36,7 +37,7 @@ class GraphTests(unittest.TestCase):
         prefix = 'burdettie-cli-objects-v1-' + 'a' * 64 + '-'
         base = dict(CACHE_MODE='direct', MATCHED_KEY='', CACHE_PRIMARY_KEY='direct-key',
                     PREPROCESSED_PREFIX=prefix, BUILD_SCOPE='build', BUILD_VARIANT='full',
-                    CACHE_REPLAY='false', PARALLEL_TUNE='false', GITHUB_RUN_ID='42',
+                    CACHE_REPLAY='false', PARALLEL_TUNE='false', REFRESH_PORTABLE='false', GITHUB_RUN_ID='42',
                     GITHUB_RUN_ATTEMPT='2')
         cases = [({}, True), ({'BUILD_SCOPE': 'sudo-pair'}, True),
                  ({'MATCHED_KEY': prefix + '1-1'}, False),
@@ -58,6 +59,45 @@ class GraphTests(unittest.TestCase):
                 self.assertIn('save-key=' + (prefix + '42-2' if bootstrap else 'direct-key'),
                               output.read_text().splitlines())
                 self.assertEqual(exported.read_text(), 'CACHE_MODE=preprocessed\n' if bootstrap else '')
+
+    def test_portable_refresh_preserves_exact_revision_and_benchmark_modes(self):
+        root = Path(__file__).resolve().parents[2]
+        workflow = (root / '.github/workflows/cached-cli-development.yaml').read_text()
+        step = workflow.split('      - name: Record compiler cache restore result', 1)[1]
+        script = textwrap.dedent(step.split('        run: |\n', 1)[1].split('\n      - name:', 1)[0])
+        prefix = 'burdettie-cli-objects-v1-' + 'a' * 64 + '-'
+        now = int(time.time())
+        cases = [(None, {}, True), (str(now - 700000), {}, True),
+                 (str(now), {}, False), ('invalid', {}, True),
+                 (str(now + 1000), {}, True),
+                 (None, {'MATCHED_KEY': 'direct-key'}, False),
+                 (None, {'REFRESH_PORTABLE': 'false'}, False),
+                 (None, {'CACHE_REPLAY': 'true'}, False),
+                 (None, {'PARALLEL_TUNE': 'true'}, False),
+                 (None, {'BUILD_SCOPE': 'loader'}, False),
+                 (None, {'BUILD_VARIANT': 'focused'}, False)]
+        for stamp, overrides, refresh in cases:
+            with self.subTest(stamp=stamp, overrides=overrides), tempfile.TemporaryDirectory() as directory:
+                tmp = Path(directory)
+                objects = tmp / 'cached-cli-objects'
+                objects.mkdir()
+                if stamp is not None:
+                    (objects / 'portable-seed-created').write_text(stamp)
+                (tmp / 'compiler-cache-start').write_text('0')
+                output, exported = tmp / 'output', tmp / 'env'
+                output.touch()
+                exported.touch()
+                env = dict(os.environ, CACHE_MODE='direct', MATCHED_KEY=prefix + '1-1',
+                           CACHE_PRIMARY_KEY='direct-key', PREPROCESSED_PREFIX=prefix,
+                           BUILD_SCOPE='build', BUILD_VARIANT='full', CACHE_REPLAY='false',
+                           PARALLEL_TUNE='false', REFRESH_PORTABLE='true', GITHUB_RUN_ID='42',
+                           GITHUB_RUN_ATTEMPT='2', RUNNER_TEMP=directory,
+                           GITHUB_OUTPUT=str(output), GITHUB_ENV=str(exported))
+                env.update(overrides)
+                subprocess.run(['bash', '-c', script], env=env, check=True, capture_output=True)
+                self.assertIn('save-key=' + (prefix + '42-2' if refresh else 'direct-key'),
+                              output.read_text().splitlines())
+                self.assertEqual(exported.read_text(), 'CACHE_MODE=preprocessed\nPORTABLE_REFRESHED=true\n' if refresh else '')
 
     def test_lfs_seed_verifies_real_object_bytes(self):
         root = Path(__file__).resolve().parent
