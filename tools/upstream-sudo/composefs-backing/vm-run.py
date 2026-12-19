@@ -870,6 +870,16 @@ def seed_locked_crates(lock, origin, target):
     return count
 
 
+def verify_prefetched_crates(parent, origin, lock, commit):
+    """Admit only the private archive directory from this exact hosted run."""
+    require(origin == parent / 'cli-crate-prefetch' and origin.resolve(strict=True) == origin,
+            'prefetched crate archive origin differs')
+    marker = json.loads(read_file(origin / 'complete.json', MAX_SOURCE))
+    require(marker == {'root_commit': commit, 'github_run_id': os.environ['GITHUB_RUN_ID'],
+                       'github_run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                       'lock_sha256': file_digest(lock)}, 'prefetched crate archive identity differs')
+
+
 def compile_probe(checkout, work, commands, tools, consumer, *, crate_origin=None):
     cargo, rustc = (tools['rust'][name]['path'] for name in ('cargo', 'rustc'))
     environment = ['/usr/bin/env', 'CARGO_HOME=' + str(work / 'cargo-home'),
@@ -1425,6 +1435,8 @@ def run(args):
         selected_fork = False
         server_origin = getattr(args, 'reuse_server_build', None)
         crate_origin = getattr(args, 'reuse_crate_archives', None)
+        prefetched_crates = getattr(args, 'prefetched_crates', None)
+        require(crate_origin is None or prefetched_crates is None, 'crate archive origins cannot be combined')
         reuse_initrd = getattr(args, 'reuse_prepared_initrd', False)
         require(not reuse_initrd or (server_origin is not None and initial_mode and authority_mode),
                 'initramfs reuse requires the exact same-run Server origin')
@@ -1500,6 +1512,13 @@ def run(args):
             require(initial_mode and os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF and
                     crate_origin == expected_origin and crate_origin.resolve(strict=True) == crate_origin,
                     'crate reuse requires the exact preceding same-run primary work')
+        if prefetched_crates is not None:
+            require(initial_mode and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and
+                    os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF and server_origin is None,
+                    'archive prefetch requires a fresh managed hosted invocation')
+            verify_prefetched_crates(parent, prefetched_crates,
+                checkout / MODULE / 'probe/Cargo.lock', commit)
+            report['prefetched_crate_archives'] = True
         before = source_inventory(checkout, authority=authority_mode,
                                   server_startup=server_mode, initial_macho=initial_mode, retained_memory=retained_mode)
         tools_before = tool_inventory(args.cargo, args.rustc, authority=authority_mode)
@@ -1546,8 +1565,9 @@ def run(args):
 
         # Join every worker on failure as well as success. Downloads and both
         # native builds must pass before the control runs or staging begins.
+        archive_origin = crate_origin or prefetched_crates
         build_probe = partial(compile_probe, checkout, work, commands, tools_before, consumer,
-                              **({'crate_origin': crate_origin} if crate_origin is not None else {}))
+                              **({'crate_origin': archive_origin} if archive_origin is not None else {}))
         if reuse_helpers:
             shared_probe = reuse_paired_helpers(work, server_origin, commit, before, tools_before, authority_before)
             authority_command = None
@@ -1763,6 +1783,8 @@ if __name__ == '__main__':
                         help='reuse a same-run boot archive only if the fresh guest package inventory matches')
     parser.add_argument('--reuse-host-helpers', action='store_true',
                         help='reuse verified probe, mount helper and authority binary from same-run Server origin')
+    parser.add_argument('--prefetched-crates', type=Path,
+                        help='reuse only lock-verified immutable archives fetched during this core build')
     parser.add_argument('--reuse-crate-archives', type=Path,
                         help='opt-in locked immutable crate archives from this run only')
     parser.add_argument('--cargo', type=Path, required=True)

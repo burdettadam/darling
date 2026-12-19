@@ -924,6 +924,31 @@ class ContractTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'cached crate differs from lock'):
                 api.seed_locked_crates(lock, origin, root / 'different')
 
+    def test_prefetched_crates_marker_binds_lock_and_run(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            origin = root / 'cli-crate-prefetch'
+            origin.mkdir()
+            lock = root / 'Cargo.lock'
+            lock.write_text('locked')
+            commit = 'a' * 40
+            identity = {'root_commit': commit, 'github_run_id': '123',
+                        'github_run_attempt': '2', 'lock_sha256': api.file_digest(lock)}
+            api.write_json(origin / 'complete.json', identity)
+            with patch.dict(os.environ, {'GITHUB_RUN_ID': '123', 'GITHUB_RUN_ATTEMPT': '2'}):
+                api.verify_prefetched_crates(root, origin, lock, commit)
+                with self.assertRaisesRegex(ValueError, 'identity differs'):
+                    api.verify_prefetched_crates(root, origin, lock, 'b' * 40)
+                with patch.dict(os.environ, {'GITHUB_RUN_ATTEMPT': '3'}):
+                    with self.assertRaisesRegex(ValueError, 'identity differs'):
+                        api.verify_prefetched_crates(root, origin, lock, commit)
+                lock.write_text('changed')
+                with self.assertRaisesRegex(ValueError, 'identity differs'):
+                    api.verify_prefetched_crates(root, origin, lock, commit)
+                with self.assertRaisesRegex(ValueError, 'origin differs'):
+                    api.verify_prefetched_crates(root, root / 'elsewhere', lock, commit)
+
     def test_paired_native_reuse_requires_completed_same_run_and_copies_only_host_payload(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

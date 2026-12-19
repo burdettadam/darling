@@ -24,6 +24,10 @@ on:
         description: Also qualify visudo in its own fresh VM after the version profile
         type: boolean
         default: false
+      prefetch_crates:
+        description: Experiment with locked crate archive downloads during core compilation
+        type: boolean
+        default: false
       prefetch_archives:
         description: Fetch verified public VM archives while the core is compiling (experimental)
         type: boolean
@@ -121,6 +125,7 @@ jobs:
       NATIVE_SERVER_JOBS: ${{ matrix.native_jobs }}
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
       VM_ARCHIVE_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.archive_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci vm-archive-cache]'))) && 'true' || 'false' }}
+      PREFETCH_CRATES: ${{ ((github.event_name == 'workflow_dispatch' && inputs.prefetch_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-crates]'))) && 'true' || 'false' }}
       PREFETCH_ARCHIVES: ${{ (((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.prefetch_archives) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-archives]'))) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')))) || matrix.profile == 'user') && 'true' || 'false' }}
       RELATED_PROFILES: ${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && 'true' || 'false' }}
       PARALLEL_RELATED: ${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && 'true' || 'false' }}
@@ -141,7 +146,7 @@ jobs:
     # cancel an explicitly requested validation already in progress.
     # Each matrix profile has its own group so sibling jobs cannot cancel it.
     concurrency:
-      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && '-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && '-parallel-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pristine_packages_first) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci pristine-packages]'))) && '-pristine-packages' || '' }}${{ matrix.native_jobs && format('-native-jobs-{0}', matrix.native_jobs) || '' }}
+      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && '-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && '-parallel-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pristine_packages_first) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci pristine-packages]'))) && '-pristine-packages' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.prefetch_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-crates]'))) && '-crate-prefetch' || '' }}${{ matrix.native_jobs && format('-native-jobs-{0}', matrix.native_jobs) || '' }}
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -157,7 +162,9 @@ jobs:
             ContractTests.test_managed_exec_returning_selection_is_explicit_and_single_profile \
             ContractTests.test_validated_paired_upstream_build_is_default_only_for_explicit_pair \
             ContractTests.test_native_worker_budget_only_applies_to_fresh_server_build \
-            ContractTests.test_hosted_kvm_refresh_runs_inside_lock_before_boot
+            ContractTests.test_hosted_kvm_refresh_runs_inside_lock_before_boot \
+            ContractTests.test_prefetched_crates_marker_binds_lock_and_run \
+            ContractTests.test_same_run_crate_archive_seed_is_lock_bound_and_excludes_build_outputs
 
       - name: Prepare dependencies and recursive sources in parallel
         id: prepare
@@ -492,10 +499,20 @@ jobs:
             core_seconds=3000
           fi
           prefetch_pid=
+          crate_prefetch_pid=
+          cleanup_prefetch() {
+            for pid in "$prefetch_pid" "$crate_prefetch_pid"; do
+              if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; fi
+            done
+          }
+          trap cleanup_prefetch EXIT
+          if [[ "$PREFETCH_CRATES" == true ]]; then
+            timeout -k 5s 360s python3 -I -B tools/upstream-sudo/ci-prefetch-crates.py &
+            crate_prefetch_pid=$!
+          fi
           if [[ "$PREFETCH_ARCHIVES" == true && "$VM_ARCHIVE_CACHE" != true ]]; then
             timeout -k 5s 180s python3 -I -B tools/upstream-sudo/ci-prefetch-vm.py &
             prefetch_pid=$!
-            trap 'if [[ -n "$prefetch_pid" ]]; then kill "$prefetch_pid" 2>/dev/null || true; wait "$prefetch_pid" 2>/dev/null || true; fi' EXIT
           fi
           timeout -s KILL "$core_seconds" python3 -I -B tools/upstream-sudo/initial-macho/build.py \
             --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/initial-macho-core-build" \
@@ -507,6 +524,10 @@ jobs:
           if [[ -n "$prefetch_pid" ]]; then
             if ! wait "$prefetch_pid"; then echo 'Optional archive prefetch failed; VM will download independently'; fi
             prefetch_pid=
+          fi
+          if [[ -n "$crate_prefetch_pid" ]]; then
+            if ! wait "$crate_prefetch_pid"; then echo 'Optional crate prefetch failed; VM will fetch independently'; fi
+            crate_prefetch_pid=
           fi
 
       - name: Run native message queue contracts from the production build
@@ -572,6 +593,9 @@ jobs:
           fi
           if [[ "$PREFETCH_ARCHIVES" == true && -f "$RUNNER_TEMP/cli-vm-prefetch/complete" ]]; then
             archive_options=(--download-cache "$RUNNER_TEMP/cli-vm-prefetch/downloads")
+          fi
+          if [[ "$PREFETCH_CRATES" == true && -f "$RUNNER_TEMP/cli-crate-prefetch/complete.json" ]]; then
+            archive_options+=(--prefetched-crates "$RUNNER_TEMP/cli-crate-prefetch")
           fi
           if [[ "$PRISTINE_PACKAGES_FIRST" == true ]]; then archive_options+=(--pristine-packages-first); fi
           if [[ "$NATIVE_SERVER_JOBS" != 0 ]]; then archive_options+=(--native-server-jobs "$NATIVE_SERVER_JOBS"); fi

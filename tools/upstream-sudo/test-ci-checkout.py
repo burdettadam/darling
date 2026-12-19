@@ -105,6 +105,41 @@ exec "$@"
                 prefetch(root / 'failure', fake, {})
             self.assertFalse((root / 'failure/complete').exists())
 
+    def test_crate_prefetch_is_locked_download_only_and_marks_completion(self):
+        import hashlib
+        prefetch = runpy.run_path(str(HERE / 'ci-prefetch-crates.py'))['prefetch']
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            probe = root / 'module/probe'
+            probe.mkdir(parents=True)
+            lock = probe / 'Cargo.lock'
+            lock.write_text('locked')
+            receipts = []
+            def run(label, argv, seconds):
+                receipts.append(argv)
+            def require(condition, message):
+                if not condition:
+                    raise ValueError(message)
+            fake = SimpleNamespace(
+                MODULE='module',
+                shared=SimpleNamespace(Commands=lambda work: SimpleNamespace(receipts=[], run=run)),
+                dependency=SimpleNamespace(stage=lambda *args: (root, {}, {}),
+                                           cargo_config=lambda *args: root / 'config'),
+                file_digest=lambda path: hashlib.sha256(path.read_bytes()).hexdigest(),
+                require=require, write_json=lambda path, data: path.write_text(json.dumps(data)))
+            identity = {'root_commit': 'a' * 40, 'github_run_id': '2', 'github_run_attempt': '1'}
+            prefetch(root / 'success', root, '/cargo', '/rustc', fake, identity)
+            self.assertEqual(receipts[0][4:8], ['fetch', '--locked', '--target', 'x86_64-unknown-linux-gnu'])
+            self.assertNotIn('build', receipts[0])
+            marker = json.loads((root / 'success/complete.json').read_text())
+            self.assertEqual(marker, {**identity, 'lock_sha256': fake.file_digest(lock)})
+            def change_lock(*args):
+                lock.write_text('changed')
+            fake.shared.Commands = lambda work: SimpleNamespace(receipts=[], run=change_lock)
+            with self.assertRaisesRegex(ValueError, 'Cargo.lock changed'):
+                prefetch(root / 'failure', root, '/cargo', '/rustc', fake, identity)
+            self.assertFalse((root / 'failure/complete.json').exists())
+
     def test_diagnostics_bound_and_no_qualification_claim(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
