@@ -108,6 +108,8 @@ for phase in prepare verify; do
             { cat "$HOME/directory.log"; exit 1; }
         grep -Fx 'FORK_DIRECTORY checks=21 failures=0' "$HOME/directory.log" ||
             { cat "$HOME/directory.log"; exit 1; }
+        grep -Fx 'FORK_PAM_ACCOUNT checks=18 failures=0' "$HOME/directory.log" ||
+            { cat "$HOME/directory.log"; exit 1; }
         guest /opt/pam-tty dependencies >"$HOME/dependencies.log" 2>&1 ||
             { cat "$HOME/dependencies.log"; exit 1; }
         grep -Fx FORK_POLICY_DEPENDENCIES "$HOME/dependencies.log"

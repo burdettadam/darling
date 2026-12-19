@@ -25,7 +25,7 @@ class Driver(unittest.TestCase):
         subprocess.run([os.environ.get('CC_FOR_BUILD', 'cc'), '-std=c11', '-Wall', '-Wextra', '-Werror', '-pthread',
             '-DDARLING_ACCOUNT_CONTROL=1', '-DDARLING_PAM_DRIVER_CONTROL=1',
             '-I' + str(ROOT.parent / 'pam-contracts/tests/include'),
-            str(ROOT / 'account-contract.c'), str(ROOT / 'installed-groups.c'), str(ROOT / 'account-reentrant.c'),
+            str(ROOT / 'account-contract.c'), str(ROOT / 'account-pam.c'), str(ROOT / 'installed-groups.c'), str(ROOT / 'account-reentrant.c'),
             str(ROOT / 'tests/backend.c'), '-o', str(cls.binary)], check=True)
 
     @classmethod

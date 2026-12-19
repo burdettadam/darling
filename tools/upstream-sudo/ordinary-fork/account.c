@@ -2,6 +2,7 @@
 #define _DARWIN_C_SOURCE 1
 #include "../account-contracts/account-check.h"
 #include <pwd.h>
+#include <security/pam_appl.h>
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -40,9 +41,23 @@ int main(void)
     account_check(ordinary(), "directory queries preserve caller IDs");
     account_check(account_groups_read(&after) && account_groups_equal(&before, &after),
         "directory queries preserve supplementary groups");
+    printf("FORK_DIRECTORY checks=%u failures=%u\n", checks, failures);
+    if (failures) goto done;
+
+    unsigned start = checks;
+    const char *missing = "darling-sudo-test-absent";
+    found = NULL;
+    account_check(getpwnam_r(missing, &record, buffer, sizeof(buffer), &found) == 0 && found == NULL,
+        "the reserved unknown account is absent");
+    if (!failures && account_transaction(&failures, "sudo", "ubuntu", "ubuntu", PAM_SUCCESS))
+        account_transaction(&failures, "sudo", missing, "ubuntu", PAM_USER_UNKNOWN);
+    account_groups_free(&after);
+    account_check(ordinary(), "PAM account checks preserve caller IDs");
+    account_check(account_groups_read(&after) && account_groups_equal(&before, &after),
+        "PAM account checks preserve supplementary groups");
+    printf("FORK_PAM_ACCOUNT checks=%u failures=%u\n", checks - start, failures);
 done:
     account_groups_free(&before);
     account_groups_free(&after);
-    printf("FORK_DIRECTORY checks=%u failures=%u\n", checks, failures);
     return failures ? 1 : 0;
 }

@@ -1,6 +1,6 @@
 # Ordinary account and account-only PAM contracts
 
-This suite observes the existing Libinfo → OpenDirectory → PAM account path
+This suite observes the existing Libinfo â†’ OpenDirectory â†’ PAM account path
 from an ordinary guest process. It does not change an account provider, install
 process groups, authenticate a password, acquire credentials, or open a session.
 It is separate from the privileged PAM and unchanged-sudo suites.
@@ -68,7 +68,7 @@ password access, or credential changes.
 
 ## Build and integration
 
-The source-SDK integration compiles `account-contract.c`, `installed-groups.c`,
+The source-SDK integration compiles `account-contract.c`, `account-pam.c`, `installed-groups.c`,
 `account-directory.c`, and `account-reentrant.c`, links `CoreFoundation`,
 `OpenDirectory` and `pam`, signs the image,
 and installs it as mode `0755` at:
@@ -100,7 +100,7 @@ Standalone CMake registration requires `GUEST_RUNNER`, `ACCOUNT_GUEST_BINARY`,
 account-contract CASE SERVICE FIXTURE_USER UID GID UNKNOWN_UID CALLER_UID CALLER_GID
 ```
 
-The direct integration uses `darling-sudo-test-auth`, UIDs 60010–60012, group
+The direct integration uses `darling-sudo-test-auth`, UIDs 60010â€“60012, group
 60020 and reserved absent UID 60013. It obtains expected caller IDs from the
 ordinary host launcher user and validates them inside every guest case. Caller
 and fixture IDs must be nonzero. No caller credential mutation is attempted.

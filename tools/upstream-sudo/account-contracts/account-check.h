@@ -10,6 +10,8 @@ struct account_groups {
 };
 
 void account_check(bool passed, const char *description);
+bool account_transaction(const unsigned *failures, const char *service, const char *user,
+    const char *caller, int expected);
 bool account_groups_read(struct account_groups *groups);
 bool account_groups_equal(const struct account_groups *left, const struct account_groups *right);
 void account_groups_free(struct account_groups *groups);

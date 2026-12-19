@@ -81,8 +81,8 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror -c \
         "$recipe/ordinary-fork/program.c" -o "$work/program.o"
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/ordinary-fork/account.c" \
-        "$recipe/account-contracts/"{installed-groups,account-directory}.c \
-        -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -framework CoreFoundation -framework OpenDirectory \
+        "$recipe/account-contracts/"{installed-groups,account-directory,account-pam}.c \
+        -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -framework CoreFoundation -framework OpenDirectory -lpam \
         -o "$work/account"
     "$SIGNER" "$work/account"
     mkdir "$work/pam-stage"

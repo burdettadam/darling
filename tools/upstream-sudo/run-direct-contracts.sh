@@ -177,7 +177,7 @@ printf '%s\n' "$auth_build_status" >"$root_work/results/sudo-auth-build.status"
 account_build_status=0
 (
     compile "$recipe/account-contracts/account-contract.c" account-contract \
-        "$recipe/account-contracts/installed-groups.c" "$recipe/account-contracts/account-directory.c" \
+        "$recipe/account-contracts/account-pam.c" "$recipe/account-contracts/installed-groups.c" "$recipe/account-contracts/account-directory.c" \
         "$recipe/account-contracts/account-reentrant.c" \
         -framework CoreFoundation -framework OpenDirectory -lpam
 ) >"$work/logs/account-fixture-build.log" 2>&1 || account_build_status=$?
