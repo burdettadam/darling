@@ -15,7 +15,7 @@ snapshot = runpy.run_path(str(HERE / 'ordinary-fork/diagnostics.py'))['snapshot'
 
 
 class CheckoutControls(unittest.TestCase):
-    def run_worker(self, failure, priority=0):
+    def run_worker(self, failure, priority=0, first_timeout=150):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             git = root / 'git'
@@ -35,12 +35,21 @@ fi
 """)
             sleep = root / 'sleep'
             sleep.write_text('#!/bin/sh\nexit 0\n')
-            for tool in (git, sleep):
+            timeout = root / 'timeout'
+            timeout.write_text("""#!/bin/bash
+set -eu
+printf '%s %s\\n' "${!#}" "$3" >> "$TRACE.deadlines"
+shift 3
+exec "$@"
+""")
+            for tool in (git, sleep, timeout):
                 tool.chmod(0o755)
             trace = root / 'trace'
             result = subprocess.run(['bash', WORKER, '6'], env={**os.environ,
                 'PATH': str(root) + ':' + os.environ['PATH'], 'TRACE': str(trace),
-                'GIT_LFS_SKIP_SMUDGE': '1', 'FAILURE': failure, 'CI_SOURCE_PRIORITY': str(priority)}, capture_output=True, text=True)
+                'GIT_LFS_SKIP_SMUDGE': '1', 'FAILURE': failure, 'CI_SOURCE_PRIORITY': str(priority),
+                'CI_SOURCE_FIRST_TIMEOUT': str(first_timeout)}, capture_output=True, text=True)
+            self.deadlines = Path(str(trace) + '.deadlines').read_text().splitlines()
             return result, trace.read_text().splitlines()
 
     def test_transport_retry_only_failed_module(self):
@@ -62,6 +71,15 @@ fi
         self.assertIn('Pinned submodule b:', result.stderr)
         self.assertIn('2 attempt(s)', result.stderr)
         self.assertEqual(self.run_worker('fatal: reference is not a tree', priority=1)[0].returncode, 123)
+
+    def test_fast_first_timeout_keeps_full_retry_deadline(self):
+        result, rows = self.run_worker('Operation too slow', first_timeout=55)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(sorted(self.deadlines), ['a 55s', 'b 150s', 'b 55s'])
+        self.assertEqual(len(rows), 3)
+        result, rows = self.run_worker('fatal: reference is not a tree', first_timeout=55)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(sorted(self.deadlines), ['a 55s', 'b 55s'])
 
     def test_no_retry_for_bad_revision(self):
         result, rows = self.run_worker('fatal: reference is not a tree')

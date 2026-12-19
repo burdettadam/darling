@@ -7,14 +7,20 @@ case "$batch" in 1|3|6) ;; *) exit 64 ;; esac
 # Bound idle HTTP transfers and each top-level recursive checkout. The
 # workflow also has an overall source deadline. Never retry non-network errors.
 export GIT_HTTP_LOW_SPEED_LIMIT=1 GIT_HTTP_LOW_SPEED_TIME=45
+# An optional shorter first attempt bounds observed 150-second connection
+# stalls. Every retry keeps the full normal deadline and exact pin checks.
+export CI_SOURCE_FIRST_TIMEOUT="${CI_SOURCE_FIRST_TIMEOUT:-150}"
+case "$CI_SOURCE_FIRST_TIMEOUT" in 55|150) ;; *) exit 64 ;; esac
 checkout_module() (
-    local path=$1 errors delay rc started=$SECONDS attempt=0
+    local path=$1 errors delay rc deadline started=$SECONDS attempt=0
     local -a retry=()
     errors=$(mktemp)
     trap 'rm -f "$errors"' EXIT
     for delay in 3 9 0; do
         attempt=$((attempt + 1))
-        if timeout -k 5s 150s git --literal-pathspecs submodule update --init --recursive --depth 1 --jobs 1 \
+        deadline=150
+        if (( attempt == 1 )); then deadline="$CI_SOURCE_FIRST_TIMEOUT"; fi
+        if timeout -k 5s "${deadline}s" git --literal-pathspecs submodule update --init --recursive --depth 1 --jobs 1 \
             "${retry[@]}" -- "$path" 2>"$errors"; then
             cat "$errors" >&2
             printf 'Pinned submodule %s: %ss across %s attempt(s)\n' "$path" "$((SECONDS - started))" "$attempt" >&2
