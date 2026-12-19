@@ -155,7 +155,12 @@ The standalone check does not establish guest execution or qualification.
 `inspect` emits a JSON receipt and returns nonzero when required delivery
 inputs are absent. It checks normal paths and modes, every staged signed Mach-O
 image, installed guest files from the input receipt, and the transitive load
-commands of executables, plugins and PAM modules. Absolute guest symlinks are
+commands of executables, plugins and PAM modules. The pinned system stage
+requires six executables, libsudo_util, four bundles (sudoers, audit_json,
+group_file and system_group) and two dynamic libraries (sudo_intercept and
+sudo_noexec). Both dynamic libraries use the .so suffix and must carry their
+system install names. Inspection leaves the VM runtime selection unchanged.
+Absolute guest symlinks are
 resolved within their guest tree. Missing libraries, malformed metadata and
 unresolved contextual load paths remain failures. This conservative inspector
 requires every declared dylib dependency, including weak loads, to be present.

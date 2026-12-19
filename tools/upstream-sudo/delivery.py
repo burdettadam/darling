@@ -30,7 +30,12 @@ POLICY_PLUGIN = '/usr/libexec/sudo/sudoers.so'
 UTILITY_LIBRARY = '/usr/libexec/sudo/libsudo_util.0.dylib'
 ORDINARY_IMAGES = ('usr/bin/cvtsudoers', 'usr/bin/sudoreplay', 'usr/sbin/visudo',
                    'usr/sbin/sudo_logsrvd', 'usr/sbin/sudo_sendlog', UTILITY_LIBRARY[1:])
-REQUIRED_IMAGES = ('usr/bin/sudo', *ORDINARY_IMAGES, POLICY_PLUGIN[1:])
+# Darwin installs both MH_BUNDLE and MH_DYLIB modules with a .so suffix.
+PLUGIN_BUNDLES = ('/usr/libexec/sudo/audit_json.so', '/usr/libexec/sudo/group_file.so',
+                  '/usr/libexec/sudo/system_group.so')
+PLUGIN_DYLIBS = ('/usr/libexec/sudo/sudo_intercept.so', '/usr/libexec/sudo/sudo_noexec.so')
+REQUIRED_IMAGES = ('usr/bin/sudo', *ORDINARY_IMAGES, POLICY_PLUGIN[1:],
+                   *(path[1:] for path in (*PLUGIN_BUNDLES, *PLUGIN_DYLIBS)))
 REQUIRED_FILES = (*REQUIRED_IMAGES, 'etc/sudoers', 'etc/sudo.conf')
 DYLIB_COMMANDS = (0xC, 0x80000018, 0x8000001F, 0x80000023)
 LC_LOAD_DYLINKER, LC_ID_DYLINKER = 0xE, 0xF
@@ -607,7 +612,9 @@ def inspect_dependencies(roots, names, blockers):
             # sudo loads its policy dynamically, outside the executable's load commands.
             if name == POLICY_PLUGIN and (info['filetype'] != 8 or '/usr/lib/libpam.2.dylib' not in info['loads']):
                 raise ValueError('Expected a PAM-linked sudoers bundle: ' + name)
-            if name in GUEST_LIBRARIES or name in STARTUP_LIBRARIES or name in (DYLD, UTILITY_LIBRARY):
+            if name in PLUGIN_BUNDLES and (info['filetype'] != 8 or info['install_name'] is not None):
+                raise ValueError('Expected a sudo plugin bundle: ' + name)
+            if name in GUEST_LIBRARIES or name in STARTUP_LIBRARIES or name in (DYLD, UTILITY_LIBRARY, *PLUGIN_DYLIBS):
                 check_guest_identity(name, info)
             if name in STARTUP_LIBRARIES:
                 if not path.stat().st_mode & 0o111:

@@ -166,6 +166,9 @@ class ImageMetadata(unittest.TestCase):
 class Delivery(unittest.TestCase):
     tools = ('usr/bin/cvtsudoers', 'usr/bin/sudoreplay', 'usr/sbin/sudo_logsrvd', 'usr/sbin/sudo_sendlog')
     library = 'usr/libexec/sudo/libsudo_util.0.dylib'
+    modules = {'usr/libexec/sudo/audit_json.so': 8, 'usr/libexec/sudo/group_file.so': 8,
+               'usr/libexec/sudo/system_group.so': 8, 'usr/libexec/sudo/sudo_intercept.so': 6,
+               'usr/libexec/sudo/sudo_noexec.so': 6}
 
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix='delivery-test-')
@@ -179,6 +182,9 @@ class Delivery(unittest.TestCase):
         pam = '/usr/lib/libpam.2.dylib'
         self.write(self.runtime, pam[1:], image('/usr/lib/libSystem.B.dylib', kind=6, install_name=pam))
         self.write(self.stage, 'usr/libexec/sudo/sudoers.so', image(pam, kind=8))
+        for name, kind in self.modules.items():
+            self.write(self.stage, name, image('/usr/lib/libSystem.B.dylib', kind=kind,
+                                               install_name='/' + name if kind == 6 else None))
         (self.stage / 'usr/bin/sudo').chmod(0o4755)
         (self.stage / 'usr/bin/sudoedit').symlink_to('sudo')
         (self.stage / 'usr/sbin/visudo').chmod(0o755)
@@ -242,7 +248,7 @@ class Delivery(unittest.TestCase):
         if include_plugin:
             extra_images = (*extra_images, 'usr/libexec/sudo/sudoers.so')
         images = [{'path': name, 'sha256': delivery.digest(self.stage / name)}
-                  for name in ('usr/bin/sudo', 'usr/sbin/visudo', *self.tools, self.library, *extra_images)
+                  for name in ('usr/bin/sudo', 'usr/sbin/visudo', *self.tools, self.library, *self.modules, *extra_images)
                   if name != omit]
         (self.build / 'signing-manifest.json').write_text(json.dumps({'images': images}))
         # Use the real receipt producer without building or running a guest image.
@@ -263,7 +269,7 @@ class Delivery(unittest.TestCase):
                                                        '/usr/libexec/sudo/sudoers.so', '/usr/lib/libpam.2.dylib',
                                                        '/usr/lib/libSystem.B.dylib', '/usr/lib/dyld'} |
                          {row[2] for row in pam_policy.STACK} |
-                         {'/' + name for name in (*self.tools, self.library)})
+                         {'/' + name for name in (*self.tools, self.library, *self.modules)})
         self.assertEqual(result['dependencies']['/usr/bin/sudo']['dylinker'], '/usr/lib/dyld')
         loader = result['dependencies']['/usr/lib/dyld']
         self.assertEqual(loader['dylinker_id'], '/usr/lib/dyld')
@@ -299,14 +305,29 @@ class Delivery(unittest.TestCase):
                 path.chmod(0o644)
 
     def test_system_delivery_requires_all_ordinary_images_even_when_unstaged(self):
-        for name in (*self.tools, self.library):
+        for name in (*self.tools, self.library, *self.modules):
             with self.subTest(name=name):
                 path = self.stage / name
                 path.rename(self.root / 'omitted')
-                self.receipt(omit=name)
-                with self.assertRaisesRegex(ValueError, 'Signing receipt lacks required images: ' + name):
-                    self.inspect()
-                (self.root / 'omitted').rename(path)
+                try:
+                    self.receipt(omit=name)
+                    with self.assertRaisesRegex(ValueError, 'Signing receipt lacks required images: ' + name):
+                        self.inspect()
+                finally:
+                    (self.root / 'omitted').rename(path)
+
+    def test_signed_modules_must_match_their_macho_role(self):
+        for name, kind in self.modules.items():
+            with self.subTest(name=name):
+                path = self.stage / name
+                original = path.read_bytes()
+                path.write_bytes(image(kind=6, install_name='/' + name) if kind == 8 else image(kind=8))
+                try:
+                    self.receipt()
+                    reason = 'Expected a sudo plugin bundle: ' if kind == 8 else 'Unexpected guest image type or install name: '
+                    self.assertIn(reason + '/' + name, self.inspect()['blockers'])
+                finally:
+                    path.write_bytes(original)
 
     def test_signed_utility_library_must_match_the_system_install_name_and_type(self):
         for kind, install_name in ((6, '/opt/sudo-upstream/libexec/sudo/libsudo_util.0.dylib'), (8, None)):
