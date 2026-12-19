@@ -24,7 +24,9 @@ if [[ $2 == fork ]]; then
         install -Dm755 "$app/$tool" "trial/sudo-upstream/$tool"
     done
     install -Dm755 "$app/libexec/sudo/libsudo_util.0.dylib" trial/sudo-upstream/libexec/sudo/libsudo_util.0.dylib
-    install -Dm755 "$app/libexec/sudo/sudoers.so" trial/sudo-upstream/libexec/sudo/sudoers.so
+    for module in sudoers audit_json group_file system_group sudo_intercept sudo_noexec; do
+        install -Dm755 "$app/libexec/sudo/$module.so" "trial/sudo-upstream/libexec/sudo/$module.so"
+    done
     test "$(readlink "$app/bin/sudoedit")" = sudo
     test "$(readlink "$app/libexec/sudo/libsudo_util.dylib")" = libsudo_util.0.dylib
     for link in bin/sudoedit libexec/sudo/libsudo_util.dylib; do
@@ -45,5 +47,6 @@ if [[ $2 == fork ]]; then
     sha256sum trial/mach-{ipc-contract,portsets,ool-descriptors} >>trial/expected.sha256
     sha256sum trial/fcntl-ofd-locks trial/file-identity trial/attributes trial/guest-groups trial/native-credentials >>trial/expected.sha256
     sha256sum trial/command-probe trial/ownership trial/account trial/pam-tty trial/sudo-upstream/{bin/sudo,bin/cvtsudoers,bin/sudoreplay,sbin/visudo,sbin/sudo_logsrvd,sbin/sudo_sendlog,etc/sudoers,etc/sudo.conf,etc/pam.d/sudo,libexec/sudo/libsudo_util.0.dylib,libexec/sudo/sudoers.so} >>trial/expected.sha256
+    sha256sum trial/sudo-upstream/libexec/sudo/{audit_json,group_file,system_group,sudo_intercept,sudo_noexec}.so >>trial/expected.sha256
 fi
 find . -mindepth 1 -print0 | cpio --null --quiet -o -H newc --owner=0:0 | gzip -1 >../initrd

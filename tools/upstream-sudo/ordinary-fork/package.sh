@@ -77,11 +77,13 @@ case "$phase" in
     prepare|verify) install_payload "$object" "$d/target" 1 program.o ;;
 esac
 /usr/bin/cmp /Volumes/SystemRoot/trial/program.o "$d/target/program.o"
-install_payload "$sudo_id" /opt/sudo-upstream 13 \
+install_payload "$sudo_id" /opt/sudo-upstream 18 \
     bin bin/sudo bin/sudoedit bin/cvtsudoers bin/sudoreplay \
     sbin sbin/visudo sbin/sudo_logsrvd sbin/sudo_sendlog \
     etc etc/sudoers etc/sudo.conf etc/pam.d etc/pam.d/sudo libexec libexec/sudo \
-    libexec/sudo/libsudo_util.0.dylib libexec/sudo/libsudo_util.dylib libexec/sudo/sudoers.so
+    libexec/sudo/libsudo_util.0.dylib libexec/sudo/libsudo_util.dylib libexec/sudo/sudoers.so \
+    libexec/sudo/audit_json.so libexec/sudo/group_file.so libexec/sudo/system_group.so \
+    libexec/sudo/sudo_intercept.so libexec/sudo/sudo_noexec.so
 echo "FORK_PACKAGE_$1"
 if [ "$1" = verify ]; then
     test "$(/usr/bin/xcrun --find ld)" = /Library/Developer/DarlingCLT/usr/bin/ld

@@ -19,7 +19,11 @@ guest power-off and QEMU reaping. The fork profile also builds unchanged
 upstream sudo in the isolated layout. It checks ordinary ownership across a
 prefix restart, valid and invalid visudo input, and the non-setuid refusal.
 The disposable package includes all six upstream executables, the utility
-library, the policy plugin and the relative sudoedit and library symlinks.
+library, four plugin bundles, two additional dylibs and the relative sudoedit
+and library symlinks. All 13 Mach-O files must match the signing receipt.
+After restart the guest resolves exports from sudoers, audit_json, group_file
+and system_group without calling plugin callbacks. The intercept and noexec
+libraries are checked as package files only.
 After restart cvtsudoers, sudoreplay, sudo_logsrvd and sudo_sendlog must each
 report the pinned version with -V. No log service is started.
 The installed visudo also edits a disposable document with no authorization

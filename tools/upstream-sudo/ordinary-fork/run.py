@@ -35,7 +35,8 @@ def validate(boot, serial, images, *, prefix=False):
             'FORK_DIRECT_argv', 'FORK_DIRECT_pipe', 'FORK_DIRECT_exit', 'FORK_DIRECT_signal',
             'FORK_DIRECT_pty', 'FORK_DIRECT_pty_exit', 'FORK_VISUDO_EDIT',
             'FORK_DIRECTORY checks=21 failures=0', 'FORK_PAM_ACCOUNT checks=18 failures=0',
-            'FORK_POLICY_DEPENDENCIES', 'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
+            'FORK_POLICY_DEPENDENCIES', 'FORK_PLUGIN_EXPORTS audit_json group_file system_group',
+            'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
             'FORK_TOOL_cvtsudoers', 'FORK_TOOL_sudoreplay', 'FORK_TOOL_sudo_logsrvd', 'FORK_TOOL_sudo_sendlog',
             'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1', 'PAM_PTY_SESSION_OK',
             'FORK_ATTRIBUTES_OK', 'FORK_FILE_IDENTITY_OK', 'FORK_OFD_LOCKS_OK', 'FORK_GROUPS_NORMAL_OK',
@@ -64,6 +65,21 @@ def validate(boot, serial, images, *, prefix=False):
     return children
 
 
+def verify_signed_package(package, receipt):
+    """Require the exact signed build in the isolated package before boot."""
+    images = json.loads(vm.read_file(receipt))['images']
+    actual = {}
+    for path in package.rglob('*'):
+        if path.is_symlink() or not path.is_file():
+            continue
+        with path.open('rb') as stream:
+            if stream.read(4) == b'\xcf\xfa\xed\xfe':
+                actual['opt/sudo-upstream/' + path.relative_to(package).as_posix()] = vm.file_digest(path)
+    require(len(images) == len(actual) == 13 and
+            actual == {image['path']: image['sha256'] for image in images},
+            'isolated package differs from the signed sudo build')
+
+
 def stage(work, commands, profile):
     root = work / 'stage/usr'
     binaries = [root / 'bin/darlingserver', root / 'libexec/darling/bin/mldr',
@@ -72,6 +88,8 @@ def stage(work, commands, profile):
         binaries.append(root / 'libexec/darling/Library/Developer/DarlingCLT/usr/bin/ld')
     runtime, _ = vm.pack_runtime(root / 'bin/darling', work, commands, binaries)
     commands.run('stage ordinary CLI', ['/bin/bash', HERE / 'stage.sh', work, profile], 180)
+    if profile == 'fork':
+        verify_signed_package(work / 'stage/trial/sudo-upstream', work / 'sudo-build/signing-manifest.json')
     vm.runtime_sources_stable(runtime)
     return vm.file_digest(work / 'stage/trial/expected.sha256')
 
@@ -191,6 +209,7 @@ def main():
                           command_probe_sha256=vm.file_digest(work / 'stage/trial/command-probe'),
                           sudo_command_execution_qualified=False,
                           policy_exports_and_pam_modules=True,
+                          additional_bundle_exports=['audit_json', 'group_file', 'system_group'],
                           sudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/bin/sudo'),
                           visudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/sbin/visudo'))
         report.update(status='passed', shutdown=True)

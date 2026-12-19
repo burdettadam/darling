@@ -112,6 +112,13 @@ int main(int argc, char **argv)
         if (check_policy_bundle("/opt/sudo-upstream/libexec/sudo/sudoers.so") || check_pam_service())
             return 36;
         puts("FORK_POLICY_DEPENDENCIES");
+        static const char *const audit[] = {"audit_json"};
+        static const char *const group[] = {"group_plugin"};
+        if (check_bundle_exports("/opt/sudo-upstream/libexec/sudo/audit_json.so", audit, 1) ||
+            check_bundle_exports("/opt/sudo-upstream/libexec/sudo/group_file.so", group, 1) ||
+            check_bundle_exports("/opt/sudo-upstream/libexec/sudo/system_group.so", group, 1))
+            return 37;
+        puts("FORK_PLUGIN_EXPORTS audit_json group_file system_group");
         return 0;
     }
     if (argc == 3 && strcmp(argv[1], "observe") == 0) {

@@ -41,7 +41,9 @@ check_installed_sudo() {
     test "$(readlink "$DPREFIX$app/bin/sudoedit")" = sudo
     test "$(readlink "$DPREFIX$app/libexec/sudo/libsudo_util.dylib")" = libsudo_util.0.dylib
     for file in bin/sudo bin/cvtsudoers bin/sudoreplay sbin/visudo sbin/sudo_logsrvd sbin/sudo_sendlog \
-            libexec/sudo/libsudo_util.0.dylib libexec/sudo/sudoers.so etc/sudoers etc/sudo.conf etc/pam.d/sudo; do
+            libexec/sudo/libsudo_util.0.dylib libexec/sudo/sudoers.so \
+            libexec/sudo/audit_json.so libexec/sudo/group_file.so libexec/sudo/system_group.so \
+            libexec/sudo/sudo_intercept.so libexec/sudo/sudo_noexec.so etc/sudoers etc/sudo.conf etc/pam.d/sudo; do
         path="$DPREFIX$app/$file"
         test -f "$path"
         test ! -L "$path"
@@ -133,6 +135,7 @@ for phase in prepare verify; do
         guest /opt/pam-tty dependencies >"$HOME/dependencies.log" 2>&1 ||
             { cat "$HOME/dependencies.log"; exit 1; }
         grep -Fx FORK_POLICY_DEPENDENCIES "$HOME/dependencies.log"
+        grep -Fx 'FORK_PLUGIN_EXPORTS audit_json group_file system_group' "$HOME/dependencies.log"
         guest "$app/sbin/visudo" -c -f "$app/etc/sudoers" >"$HOME/valid.log" 2>&1 ||
             { cat "$HOME/valid.log"; exit 1; }
         grep -Fx "$app/etc/sudoers: parsed OK" "$HOME/valid.log"
