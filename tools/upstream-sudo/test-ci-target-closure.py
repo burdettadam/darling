@@ -103,6 +103,17 @@ class GraphTests(unittest.TestCase):
             self.assertIn('pool = ci_link', (build / 'build.ninja').read_text())
             subprocess.run(['cmake', '--build', str(build)], check=True, capture_output=True)
 
+    def test_validated_overlap_is_default_only_for_ordinary_uncached_checkout(self):
+        root = Path(__file__).resolve().parents[2]
+        workflow = (root / '.github/workflows/cached-cli-development.yaml').read_text()
+        dispatch = workflow.split('      overlap_checkout:', 1)[1].split('      git_seed:', 1)[0]
+        self.assertIn('default: true', dispatch)
+        env = next(line for line in workflow.splitlines() if 'OVERLAP_CHECKOUT:' in line)
+        self.assertIn('!inputs.git_seed && !inputs.lfs_cache', env)
+        self.assertIn("matrix.source_variant == 'overlap'", env)
+        for marker in ('source-cache', 'source-tune', 'parallel-cli', 'cache-replay', 'closure-cli'):
+            self.assertIn("!contains(github.event.head_commit.message, '[ci " + marker + "]')", env)
+
     def test_checkout_overlap_reports_failure_without_hiding_status(self):
         helper = Path(__file__).resolve().with_name('ci-overlap-checkout.sh')
         with tempfile.TemporaryDirectory() as directory:
