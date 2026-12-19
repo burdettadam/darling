@@ -1252,7 +1252,7 @@ class ContractTests(unittest.TestCase):
         root = HERE.parents[2]
         workflow = (root / '.github/workflows/cached-cli-development.yaml').read_text()
         self.assertIn('options: [build, contracts, loader, sudo-pair, dependencies, benchmark, profile]', workflow)
-        self.assertIn('options: [baseline, o1, o2, o2-lines]', workflow)
+        self.assertIn('options: [baseline, o1, o2, o2-lines, icu-o1, icu-o2]', workflow)
         self.assertIn("assert scope in ('benchmark', 'profile')", workflow)
         self.assertEqual(workflow.count('ci-lfs-objects.py "$cache/objects"'), 2)
         self.assertNotIn('git lfs fsck --objects HEAD', workflow)

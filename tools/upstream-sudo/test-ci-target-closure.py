@@ -16,6 +16,27 @@ spec.loader.exec_module(api)
 
 
 class GraphTests(unittest.TestCase):
+    def test_targeted_icu_tuning_checks_last_optimization_flag(self):
+        rows = [{'file': 'icu.cpp', 'command': 'clang++ -O3 -O1 -o CMakeFiles/icucore.dir/icu.cpp.o'},
+                {'file': 'other.cpp', 'command': 'clang++ -O3 -o CMakeFiles/other.dir/other.cpp.o'}]
+        self.assertEqual(api.verify_icu_tuning(rows, '1'), 1)
+        with self.assertRaises(ValueError):
+            api.verify_icu_tuning(rows, '2')
+        with self.assertRaises(ValueError):
+            api.verify_icu_tuning(rows[1:], '1')
+
+    def test_icu_experiment_matrix_is_cold_and_feedback_only(self):
+        import json
+        root = Path(__file__).resolve().parents[2]
+        workflow = (root / '.github/workflows/cached-cli-development.yaml').read_text()
+        marker = "contains(github.event.head_commit.message, '[ci icu-tuning]') && '"
+        arms = json.loads(workflow.split(marker, 1)[1].split("'", 1)[0])
+        self.assertEqual([a['tuning'] for a in arms], ['baseline', 'icu-o1', 'icu-o2'])
+        self.assertTrue(all(a['scope'] == 'benchmark' and a['variant'] == 'full' for a in arms))
+        self.assertNotIn('ci-icu-tuning', (root / '.github/workflows/managed-exec-validation.yaml').read_text())
+        self.assertIn('target_compile_options(icucore PRIVATE',
+                      (root / 'tools/upstream-sudo/ci-icu-tuning.cmake').read_text())
+
     def test_install_candidates_use_exact_producer_ids_and_paths(self):
         import json
         with tempfile.TemporaryDirectory() as directory:

@@ -4,6 +4,7 @@ from collections import defaultdict
 import importlib.util
 import json
 import re
+import shlex
 import sys
 from pathlib import Path, PurePosixPath
 
@@ -194,13 +195,36 @@ def install_target_candidates(model, reply, records, details, build):
     return names
 
 
+def verify_icu_tuning(commands, level):
+    """Check the effective optimization flag for compiled ICU C/C++ sources."""
+    observed = []
+    for row in commands:
+        words = row.get('arguments') or shlex.split(row['command'])
+        output = row.get('output', '') or ' '.join(words)
+        if ('CMakeFiles/icucore.dir/' not in output or
+                Path(row['file']).suffix not in ('.c', '.cc', '.cpp', '.cxx', '.C')):
+            continue
+        flags = [word for word in words if re.fullmatch(r'-O(?:[0-3sgz]|fast)?', word)]
+        if not flags or flags[-1] != '-O' + level:
+            raise ValueError('ICU C/C++ optimization flag differs: ' + row['file'])
+        observed.append(row['file'])
+    if not observed:
+        raise ValueError('No ICU C/C++ compile commands matched')
+    return len(observed)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--ninja-timings', action='store_true')
+    mode.add_argument('--verify-icu-tuning', choices=('1', '2'))
     mode.add_argument('--feedback-target', choices=(*FEEDBACK_TARGETS, 'sudo-closure', 'sudo-install-closure'))
     args = parser.parse_args()
+    if args.verify_icu_tuning:
+        count = verify_icu_tuning(json.loads((args.build / 'compile_commands.json').read_text()), args.verify_icu_tuning)
+        print(f'ICU tuning verified: {count} C/C++ compile commands at -O{args.verify_icu_tuning}')
+        return
     if args.ninja_timings:
         totals = ninja_timings(args.build / '.ninja_log')
         print(f'Ninja timing: {sum(row[0] for row in totals.values())} unique timed edges')

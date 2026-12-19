@@ -52,7 +52,7 @@ on:
         description: Experimental C/C++ Release flags (cold development benchmark only)
         type: choice
         default: baseline
-        options: [baseline, o1, o2, o2-lines]
+        options: [baseline, o1, o2, o2-lines, icu-o1, icu-o2]
       overlap_checkout:
         description: Overlap uncached pinned Git checkout with dependency-image preparation (normal build/dependencies only)
         type: boolean
@@ -104,6 +104,7 @@ jobs:
        contains(github.event.head_commit.message, '[ci closure-stage]') ||
        contains(github.event.head_commit.message, '[ci source-priority]') ||
        contains(github.event.head_commit.message, '[ci profile-cli]') ||
+       contains(github.event.head_commit.message, '[ci icu-tuning]') ||
        contains(github.event.head_commit.message, '[ci optimization-batch]') ||
        contains(github.event.head_commit.message, '[ci image-restore]') ||
        contains(github.event.head_commit.message, '[ci parallel-cli]') ||
@@ -114,7 +115,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci image-restore]') && '[{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"image-export"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"image-restore-only"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci optimization-batch]') && '[{"scope":"sudo-pair","generator":"ninja","variant":"full","source_variant":"closure-stage"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"priority"},{"scope":"profile","generator":"ninja","variant":"full","source_variant":"compile-profile"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci benchmark-cli]') && '[{"scope":"benchmark","generator":"make","variant":"full"},{"scope":"benchmark","generator":"ninja","variant":"full"},{"scope":"benchmark","generator":"make","variant":"reduced"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci warm-cli]') && '[{"scope":"sudo-pair","generator":"make","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"focused"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-tune]') && '[{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"baseline","batch":"6"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"dynamic","batch":"1"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"lfs","batch":"6"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"overlap","batch":"6"}]' || '[{"scope":"","generator":"","variant":"full"}]') }}
+        include: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci icu-tuning]') && '[{"scope":"benchmark","generator":"ninja","variant":"full","source_variant":"icu-baseline","tuning":"baseline"},{"scope":"benchmark","generator":"ninja","variant":"full","source_variant":"icu-o1","tuning":"icu-o1"},{"scope":"benchmark","generator":"ninja","variant":"full","source_variant":"icu-o2","tuning":"icu-o2"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci image-restore]') && '[{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"image-export"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"image-restore-only"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci optimization-batch]') && '[{"scope":"sudo-pair","generator":"ninja","variant":"full","source_variant":"closure-stage"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"priority"},{"scope":"profile","generator":"ninja","variant":"full","source_variant":"compile-profile"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci benchmark-cli]') && '[{"scope":"benchmark","generator":"make","variant":"full"},{"scope":"benchmark","generator":"ninja","variant":"full"},{"scope":"benchmark","generator":"make","variant":"reduced"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci warm-cli]') && '[{"scope":"sudo-pair","generator":"make","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"focused"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-tune]') && '[{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"baseline","batch":"6"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"dynamic","batch":"1"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"lfs","batch":"6"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"overlap","batch":"6"}]' || '[{"scope":"","generator":"","variant":"full"}]') }}
     name: cached-cli (${{ matrix.generator || 'selected' }}, ${{ matrix.source_variant || matrix.variant }})
     runs-on: ubuntu-26.04
     environment: ci-approval
@@ -129,7 +130,7 @@ jobs:
       REFRESH_PORTABLE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.refresh_portable) || (github.event_name == 'push' && matrix.scope == '')) && 'true' || 'false' }}
       CACHE_REPLAY: ${{ ((github.event_name == 'workflow_dispatch' && inputs.replay_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cache-replay]'))) && 'true' || 'false' }}
       PARALLEL_TUNE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.tune_parallel) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-cli]'))) && 'true' || 'false' }}
-      COMPILE_TUNING: ${{ github.event_name == 'workflow_dispatch' && inputs.compile_tuning || 'baseline' }}
+      COMPILE_TUNING: ${{ matrix.tuning || (github.event_name == 'workflow_dispatch' && inputs.compile_tuning) || 'baseline' }}
       OVERLAP_CHECKOUT: ${{ (matrix.source_variant == 'overlap' || matrix.source_variant == 'priority' || matrix.source_variant == 'image-export' || matrix.source_variant == 'image-restore-only' || (github.event_name == 'workflow_dispatch' && inputs.overlap_checkout && !inputs.git_seed && !inputs.lfs_cache && (inputs.scope == 'build' || inputs.scope == 'dependencies')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-cli]')) || (github.event_name == 'push' && matrix.scope == '' && !contains(github.event.head_commit.message, '[ci source-cache]') && !contains(github.event.head_commit.message, '[ci source-tune]') && !contains(github.event.head_commit.message, '[ci parallel-cli]') && !contains(github.event.head_commit.message, '[ci cache-replay]') && !contains(github.event.head_commit.message, '[ci closure-cli]') && (contains(github.event.head_commit.message, '[ci cached-cli]') || contains(github.event.head_commit.message, '[ci cached-cli-direct]') || contains(github.event.head_commit.message, '[ci cached-cli-preprocessed]') || contains(github.event.head_commit.message, '[ci cached-cli-ninja]') || contains(github.event.head_commit.message, '[ci refresh-portable]')))) && 'true' || 'false' }}
       GIT_SEED: ${{ ((github.event_name == 'workflow_dispatch' && inputs.git_seed) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]'))) && 'true' || 'false' }}
       LFS_CACHE: ${{ (matrix.source_variant == 'lfs' || (github.event_name == 'workflow_dispatch' && inputs.lfs_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]'))) && 'true' || 'false' }}
@@ -168,7 +169,7 @@ jobs:
             sudo -n rm -rf /usr/share/dotnet /usr/local/lib/android
           fi
           mkdir -p "$RUNNER_TEMP/cached-cli-build" "$RUNNER_TEMP/cached-cli-objects"
-          case "$COMPILE_TUNING" in baseline|o1|o2|o2-lines) ;; *) exit 64 ;; esac
+          case "$COMPILE_TUNING" in baseline|o1|o2|o2-lines|icu-o1|icu-o2) ;; *) exit 64 ;; esac
           if [[ "$COMPILE_TUNING" != baseline && "$BUILD_SCOPE" != benchmark && "$BUILD_SCOPE" != profile ]]; then
             echo 'Tuning requires a cold development experiment' >&2
             exit 64
@@ -600,8 +601,18 @@ jobs:
           tuning = os.environ['COMPILE_TUNING']
           if tuning != 'baseline':
               assert scope in ('benchmark', 'profile')
-              flags = {'o1': '-O1', 'o2': '-O2', 'o2-lines': '-O2 -gline-tables-only'}[tuning]
-              config.extend([f'-DCMAKE_{language}_FLAGS_RELEASE:STRING={flags}' for language in ('C', 'CXX')])
+              if tuning in ('icu-o1', 'icu-o2'):
+                  script = '/src/tools/upstream-sudo/ci-icu-tuning.cmake'
+                  for i, flag in enumerate(config):
+                      if flag.startswith('-DCMAKE_PROJECT_TOP_LEVEL_INCLUDES='):
+                          config[i] += ';' + script
+                          break
+                  else:
+                      config.append('-DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=' + script)
+                  config.append('-DBURDETTIE_CI_ICU_OPT=' + tuning[-1])
+              else:
+                  flags = {'o1': '-O1', 'o2': '-O2', 'o2-lines': '-O2 -gline-tables-only'}[tuning]
+                  config.extend([f'-DCMAKE_{language}_FLAGS_RELEASE:STRING={flags} -DNDEBUG' for language in ('C', 'CXX')])
           if scope == 'profile':
               config.extend(builder.profile_options(Path('/work/compile-times.log')))
           variant = os.environ['BUILD_VARIANT']
@@ -626,6 +637,9 @@ jobs:
           }
           configure_started=$SECONDS
           configure_cli
+          if [[ "$COMPILE_TUNING" == icu-o? ]]; then
+            python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build --verify-icu-tuning "${COMPILE_TUNING: -1}"
+          fi
           printf '%s\n' "$((SECONDS - configure_started))" | tee /work/configure-seconds
           grep -Fx 'DARLING_SUDO_PROVIDER:STRING=shim' /work/build/CMakeCache.txt
           grep -Fx 'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' /work/build/CMakeCache.txt
