@@ -5,12 +5,15 @@
 #include <limits.h>
 #include <sys/stat.h>
 
-static int tryTool(const char* path, char** arguments, int findOnly)
+static int tryTool(const char* path, char** arguments, int findOnly, int searchPath)
 {
 	if (!findOnly)
 	{
 		arguments[0] = (char*) path;
-		execvp(path, arguments);
+		if (searchPath)
+			execvp(path, arguments);
+		else if (access(path, X_OK) == 0)
+			execv(path, arguments);
 		return 0;
 	}
 
@@ -80,7 +83,7 @@ int main(int argc, char** argv)
 	if (!findOnly)
 		printf("Executing %s\n", toolPath);
 #endif
-	if ((!findOnly || prefixLength > 0) && tryTool(toolPath, arguments, findOnly))
+	if ((!findOnly || prefixLength > 0) && tryTool(toolPath, arguments, findOnly, 1))
 	{
 		free(toolPath);
 		return 0;
@@ -99,7 +102,7 @@ int main(int argc, char** argv)
 		setenv("__XCRUN_FALLBACK", "1", 1);
 	}
 
-	if (strchr(toolName, '/') != NULL && tryTool(toolName, arguments, findOnly))
+	if (strchr(toolName, '/') != NULL && tryTool(toolName, arguments, findOnly, 0))
 		return 0;
 
 	const char* pathEnv = getenv("PATH");
@@ -122,7 +125,7 @@ int main(int argc, char** argv)
 					int written = snprintf(candidate, sizeof(candidate), "%s/%s", dir, toolName);
 					if (written > 0 && (size_t)written < sizeof(candidate))
 					{
-						if (tryTool(candidate, arguments, findOnly))
+						if (tryTool(candidate, arguments, findOnly, 0))
 						{
 							free(pathCopy);
 							return 0;
@@ -139,7 +142,7 @@ int main(int argc, char** argv)
 	char devToolsPath[PATH_MAX];
 	int written = snprintf(devToolsPath, sizeof(devToolsPath), "/usr/libexec/DeveloperTools/%s", toolName);
 	if (written > 0 && (size_t)written < sizeof(devToolsPath) &&
-	    tryTool(devToolsPath, arguments, findOnly))
+	    tryTool(devToolsPath, arguments, findOnly, 0))
 		return 0;
 
 	fprintf(stderr, "xcrun: error: cannot find tool '%s'\n", toolName);

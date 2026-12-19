@@ -3,6 +3,7 @@
 // softwareupdate lists the Command Line Tools exactly when they are not
 // installed, and the DarlingCLT xcrun reports a missing tool name or tool
 // instead of crashing, and finds a tool on PATH when it is not next to xcrun.
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -83,7 +84,7 @@ int main(void)
 	check(code == 0 && strstr(out, "tool-ran arg") != NULL, "xcrun runs a tool found on PATH");
 	free(out);
 
-	char resolved[1024], expected[1026];
+	char resolved[PATH_MAX], expected[PATH_MAX + 1];
 	int pathResolved = realpath(path, resolved) != NULL;
 	check(pathResolved, "resolve test tool path");
 	if (pathResolved)
@@ -99,6 +100,11 @@ int main(void)
 		check(code == 0 && strcmp(out, expected) == 0, "-f prints the same tool path");
 		free(out);
 	}
+
+	snprintf(command, sizeof(command), "%s --find xcrun-no-such-tool 2>&1", xcrun);
+	out = run(command, &code);
+	check(code == 1 && strstr(out, "cannot find tool") != NULL, "--find rejects a missing tool");
+	free(out);
 
 	unlink(path);
 	rmdir(dir);
