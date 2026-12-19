@@ -44,6 +44,7 @@ class ForkTest(unittest.TestCase):
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=prepare checks=36 failures=0',
             'FORK_PACKAGE_prepare', 'FORK_SUDO_PACKAGE_prepare', 'FORK_PAM_SERVICE_installed', 'FORK_PREPARE_STOPPED',
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=verify checks=25 failures=0',
+            'FORK_NATIVE_OWNER',
             'FORK_PACKAGE_verify', 'FORK_LINKED_automatic', 'FORK_LINKED_explicit',
             'FORK_SUDO_PACKAGE_verify',
             'FORK_DIRECT_argv', 'FORK_DIRECT_pipe', 'FORK_DIRECT_exit', 'FORK_DIRECT_signal',

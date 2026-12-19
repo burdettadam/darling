@@ -406,17 +406,54 @@ static bool number(const char *value, uintmax_t *result)
     return true;
 }
 
+/* Inspect an immutable initrd file from an ordinary guest process. The
+ * initrd archive records ownership 0:0 independently of the guest caller. */
+static void native_owner(const char *path, uid_t uid, gid_t gid)
+{
+    struct stat by_path, by_link, by_at, by_fd;
+    int fd;
+    if (!check(stat(path, &by_path) == 0, "native pathname stat succeeds"))
+        return;
+    if (!check(by_path.st_uid == uid && by_path.st_gid == gid,
+        "native pathname stat reports the recorded file owner"))
+        report_object("native-owner", "stat", &by_path);
+    if (check(lstat(path, &by_link) == 0, "native pathname lstat succeeds"))
+        check(by_link.st_dev == by_path.st_dev && by_link.st_ino == by_path.st_ino &&
+            by_link.st_uid == by_path.st_uid && by_link.st_gid == by_path.st_gid,
+            "stat and lstat agree on the native file owner");
+    if (check(fstatat(AT_FDCWD, path, &by_at, AT_SYMLINK_NOFOLLOW) == 0,
+        "native pathname fstatat succeeds"))
+        check(by_at.st_dev == by_path.st_dev && by_at.st_ino == by_path.st_ino &&
+            by_at.st_uid == by_path.st_uid && by_at.st_gid == by_path.st_gid,
+            "stat and fstatat agree on the native file owner");
+    fd = open(path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC);
+    if (!check(fd >= 0, "native file opens without following a link"))
+        return;
+    if (check(fstat(fd, &by_fd) == 0, "native descriptor fstat succeeds")) {
+        check(by_fd.st_dev == by_path.st_dev && by_fd.st_ino == by_path.st_ino &&
+            by_fd.st_uid == by_path.st_uid && by_fd.st_gid == by_path.st_gid,
+            "stat and fstat agree on the native file owner");
+#ifdef __APPLE__
+        check(attributes_match(AT_FDCWD, path, -1, "native-owner", &by_path, true),
+            "getattrlist agrees with native pathname stat");
+        check(attributes_match(AT_FDCWD, path, fd, "native-owner", &by_fd, true),
+            "fgetattrlist agrees with native descriptor fstat");
+#endif
+    }
+    check(close(fd) == 0, "native descriptor closes");
+}
+
 int main(int argc, char **argv)
 {
     uintmax_t uid, gid, lower_uid, lower_gid;
     bool prepare;
     if (argc != 9 || (strcmp(argv[1], "prepare") && strcmp(argv[1], "verify")) ||
         (strcmp(argv[2], "persistence") && strcmp(argv[2], "copy-up") &&
-            strcmp(argv[2], "copy-up-links")) ||
+            strcmp(argv[2], "copy-up-links") && strcmp(argv[2], "native-owner")) ||
         argv[3][0] != '/' || argv[4][0] != '/' ||
         !number(argv[5], &uid) || !number(argv[6], &gid) ||
         !number(argv[7], &lower_uid) || !number(argv[8], &lower_gid) || !uid || !gid) {
-        fprintf(stderr, "FAIL: expected prepare|verify persistence|copy-up|copy-up-links ROOT LOWER UID GID LOWER_UID LOWER_GID\n");
+        fprintf(stderr, "FAIL: expected prepare|verify persistence|copy-up|copy-up-links|native-owner ROOT LOWER UID GID LOWER_UID LOWER_GID\n");
         return 2;
     }
     prepare = !strcmp(argv[1], "prepare");
@@ -427,6 +464,8 @@ int main(int argc, char **argv)
             persistence(argv[3], (uid_t)uid, (gid_t)gid, prepare);
         else if (!strcmp(argv[2], "copy-up"))
             copy_up(argv[4], (uid_t)lower_uid, (gid_t)lower_gid, prepare);
+        else if (!strcmp(argv[2], "native-owner"))
+            native_owner(argv[4], (uid_t)lower_uid, (gid_t)lower_gid);
         else
             copy_up_links(argv[4], (uid_t)lower_uid, (gid_t)lower_gid, prepare);
     }
