@@ -3,6 +3,8 @@ import argparse
 from collections import defaultdict
 import importlib.util
 import json
+import re
+import sys
 from pathlib import Path, PurePosixPath
 
 HERE = Path(__file__).resolve().parent
@@ -117,12 +119,35 @@ def feedback_target(records, profile):
     return name
 
 
+def sudo_candidate_targets(records, details, paths):
+    """Return a conservative development compile candidate set, never a qualification closure."""
+    required = ('mldr', 'dyld', 'adhoc-sign', 'darlingserver', 'pam.2')
+    by_name = defaultdict(list)
+    for identifier, record in records.items():
+        by_name[record['name']].append(identifier)
+    for name in required:
+        if len(by_name[name]) != 1:
+            raise ValueError('required sudo development target absent or ambiguous: ' + name)
+    candidates = artifact_candidates(details, paths)
+    names = set(required)
+    for path, ids in sorted(candidates.items()):
+        if not ids:
+            print('Unresolved install/runtime candidate: ' + path, file=sys.stderr)
+        for identifier in ids:
+            name = records[identifier]['name']
+            if len(by_name[name]) != 1 or not re.fullmatch(r'[A-Za-z0-9_.+-]+', name) or name.startswith('-'):
+                print('Ambiguous or non-addressable candidate: ' + name, file=sys.stderr)
+                continue
+            names.add(name)
+    return sorted(names)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--ninja-timings', action='store_true')
-    mode.add_argument('--feedback-target', choices=tuple(FEEDBACK_TARGETS))
+    mode.add_argument('--feedback-target', choices=(*FEEDBACK_TARGETS, 'sudo-closure'))
     args = parser.parse_args()
     if args.ninja_timings:
         totals = ninja_timings(args.build / '.ninja_log')
@@ -138,7 +163,10 @@ def main():
     model = json.loads((reply / index['reply']['codemodel-v2']['jsonFile']).read_text())
     records, details, dependencies = target_graph(model, reply)
     if args.feedback_target is not None:
-        print(feedback_target(records, args.feedback_target))
+        if args.feedback_target == 'sudo-closure':
+            print('\n'.join(sudo_candidate_targets(records, details, load_manifest_paths())))
+        else:
+            print(feedback_target(records, args.feedback_target))
         return
     seeds = ('mldr', 'dyld', 'adhoc-sign', 'darlingserver', 'shellspawn', 'system_kernel',
              'libsystem_kernel', 'pam', 'util', 'crypto', 'ssl', 'OpenDirectory', 'system', 'System')

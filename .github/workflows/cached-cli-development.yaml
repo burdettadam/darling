@@ -57,7 +57,7 @@ on:
         description: Exact component target for the loader development scope
         type: choice
         default: loader
-        options: [loader, server, pam, installer]
+        options: [loader, server, pam, installer, sudo-closure]
       source_batch:
         description: Submodule checkout paths per worker batch
         type: choice
@@ -86,6 +86,8 @@ jobs:
        contains(github.event.head_commit.message, '[ci cached-cli-preprocessed]') ||
        contains(github.event.head_commit.message, '[ci source-cache]') ||
        contains(github.event.head_commit.message, '[ci overlap-cli]') ||
+       contains(github.event.head_commit.message, '[ci source-tune]') ||
+       contains(github.event.head_commit.message, '[ci closure-cli]') ||
        contains(github.event.head_commit.message, '[ci parallel-cli]') ||
        contains(github.event.head_commit.message, '[ci cached-cli-ninja]') ||
        contains(github.event.head_commit.message, '[ci cache-replay]') ||
@@ -94,28 +96,28 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci benchmark-cli]') && '[{"scope":"benchmark","generator":"make","variant":"full"},{"scope":"benchmark","generator":"ninja","variant":"full"},{"scope":"benchmark","generator":"make","variant":"reduced"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci warm-cli]') && '[{"scope":"sudo-pair","generator":"make","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"focused"}]' || '[{"scope":"","generator":"","variant":"full"}]') }}
-    name: cached-cli (${{ matrix.generator || 'selected' }}, ${{ matrix.variant }})
+        include: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci benchmark-cli]') && '[{"scope":"benchmark","generator":"make","variant":"full"},{"scope":"benchmark","generator":"ninja","variant":"full"},{"scope":"benchmark","generator":"make","variant":"reduced"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci warm-cli]') && '[{"scope":"sudo-pair","generator":"make","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"focused"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-tune]') && '[{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"baseline","batch":"6"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"dynamic","batch":"1"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"lfs","batch":"6"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"overlap","batch":"6"}]' || '[{"scope":"","generator":"","variant":"full"}]') }}
+    name: cached-cli (${{ matrix.generator || 'selected' }}, ${{ matrix.source_variant || matrix.variant }})
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 75
     env:
-      BUILD_SCOPE: ${{ matrix.scope || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci source-cache]') || contains(github.event.head_commit.message, '[ci overlap-cli]')) && 'dependencies') || github.event_name == 'workflow_dispatch' && inputs.scope || 'build' }}
+      BUILD_SCOPE: ${{ matrix.scope || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci closure-cli]') && 'loader') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci source-cache]') || contains(github.event.head_commit.message, '[ci overlap-cli]')) && 'dependencies') || github.event_name == 'workflow_dispatch' && inputs.scope || 'build' }}
       CACHE_MODE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.cache_mode == 'preprocessed') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci cached-cli-preprocessed]') || contains(github.event.head_commit.message, '[ci benchmark-cli]') || contains(github.event.head_commit.message, '[ci warm-cli]')))) && 'preprocessed' || 'direct' }}
       BUILD_GENERATOR: ${{ matrix.generator || (github.event_name == 'workflow_dispatch' && inputs.generator == 'make' && 'make') || 'ninja' }}
       BUILD_VARIANT: ${{ matrix.variant }}
       CACHE_REPLAY: ${{ ((github.event_name == 'workflow_dispatch' && inputs.replay_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cache-replay]'))) && 'true' || 'false' }}
       PARALLEL_TUNE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.tune_parallel) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-cli]'))) && 'true' || 'false' }}
       COMPILE_TUNING: ${{ github.event_name == 'workflow_dispatch' && inputs.compile_tuning || 'baseline' }}
-      OVERLAP_CHECKOUT: ${{ ((github.event_name == 'workflow_dispatch' && inputs.overlap_checkout) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-cli]'))) && 'true' || 'false' }}
+      OVERLAP_CHECKOUT: ${{ (matrix.source_variant == 'overlap' || (github.event_name == 'workflow_dispatch' && inputs.overlap_checkout) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-cli]'))) && 'true' || 'false' }}
       GIT_SEED: ${{ ((github.event_name == 'workflow_dispatch' && inputs.git_seed) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]'))) && 'true' || 'false' }}
-      LFS_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.lfs_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]'))) && 'true' || 'false' }}
+      LFS_CACHE: ${{ (matrix.source_variant == 'lfs' || (github.event_name == 'workflow_dispatch' && inputs.lfs_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]'))) && 'true' || 'false' }}
       BUILD_JOBS: ${{ github.event_name == 'workflow_dispatch' && inputs.build_jobs || '4' }}
       LINK_JOBS: ${{ github.event_name == 'workflow_dispatch' && inputs.link_jobs || '0' }}
-      FEEDBACK_TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.feedback_target || 'loader' }}
-      SOURCE_BATCH: ${{ github.event_name == 'workflow_dispatch' && inputs.source_batch || '6' }}
+      FEEDBACK_TARGET: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci closure-cli]') && 'sudo-closure') || github.event_name == 'workflow_dispatch' && inputs.feedback_target || 'loader' }}
+      SOURCE_BATCH: ${{ matrix.batch || github.event_name == 'workflow_dispatch' && inputs.source_batch || '6' }}
     concurrency:
-      group: cached-cli-${{ github.ref }}-${{ matrix.generator || 'selected' }}-${{ matrix.variant }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]')) && '-source' || '' }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-cli]')) && '-overlap' || '' }}
+      group: cached-cli-${{ github.ref }}-${{ matrix.generator || 'selected' }}-${{ matrix.variant }}${{ matrix.source_variant && format('-source-{0}', matrix.source_variant) || '' }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]')) && '-source' || '' }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-cli]')) && '-overlap' || '' }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -152,7 +154,7 @@ jobs:
           case "$BUILD_JOBS" in 4|6|8) ;; *) exit 64 ;; esac
           case "$LINK_JOBS" in 0|1|2) ;; *) exit 64 ;; esac
           case "$SOURCE_BATCH" in 1|3|6) ;; *) exit 64 ;; esac
-          case "$FEEDBACK_TARGET" in loader|server|pam|installer) ;; *) exit 64 ;; esac
+          case "$FEEDBACK_TARGET" in loader|server|pam|installer|sudo-closure) ;; *) exit 64 ;; esac
           if [[ "$CACHE_REPLAY" == true && ("$BUILD_SCOPE" != build || "$BUILD_VARIANT" != full) ]]; then
             echo 'Cache replay requires a full development build' >&2
             exit 64
@@ -478,6 +480,10 @@ jobs:
             -w /src -i darling-cached-cli:local /bin/bash -se <<'CONTAINER'
           set -euo pipefail
           touch "$CCACHE_CONFIGPATH"
+          # Measure actual cache configuration rather than enabling an option
+          # that the installed ccache may already enable by default.
+          ccache --version | head -n 1
+          ccache --show-config | grep -E 'inode_cache|temporary_dir|direct_mode|depend_mode' || true
           ccache --zero-stats
           if [[ "$CACHE_MODE" == direct ]]; then
             if [[ "$BUILD_SCOPE" != benchmark && "$BUILD_SCOPE" != profile && "$BUILD_SCOPE" != dependencies ]]; then
@@ -588,9 +594,11 @@ jobs:
             if [[ "$BUILD_SCOPE" == dependencies ]]; then exit 0; fi
           fi
           if [[ "$BUILD_SCOPE" == loader ]]; then
-            target=$(python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build --feedback-target "$FEEDBACK_TARGET")
-            printf 'Focused development target: %s\n' "$target"
-            cmake --build /work/build --parallel "$BUILD_JOBS" --target "$target" > /work/build.log 2>&1 || {
+            targets=$(python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build --feedback-target "$FEEDBACK_TARGET")
+            mapfile -t target_list <<< "$targets"
+            [[ "${#target_list[@]}" -gt 0 && -n "${target_list[0]}" ]]
+            printf 'Focused development target: %s\n' "${target_list[@]}"
+            cmake --build /work/build --parallel "$BUILD_JOBS" --target "${target_list[@]}" > /work/build.log 2>&1 || {
               tail -c 65536 /work/build.log
               exit 1
             }
@@ -742,6 +750,7 @@ jobs:
               printf 'LFS materialization seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/lfs-seconds")"
               printf 'Source preparation seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/source-total-seconds")"
               printf 'Dependency image seconds: %s\n' '${{ steps.image_time.outputs.seconds }}'
+              printf 'Source worker batch: %s; LFS cache: %s; checkout overlap: %s\n' "$SOURCE_BATCH" "$LFS_CACHE" "$OVERLAP_CHECKOUT"
               if [[ -f "$RUNNER_TEMP/cached-cli-build/overlap-total-seconds" ]]; then
                 printf 'Overlapped image and source wall seconds: %s\n' "$(cat "$RUNNER_TEMP/cached-cli-build/overlap-total-seconds")"
               fi

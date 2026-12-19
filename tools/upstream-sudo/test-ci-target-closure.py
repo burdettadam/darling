@@ -182,6 +182,18 @@ class GraphTests(unittest.TestCase):
         self.assertIn('ci-git-seed.py save', cached)
         self.assertIn('path: ${{ runner.temp }}/cli-git-seed', cached)
 
+    def test_sudo_candidate_compile_targets_are_not_install_proof(self):
+        names = ('mldr', 'dyld', 'adhoc-sign', 'darlingserver', 'pam.2', 'libfoo', 'duplicate', 'duplicate')
+        records = {str(i): {'name': name} for i, name in enumerate(names)}
+        details = {str(i): {'artifacts': []} for i in range(len(names))}
+        details['5']['artifacts'] = [{'path': 'libfoo.dylib'}]
+        details['6']['artifacts'] = [{'path': 'duplicate.dylib'}]
+        self.assertEqual(api.sudo_candidate_targets(records, details,
+            ['usr/lib/libfoo.dylib', 'usr/lib/duplicate.dylib', 'usr/lib/missing.dylib']),
+            sorted(set(names[:6])))
+        with self.assertRaisesRegex(ValueError, 'required sudo development target'):
+            api.sudo_candidate_targets({k: v for k, v in records.items() if k != '0'}, details, [])
+
     def test_exact_feedback_targets(self):
         records = {'a': {'name': 'mldr'}, 'b': {'name': 'pam.2'},
                    'c': {'name': 'darlingserver'}, 'd': {'name': 'installer'}}
