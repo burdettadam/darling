@@ -854,6 +854,11 @@ darling_declare_manual_metadata()
 include(darling_system_file_metadata)
 darling_declare_system_file_metadata()
 
+set(DARLING_XAR_SOURCE "" CACHE PATH "Local libarchive Git repository for the optional guest XAR probe")
+if(DARLING_XAR_SOURCE)
+	add_subdirectory(libarchive-xar EXCLUDE_FROM_ALL)
+endif()
+
 # The units' descriptions, once every directory has been added. What libsystem_kernel publishes (for CoreServices
 # and prefsd) is part of the description of the core unit.
 foreach (_darling_unit IN LISTS DARLING_EXPORT_UNITS)
