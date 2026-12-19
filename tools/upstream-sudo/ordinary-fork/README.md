@@ -18,6 +18,9 @@ The report requires 32 distinct successful waits, Darling shutdown,
 guest power-off and QEMU reaping. The fork profile also builds unchanged
 upstream sudo in the isolated layout. It checks ordinary ownership across a
 prefix restart, valid and invalid visudo input, and the non-setuid refusal.
+After restart the same ordinary user runs the file identity contract under
+`/opt`, including descriptor lifetime through unlink and pathname reuse.
+The shared probe runner requires both successful exit and the exact result.
 The ordinary guest builds a compressed package containing a cross-compiled
 Mach-O object and installs it under a disposable target. Before and after
 restart it checks the installed bytes and pkgutil receipt. It then uses

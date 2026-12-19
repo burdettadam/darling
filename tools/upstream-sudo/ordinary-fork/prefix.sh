@@ -14,21 +14,21 @@ test ! -L "$DPREFIX/opt"
 mkdir -p "$DPREFIX/opt"
 app=/opt/sudo-upstream
 test ! -e "$DPREFIX$app" && test ! -L "$DPREFIX$app" || exit 1
-for name in mach-ipc-contract mach-portsets mach-ool-descriptors attributes guest-groups ownership account pam-tty command-probe; do
+for name in file-identity mach-ipc-contract mach-portsets mach-ool-descriptors attributes guest-groups ownership account pam-tty command-probe; do
     test ! -e "$DPREFIX/opt/$name" && test ! -L "$DPREFIX/opt/$name" || exit 1
     cp -R "/trial/$name" "$DPREFIX/opt/"
 done
-check_ipc() {
-    ipc_case=$1 ipc_marker=$2 ipc_binary=$3
+check_probe() {
+    probe_case=$1 probe_marker=$2 probe_binary=$3
     shift 3
-    ipc_log="$HOME/ipc-$ipc_case.log"
-    cmp "/trial/$ipc_binary" "$DPREFIX/opt/$ipc_binary"
-    if GUEST_TEST_TIMEOUT=30 guest "/opt/$ipc_binary" "$@" >"$ipc_log" 2>&1 &&
-        grep -qxF "$ipc_marker" "$ipc_log" && ! grep -qF FAIL "$ipc_log"; then
-        echo "FORK_IPC_$ipc_case"
+    probe_log="$HOME/probe-$probe_case.log"
+    cmp "/trial/$probe_binary" "$DPREFIX/opt/$probe_binary"
+    if GUEST_TEST_TIMEOUT=30 guest "/opt/$probe_binary" "$@" >"$probe_log" 2>&1 &&
+        grep -qxF "$probe_marker" "$probe_log" && ! grep -qF FAIL "$probe_log"; then
+        echo "FORK_$probe_case"
     else
-        echo "FAIL: Mach IPC $ipc_case"
-        cat "$ipc_log"
+        echo "FAIL: guest probe $probe_case"
+        cat "$probe_log"
         failed=1
     fi
 }
@@ -148,18 +148,11 @@ for phase in prepare verify; do
         grep -Fx 'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1' "$HOME/pty.log"
         grep -Fx 'PAM_PTY_SESSION_OK' "$HOME/pty.log"
         check_service
-        cmp /trial/attributes "$DPREFIX/opt/attributes"
         cmp /trial/guest-groups "$DPREFIX/opt/guest-groups"
-        # Keep both independent observations even if the first one fails.
+        # Collect independent results even when an earlier contract fails.
         failed=0
-        if guest /opt/attributes >"$HOME/attributes.log" 2>&1 &&
-            grep -qxF 'PASS: getattrlist basic metadata' "$HOME/attributes.log" &&
-            ! grep -qF 'FAIL:' "$HOME/attributes.log"; then
-            echo FORK_ATTRIBUTES_OK
-        else
-            cat "$HOME/attributes.log"
-            failed=1
-        fi
+        check_probe ATTRIBUTES_OK 'PASS: getattrlist basic metadata' attributes
+        check_probe FILE_IDENTITY_OK 'FILE_IDENTITY_RESULT checks=98 failures=0' file-identity /opt
         # The Linux init drops all supplementary groups before starting Darling.
         /trial/native-credentials 1000 1000 none
         if guest /opt/guest-groups 1000 1000 1000 1000 /Volumes/SystemRoot/trial/native-credentials \
@@ -173,10 +166,10 @@ for phase in prepare verify; do
             cat "$HOME/groups.log"
             failed=1
         fi
-        check_ipc payload-trailers-timeouts 'PASS: Mach IPC payload, trailers and timeouts' mach-ipc-contract payload
-        check_ipc cross-process 'PASS: Mach IPC cross-process payload and trailers' mach-ipc-contract fork
-        check_ipc port-sets PASS mach-portsets
-        check_ipc out-of-line 'PASS: mach out-of-line descriptors' mach-ool-descriptors
+        check_probe IPC_payload-trailers-timeouts 'PASS: Mach IPC payload, trailers and timeouts' mach-ipc-contract payload
+        check_probe IPC_cross-process 'PASS: Mach IPC cross-process payload and trailers' mach-ipc-contract fork
+        check_probe IPC_port-sets PASS mach-portsets
+        check_probe IPC_out-of-line 'PASS: mach out-of-line descriptors' mach-ool-descriptors
         test "$failed" = 0
     fi
     cmp /usr/libexec/darling/usr/bin/sudo "$DPREFIX/usr/bin/sudo"

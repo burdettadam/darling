@@ -86,6 +86,9 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         "$recipe/policy/legacy-stat.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/ownership"
     "$SIGNER" "$work/ownership"
+    "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/file-identity/file-identity.c" \
+        -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/file-identity"
+    "$SIGNER" "$work/file-identity"
     "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
         "$DARLING_SRC/src/external/xnu/darling/tests/getattrlist-basic-metadata.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/attributes"
