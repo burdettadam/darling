@@ -1311,10 +1311,18 @@ void observe(Server* server, pid_t childPid, int control, std::string caseName,
                     std::chrono::steady_clock::now() < deadline,
                 "bounded original Mach-O child execution and reap");
             if (ready > 0 && (exitEvent.revents & POLLIN)) {
-                pid_t ended = waitpid(childPid, &status, WNOHANG);
-                require(ended == childPid && (WIFEXITED(status) || WIFSIGNALED(status)),
-                    "original Mach-O child reached a terminal wait status");
-                break;
+                const pid_t ended = waitpid(childPid, &status, WNOHANG);
+                const int waitError = ended < 0 ? errno : 0;
+                // A readable pidfd does not make a nonblocking wait infallible.
+                // Pending and interrupted waits return to the same bounded poll.
+                if (ended != 0 && !(ended < 0 && waitError == EINTR)) {
+                    const bool terminal = ended == childPid && (WIFEXITED(status) || WIFSIGNALED(status));
+                    if (!terminal)
+                        fprintf(stderr, "Mach-O reap: child=%d result=%d error=%d status=%d revents=%d\n",
+                            int(childPid), int(ended), waitError, status, int(exitEvent.revents));
+                    require(terminal, "original Mach-O child reached a terminal wait status");
+                    break;
+                }
             }
             std::this_thread::yield();
         }
