@@ -37,3 +37,19 @@ test "$rc" = 73
 test "$(cat "$out/signal")" = "COMMAND_SIGNAL_READY case=signal
 COMMAND_PROBE_RESULT case=signal failures=0"
 echo FORK_DIRECT_signal
+
+# Darwin script(1) supplies a new foreground session through login_tty.
+# Require both probe records and the final child's deliberate exit code.
+rc=0
+/usr/bin/script -q /dev/null /bin/sh -ec '
+    /opt/command-probe pty 1000 1000 1000 1000
+    exec /opt/command-probe exit 1000 1000 1000 1000
+' </dev/null >"$out/pty" 2>&1 || rc=$?
+if [ "$rc" != 37 ] || [ "$(tr -d '\r' <"$out/pty")" != 'COMMAND_PROBE_RESULT case=pty failures=0
+COMMAND_PROBE_RESULT case=exit failures=0' ]; then
+    echo "terminal command status=$rc" >&2
+    cat "$out/pty" >&2
+    exit 1
+fi
+echo FORK_DIRECT_pty
+echo FORK_DIRECT_pty_exit

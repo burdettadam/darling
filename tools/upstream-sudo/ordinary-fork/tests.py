@@ -46,12 +46,14 @@ class ForkTest(unittest.TestCase):
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=verify checks=25 failures=0',
             'FORK_PACKAGE_verify', 'FORK_LINKED_automatic', 'FORK_LINKED_explicit',
             'FORK_DIRECT_argv', 'FORK_DIRECT_pipe', 'FORK_DIRECT_exit', 'FORK_DIRECT_signal',
+            'FORK_DIRECT_pty', 'FORK_DIRECT_pty_exit',
             'FORK_POLICY_DEPENDENCIES', 'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
             'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1', 'PAM_PTY_SESSION_OK', 'FORK_RESTART_STOPPED']
         rows = ROWS[:-3] + extra + ROWS[-3:]
         self.assertEqual(validate(BOOT, serial(rows), DIGEST, prefix=True), list(range(101, 133)))
         for old, new in (('checks=36', 'checks=30'), ('checks=25', 'checks=19'),
                          ('FORK_DIRECT_signal', 'FORK_DIRECT_exit'),
+                         ('FORK_DIRECT_pty_exit', 'FORK_DIRECT_pty'),
                          ('FORK_LINKED_explicit', 'FORK_LINKED_automatic'),
                          ('FORK_PACKAGE_verify', 'FORK_PACKAGE_prepare')):
             with self.subTest(old=old), self.assertRaises(ValueError):
