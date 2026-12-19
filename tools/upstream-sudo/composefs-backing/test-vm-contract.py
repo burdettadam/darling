@@ -806,6 +806,38 @@ class ContractTests(unittest.TestCase):
         self.assertIn('wait "${pids[$i]}"', related)
         self.assertIn('if ! run_related "$profile"', related)
 
+    def test_related_kvm_boot_lock_only_wraps_qemu_and_preserves_timeout(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'related-profiles'
+            work = root / 'refusal' / 'composefs-vm-1-1'
+            work.mkdir(parents=True)
+            lock = root / 'boot.lock'
+            lock.touch(mode=0o600)
+            argv = ['/usr/bin/timeout', '100', '/usr/bin/qemu-system-x86_64']
+            self.assertEqual(api.coordinated_boot_command(work, argv, 110, None), (argv, 110))
+            command, deadline = api.coordinated_boot_command(work, argv, 110, lock)
+            self.assertEqual(command[-len(argv):], argv)
+            self.assertIn('--no-fork', command)
+            self.assertEqual(deadline, 1010)
+            lock.chmod(0o644)
+            with self.assertRaises(ValueError):
+                api.coordinated_boot_command(work, argv, 110, lock)
+
+    def test_missing_serial_retains_qemu_exit_and_bounded_diagnostic(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            report = {}
+            boot = {'exit_code': 1, 'process_reaped': True}
+            with self.assertRaisesRegex(ValueError, 'did not produce a serial log'):
+                api.record_boot_result(work, report, boot, b'x' * 4096)
+            self.assertEqual(report['qemu_exit_code'], 1)
+            self.assertTrue(report['qemu_startup_stderr_truncated'])
+            self.assertEqual(len(report['qemu_startup_stderr']), api.MAX_FAILURE_STDERR_TEXT)
+            (work / 'serial.log').write_bytes(b'guest')
+            report = {}
+            api.record_boot_result(work, report, boot, b'')
+            self.assertEqual(report['serial_sha256'], api.sha256(b'guest'))
+
     def test_pristine_base_preparation_separates_payload_and_disk_creation(self):
         # Composefs inherits these phases; the default order remains identical
         # and a reusable base must never contain the caller-specific payload.

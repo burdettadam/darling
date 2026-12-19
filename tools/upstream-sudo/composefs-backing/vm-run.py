@@ -1087,6 +1087,35 @@ def build_runtime(checkout, work, commands, consumer, server_sources, initial_co
     return build, inventory, probe_hash, server_binding, initial_binding
 
 
+def coordinated_boot_command(work, argv, watch_seconds, lock):
+    """Serialize only QEMU, allowing isolated preparations to overlap."""
+    if lock is None:
+        return argv, watch_seconds
+    require(work.parent.parent.name == 'related-profiles' and
+            lock == work.parent.parent / 'boot.lock' and
+            lock.resolve(strict=True) == lock, 'invalid related boot lock path')
+    state = lock.lstat()
+    require(stat.S_ISREG(state.st_mode) and state.st_uid == os.getuid() and
+            state.st_nlink == 1 and stat.S_IMODE(state.st_mode) == 0o600,
+            'related boot lock is not private')
+    # No-fork transfers the lock into timeout/QEMU. The budget includes
+    # waiting for a sibling, but QEMU's original timeout is unchanged.
+    return ['/usr/bin/flock', '--exclusive', '--timeout', '900', '--no-fork',
+            str(lock), *argv], watch_seconds + 900
+
+
+def record_boot_result(work, report, boot, stderr):
+    report.update(qemu_exit_code=boot['exit_code'], qemu_process_reaped=boot['process_reaped'])
+    serial = work / 'serial.log'
+    if not serial.is_file():
+        # A preboot KVM/QEMU failure is not a guest qualification failure.
+        # Keep a bounded diagnostic as well as the full command receipt.
+        report['qemu_startup_stderr'] = stderr[:MAX_FAILURE_STDERR_TEXT].decode('utf-8', 'replace')
+        report['qemu_startup_stderr_truncated'] = len(stderr) > MAX_FAILURE_STDERR_TEXT
+        raise ValueError('QEMU did not produce a serial log; exit ' + str(boot['exit_code']))
+    report.update(serial_sha256=file_digest(serial), serial_bytes=serial.stat().st_size)
+
+
 def verify_preparation(work, report, contract):
     require(report.get('kind') == 'darling-composefs-vm-prepare' and report.get('status') == 'passed' and
             report.get('native_executed') is False and all(report.get(key) is True for key in
@@ -1608,16 +1637,18 @@ def run(args):
             '-F', 'raw', '-b', str(work / 'base.raw'), str(work / 'run.qcow2')], 30)
         commandline = vm_commandline(contract, input_sha)
         serial = work / 'serial.log'
-        report['vm_launched'] = True
-        boot, _, _ = commands.run('boot isolated Composefs Linux 7.3 investigation',
+        boot_argv, watch_seconds = coordinated_boot_command(work,
             ['/usr/bin/timeout', '-s', 'KILL', str(timeouts['qemu']), '/usr/bin/qemu-system-x86_64',
              '-machine', 'q35,accel=kvm', '-cpu', 'host', '-smp', '2', '-m', '2048',
              '-kernel', str(work / 'kernel'), '-initrd', str(work / 'initrd'), '-append', commandline,
              '-drive', 'file=' + str(work / 'run.qcow2') + ',format=qcow2,if=virtio,cache=none',
              '-nic', 'none', '-display', 'none', '-monitor', 'none', '-serial', 'file:' + str(serial),
-             '-no-reboot'], timeouts['watch'], allowed=None, watched=((serial, shared.MAX_SERIAL),))
-        report.update(qemu_exit_code=boot['exit_code'], qemu_process_reaped=boot['process_reaped'],
-                      serial_sha256=file_digest(serial), serial_bytes=serial.stat().st_size)
+             '-no-reboot'], timeouts['watch'], getattr(args, 'related_boot_lock', None))
+        report['related_boot_serialized'] = getattr(args, 'related_boot_lock', None) is not None
+        report['vm_launched'] = True
+        boot, _, boot_stderr = commands.run('boot isolated Composefs Linux 7.3 investigation',
+            boot_argv, watch_seconds, allowed=None, watched=((serial, shared.MAX_SERIAL),))
+        record_boot_result(work, report, boot, boot_stderr)
         report['transport'] = extract_guest(work, commands)
         guest, native = verify_guest(work, contract, report['transport'], report)
         report['observed_guest_kernel'] = guest['kernel']['observed_uname']
@@ -1691,6 +1722,8 @@ if __name__ == '__main__':
                         help='optional read-only archive cache; fresh signer and checksums still required')
     parser.add_argument('--reuse-server-build', type=Path,
                         help='opt-in exact preceding same-run native Server build for a paired parser VM')
+    parser.add_argument('--related-boot-lock', type=Path,
+                        help='serialize KVM boot while related VM preparation overlaps')
     parser.add_argument('--pristine-packages-first', action='store_true',
                         help='experiment with fresh package setup before invocation staging')
     parser.add_argument('--reuse-prepared-initrd', action='store_true',

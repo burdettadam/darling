@@ -33,7 +33,7 @@ on:
         type: boolean
         default: false
       parallel_related:
-        description: Experiment with simultaneous independent related VMs when hosted resources permit
+        description: Overlap independent related VM preparation and serialize KVM boot when resources permit
         type: boolean
         default: false
       pristine_packages_first:
@@ -650,6 +650,7 @@ jobs:
               timeout_seconds=3000
               case "$profile" in user) timeout_seconds=1140 ;; childexec) timeout_seconds=1740 ;; esac
               if [[ "$PRISTINE_PACKAGES_FIRST" == true ]]; then archive_options+=(--pristine-packages-first); fi
+              if [[ "$parallel" == true ]]; then native_options+=(--related-boot-lock "$parent/related-profiles/boot.lock"); fi
               timeout -s KILL "$timeout_seconds" python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
                 --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
                 --retained-memory-probe --cargo "$cargo" --rustc "$rustc" \
@@ -663,6 +664,9 @@ jobs:
           available_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
           if [[ "$PARALLEL_RELATED" == true && "$PRIMARY_OUTCOME" == success &&
                 "${#profiles[@]}" == 2 ]] && (( $(nproc) >= 4 && available_kib >= 8*1024*1024 && free_kib >= 28*1024*1024 )); then
+            # Hosted KVM rejected a simultaneous boot. Keep the independent
+            # preparation lanes, but coordinate only the actual VM execution.
+            ( umask 077; set -o noclobber; : > "$parent/related-profiles/boot.lock" )
             parallel=true
           fi
           printf 'Related concurrency: %s (available RAM %s KiB; free disk %s KiB)\n' "$parallel" "$available_kib" "$free_kib"
