@@ -15,7 +15,7 @@ snapshot = runpy.run_path(str(HERE / 'ordinary-fork/diagnostics.py'))['snapshot'
 
 
 class CheckoutControls(unittest.TestCase):
-    def run_worker(self, failure):
+    def run_worker(self, failure, priority=0):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             git = root / 'git'
@@ -40,7 +40,7 @@ fi
             trace = root / 'trace'
             result = subprocess.run(['bash', WORKER, '6'], env={**os.environ,
                 'PATH': str(root) + ':' + os.environ['PATH'], 'TRACE': str(trace),
-                'GIT_LFS_SKIP_SMUDGE': '1', 'FAILURE': failure}, capture_output=True, text=True)
+                'GIT_LFS_SKIP_SMUDGE': '1', 'FAILURE': failure, 'CI_SOURCE_PRIORITY': str(priority)}, capture_output=True, text=True)
             return result, trace.read_text().splitlines()
 
     def test_transport_retry_only_failed_module(self):
@@ -53,6 +53,15 @@ fi
                 self.assertEqual(len([row for row in rows if row.startswith('b ')]), 2)
                 self.assertIn('--checkout --force -- b', rows[-1])
                 self.assertTrue(all(row.split()[1] == '45' for row in rows))
+
+    def test_priority_scheduler_keeps_pin_and_retry_controls(self):
+        result, rows = self.run_worker('Operation too slow', priority=1)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len([row for row in rows if row.startswith('a ')]), 1)
+        self.assertEqual(len([row for row in rows if row.startswith('b ')]), 2)
+        self.assertIn('Pinned submodule b:', result.stderr)
+        self.assertIn('2 attempt(s)', result.stderr)
+        self.assertEqual(self.run_worker('fatal: reference is not a tree', priority=1)[0].returncode, 123)
 
     def test_no_retry_for_bad_revision(self):
         result, rows = self.run_worker('fatal: reference is not a tree')

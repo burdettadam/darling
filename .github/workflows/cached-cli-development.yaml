@@ -18,10 +18,14 @@ on:
         required: true
         type: choice
         options: [build, contracts, loader, sudo-pair, dependencies, benchmark, profile]
+      closure_stage:
+        description: Build candidate sudo dependency closure, test its installation, then finish full build only if needed
+        type: boolean
+        default: false
       refresh_portable:
         description: Refresh a portable compiler seed older than seven days during a normal full build
         type: boolean
-        default: false
+        default: true
       replay_cache:
         description: Repeat a full development build at identical paths with the warmed compiler cache
         type: boolean
@@ -93,6 +97,10 @@ jobs:
        contains(github.event.head_commit.message, '[ci overlap-cli]') ||
        contains(github.event.head_commit.message, '[ci source-tune]') ||
        contains(github.event.head_commit.message, '[ci closure-cli]') ||
+       contains(github.event.head_commit.message, '[ci closure-stage]') ||
+       contains(github.event.head_commit.message, '[ci source-priority]') ||
+       contains(github.event.head_commit.message, '[ci profile-cli]') ||
+       contains(github.event.head_commit.message, '[ci optimization-batch]') ||
        contains(github.event.head_commit.message, '[ci parallel-cli]') ||
        contains(github.event.head_commit.message, '[ci cached-cli-ninja]') ||
        contains(github.event.head_commit.message, '[ci cache-replay]') ||
@@ -101,21 +109,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci benchmark-cli]') && '[{"scope":"benchmark","generator":"make","variant":"full"},{"scope":"benchmark","generator":"ninja","variant":"full"},{"scope":"benchmark","generator":"make","variant":"reduced"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci warm-cli]') && '[{"scope":"sudo-pair","generator":"make","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"focused"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-tune]') && '[{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"baseline","batch":"6"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"dynamic","batch":"1"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"lfs","batch":"6"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"overlap","batch":"6"}]' || '[{"scope":"","generator":"","variant":"full"}]') }}
+        include: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci optimization-batch]') && '[{"scope":"sudo-pair","generator":"ninja","variant":"full","source_variant":"closure-stage"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"priority"},{"scope":"profile","generator":"ninja","variant":"full","source_variant":"compile-profile"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci benchmark-cli]') && '[{"scope":"benchmark","generator":"make","variant":"full"},{"scope":"benchmark","generator":"ninja","variant":"full"},{"scope":"benchmark","generator":"make","variant":"reduced"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci warm-cli]') && '[{"scope":"sudo-pair","generator":"make","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"full"},{"scope":"sudo-pair","generator":"ninja","variant":"focused"}]' || github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-tune]') && '[{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"baseline","batch":"6"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"dynamic","batch":"1"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"lfs","batch":"6"},{"scope":"dependencies","generator":"ninja","variant":"full","source_variant":"overlap","batch":"6"}]' || '[{"scope":"","generator":"","variant":"full"}]') }}
     name: cached-cli (${{ matrix.generator || 'selected' }}, ${{ matrix.source_variant || matrix.variant }})
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 75
     env:
-      BUILD_SCOPE: ${{ matrix.scope || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci closure-cli]') && 'loader') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci source-cache]') || contains(github.event.head_commit.message, '[ci overlap-cli]')) && 'dependencies') || github.event_name == 'workflow_dispatch' && inputs.scope || 'build' }}
+      BUILD_SCOPE: ${{ matrix.scope || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci closure-stage]') && 'sudo-pair') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci profile-cli]') && 'profile') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-priority]') && 'dependencies') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci closure-cli]') && 'loader') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci source-cache]') || contains(github.event.head_commit.message, '[ci overlap-cli]')) && 'dependencies') || github.event_name == 'workflow_dispatch' && inputs.scope || 'build' }}
       CACHE_MODE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.cache_mode == 'preprocessed') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci cached-cli-preprocessed]') || contains(github.event.head_commit.message, '[ci benchmark-cli]') || contains(github.event.head_commit.message, '[ci warm-cli]')))) && 'preprocessed' || 'direct' }}
       BUILD_GENERATOR: ${{ matrix.generator || (github.event_name == 'workflow_dispatch' && inputs.generator == 'make' && 'make') || 'ninja' }}
       BUILD_VARIANT: ${{ matrix.variant }}
-      REFRESH_PORTABLE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.refresh_portable) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci refresh-portable]'))) && 'true' || 'false' }}
+      CLOSURE_STAGE: ${{ (matrix.source_variant == 'closure-stage' || (github.event_name == 'workflow_dispatch' && inputs.closure_stage) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci closure-stage]'))) && 'true' || 'false' }}
+      CI_SOURCE_PRIORITY: ${{ (matrix.source_variant == 'priority' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-priority]'))) && '1' || '0' }}
+      REFRESH_PORTABLE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.refresh_portable) || (github.event_name == 'push' && matrix.scope == '')) && 'true' || 'false' }}
       CACHE_REPLAY: ${{ ((github.event_name == 'workflow_dispatch' && inputs.replay_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci cache-replay]'))) && 'true' || 'false' }}
       PARALLEL_TUNE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.tune_parallel) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-cli]'))) && 'true' || 'false' }}
       COMPILE_TUNING: ${{ github.event_name == 'workflow_dispatch' && inputs.compile_tuning || 'baseline' }}
-      OVERLAP_CHECKOUT: ${{ (matrix.source_variant == 'overlap' || (github.event_name == 'workflow_dispatch' && inputs.overlap_checkout && !inputs.git_seed && !inputs.lfs_cache && (inputs.scope == 'build' || inputs.scope == 'dependencies')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-cli]')) || (github.event_name == 'push' && matrix.scope == '' && !contains(github.event.head_commit.message, '[ci source-cache]') && !contains(github.event.head_commit.message, '[ci source-tune]') && !contains(github.event.head_commit.message, '[ci parallel-cli]') && !contains(github.event.head_commit.message, '[ci cache-replay]') && !contains(github.event.head_commit.message, '[ci closure-cli]') && (contains(github.event.head_commit.message, '[ci cached-cli]') || contains(github.event.head_commit.message, '[ci cached-cli-direct]') || contains(github.event.head_commit.message, '[ci cached-cli-preprocessed]') || contains(github.event.head_commit.message, '[ci cached-cli-ninja]') || contains(github.event.head_commit.message, '[ci refresh-portable]')))) && 'true' || 'false' }}
+      OVERLAP_CHECKOUT: ${{ (matrix.source_variant == 'overlap' || matrix.source_variant == 'priority' || (github.event_name == 'workflow_dispatch' && inputs.overlap_checkout && !inputs.git_seed && !inputs.lfs_cache && (inputs.scope == 'build' || inputs.scope == 'dependencies')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-cli]')) || (github.event_name == 'push' && matrix.scope == '' && !contains(github.event.head_commit.message, '[ci source-cache]') && !contains(github.event.head_commit.message, '[ci source-tune]') && !contains(github.event.head_commit.message, '[ci parallel-cli]') && !contains(github.event.head_commit.message, '[ci cache-replay]') && !contains(github.event.head_commit.message, '[ci closure-cli]') && (contains(github.event.head_commit.message, '[ci cached-cli]') || contains(github.event.head_commit.message, '[ci cached-cli-direct]') || contains(github.event.head_commit.message, '[ci cached-cli-preprocessed]') || contains(github.event.head_commit.message, '[ci cached-cli-ninja]') || contains(github.event.head_commit.message, '[ci refresh-portable]')))) && 'true' || 'false' }}
       GIT_SEED: ${{ ((github.event_name == 'workflow_dispatch' && inputs.git_seed) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]'))) && 'true' || 'false' }}
       LFS_CACHE: ${{ (matrix.source_variant == 'lfs' || (github.event_name == 'workflow_dispatch' && inputs.lfs_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci source-cache]'))) && 'true' || 'false' }}
       BUILD_JOBS: ${{ github.event_name == 'workflow_dispatch' && inputs.build_jobs || '4' }}
@@ -161,6 +171,10 @@ jobs:
           case "$LINK_JOBS" in 0|1|2) ;; *) exit 64 ;; esac
           case "$SOURCE_BATCH" in 1|3|6) ;; *) exit 64 ;; esac
           case "$FEEDBACK_TARGET" in loader|server|pam|installer|sudo-closure) ;; *) exit 64 ;; esac
+          if [[ "$CLOSURE_STAGE" == true ]]; then
+            [[ "$BUILD_SCOPE" == sudo-pair && "$BUILD_VARIANT" == full && "$BUILD_GENERATOR" == ninja &&
+               "$CACHE_REPLAY" == false && "$PARALLEL_TUNE" == false ]]
+          fi
           if [[ "$CACHE_REPLAY" == true && ("$BUILD_SCOPE" != build || "$BUILD_VARIANT" != full) ]]; then
             echo 'Cache replay requires a full development build' >&2
             exit 64
@@ -297,7 +311,7 @@ jobs:
               refresh=true
             fi
           fi
-          if [[ "$CACHE_MODE" == direct && ( -z "$MATCHED_KEY" || "$refresh" == true ) &&
+          if [[ "$CACHE_MODE" == direct && ( -z "$MATCHED_KEY" || "$refresh" == true ) && "${CLOSURE_STAGE:-false}" == false &&
                 ( "$BUILD_SCOPE" == build || "$BUILD_SCOPE" == sudo-pair ) &&
                 "$BUILD_VARIANT" == full && "$CACHE_REPLAY" == false && "$PARALLEL_TUNE" == false ]]; then
             [[ "$PREPROCESSED_PREFIX" =~ ^burdettie-cli-objects-v1-[a-f0-9]{64}-$ ]]
@@ -497,7 +511,7 @@ jobs:
             --mount "type=bind,source=$RUNNER_TEMP/cached-cli-objects,target=/objects" \
             -e HOME=/tmp -e CCACHE_DIR=/objects -e CCACHE_CONFIGPATH=/tmp/cli-ccache.conf \
             -e BUILD_GENERATOR="$BUILD_GENERATOR" -e BUILD_SCOPE="$BUILD_SCOPE" \
-            -e CACHE_MODE="$CACHE_MODE" -e BUILD_VARIANT="$BUILD_VARIANT" \
+            -e CACHE_MODE="$CACHE_MODE" -e BUILD_VARIANT="$BUILD_VARIANT" -e CLOSURE_STAGE="$CLOSURE_STAGE" \
             -e CACHE_REPLAY="$CACHE_REPLAY" -e PARALLEL_TUNE="$PARALLEL_TUNE" -e BUILD_JOBS="$BUILD_JOBS" -e LINK_JOBS="$LINK_JOBS" \
             -e FEEDBACK_TARGET="$FEEDBACK_TARGET" -e COMPILE_TUNING="$COMPILE_TUNING" \
             -e CCACHE_COMPILERCHECK=content -e "$cache_mode_env" -e CCACHE_MAXSIZE=2G \
@@ -629,9 +643,40 @@ jobs:
             printf "Focused target build seconds: %s\n" "$((SECONDS - start))" | tee /work/build-seconds
             exit 0
           fi
-          if ! cmake --build /work/build --parallel "$BUILD_JOBS" >/work/build.log 2>&1; then
-            tail -c 65536 /work/build.log
-            exit 1
+          closure_installed=false
+          if [[ "$CLOSURE_STAGE" == true ]]; then
+            targets=$(python3 -I -B tools/upstream-sudo/ci-target-closure.py /work/build --feedback-target sudo-closure)
+            mapfile -t target_list <<< "$targets"
+            [[ "${#target_list[@]}" -gt 0 && -n "${target_list[0]}" ]]
+            cmake --build /work/build --parallel "$BUILD_JOBS" --target "${target_list[@]}" >/work/closure-build.log 2>&1 || {
+              tail -c 65536 /work/closure-build.log
+              exit 1
+            }
+            printf 'Candidate compile seconds: %s\n' "$((SECONDS - start))" | tee /work/closure-audit.txt
+            attempt=$SECONDS
+            # The entire real CLI installation contract is required. A missing
+            # output is evidence of a closure gap, not permission to omit it.
+            if DESTDIR=/work/closure-stage cmake --install /work/build >/work/closure-install.log 2>&1 &&
+               python3 -I -B tools/upstream-sudo/delivery.py inspect-startup \
+                 --runtime-root /work/closure-stage/usr/libexec/darling >/work/closure-startup.json 2>>/work/closure-install.log; then
+              closure_installed=true
+              echo 'Candidate CLI installation and startup inspection: passed' | tee -a /work/closure-audit.txt
+            else
+              echo 'Candidate CLI installation or startup inspection: incomplete; finishing full build' | tee -a /work/closure-audit.txt
+              tail -c 16384 /work/closure-install.log
+            fi
+            printf 'Candidate installation seconds: %s\n' "$((SECONDS - attempt))" | tee -a /work/closure-audit.txt
+            rm -rf -- /work/closure-stage
+          fi
+          residual_started=$SECONDS
+          if [[ "$closure_installed" != true ]]; then
+            if ! cmake --build /work/build --parallel "$BUILD_JOBS" >/work/build.log 2>&1; then
+              tail -c 65536 /work/build.log
+              exit 1
+            fi
+          fi
+          if [[ "$CLOSURE_STAGE" == true ]]; then
+            printf 'Residual full build seconds: %s\n' "$((SECONDS - residual_started))" | tee -a /work/closure-audit.txt
           fi
           printf 'CLI build seconds: %s\n' "$((SECONDS - start))" | tee /work/build-seconds
           if [[ "$BUILD_GENERATOR" == ninja ]]; then
@@ -813,6 +858,7 @@ jobs:
             fi
             echo 'Feedback only. Run the uncached managed-exec VM for qualification.'
             printf 'Compiler cache mode: %s\n' "$CACHE_MODE"
+            if [[ -f "$RUNNER_TEMP/cached-cli-build/closure-audit.txt" ]]; then cat "$RUNNER_TEMP/cached-cli-build/closure-audit.txt"; fi
             printf 'CMake generator: %s\n' "$BUILD_GENERATOR"
             printf 'Compiler tuning: %s\n' "$COMPILE_TUNING"
             printf 'Source LFS cache: %s\n' "$LFS_CACHE"
@@ -858,13 +904,14 @@ jobs:
              [[ "$CACHE_MODE" == direct && -n "$PREPROCESSED_PREFIX" && "$CACHE_MATCHED_KEY" == "$PREPROCESSED_PREFIX"* ]] ||
              (( misses >= 64 )); then
             if [[ "$CACHE_MODE" == preprocessed ]]; then
+              rm -f -- "$RUNNER_TEMP/cached-cli-objects/portable-seed-created"
               date +%s > "$RUNNER_TEMP/cached-cli-objects/portable-seed-created"
             fi
             echo "save=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Save new compiler objects
-        if: (env.BUILD_SCOPE == 'build' || env.BUILD_SCOPE == 'sudo-pair') && matrix.scope == '' && steps.build.outputs.save == 'true' && steps.objects.outputs.cache-hit != 'true'
+        if: env.CLOSURE_STAGE != 'true' && (env.BUILD_SCOPE == 'build' || env.BUILD_SCOPE == 'sudo-pair') && matrix.scope == '' && steps.build.outputs.save == 'true' && steps.objects.outputs.cache-hit != 'true'
         uses: actions/cache/save@8ff5423e8b66eacab4e638ee52abbd2cb831366a # v5.0.1
         with:
           path: ${{ runner.temp }}/cached-cli-objects

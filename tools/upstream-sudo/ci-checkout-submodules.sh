@@ -8,14 +8,16 @@ case "$batch" in 1|3|6) ;; *) exit 64 ;; esac
 # workflow also has an overall source deadline. Never retry non-network errors.
 export GIT_HTTP_LOW_SPEED_LIMIT=1 GIT_HTTP_LOW_SPEED_TIME=45
 checkout_module() (
-    local path=$1 errors delay rc
+    local path=$1 errors delay rc started=$SECONDS attempt=0
     local -a retry=()
     errors=$(mktemp)
     trap 'rm -f "$errors"' EXIT
     for delay in 3 9 0; do
+        attempt=$((attempt + 1))
         if timeout -k 5s 150s git --literal-pathspecs submodule update --init --recursive --depth 1 --jobs 1 \
             "${retry[@]}" -- "$path" 2>"$errors"; then
             cat "$errors" >&2
+            printf 'Pinned submodule %s: %ss across %s attempt(s)\n' "$path" "$((SECONDS - started))" "$attempt" >&2
             return 0
         else
             rc=$?
@@ -38,9 +40,19 @@ checkout_batch() {
 }
 export -f checkout_module checkout_batch
 git submodule init
+# Experimental long-tail scheduling: start the known retry-prone paths
+# first, then dynamically fill workers. No source or pin is omitted.
+priority="${CI_SOURCE_PRIORITY:-0}"
+case "$priority" in 0) ;; 1) batch=1 ;; *) exit 64 ;; esac
 git ls-files --stage -z | python3 -c '
 import sys
-for row in sys.stdin.buffer.read().split(b"\0"):
-    if row.startswith(b"160000 "):
-        sys.stdout.buffer.write(row.split(b"\t", 1)[1] + b"\0")
-' | xargs -0 -r -n "$batch" -P 4 bash -eu -c 'checkout_batch "$@"' checkout-batch
+paths = [row.split(b"\t", 1)[1] for row in sys.stdin.buffer.read().split(b"\0")
+         if row.startswith(b"160000 ")]
+if sys.argv[1] == "1":
+    first = [b"src/external/darlingserver", b"src/external/installer",
+             b"src/external/openal-soft", b"src/external/xnu"]
+    ranks = {path: i for i, path in enumerate(first)}
+    paths.sort(key=lambda path: ranks.get(path, len(first)))
+for path in paths:
+    sys.stdout.buffer.write(path + b"\0")
+' "$priority" | xargs -0 -r -n "$batch" -P 4 bash -eu -c 'checkout_batch "$@"' checkout-batch

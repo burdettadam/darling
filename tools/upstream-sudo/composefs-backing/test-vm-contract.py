@@ -1087,7 +1087,7 @@ class ContractTests(unittest.TestCase):
             expr = line.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ')
             context = {'__builtins__': {}, 'contains': lambda value, fragment: fragment in value,
                 'inputs': SimpleNamespace(profile=profile, cache_mode=mode, group_related=False,
-                    share_native=False, share_crates=False, share_helpers=False, prefetch_archives=False, git_seed=False, lfs_cache=False),
+                    share_native=False, share_crates=False, share_helpers=False, share_initrd=False, prefetch_archives=False, git_seed=False, lfs_cache=False),
                 'matrix': SimpleNamespace(scope='', source_variant=''),
                 'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
                     head_commit=SimpleNamespace(message=message)))}
@@ -1100,7 +1100,7 @@ class ContractTests(unittest.TestCase):
                 ('workflow_dispatch', 'direct', '', 'direct'),
                 ('workflow_dispatch', 'preprocessed', '', 'preprocessed')):
             self.assertEqual(evaluate(cached, 'CACHE_MODE', event, mode=mode, message=message), expected)
-        for key in ('RELATED_PROFILES', 'PREFETCH_ARCHIVES', 'SHARE_CRATES', 'SHARE_NATIVE', 'SHARE_HELPERS'):
+        for key in ('RELATED_PROFILES', 'PREFETCH_ARCHIVES', 'SHARE_CRATES', 'SHARE_NATIVE', 'SHARE_HELPERS', 'SHARE_INITRD'):
             self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'returning-and-user'), 'true')
             self.assertEqual(evaluate(validation, key, 'push', message='[ci returning-and-user]'), 'true')
             self.assertEqual(evaluate(validation, key, 'push',
@@ -1187,14 +1187,15 @@ class ContractTests(unittest.TestCase):
         self.assertIn("builder.profile_options(Path('/work/compile-times.log'))", workflow)
         self.assertIn('if: contains(fromJSON(', workflow)
         self.assertIn('["build","loader","sudo-pair"]', workflow)
-        self.assertIn('if: (env.BUILD_SCOPE == \'build\' || env.BUILD_SCOPE == \'sudo-pair\')', workflow)
+        self.assertIn("(env.BUILD_SCOPE == 'build' || env.BUILD_SCOPE == 'sudo-pair')", workflow)
+        self.assertIn("env.CLOSURE_STAGE != 'true'", workflow)
         self.assertIn('receipt[\'replacement_qualified\'] is False', workflow)
         self.assertEqual(workflow.count('"$recipe/build-and-stage.sh"'), 1)
         self.assertIn("('usr/bin/sudo', 0o4755), ('usr/sbin/visudo', 0o755)", workflow)
         self.assertIn('ci-target-closure.py /work/build', workflow)
         self.assertIn("[ci benchmark-cli]", workflow)
         matrix_line = next(line for line in workflow.splitlines() if 'include: ${{ fromJSON(' in line)
-        arms = json.loads("[" + matrix_line.split("&& '[", 1)[1].split("]' ||", 1)[0] + "]")
+        arms = json.loads("[" + matrix_line.split("contains(github.event.head_commit.message, '[ci benchmark-cli]') && '[", 1)[1].split("]' ||", 1)[0] + "]")
         self.assertEqual([(arm['scope'], arm['generator'], arm['variant']) for arm in arms],
                          [('benchmark', 'make', 'full'), ('benchmark', 'ninja', 'full'),
                           ('benchmark', 'make', 'reduced')])

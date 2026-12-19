@@ -99,6 +99,21 @@ class GraphTests(unittest.TestCase):
                               output.read_text().splitlines())
                 self.assertEqual(exported.read_text(), 'CACHE_MODE=preprocessed\nPORTABLE_REFRESHED=true\n' if refresh else '')
 
+    def test_closure_staging_and_profile_matrix_are_development_only(self):
+        import json
+        root = Path(__file__).resolve().parents[2]
+        workflow = (root / '.github/workflows/cached-cli-development.yaml').read_text()
+        marker = "contains(github.event.head_commit.message, '[ci optimization-batch]') && '"
+        arms = json.loads(workflow.split(marker, 1)[1].split("'", 1)[0])
+        self.assertEqual([(a['scope'], a['source_variant']) for a in arms],
+                         [('sudo-pair', 'closure-stage'), ('dependencies', 'priority'),
+                          ('profile', 'compile-profile')])
+        self.assertIn('Candidate CLI installation or startup inspection: incomplete', workflow)
+        self.assertIn('Residual full build seconds:', workflow)
+        self.assertIn("env.CLOSURE_STAGE != 'true'", workflow)
+        self.assertIn("receipt['replacement_qualified'] is False", workflow)
+        self.assertNotIn('CLOSURE_STAGE', (root / '.github/workflows/managed-exec-validation.yaml').read_text())
+
     def test_lfs_seed_verifies_real_object_bytes(self):
         root = Path(__file__).resolve().parent
         spec = importlib.util.spec_from_file_location('ci_lfs', root / 'ci-lfs-objects.py')
