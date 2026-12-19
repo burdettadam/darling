@@ -24,19 +24,20 @@ def generate(root):
             b'version="1.0" install-location="/" auth="root">'
             b'<payload installKBytes="24577" numberOfFiles="1"/></pkg-info>')
     compressed = zlib.compress(payload)
+    # Put metadata last in the heap to require a backward seek to Payload.
     xml = (f'<xar><toc><file id="1"><name>PackageInfo</name><type>file</type>'
-           f'<mode>0644</mode><data><length>{len(info)}</length><offset>0</offset>'
+           f'<data><length>{len(info)}</length><offset>{len(compressed)}</offset>'
            f'<size>{len(info)}</size><encoding style="application/octet-stream"/></data></file>'
            f'<file id="2"><name>Payload</name><type>file</type><mode>0640</mode>'
-           f'<data><length>{len(compressed)}</length><offset>{len(info)}</offset>'
+           f'<data><length>{len(compressed)}</length><offset>0</offset>'
            f'<size>{len(payload)}</size><encoding style="application/x-gzip"/></data>'
            f'</file></toc></xar>').encode()
     toc = zlib.compress(xml)
     with (root / 'large.pkg').open('wb') as out:
         out.write(struct.pack('>4sHHQQI', b'xar!', 28, 1, len(toc), len(xml), 0))
         out.write(toc)
-        out.write(info)
         out.write(compressed)
+        out.write(info)
 
 
 if __name__ == '__main__':

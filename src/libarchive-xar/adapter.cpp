@@ -41,6 +41,23 @@ struct Cursor {
         }
     }
 
+    // TOC order need not match the order of member data in the heap.
+    static la_int64_t seek(archive*, void* opaque, la_int64_t delta, int origin)
+    {
+        auto& c = *static_cast<Cursor*>(opaque);
+        la_int64_t base;
+        switch (origin) {
+            case SEEK_SET: base = 0; break;
+            case SEEK_CUR: base = c.position; break;
+            case SEEK_END: base = c.size; break;
+            default: return ARCHIVE_FATAL;
+        }
+        if (delta < -base || delta > static_cast<la_int64_t>(c.size) - base)
+            return ARCHIVE_FATAL;
+        c.position = base + delta;
+        return c.position;
+    }
+
     static la_int64_t skip(archive*, void* opaque, la_int64_t request)
     {
         auto& c = *static_cast<Cursor*>(opaque);
@@ -59,6 +76,7 @@ public:
     explicit Scan(Reader& reader) : cursor(reader), input(archive_read_new(), archive_read_free)
     {
         if (!input || archive_read_support_format_xar(input.get()) != ARCHIVE_OK ||
+            archive_read_set_seek_callback(input.get(), Cursor::seek) != ARCHIVE_OK ||
             archive_read_open2(input.get(), &cursor, nullptr, Cursor::read, Cursor::skip, nullptr) != ARCHIVE_OK)
             throw std::runtime_error("Cannot open XAR");
     }
@@ -176,6 +194,10 @@ bool XARArchive::fileMode(const std::string& path, unsigned& mode)
     Scan scan(*m_reader);
     auto entry = scan.find(path);
     if (!entry)
+        return false;
+    // XAR synthesizes 0777 for absent metadata. Preserve the installer's
+    // fallback for that ambiguous value until explicit 0777 is distinguishable.
+    if (archive_entry_perm(entry) == 0777)
         return false;
     mode = archive_entry_perm(entry);
     return true;

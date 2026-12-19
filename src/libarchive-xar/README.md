@@ -66,3 +66,37 @@ build/xar-offsets build/nested.xar
 The fixture limit belongs only to this test. Large payloads need a bounded
 reader that supports backward reads without keeping the full member in RAM.
 No installer backend or package acceptance rules change here.
+
+## Experimental flat-package installer
+
+With the same build options, build the two additional targets explicitly.
+
+```sh
+cmake --build build --target guest-xar-reader guest-xar-installer
+python3 src/libarchive-xar/package.py build
+head -c 1200000 build/large.pkg > build/cut.pkg
+```
+
+The fork workflow runs both binaries in a disposable prefix. The installer
+uses the CLI source list with the XAR translation unit exchanged. Its
+receipts go under /tmp/xar-test-receipts in the guest. Use only a fresh
+test prefix and an empty destination. The generated package contains one
+regular file and no scripts. The workflow checks its bytes, mode and receipt.
+No default target, installed executable or GUI switches to this backend.
+
+Each lookup opens an independent libarchive cursor over the source Reader.
+A 64 KiB input buffer and contiguous data blocks feed a temporary file for
+each opened member. The file closes with the returned Reader. Payload bytes
+are never accumulated in a growing buffer. Budget temporary space for the
+sum of simultaneously open decoded members. Metadata, decompressor state
+and the returned file list have their own memory costs. Repeated lookups
+parse the table of contents again.
+
+The large fixture orders metadata after the payload in the XAR heap. Tests
+exercise backward seeks, independent reader lifetimes, case-insensitive
+lookup, short final reads, full rereads and truncated input. The original
+installer uses 0644 when permissions are absent. libarchive reports 0777
+both for missing permissions and explicit 0777, so this candidate falls
+back for either. Resolve that ambiguity before replacing the default
+backend. Package signature policy, scripts, upgrades and distribution
+packages are outside this fixture's coverage.

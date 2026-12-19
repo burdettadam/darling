@@ -96,3 +96,20 @@ jobs:
           cmp "$RUNNER_TEMP/expected.bin" "$RUNNER_TEMP/destination/example.bin"
           test "$(stat -c %a "$RUNNER_TEMP/destination/example.bin")" = 644
           timeout -k 5s 60 darling shell /bin/sh -c 'test -s /tmp/xar-test-receipts/org.darling.test.xarreader.plist' </dev/null
+          timeout -k 5s 60 darling shell /bin/cp /tmp/xar-test-receipts/org.darling.test.xarreader.plist "$root/receipt.plist" </dev/null
+          python3 - "$RUNNER_TEMP/receipt.plist" <<'PY'
+          import plistlib
+          import sys
+          from pathlib import Path
+          receipt = plistlib.loads(Path(sys.argv[1]).read_bytes())
+          expected = {
+              'PackageIdentifier': 'org.darling.test.xarreader',
+              'PackageVersion': '1.0',
+              'InstallProcessName': 'installer',
+              'PackageFileName': 'large.pkg',
+          }
+          for key, value in expected.items():
+              if receipt.get(key) != value:
+                  raise SystemExit(f'Unexpected receipt {key}: {receipt.get(key)!r}')
+          print('PASS: installed payload, file mode and package receipt')
+          PY

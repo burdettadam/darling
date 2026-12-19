@@ -33,6 +33,7 @@ try {
                 "Member lookup or permissions failed");
         require(!dir.containsFile("Scripts") && !dir.fileMode("Scripts", mode) &&
                 !dir.openFile("Scripts"), "Unexpected member");
+        require(!dir.fileMode("PackageInfo", mode), "Missing mode became explicit");
         member.reset(dir.openFile("payload"));
         std::unique_ptr<Reader> info(dir.openFile("PackageInfo"));
         require(info && info->length() && member && member->length() == expected.length() &&
