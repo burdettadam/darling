@@ -23,7 +23,8 @@ list(LENGTH sources count)
 if(NOT count EQUAL 123)
     message(FATAL_ERROR "Unexpected libarchive source manifest")
 endif()
-list(APPEND sources archive_disk_acl_darwin.c)
+# The Darwin configuration uses upstream's bundled BLAKE2 for RAR5.
+list(APPEND sources archive_disk_acl_darwin.c archive_blake2sp_ref.c archive_blake2s_ref.c)
 list(TRANSFORM sources PREPEND "${libdir}/")
 add_darling_executable(archive-xar-roundtrip xar-roundtrip.c ${sources})
 target_include_directories(archive-xar-roundtrip BEFORE PRIVATE
