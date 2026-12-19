@@ -1028,8 +1028,8 @@ class ContractTests(unittest.TestCase):
             expr = line.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ')
             context = {'__builtins__': {}, 'contains': lambda value, fragment: fragment in value,
                 'inputs': SimpleNamespace(profile=profile, cache_mode=mode, group_related=False,
-                    share_native=False, share_crates=False, prefetch_archives=False, git_seed=False, lfs_cache=False),
-                'matrix': SimpleNamespace(scope=''),
+                    share_native=False, share_crates=False, share_helpers=False, prefetch_archives=False, git_seed=False, lfs_cache=False),
+                'matrix': SimpleNamespace(scope='', source_variant=''),
                 'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
                     head_commit=SimpleNamespace(message=message)))}
             return eval(expr, context)
@@ -1041,7 +1041,7 @@ class ContractTests(unittest.TestCase):
                 ('workflow_dispatch', 'direct', '', 'direct'),
                 ('workflow_dispatch', 'preprocessed', '', 'preprocessed')):
             self.assertEqual(evaluate(cached, 'CACHE_MODE', event, mode=mode, message=message), expected)
-        for key in ('RELATED_PROFILES', 'PREFETCH_ARCHIVES', 'SHARE_CRATES', 'SHARE_NATIVE'):
+        for key in ('RELATED_PROFILES', 'PREFETCH_ARCHIVES', 'SHARE_CRATES', 'SHARE_NATIVE', 'SHARE_HELPERS'):
             self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'returning-and-user'), 'true')
             self.assertEqual(evaluate(validation, key, 'push', message='[ci returning-and-user]'), 'true')
             self.assertEqual(evaluate(validation, key, 'push',

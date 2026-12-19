@@ -121,7 +121,13 @@ def feedback_target(records, profile):
 
 def sudo_candidate_targets(records, details, paths):
     """Return a conservative development compile candidate set, never a qualification closure."""
-    required = ('mldr', 'dyld', 'adhoc-sign', 'darlingserver', 'pam.2')
+    required = ('mldr', 'adhoc-sign', 'darlingserver', 'pam.2')
+    # The CLI codemodel calls the executable producer system_loader, not dyld.
+    # Resolve its installed basename from the actual codemodel instead of guessing.
+    loader_ids = artifact_candidates(details, ('usr/lib/dyld',))['usr/lib/dyld']
+    if len(loader_ids) != 1:
+        raise ValueError('required sudo development dyld artifact absent or ambiguous')
+    required += (records[next(iter(loader_ids))]['name'],)
     by_name = defaultdict(list)
     for identifier, record in records.items():
         by_name[record['name']].append(identifier)

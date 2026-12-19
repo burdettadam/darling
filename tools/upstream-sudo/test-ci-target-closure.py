@@ -194,9 +194,10 @@ class GraphTests(unittest.TestCase):
         self.assertIn('path: ${{ runner.temp }}/cli-git-seed', cached)
 
     def test_sudo_candidate_compile_targets_are_not_install_proof(self):
-        names = ('mldr', 'dyld', 'adhoc-sign', 'darlingserver', 'pam.2', 'libfoo', 'duplicate', 'duplicate')
+        names = ('mldr', 'system_loader', 'adhoc-sign', 'darlingserver', 'pam.2', 'libfoo', 'duplicate', 'duplicate')
         records = {str(i): {'name': name} for i, name in enumerate(names)}
         details = {str(i): {'artifacts': []} for i in range(len(names))}
+        details['1']['artifacts'] = [{'path': 'src/dyld'}]
         details['5']['artifacts'] = [{'path': 'libfoo.dylib'}]
         details['6']['artifacts'] = [{'path': 'duplicate.dylib'}]
         self.assertEqual(api.sudo_candidate_targets(records, details,
@@ -204,6 +205,9 @@ class GraphTests(unittest.TestCase):
             sorted(set(names[:6])))
         with self.assertRaisesRegex(ValueError, 'required sudo development target'):
             api.sudo_candidate_targets({k: v for k, v in records.items() if k != '0'}, details, [])
+        details['1']['artifacts'] = []
+        with self.assertRaisesRegex(ValueError, 'dyld artifact absent or ambiguous'):
+            api.sudo_candidate_targets(records, details, [])
 
     def test_exact_feedback_targets(self):
         records = {'a': {'name': 'mldr'}, 'b': {'name': 'pam.2'},
