@@ -1054,6 +1054,19 @@ class ContractTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'binary differs'):
                     api.reuse_paired_helpers(fresh, origin, 'a' * 40, before, tools, authority)
 
+    def test_validated_version_parser_pair_reuses_only_proven_inputs(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        scoped = "inputs.profile == 'version' && inputs.pair_parser"
+        push_scoped = "contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')"
+        for name in ('PREFETCH_ARCHIVES', 'SHARE_NATIVE', 'SHARE_CRATES'):
+            line = next(row for row in workflow.splitlines() if row.startswith('      ' + name + ':'))
+            self.assertIn(scoped, line)
+            self.assertIn(push_scoped, line)
+        for name in ('SHARE_HELPERS', 'SHARE_INITRD'):
+            line = next(row for row in workflow.splitlines() if row.startswith('      ' + name + ':'))
+            self.assertNotIn(scoped, line)
+            self.assertNotIn(push_scoped, line)
+
     def test_managed_exec_pair_keeps_separate_vm_invocations_and_diagnostics(self):
         workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
         self.assertIn("      pair_parser:\n", workflow)
