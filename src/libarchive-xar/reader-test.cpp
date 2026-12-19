@@ -26,7 +26,7 @@ try {
     std::unique_ptr<Reader> member;
     {
         XARArchive dir(std::make_shared<FileReader>(argv[1]));
-        require(dir.listFiles() == std::vector<std::string>{"PackageInfo", "Payload"},
+        require(dir.listFiles() == std::vector<std::string>{"PackageInfo", "Payload", "Explicit", "Zero"},
                 "Incorrect member list");
         unsigned mode = 0;
         require(dir.containsFile("/PAYLOAD") && dir.fileMode("Payload", mode) && mode == 0640,
@@ -34,6 +34,8 @@ try {
         require(!dir.containsFile("Scripts") && !dir.fileMode("Scripts", mode) &&
                 !dir.openFile("Scripts"), "Unexpected member");
         require(!dir.fileMode("PackageInfo", mode), "Missing mode became explicit");
+        require(dir.fileMode("Explicit", mode) && mode == 0777, "Lost explicit 0777");
+        require(dir.fileMode("Zero", mode) && mode == 0, "Lost explicit 0000");
         member.reset(dir.openFile("payload"));
         std::unique_ptr<Reader> info(dir.openFile("PackageInfo"));
         require(info && info->length() && member && member->length() == expected.length() &&

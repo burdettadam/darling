@@ -31,7 +31,10 @@ def generate(root):
            f'<file id="2"><name>Payload</name><type>file</type><mode>0640</mode>'
            f'<data><length>{len(compressed)}</length><offset>0</offset>'
            f'<size>{len(payload)}</size><encoding style="application/x-gzip"/></data>'
-           f'</file></toc></xar>').encode()
+           f'</file>'
+           f'<file id="3"><name>Explicit</name><type>file</type><mode>0777</mode></file>'
+           f'<file id="4"><name>Zero</name><type>file</type><mode>0000</mode></file>'
+           f'</toc></xar>').encode()
     toc = zlib.compress(xml)
     with (root / 'large.pkg').open('wb') as out:
         out.write(struct.pack('>4sHHQQI', b'xar!', 28, 1, len(toc), len(xml), 0))

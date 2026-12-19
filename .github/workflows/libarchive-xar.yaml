@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/libarchive-xar.yaml
       - src/libarchive-xar/**
+      - tests/installer.sh
   workflow_dispatch:
 
 permissions:
@@ -25,7 +26,7 @@ jobs:
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           sudo -n apt-get update
-          sudo -n apt-get install -y --no-install-recommends git-lfs libexpat1-dev libbz2-dev zlib1g-dev ninja-build clang cmake make bison flex libxml2-dev patchelf libssl-dev libjitterentropy3-dev dpkg-dev
+          sudo -n apt-get install -y --no-install-recommends git-lfs libarchive-tools patch libexpat1-dev libbz2-dev zlib1g-dev ninja-build clang cmake make bison flex libxml2-dev patchelf libssl-dev libjitterentropy3-dev dpkg-dev
           sudo -n apt-get -y --no-install-recommends --no-remove build-dep ./
           dpkg-checkbuilddeps debian/control
           git clone --depth 1 --branch v3.8.11 https://github.com/libarchive/libarchive.git "$RUNNER_TEMP/upstream"
@@ -42,6 +43,7 @@ jobs:
           upstream="$RUNNER_TEMP/upstream"
           host="$RUNNER_TEMP/host"
           test "$(git -C "$upstream" rev-parse HEAD)" = 03036ffa409a2aa1c5bbad35be2202641a040fda
+          patch -d "$upstream" --batch --forward --fuzz=0 -p1 < src/libarchive-xar/mode.patch
           cmake -S "$upstream" -B "$host" -G Ninja -DENABLE_LIBXML2=OFF -DENABLE_EXPAT=ON -DENABLE_TEST=OFF
           cmake --build "$host" --target archive --parallel 4
           grep -E '^#define HAVE_EXPAT_H 1' "$host/config.h"
@@ -59,19 +61,25 @@ jobs:
             src/libarchive-xar/{adapter,reader-test}.cpp "$port/FileReader.cpp" \
             -L"$host/libarchive" -Wl,-rpath,"$host/libarchive" -larchive -o "$host/reader"
           (ulimit -v 49152; "$host/reader" "$RUNNER_TEMP/large.pkg" "$RUNNER_TEMP/expected.gz" "$RUNNER_TEMP/cut.pkg")
+      - name: Build installer regression fixtures
+        run: |
+          set -euo pipefail
+          fixtures=$(mktemp -d /tmp/xar-suite.XXXXXX)
+          bash tests/installer.sh build "$fixtures"
+          echo "XAR_FIXTURES=$fixtures" >> "$GITHUB_ENV"
       - name: Build the Mach-O probe before the full CLI
         run: |
           set -euo pipefail
           cmake -S . -B "$RUNNER_TEMP/build" -G Ninja -DCMAKE_INSTALL_PREFIX=/usr \
             -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 -DSWIFT_TOOLCHAIN=OFF \
             -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON -DDARLING_XAR_SOURCE="$RUNNER_TEMP/upstream"
-          cmake --build "$RUNNER_TEMP/build" --target guest-xar-probe guest-xar-reader guest-xar-installer --parallel 4
+          cmake --build "$RUNNER_TEMP/build" --target guest-xar-probe guest-xar-reader guest-xar-installer --parallel 4 >"$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
           file "$RUNNER_TEMP/build/src/libarchive-xar/guest-xar-probe" | grep -F 'Mach-O 64-bit x86_64'
       - name: Install matching CLI on the disposable runner
         run: |
           set -euo pipefail
-          cmake --build "$RUNNER_TEMP/build" --parallel 4
-          sudo -n cmake --install "$RUNNER_TEMP/build"
+          cmake --build "$RUNNER_TEMP/build" --parallel 4 >"$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
+          sudo -n cmake --install "$RUNNER_TEMP/build" >"$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
       - name: Require pinned version and guest fixture results
         run: |
           set -euo pipefail
@@ -113,3 +121,18 @@ jobs:
                   raise SystemExit(f'Unexpected receipt {key}: {receipt.get(key)!r}')
           print('PASS: installed payload, file mode and package receipt')
           PY
+      - name: Run existing installer suite with candidate and matching pkgutil
+        run: |
+          set -euo pipefail
+          export DPREFIX="$RUNNER_TEMP/xar-suite-prefix"
+          trap 'darling shutdown || true' EXIT
+          src="/Volumes/SystemRoot$GITHUB_WORKSPACE"
+          installer="/Volumes/SystemRoot$RUNNER_TEMP/build/src/libarchive-xar/guest-xar-installer"
+          status=0
+          timeout -k 5s 600 darling shell /bin/bash "$src/src/libarchive-xar/run-suite.sh" \
+            "$XAR_FIXTURES" "$installer" "$src/tests/installer.sh" </dev/null >"$RUNNER_TEMP/suite.log" 2>&1 || status=$?
+          tr -d '\r' <"$RUNNER_TEMP/suite.log" | tee "$RUNNER_TEMP/suite.txt"
+          test "$status" = 0
+          grep -Fx 'all passed' "$RUNNER_TEMP/suite.txt"
+          grep -Fx 'PASS preinstall and postinstall also run on an upgrade of a flat package' "$RUNNER_TEMP/suite.txt"
+          grep -Fx 'PASS a choice is selected by default' "$RUNNER_TEMP/suite.txt"

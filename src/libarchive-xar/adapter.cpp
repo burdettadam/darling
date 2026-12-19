@@ -8,6 +8,8 @@
 #include <stdexcept>
 #include <unistd.h>
 
+extern "C" int darling_xar_has_mode(struct archive*);
+
 namespace {
 using Handle = std::unique_ptr<archive, decltype(&archive_read_free)>;
 
@@ -193,11 +195,7 @@ bool XARArchive::fileMode(const std::string& path, unsigned& mode)
 {
     Scan scan(*m_reader);
     auto entry = scan.find(path);
-    if (!entry)
-        return false;
-    // XAR synthesizes 0777 for absent metadata. Preserve the installer's
-    // fallback for that ambiguous value until explicit 0777 is distinguishable.
-    if (archive_entry_perm(entry) == 0777)
+    if (!entry || !darling_xar_has_mode(scan.get()))
         return false;
     mode = archive_entry_perm(entry);
     return true;

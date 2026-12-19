@@ -1,0 +1,29 @@
+--- a/libarchive/archive_read_support_format_xar.c
++++ b/libarchive/archive_read_support_format_xar.c
+@@ -309,4 +309,5 @@
+ 
+ struct xar {
++	int entry_has_mode;
+ 	uint64_t		 offset; /* Current position in the file. */
+ 	uint64_t		 h_base;
+@@ -754,4 +755,5 @@
+ 		r = ARCHIVE_WARN;
+ 	}
++	xar->entry_has_mode = (file->has & HAS_MODE) != 0;
+ 	archive_entry_set_mode(entry, file->mode);
+ 	if (archive_entry_copy_pathname_l(entry, file->pathname.s,
+@@ -872,4 +874,14 @@
+ 	file_free(file);
+ 	return (r);
++}
++
++/* Private to the Darling candidate, immediately after a successful header. */
++__LA_DECL int darling_xar_has_mode(struct archive *);
++int
++darling_xar_has_mode(struct archive *input)
++{
++    struct archive_read *a = (struct archive_read *)input;
++    struct xar *xar = a->format->data;
++    return xar->entry_has_mode;
+ }
+ 

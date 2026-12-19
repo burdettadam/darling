@@ -20,6 +20,15 @@ if(NOT "${results}" STREQUAL "0;0")
     message(FATAL_ERROR "Cannot export libarchive ${revision} from DARLING_XAR_SOURCE")
 endif()
 
+# Keep the mode-presence bit available after the XAR header is consumed.
+set(mode_patch "${CMAKE_CURRENT_SOURCE_DIR}/mode.patch")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${mode_patch}")
+execute_process(COMMAND patch --batch --forward --fuzz=0 -p1 -i "${mode_patch}"
+    WORKING_DIRECTORY "${snapshot}" RESULT_VARIABLE patch_status)
+if(NOT "${patch_status}" STREQUAL "0")
+    message(FATAL_ERROR "Cannot apply XAR mode-presence patch")
+endif()
+
 # Read the release's common source list without running host feature checks.
 file(READ "${reader}/CMakeLists.txt" manifest)
 string(REGEX MATCH "SET\\(libarchive_SOURCES[^)]*\\)" common "${manifest}")
