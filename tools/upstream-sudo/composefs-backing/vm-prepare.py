@@ -333,5 +333,7 @@ if __name__ == '__main__':
     parser.add_argument('--input-sha256', required=True)
     parser.add_argument('--owner-uid', type=int, required=True)
     parser.add_argument('--owner-gid', type=int, required=True)
+    parser.add_argument('--pristine-packages-first', action='store_true',
+                        help='prepare fresh guest packages before staging any invocation payload')
     parser.add_argument('--initrd-seed-sha256', help='same-run boot archive manifest digest; fresh package inventory must match')
     raise SystemExit(run(parser.parse_args()))

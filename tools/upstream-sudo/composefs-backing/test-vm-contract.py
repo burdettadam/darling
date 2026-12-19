@@ -770,7 +770,7 @@ class ContractTests(unittest.TestCase):
                 context['inputs'].group_related = True
                 grouped = ['ordinary'] if event == 'workflow_dispatch' and choice == 'all' else expected
                 self.assertEqual(eval(expression, context), grouped)
-        self.assertIn('        default: all\n        type: choice\n        options: [all, returning, user, returning-and-user, parser, version, fork, birth, selected, childexec]\n', workflow)
+        self.assertIn('        default: all\n        type: choice\n        options: [all, returning, user, returning-and-user, parser, version, fork, birth, selected, childexec, refusal]\n', workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci returning-exec]')", workflow)
         self.assertIn("timeout-minutes: ${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && 180 || (matrix.profile == 'version' && ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 100 || (matrix.profile == 'selected' || matrix.profile == 'childexec') && 90 || (matrix.profile == 'parser' || matrix.profile == 'version') && 65 || (matrix.profile == 'returning' || matrix.profile == 'user') && 45 || (matrix.profile == 'fork' || matrix.profile == 'birth') && 75 || 240 }}", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[ci user-exec]')", workflow)
@@ -811,6 +811,8 @@ class ContractTests(unittest.TestCase):
         # and a reusable base must never contain the caller-specific payload.
         prepare = api.load('composefs_base_phase_test', HERE / 'vm-prepare.py')
         stage = prepare.shared.Preparation.__new__(prepare.shared.Preparation)
+        stage.args = SimpleNamespace(pristine_packages_first=False)
+        stage.report = {}
         calls = []
         stage.extract_verified_base = lambda value: (calls.append('verified-base') or ('image', 'config'))
         stage.stage_invocation = lambda *args: (calls.append('stage-invocation') or 'checkout')
@@ -819,6 +821,12 @@ class ContractTests(unittest.TestCase):
         stage.build({}, b'input', {}, b'payload', None)
         self.assertEqual(calls, ['verified-base', 'stage-invocation', 'fresh-packages',
                                  ('fresh-image', ('checkout', 'image', 'config'))])
+        calls.clear()
+        stage.args.pristine_packages_first = True
+        stage.build({}, b'input', {}, b'payload', None)
+        self.assertEqual(calls, ['verified-base', 'fresh-packages', 'stage-invocation',
+                                 ('fresh-image', ('checkout', 'image', 'config'))])
+        self.assertTrue(stage.report['pristine_packages_first'])
 
     def test_same_run_crate_archive_seed_is_lock_bound_and_excludes_build_outputs(self):
         with tempfile.TemporaryDirectory() as directory:

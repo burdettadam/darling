@@ -1586,6 +1586,9 @@ def run(args):
         seed_args = []
         if reuse_initrd:
             seed_args = ['--initrd-seed-sha256', stage_paired_initrd(work, server_origin, commit, before, kernel)]
+        pristine = getattr(args, 'pristine_packages_first', False)
+        if pristine:
+            seed_args.append('--pristine-packages-first')
         commands.run('prepare verity-enabled ext4 VM disk in private namespaces',
             ['/usr/bin/sudo', '-n', '/usr/bin/timeout', '-s', 'KILL', '900', '/usr/bin/unshare',
              '--mount', '--pid', '--fork', '--kill-child=KILL', '--propagation', 'private',
@@ -1594,6 +1597,9 @@ def run(args):
              '--owner-gid', str(gids[0]), *seed_args], 920, restores_work_owner=True)
         preparation = json.loads(read_file(work / 'prepare-report.json'))
         verify_preparation(work, preparation, contract)
+        if pristine:
+            require(preparation.get('pristine_packages_first') is True, 'pristine preparation not observed')
+            report['pristine_packages_first'] = True
         if reuse_initrd:
             report['same_run_initrd_reused'] = preparation.get('same_run_initrd_reused') is True
         require(shared.mount_snapshot() == mounts_before, 'VM preparation changed host mounts')
@@ -1685,6 +1691,8 @@ if __name__ == '__main__':
                         help='optional read-only archive cache; fresh signer and checksums still required')
     parser.add_argument('--reuse-server-build', type=Path,
                         help='opt-in exact preceding same-run native Server build for a paired parser VM')
+    parser.add_argument('--pristine-packages-first', action='store_true',
+                        help='experiment with fresh package setup before invocation staging')
     parser.add_argument('--reuse-prepared-initrd', action='store_true',
                         help='reuse a same-run boot archive only if the fresh guest package inventory matches')
     parser.add_argument('--reuse-host-helpers', action='store_true',

@@ -10,7 +10,7 @@ on:
         required: true
         default: all
         type: choice
-        options: [all, returning, user, returning-and-user, parser, version, fork, birth, selected, childexec]
+        options: [all, returning, user, returning-and-user, parser, version, fork, birth, selected, childexec, refusal]
       generator:
         description: Experimental Ninja qualification or baseline Make
         type: choice
@@ -34,6 +34,10 @@ on:
         default: false
       parallel_related:
         description: Experiment with simultaneous independent related VMs when hosted resources permit
+        type: boolean
+        default: false
+      pristine_packages_first:
+        description: Prepare fresh guest packages before the invocation payload (experimental)
         type: boolean
         default: false
       parallel_host_checks:
@@ -100,13 +104,14 @@ jobs:
          contains(github.event.head_commit.message, '[ci returning-exec]') ||
          contains(github.event.head_commit.message, '[ci returning-and-user]') ||
          contains(github.event.head_commit.message, '[ci ordinary-group]') ||
+         contains(github.event.head_commit.message, '[ci ordinary-refusal]') ||
          contains(github.event.head_commit.message, '[ci selected-group]'))))
     runs-on: ubuntu-26.04
     environment: ci-approval
     strategy:
       fail-fast: false
       matrix:
-        profile: ${{ fromJSON((github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-group]') && contains(github.event.head_commit.message, '[ci selected-group]')) && '["ordinary","selected"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-group]')) && '["ordinary"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')) && '["selected"]' || (github.event_name == 'workflow_dispatch' && inputs.group_related && inputs.profile == 'all') && '["ordinary"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'childexec') && '["childexec"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'selected') && '["selected"]' || ((github.event_name == 'workflow_dispatch' && (inputs.profile == 'returning' || inputs.profile == 'returning-and-user')) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-exec]') || contains(github.event.head_commit.message, '[ci returning-and-user]')))) && '["returning"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'user') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci user-exec]'))) && '["user"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'parser') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci visudo-parser]'))) && '["parser"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]'))) && '["version"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'fork') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-fork]'))) && '["fork"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-birth]'))) && '["birth"]' || '["ordinary","inverse","refusal"]') }}
+        profile: ${{ fromJSON((github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-group]') && contains(github.event.head_commit.message, '[ci selected-group]')) && '["ordinary","selected"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-group]')) && '["ordinary"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')) && '["selected"]' || (github.event_name == 'workflow_dispatch' && inputs.group_related && inputs.profile == 'all') && '["ordinary"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'refusal') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-refusal]'))) && '["refusal"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'childexec') && '["childexec"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'selected') && '["selected"]' || ((github.event_name == 'workflow_dispatch' && (inputs.profile == 'returning' || inputs.profile == 'returning-and-user')) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-exec]') || contains(github.event.head_commit.message, '[ci returning-and-user]')))) && '["returning"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'user') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci user-exec]'))) && '["user"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'parser') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci visudo-parser]'))) && '["parser"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]'))) && '["version"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'fork') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-fork]'))) && '["fork"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-birth]'))) && '["birth"]' || '["ordinary","inverse","refusal"]') }}
     env:
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
       VM_ARCHIVE_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.archive_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci vm-archive-cache]'))) && 'true' || 'false' }}
@@ -114,6 +119,7 @@ jobs:
       RELATED_PROFILES: ${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && 'true' || 'false' }}
       PARALLEL_RELATED: ${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && 'true' || 'false' }}
       PARALLEL_HOST_CHECKS: ${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_host_checks) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-host-checks]'))) && 'true' || 'false' }}
+      PRISTINE_PACKAGES_FIRST: ${{ ((github.event_name == 'workflow_dispatch' && inputs.pristine_packages_first) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci pristine-packages]'))) && 'true' || 'false' }}
       PAIR_PARSER: ${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && 'true' || 'false' }}
       SHARE_CRATES: ${{ (((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-crates]'))) && 'true' || 'false' }}
       SHARE_NATIVE: ${{ (((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_native) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-native]'))) && 'true' || 'false' }}
@@ -128,7 +134,7 @@ jobs:
     # cancel an explicitly requested validation already in progress.
     # Each matrix profile has its own group so sibling jobs cannot cancel it.
     concurrency:
-      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && '-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && '-parallel-related' || '' }}
+      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && '-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && '-parallel-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pristine_packages_first) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci pristine-packages]'))) && '-pristine-packages' || '' }}
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -549,6 +555,7 @@ jobs:
           if [[ "$PREFETCH_ARCHIVES" == true && -f "$RUNNER_TEMP/cli-vm-prefetch/complete" ]]; then
             archive_options=(--download-cache "$RUNNER_TEMP/cli-vm-prefetch/downloads")
           fi
+          if [[ "$PRISTINE_PACKAGES_FIRST" == true ]]; then archive_options+=(--pristine-packages-first); fi
           timeout -s KILL "$vm_seconds" python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
             --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
             --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
@@ -593,6 +600,7 @@ jobs:
           # RUNNER_TEMP. Use the dedicated fresh parser root for this process.
           export RUNNER_TEMP="$RUNNER_TEMP/paired-parser"
           export MANAGED_EXEC_PROFILE=parser
+          if [[ "$PRISTINE_PACKAGES_FIRST" == true ]]; then archive_options+=(--pristine-packages-first); fi
           timeout -s KILL 1140 python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
             --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
             --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \
@@ -641,6 +649,7 @@ jobs:
               export PATH=/usr/sbin:/usr/bin:/sbin:/bin
               timeout_seconds=3000
               case "$profile" in user) timeout_seconds=1140 ;; childexec) timeout_seconds=1740 ;; esac
+              if [[ "$PRISTINE_PACKAGES_FIRST" == true ]]; then archive_options+=(--pristine-packages-first); fi
               timeout -s KILL "$timeout_seconds" python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
                 --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
                 --retained-memory-probe --cargo "$cargo" --rustc "$rustc" \

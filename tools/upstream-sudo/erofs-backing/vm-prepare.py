@@ -386,12 +386,17 @@ class Preparation:
             os.chmod(path, 0o444)
 
     def build(self, value, input_raw, sources, payload, consumer):
-        # Preserve the qualified sequence. A future pristine preparation lane
-        # can call the base-only phases before binding the invocation, but
-        # nothing in this path reuses a root filesystem or a completed guest.
         image, config = self.extract_verified_base(value)
-        guest_checkout = self.stage_invocation(input_raw, sources, payload, consumer)
-        self.prepare_base_packages(consumer)
+        # Experimental pristine lane: package setup cannot observe the
+        # invocation payload. It still extracts and installs fresh packages
+        # for every guest; never share a previously booted disk or root tree.
+        if getattr(self.args, 'pristine_packages_first', False):
+            self.prepare_base_packages(consumer)
+            self.report['pristine_packages_first'] = True
+            guest_checkout = self.stage_invocation(input_raw, sources, payload, consumer)
+        else:
+            guest_checkout = self.stage_invocation(input_raw, sources, payload, consumer)
+            self.prepare_base_packages(consumer)
         self.finish_image(value, input_raw, sources, payload, consumer, guest_checkout, image, config)
 
 
