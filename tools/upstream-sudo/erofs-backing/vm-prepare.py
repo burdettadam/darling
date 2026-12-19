@@ -254,7 +254,8 @@ class Preparation:
         self.report['rootfs_removed'] = not self.root.exists() and not self.root.is_symlink()
         require(self.report['rootfs_removed'], 'guest staging root remains')
 
-    def build(self, value, input_raw, sources, payload, consumer):
+    def extract_verified_base(self, value):
+        """Extract only the independently verified upstream base and kernel."""
         downloads = self.work / 'downloads'
         require(downloads.resolve(strict=True) == downloads and downloads.is_dir(),
                 'download directory is not canonical')
@@ -286,7 +287,10 @@ class Preparation:
         require(all(options.get(name) in ('y', 'm') for name in modules) and
                 all(options.get(name) == 'y' for name in builtin), 'kernel lacks required VM facilities')
         self.report['kernel_config'] = {name: options[name] for name in modules + builtin}
+        return image, config
 
+    def stage_invocation(self, input_raw, sources, payload, consumer):
+        """Copy invocation-specific sources and payload; never template these."""
         guest_checkout = self.inside('opt/darling-checkout')
         guest_checkout.mkdir(mode=0o755)
         for name, raw in sources.items():
@@ -301,7 +305,10 @@ class Preparation:
         require(private.is_dir() and private.resolve(strict=True) == private, 'guest root home is not a directory')
         os.chown(private, 0, 0)
         os.chmod(private, 0o700)
+        return guest_checkout
 
+    def prepare_base_packages(self, consumer):
+        """Install guest dependencies and restore the private namespace state."""
         self.temporary_file('usr/sbin/policy-rc.d', b'#!/bin/sh\nexit 101\n', 0o755)
         resolver = Path('/etc/resolv.conf').resolve(strict=True)
         servers = []
@@ -345,6 +352,8 @@ class Preparation:
         self.restore()
         self.unmount()
 
+    def finish_image(self, value, input_raw, sources, payload, consumer, guest_checkout, image, config):
+        """Recheck invocation bytes and create an independently initialized disk."""
         require(all(regular(guest_checkout / name, MAX_SOURCE)['sha256'] == digest(raw)
                     for name, raw in sources.items()) and
                 regular(self.inside('opt/erofs-input.json'), MAX_INPUT)['sha256'] == digest(input_raw) and
@@ -375,6 +384,15 @@ class Preparation:
             self.report['artifacts'][name] = regular(path, limit)
             os.chown(path, self.args.owner_uid, self.args.owner_gid)
             os.chmod(path, 0o444)
+
+    def build(self, value, input_raw, sources, payload, consumer):
+        # Preserve the qualified sequence. A future pristine preparation lane
+        # can call the base-only phases before binding the invocation, but
+        # nothing in this path reuses a root filesystem or a completed guest.
+        image, config = self.extract_verified_base(value)
+        guest_checkout = self.stage_invocation(input_raw, sources, payload, consumer)
+        self.prepare_base_packages(consumer)
+        self.finish_image(value, input_raw, sources, payload, consumer, guest_checkout, image, config)
 
 
 def invocation(args):

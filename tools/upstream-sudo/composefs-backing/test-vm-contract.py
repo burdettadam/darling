@@ -806,6 +806,20 @@ class ContractTests(unittest.TestCase):
         self.assertIn('wait "${pids[$i]}"', related)
         self.assertIn('if ! run_related "$profile"', related)
 
+    def test_pristine_base_preparation_separates_payload_and_disk_creation(self):
+        # Composefs inherits these phases; the default order remains identical
+        # and a reusable base must never contain the caller-specific payload.
+        prepare = api.load('composefs_base_phase_test', HERE / 'vm-prepare.py')
+        stage = prepare.shared.Preparation.__new__(prepare.shared.Preparation)
+        calls = []
+        stage.extract_verified_base = lambda value: (calls.append('verified-base') or ('image', 'config'))
+        stage.stage_invocation = lambda *args: (calls.append('stage-invocation') or 'checkout')
+        stage.prepare_base_packages = lambda consumer: calls.append('fresh-packages')
+        stage.finish_image = lambda *args: calls.append(('fresh-image', args[-3:]))
+        stage.build({}, b'input', {}, b'payload', None)
+        self.assertEqual(calls, ['verified-base', 'stage-invocation', 'fresh-packages',
+                                 ('fresh-image', ('checkout', 'image', 'config'))])
+
     def test_same_run_crate_archive_seed_is_lock_bound_and_excludes_build_outputs(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -1092,11 +1106,11 @@ class ContractTests(unittest.TestCase):
         root = HERE.parents[2]
         cached = (root / '.github/workflows/cached-cli-development.yaml').read_text()
         validation = (root / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
-        def evaluate(source, key, event, profile='', mode='', message=''):
+        def evaluate(source, key, event, profile='', mode='', message='', group=False):
             line = next(line for line in source.splitlines() if line.startswith('      ' + key + ': '))
             expr = line.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ')
             context = {'__builtins__': {}, 'contains': lambda value, fragment: fragment in value,
-                'inputs': SimpleNamespace(profile=profile, cache_mode=mode, group_related=False,
+                'inputs': SimpleNamespace(profile=profile, cache_mode=mode, group_related=group,
                     share_native=False, share_crates=False, share_helpers=False, share_initrd=False, prefetch_archives=False, git_seed=False, lfs_cache=False),
                 'matrix': SimpleNamespace(scope='', source_variant=''),
                 'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
@@ -1118,6 +1132,11 @@ class ContractTests(unittest.TestCase):
             for profile in ('all', 'returning', 'user', 'parser', 'version', 'selected', 'fork'):
                 self.assertEqual(evaluate(validation, key, 'workflow_dispatch', profile), 'false')
             self.assertEqual(evaluate(validation, key, 'push', message='[ci returning-exec]'), 'false')
+        for key in ('PREFETCH_ARCHIVES', 'SHARE_CRATES', 'SHARE_NATIVE'):
+            self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'selected', group=True), 'true')
+            self.assertEqual(evaluate(validation, key, 'push', message='[ci selected-group]'), 'true')
+        for key in ('SHARE_INITRD', 'SHARE_HELPERS'):
+            self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'selected', group=True), 'false')
         self.assertEqual(evaluate(cached, 'BUILD_SCOPE', 'push', message='[ci source-cache]'), 'dependencies')
         for key in ('GIT_SEED', 'LFS_CACHE'):
             self.assertEqual(evaluate(cached, key, 'push', message='[ci source-cache]'), 'true')
