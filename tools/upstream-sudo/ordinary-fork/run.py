@@ -37,7 +37,7 @@ def validate(boot, serial, images, *, prefix=False):
             'FORK_DIRECTORY checks=21 failures=0', 'FORK_PAM_ACCOUNT checks=18 failures=0',
             'FORK_POLICY_DEPENDENCIES', 'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
             'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1', 'PAM_PTY_SESSION_OK',
-            'FORK_ATTRIBUTES_OK', 'FORK_FILE_IDENTITY_OK', 'FORK_GROUPS_NORMAL_OK',
+            'FORK_ATTRIBUTES_OK', 'FORK_FILE_IDENTITY_OK', 'FORK_OFD_LOCKS_OK', 'FORK_GROUPS_NORMAL_OK',
             *('FORK_IPC_' + case for case in IPC_CASES),
             'FORK_PACKAGE_upgrade', 'FORK_SUDO_PACKAGE_upgrade',
             'FORK_PACKAGE_restore', 'FORK_SUDO_PACKAGE_restore',
@@ -45,7 +45,7 @@ def validate(boot, serial, images, *, prefix=False):
         observed_prefix = rows[35:-2]
         mismatch = next((expected.split(' ', 1)[0] for index, expected in enumerate(expected_prefix)
                          if index >= len(observed_prefix) or observed_prefix[index] != expected), 'record count')
-        require(len(rows) == 76 and observed_prefix == expected_prefix,
+        require(len(rows) == 77 and observed_prefix == expected_prefix,
                 'missing or incorrect prefix restart, policy or refusal result: ' + mismatch)
         rows = rows[:36] + rows[-2:]
     require(len(rows) == 38 and rows[:3] == [
@@ -174,7 +174,8 @@ def main():
                                                 else 'preserved'),
                           caller_directory_nodes=['/Local/Default', '/Search'],
                           ordinary_ipc_cases=list(IPC_CASES),
-                          basic_metadata=True, file_object_lifecycle=True, supplementary_group_cases=['normal'],
+                          basic_metadata=True, file_object_lifecycle=True, ofd_and_timed_locks=True,
+                          supplementary_group_cases=['normal'],
                           native_child_ids_and_groups_unchanged=True,
                           probe_hashes={name: vm.file_digest(work / 'stage/trial' / name)
                                         for name in ('attributes', 'file-identity', 'guest-groups', 'native-credentials',

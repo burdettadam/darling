@@ -14,7 +14,7 @@ test ! -L "$DPREFIX/opt"
 mkdir -p "$DPREFIX/opt"
 app=/opt/sudo-upstream
 test ! -e "$DPREFIX$app" && test ! -L "$DPREFIX$app" || exit 1
-for name in file-identity mach-ipc-contract mach-portsets mach-ool-descriptors attributes guest-groups ownership account pam-tty command-probe; do
+for name in fcntl-ofd-locks file-identity mach-ipc-contract mach-portsets mach-ool-descriptors attributes guest-groups ownership account pam-tty command-probe; do
     test ! -e "$DPREFIX/opt/$name" && test ! -L "$DPREFIX/opt/$name" || exit 1
     cp -R "/trial/$name" "$DPREFIX/opt/"
 done
@@ -153,6 +153,7 @@ for phase in prepare verify; do
         failed=0
         check_probe ATTRIBUTES_OK 'PASS: getattrlist basic metadata' attributes
         check_probe FILE_IDENTITY_OK 'FILE_IDENTITY_RESULT checks=98 failures=0' file-identity /opt
+        check_probe OFD_LOCKS_OK 'PASS fcntl ofd locks' fcntl-ofd-locks
         # The Linux init drops all supplementary groups before starting Darling.
         /trial/native-credentials 1000 1000 none
         if guest /opt/guest-groups 1000 1000 1000 1000 /Volumes/SystemRoot/trial/native-credentials \

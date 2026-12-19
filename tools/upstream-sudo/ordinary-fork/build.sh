@@ -90,6 +90,10 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/file-identity"
     "$SIGNER" "$work/file-identity"
     "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
+        "$DARLING_SRC/src/external/xnu/darling/tests/fcntl-ofd-locks.c" \
+        -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/fcntl-ofd-locks"
+    "$SIGNER" "$work/fcntl-ofd-locks"
+    "$recipe/darling-clang" -std=c11 -D_DARWIN_C_SOURCE -Wall -Wextra -Werror \
         "$DARLING_SRC/src/external/xnu/darling/tests/getattrlist-basic-metadata.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/attributes"
     "$SIGNER" "$work/attributes"

@@ -51,7 +51,7 @@ class ForkTest(unittest.TestCase):
             'FORK_DIRECTORY checks=21 failures=0', 'FORK_PAM_ACCOUNT checks=18 failures=0',
             'FORK_POLICY_DEPENDENCIES', 'FORK_POLICY_VALID', 'FORK_POLICY_INVALID', 'FORK_SUDO_REFUSED',
             'PAM_PTY_ACCOUNTING active=1 close_code=0 retired=1', 'PAM_PTY_SESSION_OK',
-            'FORK_ATTRIBUTES_OK', 'FORK_FILE_IDENTITY_OK', 'FORK_GROUPS_NORMAL_OK',
+            'FORK_ATTRIBUTES_OK', 'FORK_FILE_IDENTITY_OK', 'FORK_OFD_LOCKS_OK', 'FORK_GROUPS_NORMAL_OK',
             'FORK_IPC_payload-trailers-timeouts', 'FORK_IPC_cross-process',
             'FORK_IPC_port-sets', 'FORK_IPC_out-of-line',
             'FORK_PACKAGE_upgrade', 'FORK_SUDO_PACKAGE_upgrade',
