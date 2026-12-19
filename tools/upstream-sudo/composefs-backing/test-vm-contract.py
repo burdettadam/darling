@@ -1037,7 +1037,9 @@ class ContractTests(unittest.TestCase):
         self.assertIn('options: [direct, preprocessed]', cached)
         self.assertIn('preprocessed) cache_mode_env=CCACHE_NODIRECT=1', cached)
         self.assertIn('direct) cache_mode_env=CCACHE_DIRECT=1', cached)
-        self.assertIn('if (( misses >= 64 )); then echo "save=true"', cached)
+        self.assertIn('(( misses >= 64 )); then', cached)
+        self.assertIn('PORTABLE_REFRESHED:-false', cached)
+        self.assertIn('portable-seed-created', cached)
         # Direct caches may seed only from the toolchain-matched preprocessed namespace.
         prefix = '${{ steps.toolchain.outputs.prefix }}'
         self.assertIn('key: ' + prefix + '${{ github.run_id }}-${{ github.run_attempt }}', cached)
