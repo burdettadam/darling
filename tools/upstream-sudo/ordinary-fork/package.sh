@@ -39,8 +39,8 @@ if [ "$phase" = prepare ]; then
 fi
 install_payload "$object" "$d/target" 1 program.o
 /usr/bin/cmp /Volumes/SystemRoot/trial/program.o "$d/target/program.o"
-install_payload "$sudo_id" /opt/sudo-upstream 6 bin bin/sudo sbin sbin/visudo \
-    etc etc/sudoers etc/sudo.conf libexec libexec/sudo \
+install_payload "$sudo_id" /opt/sudo-upstream 7 bin bin/sudo sbin sbin/visudo \
+    etc etc/sudoers etc/sudo.conf etc/pam.d etc/pam.d/sudo libexec libexec/sudo \
     libexec/sudo/libsudo_util.0.dylib libexec/sudo/sudoers.so
 echo "FORK_PACKAGE_$1"
 if [ "$1" = verify ]; then

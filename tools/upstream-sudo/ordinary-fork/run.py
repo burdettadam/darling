@@ -19,10 +19,13 @@ def validate(boot, serial, images, *, prefix=False):
     lines = serial.decode('utf-8').splitlines()
     rows = [line for line in lines if line.startswith(('FORK_', 'OWNERSHIP_PERSISTENCE_RESULT', 'PAM_PTY_'))]
     if prefix:
+        service = [line for line in rows if line.startswith('FORK_PAM_SERVICE_')]
+        require(service in (['FORK_PAM_SERVICE_installed'], ['FORK_PAM_SERVICE_preserved']),
+                'missing or ambiguous packaged PAM service result')
         expected_prefix = [
             'FORK_OVERLAP_COMPLETE',
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=prepare checks=36 failures=0',
-            'FORK_PACKAGE_prepare', 'FORK_SUDO_PACKAGE_prepare', 'FORK_PREPARE_STOPPED',
+            'FORK_PACKAGE_prepare', 'FORK_SUDO_PACKAGE_prepare', service[0], 'FORK_PREPARE_STOPPED',
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=verify checks=25 failures=0',
             'FORK_PACKAGE_verify', 'FORK_LINKED_automatic', 'FORK_LINKED_explicit',
             'FORK_SUDO_PACKAGE_verify',
@@ -33,7 +36,7 @@ def validate(boot, serial, images, *, prefix=False):
         observed_prefix = rows[35:-2]
         mismatch = next((expected.split(' ', 1)[0] for index, expected in enumerate(expected_prefix)
                          if index >= len(observed_prefix) or observed_prefix[index] != expected), 'record count')
-        require(len(rows) == 60 and observed_prefix == expected_prefix,
+        require(len(rows) == 61 and observed_prefix == expected_prefix,
                 'missing or incorrect prefix restart, policy or refusal result: ' + mismatch)
         rows = rows[:36] + rows[-2:]
     require(len(rows) == 38 and rows[:3] == [
@@ -148,7 +151,9 @@ def main():
                           isolated_sudo_package_after_restart=True, normal_path_qualified=False,
                           linked_sysroots=['automatic', 'explicit'],
                           object_sha256=vm.file_digest(work / 'stage/trial/program.o'),
-                          pam_service_sha256=vm.file_digest(work / 'stage/trial/pam-service'),
+                          pam_service_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/etc/pam.d/sudo'),
+                          packaged_pam_service=('installed' if b'FORK_PAM_SERVICE_installed' in raw.splitlines()
+                                                else 'preserved'),
                           pam_probe_sha256=vm.file_digest(work / 'stage/trial/pam-tty'),
                           policy_bundle_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/libexec/sudo/sudoers.so'),
                           persistence_stat_abis=['legacy', 'modern'],

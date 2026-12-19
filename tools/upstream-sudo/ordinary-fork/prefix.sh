@@ -20,11 +20,11 @@ for name in ownership pam-tty command-probe; do
 done
 check_installed_sudo() {
     test ! -L "$DPREFIX$app"
-    for dir in bin sbin etc libexec libexec/sudo; do
+    for dir in bin sbin etc etc/pam.d libexec libexec/sudo; do
         test -d "$DPREFIX$app/$dir"
         test ! -L "$DPREFIX$app/$dir"
     done
-    for file in bin/sudo sbin/visudo libexec/sudo/libsudo_util.0.dylib libexec/sudo/sudoers.so etc/sudoers etc/sudo.conf; do
+    for file in bin/sudo sbin/visudo libexec/sudo/libsudo_util.0.dylib libexec/sudo/sudoers.so etc/sudoers etc/sudo.conf etc/pam.d/sudo; do
         path="$DPREFIX$app/$file"
         test -f "$path"
         test ! -L "$path"
@@ -37,20 +37,35 @@ check_installed_sudo() {
 }
 cmp /trial/ownership "$DPREFIX/opt/ownership"
 cmp /trial/pam-tty "$DPREFIX/opt/pam-tty"
-for path in "$DPREFIX/private" "$DPREFIX/private/etc" "$DPREFIX/private/etc/pam.d"; do
-    test -d "$path"
-    test ! -L "$path"
-done
 service="$DPREFIX/private/etc/pam.d/sudo"
-test ! -L "$service"
-if [ ! -e "$service" ]; then
-    (set -C; umask 022; cat /trial/pam-service >"$service")
-fi
-check_service() {
+check_service_path() {
+    for dir in private private/etc private/etc/pam.d; do
+        test ! -L "$DPREFIX/$dir"
+        test -d "$DPREFIX/$dir"
+    done
     test ! -L "$service"
+}
+check_service() {
+    check_service_path
     test -f "$service"
     test "$(stat -c '%u:%g %a' "$service")" = '1000:1000 644'
-    cmp /trial/pam-service "$service"
+    cmp /trial/sudo-upstream/etc/pam.d/sudo "$service"
+}
+# Only after shutdown. Preserve any existing configuration byte for byte.
+install_packaged_service() {
+    check_service_path
+    if [ ! -e "$service" ]; then
+        source_service="$DPREFIX$app/etc/pam.d/sudo"
+        test ! -L "$source_service"
+        test -f "$source_service"
+        cmp /trial/sudo-upstream/etc/pam.d/sudo "$source_service"
+        (set -C; umask 022; cat "$source_service" >"$service")
+        action=installed
+    else
+        action=preserved
+    fi
+    check_service
+    echo "FORK_PAM_SERVICE_$action"
 }
 # Preserve the guest exit status. Snapshot task states before the existing
 # launcher deadline, while the stalled child and its parent are still alive.
@@ -74,7 +89,8 @@ package_check() {
     fi
     wait "$runner"
 }
-check_service
+check_service_path
+if [ -e "$service" ]; then check_service; fi
 for phase in prepare verify; do
     log="$HOME/$phase.log"
     guest /opt/ownership "$phase" persistence /opt/persist-ordinary /unused 1000 1000 0 0 >"$log" 2>&1 ||
@@ -117,6 +133,7 @@ for phase in prepare verify; do
     assert_stopped
     if [ "$phase" = prepare ]; then
         (set -C; umask 077; printf '%s\n' 'root ALL=(ALL' >"$DPREFIX/opt/invalid-sudoers")
+        install_packaged_service
         echo FORK_PREPARE_STOPPED
     fi
 done
