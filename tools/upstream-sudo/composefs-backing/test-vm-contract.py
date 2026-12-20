@@ -835,6 +835,29 @@ class ContractTests(unittest.TestCase):
         self.assertIn('TMPDIR="$scratch"', focused)
         self.assertIn('exit "$failed"', focused)
 
+    def test_core_jobs_benchmark_is_scoped_and_resource_gated(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        row = next(line for line in workflow.splitlines() if line.startswith('        core_jobs:'))
+        expression = row.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ').replace('!contains', 'not contains')
+        for event, message, expected in (
+                ('push', '[ci selected-group] [ci core-jobs-benchmark]', [4, 6]),
+                ('push', '[ci selected-group]', [0]),
+                ('push', '[ci user-exec] [ci core-jobs-benchmark]', [0]),
+                ('push', '[ci selected-group] [ci ordinary-group] [ci core-jobs-benchmark]', [0]),
+                ('workflow_dispatch', '[ci selected-group] [ci core-jobs-benchmark]', [0])):
+            context = {'__builtins__': {}, 'fromJSON': json.loads,
+                       'contains': lambda value, fragment: fragment in value,
+                       'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
+                           head_commit=SimpleNamespace(message=message)))}
+            self.assertEqual(eval(expression, context), expected)
+        core = workflow.split('      - name: Build production core', 1)[1].split('      - name:', 1)[0]
+        self.assertIn('CORE_BUILD_JOBS: ${{ matrix.core_jobs || 4 }}', workflow)
+        self.assertIn("format('-core-jobs-{0}', matrix.core_jobs)", workflow)
+        self.assertIn('available_kib < 12*1024*1024', core)
+        self.assertIn('core_jobs=4', core)
+        self.assertIn('requested=%s effective=%s', core)
+        self.assertIn('--jobs "$core_jobs"', core)
+
     def test_native_worker_budget_only_applies_to_fresh_server_build(self):
         self.assertEqual(api.native_server_worker_options(None, None), [])
         self.assertEqual(api.native_server_worker_options(3, None), ['--jobs', '3'])
@@ -1340,6 +1363,11 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(evaluate(validation, 'PARALLEL_HOST_CHECKS', 'workflow_dispatch', 'user'), 'true')
         self.assertEqual(evaluate(validation, 'PARALLEL_HOST_CHECKS', 'push', message='[ci user-exec]'), 'true')
         self.assertEqual(evaluate(validation, 'PARALLEL_HOST_CHECKS', 'workflow_dispatch', 'returning'), 'false')
+        for key, on, off in (('PARALLEL_HOST_CHECKS', 'true', 'false'), ('CI_SOURCE_FIRST_TIMEOUT', '55', '150')):
+            self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'selected', group=True), on)
+            self.assertEqual(evaluate(validation, key, 'push', message='[ci selected-group]'), on)
+            self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'selected'), off)
+            self.assertEqual(evaluate(validation, key, 'push', message='[ci ordinary-group]'), off)
         self.assertEqual(evaluate(validation, 'CI_SOURCE_FIRST_TIMEOUT', 'push', message='[ci user-exec]'), '150')
         self.assertEqual(evaluate(validation, 'CI_SOURCE_FIRST_TIMEOUT', 'push', message='[ci user-exec] [ci fast-source-qualification]'), '55')
         self.assertEqual(evaluate(cached, 'CI_SOURCE_FIRST_TIMEOUT', 'push', message='[ci cached-cli]'), '55')
