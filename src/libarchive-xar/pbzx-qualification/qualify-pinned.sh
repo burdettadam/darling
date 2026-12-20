@@ -12,6 +12,9 @@ git -C "$release" archive HEAD | tar -C "$tmp/upstream" -xf -
 (cd "$tmp/upstream" && git apply --check "$here/pbzx-chunk-decoding.patch" &&
     git apply "$here/pbzx-chunk-decoding.patch")
 cmake -S "$tmp/upstream" -B "$tmp/build" -DENABLE_TEST=ON -DENABLE_ZLIB=ON -DENABLE_LZMA=ON
+# Fail early if CMake silently configured without liblzma support.
+grep -Eq '^#define HAVE_LZMA_H 1' "$tmp/build/config.h"
+grep -Eq '^#define HAVE_LIBLZMA 1' "$tmp/build/config.h"
 cmake --build "$tmp/build" --target archive libarchive_test --parallel 2
 lib="$tmp/build/libarchive"
 "$tmp/build/bin/libarchive_test" -r "$tmp/upstream/libarchive/test" test_compat_gzip

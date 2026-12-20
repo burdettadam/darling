@@ -19,5 +19,12 @@ jobs:
           persist-credentials: false
       - name: Check out the two pinned dependencies
         run: git submodule update --init src/external/libarchive-upstream src/external/installer
+      - name: Install required XZ development dependency
+        run: |
+          if ! dpkg-query -W -f='${Status}' liblzma-dev 2>/dev/null | grep -q 'install ok installed'; then
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y --no-install-recommends liblzma-dev ||
+              { sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update &&
+                sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y --no-install-recommends liblzma-dev; }
+          fi
       - name: Qualify the experimental PBZX patch and payload regressions
         run: sh src/libarchive-xar/pbzx-qualification/qualify-pinned.sh
