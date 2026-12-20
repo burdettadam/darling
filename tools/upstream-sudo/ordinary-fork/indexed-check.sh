@@ -6,6 +6,46 @@ test "$(awk '/^NoNewPrivs:/ {print $2}' /proc/self/status)" = 1
 export DPREFIX=/trial/home/prefix DARLING_NONROOT=1 GUEST_TEST_TIMEOUT=95
 guest() { /bin/sh /trial/run-contract.sh /usr/bin/darling "$@"; }
 stop() { /usr/bin/timeout -k 5 40 /usr/bin/darling shutdown </dev/null; }
+check_command() (
+    candidate="$DPREFIX$1"
+    test -d "$candidate" && test ! -L "$candidate" || exit 1
+    test -f "$candidate/sudo" && test ! -L "$candidate/sudo" || exit 1
+    test "$(stat -c '%u:%g:%a' "$candidate/sudo")" = 1000:1000:755
+    test "$(readlink "$candidate/sudoedit")" = sudo
+    cmp /trial/system-command/sudo "$candidate/sudo"
+    for name in sudo sudoedit; do
+        rc=0
+        guest "$1/$name" -V >"$log" 2>&1 || rc=$?
+        test "$rc" = 1 && grep -qxF 'Guest exit record: 1' "$log" &&
+            grep -qxF "$name: $1/$name must be owned by uid 0 and have the setuid bit set" "$log" ||
+            { cat "$log"; exit 1; }
+    done
+)
+check_package() (
+    action=$1
+    target="$DPREFIX/opt/system-package"
+    guest /bin/sh /Volumes/SystemRoot/trial/package.sh "$action" system
+    cmp /usr/libexec/darling/usr/bin/sudo "$DPREFIX/usr/bin/sudo"
+    if [ "$action" != remove ]; then
+        for dir in . bin sbin libexec libexec/sudo; do
+            test -d "$target/$dir" && test ! -L "$target/$dir" || exit 1
+        done
+        test ! -L "$target"
+        for file in bin/cvtsudoers bin/sudoreplay sbin/visudo sbin/sudo_logsrvd sbin/sudo_sendlog \
+            libexec/sudo/libsudo_util.0.dylib libexec/sudo/sudoers.so libexec/sudo/audit_json.so \
+            libexec/sudo/group_file.so libexec/sudo/system_group.so; do
+            test -f "$target/$file" && test ! -L "$target/$file" || exit 1
+            case "$file" in
+                *.so) mode=644 ;;
+                *) mode=755 ;;
+            esac
+            test "$(stat -c '%u:%g:%a' "$target/$file")" = "1000:1000:$mode"
+            cmp "/usr/libexec/darling/usr/$file" "$target/$file"
+        done
+        check_command /opt/system-package/bin
+    fi
+    echo "INDEXED_SYSTEM_PACKAGE $action"
+)
 trap 'stop || :' EXIT
 guest /usr/bin/id
 guest /opt/ownership attached-stat
@@ -52,20 +92,12 @@ for phase in prepare verify; do
             /usr/bin/xar -xf ../system-command.xar
         '
     fi
-    candidate="$DPREFIX/opt/system-command"
-    test -d "$candidate" && test ! -L "$candidate" || exit 1
-    test -f "$candidate/sudo" && test ! -L "$candidate/sudo" || exit 1
-    test "$(stat -c '%u:%g:%a' "$candidate/sudo")" = 1000:1000:755
-    test "$(readlink "$candidate/sudoedit")" = sudo
-    cmp /trial/system-command/sudo "$candidate/sudo"
-    for name in sudo sudoedit; do
-        rc=0
-        guest "/opt/system-command/$name" -V >"$log" 2>&1 || rc=$?
-        test "$rc" = 1 && grep -qxF 'Guest exit record: 1' "$log" &&
-            grep -qxF "$name: /opt/system-command/$name must be owned by uid 0 and have the setuid bit set" "$log" ||
-            { cat "$log"; exit 1; }
-    done
+    check_command /opt/system-command
     echo "INDEXED_SYSTEM_XAR_REFUSAL $phase"
+    check_package "$phase"
+    if [ "$phase" = verify ]; then
+        for action in upgrade restore remove; do check_package "$action"; done
+    fi
     # Compare the same lower mode with and without a pre-existing mirror.
     # The strict ownership contract below still requires 0:0 on links.
     root=/opt/darling-ownership-contracts

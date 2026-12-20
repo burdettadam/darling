@@ -214,6 +214,10 @@ entry_probe "$1" launch "$2" || exit $?
             records.append('INDEXED_SYSTEM_TOOLS ' + phase)
             records.append('INDEXED_SYSTEM_BUNDLES ' + phase)
             records.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
+            records.append('INDEXED_SYSTEM_PACKAGE ' + phase)
+            if phase == 'verify':
+                records.extend(['INDEXED_SYSTEM_PACKAGE upgrade', 'INDEXED_SYSTEM_PACKAGE restore',
+                               'INDEXED_SYSTEM_PACKAGE remove'])
             records.extend([f'PARENT_VIEW {phase} 0:0:40777 /opt/darling-ownership-contracts/links',
                             f'PARENT_VIEW {phase} 1000:1000:40777 /opt/darling-ownership-contracts/control/links',
                             f'PARENT_VIEW {phase} 1000:1000:40750 /opt/darling-ownership-contracts/control/retry/nested',
@@ -249,6 +253,9 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'INDEXED_SYSTEM_TOOLS verify', b'INDEXED_SYSTEM_TOOLS prepare'),
                         complete.replace(b'INDEXED_SYSTEM_BUNDLES verify', b''),
                         complete.replace(b'INDEXED_SYSTEM_XAR_REFUSAL prepare', b''),
+                        complete.replace(b'INDEXED_SYSTEM_PACKAGE restore', b'INDEXED_SYSTEM_PACKAGE upgrade'),
+                        complete.replace(b'INDEXED_SYSTEM_PACKAGE verify', b''),
+                        complete.replace(b'INDEXED_SYSTEM_PACKAGE remove', b''),
                         complete.replace(b'INDEXED_SYSTEM_XAR_REFUSAL verify', b'INDEXED_SYSTEM_XAR_REFUSAL prepare'),
                         complete.replace(b'INDEXED_FRESH_PARENT', b''),
                         complete.replace(b'0:0:40777 /opt/darling-ownership-contracts/fresh/links',

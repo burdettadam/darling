@@ -66,6 +66,40 @@ install_payload() (
     fi
 )
 
+if [ "${2-}" = system ]; then
+    # Repackage the inspected system images in a disposable guest target.
+    # No active configuration, injection libraries or privileged mode.
+    id=org.darling.project.sudo-system-ordinary
+    target=/opt/system-package
+    root="$d/$id/root"
+    sample=/Volumes/SystemRoot/trial/system-policy.dist
+    set -- bin/cvtsudoers bin/sudoreplay sbin/visudo sbin/sudo_logsrvd sbin/sudo_sendlog \
+        libexec/sudo/libsudo_util.0.dylib libexec/sudo/sudoers.so libexec/sudo/audit_json.so \
+        libexec/sudo/group_file.so libexec/sudo/system_group.so
+    if [ "$phase" = prepare ]; then
+        mkdir "$d" "$d/$id" "$root"
+        /bin/cp -R /opt/system-command "$root/bin"
+        mkdir "$root/sbin" "$root/libexec" "$root/libexec/sudo"
+        for file do /bin/cp "/usr/$file" "$root/$file"; done
+        /bin/cat "$sample" >"$root/sudoers.dist"
+    elif [ "$phase" = upgrade ]; then
+        # Replace only the inert sample. Keep v1 archived for rollback.
+        printf '# revision 2\n' >"$root/sudoers.dist"
+        /bin/cat "$sample" >>"$root/sudoers.dist"
+    fi
+    install_payload "$id" "$target" "$(($# + 3))" bin sbin libexec libexec/sudo \
+        bin/sudo bin/sudoedit sudoers.dist "$@"
+    if [ "$phase" != remove ]; then
+        if [ "$phase" = upgrade ]; then
+            /usr/bin/cmp "$root/sudoers.dist" "$target/sudoers.dist"
+        else
+            /usr/bin/cmp "$sample" "$target/sudoers.dist"
+        fi
+        "$target/sbin/visudo" -c -f "$target/sudoers.dist"
+    fi
+    exit 0
+fi
+
 object=org.darling.project.cli-install
 sudo_id=org.darling.project.sudo-ordinary
 if [ "$phase" = prepare ]; then
