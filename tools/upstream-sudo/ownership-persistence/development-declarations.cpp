@@ -150,9 +150,16 @@ int main(int argc, char** argv) {
 		moved.key() = "links/renamed";
 		pins.insert(std::move(moved));
 	}
+	// One write updated both names of the same object. Compare the current
+	// inventory before exposing the resumed tree, without replaying the seed.
+	for (auto& entry : expected.seeds) {
+		if (entry.path == "links/alias") entry.path = "links/renamed";
+		if (entry.path == "links/source" || entry.path == "links/renamed")
+			++entry.metadata.contentRevision;
+	}
 	FilesystemAuthority resumed;
-	okay(FilesystemAuthority::resumeDevelopment(root.fd(), stage.fd(), store.fd(), config, {}, resumed, &pins),
-		"resume with retained objects");
+	okay(FilesystemAuthority::resumeDevelopment(root.fd(), stage.fd(), store.fd(), config, {}, resumed, &pins, &expected.seeds),
+		"resume with retained objects and matching guest metadata");
 	okay(resumed.root(top), "resumed root");
 	okay(resumed.lookup(top, "links", user, links), "resumed directory");
 	okay(resumed.open(links, "renamed", user, DataAccess::Read, alias), "resumed alias");
