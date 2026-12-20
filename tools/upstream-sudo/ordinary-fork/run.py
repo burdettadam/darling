@@ -173,7 +173,7 @@ def validate_indexed(boot, serial):
         expected.extend(f'OWNERSHIP_PERSISTENCE_RESULT case={case} phase={phase} checks=[1-9][0-9]* failures=0'
                         for case in INDEXED_CASES)
     expected.extend(['INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
-                     'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0'])
+                     'INDEXED_SYSTEM_STATE_BACKING', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0'])
     require(len(markers) == len(expected), 'missing or repeated indexed guest markers')
     for line, pattern in zip(markers, expected):
         require(re.fullmatch(pattern, line) is not None, 'expected indexed guest marker ' + pattern)
@@ -479,7 +479,15 @@ def main():
             runtime_inputs = stage_copied_runtime(work)
             report['system_inventory_sha256'] = vm.file_digest(work / 'logs/delivery-inventory.json')
             report['system_rehearsal_sha256'] = vm.file_digest(work / 'logs/delivery-files.json')
+            files = json.loads((work / 'logs/delivery-inventory.json').read_bytes())['files']
+            policy = files['etc/sudoers']
+            require(not list(delivery_api().staged_directory_errors(files)) and
+                    policy['kind'] == 'file' and policy['mode'] == 0o440,
+                    'invalid initial system state')
             report['indexed_initrd_sha256'] = stage_indexed(work, commands)
+            require(vm.file_digest(work / 'stage/trial/stat-input/data/private/etc/sudoers') == policy['sha256'],
+                    'private policy differs from system installation')
+            report['private_system_policy_sha256'] = policy['sha256']
             report['mirror_sha256'] = vm.file_digest(work / 'stage/trial/mirror')
             report['mirrored_parent_qualified'] = False
             commands.run('refresh hosted KVM access before indexed guest',
@@ -512,6 +520,7 @@ def main():
             report['private_attached_stat'] = True
             report['private_stat_after_server_restart'] = True
             report['private_sudoers_stat_and_read_refusal'] = True
+            report['private_system_state_after_restart'] = True
             report['indexed_ownership_prepare_verify'] = True
         report.update(status='passed', shutdown=True)
     finally:

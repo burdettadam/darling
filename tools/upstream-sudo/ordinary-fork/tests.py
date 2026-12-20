@@ -254,7 +254,8 @@ entry_probe "$1" launch "$2" || exit $?
         mount = ('38 2 0:30 / /trial/home/prefix/opt/darling-ownership-contracts rw,relatime '
                  '- overlay overlay rw,lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on')
         complete = serial([*records[:6], mount, 'INDEXED_ATTACHED_STAT', *records[6:],
-                           'INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0',
+                           'INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
+                           'INDEXED_SYSTEM_STATE_BACKING', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0',
                            '[ 37.000] reboot: Power down'])
         views = validate_indexed(BOOT, complete)
         self.assertEqual(views['prepare'], {'links': [0, 0], 'control/links': [1000, 1000],
@@ -288,6 +289,7 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'0:0:40777 /opt/darling-ownership-contracts/fresh/links',
                                          b'1000:1000:40777 /opt/darling-ownership-contracts/fresh/links'),
                         complete.replace(b'INDEXED_POLICY_BACKING', b''),
+                        complete.replace(b'INDEXED_SYSTEM_STATE_BACKING', b''),
                         complete.replace(b'INDEXED_MIRROR_RETRIED', b''),
                         complete.replace(b'INDEXED_OVERLAY_RESUMED', b''),
                         complete.replace(b'0:0:40777 /opt/darling-ownership-contracts/resume/links',

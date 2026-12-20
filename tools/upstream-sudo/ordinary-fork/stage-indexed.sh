@@ -10,7 +10,7 @@ cd "$work/stage"
 install -m755 "$work/mirror" trial/mirror
 install -m644 "$here/copied-runtime.sh" trial/
 sha256sum trial/mirror trial/stat-digests trial/stat-catalog/* trial/copied-runtime.{sh,tsv} >trial/mirror.sha256
-sha256sum trial/system-command/sudo trial/system-policy.dist usr/libexec/darling/usr/{bin/{sudo,cvtsudoers,sudoreplay},sbin/{visudo,sudo_logsrvd,sudo_sendlog}} \
+sha256sum trial/stat-input/data/private/etc/sudoers trial/system-command/sudo trial/system-policy.dist usr/libexec/darling/usr/{bin/{sudo,cvtsudoers,sudoreplay},sbin/{visudo,sudo_logsrvd,sudo_sendlog}} \
     usr/libexec/darling/usr/libexec/sudo/{libsudo_util.0.dylib,sudoers.so,audit_json.so,group_file.so,system_group.so} >>trial/mirror.sha256
 install -m755 "$here/indexed-init.sh" init
 install -m644 "$here/indexed-warm.sh" "$here/indexed-check.sh" trial/

@@ -133,4 +133,12 @@ printf 'fixture' | cmp - /mnt/stat-fixture/data/alias
 test "$(stat -c '%u:%g:%a:%h' /mnt/stat-fixture/data/sudoers)" = 1000:1000:600:1
 cmp /trial/sudo-upstream/etc/sudoers /mnt/stat-fixture/data/sudoers
 echo INDEXED_POLICY_BACKING
+private=/mnt/stat-fixture/data/private
+for path in . etc etc/sudoers.d var var/db var/db/sudo var/db/sudo/lectured var/run var/run/sudo; do
+    test -d "$private/$path"
+    test "$(stat -c '%u:%g:%a' "$private/$path")" = 1000:1000:700
+done
+test "$(stat -c '%u:%g:%a:%h' "$private/etc/sudoers")" = 1000:1000:600:1
+cmp /trial/stat-input/data/private/etc/sudoers "$private/etc/sudoers"
+echo INDEXED_SYSTEM_STATE_BACKING
 echo INDEXED_PRIVATE_BACKING

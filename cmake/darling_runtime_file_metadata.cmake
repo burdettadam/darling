@@ -179,6 +179,17 @@ function(darling_declare_sudoers_file component path)
         UID 0 GID 0 MODE 0440 COMPONENT "${component}")
 endfunction()
 
+function(darling_declare_sudo_state_directories component prefix)
+    darling_declare_guest_metadata(PATH ${prefix}/etc/sudoers.d TYPE directory
+        UID 0 GID 0 MODE 0750 COMPONENT "${component}")
+    foreach(path IN ITEMS ${prefix}/var/db/sudo ${prefix}/var/run/sudo)
+        darling_declare_guest_metadata(PATH "${path}" TYPE directory
+            UID 0 GID 0 MODE 0711 COMPONENT "${component}")
+    endforeach()
+    darling_declare_guest_metadata(PATH ${prefix}/var/db/sudo/lectured TYPE directory
+        UID 0 GID 0 MODE 0700 COMPONENT "${component}")
+endfunction()
+
 function(darling_declare_sudo_installation_metadata producer)
     # A cache preference alone does not identify a selected installer.
     get_property(selected DIRECTORY "${producer}" PROPERTY DARLING_SUDO_STAGE_SELECTED)
@@ -194,14 +205,7 @@ function(darling_declare_sudo_installation_metadata producer)
     foreach(name IN ITEMS sudoers sudoers.dist)
         darling_declare_sudoers_file(cli "private/etc/${name}")
     endforeach()
-    darling_declare_guest_metadata(PATH private/etc/sudoers.d TYPE directory
-        UID 0 GID 0 MODE 0750 COMPONENT cli)
-    foreach(path IN ITEMS private/var/db/sudo private/var/run/sudo)
-        darling_declare_guest_metadata(PATH "${path}" TYPE directory
-            UID 0 GID 0 MODE 0711 COMPONENT cli)
-    endforeach()
-    darling_declare_guest_metadata(PATH private/var/db/sudo/lectured TYPE directory
-        UID 0 GID 0 MODE 0700 COMPONENT cli)
+    darling_declare_sudo_state_directories(cli private)
 endfunction()
 
 function(darling_declare_runtime_file_metadata)
