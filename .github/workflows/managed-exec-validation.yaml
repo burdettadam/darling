@@ -57,7 +57,7 @@ on:
         type: boolean
         default: false
       parallel_host_checks:
-        description: Experiment with concurrent focused Python contract checks
+        description: Experiment with concurrent focused contracts and two isolated native filesystem suites
         type: boolean
         default: false
       group_related:
@@ -143,8 +143,8 @@ jobs:
       PAIR_PARSER: ${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && 'true' || 'false' }}
       SHARE_CRATES: ${{ ((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-crates]'))) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 'true' || 'false' }}
       SHARE_NATIVE: ${{ ((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_native) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-native]'))) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')))) && 'true' || 'false' }}
-      SHARE_INITRD: ${{ (((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_initrd) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-initrd]'))) && 'true' || 'false' }}
-      SHARE_HELPERS: ${{ (((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_helpers) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-helpers]'))) && 'true' || 'false' }}
+      SHARE_INITRD: ${{ ((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_initrd) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-initrd]'))) || (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) && 'true' || 'false' }}
+      SHARE_HELPERS: ${{ ((((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]'))))) || (github.event_name == 'workflow_dispatch' && inputs.share_helpers) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-helpers]'))) || (matrix.profile == 'selected' && ((github.event_name == 'workflow_dispatch' && inputs.profile == 'selected' && inputs.group_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]'))))) && 'true' || 'false' }}
       SHARE_UPSTREAM: ${{ ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version' && inputs.pair_parser && inputs.share_upstream) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]') && contains(github.event.head_commit.message, '[ci paired-programs]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci shared-upstream]'))) && 'true' || 'false' }}
       CORE_GENERATOR: ${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && 'ninja' || 'make' }}
     # The latest same-platform five-case jobs took 24-30 minutes. This focused
@@ -154,7 +154,7 @@ jobs:
     # cancel an explicitly requested validation already in progress.
     # Each matrix profile has its own group so sibling jobs cannot cancel it.
     concurrency:
-      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && '-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && '-parallel-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pristine_packages_first) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci pristine-packages]'))) && '-pristine-packages' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.prefetch_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-crates]'))) && '-crate-prefetch' || '' }}${{ matrix.native_jobs && format('-native-jobs-{0}', matrix.native_jobs) || '' }}
+      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && '-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && '-parallel-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pristine_packages_first) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci pristine-packages]'))) && '-pristine-packages' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.prefetch_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-crates]'))) && '-crate-prefetch' || '' }}${{ matrix.native_jobs && format('-native-jobs-{0}', matrix.native_jobs) || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_host_checks) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-host-checks]'))) && '-parallel-host' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.fast_source_retry) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci fast-source-qualification]'))) && '-fast-source' || '' }}
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -170,6 +170,7 @@ jobs:
             ContractTests.test_managed_exec_returning_selection_is_explicit_and_single_profile \
             ContractTests.test_validated_paired_upstream_build_is_default_only_for_explicit_pair \
             ContractTests.test_native_worker_budget_only_applies_to_fresh_server_build \
+            ContractTests.test_native_filesystem_parallel_experiment_keeps_both_checks_and_serial_fallback \
             ContractTests.test_hosted_kvm_refresh_runs_inside_lock_before_boot \
             ContractTests.test_prefetched_crates_marker_binds_lock_and_run \
             ContractTests.test_same_run_crate_archive_seed_is_lock_bound_and_excludes_build_outputs
@@ -310,7 +311,8 @@ jobs:
           failed=0
           check_seconds=180
           # Keep each worker's output and scratch files separate. Only the
-          # independent Python suites below are queued; native builds stay serial.
+          # independent Python suites below are queued; the isolated native pair
+          # is opt-in and resource gated.
           pids=()
           labels=()
           run_worker() {
@@ -425,10 +427,20 @@ jobs:
           run_check server-ordinary-lifetime env SANITIZE=undefined \
             bash "$server_source/tests/run-host.sh" ordinary_lifetime
           run_check server-ordinary-lifetime-scheduler bash "$server_source/tests/run-host.sh" ordinary_lifetime_scheduler
-          run_check server-process-filesystem env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
+          # Both suites compile only into their private TMPDIR and publish
+          # isolated fixture generations. Preserve both status records and
+          # wait for the pair before any subsequent test.
+          native_pair_check=run_check
+          available_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+          if [[ "$PARALLEL_HOST_CHECKS" == true ]] && (( $(nproc) >= 4 && available_kib >= 8*1024*1024 )); then
+            native_pair_check=queue_check
+          fi
+          printf 'Native filesystem pair mode: %s\n' "$native_pair_check"
+          "$native_pair_check" server-process-filesystem env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
             sh "$server_source/tests/run-process-filesystem.sh"
-          run_check server-open-description env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
+          "$native_pair_check" server-open-description env DSERVER_IMAGE_PUBLISHER_ROOT="$GITHUB_WORKSPACE" \
             sh "$server_source/tests/run-open-file-description.sh"
+          join_checks
           run_check xnu-exec-prepare sh "$xnu_tests/readonly-descriptor/run-host.sh" "$server_source" cc exec-prepare
           run_check xnu-readonly-descriptor sh "$xnu_tests/readonly-descriptor/run-host.sh" "$server_source" cc all
           run_check xnu-rpc-receive-s2c sh "$xnu_tests/rpc-receive-s2c/run-host.sh" "$server_source"
@@ -1289,3 +1301,4 @@ jobs:
           cmake -S "$recipe" -B "$RUNNER_TEMP/host-recipe"
           ctest --test-dir "$RUNNER_TEMP/host-recipe" --no-tests=error --output-on-failure \
             --timeout 90 -R '^upstream_sudo_(package_isolation|saved_id_review|saved_id_decision)$'
+

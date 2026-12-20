@@ -806,6 +806,21 @@ class ContractTests(unittest.TestCase):
         self.assertIn('wait "${pids[$i]}"', related)
         self.assertIn('if ! run_related "$profile"', related)
 
+    def test_native_filesystem_parallel_experiment_keeps_both_checks_and_serial_fallback(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        focused = workflow.split('      - name: Run focused Server', 1)[1].split('      - name:', 1)[0]
+        pair = focused.split('native_pair_check=run_check', 1)[1].split('run_check xnu-exec-prepare', 1)[0]
+        self.assertIn('available_kib >= 8*1024*1024', pair)
+        self.assertIn('$(nproc) >= 4', pair)
+        self.assertIn('"$PARALLEL_HOST_CHECKS" == true', pair)
+        self.assertIn('native_pair_check=queue_check', pair)
+        self.assertEqual(pair.count('"$native_pair_check" server-process-filesystem '), 1)
+        self.assertEqual(pair.count('"$native_pair_check" server-open-description '), 1)
+        self.assertIn('join_checks', pair)
+        self.assertIn("if (( status != 0 )); then failed=1; fi", focused)
+        self.assertIn('TMPDIR="$scratch"', focused)
+        self.assertIn('exit "$failed"', focused)
+
     def test_native_worker_budget_only_applies_to_fresh_server_build(self):
         self.assertEqual(api.native_server_worker_options(None, None), [])
         self.assertEqual(api.native_server_worker_options(3, None), ['--jobs', '3'])
@@ -1296,7 +1311,10 @@ class ContractTests(unittest.TestCase):
             self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'selected', group=True), 'true')
             self.assertEqual(evaluate(validation, key, 'push', message='[ci selected-group]'), 'true')
         for key in ('SHARE_INITRD', 'SHARE_HELPERS'):
-            self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'selected', group=True), 'false')
+            self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'selected', group=True), 'true')
+            self.assertEqual(evaluate(validation, key, 'push', message='[ci selected-group]'), 'true')
+            self.assertEqual(evaluate(validation, key, 'push', message='[ci ordinary-group]'), 'false')
+            self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'selected'), 'false')
         for key in ('PREFETCH_ARCHIVES', 'SHARE_CRATES', 'SHARE_NATIVE', 'SHARE_UPSTREAM'):
             self.assertEqual(evaluate(validation, key, 'workflow_dispatch', 'version', pair=True), 'true')
             self.assertEqual(evaluate(validation, key, 'push', message='[ci sudo-version] [ci paired-programs]'), 'true')
