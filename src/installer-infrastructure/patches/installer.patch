@@ -1,0 +1,229 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -17,6 +17,10 @@
+ 
+ include(darling_exe)
+ include(InstallSymlink)
++
++option(DARLING_INSTALLER_SHARED_BOM "Qualify the shared BOM backend" OFF)
++option(DARLING_INSTALLER_SQLITE_JOURNAL "Qualify SQLite install attempts" OFF)
++set(INSTALLER_INFRA_DIR "${CMAKE_SOURCE_DIR}/src/installer-infrastructure")
+ 
+ # What both the command line tools and the Installer application are built from
+ set(INSTALLER_ENGINE_SOURCES
+@@ -41,6 +45,21 @@
+ 	src/pkg/Uninstaller.cpp
+ )
+ 
++if(DARLING_INSTALLER_SHARED_BOM)
++	list(REMOVE_ITEM INSTALLER_ENGINE_SOURCES
++		src/bom/BOMStore.cpp src/bom/BOMBTree.cpp src/bom/BOMFilesBTree.cpp)
++	list(APPEND INSTALLER_ENGINE_SOURCES
++		${INSTALLER_INFRA_DIR}/BomReader.cpp
++		${INSTALLER_INFRA_DIR}/InstallerBomAdapter.cpp)
++	add_definitions(-DDARLING_INSTALLER_SHARED_BOM)
++	include_directories(${INSTALLER_INFRA_DIR} ${CMAKE_SOURCE_DIR}/src/external/bomutils/src)
++endif()
++if(DARLING_INSTALLER_SQLITE_JOURNAL)
++	list(APPEND INSTALLER_ENGINE_SOURCES ${INSTALLER_INFRA_DIR}/InstallJournal.cpp)
++	add_definitions(-DDARLING_INSTALLER_SQLITE_JOURNAL)
++	include_directories(${INSTALLER_INFRA_DIR} ${CMAKE_SOURCE_DIR}/src/external/sqlite)
++endif()
++
+ add_darling_executable(installer
+ 	${INSTALLER_ENGINE_SOURCES}
+ 	src/main.cpp
+@@ -51,6 +70,9 @@
+ )
+ 
+ target_link_libraries(installer z lzma darling_xar_archive xml2 cxx CoreFoundation Foundation)
++if(DARLING_INSTALLER_SQLITE_JOURNAL)
++	target_link_libraries(installer sqlite3)
++endif()
+ install(TARGETS installer RUNTIME DESTINATION libexec/darling/usr/bin)
+ 
+ set(BINARY_PACKAGING_MODE ON)
+@@ -81,6 +103,10 @@
+ 		PROPERTIES COMPILE_FLAGS -fobjc-arc)
+ 	target_link_libraries(InstallerApp z lzma darling_xar_archive xml2 cxx AppKit CoreFoundation Foundation objc)
+ 
++	if(DARLING_INSTALLER_SQLITE_JOURNAL)
++		target_link_libraries(InstallerApp sqlite3)
++	endif()
++
+ 	set(Installer_contents "libexec/darling/System/Library/CoreServices/Installer.app/Contents")
+ 	file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/PkgInfo "APPLinst")
+ 	install(TARGETS InstallerApp RUNTIME DESTINATION ${Installer_contents}/MacOS)
+--- a/src/bom/BOMFilesBTree.h
++++ b/src/bom/BOMFilesBTree.h
+@@ -1,15 +1,26 @@
+ #ifndef BOMFILESBTREE_H
+ #define BOMFILESBTREE_H
++#ifdef DARLING_INSTALLER_SHARED_BOM
++#include "BOMStore.h"
++#else
+ #include "BOMBTree.h"
++#endif
+ #include "bom.h"
+ #include <map>
+ #include <string>
+ #include "BOMPathElement.h"
+ 
+-class BOMFilesBTree : protected BOMBTree
++class BOMFilesBTree
++#ifndef DARLING_INSTALLER_SHARED_BOM
++ : protected BOMBTree
++#endif
+ {
+ public:
++#ifdef DARLING_INSTALLER_SHARED_BOM
++    explicit BOMFilesBTree(std::shared_ptr<BOMStore> store);
++#else
+ 	using BOMBTree::BOMBTree;
++#endif
+ 	enum
+ 	{
+ 		// Listing this directory will output a single directory named '.' (the root)
+@@ -21,6 +32,13 @@
+ 	void listDirectory(uint32_t parentID, std::map<uint32_t, BOMPathElement>& contents);
+ 	
+ 	bool lookupPath(const std::string& relative, BOMPathElement& entry);
++#ifdef DARLING_INSTALLER_SHARED_BOM
++private:
++    std::shared_ptr<BOMStore> m_store;
++    uint32_t m_root=1;
++    std::map<uint32_t,std::map<uint32_t,BOMPathElement>> m_children;
++    std::map<std::string,BOMPathElement> m_paths;
++#endif
+ };
+ 
+ #endif /* BOMFILESBTREE_H */
+--- a/src/bom/BOMPathElement.h
++++ b/src/bom/BOMPathElement.h
+@@ -14,6 +14,20 @@
+ {
+ public:
+ 	BOMPathElement() {}
++#ifdef DARLING_INSTALLER_SHARED_BOM
++    explicit BOMPathElement(const installerinfra::BomEntry& e)
++        : m_name(e.name), m_link(e.linkTarget), m_size64(0), m_record{}
++    {
++        m_record.fileType=static_cast<BOMFileType>(e.type);
++        m_record.architecture=htobe16(e.architecture);
++        m_record.fileMode=htobe16(e.mode);
++        m_record.uid=htobe32(e.uid);
++        m_record.gid=htobe32(e.gid);
++        m_record.mtime=htobe32(e.mtime);
++        m_record.size32=htobe32(e.size32);
++        m_record.crc32=htobe32(e.checksumOrDevice);
++    }
++#endif
+ 	
+ 	BOMPathElement(const char* name, BOMPathRecord* record, uint64_t size64)
+ 	: m_name(name), m_size64(size64), m_record(*record)
+--- a/src/bom/BOMStore.h
++++ b/src/bom/BOMStore.h
+@@ -7,7 +7,11 @@
+ #include <stdint.h>
+ #include "bom.h"
+ #include "be.h"
++#ifdef DARLING_INSTALLER_SHARED_BOM
++#include "BomReader.h"
++#else
+ #include "BOMArray.h"
++#endif
+ 
+ class BOMFilesBTree;
+ 
+@@ -19,6 +23,12 @@
+ 	
+ 	std::shared_ptr<BOMFilesBTree> getFilesTree();
+ 	
++#ifdef DARLING_INSTALLER_SHARED_BOM
++private:
++    std::vector<uint8_t> m_data;
++    std::vector<installerinfra::BomEntry> m_entries;
++    friend class BOMFilesBTree;
++#else
+ protected:
+ 	// Checks the header and calls loadTOC()
+ 	void loadStore();
+@@ -75,6 +85,7 @@
+ 	
+ 	friend class BOMBTreeNode;
+ 	friend class BOMFilesBTree;
++#endif
+ };
+ 
+ #endif	/* BOMSTORE_H */
+--- a/src/pkg/Installer.cpp
++++ b/src/pkg/Installer.cpp
+@@ -20,6 +20,9 @@
+ #include "DistributionXml.h"
+ #include "PackageInfoXml.h"
+ #include "ReceiptsDb.h"
++#ifdef DARLING_INSTALLER_SQLITE_JOURNAL
++#include "JournalAttempt.h"
++#endif
+ #include "Uninstaller.h"
+ #include <CoreFoundation/CFDate.h>
+ #include <dirent.h>
+@@ -1419,6 +1422,12 @@
+ 	info("Installing package " + identifier + " version " + m_pkgInfo->version()
+ 			+ " (" + std::to_string(m_pkgInfo->installKBytes()) + " KB)");
+ 	phase("Installing package...", 10);
++#ifdef DARLING_INSTALLER_SQLITE_JOURNAL
++	installerinfra::JournalAttempt attempt(ReceiptsDb::prepareJournalPath(), identifier,
++		m_target, m_pkgInfo->version());
++	// Start before any component scripts or previous-version removal.
++	attempt.applying();
++#endif
+ 	
+ 	if (m_archive->containsFile(getSubdirFilePath("Scripts")) || (m_bundle && !m_bundle->scriptsDirectory().empty()))
+ 	{
+@@ -1492,6 +1501,9 @@
+ 	}
+ 
+ 	phase("Finishing the installation...", 90);
++#ifdef DARLING_INSTALLER_SQLITE_JOURNAL
++	attempt.publishing();
++#endif
+ 	
+ 	// Write a plist about installed package
+ 	installedPackageInfo.identifier = identifier;
+@@ -1509,6 +1521,9 @@
+ 	if (bomFile)
+ 		extractFile(bomFile, bomPath.c_str());
+ 
++#ifdef DARLING_INSTALLER_SQLITE_JOURNAL
++	attempt.committed();
++#endif
+ 	phase("The software was successfully installed.", 100);
+ 
+ 	return 0;
+--- a/src/pkg/ReceiptsDb.cpp
++++ b/src/pkg/ReceiptsDb.cpp
+@@ -317,3 +317,11 @@
+ }
+ 
+ 
++
++#ifdef DARLING_INSTALLER_SQLITE_JOURNAL
++std::string ReceiptsDb::prepareJournalPath()
++{
++	mkdirs(RECEIPTS_DIR);
++	return std::string(RECEIPTS_DIR) + "/.darling-install-journal.sqlite3";
++}
++#endif
+--- a/src/pkg/ReceiptsDb.h
++++ b/src/pkg/ReceiptsDb.h
+@@ -23,6 +23,9 @@
+ 	std::string getInstalledPackageBOMPath(const char* identifier);
+ 	
+ 	std::set<std::string> getInstalledPackages();
++#ifdef DARLING_INSTALLER_SQLITE_JOURNAL
++	std::string prepareJournalPath();
++#endif
+ 	void removePackage(const char* identifier);
+ }
+ 
