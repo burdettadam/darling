@@ -259,6 +259,7 @@ def compiled_profile(build, profile, *, default_fork=False):
 def admitted(ref, event, profile):
     return ((ref == vm.MANAGED_EXEC_REF and event in ('workflow_dispatch', 'push')
              and profile in ('fork', 'birth')) or
+            (ref == vm.XAR_INTEGRATION_REF and event == 'push' and profile == 'fork') or
             (ref == 'refs/heads/work/ordinary-birth-integration-20261217'
              and event == 'workflow_dispatch' and profile == 'birth') or
             (ref == 'refs/heads/work/selected-fork-wiring-candidate-20261217'
