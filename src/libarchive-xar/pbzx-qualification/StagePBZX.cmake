@@ -1,6 +1,10 @@
 # Stage the qualified fork delta without modifying the release checkout.
 # Once the fork can be pinned directly, this helper can be removed.
 function(darling_stage_pbzx upstream stage patch output_sources output_include output_manifest)
+    # Ninja canonicalizes paths; avoid duplicate configure dependencies spelled with ../.
+    get_filename_component(upstream "${upstream}" ABSOLUTE)
+    get_filename_component(stage "${stage}" ABSOLUTE)
+    get_filename_component(patch "${patch}" ABSOLUTE)
     set(inputs
         Makefile.am
         contrib/android/Android.mk

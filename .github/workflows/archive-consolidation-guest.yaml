@@ -4,6 +4,8 @@ on:
     branches: [work/archive-consolidation]
     paths:
       - .github/workflows/archive-consolidation-guest.yaml
+      - src/libarchive-xar/CMakeLists.txt
+      - src/libarchive-xar/pbzx-qualification/StagePBZX.cmake
   workflow_dispatch:
 permissions:
   contents: read

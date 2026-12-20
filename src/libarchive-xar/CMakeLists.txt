@@ -2,7 +2,7 @@
 # libarchive.2 and bsdtar/cpio still belong to the system component.
 include(darling_lib)
 include(darling_exe)
-set(upstream "${CMAKE_CURRENT_SOURCE_DIR}/../external/libarchive-upstream")
+get_filename_component(upstream "${CMAKE_CURRENT_SOURCE_DIR}/../external/libarchive-upstream" ABSOLUTE)
 set(reader "${upstream}/libarchive")
 if(NOT EXISTS "${reader}/archive.h")
     message(FATAL_ERROR "Initialize the pinned src/external/libarchive-upstream submodule")
@@ -31,8 +31,6 @@ endforeach()
 foreach(format IN LISTS formats)
     configure_file("${stage}/libarchive/${format}" "${format}" COPYONLY)
 endforeach()
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-    "${reader}/CMakeLists.txt" "${reader}/archive.h")
 
 # Opt-in until the guest payload suite and installer cutover pass.
 option(DARLING_ARCHIVE_CONSOLIDATION "Enable experimental PBZX guest backend" OFF)
@@ -46,6 +44,10 @@ if(DARLING_ARCHIVE_CONSOLIDATION)
         "${CMAKE_CURRENT_SOURCE_DIR}/pbzx-qualification/pbzx-chunk-decoding.patch"
         consolidation_sources consolidation_include manifest_path)
     set(expected_sources 124)
+else()
+    # With PBZX enabled configure_file already tracks these normalized inputs.
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+        "${reader}/CMakeLists.txt" "${reader}/archive.h")
 endif()
 
 # Read the release's common source list without running host feature checks.
@@ -64,7 +66,7 @@ list(TRANSFORM formats PREPEND "${CMAKE_CURRENT_BINARY_DIR}/")
 list(TRANSFORM sources PREPEND "${reader}/")
 
 # Keep the guest ABI and libSystem feature choices from the existing port.
-set(config "${CMAKE_CURRENT_SOURCE_DIR}/../external/libarchive/config.h")
+get_filename_component(config "${CMAKE_CURRENT_SOURCE_DIR}/../external/libarchive/config.h" ABSOLUTE)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${config}")
 file(READ "${config}" features)
 string(REPLACE "3.3.2" "3.8.11" features "${features}")
