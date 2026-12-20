@@ -1,0 +1,23 @@
+name: Experimental PBZX qualification
+on:
+  push:
+    branches: [work/archive-consolidation]
+    paths:
+      - src/libarchive-xar/pbzx-qualification/**
+      - .github/workflows/archive-consolidation-pbzx.yaml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pbzx-host:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/archive-consolidation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out the two pinned dependencies
+        run: git submodule update --init src/external/libarchive-upstream src/external/installer
+      - name: Qualify the experimental PBZX patch and payload regressions
+        run: sh src/libarchive-xar/pbzx-qualification/qualify-pinned.sh

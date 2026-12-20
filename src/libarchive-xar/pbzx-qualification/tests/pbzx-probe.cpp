@@ -13,7 +13,8 @@ int main(int argc, char** argv) {
     const std::string mode(argv[2]);
     const bool reject = mode == "reject";
     const bool tar = mode == "tar";
-    if (!reject && !tar && mode != "accept") return 2;
+    const bool unclaimed = mode == "unclaimed";
+    if (!reject && !tar && !unclaimed && mode != "accept") return 2;
     std::unique_ptr<archive, decltype(&archive_read_free)> a(archive_read_new(), archive_read_free);
     if (!a || archive_read_support_filter_all(a.get()) < ARCHIVE_WARN ||
         (tar ? archive_read_support_format_tar(a.get()) : archive_read_support_format_raw(a.get())) != ARCHIVE_OK)
@@ -28,7 +29,7 @@ int main(int argc, char** argv) {
         const char* name=archive_filter_name(a.get(), i);
         if (name && !std::strcmp(name,"pbzx")) pbzx = true;
     }
-    if (!reject && (tar ? pbzx : !pbzx)) return 1;
+    if (!reject && ((tar || unclaimed) ? pbzx : !pbzx)) return 1;
     if (tar && std::strcmp(archive_entry_pathname(entry),"pbzx.c")) return 1;
     std::ifstream expected;
     if (!reject && !tar) {

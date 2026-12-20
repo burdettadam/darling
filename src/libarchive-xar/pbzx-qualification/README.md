@@ -38,10 +38,10 @@ not an external command or a substitute decoder:
 
 Set the runtime library search path if necessary. The probe uses libarchive's
 public reader API and verifies the selected filter, exact decoded bytes,
-terminal status, malformed-input rejection and tar disambiguation. Six positive
-cases, five rejection cases and one tar collision constitute the initial gate.
-On ordinary libarchive without the PBZX filter the tar case passes, and the
-remaining cases intentionally fail. This gate is not part of the current
+terminal status, malformed-input rejection and tar disambiguation. Eight positive cases, eleven rejection cases, one unsupported-magic
+nonclaim case, and one tar collision constitute the expanded gate.
+On ordinary libarchive without PBZX, the tar and unsupported-magic nonclaim
+cases pass; the PBZX cases intentionally fail. This gate is not part of the current
 pinned host qualification.
 
 ## Proposed upstream work
@@ -55,3 +55,27 @@ pinned host qualification.
 * Expand real-world XIP, boundary-size, malformed and streaming fixtures.
 * Keep the changes isolated in a fork and offer upstream collaboration after
   the gate passes; do not pin or ship the proposal yet.
+
+## Experimental implementation
+
+The patch in this directory is based on the public proposal's BSD-licensed
+filter and preserves its contributor copyright. It applies to the exact
+GZIP-fixed fork pin e41fe436f23551ac79c6702f91dc00f161e93b1f. It decodes each
+compressed chunk independently using liblzma, with bounded 16 MiB decoded
+blocks and a 128 MiB decoder memory limit. It checks consumed and generated
+lengths, rejects unsupported magic at bidding, and handles the known legacy
+final-zero flag. The declared-size case treats equal lengths as raw. Other
+legacy layouts and real-world XIP files still need qualification.
+
+Run `sh qualify-pinned.sh` from an initialized Darling checkout to build the
+patched source in temporary storage, run the upstream GZIP regression,
+21 PBZX filter checks and the full CPIO suite, including eight PBZX/CPIO
+integration checks. The candidate detects PBZX only when the experimental
+header defines its filter code; it spools the full decoded stream before
+exposing CPIO entries. The production dependency and installer are not
+changed. Do not treat this as an upstream-ready or production-ready patch.
+
+The isolated filter shim with real liblzma passed all 21 cases locally;
+full-library qualification is performed by the experimental host workflow.
+The separate fork branch could not be created via the GitHub connector (403),
+so development is staged here pending successful qualification and fork access.

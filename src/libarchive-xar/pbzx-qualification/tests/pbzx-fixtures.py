@@ -42,10 +42,25 @@ invalid = {
     "wrong-size": framed([(len(a)+1, xa)]),
     "wrong-size-multi": framed([(len(a), xa), (len(b)+1, xb)]),
     "trailing-header": cases["xz"][0] + b"\0",
-    "unsupported-pbzz": framed([(len(a), xa)], magic=b"pbzz"),
+    "short-output": framed([(len(a)-1, xa)]),
+    "xz-trailing": framed([(len(a), xa+b"junk")]),
+    "missing-chunk": framed([]),
+    "zero-stored": framed([(len(a), b"")]),
+    "oversized": framed([(1 << 25, xa)]),
+    "legacy-trailing": framed([(0, xa), (len(b), xb)]),
+    "not-xz": framed([(len(a), b"garbage")]),
 }
 for name, enc in invalid.items():
     (root / (name + ".bad")).write_bytes(enc)
+
+(root / "unsupported-pbzz.unclaimed").write_bytes(
+    framed([(len(a), xa)], magic=b"pbzz"))
+# A full-size modern chunk followed by a short chunk, and a legacy final flag.
+full = b"C" * (1 << 24)
+for name, tail in [("full-modern", len(b)), ("full-legacy", 0)]:
+    (root / (name + ".pbzx")).write_bytes(
+        framed([(len(full), lzma.compress(full)), (tail, xb)]))
+    (root / (name + ".expected")).write_bytes(full+b)
 
 # Tar is not PBZX merely because its first filename starts with the magic.
 with tarfile.open(root / "magic-collision.tar", "w", format=tarfile.USTAR_FORMAT) as archive:

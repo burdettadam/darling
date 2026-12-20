@@ -25,6 +25,14 @@ for f in "$tmp"/fixtures/*.bad; do
         failed=1
     fi
 done
+for f in "$tmp"/fixtures/*.unclaimed; do
+    if "$tmp/probe" "$f" unclaimed "$f"; then
+        echo "PASS: not claimed $(basename "$f")"
+    else
+        echo "BLOCKED: claimed $(basename "$f")" >&2
+        failed=1
+    fi
+done
 if "$tmp/probe" "$tmp/fixtures/magic-collision.tar" tar -; then
     echo "PASS: tar filename is not PBZX"
 else

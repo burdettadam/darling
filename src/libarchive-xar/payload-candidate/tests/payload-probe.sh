@@ -38,4 +38,14 @@ for f in odc.bad-crc.gz newc.bad-crc.gz odc.bad-size.gz newc.bad-size.gz odc.con
         failed=1
     fi
 done
+if [ "${PBZX_EXPERIMENTAL:-0}" = 1 ]; then
+    python3 ../pbzx-qualification/tests/pbzx-cpio-fixtures.py "$tmp/fixtures"
+    for fmt in odc newc; do
+        "$tmp/probe" "$tmp/fixtures/$fmt.pbzx" accept
+        "$tmp/probe" "$tmp/fixtures/$fmt.link-last.pbzx" links
+        "$tmp/probe" "$tmp/fixtures/$fmt.bad.pbzx" reject-early
+        "$tmp/probe" "$tmp/fixtures/$fmt.link-last.bad.pbzx" reject-early
+    done
+    echo "Passed eight PBZX/CPIO integration checks"
+fi
 exit "$failed"
