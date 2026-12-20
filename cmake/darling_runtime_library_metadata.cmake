@@ -38,14 +38,21 @@ function(_darling_swift_libraries)
     _darling_runtime_target(system swiftWebKit usr/lib/swift/libswiftWebKit.dylib 0755)
     # prebuilt_install.cmake installs original and rewritten copies under
     # identical basenames. Do not include source-built optional overlays here.
-    foreach(name IN ITEMS AVFoundation Accelerate CloudKit Contacts Core CoreImage CoreLocation
+    foreach(name IN ITEMS AVFoundation CloudKit Contacts Core CoreImage CoreLocation
             CoreMedia CryptoTokenKit Distributed GLKit GameplayKit Intents MapKit Metal MetalKit
-            ModelIO NaturalLanguage Observation OpenCL Photos QuartzCore RegexBuilder RemoteMirror
+            ModelIO NaturalLanguage Observation OpenCL Photos RegexBuilder RemoteMirror
             Runtime SafariServices SceneKit SpriteKit SwiftOnoneSupport Synchronization Vision
             XCTest _Builtin_float _Concurrency _Differentiation _RegexParser _StringProcessing
-            _Volatile simd)
+            _Volatile)
         darling_declare_guest_metadata(PATH "usr/lib/swift/libswift${name}.dylib" TYPE file
             UID 0 GID 0 MODE 0755 COMPONENT system)
+    endforeach()
+    # These overlays no longer ship prebuilt copies. Follow the selected
+    # source producers even when the Swift toolchain is installed but disabled.
+    foreach(name IN ITEMS Accelerate QuartzCore simd)
+        if(TARGET "swift${name}")
+            _darling_runtime_target(system "swift${name}" "usr/lib/swift/libswift${name}.dylib" 0755)
+        endif()
     endforeach()
     _darling_aliases(system external/swift usr/lib/swift libswiftCore.dylib libswiftCompatibilitySpan.dylib)
 endfunction()

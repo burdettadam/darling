@@ -871,7 +871,21 @@ class InstalledLibraryMetadata(unittest.TestCase):
                 'foreach(t IN ITEMS swift_errno swiftWebKit ' + ' '.join(sorted(modules)) + ')\n'
                 'add_custom_target(${t})\nendforeach()\ndarling_declare_runtime_library_metadata()\n')
         system = self.fixture.catalog(self.configure(body).build, 'system')
-        self.assertEqual(len(system), 40 + 43)
+        overlays = ('Accelerate', 'QuartzCore', 'simd')
+        self.assertEqual(len(system), 40 + 43 - len(overlays))
+        for name in overlays:
+            self.assertNotIn('usr/lib/swift/libswift' + name + '.dylib', system)
+        # Check the full prebuilt set independently against the pinned producer.
+        prebuilt = {p.name for p in (ROOT / 'src/external/swift').glob('*.dylib')}
+        declared = {Path(p).name for p in system if p.startswith('usr/lib/swift/')}
+        self.assertEqual(declared, prebuilt | {'libswift_errno.dylib', 'libswiftWebKit.dylib'})
+        selected = ''.join('add_custom_target(swift' + name + ')\n' for name in overlays)
+        enabled = self.fixture.catalog(self.configure(selected + body).build, 'system')
+        self.assertEqual(set(enabled) - set(system),
+                         {'usr/lib/swift/libswift' + name + '.dylib' for name in overlays})
+        self.assertEqual(len(enabled), 40 + 43)
+        for path in set(enabled) - set(system):
+            self.assertEqual(enabled[path]['mode'], '0755')
         for subpath in ('param/private.so', 'net/tcp.so', 'net/socket.so', 'zle.so'):
             self.assertEqual(system['usr/lib/zsh/5.7.1/zsh/' + subpath]['mode'], '0644')
         self.assertEqual(system['usr/lib/swift/libswiftCompatibilitySpan.dylib']['target'], 'libswiftCore.dylib')
