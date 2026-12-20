@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           sudo -n apt-get update
-          sudo -n apt-get install -y --no-install-recommends git-lfs xvfb openbox xdotool x11-utils fonts-dejavu-core libarchive-tools patch libexpat1-dev libbz2-dev zlib1g-dev ninja-build clang llvm cmake make bison flex libxml2-dev patchelf libssl-dev libjitterentropy3-dev dpkg-dev
+          sudo -n apt-get install -y --no-install-recommends git-lfs libx11-dev xvfb openbox xdotool x11-utils fonts-dejavu-core libarchive-tools patch libexpat1-dev libbz2-dev zlib1g-dev ninja-build clang llvm cmake make bison flex libxml2-dev patchelf libssl-dev libjitterentropy3-dev dpkg-dev
           sudo -n apt-get -y --no-install-recommends --no-remove build-dep ./
           dpkg-checkbuilddeps debian/control
           git clone --depth 1 --branch v3.8.11 https://github.com/libarchive/libarchive.git "$RUNNER_TEMP/upstream"
@@ -83,6 +83,9 @@ jobs:
           import sys
           from pathlib import Path
           commands = json.loads(Path(sys.argv[1]).read_text())
+          iokit = [x['command'].split() for x in commands if 'CMakeFiles/iokitd.dir/' in x['command']]
+          if not iokit or any('-I/usr/include' in args for args in iokit):
+              raise SystemExit('Missing iokitd or leaked host include root')
           for target in ('installer', 'InstallerApp'):
               names = [Path(x['file']).name for x in commands if f'CMakeFiles/{target}.dir/' in x['command']]
               if ('XARArchive.cpp' in names or names.count('adapter.cpp') != 1 or
@@ -90,7 +93,7 @@ jobs:
                   raise SystemExit(f'Unexpected {target} source selection')
               print(f'PASS: {target} has exactly one XAR reader')
           PY
-          cmake --build "$RUNNER_TEMP/build" --target guest-xar-probe guest-xar-reader installer InstallerApp --parallel 4 >"$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
+          cmake --build "$RUNNER_TEMP/build" --target guest-xar-probe guest-xar-reader installer InstallerApp iokitd --parallel 4 >"$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
           file "$RUNNER_TEMP/build/src/libarchive-xar/guest-xar-probe" | grep -F 'Mach-O 64-bit x86_64'
       - name: Install matching GUI and JavaScriptCore runtime
         id: runtime
