@@ -53,9 +53,21 @@ jobs:
           mkdir "$upstream"
           git -C "$release" archive HEAD | tar -C "$upstream" -xf -
           patch -d "$upstream" --batch --forward --fuzz=0 -p1 < src/libarchive-xar/mode.patch
-          cmake -S "$upstream" -B "$host" -G Ninja -DENABLE_LIBXML2=OFF -DENABLE_EXPAT=ON -DENABLE_TEST=OFF
+          # The stock CMake probe stops searching for Expat when libxml2 is present.
+          # Select Expat for input and libxml2 only for XML output, as in the guest.
+          cmake -S "$upstream" -B "$host" -G Ninja -DENABLE_TEST=OFF -DENABLE_LIBXML2=ON \
+            -DHAVE_LIBXML_XMLREADER_H=OFF -DHAVE_LIBEXPAT=1 -DHAVE_EXPAT_H=1 -DCMAKE_C_STANDARD_LIBRARIES=-lexpat
           cmake --build "$host" --target archive --parallel 4
           grep -E '^#define HAVE_EXPAT_H 1' "$host/config.h"
+          grep -E '^#define HAVE_LIBXML_XMLWRITER_H 1' "$host/config.h"
+          if grep -q '^#define HAVE_LIBXML_XMLREADER_H 1' "$host/config.h"; then exit 1; fi
+          cc -Wall -Wextra -Werror -I"$upstream/libarchive" src/libarchive-xar/writer-test.c \
+            -L"$host/libarchive" -Wl,-rpath,"$host/libarchive" -larchive -o "$host/writer"
+          for codec in none gzip bzip2; do
+            for digest in sha1 sha256 sha512; do
+              "$host/writer" "$host/$codec-$digest.xar" "$codec" "$digest"
+            done
+          done
           cc -Wall -Wextra -Werror -DEXPECTED_ARCHIVE_VERSION=3008011 -I"$upstream/libarchive" \
             src/libarchive-xar/{probe,nested}.c -L"$host/libarchive" -Wl,-rpath,"$host/libarchive" \
             -larchive -lz -o "$host/probe"
@@ -77,7 +89,7 @@ jobs:
           set -euo pipefail
           cmake -S . -B "$RUNNER_TEMP/build" -G Ninja -DCMAKE_INSTALL_PREFIX=/usr \
             -DCOMPONENTS=stock,jsc -DDARLING_ARCHS=x86_64 -DSWIFT_TOOLCHAIN=OFF \
-            -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
+            -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON -DDARLING_XAR_TESTS=ON \
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
           python3 - "$RUNNER_TEMP/build/compile_commands.json" <<'PY'
           import json
@@ -99,7 +111,7 @@ jobs:
                   raise SystemExit(f'Unexpected {target} source selection')
               print(f'PASS: {target} uses the installer adapter')
           PY
-          cmake --build "$RUNNER_TEMP/build" --target guest-xar-probe guest-xar-reader installer InstallerApp iokitd --parallel 4 >"$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
+          cmake --build "$RUNNER_TEMP/build" --target guest-xar-probe guest-xar-reader guest-xar-writer guest-libxar-test installer InstallerApp iokitd --parallel 4 >"$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
           file "$RUNNER_TEMP/build/src/libarchive-xar/guest-xar-probe" | grep -F 'Mach-O 64-bit x86_64'
       - name: Install matching GUI and JavaScriptCore runtime
         id: runtime
@@ -122,7 +134,7 @@ jobs:
           guest=/usr/libexec/darling
           lib=/usr/lib/libdarling_xar_archive.dylib
           test -f "$guest$lib"
-          for executable in "$guest/usr/bin/installer" "$guest/System/Library/CoreServices/Installer.app/Contents/MacOS/Installer" "$RUNNER_TEMP/build/src/libarchive-xar/"guest-xar-{reader,probe}; do
+          for executable in "$guest/usr/bin/installer" "$guest/System/Library/CoreServices/Installer.app/Contents/MacOS/Installer" "$RUNNER_TEMP/build/src/libarchive-xar/"guest-xar-{reader,probe,writer}; do
             llvm-objdump --macho --dylibs-used "$executable" | grep -F "$lib"
           done
       - name: Require pinned version and guest fixture results
@@ -190,3 +202,23 @@ jobs:
         if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
         timeout-minutes: 18
         run: bash src/libarchive-xar/check-sudo-stage.sh
+      - name: Compare the installed xar command and the pinned writer
+        if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          export DPREFIX="$RUNNER_TEMP/xar-interop-prefix"
+          trap 'darling shutdown || true' EXIT
+          lib=/usr/libexec/darling/usr/lib
+          test "$(readlink "$lib/libxar.dylib")" = libxar.1.dylib
+          llvm-objdump --macho --dylib-id "$lib/libxar.1.dylib" | grep -Fx /usr/lib/libxar.1.dylib
+          llvm-nm --extern-only --defined-only -j "$lib/libxar.1.dylib" | grep '^_xar_' | sort -u
+          work=$(mktemp -d "$RUNNER_TEMP/xar-interop.XXXXXX")
+          printf 'Burdettie XAR fixture\n' > "$work/sample"
+          chmod 640 "$work/sample"
+          touch -d @1600000000 "$work/sample"
+          timeout -k 5s 240 darling shell /bin/bash "/Volumes/SystemRoot$GITHUB_WORKSPACE/src/libarchive-xar/compare-cli.sh" \
+            "/Volumes/SystemRoot$RUNNER_TEMP/build/src/libarchive-xar/guest-xar-writer" "/Volumes/SystemRoot$work" </dev/null
+          python3 src/libarchive-xar/compare-cli.py "$work"
+          timeout -k 5s 120 darling shell "/Volumes/SystemRoot$RUNNER_TEMP/build/src/libarchive-xar/guest-libxar-test" \
+            "/Volumes/SystemRoot$work/api.xar" </dev/null

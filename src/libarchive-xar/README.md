@@ -3,7 +3,7 @@
 The CLI component builds libarchive 3.8.11 once as
 `/usr/lib/libdarling_xar_archive.dylib`. The installer submodule implements
 `XARArchive` against this target for both the installed CLI and Installer.app.
-The library uses Darling's guest configuration, Expat, zlib, bzip2, lzma,
+The library uses Darling's guest configuration, Expat for reading, libxml2 for writing, zlib, bzip2, lzma,
 iconv and the release's portable BLAKE2 sources. The system component still
 owns the public SDK, libarchive.2.dylib, bsdtar and cpio. The standalone
 xar command and libxar are separate compatibility surfaces.
@@ -15,8 +15,8 @@ provides the pinned upstream release. The guest build requires the host
 or Git metadata at configure time. There is no backend selection option.
 
 ```sh
-cmake -S . -B build -G Ninja -DCOMPONENTS=stock,jsc
-cmake --build build --target guest-xar-probe guest-xar-reader installer InstallerApp
+cmake -S . -B build -G Ninja -DCOMPONENTS=stock,jsc -DDARLING_XAR_TESTS=ON
+cmake --build build --target guest-xar-probe guest-xar-reader guest-xar-writer guest-libxar-test installer InstallerApp
 python3 src/libarchive-xar/fixtures.py build/nested.xar
 python3 src/libarchive-xar/package.py build
 head -c 1200000 build/large.pkg > build/cut.pkg
@@ -77,6 +77,20 @@ drives the installed application with the existing installer-ui.sh test
 on a dedicated Xvfb display. It runs in a separate guest prefix with an
 isolated window manager. The test sends keystrokes and must never run
 against a shared display.
+
+## Native interoperability gate
+
+The installed xar and the pinned libarchive writer each produce a single
+regular file with fixed bytes, mode and timestamp. Each reads the other's
+output. The host checks both TOCs, encoding, checksum algorithms and actual
+digests for stored, gzip and bzip2 members crossed with SHA-1, SHA-256 and
+SHA-512. This covers basic interchange. It does not establish signature,
+subdocument, arbitrary property or ACL parity. Retain the existing libxar
+until those surfaces and its consumers pass. The public interfaces used
+by PackageKit and xip_extract_cpio include verification and streaming.
+`guest-libxar-test` exercises those calls and the digest, subdocument,
+certificate and signature APIs. Its synthetic callback stores opaque test
+bytes. It does not establish certificate validity or signature trust.
 
 ## Isolated sudo package delivery
 
