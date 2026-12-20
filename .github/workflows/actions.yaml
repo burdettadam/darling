@@ -3,7 +3,7 @@ name: Sudo replacement integration
 
 on:
   push:
-    branches: [integration/sudo-replacement, test/sudo-milestones-2-6]
+    branches: [integration/sudo-replacement, test/sudo-milestones-2-6, work/sudo-xar-integration]
   workflow_dispatch:
 
 permissions:
@@ -15,7 +15,10 @@ concurrency:
 
 jobs:
   integration:
-    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    if: >-
+      github.repository == 'burdettadam/darling' && github.event.repository.private == false &&
+      (github.ref != 'refs/heads/work/sudo-xar-integration' ||
+       (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci xar-qualification]')))
     runs-on: ubuntu-26.04
     environment: ci-approval
     timeout-minutes: 120
@@ -28,6 +31,7 @@ jobs:
         id: boundary_controls
         run: |
           set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           # Actual native fork/socket/ptrace controls; no Darling guest, mock
           # replacement, global ptrace-policy change, or skipped prerequisite.
           timeout -s KILL 60 python3 -B tools/upstream-sudo/credential-boundaries/tests.py </dev/null

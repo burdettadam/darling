@@ -2,7 +2,7 @@ name: Managed exec validation on Linux 7.3
 
 on:
   push:
-    branches: [work/sudo-managed-exec]
+    branches: [work/sudo-managed-exec, work/sudo-xar-integration]
   workflow_dispatch:
     inputs:
       profile:
@@ -99,6 +99,8 @@ jobs:
       github.repository == 'burdettadam/darling' &&
       github.event.repository.private == false &&
       (github.ref == 'refs/heads/work/sudo-managed-exec' ||
+       (github.ref == 'refs/heads/work/sudo-xar-integration' &&
+        github.event_name == 'push' && contains(github.event.head_commit.message, '[ci xar-qualification]')) ||
        (github.ref == 'refs/heads/work/ordinary-birth-integration-20261217' &&
         github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') ||
        (github.ref == 'refs/heads/work/selected-fork-wiring-candidate-20261217' &&
@@ -127,7 +129,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: ${{ fromJSON((github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-group]') && contains(github.event.head_commit.message, '[ci selected-group]')) && '["ordinary","selected"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-group]')) && '["ordinary"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')) && '["selected"]' || (github.event_name == 'workflow_dispatch' && inputs.group_related && inputs.profile == 'all') && '["ordinary"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'refusal') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-refusal]'))) && '["refusal"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'childexec') && '["childexec"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'selected') && '["selected"]' || ((github.event_name == 'workflow_dispatch' && (inputs.profile == 'returning' || inputs.profile == 'returning-and-user')) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-exec]') || contains(github.event.head_commit.message, '[ci returning-and-user]')))) && '["returning"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'user') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci user-exec]'))) && '["user"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'parser') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci visudo-parser]'))) && '["parser"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]'))) && '["version"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'fork') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-fork]'))) && '["fork"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-birth]'))) && '["birth"]' || '["ordinary","inverse","refusal"]') }}
+        # One integration SHA exercises the standard three cases plus the
+        # signed package, version and parser profiles in isolated runners.
+        profile: ${{ fromJSON((github.event_name == 'push' && contains(github.event.head_commit.message, '[ci xar-qualification]') && github.ref == 'refs/heads/work/sudo-xar-integration') && '["ordinary","inverse","refusal","fork","version","parser"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-group]') && contains(github.event.head_commit.message, '[ci selected-group]')) && '["ordinary","selected"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-group]')) && '["ordinary"]' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci selected-group]')) && '["selected"]' || (github.event_name == 'workflow_dispatch' && inputs.group_related && inputs.profile == 'all') && '["ordinary"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'refusal') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-refusal]'))) && '["refusal"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'childexec') && '["childexec"]' || (github.event_name == 'workflow_dispatch' && inputs.profile == 'selected') && '["selected"]' || ((github.event_name == 'workflow_dispatch' && (inputs.profile == 'returning' || inputs.profile == 'returning-and-user')) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-exec]') || contains(github.event.head_commit.message, '[ci returning-and-user]')))) && '["returning"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'user') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci user-exec]'))) && '["user"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'parser') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci visudo-parser]'))) && '["parser"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'version') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci sudo-version]'))) && '["version"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'fork') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-fork]'))) && '["fork"]' || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'birth') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci ordinary-birth]'))) && '["birth"]' || '["ordinary","inverse","refusal"]') }}
         native_jobs: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[ci native-jobs]') && contains(github.event.head_commit.message, '[ci user-exec]') && '[3,4]' || '[0]') }}
     env:
       NATIVE_SERVER_JOBS: ${{ matrix.native_jobs }}
@@ -1279,7 +1283,8 @@ jobs:
     if: >-
       github.repository == 'burdettadam/darling' &&
       github.event.repository.private == false &&
-      github.ref == 'refs/heads/work/sudo-managed-exec' &&
+      (github.ref == 'refs/heads/work/sudo-managed-exec' ||
+       (github.ref == 'refs/heads/work/sudo-xar-integration' && contains(github.event.head_commit.message, '[ci xar-qualification]'))) &&
       github.event_name == 'push' &&
       contains(github.event.head_commit.message, '[ci host-recipe]')
     runs-on: ubuntu-26.04
@@ -1292,6 +1297,7 @@ jobs:
       - name: Check committed inputs and ordinary host controls
         run: |
           set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           test "$(id -u)" != 0
           uname -r
           git submodule update --init --depth 1 --jobs 2 -- src/external/darlingserver src/external/xnu

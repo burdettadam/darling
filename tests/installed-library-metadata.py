@@ -666,6 +666,24 @@ class InstalledLibraryMetadata(unittest.TestCase):
         self.configure(body + 'add_custom_target(bzip2)\n' + hook, expect=False,
                        error_prefix='missing selected target sqlite')
 
+    def test_shared_cli_libraries_follow_their_selected_producers(self):
+        hook = 'include(darling_runtime_library_metadata)\ndarling_declare_runtime_library_metadata()\n'
+        producers = (('libhvf', 'hvf'), ('libmis', 'mis'), ('libsysdiagnose', 'sysdiagnose'),
+                     ('libarchive-xar', 'darling_xar_archive'))
+        body = ''
+        for directory, target in producers:
+            body += (f'file(MAKE_DIRECTORY {directory})\n'
+                     f'file(WRITE {directory}/CMakeLists.txt "")\n'
+                     f'add_subdirectory({directory})\n')
+            self.configure(body + hook, expect=False, error_prefix='missing selected target ' + target)
+            body += f'add_custom_target({target})\n'
+        result = self.configure(body + hook)
+        common = self.fixture.catalog(result.build, 'cli_gui_common')
+        for _, target in producers:
+            path = 'usr/lib/lib' + target + '.dylib'
+            self.assertEqual(common[path], dict(path=path, type='file', uid=0, gid=0, mode='0755'))
+        self.assertFalse((result.build / 'guest-metadata/system.json').exists())
+
     def test_selected_runtime_libraries_keep_physical_paths_and_literal_links(self):
         hook = ('darling_declare_runtime_data_metadata()\ninclude(darling_runtime_library_metadata)\n'
                 'darling_declare_runtime_library_metadata()\n'

@@ -236,20 +236,25 @@ entry_probe "$1" launch "$2" || exit $?
 
     def test_review_branch_only_accepts_birth_dispatch(self):
         workflow = (HERE.parents[2] / '.github/workflows/managed-exec-validation.yaml').read_text()
-        self.assertIn('    branches: [work/sudo-managed-exec]\n', workflow)
+        self.assertIn('    branches: [work/sudo-managed-exec, work/sudo-xar-integration]\n', workflow)
         guard = workflow.split('    if: >-\n', 1)[1].split('    runs-on:', 1)[0]
         guard = ' '.join(guard.split()).replace('&&', ' and ').replace('||', ' or ')
         branches = ('refs/heads/work/ordinary-birth-integration-20261217',
                     'refs/heads/work/selected-fork-wiring-candidate-20261217')
-        for ref in (*branches, branches[1] + '-copy', 'refs/heads/work/sudo-managed-exec'):
+        xar = 'refs/heads/work/sudo-xar-integration'
+        for ref in (*branches, branches[1] + '-copy', 'refs/heads/work/sudo-managed-exec', xar, xar + '-copy'):
             for event in ('push', 'workflow_dispatch'):
                 for profile in ('fork', 'birth'):
                     with self.subTest(ref=ref, event=event, profile=profile):
                         expected = ref == 'refs/heads/work/sudo-managed-exec' or (
                             ref in branches and event == 'workflow_dispatch' and profile == 'birth')
+                        message = '[ci ordinary-' + profile + ']'
+                        if ref == xar and profile == 'fork':
+                            message = '[ci managed-exec] [ci xar-qualification]'
+                            expected = event == 'push'
                         github = SimpleNamespace(repository='burdettadam/darling', ref=ref, event_name=event,
                             event=SimpleNamespace(repository=SimpleNamespace(private=False),
-                                head_commit=SimpleNamespace(message='[ci ordinary-' + profile + ']')))
+                                head_commit=SimpleNamespace(message=message)))
                         context = {'__builtins__': {}, 'github': github, 'false': False,
                                    'inputs': SimpleNamespace(profile=profile),
                                    'contains': lambda source, value: value in source}

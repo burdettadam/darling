@@ -652,11 +652,12 @@ class ContractTests(unittest.TestCase):
         original = ('refs/heads/test/sudo-directory-enumeration-linux73',
                     'Initial directory enumeration on Linux 7.3')
         managed = ('refs/heads/work/sudo-managed-exec', 'Managed exec validation on Linux 7.3')
+        xar = ('refs/heads/work/sudo-xar-integration', managed[1])
         selected = (api.SELECTED_FORK_REF, api.MANAGED_EXEC_WORKFLOW)
         merged = (api.SELECTED_MERGE_REF, api.MANAGED_EXEC_WORKFLOW)
         childexec = (api.SELECTED_CHILD_EXEC_REF, api.MANAGED_EXEC_WORKFLOW)
         initial = {'authority': True, 'server_startup': True, 'initial_macho': True}
-        for pair in (original, managed, selected, merged, childexec):
+        for pair in (original, managed, xar, selected, merged, childexec):
             with self.subTest(pair=pair):
                 self.assertTrue(api.workflow_allowed(*pair, **initial))
         for pair in ((original[0], managed[1]), (managed[0], original[1]),
@@ -664,6 +665,8 @@ class ContractTests(unittest.TestCase):
                      (merged[0], original[1]),
                      (childexec[0], original[1]),
                      (api.AUTHORITY_REF, managed[1]), (managed[0], api.AUTHORITY_WORKFLOW),
+                     (xar[0], original[1]), (xar[0] + '-copy', managed[1]),
+                     ('refs/tags/work/sudo-xar-integration', managed[1]),
                      ('refs/heads/work/sudo-managed-exec-other', managed[1]),
                      ('refs/tags/work/sudo-managed-exec', managed[1]),
                      (managed[0], managed[1] + ' other'), (None, managed[1]),
@@ -675,6 +678,7 @@ class ContractTests(unittest.TestCase):
                 expected = api.workflow_profile(**options)
                 self.assertTrue(api.workflow_allowed(*expected, **options))
                 self.assertFalse(api.workflow_allowed(*managed, **options))
+                self.assertFalse(api.workflow_allowed(*xar, **options))
                 self.assertFalse(api.workflow_allowed(*selected, **options))
                 self.assertFalse(api.workflow_allowed(*merged, **options))
                 self.assertFalse(api.workflow_allowed(*childexec, **options))
@@ -707,7 +711,9 @@ class ContractTests(unittest.TestCase):
         branch = re.search(r'^    branches: \[([^\]\n]+)\]$', workflow, re.MULTILINE)
         self.assertIsNotNone(name)
         self.assertIsNotNone(branch)
-        pair = ('refs/heads/' + branch.group(1), name.group(1))
+        refs = ['refs/heads/' + item.strip() for item in branch.group(1).split(',')]
+        self.assertEqual(refs, [api.MANAGED_EXEC_REF, api.XAR_INTEGRATION_REF])
+        pair = (refs[0], name.group(1))
         self.assertEqual(pair, (api.MANAGED_EXEC_REF, api.MANAGED_EXEC_WORKFLOW))
         self.assertTrue(api.workflow_allowed(*pair, authority=True, server_startup=True, initial_macho=True))
         self.assertIn("github.repository == 'burdettadam/darling'", workflow)
@@ -731,6 +737,14 @@ class ContractTests(unittest.TestCase):
         # Evaluate only the checked-in boolean selector, using the same truthy
         # JSON strings. This does not emulate Actions scheduling or run a job.
         expression = selected.group(1).replace('&&', ' and ').replace('||', ' or ')
+        for ref in (api.MANAGED_EXEC_REF, api.XAR_INTEGRATION_REF):
+            github = SimpleNamespace(ref=ref, event_name='push', event=SimpleNamespace(
+                head_commit=SimpleNamespace(message='[ci managed-exec] [ci xar-qualification]')))
+            cases = ['ordinary', 'inverse', 'refusal']
+            if ref == api.XAR_INTEGRATION_REF:
+                cases += ['fork', 'version', 'parser']
+            self.assertEqual(eval(expression, {'__builtins__': {}, 'fromJSON': json.loads,
+                'contains': lambda value, fragment: fragment in value, 'github': github}), cases)
         for event, choice, message, expected in (
                 ('push', '', '[ci managed-exec]', ['ordinary', 'inverse', 'refusal']),
                 ('push', '', '[ci returning-exec]', ['returning']),
