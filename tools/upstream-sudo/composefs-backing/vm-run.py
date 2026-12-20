@@ -882,10 +882,12 @@ def verify_prefetched_crates(parent, origin, lock, commit):
                        'lock_sha256': file_digest(lock)}, 'prefetched crate archive identity differs')
 
 
-def compile_probe(checkout, work, commands, tools, consumer, *, crate_origin=None):
+def compile_probe(checkout, work, commands, tools, consumer, *, crate_origin=None, overlap_builds=False):
     cargo, rustc = (tools['rust'][name]['path'] for name in ('cargo', 'rustc'))
     environment = ['/usr/bin/env', 'CARGO_HOME=' + str(work / 'cargo-home'),
                    'CARGO_TARGET_DIR=' + str(work / 'cargo-target'), 'RUSTC=' + rustc]
+    if overlap_builds:
+        environment.append('CARGO_BUILD_JOBS=2')
     manifest = checkout / MODULE / 'probe/Cargo.toml'
     dependency_source, patch_contract, patch_receipt = dependency.stage(HERE, work, commands)
     patch_config = dependency.cargo_config(dependency_source, work)
@@ -1385,14 +1387,17 @@ def compile_authority(commands, command):
     commands.run('compile production-linked Composefs authority fixture on host', command, 180)
 
 
-def build_server_and_download(pool, work, commands, pins, server_command, authority_command, build_probe, *, cache=None):
+def build_server_and_download(pool, work, commands, pins, server_command, authority_command, build_probe, *, cache=None, overlap_builds=False):
     downloads = pool.submit(shared.download_inputs, work, commands, pins, **({'cache': cache} if cache else {}))
     server = pool.submit(commands.run, 'build actual native Server and startup fixture on host', server_command, 920) if server_command is not None else None
+    # The probe owns its Cargo home, target and dependency checkout. During
+    # the resource-gated experiment it can start before the authority compiler
+    # finishes; the caller joins all workers even on failure before staging.
+    probe = pool.submit(build_probe) if overlap_builds else None
     if authority_command is not None:
         compile_authority(commands, authority_command)
-    # Cargo has private inputs and outputs. Start it once the authority
-    # compiler exits, without waiting for the Server or a slow kernel mirror.
-    probe = pool.submit(build_probe)
+    if probe is None:
+        probe = pool.submit(build_probe)
     if server is not None:
         server.result()
     return downloads.result(), probe
@@ -1445,6 +1450,14 @@ def run(args):
         reuse_helpers = getattr(args, 'reuse_host_helpers', False)
         require(not reuse_helpers or (server_origin is not None and authority_mode and initial_mode),
                 'helper reuse requires validated same-run Server reuse')
+        overlap_builds = getattr(args, 'overlap_host_builds', False)
+        require(not overlap_builds or (initial_mode and server_mode and authority_mode and
+                server_origin is None and os.environ.get('GITHUB_REF') == MANAGED_EXEC_REF and
+                os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and
+                os.environ.get('MANAGED_EXEC_PROFILE') == 'selected'),
+                'overlap requires fresh selected hosted qualification')
+        if overlap_builds:
+            report['overlapped_host_builds'] = True
         retained_mode = getattr(args, 'retained_memory_probe', False)
         require(not retained_mode or initial_mode, '--retained-memory-probe requires --initial-macho-build')
         approved_workflow = workflow_allowed(os.environ.get('GITHUB_REF'), os.environ.get('GITHUB_WORKFLOW'),
@@ -1569,7 +1582,8 @@ def run(args):
         # native builds must pass before the control runs or staging begins.
         archive_origin = crate_origin or prefetched_crates
         build_probe = partial(compile_probe, checkout, work, commands, tools_before, consumer,
-                              **({'crate_origin': archive_origin} if archive_origin is not None else {}))
+                              **({'crate_origin': archive_origin} if archive_origin is not None else {}),
+                              **({'overlap_builds': True} if overlap_builds else {}))
         if reuse_helpers:
             shared_probe = reuse_paired_helpers(work, server_origin, commit, before, tools_before, authority_before)
             authority_command = None
@@ -1579,7 +1593,8 @@ def run(args):
             if server_mode:
                 report['upstream_inputs'], probe = build_server_and_download(
                     pool, work, commands, pins, server_command, authority_command, build_probe,
-                    cache=getattr(args, 'download_cache', None))
+                    cache=getattr(args, 'download_cache', None),
+                    **({'overlap_builds': True} if overlap_builds else {}))
             elif authority_mode:
                 compile_authority(commands, authority_command)
             if authority_mode:
@@ -1775,6 +1790,8 @@ if __name__ == '__main__':
                         help='optional read-only archive cache; fresh signer and checksums still required')
     parser.add_argument('--reuse-server-build', type=Path,
                         help='opt-in exact preceding same-run native Server build for a paired parser VM')
+    parser.add_argument('--overlap-host-builds', action='store_true',
+                        help='experiment with bounded concurrent fresh VM host compilers')
     parser.add_argument('--native-server-jobs', type=int, choices=(3, 4),
                         help='benchmark bounded Server compilation parallelism')
     parser.add_argument('--related-boot-lock', type=Path,

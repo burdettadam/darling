@@ -137,6 +137,8 @@ jobs:
     env:
       NATIVE_SERVER_JOBS: ${{ matrix.native_jobs }}
       CORE_BUILD_JOBS: ${{ matrix.core_jobs || 4 }}
+      NATIVE_CONTRACT_BATCH: ${{ (matrix.profile == 'selected' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci native-contract-batch]')) && 'true' || 'false' }}
+      OVERLAP_VM_BUILD: ${{ (matrix.profile == 'selected' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-vm-build]')) && 'true' || 'false' }}
       MANAGED_EXEC_PROFILE: ${{ matrix.profile }}
       VM_ARCHIVE_CACHE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.archive_cache) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci vm-archive-cache]'))) && 'true' || 'false' }}
       PREFETCH_CRATES: ${{ ((github.event_name == 'workflow_dispatch' && inputs.prefetch_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-crates]'))) && 'true' || 'false' }}
@@ -160,7 +162,7 @@ jobs:
     # cancel an explicitly requested validation already in progress.
     # Each matrix profile has its own group so sibling jobs cannot cancel it.
     concurrency:
-      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && '-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && '-parallel-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pristine_packages_first) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci pristine-packages]'))) && '-pristine-packages' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.prefetch_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-crates]'))) && '-crate-prefetch' || '' }}${{ matrix.native_jobs && format('-native-jobs-{0}', matrix.native_jobs) || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_host_checks) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-host-checks]'))) && '-parallel-host' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.fast_source_retry) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci fast-source-qualification]'))) && '-fast-source' || '' }}${{ matrix.core_jobs && format('-core-jobs-{0}', matrix.core_jobs) || '' }}
+      group: managed-exec-validation-${{ github.ref }}-${{ matrix.profile }}${{ ((github.event_name == 'workflow_dispatch' && inputs.generator == 'ninja') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci qualification-ninja]'))) && '-ninja' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pair_parser) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci paired-programs]'))) && '-pair' || '' }}${{ ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci ordinary-group]') || contains(github.event.head_commit.message, '[ci selected-group]'))) || (github.event_name == 'workflow_dispatch' && inputs.group_related) || ((github.event_name == 'workflow_dispatch' && inputs.profile == 'returning-and-user') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[ci returning-and-user]') || (contains(github.event.head_commit.message, '[ci grouped-profiles]') && contains(github.event.head_commit.message, '[ci returning-exec]')))))) && '-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_related) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-related]'))) && '-parallel-related' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.pristine_packages_first) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci pristine-packages]'))) && '-pristine-packages' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.prefetch_crates) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci prefetch-crates]'))) && '-crate-prefetch' || '' }}${{ matrix.native_jobs && format('-native-jobs-{0}', matrix.native_jobs) || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.parallel_host_checks) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci parallel-host-checks]'))) && '-parallel-host' || '' }}${{ ((github.event_name == 'workflow_dispatch' && inputs.fast_source_retry) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci fast-source-qualification]'))) && '-fast-source' || '' }}${{ matrix.core_jobs && format('-core-jobs-{0}', matrix.core_jobs) || '' }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci native-contract-batch]')) && '-native-batch' || '' }}${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci overlap-vm-build]')) && '-overlap-vm' || '' }}
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -178,6 +180,8 @@ jobs:
             ContractTests.test_native_worker_budget_only_applies_to_fresh_server_build \
             ContractTests.test_core_jobs_benchmark_is_scoped_and_resource_gated \
             ContractTests.test_native_filesystem_parallel_experiment_keeps_both_checks_and_serial_fallback \
+            ContractTests.test_native_batch_retains_every_serial_contract \
+            ContractTests.test_vm_host_overlap_starts_probe_before_authority_and_joins \
             ContractTests.test_hosted_kvm_refresh_runs_inside_lock_before_boot \
             ContractTests.test_prefetched_crates_marker_binds_lock_and_run \
             ContractTests.test_same_run_crate_archive_seed_is_lock_bound_and_excludes_build_outputs
@@ -418,14 +422,34 @@ jobs:
             ActualServerEvidence.test_replacement_eof_keeps_exact_flags_controls_and_initial_refusal \
             ActualServerEvidence.test_memory_owner_request_binds_the_actual_sender_and_retires_unexpected_fds
           join_checks
-          run_check server-executable-preparation sh "$server_source/tests/run-executable-preparation.sh"
-          run_check server-native-work sh "$server_source/tests/run-native-work.sh"
-          run_check server-retained-image-transport sh "$server_source/tests/run-retained-image-transport.sh"
-          run_check server-filesystem-path-queries sh "$server_source/tests/run-filesystem-path-queries.sh"
-          run_check server-filesystem-authority sh "$server_source/tests/run-filesystem-authority.sh"
-          run_check server-exec-attempts sh "$server_source/tests/run-exec-attempts.sh"
-          run_check server-exec-protocol sh "$server_source/tests/run-exec-protocol-transport.sh"
-          run_check server-filesystem-protocol sh "$server_source/tests/run-readonly-filesystem-protocol.sh"
+          # The audited suites create private scratch trees and have no
+          # dependency on each other's output. Keep the original serial
+          # sequence unless the explicit bounded experiment is admitted.
+          batch_started=$SECONDS
+          available_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+          if [[ "$NATIVE_CONTRACT_BATCH" == true ]] && (( $(nproc) >= 4 && available_kib >= 8*1024*1024 )); then
+            echo 'Native contract batch mode: two workers'
+            queue_check server-filesystem-authority sh "$server_source/tests/run-filesystem-authority.sh"
+            queue_check server-filesystem-protocol sh "$server_source/tests/run-readonly-filesystem-protocol.sh"
+            queue_check server-filesystem-path-queries sh "$server_source/tests/run-filesystem-path-queries.sh"
+            queue_check server-executable-preparation sh "$server_source/tests/run-executable-preparation.sh"
+            queue_check server-exec-attempts sh "$server_source/tests/run-exec-attempts.sh"
+            queue_check server-exec-protocol sh "$server_source/tests/run-exec-protocol-transport.sh"
+            queue_check server-retained-image-transport sh "$server_source/tests/run-retained-image-transport.sh"
+            queue_check server-native-work sh "$server_source/tests/run-native-work.sh"
+            join_checks
+          else
+            echo 'Native contract batch mode: serial'
+            run_check server-executable-preparation sh "$server_source/tests/run-executable-preparation.sh"
+            run_check server-native-work sh "$server_source/tests/run-native-work.sh"
+            run_check server-retained-image-transport sh "$server_source/tests/run-retained-image-transport.sh"
+            run_check server-filesystem-path-queries sh "$server_source/tests/run-filesystem-path-queries.sh"
+            run_check server-filesystem-authority sh "$server_source/tests/run-filesystem-authority.sh"
+            run_check server-exec-attempts sh "$server_source/tests/run-exec-attempts.sh"
+            run_check server-exec-protocol sh "$server_source/tests/run-exec-protocol-transport.sh"
+            run_check server-filesystem-protocol sh "$server_source/tests/run-readonly-filesystem-protocol.sh"
+          fi
+          printf 'Native contract batch elapsed: %ss\n' "$((SECONDS - batch_started))"
           run_check server-fork-completion env SANITIZE=undefined \
             bash "$server_source/tests/run-host.sh" fork_completion
           run_check server-blocking-offload bash "$server_source/tests/run-host.sh" blocking_offload
@@ -643,6 +667,15 @@ jobs:
           fi
           if [[ "$PRISTINE_PACKAGES_FIRST" == true ]]; then archive_options+=(--pristine-packages-first); fi
           if [[ "$NATIVE_SERVER_JOBS" != 0 ]]; then archive_options+=(--native-server-jobs "$NATIVE_SERVER_JOBS"); fi
+          if [[ "$OVERLAP_VM_BUILD" == true ]]; then
+            available_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+            if (( $(nproc) >= 4 && available_kib >= 12*1024*1024 )); then
+              archive_options+=(--overlap-host-builds)
+              echo 'VM host compiler overlap: enabled (Cargo jobs 2)'
+            else
+              echo 'VM host compiler overlap: resource fallback'
+            fi
+          fi
           timeout -s KILL "$vm_seconds" python3 -I -B tools/upstream-sudo/composefs-backing/vm-run.py \
             --authority --server-startup --initial-macho-build "$RUNNER_TEMP/initial-macho-core" \
             --retained-memory-probe --cargo "$composefs_cargo" --rustc "$composefs_rustc" \

@@ -573,6 +573,67 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(len({r['stdout'] for r in commands.receipts}), 3)
                 self.assertTrue(all(r['process_reaped'] for r in commands.receipts))
 
+    def test_vm_host_overlap_starts_probe_before_authority_and_joins(self):
+        for failure in (None, 'authority', 'probe', 'server', 'download'):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp)
+                commands = api.shared.Commands(work)
+                probe_started = threading.Event()
+                authority_done = threading.Event()
+                workers_done = set()
+                def probe():
+                    probe_started.set()
+                    self.assertTrue(authority_done.wait(5))
+                    workers_done.add('probe')
+                    if failure == 'probe':
+                        raise ValueError('probe refused')
+                    return 'built'
+                def download(*args, **kwargs):
+                    workers_done.add('download')
+                    if failure == 'download':
+                        raise ValueError('download refused')
+                    return {'model': True}
+                def step(label, *args, **kwargs):
+                    if label.startswith('compile production-linked'):
+                        self.assertTrue(probe_started.wait(5))
+                        authority_done.set()
+                        workers_done.add('authority')
+                        if failure == 'authority':
+                            raise ValueError('authority refused')
+                    else:
+                        workers_done.add('server')
+                        if failure == 'server':
+                            raise ValueError('server refused')
+                def build():
+                    with patch.object(api.shared, 'download_inputs', download), patch.object(commands, 'run', step):
+                        with ThreadPoolExecutor(max_workers=3) as pool:
+                            inputs, future = api.build_server_and_download(pool, work, commands, {},
+                                ['server'], ['authority'], probe, overlap_builds=True)
+                            return inputs, future.result()
+                if failure:
+                    with self.assertRaisesRegex(ValueError, failure + ' refused'):
+                        build()
+                else:
+                    self.assertEqual(build(), ({'model': True}, 'built'))
+                self.assertEqual(workers_done, {'probe', 'authority', 'server', 'download'})
+
+    def test_native_batch_retains_every_serial_contract(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        focused = workflow.split('      - name: Run focused Server', 1)[1].split('      - name:', 1)[0]
+        batch = focused.split('batch_started=$SECONDS', 1)[1].split('run_check server-fork-completion', 1)[0]
+        self.assertIn('"$NATIVE_CONTRACT_BATCH" == true', batch)
+        self.assertIn('available_kib >= 8*1024*1024', batch)
+        self.assertIn('$(nproc) >= 4', batch)
+        parallel = re.findall(r'queue_check (server-[^ ]+) sh (.+)', batch)
+        serial = re.findall(r'run_check (server-[^ ]+) sh (.+)', batch)
+        self.assertEqual(len(parallel), 8)
+        self.assertEqual(len(serial), 8)
+        self.assertEqual(sorted(parallel), sorted(serial))
+        self.assertEqual(len(set(parallel)), 8)
+        self.assertIn('join_checks', batch)
+        self.assertIn('Native contract batch elapsed:', batch)
+        self.assertIn('if (( status != 0 )); then failed=1; fi', focused)
+
     def test_managed_exec_host_inputs_preserve_kernel_binding(self):
         config = (b'CONFIG_FS_VERITY=y\nCONFIG_OVERLAY_FS=m\nCONFIG_EROFS_FS=m\n'
                   b'CONFIG_EROFS_FS_BACKED_BY_FILE=y\n')
