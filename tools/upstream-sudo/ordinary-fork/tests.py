@@ -30,6 +30,30 @@ def serial(rows):
 
 
 class ForkTest(unittest.TestCase):
+    def test_system_recipe_requires_build_inputs_and_both_delivery_statuses(self):
+        inspect = api['system_recipe_results']
+        cases = runpy.run_path(str(HERE.parent / 'acceptance.py'))['SUDO_RECIPE_CASES']
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            xml = work / 'system-layout/results/ctest.xml'
+            xml.parent.mkdir(parents=True)
+            (work / 'results').mkdir()
+            for phase in ('system-layout', 'delivery-inventory', 'delivery-files'):
+                (work / 'results' / (phase + '.status')).write_text('0\n')
+            rows = [f'<testcase name="{case}"/>' for case in cases]
+            def suite(items):
+                xml.write_text('<testsuite>' + ''.join(items) + '</testsuite>')
+            suite(rows)
+            self.assertEqual(inspect(work)['System layout build']['tests'], len(cases))
+            for case in ('upstream_sudo_inputs', 'upstream_sudo_build', 'upstream_sudo_package_isolation'):
+                suite([row for row in rows if case not in row])
+                with self.assertRaisesRegex(ValueError, 'missing cases'):
+                    inspect(work)
+            suite(rows)
+            (work / 'results/delivery-files.status').write_text('not-run\n')
+            with self.assertRaisesRegex(ValueError, 'not-run'):
+                inspect(work)
+
     def test_system_tools_require_matching_install_and_never_replace_the_shim(self):
         with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, GITHUB_SHA='a' * 40):
             work = Path(directory)
@@ -62,7 +86,8 @@ class ForkTest(unittest.TestCase):
             files['usr/bin/sudoedit'] = dict(kind='symlink', mode=0o777, target='sudo')
             inputs = {'darling': {'commit': 'a' * 40}, 'sudo': {'commit': 'd1b48c651cec19fe37d1f0d3299d2283fb0f88e4'}}
             raw = json.dumps(inputs).encode()
-            (work / 'system-inventory.json').write_text(json.dumps(dict(
+            (work / 'logs').mkdir()
+            (work / 'logs/delivery-inventory.json').write_text(json.dumps(dict(
                 kind='sudo-system-delivery', blockers=[], files=files, source_cohort=inputs,
                 build_configuration=dict(inputs_sha256=hashlib.sha256(raw).hexdigest()),
                 guest_execution=False, replacement_qualified=False)))

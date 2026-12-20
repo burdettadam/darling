@@ -155,15 +155,14 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         # system-layout build outside both VM roots and the isolated package.
         (
             export SUDO_LAYOUT=system BUILD_DIR="$work/sudo-system-build" STAGE_DIR="$work/sudo-system-stage"
-            "$recipe/build-and-stage.sh" >>"$work/build.log" 2>&1
+            # Use the normal system recipe once, with its complete host
+            # controls and delivery checks. This never applies the stage.
+            mkdir "$work/logs" "$work/results"
+            export SUDO_DARLING_EXPERIMENT="$work" DARLING_ROOT="$DARLING_PREFIX/libexec/darling"
+            export PYTHONDONTWRITEBYTECODE=1
+            bash "$recipe/build-system-layout.sh" >>"$work/build.log" 2>&1
             cmp "$INPUT_MANIFEST" "$BUILD_DIR/input-manifest.json"
-            python3 -IB "$recipe/delivery.py" inspect --stage "$STAGE_DIR" --build "$BUILD_DIR" \
-                --runtime-root "$DARLING_PREFIX/libexec/darling" >"$work/system-inventory.json" || {
-                python3 -IB -c 'import json,sys;print(json.load(open(sys.argv[1]))["blockers"][:8])' "$work/system-inventory.json"
-                exit 1
-            }
-            python3 -IB "$recipe/delivery.py" rehearse-files --stage "$STAGE_DIR" >"$work/system-rehearsal.json"
-            sha256sum "$work/system-inventory.json" "$work/system-rehearsal.json"
+            sha256sum "$work/logs/delivery-inventory.json" "$work/logs/delivery-files.json"
         )
     fi
 fi

@@ -239,6 +239,22 @@ def kernel_image(work, commands, *, indexed=False):
     return work / 'linux/boot' / ('vmlinuz-' + vm.RELEASE)
 
 
+def system_recipe_results(work):
+    # Reuse the acceptance ledger's status and JUnit checks. The ordinary
+    # workflow has no phase seals and cannot qualify the replacement.
+    ledger = runpy.run_path(str(HERE.parent / 'acceptance.py'))
+    gates = {}
+    for requirement in ledger['REQUIREMENTS']:
+        if requirement[3] != 'system-layout/results/ctest.xml':
+            continue
+        result = ledger['inspect_gate'](work, requirement)
+        require(result['status'] == 'passed', result['gate'] + ': ' + ', '.join(result['problems']))
+        gates[result['gate']] = result
+    require(set(gates) == {'System layout build', 'Package inventory and file rehearsal'},
+            'missing system recipe requirements')
+    return gates
+
+
 def stage_system_command(work, files):
     # Transport only the signed bytes. No set-ID mode, active pathname or policy.
     command = files['usr/bin/sudo']
@@ -266,7 +282,7 @@ def delivery_api():
 
 
 def stage_copied_runtime(work):
-    receipt = json.loads((work / 'system-inventory.json').read_bytes())
+    receipt = json.loads((work / 'logs/delivery-inventory.json').read_bytes())
     require(receipt['dependencies'] and receipt['startup_dependencies'], 'missing runtime groups')
     manifest = delivery_api().copied_runtime_manifest(receipt, work / 'stage/usr/libexec/darling')
     target = work / 'stage/trial/copied-runtime.tsv'
@@ -282,7 +298,7 @@ def install_system_tools(work):
     delivery = delivery_api()
     source = work / 'sudo-system-stage'
     root = work / 'stage/usr/libexec/darling'
-    receipt = json.loads((work / 'system-inventory.json').read_bytes())
+    receipt = json.loads((work / 'logs/delivery-inventory.json').read_bytes())
     require(receipt['kind'] == 'sudo-system-delivery' and receipt['blockers'] == [] and
             receipt['guest_execution'] is False and receipt['replacement_qualified'] is False,
             'system inspection incomplete')
@@ -458,10 +474,11 @@ def main():
                           sudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/bin/sudo'),
                           visudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/sbin/visudo'))
         if indexed == 'true':
+            report['system_recipe_host_checks'] = system_recipe_results(work)
             report['system_tool_inputs'], report['system_command_sha256'] = install_system_tools(work)
             runtime_inputs = stage_copied_runtime(work)
-            report['system_inventory_sha256'] = vm.file_digest(work / 'system-inventory.json')
-            report['system_rehearsal_sha256'] = vm.file_digest(work / 'system-rehearsal.json')
+            report['system_inventory_sha256'] = vm.file_digest(work / 'logs/delivery-inventory.json')
+            report['system_rehearsal_sha256'] = vm.file_digest(work / 'logs/delivery-files.json')
             report['indexed_initrd_sha256'] = stage_indexed(work, commands)
             report['mirror_sha256'] = vm.file_digest(work / 'stage/trial/mirror')
             report['mirrored_parent_qualified'] = False
