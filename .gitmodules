@@ -547,3 +547,7 @@
 	path = src/external/swift-argument-parser
 	url = ../swift-argument-parser.git
 	branch = release/1.5.1
+[submodule "src/external/libarchive-upstream"]
+	path = src/external/libarchive-upstream
+	url = https://github.com/libarchive/libarchive.git
+	shallow = true

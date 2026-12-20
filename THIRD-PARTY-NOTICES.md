@@ -304,8 +304,11 @@ Sudo is distributed under the following license:
 
 The context lines in this patch come from the [XAR reader in libarchive
 3.8.11](https://github.com/libarchive/libarchive/blob/03036ffa409a2aa1c5bbad35be2202641a040fda/libarchive/archive_read_support_format_xar.c)
-under the BSD 2-Clause license. The optional build retains the complete
-source notices and the release's COPYING file.
+under the BSD 2-Clause license. The recursive checkout retains all source notices in
+`src/external/libarchive-upstream`. The CLI component installs the
+[release license](https://github.com/libarchive/libarchive/blob/03036ffa409a2aa1c5bbad35be2202641a040fda/COPYING)
+by Tim Kientzle and contributors. Individual files include BSD 2-Clause
+and BSD 3-Clause licenses.
 
 ```
 Copyright (c) 2009 Michihiro NAKAJIMA

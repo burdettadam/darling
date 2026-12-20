@@ -1,33 +1,31 @@
-# Keep the SDK and installed libarchive dylib unchanged.
+# The CLI install component owns this private library. The public SDK,
+# libarchive.2 and bsdtar/cpio still belong to the system component.
+include(darling_lib)
 include(darling_exe)
-find_package(Git REQUIRED)
-find_program(XAR_TAR_EXECUTABLE tar)
-if(DARLING_NO_EXECUTABLES OR NOT TARGET expat OR NOT TARGET archive)
-    message(FATAL_ERROR "The XAR probe needs guest executables, system and the cli or python component for Expat")
+set(upstream "${CMAKE_CURRENT_SOURCE_DIR}/../external/libarchive-upstream")
+set(reader "${upstream}/libarchive")
+if(NOT EXISTS "${reader}/archive.h")
+    message(FATAL_ERROR "Initialize the pinned src/external/libarchive-upstream submodule")
+endif()
+file(STRINGS "${reader}/archive.h" version REGEX "^#define[ \t]+ARCHIVE_VERSION_NUMBER[ \t]+3008011$")
+if(NOT version)
+    message(FATAL_ERROR "Expected the libarchive 3.8.11 release")
 endif()
 
-# Export only committed sources. Local edits in the upstream checkout cannot
-# accidentally change the candidate that is being qualified.
-set(revision 03036ffa409a2aa1c5bbad35be2202641a040fda) # v3.8.11
-set(snapshot "${CMAKE_CURRENT_BINARY_DIR}/${revision}")
-set(reader "${snapshot}/libarchive")
-file(MAKE_DIRECTORY "${snapshot}")
-execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${DARLING_XAR_SOURCE}" archive
-    --format=tar "${revision}" libarchive COPYING
-    COMMAND "${XAR_TAR_EXECUTABLE}" xf -
-    WORKING_DIRECTORY "${snapshot}" RESULTS_VARIABLE results)
-if(NOT "${results}" STREQUAL "0;0")
-    message(FATAL_ERROR "Cannot export libarchive ${revision} from DARLING_XAR_SOURCE")
-endif()
-
-# Keep the mode-presence bit available after the XAR header is consumed.
+# Patch only a build-tree copy. A source package needs neither a .git
+# directory nor network access, and reconfiguration starts from clean input.
+set(xar_source archive_read_support_format_xar.c)
 set(mode_patch "${CMAKE_CURRENT_SOURCE_DIR}/mode.patch")
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${mode_patch}")
-execute_process(COMMAND patch --batch --forward --fuzz=0 -p1 -i "${mode_patch}"
-    WORKING_DIRECTORY "${snapshot}" RESULT_VARIABLE patch_status)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${mode_patch}" "${reader}/CMakeLists.txt" "${reader}/archive.h")
+configure_file("${reader}/${xar_source}" "${xar_source}.orig" COPYONLY)
+execute_process(COMMAND patch --batch --forward --fuzz=0 -i "${mode_patch}"
+    -o "${xar_source}.tmp" "${xar_source}.orig"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}" RESULT_VARIABLE patch_status)
 if(NOT "${patch_status}" STREQUAL "0")
-    message(FATAL_ERROR "Cannot apply XAR mode-presence patch")
+    message(FATAL_ERROR "Cannot apply XAR mode-presence patch (requires patch)")
 endif()
+configure_file("${CMAKE_CURRENT_BINARY_DIR}/${xar_source}.tmp" "${xar_source}" COPYONLY)
 
 # Read the release's common source list without running host feature checks.
 file(READ "${reader}/CMakeLists.txt" manifest)
@@ -39,6 +37,7 @@ if(NOT count EQUAL 123 OR NOT "archive_read_support_format_xar.c" IN_LIST source
 endif()
 # The common RAR5 reader references the upstream portable BLAKE2 implementation.
 list(APPEND sources archive_disk_acl_darwin.c archive_blake2sp_ref.c archive_blake2s_ref.c)
+list(REMOVE_ITEM sources archive_read_support_format_xar.c)
 list(TRANSFORM sources PREPEND "${reader}/")
 
 # Keep the guest ABI and libSystem feature choices from the existing port.
@@ -49,49 +48,28 @@ string(REPLACE "3.3.2" "3.8.11" features "${features}")
 string(REPLACE "3003002" "3008011" features "${features}")
 file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/config.h" "${features}\n#define HAVE_EXPAT_H 1\n")
 
-add_darling_executable(guest-xar-probe probe.c nested.c ${sources})
-target_include_directories(guest-xar-probe BEFORE PRIVATE "${reader}"
-    "${CMAKE_SOURCE_DIR}/src/external/icu/icuSources/common")
-target_compile_options(guest-xar-probe PRIVATE -nostdinc)
-target_compile_definitions(guest-xar-probe PRIVATE EXPECTED_ARCHIVE_VERSION=3008011
-    PLATFORM_CONFIG_H="${CMAKE_CURRENT_BINARY_DIR}/config.h")
-target_link_libraries(guest-xar-probe expat lzma z bz2 iconv)
+set(DYLIB_INSTALL_NAME "/usr/lib/libdarling_xar_archive.dylib")
+add_darling_library(darling_xar_archive SHARED ${sources} "${CMAKE_CURRENT_BINARY_DIR}/${xar_source}")
+target_include_directories(darling_xar_archive BEFORE PUBLIC "${reader}"
+    PRIVATE "${CMAKE_SOURCE_DIR}/src/external/icu/icuSources/common")
+target_compile_options(darling_xar_archive PRIVATE -nostdinc)
+target_compile_definitions(darling_xar_archive PRIVATE PLATFORM_CONFIG_H="${CMAKE_CURRENT_BINARY_DIR}/config.h")
+target_link_libraries(darling_xar_archive PRIVATE system expat lzma z bz2 iconv)
+make_fat(darling_xar_archive)
+install(TARGETS darling_xar_archive DESTINATION libexec/darling/usr/lib)
+install(FILES "${upstream}/COPYING" DESTINATION share/doc/darling-cli/libarchive)
 
-# Keep the existing installer target, install rules, receipt path and aliases.
-# Both front ends compile the same engine in separate targets.
-if(DARLING_INSTALLER_LIBARCHIVE AND NOT TARGET installer)
-    message(FATAL_ERROR "The libarchive installer requires the CLI component")
-endif()
-if(TARGET installer)
-    get_target_property(port installer SOURCE_DIR)
-    add_darling_executable(guest-xar-reader reader-test.cpp "${port}/src/archive/FileReader.cpp")
-    target_compile_options(guest-xar-reader PRIVATE -nostdinc
-        "$<$<COMPILE_LANGUAGE:CXX>:-nostdinc++>" "$<$<COMPILE_LANGUAGE:CXX>:-std=c++11>")
+if(NOT DARLING_NO_EXECUTABLES)
+    add_darling_executable(guest-xar-probe probe.c nested.c)
+    target_compile_options(guest-xar-probe PRIVATE -nostdinc)
+    target_compile_definitions(guest-xar-probe PRIVATE EXPECTED_ARCHIVE_VERSION=3008011)
+    target_link_libraries(guest-xar-probe darling_xar_archive z)
+
+    set(port "${CMAKE_CURRENT_SOURCE_DIR}/../external/installer/src/archive")
+    add_darling_executable(guest-xar-reader reader-test.cpp "${port}/FileReader.cpp" "${port}/XARArchive.cpp")
+    target_include_directories(guest-xar-reader PRIVATE "${port}")
+    target_compile_options(guest-xar-reader PRIVATE -nostdinc -nostdinc++ -std=c++11)
     target_compile_definitions(guest-xar-reader PRIVATE _FILE_OFFSET_BITS=64)
-    target_link_libraries(guest-xar-reader lzma z bz2 xml2 cxx)
-    set(consumers guest-xar-reader)
-    if(DARLING_INSTALLER_LIBARCHIVE)
-        cmake_policy(SET CMP0079 NEW)
-        foreach(frontend IN ITEMS installer InstallerApp)
-            if(NOT TARGET ${frontend})
-                continue()
-            endif()
-            get_target_property(engine ${frontend} SOURCES)
-            get_target_property(imported ${frontend} IMPORTED)
-            if(imported OR NOT "src/archive/XARArchive.cpp" IN_LIST engine)
-                message(FATAL_ERROR "Expected a source build of ${frontend}")
-            endif()
-            list(REMOVE_ITEM engine src/archive/XARArchive.cpp)
-            set_property(TARGET ${frontend} PROPERTY SOURCES "${engine}")
-            list(APPEND consumers ${frontend})
-        endforeach()
-    endif()
-    foreach(candidate IN LISTS consumers)
-        target_sources(${candidate} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/adapter.cpp" ${sources})
-        target_include_directories(${candidate} BEFORE PRIVATE "${reader}"
-            "${port}/src" "${port}/src/archive" "${CMAKE_SOURCE_DIR}/src/external/icu/icuSources/common")
-        target_compile_options(${candidate} PRIVATE "$<$<COMPILE_LANGUAGE:C>:-nostdinc>")
-        target_compile_definitions(${candidate} PRIVATE PLATFORM_CONFIG_H="${CMAKE_CURRENT_BINARY_DIR}/config.h")
-        target_link_libraries(${candidate} expat iconv)
-    endforeach()
+    target_link_libraries(guest-xar-reader darling_xar_archive cxx)
+    set_target_properties(guest-xar-probe guest-xar-reader PROPERTIES EXCLUDE_FROM_ALL TRUE)
 endif()
