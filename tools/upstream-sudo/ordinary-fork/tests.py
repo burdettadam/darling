@@ -48,6 +48,30 @@ class ForkTest(unittest.TestCase):
             'direct_entry': 1})
         self.assertEqual(report['status'], 'failed')
 
+    def test_killed_boot_retains_bounded_evidence_only_after_reap(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'serial.log'
+            raw = serial(['ENTRY_SETUP 0111', 'ENTRY_DIRECT 1', 'x' * 33000])
+            path.write_bytes(raw)
+            report = {'status': 'failed', 'profile': 'fork'}
+            boot = dict(label=api['ORDINARY_BOOT'], killed=True, process_reaped=True)
+            retain = api['retain_interrupted_boot']
+            for ignored in (dict(boot, process_reaped=False), dict(boot, killed=False),
+                            dict(boot, label='boot indexed ordinary CLI guest')):
+                retain(report, [ignored], path)
+                self.assertEqual(report, {'status': 'failed', 'profile': 'fork'})
+            retain(report, [boot], path)
+            self.assertEqual(report['serial_sha256'], hashlib.sha256(raw).hexdigest())
+            self.assertEqual(report['ordinary_issetugid']['direct_entry'], 1)
+            self.assertNotIn('shell_entry', report['ordinary_issetugid'])
+            self.assertEqual(report['status'], 'failed')
+            with path.open('wb') as stream:
+                stream.truncate(api['vm'].shared.MAX_SERIAL + 1)
+            failed = {'profile': 'fork', 'status': 'failed'}
+            retain(failed, [boot], path)
+            self.assertTrue(failed['serial_unavailable'])
+            self.assertNotIn('serial_sha256', failed)
+
     def test_indexed_guest_requires_mount_and_both_phases(self):
         records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_WARM_STOPPED']
         for phase in ('prepare', 'verify'):

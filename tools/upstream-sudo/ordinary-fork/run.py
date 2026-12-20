@@ -16,6 +16,7 @@ require = vm.require
 
 IPC_CASES = ('payload-trailers-timeouts', 'cross-process', 'port-sets', 'out-of-line')
 INDEXED_CASES = ('persistence', 'copy-up', 'copy-up-links')
+ORDINARY_BOOT = 'boot ordinary CLI fork guest'
 
 
 def record_entry_history(report, serial):
@@ -36,6 +37,24 @@ def record_entry_history(report, serial):
     if history:
         report['ordinary_issetugid'] = history
     return len(rows) == len(records)
+
+
+def retain_interrupted_boot(report, receipts, serial):
+    # Commands.run raises on deadline before returning a boot result.
+    # Only inspect the stopped ordinary VM, never a later indexed boot.
+    if not receipts or report['profile'] != 'fork' or 'serial_sha256' in report:
+        return
+    boot = receipts[-1]
+    if boot['label'] != ORDINARY_BOOT or not boot.get('killed') or not boot['process_reaped']:
+        return
+    report.update(qemu_killed=True, qemu_process_reaped=True)
+    try:
+        raw = vm.read_file(serial, vm.shared.MAX_SERIAL)
+    except (OSError, ValueError):
+        report['serial_unavailable'] = True
+        return
+    report['serial_sha256'] = vm.sha256(raw)
+    record_entry_history(report, raw)
 
 
 def validate(boot, serial, images, *, prefix=False):
@@ -240,7 +259,7 @@ def main():
         report.update(kernel_sha256=vm.file_digest(kernel), images_sha256=images,
                       initrd_sha256=vm.file_digest(work / 'initrd'),
                       mldr_sha256=vm.file_digest(work / 'stage/usr/libexec/darling/bin/mldr'))
-        boot, _, _ = commands.run('boot ordinary CLI fork guest',
+        boot, _, _ = commands.run(ORDINARY_BOOT,
             ['/usr/bin/qemu-system-x86_64', '-machine', 'q35,accel=kvm', '-cpu', 'host',
              '-smp', '2', '-m', '2560', '-kernel', kernel, '-initrd', work / 'initrd',
              '-append', 'console=ttyS0,115200 rdinit=/init panic=1 quiet',
@@ -309,6 +328,7 @@ def main():
             report['indexed_ownership_prepare_verify'] = True
         report.update(status='passed', shutdown=True)
     finally:
+        retain_interrupted_boot(report, commands.receipts, serial)
         vm.write_json(work / 'commands.json', commands.receipts)
         vm.write_json(work / 'fork-report.json', report)
         print(json.dumps(report, sort_keys=True))
