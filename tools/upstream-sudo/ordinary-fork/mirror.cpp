@@ -2,12 +2,27 @@
 // the ordinary user, before mounting the overlay. Never copy payload files.
 #include <darlingserver/prefix-setup.hpp>
 #include <fcntl.h>
+#include <cstring>
 #include <unistd.h>
 
-int main() {
+int main(int argc, char** argv) {
     if (getuid() != 1000 || geteuid() != 1000 || getgid() != 1000 || getegid() != 1000)
         return 1;
     constexpr int flags = O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC;
+    if (argc == 2 && !std::strcmp(argv[1], "resume")) {
+        int lower = open("/mnt/lo/resume", flags);
+        int upper = open("/mnt/upper/resume", flags);
+        if (lower < 0 || upper < 0)
+            return 1;
+        bool complete = DarlingServer::PrefixSetup::resumeOverlayDirectories(lower, upper);
+        int lowerStatus = close(lower);
+        int upperStatus = close(upper);
+        if (lowerStatus || upperStatus)
+            return 1;
+        return complete ? 0 : 2;
+    }
+    if (argc != 1)
+        return 1;
     int lower = open("/mnt/lo/control", flags);
     int upper = open("/mnt/upper/control", flags);
     if (lower < 0 || upper < 0)

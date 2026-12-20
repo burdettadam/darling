@@ -19,7 +19,7 @@ verify_signed_images = runpy.run_path(str(HERE.parent / 'signed_package.py'))['v
 
 
 IPC_CASES = ('payload-trailers-timeouts', 'cross-process', 'port-sets', 'out-of-line')
-INDEXED_CASES = ('persistence', 'copy-up', 'copy-up-links', 'fresh-links')
+INDEXED_CASES = ('persistence', 'copy-up', 'copy-up-links', 'fresh-links', 'resumed-links')
 ORDINARY_BOOT = 'boot ordinary CLI fork guest'
 INDEXED_BOOT = 'boot indexed ordinary CLI guest'
 
@@ -133,7 +133,8 @@ def verify_signed_package(package, receipt):
 
 def parent_views(serial):
     rows = [line for line in serial.splitlines() if line.startswith(b'PARENT_VIEW')]
-    modes = {'links': '40777', 'control/links': '40777', 'control/retry/nested': '40750', 'fresh/links': '40777'}
+    modes = {'links': '40777', 'control/links': '40777', 'control/retry/nested': '40750', 'fresh/links': '40777',
+             'resume/links': '40777'}
     expected = [(phase, name) for phase in ('prepare', 'verify') for name in modes]
     require(len(rows) == len(expected), 'incomplete or repeated parent observations')
     result = {}
@@ -154,7 +155,7 @@ def validate_indexed(boot, serial):
     views = parent_views(serial)
     markers = [line for line in lines if line.startswith(('INDEXED_', 'OWNERSHIP_PERSISTENCE_RESULT', 'PARENT_VIEW'))]
     expected = [re.escape('INDEXED_BOOT ' + vm.RELEASE), 'INDEXED_WARM_STOPPED',
-                'INDEXED_MIRROR_RETRIED', 'INDEXED_MIRROR_READY', 'INDEXED_ATTACHED_STAT']
+                'INDEXED_MIRROR_RETRIED', 'INDEXED_OVERLAY_RESUMED', 'INDEXED_MIRROR_READY', 'INDEXED_ATTACHED_STAT']
     for phase in ('prepare', 'verify'):
         if phase == 'verify':
             expected.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_RESUMED_STAT'])
@@ -163,7 +164,7 @@ def validate_indexed(boot, serial):
         expected.extend([f'PARENT_VIEW {phase} .*'] * len(views[phase]))
         expected.extend(f'OWNERSHIP_PERSISTENCE_RESULT case={case} phase={phase} checks=[1-9][0-9]* failures=0'
                         for case in INDEXED_CASES)
-    expected.extend(['INDEXED_PROBES_DONE', 'INDEXED_FRESH_PARENT', 'INDEXED_POLICY_BACKING',
+    expected.extend(['INDEXED_PROBES_DONE', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
                      'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0'])
     require(len(markers) == len(expected), 'missing or repeated indexed guest markers')
     for line, pattern in zip(markers, expected):
@@ -191,6 +192,7 @@ def validate_indexed(boot, serial):
             'unexpected copy-up parent ownership or restart drift')
     require(views['prepare']['fresh/links'] == [0, 0] and views['prepare']['control/links'] == [1000, 1000],
             'fresh overlay did not preserve the lower owner alongside the eager mirror')
+    require(views['prepare']['resume/links'] == [0, 0], 'overlay retry lost the lower owner')
     return views
 
 
@@ -439,6 +441,7 @@ def main():
             report['system_bundle_abi_after_restart'] = True
             report['indexed_mirror_retry'] = True
             report['fresh_overlay_leaf_preserved'] = True
+            report['resumed_overlay_leaf_preserved'] = True
             report['private_attached_stat'] = True
             report['private_stat_after_server_restart'] = True
             report['private_sudoers_stat_and_read_refusal'] = True

@@ -55,7 +55,13 @@ ln /mnt/lo/fresh/links/source /mnt/lo/fresh/links/alias
 chmod 0666 /mnt/lo/fresh/links/source
 chmod 0777 /mnt/lo/fresh/links
 chmod 0750 /mnt/lo/fresh/restricted
-chown 1000:1000 /mnt/upper/fresh
+mkdir -p /mnt/lo/resume/retry/nested /mnt/lo/resume/links /mnt/lo/resume/existing /mnt/upper/resume
+chmod 0755 /mnt/upper/resume
+cp /mnt/lo/lower /mnt/lo/resume/links/source
+ln /mnt/lo/resume/links/source /mnt/lo/resume/links/alias
+chmod 0666 /mnt/lo/resume/links/source
+chmod 0777 /mnt/lo/resume/links /mnt/lo/resume/existing
+chown 1000:1000 /mnt/upper/fresh /mnt/upper/resume
 mount -o bind /mnt/lo /mnt/lo
 mount -o remount,bind,ro /mnt/lo
 /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs /bin/sh -eu -c '
@@ -73,6 +79,22 @@ mount -o remount,bind,ro /mnt/lo
     test -d retry/nested
     printf "indexed-retry\n" | cmp - .darling-image-mirror
     echo INDEXED_MIRROR_RETRIED
+    cd /mnt/upper/resume
+    mkdir -m 0555 retry
+    mkdir -m 0700 existing
+    printf "kept\n" >existing/data
+    rc=0
+    /trial/mirror resume || rc=$?
+    test "$rc" = 2
+    test ! -e retry/nested
+    test ! -e links
+    chmod 0755 retry
+    /trial/mirror resume
+    test -d retry/nested
+    test ! -e links
+    test ! -e .darling-image-mirror
+    printf "kept\n" | cmp - existing/data
+    echo INDEXED_OVERLAY_RESUMED
 '
 test ! -e /mnt/upper/links
 test ! -e /mnt/upper/fresh/links
@@ -81,6 +103,7 @@ test "$(stat -c '%u:%g:%a' /mnt/upper/fresh/sticky)" = 1000:1000:1777
 test "$(stat -c '%u:%g:%a' /mnt/upper/fresh/restricted)" = 1000:1000:750
 test "$(stat -c '%u:%g:%a' /mnt/lo/control/links)" = 0:0:777
 test "$(stat -c '%u:%g:%a' /mnt/upper/control/links)" = 1000:1000:777
+test "$(stat -c '%u:%g:%a' /mnt/upper/resume/existing)" = 1000:1000:700
 echo INDEXED_MIRROR_READY
 # Private ext4 siblings outside the prefix and overlay. Supply only test data,
 # never a guest pathname, credential source or production filesystem.
@@ -100,6 +123,10 @@ test "$(stat -c '%u:%g:%a' /mnt/upper/fresh/links)" = 0:0:777
 test ! -e /mnt/lo/fresh/links/renamed
 cmp /mnt/lo/lower /mnt/lo/fresh/links/source
 echo INDEXED_FRESH_PARENT
+test "$(stat -c '%u:%g:%a' /mnt/upper/resume/links)" = 0:0:777
+test ! -e /mnt/lo/resume/links/renamed
+cmp /mnt/lo/lower /mnt/lo/resume/links/source
+echo INDEXED_RESUMED_PARENT
 test "$(stat -c '%u:%g:%a:%h' /mnt/stat-fixture/data/source)" = 1000:1000:600:2
 test "$(stat -c '%u:%g:%a' /mnt/stat-fixture/data)" = 1000:1000:700
 printf 'fixture' | cmp - /mnt/stat-fixture/data/alias

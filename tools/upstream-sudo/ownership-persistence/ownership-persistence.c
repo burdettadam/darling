@@ -501,11 +501,12 @@ int main(int argc, char **argv)
     bool prepare;
     if (argc != 9 || (strcmp(argv[1], "prepare") && strcmp(argv[1], "verify")) ||
         (strcmp(argv[2], "persistence") && strcmp(argv[2], "copy-up") &&
-            strcmp(argv[2], "copy-up-links") && strcmp(argv[2], "fresh-links") && strcmp(argv[2], "native-owner")) ||
+            strcmp(argv[2], "copy-up-links") && strcmp(argv[2], "fresh-links") &&
+            strcmp(argv[2], "resumed-links") && strcmp(argv[2], "native-owner")) ||
         argv[3][0] != '/' || argv[4][0] != '/' ||
         !number(argv[5], &uid) || !number(argv[6], &gid) ||
         !number(argv[7], &lower_uid) || !number(argv[8], &lower_gid) || !uid || !gid) {
-        fprintf(stderr, "FAIL: expected prepare|verify persistence|copy-up|copy-up-links|fresh-links|native-owner ROOT LOWER UID GID LOWER_UID LOWER_GID\n");
+        fprintf(stderr, "FAIL: expected prepare|verify persistence|copy-up|copy-up-links|fresh-links|resumed-links|native-owner ROOT LOWER UID GID LOWER_UID LOWER_GID\n");
         return 2;
     }
     prepare = !strcmp(argv[1], "prepare");
