@@ -444,7 +444,7 @@
 	url = ../darling-removefile.git
 [submodule "src/external/xar"]
 	path = src/external/xar
-	url = ../darling-xar.git
+	url = https://github.com/burdettadam/darling-xar.git
 [submodule "src/external/metal"]
 	path = src/external/metal
 	url = ../darling-metal.git

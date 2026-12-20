@@ -300,12 +300,13 @@ Sudo is distributed under the following license:
   QuickDraw 3D library are bound to (`DARLING_PPC` only). The GLU tessellation sources of Mesa, the samples and
   the other platforms in the Quesa repository are not built.
 
-## libarchive XAR reader, `src/libarchive-xar/mode.patch`
+## libarchive XAR formats, `src/libarchive-xar/{mode,metadata}.patch`
 
-The context lines in this patch come from the [XAR reader in libarchive
+The context lines in these patches come from the [XAR writer](https://github.com/libarchive/libarchive/blob/03036ffa409a2aa1c5bbad35be2202641a040fda/libarchive/archive_write_set_format_xar.c)
+(Copyright (c) 2010-2012 Michihiro NAKAJIMA) and the [XAR reader in libarchive
 3.8.11](https://github.com/libarchive/libarchive/blob/03036ffa409a2aa1c5bbad35be2202641a040fda/libarchive/archive_read_support_format_xar.c)
 under the BSD 2-Clause license. The recursive checkout retains all source notices in
-`src/external/libarchive-upstream`. The CLI component installs the
+`src/external/libarchive-upstream`. The shared CLI and GUI component installs the
 [release license](https://github.com/libarchive/libarchive/blob/03036ffa409a2aa1c5bbad35be2202641a040fda/COPYING)
 by Tim Kientzle and contributors. Individual files include BSD 2-Clause
 and BSD 3-Clause licenses.

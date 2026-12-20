@@ -1,12 +1,16 @@
 # Shared guest XAR backend
 
-The CLI component builds libarchive 3.8.11 once as
+The shared CLI and GUI component builds libarchive 3.8.11 once as
 `/usr/lib/libdarling_xar_archive.dylib`. The installer submodule implements
 `XARArchive` against this target for both the installed CLI and Installer.app.
 The library uses Darling's guest configuration, Expat for reading, libxml2 for writing, zlib, bzip2, lzma,
 iconv and the release's portable BLAKE2 sources. The system component still
 owns the public SDK, libarchive.2.dylib, bsdtar and cpio. The standalone
-xar command and libxar are separate compatibility surfaces.
+xar command and libxar use the same private backend. `metadata.patch`
+exposes the existing Expat events, verified digest and libxml2 output callbacks
+to libxar. Only the native adapter requires a hashed TOC. The installer
+retains its own policy. The 79 public functions in the original installed header
+are listed in `public-symbols.txt`. Private codec and parser routines are excluded.
 
 Initialize submodules and LFS before configuring. On a fork, run
 `python3 tools/configure-submodule-remotes.py` first. A recursive checkout

@@ -1,4 +1,4 @@
-# The CLI install component owns this private library. The public SDK,
+# The shared CLI and GUI component owns this private library. The public SDK,
 # libarchive.2 and bsdtar/cpio still belong to the system component.
 include(darling_lib)
 include(darling_exe)
@@ -14,18 +14,25 @@ endif()
 
 # Patch only a build-tree copy. A source package needs neither a .git
 # directory nor network access, and reconfiguration starts from clean input.
-set(xar_source archive_read_support_format_xar.c)
-set(mode_patch "${CMAKE_CURRENT_SOURCE_DIR}/mode.patch")
+set(formats archive_read_support_format_xar.c archive_write_set_format_xar.c)
+set(stage "${CMAKE_CURRENT_BINARY_DIR}/patch-input")
+foreach(format IN LISTS formats)
+    configure_file("${reader}/${format}" "${stage}/libarchive/${format}" COPYONLY)
+endforeach()
+foreach(delta mode metadata)
+    set(patch "${CMAKE_CURRENT_SOURCE_DIR}/${delta}.patch")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${patch}")
+    execute_process(COMMAND patch --batch --forward --fuzz=0 -p1 -i "${patch}"
+        WORKING_DIRECTORY "${stage}" RESULT_VARIABLE patch_status)
+    if(NOT "${patch_status}" STREQUAL "0")
+        message(FATAL_ERROR "Cannot apply XAR ${delta} patch (requires patch)")
+    endif()
+endforeach()
+foreach(format IN LISTS formats)
+    configure_file("${stage}/libarchive/${format}" "${format}" COPYONLY)
+endforeach()
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-    "${mode_patch}" "${reader}/CMakeLists.txt" "${reader}/archive.h")
-configure_file("${reader}/${xar_source}" "${xar_source}.orig" COPYONLY)
-execute_process(COMMAND patch --batch --forward --fuzz=0 -i "${mode_patch}"
-    -o "${xar_source}.tmp" "${xar_source}.orig"
-    WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}" RESULT_VARIABLE patch_status)
-if(NOT "${patch_status}" STREQUAL "0")
-    message(FATAL_ERROR "Cannot apply XAR mode-presence patch (requires patch)")
-endif()
-configure_file("${CMAKE_CURRENT_BINARY_DIR}/${xar_source}.tmp" "${xar_source}" COPYONLY)
+    "${reader}/CMakeLists.txt" "${reader}/archive.h")
 
 # Read the release's common source list without running host feature checks.
 file(READ "${reader}/CMakeLists.txt" manifest)
@@ -37,7 +44,8 @@ if(NOT count EQUAL 123 OR NOT "archive_read_support_format_xar.c" IN_LIST source
 endif()
 # The common RAR5 reader references the upstream portable BLAKE2 implementation.
 list(APPEND sources archive_disk_acl_darwin.c archive_blake2sp_ref.c archive_blake2s_ref.c)
-list(REMOVE_ITEM sources archive_read_support_format_xar.c)
+list(REMOVE_ITEM sources ${formats})
+list(TRANSFORM formats PREPEND "${CMAKE_CURRENT_BINARY_DIR}/")
 list(TRANSFORM sources PREPEND "${reader}/")
 
 # Keep the guest ABI and libSystem feature choices from the existing port.
@@ -49,18 +57,18 @@ string(REPLACE "3003002" "3008011" features "${features}")
 file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/config.h" "${features}\n#define HAVE_EXPAT_H 1\n#define HAVE_LIBXML_XMLWRITER_H 1\n")
 
 set(DYLIB_INSTALL_NAME "/usr/lib/libdarling_xar_archive.dylib")
-add_darling_library(darling_xar_archive SHARED ${sources} "${CMAKE_CURRENT_BINARY_DIR}/${xar_source}")
-target_include_directories(darling_xar_archive BEFORE PUBLIC "${reader}"
+add_darling_library(darling_xar_archive SHARED ${sources} ${formats})
+target_include_directories(darling_xar_archive BEFORE PUBLIC "${reader}" "${CMAKE_CURRENT_SOURCE_DIR}"
     PRIVATE "${CMAKE_SOURCE_DIR}/src/external/icu/icuSources/common")
 target_compile_options(darling_xar_archive PRIVATE -nostdinc)
 target_compile_definitions(darling_xar_archive PRIVATE PLATFORM_CONFIG_H="${CMAKE_CURRENT_BINARY_DIR}/config.h")
 target_link_libraries(darling_xar_archive PRIVATE system expat xml2 lzma z bz2 iconv)
 make_fat(darling_xar_archive)
 install(TARGETS darling_xar_archive DESTINATION libexec/darling/usr/lib)
-install(FILES "${upstream}/COPYING" DESTINATION share/doc/darling-cli/libarchive)
+install(FILES "${upstream}/COPYING" DESTINATION share/doc/darling-cli-gui-common/libarchive)
 
 option(DARLING_XAR_TESTS "Build guest XAR interoperability tests" OFF)
-if(DARLING_XAR_TESTS AND NOT DARLING_NO_EXECUTABLES)
+if(DARLING_XAR_TESTS AND COMPONENT_cli AND NOT DARLING_NO_EXECUTABLES)
     add_darling_executable(guest-xar-probe probe.c nested.c)
     target_compile_options(guest-xar-probe PRIVATE -nostdinc)
     target_compile_definitions(guest-xar-probe PRIVATE EXPECTED_ARCHIVE_VERSION=3008011)
