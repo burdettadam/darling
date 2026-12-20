@@ -129,6 +129,7 @@ function(darling_declare_runtime_library_metadata)
     _darling_library(cli_gui_common external/openpam pam.1 libpam.1.dylib)
     _darling_aliases(cli_gui_common external/openpam usr/lib libpam.2.dylib libpam.dylib)
     _darling_aliases(cli_gui_common external/sqlite usr/lib libsqlite3.0.dylib libsqlite3.dylib)
+    _darling_library(cli_gui_common libarchive-xar darling_xar_archive libdarling_xar_archive.dylib)
     _darling_aliases(cli_gui_common external/xar usr/lib libxar.1.dylib libxar.dylib)
     _darling_library(cli_gui_common libRosetta Rosetta libRosetta.dylib)
 
