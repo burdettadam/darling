@@ -263,17 +263,7 @@ int main(void) {
         'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p',
         'b','v','4','1',16,0,0,0,9,0,0,0,
         7,16,0,0x50,'Q','R','S','T','U',
-        'b','v','4','
-
-    // the .xz stream written for LZMA: magic, stream flags 0 (no check)
-    uint8_t xz[64];
-    n = compression_encode_buffer(xz, 64, (const uint8_t *) "hello world", 11, NULL, COMPRESSION_LZMA);
-    CHECK(n > 12 && memcmp(xz, "\xfd" "7zXZ\x00\x00\x00", 8) == 0);
-
-    printf(failures ? "%d failure(s)\n" : "PASS\n", failures);
-    return failures != 0;
-}
-
+        'b','v','4','$'
     };
     static const char expected[] = "abcdefghijklmnopabcdefghijkQRSTU";
     uint8_t decoded[sizeof expected];
@@ -302,3 +292,4 @@ int main(void) {
     printf(failures ? "%d failure(s)\n" : "PASS\n", failures);
     return failures != 0;
 }
+

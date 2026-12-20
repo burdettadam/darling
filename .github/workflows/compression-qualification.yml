@@ -1,0 +1,40 @@
+name: Compression host qualification
+on:
+  push:
+    branches: [work/compression-consolidation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x86_64, i386]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Initialize pinned compression sources
+        run: |
+          git submodule update --init src/external/lz4
+          git -c submodule.src/external/lzfse.url=https://github.com/darlinghq/lzfse.git submodule update --init src/external/lzfse
+      - name: Install native development libraries
+        run: |
+          if [ "${{ matrix.arch }}" = i386 ]; then
+            sudo dpkg --add-architecture i386
+            sudo apt-get update
+            sudo apt-get install -y gcc-multilib liblzma-dev:i386 zlib1g-dev:i386 libbrotli-dev:i386
+          else
+            sudo apt-get update
+            sudo apt-get install -y liblzma-dev zlib1g-dev libbrotli-dev
+          fi
+      - name: Run native API regression suite
+        run: |
+          if [ "${{ matrix.arch }}" = i386 ]; then
+            CFLAGS="-O2 -m32" bash tests/compression/host-check.sh
+          else
+            bash tests/compression/host-check.sh
+          fi
