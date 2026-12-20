@@ -5,6 +5,7 @@ here=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 sh "$here/prepare-installer.sh" "$tmp/installer"
+sh "$here/tests/check-installer-stage.sh" "$tmp/installer"
 src="$tmp/installer/src/archive"
 ${CXX:-c++} -std=c++11 -Wall -Wextra -Werror -I"$src" \
     "$src/PayloadHardlinks.cpp" "$here/tests/hardlink-install-test.cpp" -o "$tmp/fs-probe"
@@ -15,6 +16,7 @@ ${CXX:-c++} -std=c++11 -Wall -Wextra -Werror ${CXXFLAGS:-} -I"$src" \
     ${LDLIBS:--larchive} -o "$tmp/payload-probe"
 python3 "$here/tests/payload-fixtures.py" "$tmp/fixtures"
 python3 "$here/../pbzx-qualification/tests/pbzx-cpio-fixtures.py" "$tmp/fixtures"
+python3 "$here/tests/package-fixtures.py" "$tmp/fixtures"
 for fmt in odc newc; do
     for suffix in "" .gz .pbzx; do
         f="$fmt.link-last$suffix"
