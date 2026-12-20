@@ -421,17 +421,28 @@ static void test_exited_server(void)
 	if (pid <= 0)
 		return;
 	CHECK(readStat(pid, record, sizeof(record)) && !launcherStatHasExited(record));
+	char path[64];
+	snprintf(path, sizeof(path), "/proc/%d", pid);
+	int processFd = open(path, O_PATH | O_DIRECTORY | O_CLOEXEC);
+	CHECK(processFd >= 0);
 	CHECK(launcherWaitForDescendants(NULL, 0, 0));
-	CHECK(!launcherWaitForDescendants(&pid, 1, 0) && errno == ETIMEDOUT);
+	if (processFd >= 0)
+		CHECK(!launcherWaitForDescendants(&processFd, 1, 0) && errno == ETIMEDOUT);
 
 	kill(pid, SIGKILL);
-	CHECK(launcherWaitForDescendants(&pid, 1, 100));
+	if (processFd >= 0)
+		CHECK(launcherWaitForDescendants(&processFd, 1, 1000));
 	// Wait for the exit but leave the child a zombie.
 	CHECK(waitid(P_PID, pid, &info, WEXITED | WNOWAIT) == 0);
 	CHECK(readStat(pid, record, sizeof(record)) && launcherStatHasExited(record));
-	CHECK(launcherWaitForDescendants(&pid, 1, 0));
+	if (processFd >= 0)
+		CHECK(launcherWaitForDescendants(&processFd, 1, 0));
 	waitpid(pid, NULL, 0);
-	CHECK(launcherWaitForDescendants(&pid, 1, 0));
+	if (processFd >= 0)
+	{
+		CHECK(launcherWaitForDescendants(&processFd, 1, 0));
+		close(processFd);
+	}
 
 	CHECK(launcherStatHasExited("4242 (darlingserver) X 1 4242 4242 0 -1\n"));
 	CHECK(!launcherStatHasExited("4242 (a) Z b) S 1 4242 4242 0 -1\n"));

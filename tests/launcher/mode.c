@@ -85,6 +85,8 @@ static void testLoginName(void)
 	CHECK(launcherPickLoginName(NULL, "", true, "", true, "") == NULL);
 }
 
+static int openProc(pid_t pid);
+
 static void testDescendants(void)
 {
 	// parent -> child -> grandchild, and an unrelated process (this one's other child)
@@ -134,13 +136,17 @@ static void testDescendants(void)
 	CHECK(launcherCollectDescendants("/proc", other, pids, 16) == 0);
 	CHECK(launcherCollectDescendants("/nonexistent-proc", 1, pids, 16) == -1);
 
-	pid_t snapshot[] = {child, grandchild, other};
+	int snapshot[] = {openProc(child), openProc(grandchild), openProc(other)};
+	CHECK(snapshot[0] >= 0 && snapshot[1] >= 0 && snapshot[2] >= 0);
 	kill(grandchild, SIGKILL);
 	kill(child, SIGKILL);
-	CHECK(launcherWaitForDescendants(snapshot, 2, 100));
+	CHECK(launcherWaitForDescendants(snapshot, 2, 1000));
 	CHECK(!launcherWaitForDescendants(snapshot, 3, 0));
 	kill(other, SIGKILL);
-	CHECK(launcherWaitForDescendants(snapshot, 3, 100));
+	CHECK(launcherWaitForDescendants(snapshot, 3, 1000));
+	for (int i = 0; i < 3; i++)
+		if (snapshot[i] >= 0)
+			close(snapshot[i]);
 	waitpid(child, NULL, 0);
 	waitpid(other, NULL, 0);
 }

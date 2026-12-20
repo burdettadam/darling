@@ -27,6 +27,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
+#include <time.h>
 #include <unistd.h>
 #include "launcher-server.h"
 
@@ -767,33 +768,49 @@ bool launcherStatHasExited(const char* stat)
 	return parseStat(stat, &state, &parent) && (state == 'Z' || state == 'X');
 }
 
-bool launcherWaitForDescendants(const pid_t* pids, size_t count, unsigned retries)
+bool launcherWaitForDescendants(const int* processFds, size_t count, unsigned timeoutMs)
 {
+	struct timespec start, now;
+
+	if (clock_gettime(CLOCK_MONOTONIC, &start) != 0)
+		return false;
 	for (size_t i = 0; i < count; i++)
 	{
-		char path[64];
-		snprintf(path, sizeof(path), "/proc/%d/stat", pids[i]);
+		if (processFds[i] < 0)
+			continue;
 		for (;;)
 		{
 			char* record;
 			size_t length;
-			if (!readProcFile(AT_FDCWD, path, 4096, &record, &length))
+			char state;
+			pid_t parent;
+
+			if (!readProcFile(processFds[i], "stat", 4096, &record, &length))
 			{
 				if (errno == ENOENT || errno == ESRCH)
 					break;
 				return false;
 			}
-			bool exited = launcherStatHasExited(record);
+			bool valid = parseStat(record, &state, &parent);
 			free(record);
-			if (exited)
+			if (!valid)
+			{
+				errno = EIO;
+				return false;
+			}
+			if (state == 'Z' || state == 'X')
 				break;
-			if (!retries)
+			if (clock_gettime(CLOCK_MONOTONIC, &now) != 0)
+				return false;
+			long long elapsed = (now.tv_sec - start.tv_sec) * 1000LL +
+				(now.tv_nsec - start.tv_nsec) / 1000000;
+			if (elapsed >= timeoutMs)
 			{
 				errno = ETIMEDOUT;
 				return false;
 			}
-			retries--;
-			usleep(10000);
+			unsigned remaining = timeoutMs - elapsed;
+			usleep((remaining < 10 ? remaining : 10) * 1000);
 		}
 	}
 	return true;

@@ -7,7 +7,7 @@
   },
   "bound_sources": {
     "tools/upstream-sudo/contracts/run-contract.sh": "2dbf0dd4a8448b28b13e6c0e75277c069f036d731186a069f32466ae901c7415",
-    "tools/upstream-sudo/credential-saved-ids/APPROVED-DEVELOPMENT.md": "ac8798db133735c2a7c533709e2711c210f9fd013d859f22ad5062b4e9c14bd6",
+    "tools/upstream-sudo/credential-saved-ids/APPROVED-DEVELOPMENT.md": "27e8e58d002e2ff29e5374fe8972664dfe92e1427ed798bb79aed2e11465db5b",
     "tools/upstream-sudo/credential-saved-ids/CMakeLists.txt": "3ae4e5e1005adb5856d8addbafe444ded0c9ccaab2a1ad20991f2ae16b128194",
     "tools/upstream-sudo/credential-saved-ids/README.md": "f88ca962054e5b6a16b99dcb3e570fbf6011ec03f03a27d69e724e8359e8124d",
     "tools/upstream-sudo/credential-saved-ids/credential-saved-ids.c": "1d6dd606ebc9dcfe26818a4a04c64f53f8548809fbacd9ef35fce38398d7fcbe",
@@ -29,7 +29,7 @@
       "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/getuid.h": "898a985c5dff925780a288734bd41900737d48305422b6647dbd5aa806163b76",
       "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setregid.h": "a08748c741beace09635594e7daaaaa017e049abf57a651aa65eb36b038dc15e",
       "darling/src/libsystem_kernel/emulation/include/xnu_syscall/bsd/impl/unistd/setreuid.h": "8c501744ae7b2087eebe622403add066574bf26e47d187bc56823a1c67c95010",
-      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/bsd_syscall_table.c": "f053b1a6b278a8121173a6a4fdf90a7fb4da46d47e31d7ccdbfae59df1eb1a0d",
+      "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/bsd_syscall_table.c": "648ace47d2b7e0b7551d85bb56bec5f02b0ec67a4b81239fd28b7c8cf76ab801",
       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/getuid.c": "9b8d1e7822282b0aa03c5fa1bf19841e3ba2ed32995af0caf4734787e92e2b72",
       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/setregid.c": "b72a3e688f0fa1a17d70033cd37b49b866945902cb947fcd08d54e88de5ad88d",
       "darling/src/libsystem_kernel/emulation/src/xnu_syscall/bsd/impl/unistd/setreuid.c": "2e0a30684eec11d27e87a990bf48906e17d634427f3dbdab0a8c154717b6ffdf",

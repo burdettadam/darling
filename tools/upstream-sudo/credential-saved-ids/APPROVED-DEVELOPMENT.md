@@ -171,3 +171,12 @@ the installed bytes and requires root ownership and mode 0755.
 All bound Server and XNU sources still match their reviewed Git contents.
 The saved-ID development rule is unchanged. Guest qualification and
 production activation still require separate evidence and review.
+
+## Pinned XNU review, 19 December 2026
+
+Two reviewers compared the saved-ID inputs from XNU
+`0dbf3912bd4a9837f389e694e358490180fceb41` to
+`b7d05b6c2084e26eb8e4b4223ac8e4456734e7c2`. The only bound source
+change adds syscall 530 for kqueue_workloop_ctl. Paired-ID entries 126
+and 127 and their implementations are unchanged. This retains the
+development decision only. Guest and production review remain open.

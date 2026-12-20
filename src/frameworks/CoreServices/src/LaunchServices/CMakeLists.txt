@@ -33,6 +33,7 @@ add_framework(LaunchServices
 		LSRecord.m
 		LSApplicationWorkspace.m
 		LSRunning.m
+		LSPrivateGaps.c
 		constants.c
 		LSHostOpen.c
 		LSHostOpenURL.c

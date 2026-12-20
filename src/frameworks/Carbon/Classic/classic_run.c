@@ -1498,9 +1498,9 @@ static int checked_resource(void *ctx, uint32_t type, int16_t id, const uint8_t 
 	return found;
 }
 
-static int segment_code_hook(void *ctx, int16_t id, const uint8_t **data, uint32_t *size)
+static int segment_code_hook(void *ctx, int16_t id, const uint8_t **data, uint32_t *size, uint32_t *handle)
 {
-	return hooked_resource(ctx, CLASSIC_RES_CODE, id, data, size, NULL);
+	return hooked_resource(ctx, CLASSIC_RES_CODE, id, data, size, handle);
 }
 
 /* The Resource Manager's calls that hand out a handle while the program has patched $A0FC. A look-up goes with ResLoad off, which gives the
@@ -2112,6 +2112,7 @@ int classic_run(struct classic_launch *l, const struct classic_host *host, const
 	l->code_hook = segment_code_hook;
 	l->env.checked_resource = checked_resource;
 	l->code_hook_ctx = &r;
+	classic_callable_begin(&l->env);
 	engine_lock(&r);
 	if (l->kind == CLASSIC_KIND_CFM68K) {
 		status = run_cfm_app(&r);
