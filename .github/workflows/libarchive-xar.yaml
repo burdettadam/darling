@@ -194,6 +194,9 @@ jobs:
           grep -Fx 'PASS a choice is selected by default' "$RUNNER_TEMP/suite.txt"
           grep -Fx '(JavaScriptCore: yes)' "$RUNNER_TEMP/suite.txt"
           grep -Fx 'PASS a false JavaScript selected condition deselects the choice' "$RUNNER_TEMP/suite.txt"
+          grep -Fx 'PASS the installer prompts before the terminal reply' "$RUNNER_TEMP/suite.txt"
+          grep -Fx "PASS system.run runs the program, runOnce only once, with the user's agreement" "$RUNNER_TEMP/suite.txt"
+          grep -Fx 'PASS the exit code of the program decides the condition' "$RUNNER_TEMP/suite.txt"
       - name: Walk through the installed Installer.app on a private display
         if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
         timeout-minutes: 6

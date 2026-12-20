@@ -378,7 +378,25 @@ if [ $jsc = yes ]; then
 	[ ! -e dst9/run.log ] && grep -q "needs your confirmation on a terminal; not running it" run-noterm.out && pass "system.run is not run without a terminal" || fail "system.run is not run without a terminal"
 	[ ! -e dst9/default.txt ] && pass "a condition on a program that did not run is false" || fail "a condition on a program that did not run is false"
 	if command -v script >/dev/null 2>&1; then
-		printf 'y\n' | script -q /dev/null "$INSTALLER" -pkg "$DIR/run.pkg" -target "$T/dst10" > run-term.out 2>&1
+		# script(1) creates a new terminal. Wait for the installer to ask
+		# before writing input, so terminal setup cannot discard the reply.
+		: > run-term.out
+		(
+			for ((attempt=0; attempt<150; attempt++)); do
+				if grep -Fq 'Allow? [y/N]' run-term.out; then
+					printf 'y\n'
+					exit 0
+				fi
+				sleep 0.1
+			done
+			exit 1
+		) | script -q /dev/null "$INSTALLER" -pkg "$DIR/run.pkg" -target "$T/dst10" > run-term.out 2>&1
+		terminal_status=("${PIPESTATUS[@]}")
+		if [ "${terminal_status[*]}" != "0 0" ] || [ ! -e dst10/default.txt ]; then
+			echo "terminal reply and script exit codes: ${terminal_status[*]}"
+			cat run-term.out
+		fi
+		[ "${terminal_status[*]}" = "0 0" ] && pass "the installer prompts before the terminal reply" || fail "the installer prompts before the terminal reply"
 		[ "$(cat dst10/run.log 2>/dev/null | tr -d '\r' | tr '\n' '|')" = "a b|once|" ] && pass "system.run runs the program, runOnce only once, with the user's agreement" || fail "system.run runs the program, runOnce only once, with the user's agreement (log: $(cat dst10/run.log 2>/dev/null | tr '\n' '|'))"
 		[ -e dst10/default.txt ] && pass "the exit code of the program decides the condition" || fail "the exit code of the program decides the condition"
 		printf 'y\n' | script -q /dev/null "$INSTALLER" -pkg "$DIR/runoff.pkg" -target "$T/dst11" > runoff.out 2>&1
