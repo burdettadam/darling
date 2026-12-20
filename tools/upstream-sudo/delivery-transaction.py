@@ -91,6 +91,29 @@ def destination(root, name, follow_final=False):
     return root.joinpath(*resolved)
 
 
+def stable_directory(receipt):
+    # Adding or removing children changes these fields without replacing the
+    # directory. Retain identity, owner, mode and extended attributes.
+    return {key: value for key, value in receipt.items() if key not in ('mtime_ns', 'links')}
+
+
+def existing_directory_receipts(plan, root):
+    created = {item['guest'] for item in plan['directories']}
+    expected = {name for name in delivery.SYSTEM_DIRECTORIES
+                if name in plan['stage_inventory'] and name not in created}
+    saved = plan.get('existing_directories', {})
+    if saved.keys() != expected:
+        raise ValueError('Incomplete existing directory receipts')
+    checked = {}
+    for name, item in saved.items():
+        path = destination(root, name, follow_final=True)
+        if (str(path.relative_to(root)) != item['native'] or not os.path.lexists(path) or
+                stable_directory(object_receipt(path)) != item['before']):
+            raise ValueError('Existing system directory changed: ' + name)
+        checked[name] = item['before']
+    return checked
+
+
 def make_plan(stage, root, owner=(0, 0), *, required_files=delivery.REQUIRED_FILES,
               preserve_configuration=True, entry_owners=None):
     entries = delivery.inventory(stage)
@@ -104,6 +127,7 @@ def make_plan(stage, root, owner=(0, 0), *, required_files=delivery.REQUIRED_FIL
                                      for value in identity):
             raise ValueError('Invalid requested native UID/GID')
     files, directories, preserved = [], [], []
+    existing_directories = {}
     names = set()
     token = secrets.token_hex(16)
     for name, value in entries.items():
@@ -120,6 +144,8 @@ def make_plan(stage, root, owner=(0, 0), *, required_files=delivery.REQUIRED_FIL
             if before is None:
                 directories.append({'guest': name, 'native': native, 'mode': value['mode'],
                                     'native_owner': list(native_owner)})
+            elif name in delivery.SYSTEM_DIRECTORIES:
+                existing_directories[name] = {'native': native, 'before': stable_directory(before)}
             continue
         if before is not None and before['kind'] == 'directory':
             raise ValueError('Package file conflicts with existing directory: ' + name)
@@ -133,12 +159,14 @@ def make_plan(stage, root, owner=(0, 0), *, required_files=delivery.REQUIRED_FIL
                       'temporary': str(PurePosixPath(native).with_name('.sudo-delivery-' + token + '-' + path.name))})
     return {'format': 1, 'token': token, 'native_owner': list(owner),
             'stage': str(stage), 'runtime_root': str(root), 'stage_inventory': entries,
-            'files': files, 'directories': directories, 'preserved': preserved}
+            'files': files, 'directories': directories, 'existing_directories': existing_directories,
+            'preserved': preserved}
 
 
 def verify_plan(plan, stage, root):
     if delivery.inventory(stage) != plan['stage_inventory']:
         raise ValueError('Stage changed after transaction preparation')
+    existing_directory_receipts(plan, root)
     for item in plan['files'] + plan['preserved']:
         path = destination(root, item['guest'])
         if str(path.relative_to(root)) != item['native']:
@@ -250,11 +278,7 @@ def restore_plan(plan, transaction):
         if current['kind'] != 'directory':
             raise ValueError('Created directory was replaced by a different object: ' + item['guest'])
         recorded = state.get('directory_receipts', {}).get(item['native'])
-        # Normal child creation/removal changes directory mtime and link count.
-        # Changed identity, ownership, mode or xattrs belongs to another writer.
-        stable = lambda receipt: {key: value for key, value in receipt.items()
-                                  if key not in ('mtime_ns', 'links')}
-        if recorded is None or stable(current) != stable(recorded):
+        if recorded is None or stable_directory(current) != stable_directory(recorded):
             retained.append(item['native'])
         else:
             removable_directories.append(item['native'])

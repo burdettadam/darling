@@ -69,6 +69,9 @@ class ResultsControls(unittest.TestCase):
         files = {name[1:]: {'kind': 'file', 'mode': 0o4755 if name == '/usr/bin/sudo' else 0o755,
                            'sha256': hashlib.sha256(name.encode()).hexdigest()} for name in producer.SYSTEM_IMAGES}
         files['etc/sudoers.d'] = {'kind': 'directory', 'mode': 0o750}
+        files['var/db/sudo'] = {'kind': 'directory', 'mode': 0o711}
+        files['var/db/sudo/lectured'] = {'kind': 'directory', 'mode': 0o700}
+        files['var/run/sudo'] = {'kind': 'directory', 'mode': 0o711}
         files['etc/sudo.conf'] = {'kind': 'file', 'mode': 0o644, 'sha256': 'e' * 64}
         files['etc/pam.d/sudo'] = {'kind': 'file', 'mode': 0o644, 'sha256': 'f' * 64}
         self.inventory = {'files': files, 'pam_services': {'/etc/pam.d/sudo': {'sha256': 'f' * 64}}}
@@ -285,6 +288,21 @@ class ResultsControls(unittest.TestCase):
         self.assertEqual(report['status'], 'failed')
         self.assertTrue(any('differs in UID, GID' in reason for reason in report['problems']))
 
+    def test_state_directories_require_installer_modes_and_guest_owners(self):
+        paths, rows = producer.metadata_expectations(self.manifest, self.inventory)
+        for name, mode in (('/var/db/sudo', '40711'), ('/var/db/sudo/lectured', '40700'), ('/var/run/sudo', '40711')):
+            self.assertEqual(rows.splitlines()[paths.index(name)], '0:0:' + mode)
+        path = self.work / 'delivery-runtime/restarted/results/auth-metadata.txt'
+        original = path.read_bytes().splitlines(keepends=True)
+        original[paths.index('/var/run/sudo')] = b'1000:1000:40711\n'
+        path.write_bytes(b''.join(original))
+        report, unused = self.produce()
+        self.assertEqual(report['status'], 'failed')
+        self.assertTrue(any('differs in UID, GID' in reason for reason in report['problems']))
+        self.inventory['files']['var/db/sudo']['mode'] = 0o755
+        with self.assertRaises(ValueError):
+            producer.metadata_expectations(self.manifest, self.inventory)
+
     def test_stat_diagnostics_distinguish_fields_and_incomplete_output(self):
         path = self.work / 'delivery-runtime/existing/results/base-metadata.txt'
         original = path.read_bytes()
@@ -443,6 +461,46 @@ class InputControls(unittest.TestCase):
                 mock.patch.object(support, 'check_file_state'), mock.patch.object(support, 'RUNTIME', self.runtime):
             with self.assertRaisesRegex(ValueError, 'Guest-visible sudo.conf'):
                 support.snapshot(self.work, self.prefix, self.work / 'policy-journal', SOURCE, RUN)
+
+    def test_state_directory_identity_survives_child_changes_and_rollback(self):
+        stage, journal = self.work / 'stage', self.work / 'journal'
+        (stage / 'var/db/sudo/lectured').mkdir(parents=True, mode=0o700)
+        journal.mkdir()
+        (self.prefix / 'var').symlink_to('private/var')
+        parent = self.prefix / 'private/var/db/sudo'
+        parent.mkdir(parents=True, mode=0o711)
+        plan = support.engine.make_plan(stage, self.prefix, owner=(os.getuid(), os.getgid()), required_files=())
+        before = support.check_file_state(plan, {'status': 'prepared'}, self.prefix, 'prepared')
+        self.assertIn('var/db/sudo', before)
+        parent.chmod(0o755)
+        with self.assertRaisesRegex(ValueError, 'Existing system directory changed'):
+            support.engine.verify_plan(plan, stage, self.prefix)
+        parent.chmod(before['var/db/sudo']['mode'])
+        state = support.engine.apply_plan(plan, journal)
+        marker = parent / 'local-state'
+        marker.write_text('preserve me')
+        current = support.check_file_state(plan, state, self.prefix, 'installed')
+        self.assertEqual(current['var/db/sudo'], before['var/db/sudo'])
+        child = parent / 'lectured'
+        child.chmod(0o755)
+        with self.assertRaisesRegex(ValueError, 'Installed system directory changed'):
+            support.check_file_state(plan, state, self.prefix, 'installed')
+        child.chmod(0o700)
+        (child / 'record').write_text('retained')
+        restored = support.engine.restore_plan(plan, journal)
+        self.assertEqual(support.check_file_state(plan, restored, self.prefix, 'restored'), before)
+        self.assertEqual(marker.read_text(), 'preserve me')
+        self.assertEqual((child / 'record').read_text(), 'retained')
+        with self.assertRaisesRegex(ValueError, 'Unexpected system directory'):
+            support.check_file_state(plan, dict(restored, retained_state_directories=[]), self.prefix, 'restored')
+        child.chmod(0o755)
+        with self.assertRaisesRegex(ValueError, 'Installed system directory changed'):
+            support.check_file_state(plan, restored, self.prefix, 'restored')
+        child.chmod(0o700)
+        parent.rename(parent.with_name('original'))
+        parent.mkdir(mode=0o711)
+        with self.assertRaisesRegex(ValueError, 'Existing system directory changed'):
+            support.check_file_state(plan, restored, self.prefix, 'restored')
 
     def test_original_object_metadata_is_required_for_restoration_receipt(self):
         stage, journal = self.work / 'stage', self.work / 'journal'

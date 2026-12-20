@@ -65,7 +65,25 @@ def check_file_state(plan, state, root, expected_state):
     """Return actual public object receipts only after checking every object."""
     if state.get('status') != expected_state:
         raise ValueError('Transaction has not reached ' + expected_state)
-    files = {}
+    files = engine.existing_directory_receipts(plan, root)
+    for item in plan['directories']:
+        if item['guest'] not in delivery.SYSTEM_DIRECTORIES:
+            continue
+        path = engine.destination(root, item['guest'], follow_final=True)
+        if str(path.relative_to(root)) != item['native']:
+            raise ValueError('System directory destination moved: ' + item['guest'])
+        retained = expected_state == 'restored' and item['native'] in state.get('retained_state_directories', [])
+        if expected_state != 'installed' and not retained:
+            if os.path.lexists(path):
+                raise ValueError('Unexpected system directory: ' + item['guest'])
+            continue
+        recorded = state.get('directory_receipts', {}).get(item['native'])
+        if (not recorded or not os.path.lexists(path) or
+                engine.stable_directory(engine.object_receipt(path)) != engine.stable_directory(recorded)):
+            raise ValueError('Installed system directory changed: ' + item['guest'])
+        # Retained guest state is checked above but was never an original object.
+        if not retained:
+            files[item['guest']] = engine.stable_directory(recorded)
     for item in plan['files'] + plan['preserved']:
         path = engine.destination(root, item['guest'])
         if str(path.relative_to(root)) != item['native']:

@@ -37,6 +37,10 @@ PLUGIN_DYLIBS = ('/usr/libexec/sudo/sudo_intercept.so', '/usr/libexec/sudo/sudo_
 REQUIRED_IMAGES = ('usr/bin/sudo', *ORDINARY_IMAGES, POLICY_PLUGIN[1:],
                    *(path[1:] for path in (*PLUGIN_BUNDLES, *PLUGIN_DYLIBS)))
 REQUIRED_FILES = (*REQUIRED_IMAGES, 'etc/sudoers', 'etc/sudo.conf')
+# Initial system layout from the upstream installer. Only the fresh stage
+# must be empty of runtime data. Never apply that rule to an existing prefix.
+SYSTEM_DIRECTORIES = {'etc/sudoers.d': 0o750, 'var/db/sudo': 0o711,
+                      'var/db/sudo/lectured': 0o700, 'var/run/sudo': 0o711}
 DYLIB_COMMANDS = (0xC, 0x80000018, 0x8000001F, 0x80000023)
 LC_LOAD_DYLINKER, LC_ID_DYLINKER = 0xE, 0xF
 DYLD = '/usr/lib/dyld'
@@ -68,6 +72,17 @@ def entry(path):
 def inventory(root):
     return {str(path.relative_to(root)): entry(path)
             for path in sorted(root.rglob('*'))}
+
+
+def staged_directory_errors(files):
+    for name, mode in SYSTEM_DIRECTORIES.items():
+        if files.get(name) != {'kind': 'directory', 'mode': mode}:
+            yield f'Expected staged directory /{name} with mode {mode:04o}'
+    if any(name.startswith('etc/sudoers.d/') for name in files):
+        yield 'Expected empty staged directory /etc/sudoers.d'
+    for name in files:
+        if name.startswith(('var/db/sudo/', 'var/run/sudo/')) and name not in SYSTEM_DIRECTORIES:
+            yield 'Unexpected staged state: /' + name
 
 
 def resolve_in_root(root, name):
@@ -285,11 +300,7 @@ def inspect(stage, runtime, build, services):
         if (files.get(source, {}).get('kind') != 'file' or
                 files.get(name) != {'kind': 'symlink', 'mode': 0o777, 'target': target}):
             blockers.append(f'Unexpected staged link for /{name}')
-    # Match the system-layout directory declared in darling_runtime_file_metadata.cmake.
-    if files.get('etc/sudoers.d') != {'kind': 'directory', 'mode': 0o750}:
-        blockers.append('Expected staged directory /etc/sudoers.d with mode 0750')
-    elif any(name.startswith('etc/sudoers.d/') for name in files):
-        blockers.append('Expected empty staged directory /etc/sudoers.d')
+    blockers.extend(staged_directory_errors(files))
     # Only the fresh system stage must match the build. Never compare a
     # pre-existing administrator configuration with the distribution files.
     for name, key, mode in (('etc/sudo.conf', 'sudo_configuration', 0o644),

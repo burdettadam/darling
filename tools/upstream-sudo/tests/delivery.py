@@ -198,6 +198,10 @@ class Delivery(unittest.TestCase):
         directory = self.stage / 'etc/sudoers.d'
         directory.mkdir()
         directory.chmod(0o750)
+        for name, mode in (('var/db/sudo', 0o711), ('var/db/sudo/lectured', 0o700), ('var/run/sudo', 0o711)):
+            directory = self.stage / name
+            directory.mkdir(parents=True)
+            directory.chmod(mode)
         self.write(self.stage, 'etc/sudo.conf', b'fixture configuration\n')
         for module in sorted({row[2] for row in pam_policy.STACK}):
             self.write(self.runtime, module[1:], image('/usr/lib/libSystem.B.dylib', kind=8))
@@ -599,6 +603,24 @@ class Delivery(unittest.TestCase):
         self.write(self.stage, 'etc/sudoers.d/extra', b'# fixture only\n', 0o440)
         self.assertIn('Expected empty staged directory /etc/sudoers.d', self.inspect()['blockers'])
 
+    def test_staged_state_requires_the_installed_directory_layout(self):
+        for name, mode in (('var/db/sudo', 0o711), ('var/db/sudo/lectured', 0o700), ('var/run/sudo', 0o711)):
+            with self.subTest(name=name):
+                path = self.stage / name
+                path.chmod(0o755)
+                self.assertIn(f'Expected staged directory /{name} with mode {mode:04o}', self.inspect()['blockers'])
+                path.chmod(mode)
+        (self.stage / 'var/run/sudo').rmdir()
+        self.assertIn('Expected staged directory /var/run/sudo with mode 0711', self.inspect()['blockers'])
+
+    def test_only_the_fresh_stage_must_be_free_of_runtime_state(self):
+        for name in ('var/db/sudo', 'var/db/sudo/lectured', 'var/run/sudo'):
+            with self.subTest(name=name):
+                extra = self.stage / name / 'unexpected'
+                extra.touch()
+                self.assertIn('Unexpected staged state: /' + name + '/unexpected', self.inspect()['blockers'])
+                extra.unlink()
+
     def test_system_configuration_is_bound_before_delivery(self):
         config = self.stage / 'etc/sudo.conf'
         expected = 'Staged /etc/sudo.conf differs from its build receipt'
@@ -915,7 +937,6 @@ class Delivery(unittest.TestCase):
         self.write(target, 'private/etc/sudo.conf', b'local settings')
         self.write(target, 'private/var/db/sudo/preserved-state', b'local state')
         self.write(target, 'usr/bin/sudo', b'shim', 0o755)
-        (self.stage / 'var/db/sudo').mkdir(parents=True)
         before = delivery.inventory(target)
         change = delivery.apply_files(self.stage, target, backup)
         self.assertIn('private/etc/sudoers', change['files'])

@@ -17,6 +17,7 @@ import xml.etree.ElementTree as ET
 RECIPE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RECIPE))
 import acceptance
+import delivery
 import pam_fixture_metadata
 
 SYSTEM_IMAGES = ('/usr/bin/sudo', '/usr/sbin/visudo', '/usr/libexec/sudo/sudoers.so')
@@ -43,7 +44,11 @@ def metadata_expectations(manifest, inventory):
     for name in (*SYSTEM_IMAGES, '/etc/sudo.conf', *inventory['pam_services']):
         entries.append((name, 0, 0, stat.S_IFREG | inventory['files'][name[1:]]['mode']))
     entries.append(('/etc/sudoers', 0, 0, stat.S_IFREG | 0o440))
-    entries.append(('/etc/sudoers.d', 0, 0, stat.S_IFDIR | 0o750))
+    problems = list(delivery.staged_directory_errors(inventory['files']))
+    if problems:
+        raise ValueError('; '.join(problems))
+    entries.extend(('/' + name, 0, 0, stat.S_IFDIR | mode)
+                   for name, mode in delivery.SYSTEM_DIRECTORIES.items())
     entries.extend((name, 0, 0, stat.S_IFREG | mode) for name, mode in HELPER_MODES.items())
     return [item[0] for item in entries], ''.join(f'{uid}:{gid}:{mode:o}\n' for unused, uid, gid, mode in entries)
 
