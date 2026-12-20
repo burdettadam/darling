@@ -68,13 +68,12 @@ echo INDEXED_MIRROR_READY
 # Private ext4 siblings outside the prefix and overlay. Supply only test data,
 # never a guest pathname, credential source or production filesystem.
 mkdir -m 0700 /mnt/stat-fixture
-mkdir -m 0700 /mnt/stat-fixture/data /mnt/stat-fixture/stage /mnt/stat-fixture/store
-printf 'fixture' >/mnt/stat-fixture/data/source
-chmod 0600 /mnt/stat-fixture/data/source
-ln /mnt/stat-fixture/data/source /mnt/stat-fixture/data/alias
-cp /trial/sudo-upstream/etc/sudoers /mnt/stat-fixture/data/sudoers
-chmod 0600 /mnt/stat-fixture/data/sudoers
-chown -R 1000:1000 /mnt/stat-fixture
+mkdir -m 0700 /mnt/stat-fixture/stage /mnt/stat-fixture/store
+chown 1000:1000 /mnt/stat-fixture /mnt/stat-fixture/stage /mnt/stat-fixture/store
+chgrp 1000 /trial/stat-input
+test ! -e /mnt/stat-fixture/data
+test "$(stat -c '%u:%g:%a:%h' /trial/stat-input/data/source)" = 0:0:444:2
+cmp /trial/sudo-upstream/etc/sudoers /trial/stat-input/data/sudoers
 mount -t overlay overlay -o lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on,nfs_export=off,uuid=on,metacopy=off,redirect_dir=on,xino=on "$point"
 grep -F " $point " /proc/self/mountinfo
 /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs \

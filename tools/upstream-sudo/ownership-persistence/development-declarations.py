@@ -15,15 +15,15 @@ backing = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(backing)
 
 
-def populate(tree, private):
+def populate(tree):
     root = tree / backing.FIXTURE
     links = root / 'links'
     links.mkdir(parents=True)
-    root.chmod(0o700 if private else 0o755)
-    links.chmod(0o700 if private else 0o777)
+    root.chmod(0o755)
+    links.chmod(0o777)
     for path in (root / 'lower', links / 'source'):
         path.write_bytes(backing.LOWER)
-        path.chmod(0o600 if private else 0o666)
+        path.chmod(0o666)
     os.link(links / 'source', links / 'alias')
 
 
@@ -55,12 +55,12 @@ with tempfile.TemporaryDirectory(prefix='ownership-declarations-') as tmp:
     work = Path(tmp)
     for name in ('store', 'stage', 'metadata'):
         (work / name).mkdir(mode=0o700)
-    populate(work / 'producer', False)
+    populate(work / 'producer')
     receipt, _ = backing.lower_declarations(work / 'producer', expected_owner=(os.getuid(), os.getgid()))
     for key, name in (('catalog', 'ownership.json'), ('generation', 'generation.manifest'),
                       ('payloads', 'payloads.manifest')):
         (work / 'metadata' / name).write_bytes(receipt[key].encode('ascii'))
-    populate(work / 'private', True)
+    (work / 'private/opt').mkdir(parents=True, mode=0o700)
     sources = ('guest-metadata', 'protected-installation', 'startup-directories', 'filesystem-authority',
                'filesystem-path-context', 'filesystem-path-resolver', 'filesystem-records', 'filesystem-object', 'readable-object', 'utility')
     subprocess.run([os.environ.get('CXX', 'c++'), '-std=c++17', '-Wall', '-Wextra', '-Werror', '-pthread',

@@ -16,6 +16,10 @@ python3 -IB "$here/../../../../cmake/guest-metadata-payloads.py" \
     --lower "$lower" --catalog-directory "$catalog" \
     --declarations "$(sha256sum "$catalog/generation.manifest" | cut -d' ' -f1)"
 mkdir "$trial/stat-catalog"
+mkdir -m 0750 "$trial/stat-input"
+cp -a "$lower/data" "$trial/stat-input/"
+chmod 0555 "$trial/stat-input/data"
+chmod 0444 "$trial/stat-input/data/"{source,sudoers}
 install -m444 "$catalog"/{ownership.json,generation.manifest,payloads.manifest} "$trial/stat-catalog/"
 python3 -IB - "$trial" <<'PY'
 import hashlib

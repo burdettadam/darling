@@ -1,5 +1,5 @@
 // Ordinary component control. No guest route, mount operation or authorization.
-#include <darlingserver/development-declarations.hpp>
+#include <darlingserver/development-copy.hpp>
 #include <darlingserver/metadata-parser.hpp>
 #include <darlingserver/filesystem-path-resolver.hpp>
 #include <darlingserver/recorded-stat-projection.hpp>
@@ -76,13 +76,14 @@ int main(int argc, char** argv) {
 		if (parsed.ec != std::errc{} || parsed.ptr != end || !inode) return 2;
 	}
 	const std::string subtree = "opt/darling-ownership-contracts";
-	auto root = directory(("private/" + subtree).c_str());
+	const std::string tree = mounted ? "private" : "producer";
+	auto root = directory((tree + "/" + subtree).c_str());
 	auto stage = directory(mounted ? "private/stage" : "stage"), store = directory("store");
 	InstallationDeclarations input;
 	DevelopmentDeclarations expected{};
 	expected.subtree = subtree;
 	if (!resume) {
-		auto lower = directory("private"), catalog = directory("metadata");
+		auto lower = directory(tree.c_str()), catalog = directory("metadata");
 		okay(InstallationDeclarations::snapshotAt(lower.fd(), catalog.fd(), input), "capture producer declarations");
 		require(MetadataParsing::decodeDigest(argv[argc - 2], expected.generation) &&
 			MetadataParsing::decodeDigest(argv[argc - 1], expected.payloadGeneration), "producer digests");
@@ -103,6 +104,22 @@ int main(int argc, char** argv) {
 	if (mounted) config.handleProfile = Records::NativeHandleProfile::IdentityOnly;
 	config.writableFileNumbers = true;
 	config.writableReporting = GuestReportingSelection{INT32_MAX, {GuestStatSource::BackingObservation, 0, 0}};
+	if (!mounted) {
+		auto parent = directory("private/opt");
+		WritableObjectPins copied, refused;
+		auto copy = [&](WritableObjectPins& result) {
+			return copyDeclaredDevelopment(parent.fd(), "darling-ownership-contracts", config, expected, input, pins, result);
+		};
+		expected.payloadGeneration[0] ^= 1;
+		check(copy(refused) == -ESTALE && refused.empty(), "refuse changed receipt before creating a tree");
+		expected.payloadGeneration[0] ^= 1;
+		okay(copy(copied), "copy only checked payloads into new private backing");
+		check(copy(refused) == -EEXIST && refused.empty(), "cannot adopt an existing private tree");
+		pins.swap(copied);
+		root = directory(("private/" + subtree).c_str());
+		auto lower = directory("private"), catalog = directory("metadata");
+		okay(InstallationDeclarations::snapshotAt(lower.fd(), catalog.fd(), input), "bind independent backing snapshot");
+	}
 	auto user = credentials();
 	RecordedReference top, links, file, alias;
 	if (!resume) {
