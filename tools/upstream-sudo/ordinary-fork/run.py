@@ -165,10 +165,9 @@ def validate_indexed(boot, serial):
         expected.append('INDEXED_SYSTEM_TOOLS ' + phase)
         expected.append('INDEXED_SYSTEM_BUNDLES ' + phase)
         expected.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
-        expected.append('INDEXED_SYSTEM_PACKAGE ' + phase)
-        if phase == 'verify':
-            expected.extend(['INDEXED_SYSTEM_PACKAGE upgrade', 'INDEXED_SYSTEM_PACKAGE restore',
-                            'INDEXED_SYSTEM_PACKAGE remove'])
+        actions = (phase,) if phase == 'prepare' else (phase, 'upgrade', 'restore', 'remove')
+        for action in actions:
+            expected.extend(['INDEXED_RETAINED_CONFIG ' + action, 'INDEXED_SYSTEM_PACKAGE ' + action])
         expected.extend([f'PARENT_VIEW {phase} .*'] * len(views[phase]))
         expected.extend(f'OWNERSHIP_PERSISTENCE_RESULT case={case} phase={phase} checks=[1-9][0-9]* failures=0'
                         for case in INDEXED_CASES)
@@ -525,6 +524,7 @@ def main():
             report['system_package_disposable_target'] = '/opt/system-package'
             report['system_package_revisions'] = [1, 2, 1]
             report['system_package_removed'] = True
+            report['disposable_package_retained_local_configuration'] = True
             report['system_package_receipt_file_info'] = True
             report['indexed_mirror_retry'] = True
             report['fresh_overlay_leaf_preserved'] = True

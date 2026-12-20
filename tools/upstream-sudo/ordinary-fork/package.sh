@@ -10,14 +10,16 @@ case "$phase" in
     *) exit 64 ;;
 esac
 
-# Build from ordinary-user files and install only into fresh disposable targets.
+# Optional shared directory already present in the disposable target.
+shared_dir=
+# Build from ordinary-user files and install only into disposable targets.
 install_payload() (
     id=$1 target=$2 count=$3
     shift 3
     work="$d/$id"
     set -- "$@" revision
     count=$((count + 1))
-    if [ "$phase" = prepare ]; then
+    if [ "$phase" = prepare ] && [ -z "$shared_dir" ]; then
         mkdir "$target"
     fi
     if [ "$phase" = prepare ] || [ "$phase" = upgrade ]; then
@@ -55,6 +57,7 @@ install_payload() (
         /usr/bin/uninstaller "$id"
         for entry do
             [ "$entry" = bin ] && continue
+            [ "$entry" = "$shared_dir" ] && continue
             test ! -e "$target/$entry" && test ! -L "$target/$entry" ||
                 { echo "package: retained $entry"; exit 1; }
         done
@@ -71,26 +74,30 @@ if [ "${2-}" = system ]; then
     # No active configuration, injection libraries or privileged mode.
     id=org.darling.project.sudo-system-ordinary
     target=/opt/system-package
+    shared_dir=etc
     root="$d/$id/root"
     sample=/Volumes/SystemRoot/trial/system-policy.dist
+    test -f "$target/etc/sudoers" && test ! -L "$target/etc/sudoers" || exit 1
     set -- bin/cvtsudoers bin/sudoreplay sbin/visudo sbin/sudo_logsrvd sbin/sudo_sendlog \
         libexec/sudo/libsudo_util.0.dylib libexec/sudo/sudoers.so libexec/sudo/audit_json.so \
         libexec/sudo/group_file.so libexec/sudo/system_group.so
     if [ "$phase" = prepare ]; then
         mkdir "$d" "$d/$id" "$root"
         /bin/cp -R /opt/system-command "$root/bin"
-        mkdir "$root/sbin" "$root/libexec" "$root/libexec/sudo"
+        mkdir "$root/etc" "$root/sbin" "$root/libexec" "$root/libexec/sudo"
         for file do /bin/cp "/usr/$file" "$root/$file"; done
-        /bin/cat "$sample" >"$root/sudoers.dist"
+        /bin/cat "$sample" >"$root/etc/sudoers.dist"
     elif [ "$phase" = upgrade ]; then
         # Replace only the inert sample. Keep v1 archived for rollback.
-        printf '# revision 2\n' >"$root/sudoers.dist"
-        /bin/cat "$sample" >>"$root/sudoers.dist"
+        printf '# revision 2\n' >"$root/etc/sudoers.dist"
+        /bin/cat "$sample" >>"$root/etc/sudoers.dist"
     fi
     install_payload "$id" "$target" "$(($# + 3))" bin sbin libexec libexec/sudo \
-        bin/sudo bin/sudoedit sudoers.dist "$@"
+        bin/sudo bin/sudoedit etc etc/sudoers.dist "$@"
     # Check the receipt independently of the Linux backing file checks.
     receipt="$d/$id/file-info"
+    /usr/bin/pkgutil --file-info "$target/etc/sudoers" >"$receipt"
+    printf 'volume: /\npath: %s/etc/sudoers\n' "$target" | /usr/bin/cmp - "$receipt"
     /usr/bin/pkgutil --file-info "$target/bin/sudo" >"$receipt"
     /usr/bin/grep -Fx "path: $target/bin/sudo" "$receipt"
     if [ "$phase" != remove ]; then
@@ -100,12 +107,15 @@ if [ "${2-}" = system ]; then
         /usr/bin/pkgutil --file-info "$target/libexec/sudo/sudoers.so" >"$receipt"
         /usr/bin/grep -Fx "pkgid: $id" "$receipt"
         /usr/bin/grep -Fx "mode: 644" "$receipt"
+        /usr/bin/pkgutil --file-info "$target/etc/sudoers.dist" >"$receipt"
+        /usr/bin/grep -Fx "pkgid: $id" "$receipt"
+        /usr/bin/grep -Fx "pkg-version: $revision" "$receipt"
         if [ "$phase" = upgrade ]; then
-            /usr/bin/cmp "$root/sudoers.dist" "$target/sudoers.dist"
+            /usr/bin/cmp "$root/etc/sudoers.dist" "$target/etc/sudoers.dist"
         else
-            /usr/bin/cmp "$sample" "$target/sudoers.dist"
+            /usr/bin/cmp "$sample" "$target/etc/sudoers.dist"
         fi
-        "$target/sbin/visudo" -c -f "$target/sudoers.dist"
+        "$target/sbin/visudo" -c -f "$target/etc/sudoers.dist"
     else
         test "$(/usr/bin/wc -l <"$receipt")" -eq 2
     fi

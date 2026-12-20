@@ -21,10 +21,34 @@ check_command() (
             { cat "$log"; exit 1; }
     done
 )
+# This guest-created local file is outside the package BOM and active /etc.
+retained_configuration() (
+    target="$DPREFIX/opt/system-package"
+    file="$target/etc/sudoers"
+    for dir in "$target" "$target/etc"; do
+        test -d "$dir" && test ! -L "$dir" || exit 1
+    done
+    test -f "$file" && test ! -L "$file" || exit 1
+    test "$(stat -c '%u:%g:%a:%h' "$file")" = 1000:1000:440:1
+    printf '# Retain local configuration.\n' | cmp - "$file"
+    stat -c '%d:%i:%y:%z' "$file"
+)
 check_package() (
     action=$1
     target="$DPREFIX/opt/system-package"
+    if [ "$action" = prepare ]; then
+        guest /bin/sh -ec '
+            mkdir /opt/system-package /opt/system-package/etc
+            umask 337
+            set -C
+            echo "# Retain local configuration." >/opt/system-package/etc/sudoers
+        '
+        retained_configuration >"$HOME/retained-stat"
+    fi
     guest /bin/sh /Volumes/SystemRoot/trial/package.sh "$action" system
+    retained_configuration >"$HOME/current-stat"
+    cmp "$HOME/retained-stat" "$HOME/current-stat"
+    echo "INDEXED_RETAINED_CONFIG $action"
     cmp /usr/libexec/darling/usr/bin/sudo "$DPREFIX/usr/bin/sudo"
     if [ "$action" != remove ]; then
         for dir in . bin sbin libexec libexec/sudo; do
