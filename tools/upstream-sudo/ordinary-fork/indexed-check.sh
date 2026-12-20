@@ -8,6 +8,7 @@ guest() { /bin/sh /trial/run-contract.sh /usr/bin/darling "$@"; }
 stop() { /usr/bin/timeout -k 5 40 /usr/bin/darling shutdown </dev/null; }
 trap 'stop || :' EXIT
 guest /usr/bin/id
+guest /opt/ownership attached-stat
 for phase in prepare verify; do
     # Compare the same lower mode with and without a pre-existing mirror.
     # The strict ownership contract below still requires 0:0 on links.

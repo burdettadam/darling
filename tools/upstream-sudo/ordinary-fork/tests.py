@@ -143,7 +143,8 @@ entry_probe "$1" launch "$2" || exit $?
                                (case, phase))
         mount = ('38 2 0:30 / /trial/home/prefix/opt/darling-ownership-contracts rw,relatime '
                  '- overlay overlay rw,lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on')
-        complete = serial([*records[:4], mount, *records[4:], 'INDEXED_PROBES_DONE', 'INDEXED_DONE 0',
+        complete = serial([*records[:4], mount, 'INDEXED_ATTACHED_STAT', *records[4:],
+                           'INDEXED_PROBES_DONE', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0',
                            '[ 37.000] reboot: Power down'])
         views = validate_indexed(BOOT, complete)
         self.assertEqual(views['prepare'], {'links': [0, 0], 'control/links': [1000, 1000],
@@ -157,6 +158,8 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'INDEXED_MIRROR_READY\r\n' + mount.encode(),
                                          mount.encode() + b'\r\nINDEXED_MIRROR_READY'),
                         complete.replace(b'INDEXED_MIRROR_READY', b''),
+                        complete.replace(b'INDEXED_ATTACHED_STAT', b''),
+                        complete.replace(b'INDEXED_PRIVATE_BACKING', b''),
                         complete.replace(b'INDEXED_MIRROR_RETRIED', b''),
                         complete.replace(b'1000:1000:40750', b'0:0:40750'),
                         complete.replace(b'40750', b'40755', 1),

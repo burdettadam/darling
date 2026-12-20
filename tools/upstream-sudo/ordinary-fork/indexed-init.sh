@@ -65,8 +65,20 @@ test ! -e /mnt/upper/links
 test "$(stat -c '%u:%g:%a' /mnt/lo/control/links)" = 0:0:777
 test "$(stat -c '%u:%g:%a' /mnt/upper/control/links)" = 1000:1000:777
 echo INDEXED_MIRROR_READY
+# Private ext4 siblings outside the prefix and overlay. Supply only test data,
+# never a guest pathname, credential source or production filesystem.
+mkdir -m 0700 /mnt/stat-fixture
+mkdir -m 0700 /mnt/stat-fixture/data /mnt/stat-fixture/stage /mnt/stat-fixture/store
+printf 'fixture' >/mnt/stat-fixture/data/source
+chmod 0600 /mnt/stat-fixture/data/source
+ln /mnt/stat-fixture/data/source /mnt/stat-fixture/data/alias
+chown -R 1000:1000 /mnt/stat-fixture
 mount -t overlay overlay -o lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on,nfs_export=off,uuid=on,metacopy=off,redirect_dir=on,xino=on "$point"
 grep -F " $point " /proc/self/mountinfo
 /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs \
     env -i HOME=/trial/home USER=ubuntu LOGNAME=ubuntu PATH="$PATH" LC_ALL=C \
     /bin/sh /trial/indexed-check.sh </dev/null
+test "$(stat -c '%u:%g:%a:%h' /mnt/stat-fixture/data/source)" = 1000:1000:600:2
+test "$(stat -c '%u:%g:%a' /mnt/stat-fixture/data)" = 1000:1000:700
+printf 'fixture' | cmp - /mnt/stat-fixture/data/alias
+echo INDEXED_PRIVATE_BACKING
