@@ -25,3 +25,5 @@ sh "$here/tests/pbzx-probe.sh"
 PBZX_EXPERIMENTAL=1 sh "$root/src/libarchive-xar/payload-candidate/tests/payload-probe.sh"
 
 sh "$root/src/libarchive-xar/payload-candidate/tests/qualify-install.sh"
+
+sh "$here/xip-probe.sh"
