@@ -110,3 +110,46 @@ printf '%s\n' 'Defaults editor=/opt/ordinary-editor.sh' '# ordinary editor compl
 "$visudo" -c -f "$document" >"$out/recheck-second"
 grep -Fx "$document: parsed OK" "$out/recheck-second"
 echo FORK_VISUDO_LOCK_REEDIT
+
+# Explicit files only. The initrd supplies a root-owned, readable copy;
+# create an ordinary-owned copy with the configured mode and identical bytes.
+original=/Volumes/SystemRoot/trial/sudo-upstream/etc/sudoers
+copy="$scratch/ordinary.sudoers"
+(set -C; umask 0227; cat "$original" >"$copy")
+check_metadata() (
+    file=$1 metadata=$2 positive=$3 diagnostic=$4
+    test "$(/usr/bin/stat -f '%u:%g:%p' "$file")" = "$metadata"
+    "$visudo" -c "$positive" -f "$file" >"$out/metadata-ok" 2>&1 ||
+        { cat "$out/metadata-ok" >&2; exit 1; }
+    grep -qxF "$file: parsed OK" "$out/metadata-ok"
+    rc=0
+    "$visudo" -c -O -P -f "$file" >"$out/metadata-rejected" 2>&1 || rc=$?
+    if [ "$rc" != 1 ] || [ "$(grep -F "$file:" "$out/metadata-rejected")" != "$file: $diagnostic" ]; then
+        cat "$out/metadata-rejected" >&2
+        exit 1
+    fi
+)
+check_metadata "$copy" 1000:1000:100440 -P 'wrong owner (uid, gid) should be (0, 0)'
+echo FORK_VISUDO_WRONG_OWNER
+check_metadata "$original" 0:0:100644 -O 'bad permissions, should be mode 0440'
+/usr/bin/cmp "$original" "$copy"
+echo FORK_VISUDO_WRONG_MODE
+
+# Upstream's parser reads stdin and never runs the requested command.
+match_rule() (
+    arg=$1 expected=$2 decision=$3
+    rc=0
+    printf '%s\n' 'ubuntu ALL=(ubuntu:ubuntu) /usr/bin/id -u, !/usr/bin/id -g' |
+        /Volumes/SystemRoot/trial/testsudoers -u ubuntu -g ubuntu ubuntu /usr/bin/id "$arg" \
+            >"$out/match" 2>&1 || rc=$?
+    if [ "$rc" != "$expected" ] || ! grep -qxF 'Parses OK' "$out/match" ||
+        ! grep -qxF 'Password required' "$out/match" ||
+        [ "$(grep '^Command ' "$out/match")" != "Command $decision" ]; then
+        cat "$out/match" >&2
+        exit 1
+    fi
+    echo "FORK_TESTSUDOERS_$decision"
+)
+match_rule -u 0 allowed
+match_rule -g 3 denied
+match_rule -G 2 unmatched

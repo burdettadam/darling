@@ -85,6 +85,14 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         --prefix "$DARLING_PREFIX" --darling-commit "$GITHUB_SHA" \
         --sudo-commit d1b48c651cec19fe37d1f0d3299d2283fb0f88e4 >"$INPUT_MANIFEST"
     "$recipe/build-and-stage.sh" >>"$work/build.log" 2>&1
+    # Upstream's parser test is a VM probe only, never a package member.
+    (
+        cd "$BUILD_DIR/plugins/sudoers"
+        make -j4 testsudoers
+        /bin/sh "$BUILD_DIR/libtool" --mode=install /usr/bin/install -m 0755 testsudoers "$work/testsudoers"
+        "$SIGNER" "$work/testsudoers"
+        test -z "$(git -C "$SUDO_SRC" status --porcelain)"
+    ) >>"$work/build.log" 2>&1
     "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/ownership-persistence/ownership-persistence.c" \
         "$recipe/policy/legacy-stat.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/ownership"
