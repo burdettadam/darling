@@ -20,7 +20,7 @@ jobs:
     environment: ci-approval
     timeout-minutes: 240
     env:
-      CMAKE_BUILD_PARALLEL_LEVEL: 3
+      CMAKE_BUILD_PARALLEL_LEVEL: 2
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -75,7 +75,7 @@ jobs:
         run: |
           set -euo pipefail
           cmake -S . -B "$RUNNER_TEMP/build" -G Ninja -DCMAKE_INSTALL_PREFIX=/usr \
-            -DCOMPONENTS=cli,gui_frameworks,gui_stubs,cli_dev_gui_stubs,jsc -DDARLING_ARCHS=x86_64 -DSWIFT_TOOLCHAIN=OFF \
+            -DCOMPONENTS=stock,jsc -DDARLING_ARCHS=x86_64 -DSWIFT_TOOLCHAIN=OFF \
             -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON -DDARLING_XAR_SOURCE="$RUNNER_TEMP/upstream" \
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
           python3 - "$RUNNER_TEMP/build/compile_commands.json" <<'PY'
@@ -96,7 +96,17 @@ jobs:
         id: runtime
         run: |
           set -euo pipefail
-          cmake --build "$RUNNER_TEMP/build" --parallel 4 >"$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
+          # Nested WebKit builds can finish thousands of lines after an unrelated failure.
+          log="$RUNNER_TEMP/build.log"
+          if ! cmake --build "$RUNNER_TEMP/build" --parallel 4 >"$log" 2>&1; then
+            grep -m 10 -A20 -E 'FAILED:|fatal error:|error:|No space left|Killed|undefined symbol' "$log" | cut -c1-600 || true
+            df -h "$RUNNER_TEMP"
+            # A serial retry also isolates parallel build ordering or memory failures.
+            cmake --build "$RUNNER_TEMP/build" --parallel 1 >"$RUNNER_TEMP/retry.log" 2>&1 || {
+              tail -80 "$RUNNER_TEMP/retry.log" | cut -c1-600
+              exit 1
+            }
+          fi
           sudo -n cmake --install "$RUNNER_TEMP/build" >"$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
           test -x /usr/libexec/darling/usr/bin/installer
           test -x /usr/libexec/darling/System/Library/CoreServices/Installer.app/Contents/MacOS/Installer

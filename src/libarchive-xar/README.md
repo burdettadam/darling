@@ -2,8 +2,8 @@
 
 The opt-in build compiles libarchive 3.8.11 with a small mode-presence
 patch, guest Expat and zlib. It provides a Mach-O format probe, a Reader
-test and an optional backend for the standard CLI installer. The SDK,
-installed libarchive.2.dylib and GUI stay unchanged. These checks cover package reading and
+test and a shared backend selection for the CLI and Installer.app.
+The SDK and installed libarchive.2.dylib stay unchanged. These checks cover package reading and
 installation. Dylib compatibility and package trust remain separate work.
 
 Use a configured Darling build with the system and CLI components, guest
@@ -68,10 +68,13 @@ The fixture limit belongs only to this test. Large payloads need a bounded
 reader that supports backward reads without keeping the full member in RAM.
 No installer backend or package acceptance rules change here.
 
-## Standard CLI installer
+## Standard installer targets
 
-The source path alone enables the probes. To switch the CLI in the same
-build tree, configure the option explicitly and rebuild the normal target.
+On a fresh source build with the installer target, supplying
+`DARLING_XAR_SOURCE` selects libarchive for both installer front ends.
+Without the source path, a fresh build uses the original XAR reader and
+does not fetch an additional dependency. CMake retains the choice in an
+existing build tree. Select the backend explicitly when changing that tree.
 
 ```sh
 cmake -S . -B build -DDARLING_INSTALLER_LIBARCHIVE=ON
@@ -80,14 +83,14 @@ python3 src/libarchive-xar/package.py build
 head -c 1200000 build/large.pkg > build/cut.pkg
 ```
 
-The option defaults to OFF. When enabled it requires a source-built CLI
-and the pinned checkout above. The existing installer target replaces
-XARArchive.cpp with the adapter and pinned sources. Existing install rules
-provide /usr/bin/installer, /usr/sbin/installer and /usr/bin/pkgutil.
-Receipts use /private/var/db/receipts in a fresh guest prefix. To revert,
-set DARLING_INSTALLER_LIBARCHIVE to OFF, rebuild and reinstall the CLI.
-Do not remove the legacy translation unit from the installer submodule
-while the default build and GUI still use it.
+For GUI builds also build the InstallerApp target. The normal targets
+replace XARArchive.cpp with the adapter and pinned sources. Install rules
+provide /usr/bin/installer, /usr/sbin/installer, /usr/bin/pkgutil and, with
+GUI support, /System/Library/CoreServices/Installer.app. Receipts use
+/private/var/db/receipts in the guest. For rollback, explicitly set
+`-DDARLING_INSTALLER_LIBARCHIVE=OFF`, rebuild and reinstall. Keep the
+legacy translation unit in the installer submodule for rollback and
+builds without the pinned source.
 
 Each lookup opens an independent libarchive cursor over the source Reader.
 A 64 KiB input buffer and contiguous data blocks feed a temporary file for
@@ -117,8 +120,13 @@ The fork workflow builds fixtures on Linux with bsdtar from libarchive-tools.
 It runs the unchanged `tests/installer.sh` in a separate guest prefix.
 `run-suite.sh` checks that both aliases resolve to the installed binary.
 The suite uses the installed commands and normal guest receipt database.
-The suite chooses the appropriate Distribution checks for the JavaScriptCore
-availability it observes. The CLI build alone cannot qualify both paths.
+The suite selects its Distribution tests according to JavaScriptCore
+availability. The expanded workflow requires JavaScriptCore to be detected
+and verifies a JavaScript choice is actually evaluated. The GUI check
+drives the installed application with the existing installer-ui.sh test
+on a dedicated Xvfb display. It runs in a separate guest prefix with an
+isolated window manager. The test sends keystrokes and must never run
+against a shared display.
 
 ## Isolated sudo package delivery
 
