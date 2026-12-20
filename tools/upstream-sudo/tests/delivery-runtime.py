@@ -89,7 +89,20 @@ class ResultsControls(unittest.TestCase):
         manifests = {}
         for prefix in ('fresh', 'existing'):
             # Deliberately synthetic metadata, never an account installation.
-            manifests[prefix] = {'files': [{'path': 'private/etc/passwd', 'mode': '0644', 'guest_uid': 0, 'guest_gid': 0}]}
+            user = 'darling-sudo-test-auth'
+            accounts = {'valid': user, 'locked': user + '-locked', 'denied_shell': user + '-shell',
+                        'unknown': user + '-unknown'}
+            entries = [{'path': path, 'mode': mode, 'guest_uid': 0, 'guest_gid': 0} for path, mode in (
+                ('private/etc/passwd', '0644'), ('private/etc/master.passwd', '0600'),
+                ('private/etc/group', '0644'), ('private/etc/pam.d/darling-sudo-test', '0644'),
+                ('opt/darling-pam-contracts/correct-password', '0600'),
+                ('opt/darling-pam-contracts/wrong-password', '0600'))]
+            for offset, role in enumerate(('valid', 'locked', 'denied_shell')):
+                entries.append({'path': 'Users/' + accounts[role], 'kind': 'directory', 'mode': '0700',
+                                'guest_uid': 60010 + offset, 'guest_gid': 60020})
+            manifests[prefix] = {'first_uid': 60010, 'gid': 60020, 'unknown_uid': 60013, 'accounts': accounts,
+                                 'include_sudo_service': False, 'files': entries}
+            self.manifest = manifests[prefix]
             write(self.work, 'delivery-runtime/prefixes/' + prefix + '/account-stage/manifest.json', manifests[prefix])
         self.events = []
 
@@ -243,12 +256,25 @@ class ResultsControls(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.produce()
 
+    def test_delivery_requires_the_requested_guest_account_metadata(self):
+        for index, field, value in ((0, 'guest_uid', 1001), (-1, 'guest_gid', 1001), (1, 'mode', '0644')):
+            with self.subTest(index=index, field=field):
+                item = self.manifest['files'][index]
+                old, item[field] = item[field], value
+                with self.assertRaises(ValueError):
+                    producer.metadata_expectations(self.manifest, self.inventory)
+                item[field] = old
+        self.manifest['files'].pop()
+        with self.assertRaises(ValueError):
+            producer.metadata_expectations(self.manifest, self.inventory)
+
     def test_guest_sudo_configuration_is_in_required_metadata(self):
-        paths, unused = producer.metadata_expectations({'files': []}, self.inventory)
+        paths, unused = producer.metadata_expectations(self.manifest, self.inventory)
         self.assertIn('/etc/sudo.conf', paths)
 
     def test_policy_directory_requires_guest_ownership_even_with_matching_mode(self):
-        paths, rows = producer.metadata_expectations({'files': []}, self.inventory)
+        paths, rows = producer.metadata_expectations(self.manifest, self.inventory)
+        self.assertEqual(rows.splitlines()[paths.index('/usr/bin/sudo')], '0:0:104755')
         index = paths.index('/etc/sudoers.d')
         self.assertEqual(rows.splitlines()[index], '0:0:40750')
         path = self.work / 'delivery-runtime/existing/results/base-metadata.txt'
@@ -264,10 +290,11 @@ class ResultsControls(unittest.TestCase):
         original = path.read_bytes()
         first, second, rest = original.split(b'\n', 2)
         self.assertEqual(first, b'0:0:100644')
-        self.assertEqual(second, b'0:0:104755')
+        self.assertEqual(second, b'0:0:100600')
+        sudo_row = original.splitlines().index(b'0:0:104755') + 1
         for data, reason in (
                 (b'1000:1000:100644\n' + second + b'\n' + rest, 'stat row 1 differs in UID, GID'),
-                (first + b'\n0:0:100755\n' + rest, 'stat row 2 differs in mode'),
+                (original.replace(b'0:0:104755\n', b'0:0:100755\n', 1), f'stat row {sudo_row} differs in mode'),
                 (rest, f'expected {len(original.splitlines())} stat rows, received {len(rest.splitlines())}'),
                 (original[:-1], 'stat output lacks its final newline'),
                 (b'private\xff\x00\n' + second + b'\n' + rest, 'malformed stat row 1'),

@@ -17,6 +17,7 @@ import xml.etree.ElementTree as ET
 RECIPE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RECIPE))
 import acceptance
+import pam_fixture_metadata
 
 SYSTEM_IMAGES = ('/usr/bin/sudo', '/usr/sbin/visudo', '/usr/libexec/sudo/sudoers.so')
 HELPER_MODES = {'/opt/darling-sudo-policy/command': 0o755,
@@ -38,10 +39,7 @@ def state_token(source, run_id, prefix):
 
 
 def metadata_expectations(manifest, inventory):
-    entries = []
-    for item in manifest['files']:
-        kind = stat.S_IFDIR if item.get('kind') == 'directory' else stat.S_IFREG
-        entries.append(('/' + item['path'], item['guest_uid'], item['guest_gid'], kind | int(item['mode'], 8)))
+    entries = pam_fixture_metadata.guest_rows(manifest, include_sudo_service=False)
     for name in (*SYSTEM_IMAGES, '/etc/sudo.conf', *inventory['pam_services']):
         entries.append((name, 0, 0, stat.S_IFREG | inventory['files'][name[1:]]['mode']))
     entries.append(('/etc/sudoers', 0, 0, stat.S_IFREG | 0o440))

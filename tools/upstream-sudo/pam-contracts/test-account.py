@@ -6,7 +6,11 @@ import ctypes.util
 import importlib.util
 import json
 import os
+import sys
 import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pam_fixture_metadata import guest_rows
 
 
 def main():
@@ -67,6 +71,17 @@ def main():
 
         alias_output = work / "stage-with-sudo"
         alias = module.prepare(prefix, alias_output, "darling-sudo-test-auth", 60010, 60020, include_sudo_service=True)
+        for manifest, isolated in ((receipt, False), (alias, True)):
+            rows = guest_rows(manifest, include_sudo_service=isolated)
+            assert [row[0] for row in rows] == ["/" + entry["path"] for entry in manifest["files"]]
+            assert ("/Users/darling-sudo-test-auth-shell", 60012, 60020, 0o40700) in rows
+            assert (("/private/etc/pam.d/sudo", 0, 0, 0o100644) in rows) == isolated
+            try:
+                guest_rows(manifest, include_sudo_service=not isolated)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("Guest metadata accepted the other runner's PAM layout")
         assert alias["include_sudo_service"] and "private/etc/pam.d/sudo" in alias["must_be_absent"]
         assert (alias_output / "stage/private/etc/pam.d/sudo").read_text() == module.SERVICE
         assert not (stage / "private/etc/pam.d/sudo").exists()

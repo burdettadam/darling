@@ -280,18 +280,19 @@ start_guest direct
 # before any PAM result is allowed to qualify these account fixtures.
 pam_metadata_status=$pam_stage_status
 if (( pam_metadata_status == 0 )); then
-    python3 - "$work/account-stage/manifest.json" "$work/results" <<'PY'
+    python3 -IB - "$work/account-stage/manifest.json" "$work/results" "$recipe" <<'PY'
 import json
 from pathlib import Path
 import stat
 import sys
+sys.path.insert(0, sys.argv[3])
+from pam_fixture_metadata import guest_rows
 manifest = json.loads(Path(sys.argv[1]).read_text())
 results = Path(sys.argv[2])
 paths, expected = [], []
-for entry in manifest['files']:
-    paths.append('/' + entry['path'])
-    kind = stat.S_IFDIR if entry.get('kind') == 'directory' else stat.S_IFREG
-    expected.append(f"{entry['guest_uid']}:{entry['guest_gid']}:{kind | int(entry['mode'], 8):o}")
+for path, uid, gid, mode in guest_rows(manifest, include_sudo_service=True):
+    paths.append(path)
+    expected.append(f"{uid}:{gid}:{mode:o}")
 paths.append('/opt/sudo-upstream/etc/sudo.conf')
 expected.append(f"0:0:{stat.S_IFREG | 0o644:o}")
 (results / 'pam-metadata-paths.txt').write_text('\n'.join(paths) + '\n')

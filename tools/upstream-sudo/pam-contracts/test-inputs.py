@@ -253,8 +253,8 @@ class Inputs(unittest.TestCase):
         output = work / "results"
         output.mkdir(parents=True)
         script = embedded_python(RECIPE / "run-direct-contracts.sh",
-            'python3 - "$work/account-stage/manifest.json" "$work/results" <<\'PY\'\n')
-        result = subprocess.run([sys.executable, "-", str(self.stage / "manifest.json"), str(output)],
+            'python3 -IB - "$work/account-stage/manifest.json" "$work/results" "$recipe" <<\'PY\'\n')
+        result = subprocess.run([sys.executable, "-", str(self.stage / "manifest.json"), str(output), str(RECIPE)],
             input=script, capture_output=True, text=True, timeout=10)
         self.assertEqual(result.returncode, 0, result.stderr)
         paths = (output / "pam-metadata-paths.txt").read_text().splitlines()
