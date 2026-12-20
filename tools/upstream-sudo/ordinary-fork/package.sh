@@ -89,13 +89,25 @@ if [ "${2-}" = system ]; then
     fi
     install_payload "$id" "$target" "$(($# + 3))" bin sbin libexec libexec/sudo \
         bin/sudo bin/sudoedit sudoers.dist "$@"
+    # Check the receipt independently of the Linux backing file checks.
+    receipt="$d/$id/file-info"
+    /usr/bin/pkgutil --file-info "$target/bin/sudo" >"$receipt"
+    /usr/bin/grep -Fx "path: $target/bin/sudo" "$receipt"
     if [ "$phase" != remove ]; then
+        for field in "pkgid: $id" "pkg-version: $revision" "uid: 1000" "gid: 1000" "mode: 755"; do
+            /usr/bin/grep -Fx "$field" "$receipt"
+        done
+        /usr/bin/pkgutil --file-info "$target/libexec/sudo/sudoers.so" >"$receipt"
+        /usr/bin/grep -Fx "pkgid: $id" "$receipt"
+        /usr/bin/grep -Fx "mode: 644" "$receipt"
         if [ "$phase" = upgrade ]; then
             /usr/bin/cmp "$root/sudoers.dist" "$target/sudoers.dist"
         else
             /usr/bin/cmp "$sample" "$target/sudoers.dist"
         fi
         "$target/sbin/visudo" -c -f "$target/sudoers.dist"
+    else
+        test "$(/usr/bin/wc -l <"$receipt")" -eq 2
     fi
     exit 0
 fi

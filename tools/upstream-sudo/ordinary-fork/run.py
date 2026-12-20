@@ -483,6 +483,7 @@ def main():
             report['system_package_disposable_target'] = '/opt/system-package'
             report['system_package_revisions'] = [1, 2, 1]
             report['system_package_removed'] = True
+            report['system_package_receipt_file_info'] = True
             report['indexed_mirror_retry'] = True
             report['fresh_overlay_leaf_preserved'] = True
             report['resumed_overlay_leaf_preserved'] = True
