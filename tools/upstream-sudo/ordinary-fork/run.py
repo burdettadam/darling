@@ -264,6 +264,8 @@ def main():
         if indexed == 'true':
             report['indexed_initrd_sha256'] = stage_indexed(work, commands)
             indexed_serial = work / 'indexed-serial.log'
+            commands.run('refresh hosted KVM access before indexed guest',
+                         ['/bin/bash', HERE.parent / 'ci-kvm-ready.sh'], 30)
             indexed_boot, _, _ = commands.run('boot indexed ordinary CLI guest',
                 ['/usr/bin/qemu-system-x86_64', '-machine', 'q35,accel=kvm', '-cpu', 'host',
                  '-smp', '2', '-m', '2560', '-kernel', kernel, '-initrd', work / 'indexed-initrd',
@@ -271,10 +273,11 @@ def main():
                  '-nic', 'none', '-nodefaults', '-display', 'none', '-monitor', 'none',
                  '-serial', 'file:' + str(indexed_serial), '-no-reboot'],
                 360, allowed=None, watched=((indexed_serial, vm.shared.MAX_SERIAL),))
-            indexed_raw = vm.read_file(indexed_serial, vm.shared.MAX_SERIAL)
-            report.update(indexed_serial_sha256=vm.sha256(indexed_raw),
-                          indexed_qemu_exit_code=indexed_boot['exit_code'],
+            report.update(indexed_qemu_exit_code=indexed_boot['exit_code'],
                           indexed_qemu_process_reaped=indexed_boot['process_reaped'])
+            require(indexed_serial.is_file(), 'indexed QEMU failed before creating serial output')
+            indexed_raw = vm.read_file(indexed_serial, vm.shared.MAX_SERIAL)
+            report['indexed_serial_sha256'] = vm.sha256(indexed_raw)
             validate_indexed(indexed_boot, indexed_raw)
             report['indexed_ownership_prepare_verify'] = True
         report.update(status='passed', shutdown=True)
