@@ -29,6 +29,47 @@ def serial(rows):
 
 
 class ForkTest(unittest.TestCase):
+    def test_xar_and_fork_require_the_same_complete_signed_package(self):
+        xar = runpy.run_path(str(HERE.parents[2] / 'src/libarchive-xar/sudo-stage.py'))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            tree = root / 'installed-stage'
+            package = tree / 'opt/sudo-upstream'
+            (package / 'bin').mkdir(parents=True)
+            receipt = root / 'sudo-build/signing-manifest.json'
+            receipt.parent.mkdir()
+            images = []
+            for name in ['sudo', *map(str, range(12))]:
+                path = package / 'bin' / name
+                data = b'\xcf\xfa\xed\xfe' + name.encode()
+                path.write_bytes(data)
+                images.append({'path': path.relative_to(tree).as_posix(),
+                               'sha256': hashlib.sha256(data).hexdigest()})
+            (package / 'bin/sudoedit').symlink_to('sudo')
+
+            def check(entries, valid=False):
+                receipt.write_text(json.dumps({'images': entries}))
+                for verify in (lambda: api['verify_signed_package'](package, receipt),
+                               lambda: xar['check_images'](root, tree, xar['inventory'](tree))):
+                    if valid:
+                        self.assertEqual(verify(), 13)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'signed sudo build'):
+                            verify()
+
+            check(images, valid=True)
+            check(images[:-1])
+            check(images[:-1] + [images[0]])
+            last = tree / images[-1]['path']
+            original = last.read_bytes()
+            last.unlink()
+            check(images[:-1])
+            last.write_bytes(original + b'changed')
+            check(images)
+            last.write_bytes(original)
+            (package / 'bin/sudo').rename(package / 'bin/other')
+            check([dict(images[0], path='opt/sudo-upstream/bin/other'), *images[1:]])
+
     def test_entry_probe_preserves_launcher_failure_after_output(self):
         source = (HERE / 'prefix.sh').read_text()
         probe = source[source.index('entry_probe() ('):source.index('\n)', source.index('entry_probe() (')) + 2]

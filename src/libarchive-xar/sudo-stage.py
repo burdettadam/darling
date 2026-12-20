@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import plistlib
+import runpy
 import shutil
 import stat
 import subprocess
@@ -10,6 +11,8 @@ import sys
 from pathlib import Path
 
 IDENTIFIER = "org.darling.test.xarsudostage"
+TOOLS = Path(__file__).resolve().parents[2] / 'tools/upstream-sudo'
+verify_signed_images = runpy.run_path(str(TOOLS / 'signed_package.py'))['verify_signed_images']
 
 
 def inventory(root):
@@ -28,15 +31,16 @@ def inventory(root):
     return result
 
 
-def check_images(root, files):
+def check_images(root, tree, files):
     manifest = json.loads((root / 'sudo-build/signing-manifest.json').read_text())
-    images = {image['path']: image['sha256'] for image in manifest['images']}
-    if 'opt/sudo-upstream/bin/sudo' not in images:
-        raise ValueError('Missing staged sudo image')
-    for name, digest in images.items():
-        if files[name][0] != 'file' or files[name][2] != digest:
-            raise ValueError(f"Staged Mach-O mismatch: {name}")
-    return len(images)
+
+    def digest(path):
+        entry = files[path.relative_to(tree).as_posix()]
+        if entry[0] != 'file':
+            raise ValueError(f"Expected regular staged image: {path}")
+        return entry[2]
+
+    return verify_signed_images(tree / 'opt/sudo-upstream', manifest['images'], digest)
 
 
 def build(root):
@@ -49,7 +53,7 @@ def build(root):
         if stat.S_ISREG(mode):
             path.chmod(mode & 0o777)
     files = inventory(tree)
-    check_images(root, files)
+    check_images(root, tree, files)
     package = root / 'package'
     package.mkdir()
     subprocess.run(['bsdtar', '--format', 'odc', '-czf', package / 'Payload',
@@ -69,7 +73,7 @@ def verify(root):
     differences = sorted(k for k in expected.keys() | actual.keys() if expected.get(k) != actual.get(k))
     if differences:
         raise ValueError(f"Installed paths, file modes, contents or link targets differ: {differences[:12]}")
-    count = check_images(root, actual)
+    count = check_images(root, root / 'installed-stage', actual)
     receipt = plistlib.loads((root / 'sudo-stage.plist').read_bytes())
     if (receipt.get('PackageIdentifier'), receipt.get('PackageVersion'), receipt.get('PackageFileName')) != (
             IDENTIFIER, '1.0', 'sudo-stage.pkg'):

@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 
 HERE = Path(__file__).resolve().parent
@@ -12,6 +13,7 @@ spec = importlib.util.spec_from_file_location('fork_vm', HERE.parent / 'composef
 vm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(vm)
 require = vm.require
+verify_signed_images = runpy.run_path(str(HERE.parent / 'signed_package.py'))['verify_signed_images']
 
 
 IPC_CASES = ('payload-trailers-timeouts', 'cross-process', 'port-sets', 'out-of-line')
@@ -114,16 +116,7 @@ def validate(boot, serial, images, *, prefix=False):
 def verify_signed_package(package, receipt):
     """Require the exact signed build in the isolated package before boot."""
     images = json.loads(vm.read_file(receipt))['images']
-    actual = {}
-    for path in package.rglob('*'):
-        if path.is_symlink() or not path.is_file():
-            continue
-        with path.open('rb') as stream:
-            if stream.read(4) == b'\xcf\xfa\xed\xfe':
-                actual['opt/sudo-upstream/' + path.relative_to(package).as_posix()] = vm.file_digest(path)
-    require(len(images) == len(actual) == 13 and
-            actual == {image['path']: image['sha256'] for image in images},
-            'isolated package differs from the signed sudo build')
+    return verify_signed_images(package, images, vm.file_digest)
 
 
 def parent_views(serial):
