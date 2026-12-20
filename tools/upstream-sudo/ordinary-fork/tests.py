@@ -206,7 +206,7 @@ entry_probe "$1" launch "$2" || exit $?
                                           indexed_serial_sha256=hashlib.sha256(raw).hexdigest()))
 
     def test_indexed_guest_requires_mount_and_both_phases(self):
-        records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_WARM_STOPPED',
+        records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_RUNTIME_INITIAL', 'INDEXED_WARM_STOPPED',
                    'INDEXED_MIRROR_RETRIED', 'INDEXED_OVERLAY_RESUMED', 'INDEXED_MIRROR_READY']
         for phase in ('prepare', 'verify'):
             if phase == 'verify':
@@ -228,8 +228,8 @@ entry_probe "$1" launch "$2" || exit $?
                                (case, phase))
         mount = ('38 2 0:30 / /trial/home/prefix/opt/darling-ownership-contracts rw,relatime '
                  '- overlay overlay rw,lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on')
-        complete = serial([*records[:5], mount, 'INDEXED_ATTACHED_STAT', *records[5:],
-                           'INDEXED_PROBES_DONE', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0',
+        complete = serial([*records[:6], mount, 'INDEXED_ATTACHED_STAT', *records[6:],
+                           'INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0',
                            '[ 37.000] reboot: Power down'])
         views = validate_indexed(BOOT, complete)
         self.assertEqual(views['prepare'], {'links': [0, 0], 'control/links': [1000, 1000],
@@ -256,6 +256,8 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE restore', b'INDEXED_SYSTEM_PACKAGE upgrade'),
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE verify', b''),
                         complete.replace(b'INDEXED_SYSTEM_PACKAGE remove', b''),
+                        complete.replace(b'INDEXED_RUNTIME_INITIAL', b''),
+                        complete.replace(b'INDEXED_RUNTIME_FINAL', b''),
                         complete.replace(b'INDEXED_SYSTEM_XAR_REFUSAL verify', b'INDEXED_SYSTEM_XAR_REFUSAL prepare'),
                         complete.replace(b'INDEXED_FRESH_PARENT', b''),
                         complete.replace(b'0:0:40777 /opt/darling-ownership-contracts/fresh/links',

@@ -154,7 +154,7 @@ def validate_indexed(boot, serial):
     lines = serial.decode('utf-8').splitlines()
     views = parent_views(serial)
     markers = [line for line in lines if line.startswith(('INDEXED_', 'OWNERSHIP_PERSISTENCE_RESULT', 'PARENT_VIEW'))]
-    expected = [re.escape('INDEXED_BOOT ' + vm.RELEASE), 'INDEXED_WARM_STOPPED',
+    expected = [re.escape('INDEXED_BOOT ' + vm.RELEASE), 'INDEXED_RUNTIME_INITIAL', 'INDEXED_WARM_STOPPED',
                 'INDEXED_MIRROR_RETRIED', 'INDEXED_OVERLAY_RESUMED', 'INDEXED_MIRROR_READY', 'INDEXED_ATTACHED_STAT']
     for phase in ('prepare', 'verify'):
         if phase == 'verify':
@@ -169,7 +169,7 @@ def validate_indexed(boot, serial):
         expected.extend([f'PARENT_VIEW {phase} .*'] * len(views[phase]))
         expected.extend(f'OWNERSHIP_PERSISTENCE_RESULT case={case} phase={phase} checks=[1-9][0-9]* failures=0'
                         for case in INDEXED_CASES)
-    expected.extend(['INDEXED_PROBES_DONE', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
+    expected.extend(['INDEXED_RUNTIME_FINAL', 'INDEXED_PROBES_DONE', 'INDEXED_FRESH_PARENT', 'INDEXED_RESUMED_PARENT', 'INDEXED_POLICY_BACKING',
                      'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0'])
     require(len(markers) == len(expected), 'missing or repeated indexed guest markers')
     for line, pattern in zip(markers, expected):
@@ -253,14 +253,30 @@ def stage_system_command(work, files):
     return command['sha256']
 
 
-def install_system_tools(work):
-    # Only the ordinary tools from the inspected system build may enter
-    # the disposable lower tree. Leave the shim and all active policy alone.
+def delivery_api():
     sys.path.insert(0, str(HERE.parent))
     try:
         import delivery
     finally:
         sys.path.pop(0)
+    return delivery
+
+
+def stage_copied_runtime(work):
+    receipt = json.loads((work / 'system-inventory.json').read_bytes())
+    require(receipt['dependencies'] and receipt['startup_dependencies'], 'missing runtime groups')
+    manifest = delivery_api().copied_runtime_manifest(receipt, work / 'stage/usr/libexec/darling')
+    target = work / 'stage/trial/copied-runtime.tsv'
+    with target.open('x', encoding='utf-8') as out:
+        out.write(manifest)
+    kinds = [line.partition('\t')[0] for line in manifest.splitlines()]
+    return dict(sha256=vm.file_digest(target), files=kinds.count('file'), links=kinds.count('link'))
+
+
+def install_system_tools(work):
+    # Only the ordinary tools from the inspected system build may enter
+    # the disposable lower tree. Leave the shim and all active policy alone.
+    delivery = delivery_api()
     source = work / 'sudo-system-stage'
     root = work / 'stage/usr/libexec/darling'
     receipt = json.loads((work / 'system-inventory.json').read_bytes())
@@ -438,6 +454,7 @@ def main():
                           visudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/sbin/visudo'))
         if indexed == 'true':
             report['system_tool_inputs'], report['system_command_sha256'] = install_system_tools(work)
+            runtime_inputs = stage_copied_runtime(work)
             report['system_inventory_sha256'] = vm.file_digest(work / 'system-inventory.json')
             report['system_rehearsal_sha256'] = vm.file_digest(work / 'system-rehearsal.json')
             report['indexed_initrd_sha256'] = stage_indexed(work, commands)
@@ -459,6 +476,7 @@ def main():
             indexed_raw = vm.read_file(indexed_serial, vm.shared.MAX_SERIAL)
             report['indexed_serial_sha256'] = vm.sha256(indexed_raw)
             report['indexed_parent_views'] = validate_indexed(indexed_boot, indexed_raw)
+            report['stopped_prefix_runtime_before_and_after'] = runtime_inputs
             report['system_tools_after_restart'] = True
             report['system_bundle_abi_after_restart'] = True
             report['system_xar_command_refusal_after_restart'] = True

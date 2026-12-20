@@ -115,4 +115,6 @@ for phase in prepare verify; do
     stop
 done
 trap - EXIT
+/bin/sh /trial/copied-runtime.sh
+echo INDEXED_RUNTIME_FINAL
 echo INDEXED_PROBES_DONE

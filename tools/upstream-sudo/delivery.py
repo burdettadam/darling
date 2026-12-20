@@ -85,7 +85,7 @@ def staged_directory_errors(files):
             yield 'Unexpected staged state: /' + name
 
 
-def resolve_in_root(root, name):
+def resolve_in_root(root, name, *, aliases=None):
     """Resolve one tree component by component, never host absolute symlinks."""
     if not name.startswith('/'):
         raise ValueError(f'Guest dependency is not absolute: {name}')
@@ -110,6 +110,8 @@ def resolve_in_root(root, name):
             if links > 40:
                 raise ValueError(f'Guest symlink loop: {name}')
             target = os.readlink(path)
+            if aliases is not None:
+                aliases['/' + str(relative)] = target
             if target.startswith('/'):
                 resolved = []
             pending = target.split('/') + pending
@@ -551,8 +553,8 @@ def inspect_startup(runtime):
             'replacement_qualified': False, 'dependencies': dependencies, 'blockers': blockers}
 
 
-def check_copied_runtime(receipt, root, installed):
-    """Compare a stopped NonRoot prefix against the installed runtime inputs."""
+def copied_runtime_inputs(receipt):
+    """Collect the installed inputs shared by host and stopped VM checks."""
     expected = {}
     blockers = receipt['blockers']
     for group in ('dependencies', 'startup_dependencies'):
@@ -563,6 +565,39 @@ def check_copied_runtime(receipt, root, installed):
                 expected[name] = item
     if receipt['shellspawn_plist']:
         expected[SHELLSPAWN_PLIST] = receipt['shellspawn_plist']
+    return expected
+
+
+def copied_runtime_manifest(receipt, installed):
+    """Describe the resolved runtime for the ordinary VM, which has no Python."""
+    expected = copied_runtime_inputs(receipt)
+    if receipt['blockers'] or not receipt['shellspawn_plist'] or not set(STARTUP_LIBRARIES) <= expected.keys():
+        raise ValueError('Incomplete copied runtime inventory')
+    aliases, files = {}, {}
+    for name, item in sorted(expected.items()):
+        path, resolved = resolve_in_root(installed, name, aliases=aliases)
+        mode = stat.S_IMODE(path.stat().st_mode)
+        if resolved != item['path'] or digest(path) != item['sha256']:
+            raise ValueError('Installed runtime changed: ' + name)
+        if mode & 0o6000 or (name in STARTUP_LIBRARIES and not mode & 0o111):
+            raise ValueError('Unexpected ordinary runtime mode: ' + name)
+        files[resolved] = (format(mode, 'o'), item['sha256'])
+    # Check every ancestor before inspecting a child. Absolute links must
+    # remain guest-relative, so compare literal targets without following.
+    dirs = {str(parent) for name in (*files, *aliases)
+            for parent in PurePosixPath(name).parents if str(parent) != '/'}
+    rows = [('dir', path, '-', '-') for path in sorted(dirs)]
+    rows.extend(('link', path, target, '-') for path, target in sorted(aliases.items()))
+    rows.extend(('file', path, *entry) for path, entry in sorted(files.items()))
+    if any(not field.isprintable() for row in rows for field in row):
+        raise ValueError('Invalid copied runtime field')
+    return ''.join('\t'.join(row) + '\n' for row in rows)
+
+
+def check_copied_runtime(receipt, root, installed):
+    """Compare a stopped NonRoot prefix against the installed runtime inputs."""
+    expected = copied_runtime_inputs(receipt)
+    blockers = receipt['blockers']
 
     # Different directories, matching bytes and even different guest paths
     # can still refer to one file. Allow aliases within each tree.

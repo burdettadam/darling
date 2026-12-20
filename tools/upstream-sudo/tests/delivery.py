@@ -741,6 +741,24 @@ class Delivery(unittest.TestCase):
                 self.write(self.runtime, 'usr/bin/id', data, mode)
                 self.assertTrue(any('/usr/bin/id' in problem for problem in self.inspect()['blockers']))
 
+    def test_stopped_prefix_inventory_binds_runtime_and_literal_aliases(self):
+        receipt = self.inspect()
+        rows = delivery.copied_runtime_manifest(receipt, self.runtime).splitlines()
+        self.assertIn('link\t/bin/sh\tbash\t-', rows)
+        self.assertIn('link\t/usr/bin/stat\t../../bin/stat\t-', rows)
+        self.assertIn('dir\t/usr/bin\t-\t-', rows)
+        self.assertFalse(any('/usr/bin/sudo\t' in line for line in rows))
+        self.assertEqual([row.split('\t')[1] for row in rows if row.startswith('file\t')],
+                         sorted({item['path'] for item in delivery.copied_runtime_inputs(receipt).values()}))
+        command = self.runtime / 'bin/bash'
+        command.chmod(0o644)
+        with self.assertRaisesRegex(ValueError, 'runtime mode'):
+            delivery.copied_runtime_manifest(receipt, self.runtime)
+        command.chmod(0o755)
+        command.write_bytes(b'stale')
+        with self.assertRaisesRegex(ValueError, 'runtime changed'):
+            delivery.copied_runtime_manifest(receipt, self.runtime)
+
     def test_copied_startup_detects_stale_library_with_identical_timestamp(self):
         copy = self.root / 'copy'
         shutil.copytree(self.runtime, copy, symlinks=True)
