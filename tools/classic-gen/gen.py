@@ -74,8 +74,11 @@ def load(defs, strict=False):
     entries, guessed = [], []
     if strict and not os.path.isfile(defs):
         sys.exit("classic-gen: %s: import declaration file not found" % defs)
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
     for path in [defs] if os.path.isfile(defs) else sorted(glob.glob(os.path.join(defs, "*.yaml"))):
-        for e in yaml.safe_load(open(path)) or []:
+        with open(path) as stream:
+            declarations = yaml.load(stream, Loader=loader)
+        for e in declarations or []:
             kind = next((k for k in KINDS if k in e), None)
             if kind is None or not isinstance(e[kind], dict):
                 if strict:
