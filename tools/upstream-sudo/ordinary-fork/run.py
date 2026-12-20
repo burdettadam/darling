@@ -161,6 +161,7 @@ def validate_indexed(boot, serial):
             expected.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_RESUMED_STAT'])
         expected.append('INDEXED_SYSTEM_TOOLS ' + phase)
         expected.append('INDEXED_SYSTEM_BUNDLES ' + phase)
+        expected.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
         expected.extend([f'PARENT_VIEW {phase} .*'] * len(views[phase]))
         expected.extend(f'OWNERSHIP_PERSISTENCE_RESULT case={case} phase={phase} checks=[1-9][0-9]* failures=0'
                         for case in INDEXED_CASES)
@@ -231,6 +232,23 @@ def kernel_image(work, commands, *, indexed=False):
     return work / 'linux/boot' / ('vmlinuz-' + vm.RELEASE)
 
 
+def stage_system_command(work, files):
+    # Transport only the signed bytes. No set-ID mode, active pathname or policy.
+    command = files['usr/bin/sudo']
+    require(command['kind'] == 'file' and command['mode'] == 0o4755 and
+            files['usr/bin/sudoedit'] == dict(kind='symlink', mode=0o777, target='sudo'),
+            'unexpected system command metadata')
+    source = work / 'sudo-system-stage/usr/bin/sudo'
+    target = work / 'stage/trial/system-command'
+    target.mkdir()
+    with source.open('rb') as src, (target / 'sudo').open('xb') as dst:
+        shutil.copyfileobj(src, dst)
+    (target / 'sudo').chmod(0o755)
+    require(vm.file_digest(target / 'sudo') == command['sha256'], 'system command changed')
+    (target / 'sudoedit').symlink_to('sudo')
+    return command['sha256']
+
+
 def install_system_tools(work):
     # Only the ordinary tools from the inspected system build may enter
     # the disposable lower tree. Leave the shim and all active policy alone.
@@ -270,7 +288,7 @@ def install_system_tools(work):
             shutil.copyfileobj(src, dst)
         target.chmod(0o444 if name == 'etc/sudoers.dist' else modes[name])
         require(vm.file_digest(target) == files[name]['sha256'], 'system payload changed: ' + name)
-    return {name: files[name]['sha256'] for name in targets}
+    return {name: files[name]['sha256'] for name in targets}, stage_system_command(work, files)
 
 
 def stage_indexed(work, commands):
@@ -415,7 +433,7 @@ def main():
                           sudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/bin/sudo'),
                           visudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/sbin/visudo'))
         if indexed == 'true':
-            report['system_tool_inputs'] = install_system_tools(work)
+            report['system_tool_inputs'], report['system_command_sha256'] = install_system_tools(work)
             report['system_inventory_sha256'] = vm.file_digest(work / 'system-inventory.json')
             report['system_rehearsal_sha256'] = vm.file_digest(work / 'system-rehearsal.json')
             report['indexed_initrd_sha256'] = stage_indexed(work, commands)
@@ -439,6 +457,7 @@ def main():
             report['indexed_parent_views'] = validate_indexed(indexed_boot, indexed_raw)
             report['system_tools_after_restart'] = True
             report['system_bundle_abi_after_restart'] = True
+            report['system_xar_command_refusal_after_restart'] = True
             report['indexed_mirror_retry'] = True
             report['fresh_overlay_leaf_preserved'] = True
             report['resumed_overlay_leaf_preserved'] = True

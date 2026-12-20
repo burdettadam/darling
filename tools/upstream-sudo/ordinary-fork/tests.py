@@ -49,6 +49,8 @@ class ForkTest(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(name.encode())
                 mode = 0o440 if name == 'etc/sudoers.dist' else 0o755
+                if name == 'usr/bin/sudo':
+                    mode = 0o4755
                 if name.endswith('.so'):
                     mode = 0o644
                 path.chmod(mode)
@@ -56,6 +58,8 @@ class ForkTest(unittest.TestCase):
                 for parent in path.relative_to(source).parents:
                     if parent.parts:
                         files[str(parent)] = dict(kind='directory', mode=(source / parent).stat().st_mode & 0o7777)
+            (source / 'usr/bin/sudoedit').symlink_to('sudo')
+            files['usr/bin/sudoedit'] = dict(kind='symlink', mode=0o777, target='sudo')
             inputs = {'darling': {'commit': 'a' * 40}, 'sudo': {'commit': 'd1b48c651cec19fe37d1f0d3299d2283fb0f88e4'}}
             raw = json.dumps(inputs).encode()
             (work / 'system-inventory.json').write_text(json.dumps(dict(
@@ -67,7 +71,14 @@ class ForkTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'different build'):
                 install(work)
             (work / 'inputs.json').write_bytes(raw)
-            installed = install(work)
+            with self.assertRaisesRegex(ValueError, 'command metadata'):
+                api['stage_system_command'](work, {**files, 'usr/bin/sudoedit': dict(kind='symlink', mode=0o777, target='/usr/bin/sudo')})
+            installed, digest = install(work)
+            candidate = work / 'stage/trial/system-command'
+            self.assertEqual(digest, files['usr/bin/sudo']['sha256'])
+            self.assertEqual((candidate / 'sudo').stat().st_mode & 0o7777, 0o755)
+            self.assertEqual(os.readlink(candidate / 'sudoedit'), 'sudo')
+            self.assertEqual((candidate / 'sudoedit').read_bytes(), b'usr/bin/sudo')
             self.assertEqual(set(installed), {name for name in files if files[name]['kind'] == 'file'} - {'usr/bin/sudo'})
             self.assertEqual(shim.read_bytes(), b'shim')
             self.assertEqual((root / 'usr/libexec/sudo/sudoers.so').stat().st_mode & 0o7777, 0o644)
@@ -202,6 +213,7 @@ entry_probe "$1" launch "$2" || exit $?
                 records.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_RESUMED_STAT'])
             records.append('INDEXED_SYSTEM_TOOLS ' + phase)
             records.append('INDEXED_SYSTEM_BUNDLES ' + phase)
+            records.append('INDEXED_SYSTEM_XAR_REFUSAL ' + phase)
             records.extend([f'PARENT_VIEW {phase} 0:0:40777 /opt/darling-ownership-contracts/links',
                             f'PARENT_VIEW {phase} 1000:1000:40777 /opt/darling-ownership-contracts/control/links',
                             f'PARENT_VIEW {phase} 1000:1000:40750 /opt/darling-ownership-contracts/control/retry/nested',
@@ -236,6 +248,8 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'INDEXED_PRIVATE_BACKING', b''),
                         complete.replace(b'INDEXED_SYSTEM_TOOLS verify', b'INDEXED_SYSTEM_TOOLS prepare'),
                         complete.replace(b'INDEXED_SYSTEM_BUNDLES verify', b''),
+                        complete.replace(b'INDEXED_SYSTEM_XAR_REFUSAL prepare', b''),
+                        complete.replace(b'INDEXED_SYSTEM_XAR_REFUSAL verify', b'INDEXED_SYSTEM_XAR_REFUSAL prepare'),
                         complete.replace(b'INDEXED_FRESH_PARENT', b''),
                         complete.replace(b'0:0:40777 /opt/darling-ownership-contracts/fresh/links',
                                          b'1000:1000:40777 /opt/darling-ownership-contracts/fresh/links'),

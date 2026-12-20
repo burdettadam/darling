@@ -40,6 +40,32 @@ for phase in prepare verify; do
         grep -Fx 'SYSTEM_PLUGIN_ABI policy io audit audit_json group_file system_group' "$log" ||
         { cat "$log"; exit 1; }
     echo "INDEXED_SYSTEM_BUNDLES $phase"
+    # Exercise the system build and its relative alias without replacing the shim.
+    if [ "$phase" = prepare ]; then
+        test "$(readlink /trial/system-command/sudoedit)" = sudo
+        test "$(stat -c %a /trial/system-command/sudo)" = 755
+        guest /bin/sh -ec '
+            mkdir /opt/system-command
+            cd /Volumes/SystemRoot/trial/system-command
+            /usr/bin/xar -cf /opt/system-command.xar sudo sudoedit
+            cd /opt/system-command
+            /usr/bin/xar -xf ../system-command.xar
+        '
+    fi
+    candidate="$DPREFIX/opt/system-command"
+    test -d "$candidate" && test ! -L "$candidate" || exit 1
+    test -f "$candidate/sudo" && test ! -L "$candidate/sudo" || exit 1
+    test "$(stat -c '%u:%g:%a' "$candidate/sudo")" = 1000:1000:755
+    test "$(readlink "$candidate/sudoedit")" = sudo
+    cmp /trial/system-command/sudo "$candidate/sudo"
+    for name in sudo sudoedit; do
+        rc=0
+        guest "/opt/system-command/$name" -V >"$log" 2>&1 || rc=$?
+        test "$rc" = 1 && grep -qxF 'Guest exit record: 1' "$log" &&
+            grep -qxF "$name: /opt/system-command/$name must be owned by uid 0 and have the setuid bit set" "$log" ||
+            { cat "$log"; exit 1; }
+    done
+    echo "INDEXED_SYSTEM_XAR_REFUSAL $phase"
     # Compare the same lower mode with and without a pre-existing mirror.
     # The strict ownership contract below still requires 0:0 on links.
     root=/opt/darling-ownership-contracts
