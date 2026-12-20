@@ -36,7 +36,7 @@ jobs:
           git lfs pull
           bash tools/upstream-sudo/pull-submodule-lfs.sh
           git submodule status --recursive | tee "$RUNNER_TEMP/compression-submodules.txt"
-          ! grep -E '^[-+U]' "$RUNNER_TEMP/compression-submodules.txt"
+          if grep -E '^[-+U]' "$RUNNER_TEMP/compression-submodules.txt"; then exit 1; fi
       - name: Install project build dependencies
         run: |
           set -euo pipefail
@@ -65,7 +65,7 @@ jobs:
           file "$dylib"
           llvm-objdump --macho --exports-trie "$dylib" | tee "$RUNNER_TEMP/compression-exports.txt"
           grep -q _compression_encode_buffer "$RUNNER_TEMP/compression-exports.txt"
-          ! grep -q '_LZ4_' "$RUNNER_TEMP/compression-exports.txt"
+          if grep -q '_LZ4_' "$RUNNER_TEMP/compression-exports.txt"; then echo 'Unexpected public LZ4 symbols'; exit 1; fi
           ld=$(find "$build/src/external/cctools-port/cctools/ld64/src" -maxdepth 1 -name '*-apple-darwin*-ld' -print -quit)
           test -x "$ld"
           mkdir -p "$RUNNER_TEMP/compression-linker" "$RUNNER_TEMP/compression-tests"
