@@ -3,7 +3,9 @@
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
 import tempfile
 from types import SimpleNamespace
 import runpy
@@ -27,6 +29,22 @@ def serial(rows):
 
 
 class ForkTest(unittest.TestCase):
+    def test_entry_probe_preserves_launcher_failure_after_output(self):
+        source = (HERE / 'prefix.sh').read_text()
+        probe = source[source.index('entry_probe() ('):source.index('\n)', source.index('entry_probe() (')) + 2]
+        with tempfile.TemporaryDirectory() as directory:
+            for route in ('DIRECT', 'SHELL'):
+                for status in (0, 23):
+                    script = probe + """
+launch() { echo 'ENTRY_PROGRAM 1'; echo 'launcher detail' >&2; return "$1"; }
+entry_probe "$1" launch "$2" || exit $?
+"""
+                    result = subprocess.run(['/bin/sh', '-ec', script, 'test', route, str(status)],
+                                            env=dict(os.environ, HOME=directory), capture_output=True)
+                    self.assertEqual(result.returncode, status)
+                    self.assertEqual(result.stdout.decode(), f'ENTRY_{route} 1\n' +
+                                     ('launcher detail\n' if status else ''))
+
     def test_entry_history_reports_observations_without_assuming_clean_exec(self):
         rows = ['ENTRY_SETUP 0111', 'ENTRY_DIRECT 1', 'ENTRY_SHELL 0']
         report = {}

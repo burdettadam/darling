@@ -32,6 +32,19 @@ check_probe() {
         failed=1
     fi
 }
+entry_probe() (
+    route=$1
+    shift
+    log="$HOME/entry-$route.log"
+    status=0
+    "$@" </dev/null >"$log" 2>&1 || status=$?
+    # The program can report its state before a later launcher failure.
+    if [ "$status" -ne 0 ]; then
+        sed "s/^ENTRY_PROGRAM /ENTRY_$route /" "$log"
+        exit "$status"
+    fi
+    sed -n "/^ENTRY_/ { s/^ENTRY_PROGRAM /ENTRY_$route /; p; }" "$log"
+)
 check_installed_sudo() {
     test ! -L "$DPREFIX$app"
     for dir in bin sbin etc etc/pam.d libexec libexec/sudo; do
@@ -135,12 +148,8 @@ for phase in prepare verify; do
         cmp /trial/account "$DPREFIX/opt/account"
         # The launcher maps /trial/account to /Volumes/SystemRoot/trial/account.
         # Compare the same inode and arguments through both launch routes.
-        /usr/bin/timeout -k 5 30 /usr/bin/darling exec /trial/account --entry </dev/null \
-            >"$HOME/entry.log" 2>&1 || { cat "$HOME/entry.log"; exit 1; }
-        sed -n '/^ENTRY_/ { s/^ENTRY_PROGRAM /ENTRY_DIRECT /; p; }' "$HOME/entry.log"
-        guest /Volumes/SystemRoot/trial/account --entry >"$HOME/shell-entry.log" 2>&1 ||
-            { cat "$HOME/shell-entry.log"; exit 1; }
-        sed -n '/^ENTRY_/ { s/^ENTRY_PROGRAM /ENTRY_SHELL /; p; }' "$HOME/shell-entry.log"
+        entry_probe DIRECT /usr/bin/timeout -k 5 30 /usr/bin/darling exec /trial/account --entry || exit $?
+        entry_probe SHELL guest /Volumes/SystemRoot/trial/account --entry || exit $?
         guest /opt/account >"$HOME/directory.log" 2>&1 ||
             { cat "$HOME/directory.log"; exit 1; }
         grep -Fx 'FORK_DIRECTORY checks=21 failures=0' "$HOME/directory.log" ||
