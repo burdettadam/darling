@@ -157,8 +157,12 @@ def authored(payload, generation, *, authority=False, regular_file_read=False, d
                          'native_mode': '0555', 'size': len(replacement_image),
                          'sha256': sha256(replacement_image), 'sample_reads': erofs.samples(replacement_image)}
     require(upstream is (installed_policy is not None), 'unexpected or missing policy distribution input')
-    accounts = ordinary_account() if upstream else ()
-    for installed in (installed_library, installed_config, installed_policy, *accounts):
+    extras = list(ordinary_account()) if upstream else []
+    if visudo_parser:
+        # Inert alias outside the active policy and its include directory.
+        extras.append(([shared.spec.entry('private/etc/parser-check', 'file', 0, 0, '0644')],
+                       b'User_Alias BUILDERS = guest\n'))
+    for installed in (installed_library, installed_config, installed_policy, *extras):
         if installed is None:
             continue
         require(replacement_image is not None, 'installed file requires the replacement profile')

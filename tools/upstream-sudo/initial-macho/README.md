@@ -53,18 +53,21 @@ database, password or supplementary membership. The parser appears at
 
 The caller drops to 503/504 before `execve`. The observer waits for the
 new signed image and an idle Server snapshot with the same six IDs, empty
-groups and sticky taint. It then sends a comment and EOF to
-`visudo -c -f -`. The result requires exact parser stdout, unchanged
-startup stderr, exit zero, both pipe EOFs and the existing retirement checks.
+groups and sticky taint. It then sends fixed input and EOF to
+`visudo -c -f -`. The valid input includes `/etc/parser-check` through the
+existing `/etc` link and references the alias declared there. This file
+is outside the policy and its include directory. The observer requires
+the exact success lines for stdin and the included file, unchanged startup
+stderr, exit zero, both pipe EOFs and the existing retirement checks.
+The malformed input must separately exit one with the exact syntax error.
 Before exec the dropped caller checks both /etc and /private/etc names for
 sudo.conf, sudoers and sudoers.d. The latter two use the initial installation
 modes 0440 and 0750 with owner 0/0. Only the pinned public sudoers.dist from
 the same inspected fresh stage is copied into the disposable file fixture.
 Opening the file and searching the directory must both fail with EACCES.
-The parser continues to receive only the comment on stdin.
 
-Binding 16 and result 17 keep this four-case run separate from the ordinary
-user and returning-exec controls. A pass covers only the parser with stdin.
+The five-case parser run keeps its own result format 21, separate from
+ordinary user and returning-exec controls. No command is authorized or run.
 Default policy ownership, normal installation and sudo remain unqualified.
 
 ## Ordinary user at replacement

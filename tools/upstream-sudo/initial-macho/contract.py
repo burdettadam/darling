@@ -64,7 +64,8 @@ USER_EXEC_OUTPUT = (
     'MACH_USER_EXEC_PRE uid=503 gid=504 groups=0 tainted=1 input=1',
     'MACH_USER_EXEC_POST same_pid=1 argv=1 environment=1 uid=503 gid=504 groups=0 tainted=1',
     REPLACEMENT_OUTPUT[2])
-PARSER_OUTPUT = (USER_EXEC_OUTPUT[0] + ' metadata=1 denied=1 library=1 startup_images=5', 'stdin: parsed OK')
+PARSER_OUTPUT = (USER_EXEC_OUTPUT[0] + ' metadata=1 denied=1 library=1 startup_images=5',
+                 'stdin: parsed OK', '/etc/parser-check: parsed OK')
 RETURNING_EXEC_OUTPUT = (REPLACEMENT_OUTPUT[0],
     'MACH_ORDINARY_EXEC_RETURN errno=E2BIG same_pid=1 ids=1 taint_clear=1 streams=1',
     *REPLACEMENT_OUTPUT[1:])
