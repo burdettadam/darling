@@ -265,7 +265,8 @@ def main():
             report['indexed_initrd_sha256'] = stage_indexed(work, commands)
             indexed_serial = work / 'indexed-serial.log'
             commands.run('refresh hosted KVM access before indexed guest',
-                         ['/bin/bash', HERE.parent / 'ci-kvm-ready.sh'], 30)
+                         ['/usr/bin/env', 'RUNNER_ENVIRONMENT=github-hosted',
+                          '/bin/bash', HERE.parent / 'ci-kvm-ready.sh'], 30)
             indexed_boot, _, _ = commands.run('boot indexed ordinary CLI guest',
                 ['/usr/bin/qemu-system-x86_64', '-machine', 'q35,accel=kvm', '-cpu', 'host',
                  '-smp', '2', '-m', '2560', '-kernel', kernel, '-initrd', work / 'indexed-initrd',
