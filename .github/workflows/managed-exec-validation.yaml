@@ -454,6 +454,8 @@ jobs:
           set -euo pipefail
           python3 -I -B tools/upstream-sudo/composefs-backing/test-vm-contract.py -k managed_exec
           python3 -I -B tools/upstream-sudo/ordinary-fork/tests.py
+          # Catch pinned Swift inventory drift before compiling the CLI.
+          python3 -I -B tests/installed-library-metadata.py InstalledLibraryMetadata.test_zsh_module_targets_and_swift_prebuilt_alias
           bash tools/upstream-sudo/ordinary-fork/build.sh
 
       - name: Build production core and ordinary replacement fixture
