@@ -340,6 +340,17 @@ entry_probe "$1" launch "$2" || exit $?
                     plain[-1] = rows[-1]
                     commands.write_text(json.dumps(plain))
                     self.assertEqual(len(api['compiled_profile'](build, profile, default_fork=True)), len(sources))
+                    with self.assertRaisesRegex(ValueError, 'missing ordinary fork object'):
+                        api['compiled_profile'](build, profile, default_fork=True, indexed=True)
+                    fixture = 'attached-stat-call.cpp'
+                    output = f'CMakeFiles/darlingserver.dir/tests/host/{fixture}.o'
+                    (build / output).parent.mkdir(parents=True)
+                    (build / output).write_bytes(b'fixture')
+                    commands.write_text(json.dumps([*plain, dict(file=fixture, output=output, command='')]))
+                    with self.assertRaisesRegex(ValueError, 'unexpected private stat fixture'):
+                        api['compiled_profile'](build, profile, default_fork=True)
+                    indexed = api['compiled_profile'](build, profile, default_fork=True, indexed=True)
+                    self.assertEqual(indexed[fixture], hashlib.sha256(b'fixture').hexdigest())
                     plain[1]['command'] = '-DDARLING_TEST_ORDINARY_FORK_OPERATIONS=0'
                     commands.write_text(json.dumps(plain))
                     with self.assertRaises(ValueError):

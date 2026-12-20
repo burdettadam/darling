@@ -48,7 +48,15 @@ session module's stream. The caller must close the session, verify retirement
 or restoration of the previous entry, and finish without a conversation.
 This does not exercise authentication or credential establishment.
 The birth profile runs only the original fork checks. Neither profile tests
-overlay copy-up or privileged execution.
+privileged execution.
+
+Manual `fork` runs with `default_fork=true` and `indexed_copy_up=true` also
+boot a disposable indexed overlay. Only this build includes a test RPC
+that takes no parameters. One ordinary Mach-O process checks a separate
+private ext4 tree through the two Darwin stat layouts. The VM then checks
+that native ownership, modes, hard links and contents stayed intact.
+The indexed overlay copy-up and restart checks run in separate processes.
+Passing the private stat probe does not qualify normal prefix ownership.
 The selected fork refusal, production sudo provider and managed
 replacement qualification remain unchanged.
 

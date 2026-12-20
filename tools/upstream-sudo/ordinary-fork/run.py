@@ -220,8 +220,9 @@ def stage_indexed(work, commands):
     return vm.file_digest(work / 'indexed-initrd')
 
 
-def compiled_profile(build, profile, *, default_fork=False):
+def compiled_profile(build, profile, *, default_fork=False, indexed=False):
     require(not default_fork or profile == 'fork', 'birth requires explicit fork operations')
+    require(not indexed or default_fork, 'indexed attachment requires default fork')
     # Inspect the CLI objects, excluding host-test and dyld variants of
     # the same sources. A cache option alone cannot establish compilation.
     expected = {'mldr': {'native_fork.c'}, 'darlingserver': {'call.cpp'},
@@ -230,9 +231,15 @@ def compiled_profile(build, profile, *, default_fork=False):
         expected['shellspawn'] = {'shellspawn.c'}
     if profile == 'birth':
         expected['darlingserver'].add('native-fork-birth.cpp')
+    fixture = 'attached-stat-call.cpp'
+    if indexed:
+        expected['darlingserver'].add(fixture)
     objects = {}
     for row in json.loads((build / 'compile_commands.json').read_bytes()):
         name = Path(row['file']).name
+        if name == fixture:
+            require(indexed and 'CMakeFiles/darlingserver.dir/' in row['output'],
+                    'unexpected private stat fixture')
         for target, names in expected.items():
             if name not in names or f'CMakeFiles/{target}.dir/' not in row['output']:
                 continue
@@ -283,7 +290,8 @@ def main():
                 (profile == 'fork' and selection == 'true' and
                  os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch')),
                 'unexpected indexed copy-up selection')
-        report['objects'] = compiled_profile(work / 'build', profile, default_fork=selection == 'true')
+        report['objects'] = compiled_profile(work / 'build', profile, default_fork=selection == 'true',
+                                             indexed=indexed == 'true')
         report['fork_implementation'] = 'cli-default' if selection == 'true' else 'operation'
         kernel = kernel_image(work, commands, indexed=indexed == 'true')
         images = stage(work, commands, profile)
