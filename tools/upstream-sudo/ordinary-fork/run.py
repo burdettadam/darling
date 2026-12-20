@@ -239,9 +239,20 @@ def kernel_image(work, commands, *, indexed=False):
     return work / 'linux/boot' / ('vmlinuz-' + vm.RELEASE)
 
 
+def system_phase(work):
+    # This seal covers the host system recipe only, never the guest run.
+    ledger = runpy.run_path(str(HERE.parent / 'acceptance.py'))
+    source = os.environ['GITHUB_SHA']
+    run_id = os.environ['GITHUB_RUN_ID'] + ':' + os.environ['GITHUB_RUN_ATTEMPT']
+    receipt = ledger['source_receipt'](work, source)
+    require(receipt['status'] == 'passed', receipt.get('reason', 'invalid runtime receipt'))
+    phase = ledger['inspect_phase'](work, 'system', source, run_id, receipt['sha256'])
+    require(phase['status'] == 'passed' and phase['command_status'] == 0,
+            phase.get('reason', 'system recipe command failed'))
+    return dict(phase, run_id=run_id, runtime_sha256=receipt['sha256'])
+
+
 def system_recipe_results(work):
-    # Reuse the acceptance ledger's status and JUnit checks. The ordinary
-    # workflow has no phase seals and cannot qualify the replacement.
     ledger = runpy.run_path(str(HERE.parent / 'acceptance.py'))
     gates = {}
     for requirement in ledger['REQUIREMENTS']:
@@ -302,8 +313,8 @@ def install_system_tools(work):
     require(receipt['kind'] == 'sudo-system-delivery' and receipt['blockers'] == [] and
             receipt['guest_execution'] is False and receipt['replacement_qualified'] is False,
             'system inspection incomplete')
-    inputs = json.loads((work / 'inputs.json').read_bytes())
-    require(receipt['build_configuration']['inputs_sha256'] == vm.file_digest(work / 'inputs.json') and
+    inputs = json.loads((work / 'runtime-inputs.json').read_bytes())
+    require(receipt['build_configuration']['inputs_sha256'] == vm.file_digest(work / 'runtime-inputs.json') and
             receipt['source_cohort'] == {name: inputs[name] for name in ('darling', 'sudo')} and
             inputs['darling']['commit'] == os.environ['GITHUB_SHA'] and
             inputs['sudo']['commit'] == 'd1b48c651cec19fe37d1f0d3299d2283fb0f88e4',
@@ -474,6 +485,7 @@ def main():
                           sudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/bin/sudo'),
                           visudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/sbin/visudo'))
         if indexed == 'true':
+            report['system_recipe_host_phase'] = system_phase(work)
             report['system_recipe_host_checks'] = system_recipe_results(work)
             report['system_tool_inputs'], report['system_command_sha256'] = install_system_tools(work)
             runtime_inputs = stage_copied_runtime(work)

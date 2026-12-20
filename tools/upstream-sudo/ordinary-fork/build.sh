@@ -89,11 +89,15 @@ printf 'Ordinary CLI install seconds: %s\n' "$((SECONDS - started))"
 if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     recipe="$PWD/tools/upstream-sudo"
     export DARLING_SRC="$PWD" DARLING_PREFIX="$work/stage/usr" SUDO_SRC="$RUNNER_TEMP/visudo-source"
-    export INPUT_MANIFEST="$work/inputs.json" BUILD_DIR="$work/sudo-build" STAGE_DIR="$work/sudo-stage"
+    export INPUT_MANIFEST="$work/runtime-inputs.json" BUILD_DIR="$work/sudo-build" STAGE_DIR="$work/sudo-stage"
     export SUDO_LAYOUT=isolated SIGNER="$build/src/buildtools/adhoc-sign"
     python3 -I -B "$recipe/manifest.py" create --darling-source "$PWD" --sudo-source "$SUDO_SRC" \
         --prefix "$DARLING_PREFIX" --darling-commit "$GITHUB_SHA" \
         --sudo-commit d1b48c651cec19fe37d1f0d3299d2283fb0f88e4 >"$INPUT_MANIFEST"
+    if [[ $attached_stat == ON ]]; then
+        mkdir "$work/logs" "$work/results"
+        sha256sum "$INPUT_MANIFEST" >"$work/results/runtime-inputs.sha256"
+    fi
     "$recipe/build-and-stage.sh" >>"$work/build.log" 2>&1
     # Upstream's parser test is a VM probe only, never a package member.
     (
@@ -157,10 +161,12 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
             export SUDO_LAYOUT=system BUILD_DIR="$work/sudo-system-build" STAGE_DIR="$work/sudo-system-stage"
             # Use the normal system recipe once, with its complete host
             # controls and delivery checks. This never applies the stage.
-            mkdir "$work/logs" "$work/results"
             export SUDO_DARLING_EXPERIMENT="$work" DARLING_ROOT="$DARLING_PREFIX/libexec/darling"
             export PYTHONDONTWRITEBYTECODE=1
-            bash "$recipe/build-system-layout.sh" >>"$work/build.log" 2>&1
+            python3 -B "$recipe/run-phase.py" --phase system \
+                --work "$work" --source-sha "$GITHUB_SHA" \
+                --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" -- \
+                bash "$recipe/build-system-layout.sh" >>"$work/build.log" 2>&1
             cmp "$INPUT_MANIFEST" "$BUILD_DIR/input-manifest.json"
             sha256sum "$work/logs/delivery-inventory.json" "$work/logs/delivery-files.json"
         )

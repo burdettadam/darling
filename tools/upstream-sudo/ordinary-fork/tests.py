@@ -92,10 +92,10 @@ class ForkTest(unittest.TestCase):
                 build_configuration=dict(inputs_sha256=hashlib.sha256(raw).hexdigest()),
                 guest_execution=False, replacement_qualified=False)))
             install = api['install_system_tools']
-            (work / 'inputs.json').write_bytes(raw + b' ')
+            (work / 'runtime-inputs.json').write_bytes(raw + b' ')
             with self.assertRaisesRegex(ValueError, 'different build'):
                 install(work)
-            (work / 'inputs.json').write_bytes(raw)
+            (work / 'runtime-inputs.json').write_bytes(raw)
             with self.assertRaisesRegex(ValueError, 'command metadata'):
                 api['stage_system_command'](work, {**files, 'usr/bin/sudoedit': dict(kind='symlink', mode=0o777, target='/usr/bin/sudo')})
             installed, digest = install(work)
