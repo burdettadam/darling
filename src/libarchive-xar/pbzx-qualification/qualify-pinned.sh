@@ -11,6 +11,7 @@ mkdir "$tmp/upstream"
 git -C "$release" archive HEAD | tar -C "$tmp/upstream" -xf -
 (cd "$tmp/upstream" && git apply --check "$here/pbzx-chunk-decoding.patch" &&
     git apply "$here/pbzx-chunk-decoding.patch")
+sh "$here/check-stage.sh" "$release" "$tmp/upstream"
 cmake -S "$tmp/upstream" -B "$tmp/build" -DENABLE_TEST=ON -DENABLE_ZLIB=ON -DENABLE_LZMA=ON
 # Fail early if CMake silently configured without liblzma support.
 grep -Eq '^#define HAVE_LZMA_H 1' "$tmp/build/config.h"
