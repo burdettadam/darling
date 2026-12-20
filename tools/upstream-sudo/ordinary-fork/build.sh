@@ -55,6 +55,7 @@ cmake -S . -B "$build" -G "$cmake_generator" -DCMAKE_INSTALL_PREFIX=/usr -DCOMPO
     -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=ON \
     "${fork_options[@]}" -DDARLING_TEST_FORK_BIRTH:BOOL="$birth" \
     -DDARLING_TEST_SHELLSPAWN_ENTRY:BOOL="$entry_trace" \
+    -DDARLING_TEST_READONLY_STAT_PROBE:BOOL="$entry_trace" \
     -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DDARLING_NO_CCACHE=ON \
     -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF >"$work/build.log" 2>&1
 grep -Fx 'COMPONENTS:STRING=cli' "$build/CMakeCache.txt"
@@ -67,6 +68,8 @@ fi
 grep -Fx "DARLING_TEST_FORK_BIRTH:BOOL=$birth" "$build/CMakeCache.txt"
 grep -Fx 'DARLING_COMPOSEFS_INSTALLATION_ROOT:PATH=' "$build/CMakeCache.txt"
 grep -Fx 'DARLING_TEST_PUBLIC_PATH_QUERIES:BOOL=OFF' "$build/CMakeCache.txt"
+grep -Fx "DARLING_TEST_READONLY_STAT_PROBE:BOOL=$entry_trace" "$build/CMakeCache.txt"
+grep -Fx 'DARLING_TEST_PATH_STAT_DISPATCH:BOOL=OFF' "$build/CMakeCache.txt"
 grep -Fx 'DARLING_SUDO_PROVIDER:STRING=shim' "$build/CMakeCache.txt"
 grep -Fx 'DSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF' "$build/CMakeCache.txt"
 printf 'Ordinary CLI configure seconds: %s\n' "$((SECONDS - started))"
@@ -93,7 +96,7 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         "$SIGNER" "$work/testsudoers"
         test -z "$(git -C "$SUDO_SRC" status --porcelain)"
     ) >>"$work/build.log" 2>&1
-    "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/ownership-persistence/ownership-persistence.c" \
+    "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror -DTEST_UNATTACHED_STAT=1 "$recipe/ownership-persistence/ownership-persistence.c" \
         "$recipe/policy/legacy-stat.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -o "$work/ownership"
     "$SIGNER" "$work/ownership"

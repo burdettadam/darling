@@ -11,6 +11,9 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
+#ifdef TEST_UNATTACHED_STAT
+#include <dlfcn.h>
+#endif
 #ifdef __APPLE__
 #include <sys/attr.h>
 #include <limits.h>
@@ -430,6 +433,17 @@ static bool number(const char *value, uintmax_t *result)
  * initrd archive records ownership 0:0 independently of the guest caller. */
 static void native_owner(const char *path, uid_t uid, gid_t gid)
 {
+#ifdef TEST_UNATTACHED_STAT
+    int (*probe)(size_t) = (int (*)(size_t))dlsym(RTLD_DEFAULT, "__darling_test_unattached_stat");
+    long page = sysconf(_SC_PAGESIZE);
+    int result = probe && page > 0 ? probe((size_t)page) : -1;
+    if (result || stat("/opt/ownership", &(struct stat){0}) != 0) {
+        fprintf(stderr, "FAIL: unattached stat probe result=%d\n", result);
+        ++failures;
+        return;
+    }
+    puts("FORK_UNATTACHED_STAT_REFUSED");
+#endif
     struct stat by_path, by_link, by_at, by_fd;
     int fd;
     if (!check(stat(path, &by_path) == 0, "native pathname stat succeeds"))

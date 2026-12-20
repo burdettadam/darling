@@ -133,6 +133,7 @@ for phase in prepare verify; do
         guest /opt/ownership verify native-owner /unused /Volumes/SystemRoot/trial/ownership 1000 1000 0 0 \
             >"$native_log" 2>&1 || { cat "$native_log"; exit 1; }
         grep -qxF 'OWNERSHIP_PERSISTENCE_RESULT case=native-owner phase=verify checks=13 failures=0' "$native_log"
+        grep -xF 'FORK_UNATTACHED_STAT_REFUSED' "$native_log"
         echo FORK_NATIVE_OWNER
     fi
     package_check "$phase"
