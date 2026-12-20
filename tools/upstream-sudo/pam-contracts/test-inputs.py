@@ -249,8 +249,9 @@ class Inputs(unittest.TestCase):
         self.assertEqual(control.phase("build")["status"], "failed")
 
     def test_direct_guest_metadata_requires_root_owned_configuration_at_mode_0644(self):
-        output = self.work / "guest-metadata"
-        output.mkdir()
+        work = self.work / "guest-metadata"
+        output = work / "results"
+        output.mkdir(parents=True)
         script = embedded_python(RECIPE / "run-direct-contracts.sh",
             'python3 - "$work/account-stage/manifest.json" "$work/results" <<\'PY\'\n')
         result = subprocess.run([sys.executable, "-", str(self.stage / "manifest.json"), str(output)],
@@ -261,6 +262,35 @@ class Inputs(unittest.TestCase):
         self.assertEqual(len(paths), len(expected))
         self.assertEqual(paths.count(inputs.SUDO_CONFIGURATION), 1)
         self.assertEqual(expected[paths.index(inputs.SUDO_CONFIGURATION)], "0:0:100644")
+
+        # Replay the guest comparison independently of the launcher.
+        source = (RECIPE / "run-direct-contracts.sh").read_text()
+        start = source.index('    if ! cmp "$work/results/pam-metadata-expected.txt"')
+        comparison = source[start:source.index("\nfi\n", start)]
+        (work / "logs").mkdir()
+
+        def compare(rows, status=0):
+            (work / "logs/pam-metadata.log").write_text("".join(row + "\n" for row in rows))
+            result = subprocess.run(["bash", "-eu", "-c",
+                'work=$1; pam_metadata_status=$2; mapfile -t pam_metadata_paths <"$work/results/pam-metadata-paths.txt"\n'
+                + comparison + '\nexit "$pam_metadata_status"', "comparison", str(work), str(status)],
+                text=True, capture_output=True, timeout=5)
+            self.assertEqual(result.stderr, "")
+            return result.returncode, result.stdout
+
+        self.assertEqual(compare(expected), (0, ""))
+        self.assertEqual(compare(expected, 7), (7, ""))
+        changed = expected.copy()
+        changed[0] = changed[-1] = "1001:1001:100644"
+        code, message = compare(changed)
+        self.assertEqual(code, 1)
+        self.assertEqual(message.count("Guest metadata mismatch:"), 2)
+        for index in (0, -1):
+            self.assertIn(f"{paths[index]} expected={expected[index]} observed={changed[index]}", message)
+        code, message = compare(changed[1:])
+        self.assertEqual(code, 1)
+        self.assertIn("Guest metadata unaligned", message)
+        self.assertNotIn("Guest metadata mismatch:", message)
 
     def test_runtime_etc_alias_reaches_prefix_accounts_and_service_profiles(self):
         self.assertFalse((self.prefix / "etc").exists())
