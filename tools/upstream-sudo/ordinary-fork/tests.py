@@ -151,6 +151,8 @@ entry_probe "$1" launch "$2" || exit $?
         records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_WARM_STOPPED',
                    'INDEXED_MIRROR_RETRIED', 'INDEXED_MIRROR_READY']
         for phase in ('prepare', 'verify'):
+            if phase == 'verify':
+                records.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_RESUMED_STAT'])
             records.extend([f'PARENT_VIEW {phase} 0:0:40777 /opt/darling-ownership-contracts/links',
                             f'PARENT_VIEW {phase} 1000:1000:40777 /opt/darling-ownership-contracts/control/links',
                             f'PARENT_VIEW {phase} 1000:1000:40750 /opt/darling-ownership-contracts/control/retry/nested'])
@@ -175,6 +177,11 @@ entry_probe "$1" launch "$2" || exit $?
                                          mount.encode() + b'\r\nINDEXED_MIRROR_READY'),
                         complete.replace(b'INDEXED_MIRROR_READY', b''),
                         complete.replace(b'INDEXED_ATTACHED_STAT', b''),
+                        complete.replace(b'INDEXED_PREPARE_STOPPED', b''),
+                        complete.replace(b'INDEXED_RESUMED_STAT', b''),
+                        complete.replace(b'INDEXED_RESUMED_STAT', b'INDEXED_ATTACHED_STAT'),
+                        complete.replace(b'INDEXED_RESUMED_STAT\r\n', b'').replace(
+                            b'PARENT_VIEW verify 1000:1000:40750', b'INDEXED_RESUMED_STAT\r\nPARENT_VIEW verify 1000:1000:40750'),
                         complete.replace(b'INDEXED_PRIVATE_BACKING', b''),
                         complete.replace(b'INDEXED_POLICY_BACKING', b''),
                         complete.replace(b'INDEXED_MIRROR_RETRIED', b''),

@@ -156,6 +156,12 @@ int main(int argc, char** argv) {
 		okay(start(), "match installer snapshot before fresh private seed");
 		if (!mounted) {
 			okay(a.close(), "checkpoint unedited installation");
+			pins.clear();
+			require(fchmodat(root.fd(), "links", 0755, 0) == 0, "change nested private mode");
+			check(pinPrivateDevelopment(root.fd(), expected, pins) == -EPERM && pins.empty(),
+				"no partial inventory after a nonprivate child");
+			require(fchmodat(root.fd(), "links", 0700, 0) == 0, "restore nested private mode");
+			okay(pinPrivateDevelopment(root.fd(), expected, pins), "rebuild pins after orderly close");
 			auto reopen = [&] {
 				return resumeDeclaredDevelopment(root.fd(), stage.fd(), store.fd(), config, expected, input, pins, a);
 			};

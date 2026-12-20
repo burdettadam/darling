@@ -149,17 +149,20 @@ def validate_indexed(boot, serial):
     require(boot['exit_code'] == 0 and boot['process_reaped'] is True,
             'indexed guest QEMU failed or was not reaped')
     lines = serial.decode('utf-8').splitlines()
-    markers = [line for line in lines if line.startswith(('INDEXED_', 'OWNERSHIP_PERSISTENCE_RESULT'))]
-    setup = ['INDEXED_BOOT ' + vm.RELEASE, 'INDEXED_WARM_STOPPED',
-             'INDEXED_MIRROR_RETRIED', 'INDEXED_MIRROR_READY', 'INDEXED_ATTACHED_STAT']
-    expected = [(case, phase) for phase in ('prepare', 'verify') for case in INDEXED_CASES]
-    end = ['INDEXED_PROBES_DONE', 'INDEXED_POLICY_BACKING', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0']
-    require(markers[:len(setup)] == setup and markers[-len(end):] == end
-            and len(markers) == len(setup) + len(expected) + len(end), 'missing or out-of-order indexed guest markers')
-    for line, (case, phase) in zip(markers[len(setup):-len(end)], expected):
-        require(re.fullmatch(r'OWNERSHIP_PERSISTENCE_RESULT case=' + case + r' phase=' + phase +
-                             r' checks=[1-9][0-9]* failures=0', line) is not None,
-                'indexed ownership or copy-up failed: ' + case + ' ' + phase)
+    views = parent_views(serial)
+    markers = [line for line in lines if line.startswith(('INDEXED_', 'OWNERSHIP_PERSISTENCE_RESULT', 'PARENT_VIEW'))]
+    expected = [re.escape('INDEXED_BOOT ' + vm.RELEASE), 'INDEXED_WARM_STOPPED',
+                'INDEXED_MIRROR_RETRIED', 'INDEXED_MIRROR_READY', 'INDEXED_ATTACHED_STAT']
+    for phase in ('prepare', 'verify'):
+        if phase == 'verify':
+            expected.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_RESUMED_STAT'])
+        expected.extend([f'PARENT_VIEW {phase} .*'] * len(views[phase]))
+        expected.extend(f'OWNERSHIP_PERSISTENCE_RESULT case={case} phase={phase} checks=[1-9][0-9]* failures=0'
+                        for case in INDEXED_CASES)
+    expected.extend(['INDEXED_PROBES_DONE', 'INDEXED_POLICY_BACKING', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0'])
+    require(len(markers) == len(expected), 'missing or repeated indexed guest markers')
+    for line, pattern in zip(markers, expected):
+        require(re.fullmatch(pattern, line) is not None, 'expected indexed guest marker ' + pattern)
     point = '/trial/home/prefix/opt/darling-ownership-contracts'
     mounts = [line for line in lines if line.split()[4:5] == [point]]
     require(len(mounts) == 1, 'expected one indexed mount observation')
@@ -173,12 +176,10 @@ def validate_indexed(boot, serial):
     for key, path in (('lowerdir', '/mnt/lo'), ('upperdir', '/mnt/upper'), ('workdir', '/mnt/work')):
         values = [opt.partition('=')[2] for opt in fields[2].split(',') if opt.startswith(key + '=')]
         require(values == [path], 'unexpected indexed mount ' + key)
-    require(lines.index('INDEXED_MIRROR_READY') < lines.index(mounts[0]) <
-            next((i for i, line in enumerate(lines) if line.startswith('PARENT_VIEW')), -1),
+    require(lines.index('INDEXED_MIRROR_READY') < lines.index(mounts[0]) < lines.index('INDEXED_ATTACHED_STAT'),
             'expected mirror setup, mount and guest observations in order')
     require(lines and lines[-1].endswith('reboot: Power down') and b'FAIL:' not in serial,
             'indexed guest failed or did not power down')
-    views = parent_views(serial)
     require(views['prepare']['control/retry/nested'] == [1000, 1000],
             'guest did not observe the ordinary directory created by retry')
     require(views['prepare'] == views['verify'] and views['prepare']['links'] == [0, 0],
@@ -384,6 +385,7 @@ def main():
             report['indexed_parent_views'] = validate_indexed(indexed_boot, indexed_raw)
             report['indexed_mirror_retry'] = True
             report['private_attached_stat'] = True
+            report['private_stat_after_server_restart'] = True
             report['private_sudoers_stat_and_read_refusal'] = True
             report['indexed_ownership_prepare_verify'] = True
         report.update(status='passed', shutdown=True)

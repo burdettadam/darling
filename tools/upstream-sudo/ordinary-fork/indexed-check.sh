@@ -10,6 +10,10 @@ trap 'stop || :' EXIT
 guest /usr/bin/id
 guest /opt/ownership attached-stat
 for phase in prepare verify; do
+    if [ "$phase" = verify ]; then
+        echo INDEXED_PREPARE_STOPPED
+        guest /opt/ownership resumed-stat
+    fi
     # Compare the same lower mode with and without a pre-existing mirror.
     # The strict ownership contract below still requires 0:0 on links.
     root=/opt/darling-ownership-contracts

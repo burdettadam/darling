@@ -480,18 +480,20 @@ static void native_owner(const char *path, uid_t uid, gid_t gid)
 int main(int argc, char **argv)
 {
 #ifdef TEST_UNATTACHED_STAT
-    if (argc == 2 && !strcmp(argv[1], "attached-stat")) {
-        int (*probe)(size_t) = (int (*)(size_t))dlsym(RTLD_DEFAULT, "__darling_test_attached_stat");
+    if (argc == 2 && (!strcmp(argv[1], "attached-stat") || !strcmp(argv[1], "resumed-stat"))) {
+        int resume = !strcmp(argv[1], "resumed-stat");
+        const char *symbol = resume ? "__darling_test_resumed_stat" : "__darling_test_attached_stat";
+        int (*probe)(size_t) = (int (*)(size_t))dlsym(RTLD_DEFAULT, symbol);
         long page = sysconf(_SC_PAGESIZE);
         if (!probe || page <= 0 || getuid() != 1000 || geteuid() != 1000 ||
             getgid() != 1000 || getegid() != 1000)
             return 2;
         int result = probe((size_t)page);
         if (result || getuid() != 1000 || geteuid() != 1000 || getgid() != 1000 || getegid() != 1000) {
-            fprintf(stderr, "FAIL: attached stat probe result=%d\n", result);
+            fprintf(stderr, "FAIL: %s probe result=%d\n", argv[1], result);
             return 1;
         }
-        puts("INDEXED_ATTACHED_STAT");
+        puts(resume ? "INDEXED_RESUMED_STAT" : "INDEXED_ATTACHED_STAT");
         return 0;
     }
 #endif
