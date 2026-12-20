@@ -99,3 +99,39 @@ with sqlite3.connect(sys.argv[1]) as db:
     assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
 PY
 echo "SQLite integrity check passed."
+
+if [ "${BENCHMARK:-0}" = 1 ]; then
+    "$cxx" -O2 -std=c++11 "$bomutils/src/lsbom.cpp" -o "$work/old-opt"
+    "$cxx" -O2 -std=c++11 -I"$here" -I"$bomutils/src" \
+        "$work/bomutils/src/lsbom.cpp" "$here/BomReader.cpp" -o "$work/new-opt"
+    mkdir "$work/large"
+    python3 - "$work/large" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1])
+for i in range(100):
+    d = p / f"d{i:03}"
+    d.mkdir()
+    for j in range(100):
+        (d / f"file{j:03}").touch()
+PY
+    "$work/mkbom" "$work/large" "$work/large.bom"
+    python3 - "$work" <<'PY'
+import pathlib, statistics, subprocess, sys, time
+p = pathlib.Path(sys.argv[1])
+args = ["-s", str(p / "large.bom")]
+old, new = (str(p / name) for name in ["old-opt", "new-opt"])
+a = subprocess.check_output([old] + args)
+b = subprocess.check_output([new] + args)
+assert a == b
+print("Matching large manifest rows:", len(a.splitlines()))
+times = {old: [], new: []}
+for i in range(13):
+    for command in ([old, new] if i % 2 == 0 else [new, old]):
+        begin = time.monotonic()
+        subprocess.run([command] + args, stdout=subprocess.DEVNULL, check=True)
+        times[command].append(time.monotonic() - begin)
+for command in [old, new]:
+    print(pathlib.Path(command).name, "median milliseconds:",
+          round(statistics.median(times[command]) * 1000, 2))
+PY
+fi

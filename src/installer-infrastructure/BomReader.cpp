@@ -8,8 +8,8 @@
 #include <cstddef>
 #include <cstring>
 #include <limits>
-#include <map>
-#include <set>
+#include <unordered_map>
+#include <unordered_set>
 #include <stdexcept>
 #include <utility>
 
@@ -83,9 +83,13 @@ public:
             throw std::runtime_error("Invalid BOM Paths tree");
         uint32_t id=number(tree,offsetof(BOMTree,child),4);
         uint32_t pathCount=number(tree,offsetof(BOMTree,pathCount),4);
-        std::set<uint32_t> visited;
+        std::unordered_set<uint32_t> visited;
         std::vector<BomEntry> entries;
-        std::map<uint32_t,size_t> index;
+        std::unordered_map<uint32_t,size_t> index;
+        // Limit eager allocation even when the manifest declares a huge count.
+        size_t reserve=std::min<size_t>(pathCount,65536);
+        entries.reserve(reserve);
+        index.reserve(reserve);
         bool leaves=false;
         // Same leftmost descent + forward leaf chain as bomutils lsbom.
         while (id) {
@@ -144,13 +148,15 @@ public:
             }
         }
         if (!entries.empty() && roots!=1) throw std::runtime_error("Missing or duplicate BOM root");
-        std::set<std::string> uniquePaths;
+        std::unordered_set<std::string> uniquePaths;
+        uniquePaths.reserve(entries.size());
+        std::vector<uint8_t> resolving(entries.size(),0);
+        std::vector<size_t> chain;
         for (size_t j=0;j<entries.size();++j) {
-            std::vector<size_t> chain;
-            std::set<size_t> active;
             size_t k=j;
             while (entries[k].path.empty()) {
-                if (!active.insert(k).second) throw std::runtime_error("Cyclic BOM parent chain");
+                if (resolving[k]) throw std::runtime_error("Cyclic BOM parent chain");
+                resolving[k]=1;
                 chain.push_back(k);
                 auto parent=index.find(entries[k].parent);
                 if (parent==index.end() || entries[parent->second].type!=TYPE_DIR)
@@ -164,6 +170,7 @@ public:
                 if (entries[k].path.size()+entries[child].name.size()+1>65536)
                     throw std::runtime_error("BOM path exceeds reader limit");
                 entries[child].path=entries[k].path+"/"+entries[child].name;
+                resolving[child]=0;
                 k=child;
             }
             if (!uniquePaths.insert(entries[j].path).second)

@@ -27,8 +27,12 @@ Compatibility boundaries before adoption:
 - The lsbom trial retains normal formatting/filter switches but not the raw
   block-dump diagnostics from high -D levels. Restore or explicitly retire
   those diagnostics before replacing tooling for wider use.
-- The new reader holds structured entries in memory; benchmark memory and
-  directory lookup performance on substantially larger manifests.
+- The new reader holds structured entries in memory; memory and directory
+  lookup performance still need qualification. An optimized host CLI
+  smoke benchmark (10,101 paths, 13 launches, -O2, path-only mode) measured
+  9.50 ms for the pinned CLI and 9.24 ms for the tuned shared-reader trial;
+  matching output was verified. This is not a guest benchmark or proof of
+  statistically significant speedup. Run BENCHMARK=1 for a local comparison.
 - Both consumers use the same implementation source; linking into a single
   reusable library target and deleting old parser code comes after validating
   the cross-build and guest consumer contracts.
