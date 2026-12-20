@@ -29,12 +29,24 @@ def serial(rows):
 class ForkTest(unittest.TestCase):
     def test_entry_history_reports_observations_without_assuming_clean_exec(self):
         rows = ['ENTRY_SETUP 0111', 'ENTRY_DIRECT 1', 'ENTRY_SHELL 0']
-        self.assertEqual(api['entry_history'](serial(rows)), {
+        report = {}
+        self.assertTrue(api['record_entry_history'](report, serial(rows)))
+        self.assertEqual(report['ordinary_issetugid'], {
             'before_ids': 0, 'after_ids': 1, 'before_fork': 1, 'child_before_exec': 1,
             'direct_entry': 1, 'shell_entry': 0})
         for bad in (rows[1:], rows + rows, rows[::-1], ['ENTRY_SETUP 01?1', *rows[1:]]):
-            with self.assertRaises(ValueError):
-                api['entry_history'](serial(bad))
+            report = {}
+            self.assertFalse(api['record_entry_history'](report, serial(bad)))
+            self.assertNotIn('ordinary_issetugid', report)
+
+    def test_interrupted_launch_retains_only_observed_state(self):
+        report = {'status': 'failed'}
+        raw = serial(['ENTRY_SETUP 0111', 'ENTRY_DIRECT 1', 'FAIL: shell exit', 'x' * 33000])
+        self.assertFalse(api['record_entry_history'](report, raw))
+        self.assertEqual(report['ordinary_issetugid'], {
+            'before_ids': 0, 'after_ids': 1, 'before_fork': 1, 'child_before_exec': 1,
+            'direct_entry': 1})
+        self.assertEqual(report['status'], 'failed')
 
     def test_indexed_guest_requires_mount_and_both_phases(self):
         records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_WARM_STOPPED']
@@ -183,11 +195,15 @@ class ForkTest(unittest.TestCase):
                            ('emulation', 'elfcalls_wrapper.c'), ('darlingserver', 'call.cpp')]
                 if profile == 'birth':
                     sources.append(('darlingserver', 'native-fork-birth.cpp'))
+                else:
+                    sources.append(('shellspawn', 'shellspawn.c'))
                 for target, name in sources:
                     path = build / f'CMakeFiles/{target}.dir/{name}.o'
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_bytes(name.encode())
                     flags = '-DDARLING_TEST_ORDINARY_FORK_OPERATIONS=1' if target == 'emulation' else ''
+                    if target == 'shellspawn':
+                        flags = '-DDARLING_TEST_SHELLSPAWN_ENTRY=1'
                     if profile == 'birth' and target != 'mldr':
                         flags += ' -DDARLING_TEST_FORK_BIRTH=1'
                     rows.append({'file': name, 'output': str(path.relative_to(build).as_posix()), 'command': flags})
@@ -197,6 +213,10 @@ class ForkTest(unittest.TestCase):
                     api['compiled_profile'](build, profile, default_fork=True)
                 if profile == 'fork':
                     plain = [dict(row, command='') for row in rows]
+                    commands.write_text(json.dumps(plain))
+                    with self.assertRaisesRegex(ValueError, 'DARLING_TEST_SHELLSPAWN_ENTRY'):
+                        api['compiled_profile'](build, profile, default_fork=True)
+                    plain[-1] = rows[-1]
                     commands.write_text(json.dumps(plain))
                     self.assertEqual(len(api['compiled_profile'](build, profile, default_fork=True)), len(sources))
                     plain[1]['command'] = '-DDARLING_TEST_ORDINARY_FORK_OPERATIONS=0'

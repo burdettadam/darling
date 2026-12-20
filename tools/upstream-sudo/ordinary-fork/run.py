@@ -18,12 +18,24 @@ IPC_CASES = ('payload-trailers-timeouts', 'cross-process', 'port-sets', 'out-of-
 INDEXED_CASES = ('persistence', 'copy-up', 'copy-up-links')
 
 
-def entry_history(serial):
-    rows = [line for line in serial.decode('utf-8').splitlines() if line.startswith('ENTRY_')]
-    match = re.fullmatch(r'ENTRY_SETUP ([01]{4})\nENTRY_DIRECT ([01])\nENTRY_SHELL ([01])', '\n'.join(rows))
-    require(match is not None, 'missing, duplicate or malformed ordinary entry history')
-    points = ('before_ids', 'after_ids', 'before_fork', 'child_before_exec', 'direct_entry', 'shell_entry')
-    return dict(zip(points, map(int, ''.join(match.groups()))))
+def record_entry_history(report, serial):
+    # Save only a strictly ordered prefix of observations. A later failure
+    # may leave the first records outside the bounded serial log tail.
+    records = ((b'ENTRY_SETUP', ('before_ids', 'after_ids', 'before_fork', 'child_before_exec')),
+               (b'ENTRY_DIRECT', ('direct_entry',)), (b'ENTRY_SHELL', ('shell_entry',)))
+    rows = [line for line in serial.splitlines() if line.startswith(b'ENTRY_')]
+    history = {}
+    for index, line in enumerate(rows):
+        if index >= len(records):
+            return False
+        label, points = records[index]
+        name, _, bits = line.partition(b' ')
+        if name != label or len(bits) != len(points) or not re.fullmatch(rb'[01]+', bits):
+            return False
+        history.update(zip(points, map(int, bits.decode('ascii'))))
+    if history:
+        report['ordinary_issetugid'] = history
+    return len(rows) == len(records)
 
 
 def validate(boot, serial, images, *, prefix=False):
@@ -165,6 +177,8 @@ def compiled_profile(build, profile, *, default_fork=False):
     # the same sources. A cache option alone cannot establish compilation.
     expected = {'mldr': {'native_fork.c'}, 'darlingserver': {'call.cpp'},
                 'emulation': {'fork.c', 'elfcalls_wrapper.c'}}
+    if profile == 'fork':
+        expected['shellspawn'] = {'shellspawn.c'}
     if profile == 'birth':
         expected['darlingserver'].add('native-fork-birth.cpp')
     objects = {}
@@ -175,6 +189,7 @@ def compiled_profile(build, profile, *, default_fork=False):
                 continue
             flags = row['command'].split()
             for option, enabled in (
+                    ('DARLING_TEST_SHELLSPAWN_ENTRY', target == 'shellspawn'),
                     ('DARLING_TEST_FORK_BIRTH', profile == 'birth' and target != 'mldr'),
                     ('DARLING_TEST_ORDINARY_FORK_OPERATIONS', target == 'emulation' and not default_fork)):
                 definitions = [flag for flag in flags if flag.split('=')[0] == '-D' + option]
@@ -235,9 +250,11 @@ def main():
         report.update(qemu_exit_code=boot['exit_code'], qemu_process_reaped=boot['process_reaped'])
         raw = vm.read_file(serial, vm.shared.MAX_SERIAL)
         report['serial_sha256'] = vm.sha256(raw)
+        if profile == 'fork':
+            complete = record_entry_history(report, raw)
         report['children'] = validate(boot, raw, images, prefix=profile == 'fork')
         if profile == 'fork':
-            report['ordinary_issetugid'] = entry_history(raw)
+            require(complete, 'missing, duplicate or malformed ordinary entry history')
             report.update(persistence_across_restart=True, visudo_valid_invalid=True,
                           visudo_ordinary_edit=True, visudo_lock_and_reedit=True, ordinary_sudo_refusal=True, copy_up_qualified=False,
                           ordinary_pty_accounting=True, authentication_qualified=False,

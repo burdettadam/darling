@@ -25,13 +25,12 @@ static bool ordinary(void)
 
 int main(int argc, char **argv)
 {
-    int entry = issetugid();
     if (argc == 2 && !strcmp(argv[1], "--entry")) {
+        int entry = issetugid();
         if (!ordinary()) return 1;
-        printf("ENTRY_DIRECT %d\n", entry);
+        printf("ENTRY_PROGRAM %d\n", entry);
         return 0;
     }
-    printf("ENTRY_SHELL %d\n", entry);
     struct account_groups before = {0}, after = {0};
     struct passwd record, *found = NULL;
     char buffer[32768];
