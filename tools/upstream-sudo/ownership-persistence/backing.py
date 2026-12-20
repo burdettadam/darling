@@ -258,7 +258,19 @@ def select_links(runtime, prefix, guest, recorded, mode_selection, *, expected_o
     for name in ('source', 'alias', 'renamed'):
         if contained_path(prefix, guest + '/' + name).exists():
             raise ValueError('Hard-link copy-up requires absent upper names before preparation')
-    return links_selection(prefix, guest, recorded, mode_selection)
+    selection = links_selection(prefix, guest, recorded, mode_selection)
+    # Prefix setup can mirror the directory without copying either file.
+    # Report native evidence separately from the guest ownership assertion.
+    try:
+        parent = contained_path(prefix, guest).lstat()
+    except FileNotFoundError:
+        print('COPY_UP_PARENT upper=absent', file=sys.stderr)
+    else:
+        if not stat.S_ISDIR(parent.st_mode):
+            raise ValueError('The upper hard-link parent must be a directory')
+        print(f'COPY_UP_PARENT upper=present uid={parent.st_uid} gid={parent.st_gid} '
+              f'mode={stat.S_IMODE(parent.st_mode):04o}', file=sys.stderr)
+    return selection
 
 
 def verify_links(runtime, prefix, guest, recorded, selection, mode_selection, *, expected_owner=(0, 0)):

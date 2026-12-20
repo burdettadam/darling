@@ -521,6 +521,15 @@ class LinkBackingReceipts(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.verify()
 
+    def test_unmirrored_parent_has_the_same_file_selection_requirements(self):
+        (self.upper / 'source').unlink()
+        (self.upper / 'renamed').unlink()
+        self.upper.rmdir()
+        selection = backing.select_links(self.runtime, self.prefix, self.guest, self.receipt,
+                                         self.mode, expected_owner=self.owner)
+        self.assertEqual(selection, self.selection)
+        self.assertFalse(selection['guest_ownership_qualified'])
+
     def test_initial_upper_presence_and_mode_changes_are_rejected(self):
         with self.assertRaisesRegex(ValueError, 'absent upper'):
             backing.select_links(self.runtime, self.prefix, self.guest, self.receipt,
