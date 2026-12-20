@@ -159,3 +159,15 @@ controls off by default, and syscall entries 375 and 499. Entries 126 and
 127, paired handlers, server credential implementation and saved-ID fixture
 are unchanged. This review retains the development rule only. Guest
 qualification and production review remain outstanding.
+
+## Ownership probe review, 19 December 2026
+
+Two reviewers compared the runner at `ac87d1d6510045513a329c8cde5d532c30e3fa15`
+and `85dc677b2b1d1492dc7ec893bb61bb320099a168`. Commit
+`f51506fb92d99ffe12827a85f911887499f672af` moved the signed ownership
+probe outside the declared data subtree. Both guest invocations use the
+new location. The runner checks that the destination is absent, verifies
+the installed bytes and requires root ownership and mode 0755.
+All bound Server and XNU sources still match their reviewed Git contents.
+The saved-ID development rule is unchanged. Guest qualification and
+production activation still require separate evidence and review.
