@@ -9,10 +9,34 @@
 
 using namespace ComponentTest;
 
+extern "C" int matches_darwin_stat(const darling_recorded_path_stat*);
+
 static FD directory(const char* path) {
 	FD fd(open(path, O_DIRECTORY | O_RDONLY | O_NOFOLLOW | O_CLOEXEC));
 	require(fd.fd() >= 0, path);
 	return fd;
+}
+
+static void checkParent(FilesystemAuthority& authority, const RecordedReference& links,
+	const OperationCredentials& user, const WritableObjectPins& pins) {
+	NativeMetadata native{};
+	okay(pins.at("links")->metadata(native), "inspect private parent");
+	check(native.owner == getuid() && native.group == getgid() && (native.mode & 07777) == 0700,
+		"backing parent remains private to the ordinary user");
+	PathContext context;
+	okay(PathContext::create(authority, context), "create parent context");
+	PathResolver paths(std::move(context));
+	RecordedStatus record{};
+	okay(paths.status("/links", user, PathFinalSymlink::Retain, record), "resolve parent");
+	darling_recorded_path_stat named{}, held{};
+	okay(developmentWritablePathStat(record, named), "project parent path");
+	okay(developmentWritablePathStat(status(authority, links), held), "project held parent");
+	for (const auto& value : {named, held})
+		check(darling_recorded_path_stat_valid_transport(&value) && matches_darwin_stat(&value) &&
+			value.kind == DARLING_RECORDED_KIND_DIRECTORY &&
+			value.fields.uid == 0 && value.fields.gid == 0 && value.fields.permissions == 0777 &&
+			value.fields.inode && value.fields.inode == held.fields.inode && value.fields.device == held.fields.device,
+			"parent path and held directory retain the installation owner and mode");
 }
 
 static void checkNames(FilesystemAuthority& authority, const RecordedReference& held,
@@ -22,7 +46,8 @@ static void checkNames(FilesystemAuthority& authority, const RecordedReference& 
 	PathResolver paths(std::move(context));
 	darling_recorded_path_stat descriptor{};
 	okay(developmentWritablePathStat(status(authority, held), descriptor), "project open file");
-	check(darling_recorded_path_stat_valid_transport(&descriptor) && descriptor.fields.inode == inode &&
+	check(darling_recorded_path_stat_valid_transport(&descriptor) && matches_darwin_stat(&descriptor) &&
+		descriptor.fields.inode == inode &&
 		descriptor.fields.uid == 0 && descriptor.fields.gid == 0 && descriptor.fields.permissions == 0666 &&
 		descriptor.fields.links == 2, "descriptor preserves declared metadata");
 	for (auto path : {"/links/source", other}) {
@@ -30,7 +55,8 @@ static void checkNames(FilesystemAuthority& authority, const RecordedReference& 
 		darling_recorded_path_stat named{};
 		okay(paths.status(path, user, PathFinalSymlink::Follow, record), "resolve named status");
 		okay(developmentWritablePathStat(record, named), "project named status");
-		check(darling_recorded_path_stat_valid_transport(&named) && named.fields.inode == inode &&
+		check(darling_recorded_path_stat_valid_transport(&named) && matches_darwin_stat(&named) &&
+			named.fields.inode == inode &&
 			named.fields.device == descriptor.fields.device && named.fields.uid == 0 && named.fields.gid == 0 &&
 			named.fields.permissions == 0666 && named.fields.links == 2 && named.fields.size == descriptor.fields.size,
 			"path and open file agree on identity, owner, permissions, links and size");
@@ -113,6 +139,7 @@ int main(int argc, char** argv) {
 		okay(start(), "match installer snapshot before fresh private seed");
 		okay(a.root(top), "root");
 		okay(a.lookup(top, "links", user, links), "declared directory");
+		checkParent(a, links, user, pins);
 		{
 			PathContext context;
 			okay(PathContext::create(a, context), "create directory-relative context");
@@ -137,6 +164,7 @@ int main(int argc, char** argv) {
 			first.fields.links == 2 && second.fields.inode == first.fields.inode && second.fields.uid == 0 &&
 			second.fields.gid == 0 && second.fields.permissions == 0666 && second.fields.links == 2 &&
 			read(a, alias).substr(0, 7) == "changed", "ordinary write and rename preserve installer metadata");
+		checkParent(a, links, user, pins);
 		top.reset(); links.reset(); file.reset(); alias.reset();
 		okay(a.close(), "orderly private close");
 		inode = first.fields.inode;
@@ -162,6 +190,7 @@ int main(int argc, char** argv) {
 		"resume with retained objects and matching guest metadata");
 	okay(resumed.root(top), "resumed root");
 	okay(resumed.lookup(top, "links", user, links), "resumed directory");
+	checkParent(resumed, links, user, pins);
 	okay(resumed.open(links, "renamed", user, DataAccess::Read, alias), "resumed alias");
 	okay(resumed.open(links, "source", user, DataAccess::Read, file), "resumed source");
 	checkNames(resumed, file, user, "/links/renamed", inode);
