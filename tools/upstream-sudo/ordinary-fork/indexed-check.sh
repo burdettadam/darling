@@ -18,11 +18,12 @@ for phase in prepare verify; do
     # The strict ownership contract below still requires 0:0 on links.
     root=/opt/darling-ownership-contracts
     guest /usr/bin/stat -f "PARENT_VIEW $phase %u:%g:%p %N" "$root/links" "$root/control/links" \
-        "$root/control/retry/nested"
-    for case in persistence copy-up copy-up-links; do
+        "$root/control/retry/nested" "$root/fresh/links"
+    for case in persistence copy-up copy-up-links fresh-links; do
         case "$case" in
             persistence|copy-up) lower=/opt/darling-ownership-contracts/lower ;;
             copy-up-links) lower=/opt/darling-ownership-contracts/links ;;
+            fresh-links) lower=/opt/darling-ownership-contracts/fresh/links ;;
         esac
         guest /opt/ownership "$phase" "$case" /opt/persist "$lower" 1000 1000 0 0
     done

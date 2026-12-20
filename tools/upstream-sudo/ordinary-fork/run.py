@@ -17,7 +17,7 @@ verify_signed_images = runpy.run_path(str(HERE.parent / 'signed_package.py'))['v
 
 
 IPC_CASES = ('payload-trailers-timeouts', 'cross-process', 'port-sets', 'out-of-line')
-INDEXED_CASES = ('persistence', 'copy-up', 'copy-up-links')
+INDEXED_CASES = ('persistence', 'copy-up', 'copy-up-links', 'fresh-links')
 ORDINARY_BOOT = 'boot ordinary CLI fork guest'
 INDEXED_BOOT = 'boot indexed ordinary CLI guest'
 
@@ -131,7 +131,7 @@ def verify_signed_package(package, receipt):
 
 def parent_views(serial):
     rows = [line for line in serial.splitlines() if line.startswith(b'PARENT_VIEW')]
-    modes = {'links': '40777', 'control/links': '40777', 'control/retry/nested': '40750'}
+    modes = {'links': '40777', 'control/links': '40777', 'control/retry/nested': '40750', 'fresh/links': '40777'}
     expected = [(phase, name) for phase in ('prepare', 'verify') for name in modes]
     require(len(rows) == len(expected), 'incomplete or repeated parent observations')
     result = {}
@@ -159,7 +159,8 @@ def validate_indexed(boot, serial):
         expected.extend([f'PARENT_VIEW {phase} .*'] * len(views[phase]))
         expected.extend(f'OWNERSHIP_PERSISTENCE_RESULT case={case} phase={phase} checks=[1-9][0-9]* failures=0'
                         for case in INDEXED_CASES)
-    expected.extend(['INDEXED_PROBES_DONE', 'INDEXED_POLICY_BACKING', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0'])
+    expected.extend(['INDEXED_PROBES_DONE', 'INDEXED_FRESH_PARENT', 'INDEXED_POLICY_BACKING',
+                     'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0'])
     require(len(markers) == len(expected), 'missing or repeated indexed guest markers')
     for line, pattern in zip(markers, expected):
         require(re.fullmatch(pattern, line) is not None, 'expected indexed guest marker ' + pattern)
@@ -184,6 +185,8 @@ def validate_indexed(boot, serial):
             'guest did not observe the ordinary directory created by retry')
     require(views['prepare'] == views['verify'] and views['prepare']['links'] == [0, 0],
             'unexpected copy-up parent ownership or restart drift')
+    require(views['prepare']['fresh/links'] == [0, 0] and views['prepare']['control/links'] == [1000, 1000],
+            'fresh overlay did not preserve the lower owner alongside the eager mirror')
     return views
 
 
@@ -384,6 +387,7 @@ def main():
             report['indexed_serial_sha256'] = vm.sha256(indexed_raw)
             report['indexed_parent_views'] = validate_indexed(indexed_boot, indexed_raw)
             report['indexed_mirror_retry'] = True
+            report['fresh_overlay_leaf_preserved'] = True
             report['private_attached_stat'] = True
             report['private_stat_after_server_restart'] = True
             report['private_sudoers_stat_and_read_refusal'] = True

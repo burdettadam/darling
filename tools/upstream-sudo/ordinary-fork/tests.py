@@ -155,18 +155,19 @@ entry_probe "$1" launch "$2" || exit $?
                 records.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_RESUMED_STAT'])
             records.extend([f'PARENT_VIEW {phase} 0:0:40777 /opt/darling-ownership-contracts/links',
                             f'PARENT_VIEW {phase} 1000:1000:40777 /opt/darling-ownership-contracts/control/links',
-                            f'PARENT_VIEW {phase} 1000:1000:40750 /opt/darling-ownership-contracts/control/retry/nested'])
-            for case in ('persistence', 'copy-up', 'copy-up-links'):
+                            f'PARENT_VIEW {phase} 1000:1000:40750 /opt/darling-ownership-contracts/control/retry/nested',
+                            f'PARENT_VIEW {phase} 0:0:40777 /opt/darling-ownership-contracts/fresh/links'])
+            for case in ('persistence', 'copy-up', 'copy-up-links', 'fresh-links'):
                 records.append('OWNERSHIP_PERSISTENCE_RESULT case=%s phase=%s checks=13 failures=0' %
                                (case, phase))
         mount = ('38 2 0:30 / /trial/home/prefix/opt/darling-ownership-contracts rw,relatime '
                  '- overlay overlay rw,lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on')
         complete = serial([*records[:4], mount, 'INDEXED_ATTACHED_STAT', *records[4:],
-                           'INDEXED_PROBES_DONE', 'INDEXED_POLICY_BACKING', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0',
+                           'INDEXED_PROBES_DONE', 'INDEXED_FRESH_PARENT', 'INDEXED_POLICY_BACKING', 'INDEXED_PRIVATE_BACKING', 'INDEXED_DONE 0',
                            '[ 37.000] reboot: Power down'])
         views = validate_indexed(BOOT, complete)
         self.assertEqual(views['prepare'], {'links': [0, 0], 'control/links': [1000, 1000],
-                                           'control/retry/nested': [1000, 1000]})
+                                           'control/retry/nested': [1000, 1000], 'fresh/links': [0, 0]})
         for changed in (complete.replace(b'index=on', b'index=off'),
                         complete.replace(b'index=on', b'index=on,index=off'),
                         complete.replace(b'index=on', b'index=only'),
@@ -183,6 +184,9 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'INDEXED_RESUMED_STAT\r\n', b'').replace(
                             b'PARENT_VIEW verify 1000:1000:40750', b'INDEXED_RESUMED_STAT\r\nPARENT_VIEW verify 1000:1000:40750'),
                         complete.replace(b'INDEXED_PRIVATE_BACKING', b''),
+                        complete.replace(b'INDEXED_FRESH_PARENT', b''),
+                        complete.replace(b'0:0:40777 /opt/darling-ownership-contracts/fresh/links',
+                                         b'1000:1000:40777 /opt/darling-ownership-contracts/fresh/links'),
                         complete.replace(b'INDEXED_POLICY_BACKING', b''),
                         complete.replace(b'INDEXED_MIRROR_RETRIED', b''),
                         complete.replace(b'1000:1000:40750', b'0:0:40750'),

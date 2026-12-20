@@ -43,6 +43,19 @@ mkdir -p /mnt/lo/control/links /mnt/lo/control/retry/nested /mnt/upper/control
 chmod 750 /mnt/lo/control/retry/nested
 chmod 777 /mnt/lo/control/links
 chown 1000:1000 /mnt/upper/control
+# Start with a separate empty upper. Keep both the eager mirror and the
+# untouched lower comparison above, including their original ownership.
+mkdir -p /mnt/lo/fresh/links /mnt/lo/fresh/restricted /mnt/upper/fresh
+chmod 0755 /mnt/upper/fresh
+mkdir -p /mnt/lo/fresh/parent/nested /mnt/lo/fresh/sticky
+chmod 0777 /mnt/lo/fresh/parent
+chmod 1777 /mnt/lo/fresh/sticky
+cp /mnt/lo/lower /mnt/lo/fresh/links/source
+ln /mnt/lo/fresh/links/source /mnt/lo/fresh/links/alias
+chmod 0666 /mnt/lo/fresh/links/source
+chmod 0777 /mnt/lo/fresh/links
+chmod 0750 /mnt/lo/fresh/restricted
+chown 1000:1000 /mnt/upper/fresh
 mount -o bind /mnt/lo /mnt/lo
 mount -o remount,bind,ro /mnt/lo
 /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs /bin/sh -eu -c '
@@ -62,6 +75,10 @@ mount -o remount,bind,ro /mnt/lo
     echo INDEXED_MIRROR_RETRIED
 '
 test ! -e /mnt/upper/links
+test ! -e /mnt/upper/fresh/links
+test -d /mnt/upper/fresh/parent/nested
+test "$(stat -c '%u:%g:%a' /mnt/upper/fresh/sticky)" = 1000:1000:1777
+test "$(stat -c '%u:%g:%a' /mnt/upper/fresh/restricted)" = 1000:1000:750
 test "$(stat -c '%u:%g:%a' /mnt/lo/control/links)" = 0:0:777
 test "$(stat -c '%u:%g:%a' /mnt/upper/control/links)" = 1000:1000:777
 echo INDEXED_MIRROR_READY
@@ -79,6 +96,10 @@ grep -F " $point " /proc/self/mountinfo
 /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs \
     env -i HOME=/trial/home USER=ubuntu LOGNAME=ubuntu PATH="$PATH" LC_ALL=C \
     /bin/sh /trial/indexed-check.sh </dev/null
+test "$(stat -c '%u:%g:%a' /mnt/upper/fresh/links)" = 0:0:777
+test ! -e /mnt/lo/fresh/links/renamed
+cmp /mnt/lo/lower /mnt/lo/fresh/links/source
+echo INDEXED_FRESH_PARENT
 test "$(stat -c '%u:%g:%a:%h' /mnt/stat-fixture/data/source)" = 1000:1000:600:2
 test "$(stat -c '%u:%g:%a' /mnt/stat-fixture/data)" = 1000:1000:700
 printf 'fixture' | cmp - /mnt/stat-fixture/data/alias

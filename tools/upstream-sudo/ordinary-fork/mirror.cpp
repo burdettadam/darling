@@ -18,5 +18,14 @@ int main() {
     int upperStatus = close(upper);
     if (lowerStatus != 0 || upperStatus != 0)
         return 1;
-    return complete ? 0 : 2;
+    if (!complete)
+        return 2;
+    lower = open("/mnt/lo/fresh", flags);
+    upper = open("/mnt/upper/fresh", flags);
+    if (lower < 0 || upper < 0)
+        return 1;
+    complete = DarlingServer::PrefixSetup::mirrorFreshOverlayDirectories(lower, upper);
+    lowerStatus = close(lower);
+    upperStatus = close(upper);
+    return complete && lowerStatus == 0 && upperStatus == 0 ? 0 : 1;
 }
