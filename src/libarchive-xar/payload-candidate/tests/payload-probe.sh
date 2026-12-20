@@ -9,19 +9,19 @@ ${CXX:-c++} -std=c++11 -Wall -Wextra -Werror ${CXXFLAGS:-} -Isrc/archive -I../..
     src/archive/LibarchivePayload.cpp tests/payload-probe.cpp \
     ${LDLIBS:--larchive} -o "$tmp/probe"
 python3 tests/payload-fixtures.py "$tmp/fixtures"
-for f in odc newc odc.gz newc.gz; do
+for f in odc newc odc.gz newc.gz odc.concat.gz newc.concat.gz; do
     "$tmp/probe" "$tmp/fixtures/$f" accept
 done
 for f in odc.cut newc.cut; do
     "$tmp/probe" "$tmp/fixtures/$f" reject
 done
-echo "Passed six positive/truncated CPIO checks"
+echo "Passed eight positive/truncated CPIO checks"
 # These are release gates, not expected-failure tests: fail until integrity
 # is preserved by the selected backend.
 failed=0
-for f in odc.bad-crc.gz newc.bad-crc.gz; do
-    if ! "$tmp/probe" "$tmp/fixtures/$f" reject; then
-        echo "BLOCKED: accepted invalid gzip CRC in $f" >&2
+for f in odc.bad-crc.gz newc.bad-crc.gz odc.bad-size.gz newc.bad-size.gz odc.concat-bad.gz newc.concat-bad.gz odc.late-bad.gz newc.late-bad.gz; do
+    if ! "$tmp/probe" "$tmp/fixtures/$f" reject-early; then
+        echo "BLOCKED: accepted invalid gzip trailer in $f" >&2
         failed=1
     fi
 done

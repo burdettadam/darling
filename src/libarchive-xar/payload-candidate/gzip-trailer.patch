@@ -1,0 +1,160 @@
+--- a/libarchive/archive_read_support_filter_gzip.c
++++ b/libarchive/archive_read_support_filter_gzip.c
+@@ -57,6 +57,7 @@
+ 	unsigned char	*out_block;
+ 	size_t		 out_block_size;
+ 	unsigned long	 crc;
++	uint32_t	 total_out;
+ 	uint32_t	 mtime;
+ 	char		*name;
+ 	char		 eof; /* True = found end of compressed data. */
+@@ -345,6 +346,7 @@
+ 
+ 	/* Initialize CRC accumulator. */
+ 	gzip->crc = __archive_crc32(0L, NULL, 0);
++	gzip->total_out = 0;
+ 
+ 	/* Initialize compression library. */
+ 	gzip->stream.next_in = (unsigned char *)(uintptr_t)
+@@ -423,7 +425,13 @@
+ 		return (ARCHIVE_FATAL);
+ 	}
+ 
+-	/* XXX TODO: Verify the length and CRC. */
++	/* RFC 1952: CRC32 and ISIZE (uncompressed size modulo 2^32). */
++	if (archive_le32dec(p) != (uint32_t)gzip->crc ||
++	    archive_le32dec(p + 4) != gzip->total_out) {
++		archive_set_error(&f->archive->archive,
++		    ARCHIVE_ERRNO_MISC, "Invalid gzip trailer");
++		return (ARCHIVE_FATAL);
++	}
+ 
+ 	/* We've verified the trailer, so consume it now. */
+ 	__archive_read_filter_consume(f->upstream, 8);
+@@ -436,6 +444,8 @@
+ {
+ 	struct gzip *gzip = f->data;
+ 	size_t decompressed;
++	unsigned char *out;
++	uInt produced;
+ 	ssize_t avail_in, max_in;
+ 	int ret;
+ 
+@@ -477,7 +487,11 @@
+ 		gzip->stream.avail_in = (uInt)avail_in;
+ 
+ 		/* Decompress and consume some of that data. */
++		out = gzip->stream.next_out;
+ 		ret = inflate(&(gzip->stream), 0);
++		produced = (uInt)(gzip->stream.next_out - out);
++		gzip->crc = __archive_crc32(gzip->crc, out, produced);
++		gzip->total_out += (uint32_t)produced;
+ 		switch (ret) {
+ 		case Z_OK: /* Decompressor made some progress. */
+ 			__archive_read_filter_consume(f->upstream,
+--- a/libarchive/test/test_compat_gzip.c
++++ b/libarchive/test/test_compat_gzip.c
+@@ -82,6 +82,95 @@
+ }
+ 
+ 
++
++/* Read the entire raw stream so format EOF cannot hide a bad trailer. */
++static void
++verify_trailer(const unsigned char *data, size_t size, int expected,
++    size_t expected_output)
++{
++	struct archive *a;
++	struct archive_entry *ae;
++	unsigned char buffer[4096];
++	size_t total = 0;
++	int r;
++	la_ssize_t n;
++
++	assert((a = archive_read_new()) != NULL);
++	r = archive_read_support_filter_gzip(a);
++	if (r == ARCHIVE_WARN) {
++		skipping("gzip reading not fully supported on this platform");
++		assertEqualInt(ARCHIVE_OK, archive_read_free(a));
++		return;
++	}
++	assertEqualIntA(a, ARCHIVE_OK, r);
++	assertEqualIntA(a, ARCHIVE_OK, archive_read_support_format_raw(a));
++	r = archive_read_open_memory(a, data, size);
++	if (r == ARCHIVE_OK)
++		r = archive_read_next_header(a, &ae);
++	if (r == ARCHIVE_OK) {
++		while ((n = archive_read_data(a, buffer, sizeof(buffer))) > 0)
++			total += (size_t)n;
++		r = n < 0 ? (int)n : ARCHIVE_OK;
++	}
++	if (expected == ARCHIVE_OK) {
++		assertEqualIntA(a, ARCHIVE_OK, r);
++		assertEqualInt(expected_output, total);
++	} else {
++		assert(r < ARCHIVE_OK);
++	}
++	assertEqualInt(ARCHIVE_OK, archive_read_free(a));
++}
++
++static void
++verify_gzip_trailers(void)
++{
++	static const unsigned char small[] = {
++		0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x03, 0xcb, 0x48,
++		0xcd, 0xc9, 0xc9, 0x07, 0x00, 0x86, 0xa6, 0x10, 0x36, 0x05, 0x00, 0x00,
++		0x00,
++	};
++	static const unsigned char large[] = {
++		0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x03, 0xed, 0xc1,
++		0x31, 0x01, 0x00, 0x00, 0x00, 0xc2, 0xa0, 0x6c, 0xeb, 0x5f, 0xca, 0x16,
++		0x5e, 0x40, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++		0x00, 0x00, 0x00, 0xf0, 0x30, 0x64, 0x9e, 0x30, 0xac, 0xf0, 0x49, 0x02,
++		0x00,
++	};
++	unsigned char joined[sizeof(large) + sizeof(small)];
++
++	verify_trailer(small, sizeof(small), ARCHIVE_OK, 5);
++	verify_trailer(large, sizeof(large), ARCHIVE_OK, 150000);
++	memcpy(joined, large, sizeof(large));
++	memcpy(joined + sizeof(large), small, sizeof(small));
++	verify_trailer(joined, sizeof(joined), ARCHIVE_OK, 150005);
++
++	/* Corrupt CRC and ISIZE independently, including later members. */
++	joined[sizeof(large) - 8] ^= 1;
++	verify_trailer(joined, sizeof(joined), ARCHIVE_FATAL, 0);
++	joined[sizeof(large) - 8] ^= 1;
++	joined[sizeof(large) - 4] ^= 1;
++	verify_trailer(joined, sizeof(joined), ARCHIVE_FATAL, 0);
++	joined[sizeof(large) - 4] ^= 1;
++	joined[sizeof(joined) - 8] ^= 1;
++	verify_trailer(joined, sizeof(joined), ARCHIVE_FATAL, 0);
++	joined[sizeof(joined) - 8] ^= 1;
++	joined[sizeof(joined) - 4] ^= 1;
++	verify_trailer(joined, sizeof(joined), ARCHIVE_FATAL, 0);
++	joined[sizeof(joined) - 4] ^= 1;
++	verify_trailer(joined, sizeof(joined) - 3, ARCHIVE_FATAL, 0);
++}
++
+ DEFINE_TEST(test_compat_gzip)
+ {
+ 	/* This sample has been 'split', each piece compressed separately,
+@@ -91,6 +180,7 @@
+ 	/* This sample has been compressed as a single stream, but then
+ 	 * some unrelated garbage text has been appended to the end. */
+ 	verify("test_compat_gzip_2.tgz");
++	verify_gzip_trailers();
+ }
+ 
+ 

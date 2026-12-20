@@ -1,55 +1,71 @@
 # Archive consolidation candidate
 
-This directory is a non-production candidate based on the active
-`work/libarchive-modernization` branch. The installer gitlink remains
-`ef8d5471efaacb3f3c815105387c7ff58bddcac4`. No installer executable or
-installation policy is changed. The GitHub integration denied creation of an
-installer-fork branch, so the candidate is staged in the parent for review
-and migration to the submodule when write access is available.
+Non-production candidate based on `work/libarchive-modernization`.
+Installer gitlink: `ef8d5471efaacb3f3c815105387c7ff58bddcac4`; libarchive
+release: `03036ffa409a2aa1c5bbad35be2202641a040fda` (3.8.11).
+The installer executables, policy and existing XAR library are unchanged.
+No private Apple code was used.
 
-## Qualification
+## Gzip integrity
 
-The decoder uses libarchive's CPIO reader and gzip filter directly, with
-bounded input/output buffers and independent temporary-file member Readers.
-It adapts symlink targets to the existing installer contract. Hardlinks
-are deliberately rejected until Installer supports their representation.
-PBZX is not changed. No disk extraction, receipt writes or scripts are run.
+`gzip-trailer.patch` is an upstream-ready change against the pinned release,
+including a regression in test_compat_gzip. It measures output CRC and
+uncompressed size modulo 2^32 before comparing both trailer fields, resetting
+the accumulators for each member. It preserves upstream trailing-garbage
+compatibility; header CRC and strict trailing-byte policy are separate concerns.
+The fork is https://github.com/burdettadam/libarchive . GitHub's integration
+currently disallows creating a branch there, so the patch is retained here.
+Do not open an upstream PR or update the Darling gitlink until reviewed.
 
-With matching installer sources initialized, run:
+An isolated test compiled the actual pinned filter C source with real zlib and
+a deterministic memory-input shim (not the full archive core). Before the patch,
+CRC, ISIZE and corruption in either concatenated member were accepted. After
+the patch all eight checks passed: large input, concatenation, empty stream,
+bad CRC, bad ISIZE, bad first member, bad second member and truncated trailer.
+The patch applies cleanly with zero fuzz, including the upstream test.
+The upstream test suite itself has not yet been built/run.
 
-    sh src/libarchive-xar/payload-candidate/tests/payload-probe.sh
+## Payload qualification
 
-Set CXXFLAGS and LDLIBS to use the pinned libarchive headers and host build.
-The initial Linux host run used the pinned 3.8.11 headers and local
-libarchive.so.13 (not a pinned 3.8.11 runtime). Four raw/gzip ODC/NEWC
-cases passed, including metadata, symlink data, short reads and independent
-member reads; two truncated CPIO cases were rejected. Two corrupted gzip
-CRC cases were accepted, so the release qualification exits 1 on purpose.
-The pinned upstream gzip filter source contains a TODO to verify trailer
-length and CRC (archive_read_support_filter_gzip.c, consume_trailer).
+The candidate stages gzip through the raw format to an independent temporary
+file before opening CPIO, rather than allowing CPIO's TRAILER!!! to terminate
+the gzip stream early. Input/output buffers are bounded; decoded disk space
+is proportional to payload size. Raw CPIO uses no decompression filter.
+Member data is independently readable and symlink targets are adapted to
+the current Installer contract. Hardlinks are explicitly rejected until the
+installer has qualified hardlink handling; PBZX is unchanged.
 
-## Required before switching
+On the local system libarchive 3.7.4, eight positive/truncated checks pass
+(raw ODC/NEWC, gzip and concatenated gzip ODC/NEWC, two truncated CPIO).
+Eight integrity gates fail as expected on the unpatched library (CRC, ISIZE,
+concatenated CRC and CRC after CPIO end, each for ODC and NEWC).
+No corrupt gzip is allowed to expose an entry in the candidate's release gate.
 
-- Verify the exact pinned host and Darwin guest builds.
-- Fix or contribute upstream gzip CRC/ISIZE validation; ensure the full
-  compressed stream is consumed, including concatenated members and trailers.
-  Do not bypass integrity failures or silently switch to the old decoder.
-- Qualify PBZX's sequential input and explicit end/error handling, or retain
-  its current payload path until a separate migration.
-- Qualify hardlinks, file modes/ownership, large members, resource exhaustion,
-  malformed headers, filesystem path policy, scripts, receipts and CLI/GUI.
-- Move the adapter and tests to the installer fork, pin the commit in the
-  parent, and remove the retired source files only after passing the gates.
+To run with exact pinned host libarchive, initialize just the two recorded
+submodules and execute:
 
-## Synchronization
+    sh src/libarchive-xar/payload-candidate/qualify-pinned.sh
 
-Before each development batch, fetch the active parent and merge its changes
-into this topic branch; never force-push either shared branch.
+Requires CMake, a C/C++ compiler, zlib development headers, git and patch.
+Builds a disposable source export with the patch and proves the loaded
+runtime version before running the payload test. No guest install or scripts
+are run. No production removal before exact host and guest gates pass.
+
+## Remaining
+
+- Run exact pinned host qualification and upstream gzip regression.
+- Qualify hardlinks, PBZX, large members, temporary storage failures, malformed
+  inputs and complete CLI/GUI installation semantics, scripts and receipts.
+- Move final adapter/test into the installer fork and pin it; replace old
+  CPIO/GZIP files only after validation. Avoid introducing duplicate backends.
+- Run XAR and isolated sudo package-delivery regressions as well.
+
+## Sync
+
+Before every development batch, merge the current parent without force-pushing.
 
     git fetch origin
     git switch work/archive-consolidation
     git merge --no-edit origin/work/libarchive-modernization
 
-Recheck installer and libarchive gitlinks after each merge. Keep the XAR
-qualification suite intact and do not merge this candidate into the active
-libarchive branch until qualified. No private Apple code was used.
+Check both installer and archive gitlinks after synchronization.

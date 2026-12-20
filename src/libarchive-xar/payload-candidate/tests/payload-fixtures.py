@@ -33,3 +33,20 @@ for fmt in [odc, newc]:
     packed = bytearray(gzip.compress(archive, mtime=0))
     packed[-8] ^= 1  # CRC corruption must be measured before production migration.
     (out / (fmt.__name__ + ".bad-crc.gz")).write_bytes(packed)
+
+    packed = bytearray(gzip.compress(archive, mtime=0))
+    packed[-4] ^= 1
+    (out / (fmt.__name__ + ".bad-size.gz")).write_bytes(packed)
+    # Split an archive across two independent gzip members.
+    midpoint = len(archive) // 2
+    first = gzip.compress(archive[:midpoint], mtime=0)
+    second = gzip.compress(archive[midpoint:], mtime=0)
+    (out / (fmt.__name__ + ".concat.gz")).write_bytes(first + second)
+    broken = bytearray(second)
+    broken[-8] ^= 1
+    (out / (fmt.__name__ + ".concat-bad.gz")).write_bytes(first + broken)
+    # The CPIO end marker appears in the first decompressed block.
+    # A corrupt gzip trailer must still fail before any entry is exposed.
+    padded = bytearray(gzip.compress(archive + b"\0" * 200000, mtime=0))
+    padded[-8] ^= 1
+    (out / (fmt.__name__ + ".late-bad.gz")).write_bytes(padded)

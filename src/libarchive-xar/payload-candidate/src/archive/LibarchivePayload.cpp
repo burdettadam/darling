@@ -46,11 +46,12 @@ struct LibarchivePayload::State {
     Archive input{archive_read_new(), archive_read_free};
     bool finished = false;
 
-    explicit State(std::shared_ptr<Reader> r) : source(std::move(r)), size(source ? source->length() : 0) {
+    explicit State(std::shared_ptr<Reader> r, bool rawGzip = false) : source(std::move(r)), size(source ? source->length() : 0) {
         if (!source || size > INT64_MAX || !input ||
-            archive_read_support_format_cpio(input.get()) != ARCHIVE_OK ||
-            archive_read_support_filter_none(input.get()) != ARCHIVE_OK ||
-            archive_read_support_filter_gzip(input.get()) != ARCHIVE_OK ||
+            (rawGzip ? archive_read_support_format_raw(input.get()) :
+                archive_read_support_format_cpio(input.get())) != ARCHIVE_OK ||
+            (rawGzip ? archive_read_append_filter(input.get(), ARCHIVE_FILTER_GZIP) :
+                archive_read_support_filter_none(input.get())) != ARCHIVE_OK ||
             archive_read_open(input.get(), this, nullptr, read, nullptr) != ARCHIVE_OK)
             throw std::runtime_error("Cannot open CPIO payload");
     }
@@ -72,8 +73,38 @@ struct LibarchivePayload::State {
     }
 };
 
-LibarchivePayload::LibarchivePayload(std::shared_ptr<Reader> source)
-    : state(new State(std::move(source))) {}
+LibarchivePayload::LibarchivePayload(std::shared_ptr<Reader> source) {
+    if (!source) throw std::invalid_argument("Missing payload source");
+    // Reader::read may return fewer bytes than requested.
+    unsigned char magic[2];
+    size_t got = 0;
+    while (got < sizeof(magic) && got < source->length()) {
+        int32_t n = source->read(magic + got, sizeof(magic) - got, got);
+        if (n <= 0 || static_cast<size_t>(n) > sizeof(magic) - got)
+            throw std::runtime_error("Cannot read payload magic");
+        got += n;
+    }
+    if (got == sizeof(magic) && magic[0] == 0x1f && magic[1] == 0x8b) {
+        // Consume the entire gzip stream before exposing a CPIO entry.
+        // CPIO can stop at TRAILER!!! while gzip still has unread data.
+        // The temporary file bounds memory and avoids decoding gzip twice.
+        State decoder(source, true);
+        archive* a = decoder.input.get();
+        archive_entry* e = nullptr;
+        if (archive_read_next_header(a, &e) != ARCHIVE_OK)
+            throw std::runtime_error("Cannot open gzip payload");
+        auto decoded = std::make_shared<Member>();
+        char buffer[65536];
+        la_ssize_t n;
+        while ((n = archive_read_data(a, buffer, sizeof(buffer))) > 0)
+            decoded->append(buffer, n);
+        if (n != 0 || archive_read_next_header(a, &e) != ARCHIVE_EOF)
+            throw std::runtime_error("Incomplete gzip payload");
+        decoded->finish();
+        source = std::move(decoded);
+    }
+    state.reset(new State(std::move(source)));
+}
 LibarchivePayload::~LibarchivePayload() = default;
 
 bool LibarchivePayload::next(std::string& name, struct stat& st, std::shared_ptr<Reader>& reader) {

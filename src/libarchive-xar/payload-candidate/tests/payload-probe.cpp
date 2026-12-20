@@ -29,6 +29,7 @@ static void check(bool condition) { if (!condition) throw std::logic_error("Payl
 int main(int argc, char** argv) {
     if (argc != 3) return 2;
     const bool reject = std::string(argv[2]) == "reject";
+    const bool rejectEarly = std::string(argv[2]) == "reject-early";
     try {
         LibarchivePayload payload(std::make_shared<ShortReader>(argv[1]));
         std::string name;
@@ -36,6 +37,7 @@ int main(int argc, char** argv) {
         std::shared_ptr<Reader> reader, retained;
         unsigned i = 0;
         while (payload.next(name, st, reader)) {
+            if (rejectEarly) return 1;
             if (i == 0) check(name == "dir" && S_ISDIR(st.st_mode));
             if (i == 1) {
                 check(name == "dir/file" && S_ISREG(st.st_mode) && (st.st_mode & 07777) == 0640);
@@ -50,7 +52,7 @@ int main(int argc, char** argv) {
             }
             ++i;
         }
-        if (reject) return 1;
+        if (reject || rejectEarly) return 1;
         check(i == 3 && retained && !payload.next(name, st, reader));
         char bytes[5];
         check(retained->read(bytes, 2, 3) == 2 && std::string(bytes, 2) == "lo");
@@ -61,7 +63,7 @@ int main(int argc, char** argv) {
         return 1;
     } catch (const std::exception& e) {
         std::cerr << e.what() << "\n";
-        return reject ? 0 : 1;
+        return (reject || rejectEarly) ? 0 : 1;
     }
     return 0;
 }
