@@ -21,6 +21,7 @@ RECIPE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RECIPE))
 import acceptance
 import delivery
+import pam_fixture_metadata
 
 
 SERVICE = "darling-sudo-test"
@@ -133,13 +134,8 @@ def installed_fixture(stage, prefix, roots):
         raise ValueError("Expected the reserved disposable account names")
     if not isinstance(manifest.get("modules"), list) or sorted(manifest["modules"]) != sorted(MODULES):
         raise ValueError("The account stage omits or changes a required real PAM module")
-    expected = {"private/etc/" + name: ("file", 0o600 if name == "master.passwd" else 0o644)
-                for name in ("passwd", "master.passwd", "group")}
-    expected.update({"private/etc/pam.d/" + name: ("file", 0o644) for name in (SERVICE, "sudo")})
-    expected.update({"opt/darling-pam-contracts/" + name: ("file", 0o600)
-                     for name in ("correct-password", "wrong-password")})
-    expected.update({"Users/" + accounts[role]: ("directory", 0o700)
-                     for role in ("valid", "locked", "denied_shell")})
+    source_names = {"private/etc/" + name for name in ("passwd", "master.passwd", "group")}
+    expected = pam_fixture_metadata.expectations(manifest, source_names, "private/etc/pam.d/" + SERVICE)
     files = manifest.get("files")
     if not isinstance(files, list) or len(files) != len(expected):
         raise ValueError("The account manifest omits or adds a fixture payload")
@@ -150,9 +146,7 @@ def installed_fixture(stage, prefix, roots):
         if name in seen or name not in expected:
             raise ValueError("The account manifest duplicates or changes a fixture path")
         seen.add(name)
-        kind, mode = expected[name]
-        if item.get("kind", "file") != kind or item.get("mode") != format(mode, "04o"):
-            raise ValueError("The account manifest changes required fixture metadata")
+        kind, mode = pam_fixture_metadata.check_entry(item, name, expected)
         wanted = {"kind": kind, "mode": mode}
         if kind == "file":
             if not isinstance(item.get("sha256"), str) or not re.fullmatch("[a-f0-9]{64}", item["sha256"]):

@@ -292,6 +292,18 @@ class Inputs(unittest.TestCase):
         self.assertIn("Guest metadata unaligned", message)
         self.assertNotIn("Guest metadata mismatch:", message)
 
+    def test_snapshot_checks_guest_owners_independently_of_native_modes(self):
+        for index, field, value in ((0, "guest_uid", 1001), (0, "guest_gid", False),
+                                    (-1, "guest_uid", 60010), (-1, "guest_gid", 1001)):
+            with self.subTest(index=index, field=field):
+                item = self.account["files"][index]
+                original = item[field]
+                item[field] = value
+                self.account_manifest()
+                with self.assertRaisesRegex(ValueError, "fixture metadata"):
+                    self.snapshot()
+                item[field] = original
+
     def test_runtime_etc_alias_reaches_prefix_accounts_and_service_profiles(self):
         self.assertFalse((self.prefix / "etc").exists())
         self.assertEqual((self.runtime / "etc").readlink(), Path("private/etc"))

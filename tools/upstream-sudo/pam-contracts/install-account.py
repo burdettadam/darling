@@ -20,6 +20,7 @@ import sys
 sys.dont_write_bytecode = True
 RECIPE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RECIPE))
+import pam_fixture_metadata
 spec = importlib.util.spec_from_file_location('delivery_transaction', RECIPE / 'delivery-transaction.py')
 transaction = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(transaction)
@@ -76,21 +77,9 @@ def validate_stage(output, prefix):
             accounts != {'valid': name, 'locked': name + '-locked', 'denied_shell': name + '-shell',
                          'unknown': name + '-unknown'}):
         raise ValueError('Unexpected disposable account names')
-    uid, gid = manifest['first_uid'], manifest['gid']
-    if (type(uid) is not int or type(gid) is not int or not 1000 <= uid < 2**32 - 4 or
-            not 1000 <= gid < 2**32 - 1 or manifest.get('unknown_uid') != uid + 3):
-        raise ValueError('Invalid disposable account identities')
     source_names = {'private/etc/' + filename for filename in preparation.ACCOUNT_FILES}
     profile = 'private/etc/pam.d/' + preparation.SERVICE_NAME
-    expected = {name: ('file', 0o600 if name.endswith('master.passwd') else 0o644, 0, 0)
-                for name in source_names}
-    expected[profile] = ('file', 0o644, 0, 0)
-    for filename in ('correct-password', 'wrong-password'):
-        expected['opt/darling-pam-contracts/' + filename] = ('file', 0o600, 0, 0)
-    if manifest['include_sudo_service']:
-        expected['private/etc/pam.d/sudo'] = ('file', 0o644, 0, 0)
-    for offset, role in enumerate(('valid', 'locked', 'denied_shell')):
-        expected['Users/' + accounts[role]] = ('directory', 0o700, uid + offset, gid)
+    expected = pam_fixture_metadata.expectations(manifest, source_names, profile)
     files = manifest['files']
     if not isinstance(files, list) or len(files) != len(expected):
         raise ValueError('Account manifest has an unexpected payload count')
@@ -109,11 +98,7 @@ def validate_stage(output, prefix):
         if name not in expected or name in seen:
             raise ValueError('Unrecognized or duplicated staged fixture path')
         seen.add(name)
-        kind, mode, guest_uid, guest_gid = expected[name]
-        if (item.get('kind', 'file') != kind or item.get('mode') != format(mode, '04o') or
-                type(item.get('guest_uid')) is not int or type(item.get('guest_gid')) is not int or
-                item['guest_uid'] != guest_uid or item['guest_gid'] != guest_gid):
-            raise ValueError('Requested fixture metadata is inconsistent: ' + name)
+        kind, mode = pam_fixture_metadata.check_entry(item, name, expected)
         actual = transaction.delivery.entry(plain_path(stage, name))
         if actual['kind'] != kind or actual['mode'] != mode:
             raise ValueError('Staged fixture kind or mode changed: ' + name)
