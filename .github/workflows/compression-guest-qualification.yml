@@ -1,0 +1,87 @@
+name: Compression guest qualification
+on:
+  push:
+    branches: [work/compression-sudo-qualification]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: compression-guest-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  guest:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare the disposable CLI runner
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang llvm cmake make ninja-build libssl-dev unzip file git-lfs devscripts equivs debhelper automake xdg-user-dirs
+          if (( $(df -Pk "$RUNNER_TEMP" | awk 'END {print $4}') < 80 * 1024 * 1024 )); then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+          fi
+          git lfs install --local
+      - name: Initialize and verify the pinned submodules
+        run: |
+          set -euo pipefail
+          python3 tools/configure-submodule-remotes.py
+          git submodule update --init --recursive --depth 1 --jobs 4
+          git lfs pull
+          bash tools/upstream-sudo/pull-submodule-lfs.sh
+          git submodule status --recursive | tee "$RUNNER_TEMP/compression-submodules.txt"
+          ! grep -E '^[-+U]' "$RUNNER_TEMP/compression-submodules.txt"
+      - name: Install project build dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/compression-dependencies"
+          cd "$RUNNER_TEMP/compression-dependencies"
+          sudo mk-build-deps -i -r -t 'apt-get --no-install-recommends -y' "$GITHUB_WORKSPACE/debian/control"
+          sudo apt-get install -y --no-install-recommends --no-remove binutils-m68k-linux-gnu bison libboost-wave-dev libboost-filesystem-dev libboost-thread-dev libboost-regex-dev libboost-program-options-dev
+      - name: Configure and build matched CLI (including libcompression)
+        run: |
+          set -euo pipefail
+          cmake -S . -B "$RUNNER_TEMP/compression-build" -G Ninja \
+            -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACFORK_BUILD_REZ=ON \
+            -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON \
+            -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+          cmake --build "$RUNNER_TEMP/compression-build" --parallel 4
+          sudo cmake --install "$RUNNER_TEMP/compression-build"
+      - name: Verify Mach-O dylib and run guest Compression API tests
+        run: |
+          set -euo pipefail
+          build="$RUNNER_TEMP/compression-build"
+          root=/usr/libexec/darling
+          sdk="$GITHUB_WORKSPACE/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
+          dylib="$root/usr/lib/libcompression.dylib"
+          test -f "$dylib"
+          file "$dylib"
+          llvm-objdump --macho --exports-trie "$dylib" | tee "$RUNNER_TEMP/compression-exports.txt"
+          grep -q _compression_encode_buffer "$RUNNER_TEMP/compression-exports.txt"
+          ! grep -q '_LZ4_' "$RUNNER_TEMP/compression-exports.txt"
+          ld=$(find "$build/src/external/cctools-port/cctools/ld64/src" -maxdepth 1 -name '*-apple-darwin*-ld' -print -quit)
+          test -x "$ld"
+          mkdir -p "$RUNNER_TEMP/compression-linker" "$RUNNER_TEMP/compression-tests"
+          ln -s "$ld" "$RUNNER_TEMP/compression-linker/ld"
+          for test in compression_lz4_lzma compression_stream_brotli compression_stream_lzfse; do
+            out="$RUNNER_TEMP/compression-tests/$test"
+            clang -target x86_64-apple-macos10.15 -D__DARWIN_ONLY_UNIX_CONFORMANCE=1 \
+              -isysroot "$sdk" -I"$GITHUB_WORKSPACE/src/libcompression/include" \
+              -B "$RUNNER_TEMP/compression-linker" -Wl,-syslibroot,"$root" \
+              -o "$out" "tests/src/$test.c" -lcompression
+            "$build/src/buildtools/adhoc-sign" "$out"
+            timeout -s KILL 120 darling shell "/Volumes/SystemRoot$out" </dev/null >"$out.log" 2>&1 || { cat "$out.log"; exit 1; }
+            cat "$out.log"
+            grep -q '^PASS' "$out.log"
+          done
+      - name: Stop the disposable guest
+        if: always()
+        run: |
+          if command -v darling >/dev/null; then timeout -s KILL 30 darling shutdown || true; fi

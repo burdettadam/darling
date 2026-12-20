@@ -42,6 +42,8 @@ an AppKit implementation and an initial Metal backend powered by Vulkan translat
 
 The code of Darling is licensed under [GNU GPL 3.0](https://github.com/darlinghq/darling/blob/master/LICENSE). Individual submodules may be licensed differently, as indicated within each of them.
 
+`libcompression` uses the upstream [LZ4 library](https://github.com/lz4/lz4) (v1.10.0, commit `ebb370ca83af193212df4dcbadcc5d87bc0de2f0`, Copyright (c) 2011–2020 Yann Collet, BSD-2-Clause; see `src/external/lz4/lib/LICENSE`). Initialize it with the other build submodules (`git submodule update --init`). No host LZ4 development package is needed.
+
 The 68k engine that runs classic Mac OS applications builds on [Moira](https://github.com/dirkwhoffmann/Moira), a Motorola 68000 to 68040 emulator by Dirk W. Hoffmann, licensed under the MIT License (its floating-point code includes excerpts of SoftFloat, BSD-3-Clause).
 
 ## Sponsors
