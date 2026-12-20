@@ -12,6 +12,8 @@ int main() {
     int upper = open("/mnt/upper/control", flags);
     if (lower < 0 || upper < 0)
         return 1;
-    DarlingServer::PrefixSetup::mirrorDirectories(lower, upper);
-    return close(lower) != 0 || close(upper) != 0;
+    bool complete = DarlingServer::PrefixSetup::mirrorDirectories(lower, upper);
+    int lowerStatus = close(lower);
+    int upperStatus = close(upper);
+    return !complete || lowerStatus != 0 || upperStatus != 0;
 }
