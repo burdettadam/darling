@@ -148,7 +148,7 @@ entry_probe "$1" launch "$2" || exit $?
             'OWNERSHIP_PERSISTENCE_RESULT case=persistence phase=verify checks=25 failures=0',
             'FORK_UNATTACHED_STAT_REFUSED', 'FORK_NATIVE_OWNER',
             'FORK_PACKAGE_verify', 'FORK_LINKED_automatic', 'FORK_LINKED_explicit',
-            'FORK_SUDO_PACKAGE_verify',
+            'FORK_SUDO_PACKAGE_verify', 'FORK_XAR_CONFIG_ROUNDTRIP',
             'FORK_DIRECT_argv', 'FORK_DIRECT_pipe', 'FORK_DIRECT_exit', 'FORK_DIRECT_signal',
             'FORK_DIRECT_signal-pty', 'FORK_DIRECT_pty', 'FORK_DIRECT_pty_exit',
             'FORK_VISUDO_EDIT', 'FORK_VISUDO_LOCK_REEDIT',
@@ -174,6 +174,7 @@ entry_probe "$1" launch "$2" || exit $?
         self.assertEqual(validate(BOOT, preserved, DIGEST, prefix=True), list(range(101, 133)))
         for old, new in (('FORK_PAM_SERVICE_installed', 'FORK_PAM_SERVICE_skipped'),
                          ('FORK_UNATTACHED_STAT_REFUSED', 'FORK_NATIVE_OWNER'),
+                         ('FORK_XAR_CONFIG_ROUNDTRIP', 'FORK_SUDO_PACKAGE_verify'),
                          ('checks=18', 'checks=17'), ('checks=21', 'checks=20'), ('checks=36', 'checks=30'), ('checks=25', 'checks=19'),
                          ('FORK_IPC_cross-process', 'FORK_IPC_port-sets'),
                          ('FORK_GROUPS_NORMAL_OK', 'FORK_ATTRIBUTES_OK'),

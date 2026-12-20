@@ -39,6 +39,20 @@ if [ "${1-}" = signal-pty ]; then
     exit 0
 fi
 mkdir "$out"
+# Exercise the installed XAR backend with package data in a disposable
+# directory. Never extract into the staged installation or activate policy.
+(
+    cd "$out"
+    mkdir xar-input xar-output
+    cp /opt/sudo-upstream/etc/sudo.conf xar-input/sudo.conf
+    (cd xar-input && /usr/bin/xar -cf ../config.xar sudo.conf)
+    /usr/bin/xar -tf config.xar >config.list
+    test "$(cat config.list)" = sudo.conf
+    (cd xar-output && /usr/bin/xar -xf ../config.xar)
+    test -f xar-output/sudo.conf && test ! -L xar-output/sudo.conf || exit 1
+    /usr/bin/cmp /opt/sudo-upstream/etc/sudo.conf xar-output/sudo.conf
+)
+echo FORK_XAR_CONFIG_ROUNDTRIP
 check_result() {
     test "$(cat "$out/$1")" = "COMMAND_PROBE_RESULT case=$1 failures=0"
     echo "FORK_DIRECT_$1"
