@@ -26,6 +26,10 @@ struct darling_xar_writer {
     int (*sign)(void *, const unsigned char *, size_t, unsigned char *, size_t);
     size_t reserved;
     const char *compression;
+    int (*include_property)(void *, const char *);
+    int (*reuse)(int, uint64_t, uint64_t, uint64_t);
+    int link_same;
+    int (*data)(void *, void *, const char *);
 };
 __attribute__((visibility("default")))
 int darling_xar_read_format(struct archive *, const struct darling_xar_reader *);

@@ -1,5 +1,6 @@
 """Generate a script-free flat package with a large gzip-compressed odc payload."""
 import gzip
+import lzma
 import random
 import struct
 import sys
@@ -12,6 +13,14 @@ def odc(name, data, inode):
     header = '070707' + ''.join(f'{x:06o}' for x in (0, inode, 0o100644, 0, 0, 1, 0))
     header += f'{0:011o}{len(path):06o}{len(data):011o}'
     return header.encode() + path + data
+
+
+def xip_fixture(root):
+    data = random.Random(87).randbytes(32763)
+    cpio = odc('example.bin', data, 1) + odc('TRAILER!!!', b'', 0)
+    block = lzma.compress(cpio, format=lzma.FORMAT_XZ)
+    (root / 'expected.cpio').write_bytes(cpio)
+    (root / 'Content').write_bytes(b'pbzx' + struct.pack('>QQQ', 1 << 24, 0, len(block)) + block)
 
 
 def generate(root):
@@ -44,4 +53,7 @@ def generate(root):
 
 
 if __name__ == '__main__':
-    generate(Path(sys.argv[1]))
+    if len(sys.argv) == 3 and sys.argv[1] == '--xip':
+        xip_fixture(Path(sys.argv[2]))
+    else:
+        generate(Path(sys.argv[1]))

@@ -41,7 +41,8 @@ configuration. Never mix the installer and parent revisions.
 [Upstream source and license](https://github.com/libarchive/libarchive/blob/03036ffa409a2aa1c5bbad35be2202641a040fda/COPYING)
 cover the pinned release by Tim Kientzle and contributors. Preserve the
 original notices, COPYING and THIRD-PARTY-NOTICES.md with distributions.
-The adapter uses public libarchive APIs and a private mode accessor.
+The installer uses public libarchive APIs and a private mode accessor.
+Native format callbacks are private to the guest library and libxar.
 No private Apple code was used.
 
 ## Installer behavior
@@ -87,14 +88,21 @@ against a shared display.
 The installed xar and the pinned libarchive writer each produce a single
 regular file with fixed bytes, mode and timestamp. Each reads the other's
 output. The host checks both TOCs, encoding, checksum algorithms and actual
-digests for stored, gzip and bzip2 members crossed with SHA-1, SHA-256 and
-SHA-512. This covers basic interchange. It does not establish signature,
-subdocument, arbitrary property or ACL parity. Retain the existing libxar
-until those surfaces and its consumers pass. The public interfaces used
-by PackageKit and xip_extract_cpio include verification and streaming.
-`guest-libxar-test` exercises those calls and the digest, subdocument,
-certificate and signature APIs. Its synthetic callback stores opaque test
-bytes. It does not establish certificate validity or signature trust.
+digests for stored, gzip, bzip2 and LZMA members crossed with SHA-1, SHA-256
+and SHA-512. The tests exercise standard streams, repeated content, hard links,
+per-file compression and property filters. The Linux host also checks ACLs,
+extended attributes, script annotations and symbolic links. Native callers
+can write unhashed archives explicitly but cannot open them through libxar.
+
+The command, PackageKit and xip_extract_cpio must resolve their XAR imports
+against the installed libxar. The guest exercises xip_extract_cpio on a
+synthetic PBZX stream. `guest-libxar-test` exercises descriptor opens,
+metadata, iteration, verification, streaming, archive-to-archive copies,
+subdocuments, certificate transport and a signing callback. The callback
+returns opaque test bytes. No certificate or signature trust is inferred.
+
+For the original native engine, use parent `27b1f50e8c4a4a1f96909f599e71c8cc5ffdf56d`
+with its recorded gitlinks and a clean build directory.
 
 ## Isolated sudo package delivery
 

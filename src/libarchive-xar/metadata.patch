@@ -52,6 +52,13 @@
 +			return ARCHIVE_FATAL;
  		__archive_read_consume(a, xar->toc_chksum_size);
  		xar->offset += xar->toc_chksum_size;
+@@ -706,5 +723,5 @@
+ 		if ((file->mode & AE_IFMT) != AE_IFDIR)
+ 			break;
+-		if (file->has != (HAS_PATHNAME | HAS_TYPE))
++		if (xar->hooks || file->has != (HAS_PATHNAME | HAS_TYPE))
+ 			break;
+ 		/*
 @@ -3392,4 +3409,7 @@
  		r = xml_start(a, (const char *)name, &list);
  	xmlattr_cleanup(&list);
@@ -96,13 +103,20 @@
 +static void *darling_writer(struct xml_writer *);
  static int xml_writer_create(struct xml_writer **pctx);
  static int xml_writer_start_document(struct xml_writer *ctx);
-@@ -252,4 +254,5 @@
+@@ -203,4 +205,5 @@
+ 
+ struct file {
++	struct file *previous_data;
+ 	struct archive_rb_node	 rbnode;
+ 
+@@ -252,4 +255,6 @@
  
  struct xar {
++	struct file *seen_data;
 +	const struct darling_xar_writer *hooks;
  	int			 temp_fd;
  	uint64_t		 temp_offset;
-@@ -362,4 +365,10 @@
+@@ -362,4 +367,10 @@
  archive_write_set_format_xar(struct archive *_a)
  {
 +	return darling_xar_write_format(_a, NULL);
@@ -113,13 +127,48 @@
 +{
  	struct archive_write *a = (struct archive_write *)_a;
  	struct xar *xar;
-@@ -377,4 +386,5 @@
+@@ -377,4 +388,5 @@
  		return (ARCHIVE_FATAL);
  	}
 +	xar->hooks = hooks;
  	xar->temp_fd = -1;
  	file_init_register(xar);
-@@ -592,4 +602,7 @@
+@@ -585,4 +597,34 @@
+ 
+ static int
++prepare_heap(struct archive_write *a, struct xar *xar)
++{
++	if (xar->temp_fd == -1) {
++		int algsize;
++		xar->temp_offset = 0;
++		xar->temp_fd = __archive_mktemp(NULL);
++		if (xar->temp_fd < 0) {
++			archive_set_error(&a->archive, errno,
++			    "Couldn't create temporary file");
++			return (ARCHIVE_FATAL);
++		}
++		algsize = getalgsize(xar->opt_toc_sumalg);
++		if (xar->hooks) {
++			if (xar->hooks->reserved > (size_t)(INT_MAX - algsize))
++				return ARCHIVE_FATAL;
++			algsize += (int)xar->hooks->reserved;
++		}
++		if (algsize > 0) {
++			if (lseek(xar->temp_fd, algsize, SEEK_SET) < 0) {
++				archive_set_error(&(a->archive), errno,
++				    "lseek failed");
++				return (ARCHIVE_FATAL);
++			}
++			xar->temp_offset = algsize;
++		}
++	}
++	return ARCHIVE_OK;
++}
++
++static int
+ xar_write_header(struct archive_write *a, struct archive_entry *entry)
+ {
+@@ -592,4 +634,7 @@
  	int r, r2;
  
 +	if (xar->hooks && xar->hooks->compression &&
@@ -127,17 +176,133 @@
 +		return ARCHIVE_FATAL;
  	xar->cur_file = NULL;
  	xar->bytes_remaining = 0;
-@@ -656,4 +669,9 @@
- 		}
- 		algsize = getalgsize(xar->opt_toc_sumalg);
-+		if (xar->hooks) {
-+			if (xar->hooks->reserved > (size_t)(INT_MAX - algsize))
+@@ -646,23 +691,6 @@
+ 	 * Prepare to save the contents of the file.
+ 	 */
+-	if (xar->temp_fd == -1) {
+-		int algsize;
+-		xar->temp_offset = 0;
+-		xar->temp_fd = __archive_mktemp(NULL);
+-		if (xar->temp_fd < 0) {
+-			archive_set_error(&a->archive, errno,
+-			    "Couldn't create temporary file");
+-			return (ARCHIVE_FATAL);
+-		}
+-		algsize = getalgsize(xar->opt_toc_sumalg);
+-		if (algsize > 0) {
+-			if (lseek(xar->temp_fd, algsize, SEEK_SET) < 0) {
+-				archive_set_error(&(a->archive), errno,
+-				    "lseek failed");
+-				return (ARCHIVE_FATAL);
+-			}
+-			xar->temp_offset = algsize;
+-		}
+-	}
++	if (prepare_heap(a, xar) != ARCHIVE_OK)
++		return ARCHIVE_FATAL;
+ 
+ 	if (archive_entry_hardlink(file->entry) == NULL) {
+@@ -856,4 +884,37 @@
+ 	checksum_final(&(xar->e_sumwrk), &(file->data.e_sum));
+ 	checksum_final(&(xar->a_sumwrk), &(file->data.a_sum));
++	if (xar->hooks && xar->hooks->reuse && file->data.length) {
++		struct file *prior;
++		struct heap_data *data = &file->data;
++		for (prior = xar->seen_data; prior; prior = prior->previous_data) {
++			struct heap_data *other = &prior->data;
++			int same;
++			if (data->length != other->length || data->size != other->size ||
++			    data->compression != other->compression ||
++			    data->a_sum.len != other->a_sum.len ||
++			    memcmp(data->a_sum.val, other->a_sum.val, data->a_sum.len))
++				continue;
++			same = xar->hooks->reuse(xar->temp_fd, data->temp_offset,
++			    other->temp_offset, data->length);
++			if (same < 0)
 +				return ARCHIVE_FATAL;
-+			algsize += (int)xar->hooks->reserved;
++			if (!same)
++				continue;
++			if (lseek(xar->temp_fd, data->temp_offset, SEEK_SET) < 0)
++				return ARCHIVE_FATAL;
++			xar->temp_offset = data->temp_offset;
++			if (xar->hooks->link_same) {
++				prior->hardlink_target = prior;
++				file->hardlink_target = prior;
++				data->length = 0;
++			} else
++				data->temp_offset = other->temp_offset;
++			break;
 +		}
- 		if (algsize > 0) {
- 			if (lseek(xar->temp_fd, algsize, SEEK_SET) < 0) {
-@@ -1348,5 +1366,7 @@
++		if (!prior) {
++			file->previous_data = xar->seen_data;
++			xar->seen_data = file;
++		}
++	}
+ 	xar->cur_file = NULL;
+ 
+@@ -1229,17 +1290,14 @@
+ 
+ static int
+-make_file_entry(struct archive_write *a, struct xml_writer *writer,
+-    struct file *file)
++include_property(struct xar *xar, const char *name)
+ {
+-	struct xar *xar = a->format_data;
+-	const char *filetype, *filelink, *fflags;
+-	struct archive_string linkto;
+-	struct heap_data *heap;
+-	const char *p;
+-	size_t len;
+-	int r, r2;
+-
+-	r2 = ARCHIVE_OK;
++	return !xar->hooks || xar->hooks->include_property(xar->hooks->context, name);
++}
+ 
++static int
++write_file_name(struct archive_write *a, struct xml_writer *writer,
++    struct file *file)
++{
++	int r;
+ 	/*
+ 	 * Make a file name entry, "<name>".
+@@ -1281,4 +1339,27 @@
+ 			return (ARCHIVE_FATAL);
+ 	}
++	return ARCHIVE_OK;
++}
++
++static int
++make_file_entry(struct archive_write *a, struct xml_writer *writer,
++    struct file *file)
++{
++	struct xar *xar = a->format_data;
++	const char *filetype, *filelink, *fflags;
++	struct archive_string linkto;
++	struct heap_data *heap;
++	const char *p;
++	size_t len;
++	int r, r2;
++
++	r2 = ARCHIVE_OK;
++
++	/* A legacy libxar consumer takes the last name, including
++	 * nested extended attribute names, as the extraction path. */
++	if (file->virtual || !xar->hooks) {
++		if (write_file_name(a, writer, file) != ARCHIVE_OK)
++			return ARCHIVE_FATAL;
++	}
+ 
+ 	/*
+@@ -1314,5 +1395,6 @@
+ 		break;
+ 	}
+-	r = xmlwrite_string_attr(a, writer, "type", filetype,
++	r = !include_property(xar, "type") ? ARCHIVE_OK :
++	    xmlwrite_string_attr(a, writer, "type", filetype,
+ 	    filelink, linkto.s);
+ 	archive_string_free(&linkto);
+@@ -1348,5 +1430,7 @@
  		r = xmlwrite_string_attr(a, writer, "link",
  		    file->symlink.s,
 -		    "type", "broken");
@@ -146,7 +311,115 @@
 +		    "directory" : "broken");
  		if (r < 0)
  			return (ARCHIVE_FATAL);
-@@ -1647,4 +1667,7 @@
+@@ -1384,9 +1468,10 @@
+ 	 * Make a inode entry, "<inode>".
+ 	 */
+-	r = xmlwrite_fstring(a, writer, "inode",
++	r = !include_property(xar, "inode") ? ARCHIVE_OK :
++	    xmlwrite_fstring(a, writer, "inode",
+ 	    "%jd", (intmax_t)archive_entry_ino64(file->entry));
+ 	if (r < 0)
+ 		return (ARCHIVE_FATAL);
+-	if (archive_entry_dev(file->entry) != 0) {
++	if (archive_entry_dev(file->entry) != 0 && include_property(xar, "deviceno")) {
+ 		r = xmlwrite_fstring(a, writer, "deviceno",
+ 		    "%ld", (long)archive_entry_dev(file->entry));
+@@ -1398,5 +1483,6 @@
+ 	 * Make a file mode entry, "<mode>".
+ 	 */
+-	r = xmlwrite_mode(a, writer, "mode",
++	r = !include_property(xar, "mode") ? ARCHIVE_OK :
++	    xmlwrite_mode(a, writer, "mode",
+ 	    archive_entry_mode(file->entry));
+ 	if (r < 0)
+@@ -1406,5 +1492,6 @@
+ 	 * Make a user entry, "<uid>" and "<user>.
+ 	 */
+-	r = xmlwrite_fstring(a, writer, "uid",
++	r = !include_property(xar, "uid") ? ARCHIVE_OK :
++	    xmlwrite_fstring(a, writer, "uid",
+ 	    "%jd", (intmax_t)archive_entry_uid(file->entry));
+ 	if (r < 0)
+@@ -1423,5 +1510,5 @@
+ 		r2 = ARCHIVE_WARN;
+ 	}
+-	if (len > 0) {
++	if (len > 0 && include_property(xar, "user")) {
+ 		r = xmlwrite_string(a, writer, "user", p);
+ 		if (r < 0)
+@@ -1432,5 +1519,6 @@
+ 	 * Make a group entry, "<gid>" and "<group>.
+ 	 */
+-	r = xmlwrite_fstring(a, writer, "gid",
++	r = !include_property(xar, "gid") ? ARCHIVE_OK :
++	    xmlwrite_fstring(a, writer, "gid",
+ 	    "%jd", (intmax_t)archive_entry_gid(file->entry));
+ 	if (r < 0)
+@@ -1449,5 +1537,5 @@
+ 		r2 = ARCHIVE_WARN;
+ 	}
+-	if (len > 0) {
++	if (len > 0 && include_property(xar, "group")) {
+ 		r = xmlwrite_string(a, writer, "group", p);
+ 		if (r < 0)
+@@ -1458,5 +1546,5 @@
+ 	 * Make a ctime entry, "<ctime>".
+ 	 */
+-	if (archive_entry_ctime_is_set(file->entry)) {
++	if (archive_entry_ctime_is_set(file->entry) && include_property(xar, "ctime")) {
+ 		r = xmlwrite_time(a, writer, "ctime",
+ 		    archive_entry_ctime(file->entry), 1);
+@@ -1468,5 +1556,5 @@
+ 	 * Make an mtime entry, "<mtime>".
+ 	 */
+-	if (archive_entry_mtime_is_set(file->entry)) {
++	if (archive_entry_mtime_is_set(file->entry) && include_property(xar, "mtime")) {
+ 		r = xmlwrite_time(a, writer, "mtime",
+ 		    archive_entry_mtime(file->entry), 1);
+@@ -1478,5 +1566,5 @@
+ 	 * Make a atime entry, "<atime>".
+ 	 */
+-	if (archive_entry_atime_is_set(file->entry)) {
++	if (archive_entry_atime_is_set(file->entry) && include_property(xar, "atime")) {
+ 		r = xmlwrite_time(a, writer, "atime",
+ 		    archive_entry_atime(file->entry), 1);
+@@ -1489,5 +1577,5 @@
+ 	 */
+ 	fflags = archive_entry_fflags_text(file->entry);
+-	if (fflags != NULL) {
++	if (fflags != NULL && include_property(xar, "flags")) {
+ 		r = make_fflags_entry(a, writer, "flags", fflags);
+ 		if (r < 0)
+@@ -1543,5 +1631,5 @@
+ 	 * Make a file data entry, "<data>".
+ 	 */
+-	if (file->data.length > 0) {
++	if (file->data.length > 0 && include_property(xar, "data")) {
+ 		r = xml_writer_start_element(writer, "data");
+ 		if (r < 0) {
+@@ -1555,4 +1643,7 @@
+ 		if (r < 0)
+ 			return (ARCHIVE_FATAL);
++		if (xar->hooks && xar->hooks->data(xar->hooks->context,
++		    darling_writer(writer), file->script.s))
++			return ARCHIVE_FATAL;
+ 
+ 		r = xml_writer_end_element(writer);
+@@ -1565,5 +1656,5 @@
+ 	}
+ 
+-	if (archive_strlen(&file->script) > 0) {
++	if (!xar->hooks && archive_strlen(&file->script) > 0) {
+ 		r = xml_writer_start_element(writer, "content");
+ 		if (r < 0) {
+@@ -1592,4 +1683,6 @@
+ 	}
+ 
++	if (xar->hooks && write_file_name(a, writer, file) != ARCHIVE_OK)
++		return ARCHIVE_FATAL;
+ 	return (r2);
+ }
+@@ -1647,4 +1740,7 @@
  		goto exit_toc;
  	}
 +	if (xar->hooks && xar->hooks->subdocs(xar->hooks->context,
@@ -154,7 +427,7 @@
 +		goto exit_toc;
  	r = xml_writer_start_element(writer, "toc");
  	if (r < 0) {
-@@ -1709,8 +1732,14 @@
+@@ -1709,7 +1805,13 @@
  	}
  
 +	if (xar->hooks && xar->hooks->toc(xar->hooks->context,
@@ -163,13 +436,25 @@
  	np = xar->root;
  	do {
  		if (np != np->parent) {
- 			r = make_file_entry(a, writer, np);
-+			if (r == ARCHIVE_OK && xar->hooks &&
++			if (xar->hooks &&
 +			    xar->hooks->member(xar->hooks->context, darling_writer(writer), np->entry))
 +				goto exit_toc;
+ 			r = make_file_entry(a, writer, np);
  			if (r != ARCHIVE_OK)
- 				goto exit_toc;
-@@ -1962,5 +1991,25 @@
+@@ -1914,6 +2016,10 @@
+ 
+ 	/* Empty! */
+-	if (xar->root->children.first == NULL)
+-		return (ARCHIVE_OK);
++	if (xar->root->children.first == NULL) {
++		if (!xar->hooks)
++			return ARCHIVE_OK;
++		if (prepare_heap(a, xar) != ARCHIVE_OK)
++			return ARCHIVE_FATAL;
++	}
+ 
+ 	/* Save the length of all file extended attributes and contents. */
+@@ -1962,5 +2068,25 @@
  	 * Write all file extended attributes and contents.
  	 */
 -	r = copy_out(a, xar->toc.a_sum.len, length);
@@ -196,7 +481,7 @@
 +	}
  	if (r != ARCHIVE_OK)
  		return (r);
-@@ -3394,4 +3443,10 @@
+@@ -3394,4 +3520,10 @@
  };
  
 +static void *

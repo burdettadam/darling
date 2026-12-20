@@ -11,6 +11,7 @@ on:
       - src/external/libarchive
       - tests/installer.sh
       - tests/installer-ui.sh
+      - tests/src/packagekit-flat-component.m
       - src/CMakeLists.txt
   workflow_dispatch:
 
@@ -34,7 +35,7 @@ jobs:
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           sudo -n apt-get update
-          sudo -n apt-get install -y --no-install-recommends git-lfs libx11-dev libegl-dev xvfb openbox xdotool x11-utils fonts-dejavu-core libarchive-tools patch libexpat1-dev libbz2-dev zlib1g-dev ninja-build clang llvm cmake make bison flex libxml2-dev patchelf libssl-dev libjitterentropy3-dev dpkg-dev
+          sudo -n apt-get install -y --no-install-recommends git-lfs libx11-dev libegl-dev xvfb openbox xdotool x11-utils fonts-dejavu-core libarchive-tools patch libexpat1-dev acl libacl1-dev libbz2-dev zlib1g-dev ninja-build clang llvm cmake make bison flex libxml2-dev patchelf libssl-dev libjitterentropy3-dev dpkg-dev
           sudo -n apt-get -y --no-install-recommends --no-remove build-dep ./
           dpkg-checkbuilddeps debian/control
           git lfs install --local
@@ -66,7 +67,7 @@ jobs:
           if grep -q '^#define HAVE_LIBXML_XMLREADER_H 1' "$host/config.h"; then exit 1; fi
           cc -Wall -Wextra -Werror -I"$upstream/libarchive" src/libarchive-xar/writer-test.c \
             -L"$host/libarchive" -Wl,-rpath,"$host/libarchive" -larchive -o "$host/writer"
-          for codec in none gzip bzip2; do
+          for codec in none gzip bzip2 lzma; do
             for digest in sha1 sha256 sha512; do
               "$host/writer" "$host/$codec-$digest.xar" "$codec" "$digest"
             done
@@ -80,6 +81,7 @@ jobs:
           if "$host/probe" "$RUNNER_TEMP/short.xar"; then exit 1; else test "$?" = 1; fi
           python3 src/libarchive-xar/package.py "$RUNNER_TEMP"
           head -c 1200000 "$RUNNER_TEMP/large.pkg" > "$RUNNER_TEMP/cut.pkg"
+          bash src/libarchive-xar/host-native.sh "$upstream" "$host"
           bash src/libarchive-xar/host-readers.sh "$upstream" "$host" "$RUNNER_TEMP"
       - name: Build installer regression fixtures
         run: |
@@ -120,7 +122,7 @@ jobs:
                   raise SystemExit(f'Unexpected {target} source selection')
               print(f'PASS: {target} uses the installer adapter')
           PY
-          cmake --build "$RUNNER_TEMP/build" --target guest-xar-probe guest-xar-reader guest-xar-writer guest-libxar-test installer InstallerApp iokitd --parallel 4 >"$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
+          cmake --build "$RUNNER_TEMP/build" --target guest-xar-probe guest-xar-reader guest-xar-writer guest-libxar-test guest-xar-packagekit installer InstallerApp iokitd --parallel 4 >"$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
           file "$RUNNER_TEMP/build/src/libarchive-xar/guest-xar-probe" | grep -F 'Mach-O 64-bit x86_64'
       - name: Install matching GUI and JavaScriptCore runtime
         id: runtime
@@ -226,12 +228,24 @@ jobs:
           llvm-objdump --macho --dylib-id "$lib/libxar.1.dylib" | grep -Fx /usr/lib/libxar.1.dylib
           llvm-nm --extern-only --defined-only -j "$lib/libxar.1.dylib" | grep '^_xar_' | LC_ALL=C sort -u > "$RUNNER_TEMP/xar.symbols"
           diff -u src/libarchive-xar/public-symbols.txt "$RUNNER_TEMP/xar.symbols"
+          guest=/usr/libexec/darling
+          sdk=Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk
+          cmp "$sdk/usr/include/xar/xar.h" src/external/xar/gen/include/xar.h
+          for consumer in "$guest/usr/bin/xar" "$guest/usr/libexec/xip_extract_cpio" \
+              "$guest/System/Library/PrivateFrameworks/PackageKit.framework/PackageKit"; do
+            llvm-objdump --macho --dylibs-used "$consumer" | grep -F /usr/lib/libxar.1.dylib
+            llvm-nm --undefined-only -j "$consumer" | grep '^_xar_' | LC_ALL=C sort -u > "$RUNNER_TEMP/needs"
+            LC_ALL=C comm -23 "$RUNNER_TEMP/needs" "$RUNNER_TEMP/xar.symbols" > "$RUNNER_TEMP/missing"
+            test ! -s "$RUNNER_TEMP/missing" || { cat "$RUNNER_TEMP/missing"; exit 1; }
+          done
           work=$(mktemp -d "$RUNNER_TEMP/xar-interop.XXXXXX")
           printf 'Burdettie XAR fixture\n' > "$work/sample"
           chmod 640 "$work/sample"
           touch -d @1600000000 "$work/sample"
+          python3 src/libarchive-xar/package.py --xip "$work"
           timeout -k 5s 240 darling shell /bin/bash "/Volumes/SystemRoot$GITHUB_WORKSPACE/src/libarchive-xar/compare-cli.sh" \
             "/Volumes/SystemRoot$RUNNER_TEMP/build/src/libarchive-xar/guest-xar-writer" "/Volumes/SystemRoot$work" </dev/null
           python3 src/libarchive-xar/compare-cli.py "$work"
+          timeout -k 5s 120 darling shell "/Volumes/SystemRoot$RUNNER_TEMP/build/src/libarchive-xar/guest-xar-packagekit" </dev/null
           timeout -k 5s 120 darling shell "/Volumes/SystemRoot$RUNNER_TEMP/build/src/libarchive-xar/guest-libxar-test" \
             "/Volumes/SystemRoot$work/api.xar" </dev/null

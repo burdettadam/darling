@@ -42,7 +42,7 @@ def check(path, algorithm, digest, encoding, expected):
 
 def main(root):
     expected = (root / "sample").read_bytes()
-    for codec, encoding in (("none", "octet-stream"), ("gzip", "x-gzip"), ("bzip2", "x-bzip2")):
+    for codec, encoding in (("none", "octet-stream"), ("gzip", "x-gzip"), ("bzip2", "x-bzip2"), ("lzma", "x-lzma")):
         for algorithm, digest in ((1, "sha1"), (3, "sha256"), (4, "sha512")):
             key = f"{codec}-{digest}"
             for producer in ("cli", "libarchive"):
@@ -51,6 +51,29 @@ def main(root):
             output = root / key / "sample"
             require(output.read_bytes() == expected and stat.S_IMODE(output.stat().st_mode) == 0o640, output)
             print(f"PASS: XAR creation, listing, extraction, metadata and checksums {key}")
+
+
+    require((root / "pipe.list").read_text().splitlines() == ["sample"], "standard streams")
+    for option in ("link-same", "coalesce-heap", "distribution", "prop-exclude=mode", "no-compress=second"):
+        first = root / option / "sample"
+        second = root / option / "second"
+        require(first.read_bytes() == second.read_bytes() == expected, option)
+        require(first.samefile(second) == (option == "link-same"), option)
+        data = (root / f"{option}.xar").read_bytes()
+        toc = ET.fromstring(zlib.decompress(data[28:])).find("toc")
+        files = {f.findtext("name"): f for f in toc.findall("file")}
+        require(set(files) == {"sample", "second"}, option)
+        a, b = files["sample"], files["second"]
+        if option == "coalesce-heap":
+            require(a.findtext("data/offset") == b.findtext("data/offset"), option)
+        elif option == "distribution":
+            require(all({n.tag for n in f} == {"type", "name", "mode", "data"} for f in (a, b)), option)
+        elif option == "prop-exclude=mode":
+            require(all(f.find("mode") is None for f in (a, b)), option)
+        elif option == "no-compress=second":
+            require(a.find("data/encoding").get("style") == "application/x-gzip", option)
+            require(b.find("data/encoding").get("style") == "application/octet-stream", option)
+        print(f"PASS: native XAR option {option}")
 
 
 if __name__ == "__main__":
