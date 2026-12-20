@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
           sudo -n apt-get update
-          sudo -n apt-get install -y --no-install-recommends git-lfs libx11-dev xvfb openbox xdotool x11-utils fonts-dejavu-core libarchive-tools patch libexpat1-dev libbz2-dev zlib1g-dev ninja-build clang llvm cmake make bison flex libxml2-dev patchelf libssl-dev libjitterentropy3-dev dpkg-dev
+          sudo -n apt-get install -y --no-install-recommends git-lfs libx11-dev libegl-dev xvfb openbox xdotool x11-utils fonts-dejavu-core libarchive-tools patch libexpat1-dev libbz2-dev zlib1g-dev ninja-build clang llvm cmake make bison flex libxml2-dev patchelf libssl-dev libjitterentropy3-dev dpkg-dev
           sudo -n apt-get -y --no-install-recommends --no-remove build-dep ./
           dpkg-checkbuilddeps debian/control
           git clone --depth 1 --branch v3.8.11 https://github.com/libarchive/libarchive.git "$RUNNER_TEMP/upstream"
