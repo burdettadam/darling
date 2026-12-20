@@ -1,0 +1,74 @@
+name: Guest archive consolidation
+on:
+  push:
+    branches: [work/archive-consolidation]
+    paths:
+      - .github/workflows/archive-consolidation-guest.yaml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: archive-consolidation-guest-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  guest:
+    if: github.repository == 'burdettadam/darling' && github.event.repository.private == false && github.ref == 'refs/heads/work/archive-consolidation'
+    runs-on: ubuntu-26.04
+    environment: ci-approval
+    timeout-minutes: 240
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Resolve CLI dependencies and pinned sources
+        run: |
+          set -euo pipefail
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          sudo -n apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update
+          sudo -n apt-get install -y --no-install-recommends git-lfs libx11-dev libegl-dev xvfb openbox xdotool x11-utils fonts-dejavu-core libarchive-tools patch libexpat1-dev acl libacl1-dev libbz2-dev zlib1g-dev ninja-build clang llvm cmake make bison flex libxml2-dev patchelf libssl-dev libjitterentropy3-dev dpkg-dev
+          sudo -n apt-get -y --no-install-recommends --no-remove build-dep ./
+          dpkg-checkbuilddeps debian/control
+          git lfs install --local
+          python3 tools/configure-submodule-remotes.py
+          GIT_LFS_SKIP_SMUDGE=1 bash tools/upstream-sudo/ci-checkout-submodules.sh 6
+          git lfs pull
+          bash tools/upstream-sudo/pull-submodule-lfs.sh
+          test ! -e src/external/xar/xar/lib
+          test ! -e src/external/installer/src/archive/ArchivedFileReader.cpp
+          git submodule status --recursive > "$RUNNER_TEMP/pins"
+          awk '/^[^ ]/ {print; bad=1} END {exit bad || !NR}' "$RUNNER_TEMP/pins"
+      - name: Configure opt-in guest backend and build Mach-O payload probe
+        run: |
+          set -euo pipefail
+          cmake -S . -B "$RUNNER_TEMP/build" -G Ninja -DCMAKE_INSTALL_PREFIX=/usr \
+            -DCOMPONENTS=stock,jsc -DDARLING_ARCHS=x86_64 -DSWIFT_TOOLCHAIN=OFF \
+            -DENABLE_METAL=OFF -DDARLING_NO_CCACHE=ON -DDARLING_XAR_TESTS=ON \
+            -DDARLING_ARCHIVE_CONSOLIDATION=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+          python3 - "$RUNNER_TEMP/build/compile_commands.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          commands=json.loads(Path(sys.argv[1]).read_text())
+          backend=[c for c in commands if 'CMakeFiles/darling_xar_archive.dir/' in c['command']]
+          for name in ('archive_read_support_filter_pbzx.c','archive_read_support_filter_all.c',
+                       'archive_read_support_filter_by_code.c','archive_read_append_filter.c'):
+              matches=[c for c in backend if Path(c['file']).name == name]
+              if len(matches)!=1 or '/pbzx-stage/libarchive/' not in matches[0]['file']:
+                  raise SystemExit(f'Unexpected guest source selection: {name}')
+          print('PASS: one compiled guest copy of each patched PBZX unit')
+          PY
+          cmake --build "$RUNNER_TEMP/build" --target guest-payload-probe --parallel 4 >"$RUNNER_TEMP/probe.log" 2>&1 || { tail -100 "$RUNNER_TEMP/probe.log"; exit 1; }
+          file "$RUNNER_TEMP/build/src/libarchive-xar/guest-payload-probe" | grep -F 'Mach-O 64-bit x86_64'
+      - name: Install matching guest runtime
+        run: |
+          set -euo pipefail
+          cmake --build "$RUNNER_TEMP/build" --parallel 4 >"$RUNNER_TEMP/runtime.log" 2>&1 || { tail -100 "$RUNNER_TEMP/runtime.log"; exit 1; }
+          sudo -n cmake --install "$RUNNER_TEMP/build" >"$RUNNER_TEMP/install.log" 2>&1 || { tail -100 "$RUNNER_TEMP/install.log"; exit 1; }
+          llvm-objdump --macho --dylibs-used "$RUNNER_TEMP/build/src/libarchive-xar/guest-payload-probe" | grep -F /usr/lib/libdarling_xar_archive.dylib
+      - name: Run all 50 payload cases in Darling
+        run: |
+          set -euo pipefail
+          export DPREFIX="$RUNNER_TEMP/payload-prefix"
+          trap 'darling shutdown || true' EXIT
+          PBZX_EXPERIMENTAL=1 sh src/libarchive-xar/payload-candidate/guest-payload.sh "$RUNNER_TEMP/build" "$RUNNER_TEMP/payload-fixtures"
