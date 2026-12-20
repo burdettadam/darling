@@ -13,6 +13,7 @@ on:
       - tests/installer-ui.sh
       - tests/src/packagekit-flat-component.m
       - src/CMakeLists.txt
+      - cmake/use_ld64.cmake
   workflow_dispatch:
 
 permissions:
@@ -131,7 +132,7 @@ jobs:
           # Nested WebKit builds can finish thousands of lines after an unrelated failure.
           log="$RUNNER_TEMP/build.log"
           if ! cmake --build "$RUNNER_TEMP/build" --parallel 4 >"$log" 2>&1; then
-            grep -m 10 -A20 -E 'FAILED:|fatal error:|error:|No space left|Killed|undefined symbol' "$log" | cut -c1-600 || true
+            grep -m 10 -A20 -E '^FAILED:|: fatal error:|: error:|No space left|Killed|undefined symbol|ld: file not found' "$log" | cut -c1-600 || true
             df -h "$RUNNER_TEMP"
             # A serial retry also isolates parallel build ordering or memory failures.
             cmake --build "$RUNNER_TEMP/build" --parallel 1 >"$RUNNER_TEMP/retry.log" 2>&1 || {
