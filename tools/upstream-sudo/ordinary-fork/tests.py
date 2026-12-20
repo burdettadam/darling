@@ -27,6 +27,15 @@ def serial(rows):
 
 
 class ForkTest(unittest.TestCase):
+    def test_entry_history_reports_observations_without_assuming_clean_exec(self):
+        rows = ['ENTRY_SETUP 0111', 'ENTRY_DIRECT 1', 'ENTRY_SHELL 0']
+        self.assertEqual(api['entry_history'](serial(rows)), {
+            'before_ids': 0, 'after_ids': 1, 'before_fork': 1, 'child_before_exec': 1,
+            'direct_entry': 1, 'shell_entry': 0})
+        for bad in (rows[1:], rows + rows, rows[::-1], ['ENTRY_SETUP 01?1', *rows[1:]]):
+            with self.assertRaises(ValueError):
+                api['entry_history'](serial(bad))
+
     def test_indexed_guest_requires_mount_and_both_phases(self):
         records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_WARM_STOPPED']
         for phase in ('prepare', 'verify'):

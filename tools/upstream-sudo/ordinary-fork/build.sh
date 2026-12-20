@@ -48,10 +48,13 @@ case "$generator" in
     *) exit 64 ;;
 esac
 echo "Ordinary CLI generator: $cmake_generator"
+entry_trace=OFF
+if [[ $MANAGED_EXEC_PROFILE == fork ]]; then entry_trace=ON; fi
 started=$SECONDS
 cmake -S . -B "$build" -G "$cmake_generator" -DCMAKE_INSTALL_PREFIX=/usr -DCOMPONENTS=cli -DDARLING_ARCHS=x86_64 \
     -DSWIFT_TOOLCHAIN=OFF -DENABLE_METAL=OFF -DDARLING_GENERATE_CLI_IMAGE_DECLARATIONS=ON \
     "${fork_options[@]}" -DDARLING_TEST_FORK_BIRTH:BOOL="$birth" \
+    -DDARLING_TEST_SHELLSPAWN_ENTRY:BOOL="$entry_trace" \
     -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DDARLING_NO_CCACHE=ON \
     -DDSERVER_TEST_CREDENTIAL_TOKEN_ACTIVATION:BOOL=OFF >"$work/build.log" 2>&1
 grep -Fx 'COMPONENTS:STRING=cli' "$build/CMakeCache.txt"

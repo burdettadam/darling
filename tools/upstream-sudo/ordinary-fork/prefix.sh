@@ -133,8 +133,14 @@ for phase in prepare verify; do
         cmp /trial/sudo-upstream/libexec/sudo/sudoers.so "$DPREFIX$app/libexec/sudo/sudoers.so"
         check_service
         cmp /trial/account "$DPREFIX/opt/account"
+        # Direct launch has no intermediate shell. Keep the original account
+        # and PAM checks on the normal shell route for comparison.
+        /usr/bin/timeout -k 5 30 /usr/bin/darling exec /trial/account --entry </dev/null \
+            >"$HOME/entry.log" 2>&1 || { cat "$HOME/entry.log"; exit 1; }
+        grep '^ENTRY_' "$HOME/entry.log" || { cat "$HOME/entry.log"; exit 1; }
         guest /opt/account >"$HOME/directory.log" 2>&1 ||
             { cat "$HOME/directory.log"; exit 1; }
+        grep '^ENTRY_' "$HOME/directory.log" || { cat "$HOME/directory.log"; exit 1; }
         grep -Fx 'FORK_DIRECTORY checks=21 failures=0' "$HOME/directory.log" ||
             { cat "$HOME/directory.log"; exit 1; }
         grep -Fx 'FORK_PAM_ACCOUNT checks=18 failures=0' "$HOME/directory.log" ||

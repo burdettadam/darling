@@ -18,6 +18,14 @@ IPC_CASES = ('payload-trailers-timeouts', 'cross-process', 'port-sets', 'out-of-
 INDEXED_CASES = ('persistence', 'copy-up', 'copy-up-links')
 
 
+def entry_history(serial):
+    rows = [line for line in serial.decode('utf-8').splitlines() if line.startswith('ENTRY_')]
+    match = re.fullmatch(r'ENTRY_SETUP ([01]{4})\nENTRY_DIRECT ([01])\nENTRY_SHELL ([01])', '\n'.join(rows))
+    require(match is not None, 'missing, duplicate or malformed ordinary entry history')
+    points = ('before_ids', 'after_ids', 'before_fork', 'child_before_exec', 'direct_entry', 'shell_entry')
+    return dict(zip(points, map(int, ''.join(match.groups()))))
+
+
 def validate(boot, serial, images, *, prefix=False):
     require(boot['exit_code'] == 0 and boot['process_reaped'] is True, 'QEMU failed or was not reaped')
     lines = serial.decode('utf-8').splitlines()
@@ -229,6 +237,7 @@ def main():
         report['serial_sha256'] = vm.sha256(raw)
         report['children'] = validate(boot, raw, images, prefix=profile == 'fork')
         if profile == 'fork':
+            report['ordinary_issetugid'] = entry_history(raw)
             report.update(persistence_across_restart=True, visudo_valid_invalid=True,
                           visudo_ordinary_edit=True, visudo_lock_and_reedit=True, ordinary_sudo_refusal=True, copy_up_qualified=False,
                           ordinary_pty_accounting=True, authentication_qualified=False,
