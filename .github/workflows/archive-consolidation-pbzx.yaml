@@ -4,6 +4,8 @@ on:
     branches: [work/archive-consolidation]
     paths:
       - src/libarchive-xar/pbzx-qualification/**
+      - src/libarchive-xar/payload-candidate/**
+      - src/libarchive-xar/CMakeLists.txt
       - .github/workflows/archive-consolidation-pbzx.yaml
   workflow_dispatch:
 permissions:
