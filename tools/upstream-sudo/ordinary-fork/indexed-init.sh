@@ -39,12 +39,28 @@ ln /mnt/lo/links/source /mnt/lo/links/alias
 chmod 666 /mnt/lo/lower /mnt/lo/links/source
 chmod 777 /mnt/lo/links
 # Keep the original copy-up case untouched. Mirror only the sibling tree.
-mkdir -p /mnt/lo/control/links /mnt/upper/control
+mkdir -p /mnt/lo/control/links /mnt/lo/control/retry/nested /mnt/upper/control
+chmod 750 /mnt/lo/control/retry/nested
 chmod 777 /mnt/lo/control/links
 chown 1000:1000 /mnt/upper/control
 mount -o bind /mnt/lo /mnt/lo
 mount -o remount,bind,ro /mnt/lo
-/usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs /trial/mirror
+/usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs /bin/sh -eu -c '
+    cd /mnt/upper/control
+    mkdir -m 0555 retry
+    printf "previous\n" >.darling-image-mirror
+    rc=0
+    /trial/mirror || rc=$?
+    test "$rc" = 2
+    test ! -e retry/nested
+    test -d links
+    printf "previous\n" | cmp - .darling-image-mirror
+    chmod 0755 retry
+    /trial/mirror
+    test -d retry/nested
+    printf "indexed-retry\n" | cmp - .darling-image-mirror
+    echo INDEXED_MIRROR_RETRIED
+'
 test ! -e /mnt/upper/links
 test "$(stat -c '%u:%g:%a' /mnt/lo/control/links)" = 0:0:777
 test "$(stat -c '%u:%g:%a' /mnt/upper/control/links)" = 1000:1000:777

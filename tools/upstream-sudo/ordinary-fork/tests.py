@@ -91,19 +91,22 @@ entry_probe "$1" launch "$2" || exit $?
             self.assertNotIn('serial_sha256', failed)
 
     def test_indexed_guest_requires_mount_and_both_phases(self):
-        records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_WARM_STOPPED', 'INDEXED_MIRROR_READY']
+        records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_WARM_STOPPED',
+                   'INDEXED_MIRROR_RETRIED', 'INDEXED_MIRROR_READY']
         for phase in ('prepare', 'verify'):
             records.extend([f'PARENT_VIEW {phase} 0:0:40777 /opt/darling-ownership-contracts/links',
-                            f'PARENT_VIEW {phase} 1000:1000:40777 /opt/darling-ownership-contracts/control/links'])
+                            f'PARENT_VIEW {phase} 1000:1000:40777 /opt/darling-ownership-contracts/control/links',
+                            f'PARENT_VIEW {phase} 1000:1000:40750 /opt/darling-ownership-contracts/control/retry/nested'])
             for case in ('persistence', 'copy-up', 'copy-up-links'):
                 records.append('OWNERSHIP_PERSISTENCE_RESULT case=%s phase=%s checks=13 failures=0' %
                                (case, phase))
         mount = ('38 2 0:30 / /trial/home/prefix/opt/darling-ownership-contracts rw,relatime '
                  '- overlay overlay rw,lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on')
-        complete = serial([*records[:3], mount, *records[3:], 'INDEXED_PROBES_DONE', 'INDEXED_DONE 0',
+        complete = serial([*records[:4], mount, *records[4:], 'INDEXED_PROBES_DONE', 'INDEXED_DONE 0',
                            '[ 37.000] reboot: Power down'])
         views = validate_indexed(BOOT, complete)
-        self.assertEqual(views['prepare'], {'links': [0, 0], 'control/links': [1000, 1000]})
+        self.assertEqual(views['prepare'], {'links': [0, 0], 'control/links': [1000, 1000],
+                                           'control/retry/nested': [1000, 1000]})
         for changed in (complete.replace(b'index=on', b'index=off'),
                         complete.replace(b'index=on', b'index=on,index=off'),
                         complete.replace(b'index=on', b'index=only'),
@@ -113,6 +116,9 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'INDEXED_MIRROR_READY\r\n' + mount.encode(),
                                          mount.encode() + b'\r\nINDEXED_MIRROR_READY'),
                         complete.replace(b'INDEXED_MIRROR_READY', b''),
+                        complete.replace(b'INDEXED_MIRROR_RETRIED', b''),
+                        complete.replace(b'1000:1000:40750', b'0:0:40750'),
+                        complete.replace(b'40750', b'40755', 1),
                         complete.replace(b'PARENT_VIEW verify', b'PARENT_VIEW prepare'),
                         complete.replace(b'1000:1000:', b'0:0:', 1),
                         complete.replace(b' 0:0:', b' 1000:1000:'),

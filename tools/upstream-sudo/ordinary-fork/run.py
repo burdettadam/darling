@@ -128,12 +128,14 @@ def verify_signed_package(package, receipt):
 
 def parent_views(serial):
     rows = [line for line in serial.splitlines() if line.startswith(b'PARENT_VIEW')]
-    expected = [(phase, name) for phase in ('prepare', 'verify') for name in ('links', 'control/links')]
+    modes = {'links': '40777', 'control/links': '40777', 'control/retry/nested': '40750'}
+    expected = [(phase, name) for phase in ('prepare', 'verify') for name in modes]
     require(len(rows) == len(expected), 'incomplete or repeated parent observations')
     result = {}
     for row, (phase, name) in zip(rows, expected):
         match = re.fullmatch(rb'PARENT_VIEW ' + phase.encode() +
-                             rb' ([0-9]{1,10}):([0-9]{1,10}):0?40777 /opt/darling-ownership-contracts/' +
+                             rb' ([0-9]{1,10}):([0-9]{1,10}):0?' + modes[name].encode() +
+                             rb' /opt/darling-ownership-contracts/' +
                              name.encode(), row)
         require(match is not None, 'unexpected guest directory observation')
         result.setdefault(phase, {})[name] = [int(value) for value in match.groups()]
@@ -145,13 +147,12 @@ def validate_indexed(boot, serial):
             'indexed guest QEMU failed or was not reaped')
     lines = serial.decode('utf-8').splitlines()
     markers = [line for line in lines if line.startswith(('INDEXED_', 'OWNERSHIP_PERSISTENCE_RESULT'))]
-    expected = ['INDEXED_BOOT ' + vm.RELEASE, 'INDEXED_WARM_STOPPED', 'INDEXED_MIRROR_READY']
-    for phase in ('prepare', 'verify'):
-        for case in INDEXED_CASES:
-            expected.append((case, phase))
-    require(markers[:3] == expected[:3] and markers[-2:] == ['INDEXED_PROBES_DONE', 'INDEXED_DONE 0']
-            and len(markers) == len(expected) + 2, 'missing or out-of-order indexed guest markers')
-    for line, (case, phase) in zip(markers[3:-2], expected[3:]):
+    setup = ['INDEXED_BOOT ' + vm.RELEASE, 'INDEXED_WARM_STOPPED',
+             'INDEXED_MIRROR_RETRIED', 'INDEXED_MIRROR_READY']
+    expected = [(case, phase) for phase in ('prepare', 'verify') for case in INDEXED_CASES]
+    require(markers[:len(setup)] == setup and markers[-2:] == ['INDEXED_PROBES_DONE', 'INDEXED_DONE 0']
+            and len(markers) == len(setup) + len(expected) + 2, 'missing or out-of-order indexed guest markers')
+    for line, (case, phase) in zip(markers[len(setup):-2], expected):
         require(re.fullmatch(r'OWNERSHIP_PERSISTENCE_RESULT case=' + case + r' phase=' + phase +
                              r' checks=[1-9][0-9]* failures=0', line) is not None,
                 'indexed ownership or copy-up failed: ' + case + ' ' + phase)
@@ -174,6 +175,8 @@ def validate_indexed(boot, serial):
     require(lines and lines[-1].endswith('reboot: Power down') and b'FAIL:' not in serial,
             'indexed guest failed or did not power down')
     views = parent_views(serial)
+    require(views['prepare']['control/retry/nested'] == [1000, 1000],
+            'guest did not observe the ordinary directory created by retry')
     require(views['prepare'] == views['verify'] and views['prepare']['links'] == [0, 0],
             'unexpected copy-up parent ownership or restart drift')
     return views
@@ -364,6 +367,7 @@ def main():
             indexed_raw = vm.read_file(indexed_serial, vm.shared.MAX_SERIAL)
             report['indexed_serial_sha256'] = vm.sha256(indexed_raw)
             report['indexed_parent_views'] = validate_indexed(indexed_boot, indexed_raw)
+            report['indexed_mirror_retry'] = True
             report['indexed_ownership_prepare_verify'] = True
         report.update(status='passed', shutdown=True)
     finally:

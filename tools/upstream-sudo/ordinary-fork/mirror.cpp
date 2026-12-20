@@ -12,8 +12,11 @@ int main() {
     int upper = open("/mnt/upper/control", flags);
     if (lower < 0 || upper < 0)
         return 1;
-    bool complete = DarlingServer::PrefixSetup::mirrorDirectories(lower, upper);
+    const std::string identity = "indexed-retry\n";
+    bool complete = DarlingServer::PrefixSetup::mirrorDirectories(lower, upper, &identity);
     int lowerStatus = close(lower);
     int upperStatus = close(upper);
-    return !complete || lowerStatus != 0 || upperStatus != 0;
+    if (lowerStatus != 0 || upperStatus != 0)
+        return 1;
+    return complete ? 0 : 2;
 }
