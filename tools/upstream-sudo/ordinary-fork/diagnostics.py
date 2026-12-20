@@ -11,7 +11,7 @@ MAX_TAIL = 32768
 
 def snapshot(work, outcome):
     result = {'format': 1, 'scope': 'diagnostic-only', 'outcome': outcome, 'files': {}}
-    for name in ('fork-report.json', 'commands.json', 'serial.log', 'build.log'):
+    for name in ('fork-report.json', 'commands.json', 'serial.log', 'indexed-serial.log', 'build.log'):
         path = work / name
         if not path.is_file() or path.is_symlink():
             continue

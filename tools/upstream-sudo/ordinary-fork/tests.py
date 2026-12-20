@@ -12,6 +12,7 @@ import unittest
 HERE = Path(__file__).resolve().parent
 api = runpy.run_path(str(HERE / 'run.py'))
 validate = api['validate']
+validate_indexed = api['validate_indexed']
 report = runpy.run_path(str(HERE / 'failure.py'))['report']
 BOOT = {'exit_code': 0, 'process_reaped': True}
 DIGEST = 'e' * 64
@@ -26,6 +27,24 @@ def serial(rows):
 
 
 class ForkTest(unittest.TestCase):
+    def test_indexed_guest_requires_mount_and_both_phases(self):
+        records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_WARM_STOPPED']
+        for phase in ('prepare', 'verify'):
+            for case in ('persistence', 'copy-up', 'copy-up-links'):
+                records.append('OWNERSHIP_PERSISTENCE_RESULT case=%s phase=%s checks=13 failures=0' %
+                               (case, phase))
+        mount = ('38 2 0:30 / /trial/home/prefix/opt/darling-ownership-contracts rw,relatime '
+                 '- overlay overlay rw,lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on')
+        complete = serial([mount, *records, 'INDEXED_PROBES_DONE', 'INDEXED_DONE 0',
+                           '[ 37.000] reboot: Power down'])
+        validate_indexed(BOOT, complete)
+        for changed in (complete.replace(b'index=on', b'index=off'),
+                        complete.replace(b'case=copy-up-links phase=verify', b'case=copy-up phase=verify'),
+                        complete.replace(b'checks=13 failures=0', b'checks=13 failures=1', 1),
+                        complete.replace(b'INDEXED_DONE 0', b'INDEXED_DONE 1')):
+            with self.assertRaises(ValueError):
+                validate_indexed(BOOT, changed)
+
     def test_exact_waits(self):
         self.assertEqual(validate(BOOT, serial(ROWS), DIGEST), list(range(101, 133)))
 

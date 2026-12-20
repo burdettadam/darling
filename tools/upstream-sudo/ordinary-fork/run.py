@@ -15,6 +15,7 @@ require = vm.require
 
 
 IPC_CASES = ('payload-trailers-timeouts', 'cross-process', 'port-sets', 'out-of-line')
+INDEXED_CASES = ('persistence', 'copy-up', 'copy-up-links')
 
 
 def validate(boot, serial, images, *, prefix=False):
@@ -83,6 +84,29 @@ def verify_signed_package(package, receipt):
             'isolated package differs from the signed sudo build')
 
 
+def validate_indexed(boot, serial):
+    require(boot['exit_code'] == 0 and boot['process_reaped'] is True,
+            'indexed guest QEMU failed or was not reaped')
+    lines = serial.decode('utf-8').splitlines()
+    markers = [line for line in lines if line.startswith(('INDEXED_', 'OWNERSHIP_PERSISTENCE_RESULT'))]
+    expected = ['INDEXED_BOOT ' + vm.RELEASE, 'INDEXED_WARM_STOPPED']
+    for phase in ('prepare', 'verify'):
+        for case in INDEXED_CASES:
+            expected.append((case, phase))
+    require(markers[:2] == expected[:2] and markers[-2:] == ['INDEXED_PROBES_DONE', 'INDEXED_DONE 0']
+            and len(markers) == 10, 'missing or out-of-order indexed guest markers')
+    for line, (case, phase) in zip(markers[2:-2], expected[2:]):
+        require(re.fullmatch(r'OWNERSHIP_PERSISTENCE_RESULT case=' + case + r' phase=' + phase +
+                             r' checks=[1-9][0-9]* failures=0', line) is not None,
+                'indexed ownership or copy-up failed: ' + case + ' ' + phase)
+    mount = [line for line in lines if ' /trial/home/prefix/opt/darling-ownership-contracts ' in line
+             and ' - overlay overlay ' in line]
+    require(len(mount) == 1 and 'index=on' in mount[0] and 'lowerdir=/mnt/lo' in mount[0]
+            and 'upperdir=/mnt/upper' in mount[0], 'indexed lower/upper mount was not observed')
+    require(lines and lines[-1].endswith('reboot: Power down') and b'FAIL:' not in serial,
+            'indexed guest failed or did not power down')
+
+
 def stage(work, commands, profile):
     root = work / 'stage/usr'
     binaries = [root / 'bin/darlingserver', root / 'libexec/darling/bin/mldr',
@@ -97,17 +121,34 @@ def stage(work, commands, profile):
     return vm.file_digest(work / 'stage/trial/expected.sha256')
 
 
-def kernel_image(work, commands):
+def kernel_image(work, commands, *, indexed=False):
     pins = json.loads(vm.read_file(vm.EROFS / 'vm-kernel.json'))
     require(pins['kernel']['release'] == vm.RELEASE, 'unexpected kernel release')
-    # This initramfs has no disk, modules or distribution rootfs.
-    images = [item for item in pins['kernel']['artifacts'] if item['name'] == 'kernel-image.deb']
-    require(len(images) == 1, 'expected one signed image pin')
+    names = {'kernel-image.deb', 'kernel-modules.deb'} if indexed else {'kernel-image.deb'}
+    images = [item for item in pins['kernel']['artifacts'] if item['name'] in names]
+    require(len(images) == len(names), 'expected signed kernel image and module pins')
     pins['kernel']['artifacts'] = images
     vm.shared.download_families(work, commands, pins, ('kernel',))
     commands.run('extract authenticated kernel', ['/usr/bin/dpkg-deb', '-x',
                  work / 'downloads/kernel-image.deb', work / 'linux'], 90)
+    if indexed:
+        commands.run('extract authenticated overlay module', ['/usr/bin/dpkg-deb', '-x',
+                     work / 'downloads/kernel-modules.deb', work / 'modules'], 90)
+        module = (work / 'modules/usr/lib/modules' / vm.RELEASE /
+                  'kernel/fs/overlayfs/overlay.ko.zst')
+        require(module.is_file(), 'signed kernel package lacks overlay module')
+        commands.run('decompress overlay module', ['/usr/bin/zstd', '-d', '-f',
+                     str(module), '-o', str(work / 'overlay.ko')], 30)
     return work / 'linux/boot' / ('vmlinuz-' + vm.RELEASE)
+
+
+def stage_indexed(work, commands):
+    disk = work / 'disk'
+    with disk.open('wb') as stream:
+        stream.truncate(48 * 1024 * 1024)
+    commands.run('format disposable indexed ext4 image', ['/usr/sbin/mkfs.ext4', '-F', '-q', disk], 30)
+    commands.run('stage indexed ordinary CLI', ['/bin/bash', HERE / 'stage-indexed.sh', work], 90)
+    return vm.file_digest(work / 'indexed-initrd')
 
 
 def compiled_profile(build, profile, *, default_fork=False):
@@ -164,9 +205,14 @@ def main():
         selection = os.environ.get('DEFAULT_FORK', 'false')
         require(selection == 'false' or (selection == 'true' and profile == 'fork' and
                 os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'), 'unexpected fork selection')
+        indexed = os.environ.get('INDEXED_COPY_UP', 'false')
+        require(indexed in ('true', 'false') and (indexed == 'false' or
+                (profile == 'fork' and selection == 'true' and
+                 os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch')),
+                'unexpected indexed copy-up selection')
         report['objects'] = compiled_profile(work / 'build', profile, default_fork=selection == 'true')
         report['fork_implementation'] = 'cli-default' if selection == 'true' else 'operation'
-        kernel = kernel_image(work, commands)
+        kernel = kernel_image(work, commands, indexed=indexed == 'true')
         images = stage(work, commands, profile)
         report.update(kernel_sha256=vm.file_digest(kernel), images_sha256=images,
                       initrd_sha256=vm.file_digest(work / 'initrd'),
@@ -215,6 +261,22 @@ def main():
                           additional_bundle_exports=['audit_json', 'group_file', 'system_group'],
                           sudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/bin/sudo'),
                           visudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/sbin/visudo'))
+        if indexed == 'true':
+            report['indexed_initrd_sha256'] = stage_indexed(work, commands)
+            indexed_serial = work / 'indexed-serial.log'
+            indexed_boot, _, _ = commands.run('boot indexed ordinary CLI guest',
+                ['/usr/bin/qemu-system-x86_64', '-machine', 'q35,accel=kvm', '-cpu', 'host',
+                 '-smp', '2', '-m', '2560', '-kernel', kernel, '-initrd', work / 'indexed-initrd',
+                 '-append', 'console=ttyS0,115200 rdinit=/init panic=1 quiet',
+                 '-nic', 'none', '-nodefaults', '-display', 'none', '-monitor', 'none',
+                 '-serial', 'file:' + str(indexed_serial), '-no-reboot'],
+                360, allowed=None, watched=((indexed_serial, vm.shared.MAX_SERIAL),))
+            indexed_raw = vm.read_file(indexed_serial, vm.shared.MAX_SERIAL)
+            report.update(indexed_serial_sha256=vm.sha256(indexed_raw),
+                          indexed_qemu_exit_code=indexed_boot['exit_code'],
+                          indexed_qemu_process_reaped=indexed_boot['process_reaped'])
+            validate_indexed(indexed_boot, indexed_raw)
+            report['indexed_ownership_prepare_verify'] = True
         report.update(status='passed', shutdown=True)
     finally:
         vm.write_json(work / 'commands.json', commands.receipts)
@@ -223,7 +285,7 @@ def main():
         if report['status'] == 'failed':
             # Escape command syntax and retain full bounded files in the work
             # directory. No CI artifact or privileged qualification is produced.
-            paths = [serial]
+            paths = [serial, work / 'indexed-serial.log']
             if commands.receipts:
                 paths.append(work / commands.receipts[-1]['stderr'])
             for path in paths:

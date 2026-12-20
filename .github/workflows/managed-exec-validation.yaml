@@ -15,6 +15,10 @@ on:
         description: Run the fork profile with the default CLI fork implementation
         type: boolean
         default: false
+      indexed_copy_up:
+        description: Also probe indexed OverlayFS ownership and copy-up in a second isolated fork guest
+        type: boolean
+        default: false
       generator:
         description: Experimental Ninja qualification or baseline Make
         type: choice
@@ -221,7 +225,7 @@ jobs:
           sudo -n apt-get -y --no-install-recommends --no-remove build-dep ./
           dpkg-checkbuilddeps debian/control
           if [[ "$MANAGED_EXEC_PROFILE" == fork || "$MANAGED_EXEC_PROFILE" == birth ]]; then
-            sudo -n apt-get install -y --no-install-recommends busybox-static cpio
+            sudo -n apt-get install -y --no-install-recommends busybox-static cpio zstd
           fi
           if [[ "$CORE_GENERATOR" == ninja ]]; then
             sudo -n apt-get install -y --no-install-recommends ninja-build
@@ -443,6 +447,7 @@ jobs:
         id: ordinary_fork
         env:
           DEFAULT_FORK: ${{ github.event_name == 'workflow_dispatch' && inputs.profile == 'fork' && inputs.default_fork }}
+          INDEXED_COPY_UP: ${{ github.event_name == 'workflow_dispatch' && inputs.profile == 'fork' && inputs.indexed_copy_up }}
         if: matrix.profile == 'fork' || matrix.profile == 'birth'
         timeout-minutes: 55
         run: |

@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+test "$(id -u)" = 1000
+test "$(awk '/^CapEff:/ {print $2}' /proc/self/status)" = 0000000000000000
+test "$(awk '/^NoNewPrivs:/ {print $2}' /proc/self/status)" = 1
+export DPREFIX=/trial/home/prefix DARLING_NONROOT=1 GUEST_TEST_TIMEOUT=95
+guest() { /bin/sh /trial/run-contract.sh /usr/bin/darling "$@"; }
+stop() { /usr/bin/timeout -k 5 40 /usr/bin/darling shutdown </dev/null; }
+trap 'stop || :' EXIT
+guest /usr/bin/id
+for phase in prepare verify; do
+    for case in persistence copy-up copy-up-links; do
+        case "$case" in
+            persistence|copy-up) lower=/opt/darling-ownership-contracts/lower ;;
+            copy-up-links) lower=/opt/darling-ownership-contracts/links ;;
+        esac
+        guest /opt/ownership "$phase" "$case" /opt/persist "$lower" 1000 1000 0 0
+    done
+    stop
+done
+trap - EXIT
+echo INDEXED_PROBES_DONE
