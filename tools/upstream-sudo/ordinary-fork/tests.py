@@ -314,7 +314,10 @@ entry_probe "$1" launch "$2" || exit $?
             'FORK_IPC_port-sets', 'FORK_IPC_out-of-line',
             'FORK_PACKAGE_upgrade', 'FORK_SUDO_PACKAGE_upgrade',
             'FORK_PACKAGE_restore', 'FORK_SUDO_PACKAGE_restore',
-            'FORK_PACKAGE_remove', 'FORK_SUDO_PACKAGE_removed', 'FORK_RESTART_STOPPED']
+            'FORK_PACKAGE_remove', 'FORK_SUDO_PACKAGE_removed', 'FORK_RESTART_STOPPED',
+            'FORK_ACCOUNT_lookup', 'FORK_ACCOUNT_groups', 'FORK_ACCOUNT_opendirectory', 'FORK_ACCOUNT_pam-same-user',
+            'FORK_ACCOUNT_pam-denied-shell', 'FORK_ACCOUNT_pam-unknown', 'FORK_ACCOUNT_reentrant-concurrent',
+            'FORK_ACCOUNT_reentrant-buffers', 'FORK_ACCOUNTS_STOPPED']
         rows = ROWS[:-3] + extra + ROWS[-3:]
         self.assertEqual(validate(BOOT, serial(rows), DIGEST, prefix=True), list(range(101, 133)))
         interrupted = rows[:rows.index('FORK_VISUDO_EDIT')] + ['FORK_DONE 1']
@@ -324,6 +327,8 @@ entry_probe "$1" launch "$2" || exit $?
         self.assertEqual(validate(BOOT, preserved, DIGEST, prefix=True), list(range(101, 133)))
         for old, new in (('FORK_PAM_SERVICE_installed', 'FORK_PAM_SERVICE_skipped'),
                          ('FORK_UNATTACHED_STAT_REFUSED', 'FORK_NATIVE_OWNER'),
+                         ('FORK_ACCOUNT_pam-denied-shell', 'FORK_ACCOUNT_pam-unknown'),
+                         ('FORK_ACCOUNT_reentrant-buffers', 'FORK_ACCOUNTS_STOPPED'),
                          ('FORK_XAR_CONFIG_ROUNDTRIP', 'FORK_SUDO_PACKAGE_verify'),
                          ('checks=18', 'checks=17'), ('checks=21', 'checks=20'), ('checks=36', 'checks=30'), ('checks=25', 'checks=19'),
                          ('FORK_IPC_cross-process', 'FORK_IPC_port-sets'),

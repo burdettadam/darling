@@ -19,6 +19,8 @@ verify_signed_images = runpy.run_path(str(HERE.parent / 'signed_package.py'))['v
 
 
 IPC_CASES = ('payload-trailers-timeouts', 'cross-process', 'port-sets', 'out-of-line')
+ACCOUNT_CASES = ('lookup', 'groups', 'opendirectory', 'pam-same-user', 'pam-denied-shell', 'pam-unknown',
+                 'reentrant-concurrent', 'reentrant-buffers')
 INDEXED_CASES = ('persistence', 'copy-up', 'copy-up-links', 'fresh-links', 'resumed-links')
 ORDINARY_BOOT = 'boot ordinary CLI fork guest'
 INDEXED_BOOT = 'boot indexed ordinary CLI guest'
@@ -101,7 +103,8 @@ def validate(boot, serial, images, *, prefix=False):
             *('FORK_IPC_' + case for case in IPC_CASES),
             'FORK_PACKAGE_upgrade', 'FORK_SUDO_PACKAGE_upgrade',
             'FORK_PACKAGE_restore', 'FORK_SUDO_PACKAGE_restore',
-            'FORK_PACKAGE_remove', 'FORK_SUDO_PACKAGE_removed', 'FORK_RESTART_STOPPED']
+            'FORK_PACKAGE_remove', 'FORK_SUDO_PACKAGE_removed', 'FORK_RESTART_STOPPED',
+            *('FORK_ACCOUNT_' + case for case in ACCOUNT_CASES), 'FORK_ACCOUNTS_STOPPED']
         # Early failures can omit the shutdown marker. Do not truncate the
         # last successful probe when locating the first missing result.
         observed_prefix = rows[35:35 + len(expected_prefix)]
@@ -441,6 +444,8 @@ def main():
                                         for name in ('attributes', 'file-identity', 'guest-groups', 'native-credentials',
                                                      'mach-ipc-contract', 'mach-portsets', 'mach-ool-descriptors')},
                           pam_account_cases=['same-user', 'unknown'],
+                          ordinary_account_contracts=list(ACCOUNT_CASES),
+                          ordinary_account_image_sha256=vm.file_digest(work / 'stage/trial/account-contract'),
                           account_probe_sha256=vm.file_digest(work / 'stage/trial/account'),
                           pam_probe_sha256=vm.file_digest(work / 'stage/trial/pam-tty'),
                           policy_bundle_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/libexec/sudo/sudoers.so'),

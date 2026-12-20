@@ -244,3 +244,45 @@ for phase in prepare verify; do
     fi
 done
 echo FORK_RESTART_STOPPED
+
+# Public directory records only, inside the stopped disposable VM prefix.
+# Leave master.passwd and all authentication inputs alone. The account-only
+# conversation rejects prompts and never authenticates or opens a session.
+check_service
+accounts="$DPREFIX/private/etc"
+stem=darling-sudo-test-auth
+for db in passwd group; do
+    file="$accounts/$db"
+    test ! -L "$file" && test -f "$file" || exit 1
+    test "$(stat -c '%u:%g:%h' "$file")" = 1000:1000:1
+    awk -F: -v stem="$stem" 'index($1,stem)==1 || ($3>=60010 && $3<=60013) || $3==60020 || (NF==7 && $4==60020) {exit 1}' "$file"
+done
+mkdir "$DPREFIX/opt/darling-account-contracts"
+account_image=/opt/darling-account-contracts/account-contract
+cp /trial/account-contract "$DPREFIX$account_image"
+cmp /trial/account-contract "$DPREFIX$account_image"
+cat >>"$accounts/passwd" <<EOF
+$stem:*:60010:60020:Disposable PAM fixture:/Users/$stem:/bin/sh
+$stem-locked:*:60011:60020:Disposable PAM fixture:/Users/$stem-locked:/bin/sh
+$stem-shell:*:60012:60020:Disposable PAM fixture:/Users/$stem-shell:/usr/bin/false
+EOF
+printf '%s:*:60020:%s,%s-locked,%s-shell\n' "$stem" "$stem" "$stem" "$stem" >>"$accounts/group"
+failed=0
+for contract in lookup groups opendirectory pam-same-user pam-denied-shell pam-unknown reentrant-concurrent reentrant-buffers; do
+    log="$HOME/account-$contract.log"
+    if GUEST_TEST_TIMEOUT=60 guest "$account_image" "$contract" sudo "$stem" 60010 60020 60013 1000 1000 >"$log" 2>&1 &&
+        grep -qxE "ACCOUNT_CONTRACT_RESULT case=$contract checks=[1-9][0-9]* failures=0 authentication=unqualified session=unqualified" "$log" &&
+        ! grep -q 'FAIL:' "$log"; then
+        echo "FORK_ACCOUNT_$contract"
+    else
+        echo "FAIL: account contract $contract"
+        cat "$log"
+        failed=1
+    fi
+done
+/usr/bin/timeout -k 5 35 /usr/bin/darling shutdown </dev/null
+assert_stopped
+check_service
+cmp /usr/libexec/darling/usr/bin/sudo "$DPREFIX/usr/bin/sudo"
+test "$failed" = 0
+echo FORK_ACCOUNTS_STOPPED
