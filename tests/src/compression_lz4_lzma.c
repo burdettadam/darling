@@ -256,6 +256,42 @@ int main(void) {
     // a stored block decodes
     uint8_t stored[16] = {'b', 'v', '4', '-', 3, 0, 0, 0, 'a', 'b', 'c', 'b', 'v', '4', '$'};
     CHECK(compression_decode_buffer(out, 16, stored, 15, NULL, COMPRESSION_LZ4) == 3 && memcmp(out, "abc", 3) == 0);
+    // Cross-block match into a stored block: public LZ4 block format
+    // (https://github.com/lz4/lz4/blob/v1.10.0/doc/lz4_Block_format.md).
+    static const uint8_t dependent[] = {
+        'b','v','4','-',16,0,0,0,
+        'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p',
+        'b','v','4','1',16,0,0,0,9,0,0,0,
+        7,16,0,0x50,'Q','R','S','T','U',
+        'b','v','4','
+
+    // the .xz stream written for LZMA: magic, stream flags 0 (no check)
+    uint8_t xz[64];
+    n = compression_encode_buffer(xz, 64, (const uint8_t *) "hello world", 11, NULL, COMPRESSION_LZMA);
+    CHECK(n > 12 && memcmp(xz, "\xfd" "7zXZ\x00\x00\x00", 8) == 0);
+
+    printf(failures ? "%d failure(s)\n" : "PASS\n", failures);
+    return failures != 0;
+}
+
+    };
+    static const char expected[] = "abcdefghijklmnopabcdefghijkQRSTU";
+    uint8_t decoded[sizeof expected];
+    for (size_t cap = 1; cap <= sizeof expected; cap++) {
+        memset(decoded, 0xa5, sizeof decoded);
+        size_t want = cap < sizeof expected - 1 ? cap : sizeof expected - 1;
+        CHECK(compression_decode_buffer(decoded, cap, dependent, sizeof dependent, NULL, COMPRESSION_LZ4) == want);
+        CHECK(memcmp(decoded, expected, want) == 0);
+        if (cap < sizeof decoded)
+            CHECK(decoded[cap] == 0xa5);
+    }
+    // Full decode rejects a block whose declared output size is incorrect.
+    uint8_t malformed[sizeof dependent];
+    memcpy(malformed, dependent, sizeof malformed);
+    malformed[28] = 17;
+    CHECK(compression_decode_buffer(decoded, sizeof decoded, malformed, sizeof malformed, NULL, COMPRESSION_LZ4) == 0);
+    // A truncated compressed payload must not decode as a valid stream.
+    CHECK(compression_decode_buffer(decoded, sizeof decoded, dependent, sizeof dependent - 5, NULL, COMPRESSION_LZ4) == 0);
     free(b); free(packed);
 
     // the .xz stream written for LZMA: magic, stream flags 0 (no check)

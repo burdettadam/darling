@@ -542,3 +542,6 @@
 [submodule "src/external/tinyusdz"]
 	path = src/external/tinyusdz
 	url = ../darling-tinyusdz.git
+[submodule "src/external/lz4"]
+	path = src/external/lz4
+	url = https://github.com/lz4/lz4.git

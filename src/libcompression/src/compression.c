@@ -1,6 +1,6 @@
 // The buffer functions for LZFSE (the reference lzfse library), ZLIB (a raw
 // DEFLATE stream, RFC 1951, without the zlib header and checksum), LZ4 (the
-// "bv4" block stream, see lz4.c), LZMA (an .xz stream without a check,
+// "bv4" block stream, see bv4.c), LZMA (an .xz stream without a check,
 // through liblzma) and BROTLI (RFC 7932, through the brotli library), and the
 // stream functions for LZFSE, ZLIB, LZMA and BROTLI. The raw LZ4 variant has
 // no buffer or stream functions, and LZ4 has no stream functions yet: the
@@ -19,7 +19,7 @@
 #include <string.h>
 #include <zlib.h>
 
-#include "lz4.h"
+#include "bv4.h"
 
 size_t
 compression_encode_scratch_buffer_size(compression_algorithm algorithm) {
