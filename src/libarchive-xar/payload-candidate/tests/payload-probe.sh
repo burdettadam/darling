@@ -1,0 +1,28 @@
+#!/bin/sh
+# Host qualification only; pass flags for the desired libarchive if needed.
+# Example: CXXFLAGS="-I/path/to/pinned/headers" LDLIBS="-L/path/to/lib -larchive" sh tests/payload-probe.sh
+set -eu
+cd "$(dirname "$0")/.."
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+${CXX:-c++} -std=c++11 -Wall -Wextra -Werror ${CXXFLAGS:-} -Isrc/archive -I../../external/installer/src/archive \
+    src/archive/LibarchivePayload.cpp tests/payload-probe.cpp \
+    ${LDLIBS:--larchive} -o "$tmp/probe"
+python3 tests/payload-fixtures.py "$tmp/fixtures"
+for f in odc newc odc.gz newc.gz; do
+    "$tmp/probe" "$tmp/fixtures/$f" accept
+done
+for f in odc.cut newc.cut; do
+    "$tmp/probe" "$tmp/fixtures/$f" reject
+done
+echo "Passed six positive/truncated CPIO checks"
+# These are release gates, not expected-failure tests: fail until integrity
+# is preserved by the selected backend.
+failed=0
+for f in odc.bad-crc.gz newc.bad-crc.gz; do
+    if ! "$tmp/probe" "$tmp/fixtures/$f" reject; then
+        echo "BLOCKED: accepted invalid gzip CRC in $f" >&2
+        failed=1
+    fi
+done
+exit "$failed"
