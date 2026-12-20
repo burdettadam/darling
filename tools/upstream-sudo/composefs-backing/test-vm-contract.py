@@ -919,6 +919,39 @@ class ContractTests(unittest.TestCase):
         self.assertIn('requested=%s effective=%s', core)
         self.assertIn('--jobs "$core_jobs"', core)
 
+    def test_full_generator_benchmark_is_version_pair_only(self):
+        workflow = (HERE.parents[2] / api.MANAGED_EXEC_WORKFLOW_SOURCE).read_text()
+        row = next(line for line in workflow.splitlines() if line.startswith('        core_generator:'))
+        generator = next(line for line in workflow.splitlines() if line.startswith('      CORE_GENERATOR:'))
+        def expression(line):
+            return line.split('${{ ', 1)[1].rsplit(' }}', 1)[0].replace('&&', ' and ').replace('||', ' or ').replace('!contains', 'not contains')
+        base = '[ci full-generator-benchmark] [ci sudo-version] [ci paired-programs]'
+        for event, message, expected in (
+                ('push', base, ['make', 'ninja']),
+                ('push', '[ci sudo-version] [ci paired-programs]', ['']),
+                ('push', '[ci full-generator-benchmark] [ci sudo-version]', ['']),
+                ('push', base + ' [ci selected-group]', ['']),
+                ('push', base + ' [ci user-exec]', ['']),
+                ('push', base + ' [ci xar-qualification]', ['']),
+                ('push', base + ' [ci qualification-ninja]', ['']),
+                ('workflow_dispatch', base, [''])):
+            with self.subTest(event=event, message=message):
+                context = {'__builtins__': {}, 'fromJSON': json.loads,
+                           'contains': lambda value, fragment: fragment in value,
+                           'inputs': SimpleNamespace(generator='make'),
+                           'github': SimpleNamespace(event_name=event, event=SimpleNamespace(
+                               head_commit=SimpleNamespace(message=message)))}
+                self.assertEqual(eval(expression(row), context), expected)
+                for value in expected:
+                    context['matrix'] = SimpleNamespace(core_generator=value)
+                    result = eval(expression(generator), context)
+                    self.assertEqual(result, value or ('ninja' if '[ci qualification-ninja]' in message else 'make'))
+        self.assertIn("format('-generator-benchmark-{0}', matrix.core_generator)", workflow)
+        self.assertIn('Core build generator: %s', workflow)
+        self.assertIn('Primary VM elapsed:', workflow)
+        self.assertIn('Paired parser VM elapsed:', workflow)
+        self.assertIn('export RUNNER_TEMP="$RUNNER_TEMP/paired-parser"', workflow)
+
     def test_native_worker_budget_only_applies_to_fresh_server_build(self):
         self.assertEqual(api.native_server_worker_options(None, None), [])
         self.assertEqual(api.native_server_worker_options(3, None), ['--jobs', '3'])
