@@ -227,6 +227,13 @@ static bool attributes_match(int dir, const char *path, int fd, const char *labe
 }
 #endif
 
+static bool same_metadata(const struct stat *a, const struct stat *b)
+{
+    return a->st_dev == b->st_dev && a->st_ino == b->st_ino &&
+        a->st_mode == b->st_mode && a->st_uid == b->st_uid &&
+        a->st_gid == b->st_gid && a->st_nlink == b->st_nlink;
+}
+
 /* A writable open can itself copy up the file. Compare the current name
  * with that open descriptor, never with the previous layer's inode. */
 static bool copy_up_identity(int dir, const char *path, const char *label, int fd,
@@ -250,9 +257,7 @@ static bool copy_up_identity(int dir, const char *path, const char *label, int f
     if (fstat(fd, &opened) == 0) {
         if (!inspect)
             valid = identity(&opened, uid, gid, 0666) && valid;
-        valid = check(opened.st_dev == status->st_dev && opened.st_ino == status->st_ino &&
-            opened.st_mode == status->st_mode && opened.st_uid == status->st_uid &&
-            opened.st_gid == status->st_gid && opened.st_nlink == status->st_nlink,
+        valid = check(same_metadata(&opened, status),
             "descriptor and path identify the same object with matching metadata") && valid;
 #ifdef __APPLE__
         valid = check(attributes_match(dir, path, fd, label, &opened, !valid),
@@ -351,8 +356,23 @@ static void copy_up_links(const char *path, uid_t uid, gid_t gid, bool prepare)
         return;
     valid = check(fstat(dir, &status) == 0 && S_ISDIR(status.st_mode),
         "the copy-up parent is a directory");
-    if (valid)
+    if (valid) {
+        /* A mirrored directory can disagree with the expected lower owner
+         * even when both lower files still match. Check both guest views. */
+        struct stat named;
         valid = identity(&status, uid, gid, 0777);
+        if (lstat(path, &named) == 0) {
+            valid = check(same_metadata(&named, &status),
+                "copy-up parent path and descriptor agree") && valid;
+            if (!valid)
+                report_object("parent", "path", &named);
+        } else {
+            printf("COPY_UP_OBJECT parent lstat errno=%d\n", errno);
+            valid = check(false, "the copy-up parent path is readable");
+        }
+        if (!valid)
+            report_object("parent", "fd", &status);
+    }
     /* Root owns the inert files, but this isolated parent deliberately grants
      * ordinary users rename permission. No guest-root entry is involved. */
     valid = linked_pair(dir, prepare ? "alias" : "renamed", -1, uid, gid,

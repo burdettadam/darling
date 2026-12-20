@@ -228,9 +228,34 @@ int __wrap_fstat(int fd, struct stat *s) {
                 self.assertTrue((self.links / 'alias').samefile(self.links / 'source'))
                 self.assertFalse((self.links / 'renamed').exists())
 
+    def test_parent_path_disagreement_stops_before_copy_up(self):
+        self.binary = self.work / 'changed-parent'
+        subprocess.run([os.environ.get('CC', 'cc'), '-std=c11', '-Wall', '-Wextra', '-Werror',
+                        str(ROOT / 'ownership-persistence.c'), '-Wl,--wrap=lstat',
+                        '-x', 'c', '-', '-o', str(self.binary)], text=True, check=True, input=r"""
+#include <sys/stat.h>
+int __real_lstat(const char *, struct stat *);
+int __wrap_lstat(const char *path, struct stat *s) {
+    int result = __real_lstat(path, s);
+    if (!result && S_ISDIR(s->st_mode))
+        s->st_uid++;
+    return result;
+}
+""")
+        result = self.invoke('prepare', 'copy-up-links', False)
+        self.assertIn('FAIL: copy-up parent path and descriptor agree', result.stdout)
+        self.assertIn('COPY_UP_OBJECT parent path ', result.stdout)
+        self.assertIn('COPY_UP_OBJECT parent fd ', result.stdout)
+        self.assertEqual((self.links / 'source').read_bytes(), backing.LOWER)
+        self.assertTrue((self.links / 'alias').samefile(self.links / 'source'))
+        self.assertFalse((self.links / 'renamed').exists())
+
     def test_nonwritable_parent_does_not_qualify_ordinary_rename(self):
         self.links.chmod(0o555)
-        self.invoke('prepare', 'copy-up-links', False)
+        result = self.invoke('prepare', 'copy-up-links', False)
+        self.assertIn('PASS: copy-up parent path and descriptor agree', result.stdout)
+        self.assertIn('COPY_UP_OBJECT parent path ', result.stdout)
+        self.assertIn('COPY_UP_OBJECT parent fd ', result.stdout)
         self.assertEqual((self.links / 'source').read_bytes(), backing.LOWER)
 
     def test_preexisting_rename_destination_is_not_overwritten(self):
