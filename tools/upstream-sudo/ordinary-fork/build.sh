@@ -140,7 +140,7 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
         python3 -I -B "$recipe/pam_policy.py" "$action" --stage "$work/pam-stage" \
             --config "$BUILD_DIR/config.h" --receipt "$work/pam-service.json"
     done
-    "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror "$recipe/pam-contracts/ordinary-pty.c" \
+    "$recipe/darling-clang" -std=c11 -Wall -Wextra -Werror -iquote "$SUDO_SRC/include" "$recipe/pam-contracts/ordinary-pty.c" \
         -Wl,-syslibroot,"$DARLING_PREFIX/libexec/darling" -lpam -lutil -o "$work/pam-tty"
     "$SIGNER" "$work/pam-tty"
     sha256sum "$work/pam-tty" "$work/pam-stage/etc/pam.d/sudo"

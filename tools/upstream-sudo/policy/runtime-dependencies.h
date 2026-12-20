@@ -53,7 +53,10 @@ static int check_pam_service(void)
 }
 
 /* Resolve only exports on this bundle. Do not call plugin callbacks. */
-static int check_bundle_exports(const char *path, const char *const *exports, size_t count)
+typedef int (*bundle_export_check)(const char *, const void *);
+
+static int check_bundle_exports(const char *path, const char *const *exports, size_t count,
+                                bundle_export_check check)
 {
     void *handle = dlopen(path, RTLD_NOW | RTLD_LOCAL | RTLD_FIRST);
     if (!handle) {
@@ -63,8 +66,9 @@ static int check_bundle_exports(const char *path, const char *const *exports, si
     }
     int failed = 0;
     for (size_t i = 0; i < count; ++i) {
-        if (!dlsym(handle, exports[i])) {
-            fprintf(stderr, "FAIL resolving %s export %s\n", path, exports[i]);
+        const void *address = dlsym(handle, exports[i]);
+        if (!address || (check && !check(exports[i], address))) {
+            fprintf(stderr, "FAIL checking %s export %s\n", path, exports[i]);
             failed = 1;
             break;
         }
@@ -76,8 +80,8 @@ static int check_bundle_exports(const char *path, const char *const *exports, si
     return failed;
 }
 
-static int check_policy_bundle(const char *path)
+static int check_policy_bundle(const char *path, bundle_export_check check)
 {
     static const char *const exports[] = {"sudoers_policy", "sudoers_io", "sudoers_audit"};
-    return check_bundle_exports(path, exports, sizeof(exports) / sizeof(exports[0]));
+    return check_bundle_exports(path, exports, sizeof(exports) / sizeof(exports[0]), check);
 }

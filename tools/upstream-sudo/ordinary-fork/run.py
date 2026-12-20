@@ -159,6 +159,7 @@ def validate_indexed(boot, serial):
         if phase == 'verify':
             expected.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_RESUMED_STAT'])
         expected.append('INDEXED_SYSTEM_TOOLS ' + phase)
+        expected.append('INDEXED_SYSTEM_BUNDLES ' + phase)
         expected.extend([f'PARENT_VIEW {phase} .*'] * len(views[phase]))
         expected.extend(f'OWNERSHIP_PERSISTENCE_RESULT case={case} phase={phase} checks=[1-9][0-9]* failures=0'
                         for case in INDEXED_CASES)
@@ -250,18 +251,22 @@ def install_system_tools(work):
             'system tools from a different build')
     files = receipt['files']
     require(delivery.inventory(source) == files, 'system stage changed after inspection')
-    paths = ('usr/sbin/visudo', 'usr/bin/cvtsudoers', 'usr/bin/sudoreplay', delivery.UTILITY_LIBRARY[1:])
-    targets = {name: delivery.target_path(root, name) for name in paths}
+    # Preserve the stage's non-executable modes on MH_BUNDLE modules.
+    # Exclude sudo itself and the intercept/noexec injection libraries.
+    modes = dict.fromkeys(delivery.ORDINARY_IMAGES, 0o755)
+    modes.update({path[1:]: 0o644 for path in (delivery.POLICY_PLUGIN, *delivery.PLUGIN_BUNDLES)})
+    targets = {name: delivery.target_path(root, name) for name in modes}
+    modes['etc/sudoers.dist'] = 0o440
     targets['etc/sudoers.dist'] = work / 'stage/trial/system-policy.dist'
     for name, target in targets.items():
         require(not os.path.lexists(target) and files[name]['kind'] == 'file' and
-                files[name]['mode'] == (0o440 if name == 'etc/sudoers.dist' else 0o755),
+                files[name]['mode'] == modes[name],
                 'unexpected system tool or occupied destination: ' + name)
     for name, target in targets.items():
         target.parent.mkdir(parents=True, exist_ok=True)
         with (source / name).open('rb') as src, target.open('xb') as dst:
             shutil.copyfileobj(src, dst)
-        target.chmod(0o444 if name == 'etc/sudoers.dist' else 0o755)
+        target.chmod(0o444 if name == 'etc/sudoers.dist' else modes[name])
         require(vm.file_digest(target) == files[name]['sha256'], 'system payload changed: ' + name)
     return {name: files[name]['sha256'] for name in targets}
 
@@ -431,6 +436,7 @@ def main():
             report['indexed_serial_sha256'] = vm.sha256(indexed_raw)
             report['indexed_parent_views'] = validate_indexed(indexed_boot, indexed_raw)
             report['system_tools_after_restart'] = True
+            report['system_bundle_abi_after_restart'] = True
             report['indexed_mirror_retry'] = True
             report['fresh_overlay_leaf_preserved'] = True
             report['private_attached_stat'] = True

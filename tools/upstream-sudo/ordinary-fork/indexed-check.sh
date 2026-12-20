@@ -14,21 +14,32 @@ for phase in prepare verify; do
         echo INDEXED_PREPARE_STOPPED
         guest /opt/ownership resumed-stat
     fi
-    for file in usr/bin/sudo usr/sbin/visudo usr/bin/cvtsudoers usr/bin/sudoreplay usr/libexec/sudo/libsudo_util.0.dylib; do
+    for file in usr/bin/sudo usr/sbin/visudo usr/bin/cvtsudoers usr/bin/sudoreplay usr/sbin/sudo_logsrvd \
+        usr/sbin/sudo_sendlog usr/libexec/sudo/libsudo_util.0.dylib usr/libexec/sudo/sudoers.so \
+        usr/libexec/sudo/audit_json.so usr/libexec/sudo/group_file.so usr/libexec/sudo/system_group.so; do
         test -f "$DPREFIX/$file" && test ! -L "$DPREFIX/$file" || exit 1
         test ! -u "$DPREFIX/$file"
         test ! -g "$DPREFIX/$file"
+        case "$file" in
+            *.so) test "$(stat -c %a "$DPREFIX/$file")" = 644 ;;
+        esac
         cmp "/usr/libexec/darling/$file" "$DPREFIX/$file"
     done
     policy=/Volumes/SystemRoot/trial/system-policy.dist
     log="$HOME/system-tools.log"
     guest /usr/sbin/visudo -c -f "$policy" >"$log" 2>&1 &&
         grep -Fx "$policy: parsed OK" "$log" || { cat "$log"; exit 1; }
-    for tool in cvtsudoers sudoreplay; do
-        guest "/usr/bin/$tool" -V >"$log" 2>&1 &&
-            grep -Fx "$tool version 1.9.17p2" "$log" || { cat "$log"; exit 1; }
+    # Version queries only. Never launch a service or contact a server.
+    for tool in bin/cvtsudoers bin/sudoreplay sbin/sudo_logsrvd sbin/sudo_sendlog; do
+        guest "/usr/$tool" -V >"$log" 2>&1 &&
+            grep -Fx "${tool##*/} version 1.9.17p2" "$log" || { cat "$log"; exit 1; }
     done
     echo "INDEXED_SYSTEM_TOOLS $phase"
+    cmp /trial/pam-tty "$DPREFIX/opt/pam-tty"
+    guest /opt/pam-tty system-bundles >"$log" 2>&1 &&
+        grep -Fx 'SYSTEM_PLUGIN_ABI policy io audit audit_json group_file system_group' "$log" ||
+        { cat "$log"; exit 1; }
+    echo "INDEXED_SYSTEM_BUNDLES $phase"
     # Compare the same lower mode with and without a pre-existing mirror.
     # The strict ownership contract below still requires 0:0 on links.
     root=/opt/darling-ownership-contracts

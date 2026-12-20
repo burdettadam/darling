@@ -41,11 +41,16 @@ class ForkTest(unittest.TestCase):
             source = work / 'sudo-system-stage'
             files = {}
             for name in ('usr/sbin/visudo', 'usr/bin/cvtsudoers', 'usr/bin/sudoreplay',
-                         'usr/libexec/sudo/libsudo_util.0.dylib', 'etc/sudoers.dist', 'usr/bin/sudo'):
+                         'usr/sbin/sudo_logsrvd', 'usr/sbin/sudo_sendlog', 'usr/libexec/sudo/sudoers.so',
+                         'usr/libexec/sudo/audit_json.so', 'usr/libexec/sudo/group_file.so',
+                         'usr/libexec/sudo/system_group.so', 'usr/libexec/sudo/libsudo_util.0.dylib',
+                         'etc/sudoers.dist', 'usr/bin/sudo'):
                 path = source / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(name.encode())
                 mode = 0o440 if name == 'etc/sudoers.dist' else 0o755
+                if name.endswith('.so'):
+                    mode = 0o644
                 path.chmod(mode)
                 files[name] = dict(kind='file', mode=mode, sha256=hashlib.sha256(name.encode()).hexdigest())
                 for parent in path.relative_to(source).parents:
@@ -65,6 +70,7 @@ class ForkTest(unittest.TestCase):
             installed = install(work)
             self.assertEqual(set(installed), {name for name in files if files[name]['kind'] == 'file'} - {'usr/bin/sudo'})
             self.assertEqual(shim.read_bytes(), b'shim')
+            self.assertEqual((root / 'usr/libexec/sudo/sudoers.so').stat().st_mode & 0o7777, 0o644)
             self.assertFalse((root / 'etc').exists())
             self.assertEqual((work / 'stage/trial/system-policy.dist').read_bytes(), b'etc/sudoers.dist')
             with self.assertRaisesRegex(ValueError, 'occupied destination'):
@@ -195,6 +201,7 @@ entry_probe "$1" launch "$2" || exit $?
             if phase == 'verify':
                 records.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_RESUMED_STAT'])
             records.append('INDEXED_SYSTEM_TOOLS ' + phase)
+            records.append('INDEXED_SYSTEM_BUNDLES ' + phase)
             records.extend([f'PARENT_VIEW {phase} 0:0:40777 /opt/darling-ownership-contracts/links',
                             f'PARENT_VIEW {phase} 1000:1000:40777 /opt/darling-ownership-contracts/control/links',
                             f'PARENT_VIEW {phase} 1000:1000:40750 /opt/darling-ownership-contracts/control/retry/nested',
@@ -227,6 +234,7 @@ entry_probe "$1" launch "$2" || exit $?
                             b'PARENT_VIEW verify 1000:1000:40750', b'INDEXED_RESUMED_STAT\r\nPARENT_VIEW verify 1000:1000:40750'),
                         complete.replace(b'INDEXED_PRIVATE_BACKING', b''),
                         complete.replace(b'INDEXED_SYSTEM_TOOLS verify', b'INDEXED_SYSTEM_TOOLS prepare'),
+                        complete.replace(b'INDEXED_SYSTEM_BUNDLES verify', b''),
                         complete.replace(b'INDEXED_FRESH_PARENT', b''),
                         complete.replace(b'0:0:40777 /opt/darling-ownership-contracts/fresh/links',
                                          b'1000:1000:40777 /opt/darling-ownership-contracts/fresh/links'),

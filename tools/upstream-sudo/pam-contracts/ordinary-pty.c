@@ -1,6 +1,7 @@
 /* Ordinary PTY accounting only. No authentication or credential changes. */
 #include <stdbool.h>
 #include <errno.h>
+#include <pwd.h>
 #include <security/pam_appl.h>
 #include <stdio.h>
 #include <string.h>
@@ -11,6 +12,7 @@
 #include <util.h>
 
 #include "terminal-accounting.h"
+#include "sudo_plugin.h"
 
 #include "../policy/runtime-dependencies.h"
 
@@ -104,21 +106,53 @@ static int check_session(const char *terminal)
     return 0;
 }
 
+/* Inspect the pinned build's public descriptors while the bundle is held.
+ * Do not invoke the plugin entry points. */
+static int compatible_plugin(const char *name, const void *address)
+{
+    if (!strcmp(name, "sudoers_policy")) {
+        const struct policy_plugin *p = address;
+        return p->type == SUDO_POLICY_PLUGIN && p->version == SUDO_API_VERSION && p->open && p->check_policy;
+    }
+    if (!strcmp(name, "sudoers_io")) {
+        const struct io_plugin *p = address;
+        return p->type == SUDO_IO_PLUGIN && p->version == SUDO_API_VERSION && p->open;
+    }
+    if (!strcmp(name, "sudoers_audit") || !strcmp(name, "audit_json")) {
+        const struct audit_plugin *p = address;
+        return p->type == SUDO_AUDIT_PLUGIN && p->version == SUDO_API_VERSION && p->open;
+    }
+    if (!strcmp(name, "group_plugin")) {
+        const struct sudoers_group_plugin *p = address;
+        return p->version == GROUP_API_VERSION && p->init && p->query;
+    }
+    return 0;
+}
+
 int main(int argc, char **argv)
 {
     if (getuid() != 1000 || geteuid() != 1000 || getgid() != 1000 || getegid() != 1000)
         return 10;
-    if (argc == 2 && strcmp(argv[1], "dependencies") == 0) {
-        if (check_policy_bundle("/opt/sudo-upstream/libexec/sudo/sudoers.so") || check_pam_service())
+    if (argc == 2 && (!strcmp(argv[1], "dependencies") || !strcmp(argv[1], "system-bundles"))) {
+        const bool system_layout = !strcmp(argv[1], "system-bundles");
+        const char *policy = system_layout ? "/usr/libexec/sudo/sudoers.so" : "/opt/sudo-upstream/libexec/sudo/sudoers.so";
+        if (check_policy_bundle(policy, compatible_plugin) || (!system_layout && check_pam_service()))
             return 36;
-        puts("FORK_POLICY_DEPENDENCIES");
+        if (!system_layout)
+            puts("FORK_POLICY_DEPENDENCIES");
         static const char *const audit[] = {"audit_json"};
         static const char *const group[] = {"group_plugin"};
-        if (check_bundle_exports("/opt/sudo-upstream/libexec/sudo/audit_json.so", audit, 1) ||
-            check_bundle_exports("/opt/sudo-upstream/libexec/sudo/group_file.so", group, 1) ||
-            check_bundle_exports("/opt/sudo-upstream/libexec/sudo/system_group.so", group, 1))
+        if (check_bundle_exports(system_layout ? "/usr/libexec/sudo/audit_json.so" :
+                "/opt/sudo-upstream/libexec/sudo/audit_json.so", audit, 1, compatible_plugin) ||
+            check_bundle_exports(system_layout ? "/usr/libexec/sudo/group_file.so" :
+                "/opt/sudo-upstream/libexec/sudo/group_file.so", group, 1, compatible_plugin) ||
+            check_bundle_exports(system_layout ? "/usr/libexec/sudo/system_group.so" :
+                "/opt/sudo-upstream/libexec/sudo/system_group.so", group, 1, compatible_plugin))
             return 37;
-        puts("FORK_PLUGIN_EXPORTS audit_json group_file system_group");
+        if (getuid() != 1000 || geteuid() != 1000 || getgid() != 1000 || getegid() != 1000)
+            return 38;
+        puts(system_layout ? "SYSTEM_PLUGIN_ABI policy io audit audit_json group_file system_group" :
+            "FORK_PLUGIN_EXPORTS audit_json group_file system_group");
         return 0;
     }
     if (argc == 3 && strcmp(argv[1], "observe") == 0) {

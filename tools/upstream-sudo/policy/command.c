@@ -2007,7 +2007,7 @@ static int ordinary_replacement_command(int closed_stderr)
         errno = EIO;
         return replacement_failure("ownership after identity change");
     }
-    if (check_policy_bundle("/usr/libexec/sudo/sudoers.so") || check_pam_service())
+    if (check_policy_bundle("/usr/libexec/sudo/sudoers.so", NULL) || check_pam_service())
         return 1;
     if (!ordinary_user_identity())
         return replacement_failure("ordinary user identity after bundle and service load");
