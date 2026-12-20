@@ -172,6 +172,13 @@ function(darling_declare_sudo_runtime_metadata)
     endforeach()
 endfunction()
 
+# Use the initial policy metadata for both the selected installer and the
+# disposable ownership probe, independently of the native backing mode.
+function(darling_declare_sudoers_file component path)
+    darling_declare_guest_metadata(PATH "${path}" TYPE file
+        UID 0 GID 0 MODE 0440 COMPONENT "${component}")
+endfunction()
+
 function(darling_declare_sudo_installation_metadata producer)
     # A cache preference alone does not identify a selected installer.
     get_property(selected DIRECTORY "${producer}" PROPERTY DARLING_SUDO_STAGE_SELECTED)
@@ -185,8 +192,7 @@ function(darling_declare_sudo_installation_metadata producer)
     _darling_cli_link(usr/bin/sudoedit sudo)
     _darling_runtime_data(cli private/etc pam.d/sudo sudo.conf sudo_logsrvd.conf)
     foreach(name IN ITEMS sudoers sudoers.dist)
-        darling_declare_guest_metadata(PATH "private/etc/${name}" TYPE file
-            UID 0 GID 0 MODE 0440 COMPONENT cli)
+        darling_declare_sudoers_file(cli "private/etc/${name}")
     endforeach()
     darling_declare_guest_metadata(PATH private/etc/sudoers.d TYPE directory
         UID 0 GID 0 MODE 0750 COMPONENT cli)
