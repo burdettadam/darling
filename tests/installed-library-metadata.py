@@ -222,6 +222,13 @@ class InstalledLibraryMetadata(unittest.TestCase):
                 legacy = re.match(r'install\(TARGETS\s+(.+?)\s+DESTINATION\s+libexec/darling/usr/lib(?:[ /)]|$)', command)
                 if legacy:
                     installed = set(legacy.group(1).split())
+                    if producer == 'external/mDNSResponder' and installed == {'mdns'}:
+                        # The private client belongs to the runtime library policy.
+                        # Only system_dnssd is installed by this fixture.
+                        self.assertEqual(command, 'install(TARGETS mdns DESTINATION libexec/darling/usr/lib)')
+                        policy = (ROOT / 'cmake/darling_runtime_library_metadata.cmake').read_text()
+                        self.assertIn('_darling_library(core external/mDNSResponder mdns libmdns.dylib)', policy)
+                        continue
                     self.assertTrue(installed <= targets, command)
                     found |= installed
                     body += command + '\n'
