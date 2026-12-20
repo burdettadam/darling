@@ -91,8 +91,10 @@ entry_probe "$1" launch "$2" || exit $?
             self.assertNotIn('serial_sha256', failed)
 
     def test_indexed_guest_requires_mount_and_both_phases(self):
-        records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_WARM_STOPPED']
+        records = ['INDEXED_BOOT 7.3.7-070307-generic', 'INDEXED_WARM_STOPPED', 'INDEXED_MIRROR_READY']
         for phase in ('prepare', 'verify'):
+            records.extend([f'PARENT_VIEW {phase} 0:0:40777 /opt/darling-ownership-contracts/links',
+                            f'PARENT_VIEW {phase} 1000:1000:40777 /opt/darling-ownership-contracts/control/links'])
             for case in ('persistence', 'copy-up', 'copy-up-links'):
                 records.append('OWNERSHIP_PERSISTENCE_RESULT case=%s phase=%s checks=13 failures=0' %
                                (case, phase))
@@ -100,8 +102,13 @@ entry_probe "$1" launch "$2" || exit $?
                  '- overlay overlay rw,lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on')
         complete = serial([mount, *records, 'INDEXED_PROBES_DONE', 'INDEXED_DONE 0',
                            '[ 37.000] reboot: Power down'])
-        validate_indexed(BOOT, complete)
+        views = validate_indexed(BOOT, complete)
+        self.assertEqual(views['prepare'], {'links': [0, 0], 'control/links': [1000, 1000]})
         for changed in (complete.replace(b'index=on', b'index=off'),
+                        complete.replace(b'INDEXED_MIRROR_READY', b''),
+                        complete.replace(b'PARENT_VIEW verify', b'PARENT_VIEW prepare'),
+                        complete.replace(b'1000:1000:', b'0:0:', 1),
+                        complete.replace(b' 0:0:', b' 1000:1000:'),
                         complete.replace(b'case=copy-up-links phase=verify', b'case=copy-up phase=verify'),
                         complete.replace(b'checks=13 failures=0', b'checks=13 failures=1', 1),
                         complete.replace(b'INDEXED_DONE 0', b'INDEXED_DONE 1')):

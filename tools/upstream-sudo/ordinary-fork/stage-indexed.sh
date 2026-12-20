@@ -2,7 +2,12 @@
 set -euo pipefail
 here=$(dirname "$(realpath "$0")")
 work=$1
+server="$here/../../../src/external/darlingserver"
+g++ -std=c++17 -O2 -static -I"$server/internal-include" "$here/mirror.cpp" \
+    "$server/src/prefix-setup.cpp" -o "$work/mirror"
 cd "$work/stage"
+install -m755 "$work/mirror" trial/mirror
+sha256sum trial/mirror >trial/mirror.sha256
 install -m755 "$here/indexed-init.sh" init
 install -m644 "$here/indexed-warm.sh" "$here/indexed-check.sh" trial/
 install -m644 "$work/overlay.ko" overlay.ko

@@ -18,6 +18,7 @@ mkdir -m700 /trial/home
 chown 1000:1000 /trial/home
 echo "INDEXED_BOOT $(uname -r)"
 sha256sum -c /trial/expected.sha256
+sha256sum -c /trial/mirror.sha256
 finish() {
     status=$?
     trap - EXIT
@@ -37,8 +38,17 @@ cp /mnt/lo/lower /mnt/lo/links/source
 ln /mnt/lo/links/source /mnt/lo/links/alias
 chmod 666 /mnt/lo/lower /mnt/lo/links/source
 chmod 777 /mnt/lo/links
+# Keep the original copy-up case untouched. Mirror only the sibling tree.
+mkdir -p /mnt/lo/control/links /mnt/upper/control
+chmod 777 /mnt/lo/control/links
+chown 1000:1000 /mnt/upper/control
 mount -o bind /mnt/lo /mnt/lo
 mount -o remount,bind,ro /mnt/lo
+/usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs /trial/mirror
+test ! -e /mnt/upper/links
+test "$(stat -c '%u:%g:%a' /mnt/lo/control/links)" = 0:0:777
+test "$(stat -c '%u:%g:%a' /mnt/upper/control/links)" = 1000:1000:777
+echo INDEXED_MIRROR_READY
 mount -t overlay overlay -o lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on,nfs_export=off,uuid=on,metacopy=off,redirect_dir=on,xino=on "$point"
 grep -F " $point " /proc/self/mountinfo
 /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs \

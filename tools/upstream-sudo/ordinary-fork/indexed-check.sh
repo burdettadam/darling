@@ -9,6 +9,10 @@ stop() { /usr/bin/timeout -k 5 40 /usr/bin/darling shutdown </dev/null; }
 trap 'stop || :' EXIT
 guest /usr/bin/id
 for phase in prepare verify; do
+    # Compare the same lower mode with and without a pre-existing mirror.
+    # The strict ownership contract below still requires 0:0 on links.
+    root=/opt/darling-ownership-contracts
+    guest /usr/bin/stat -f "PARENT_VIEW $phase %u:%g:%p %N" "$root/links" "$root/control/links"
     for case in persistence copy-up copy-up-links; do
         case "$case" in
             persistence|copy-up) lower=/opt/darling-ownership-contracts/lower ;;
