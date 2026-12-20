@@ -9,6 +9,7 @@ bash "$here/stat-inputs/stage.sh" "$work"
 cd "$work/stage"
 install -m755 "$work/mirror" trial/mirror
 sha256sum trial/mirror trial/stat-digests trial/stat-catalog/* >trial/mirror.sha256
+sha256sum trial/system-policy.dist usr/libexec/darling/usr/{bin/{sudo,cvtsudoers,sudoreplay},sbin/visudo,libexec/sudo/libsudo_util.0.dylib} >>trial/mirror.sha256
 install -m755 "$here/indexed-init.sh" init
 install -m644 "$here/indexed-warm.sh" "$here/indexed-check.sh" trial/
 install -m644 "$work/overlay.ko" overlay.ko

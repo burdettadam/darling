@@ -6,7 +6,9 @@ import os
 from pathlib import Path
 import re
 import runpy
+import shutil
 import subprocess
+import sys
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('fork_vm', HERE.parent / 'composefs-backing/vm-run.py')
@@ -156,6 +158,7 @@ def validate_indexed(boot, serial):
     for phase in ('prepare', 'verify'):
         if phase == 'verify':
             expected.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_RESUMED_STAT'])
+        expected.append('INDEXED_SYSTEM_TOOLS ' + phase)
         expected.extend([f'PARENT_VIEW {phase} .*'] * len(views[phase]))
         expected.extend(f'OWNERSHIP_PERSISTENCE_RESULT case={case} phase={phase} checks=[1-9][0-9]* failures=0'
                         for case in INDEXED_CASES)
@@ -223,6 +226,44 @@ def kernel_image(work, commands, *, indexed=False):
         commands.run('decompress overlay module', ['/usr/bin/zstd', '-d', '-f',
                      str(module), '-o', str(work / 'overlay.ko')], 30)
     return work / 'linux/boot' / ('vmlinuz-' + vm.RELEASE)
+
+
+def install_system_tools(work):
+    # Only the ordinary tools from the inspected system build may enter
+    # the disposable lower tree. Leave the shim and all active policy alone.
+    sys.path.insert(0, str(HERE.parent))
+    try:
+        import delivery
+    finally:
+        sys.path.pop(0)
+    source = work / 'sudo-system-stage'
+    root = work / 'stage/usr/libexec/darling'
+    receipt = json.loads((work / 'system-inventory.json').read_bytes())
+    require(receipt['kind'] == 'sudo-system-delivery' and receipt['blockers'] == [] and
+            receipt['guest_execution'] is False and receipt['replacement_qualified'] is False,
+            'system inspection incomplete')
+    inputs = json.loads((work / 'inputs.json').read_bytes())
+    require(receipt['build_configuration']['inputs_sha256'] == vm.file_digest(work / 'inputs.json') and
+            receipt['source_cohort'] == {name: inputs[name] for name in ('darling', 'sudo')} and
+            inputs['darling']['commit'] == os.environ['GITHUB_SHA'] and
+            inputs['sudo']['commit'] == 'd1b48c651cec19fe37d1f0d3299d2283fb0f88e4',
+            'system tools from a different build')
+    files = receipt['files']
+    require(delivery.inventory(source) == files, 'system stage changed after inspection')
+    paths = ('usr/sbin/visudo', 'usr/bin/cvtsudoers', 'usr/bin/sudoreplay', delivery.UTILITY_LIBRARY[1:])
+    targets = {name: delivery.target_path(root, name) for name in paths}
+    targets['etc/sudoers.dist'] = work / 'stage/trial/system-policy.dist'
+    for name, target in targets.items():
+        require(not os.path.lexists(target) and files[name]['kind'] == 'file' and
+                files[name]['mode'] == (0o440 if name == 'etc/sudoers.dist' else 0o755),
+                'unexpected system tool or occupied destination: ' + name)
+    for name, target in targets.items():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with (source / name).open('rb') as src, target.open('xb') as dst:
+            shutil.copyfileobj(src, dst)
+        target.chmod(0o444 if name == 'etc/sudoers.dist' else 0o755)
+        require(vm.file_digest(target) == files[name]['sha256'], 'system payload changed: ' + name)
+    return {name: files[name]['sha256'] for name in targets}
 
 
 def stage_indexed(work, commands):
@@ -367,6 +408,9 @@ def main():
                           sudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/bin/sudo'),
                           visudo_sha256=vm.file_digest(work / 'stage/trial/sudo-upstream/sbin/visudo'))
         if indexed == 'true':
+            report['system_tool_inputs'] = install_system_tools(work)
+            report['system_inventory_sha256'] = vm.file_digest(work / 'system-inventory.json')
+            report['system_rehearsal_sha256'] = vm.file_digest(work / 'system-rehearsal.json')
             report['indexed_initrd_sha256'] = stage_indexed(work, commands)
             report['mirror_sha256'] = vm.file_digest(work / 'stage/trial/mirror')
             report['mirrored_parent_qualified'] = False
@@ -386,6 +430,7 @@ def main():
             indexed_raw = vm.read_file(indexed_serial, vm.shared.MAX_SERIAL)
             report['indexed_serial_sha256'] = vm.sha256(indexed_raw)
             report['indexed_parent_views'] = validate_indexed(indexed_boot, indexed_raw)
+            report['system_tools_after_restart'] = True
             report['indexed_mirror_retry'] = True
             report['fresh_overlay_leaf_preserved'] = True
             report['private_attached_stat'] = True

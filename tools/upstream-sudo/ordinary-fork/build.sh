@@ -145,6 +145,22 @@ if [[ $MANAGED_EXEC_PROFILE == fork ]]; then
     "$SIGNER" "$work/pam-tty"
     sha256sum "$work/pam-tty" "$work/pam-stage/etc/pam.d/sudo"
     sha256sum "$INPUT_MANIFEST" "$work/ownership" "$STAGE_DIR/opt/sudo-upstream/"{bin/sudo,sbin/visudo}
+    if [[ $attached_stat == ON ]]; then
+        # Reuse this clean CLI install and its exact source receipt. Keep the
+        # system-layout build outside both VM roots and the isolated package.
+        (
+            export SUDO_LAYOUT=system BUILD_DIR="$work/sudo-system-build" STAGE_DIR="$work/sudo-system-stage"
+            "$recipe/build-and-stage.sh" >>"$work/build.log" 2>&1
+            cmp "$INPUT_MANIFEST" "$BUILD_DIR/input-manifest.json"
+            python3 -IB "$recipe/delivery.py" inspect --stage "$STAGE_DIR" --build "$BUILD_DIR" \
+                --runtime-root "$DARLING_PREFIX/libexec/darling" >"$work/system-inventory.json" || {
+                python3 -IB -c 'import json,sys;print(json.load(open(sys.argv[1]))["blockers"][:8])' "$work/system-inventory.json"
+                exit 1
+            }
+            python3 -IB "$recipe/delivery.py" rehearse-files --stage "$STAGE_DIR" >"$work/system-rehearsal.json"
+            sha256sum "$work/system-inventory.json" "$work/system-rehearsal.json"
+        )
+    fi
 fi
 trap - EXIT
 verify_source

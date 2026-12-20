@@ -10,6 +10,7 @@ import tempfile
 from types import SimpleNamespace
 import runpy
 import unittest
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 api = runpy.run_path(str(HERE / 'run.py'))
@@ -29,6 +30,46 @@ def serial(rows):
 
 
 class ForkTest(unittest.TestCase):
+    def test_system_tools_require_matching_install_and_never_replace_the_shim(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, GITHUB_SHA='a' * 40):
+            work = Path(directory)
+            root = work / 'stage/usr/libexec/darling'
+            (root / 'usr/bin').mkdir(parents=True)
+            (work / 'stage/trial').mkdir()
+            shim = root / 'usr/bin/sudo'
+            shim.write_bytes(b'shim')
+            source = work / 'sudo-system-stage'
+            files = {}
+            for name in ('usr/sbin/visudo', 'usr/bin/cvtsudoers', 'usr/bin/sudoreplay',
+                         'usr/libexec/sudo/libsudo_util.0.dylib', 'etc/sudoers.dist', 'usr/bin/sudo'):
+                path = source / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(name.encode())
+                mode = 0o440 if name == 'etc/sudoers.dist' else 0o755
+                path.chmod(mode)
+                files[name] = dict(kind='file', mode=mode, sha256=hashlib.sha256(name.encode()).hexdigest())
+                for parent in path.relative_to(source).parents:
+                    if parent.parts:
+                        files[str(parent)] = dict(kind='directory', mode=(source / parent).stat().st_mode & 0o7777)
+            inputs = {'darling': {'commit': 'a' * 40}, 'sudo': {'commit': 'd1b48c651cec19fe37d1f0d3299d2283fb0f88e4'}}
+            raw = json.dumps(inputs).encode()
+            (work / 'system-inventory.json').write_text(json.dumps(dict(
+                kind='sudo-system-delivery', blockers=[], files=files, source_cohort=inputs,
+                build_configuration=dict(inputs_sha256=hashlib.sha256(raw).hexdigest()),
+                guest_execution=False, replacement_qualified=False)))
+            install = api['install_system_tools']
+            (work / 'inputs.json').write_bytes(raw + b' ')
+            with self.assertRaisesRegex(ValueError, 'different build'):
+                install(work)
+            (work / 'inputs.json').write_bytes(raw)
+            installed = install(work)
+            self.assertEqual(set(installed), {name for name in files if files[name]['kind'] == 'file'} - {'usr/bin/sudo'})
+            self.assertEqual(shim.read_bytes(), b'shim')
+            self.assertFalse((root / 'etc').exists())
+            self.assertEqual((work / 'stage/trial/system-policy.dist').read_bytes(), b'etc/sudoers.dist')
+            with self.assertRaisesRegex(ValueError, 'occupied destination'):
+                install(work)
+
     def test_xar_and_fork_require_the_same_complete_signed_package(self):
         xar = runpy.run_path(str(HERE.parents[2] / 'src/libarchive-xar/sudo-stage.py'))
         with tempfile.TemporaryDirectory() as directory:
@@ -153,6 +194,7 @@ entry_probe "$1" launch "$2" || exit $?
         for phase in ('prepare', 'verify'):
             if phase == 'verify':
                 records.extend(['INDEXED_PREPARE_STOPPED', 'INDEXED_RESUMED_STAT'])
+            records.append('INDEXED_SYSTEM_TOOLS ' + phase)
             records.extend([f'PARENT_VIEW {phase} 0:0:40777 /opt/darling-ownership-contracts/links',
                             f'PARENT_VIEW {phase} 1000:1000:40777 /opt/darling-ownership-contracts/control/links',
                             f'PARENT_VIEW {phase} 1000:1000:40750 /opt/darling-ownership-contracts/control/retry/nested',
@@ -184,6 +226,7 @@ entry_probe "$1" launch "$2" || exit $?
                         complete.replace(b'INDEXED_RESUMED_STAT\r\n', b'').replace(
                             b'PARENT_VIEW verify 1000:1000:40750', b'INDEXED_RESUMED_STAT\r\nPARENT_VIEW verify 1000:1000:40750'),
                         complete.replace(b'INDEXED_PRIVATE_BACKING', b''),
+                        complete.replace(b'INDEXED_SYSTEM_TOOLS verify', b'INDEXED_SYSTEM_TOOLS prepare'),
                         complete.replace(b'INDEXED_FRESH_PARENT', b''),
                         complete.replace(b'0:0:40777 /opt/darling-ownership-contracts/fresh/links',
                                          b'1000:1000:40777 /opt/darling-ownership-contracts/fresh/links'),
