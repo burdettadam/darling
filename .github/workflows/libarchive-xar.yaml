@@ -44,6 +44,8 @@ jobs:
           GIT_LFS_SKIP_SMUDGE=1 bash tools/upstream-sudo/ci-checkout-submodules.sh 6
           git lfs pull
           bash tools/upstream-sudo/pull-submodule-lfs.sh
+          test ! -e src/external/xar/xar/lib
+          test ! -e src/external/installer/src/archive/ArchivedFileReader.cpp
           git submodule status --recursive > "$RUNNER_TEMP/pins"
           awk '/^[^ ]/ {print; bad=1} END {exit bad || !NR}' "$RUNNER_TEMP/pins"
       - name: Verify the same release with host Expat and nested members

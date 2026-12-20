@@ -104,6 +104,19 @@ returns opaque test bytes. No certificate or signature trust is inferred.
 For the original native engine, use parent `27b1f50e8c4a4a1f96909f599e71c8cc5ffdf56d`
 with its recorded gitlinks and a clean build directory.
 
+## Removal checkpoints
+
+The [installed installer checkpoint](https://github.com/burdettadam/darling/actions/runs/50577905633)
+and [native compatibility checkpoint](https://github.com/burdettadam/darling/actions/runs/50605813549)
+both passed on the x86_64 guest. The second ran the adapter with the old
+sources excluded, before deleting them. Its 32 native checks comprised
+12 interchange cases, five command options, 13 PackageKit checks, one XIP
+fixture and the libxar API test. The workflow checks all 79 original public
+declarations. It does not promise the other 110 implementation symbols
+found in the old dylib, which included private parser and codec routines.
+The old 3.3.2 SDK port retains its original install name and XAR stubs.
+Other guest slices remain subject to their own qualification.
+
 ## Isolated sudo package delivery
 
 The hosted job runs the fork's existing upstream sudo recipe against the
