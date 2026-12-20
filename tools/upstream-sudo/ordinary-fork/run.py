@@ -152,10 +152,22 @@ def validate_indexed(boot, serial):
         require(re.fullmatch(r'OWNERSHIP_PERSISTENCE_RESULT case=' + case + r' phase=' + phase +
                              r' checks=[1-9][0-9]* failures=0', line) is not None,
                 'indexed ownership or copy-up failed: ' + case + ' ' + phase)
-    mount = [line for line in lines if ' /trial/home/prefix/opt/darling-ownership-contracts ' in line
-             and ' - overlay overlay ' in line]
-    require(len(mount) == 1 and 'index=on' in mount[0] and 'lowerdir=/mnt/lo' in mount[0]
-            and 'upperdir=/mnt/upper' in mount[0], 'indexed lower/upper mount was not observed')
+    point = '/trial/home/prefix/opt/darling-ownership-contracts'
+    mounts = [line for line in lines if line.split()[4:5] == [point]]
+    require(len(mounts) == 1, 'expected one indexed mount observation')
+    left, _, right = mounts[0].partition(' - ')
+    fields = right.split()
+    require(left.split()[3] == '/' and len(fields) == 3 and fields[:2] == ['overlay', 'overlay'],
+            'unexpected indexed mount type or root')
+    backend = vm.load('indexed_backend', HERE.parent / 'managed-volume-backend/run.py')
+    require(backend.observed_overlay_options(fields[2])['index'] == 'on',
+            'overlay indexing was not observed')
+    for key, path in (('lowerdir', '/mnt/lo'), ('upperdir', '/mnt/upper'), ('workdir', '/mnt/work')):
+        values = [opt.partition('=')[2] for opt in fields[2].split(',') if opt.startswith(key + '=')]
+        require(values == [path], 'unexpected indexed mount ' + key)
+    require(lines.index('INDEXED_MIRROR_READY') < lines.index(mounts[0]) <
+            next((i for i, line in enumerate(lines) if line.startswith('PARENT_VIEW')), -1),
+            'expected mirror setup, mount and guest observations in order')
     require(lines and lines[-1].endswith('reboot: Power down') and b'FAIL:' not in serial,
             'indexed guest failed or did not power down')
     views = parent_views(serial)

@@ -100,11 +100,18 @@ entry_probe "$1" launch "$2" || exit $?
                                (case, phase))
         mount = ('38 2 0:30 / /trial/home/prefix/opt/darling-ownership-contracts rw,relatime '
                  '- overlay overlay rw,lowerdir=/mnt/lo,upperdir=/mnt/upper,workdir=/mnt/work,index=on')
-        complete = serial([mount, *records, 'INDEXED_PROBES_DONE', 'INDEXED_DONE 0',
+        complete = serial([*records[:3], mount, *records[3:], 'INDEXED_PROBES_DONE', 'INDEXED_DONE 0',
                            '[ 37.000] reboot: Power down'])
         views = validate_indexed(BOOT, complete)
         self.assertEqual(views['prepare'], {'links': [0, 0], 'control/links': [1000, 1000]})
         for changed in (complete.replace(b'index=on', b'index=off'),
+                        complete.replace(b'index=on', b'index=on,index=off'),
+                        complete.replace(b'index=on', b'index=only'),
+                        complete.replace(b'lowerdir=/mnt/lo', b'lowerdir=/mnt/lo-old'),
+                        complete.replace(b'upperdir=/mnt/upper', b'upperdir=/mnt/upper:extra'),
+                        complete.replace(b'workdir=/mnt/work', b'workdir=/mnt/other'),
+                        complete.replace(b'INDEXED_MIRROR_READY\r\n' + mount.encode(),
+                                         mount.encode() + b'\r\nINDEXED_MIRROR_READY'),
                         complete.replace(b'INDEXED_MIRROR_READY', b''),
                         complete.replace(b'PARENT_VIEW verify', b'PARENT_VIEW prepare'),
                         complete.replace(b'1000:1000:', b'0:0:', 1),
