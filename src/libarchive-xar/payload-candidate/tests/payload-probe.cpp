@@ -30,14 +30,30 @@ int main(int argc, char** argv) {
     if (argc != 3) return 2;
     const bool reject = std::string(argv[2]) == "reject";
     const bool rejectEarly = std::string(argv[2]) == "reject-early";
+    const bool links = std::string(argv[2]) == "links" || std::string(argv[2]) == "empty-links";
+    const bool empty = std::string(argv[2]) == "empty-links";
     try {
         LibarchivePayload payload(std::make_shared<ShortReader>(argv[1]));
         std::string name;
         struct stat st;
         std::shared_ptr<Reader> reader, retained;
         unsigned i = 0;
+        std::vector<std::shared_ptr<Reader>> linked;
+        const char* names[] = {"first", "other", "second", "other-link"};
+        const char* targets[] = {"", "", "first", "other"};
         while (payload.next(name, st, reader)) {
             if (rejectEarly) return 1;
+            if (links) {
+                check(i < 4 && name == names[i] && payload.hardlinkTarget() == targets[i]);
+                check(S_ISREG(st.st_mode) && (st.st_mode & 07777) == 0640 && st.st_nlink == 2);
+                check(st.st_uid == 123 && st.st_gid == 456 && st.st_mtime == 123456789);
+                const size_t expected = i % 2 ? 3 : (empty ? 0 : 5);
+                check(reader->length() == expected && static_cast<uint64_t>(st.st_size) == expected);
+                linked.push_back(reader);
+                ++i;
+                continue;
+            }
+            check(payload.hardlinkTarget().empty());
             if (i == 0) check(name == "dir" && S_ISDIR(st.st_mode));
             if (i == 1) {
                 check(name == "dir/file" && S_ISREG(st.st_mode) && (st.st_mode & 07777) == 0640);
@@ -53,6 +69,17 @@ int main(int argc, char** argv) {
             ++i;
         }
         if (reject || rejectEarly) return 1;
+        if (links) {
+            check(i == 4 && payload.hardlinkTarget().empty());
+            for (unsigned j = 0; j < linked.size(); ++j) {
+                const std::string expected = j % 2 ? "xyz" : (empty ? "" : "hello");
+                char bytes[5];
+                check(linked[j]->read(bytes, sizeof(bytes), 0) == static_cast<int>(expected.size()));
+                check(std::string(bytes, expected.size()) == expected);
+                check(linked[j]->read(bytes, 1, expected.size()) == 0);
+            }
+            return 0;
+        }
         check(i == 3 && retained && !payload.next(name, st, reader));
         char bytes[5];
         check(retained->read(bytes, 2, 3) == 2 && std::string(bytes, 2) == "lo");

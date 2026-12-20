@@ -16,6 +16,19 @@ for f in odc.cut newc.cut; do
     "$tmp/probe" "$tmp/fixtures/$f" reject
 done
 echo "Passed eight positive/truncated CPIO checks"
+for fmt in odc newc; do
+    for suffix in "" .gz; do
+        for kind in first last both; do
+            "$tmp/probe" "$tmp/fixtures/$fmt.link-$kind$suffix" links
+        done
+        "$tmp/probe" "$tmp/fixtures/$fmt.link-empty$suffix" empty-links
+        for kind in conflict size-conflict; do
+            "$tmp/probe" "$tmp/fixtures/$fmt.link-$kind$suffix" reject-early
+        done
+    done
+    "$tmp/probe" "$tmp/fixtures/$fmt.link-metadata-conflict" reject-early
+done
+echo "Passed 26 hardlink group checks"
 # These are release gates, not expected-failure tests: fail until integrity
 # is preserved by the selected backend.
 failed=0

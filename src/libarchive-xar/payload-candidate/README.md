@@ -29,7 +29,8 @@ bad CRC, bad ISIZE, bad first member, bad second member and truncated trailer.
 The patch applies cleanly with zero fuzz, including the upstream test.
 The first exact pinned host run passed all sixteen payload cases:
 https://github.com/burdettadam/darling/actions/runs/50628621532 .
-Direct fork qualification includes the upstream test_compat_gzip regression.
+Direct fork qualification passed upstream test_compat_gzip and all sixteen
+payload checks: https://github.com/burdettadam/darling/actions/runs/50629070374 .
 
 ## Payload qualification
 
@@ -38,8 +39,27 @@ file before opening CPIO, rather than allowing CPIO's TRAILER!!! to terminate
 the gzip stream early. Input/output buffers are bounded; decoded disk space
 is proportional to payload size. Raw CPIO uses no decompression filter.
 Member data is independently readable and symlink targets are adapted to
-the current Installer contract. Hardlinks are explicitly rejected until the
-installer has qualified hardlink handling; PBZX is unchanged.
+the current Installer contract. PBZX is unchanged.
+
+### Hardlink preflight
+
+CPIO groups can place their only file body on a later entry. A metadata pass
+indexes regular-file link groups using libarchive's hardlink target and stages
+only their unique nonempty bodies into one shared temporary file. Iteration
+returns the resolved bytes on every name and exposes the original target via
+hardlinkTarget(). Empty groups have zero-length readers. Conflicting repeated
+bodies, sizes or inode metadata fail before any entry becomes visible. An
+unresolved or non-regular link target fails closed. Independent readers share
+bounded ranges of the spool; one descriptor is used for group staging, rather
+than one per group. Ordinary entries are not staged in the preflight. This adds
+a second CPIO header scan and temporary space for unique linked file content.
+The installer has not yet been changed to create actual filesystem hardlinks;
+that requires destination-path and installation-policy qualification.
+
+26 new host hardlink checks on system libarchive 3.7.4 passed: ODC and NEWC,
+raw and gzip, first/last/repeated/empty bodies, interleaved groups, and rejection
+of repeated-body, length and metadata conflicts. The pinned host run will
+repeat these checks.
 
 On the local system libarchive 3.7.4, eight positive/truncated checks pass
 (raw ODC/NEWC, gzip and concatenated gzip ODC/NEWC, two truncated CPIO).
@@ -59,8 +79,8 @@ are run. No production removal before exact host and guest gates pass.
 
 ## Remaining
 
-- Complete direct fork qualification including upstream gzip regression.
-- Qualify hardlinks, PBZX, large members, temporary storage failures, malformed
+- Qualify actual installer hardlink creation and PBZX; qualify large members,
+  temporary storage failures, malformed
   inputs and complete CLI/GUI installation semantics, scripts and receipts.
 - Move final adapter/test into the installer fork and pin it; replace old
   CPIO/GZIP files only after validation. Avoid introducing duplicate backends.
